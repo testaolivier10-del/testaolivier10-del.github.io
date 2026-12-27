@@ -1,0 +1,659 @@
+{
+ "stimuli": {
+  "cell-size-s1": {
+   "kind": "quantitative",
+   "title": "Three round cells",
+   "text": "Treat each cell as a perfect sphere. Its surface is 4π<i>r</i><sup>2</sup> and its volume is (4/3)π<i>r</i><sup>3</sup>.",
+   "source": "Geometry of spheres",
+   "table": {
+    "caption": "Size of three cells",
+    "cols": [
+     "Cell",
+     "Radius (µm)",
+     "Surface (µm<sup>2</sup>)",
+     "Volume (µm<sup>3</sup>)"
+    ],
+    "rows": [
+     [
+      "Bacterium",
+      "0.5",
+      "3.14",
+      "0.524"
+     ],
+     [
+      "Small animal cell",
+      "5",
+      "314",
+      "524"
+     ],
+     [
+      "Large animal cell",
+      "10",
+      "1257",
+      "4189"
+     ]
+    ]
+   }
+  },
+  "cell-size-s2": {
+   "kind": "quantitative",
+   "title": "How long does diffusion take?",
+   "text": "For a small molecule in water, the average time to spread a distance <i>x</i> is about <i>x</i><sup>2</sup>/(6<i>D</i>). Here <i>D</i> is 500 µm<sup>2</sup>/s, a round value for a small molecule such as ATP in water.",
+   "source": "Calculated from the formula, rounded",
+   "table": {
+    "caption": "Time to spread by diffusion",
+    "cols": [
+     "Distance",
+     "What it matches",
+     "Time"
+    ],
+    "rows": [
+     [
+      "1 µm",
+      "A bacterium",
+      "0.0003 s"
+     ],
+     [
+      "10 µm",
+      "An animal cell",
+      "0.03 s"
+     ],
+     [
+      "100 µm",
+      "A very large cell",
+      "?"
+     ],
+     [
+      "1 cm",
+      "A finger width",
+      "about 9 hours"
+     ]
+    ]
+   }
+  },
+  "cell-size-s3": {
+   "kind": "quantitative",
+   "title": "A cell with folds",
+   "text": "A scientist compares two cells from the lining of the gut and a round blood cell. All three have about the same volume.",
+   "invented": true,
+   "table": {
+    "caption": "Surface of three cells (invented data for practice)",
+    "cols": [
+     "Cell",
+     "Volume (µm<sup>3</sup>)",
+     "Surface (µm<sup>2</sup>)"
+    ],
+    "rows": [
+     [
+      "Round cell",
+      "900",
+      "450"
+     ],
+     [
+      "Gut cell, folds removed in the model",
+      "900",
+      "600"
+     ],
+     [
+      "Gut cell, with its folds",
+      "900",
+      "3000"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-cell-size-1",
+   "unit": "cells-and-methods",
+   "topic": "cell-size",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "About how large is a typical animal cell?",
+   "options": [
+    "About 0.1 µm across",
+    "About 10 to 20 µm across",
+    "About 1 mm across",
+    "About 5 nm across"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Most bacteria are about 1 to 5 µm long, and most animal cells are about ten times larger.",
+    "options": [
+     "That is the size of many viruses.",
+     "Right: about five to ten of them would span the width of a hair.",
+     "You could see that easily without a microscope. Few cells are so large.",
+     "That is the size of one protein molecule."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-size-2",
+   "unit": "cells-and-methods",
+   "topic": "cell-size",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the surface-to-volume ratio of the bacterium, in µm<sup>2</sup> for each µm<sup>3</sup>?",
+   "stimulus": "cell-size-s1",
+   "why": {
+    "correct": "$\\frac{3.14}{0.524} = 6.0$. For a sphere the ratio is always 3/<i>r</i>, and 3/0.5 = 6."
+   },
+   "numeric": {
+    "from": {
+     "fn": "surfaceToVolume",
+     "args": [
+      0.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.524,
+        3.14
+       ]
+      },
+      "why": "That is volume over surface. Turn it over."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-size-3",
+   "unit": "cells-and-methods",
+   "topic": "cell-size",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times larger is that ratio for the bacterium than for the large animal cell?",
+   "stimulus": "cell-size-s1",
+   "why": {
+    "correct": "The large cell has 3/10 = 0.30. $\\frac{6.0}{0.30} = 20$ times, the same as the ratio of the two radii."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "surfaceToVolume",
+       "args": [
+        0.5
+       ]
+      },
+      {
+       "fn": "surfaceToVolume",
+       "args": [
+        10
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 400,
+      "why": "That is the ratio of the surfaces. Compare surface divided by volume for each cell."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-size-4",
+   "unit": "cells-and-methods",
+   "topic": "cell-size",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many bacteria would fill the volume of the small animal cell?",
+   "stimulus": "cell-size-s1",
+   "why": {
+    "correct": "$\\frac{524}{0.524} = 1000$. A radius 10 times larger means a volume $10^3$ times larger."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      524,
+      0.524
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "That is the ratio of the radii. Volume goes with the cube."
+     },
+     {
+      "value": 100,
+      "why": "That is the ratio of the surfaces. Volume goes with the cube of the radius."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-size-5",
+   "unit": "cells-and-methods",
+   "topic": "cell-size",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A cell doubles its radius and keeps its shape. What happens to its supply and its needs?",
+   "stimulus": "cell-size-s1",
+   "options": [
+    "Both the surface and the volume double",
+    "The surface grows 8 times and the volume 4 times",
+    "The surface and the volume both grow by a factor of 4",
+    "The surface grows 4 times and the volume 8 times"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "2 squared is 4, and 2 cubed is 8.",
+    "options": [
+     "Surface goes with the square of the radius, and volume with the cube.",
+     "These are swapped.",
+     "The surface does. The volume grows 8 times.",
+     "Right: there is now half as much membrane for each bit of contents."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-size-6",
+   "unit": "cells-and-methods",
+   "topic": "cell-size",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How long does it take, in seconds, to spread 100 µm?",
+   "stimulus": "cell-size-s2",
+   "why": {
+    "correct": "$\\frac{100^2}{6 \\times 500} = \\frac{10000}{3000} = 3.3$ s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        100,
+        100
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        6,
+        500
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 0.3,
+      "why": "The time goes with the square of the distance, so 10 times farther takes 100 times longer."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        100,
+        {
+         "fn": "mul",
+         "args": [
+          6,
+          500
+         ]
+        }
+       ]
+      },
+      "why": "Square the distance first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-size-7",
+   "unit": "cells-and-methods",
+   "topic": "cell-size",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What pattern do the times follow?",
+   "stimulus": "cell-size-s2",
+   "options": [
+    "Ten times farther takes a hundred times longer",
+    "Ten times farther takes ten times longer",
+    "The time is about the same at each distance",
+    "Ten times farther takes twenty times longer"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Molecules spreading at random wander back and forth, so distance is costly.",
+    "options": [
+     "Right: 0.0003, 0.03 and 3.3 seconds each differ by about 100.",
+     "That would be true of something moving at a steady speed in one direction.",
+     "It goes from a fraction of a millisecond to hours.",
+     "Compare 1 µm with 10 µm: the time goes up about 100 times."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-size-8",
+   "unit": "cells-and-methods",
+   "topic": "cell-size",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Some nerve cells are a meter long. What does the table suggest about moving material along them?",
+   "stimulus": "cell-size-s2",
+   "options": [
+    "Diffusion would do it within a few seconds",
+    "The material moves faster because the cell is thin",
+    "They need some other way to carry material",
+    "They need a larger volume to hold the material"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Long cells use motor proteins that walk along tracks, which a later chapter explains.",
+    "options": [
+     "Even 1 cm takes hours, and 1 m would take 10,000 times longer than that.",
+     "Thinness does not shorten the distance along the cell.",
+     "Right: diffusion over a meter would take years.",
+     "More volume does not move anything along the cell."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-size-9",
+   "unit": "cells-and-methods",
+   "topic": "cell-size",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times more surface do the folds give the gut cell?",
+   "stimulus": "cell-size-s3",
+   "why": {
+    "correct": "$\\frac{3000}{600} = 5$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3000,
+      600
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        3000,
+        600
+       ]
+      },
+      "why": "That is the extra surface in µm². The question asks how many times."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-size-10",
+   "unit": "cells-and-methods",
+   "topic": "cell-size",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How do the folds help the gut cell do its job?",
+   "stimulus": "cell-size-s3",
+   "options": [
+    "They let the cell hold more contents",
+    "They give more membrane for taking up food molecules",
+    "They make the distance across the cell longer",
+    "They keep the cell from touching the other cells around it"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Shape can raise surface without adding volume.",
+    "options": [
+     "The volume is the same in all three rows.",
+     "Right: uptake happens across the membrane, so more surface means more uptake.",
+     "That would slow diffusion, not help.",
+     "The folds face the inside of the gut, not the neighbors."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-size-11",
+   "unit": "cells-and-methods",
+   "topic": "cell-size",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the surface-to-volume ratio of the round cell, and what would lower it?",
+   "stimulus": "cell-size-s3",
+   "options": [
+    "0.5 per µm; growing larger as a sphere",
+    "0.5 per µm; becoming long and thin",
+    "2.0 per µm; growing larger as a sphere",
+    "2.0 per µm; adding folds to its surface"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A sphere has the least surface for its volume. Any stretch or fold raises the ratio.",
+    "options": [
+     "Right: 450/900 = 0.5, and the ratio falls as a sphere grows.",
+     "450/900 is right, but stretching out raises the ratio.",
+     "That divides volume by surface.",
+     "That divides volume by surface, and folds raise the ratio."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-size-12",
+   "unit": "cells-and-methods",
+   "topic": "cell-size",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Two cells have the same shape, but one is larger. Complete the statement.",
+   "why": {
+    "correct": "More surface in total can still be less surface for each bit of contents."
+   },
+   "specific": {
+    "frame": "The larger cell has ___ total surface and a ___ surface-to-volume ratio. Molecules take ___ to diffuse to its center.",
+    "slots": {
+     "a": {
+      "label": "Total surface",
+      "options": [
+       "more",
+       "less"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Total surface does grow with size. It just grows more slowly than the volume."
+      }
+     },
+     "b": {
+      "label": "Ratio",
+      "options": [
+       "lower",
+       "higher",
+       "similar"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Volume grows faster than surface, so the ratio falls.",
+       "2": "The ratio depends on size, even when the shape is the same."
+      }
+     },
+     "c": {
+      "label": "Time",
+      "options": [
+       "longer",
+       "less time"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The center is farther from the membrane."
+      }
+     }
+    },
+    "model": "The larger cell has more total surface and a lower surface-to-volume ratio. Molecules take longer to diffuse to its center."
+   }
+  },
+  {
+   "id": "cel-cell-size-13",
+   "unit": "cells-and-methods",
+   "topic": "cell-size",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a microscope picture taken at 400 times, a cell is 6.0 mm wide. Write the setup for its real width in µm. (1 mm is 1000 µm.) Then give the width.",
+   "why": {
+    "correct": "6.0 mm is 6000 µm in the picture. $\\frac{6000}{400} = 15$ µm."
+   },
+   "setup": {
+    "answer": "6.0 * 1000 / 400",
+    "mistakes": [
+     {
+      "expr": "6.0 * 1000 * 400",
+      "why": "The picture is larger than the cell, so divide by the magnification."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "realSize",
+      "args": [
+       6000,
+       400
+      ]
+     },
+     "prob": false,
+     "unit": "µm",
+     "askUnit": false,
+     "tol": 0.2
+    }
+   }
+  },
+  {
+   "id": "cel-cell-size-14",
+   "unit": "cells-and-methods",
+   "topic": "cell-size",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A ribosome is about 25 nm across, and a cell is 20 µm across. How many ribosomes in a row would span the cell?",
+   "why": {
+    "correct": "20 µm is 20,000 nm. $\\frac{20000}{25} = 800$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      20000,
+      25
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        20,
+        25
+       ]
+      },
+      "why": "The units differ. Turn 20 µm into nanometers first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-size-15",
+   "unit": "cells-and-methods",
+   "topic": "cell-size",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An elephant is far larger than a mouse. How do their cells compare?",
+   "options": [
+    "The elephant's cells are larger in proportion to its body",
+    "The elephant has about the same number of cells, and each one is much larger",
+    "Most of their cells are similar in size, and the elephant has more",
+    "The mouse has larger cells, because its heart beats faster"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Limits on supply and diffusion are the same for every animal cell.",
+    "options": [
+     "If that were so, each cell would be far too large to supply itself.",
+     "Body size comes mostly from the number of cells.",
+     "Right: large animals are built from more cells, not from giant ones.",
+     "A fast heartbeat does not make most cells larger."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-size-16",
+   "unit": "cells-and-methods",
+   "topic": "cell-size",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A round cell is starved because it is too large to take up enough food through its membrane. Which changes would raise its surface-to-volume ratio? Select all that apply.",
+   "options": [
+    "Dividing into two smaller cells",
+    "Taking up water and swelling",
+    "Growing many thin folds",
+    "Joining with a neighbor into one round cell"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Get smaller, get flatter or get folded.",
+    "options": [
+     "Right: two small spheres have more surface in total than one large one of the same volume.",
+     "That adds volume faster than surface, so the ratio falls.",
+     "Right: folds add surface and hardly any volume.",
+     "That lowers the ratio, for the same reason that dividing raises it."
+    ]
+   }
+  }
+ ]
+}

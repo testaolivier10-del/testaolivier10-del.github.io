@@ -14,9 +14,11 @@ The status file for all three. A fresh session reads this, `CLAUDE.md` and the G
 
 | Course | Key and folder | Prefix | Outline | Engine | Content |
 |---|---|---|---|---|---|
-| Biochemistry | `biochemistry` | `bch`, `Bch` | 18 chapters, 99 topics | forked, registered hidden and unpaid | 1 of 99 topics: 1.4 `buffers` |
-| Microbiology | `microbiology` | `mbi`, `Mbi` | 14 chapters, 77 topics | not forked | none |
-| Cell and Molecular Biology | `cellbiology` | `cel`, `Cel` | 16 chapters, 88 topics | not forked | none |
+| Biochemistry | `biochemistry` | `bch`, `Bch` | 18 chapters, 99 topics | done, hidden and unpaid | Chapter 1 complete (5 topics, 92 questions, 2 written problems, 5 figures) |
+| Microbiology | `microbiology` | `mbi`, `Mbi` | 14 chapters, 77 topics | done, hidden and unpaid | 1 topic: 6.4 `generation-time` |
+| Cell and Molecular Biology | `cellbiology` | `cel`, `Cel` | 16 chapters, 88 topics | done, hidden and unpaid | 1 topic: 1.2 `cell-size` |
+
+7 of 264 topics. 2026-12-27: Olivier said to go ahead and build all three courses.
 
 Outlines: `docs/<key>-dependency-map.json`. For comparison, Genetics is 12 chapters and 66 topics.
 
@@ -45,16 +47,21 @@ No text, figure or question comes from any of them or from a textbook.
 
 ## Next
 
-1. Owner looks at the Biochemistry preview (topic 1.4) and the three outlines.
-2. Finish Biochemistry Chapter 1 (1.1, 1.2, 1.3, 1.5), then chapters in order; an accuracy review by a second reader per chapter.
-3. Fork and register the other two; build their Chapter 1.
-4. Choose the tools (none planned in detail yet; `docs/tools-v2-standard.md`).
-5. Launch steps per course: `docs/genetics-architecture.md`, "At launch", plus `paid: true`, passes, `premium.js`, the migration.
+1. Biochemistry Chapters 2 to 18, Microbiology and Cell and Molecular Biology from Chapter 1, in course order. The outline of Cell and
+   Molecular Biology is checked against public syllabi first.
+2. Per chapter: write, `check-<key>-content`, recompute every number without the course calculator, look at the figures and pages,
+   then an accuracy and originality review by a second reader (`docs/genetics-briefs/reviewer.md`). No chapter has had that yet.
+3. Tools per course (`docs/tools-v2-standard.md`).
+4. Launch steps on the owner's word: `docs/genetics-architecture.md`, "At launch", plus `paid: true`, passes, `premium.js`, one migration.
+
+`scripts/college_author.py` is the authoring helper: a topic is one short Python script, and it writes the JSON, HTML and SVG.
+Checks that catch most drafts: correct option longest too often; "always/never/only/every" in wrong options; an option named by
+its letter; notes under 700 words; a one number `setup` mistake (such as `4 / 2` for a key with one division) does not evaluate.
 
 ## Open points
 
 - `bch-buffers` phosphate pKa: we teach 6.86 (typical lab buffers) and say that dilute tables give about 7.2.
-- `bch-buffers` was checked by its author only: every number recomputed with separate code. No second reader yet, and no
-  originality search of its data sets yet.
+- Every topic so far was checked by its author only (all numbers recomputed with separate code). No second reader and no
+  originality search of the data sets yet.
 - Identity (brown and amber, enzyme cover, "follow every electron", rank names) is provisional.
 - The engine still carries the pedigree drawing code from Genetics; nothing in Biochemistry uses it.

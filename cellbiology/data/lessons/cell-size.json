@@ -1,0 +1,71 @@
+{
+ "topic": "cell-size",
+ "hook": "A blue whale and a mouse are built from cells of about the same size. Nature could make a cell the size of a grape, and it hardly ever does. The reason is simple arithmetic.",
+ "prereq": [
+  {
+   "q": "What crosses the membrane of a living cell?",
+   "options": [
+    "Food in and waste out",
+    "Nothing at all",
+    "Only DNA"
+   ],
+   "correct": 0,
+   "why": "Everything a cell needs has to pass through its surface.",
+   "review": "cell-types"
+  },
+  {
+   "q": "Which of these is smallest?",
+   "options": [
+    "A bacterium",
+    "An animal cell",
+    "A plant cell"
+   ],
+   "correct": 0,
+   "why": "Most bacteria are about ten times shorter than an animal cell.",
+   "review": "cell-types"
+  }
+ ],
+ "figure": {
+  "figure": "cell-size-cubes",
+  "caption": "Cutting one cube into eight keeps the volume and doubles the surface."
+ },
+ "chain": [
+  {
+   "cause": "A cell grows and keeps its shape",
+   "effect": "volume rises with the cube of its width, and surface only with the square"
+  },
+  {
+   "cause": "There is less membrane for each bit of contents",
+   "effect": "supply falls behind need"
+  },
+  {
+   "cause": "The center lies farther from the membrane",
+   "effect": "diffusion takes much longer"
+  },
+  {
+   "cause": "The cell divides, stretches or folds",
+   "effect": "surface catches up again"
+  }
+ ],
+ "ideas": [
+  "1 mm = 1000 µm, and 1 µm = 1000 nm.",
+  "For a sphere, surface-to-volume ratio = 3/<i>r</i>. Twice the radius, half the ratio.",
+  "Diffusion time goes with the <b>square</b> of the distance.",
+  "Folds, long thin shapes and dividing all raise the ratio."
+ ],
+ "misconception": {
+  "wrong": "Large cells have less surface than small ones.",
+  "right": "They have more surface in total. They have less surface <b>for each bit of volume</b>, and that is what limits supply."
+ },
+ "check": [
+  "cel-cell-size-1",
+  "cel-cell-size-2",
+  "cel-cell-size-3",
+  "cel-cell-size-5",
+  "cel-cell-size-6",
+  "cel-cell-size-7",
+  "cel-cell-size-10",
+  "cel-cell-size-12"
+ ],
+ "summary": "Cells are small because volume grows faster than surface. A large cell has too little membrane for its contents, and molecules take too long to diffuse to its center. Cells get around this by dividing, by growing folds and by being long or flat."
+}

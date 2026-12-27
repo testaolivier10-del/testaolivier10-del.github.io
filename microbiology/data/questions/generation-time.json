@@ -1,0 +1,670 @@
+{
+ "stimuli": {
+  "generation-time-s1": {
+   "kind": "quantitative",
+   "title": "Two flasks",
+   "text": "Two species are grown in the same warm broth and counted while growing steadily.",
+   "invented": true,
+   "table": {
+    "caption": "Cell counts (invented data for practice)",
+    "cols": [
+     "Time (min)",
+     "Species J (cells per mL)",
+     "Species K (cells per mL)"
+    ],
+    "rows": [
+     [
+      "0",
+      "2.0 × 10<sup>4</sup>",
+      "2.0 × 10<sup>4</sup>"
+     ],
+     [
+      "60",
+      "1.6 × 10<sup>5</sup>",
+      "4.0 × 10<sup>4</sup>"
+     ],
+     [
+      "120",
+      "1.28 × 10<sup>6</sup>",
+      "8.0 × 10<sup>4</sup>"
+     ]
+    ]
+   }
+  },
+  "generation-time-s2": {
+   "kind": "quantitative",
+   "title": "One species, several conditions",
+   "text": "The same species is grown under different conditions. Each culture starts at 1.0 × 10<sup>5</sup> cells per mL and grows for 4 hours.",
+   "invented": true,
+   "table": {
+    "caption": "Growth in 4 hours (invented data for practice)",
+    "cols": [
+     "Condition",
+     "Cells per mL after 4 hours"
+    ],
+    "rows": [
+     [
+      "Rich broth, 37 °C",
+      "4.1 × 10<sup>8</sup>"
+     ],
+     [
+      "Rich broth, 25 °C",
+      "6.4 × 10<sup>6</sup>"
+     ],
+     [
+      "Minimal broth, 37 °C",
+      "1.6 × 10<sup>6</sup>"
+     ],
+     [
+      "Rich broth, 4 °C",
+      "1.0 × 10<sup>5</sup>"
+     ]
+    ]
+   }
+  },
+  "generation-time-s3": {
+   "kind": "quantitative",
+   "title": "Chicken left on the counter",
+   "text": "A cooked chicken salad holds 50 cells per gram of a common food bacterium. At room temperature on this day, the generation time is 30 minutes, and growth starts at once.",
+   "invented": true,
+   "table": {
+    "caption": "Bacteria in the salad (invented data for practice)",
+    "cols": [
+     "Time out (hours)",
+     "Cells per gram"
+    ],
+    "rows": [
+     [
+      "0",
+      "50"
+     ],
+     [
+      "1",
+      "200"
+     ],
+     [
+      "2",
+      "800"
+     ],
+     [
+      "5",
+      "?"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-generation-time-1",
+   "unit": "microbial-growth",
+   "topic": "generation-time",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the generation time of a bacterial population?",
+   "options": [
+    "The time a single cell lives before it dies",
+    "The time until the food in the flask runs out",
+    "The time it takes for the number of cells to double",
+    "The time a cell waits before its first division in new broth"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It is measured on a whole population while it grows steadily.",
+    "options": [
+     "A cell that divides does not die. It becomes two cells.",
+     "That depends on the flask, and it is usually many generations.",
+     "Right: in binary fission each cell becomes two, so one round of division doubles the number.",
+     "That is a waiting period before growth. It is not a doubling."
+    ]
+   }
+  },
+  {
+   "id": "mbi-generation-time-2",
+   "unit": "microbial-growth",
+   "topic": "generation-time",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many generations did species J go through in the first 60 minutes?",
+   "stimulus": "generation-time-s1",
+   "why": {
+    "correct": "The count rose 8 times, and $8 = 2^3$, so it doubled 3 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "generations",
+     "args": [
+      20000.0,
+      160000.0
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "That is how many times larger the population became. Ask how many doublings give 8."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-generation-time-3",
+   "unit": "microbial-growth",
+   "topic": "generation-time",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the generation time of species J, in minutes?",
+   "stimulus": "generation-time-s1",
+   "why": {
+    "correct": "Three doublings took 60 minutes: $\\frac{60}{3} = 20$ minutes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "generationTime",
+     "args": [
+      60,
+      20000.0,
+      160000.0
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        60,
+        8
+       ]
+      },
+      "why": "You divided by the fold increase. Divide by the number of doublings, 3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-generation-time-4",
+   "unit": "microbial-growth",
+   "topic": "generation-time",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "If species K keeps growing at the same rate, how many cells per mL will there be at 300 minutes? You may type it as 6.4e5.",
+   "stimulus": "generation-time-s1",
+   "why": {
+    "correct": "Species K doubles every 60 minutes, so 300 minutes is 5 doublings: $2.0 \\times 10^4 \\times 2^5 = 6.4 \\times 10^5$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "grow",
+     "args": [
+      20000.0,
+      300,
+      60
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        20000.0,
+        10
+       ]
+      },
+      "why": "Five doublings multiply by 2 five times, which is 32. They do not multiply by 10."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-generation-time-5",
+   "unit": "microbial-growth",
+   "topic": "generation-time",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Both flasks started with the same number of cells. How does the ratio of J to K change with time?",
+   "stimulus": "generation-time-s1",
+   "options": [
+    "It stays at 4 after the first hour",
+    "It becomes 4 times larger each hour",
+    "It becomes 2 times larger each hour",
+    "It grows by adding 4 each hour"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Small differences in generation time turn into huge differences in numbers.",
+    "options": [
+     "It is 4 at 60 minutes and 16 at 120 minutes.",
+     "Right: each hour J grows 8 times and K grows 2 times, so the ratio grows 8/2 = 4 times.",
+     "K doubles each hour. The ratio also depends on J, which grows 8 times.",
+     "It goes 1, 4, 16. That is multiplying, not adding."
+    ]
+   }
+  },
+  {
+   "id": "mbi-generation-time-6",
+   "unit": "microbial-growth",
+   "topic": "generation-time",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the generation time in minimal broth at 37 °C, in minutes?",
+   "stimulus": "generation-time-s2",
+   "why": {
+    "correct": "The count rose 16 times, which is $2^4$, so there were 4 doublings in 240 minutes: 60 minutes each."
+   },
+   "numeric": {
+    "from": {
+     "fn": "generationTime",
+     "args": [
+      240,
+      100000.0,
+      1600000.0
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 15,
+      "why": "You divided 240 by 16. Divide by the number of doublings, 4."
+     },
+     {
+      "value": 1,
+      "why": "That is in hours. The question asks for minutes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-generation-time-7",
+   "unit": "microbial-growth",
+   "topic": "generation-time",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Write the setup for the number of generations in rich broth at 37 °C. Then give the number.",
+   "stimulus": "generation-time-s2",
+   "why": {
+    "correct": "$n = \\frac{\\log(4.1 \\times 10^8 / 1.0 \\times 10^5)}{\\log 2} = \\frac{3.61}{0.301} = 12$ generations."
+   },
+   "setup": {
+    "answer": "log(4.1e8 / 1.0e5) / log(2)",
+    "mistakes": [
+     {
+      "expr": "log(4.1e8 / 1.0e5)",
+      "why": "That is how many powers of ten. Divide by log 2 to count doublings."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "generations",
+      "args": [
+       100000.0,
+       410000000.0
+      ]
+     },
+     "prob": false,
+     "tol": 0.1
+    }
+   }
+  },
+  {
+   "id": "mbi-generation-time-8",
+   "unit": "microbial-growth",
+   "topic": "generation-time",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does the row for 4 °C show?",
+   "stimulus": "generation-time-s2",
+   "options": [
+    "The cells in the flask were killed",
+    "The cells doubled once and then stopped",
+    "The cells grew as fast as at 25 °C",
+    "The cells did not multiply in 4 hours"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Cold slows this species so much that no growth shows in 4 hours. That is why a refrigerator helps, and also why it does not make food sterile.",
+    "options": [
+     "The count did not fall. Dead cells would lower it.",
+     "One doubling would give 2.0 × 10<sup>5</sup>.",
+     "At 25 °C the count rose 64 times.",
+     "Right: the number is the same as at the start."
+    ]
+   }
+  },
+  {
+   "id": "mbi-generation-time-9",
+   "unit": "microbial-growth",
+   "topic": "generation-time",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which comparison shows the effect of temperature alone?",
+   "stimulus": "generation-time-s2",
+   "options": [
+    "Rich broth at 37 °C with rich broth at 25 °C",
+    "Rich broth at 25 °C with minimal broth at 37 °C",
+    "Minimal broth at 37 °C with rich broth at 4 °C",
+    "Rich broth at 37 °C with minimal broth at 37 °C"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A fair comparison changes one thing.",
+    "options": [
+     "Right: only the temperature differs.",
+     "Both the broth and the temperature differ.",
+     "Both the broth and the temperature differ.",
+     "Here the temperature is the same and the broth differs."
+    ]
+   }
+  },
+  {
+   "id": "mbi-generation-time-10",
+   "unit": "microbial-growth",
+   "topic": "generation-time",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many cells per gram are there after 5 hours?",
+   "stimulus": "generation-time-s3",
+   "why": {
+    "correct": "Five hours is 300 minutes, or 10 doublings: $50 \\times 2^{10} = 51{,}200$ cells per gram."
+   },
+   "numeric": {
+    "from": {
+     "fn": "grow",
+     "args": [
+      50,
+      300,
+      30
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "grow",
+       "args": [
+        50,
+        300,
+        60
+       ]
+      },
+      "why": "You used one doubling an hour. The generation time is 30 minutes, so there are two."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-generation-time-11",
+   "unit": "microbial-growth",
+   "topic": "generation-time",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "After how many hours would there be 1.0 × 10<sup>6</sup> cells per gram?",
+   "stimulus": "generation-time-s3",
+   "why": {
+    "correct": "$n = \\frac{\\log(10^6 / 50)}{\\log 2} = 14.3$ doublings. At half an hour each, that is 7.1 hours."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.5,
+      {
+       "fn": "generations",
+       "args": [
+        50,
+        1000000.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "generations",
+       "args": [
+        50,
+        1000000.0
+       ]
+      },
+      "why": "That is the number of doublings. Each takes half an hour."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-generation-time-12",
+   "unit": "microbial-growth",
+   "topic": "generation-time",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The salad goes into the refrigerator after 2 hours, and growth stops. What is true?",
+   "stimulus": "generation-time-s3",
+   "options": [
+    "The count falls back to 50 cells per gram",
+    "The salad is now free of bacteria",
+    "The count stays near 800 cells per gram",
+    "The count keeps doubling twice an hour"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Chilling early matters because it stops growth while the number is still small.",
+    "options": [
+     "Cold stops growth here. It does not remove the cells already there.",
+     "There are still about 800 cells per gram.",
+     "Right: chilling holds the number where it was.",
+     "That was the rate at room temperature."
+    ]
+   }
+  },
+  {
+   "id": "mbi-generation-time-13",
+   "unit": "microbial-growth",
+   "topic": "generation-time",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A growing culture goes from 1,000 to 64,000 cells in 3 hours. Complete the statement.",
+   "why": {
+    "correct": "Fold first, then doublings, then time."
+   },
+   "specific": {
+    "frame": "The number rose ___ times, which is ___ doublings. The generation time is ___.",
+    "slots": {
+     "a": {
+      "label": "Fold",
+      "options": [
+       "64",
+       "63"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the increase in thousands. Divide the end by the start."
+      }
+     },
+     "b": {
+      "label": "Doublings",
+      "options": [
+       "6",
+       "32",
+       "64"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "32 is half of 64. Count how many times you double 1 to reach 64.",
+       "2": "That is the fold increase."
+      }
+     },
+     "c": {
+      "label": "Time",
+      "options": [
+       "30 minutes",
+       "3 minutes"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "180 minutes divided by 6 doublings is 30."
+      }
+     }
+    },
+    "model": "The number rose 64 times, which is 6 doublings. The generation time is 30 minutes."
+   }
+  },
+  {
+   "id": "mbi-generation-time-14",
+   "unit": "microbial-growth",
+   "topic": "generation-time",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why are bacterial counts usually plotted on a log scale?",
+   "options": [
+    "A log scale makes the cells easier to count under a microscope",
+    "Steady doubling becomes a straight line",
+    "A log scale hides the cells that have died",
+    "Bacteria divide more slowly on a log scale"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "On an ordinary scale the early hours look flat and the last hour looks like an explosion, although the rate never changed.",
+    "options": [
+     "The plot comes after counting. It does not change how cells are counted.",
+     "Right: equal steps up the axis are equal multiplications, so a constant generation time gives a constant slope.",
+     "It shows the same numbers, only spaced differently.",
+     "The scale does not affect the cells."
+    ]
+   }
+  },
+  {
+   "id": "mbi-generation-time-15",
+   "unit": "microbial-growth",
+   "topic": "generation-time",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A culture doubles steadily every 20 minutes. Which statements are right? Select all that apply.",
+   "options": [
+    "It gains the same number of cells in each 20 minutes",
+    "Half of the final number appeared in the last 20 minutes",
+    "It would reach the same number in half the time with twice the cells at the start",
+    "It will keep doubling for as long as the flask is kept warm"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Exponential growth multiplies. Each doubling adds as much as all the earlier ones together.",
+    "options": [
+     "Not right: it gains more each time, because there are more cells to divide.",
+     "Right: the last doubling adds as many cells as were there before it.",
+     "Not right: twice the cells at the start saves one doubling, 20 minutes.",
+     "Not right: food runs out and waste builds up, so growth slows."
+    ]
+   }
+  },
+  {
+   "id": "mbi-generation-time-16",
+   "unit": "microbial-growth",
+   "topic": "generation-time",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two students measure the same growing culture. One counts at 1 and 2 hours, the other at 1 and 3 hours. Both find a generation time of 40 minutes. What does this suggest?",
+   "options": [
+    "Growth was steady from 1 to 3 hours",
+    "One of the two students made a mistake",
+    "The culture doubled just once in that time",
+    "The culture had run out of food by 2 hours"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A generation time is worth trusting when different time windows give the same answer.",
+    "options": [
+     "Right: the same rate over both stretches means that nothing had slowed the cells yet.",
+     "Different time windows should agree while growth is steady.",
+     "At 40 minutes a doubling, two hours give 3 doublings.",
+     "Then the second student would have found a longer time."
+    ]
+   }
+  },
+  {
+   "id": "mbi-generation-time-17",
+   "unit": "microbial-growth",
+   "topic": "generation-time",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "<i>Mycobacterium tuberculosis</i> grows slowly, with a generation time of about 20 hours. How many days does it take to go through 6 generations?",
+   "why": {
+    "correct": "$20 \\times 6 = 120$ hours, and $\\frac{120}{24} = 5$ days. That is one reason why growing it in a lab takes weeks."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        20,
+        6
+       ]
+      },
+      24
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 120,
+      "why": "That is in hours. Divide by 24."
+     }
+    ]
+   }
+  }
+ ]
+}

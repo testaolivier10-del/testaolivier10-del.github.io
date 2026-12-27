@@ -13,7 +13,7 @@
       window.LevlChrome.render({
         subject: 'cellbiology',
         course: 'Cell and Molecular Biology',
-        courseShort: 'Cell and Molecular Biology',
+        courseShort: 'Cell Biology',
         courseHref: base + 'index.html',
         progressHref: base + 'dashboard.html',
         items: window.LevlChrome.courseTabs(base, section)

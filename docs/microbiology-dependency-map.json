@@ -1143,6 +1143,37 @@
    "population"
   ]
  },
- "concepts": [],
+ "concepts": [
+  {
+   "id": "binary-fission",
+   "term": "binary fission",
+   "aliases": [],
+   "taughtIn": "generation-time",
+   "dependsOn": []
+  },
+  {
+   "id": "exponential-growth",
+   "term": "exponential growth",
+   "aliases": [
+    "exponentially"
+   ],
+   "taughtIn": "generation-time",
+   "dependsOn": [
+    "binary-fission"
+   ]
+  },
+  {
+   "id": "generation-time",
+   "term": "generation time",
+   "aliases": [
+    "generation times",
+    "doubling time"
+   ],
+   "taughtIn": "generation-time",
+   "dependsOn": [
+    "binary-fission"
+   ]
+  }
+ ],
  "circularDependencies": []
 }
