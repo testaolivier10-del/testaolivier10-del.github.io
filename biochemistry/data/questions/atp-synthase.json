@@ -1,0 +1,654 @@
+{
+ "stimuli": {
+  "atp-synthase-s1": {
+   "kind": "quantitative",
+   "title": "Rings of different sizes",
+   "text": "The number of c subunits differs between species. One full turn moves one proton for each c subunit and makes 3 ATP.",
+   "source": "Published structures of ATP synthases",
+   "table": {
+    "caption": "Size of the c-ring",
+    "cols": [
+     "Source",
+     "c subunits in the ring"
+    ],
+    "rows": [
+     [
+      "Cow heart mitochondria",
+      "8"
+     ],
+     [
+      "Yeast mitochondria",
+      "10"
+     ],
+     [
+      "Spinach chloroplasts",
+      "14"
+     ]
+    ]
+   }
+  },
+  "atp-synthase-s2": {
+   "kind": "quantitative",
+   "title": "What are the protons needed for?",
+   "text": "Purified ATP synthase in vesicles gets ADP and labeled phosphate. ATP is measured twice: ATP held on the enzyme, and ATP free in the solution.",
+   "invented": true,
+   "table": {
+    "caption": "Bound and free ATP (invented data for practice)",
+    "cols": [
+     "Condition",
+     "ATP on the enzyme (per enzyme)",
+     "Free ATP made (per enzyme per second)"
+    ],
+    "rows": [
+     [
+      "Proton-motive force on",
+      "0.6",
+      "95"
+     ],
+     [
+      "Proton-motive force off",
+      "0.5",
+      "0"
+     ],
+     [
+      "Force on, but the central stalk is locked",
+      "0.5",
+      "0"
+     ]
+    ]
+   }
+  },
+  "atp-synthase-s3": {
+   "kind": "quantitative",
+   "title": "Watching a single enzyme turn",
+   "text": "A bright bead is fixed to the central stalk of a single head (F<sub>1</sub>). There is no membrane part. With ATP in the solution the enzyme runs backward: it splits ATP, and the bead turns in steps of 120°.",
+   "invented": true,
+   "table": {
+    "caption": "Speed of the bead (invented data for practice)",
+    "cols": [
+     "ATP (µM)",
+     "Turns per second"
+    ],
+    "rows": [
+     [
+      "0.2",
+      "0.9"
+     ],
+     [
+      "2",
+      "7.0"
+     ],
+     [
+      "20",
+      "33"
+     ],
+     [
+      "2000",
+      "52"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-atp-synthase-1",
+   "unit": "oxidative-phosphorylation",
+   "topic": "atp-synthase",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which part of ATP synthase turns when protons flow through it?",
+   "options": [
+    "The three α and three β subunits",
+    "The side stalk and subunit a",
+    "The whole enzyme, as one piece",
+    "The c-ring and the central stalk"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A rotor turns inside a fixed head, as in a motor.",
+    "options": [
+     "They are held still by the side stalk.",
+     "These are the fixed part, the stator.",
+     "If everything turned together, the active sites would not change shape.",
+     "Right: they turn together as the rotor."
+    ]
+   }
+  },
+  {
+   "id": "bch-atp-synthase-2",
+   "unit": "oxidative-phosphorylation",
+   "topic": "atp-synthase",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many protons pass through the cow enzyme for each ATP?",
+   "stimulus": "atp-synthase-s1",
+   "why": {
+    "correct": "8 protons per turn and 3 ATP per turn: 8/3 = 2.7."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      8,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3,
+        8
+       ]
+      },
+      "why": "That is ATP per proton. Turn it over."
+     },
+     {
+      "value": 8,
+      "why": "That is for a full turn, which makes 3 ATP."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-atp-synthase-3",
+   "unit": "oxidative-phosphorylation",
+   "topic": "atp-synthase",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times more protons does the spinach enzyme need for each ATP than the cow enzyme?",
+   "stimulus": "atp-synthase-s1",
+   "why": {
+    "correct": "Both make 3 ATP per turn, so compare the rings: 14/8 = 1.75 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      14,
+      8
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        14,
+        3
+       ]
+      },
+      "why": "That is the number of protons per ATP in spinach. Divide it by the 2.67 of the cow."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-atp-synthase-4",
+   "unit": "oxidative-phosphorylation",
+   "topic": "atp-synthase",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose one ATP costs 48 kJ/mol to make. What is the smallest proton-motive force, in kJ per mole of protons, with which the yeast enzyme can make it?",
+   "stimulus": "atp-synthase-s1",
+   "why": {
+    "correct": "Yeast uses 10/3 = 3.33 protons per ATP. 48/3.33 = 14.4 kJ/mol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      48,
+      {
+       "fn": "div",
+       "args": [
+        10,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        48,
+        10
+       ]
+      },
+      "why": "A full turn uses 10 protons but makes 3 ATP, not 1."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        48,
+        3
+       ]
+      },
+      "why": "The number of protons per ATP is 10/3, not 3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-atp-synthase-5",
+   "unit": "oxidative-phosphorylation",
+   "topic": "atp-synthase",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the advantage of a large ring, although it uses more protons for each ATP?",
+   "stimulus": "atp-synthase-s1",
+   "options": [
+    "It makes more ATP in each turn",
+    "It can work with a weaker proton-motive force",
+    "It turns the head faster",
+    "It needs no membrane potential or pH difference"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It is like a low gear on a bicycle: more turns of the pedals, but less force on each.",
+    "options": [
+     "The head has three sites in each species, so a turn makes 3 ATP.",
+     "Right: more protons share the cost of one ATP, so each one may carry less energy.",
+     "The head does not turn. The ring turns inside it.",
+     "It needs a smaller one, not none."
+    ]
+   }
+  },
+  {
+   "id": "bch-atp-synthase-6",
+   "unit": "oxidative-phosphorylation",
+   "topic": "atp-synthase",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does the second row show?",
+   "stimulus": "atp-synthase-s2",
+   "options": [
+    "No ATP can form without a proton-motive force",
+    "ATP leaves the enzyme more easily without the force",
+    "ATP forms on the enzyme without the force but is not let go",
+    "The enzyme uses the force to bring in phosphate"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The costly step is the release of ATP, not the making of the bond.",
+    "options": [
+     "ATP is found on the enzyme, so the bond did form.",
+     "No free ATP appears, so it does not leave.",
+     "Right: the tight site makes ADP + P<sub>i</sub> ⇌ ATP close to even.",
+     "Phosphate got in without the force, since bound ATP was made."
+    ]
+   }
+  },
+  {
+   "id": "bch-atp-synthase-7",
+   "unit": "oxidative-phosphorylation",
+   "topic": "atp-synthase",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the third row add?",
+   "stimulus": "atp-synthase-s2",
+   "options": [
+    "The force acts by turning the stalk",
+    "The stalk carries protons to the active sites",
+    "The stalk holds ADP until it is needed",
+    "The lock breaks the membrane part apart"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Rotation is the link between proton flow and the shape of the sites.",
+    "options": [
+     "Right: with the force on but no rotation, the enzyme behaves as if there were no force.",
+     "The protons pass through the membrane part and never reach the sites.",
+     "ADP binds at the sites in the head, and ATP is still formed there.",
+     "Then the vesicles would leak and lose the force. The row says it is on."
+    ]
+   }
+  },
+  {
+   "id": "bch-atp-synthase-8",
+   "unit": "oxidative-phosphorylation",
+   "topic": "atp-synthase",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "One active site has just let its ATP go. What does it do next?",
+   "stimulus": "atp-synthase-s2",
+   "options": [
+    "It binds a new ATP and splits it",
+    "It stays empty until the other two sites have let go as well",
+    "It takes up protons from the ring",
+    "It takes up ADP and phosphate and holds them loosely"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Each site goes through the same three forms, one step behind its neighbor.",
+    "options": [
+     "That is the reverse reaction, which needs a different supply of energy.",
+     "The three sites are out of step. Each is at a different stage.",
+     "The protons go through the membrane part.",
+     "Right: open → loose → tight, and then open again."
+    ]
+   }
+  },
+  {
+   "id": "bch-atp-synthase-9",
+   "unit": "oxidative-phosphorylation",
+   "topic": "atp-synthase",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many ATP does one enzyme split per second at 2000 µM ATP?",
+   "stimulus": "atp-synthase-s3",
+   "why": {
+    "correct": "Three steps of 120° make a turn, and each step uses one ATP: 52 × 3 = 156 per second."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      52,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 52,
+      "why": "That counts one ATP per turn. A turn has three steps."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-atp-synthase-10",
+   "unit": "oxidative-phosphorylation",
+   "topic": "atp-synthase",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Each 120° step does 8.0 × 10<sup>−23</sup> kJ of work on the bead. How much is that per mole of ATP, in kJ/mol? (1 mol is 6.0 × 10<sup>23</sup>.)",
+   "stimulus": "atp-synthase-s3",
+   "why": {
+    "correct": "One ATP for each step: 8.0 × 10<sup>−23</sup> × 6.0 × 10<sup>23</sup> = 48 kJ/mol. That is nearly all that splitting ATP can give."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      8e-23,
+      6e+23
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "askUnit": false,
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        3,
+        48
+       ]
+      },
+      "why": "That is the work of a full turn, which uses 3 ATP."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-atp-synthase-11",
+   "unit": "oxidative-phosphorylation",
+   "topic": "atp-synthase",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a cell without O<sub>2</sub>, the proton-motive force falls. What could ATP synthase do then, if nothing stopped it?",
+   "stimulus": "atp-synthase-s3",
+   "options": [
+    "Go on making ATP from the heat of the cell",
+    "Run backward, splitting ATP and pumping protons out",
+    "Turn into Complex IV and use another acceptor",
+    "Let protons through without turning"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The direction depends on which is larger: the push of the protons or the push of ATP.",
+    "options": [
+     "Heat at one temperature cannot drive it.",
+     "Right: the bead experiment shows the same reverse turn. A small inhibitor protein limits this in mitochondria.",
+     "They are different proteins.",
+     "Flow and rotation are coupled in an intact enzyme."
+    ]
+   }
+  },
+  {
+   "id": "bch-atp-synthase-12",
+   "unit": "oxidative-phosphorylation",
+   "topic": "atp-synthase",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "ATP is made in the matrix but used mostly in the cytosol. How does it get out?",
+   "options": [
+    "It diffuses through the inner membrane",
+    "It leaves through the center of the c-ring",
+    "It is swapped for ADP by a carrier",
+    "It is pumped out by Complex III"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "ATP out, ADP in, one for one.",
+    "options": [
+     "ATP is large and carries four negative charges. It cannot pass.",
+     "The center of the ring is filled with lipid and is not a channel for ATP.",
+     "Right: the adenine nucleotide translocase moves one out and one in.",
+     "Complex III moves electrons and protons."
+    ]
+   }
+  },
+  {
+   "id": "bch-atp-synthase-13",
+   "unit": "oxidative-phosphorylation",
+   "topic": "atp-synthase",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Textbooks count 3 protons for ATP synthase and 1 more to bring in phosphate and swap ATP for ADP. With this count, how many ATP does the cytosol get for the 10 protons of one NADH?",
+   "why": {
+    "correct": "3 + 1 = 4 protons per ATP, and 10/4 = 2.5 ATP."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      10,
+      {
+       "fn": "add",
+       "args": [
+        3,
+        1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        10,
+        3
+       ]
+      },
+      "why": "That leaves out the proton used for transport."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        6,
+        4
+       ]
+      },
+      "why": "That is for the 6 protons from succinate."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-atp-synthase-14",
+   "unit": "oxidative-phosphorylation",
+   "topic": "atp-synthase",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does swapping ATP<sup>4−</sup> for ADP<sup>3−</sup> use up part of the proton-motive force?",
+   "options": [
+    "One negative charge leaves the matrix in each swap",
+    "One proton is carried on each ATP that leaves",
+    "The carrier splits one ATP for each ATP moved",
+    "ADP brings a proton in and takes electrons out"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The outside is positive, so it draws out the more negative of the two molecules. Each swap lowers the voltage a little.",
+    "options": [
+     "Right: it moves down the voltage, and that voltage was made by pumping protons.",
+     "The carrier moves the nucleotides without a proton. Charge is the cost.",
+     "It splits none. That would leave no gain.",
+     "No electrons move across the membrane."
+    ]
+   }
+  },
+  {
+   "id": "bch-atp-synthase-15",
+   "unit": "oxidative-phosphorylation",
+   "topic": "atp-synthase",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person makes and uses about 60 kg of ATP a day but holds only about 0.050 kg at any moment. How many times is each ATP molecule remade per day, on average?",
+   "why": {
+    "correct": "60/0.050 = 1200 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      60,
+      0.05
+     ]
+    },
+    "prob": false,
+    "tol": 15,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        60,
+        0.05
+       ]
+      },
+      "why": "That multiplies the two. Divide the amount made by the amount on hand."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-atp-synthase-16",
+   "unit": "oxidative-phosphorylation",
+   "topic": "atp-synthase",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which changes would stop ATP synthase from making ATP but leave the respiratory chain itself undamaged? Select all that apply.",
+   "options": [
+    "A drug that blocks the path of protons through the membrane part",
+    "Loss of cytochrome c",
+    "A block of Complex IV",
+    "Loss of the side stalk that holds the head still"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Look for parts of the motor: its proton path, its rotor and its stator.",
+    "options": [
+     "Right: no flow, no rotation.",
+     "Not right: that damages the chain.",
+     "Not right: that is part of the chain.",
+     "Right: the head would turn with the rotor, and its sites would not change shape."
+    ]
+   }
+  },
+  {
+   "id": "bch-atp-synthase-17",
+   "unit": "oxidative-phosphorylation",
+   "topic": "atp-synthase",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A changed c subunit has no carboxylate in the middle of the membrane. What happens?",
+   "options": [
+    "The ring turns, but it makes 6 ATP per turn",
+    "The ring gets stuck at that subunit",
+    "ATP forms as before, since the sites are in F<sub>1</sub>",
+    "Electrons leak through the ring in place of protons"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One carboxylate per subunit carries one proton per step.",
+    "options": [
+     "Without a place for the proton there is no turning at all.",
+     "Right: it cannot carry a proton, and the proton has to bind there before the subunit can pass through the oily membrane.",
+     "The sites are fine, but nothing turns the stalk that opens them.",
+     "No electrons pass through this enzyme."
+    ]
+   }
+  }
+ ]
+}

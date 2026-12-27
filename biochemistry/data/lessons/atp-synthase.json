@@ -1,0 +1,72 @@
+{
+ "topic": "atp-synthase",
+ "hook": "There is a motor in you that turns more than a hundred times a second. It is about 10 nanometers wide, and you have a huge number of them. In a day they make roughly your own body weight in ATP.",
+ "prereq": [
+  {
+   "q": "What pushes protons back into the matrix?",
+   "options": [
+    "The voltage and the pH difference",
+    "The heat made by the chain",
+    "The oxygen in the matrix"
+   ],
+   "correct": 0,
+   "why": "Together they are the proton-motive force.",
+   "review": "proton-motive-force"
+  },
+  {
+   "q": "Is it easy or hard to make ATP from ADP and phosphate?",
+   "options": [
+    "Uphill: it needs an input of free energy",
+    "Downhill: it goes on its own",
+    "Neither: it is at equilibrium in cells"
+   ],
+   "correct": 0,
+   "why": "In cells ATP is kept far above its equilibrium level.",
+   "review": "atp-coupling"
+  }
+ ],
+ "figure": {
+  "figure": "atp-synthase-motor",
+  "caption": "Green parts turn. Purple parts hold still. The sites are in the orange β subunits."
+ },
+ "chain": [
+  {
+   "cause": "A proton binds to a c subunit",
+   "effect": "the ring can turn by one step"
+  },
+  {
+   "cause": "The ring turns the central stalk",
+   "effect": "the stalk is not round, so it presses on each β subunit in turn"
+  },
+  {
+   "cause": "The β subunits change shape",
+   "effect": "open, loose, tight"
+  },
+  {
+   "cause": "A tight site is forced open",
+   "effect": "finished ATP is let go"
+  }
+ ],
+ "ideas": [
+  "<b>Rotor:</b> c-ring and central stalk. <b>Stator:</b> subunit a, side stalk and head.",
+  "<b>One turn = 3 ATP,</b> whatever the size of the ring.",
+  "<b>Protons per ATP</b> = c subunits / 3. In animals 8/3 = 2.7.",
+  "<b>Energy goes into release.</b> The ATP bond forms easily on the tight site.",
+  "<b>With transport:</b> about 4 protons per ATP, so 10/4 = 2.5 for NADH and 6/4 = 1.5 for FADH<sub>2</sub>."
+ ],
+ "misconception": {
+  "wrong": "The protons go to the active site and help to join phosphate to ADP.",
+  "right": "They never get there. They turn the ring in the membrane, and the turning stalk changes the shape of the sites."
+ },
+ "check": [
+  "bch-atp-synthase-1",
+  "bch-atp-synthase-2",
+  "bch-atp-synthase-3",
+  "bch-atp-synthase-4",
+  "bch-atp-synthase-6",
+  "bch-atp-synthase-7",
+  "bch-atp-synthase-8",
+  "bch-atp-synthase-13"
+ ],
+ "summary": "Protons turn the c-ring of ATP synthase, and the central stalk turns with it. Inside the head, three sites go through open, loose and tight. The force is needed to let ATP go. Each turn makes 3 ATP. With the cost of transport, about 4 protons are used for each ATP that reaches the cytosol."
+}
