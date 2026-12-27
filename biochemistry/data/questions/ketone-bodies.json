@@ -1,0 +1,701 @@
+{
+ "stimuli": {
+  "ketone-bodies-s1": {
+   "kind": "quantitative",
+   "title": "A long supervised fast",
+   "text": "A volunteer takes only water, salts and vitamins, with medical care. Free fatty acids, ketone bodies and bicarbonate are measured in blood.",
+   "invented": true,
+   "table": {
+    "caption": "Blood values during the fast (invented data for practice)",
+    "cols": [
+     "Day",
+     "Glucose (mM)",
+     "Free fatty acids (mM)",
+     "β-Hydroxybutyrate (mM)",
+     "Bicarbonate (mM)"
+    ],
+    "rows": [
+     [
+      "0.5",
+      "4.9",
+      "0.5",
+      "0.1",
+      "25"
+     ],
+     [
+      "3",
+      "3.8",
+      "1.2",
+      "1.9",
+      "23"
+     ],
+     [
+      "10",
+      "3.7",
+      "1.4",
+      "4.6",
+      "20"
+     ],
+     [
+      "24",
+      "3.6",
+      "1.4",
+      "5.8",
+      "19"
+     ]
+    ]
+   }
+  },
+  "ketone-bodies-s2": {
+   "kind": "quantitative",
+   "title": "Sharing the energy of one palmitate",
+   "text": "The liver breaks palmitate into 8 acetyl-CoA and turns them all into ketone bodies. Another tissue burns these.",
+   "source": "Standard textbook ATP values",
+   "table": {
+    "caption": "Values to use",
+    "cols": [
+     "Item",
+     "ATP"
+    ],
+    "rows": [
+     [
+      "NADH",
+      "2.5"
+     ],
+     [
+      "FADH<sub>2</sub>",
+      "1.5"
+     ],
+     [
+      "Acetyl-CoA in the citric acid cycle",
+      "10"
+     ],
+     [
+      "Activating palmitate",
+      "−2"
+     ],
+     [
+      "Moving CoA from succinyl-CoA to acetoacetate",
+      "−1"
+     ]
+    ]
+   }
+  },
+  "ketone-bodies-s3": {
+   "kind": "quantitative",
+   "title": "Two tests that seem to disagree",
+   "text": "A person whose body makes no insulin arrives very ill and is treated with fluids and insulin. A urine strip reacts with acetoacetate but not with β-hydroxybutyrate.",
+   "invented": true,
+   "table": {
+    "caption": "Tests during treatment (invented data for practice)",
+    "cols": [
+     "Hours of treatment",
+     "Urine strip",
+     "Acetoacetate in blood (mM)",
+     "β-Hydroxybutyrate in blood (mM)",
+     "Blood pH"
+    ],
+    "rows": [
+     [
+      "0",
+      "++",
+      "1.5",
+      "9.0",
+      "7.08"
+     ],
+     [
+      "4",
+      "+++",
+      "2.6",
+      "4.2",
+      "7.22"
+     ],
+     [
+      "10",
+      "+",
+      "0.5",
+      "0.9",
+      "7.36"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-ketone-bodies-1",
+   "unit": "lipid-metabolism",
+   "topic": "ketone-bodies",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Glucose hardly falls after day 3, although nothing is eaten. What helps most to explain this?",
+   "stimulus": "ketone-bodies-s1",
+   "options": [
+    "The liver still has most of its glycogen",
+    "The brain burns ketone bodies and needs less glucose",
+    "Muscle turns its fatty acids into glucose",
+    "Red blood cells switch from glucose to ketone bodies"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The liver keeps making some glucose, and the largest user now needs much less.",
+    "options": [
+     "Liver glycogen is mostly gone after about a day.",
+     "Right: as β-hydroxybutyrate rises, the brain takes up more of it.",
+     "Fatty acids of even length give no net glucose.",
+     "They have no mitochondria, so they still need glucose."
+    ]
+   }
+  },
+  {
+   "id": "bch-ketone-bodies-2",
+   "unit": "lipid-metabolism",
+   "topic": "ketone-bodies",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does bicarbonate fall as the fast goes on?",
+   "stimulus": "ketone-bodies-s1",
+   "options": [
+    "Ketone bodies are made out of bicarbonate",
+    "The liver uses bicarbonate to burn fatty acids",
+    "Bicarbonate is turned into glucose by the kidneys",
+    "It takes up the protons that ketone bodies bring"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Acetoacetic and β-hydroxybutyric acid have p<i>K</i><sub>a</sub> values below 5. Each one adds a proton to the blood.",
+    "options": [
+     "They are made from acetyl-CoA.",
+     "Beta oxidation makes no use of bicarbonate.",
+     "Bicarbonate does not become glucose. It is used and released again in gluconeogenesis.",
+     "Right: both are made as acids that have lost a proton at blood pH."
+    ]
+   }
+  },
+  {
+   "id": "bch-ketone-bodies-3",
+   "unit": "lipid-metabolism",
+   "topic": "ketone-bodies",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "On day 24 the person breathes a little faster and has a pCO<sub>2</sub> of 36 mmHg. What is the blood pH? Use p<i>K</i><sub>a</sub> 6.1 and 0.03 mM of dissolved CO<sub>2</sub> per mmHg.",
+   "stimulus": "ketone-bodies-s1",
+   "why": {
+    "correct": "$pH = 6.1 + \\log\\left(\\frac{19}{0.03 \\times 36}\\right) = 6.1 + 1.25 = 7.35$. That is only slightly low."
+   },
+   "numeric": {
+    "from": {
+     "fn": "bicarbonatePh",
+     "args": [
+      19,
+      36
+     ]
+    },
+    "prob": false,
+    "tol": 0.012,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "bicarbonatePh",
+       "args": [
+        25,
+        36
+       ]
+      },
+      "why": "That uses the bicarbonate of the first day. On day 24 it is 19 mM."
+     },
+     {
+      "from": {
+       "fn": "bicarbonatePh",
+       "args": [
+        19,
+        40
+       ]
+      },
+      "why": "That uses a normal pCO2 of 40. Here it is 36."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-ketone-bodies-4",
+   "unit": "lipid-metabolism",
+   "topic": "ketone-bodies",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Free fatty acids stay near 1.4 mM while ketone bodies keep rising. Why does the brain use the second and hardly the first?",
+   "stimulus": "ketone-bodies-s1",
+   "options": [
+    "Fatty acids on albumin hardly get into the brain",
+    "Fatty acids hold less energy for each gram than ketone bodies do",
+    "The brain has no mitochondria for burning fatty acids",
+    "Ketone bodies can be used by the brain without any O<sub>2</sub>"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ketone bodies are a way to send fat energy to the brain in a form that travels in water.",
+    "options": [
+     "Right: small, water-soluble fuels have their own carriers into the brain.",
+     "Fatty acids are more reduced and hold more.",
+     "The brain has many mitochondria. It needs them to burn ketone bodies.",
+     "They are burned through the citric acid cycle, which needs O<sub>2</sub>."
+    ]
+   }
+  },
+  {
+   "id": "bch-ketone-bodies-5",
+   "unit": "lipid-metabolism",
+   "topic": "ketone-bodies",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much ATP does a muscle cell get from one acetoacetate?",
+   "stimulus": "ketone-bodies-s2",
+   "why": {
+    "correct": "Acetoacetate gives 2 acetyl-CoA, worth 20. Taking CoA from succinyl-CoA costs the GTP that succinyl-CoA would have given. $20 - 1 = 19$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        10
+       ]
+      },
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "ATP",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "The CoA comes from succinyl-CoA, which then gives no GTP. Take away 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-ketone-bodies-6",
+   "unit": "lipid-metabolism",
+   "topic": "ketone-bodies",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much does it get from one β-hydroxybutyrate?",
+   "stimulus": "ketone-bodies-s2",
+   "why": {
+    "correct": "β-Hydroxybutyrate is first oxidized to acetoacetate, which gives 1 NADH. $2.5 + 19 = 21.5$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          10
+         ]
+        },
+        1
+       ]
+      },
+      2.5
+     ]
+    },
+    "prob": false,
+    "unit": "ATP",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 19,
+      "why": "That is acetoacetate. β-Hydroxybutyrate gives one NADH more on the way there."
+     },
+     {
+      "value": 22.5,
+      "why": "Take away 1 for the CoA transfer."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-ketone-bodies-7",
+   "unit": "lipid-metabolism",
+   "topic": "ketone-bodies",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The liver turns one palmitate into 4 β-hydroxybutyrate. How much ATP does the liver itself gain?",
+   "stimulus": "ketone-bodies-s2",
+   "why": {
+    "correct": "7 cycles give $7 \\times 4 = 28$. Activation takes 2. Making 4 β-hydroxybutyrate uses 4 NADH, or 10 ATP. $28 - 2 - 10 = 16$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          7,
+          4
+         ]
+        },
+        2
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        2.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "ATP",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 26,
+      "why": "That is right for acetoacetate. Turning 4 of them into β-hydroxybutyrate uses 4 NADH."
+     },
+     {
+      "value": 106,
+      "why": "The liver does not burn the acetyl-CoA here. It exports them as ketone bodies."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-ketone-bodies-8",
+   "unit": "lipid-metabolism",
+   "topic": "ketone-bodies",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Added together, the liver and the other tissue get 102 ATP, not the 106 of palmitate burned in one place. What explains the gap?",
+   "stimulus": "ketone-bodies-s2",
+   "options": [
+    "One acetyl-CoA is lost as acetone in the liver",
+    "The NADH spent in the liver is not regained",
+    "Each ketone body costs 1 ATP to join to CoA",
+    "Moving ketone bodies through blood takes 4 ATP"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "16 + 4 × 21.5 = 102. The missing 4 are the 4 CoA transfers.",
+    "options": [
+     "In this example all 8 acetyl-CoA reach the other tissue.",
+     "It is regained when β-hydroxybutyrate is oxidized in the other tissue.",
+     "Right: 4 transfers cost 4 GTP that succinyl-CoA would have given.",
+     "They travel dissolved in the blood, at no cost in ATP in this count."
+    ]
+   }
+  },
+  {
+   "id": "bch-ketone-bodies-9",
+   "unit": "lipid-metabolism",
+   "topic": "ketone-bodies",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the ratio of β-hydroxybutyrate to acetoacetate on arrival?",
+   "stimulus": "ketone-bodies-s3",
+   "why": {
+    "correct": "$\\frac{9.0}{1.5} = 6$. In healthy people after a night without food the ratio is close to 1."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ratio",
+     "args": [
+      {
+       "fn": "log10",
+       "args": [
+        9.0
+       ]
+      },
+      {
+       "fn": "log10",
+       "args": [
+        1.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1.5,
+        9.0
+       ]
+      },
+      "why": "That is upside down. Put β-hydroxybutyrate on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-ketone-bodies-10",
+   "unit": "lipid-metabolism",
+   "topic": "ketone-bodies",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At 4 hours the strip looks worse. What is really happening?",
+   "stimulus": "ketone-bodies-s3",
+   "options": [
+    "The treatment is failing and should be stopped",
+    "The kidneys are making new acetoacetate",
+    "β-Hydroxybutyrate is turning into acetoacetate",
+    "The strip has begun to react with glucose"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Look at the total and at the pH. A test that sees one form can mislead when the forms change into each other.",
+    "options": [
+     "Blood pH is rising and total ketone bodies are falling.",
+     "Ketone bodies are made in the liver.",
+     "Right: the total falls from 10.5 to 6.8 mM, while the part that the strip can see rises.",
+     "The rise in blood acetoacetate explains the change."
+    ]
+   }
+  },
+  {
+   "id": "bch-ketone-bodies-11",
+   "unit": "lipid-metabolism",
+   "topic": "ketone-bodies",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is most of it β-hydroxybutyrate on arrival?",
+   "stimulus": "ketone-bodies-s3",
+   "options": [
+    "The liver matrix has a high ratio of NADH to NAD<sup>+</sup>",
+    "The liver matrix has a very low concentration of acetyl-CoA",
+    "Acetoacetate needs insulin to leave liver cells",
+    "β-Hydroxybutyrate is made first and then oxidized"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The two are linked by one dehydrogenase near equilibrium, so NADH/NAD<sup>+</sup> sets their ratio.",
+    "options": [
+     "Right: fast beta oxidation makes much NADH, which pushes acetoacetate toward its reduced form.",
+     "It is high, and that is why ketone bodies are made.",
+     "Both ketone bodies leave through a transporter that does not need insulin.",
+     "The liver makes acetoacetate first and then reduces it."
+    ]
+   }
+  },
+  {
+   "id": "bch-ketone-bodies-12",
+   "unit": "lipid-metabolism",
+   "topic": "ketone-bodies",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Put the steps of making β-hydroxybutyrate in the liver in order.",
+   "options": [
+    "Two acetyl-CoA join to make acetoacetyl-CoA",
+    "A third acetyl-CoA is added to make HMG-CoA",
+    "HMG-CoA is cut into acetoacetate and acetyl-CoA",
+    "NADH reduces acetoacetate"
+   ],
+   "why": {
+    "correct": "Three acetyl-CoA go in and one comes back, so each ketone body uses two."
+   }
+  },
+  {
+   "id": "bch-ketone-bodies-13",
+   "unit": "lipid-metabolism",
+   "topic": "ketone-bodies",
+   "type": "single",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why can the liver not burn the ketone bodies it makes?",
+   "options": [
+    "It has no mitochondria",
+    "It has no citric acid cycle",
+    "It has no transporter for them",
+    "It has no CoA transferase for acetoacetate"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This keeps the liver from using up the fuel it makes for others.",
+    "options": [
+     "Liver cells have many mitochondria.",
+     "The cycle runs in the liver.",
+     "It must have one, since it sends them into the blood.",
+     "Right: without it, acetoacetate cannot be joined to CoA."
+    ]
+   }
+  },
+  {
+   "id": "bch-ketone-bodies-14",
+   "unit": "lipid-metabolism",
+   "topic": "ketone-bodies",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "All the acetyl-CoA in a liver mitochondrion is labeled in its C=O carbon (carbon 1). In acetoacetate, carbon 1 is the COO<sup>−</sup> carbon. Which of its carbons are labeled? Select all that apply.",
+   "options": [
+    "Carbon 1",
+    "Carbon 2",
+    "Carbon 3",
+    "Carbon 4"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Acetoacetate is two acetyl units joined head to tail: CH<sub>3</sub>–CO– and –CH<sub>2</sub>–COO<sup>−</sup>.",
+    "options": [
+     "Right: it comes from the C=O carbon of an acetyl-CoA.",
+     "Not right: this CH<sub>2</sub> comes from a CH<sub>3</sub> carbon.",
+     "Right: the ketone carbon comes from the C=O carbon of another acetyl-CoA.",
+     "Not right: this CH<sub>3</sub> comes from a CH<sub>3</sub> carbon."
+    ]
+   }
+  },
+  {
+   "id": "bch-ketone-bodies-15",
+   "unit": "lipid-metabolism",
+   "topic": "ketone-bodies",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A baby lacks HMG-CoA lyase. What would you expect during a long night without food?",
+   "options": [
+    "High ketone bodies and high glucose",
+    "Low ketone bodies and low glucose",
+    "High ketone bodies and low glucose",
+    "Low ketone bodies and high glucose"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ketone bodies normally spare glucose. When both are low, look for a problem in making ketone bodies or in burning fat.",
+    "options": [
+     "Without the lyase, HMG-CoA is not cut to acetoacetate.",
+     "Right: no ketone bodies form, so all tissues lean on glucose, and it runs down.",
+     "That fits a problem in using ketone bodies, not in making them.",
+     "With no ketone bodies, more glucose is burned, so it falls."
+    ]
+   }
+  },
+  {
+   "id": "bch-ketone-bodies-16",
+   "unit": "lipid-metabolism",
+   "topic": "ketone-bodies",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which changes make the liver produce more ketone bodies? Select all that apply.",
+   "options": [
+    "Low insulin, which lets fat cells release more fatty acids",
+    "A large meal rich in starch",
+    "A drug that blocks CPT1",
+    "Oxaloacetate drawn off to make glucose"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Ketone bodies form when acetyl-CoA comes in faster than the citric acid cycle takes it.",
+    "options": [
+     "Right: more fatty acids reach the liver.",
+     "Not right: insulin rises, and fatty acids stay in fat cells.",
+     "Not right: fatty acids could not enter the matrix, so there would be less acetyl-CoA.",
+     "Right: acetyl-CoA then finds less oxaloacetate to join."
+    ]
+   }
+  },
+  {
+   "id": "bch-ketone-bodies-17",
+   "unit": "lipid-metabolism",
+   "topic": "ketone-bodies",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A liver breaks down 10 mmol of stearate (18 carbons) and turns all of its acetyl-CoA into ketone bodies. How many mmol of ketone bodies can it make?",
+   "why": {
+    "correct": "Each stearate gives 9 acetyl-CoA, so 90 mmol. Each ketone body uses 2: $\\frac{90}{2} = 45$ mmol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        10,
+        {
+         "fn": "div",
+         "args": [
+          18,
+          2
+         ]
+        }
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "mmol",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 30,
+      "why": "Three acetyl-CoA go into HMG-CoA, but one comes back out. The net use is 2."
+     },
+     {
+      "value": 90,
+      "why": "That is the acetyl-CoA. Each ketone body holds two acetyl units."
+     }
+    ]
+   }
+  }
+ ]
+}

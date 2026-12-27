@@ -1,0 +1,72 @@
+{
+ "topic": "ketone-bodies",
+ "hook": "Early in the twentieth century doctors noticed that people who were fasting had breath that smelled of nail polish remover. The smell is acetone. It is a side product of a fuel that keeps the brain running when there is almost no food.",
+ "prereq": [
+  {
+   "q": "In a fast, what does the liver use oxaloacetate for?",
+   "options": [
+    "Making glucose",
+    "Making glycogen",
+    "Making fatty acids"
+   ],
+   "correct": 0,
+   "why": "So less oxaloacetate is left to join with acetyl-CoA.",
+   "review": "gluconeogenesis"
+  },
+  {
+   "q": "What does the liver gain from each cycle of beta oxidation, before burning the acetyl-CoA?",
+   "options": [
+    "1 NADH and 1 FADH2",
+    "2 GTP",
+    "1 NADPH"
+   ],
+   "correct": 0,
+   "why": "These give the liver ATP even when it exports the acetyl-CoA.",
+   "review": "beta-oxidation"
+  }
+ ],
+ "figure": {
+  "figure": "ketone-bodies-liver-brain",
+  "caption": "The liver has the enzymes to make ketone bodies but not the one to use them."
+ },
+ "chain": [
+  {
+   "cause": "Insulin falls and fat cells release fatty acids",
+   "effect": "the liver makes much acetyl-CoA"
+  },
+  {
+   "cause": "Oxaloacetate is used to make glucose",
+   "effect": "acetyl-CoA cannot all enter the citric acid cycle"
+  },
+  {
+   "cause": "The extra acetyl-CoA becomes HMG-CoA, then acetoacetate",
+   "effect": "some is reduced to β-hydroxybutyrate, and both go into the blood"
+  },
+  {
+   "cause": "Brain, heart and muscle turn them back into acetyl-CoA",
+   "effect": "less glucose is needed, and muscle protein is spared"
+  }
+ ],
+ "ideas": [
+  "<b>Making:</b> 2 acetyl-CoA to acetoacetyl-CoA, plus 1 to HMG-CoA, then cut to acetoacetate.",
+  "<b>Using:</b> CoA comes from succinyl-CoA. That costs 1 ATP equivalent.",
+  "<b>Yield:</b> 19 ATP from acetoacetate and 21.5 from β-hydroxybutyrate.",
+  "More NADH in the liver means more β-hydroxybutyrate.",
+  "Both are acids. A few mM is safe. Very high levels use up bicarbonate."
+ ],
+ "misconception": {
+  "wrong": "Ketone bodies in the blood are a sign of disease.",
+  "right": "A few mM is a normal answer to a long fast. The danger is a very high level, such as when the body makes no insulin and nothing slows the release of fatty acids."
+ },
+ "check": [
+  "bch-ketone-bodies-1",
+  "bch-ketone-bodies-3",
+  "bch-ketone-bodies-5",
+  "bch-ketone-bodies-6",
+  "bch-ketone-bodies-9",
+  "bch-ketone-bodies-10",
+  "bch-ketone-bodies-13",
+  "bch-ketone-bodies-14"
+ ],
+ "summary": "When insulin is low, the liver gets more acetyl-CoA than its citric acid cycle can take. It turns the extra into acetoacetate and β-hydroxybutyrate through HMG-CoA. Other tissues take CoA from succinyl-CoA and burn them. The liver cannot, because it lacks that transferase. In large amounts these acids lower the pH of blood."
+}
