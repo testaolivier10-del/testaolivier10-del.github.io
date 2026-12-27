@@ -1,0 +1,713 @@
+{
+ "stimuli": {
+  "stages-of-infection-s1": {
+   "kind": "quantitative",
+   "title": "Two weeks with a sore throat",
+   "text": "A volunteer is exposed to a respiratory virus on day 0 and is sampled each day. The symptom score runs from 0 (none) to 10.",
+   "invented": true,
+   "table": {
+    "caption": "Virus and symptoms after exposure (invented data for practice)",
+    "cols": [
+     "Day",
+     "Virus copies per mL of throat fluid",
+     "Symptom score",
+     "Notes"
+    ],
+    "rows": [
+     [
+      "1",
+      "2.0 × 10<sup>2</sup>",
+      "0",
+      "Feels well"
+     ],
+     [
+      "2",
+      "5.0 × 10<sup>4</sup>",
+      "0",
+      "Feels well"
+     ],
+     [
+      "3",
+      "4.0 × 10<sup>6</sup>",
+      "2",
+      "Tired, mild aches"
+     ],
+     [
+      "5",
+      "8.0 × 10<sup>8</sup>",
+      "9",
+      "High temperature, sore throat, cough"
+     ],
+     [
+      "8",
+      "3.0 × 10<sup>6</sup>",
+      "4",
+      "Temperature back to 37 °C"
+     ],
+     [
+      "12",
+      "6.0 × 10<sup>3</sup>",
+      "0",
+      "Feels well"
+     ]
+    ]
+   }
+  },
+  "stages-of-infection-s2": {
+   "kind": "quantitative",
+   "title": "After antibiotics on a ward",
+   "text": "<i>Clostridioides difficile</i> is a spore-forming gut bacterium. Patients who did not carry it on arrival were swabbed again after 10 days in one hospital.",
+   "invented": true,
+   "table": {
+    "caption": "New <i>C. difficile</i> after 10 days (invented data for practice)",
+    "cols": [
+     "Group",
+     "Patients",
+     "Newly colonized",
+     "Developed diarrhea from it"
+    ],
+    "rows": [
+     [
+      "Took broad antibiotics",
+      "120",
+      "30",
+      "12"
+     ],
+     [
+      "Took no antibiotics",
+      "200",
+      "10",
+      "1"
+     ]
+    ]
+   }
+  },
+  "stages-of-infection-s3": {
+   "kind": "quantitative",
+   "title": "Three diseases, one shared meal",
+   "text": "Three invented diseases have these incubation periods. A group of friends shared a meal on May 4.",
+   "invented": true,
+   "table": {
+    "caption": "Incubation periods (invented data for practice)",
+    "cols": [
+     "Disease",
+     "Shortest (days)",
+     "Typical (days)",
+     "Longest (days)"
+    ],
+    "rows": [
+     [
+      "Disease P",
+      "1",
+      "2",
+      "4"
+     ],
+     [
+      "Disease Q",
+      "7",
+      "14",
+      "21"
+     ],
+     [
+      "Disease R",
+      "2",
+      "5",
+      "10"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-stages-of-infection-1",
+   "unit": "infection-epidemiology",
+   "topic": "stages-of-infection",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does it mean that a person is colonized by a bacterium?",
+   "options": [
+    "The bacterium has caused damage that the person can feel",
+    "The bacterium lives on a body surface and does no damage there",
+    "The bacterium has passed through the skin into the blood",
+    "The bacterium landed on the skin and was washed off the same day"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Colonization is the usual state of your skin, mouth and gut.",
+    "options": [
+     "That is disease. Colonized people have no damage from the microbe.",
+     "Right: it has settled and multiplies, but there is no harm.",
+     "That is an invasive infection, a much more serious event.",
+     "It has to stay and multiply. A brief visit is only contamination."
+    ]
+   }
+  },
+  {
+   "id": "mbi-stages-of-infection-2",
+   "unit": "infection-epidemiology",
+   "topic": "stages-of-infection",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "How long was the incubation period, in days?",
+   "stimulus": "stages-of-infection-s1",
+   "why": {
+    "correct": "Exposure was on day 0 and the first symptoms came on day 3, so the incubation period was 3 days."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      3,
+      0
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "Day 5 is the peak of the illness. Incubation ends with the first symptoms, even mild ones."
+     },
+     {
+      "value": 2,
+      "why": "Day 2 is the last day without symptoms. Count from exposure to the day symptoms begin."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-stages-of-infection-3",
+   "unit": "infection-epidemiology",
+   "topic": "stages-of-infection",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which stage is the volunteer in on day 3?",
+   "stimulus": "stages-of-infection-s1",
+   "options": [
+    "The incubation period",
+    "The period of illness",
+    "The prodromal period",
+    "The convalescent period"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Tired and achy could be the start of many illnesses. That vagueness marks the prodrome.",
+    "options": [
+     "Symptoms have begun, so incubation is over.",
+     "The typical signs, such as the high temperature and cough, are not there yet.",
+     "Right: the symptoms are mild and vague, and the typical illness follows.",
+     "That comes after the illness, when symptoms are gone."
+    ]
+   }
+  },
+  {
+   "id": "mbi-stages-of-infection-4",
+   "unit": "infection-epidemiology",
+   "topic": "stages-of-infection",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor did the number of virus copies per mL rise from day 1 to day 3? You may type it as 3e4.",
+   "stimulus": "stages-of-infection-s1",
+   "why": {
+    "correct": "$\\frac{4.0 \\times 10^6}{2.0 \\times 10^2} = 2.0 \\times 10^4$. The virus multiplied 20,000 times, mostly before the volunteer felt anything."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      4000000.0,
+      200.0
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        4000000.0,
+        50000.0
+       ]
+      },
+      "why": "That is the change from day 2 to day 3. Start from day 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-stages-of-infection-5",
+   "unit": "infection-epidemiology",
+   "topic": "stages-of-infection",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "On which day could the volunteer most easily infect others without anyone noticing a problem?",
+   "stimulus": "stages-of-infection-s1",
+   "options": [
+    "Day 1",
+    "Day 2",
+    "Day 5",
+    "Day 8"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The microbe multiplies through the incubation period. People can pass it on before they know they are ill.",
+    "options": [
+     "There is virus, but 250 times less than on the next day.",
+     "Right: the volunteer feels well, yet the throat already holds 50,000 copies per mL.",
+     "There is far more virus, but the person is clearly ill and likely to be at home.",
+     "The person still has symptoms, so others would notice."
+    ]
+   }
+  },
+  {
+   "id": "mbi-stages-of-infection-6",
+   "unit": "infection-epidemiology",
+   "topic": "stages-of-infection",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The volunteer feels well on day 12. What does the table add to that?",
+   "stimulus": "stages-of-infection-s1",
+   "options": [
+    "The volunteer is back in the incubation period",
+    "The volunteer has caught a second virus",
+    "The volunteer is no longer carrying the virus",
+    "The volunteer still sheds some virus"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In convalescence symptoms are gone. The microbe may take longer to clear.",
+    "options": [
+     "Incubation comes before the first symptoms, not after the last.",
+     "Nothing in the table points to a new exposure. The count keeps falling.",
+     "There are still 6,000 copies per mL.",
+     "Right: feeling well and being free of the microbe are two different things."
+    ]
+   }
+  },
+  {
+   "id": "mbi-stages-of-infection-7",
+   "unit": "infection-epidemiology",
+   "topic": "stages-of-infection",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the patients who took antibiotics became colonized?",
+   "stimulus": "stages-of-infection-s2",
+   "why": {
+    "correct": "$\\frac{30}{120} = 25\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      30,
+      120
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        12,
+        120
+       ]
+      },
+      "why": "That is the percent who developed diarrhea. The question asks about colonization."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        30,
+        320
+       ]
+      },
+      "why": "Divide by the patients in this group, 120, not by both groups."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-stages-of-infection-8",
+   "unit": "infection-epidemiology",
+   "topic": "stages-of-infection",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Write the setup for how many times higher the risk of colonization was with antibiotics than without. Then give the number.",
+   "stimulus": "stages-of-infection-s2",
+   "why": {
+    "correct": "The risks are 30/120 = 0.25 and 10/200 = 0.05. Their ratio is 5."
+   },
+   "setup": {
+    "answer": "(30/120) / (10/200)",
+    "mistakes": [
+     {
+      "expr": "(12/120) / (1/200)",
+      "why": "That compares diarrhea. The question asks about colonization."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         30,
+         120
+        ]
+       },
+       {
+        "fn": "div",
+        "args": [
+         10,
+         200
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.05
+    }
+   }
+  },
+  {
+   "id": "mbi-stages-of-infection-9",
+   "unit": "infection-epidemiology",
+   "topic": "stages-of-infection",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Of the colonized patients in the antibiotic group, what percent developed diarrhea?",
+   "stimulus": "stages-of-infection-s2",
+   "why": {
+    "correct": "$\\frac{12}{30} = 40\\%$. The other 60% were colonized without disease."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      12,
+      30
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        12,
+        120
+       ]
+      },
+      "why": "That is out of the whole group. The question asks about the 30 who were colonized."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-stages-of-infection-10",
+   "unit": "infection-epidemiology",
+   "topic": "stages-of-infection",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What best explains the higher number in the antibiotic group?",
+   "stimulus": "stages-of-infection-s2",
+   "options": [
+    "The drugs killed gut bacteria that normally compete with it",
+    "The drugs are food that <i>C. difficile</i> grows on",
+    "The drugs turned harmless gut bacteria into <i>C. difficile</i>",
+    "The drugs carried its spores into the patients"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The normal microbiota is itself a defense. Damage it, and an outsider can move in.",
+    "options": [
+     "Right: with its competitors gone, the newcomer finds food and space.",
+     "Antibiotics are not its food source. They change who else lives in the gut.",
+     "One species does not turn into another during a course of drugs.",
+     "Pills are not the source. The spores are picked up from the surroundings."
+    ]
+   }
+  },
+  {
+   "id": "mbi-stages-of-infection-11",
+   "unit": "infection-epidemiology",
+   "topic": "stages-of-infection",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Four of the friends fall ill on May 5 and 6. If they were infected at the meal, which disease fits?",
+   "stimulus": "stages-of-infection-s3",
+   "options": [
+    "Disease P",
+    "Disease Q",
+    "Disease R",
+    "Any of the three"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The time from a shared exposure to the first symptoms is a clue to the microbe.",
+    "options": [
+     "Right: 1 to 2 days after the meal lies within its range of 1 to 4 days.",
+     "Its earliest symptoms would come on May 11.",
+     "Its earliest is 2 days, May 6, so it cannot explain the people ill on May 5.",
+     "The ranges differ, and only one of them includes 1 day."
+    ]
+   }
+  },
+  {
+   "id": "mbi-stages-of-infection-12",
+   "unit": "infection-epidemiology",
+   "topic": "stages-of-infection",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Suppose the meal had exposed them to disease Q. On what day of May would the last case infected at the meal fall ill, at the latest?",
+   "stimulus": "stages-of-infection-s3",
+   "why": {
+    "correct": "The longest incubation period is 21 days: May 4 + 21 days = May 25."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      4,
+      21
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 18,
+      "why": "That uses the typical 14 days. Some people take up to 21."
+     },
+     {
+      "value": 21,
+      "why": "Count the 21 days from May 4, not from the start of the month."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-stages-of-infection-13",
+   "unit": "infection-epidemiology",
+   "topic": "stages-of-infection",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A health officer asks people exposed to disease R to watch for symptoms. How long should they watch?",
+   "stimulus": "stages-of-infection-s3",
+   "options": [
+    "2 days",
+    "5 days",
+    "10 days",
+    "21 days"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Watch periods are built on the longest incubation, not the typical one.",
+    "options": [
+     "That is the shortest incubation. Nearly everyone would fall ill later.",
+     "That is typical, so many people would still fall ill after it.",
+     "Right: the longest incubation period covers everyone who was infected.",
+     "That is the limit for disease Q."
+    ]
+   }
+  },
+  {
+   "id": "mbi-stages-of-infection-14",
+   "unit": "infection-epidemiology",
+   "topic": "stages-of-infection",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A person catches a cold and gets over it. Complete the order of the stages.",
+   "why": {
+    "correct": "Silent, vague, typical, fading, recovering."
+   },
+   "specific": {
+    "frame": "After the microbe enters comes the ___, then the ___ with vague symptoms, then the period of illness, then decline, then ___.",
+    "slots": {
+     "a": {
+      "label": "Stage 1",
+      "options": [
+       "incubation period",
+       "period of illness"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The illness needs time to build up. The microbe multiplies silently first."
+      }
+     },
+     "b": {
+      "label": "Stage 2",
+      "options": [
+       "prodromal period",
+       "convalescent period"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the recovery at the end."
+      }
+     },
+     "c": {
+      "label": "Stage 5",
+      "options": [
+       "convalescence",
+       "incubation"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Incubation is the silent start."
+      }
+     }
+    },
+    "model": "Incubation period, prodromal period, period of illness, decline, convalescence."
+   }
+  },
+  {
+   "id": "mbi-stages-of-infection-15",
+   "unit": "infection-epidemiology",
+   "topic": "stages-of-infection",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "<i>Staphylococcus epidermidis</i> lives harmlessly on skin. In a hospital patient it forms a biofilm on a tube that goes into a vein and reaches the blood. What is it acting as here?",
+   "options": [
+    "A latent infection that woke up",
+    "A member of the microbiota doing its usual job",
+    "A newly evolved species",
+    "An opportunistic pathogen"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The place and the state of the host decide as much as the microbe does.",
+    "options": [
+     "It was not hiding quietly inside tissue. It lived openly on the skin.",
+     "Skin is its usual home. Blood is not.",
+     "It is the same species in a new place.",
+     "Right: a break in the skin gave a usually harmless resident its chance."
+    ]
+   }
+  },
+  {
+   "id": "mbi-stages-of-infection-16",
+   "unit": "infection-epidemiology",
+   "topic": "stages-of-infection",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A child has chickenpox. Fifty years later the same virus causes shingles in that person, with no new exposure. What happened in between?",
+   "options": [
+    "The virus was in a long incubation period",
+    "The virus stayed quiet in nerve cells",
+    "The virus kept causing mild illness",
+    "The virus colonized the skin surface"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Varicella-zoster virus stays in nerve cells for life. When it wakes up it causes shingles.",
+    "options": [
+     "Incubation comes before the first symptoms. This person had chickenpox long ago.",
+     "Right: this is a latent infection, which can become active again.",
+     "There were no symptoms for decades.",
+     "It was hidden inside nerve cells, not growing on the skin."
+    ]
+   }
+  },
+  {
+   "id": "mbi-stages-of-infection-17",
+   "unit": "infection-epidemiology",
+   "topic": "stages-of-infection",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of these describe infection with disease rather than colonization? Select all that apply.",
+   "options": [
+    "<i>Staphylococcus aureus</i> grows in the nose of a student who feels well",
+    "<i>Streptococcus pyogenes</i> grows in a throat that is red, swollen and painful",
+    "<i>Escherichia coli</i> grows in the large intestine of a runner",
+    "<i>Escherichia coli</i> grows in a bladder and makes urination burn"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Ask two questions: is there damage, and is the microbe where it usually lives?",
+    "options": [
+     "This is colonization. About 3 in 10 people carry it there.",
+     "Right: the tissue is damaged and the person has symptoms.",
+     "This is its usual home, and it does no damage there.",
+     "Right: the same species in the wrong place causes damage."
+    ]
+   }
+  },
+  {
+   "id": "mbi-stages-of-infection-18",
+   "unit": "infection-epidemiology",
+   "topic": "stages-of-infection",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two respiratory viruses spread equally well from ill people. Virus 1 is shed from two days before symptoms. Virus 2 is shed from the day symptoms begin. Which control measure works much better against virus 2?",
+   "options": [
+    "Asking people to stay home when they feel ill",
+    "Letting more outside air into classrooms",
+    "Asking everyone to wash their hands often",
+    "Closing the school during the peak weeks"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "When people spread a microbe before symptoms, waiting for symptoms comes too late.",
+    "options": [
+     "Right: with virus 2, staying home from the first symptom blocks nearly all the spread.",
+     "Fresh air helps with both, because it does not depend on knowing who is ill.",
+     "This works the same with or without symptoms.",
+     "That blocks both viruses."
+    ]
+   }
+  }
+ ]
+}
