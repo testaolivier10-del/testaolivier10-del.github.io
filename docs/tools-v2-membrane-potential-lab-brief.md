@@ -65,3 +65,5 @@ the picture plays it. Common slips are named (sign, z, natural log, 59, p turned
 `cellbiology/assets/tools/membrane-potential-lab.js`, `.css`, `math/membrane-potential-lab.js` (`CelMath.membranePotentialLab`),
 `cellbiology/data/tools/membrane-potential-lab.json`, `scripts/lib/cellbiology-tool-checks/membrane-potential-lab.mjs`,
 `scripts/test/cellbiology-tool-membrane-potential-lab.test.mjs`.
+- Later on 2026-12-27 (found with the Buffer Lab): with reduced motion the knobs started up to 57 px off their tracks. Fixed with
+  `transition:none` on `.mp-size`; knob places now match with and without reduced motion at 390, 768 and 1440.

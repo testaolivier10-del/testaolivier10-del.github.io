@@ -5,7 +5,7 @@
 .mp-stage [hidden]{display:none !important;}
 .mp-scene{position:relative;flex:1 1 auto;min-height:480px;border-radius:18px;overflow:hidden;background:#C9E5F1;font-family:var(--font-ui);}
 :root[data-theme="dark"] .mp-scene{background:#17303C;}
-.mp-size{position:absolute;left:0;top:0;pointer-events:none;}
+.mp-size{transition:none !important;/* with reduced motion the site gives every change a 0.01 ms transition, and the knobs read this width at once */position:absolute;left:0;top:0;pointer-events:none;}
 .mp-cv{position:absolute;left:0;top:0;display:block;pointer-events:none;}
 .mp-bar{position:absolute;top:7px;left:12px;display:flex;gap:8px;z-index:3;}
 .mp-ions{display:flex;gap:6px;}

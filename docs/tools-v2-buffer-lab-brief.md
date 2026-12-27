@@ -1,8 +1,8 @@
 # Tools v2: Biochemistry Buffer Lab (brief and build notes)
 
 Status file for `biochemistry/tools/buffer-lab.html` (Chapter 1, topic buffers, free: Chapter 1 is a free chapter). Standard:
-`docs/tools-v2-standard.md`. Pattern: `docs/tools-v2-membrane-potential-lab-brief.md`. Built 2026-12-27; waiting for the
-independent review.
+`docs/tools-v2-standard.md`. Pattern: `docs/tools-v2-membrane-potential-lab-brief.md`. Built 2026-12-27; independent
+review PASS 2026-12-27 (below).
 
 ## The one main idea
 **A buffer holds pH while both forms are there, and gives way when one runs out.**
@@ -46,12 +46,24 @@ in mL, an unknown acid), How much base, Average charge. Common slips are named. 
 - Frames: 17 ms at 1440, the same as the Membrane Potential Lab, measured on a busy machine. Slower at 1920 (about 45 ms) there.
 
 ## Open
-- On a phone on its side the picture is taller than the screen, and at 1280 by 720 the stage scrolls a little.
+- On a phone on its side the picture is taller than the screen, and on a laptop window under about 700 px high the stage scrolls.
 - A curve's name is left off where it would touch another curve (MES and phosphate lie close at pH 7.4).
 - No cover art. No real phone, screen reader program or students.
-- The Membrane Potential Lab may share a bug found here: with reduced motion the site's 0.01 ms transition delays the size of the
+- The Membrane Potential Lab shared a bug found here (confirmed and fixed there in the review): with reduced motion the site's 0.01 ms transition delays the size of the
   svg that the knobs are placed by, so they start a few percent off. Fixed here with `transition:none` on `.bl-size`.
 
 ## Files
 `biochemistry/assets/tools/buffer-lab.js`, `.css`, `math/buffer-lab.js` (`BchMath.bufferLab`), `biochemistry/data/tools/buffer-lab.json`,
 `scripts/lib/biochemistry-tool-checks/buffer-lab.mjs`, `scripts/test/biochemistry-tool-buffer-lab.test.mjs`.
+
+## Independent review (2026-12-27): PASS
+- Science: a separate charge balance with explicit Na⁺ and Cl⁻ agrees at 6,375 buffer settings and along all three titrations (largest
+  difference under 1e-12 pH). The pKa values match the Chapter 1 and 2 notes.
+- Used at 390, 768, 1024, 1280, 1366 and 1440, light and dark: drags, keys, reduced motion, all six question types. No console errors.
+- Fixed: Average charge gave its answer away (the graph read "0.90 NaOH for each molecule" for a charge of −0.90, also to a screen reader),
+  so its graph now waits for the answer. The cause line said "the ratio hardly changes" when it had doubled; it now has three steps
+  (hardly, a little, a lot). "Nothing to react with" is now "almost nothing"; "most H⁺ are still on" where 11% are off; phosphate made up near
+  pH 4 says the base takes H⁺ from H₃PO₄ first. A share question's line reads "pH 6.3", not "pH needed". Amounts under 0.05 mmol read
+  "<0.1", as in the cause line. At 1280 by 720 the cause line now shows, and four forms fit beside the short beaker. The full screen button
+  no longer covers the axis label at 1024.
+- Membrane Potential Lab: with reduced motion its knobs sat up to 57 px off at 1440 and 27 px at 768. Fixed with `transition:none` on `.mp-size`.

@@ -57,25 +57,26 @@
   function ph(x, d){ return M.minus(M.fixed(x, d == null ? 2 : d)); }
   function low(b){ return /acetate|phosphate|glycine/.test(b) ? b : MOL[b].name; } // inside a sentence
   function an(b){ return (/^[aeiou]|^MES/.test(low(b)) ? 'an ' : 'a ') + low(b); }
-  function amt(x){ return x > 0 && x < 0.1 ? 'under 0.1' : String(+M.fixed(x, 1)); }
+  function amt(x){ return x > 0 && x < 0.05 ? 'under 0.1' : String(+M.fixed(x, 1)); }
   var ORDN = ['first', 'second', 'third'];
   function chain(st){ return st.kind === 'buf' ? chainBuf(st) : chainTit(st); }
   function chainBuf(st){
     var pK = main(st.b), p0 = pHof(st, 0), p = pHof(st), n = Math.abs(st.v), a = pair(st, 0), b = pair(st), d = pK - p0, N = MOL[st.b].name;
     if(!n){
       if(Math.abs(d) <= 1) return [{ t: 'pKa ' + ph(pK) + ', pH ' + ph(p0, 1), role: 'ph' }, { t: amt(a.acid) + ' mmol acid form', role: 'a' }, { t: amt(a.base) + ' mmol base form', role: 'b', join: '+' }, { t: 'both are ready', role: 'ok' }];
-      return [{ t: 'pKa ' + ph(pK) + ' is ' + ph(Math.abs(d), 1) + ' from pH ' + ph(p0, 1), role: 'ph' }, { t: 'hardly any ' + (d < 0 ? 'acid' : 'base') + ' form', role: d < 0 ? 'a' : 'b' }, { t: 'added ' + (d < 0 ? 'base' : 'acid') + ' has nothing to react with', role: 'no' }];
+      return [{ t: 'pKa ' + ph(pK) + ' is ' + ph(Math.abs(d), 1) + ' from pH ' + ph(p0, 1), role: 'ph' }, { t: 'hardly any ' + (d < 0 ? 'acid' : 'base') + ' form', role: d < 0 ? 'a' : 'b' }, { t: 'added ' + (d < 0 ? 'base' : 'acid') + ' has almost nothing to react with', role: 'no' }];
     }
     var acid = st.v < 0, have = acid ? a.base : a.acid, left = acid ? b.base : b.acid, moved = p - p0, out = [{ t: String(+M.fixed(n, 2)) + ' mmol ' + (acid ? 'acid' : 'base'), role: acid ? 'a' : 'b' }];
     var end = { t: 'pH ' + ph(p0) + ' to ' + ph(p), role: 'ph' }, f = acid ? 'base' : 'acid', fr = acid ? 'b' : 'a';
-    if(n > have * 0.985) out.push({ t: 'only ' + amt(have) + ' mmol ' + f + ' form to react', role: fr }, { t: f + ' form used up', role: 'no' }, end);
+    if(n > have * 0.985) out.push({ t: (have < 0.05 ? '' : 'only ') + amt(have) + ' mmol ' + f + ' form to react', role: fr }, { t: f + ' form used up', role: 'no' }, end);
+    else if(left >= have) out.push({ t: 'base takes H⁺ from ' + MOL[st.b].forms[0][0] + ' first', role: 'a' }, { t: 'pH heads for the pKa, ' + ph(pK), role: 'no' }, end); // phosphate made up near pH 4
     else if(acid ? d < -1 : d > 1) out.push({ t: amt(have) + ' to ' + amt(left) + ' mmol ' + f + ' form', role: fr }, { t: 'pH heads for the pKa, ' + ph(pK), role: 'no' }, end);
-    else out.push({ t: amt(have) + ' to ' + amt(left) + ' mmol ' + f + ' form', role: fr }, { t: Math.abs(moved) < 0.35 ? 'the ratio hardly changes' : 'the ratio changes a lot', role: Math.abs(moved) < 0.35 ? 'ok' : 'no' }, end);
+    else out.push({ t: amt(have) + ' to ' + amt(left) + ' mmol ' + f + ' form', role: fr }, { t: 'the ratio ' + (Math.abs(moved) < 0.12 ? 'hardly changes' : Math.abs(moved) < 0.3 ? 'changes a little' : 'changes a lot'), role: Math.abs(moved) < 0.3 ? 'ok' : 'no' }, end);
     return out;
   }
   function chainTit(st){
     var m = MOL[st.b], pk = pks(st), n = pk.length, x = st.v, p = pHof(st), end = { t: 'pH ' + ph(p), role: 'ph' }, k = Math.floor(x + 1e-9), f = x - k, one = n === 1, O = one ? '' : ORDN[Math.min(k, n - 1)] + ' ';
-    if(x < 0.012) return [{ t: 'no base yet', role: 'b' }, { t: 'nearly every H⁺ is still on', role: 'a' }, end];
+    if(x < 0.012) return [{ t: 'no base yet', role: 'b' }, { t: (lost(pk, p) < 0.05 ? 'nearly every' : 'most') + ' H⁺ ' + (lost(pk, p) < 0.05 ? 'is' : 'are') + ' still on', role: 'a' }, end];
     if(f > 0.975){ k++; f = 0; }
     if(f <= 0.025 && k >= 1 && k <= n) return [{ t: one ? 'the H⁺ is off' : ORDN[k - 1] + ' H⁺ is off', role: 'b' }, { t: 'only ' + m.forms[k][0] + ' left', role: 'b' }, { t: 'pH jumps with the next drop', role: 'no' }, end];
     if(k >= n) return [{ t: 'no H⁺ left to take', role: 'b' }, { t: 'OH⁻ stays free', role: 'no' }, end];

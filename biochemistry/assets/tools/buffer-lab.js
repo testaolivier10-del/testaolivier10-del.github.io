@@ -159,7 +159,7 @@
     var A = { v: null, mols: [], fly: [], drop: [], ring: [], free: [], due: 0, snap: null, sa: 0, slow: 0 }, raf = 0, last = 0, now0 = 0, seen = true, SL = [];
     function order(n){ return M.shuffle(M.rng(21), Array.from({ length: n }, function(_, i){ return i; })); } var ORDS = { 40: order(40), 20: order(20) };
     // what a question keeps back until it is answered
-    function hide(k){ var q = S.q; if(!q || q.done) return false; var t = q.p.type; if(q.show) return k === 'marks' || k === 'others'; return { mols: /choose|share|charge|place/, ph: /after|equiv/, curve: /choose|share|after|equiv/, point: /after|equiv/, marks: /./, others: /./, name: /choose/ }[k].test(t); }
+    function hide(k){ var q = S.q; if(!q || q.done) return false; var t = q.p.type; if(q.show) return k === 'marks' || k === 'others'; return { mols: /choose|share|charge|place/, ph: /after|equiv/, curve: /choose|share|after|equiv|charge/, point: /after|equiv|charge/, marks: /./, others: /./, name: /choose/ }[k].test(t); }
     function range(){ var L = lim(); return L[1] - L[0]; }
     function slots(){ // places in the liquid: a loose grid, dealt in one fixed order; the first 40 are the molecules'
       var w = G.bw - (G.nar ? 12 : 22), h = G.lv - (G.nar ? 10 : 20), n = G.n, cell = Math.sqrt(w * h / n), cols = Math.max(4, Math.round(w / cell)), rows = Math.ceil(n / cols), r = M.rng(5), out = [], gaps = [], sx = w / cols, sy = h / rows, x0 = G.bx + G.bw / 2 - w / 2, y0 = G.bb - (G.nar ? 5 : 11) - h, j; G.r = Math.min(sx, sy) * 0.46;
@@ -241,7 +241,12 @@
       var top = nar ? 6 : G.ml ? 120 : 16, bot = G.bench - (nar ? 6 : 12), h = Math.min((bot - top) / L.length - (nar ? 4 : 10), nar ? 74 : 124), y = Math.max(top, (top + bot) / 2 - (h + (nar ? 4 : 10)) * L.length / 2 + 2);
       L.forEach(function(k){
         var f = hid ? GY : fc(st.b, k), x = G.cx, w = G.cw, big = h > (nar ? 66 : 100), r = Math.min(big ? h * 0.27 : h * 0.31, w * 0.24); rr(c, x, y, w, h, nar ? 10 : 14); c.fillStyle = P.card; c.fill(); c.lineWidth = 2; c.strokeStyle = f[2]; c.stroke();
-        var vm = sh[k] * st.T, v = hid ? '?' : buf ? (vm > 0 && vm < 0.05 ? '0' : String(+M.fixed(vm, 1))) : (sh[k] > 0.995 ? '100%' : M.fixed(100 * sh[k], 0) + '%'), nm = hid ? (buf ? (k === mi ? 'acid form' : 'base form') : hide('mols') && st.pk ? 'form ' + (k + 1) : m.forms[k][0]) : buf ? (k === mi ? 'acid form' : k === mi + 1 ? 'base form' : m.forms[k][0]) : m.forms[k][0], fg = dark() ? f[1] : f[2], ty = y + h - (nar ? 11 : 17), cy = y + (h - (nar ? 16 : 24)) / 2 + (nar ? 2 : 4);
+        var vm = sh[k] * st.T, v = hid ? '?' : buf ? (vm >= 0.005 && vm < 0.05 ? '<0.1' : String(+M.fixed(vm, 1))) : (sh[k] > 0.995 ? '100%' : M.fixed(100 * sh[k], 0) + '%'), nm = hid ? (buf ? (k === mi ? 'acid form' : 'base form') : hide('mols') && st.pk ? 'form ' + (k + 1) : m.forms[k][0]) : buf ? (k === mi ? 'acid form' : k === mi + 1 ? 'base form' : m.forms[k][0]) : m.forms[k][0], fg = dark() ? f[1] : f[2], ty = y + h - (nar ? 11 : 17), cy = y + (h - (nar ? 16 : 24)) / 2 + (nar ? 2 : 4);
+        if(!nar && h < 56){ // four short cards beside a short stage: picture, then name and amount
+          var rz = Math.min(15, h / 2 - 5), mid = y + h / 2, sn = 14, sv = 17; put(c, sprite((hid ? 'cq' : 'c' + st.b + k) + 'r' + Math.round(rz), rz, function(q, a, b, z){ drawMol(q, a, b, z, st.b, k, hid); }), x + 7 + rz, mid);
+          if(w < 130){ var tc = (x + 10 + 2 * rz + x + w) / 2; txt(c, tc, mid - h * 0.2, nm, { s: 13, w: 900, halo: false, fg: P.pT }); txt(c, tc, mid + h * 0.2, v, { s: 15, w: 900, halo: false, fg: fg }); y += h + 10; return; } // too narrow for one row
+          c.font = '900 ' + sv + 'px ' + font; var vw = c.measureText(v).width; c.font = '900 ' + sn + 'px ' + font; sn = Math.min(sn, sn * (w - 2 * rz - vw - 25) / c.measureText(nm).width); txt(c, x + 12 + 2 * rz, mid, nm, { al: 'left', s: sn, w: 900, halo: false, fg: P.pT }); txt(c, x + w - 7, mid, v, { al: 'right', s: sv, w: 900, halo: false, fg: fg }); y += h + 10; return;
+        }
         var rs = Math.max(8, Math.min(r, (h - (nar ? 20 : 34)) / 2)); put(c, sprite((hid ? 'cq' : 'c' + st.b + k) + Math.round(rs), rs, function(q, a, b, z){ drawMol(q, a, b, z, st.b, k, hid); }), x + (nar ? 6 : 12) + rs, cy);
         var tx = (x + (nar ? 8 : 14) + rs * 2 + x + w) / 2; if(buf && !hid && !nar && h > 80){ txt(c, tx, cy - 7, v, { s: 23, w: 900, halo: false, fg: fg }); txt(c, tx, cy + 13, 'mmol', { s: 13, w: 800, halo: false, fg: P.pT }); } else { var s2 = nar ? 17 : 22; c.font = '900 ' + s2 + 'px ' + font; s2 = Math.min(s2, s2 * (x + w - 6 - (x + (nar ? 8 : 14) + rs * 2)) / c.measureText(v).width); txt(c, tx, cy, v, { s: s2, w: 900, halo: false, fg: fg }); }
         var s1 = nar ? 12 : 15; c.font = '900 ' + s1 + 'px ' + font; s1 = Math.min(s1, s1 * (w - 8) / c.measureText(nm).width); txt(c, x + w / 2, ty, nm, { s: s1, w: 900, halo: false, fg: P.pT }); y += h + (nar ? 4 : 10);
@@ -262,7 +267,7 @@
       var step = buf ? st.T * 0.2 : st.ml ? (st.ml * st.max > 30 ? 10 : 5) : 0.5, f = st.ml || 1; for(v = Math.ceil(L[0] * f / step) * step; v <= L[1] * f + 1e-6; v += step){ var x = xOf(v / f); c.strokeStyle = P.grid; c.beginPath(); c.moveTo(x, G.y0); c.lineTo(x, G.y1); c.stroke(); c.strokeStyle = P.ax; c.beginPath(); c.moveTo(x, G.y1); c.lineTo(x, G.y1 + 5); c.stroke(); txt(c, x, G.y1 + (nar ? 13 : 17), String(+Math.abs(v).toFixed(1)), { s: fs, w: 700, halo: false, fg: P.pT }); }
       c.strokeStyle = P.ax; c.lineWidth = 2; c.beginPath(); c.moveTo(G.x0, G.y0); c.lineTo(G.x0, G.y1); c.lineTo(G.x1, G.y1); c.stroke(); if(buf){ c.lineWidth = 1.5; c.beginPath(); c.moveTo(xOf(0), G.y0); c.lineTo(xOf(0), G.y1); c.stroke(); }
       // what the axis is, under it
-      if(buf){ txt(c, G.x0, G.capY, nar ? '← acid, mmol' : '← acid added, mmol', { al: 'left', s: nar ? 12 : 15, w: 900, halo: false, fg: P.a }); txt(c, G.x1, G.capY, nar ? 'base, mmol →' : 'base added, mmol →', { al: 'right', s: nar ? 12 : 15, w: 900, halo: false, fg: P.b }); }
+      if(buf){ txt(c, G.x0, G.capY, nar ? '← acid, mmol' : '← acid added, mmol', { al: 'left', s: nar ? 12 : 15, w: 900, halo: false, fg: P.a }); txt(c, G.x1 - (G.stk && S.q && window.innerWidth >= 1000 ? 26 : 0), G.capY, nar ? 'base, mmol →' : 'base added, mmol →', { al: 'right', s: nar ? 12 : 15, w: 900, halo: false, fg: P.b }); }
       else txt(c, (G.x0 + G.x1) / 2, G.capY, st.ml ? 'NaOH added, mL →' : 'NaOH added for each molecule of acid →', { s: nar ? 12 : 15, w: 900, halo: false, fg: P.b });
       c.save(); c.beginPath(); c.rect(G.x0 - 1, G.y0 - 2, G.x1 - G.x0 + 3, G.y1 - G.y0 + 4); c.clip(); c.lineJoin = 'round';
       if(buf){
@@ -271,7 +276,7 @@
         var O = others().map(function(b){ var q = X.buffer(b, set, st.T); return { b: b, c: curveOf(q) }; }); O.forEach(function(o){ line(c, o.c, L[0], L[1]); c.lineWidth = nar ? 1.4 : 2; c.strokeStyle = P.oth; c.stroke(); });
         if(!hide('curve')){ var me = curveOf(st); line(c, me, L[0], L[1]); c.lineWidth = nar ? 4 : 5.5; c.strokeStyle = P.panel; c.stroke(); line(c, me, L[0], L[1]); c.lineWidth = nar ? 3 : 4; c.strokeStyle = P.ph; c.stroke(); }
         c.restore(); names(c, O, hide('curve') ? null : curveOf(st));
-        if(S.q && set != null){ var fp = nar ? 12 : 14, tp = 'pH needed ' + X.ph(set, 1); c.font = '900 ' + fp + 'px ' + font; var wp = c.measureText(tp).width + 14; rr(c, G.x1 - wp, y - fp * 0.85, wp, fp * 1.7, fp * 0.85); c.fillStyle = '#6A3FA0'; c.fill(); txt(c, G.x1 - wp / 2, y + 0.5, tp, { s: fp, w: 900, halo: false, fg: '#fff' }); }
+        if(S.q && set != null){ var fp = nar ? 12 : 14, tp = (S.q.p.type === 'choose' ? 'pH needed ' : 'pH ') + X.ph(set, 1); c.font = '900 ' + fp + 'px ' + font; var wp = c.measureText(tp).width + 14; rr(c, G.x1 - wp, y - fp * 0.85, wp, fp * 1.7, fp * 0.85); c.fillStyle = '#6A3FA0'; c.fill(); txt(c, G.x1 - wp / 2, y + 0.5, tp, { s: fp, w: 900, halo: false, fg: '#fff' }); }
         return;
       }
       if(!hide('curve')){ line(c, curveOf(st), 0, L[1]); c.lineWidth = nar ? 2 : 2.6; c.strokeStyle = P.ph; c.globalAlpha = 0.5; c.stroke(); c.globalAlpha = 1; }
@@ -305,7 +310,7 @@
     /* ---- words */
     function words(){
       var st = S.st, q = S.q, m = MOL[st.b], ch = X.chain(st); if(!q) cause.set(ch);
-      cv.setAttribute('aria-label', 'A beaker of ' + (hide('name') ? 'buffer' : m.name) + ' on a stirrer with a pH meter, and a graph of pH. ' + (hide('ph') ? 'The pH is hidden.' : 'pH ' + X.ph(X.pHof(st)) + ', ' + addText(st.v) + '.') + (hide('mols') ? ' The forms are hidden.' : ' ' + X.counts(st).n.map(function(n, i){ return Math.round(n * 2.5) + '% ' + m.forms[i][0]; }).join(', ') + '.')); if(!q) say(cause.text()); else if(q.show) say('pH ' + X.ph(X.pHof(st)) + '.');
+      cv.setAttribute('aria-label', 'A beaker of ' + (hide('name') ? 'buffer' : m.name) + ' on a stirrer with a pH meter, and a graph of pH. ' + (hide('ph') ? 'The pH is hidden.' : 'pH ' + X.ph(X.pHof(st)) + (hide('point') ? '' : ', ' + addText(st.v)) + '.') + (hide('mols') ? ' The forms are hidden.' : ' ' + X.counts(st).n.map(function(n, i){ return Math.round(n * 2.5) + '% ' + m.forms[i][0]; }).join(', ') + '.')); if(!q) say(cause.text()); else if(q.show) say('pH ' + X.ph(X.pHof(st)) + '.');
       refLater();
     }
     function narrow(){ return window.innerWidth < 1000; }

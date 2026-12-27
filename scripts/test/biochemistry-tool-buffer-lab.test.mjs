@@ -62,3 +62,11 @@ test('the page script parses, and the tool is registered on its topic', () => {
   const t = JSON.parse(readFileSync(join(ROOT, 'biochemistry', 'data', 'pages.json'), 'utf8')).tools.find(x => x.slug === 'buffer-lab');
   assert.equal(t.topic, data.topic); assert.ok(t.kit2 && t.studio && !t.premium);
 });
+
+test('the cause line keeps to the numbers beside it', () => {
+  const say = (b, set, v) => { const st = X.buffer(b, set); st.v = v; return X.chain(st).map(x => x.t).join(' / '); };
+  assert.match(say('hepes', 7.4, 0.25), /hardly changes/); assert.match(say('hepes', 7.4, 1), /changes a little/);
+  assert.match(say('phosphate', 7.4, 1), /changes a lot/); // 3.5 to 7.3 base form for each acid form
+  assert.match(say('phosphate', 4, 0.25), /from H₃PO₄ first/); // the acid form grows here
+  for (const b of X.BUFS) for (let s = 40; s <= 90; s++) for (let v = -24; v <= 24; v++) assert.doesNotMatch(say(b, s / 10, v / 4), /only under|NaN|undefined/);
+});

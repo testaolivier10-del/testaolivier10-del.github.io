@@ -7,7 +7,7 @@ examples on this engine: `genetics/assets/tools/chi-square-lab.js` and `lac-oper
 | Course | Slug | Chapter and topic | The one idea | Status |
 | --- | --- | --- | --- | --- |
 | Biochemistry | `enzyme-kinetics-lab` | 7, inhibition | Km and Vmax are read from how rate climbs with substrate; each inhibitor type moves them its own way | Built and reviewed 2026-12-27: PASS |
-| Biochemistry | `buffer-lab` | 1, buffers and titration | A buffer holds pH while both forms are there, and gives way when one runs out | |
+| Biochemistry | `buffer-lab` | 1, buffers and titration | A buffer holds pH while both forms are there, and gives way when one runs out | Built and reviewed 2026-12-27: PASS |
 | Biochemistry | `oxygen-binding-lab` | 5, hemoglobin | Cooperativity lets hemoglobin load in the lungs and unload in tissue; pH, CO2 and BPG shift the curve | |
 | Microbiology | `growth-curve-lab` | 6, growth | Doubling makes a straight line on a log scale; the curve bends when food runs out or a drug acts | Built and reviewed 2026-12-27: PASS |
 | Microbiology | `gram-stain-lab` | 1 and 2, staining and cell walls | Each step acts on the wall, so a skipped or mistimed step gives a wrong color | |
