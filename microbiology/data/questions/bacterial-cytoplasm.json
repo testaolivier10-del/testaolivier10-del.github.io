@@ -1,0 +1,660 @@
+{
+ "stimuli": {
+  "bacterial-cytoplasm-s1": {
+   "kind": "quantitative",
+   "title": "Packing the DNA",
+   "text": "A bacterium has one ring of DNA with 4.0 million base pairs. One base pair is 0.34 nm long. The cell is 2.0 µm long.",
+   "invented": true,
+   "table": {
+    "caption": "One cell and its DNA (invented data for practice)",
+    "cols": [
+     "Measure",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Base pairs",
+      "4.0 million"
+     ],
+     [
+      "Length of one base pair",
+      "0.34 nm"
+     ],
+     [
+      "Length of the cell",
+      "2.0 µm"
+     ]
+    ]
+   }
+  },
+  "bacterial-cytoplasm-s2": {
+   "kind": "quantitative",
+   "title": "Ribosomes and growth",
+   "text": "<i>E. coli</i> was grown on richer and richer food. The table gives the time between divisions and the number of ribosomes in one cell.",
+   "source": "Bremer and Dennis 1996, as listed in BioNumbers",
+   "table": {
+    "caption": "Ribosomes in growing <i>E. coli</i>",
+    "cols": [
+     "Time between divisions (min)",
+     "Ribosomes per cell"
+    ],
+    "rows": [
+     [
+      "100",
+      "6,800"
+     ],
+     [
+      "60",
+      "13,500"
+     ],
+     [
+      "40",
+      "26,300"
+     ],
+     [
+      "24",
+      "72,000"
+     ]
+    ]
+   }
+  },
+  "bacterial-cytoplasm-s3": {
+   "kind": "quantitative",
+   "title": "What is missing?",
+   "text": "Four mutants of water bacteria each lack one inner structure. All of them grow well under the best lab conditions.",
+   "invented": true,
+   "table": {
+    "caption": "Four mutants (invented data for practice)",
+    "cols": [
+     "Mutant",
+     "What goes wrong"
+    ],
+    "rows": [
+     [
+      "1",
+      "Sinks to the bottom of a still pond"
+     ],
+     [
+      "2",
+      "Grows poorly unless extra CO<sub>2</sub> is bubbled in"
+     ],
+     [
+      "3",
+      "Dies sooner than its parent when food runs out"
+     ],
+     [
+      "4",
+      "No longer lines up with a magnet"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-bacterial-cytoplasm-1",
+   "unit": "prokaryotic-cells",
+   "topic": "bacterial-cytoplasm",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the nucleoid?",
+   "options": [
+    "A small nucleus with a thin membrane",
+    "The place where ribosomes are stored",
+    "A granule that holds spare food",
+    "The region that holds the main DNA"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The ending -oid means \"like\". It is like a nucleus in what it holds, not in how it is built.",
+    "options": [
+     "It has no membrane. That is the point of the name.",
+     "Ribosomes are spread through the cytoplasm around it.",
+     "That is a storage granule.",
+     "Right: the DNA is folded into one part of the cell, with no membrane around it."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-cytoplasm-2",
+   "unit": "prokaryotic-cells",
+   "topic": "bacterial-cytoplasm",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How long is the DNA when it is stretched out, in mm?",
+   "stimulus": "bacterial-cytoplasm-s1",
+   "why": {
+    "correct": "$4.0 \\times 10^6 \\times 0.34 = 1.36 \\times 10^6$ nm, and there are $10^6$ nm in a mm: 1.36 mm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        4000000.0,
+        0.34
+       ]
+      },
+      1000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        4,
+        0.34,
+        1000
+       ]
+      },
+      "why": "That is in µm. Divide by 1,000 for mm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-cytoplasm-3",
+   "unit": "prokaryotic-cells",
+   "topic": "bacterial-cytoplasm",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times longer than the cell is the DNA?",
+   "stimulus": "bacterial-cytoplasm-s1",
+   "why": {
+    "correct": "1.36 mm is 1,360 µm, and $\\frac{1360}{2.0} = 680$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          4000000.0,
+          0.34
+         ]
+        },
+        1000
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "rel": 0.01,
+    "mistakes": [
+     {
+      "value": 0.68,
+      "why": "You divided 1.36 mm by 2.0 µm without changing units. Turn mm into µm first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-cytoplasm-4",
+   "unit": "prokaryotic-cells",
+   "topic": "bacterial-cytoplasm",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does the DNA fit, and why can the cell still read it?",
+   "stimulus": "bacterial-cytoplasm-s1",
+   "options": [
+    "It is cut into short pieces that lie side by side",
+    "It is coiled into loops that can open one by one",
+    "It is wound tightly around histones as in our cells",
+    "It is pressed into the membrane as a thin layer"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Packing has to be tight and also easy to undo.",
+    "options": [
+     "The ring stays whole. Cuts would be dangerous damage.",
+     "Right: supercoiled loops, held by proteins, are compact, and each can be opened without the others.",
+     "Most bacteria have no histones. Other small proteins bend and bridge the DNA.",
+     "It lies in the middle region of the cytoplasm."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-cytoplasm-5",
+   "unit": "prokaryotic-cells",
+   "topic": "bacterial-cytoplasm",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times more ribosomes does the fastest cell have than the slowest?",
+   "stimulus": "bacterial-cytoplasm-s2",
+   "why": {
+    "correct": "$\\frac{72000}{6800} = 10.6$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      72000,
+      6800
+     ]
+    },
+    "prob": false,
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        100,
+        24
+       ]
+      },
+      "why": "That compares the times. Use the numbers of ribosomes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-cytoplasm-6",
+   "unit": "prokaryotic-cells",
+   "topic": "bacterial-cytoplasm",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do fast-growing cells carry so many ribosomes?",
+   "stimulus": "bacterial-cytoplasm-s2",
+   "options": [
+    "Ribosomes store food that the cell will use later",
+    "Ribosomes copy the DNA before each division",
+    "They must make all their protein in less time",
+    "They have more room in the cell for ribosomes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Protein is more than half of the dry mass of a cell. Doubling it quickly takes a large work force.",
+    "options": [
+     "Their job is to make protein. They are broken down only in need.",
+     "Other enzymes copy DNA.",
+     "Right: each ribosome works at a limited speed, so more protein per minute takes more ribosomes.",
+     "They are larger, but room is not the cause. Slow cells make fewer because they need fewer."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-cytoplasm-7",
+   "unit": "prokaryotic-cells",
+   "topic": "bacterial-cytoplasm",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A ribosome adds 20 amino acids per second. How many seconds does it need for a protein of 360 amino acids?",
+   "stimulus": "bacterial-cytoplasm-s2",
+   "why": {
+    "correct": "$\\frac{360}{20} = 18$ seconds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      360,
+      20
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 7200,
+      "why": "You multiplied. Divide the length by the speed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-cytoplasm-8",
+   "unit": "prokaryotic-cells",
+   "topic": "bacterial-cytoplasm",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose that all ribosomes in the 24-minute cell work at 20 amino acids per second. Write the setup for the number of proteins of 360 amino acids that the cell makes per second. Then give the number.",
+   "stimulus": "bacterial-cytoplasm-s2",
+   "why": {
+    "correct": "$\\frac{72000 \\times 20}{360} = 4000$ proteins each second. In a real cell some ribosomes are idle, so it is somewhat less."
+   },
+   "setup": {
+    "answer": "72000 * 20 / 360",
+    "mistakes": [
+     {
+      "expr": "72000 * 360 / 20",
+      "why": "Speed goes on top and the length of a protein below."
+     },
+     {
+      "expr": "72000 / 360 * 1",
+      "why": "Each ribosome adds 20 amino acids per second. Multiply by 20."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         72000,
+         20
+        ]
+       },
+       360
+      ]
+     },
+     "prob": false,
+     "tol": 40
+    }
+   }
+  },
+  {
+   "id": "mbi-bacterial-cytoplasm-9",
+   "unit": "prokaryotic-cells",
+   "topic": "bacterial-cytoplasm",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which structure is missing in mutant 1?",
+   "stimulus": "bacterial-cytoplasm-s3",
+   "options": [
+    "Gas vesicles",
+    "Carboxysomes",
+    "Storage granules",
+    "Magnetosomes"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Floating keeps bacteria that use light near the surface.",
+    "options": [
+     "Right: these hollow shells hold gas and keep the cell afloat.",
+     "They help to fix carbon. They do not float.",
+     "They are denser than water and make a cell sink more, not less.",
+     "They hold iron minerals, which are heavy."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-cytoplasm-10",
+   "unit": "prokaryotic-cells",
+   "topic": "bacterial-cytoplasm",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What explains mutant 2?",
+   "stimulus": "bacterial-cytoplasm-s3",
+   "options": [
+    "It fails to store carbon for later, so it starves",
+    "It has no membrane that lets in CO<sub>2</sub>",
+    "It lost its flagella and fails to reach CO<sub>2</sub>",
+    "Its carbon-fixing enzyme gets too little CO<sub>2</sub>"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The cure is a clue. What replaces the structure tells you what it did.",
+    "options": [
+     "Storage helps in hunger. This mutant is short of CO<sub>2</sub> while it grows.",
+     "CO<sub>2</sub> passes membranes easily, and the cell has its membrane.",
+     "Bubbling would not cure that, and flagella are not inside the cell.",
+     "Right: a carboxysome gathers CO<sub>2</sub> around the enzyme. Extra gas makes up for the missing shell."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-cytoplasm-11",
+   "unit": "prokaryotic-cells",
+   "topic": "bacterial-cytoplasm",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would you see inside the parent of mutant 3, but not in the mutant, when food is plentiful?",
+   "stimulus": "bacterial-cytoplasm-s3",
+   "options": [
+    "A second nucleoid",
+    "Granules of a carbon polymer",
+    "A membrane around the DNA",
+    "Larger ribosomes"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "PHB, a natural polyester, is also made in factories as a plastic that breaks down.",
+    "options": [
+     "Extra DNA would not feed the cell in hunger.",
+     "Right: many bacteria turn extra food into glycogen or PHB and use it up later.",
+     "A bacterium does not build a nucleus when it is well fed.",
+     "Their size does not change with food. Their number does."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-cytoplasm-12",
+   "unit": "prokaryotic-cells",
+   "topic": "bacterial-cytoplasm",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a bacterium, ribosomes start to read a messenger RNA before it is finished. Why can this not happen with the genes in a human nucleus?",
+   "options": [
+    "Human messenger RNA is made of other building blocks",
+    "Human ribosomes are too small to hold it",
+    "The nuclear envelope keeps ribosomes away from it",
+    "Human cells make messenger RNA far too quickly"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "No nucleus means no waiting. A bacterium can answer a change in its food within minutes.",
+    "options": [
+     "It has the same four bases.",
+     "They are larger, 80S against 70S.",
+     "Right: RNA is made in the nucleus and read in the cytoplasm. In a bacterium both happen in one place.",
+     "Speed is not the obstacle."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-cytoplasm-13",
+   "unit": "prokaryotic-cells",
+   "topic": "bacterial-cytoplasm",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about ribosomes.",
+   "why": {
+    "correct": "S measures how fast a particle sinks in a centrifuge. Shape matters as well as mass, so S values do not add."
+   },
+   "specific": {
+    "frame": "A bacterial ribosome is ___ and falls apart into ___. Drugs can block it and spare ours, because the ribosomes in our cytoplasm are ___.",
+    "slots": {
+     "a": {
+      "label": "Whole",
+      "options": [
+       "70S",
+       "80S"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the size in the cytoplasm of eukaryotes."
+      }
+     },
+     "b": {
+      "label": "Parts",
+      "options": [
+       "50S and 30S",
+       "40S and 30S",
+       "60S and 40S"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "S values do not add up, so 70 is a poor check. The bacterial parts are 50S and 30S.",
+       "2": "Those are the parts of an 80S ribosome."
+      }
+     },
+     "c": {
+      "label": "Ours",
+      "options": [
+       "80S and built differently",
+       "missing"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "We have millions in each cell."
+      }
+     }
+    },
+    "model": "A bacterial ribosome is 70S and falls apart into 50S and 30S. Ours are 80S and built differently, so drugs can tell them apart."
+   }
+  },
+  {
+   "id": "mbi-bacterial-cytoplasm-14",
+   "unit": "prokaryotic-cells",
+   "topic": "bacterial-cytoplasm",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A drug blocks FtsZ, the protein that forms a ring where a cell will divide. The rod-shaped cells still take up food and copy their DNA. What do you see after two hours?",
+   "options": [
+    "Long threads with several nucleoids",
+    "Tiny cells that have lost their DNA",
+    "Round cells of the usual volume",
+    "Cells of the usual length in chains"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Each protein thread has its own job: FtsZ divides the cell, and MreB keeps the rod shape.",
+    "options": [
+     "Right: the cells keep growing and copying DNA but cannot split.",
+     "That would need extra divisions, not blocked ones.",
+     "Losing MreB makes rods round. FtsZ is about dividing.",
+     "Cells in a chain have divided. These have not."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-cytoplasm-15",
+   "unit": "prokaryotic-cells",
+   "topic": "bacterial-cytoplasm",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about the inside of a bacterium are right? Select all that apply.",
+   "options": [
+    "Ribosomes crowd the space around the nucleoid",
+    "Some species have membranes inside the cell",
+    "Proteins are made on a rough endoplasmic reticulum",
+    "Energy comes from mitochondria in the cytoplasm"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "\"No organelles\" is too simple. \"No nucleus and no mitochondria\" is safe.",
+    "options": [
+     "Right: the DNA fills the middle, and ribosomes are mostly pushed to the ends and edges.",
+     "Right: bacteria that use light have folded inner membranes, for example.",
+     "Not right: bacteria have none. Ribosomes work free or at the cell membrane.",
+     "Not right: bacteria have none. The cell membrane does that job."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-cytoplasm-16",
+   "unit": "prokaryotic-cells",
+   "topic": "bacterial-cytoplasm",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A messenger RNA codes for 240 amino acids. Ribosomes add 16 amino acids per second, and a new one starts every 3.0 seconds. How many ribosomes are at work on the strand at one time, once the first has finished?",
+   "why": {
+    "correct": "One ribosome needs $\\frac{240}{16} = 15$ s. In that time 5 of them start: $\\frac{15}{3.0} = 5$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        240,
+        16
+       ]
+      },
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 15,
+      "why": "That is the time in seconds that one ribosome needs. Divide it by the 3.0 s between starts."
+     },
+     {
+      "value": 80,
+      "why": "You divided 240 by 3.0. First find how long one ribosome is busy."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-cytoplasm-17",
+   "unit": "prokaryotic-cells",
+   "topic": "bacterial-cytoplasm",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A dye that glows on DNA is added to bacteria and to yeast. In yeast the glow fills a round spot with a sharp edge. In bacteria it fills an uneven patch without a sharp edge. What explains the difference?",
+   "options": [
+    "Bacteria have DNA in their ribosomes",
+    "Yeast has much less DNA than bacteria",
+    "Bacteria have no membrane around the DNA",
+    "Bacteria break the dye down very quickly"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The picture shows the shape of the region. The missing envelope is best checked with an electron microscope.",
+    "options": [
+     "Ribosomes are made of RNA and protein.",
+     "Yeast has more, about 12 million base pairs.",
+     "Right: a nucleus has an envelope and so a clear border. A nucleoid does not.",
+     "The patch glows, so the dye is there."
+    ]
+   }
+  }
+ ]
+}
