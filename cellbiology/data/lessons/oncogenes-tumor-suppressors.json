@@ -1,0 +1,72 @@
+{
+ "topic": "oncogenes-tumor-suppressors",
+ "hook": "A tumor cell joined to a healthy cell often behaves. A healthy cell given one gene from a tumor sometimes does not. Those two results, side by side, tell you that there are two kinds of cancer gene.",
+ "prereq": [
+  {
+   "q": "What does active Ras do?",
+   "options": [
+    "Passes a growth signal on to the MAP kinase cascade",
+    "Repairs breaks in DNA",
+    "Marks cyclin B for destruction"
+   ],
+   "correct": 0,
+   "why": "Normally it is on for a short time after a growth factor binds.",
+   "review": "rtk-ras-mapk"
+  },
+  {
+   "q": "What does Rb hold back?",
+   "options": [
+    "E2F, which turns on S phase genes",
+    "Cytochrome c in the mitochondria",
+    "The spindle in mitosis"
+   ],
+   "correct": 0,
+   "why": "Lose Rb and the gate to S phase stays open.",
+   "review": "cyclins-cdks"
+  }
+ ],
+ "figure": {
+  "figure": "oncogenes-tumor-suppressors-two-hits",
+  "caption": "The person inherits a risk. The cell needs both copies gone."
+ },
+ "chain": [
+  {
+   "cause": "A change keeps a growth protein switched on",
+   "effect": "one copy is enough to push the cell"
+  },
+  {
+   "cause": "Both copies of a brake are lost",
+   "effect": "the cell no longer stops when it should"
+  },
+  {
+   "cause": "Damage is not repaired and the cell does not die",
+   "effect": "more changes build up in its descendants"
+  },
+  {
+   "cause": "Several changes come together in one line of cells",
+   "effect": "a cancer can start"
+  }
+ ],
+ "ideas": [
+  "<b>Oncogene:</b> gain of function, one copy, dominant in the cell. Ras, HER2, Myc.",
+  "<b>Tumor suppressor gene:</b> loss of function, both copies. RB1, TP53, APC, PTEN.",
+  "Focus assay: does added DNA push healthy cells?",
+  "Joining cells: does a healthy partner bring back control?",
+  "Two chances that both have to happen are multiplied."
+ ],
+ "misconception": {
+  "wrong": "Everyone has oncogenes, and cancer is when they wake up.",
+  "right": "Everyone has proto-oncogenes, and their work is normal and needed. It takes a change in the gene or in its control to make an oncogene."
+ },
+ "check": [
+  "cel-oncogenes-tumor-suppressors-1",
+  "cel-oncogenes-tumor-suppressors-2",
+  "cel-oncogenes-tumor-suppressors-3",
+  "cel-oncogenes-tumor-suppressors-4",
+  "cel-oncogenes-tumor-suppressors-6",
+  "cel-oncogenes-tumor-suppressors-7",
+  "cel-oncogenes-tumor-suppressors-12",
+  "cel-oncogenes-tumor-suppressors-15"
+ ],
+ "summary": "Oncogenes push a cell and act with one changed copy. Tumor suppressor genes hold it back and usually have to be lost twice. Adding DNA finds the first kind, joining cells reveals the second, and simple arithmetic explains why an inherited first hit matters so much."
+}

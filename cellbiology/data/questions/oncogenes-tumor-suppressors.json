@@ -1,0 +1,652 @@
+{
+ "stimuli": {
+  "oncogenes-tumor-suppressors-s1": {
+   "kind": "quantitative",
+   "title": "Which DNA makes cells pile up?",
+   "text": "DNA is taken from cells and put into mouse fibroblasts, which have two healthy Ras genes and stop dividing when they touch. Two weeks later the researchers count foci, the heaps of cells that did not stop.",
+   "invented": true,
+   "table": {
+    "caption": "A focus assay (modeled on work from 1979 to 1982) (invented data for practice)",
+    "cols": [
+     "DNA put in",
+     "Foci per dish"
+    ],
+    "rows": [
+     [
+      "Whole DNA from a human bladder tumor",
+      "12"
+     ],
+     [
+      "Whole DNA from healthy human bladder",
+      "0"
+     ],
+     [
+      "Tumor DNA cut up with DNase",
+      "0"
+     ],
+     [
+      "Ras gene from the tumor alone",
+      "1,400"
+     ],
+     [
+      "Ras gene from healthy bladder alone",
+      "2"
+     ]
+    ]
+   }
+  },
+  "oncogenes-tumor-suppressors-s2": {
+   "kind": "quantitative",
+   "title": "A switch that does not turn off",
+   "text": "Ras is on with GTP bound and off with GDP. Turning off means cutting the GTP. A helper protein called GAP makes that much faster. The table gives the time for half of the GTP to be cut.",
+   "invented": true,
+   "table": {
+    "caption": "Turning Ras off (invented data for practice)",
+    "cols": [
+     "Ras protein",
+     "GAP",
+     "Half-time"
+    ],
+    "rows": [
+     [
+      "Healthy",
+      "No",
+      "30 min"
+     ],
+     [
+      "Healthy",
+      "Yes",
+      "0.05 min"
+     ],
+     [
+      "Glycine 12 changed to valine",
+      "No",
+      "300 min"
+     ],
+     [
+      "Glycine 12 changed to valine",
+      "Yes",
+      "300 min"
+     ]
+    ]
+   }
+  },
+  "oncogenes-tumor-suppressors-s3": {
+   "kind": "quantitative",
+   "title": "Joining a tumor cell to a healthy one",
+   "text": "Mouse cells are joined in pairs, and the hybrids are injected into mice of the same strain. Each hybrid keeps the chromosomes of both parents.",
+   "invented": true,
+   "table": {
+    "caption": "Hybrid cells (modeled on work that began in 1969) (invented data for practice)",
+    "cols": [
+     "Hybrid of",
+     "Mice with tumors"
+    ],
+    "rows": [
+     [
+      "Tumor line 1 and healthy cell",
+      "1 of 24"
+     ],
+     [
+      "Tumor line 1 and tumor line 1",
+      "22 of 24"
+     ],
+     [
+      "Tumor line 1 and tumor line 2",
+      "2 of 24"
+     ],
+     [
+      "Tumor line 1 and healthy cell, after losing one healthy chromosome",
+      "20 of 24"
+     ]
+    ]
+   }
+  },
+  "oncogenes-tumor-suppressors-s4": {
+   "kind": "quantitative",
+   "title": "One hit or two?",
+   "text": "Retinoblastoma is a cancer of the eye in young children. It starts when a cell of the growing retina has lost both copies of the <i>RB1</i> gene. Suppose 4 million cells are at risk in one child, and each copy has a chance of 1 in a million of being lost in any one cell.",
+   "invented": true,
+   "table": {
+    "caption": "A simple model (invented data for practice)",
+    "cols": [
+     "Child",
+     "Copies already lost in each cell",
+     "Hits still needed"
+    ],
+    "rows": [
+     [
+      "Inherited one lost copy",
+      "1",
+      "1"
+     ],
+     [
+      "Inherited two working copies",
+      "0",
+      "2"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-oncogenes-tumor-suppressors-1",
+   "unit": "cells-in-tissues",
+   "topic": "oncogenes-tumor-suppressors",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How does a proto-oncogene differ from an oncogene?",
+   "options": [
+    "It is the healthy version, under control",
+    "It is a virus gene, and the oncogene is a human one",
+    "It holds back division, and the oncogene lets it go on",
+    "It is found in embryos and is removed before birth"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "\"Proto\" says what it could turn into, not what it is for.",
+    "options": [
+     "Right: every person has proto-oncogenes, and cells need them to divide on time.",
+     "Some viruses carry copies of human genes. The healthy version is the cell's own.",
+     "A gene that holds back division is a tumor suppressor gene.",
+     "The genes stay for life. Ras, for example, works in adult cells."
+    ]
+   }
+  },
+  {
+   "id": "cel-oncogenes-tumor-suppressors-2",
+   "unit": "cells-in-tissues",
+   "topic": "oncogenes-tumor-suppressors",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does the DNase row show?",
+   "stimulus": "oncogenes-tumor-suppressors-s1",
+   "options": [
+    "That DNase makes healthy cells stop dividing",
+    "That the tumor cells had very little DNA",
+    "That DNA is the active part of the sample",
+    "That Ras is an enzyme that cuts up DNA"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Destroying one kind of molecule and losing the effect points to that molecule.",
+    "options": [
+     "The cells grew. They only failed to form heaps.",
+     "The same tumor DNA gave 12 foci when it was whole.",
+     "Right: protein or RNA in the sample would have come through the treatment.",
+     "Ras is a switch that binds GTP. DNase is a separate enzyme added as a test."
+    ]
+   }
+  },
+  {
+   "id": "cel-oncogenes-tumor-suppressors-3",
+   "unit": "cells-in-tissues",
+   "topic": "oncogenes-tumor-suppressors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many times more foci does the tumor Ras gene give than the healthy one?",
+   "stimulus": "oncogenes-tumor-suppressors-s1",
+   "why": {
+    "correct": "$\\frac{1400}{2} = 700$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1400,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "value": 1398,
+      "why": "That is the difference. \"How many times\" asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-oncogenes-tumor-suppressors-4",
+   "unit": "cells-in-tissues",
+   "topic": "oncogenes-tumor-suppressors",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The fibroblasts still have two healthy Ras genes of their own. What does it say that one added copy makes them pile up?",
+   "stimulus": "oncogenes-tumor-suppressors-s1",
+   "options": [
+    "The tumor version acts once healthy Ras is missing",
+    "The change acts even with healthy copies present",
+    "The added gene has removed the two healthy copies",
+    "Two hits in the same gene are needed for the effect"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A stuck gas pedal speeds up the car, however well the other parts work.",
+    "options": [
+     "Healthy Ras is present in these cells.",
+     "Right: at the level of the cell it is dominant, a gain of function.",
+     "A focus assay adds DNA. It does not target the cell's own genes.",
+     "One changed copy was enough here."
+    ]
+   }
+  },
+  {
+   "id": "cel-oncogenes-tumor-suppressors-5",
+   "unit": "cells-in-tissues",
+   "topic": "oncogenes-tumor-suppressors",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "These mouse fibroblasts had been grown in the lab for years and no longer age. The same Ras gene put into fresh fibroblasts makes them stop dividing for good. What does this suggest?",
+   "stimulus": "oncogenes-tumor-suppressors-s1",
+   "options": [
+    "Fresh cells do not take up DNA from the liquid",
+    "Ras from tumors is harmful to fibroblasts of any kind",
+    "Fresh cells have already lost both copies of p53",
+    "One oncogene is not enough in a cell with working brakes"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Cancer takes several changes. A cell line may already have one of them.",
+    "options": [
+     "They respond strongly to it, so the gene got in and worked.",
+     "The lab-grown fibroblasts divide more with it.",
+     "Then a brake would be missing, and they would be less likely to stop.",
+     "Right: p53 and Rb answer a Ras signal that is too strong. The lab cells had lost part of that defense."
+    ]
+   }
+  },
+  {
+   "id": "cel-oncogenes-tumor-suppressors-6",
+   "unit": "cells-in-tissues",
+   "topic": "oncogenes-tumor-suppressors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor does GAP speed up healthy Ras?",
+   "stimulus": "oncogenes-tumor-suppressors-s2",
+   "why": {
+    "correct": "$\\frac{30}{0.05} = 600$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      30,
+      0.05
+     ]
+    },
+    "prob": false,
+    "tol": 3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        30,
+        0.05
+       ]
+      },
+      "why": "You multiplied. A shorter half-time means faster, so divide the long time by the short one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-oncogenes-tumor-suppressors-7",
+   "unit": "cells-in-tissues",
+   "topic": "oncogenes-tumor-suppressors",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the main fault of the changed Ras in a cell that has plenty of GAP?",
+   "stimulus": "oncogenes-tumor-suppressors-s2",
+   "options": [
+    "It binds GTP more tightly than healthy Ras does",
+    "It no longer responds to GAP",
+    "It is made in much larger amounts by the cell",
+    "It cuts GTP so fast that the switch wears out"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The valine gets in the way of a residue from GAP that helps to cut the GTP.",
+    "options": [
+     "The table shows how fast GTP is cut. The big change is there.",
+     "Right: with GAP healthy Ras is off in seconds. The changed form stays on for hours.",
+     "The amount is not in the table, and the timing explains the effect.",
+     "It cuts GTP slowly."
+    ]
+   }
+  },
+  {
+   "id": "cel-oncogenes-tumor-suppressors-8",
+   "unit": "cells-in-tissues",
+   "topic": "oncogenes-tumor-suppressors",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A drug blocks the growth factor receptor that switches Ras on. How well should it work in tumor cells with this changed Ras?",
+   "stimulus": "oncogenes-tumor-suppressors-s2",
+   "options": [
+    "Poorly, because Ras stays on without the receptor",
+    "Well, because the receptor is where the Ras signal starts",
+    "Well, because GAP will then switch the Ras off",
+    "Poorly, because tumor cells have no receptors"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is why some colon cancers are tested for changes in Ras genes before doctors choose drugs that block the EGF receptor.",
+    "options": [
+     "Right: blocking a step does little when a later step is stuck in the on position.",
+     "The receptor passes a signal. Ras is made from its own gene.",
+     "This form does not respond to GAP.",
+     "They usually have them. The point is that Ras no longer waits for them."
+    ]
+   }
+  },
+  {
+   "id": "cel-oncogenes-tumor-suppressors-9",
+   "unit": "cells-in-tissues",
+   "topic": "oncogenes-tumor-suppressors",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the row at the top suggest about what is wrong in tumor line 1?",
+   "stimulus": "oncogenes-tumor-suppressors-s3",
+   "options": [
+    "It has gained an oncogene that overrides healthy genes",
+    "It carries a virus that spreads to the healthy cell",
+    "It divides too slowly to form a tumor in a mouse",
+    "It has lost something the healthy cell brings back"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Lost functions can be made good by a healthy partner. Gained functions cannot.",
+    "options": [
+     "Then the hybrid would form tumors as well.",
+     "That too would make the hybrid form tumors.",
+     "Joined with itself it forms tumors in 22 of 24 mice.",
+     "Right: the healthy copy restores control."
+    ]
+   }
+  },
+  {
+   "id": "cel-oncogenes-tumor-suppressors-10",
+   "unit": "cells-in-tissues",
+   "topic": "oncogenes-tumor-suppressors",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Lines 1 and 2 each form tumors, but their hybrid hardly does. Why?",
+   "stimulus": "oncogenes-tumor-suppressors-s3",
+   "options": [
+    "Hybrids of any two cells are too large to grow",
+    "The two lines have lost the same gene",
+    "Each supplies what the other has lost",
+    "Each switches the other line's oncogene off"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It is the same test you use to ask whether two mutants are in one gene or in two.",
+    "options": [
+     "Line 1 joined with itself is just as large, and it forms tumors.",
+     "Then neither could supply it, and the hybrid would form tumors.",
+     "Right: their faults are in different genes.",
+     "Nothing shows an oncogene here. A lost gene made good explains the whole table."
+    ]
+   }
+  },
+  {
+   "id": "cel-oncogenes-tumor-suppressors-11",
+   "unit": "cells-in-tissues",
+   "topic": "oncogenes-tumor-suppressors",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the row at the bottom add?",
+   "stimulus": "oncogenes-tumor-suppressors-s3",
+   "options": [
+    "Tumors form when a cell has too few chromosomes",
+    "The gene that restores control sits there",
+    "The healthy cell carried an oncogene on that chromosome",
+    "Hybrids lose control as soon as they are injected"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Following which chromosome was lost led to the places of several tumor suppressor genes.",
+    "options": [
+     "Healthy cells with other chromosomes lost would test that. The result points to one of them.",
+     "Right: lose it, and the hybrid forms tumors again.",
+     "Losing an oncogene would make tumors less likely.",
+     "Those that kept the chromosome did not."
+    ]
+   }
+  },
+  {
+   "id": "cel-oncogenes-tumor-suppressors-12",
+   "unit": "cells-in-tissues",
+   "topic": "oncogenes-tumor-suppressors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "On average, how many cells lose their last copy in a child who inherited one lost copy?",
+   "stimulus": "oncogenes-tumor-suppressors-s4",
+   "why": {
+    "correct": "$4 \\times 10^6 \\times 10^{-6} = 4$ cells. That fits what is seen: several tumors, often in both eyes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      4000000.0,
+      1e-06
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 1e-06,
+      "why": "That is the chance for one cell. Multiply by the number of cells."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-oncogenes-tumor-suppressors-13",
+   "unit": "cells-in-tissues",
+   "topic": "oncogenes-tumor-suppressors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the average number of such cells in a child who inherited two working copies? You may type it as 4e-6.",
+   "stimulus": "oncogenes-tumor-suppressors-s4",
+   "why": {
+    "correct": "Both copies have to be lost in the same cell: $10^{-6} \\times 10^{-6} = 10^{-12}$. Times $4 \\times 10^6$ cells gives $4 \\times 10^{-6}$, or 1 child in 250,000."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      4000000.0,
+      {
+       "fn": "pow",
+       "args": [
+        1e-06,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "You added the two chances. Both hits have to fall in one cell, so multiply them."
+     },
+     {
+      "value": 4,
+      "why": "That is for one hit. Two are needed here."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-oncogenes-tumor-suppressors-14",
+   "unit": "cells-in-tissues",
+   "topic": "oncogenes-tumor-suppressors",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Among children without the inherited change, the real number is several times higher than this model gives. Which addition would best close the gap?",
+   "stimulus": "oncogenes-tumor-suppressors-s4",
+   "options": [
+    "The second copy often goes with a piece of chromosome",
+    "Children in this group have fewer cells in the retina",
+    "The first hit protects the cell against the second",
+    "Each cell has one copy of the gene and not two"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A model that misses by a known direction tells you what it left out.",
+    "options": [
+     "Right: loss of heterozygosity is more common than a new mutation at one gene.",
+     "That would lower the number further.",
+     "That too would lower the number.",
+     "Then the inherited form would not stand out."
+    ]
+   }
+  },
+  {
+   "id": "cel-oncogenes-tumor-suppressors-15",
+   "unit": "cells-in-tissues",
+   "topic": "oncogenes-tumor-suppressors",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Sort the two kinds of gene.",
+   "why": {
+    "correct": "p53 is a partial exception: it works as a group of four, so one bad copy can spoil many of the groups."
+   },
+   "specific": {
+    "frame": "An oncogene comes from a ___ of function, and ___ changed copy can be enough. A tumor suppressor gene is involved through a ___ of function, usually in both copies.",
+    "slots": {
+     "a": {
+      "label": "Oncogene",
+      "options": [
+       "gain",
+       "loss"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The product of an oncogene does more than it should, not less."
+      }
+     },
+     "b": {
+      "label": "How many copies",
+      "options": [
+       "one",
+       "no",
+       "each"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Some change is needed. A healthy proto-oncogene does no harm.",
+       "2": "The healthy copy cannot switch off the overactive one, so changing both is not needed."
+      }
+     },
+     "c": {
+      "label": "Tumor suppressor gene",
+      "options": [
+       "loss",
+       "gain"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "More of a brake would slow the cell down."
+      }
+     }
+    },
+    "model": "An oncogene comes from a gain of function, and one changed copy can be enough. A tumor suppressor gene is involved through a loss of function, usually in both copies."
+   }
+  },
+  {
+   "id": "cel-oncogenes-tumor-suppressors-16",
+   "unit": "cells-in-tissues",
+   "topic": "oncogenes-tumor-suppressors",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In families with an <i>RB1</i> change, about half of the children inherit it and most of those get tumors, so it looks dominant. Yet in a cell both copies have to be lost. How do both fit?",
+   "options": [
+    "The healthy copy is switched off in the whole body at birth",
+    "The changed protein destroys the healthy one in each cell",
+    "With so many cells, a second hit somewhere is likely",
+    "Children inherit two changed copies, one from each parent"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ask \"dominant for what?\": for the person's risk, or for the behavior of the cell.",
+    "options": [
+     "Most cells of these children keep a working copy.",
+     "Then each cell of the retina would be a tumor cell.",
+     "Right: the risk passes on as a dominant trait, although the change is recessive in the cell.",
+     "One parent passes on one changed copy."
+    ]
+   }
+  },
+  {
+   "id": "cel-oncogenes-tumor-suppressors-17",
+   "unit": "cells-in-tissues",
+   "topic": "oncogenes-tumor-suppressors",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which changes would you expect to push a cell toward cancer? Select all that apply.",
+   "options": [
+    "A change that keeps Bcl-2 from being made",
+    "Many extra copies of the gene for a growth factor receptor",
+    "Loss of both copies of the gene for CDK4",
+    "Loss of both copies of the gene for p53"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "For each gene ask: does its product push or hold? Then ask: is there more of it or less?",
+    "options": [
+     "Not right: without its guard the cell dies more easily.",
+     "Right: this happens with <i>HER2</i> in some breast cancers.",
+     "Not right: that takes away part of the push into S phase.",
+     "Right: damaged cells then neither stop nor die."
+    ]
+   }
+  }
+ ]
+}
