@@ -1,0 +1,57 @@
+<p>Suppose a virus that no human has ever met reaches your lungs tonight. Somewhere in your body a few cells already carry a receptor that fits it. They were made before the virus arrived, by chance. Over the next week those few cells become millions. This topic is about how that works.</p>
+
+<h2>A second kind of defense</h2>
+<p>Innate immunity is quick and broad. A neutrophil swallows many kinds of bacteria because it recognizes patterns that they share. <b>Adaptive immunity</b> is slower and exact. It aims at one target, needs days to build the first time, and works better at the next meeting.</p>
+<table class="compare">
+<thead><tr><th></th><th>Innate</th><th>Adaptive</th></tr></thead>
+<tbody>
+<tr><th>Starts in</th><td>Minutes to hours</td><td>Days the first time</td></tr>
+<tr><th>Recognizes</th><td>Patterns shared by many microbes</td><td>One exact patch of one molecule</td></tr>
+<tr><th>Main cells</th><td>Neutrophils, macrophages, dendritic cells, natural killer cells</td><td>B cells and T cells</td></tr>
+<tr><th>Second meeting</th><td>Much the same</td><td>Faster and stronger</td></tr>
+</tbody>
+</table>
+<p>The two work together. Innate cells hold an infection back while the adaptive response builds, and they also call it into action.</p>
+
+<h2>Antigens and epitopes</h2>
+<p>An <b>antigen</b> is a molecule that a lymphocyte's receptor binds. Proteins and polysaccharides on microbes are the usual examples. Very small molecules, such as salt or a single sugar, do not set off a response alone.</p>
+<p>A receptor does not hold the whole antigen. It touches one small patch, called an <b>epitope</b>. A single protein has many of them, so many different lymphocytes can respond to it at once.</p>
+<figure id="fig-epitopes" data-fig="antigens-lymphocytes-epitopes"><figcaption>Three antibodies on one protein. A change in one patch leaves the other two alone.</figcaption></figure>
+<p>Some epitopes are a run of neighboring amino acids. Others appear only when the chain folds and brings distant parts together. Boil the protein and the second kind disappears.</p>
+<div class="worked">
+<p><b>Worked problem: find the patch.</b> A protein has 240 amino acids. An antibody binds the piece 1 to 120 and the piece 91 to 180, but not the piece 121 to 240. Where is its epitope?</p>
+<p><b>1. Use the pluses.</b> The epitope lies in both pieces that bind, so it lies in the stretch they share: 91 to 120.</p>
+<p><b>2. Check with the minus.</b> The piece 121 to 240 does not contain that stretch, so no binding is what we expect.</p>
+<p><b>3. Say how sure you are.</b> The epitope is somewhere within those 30 amino acids. Shorter pieces would narrow it down.</p>
+</div>
+
+<h2>B cells and T cells</h2>
+<p><b>Lymphocytes</b> are the white blood cells of adaptive immunity. All of them begin as stem cells in the bone marrow. Where they finish developing gives them their names.</p>
+<ul>
+<li><b>B cells</b> mature in the bone marrow. A B cell's receptor binds an antigen directly, even one floating free. After the cell is activated, its descendants release <b>antibodies</b>, which are Y-shaped proteins that bind the same epitope as the receptor did.</li>
+<li><b>T cells</b> mature in the thymus, an organ behind the breastbone. A T cell does not bind free antigen. It reads short pieces of antigen that another cell shows on its surface. T cells kill infected cells or direct other cells.</li>
+</ul>
+<p>One rule covers both: all the receptors on one lymphocyte bind the same epitope. A person has millions of different lymphocytes because each one builds its receptor by joining gene segments partly at random. Cells whose receptors bind the body's own molecules strongly are mostly removed or silenced as they mature.</p>
+
+<h2>Clonal selection</h2>
+<p>So the variety exists before any infection. When an antigen arrives, most lymphocytes ignore it. The few that fit are activated and divide for days. Each becomes a clone, a large family of cells with the same receptor. This is <b>clonal selection</b>.</p>
+<figure id="fig-clonal" data-fig="antigens-lymphocytes-clonal-selection"><figcaption>The antigen does not shape the receptor. It picks the cell that already has it.</figcaption></figure>
+<p>Most cells of the clone go to work at once: they make antibody, or act on other cells. A smaller group stays behind for years. When the infection ends, most of the working cells die, and the group that stays gives you protection next time.</p>
+<div class="worked">
+<p><b>Worked problem: why does it take a week?</b> A mouse has 5.0 × 10<sup>7</sup> B cells in its spleen, and 1 in 250,000 fits a new bacterial protein. Suppose each selected cell divides every 12 hours and none die. How many cells are there after 5 days?</p>
+<p><b>1. Cells that fit:</b> $\frac{5.0 \times 10^7}{2.5 \times 10^5} = 200$.</p>
+<p><b>2. Rounds of division:</b> 5 days is 120 hours, and $\frac{120}{12} = 10$ rounds.</p>
+<p><b>3. Multiply:</b> $200 \times 2^{10} = 204{,}800$ cells.</p>
+<p>The start is the bottleneck. With 200 cells the body can do little. With 200,000 it can do a lot, but it has to wait for them.</p>
+</div>
+
+<h2>Where lymphocytes meet antigen</h2>
+<p>A rare cell has to find a rare antigen. That would be hopeless if both wandered at random. Lymph nodes and the spleen solve the problem. Lymph from the tissues drains through the nodes, and blood passes through the spleen, bringing antigens with them. Lymphocytes keep circulating through both. Swollen "glands" in your neck during a sore throat are lymph nodes full of dividing lymphocytes.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>"The antigen teaches the B cell its shape."</b> The receptor comes first. The antigen selects.</li>
+<li><b>Mixing up antigen and antibody.</b> The antigen is the target. The antibody is what your cells make against it.</li>
+<li><b>Mixing up antigen and epitope.</b> The antigen is the whole molecule. The epitope is the patch.</li>
+<li><b>Thinking that T cells release antibody.</b> Only the descendants of B cells do.</li>
+</ul>
