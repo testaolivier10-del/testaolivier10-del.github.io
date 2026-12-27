@@ -1,0 +1,72 @@
+{
+ "topic": "histone-modifications",
+ "hook": "A histone carries notes. Small chemical groups on its tail tell the cell whether the DNA around it should be open or packed. In 1996 one of the first enzymes found to write such a note turned out to be a protein already known for turning genes on.",
+ "prereq": [
+  {
+   "q": "What pulls DNA and histones together?",
+   "options": [
+    "Positive side chains and negative phosphates",
+    "Hydrogen bonds between bases and histones",
+    "Covalent bonds to the sugars"
+   ],
+   "correct": 0,
+   "why": "So a change in the charge of a histone changes its grip.",
+   "review": "nucleosomes"
+  },
+  {
+   "q": "What does a kinase do to a protein?",
+   "options": [
+    "It adds a phosphate group",
+    "It cuts it",
+    "It folds it"
+   ],
+   "correct": 0,
+   "why": "Histones are marked in the same spirit: an enzyme adds a small group, and another removes it.",
+   "review": "protein-regulation"
+  }
+ ],
+ "figure": {
+  "figure": "histone-modifications-tail",
+  "caption": "Writers add a mark, erasers remove it, and readers bind it."
+ },
+ "chain": [
+  {
+   "cause": "A HAT adds acetyl groups to a histone tail",
+   "effect": "the lysines lose their positive charge"
+  },
+  {
+   "cause": "The tail holds DNA less tightly",
+   "effect": "chromatin opens"
+  },
+  {
+   "cause": "Proteins with bromodomains bind the acetyl groups",
+   "effect": "more helpers arrive and the gene is read"
+  },
+  {
+   "cause": "An HDAC removes the acetyl groups",
+   "effect": "the region can close again"
+  }
+ ],
+ "ideas": [
+  "<b>Writers</b> add marks, <b>erasers</b> remove them, <b>readers</b> bind them.",
+  "<b>Acetylation</b> makes a lysine neutral and goes with active genes.",
+  "<b>Methylation</b> keeps the charge. Three methyl groups on K9 of H3 go with silence. Three on K4 go with the start of active genes.",
+  "<b>HP1</b> reads K9 methylation and brings its writer along, so the mark can spread.",
+  "H3K9me3 is short for: histone H3, lysine (K) 9, three methyl groups."
+ ],
+ "misconception": {
+  "wrong": "Methyl groups on histones silence genes.",
+  "right": "It depends on which lysine carries them. The position decides which reader protein binds."
+ },
+ "check": [
+  "cel-histone-modifications-1",
+  "cel-histone-modifications-2",
+  "cel-histone-modifications-3",
+  "cel-histone-modifications-5",
+  "cel-histone-modifications-6",
+  "cel-histone-modifications-7",
+  "cel-histone-modifications-11",
+  "cel-histone-modifications-15"
+ ],
+ "summary": "Enzymes write and erase small marks on histone tails. Acetyl groups remove charge, loosen the hold on DNA and bring in proteins with bromodomains. Methyl groups keep the charge and work through their readers, such as HP1 at K9 of H3."
+}

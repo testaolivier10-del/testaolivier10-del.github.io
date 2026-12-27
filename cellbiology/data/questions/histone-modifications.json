@@ -1,0 +1,651 @@
+{
+ "stimuli": {
+  "histone-modifications-s1": {
+   "kind": "quantitative",
+   "title": "Fishing with histone tails",
+   "text": "Short copies of the H3 tail were fixed to beads. The beads were mixed with all the proteins from a nucleus, washed, and tested for two of them: HP1 and protein B, which has a bromodomain. K9 is the ninth amino acid, a lysine. In the scrambled tail the same amino acids come in a different order.",
+   "invented": true,
+   "table": {
+    "caption": "Proteins held by each tail (invented data for practice)",
+    "cols": [
+     "Tail on the beads",
+     "HP1 held (% of input)",
+     "Protein B held (% of input)"
+    ],
+    "rows": [
+     [
+      "H3, no marks",
+      "2",
+      "3"
+     ],
+     [
+      "H3, K9 with three methyl groups",
+      "58",
+      "3"
+     ],
+     [
+      "H3, K9 with an acetyl group",
+      "2",
+      "46"
+     ],
+     [
+      "Scrambled H3, one lysine with three methyl groups",
+      "4",
+      "3"
+     ]
+    ]
+   }
+  },
+  "histone-modifications-s2": {
+   "kind": "quantitative",
+   "title": "Is the enzyme or its activity needed?",
+   "text": "A yeast gene is turned on by adding copper. Researchers replaced a histone acetyltransferase (HAT) with altered forms, then measured three things after copper was added.",
+   "invented": true,
+   "table": {
+    "caption": "A gene turned on by copper (invented data for practice)",
+    "cols": [
+     "HAT in the cell",
+     "HAT protein (%)",
+     "Acetyl on H3 at the gene (%)",
+     "RNA from the gene (%)"
+    ],
+    "rows": [
+     [
+      "Usual form",
+      "100",
+      "100",
+      "100"
+     ],
+     [
+      "None",
+      "0",
+      "7",
+      "9"
+     ],
+     [
+      "One amino acid changed in the active site",
+      "104",
+      "6",
+      "11"
+     ],
+     [
+      "One amino acid changed far from the active site",
+      "97",
+      "95",
+      "98"
+     ]
+    ]
+   }
+  },
+  "histone-modifications-s3": {
+   "kind": "quantitative",
+   "title": "Counting marks at three genes",
+   "text": "Chromatin from one cell type was cut into short pieces. Antibodies then pulled out the pieces with acetylated H3, with H3 trimethylated at K9, or with any H3. The DNA in each pull was measured. Numbers are in the same arbitrary units.",
+   "invented": true,
+   "table": {
+    "caption": "DNA pulled out with each antibody (invented data for practice)",
+    "cols": [
+     "Gene",
+     "Acetylated H3",
+     "H3 with three methyl groups on K9",
+     "Any H3"
+    ],
+    "rows": [
+     [
+      "P",
+      "7.2",
+      "0.3",
+      "2.4"
+     ],
+     [
+      "Q",
+      "0.5",
+      "8.0",
+      "5.0"
+     ],
+     [
+      "R",
+      "3.6",
+      "0.4",
+      "4.5"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-histone-modifications-1",
+   "unit": "chromosomes-chromatin",
+   "topic": "histone-modifications",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which protein reads an acetyl group on the H3 tail?",
+   "stimulus": "histone-modifications-s1",
+   "options": [
+    "HP1",
+    "Protein B",
+    "Both",
+    "Neither"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A bromodomain fits acetylated lysine.",
+    "options": [
+     "It holds the tail with three methyl groups.",
+     "Right: it is held well by the acetylated tail and hardly by the others.",
+     "HP1 is held no better by the acetylated tail than by a bare one.",
+     "46% of protein B stays on the acetylated tail, against 3% on a bare one."
+    ]
+   }
+  },
+  {
+   "id": "cel-histone-modifications-2",
+   "unit": "chromosomes-chromatin",
+   "topic": "histone-modifications",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the scrambled tail show?",
+   "stimulus": "histone-modifications-s1",
+   "options": [
+    "That HP1 needs an acetyl group as well as three methyl groups",
+    "That the beads hold back HP1 whatever is fixed to them",
+    "That HP1 needs the right amino acids around the mark",
+    "That HP1 binds the bead directly when the tail is out of order"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Readers recognize a mark in its place. That is how the same group can mean different things at different lysines.",
+    "options": [
+     "No tail here carried both, so the test does not address it.",
+     "Then all four samples would hold it.",
+     "Right: three methyl groups in the wrong surroundings hold only 4%.",
+     "It binds at 4%, about the same as background."
+    ]
+   }
+  },
+  {
+   "id": "cel-histone-modifications-3",
+   "unit": "chromosomes-chromatin",
+   "topic": "histone-modifications",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times better is HP1 held by the tail with three methyl groups on K9 than by the tail with no marks?",
+   "stimulus": "histone-modifications-s1",
+   "why": {
+    "correct": "$\\frac{58}{2} = 29$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      58,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 56,
+      "why": "That is the difference. A ratio tells you how many times better."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-histone-modifications-4",
+   "unit": "chromosomes-chromatin",
+   "topic": "histone-modifications",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A tail is made with K9 changed to alanine, which has no nitrogen to carry a mark. What do you expect?",
+   "stimulus": "histone-modifications-s1",
+   "options": [
+    "HP1 binds as well as before, since the tail is still there",
+    "Protein B binds best, since alanine looks like acetylated lysine",
+    "Both bind well, since the change removes a positive charge",
+    "Neither binds above background, even if the writers are present"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Changing the lysine takes away the place for both marks at once.",
+    "options": [
+     "A tail without the mark holds only about 2%.",
+     "Alanine is short and has nothing like an acetyl group.",
+     "Loss of charge alone is not what either reader detects.",
+     "Right: with no lysine at that place, there is nothing to mark."
+    ]
+   }
+  },
+  {
+   "id": "cel-histone-modifications-5",
+   "unit": "chromosomes-chromatin",
+   "topic": "histone-modifications",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which row shows that the HAT must do its reaction, and not just be there?",
+   "stimulus": "histone-modifications-s2",
+   "options": [
+    "The row with no HAT",
+    "The row with a changed active site",
+    "The row with a change far from the active site",
+    "The row with the usual form"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "An enzyme can also act as a building block that others hold on to. A form that is present but inactive tells the two roles apart.",
+    "options": [
+     "It shows that the protein is needed, but not whether its reaction is.",
+     "Right: the protein is there in full, but the mark and the RNA are both low.",
+     "This one shows that a change to the protein does not always break it.",
+     "It is the reference that the others are compared with."
+    ]
+   }
+  },
+  {
+   "id": "cel-histone-modifications-6",
+   "unit": "chromosomes-chromatin",
+   "topic": "histone-modifications",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the job of the row with the change far from the active site?",
+   "stimulus": "histone-modifications-s2",
+   "options": [
+    "To show that not every change in the protein causes the loss",
+    "To show how much RNA the gene makes before copper is added",
+    "To show that acetyl groups can be added without an enzyme",
+    "To show that the gene needs more than one HAT before it is turned on"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It is a control for the act of changing the protein.",
+    "options": [
+     "Right: this change is harmless, so the loss is tied to the active site.",
+     "No row was measured without copper.",
+     "This form of the enzyme still works.",
+     "One HAT was changed at a time, so the rows do not test that."
+    ]
+   }
+  },
+  {
+   "id": "cel-histone-modifications-7",
+   "unit": "chromosomes-chromatin",
+   "topic": "histone-modifications",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A classmate says: \"Acetyl groups cause the RNA to be made.\" What would strengthen that claim most?",
+   "stimulus": "histone-modifications-s2",
+   "options": [
+    "Measuring the RNA again in the strain with no HAT",
+    "Showing that acetyl and RNA are both high at many other genes",
+    "Changing the lysines of H3 so they cannot be acetylated, with the HAT intact",
+    "Adding twice as much copper to the usual strain"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The enzyme might work through some other protein. Changing the place where the mark goes is a more direct test.",
+    "options": [
+     "That repeats a result you have.",
+     "That is again a link, and it could run in either direction.",
+     "Right: HATs act on other proteins too. This tests the histone mark itself.",
+     "That tests the signal, not the mark."
+    ]
+   }
+  },
+  {
+   "id": "cel-histone-modifications-8",
+   "unit": "chromosomes-chromatin",
+   "topic": "histone-modifications",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Divide by \"any H3\" to correct for the number of nucleosomes. What is the corrected acetylation at gene P?",
+   "stimulus": "histone-modifications-s3",
+   "why": {
+    "correct": "$\\frac{7.2}{2.4} = 3.0$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      7.2,
+      2.4
+     ]
+    },
+    "prob": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "value": 7.2,
+      "why": "That is the raw signal. A region with more nucleosomes gives more signal even if each carries the same marks."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-histone-modifications-9",
+   "unit": "chromosomes-chromatin",
+   "topic": "histone-modifications",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "After the same correction, how many times more acetylated is H3 at gene P than at gene R?",
+   "stimulus": "histone-modifications-s3",
+   "why": {
+    "correct": "Gene P: 3.0. Gene R: $\\frac{3.6}{4.5} = 0.80$. The ratio is $\\frac{3.0}{0.80} = 3.75$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        7.2,
+        2.4
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        3.6,
+        4.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That compares the raw signals. Correct each one for its H3 first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-histone-modifications-10",
+   "unit": "chromosomes-chromatin",
+   "topic": "histone-modifications",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which gene is most likely silent and packed?",
+   "stimulus": "histone-modifications-s3",
+   "options": [
+    "P, because it has the fewest nucleosomes of the three",
+    "Q, because its H3 is rich in methyl groups on K9",
+    "R, because it has less acetylated H3 than P",
+    "P, because its acetyl groups hold the DNA more tightly"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Look for the pattern: little acetylation, much K9 methylation, many nucleosomes.",
+    "options": [
+     "Few nucleosomes go along with open chromatin.",
+     "Right: this is the mark that HP1 reads.",
+     "It has far more than Q and hardly any methyl groups on K9.",
+     "Acetyl groups take away positive charge, which loosens the hold."
+    ]
+   }
+  },
+  {
+   "id": "cel-histone-modifications-11",
+   "unit": "chromosomes-chromatin",
+   "topic": "histone-modifications",
+   "type": "single",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does adding an acetyl group do to a lysine in a histone tail?",
+   "options": [
+    "It removes its positive charge",
+    "It adds a second positive charge",
+    "It gives it a negative charge",
+    "It cuts the tail at that lysine"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Acetylated lysine is neutral.",
+    "options": [
+     "Right: so the tail holds the negative DNA less tightly.",
+     "The nitrogen loses its charge.",
+     "That is what a phosphate group does.",
+     "The chain stays whole. Marks sit on side chains."
+    ]
+   }
+  },
+  {
+   "id": "cel-histone-modifications-12",
+   "unit": "chromosomes-chromatin",
+   "topic": "histone-modifications",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The tail of one H4 has 8 positively charged side chains. An enzyme acetylates 3 of its lysines. What is the charge from these side chains on both H4 tails of a nucleosome together?",
+   "why": {
+    "correct": "Each tail drops from +8 to +5. A nucleosome has two copies of H4, so $2 \\times 5 = +10$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "sub",
+       "args": [
+        8,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "That is one tail. A nucleosome has two copies of each core histone."
+     },
+     {
+      "value": 16,
+      "why": "That is the charge before any lysine is acetylated."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-histone-modifications-13",
+   "unit": "chromosomes-chromatin",
+   "topic": "histone-modifications",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "One lysine can be bare, acetylated, or carry one, two or three methyl groups. How many different combinations can three such lysines on one tail have?",
+   "why": {
+    "correct": "Each lysine has 5 states, chosen separately: $5 \\times 5 \\times 5 = 125$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      5,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 15,
+      "why": "That adds the states. The choice at each lysine combines with each choice at the others, so multiply."
+     },
+     {
+      "value": 8,
+      "why": "That allows only two states for each lysine."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-histone-modifications-14",
+   "unit": "chromosomes-chromatin",
+   "topic": "histone-modifications",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Compare acetylation and methylation of histone lysines. Which statement is right? Select all that apply.",
+   "options": [
+    "Methylation makes the lysine neutral, as acetylation does",
+    "Methylation of any lysine in H3 silences the gene",
+    "Both can be removed by enzymes",
+    "Both work by breaking the DNA away from the core"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Acetylation acts partly through charge. Methylation acts through the proteins that read it.",
+    "options": [
+     "A lysine with three methyl groups is still positively charged.",
+     "Three methyl groups on K9 go with silence. Three on K4 go with the start of active genes.",
+     "Right: deacetylases remove acetyl groups, and demethylases remove methyl groups.",
+     "Neither cuts or removes DNA. They change charge or bring in other proteins."
+    ]
+   }
+  },
+  {
+   "id": "cel-histone-modifications-15",
+   "unit": "chromosomes-chromatin",
+   "topic": "histone-modifications",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A drug blocks histone deacetylases. HATs go on working. What happens over the next hours?",
+   "options": [
+    "Acetyl groups disappear from the histones",
+    "Nothing changes, because the HATs are not affected",
+    "Methyl groups build up in place of the acetyl groups",
+    "Acetyl groups build up, and some silent genes become active"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Marks turn over. Blocking the eraser raises the mark, much as plugging a drain raises the water.",
+    "options": [
+     "That would happen if the HATs were blocked.",
+     "The level of a mark depends on adding and removing. One of the two has stopped.",
+     "A lysine that keeps its acetyl group has no room for methyl groups.",
+     "Right: the mark is still added and no longer removed."
+    ]
+   }
+  },
+  {
+   "id": "cel-histone-modifications-16",
+   "unit": "chromosomes-chromatin",
+   "topic": "histone-modifications",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Packed chromatin can spread along a chromosome. Complete the steps.",
+   "why": {
+    "correct": "A reader that brings its own writer makes a mark spread."
+   },
+   "specific": {
+    "frame": "HP1 binds a nucleosome that carries ___. It brings along an enzyme that ___. So the ___ nucleosome gets the mark, and more HP1 can bind.",
+    "slots": {
+     "a": {
+      "label": "Mark",
+      "options": [
+       "three methyl groups on K9 of H3",
+       "acetyl groups on K9 of H3"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That mark is read by bromodomains, not by HP1."
+      }
+     },
+     "b": {
+      "label": "Enzyme",
+      "options": [
+       "adds the same mark",
+       "removes the same mark",
+       "cuts the DNA"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Then the packed region would shrink.",
+       "2": "No cutting is involved."
+      }
+     },
+     "c": {
+      "label": "Which one",
+      "options": [
+       "next",
+       "same"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It already has the mark. Spreading means reaching a new one."
+      }
+     }
+    },
+    "model": "HP1 binds a nucleosome that carries three methyl groups on K9 of H3. It brings along an enzyme that adds the same mark. So the next nucleosome gets the mark, and more HP1 can bind."
+   }
+  },
+  {
+   "id": "cel-histone-modifications-17",
+   "unit": "chromosomes-chromatin",
+   "topic": "histone-modifications",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What could stop such a mark from spreading into an active gene?",
+   "options": [
+    "A long stretch of DNA without any histone genes in it",
+    "A region where K9 of H3 is kept acetylated",
+    "A second copy of HP1 bound to the packed side",
+    "A shorter linker between the nucleosomes at the edge"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The two marks compete for the same nitrogen. Some boundaries in chromosomes work in this way.",
+    "options": [
+     "The mark sits on histone proteins, wherever their genes are.",
+     "Right: an acetylated lysine cannot be methylated, so the chain of steps breaks there.",
+     "More HP1 would help the packing along.",
+     "Closer nucleosomes would make the next step easier."
+    ]
+   }
+  }
+ ]
+}
