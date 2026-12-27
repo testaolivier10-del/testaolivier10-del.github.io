@@ -2233,6 +2233,133 @@
    ]
   },
   {
+   "id": "death-curve",
+   "term": "death curve",
+   "aliases": [
+    "death curves"
+   ],
+   "taughtIn": "heat-killing-kinetics",
+   "dependsOn": [
+    "bactericidal"
+   ]
+  },
+  {
+   "id": "d-value",
+   "term": "D value",
+   "aliases": [
+    "D values",
+    "D-value",
+    "D-values",
+    "decimal reduction time"
+   ],
+   "taughtIn": "heat-killing-kinetics",
+   "dependsOn": [
+    "death-curve"
+   ]
+  },
+  {
+   "id": "log-reduction",
+   "term": "log reduction",
+   "aliases": [
+    "log reductions"
+   ],
+   "taughtIn": "heat-killing-kinetics",
+   "dependsOn": []
+  },
+  {
+   "id": "z-value",
+   "term": "z value",
+   "aliases": [
+    "z values",
+    "z-value"
+   ],
+   "taughtIn": "heat-killing-kinetics",
+   "dependsOn": [
+    "d-value"
+   ]
+  },
+  {
+   "id": "twelve-d-process",
+   "term": "12D process",
+   "aliases": [
+    "12D"
+   ],
+   "taughtIn": "heat-killing-kinetics",
+   "dependsOn": [
+    "d-value"
+   ]
+  },
+  {
+   "id": "promoter",
+   "term": "promoter",
+   "aliases": [],
+   "taughtIn": "bacterial-gene-expression",
+   "dependsOn": []
+  },
+  {
+   "id": "operator",
+   "term": "operator",
+   "aliases": [],
+   "taughtIn": "bacterial-gene-expression",
+   "dependsOn": []
+  },
+  {
+   "id": "operon",
+   "term": "operon",
+   "aliases": [],
+   "taughtIn": "bacterial-gene-expression",
+   "dependsOn": [
+    "promoter"
+   ]
+  },
+  {
+   "id": "polycistronic-mrna",
+   "term": "polycistronic mRNA",
+   "aliases": [],
+   "taughtIn": "bacterial-gene-expression",
+   "dependsOn": [
+    "operon"
+   ]
+  },
+  {
+   "id": "repressor",
+   "term": "repressor",
+   "aliases": [
+    "repressor protein"
+   ],
+   "taughtIn": "bacterial-gene-expression",
+   "dependsOn": [
+    "operator"
+   ]
+  },
+  {
+   "id": "inducer",
+   "term": "inducer",
+   "aliases": [],
+   "taughtIn": "bacterial-gene-expression",
+   "dependsOn": [
+    "repressor"
+   ]
+  },
+  {
+   "id": "catabolite-repression",
+   "term": "catabolite repression",
+   "aliases": [],
+   "taughtIn": "bacterial-gene-expression",
+   "dependsOn": [
+    "operon"
+   ]
+  },
+  {
+   "id": "sigma-factor",
+   "term": "sigma factor",
+   "aliases": [],
+   "taughtIn": "bacterial-gene-expression",
+   "dependsOn": [
+    "promoter"
+   ]
+  },
+  {
    "id": "colonization",
    "term": "colonization",
    "aliases": [
@@ -2572,6 +2699,15 @@
    ],
    "taughtIn": "epidemiology-measures",
    "dependsOn": []
+  },
+  {
+   "id": "kochs-postulates",
+   "term": "Koch's postulates",
+   "aliases": [],
+   "taughtIn": "kochs-postulates",
+   "dependsOn": [
+    "causative-agent"
+   ]
   },
   {
    "id": "causative-agent",
