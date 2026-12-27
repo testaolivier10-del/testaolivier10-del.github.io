@@ -1,0 +1,51 @@
+<p>A cell cannot send for groceries. When amino acids run out, it takes apart some of its own cytosol and uses the pieces. It does not do this at random spots in the open. It wraps the material in membrane first and lets a lysosome do the cutting. This is <b>autophagy</b>, "self-eating".</p>
+
+<h2>A sac with two membranes</h2>
+<p>Most vesicles pinch off from a membrane that already exists. Autophagy starts differently. A small flat sac appears, often next to the ER, and grows into a cup called the <b>phagophore</b>. The cup closes around whatever is inside it. The result is an <b>autophagosome</b>, about 0.5 to 1.5 µm wide, with <i>two</i> membranes.</p>
+<figure id="fig-steps" data-fig="autophagy-steps"><figcaption>The outer membrane fuses with the lysosome. The inner membrane is digested along with the cargo.</figcaption></figure>
+<p>Then SNAREs fuse the outer membrane with a lysosome. The enzymes break the cargo down, and transporters carry amino acids, sugars and lipids back to the cytosol.</p>
+
+<h2>How yeast gave it away</h2>
+<p>For a long time autophagy was hard to study because it leaves no trace: the cargo is digested as soon as it arrives. In the early 1990s Yoshinori Ohsumi and his group used yeast that lacked the proteases of the vacuole, the yeast version of a lysosome. When these cells starved, the vacuole filled with little sacs of cytosol within hours. The last step was blocked, so the flow became visible.</p>
+<p>Now the group could search for mutants in which <i>no</i> sacs piled up. That led to the <b>ATG genes</b>. Humans have close relatives of most of them.</p>
+<div class="worked">
+<p><b>Worked problem: use a trap to place a gene.</b> Starved yeast with no vacuole proteases collect 15 sacs per section. A new mutation, called m7, is added to these cells, and the count is 1. The same mutation in fed cells changes nothing. Where does the gene act?</p>
+<p><b>1. Know the trap.</b> Without proteases, sacs that arrive stay. The count shows arrivals.</p>
+<p><b>2. Read the result.</b> With m7 almost none arrive. So the gene acts before delivery to the vacuole.</p>
+<p><b>3. List what is still open.</b> The cup may not form, may not close, or may not fuse.</p>
+<p><b>4. Pick the next test.</b> Look in the cytosol. Closed sacs waiting there would point to fusion. If there are none, the fault is earlier.</p>
+</div>
+
+<h2>LC3 and the trouble with levels</h2>
+<p>One ATG protein is a handy marker. In animals it is called <b>LC3</b>. The free form, LC3-I, floats in the cytosol. During autophagy it is joined to a lipid in the growing cup and is then called LC3-II. The two run at different places on a gel, so a western blot shows how much sits in the membrane.</p>
+<p>Now the catch. Some LC3-II sits on the inner membrane and is digested in the lysosome. So its level depends on two things: how fast autophagosomes form and how fast they are cleared. High LC3-II can mean a busy path or a blocked one.</p>
+<p>The way out is to measure <b>autophagic flux</b>. Split each sample, block the lysosome in one half with bafilomycin for a short time, and compare. What the drug saves is what would have been cleared.</p>
+<figure id="fig-flux" data-fig="autophagy-flux"><figcaption>Invented data. Starved cells and drug-treated cells both have more LC3-II than fed cells. Only the starved cells clear more.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: which drug really speeds autophagy up?</b> LC3-II without and with bafilomycin is 8 and 20 in control cells, 30 and 33 with drug S, and 12 and 44 with drug V.</p>
+<p><b>1. Subtract within each pair:</b> control 12, drug S 3, drug V 32.</p>
+<p><b>2. Compare with the control:</b> drug S has $\frac{3}{12} = 0.25$ times the flux. Drug V has $\frac{32}{12} = 2.7$ times.</p>
+<p><b>3. Conclude:</b> drug V speeds autophagy up. Drug S blocks the end of the path, although it gives the higher level of LC3-II.</p>
+<p><b>4. Ask for a second method.</b> The receptor p62 is digested too, so it should fall with drug V and rise with drug S.</p>
+</div>
+
+<h2>Picking the cargo</h2>
+<p>In hunger, autophagy takes mostly whatever is near. At other times it is choosy. An <b>autophagy receptor</b> such as p62 has two hands. One holds ubiquitin on the cargo and the other holds LC3 in the cup.</p>
+<table class="compare">
+<thead><tr><th></th><th>Proteasome</th><th>Autophagy</th></tr></thead>
+<tbody>
+<tr><th>Takes</th><td>One unfolded chain at a time</td><td>Cytosol, clumps, whole organelles</td></tr>
+<tr><th>Where</th><td>Cytosol and nucleus</td><td>Ends in the lysosome</td></tr>
+<tr><th>pH</th><td>About 7.2</td><td>About 4.7</td></tr>
+<tr><th>Mark</th><td>Ubiquitin chain</td><td>Ubiquitin and other marks, or none in hunger</td></tr>
+</tbody>
+</table>
+<p>The best studied case is <b>mitophagy</b>, the removal of damaged mitochondria. A healthy mitochondrion keeps importing a kinase called PINK1 and destroying it. Import needs the membrane potential. When the potential is lost, PINK1 stays on the outer surface. It brings in Parkin, a ubiquitin ligase, which covers the mitochondrion with ubiquitin. Receptors and LC3 do the rest. People who inherit faults in both copies of the gene for PINK1 or Parkin can develop Parkinson disease early in life.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Reading a level as a flow.</b> Compare with and without a lysosome blocker.</li>
+<li><b>Mixing up phagocytosis and autophagy.</b> Phagocytosis takes in cargo from outside, wrapped in one membrane. Autophagy takes cargo from the cell's own cytosol, wrapped in two.</li>
+<li><b>Thinking of autophagy only as a way to die.</b> Most of the time it keeps cells alive.</li>
+<li><b>Forgetting the inner membrane.</b> It has to be broken before the cargo can be digested.</li>
+</ul>

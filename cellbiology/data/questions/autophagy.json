@@ -1,0 +1,679 @@
+{
+ "stimuli": {
+  "autophagy-s1": {
+   "kind": "quantitative",
+   "title": "Is autophagy up, or is it stuck?",
+   "text": "Cells are kept for 2 hours under four conditions, with or without bafilomycin, which stops lysosomes from digesting. LC3-II is measured on a western blot and divided by a loading control.",
+   "invented": true,
+   "table": {
+    "caption": "LC3-II levels (invented data for practice)",
+    "cols": [
+     "Condition",
+     "LC3-II without bafilomycin",
+     "LC3-II with bafilomycin"
+    ],
+    "rows": [
+     [
+      "Fed",
+      "11",
+      "24"
+     ],
+     [
+      "Starved",
+      "17",
+      "62"
+     ],
+     [
+      "Fed, with drug X",
+      "50",
+      "51"
+     ],
+     [
+      "Starved, no ULK1",
+      "10",
+      "22"
+     ]
+    ]
+   }
+  },
+  "autophagy-s2": {
+   "kind": "quantitative",
+   "title": "Finding autophagy in yeast",
+   "text": "In yeast the vacuole does the work of a lysosome. Cells starve for 4 hours in a medium without nitrogen. Small sacs of cytosol inside the vacuole are counted by microscope, and survival is checked after 6 days without nitrogen.",
+   "invented": true,
+   "table": {
+    "caption": "Yeast without nitrogen (invented data for practice)",
+    "cols": [
+     "Cells",
+     "Sacs in the vacuole (per section)",
+     "Alive after 6 days (%)"
+    ],
+    "rows": [
+     [
+      "Unchanged, fed",
+      "0",
+      "Not tested"
+     ],
+     [
+      "Unchanged, starved",
+      "0.3",
+      "84"
+     ],
+     [
+      "No vacuole proteases, starved",
+      "13",
+      "31"
+     ],
+     [
+      "No ATG1, starved",
+      "0",
+      "9"
+     ],
+     [
+      "No proteases and no ATG1, starved",
+      "0",
+      "8"
+     ]
+    ]
+   }
+  },
+  "autophagy-s3": {
+   "kind": "quantitative",
+   "title": "Mitochondria that change color",
+   "text": "A protein pair, one green and one red, is fixed to the outside of mitochondria. Green goes dark in acid and red does not. So mitochondria in the cytosol look yellow, and mitochondria in a lysosome look red. A drug that destroys the membrane potential of mitochondria is added for 12 hours.",
+   "invented": true,
+   "table": {
+    "caption": "Color of mitochondria (invented data for practice)",
+    "cols": [
+     "Cells",
+     "Drug",
+     "Mitochondria that look red (%)"
+    ],
+    "rows": [
+     [
+      "Unchanged",
+      "None",
+      "3"
+     ],
+     [
+      "Unchanged",
+      "Yes",
+      "36"
+     ],
+     [
+      "No PINK1",
+      "Yes",
+      "4"
+     ],
+     [
+      "Unchanged, with bafilomycin",
+      "Yes",
+      "2"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-autophagy-1",
+   "unit": "vesicle-traffic",
+   "topic": "autophagy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times larger is the amount of LC3-II cleared in starved cells than in fed cells?",
+   "stimulus": "autophagy-s1",
+   "why": {
+    "correct": "Bafilomycin saves the LC3-II that would have been digested. Starved: 62 − 17 = 45. Fed: 24 − 11 = 13. $\\frac{45}{13} = 3.5$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        62,
+        17
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        24,
+        11
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        17,
+        11
+       ]
+      },
+      "why": "That compares the levels without bafilomycin. Levels do not show how much was digested."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        62,
+        24
+       ]
+      },
+      "why": "Take away the level without bafilomycin first. The difference is what was cleared."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-autophagy-2",
+   "unit": "vesicle-traffic",
+   "topic": "autophagy",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does drug X most likely do?",
+   "stimulus": "autophagy-s1",
+   "options": [
+    "It starts more autophagy, as starvation does",
+    "It stops the cells from making LC3",
+    "It stops the lysosome from clearing LC3-II",
+    "It speeds up digestion in the lysosome"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A high level can mean more coming in or less going out. The test with bafilomycin tells them apart.",
+    "options": [
+     "Then bafilomycin would raise LC3-II much further.",
+     "LC3-II is high with the drug, so LC3 is there.",
+     "Right: LC3-II is high, and bafilomycin adds almost nothing, so nothing was being cleared.",
+     "Faster digestion would lower LC3-II without bafilomycin."
+    ]
+   }
+  },
+  {
+   "id": "cel-autophagy-3",
+   "unit": "vesicle-traffic",
+   "topic": "autophagy",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the cells without ULK1 show?",
+   "stimulus": "autophagy-s1",
+   "options": [
+    "That ULK1 is needed to keep cells alive",
+    "That starvation needs ULK1 to raise autophagy",
+    "That ULK1 breaks down LC3-II in the lysosomes of fed cells",
+    "That bafilomycin works through ULK1"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "ULK1 is a protein kinase that starts the process when food runs low. With no start signal, starvation changes little.",
+    "options": [
+     "Survival was not measured.",
+     "Right: without it, starved cells clear 12 units, about as few as fed cells.",
+     "Then LC3-II would pile up without it.",
+     "The drug still raises LC3-II in these cells."
+    ]
+   }
+  },
+  {
+   "id": "cel-autophagy-4",
+   "unit": "vesicle-traffic",
+   "topic": "autophagy",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A report says: \"Drug X raises LC3-II almost fivefold, so it is a strong activator of autophagy.\" What test would you ask for first?",
+   "stimulus": "autophagy-s1",
+   "options": [
+    "The same blot with and without bafilomycin",
+    "The same blot with twice as much drug X",
+    "A blot for LC3-II in cells from another species",
+    "A count of cells after a week with the drug"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "One level at one time is a snapshot. Autophagy is a flow.",
+    "options": [
+     "Right: it shows whether more is cleared or less.",
+     "A stronger rise in LC3-II would have the same two meanings.",
+     "A new species would repeat the same open question.",
+     "Cell number does not show where in the path the drug acts."
+    ]
+   }
+  },
+  {
+   "id": "cel-autophagy-5",
+   "unit": "vesicle-traffic",
+   "topic": "autophagy",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why were cells without vacuole proteases so useful for finding autophagy?",
+   "stimulus": "autophagy-s2",
+   "options": [
+    "They make more sacs than other cells do when starved",
+    "They live longer when they are starved",
+    "They have a larger vacuole to look into",
+    "They let the sacs pile up where they can be seen"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Block the last step and a hidden flow becomes visible. This is how the yeast work on autophagy began.",
+    "options": [
+     "The number that arrive need not be higher. Fewer are taken apart.",
+     "They live less long: 31% against 84%.",
+     "The size of the vacuole is not in the data.",
+     "Right: in unchanged cells the sacs are digested almost as fast as they arrive."
+    ]
+   }
+  },
+  {
+   "id": "cel-autophagy-6",
+   "unit": "vesicle-traffic",
+   "topic": "autophagy",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the last row show?",
+   "stimulus": "autophagy-s2",
+   "options": [
+    "That ATG1 makes the vacuole proteases",
+    "That ATG1 is needed before the sacs reach the vacuole",
+    "That sacs form but are digested in another place",
+    "That proteases are needed to form the sacs"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The missing proteases act as a trap. If nothing collects in the trap, an earlier step has failed.",
+    "options": [
+     "Unchanged cells and cells with no ATG1 were not tested for proteases here.",
+     "Right: with no proteases, any sacs that arrived would be seen, and there are none.",
+     "Then they would still have to form. This test sees none in the vacuole and cannot count them elsewhere.",
+     "Cells with no proteases alone have 13 sacs."
+    ]
+   }
+  },
+  {
+   "id": "cel-autophagy-7",
+   "unit": "vesicle-traffic",
+   "topic": "autophagy",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Cells with no proteases form sacs but still die early without nitrogen. What does this suggest?",
+   "stimulus": "autophagy-s2",
+   "options": [
+    "The use of autophagy lies in the building blocks it frees",
+    "The sacs are poisonous to starving yeast cells",
+    "Autophagy has no role in surviving starvation",
+    "The proteases of the vacuole kill cells that are starving"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Autophagy is recycling. The amino acids that come out are the point.",
+    "options": [
+     "Right: wrapping up proteins does not help if they are not broken down into amino acids.",
+     "Nothing here shows harm from the sacs, and cells without sacs die even sooner.",
+     "Cells that cannot do it at all survive worst, at 9%.",
+     "Cells that have the proteases survive best."
+    ]
+   }
+  },
+  {
+   "id": "cel-autophagy-8",
+   "unit": "vesicle-traffic",
+   "topic": "autophagy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times more of the unchanged cells survived than cells with no ATG1?",
+   "stimulus": "autophagy-s2",
+   "why": {
+    "correct": "$\\frac{84}{9} = 9.3$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      84,
+      9
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 75,
+      "why": "That is the difference in percentage points."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-autophagy-9",
+   "unit": "vesicle-traffic",
+   "topic": "autophagy",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does a change from yellow to red tell you?",
+   "stimulus": "autophagy-s3",
+   "options": [
+    "The mitochondrion has taken up more oxygen",
+    "The red protein is made faster than the green one",
+    "The mitochondrion has reached an acidic lysosome",
+    "The mitochondrion has lost its outer membrane"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The pair reports arrival. It does not need a snapshot of how many sacs there are.",
+    "options": [
+     "The dye pair responds to acid and not to oxygen.",
+     "They are one linked pair, made together.",
+     "Right: acid turns the green off and leaves the red.",
+     "The pair sits on that membrane, so both colors would go."
+    ]
+   }
+  },
+  {
+   "id": "cel-autophagy-10",
+   "unit": "vesicle-traffic",
+   "topic": "autophagy",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the role of PINK1 in this process?",
+   "stimulus": "autophagy-s3",
+   "options": [
+    "It destroys the membrane potential",
+    "It marks damaged mitochondria for removal",
+    "It pumps protons into the lysosome",
+    "It repairs the membrane of damaged mitochondria"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "PINK1 is imported and destroyed in healthy mitochondria. When the potential is gone, it stays on the surface and calls in Parkin, which adds ubiquitin.",
+    "options": [
+     "The drug does that, with or without PINK1.",
+     "Right: with the drug but without PINK1, only 4% reach lysosomes.",
+     "Then red would be missing for every kind of cargo. A proton pump does this job.",
+     "Then more of them would be removed without it, not fewer."
+    ]
+   }
+  },
+  {
+   "id": "cel-autophagy-11",
+   "unit": "vesicle-traffic",
+   "topic": "autophagy",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "With bafilomycin only 2% look red. Can you conclude that the mitochondria stayed in the cytosol?",
+   "stimulus": "autophagy-s3",
+   "options": [
+    "Yes, because red shows each one that was wrapped up",
+    "Yes, because bafilomycin stops PINK1 from working",
+    "No, because the drug destroys the red protein",
+    "No, because without acid green stays on in the lysosome too"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ask what the reporter really senses. When you change that very thing, the reporter goes blind.",
+    "options": [
+     "Red shows acid, not wrapping.",
+     "The drug blocks a proton pump. PINK1 is not its target.",
+     "Yellow is still seen, so red is still made and lit.",
+     "Right: the reporter needs acid, so here it cannot tell the two places apart."
+    ]
+   }
+  },
+  {
+   "id": "cel-autophagy-12",
+   "unit": "vesicle-traffic",
+   "topic": "autophagy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What percent of the removal caused by the drug depends on PINK1? Take the 3% without the drug as background.",
+   "stimulus": "autophagy-s3",
+   "why": {
+    "correct": "The drug raises red from 3 to 36, a rise of 33. Without PINK1 it is 4, so 36 − 4 = 32 is lost. $\\frac{32}{33} = 97\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        36,
+        4
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        36,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        32,
+        36
+       ]
+      },
+      "why": "Take the background of 3 away from the 36 before you divide."
+     },
+     {
+      "value": 32,
+      "why": "That is the loss in percentage points. Divide it by the rise of 33."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-autophagy-13",
+   "unit": "vesicle-traffic",
+   "topic": "autophagy",
+   "type": "specific",
+   "practice": "3",
+   "level": "recall",
+   "diff": 1,
+   "q": "Follow the steps of autophagy.",
+   "why": {
+    "correct": "Closing a cup gives a sac within a sac."
+   },
+   "specific": {
+    "frame": "A cup-shaped membrane, the ___, grows around the cargo. It closes into an ___ with ___ membranes. This fuses with a lysosome.",
+    "slots": {
+     "a": {
+      "label": "The cup",
+      "options": [
+       "phagophore",
+       "coated pit"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That forms at the plasma membrane in endocytosis."
+      }
+     },
+     "b": {
+      "label": "The closed sac",
+      "options": [
+       "autophagosome",
+       "early endosome"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That receives cargo from outside the cell."
+      }
+     },
+     "c": {
+      "label": "Number of membranes",
+      "options": [
+       "two",
+       "one"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A cup that closes around something always leaves an inner and an outer membrane."
+      }
+     }
+    },
+    "model": "A cup-shaped membrane, the phagophore, grows around the cargo. It closes into an autophagosome with two membranes. This fuses with a lysosome."
+   }
+  },
+  {
+   "id": "cel-autophagy-14",
+   "unit": "vesicle-traffic",
+   "topic": "autophagy",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "An autophagosome fuses with a lysosome. Which membrane is broken down with the cargo?",
+   "options": [
+    "The inner one",
+    "The outer one",
+    "The membrane of the lysosome",
+    "Neither of the two"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Fusion joins the two membranes that touch. The inner one never touches the lysosome’s membrane.",
+    "options": [
+     "Right: the outer membrane joins the lysosome, so the inner one is left inside with the enzymes.",
+     "It becomes part of the membrane of the lysosome.",
+     "Its proteins carry many sugars that protect it from its own enzymes.",
+     "The cargo could not be digested if the inner membrane stayed whole."
+    ]
+   }
+  },
+  {
+   "id": "cel-autophagy-15",
+   "unit": "vesicle-traffic",
+   "topic": "autophagy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A liver cell has 3000 µm<sup>3</sup> of cytosol. An autophagosome holds 0.50 µm<sup>3</sup>. How many autophagosomes would it take to recycle 1.0% of the cytosol?",
+   "why": {
+    "correct": "1.0% of 3000 is 30 µm<sup>3</sup>. $\\frac{30}{0.50} = 60$ autophagosomes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        3000,
+        0.01
+       ]
+      },
+      0.5
+     ]
+    },
+    "prob": false,
+    "rel": 0.01,
+    "mistakes": [
+     {
+      "value": 6000,
+      "why": "That would recycle the whole cytosol. Take 1.0% first."
+     },
+     {
+      "value": 15,
+      "why": "That multiplies by 0.50. Divide by the volume of one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-autophagy-16",
+   "unit": "vesicle-traffic",
+   "topic": "autophagy",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which jobs can autophagy do that a proteasome does not do? Select all that apply.",
+   "options": [
+    "Remove a whole damaged mitochondrion",
+    "Break down one short-lived protein with a ubiquitin chain",
+    "Remove a large clump of protein",
+    "Cut proteins into pieces in the cytosol at pH 7.2"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Proteasomes take single, unfolded chains. Autophagy takes things by the sackful.",
+    "options": [
+     "Right: an organelle cannot be threaded into a proteasome.",
+     "Not right: this is the everyday work of the proteasome.",
+     "Right: large clumps do not fit the narrow opening of a proteasome.",
+     "Not right: the proteasome does this. Autophagy ends in the acid of the lysosome."
+    ]
+   }
+  },
+  {
+   "id": "cel-autophagy-17",
+   "unit": "vesicle-traffic",
+   "topic": "autophagy",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Mice that lack one ATG gene look healthy at birth and most die within a day. What is the best explanation?",
+   "options": [
+    "Autophagy is needed to form the organs of the embryo",
+    "Autophagy is needed to break down the food in the gut",
+    "Autophagy supplies nutrients between birth and good milk supply",
+    "Autophagy is needed to take the first breath of air"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Birth is a short famine. The need shows only when food stops.",
+    "options": [
+     "The mice are born with their organs formed.",
+     "Digestive enzymes in the gut do that, outside the cells.",
+     "Right: the supply through the placenta stops suddenly, and tissues must live on their own reserves.",
+     "The mice breathe. They run low on amino acids and energy."
+    ]
+   }
+  }
+ ]
+}
