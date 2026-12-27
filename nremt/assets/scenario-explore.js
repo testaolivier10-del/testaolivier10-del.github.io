@@ -314,7 +314,7 @@
     '<radialGradient id="scx-belly" cx=".45" cy=".4" r=".6"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".38"/><stop offset=".7" stop-color="#FFFFFF" stop-opacity=".08"/><stop offset="1" stop-color="#000000" stop-opacity=".12"/></radialGradient>' +
     '<radialGradient id="scx-sheen"><stop offset="0" stop-color="#FFFFFF" stop-opacity="1"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>' +
     '<radialGradient id="scx-light" cx=".42" cy=".45" r=".7"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".16"/><stop offset="1" stop-color="#000000" stop-opacity=".16"/></radialGradient>' +
-    '<pattern id="scx-mot" width="44" height="40" patternUnits="userSpaceOnUse"><path d="M0 8Q8 2 16 9T30 6T44 10M2 8Q6 20 2 30M16 9Q20 18 14 26Q10 34 16 40M30 6Q26 16 32 24Q38 30 34 40M44 10Q40 20 44 30M2 30Q10 24 14 26M14 26Q22 30 32 24M32 24Q38 22 44 30" fill="none" stroke="#7A5C9C" stroke-width="2.6" stroke-linecap="round" opacity=".55"/></pattern>';
+    '<pattern id="scx-mot" width="44" height="40" patternUnits="userSpaceOnUse"><path d="M0 8Q8 2 16 9T30 6T44 10M2 8Q6 20 2 30M16 9Q20 18 14 26Q10 34 16 40M30 6Q26 16 32 24Q38 30 34 40M44 10Q40 20 44 30M2 30Q10 24 14 26M14 26Q22 30 32 24M32 24Q38 22 44 30" fill="none" stroke="#8A5F96" stroke-width="9" stroke-linecap="round" opacity=".16"/><path d="M0 8Q8 2 16 9T30 6T44 10M2 8Q6 20 2 30M16 9Q20 18 14 26Q10 34 16 40M30 6Q26 16 32 24Q38 30 34 40M44 10Q40 20 44 30M2 30Q10 24 14 26M14 26Q22 30 32 24M32 24Q38 22 44 30" fill="none" stroke="#85588F" stroke-width="3.4" stroke-linecap="round" opacity=".24"/></pattern>';
 
   /* what is behind someone sitting or standing: the scene's wall or street, with the ground as a band at the foot */
   function back(kind, W, H, gnd){
@@ -735,21 +735,13 @@
         '<rect x="-' + f1(M.cm * 0.15) + '" y="' + f1(M.cm * 3) + '" width="' + f1(M.cm * 0.3) + '" height="' + f1(M.cm * 3) + '" fill="#9AA4AA"/><rect x="-' + f1(M.cm * 1.1) + '" y="-' + f1(M.cm * 6) + '" width="' + f1(M.cm * 2.2) + '" height="' + f1(M.cm * 1) + '" fill="#E07A2E"/></g></g>');
       var mom = '';
       if(L.set === 'arms' && G.view !== 'up'){
-        var ac = M.cm, w5 = ac * 7.5, sk = '#D9A383', sl = '#B65A6E';
-        // the mother's arms: a darker edge, the colour, and a soft light down the middle, so they read round
-        var limb = function(x0, y0, x1, y1, w, col){ var d = 'M' + f1(x0) + ' ' + f1(y0) + 'L' + f1(x1) + ' ' + f1(y1);
-          return '<path d="' + d + '" stroke="rgba(60,30,20,.3)" stroke-width="' + f1(w + ac * 0.8) + '" stroke-linecap="round"/><path d="' + d + '" stroke="' + col + '" stroke-width="' + f1(w) + '" stroke-linecap="round"/>' +
-            '<path d="' + d + '" stroke="#FFFFFF" stroke-opacity=".16" stroke-width="' + f1(w * 0.4) + '" stroke-linecap="round"/>'; };
-        var hand = function(x, y, rot){ var e = 'stroke="rgba(60,30,20,.3)" stroke-width="' + f1(ac * 0.35) + '"';
-          return '<g transform="translate(' + f1(x) + ' ' + f1(y) + ') rotate(' + rot + ')"><ellipse rx="' + f1(ac * 4.8) + '" ry="' + f1(ac * 4) + '" fill="' + sk + '" ' + e + '/>' +
-            '<path d="M' + f1(ac * 2) + ' ' + f1(-ac * 3.4) + 'Q' + f1(ac * 9) + ' ' + f1(-ac * 3.6) + ' ' + f1(ac * 9) + ' 0Q' + f1(ac * 9) + ' ' + f1(ac * 3.6) + ' ' + f1(ac * 2) + ' ' + f1(ac * 3.4) + 'Z" fill="' + sk + '" ' + e + '/>' +
-            [-1.15, 0, 1.15].map(function(k){ return '<path d="M' + f1(ac * 4.5) + ' ' + f1(k * ac * 1.15) + 'L' + f1(ac * 8.2) + ' ' + f1(k * ac * 1.15) + '" stroke="rgba(120,70,50,.35)" stroke-width="' + f1(ac * 0.25) + '" stroke-linecap="round"/>'; }).join('') +
-            '<ellipse cx="' + f1(ac * 1) + '" cy="' + f1(-ac * 4) + '" rx="' + f1(ac * 3) + '" ry="' + f1(ac * 1.4) + '" fill="' + sk + '" ' + e + ' transform="rotate(25 ' + f1(ac) + ' ' + f1(-ac * 4) + ')"/>' +
-            '<ellipse cx="' + f1(ac * 1.5) + '" cy="' + f1(-ac * 1) + '" rx="' + f1(ac * 3) + '" ry="' + f1(ac * 2) + '" fill="#FFFFFF" fill-opacity=".14"/></g>'; };
-        var ey0 = M.top - ac * 6;
-        under.push('<g transform="' + T + '"><rect x="' + f1(-ac * 30) + '" y="' + f1(M.top - ac * 20) + '" width="' + f1(f.w + ac * 60) + '" height="' + f1(f.h + ac * 30) + '" rx="' + f1(ac * 16) + '" fill="url(#scx-denim)" opacity=".9"/>' +
-          limb(M.hx - ac * 40, ey0 - ac * 10, M.hx, ey0, w5 * 1.25, sl) + limb(M.hx, ey0, M.hx, M.groin + ac * 2, w5, sk) + hand(M.hx, M.groin + ac * 6, 90) + '</g>');
-        mom = limb(f.w + ac * 34, M.umb + ac * 8, f.w + ac * 8, M.umb + ac * 5, w5 * 1.25, sl) + limb(f.w + ac * 8, M.umb + ac * 5, M.hx + ac * 6, M.umb + ac * 1, w5, sk) + hand(M.hx + ac * 2, M.umb, 180);
+        // on his mother's lap, on a soft folded blanket (drawn arms beside a rendered baby looked wrong)
+        var ac = M.cm, bl = -ac * 13, bt = M.top - ac * 7, bw = f.w + ac * 26, bh = f.h + ac * 13, q = function(x, y){ return f1(bl + bw * x) + ' ' + f1(bt + bh * y); };
+        var sheet = 'M' + q(0.06, 0.03) + 'Q' + q(0.5, -0.025) + ' ' + q(0.93, 0.02) + 'Q' + q(1.02, 0.3) + ' ' + q(0.97, 0.55) + 'Q' + q(0.95, 0.8) + ' ' + q(0.985, 0.97) + 'Q' + q(0.6, 1.03) + ' ' + q(0.05, 0.985) + 'Q' + q(-0.02, 0.7) + ' ' + q(0.03, 0.45) + 'Q' + q(0.06, 0.2) + ' ' + q(0.06, 0.03) + 'Z';
+        under.push('<g transform="' + T + '"><path d="' + sheet + '" transform="translate(' + f1(-ac * 0.8) + ' ' + f1(ac * 0.8) + ')" fill="#1C2A3A" opacity=".3"/><path d="' + sheet + '" fill="#F3E9D6"/>' +
+          '<path d="M' + q(0.72, 0.01) + 'Q' + q(0.86, 0.09) + ' ' + q(0.985, 0.2) + 'L' + q(0.93, 0.02) + 'Z" fill="#E2D2B4"/>' +
+          '<path d="M' + q(0.1, 0.12) + 'Q' + q(0.2, 0.3) + ' ' + q(0.09, 0.55) + 'M' + q(0.16, 0.62) + 'Q' + q(0.1, 0.8) + ' ' + q(0.2, 0.94) + 'M' + q(0.9, 0.34) + 'Q' + q(0.82, 0.55) + ' ' + q(0.9, 0.74) + 'M' + q(0.83, 0.82) + 'Q' + q(0.86, 0.9) + ' ' + q(0.78, 0.97) + '" fill="none" stroke="#CDBB99" stroke-width="' + f1(ac * 0.9) + '" stroke-linecap="round" opacity=".55"/>' +
+          '<path d="' + sheet + '" fill="none" stroke="#8FB8C9" stroke-width="' + f1(ac * 0.8) + '"/></g>');
       }
       var fnd0 = J.pure.findings(seen(), { preg: !!St.preg }), site = limbSite(f, fnd0);
       St.site = site;

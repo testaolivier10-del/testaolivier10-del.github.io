@@ -128,7 +128,7 @@
         var a = AGES[St.age], row = R.VITALS[R.rowOf(a.m)];
         if(!needFig(a.fig)) return;
         var knobY = G.H - 64, top = 16, wide = G.wide, colW = wide ? G.W * 0.42 : G.W * 0.46;
-        var f = FG.fig(a.fig), full = (G.H - 70 - top) / (f.h * 0.97), k = full * a.cm / 175;
+        var f = FG.fig(a.fig), full = (knobY - 38 - top) / (f.h * 0.97), k = full * a.cm / 175;
         k = Math.min(k, (colW - 20) / f.w);
         var cx = colW / 2 + 6, cy = knobY - 30 - f.h * 0.97 * k / 2;
         var F = figAt(a.fig, cx, cy, f.w / 2, f.h * 0.485, k);
@@ -271,7 +271,7 @@
         if(!window.NremtBurns){ if(o.need && !St.burnsAsked){ St.burnsAsked = 1; o.need('burns.js', function(){ if(St.tab === 'burns') draw(); setCause(); }); } return; }
         if(!window.LevlBodyFigs || !window.LevlBodyFigs.figs[fname]){ needFig('adult.base'); return; }
         var B = window.NremtBurns && window.NremtBurns.pure, wide = G.wide, ff = window.LevlBodyFigs.figs[fname], fb = window.LevlBodyFigs.figs[fname + '.back'];
-        var gap = wide ? 160 : 18, availW = G.W - gap - 24, topY = wide ? 20 : 56, availH = G.H - topY - (wide ? 20 : 96);
+        var gap = wide ? 160 : 18, availW = G.W - gap - 24, topY = wide ? 20 : 56, availH = G.H - topY - (wide ? 38 : 96);
         var k = Math.min(availH / ff.h, availW / (ff.w * 2)), w = ff.w * k, x0 = (G.W - (w * 2 + gap)) / 2;
         var PATH = { 'head-f': 'head', chest: 'upper', abdomen: 'lower', genitals: 'genitals', 'rarm-f': 'armL', 'larm-f': 'armR', 'rleg-f': 'legL', 'lleg-f': 'legR', 'head-b': 'head', upback: 'upper', lowback: 'lower', 'larm-b': 'armL', 'rarm-b': 'armR', 'lleg-b': 'legL', 'rleg-b': 'legR' };
         var h = [], tp = [];
@@ -289,7 +289,7 @@
             if(r.id === 'genitals') px += 34 * k;
             tp.push({ r: r, x: px, y: py });
           });
-          h.push('<text class="rc2-view" x="' + f1(v[2] + w / 2) + '" y="' + f1(topY + f.h * k + (wide ? -4 : 16)) + '" text-anchor="middle" font-size="' + f1(G.fs) + '">' + (v[0] === 'front' ? 'Front' : 'Back') + '</text>');
+          h.push('<text class="rc2-view" x="' + f1(v[2] + w / 2) + '" y="' + f1(topY + f.h * k + 16) + '" text-anchor="middle" font-size="' + f1(G.fs) + '">' + (v[0] === 'front' ? 'Front' : 'Back') + '</text>');
         });
         gFig.innerHTML = h.join('');
         // the total, between the figures on a wide picture, at the top on a narrow one, with its sum
@@ -357,7 +357,7 @@
       o2: function(){
         bg('room');
         if(!needFig('adultold.shirt')) return;
-        var o2 = St.o2, wide = G.wide, k = Math.min((G.H - (wide ? 70 : 150)) / 520, (wide ? G.W * 0.46 : G.W * 0.62) / 480), cx = wide ? G.W * 0.26 : G.W * 0.36, cy = (wide ? 56 : 132) + 250 * k;
+        var o2 = St.o2, wide = G.wide, k = Math.min((G.H - (wide ? 70 : 150)) / 520, (wide ? G.W * 0.46 : G.W * 0.62) / 480), cx = wide ? G.W * 0.26 : G.W * 0.36, cy = (wide ? 56 : 132) + 250 * k + (o2.dev === 'bvm' ? 96 * k : 0);
         var F0 = figAt('adultold.shirt', cx, cy, 240, 250, k, {}), M = F0.M, s = M.r / 44.3, d = [];
         var bagFull = o2.dev === 'nrb' ? Math.max(0.15, Math.min(1, o2.flow / 10)) : 1;
         if(o2.dev === 'nc') d.push('<path class="rc2-tube" d="M' + f1(M.hx - M.r * 1.2) + ' ' + f1(M.chin + M.r * 0.7) + 'Q' + f1(M.hx - M.r * 0.9) + ' ' + f1(M.noseY + 8 * s) + ' ' + f1(M.hx - 5 * s) + ' ' + f1(M.noseY + 6 * s) + 'M' + f1(M.hx + M.r * 1.2) + ' ' + f1(M.chin + M.r * 0.7) + 'Q' + f1(M.hx + M.r * 0.9) + ' ' + f1(M.noseY + 8 * s) + ' ' + f1(M.hx + 5 * s) + ' ' + f1(M.noseY + 6 * s) + '"/><path class="rc2-prong" d="M' + f1(M.hx - 6 * s) + ' ' + f1(M.noseY + 7 * s) + 'h' + f1(12 * s) + '"/>');
@@ -368,7 +368,7 @@
         gFig.innerHTML = F.svg;
         var fig = gFig.querySelector('.rc2-pt'); fig.setAttribute('data-eyes', o2.dev === 'bvm' ? 'closed' : 'open');
         // the cylinder and its flowmeter on the right; the flow knob along the bottom
-        var rx = wide ? G.W * 0.7 : G.W * 0.8, cyl = '<g class="rc2-cyl" transform="translate(' + f1(rx) + ' ' + f1(wide ? G.H * 0.5 : G.H * 0.46) + ') scale(' + (wide ? 1.3 : 0.85) + ')"><rect class="rc2-cyl-b" x="-26" y="-40" width="52" height="150" rx="24"/><rect class="rc2-cyl-r" x="-16" y="-70" width="32" height="34" rx="6"/><rect class="rc2-fm" x="-12" y="-120" width="24" height="56" rx="10"/><circle class="rc2-fm-ball" cx="0" cy="' + f1(-70 - o2.flow / 15 * 44) + '" r="7"/></g>';
+        var rx = wide ? G.W * 0.7 : G.W * 0.8, cyl = '<g class="rc2-cyl" transform="translate(' + f1(rx) + ' ' + f1(wide ? G.H * 0.58 : G.H * 0.46) + ') scale(' + (wide ? 1.3 : 0.85) + ')"><rect class="rc2-cyl-b" x="-26" y="-40" width="52" height="150" rx="24"/><rect class="rc2-cyl-r" x="-16" y="-70" width="32" height="34" rx="6"/><rect class="rc2-fm" x="-12" y="-120" width="24" height="56" rx="10"/><circle class="rc2-fm-ball" cx="0" cy="' + f1(-70 - o2.flow / 15 * 44) + '" r="7"/></g>';
         var dev = R.O2[o2.dev], pct = R.o2pct(o2.dev, o2.flow), inR = o2.flow >= dev.lo && o2.flow <= dev.hi, warn = warnOf(o2);
         var h = [cyl, pillSvg('is-dev', wide ? G.W * 0.56 : 10, wide ? 86 : 78, dev.name + ', ' + dev.lo + (dev.hi !== dev.lo ? ' to ' + dev.hi : '') + ' L/min', 'start'),
           pillSvg('rc2-o2 rc2-b-' + (inR ? 'good' : 'warn'), wide ? G.W * 0.56 : 10, wide ? 122 : 110, (o2.flow === 0 ? 'Flow off' : (pct.charAt(0).toUpperCase() + pct.slice(1))) + (warn ? ': ' + warn : ''), 'start')];

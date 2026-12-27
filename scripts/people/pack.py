@@ -1,3 +1,4 @@
+import re
 import json,os
 from PIL import Image
 OUT='/home/claude/work/people/out/'; R='/home/claude/testaolivier10-del.github.io/nremt/assets/people/'; os.makedirs(R,exist_ok=True)
@@ -15,6 +16,9 @@ for n,l in SETS.items():
         if not os.path.exists(p): miss.append(k); continue
         d=json.load(open(p)); d['src']='people/'+k.replace('.','-')+'.webp'; d.pop('face',None); d.pop('person',None)
         if n!='skills': d.pop('hitOutline',None)
+        if k.endswith('.back') and 'head' not in d.get('regions',{}):   # the back is the front's outline mirrored: take the front's regions and anchors
+            f=json.load(open(OUT+k[:-5].replace('.','-')+'.json')); m=lambda p:re.sub(r'([ML])([\d.]+) ',lambda q:q[1]+f"{f['w']-float(q[2]):g} ",p); sw=lambda q:q[:-1]+{'L':'R','R':'L'}[q[-1]] if q[:3] in('arm','leg') else q
+            if f.get('regions'): d['regions']={sw(q):m(v) for q,v in f['regions'].items()}; d['anchors'].update({sw(q):[f['w']-v[0],*v[1:]] for q,v in f['anchors'].items() if q in('head','upper','lower','genitals','armL','armR','legL','legR')})
         if n not in('skills','cards'): d.pop('regions',None)
         F[k]=d; used.add(k.replace('.','-')); W.add(k.split('.')[0])
     fc={}
