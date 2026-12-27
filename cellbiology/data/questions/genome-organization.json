@@ -149,22 +149,16 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "How many times more densely packed are genes in <i>E. coli</i> than in the human genome?",
+   "q": "Suppose yeast kept its 6,000 genes but had them spread out as thinly as human genes are. How large would its genome be, in Mb?",
    "stimulus": "genome-organization-s1",
    "why": {
-    "correct": "<i>E. coli</i>: $\\frac{4300}{4.6} = 935$ genes in each Mb. Human: $\\frac{20{,}000}{3050} = 6.6$. The ratio is about 140."
+    "correct": "Human: $\\frac{20{,}000}{3050} = 6.56$ genes in each Mb. So $\\frac{6000}{6.56} = 915$ Mb, against the real 12 Mb."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
-      {
-       "fn": "div",
-       "args": [
-        4300,
-        4.6
-       ]
-      },
+      6000,
       {
        "fn": "div",
        "args": [
@@ -175,29 +169,25 @@
      ]
     },
     "prob": false,
-    "unit": "times",
+    "unit": "Mb",
     "askUnit": false,
-    "rel": 0.03,
+    "rel": 0.02,
     "mistakes": [
      {
       "from": {
-       "fn": "div",
+       "fn": "mul",
        "args": [
-        3050,
-        4.6
+        12,
+        {
+         "fn": "div",
+         "args": [
+          3050,
+          20000
+         ]
+        }
        ]
       },
-      "why": "That compares genome sizes. Divide genes by Mb for each one first."
-     },
-     {
-      "from": {
-       "fn": "div",
-       "args": [
-        20000,
-        4300
-       ]
-      },
-      "why": "That compares gene numbers without the sizes."
+      "why": "Find how many genes humans have for each Mb, then ask how many Mb 6,000 genes would fill."
      }
     ]
    }
