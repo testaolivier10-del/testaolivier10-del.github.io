@@ -1,6 +1,6 @@
 # Microbiology, Chapter 9 (microbial-genetics): author's self report, 2026-12-27
 
-6 topics, 106 questions (19, 18, 18, 17, 17, 17), 10 figures, 2 written problems (`frq-three-resistances-one-step`, 10 points;
+6 topics, 106 questions (19, 18, 18, 17, 17, 17), 9 figures, 2 written problems (`frq-three-resistances-one-step`, 10 points;
 `frq-cluster-of-cases`, 8 points). Content check ok for each topic. Every figure was looked at. Keys were printed and compared with
 the worked numbers in the explanations; no separate second program was written.
 
