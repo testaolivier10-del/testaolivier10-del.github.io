@@ -19,9 +19,9 @@ in plain Python. Every figure was looked at.
   treatment algorithm (June 2026), foodborne burden, meningococcal surveillance, Lyme testing, Ebola HAN 530.
 - WHO: Global TB report 2026 information sheet; trachoma (2026-01-06); Ebola DON618. News report on the World malaria report 2026.
 - FDA (2025-12-12): gepotidacin, zoliflodacin. ECDC Ebola update (2026-12-17). AAFP 2022 (STI treatment), 2023 (mononucleosis). Merck Manual (CSF).
-- Not opened, from general knowledge: H. pylori first-line regimen (ACG 2024), HPV vaccine facts, oral rehydration formula, polio 1 in 200,
-  blood culture contamination goal (3%), measles vaccine 97%, measles PEP windows, lenacapavir PrEP every 6 months, typhoid carriers,
-  M. marinum temperature. Reviewer: please confirm.
+- Also read: ACG 2024 (H. pylori, abstract), WHO polio fact sheet, NCI HPV vaccine fact sheet, CDC Yellow Book (typhoid), CDC measles PEP sheet.
+- Search results or general knowledge only, please confirm: ORS amounts (75, 65, 75, 20, 10), 3% goal for blood culture contamination, measles in the
+  air for up to 2 hours, lenacapavir PrEP every 6 months, M. marinum near 30 °C, influenza and pneumococcus rows, Legionella row, plague row.
 
 ## Facts that will go out of date
 - Measles: 9,210 US cases in 2026 by December 17; elimination status lost in 2026.
