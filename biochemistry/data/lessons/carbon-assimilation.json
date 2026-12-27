@@ -1,0 +1,71 @@
+{
+ "topic": "carbon-assimilation",
+ "hook": "The most important enzyme for life on land is also one of the slowest. Rubisco fixes about three CO<sub>2</sub> per second, and about one time in four it grabs O<sub>2</sub> by mistake. Plants make up for it by building an enormous amount of it.",
+ "prereq": [
+  {
+   "q": "What do the light reactions supply to the stroma?",
+   "options": [
+    "ATP and NADPH",
+    "CO<sub>2</sub> and NADH",
+    "Glucose and O<sub>2</sub>"
+   ],
+   "correct": 0,
+   "why": "Both are made on the stroma side of the membrane.",
+   "review": "light-reactions"
+  },
+  {
+   "q": "Which pathway also turns triose phosphates into sugars with 4, 5 and 7 carbons?",
+   "options": [
+    "The pentose phosphate pathway",
+    "The citric acid cycle",
+    "Glycogen breakdown"
+   ],
+   "correct": 0,
+   "why": "The Calvin cycle uses the same kind of enzymes to rebuild its five-carbon sugar.",
+   "review": "pentose-phosphate"
+  }
+ ],
+ "figure": {
+  "figure": "carbon-assimilation-cycle",
+  "caption": "Yellow carbons are new. For every three that come in, one triose phosphate can leave."
+ },
+ "chain": [
+  {
+   "cause": "Rubisco adds CO<sub>2</sub> to a five-carbon sugar",
+   "effect": "two molecules of 3-phosphoglycerate form"
+  },
+  {
+   "cause": "ATP and NADPH reduce them",
+   "effect": "triose phosphates form"
+  },
+  {
+   "cause": "Five of six triose phosphates are rearranged",
+   "effect": "RuBP is ready for the next CO<sub>2</sub>"
+  },
+  {
+   "cause": "One of six is left over",
+   "effect": "it becomes sucrose or starch"
+  }
+ ],
+ "ideas": [
+  "<b>For 3 CO<sub>2</sub>:</b> 9 ATP, 6 NADPH, one triose phosphate.",
+  "<b>For one glucose:</b> 6 CO<sub>2</sub>, 18 ATP, 12 NADPH.",
+  "<b>Rubisco also uses O<sub>2</sub>.</b> Heat makes this worse. Salvage costs energy and releases CO<sub>2</sub>.",
+  "<b>C4 and CAM plants</b> collect CO<sub>2</sub> first: C4 in other cells, CAM at another time of day."
+ ],
+ "misconception": {
+  "wrong": "The Calvin cycle runs at night, because it does not use light directly.",
+  "right": "It runs by day. It needs a steady supply of ATP and NADPH, and light switches its enzymes on."
+ },
+ "check": [
+  "bch-carbon-assimilation-1",
+  "bch-carbon-assimilation-2",
+  "bch-carbon-assimilation-3",
+  "bch-carbon-assimilation-5",
+  "bch-carbon-assimilation-6",
+  "bch-carbon-assimilation-8",
+  "bch-carbon-assimilation-9",
+  "bch-carbon-assimilation-14"
+ ],
+ "summary": "Rubisco adds CO<sub>2</sub> to RuBP. ATP and NADPH from the light reactions reduce the product to triose phosphate, and most of it is used to rebuild RuBP. One glucose costs 18 ATP and 12 NADPH. Rubisco also takes O<sub>2</sub>, and C4 and CAM plants avoid much of that loss by collecting CO<sub>2</sub> first."
+}

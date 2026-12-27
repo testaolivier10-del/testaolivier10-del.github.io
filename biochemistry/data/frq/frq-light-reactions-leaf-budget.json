@@ -1,0 +1,169 @@
+{
+ "id": "frq-light-reactions-leaf-budget",
+ "type": "problem",
+ "points": 8,
+ "title": "A budget for a leaf",
+ "units": [
+  "oxidative-phosphorylation"
+ ],
+ "topics": [
+  "light-reactions",
+  "carbon-assimilation"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Photons in, sugar out",
+  "invented": true,
+  "text": "A patch of leaf takes up 240 µmol of photons, all used for electron flow from water to NADP<sup>+</sup>. The next stage, the Calvin cycle, uses 3 ATP and 2 NADPH for each CO<sub>2</sub>.",
+  "table": {
+   "caption": "Counts to use (budget invented for practice)",
+   "cols": [
+    "Quantity",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Photons for one O<sub>2</sub>",
+     "8"
+    ],
+    [
+     "Protons brought into the lumen for one O<sub>2</sub>",
+     "12"
+    ],
+    [
+     "c subunits in the ATP synthase",
+     "14"
+    ],
+    [
+     "ATP for one full turn",
+     "3"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "How many µmol of O<sub>2</sub> and of NADPH are made?",
+   "rubric": [
+    {
+     "point": "240/8 = 30 µmol of O<sub>2</sub>.",
+     "accept": [
+      "30"
+     ]
+    },
+    {
+     "point": "Two NADPH for each O<sub>2</sub>: 60 µmol.",
+     "accept": [
+      "60"
+     ]
+    }
+   ],
+   "sample": "240/8 = 30 µmol of O<sub>2</sub>. Four electrons leave the water for each O<sub>2</sub>, enough for 2 NADPH, so 60 µmol of NADPH."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "How many µmol of ATP can be made from the protons?",
+   "rubric": [
+    {
+     "point": "30 × 12 = 360 µmol of protons.",
+     "accept": [
+      "360"
+     ]
+    },
+    {
+     "point": "360/14 × 3 = 77 µmol of ATP.",
+     "accept": [
+      "77 to 77.2"
+     ]
+    }
+   ],
+   "sample": "360 µmol of protons enter the lumen. Fourteen make one turn, and one turn makes 3 ATP: 360/14 × 3 = 77 µmol.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         360,
+         14
+        ]
+       },
+       3
+      ]
+     },
+     "prob": false,
+     "unit": "µmol",
+     "askUnit": false,
+     "tol": 0.8,
+     "mistakes": [
+      {
+       "value": 90,
+       "why": "That uses 4 protons per ATP. This ring needs 14/3."
+      },
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         360,
+         14
+        ]
+       },
+       "why": "That is the number of turns. Each one makes 3 ATP."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Which one runs out first in the Calvin cycle, ATP or NADPH? Show the numbers.",
+   "rubric": [
+    {
+     "point": "NADPH is enough for 60/2 = 30 CO<sub>2</sub>, and ATP for 77/3 = 26 CO<sub>2</sub>.",
+     "accept": [
+      "or: 60 NADPH call for 90 ATP, and 77 are there"
+     ]
+    },
+    {
+     "point": "ATP runs out first.",
+     "accept": [
+      "a conclusion that matches the numbers in part (b)"
+     ]
+    }
+   ],
+   "sample": "60 µmol of NADPH would do for 30 µmol of CO<sub>2</sub>. 77 µmol of ATP will do for 77/3 = 26 µmol. ATP runs out first."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Name the process that a chloroplast can use to fix this problem, and give one measurement that would show it at work.",
+   "rubric": [
+    {
+     "point": "Cyclic electron flow around photosystem I, which pumps protons without making NADPH.",
+     "accept": [
+      "\"electrons go from ferredoxin back to plastoquinone\""
+     ]
+    },
+    {
+     "point": "ATP is made with no O<sub>2</sub> release or NADPH, for example in far-red light or with photosystem II blocked.",
+     "accept": [
+      "any test that separates ATP synthesis from O<sub>2</sub> release"
+     ]
+    }
+   ],
+   "sample": "Cyclic electron flow: electrons from ferredoxin go back to plastoquinone and pump more protons, so ATP rises without NADPH. In far-red light, or with a blocker of photosystem II, ATP would still be made although no O<sub>2</sub> is released."
+  }
+ ]
+}

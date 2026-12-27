@@ -1,0 +1,706 @@
+{
+ "stimuli": {
+  "carbon-assimilation-s1": {
+   "kind": "quantitative",
+   "title": "The bill for three CO<sub>2</sub>",
+   "text": "Three turns of the Calvin cycle fix three CO<sub>2</sub> and give one triose phosphate to spare.",
+   "source": "Counted from the reactions of the Calvin cycle",
+   "table": {
+    "caption": "Costs by stage",
+    "cols": [
+     "Stage",
+     "What happens for 3 CO<sub>2</sub>",
+     "ATP used",
+     "NADPH used"
+    ],
+    "rows": [
+     [
+      "Fixation",
+      "3 RuBP + 3 CO<sub>2</sub> → 6 3-phosphoglycerate",
+      "0",
+      "0"
+     ],
+     [
+      "Reduction",
+      "6 3-phosphoglycerate → 6 triose phosphate",
+      "6",
+      "6"
+     ],
+     [
+      "Regeneration",
+      "5 triose phosphate → 3 RuBP",
+      "3",
+      "0"
+     ]
+    ]
+   }
+  },
+  "carbon-assimilation-s2": {
+   "kind": "quantitative",
+   "title": "Turning off light or CO<sub>2</sub>",
+   "text": "Algae in steady light get plenty of CO<sub>2</sub>. Then one thing is changed, and two molecules are measured 20 seconds later.",
+   "invented": true,
+   "table": {
+    "caption": "Levels after the change (% of the starting level) (invented data for practice)",
+    "cols": [
+     "Change",
+     "3-Phosphoglycerate",
+     "RuBP"
+    ],
+    "rows": [
+     [
+      "None",
+      "100",
+      "100"
+     ],
+     [
+      "Light off",
+      "210",
+      "25"
+     ],
+     [
+      "CO<sub>2</sub> cut to almost none",
+      "30",
+      "240"
+     ]
+    ]
+   }
+  },
+  "carbon-assimilation-s3": {
+   "kind": "quantitative",
+   "title": "Rubisco makes mistakes",
+   "text": "A leaf is measured at two temperatures. Out of 100 RuBP used, some react with CO<sub>2</sub> and some with O<sub>2</sub>. Salvage releases one CO<sub>2</sub> for every two reactions with O<sub>2</sub>.",
+   "invented": true,
+   "table": {
+    "caption": "Fate of 100 RuBP (invented data for practice)",
+    "cols": [
+     "Temperature",
+     "RuBP + CO<sub>2</sub>",
+     "RuBP + O<sub>2</sub>"
+    ],
+    "rows": [
+     [
+      "25 °C",
+      "76",
+      "24"
+     ],
+     [
+      "37 °C",
+      "64",
+      "36"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-carbon-assimilation-1",
+   "unit": "oxidative-phosphorylation",
+   "topic": "carbon-assimilation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does rubisco make when it adds CO<sub>2</sub> to ribulose 1,5-bisphosphate?",
+   "options": [
+    "One molecule of glucose 6-phosphate",
+    "One stable six-carbon sugar",
+    "Two molecules of glyceraldehyde 3-phosphate",
+    "Two molecules of 3-phosphoglycerate"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "3-Phosphoglycerate is the first stable product. It has three carbons.",
+    "options": [
+     "That is made later, from triose phosphates.",
+     "A six-carbon intermediate forms, but it splits at once on the enzyme.",
+     "That needs ATP and NADPH first.",
+     "Right: 5 + 1 = 6 carbons, split into 3 + 3."
+    ]
+   }
+  },
+  {
+   "id": "bch-carbon-assimilation-2",
+   "unit": "oxidative-phosphorylation",
+   "topic": "carbon-assimilation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many ATP does it take to fix enough CO<sub>2</sub> for one glucose?",
+   "stimulus": "carbon-assimilation-s1",
+   "why": {
+    "correct": "3 ATP for each CO<sub>2</sub> (9 for three). Six CO<sub>2</sub>: 18 ATP."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      6,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "That is for three CO2, which make half a glucose."
+     },
+     {
+      "value": 12,
+      "why": "That is the NADPH. Regeneration needs 1 more ATP for each CO2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-carbon-assimilation-3",
+   "unit": "oxidative-phosphorylation",
+   "topic": "carbon-assimilation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Each NADPH takes four photons in the light reactions. How many photons are needed for the NADPH in one glucose?",
+   "stimulus": "carbon-assimilation-s1",
+   "why": {
+    "correct": "One glucose takes 2 NADPH × 6 = 12 NADPH. 12 × 4 = 48 photons."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      12,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 24,
+      "why": "That is for 6 NADPH, enough for three CO2."
+     },
+     {
+      "value": 72,
+      "why": "That uses 18, the number of ATP."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-carbon-assimilation-4",
+   "unit": "oxidative-phosphorylation",
+   "topic": "carbon-assimilation",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Of six triose phosphates, five go back into the cycle. Why so many?",
+   "stimulus": "carbon-assimilation-s1",
+   "options": [
+    "Three RuBP with 15 carbons have to be made again",
+    "Five of them are needed to make NADPH",
+    "Five of them are turned back into CO<sub>2</sub>",
+    "Five of them leave for the cytosol as sucrose"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Count carbons: 15 + 3 in, 15 + 3 out.",
+    "options": [
+     "Right: 5 × 3 = 15 carbons. The sixth triose holds the 3 new carbons.",
+     "NADPH comes from the light reactions.",
+     "No carbon is lost in the Calvin cycle.",
+     "Then the RuBP would run out within minutes."
+    ]
+   }
+  },
+  {
+   "id": "bch-carbon-assimilation-5",
+   "unit": "oxidative-phosphorylation",
+   "topic": "carbon-assimilation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does 3-phosphoglycerate rise when the light goes off?",
+   "stimulus": "carbon-assimilation-s2",
+   "options": [
+    "Rubisco works faster in the dark",
+    "It is still made, but it is no longer reduced",
+    "Sugar is broken back down to it within seconds",
+    "CO<sub>2</sub> builds up in the dark and turns into it"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The step that uses it needs products of the light reactions. The step that makes it does not.",
+    "options": [
+     "It does not. It slows as RuBP runs out.",
+     "Right: rubisco uses up the RuBP that is left, while the reduction step has run out of ATP and NADPH.",
+     "That is much too slow to double the level in 20 seconds.",
+     "CO<sub>2</sub> needs RuBP to become 3-phosphoglycerate."
+    ]
+   }
+  },
+  {
+   "id": "bch-carbon-assimilation-6",
+   "unit": "oxidative-phosphorylation",
+   "topic": "carbon-assimilation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which conclusion follows from the third row?",
+   "stimulus": "carbon-assimilation-s2",
+   "options": [
+    "CO<sub>2</sub> is needed to make ATP",
+    "RuBP is made from CO<sub>2</sub> in one step",
+    "CO<sub>2</sub> joins RuBP to give 3-phosphoglycerate",
+    "3-Phosphoglycerate is made from RuBP and light"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Substrate up and product down: the step between them lacks its other substrate.",
+    "options": [
+     "ATP supply is not measured here, and RuBP, which needs ATP, goes up.",
+     "Then RuBP would fall without CO<sub>2</sub>.",
+     "Right: without CO<sub>2</sub>, the partner piles up and the product falls.",
+     "Light is on in this row, and still the level falls."
+    ]
+   }
+  },
+  {
+   "id": "bch-carbon-assimilation-7",
+   "unit": "oxidative-phosphorylation",
+   "topic": "carbon-assimilation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What would you expect 20 seconds after light and CO<sub>2</sub> are both cut?",
+   "stimulus": "carbon-assimilation-s2",
+   "options": [
+    "Both levels fall to almost nothing",
+    "Both levels rise about twofold",
+    "RuBP rises to 240 again",
+    "Neither level changes much"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Cut the way in and the way out, and the level stays.",
+    "options": [
+     "3-Phosphoglycerate is neither made nor used, so it does not vanish.",
+     "Neither one is made any longer.",
+     "Making RuBP needs ATP from the light reactions.",
+     "Right: the steps that make and use each molecule have all stopped."
+    ]
+   }
+  },
+  {
+   "id": "bch-carbon-assimilation-8",
+   "unit": "oxidative-phosphorylation",
+   "topic": "carbon-assimilation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the net number of CO<sub>2</sub> fixed at 25 °C, for 100 RuBP?",
+   "stimulus": "carbon-assimilation-s3",
+   "why": {
+    "correct": "76 fixed, minus 24/2 = 12 released: 64."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      76,
+      {
+       "fn": "div",
+       "args": [
+        24,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 52,
+      "why": "One CO2 is released for every two reactions with O2, not for each."
+     },
+     {
+      "value": 76,
+      "why": "Take off the CO2 released by the salvage pathway."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-carbon-assimilation-9",
+   "unit": "oxidative-phosphorylation",
+   "topic": "carbon-assimilation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "By what percent does the net gain fall from 25 °C to 37 °C?",
+   "stimulus": "carbon-assimilation-s3",
+   "why": {
+    "correct": "At 37 °C: 64 − 18 = 46. From 64 to 46 is a loss of 18, and 18/64 = 28%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          64,
+          {
+           "fn": "sub",
+           "args": [
+            64,
+            18
+           ]
+          }
+         ]
+        },
+        64
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          12,
+          76
+         ]
+        }
+       ]
+      },
+      "why": "That compares the CO2 reactions alone. Take off the CO2 released in salvage first."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          18,
+          46
+         ]
+        }
+       ]
+      },
+      "why": "Divide by the starting value, 64."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-carbon-assimilation-10",
+   "unit": "oxidative-phosphorylation",
+   "topic": "carbon-assimilation",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A greenhouse raises CO<sub>2</sub> to three times the level outside. Why do tomatoes there grow faster?",
+   "stimulus": "carbon-assimilation-s3",
+   "options": [
+    "More CO<sub>2</sub> crowds out O<sub>2</sub> at rubisco",
+    "More CO<sub>2</sub> gives the leaf more energy than light does",
+    "More CO<sub>2</sub> speeds up the splitting of water",
+    "More CO<sub>2</sub> lets the leaf open its pores wider"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Two gases compete for one site.",
+    "options": [
+     "Right: the two compete, so more CO<sub>2</sub> means fewer reactions with O<sub>2</sub> and a faster enzyme.",
+     "CO<sub>2</sub> has no energy to give. It has to be reduced.",
+     "That depends on light, not on CO<sub>2</sub>.",
+     "Higher CO<sub>2</sub> makes most leaves close them a little."
+    ]
+   }
+  },
+  {
+   "id": "bch-carbon-assimilation-11",
+   "unit": "oxidative-phosphorylation",
+   "topic": "carbon-assimilation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A C4 plant spends 2 extra ATP for each CO<sub>2</sub> it brings to rubisco. How many ATP does it use for one glucose?",
+   "why": {
+    "correct": "(3 + 2) × 6 = 30 ATP, against 18 in other plants."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      6,
+      {
+       "fn": "add",
+       "args": [
+        3,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "The 2 extra ATP are for each CO2, and a glucose takes six."
+     },
+     {
+      "value": 12,
+      "why": "That is the extra cost alone. Add the 18 of the Calvin cycle."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-carbon-assimilation-12",
+   "unit": "oxidative-phosphorylation",
+   "topic": "carbon-assimilation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Corn is a C4 plant. Why does it do better than wheat on hot days but not in cool, dim places?",
+   "options": [
+    "Its rubisco has lost the ability to use O<sub>2</sub>, so heat does no harm",
+    "Its CO<sub>2</sub> pump costs ATP and pays off when mistakes are common",
+    "It needs no light for its light reactions when it is hot",
+    "It runs the Calvin cycle at night, when it is cool"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A pump is worth its price where the problem is large.",
+    "options": [
+     "Its rubisco can. It is kept in cells with very high CO<sub>2</sub>.",
+     "Right: heat makes reactions with O<sub>2</sub> frequent. In cool shade the extra ATP is wasted.",
+     "The light reactions need light at each temperature.",
+     "It runs it by day. CAM plants take CO<sub>2</sub> in at night."
+    ]
+   }
+  },
+  {
+   "id": "bch-carbon-assimilation-13",
+   "unit": "oxidative-phosphorylation",
+   "topic": "carbon-assimilation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Algae get <sup>14</sup>CO<sub>2</sub> for a few seconds. The first product is labeled in its carboxylate. Which carbons of glucose are labeled first?",
+   "options": [
+    "Carbons 1 and 6",
+    "Carbons 2 and 5",
+    "Carbons 3 and 4",
+    "Each of the six to the same degree"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It is glycolysis in reverse: carbons 3 and 4 of glucose match the carboxylates.",
+    "options": [
+     "These come from carbon 3 of the triose phosphates.",
+     "These come from carbon 2 of the triose phosphates.",
+     "Right: carbon 1 of each triose, the old carboxylate, ends up next to the bond that joins the halves.",
+     "That comes only after the label has gone round the cycle many times."
+    ]
+   }
+  },
+  {
+   "id": "bch-carbon-assimilation-14",
+   "unit": "oxidative-phosphorylation",
+   "topic": "carbon-assimilation",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How does light turn on the enzymes of the Calvin cycle? Select all that apply.",
+   "options": [
+    "The stroma becomes more basic and richer in Mg<sup>2+</sup>",
+    "Chlorophyll binds to rubisco and passes it energy",
+    "Light breaks the inhibitor O<sub>2</sub> into atoms",
+    "Electrons from ferredoxin reduce disulfide bonds in several enzymes"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "So the cycle does not waste ATP in the dark, although no step uses light directly.",
+    "options": [
+     "Right: protons move into the lumen and Mg<sup>2+</sup> moves out. Rubisco needs both changes.",
+     "Not right: rubisco has no pigment and does not use light.",
+     "Not right: O<sub>2</sub> is made in the light.",
+     "Right: thioredoxin passes them on, and the enzymes become active."
+    ]
+   }
+  },
+  {
+   "id": "bch-carbon-assimilation-15",
+   "unit": "oxidative-phosphorylation",
+   "topic": "carbon-assimilation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A square meter of leaf fixes 18 µmol of CO<sub>2</sub> per second. Each active site of rubisco fixes 3.0 per second. One site comes with 70,000 g/mol of protein. How many grams of rubisco does the square meter need at least?",
+   "why": {
+    "correct": "Sites: 18/3.0 = 6.0 µmol. Mass: 6.0 × 10<sup>−6</sup> × 70,000 = 0.42 g, a large share of the protein in the leaf."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1.8e-05,
+        3
+       ]
+      },
+      70000
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.015,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1.8e-05,
+        70000
+       ]
+      },
+      "why": "That treats each site as if it fixed one CO2 per second. It fixes 3.0."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1.8e-05,
+        3,
+        70000
+       ]
+      },
+      "why": "Divide the flow by the rate of one site. Do not multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-carbon-assimilation-16",
+   "unit": "oxidative-phosphorylation",
+   "topic": "carbon-assimilation",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Follow the carbons when rubisco uses O<sub>2</sub>. Complete the statement.",
+   "why": {
+    "correct": "Three of every four carbons are saved, at a cost in energy."
+   },
+   "specific": {
+    "frame": "One RuBP and O<sub>2</sub> give one 3-phosphoglycerate and one molecule with ___ carbons. Salvage turns two of these into one 3-phosphoglycerate and ___. Compared with fixing CO<sub>2</sub>, the leaf ___ carbon.",
+    "slots": {
+     "a": {
+      "label": "Carbons",
+      "options": [
+       "two",
+       "three",
+       "six"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "5 − 3 = 2. No carbon comes in with O2.",
+       "2": "Six carbons need a CO2 to be added."
+      }
+     },
+     "b": {
+      "label": "Also released",
+      "options": [
+       "one CO<sub>2</sub>",
+       "one O<sub>2</sub>",
+       "nothing"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Count carbons: 4 in, 3 kept, 1 left over.",
+       "2": "Four carbons go in and three are kept, so one has to leave."
+      }
+     },
+     "c": {
+      "label": "Result for the leaf",
+      "options": [
+       "loses",
+       "gains"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "No carbon comes in, and some goes out."
+      }
+     }
+    },
+    "model": "One RuBP and O2 give one 3-phosphoglycerate and one molecule with two carbons. Salvage turns two of these into one 3-phosphoglycerate and one CO2. Compared with fixing CO2, the leaf loses carbon."
+   }
+  },
+  {
+   "id": "bch-carbon-assimilation-17",
+   "unit": "oxidative-phosphorylation",
+   "topic": "carbon-assimilation",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which change to rubisco would help wheat most on a hot day, if nothing else about the enzyme changed?",
+   "options": [
+    "A lower <i>K</i><sub>m</sub> for O<sub>2</sub>, so that O<sub>2</sub> binds more tightly",
+    "A tighter grip on 3-phosphoglycerate, so that the product stays bound",
+    "A larger protein with the same active site and the same speed",
+    "A higher <i>K</i><sub>m</sub> for O<sub>2</sub>"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In competition for one site, weaken the rival. In real enzymes such changes tend to slow the work with CO<sub>2</sub> too.",
+    "options": [
+     "That would make mistakes more frequent.",
+     "The product would then block the site.",
+     "More protein per site only costs more nitrogen.",
+     "Right: O<sub>2</sub> would bind less well, so CO<sub>2</sub> would win more often."
+    ]
+   }
+  }
+ ]
+}
