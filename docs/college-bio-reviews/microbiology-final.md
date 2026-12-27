@@ -11,17 +11,13 @@ Essential Biochemistry problem 48 on Vaia (TB resistance, same classic method), 
 sucrose; replica plating), Arizona ELISA, Southampton test quiz, NSTA bioreactors, College of the Canyons plate counts, OUP meningitis case.
 
 **Never searched by anyone:**
-- 111 of the 185 data sets (set numbers): microbe-groups 1/3; microbial-taxonomy 1/2/3; microscopy 2; staining 1/2; bacterial-shapes 1/2/3;
-  bacterial-cell-walls 2/3; outer-membrane 2/3; bacterial-cytoplasm 1/3; endospores 1/3; archaeal-cells 1/2/3; metabolic-diversity 2/3;
-  bacterial-respiration 2; microbial-fermentation 1/3; chemolithotrophs-phototrophs 3; biochemical-tests 2/3; growth-requirements 2/3;
-  culture-media 2; growth-curve 1/2/3; generation-time 1/2; counting-cells 3; biofilms 2/3; sterilization-disinfection 1/2/3/4;
-  heat-killing-kinetics 1/2/3; physical-control 2; chemical-control 1/2/3; selective-toxicity 1/2/3/4; cell-wall-antibiotics 1/3/4;
+- Data sets, Chapters 8 to 14 (set numbers; the 52 of Chapters 1, 2, 5, 6 and 7 are done, see section 4): selective-toxicity 1/2/3/4; cell-wall-antibiotics 1/3/4;
   other-antibiotics 2/3/4; susceptibility-testing 1/2/3; antibiotic-resistance 2/3/4; antifungal-antiviral 1/2; bacterial-gene-expression 1;
   quorum-sensing 1/3; microbial-genomics 1; biogeochemical-cycles 2/3; symbiosis 2/3; human-microbiome 2/3/4; applied-microbiology 1;
   antigens-lymphocytes 1/2/3; antibodies 2/3; antigen-presentation 3; immune-memory 2/3; vaccines 2/3; hypersensitivity-autoimmunity 1/2/3;
   immunoassays 2; skin-eye 1/2/3; respiratory 1; urinary-reproductive 1/2; nervous-system 1/2/3; blood-lymph 1/2/3; diagnosing 2/3/4.
-- Written problems: river isolate, cluster of cases, compound from a cave, three resistances in one step, three travelers.
-- The worked problems in the notes: read, none searched.
+- Written problems: cluster of cases, compound from a cave, three resistances in one step, three travelers.
+- The worked problems in the notes: read; none searched in Chapters 8 to 14, 48 of 55 not searched in Chapters 1, 2, 5, 6 and 7.
 
 ## 2. Second read of what reviewers rewrote: done
 Every item changed in the reviewers' commits, the items in changed sets, both changed written problems and the new worked problem in
@@ -45,8 +41,8 @@ not a claim; biofilm drug doses ("sometimes hundreds of times"); cloudy broth ("
 **Not confirmed, still from memory:**
 - Health: when whooping cough is most contagious; plague row (CDC page did not open); CSF table; pneumococcus row; week of the group B strep
   test; tetanus booster every 10 years; the 95% measles goal; sorbitol agar and food sources for Shiga toxin *E. coli*.
-- Other: 13,500 ribosomes at 60 minutes (no key uses it); "more than a thousand" extra genes in O157:H7; IgG half-life of 21 days (the items
-  state it or give the data); vancomycin's five hydrogen bonds; 12D rule at its primary source. The remaining facts under "could not be
+- Other: IgG half-life of 21 days (the items
+  state it or give the data); vancomycin's five hydrogen bonds. Chapters 1, 2, 5, 6 and 7: see section 4. For the other chapters, the remaining facts under "could not be
   confirmed" in the chapter reports were not looked up either.
 
 ## Decisions (lines deleted in `docs/college-bio-needs-author.md`)
@@ -56,3 +52,29 @@ not a claim; biofilm drug doses ("sometimes hundreds of times"); cloudy broth ("
 - **Donor stool products**: notes stay as written, they give approval dates only. The first was licensed to RedHill on 2026-09-01 with
   supply going on; FDA's page lists the second as approved. Whether the second is on sale now was not confirmed.
 - Shiga toxin line narrowed to the parts still open.
+
+## 4. Closing pass, Chapters 1, 2, 5, 6 and 7 (70 searches, the limit)
+**Originality.** All 52 open data sets and the river isolate problem searched, one search each: no match in both data and question, so nothing
+was rewritten. Mostly result titles only. Pages opened that were close, all different: Pearson (D value at 60 °C; two-curve D graph), Varsity
+Tutors (Gram stain slips; growth curves), FIU and Montgomery College growth problems, Caltech cell-number homework, a magnification sheet
+(UPM), MIT 7.014 section 13, Gaziantep and INFLIBNET thermal process problems.
+Worked problems: 7 of 55 searched (juice bottle, both generation-time problems, vitamin need, mud water count, polyribosome, what set the
+limit). No match. The polyribosome problem shares its speed (300 amino acids in 20 s) with an exam item on Collegedunia that asks something else.
+
+**Facts changed.** Ribosome table: the 60 minute row (13,500) is gone, since no page opened gives it; no question used it. Porins in one cell:
+"tens of thousands or more", was "a hundred thousand or more" (BioNumbers 100081 lists 60,000).
+
+**Facts confirmed on an opened page.** O157:H7 has 1,387 genes that K-12 lacks (Nature 2001). 12D: USDA FSIS thermal processing chapter, with D
+about 0.23 min and 3 minutes in practice; D 0.21 min and z about 10 °C for spores, 5 to 10 °C for bacteria (INFLIBNET); z 16 to 20 °F (FDA).
+38 and 30 trillion cells (PLOS Biology 2016). Phylum names of 2021 (LPSN). Half of oxygen from the sea (NOAA). No proven archaeal pathogen
+(PMC145348; Pathogens 2025, first half read). Porin limit 600 Da, MreB, run and tumble times, bacteriochlorophyll peaks, saturated salt 0.75
+(Wikipedia). Genome copies in *T. magnifica* (Berkeley Lab). UV at 260 nm, 15 psi and 121 °C (OpenStax). Jerky: water activity 0.85 or lower
+(Wisconsin), under 0.80 (Manitoba).
+
+**Still from memory.** Water activity of sea water; least cells for a chamber count and a light reading; wall thickness 20 to 80 nm (OpenStax
+gives 30 to 100); roles of the small spore proteins; size of the smallest cells; the big sac in *T. magnifica*; glucose 2,870 kJ/mol; iron
++0.77 V; place of manganese; "slow" *Klebsiella* urease; plate recipes; generation times of *E. coli* and *M. tuberculosis*; ethylene oxide
+details; vaccinia and the 0.22 µm filter; dates in the history table; the 2015 Gram stain work.
+
+**For the author.** River isolate part c (NADH to nitrate, −143 kJ/mol) is the same calculation as the worked problem in the notes of
+`bacterial-respiration`, so a student who read the notes has seen the answer. Not changed.
