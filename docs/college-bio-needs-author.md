@@ -1,9 +1,7 @@
 # College biology courses: open points for a person
 - Biochemistry, kcat-efficiency: the four-enzyme kcat table names Fersht (1999) as its source. The values match a published course table, but nobody has opened the book (p. 166) to confirm them there.
-- Cell biology 13.4 and 14.2: the new passages on muscle and on calcium have no questions yet. Add 2 or 3 to each bank?
 - Microbiology, `vaccines`, `skin-eye-infections`, `blood-lymph-infections`: measles, Ebola and polio figures are from December 2026 or earlier; refresh them before launch.
 - Microbiology, `urinary-reproductive-infections`: CDC still listed ceftriaxone alone on 2026-12-27; check for new gonorrhea guidance on gepotidacin and zoliflodacin before launch.
-- Cell biology, `extracellular-matrix`: collagen half unwound near 40 °C with OH groups and 25 °C without is the usual pair of values, but no page the reviewer opened prints it; confirm in a textbook.
 - Cell biology, `stem-cells`: Japan's two conditional approvals (March 2026) are dated in the notes; refresh them, and the diabetes and eye trials, before launch.
 - Microbiology 12.3 `inflammation-fever`: C-reactive protein half-life is given as about 19 hours. The reviewer confirmed the 4-6 hour rise and 36-50 hour peak but found no page printing the half-life; confirm in the assigned textbook.
 - Microbiology 12.4 `complement-interferon`: complement is called "about thirty proteins". Counts in print run from about 30 to over 50 depending on what is counted; keep thirty?
