@@ -1,0 +1,708 @@
+{
+ "stimuli": {
+  "inflammation-fever-s1": {
+   "kind": "quantitative",
+   "title": "A splinter in a finger",
+   "text": "A splinter carrying bacteria goes into a finger. Measurements are taken at the site.",
+   "invented": true,
+   "table": {
+    "caption": "The site over three days (invented data for practice)",
+    "cols": [
+     "Time after the splinter",
+     "Blood flow (% of normal)",
+     "Fluid in the tissue (mL)",
+     "Neutrophils in the tissue (per mm³)"
+    ],
+    "rows": [
+     [
+      "0 h",
+      "100",
+      "0.0",
+      "20"
+     ],
+     [
+      "1 h",
+      "180",
+      "0.4",
+      "900"
+     ],
+     [
+      "6 h",
+      "260",
+      "1.6",
+      "12,000"
+     ],
+     [
+      "24 h",
+      "240",
+      "2.2",
+      "26,000"
+     ],
+     [
+      "72 h",
+      "140",
+      "0.9",
+      "7,000"
+     ]
+    ]
+   }
+  },
+  "inflammation-fever-s2": {
+   "kind": "quantitative",
+   "title": "Following a trail",
+   "text": "Neutrophils are placed in a chamber. A chemokine is put in a well on one side. The table counts cells that reach the well.",
+   "invented": true,
+   "table": {
+    "caption": "Cells reaching each well in 2 hours (invented data for practice)",
+    "cols": [
+     "Chemokine in the well (nM)",
+     "Cells reaching the well",
+     "Cells in the opposite well"
+    ],
+    "rows": [
+     [
+      "0",
+      "40",
+      "38"
+     ],
+     [
+      "1",
+      "210",
+      "44"
+     ],
+     [
+      "10",
+      "1,100",
+      "40"
+     ],
+     [
+      "100",
+      "1,420",
+      "42"
+     ],
+     [
+      "1,000",
+      "900",
+      "41"
+     ]
+    ]
+   }
+  },
+  "inflammation-fever-s3": {
+   "kind": "quantitative",
+   "title": "Temperature and a drug",
+   "text": "A patient with an infection has their temperature recorded. A drug that lowers the temperature setting is given at hour 6.",
+   "invented": true,
+   "table": {
+    "caption": "Temperature over 12 hours (invented data for practice)",
+    "cols": [
+     "Hour",
+     "Temperature (°C)",
+     "What the patient reports"
+    ],
+    "rows": [
+     [
+      "0",
+      "37.0",
+      "Well"
+     ],
+     [
+      "2",
+      "38.6",
+      "Shivering, feels cold"
+     ],
+     [
+      "6",
+      "39.4",
+      "Hot, flushed"
+     ],
+     [
+      "8",
+      "37.6",
+      "Sweating heavily"
+     ],
+     [
+      "12",
+      "38.9",
+      "Shivering again"
+     ]
+    ]
+   }
+  },
+  "inflammation-fever-s4": {
+   "kind": "quantitative",
+   "title": "Blood tests over four days",
+   "text": "A patient with a bacterial infection has C-reactive protein measured. Antibiotics are started on day 1.",
+   "invented": true,
+   "table": {
+    "caption": "C-reactive protein and temperature (invented data for practice)",
+    "cols": [
+     "Day",
+     "C-reactive protein (mg/L)",
+     "Temperature (°C)"
+    ],
+    "rows": [
+     [
+      "0",
+      "4",
+      "37.1"
+     ],
+     [
+      "1",
+      "86",
+      "39.0"
+     ],
+     [
+      "2",
+      "190",
+      "38.6"
+     ],
+     [
+      "3",
+      "120",
+      "37.4"
+     ],
+     [
+      "4",
+      "52",
+      "37.0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-inflammation-fever-1",
+   "unit": "innate-immunity",
+   "topic": "inflammation-fever",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why does an inflamed area turn red and feel warm?",
+   "options": [
+    "Dead cells build up in the tissue and give off heat",
+    "The skin over it becomes thinner",
+    "Small blood vessels widen",
+    "Water is drawn out of the tissue into the blood"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Redness, heat, swelling and pain are the four classic signs, described in Roman times.",
+    "options": [
+     "Dead cells do not warm the tissue around them.",
+     "Thinning does not explain the warmth.",
+     "Right: wider vessels bring more blood, which carries both color and heat.",
+     "Fluid moves the other way, which is what causes the swelling."
+    ]
+   }
+  },
+  {
+   "id": "mbi-inflammation-fever-2",
+   "unit": "innate-immunity",
+   "topic": "inflammation-fever",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many times does blood flow rise from 0 to 6 hours?",
+   "stimulus": "inflammation-fever-s1",
+   "why": {
+    "correct": "$\\frac{260}{100} = 2.6$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      260,
+      100
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 160,
+      "why": "That is the rise in percentage points, not how many times."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-inflammation-fever-3",
+   "unit": "innate-immunity",
+   "topic": "inflammation-fever",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor do neutrophils in the tissue rise between 1 hour and 24 hours?",
+   "stimulus": "inflammation-fever-s1",
+   "why": {
+    "correct": "$\\frac{26{,}000}{900} = 29$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      26000,
+      900
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        26000,
+        20
+       ]
+      },
+      "why": "That compares with the starting count at 0 hours."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-inflammation-fever-4",
+   "unit": "innate-immunity",
+   "topic": "inflammation-fever",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What explains the swelling in the first hours?",
+   "stimulus": "inflammation-fever-s1",
+   "options": [
+    "The arriving neutrophils take up most of the space",
+    "Fluid leaks out of the vessels",
+    "The tissue makes new cells quickly",
+    "Blood clots fill the tissue"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The leaked fluid carries defense proteins with it, so the swelling has a purpose.",
+    "options": [
+     "Even 26,000 cells per mm³ fill a tiny part of the volume.",
+     "Right: histamine and other signals widen vessels and open gaps in their walls.",
+     "Growth is far too slow to explain swelling in an hour.",
+     "Clotting seals vessels rather than filling the tissue."
+    ]
+   }
+  },
+  {
+   "id": "mbi-inflammation-fever-5",
+   "unit": "innate-immunity",
+   "topic": "inflammation-fever",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the 72 hour row suggest?",
+   "stimulus": "inflammation-fever-s1",
+   "options": [
+    "The response is settling",
+    "The infection is getting worse at this point",
+    "The neutrophils have stopped working",
+    "The splinter is still releasing bacteria"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Inflammation that does not settle becomes a problem in its own right.",
+    "options": [
+     "Right: flow, fluid and cells are all falling back toward the starting level.",
+     "All three of the measures are moving down.",
+     "Falling numbers fit the response ending, not the cells failing.",
+     "Nothing here points to a continuing source."
+    ]
+   }
+  },
+  {
+   "id": "mbi-inflammation-fever-6",
+   "unit": "innate-immunity",
+   "topic": "inflammation-fever",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A drug blocks the receptor for histamine at this site. Which column would change least in the first hour?",
+   "stimulus": "inflammation-fever-s1",
+   "options": [
+    "Blood flow",
+    "Fluid in the tissue",
+    "Both the blood flow and the fluid columns",
+    "Neutrophils in the tissue"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Several signals overlap, so blocking one rarely switches off the whole reaction.",
+    "options": [
+     "Histamine widens vessels, so flow would rise less.",
+     "Leaky vessels are what let fluid out, and histamine opens them.",
+     "Both of these depend on the vessel changes that histamine starts.",
+     "Right: chemokines still call them in."
+    ]
+   }
+  },
+  {
+   "id": "mbi-inflammation-fever-7",
+   "unit": "innate-immunity",
+   "topic": "inflammation-fever",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is diapedesis?",
+   "options": [
+    "The widening of a blood vessel",
+    "A white blood cell squeezing through a vessel wall",
+    "The release of granules from a mast cell",
+    "The fusing of a bag that holds a microbe with a sac of enzymes"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The cell first rolls along the vessel wall, then sticks, then squeezes through.",
+    "options": [
+     "That is a change in the vessel, not a movement of cells.",
+     "Right: the cell leaves the blood and enters the tissue.",
+     "That is how the local reaction starts.",
+     "That is one of the steps of phagocytosis, inside the cell."
+    ]
+   }
+  },
+  {
+   "id": "mbi-inflammation-fever-8",
+   "unit": "innate-immunity",
+   "topic": "inflammation-fever",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times more cells reach the well at 10 nM than at 0 nM?",
+   "stimulus": "inflammation-fever-s2",
+   "why": {
+    "correct": "$\\frac{1100}{40} = 27.5$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1100,
+      40
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1100,
+        210
+       ]
+      },
+      "why": "That compares 10 nM with 1 nM."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-inflammation-fever-9",
+   "unit": "innate-immunity",
+   "topic": "inflammation-fever",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the opposite well column tell you?",
+   "stimulus": "inflammation-fever-s2",
+   "options": [
+    "The movement is directed, not merely faster",
+    "The chemokine kills cells that move the wrong way",
+    "The chamber leaks between the two wells",
+    "Neutrophils stay put when no chemokine is present"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A control on the far side separates direction from speed.",
+    "options": [
+     "Right: those counts hardly change, so the cells are following a direction.",
+     "Counts there stay near 40 at every concentration.",
+     "Leaking would raise both counts together.",
+     "Forty cells reach each well with none present."
+    ]
+   }
+  },
+  {
+   "id": "mbi-inflammation-fever-10",
+   "unit": "innate-immunity",
+   "topic": "inflammation-fever",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why might the count fall at 1,000 nM?",
+   "stimulus": "inflammation-fever-s2",
+   "options": [
+    "The cells die at that concentration",
+    "The chemokine stops being a chemokine above 100 nM",
+    "The difference across the chamber is harder to sense",
+    "Two hours is too short at high concentration"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is a common shape in such experiments, and it matters for drugs that aim at these trails.",
+    "options": [
+     "Nothing here measures killing, and 900 cells still arrive.",
+     "A molecule does not change its nature with concentration.",
+     "Right: flooding the chamber flattens the change from place to place.",
+     "The time is the same in every row."
+    ]
+   }
+  },
+  {
+   "id": "mbi-inflammation-fever-11",
+   "unit": "innate-immunity",
+   "topic": "inflammation-fever",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "How does a fever actually start?",
+   "options": [
+    "Microbes generate heat as they multiply in the blood",
+    "Blood vessels in the skin widen to hold more warm blood",
+    "The body loses its ability to control its own temperature",
+    "Pyrogens raise the temperature setting"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Shivering and feeling cold are the body heating itself toward the new setting.",
+    "options": [
+     "Microbial heat is far too small to warm a body.",
+     "Widening loses heat. At the start of a fever they narrow.",
+     "Control is kept, and it is the setting that changes.",
+     "Right: the brain then defends the new, higher setting."
+    ]
+   }
+  },
+  {
+   "id": "mbi-inflammation-fever-12",
+   "unit": "innate-immunity",
+   "topic": "inflammation-fever",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the patient shiver at hour 2 while the temperature is rising?",
+   "stimulus": "inflammation-fever-s3",
+   "options": [
+    "Shivering cools the body down",
+    "The setting is higher than 38.6 °C",
+    "The drug was given at hour 2",
+    "The vessels of the skin have widened"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Feeling cold while being hot is the clearest sign that the setting has moved.",
+    "options": [
+     "Shivering produces heat.",
+     "Right: the body shivers until it reaches the new setting.",
+     "It was given at hour 6.",
+     "They narrow at this stage, which keeps heat in."
+    ]
+   }
+  },
+  {
+   "id": "mbi-inflammation-fever-13",
+   "unit": "innate-immunity",
+   "topic": "inflammation-fever",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many degrees does the temperature fall between hour 6 and hour 8?",
+   "stimulus": "inflammation-fever-s3",
+   "why": {
+    "correct": "$39.4 - 37.6 = 1.8$ °C."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      39.4,
+      37.6
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        39.4,
+        38.9
+       ]
+      },
+      "why": "That compares hour 6 with hour 12."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-inflammation-fever-14",
+   "unit": "innate-immunity",
+   "topic": "inflammation-fever",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the patient sweat heavily at hour 8?",
+   "stimulus": "inflammation-fever-s3",
+   "options": [
+    "The setting is now below the body temperature",
+    "The infection has been cured",
+    "The drug makes sweat glands work directly",
+    "The patient has become dehydrated by the fever"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The same control system is at work in both directions.",
+    "options": [
+     "Right: sweating and flushing are how it gets back down to the new setting.",
+     "Nothing here shows the infection ending, and the temperature rises again.",
+     "It acts on the setting, not on the glands.",
+     "Sweating can cause that, and it is not why the sweating starts."
+    ]
+   }
+  },
+  {
+   "id": "mbi-inflammation-fever-15",
+   "unit": "innate-immunity",
+   "topic": "inflammation-fever",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the hour 12 reading suggest about the drug?",
+   "stimulus": "inflammation-fever-s3",
+   "options": [
+    "It cured the infection",
+    "It leaves the temperature where it was",
+    "Its effect wears off",
+    "It raised the setting further"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Lowering a fever treats the symptom. It does nothing to the infection.",
+    "options": [
+     "A rising temperature argues against that.",
+     "It brought the temperature down by 1.8 °C in two hours.",
+     "Right: as the drug fades, the pyrogens push the setting back up.",
+     "Then the temperature would not have fallen at hour 8."
+    ]
+   }
+  },
+  {
+   "id": "mbi-inflammation-fever-16",
+   "unit": "innate-immunity",
+   "topic": "inflammation-fever",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor does C-reactive protein rise from day 0 to its peak?",
+   "stimulus": "inflammation-fever-s4",
+   "why": {
+    "correct": "$\\frac{190}{4} = 47.5$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      190,
+      4
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        190,
+        4
+       ]
+      },
+      "why": "That is the rise in mg/L, not the factor."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-inflammation-fever-17",
+   "unit": "innate-immunity",
+   "topic": "inflammation-fever",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The temperature is already falling on day 2 while C-reactive protein is still rising. How should that be read?",
+   "stimulus": "inflammation-fever-s4",
+   "options": [
+    "One of the two measurements is in error",
+    "The protein lags behind the temperature",
+    "The antibiotic raises the protein directly",
+    "The infection is getting worse on day 2"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Markers made by the liver respond more slowly than temperature does.",
+    "options": [
+     "Both behave as expected, for their own reasons.",
+     "Right: C-reactive protein usually peaks a day or two after the trouble starts.",
+     "The drug acts on bacteria, not on the liver.",
+     "The falling temperature and the later fall in the protein point the other way."
+    ]
+   }
+  },
+  {
+   "id": "mbi-inflammation-fever-18",
+   "unit": "innate-immunity",
+   "topic": "inflammation-fever",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about fever and inflammation are right? Select all that apply.",
+   "stimulus": "inflammation-fever-s4",
+   "options": [
+    "Inflammation is local; fever is a response of the whole body",
+    "A pyrogen cools the body by lowering the temperature setting",
+    "Lipid A from gram-negative bacteria acts as a pyrogen",
+    "Lowering a fever with a drug shortens the infection"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Fever and inflammation share their signals and differ in their reach.",
+    "options": [
+     "Right: the same cytokines can set off both.",
+     "A pyrogen raises the setting.",
+     "Right: this is part of why severe gram-negative infections cause fever.",
+     "It eases symptoms and does nothing to the microbes."
+    ]
+   }
+  }
+ ]
+}
