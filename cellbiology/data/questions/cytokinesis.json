@@ -1,0 +1,645 @@
+{
+ "stimuli": {
+  "cytokinesis-s1": {
+   "kind": "quantitative",
+   "title": "Which parts does the furrow need?",
+   "text": "Human cells in culture are treated as they enter anaphase, unless the table says otherwise. The next day the researchers count cells with two nuclei.",
+   "invented": true,
+   "table": {
+    "caption": "Division after treatment (invented data for practice)",
+    "cols": [
+     "Treatment",
+     "What it does",
+     "Cells with two nuclei (%)"
+    ],
+    "rows": [
+     [
+      "None",
+      "Nothing added",
+      "2"
+     ],
+     [
+      "Blebbistatin",
+      "Blocks myosin II",
+      "87"
+     ],
+     [
+      "Latrunculin",
+      "Keeps actin from assembling",
+      "82"
+     ],
+     [
+      "Blebbistatin, washed out after 1 hour",
+      "Blocks myosin II for 1 hour",
+      "85"
+     ],
+     [
+      "Blebbistatin, added 2 hours later",
+      "Blocks myosin II from then on",
+      "3"
+     ]
+    ]
+   }
+  },
+  "cytokinesis-s2": {
+   "kind": "quantitative",
+   "title": "Where does the furrow form?",
+   "text": "In a fertilized sand dollar egg, a glass ball is pushed through the middle, so the egg becomes a ring. The spindle lies on one side of the ring. Around each spindle pole is an aster, a star of microtubules.",
+   "source": "Summary in our own words of Rappaport, 1961",
+   "table": {
+    "caption": "Dividing a ring-shaped egg",
+    "cols": [
+     "Division",
+     "Spindles",
+     "Furrows",
+     "What the egg becomes"
+    ],
+    "rows": [
+     [
+      "First",
+      "1",
+      "1, across that spindle",
+      "One horseshoe-shaped cell with a nucleus near each end"
+     ],
+     [
+      "Second",
+      "2, one near each end",
+      "3",
+      "?"
+     ]
+    ]
+   }
+  },
+  "cytokinesis-s3": {
+   "kind": "quantitative",
+   "title": "Big cells and small cells",
+   "text": "In early worm embryos the cells get smaller with each division. The table gives the edge-to-edge distance around the middle of the cell when the ring starts to close, and how fast that distance shrinks.",
+   "invented": true,
+   "table": {
+    "caption": "Closing of the ring (modeled on work from 2009) (invented data for practice)",
+    "cols": [
+     "Cell",
+     "Distance around at the start (µm)",
+     "Rate of closing (µm per second)"
+    ],
+    "rows": [
+     [
+      "Large",
+      "90",
+      "0.60"
+     ],
+     [
+      "Medium",
+      "60",
+      "0.40"
+     ],
+     [
+      "Small",
+      "30",
+      "?"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-cytokinesis-1",
+   "unit": "cell-division-death",
+   "topic": "cytokinesis",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What squeezes an animal cell in two?",
+   "options": [
+    "A ring of microtubules around the middle",
+    "A new cell wall that grows inward from the edges",
+    "The two sets of chromosomes as they push apart",
+    "A ring of actin and myosin II"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The pair that contracts muscle also divides cells.",
+    "options": [
+     "Microtubules set the place. They do not do the squeezing.",
+     "Animal cells have no cell wall. Plant cells build theirs from the middle outward.",
+     "Cells without chromosomes between the poles can still divide.",
+     "Right: it sits under the membrane and tightens."
+    ]
+   }
+  },
+  {
+   "id": "cel-cytokinesis-2",
+   "unit": "cell-division-death",
+   "topic": "cytokinesis",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the cells with two nuclei show?",
+   "stimulus": "cytokinesis-s1",
+   "options": [
+    "Their DNA was copied twice without a mitosis",
+    "Mitosis finished, but the cell did not split",
+    "Two cells that had already divided joined together",
+    "The spindle had two poles that failed to separate"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Dividing the nucleus and dividing the cell are two processes with different machines.",
+    "options": [
+     "Then there would be one large nucleus.",
+     "Right: the chromosomes separated and made two nuclei in one cell.",
+     "Cells rarely do that, and the drugs block a motor and actin assembly.",
+     "Then the chromosomes would not have reached two places."
+    ]
+   }
+  },
+  {
+   "id": "cel-cytokinesis-3",
+   "unit": "cell-division-death",
+   "topic": "cytokinesis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Of 400 cells treated with blebbistatin in anaphase, about how many had two nuclei?",
+   "stimulus": "cytokinesis-s1",
+   "why": {
+    "correct": "$400 \\times 0.87 = 348$ cells."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      400,
+      {
+       "fn": "div",
+       "args": [
+        87,
+        100
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 87,
+      "why": "That is the percent. Take 87% of 400 cells."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-cytokinesis-4",
+   "unit": "cell-division-death",
+   "topic": "cytokinesis",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does blebbistatin added 2 hours later have almost no effect?",
+   "stimulus": "cytokinesis-s1",
+   "options": [
+    "The cells had already divided by then",
+    "The drug breaks down within 2 hours in the dish",
+    "Myosin II is made again after 2 hours",
+    "The cells had switched to using dynein instead"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Timing an inhibitor shows when a protein is needed.",
+    "options": [
+     "Right: the motor is needed only while the furrow is closing.",
+     "It was added fresh. Its age is the same as in the other dishes.",
+     "Nothing removed it, and the drug blocks new and old myosin alike.",
+     "Dynein moves along microtubules and does not close the furrow."
+    ]
+   }
+  },
+  {
+   "id": "cel-cytokinesis-5",
+   "unit": "cell-division-death",
+   "topic": "cytokinesis",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A cell with two nuclei enters S phase and then mitosis. How much DNA does it hold at the start of that mitosis, if a G1 cell has 2C?",
+   "stimulus": "cytokinesis-s1",
+   "options": [
+    "4C, as in any cell at the start of mitosis",
+    "2C, because its two nuclei share the work",
+    "8C, because it began with 4C and doubled it",
+    "6C, because one nucleus copies and one rests"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Such a cell has two pairs of poles as well, so its next division often goes wrong. Many cells stop in G1 instead.",
+    "options": [
+     "That is for a cell that started from 2C. This one started with two nuclei of 2C each.",
+     "Each nucleus copies all of its own DNA.",
+     "Right: two nuclei with 2C each make 4C, and S phase doubles it.",
+     "Both nuclei sit in the same cytoplasm and get the same signals."
+    ]
+   }
+  },
+  {
+   "id": "cel-cytokinesis-6",
+   "unit": "cell-division-death",
+   "topic": "cytokinesis",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many cells are there after the second division?",
+   "stimulus": "cytokinesis-s2",
+   "why": {
+    "correct": "The horseshoe is one cell. Each complete furrow cuts it once more: $1 + 3 = 4$ cells."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "Three cuts through one long cell give four pieces."
+     },
+     {
+      "value": 2,
+      "why": "That is the number of spindles. There were three furrows."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-cytokinesis-7",
+   "unit": "cell-division-death",
+   "topic": "cytokinesis",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two of the three furrows cross a spindle. The third forms at the bend, between two asters that belong to different spindles. What does it show?",
+   "stimulus": "cytokinesis-s2",
+   "options": [
+    "A furrow needs chromosomes to form next to it",
+    "A furrow needs kinetochore microtubules nearby",
+    "A furrow forms at the thinnest part of the cell",
+    "Two asters side by side can be enough for a furrow"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Later work found that the central spindle also gives a signal. In many cells both help, and their shares differ between cell types.",
+    "options": [
+     "There are no chromosomes at the bend.",
+     "Those run to chromosomes, and none are at the bend.",
+     "The other two furrows crossed spindles wherever those lay. What the three places share is an aster on each side.",
+     "Right: the third one has asters on both sides and nothing else of a spindle."
+    ]
+   }
+  },
+  {
+   "id": "cel-cytokinesis-8",
+   "unit": "cell-division-death",
+   "topic": "cytokinesis",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a normal round egg, a needle pushes the spindle close to one side during metaphase. Where should the furrow start?",
+   "stimulus": "cytokinesis-s2",
+   "options": [
+    "In the middle of the egg, where the spindle used to be",
+    "On the side near the spindle, midway between its poles",
+    "On the side far from the spindle, where there is more room",
+    "At both poles of the spindle at the same time"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Moving the suspected cause and watching the effect move with it is strong evidence.",
+    "options": [
+     "The signal comes from the spindle, wherever it now is.",
+     "Right: the nearer surface gets the signal first and more strongly.",
+     "The far side is the last to respond, if it does.",
+     "The furrow forms between the poles, not at them."
+    ]
+   }
+  },
+  {
+   "id": "cel-cytokinesis-9",
+   "unit": "cell-division-death",
+   "topic": "cytokinesis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "At a steady rate, how many seconds does the ring of the large cell take to close?",
+   "stimulus": "cytokinesis-s3",
+   "why": {
+    "correct": "$\\frac{90}{0.60} = 150$ s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      90,
+      0.6
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 54,
+      "why": "You multiplied. Time is distance divided by rate."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-cytokinesis-10",
+   "unit": "cell-division-death",
+   "topic": "cytokinesis",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "If the pattern holds, what is the rate in the small cell, in µm per second?",
+   "stimulus": "cytokinesis-s3",
+   "why": {
+    "correct": "Both known cells take 150 s: $\\frac{60}{0.40}$ and $\\frac{90}{0.60}$. For the small cell $\\frac{30}{150} = 0.20$ µm per second."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      30,
+      {
+       "fn": "div",
+       "args": [
+        90,
+        0.6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "µm/s",
+    "askUnit": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.4,
+      "why": "Then the small cell would finish in 75 s. The other two take the same time as each other."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-cytokinesis-11",
+   "unit": "cell-division-death",
+   "topic": "cytokinesis",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which model of the ring explains why closing takes the same time in all three?",
+   "stimulus": "cytokinesis-s3",
+   "options": [
+    "Rings are made of equal units, and each unit shortens at the same rate",
+    "Rings have one motor that pulls the whole circle closed at a set speed",
+    "Rings in large cells are thicker, and thick rings close more slowly than thin ones",
+    "Rings close when the membrane is pushed in by the water outside the cell"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A muscle works the same way: more units in a row shorten faster overall.",
+    "options": [
+     "Right: a ring three times longer has three times as many units shortening at once.",
+     "Then the rate in µm per second would be the same, and large cells would take longer.",
+     "The large cell closes faster in µm per second.",
+     "Nothing in the data links the rate to pressure."
+    ]
+   }
+  },
+  {
+   "id": "cel-cytokinesis-12",
+   "unit": "cell-division-death",
+   "topic": "cytokinesis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A round cell divides into two equal round cells with the same total volume. By what factor does the total surface area grow? (A sphere's surface goes as its volume to the power 2/3.)",
+   "why": {
+    "correct": "Each daughter has half the volume, so its surface is $0.5^{2/3} = 0.63$ of the original. Two of them make $2 \\times 0.63 = 1.26$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "pow",
+       "args": [
+        0.5,
+        {
+         "fn": "div",
+         "args": [
+          2,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "Each daughter is smaller than the parent, so two of them have less than twice its surface."
+     },
+     {
+      "value": 0.63,
+      "why": "That is one daughter. Count both."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-cytokinesis-13",
+   "unit": "cell-division-death",
+   "topic": "cytokinesis",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Where does the extra membrane for that surface come from?",
+   "options": [
+    "From the nuclear envelope as it breaks down",
+    "From stretching the lipid bilayer by about a quarter",
+    "From vesicles that fuse with the furrow, and from folds",
+    "From the contractile ring, which turns into lipids"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Blocking vesicle traffic can make a furrow slide back open.",
+    "options": [
+     "That goes into the ER and is used again to build two envelopes.",
+     "A bilayer tears after stretching by a few percent.",
+     "Right: vesicles from the Golgi and from endosomes are sent there.",
+     "The ring is protein. It is taken apart as it closes."
+    ]
+   }
+  },
+  {
+   "id": "cel-cytokinesis-14",
+   "unit": "cell-division-death",
+   "topic": "cytokinesis",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Brefeldin A stops the Golgi from sending out vesicles. What should it do to a dividing plant cell in telophase?",
+   "options": [
+    "Nothing, because plant cells divide without vesicles",
+    "Leave two nuclei with no new wall between them",
+    "Make a furrow that pinches the cell from outside",
+    "Stop the chromosomes halfway to the poles"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Different machine, same result when it fails: two nuclei in one cell.",
+    "options": [
+     "Vesicles are what a plant cell builds its new wall from.",
+     "Right: the plate grows by fusion of vesicles that carry wall material.",
+     "A stiff wall surrounds the cell, and it has no contractile ring.",
+     "Chromosome movement uses microtubules, and they are not touched."
+    ]
+   }
+  },
+  {
+   "id": "cel-cytokinesis-15",
+   "unit": "cell-division-death",
+   "topic": "cytokinesis",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Compare animal and plant cells.",
+   "why": {
+    "correct": "A stiff wall cannot be pinched, so plants build instead."
+   },
+   "specific": {
+    "frame": "An animal cell divides from ___, using actin and myosin II. A plant cell divides from ___, where the phragmoplast guides ___ to the middle.",
+    "slots": {
+     "a": {
+      "label": "Animal cell",
+      "options": [
+       "the outside in",
+       "the middle out"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The furrow starts at the surface and deepens."
+      }
+     },
+     "b": {
+      "label": "Plant cell",
+      "options": [
+       "the middle out",
+       "the outside in"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The new wall starts in the center and grows until it meets the old walls."
+      }
+     },
+     "c": {
+      "label": "Cargo",
+      "options": [
+       "vesicles",
+       "chromosomes",
+       "myosin rings"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Those have already moved to the poles.",
+       "2": "Plant cells do not use a contractile ring."
+      }
+     }
+    },
+    "model": "An animal cell divides from the outside in, using actin and myosin II. A plant cell divides from the middle out, where the phragmoplast guides vesicles to the middle."
+   }
+  },
+  {
+   "id": "cel-cytokinesis-16",
+   "unit": "cell-division-death",
+   "topic": "cytokinesis",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about the end of cytokinesis in an animal cell are right? Select all that apply.",
+   "options": [
+    "A thin bridge packed with microtubules joins the daughters for a while",
+    "The contractile ring makes the final cut by itself",
+    "The bridge has to be cut before the chromosomes separate",
+    "The two nuclei join again if the bridge lasts too long"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Closing the furrow takes minutes. The final cut can come an hour or more later.",
+    "options": [
+     "Right: its dense center is the midbody.",
+     "Not right: the ring closes the furrow. Another set of proteins, ESCRT-III, cuts the bridge.",
+     "Not right: chromosomes separate first, in anaphase.",
+     "Not right: if the furrow opens again, the cell is left with two separate nuclei."
+    ]
+   }
+  },
+  {
+   "id": "cel-cytokinesis-17",
+   "unit": "cell-division-death",
+   "topic": "cytokinesis",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "RhoA switches on the ring at the middle of the cell. A light-controlled tool turns RhoA on at one pole of a cell in anaphase instead. What should happen?",
+   "options": [
+    "The spindle turns until it points at the light",
+    "The furrow forms in the middle and is twice as deep",
+    "Nothing, because chromosomes are too far from that pole",
+    "A furrow starts to form at that pole"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "If a signal is enough, putting it in the wrong place should give the result in the wrong place.",
+    "options": [
+     "RhoA acts on actin and myosin. It does not pull the poles round.",
+     "The light adds RhoA activity at the pole, not in the middle.",
+     "The chromosomes do not carry out the squeezing.",
+     "Right: active RhoA is enough to gather actin and myosin where it is."
+    ]
+   }
+  }
+ ]
+}
