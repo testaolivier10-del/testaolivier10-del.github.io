@@ -1,0 +1,690 @@
+{
+ "stimuli": {
+  "antibodies-s1": {
+   "kind": "quantitative",
+   "title": "An antibody in pieces",
+   "text": "Enzymes can cut an IgG molecule near the point where its arms meet the stem. A lab tests each piece against a bacterial toxin.",
+   "invented": true,
+   "table": {
+    "caption": "What each piece can do (invented data for practice)",
+    "cols": [
+     "Sample",
+     "Size (kDa)",
+     "Binds the toxin",
+     "Clumps beads coated with the toxin",
+     "Binds to macrophages"
+    ],
+    "rows": [
+     [
+      "Whole IgG",
+      "150",
+      "yes",
+      "yes",
+      "yes"
+     ],
+     [
+      "One arm",
+      "50",
+      "yes",
+      "no",
+      "no"
+     ],
+     [
+      "Two arms still joined",
+      "100",
+      "yes",
+      "yes",
+      "no"
+     ],
+     [
+      "Stem",
+      "50",
+      "no",
+      "no",
+      "yes"
+     ]
+    ]
+   }
+  },
+  "antibodies-s2": {
+   "kind": "quantitative",
+   "title": "Which antibodies stop the virus?",
+   "text": "Researchers mix a virus with antibodies from two B cell clones, then add the mix to a sheet of cells. Each plaque is a hole made by one virus that got in. Both antibodies are known to bind the surface of the virus.",
+   "invented": true,
+   "table": {
+    "caption": "Plaques after mixing virus with antibody (invented data for practice)",
+    "cols": [
+     "Antibody added",
+     "Dilution",
+     "Plaques"
+    ],
+    "rows": [
+     [
+      "None",
+      "no antibody",
+      "120"
+     ],
+     [
+      "Clone K",
+      "1 in 100",
+      "6"
+     ],
+     [
+      "Clone K",
+      "1 in 1,000",
+      "60"
+     ],
+     [
+      "Clone L",
+      "1 in 100",
+      "118"
+     ]
+    ]
+   }
+  },
+  "antibodies-s3": {
+   "kind": "quantitative",
+   "title": "Four antibodies from four places",
+   "text": "A lab has purified four human antibodies. Each comes from a different class.",
+   "invented": true,
+   "table": {
+    "caption": "Four purified antibodies (invented data for practice)",
+    "cols": [
+     "Antibody",
+     "Y-shaped units",
+     "Size (kDa)",
+     "Where it was found"
+    ],
+    "rows": [
+     [
+      "1",
+      "5",
+      "970",
+      "Blood, one week into a first infection"
+     ],
+     [
+      "2",
+      "1",
+      "150",
+      "Blood of a newborn whose own B cells make very little"
+     ],
+     [
+      "3",
+      "2",
+      "390",
+      "Tears and saliva"
+     ],
+     [
+      "4",
+      "1",
+      "190",
+      "Attached to mast cells in the skin"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-antibodies-1",
+   "unit": "adaptive-immunity",
+   "topic": "antibodies",
+   "type": "single",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which part of an antibody binds the epitope?",
+   "options": [
+    "The stem of the Y",
+    "The tips of the two arms",
+    "The place where the arms meet the stem",
+    "The bonds between the chains"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Tips bind the target. The stem calls for help.",
+    "options": [
+     "The stem is the constant region. It is read by phagocytes and complement.",
+     "Right: the variable regions at the tips form the binding sites.",
+     "That is a flexible hinge. It lets the arms move.",
+     "Those bonds hold the four chains together."
+    ]
+   }
+  },
+  {
+   "id": "mbi-antibodies-2",
+   "unit": "adaptive-immunity",
+   "topic": "antibodies",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why can the two joined arms clump the beads when a single arm cannot?",
+   "stimulus": "antibodies-s1",
+   "options": [
+    "The joined arms bind the toxin and a single arm does not",
+    "A single arm is destroyed by the beads",
+    "Two binding sites can hold two beads together",
+    "The joined arms carry the stem, which attracts beads"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Clumping is a matter of having at least two hands.",
+    "options": [
+     "Both bind it, as the table shows.",
+     "It still binds the toxin, so it is intact.",
+     "Right: a bridge needs two ends. One arm can only sit on one bead.",
+     "The stem has been cut off in this sample."
+    ]
+   }
+  },
+  {
+   "id": "mbi-antibodies-3",
+   "unit": "adaptive-immunity",
+   "topic": "antibodies",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A macrophage grips antibody-coated bacteria. Which part of the antibody does it hold?",
+   "stimulus": "antibodies-s1",
+   "options": [
+    "The stem",
+    "One of the arms",
+    "Both arms together",
+    "The binding sites at the tips"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The arms hold the microbe and the stem holds the phagocyte.",
+    "options": [
+     "Right: the stem alone binds macrophages, and the arms without it do not.",
+     "A single arm does not bind macrophages in this test.",
+     "The joined arms do not bind macrophages either.",
+     "Those are busy holding the bacterium."
+    ]
+   }
+  },
+  {
+   "id": "mbi-antibodies-4",
+   "unit": "adaptive-immunity",
+   "topic": "antibodies",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many 50 kDa arms does one IgG molecule give when the cut also frees one 50 kDa stem?",
+   "stimulus": "antibodies-s1",
+   "why": {
+    "correct": "$\\frac{150 - 50}{50} = 2$ arms, one for each binding site."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        150,
+        50
+       ]
+      },
+      50
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That counts all the pieces. One of the three is the stem."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-antibodies-5",
+   "unit": "adaptive-immunity",
+   "topic": "antibodies",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 3,
+   "q": "A doctor wants to block a toxin in the blood. The drug should be small, so that it spreads quickly into tissue, and it should not bind to white blood cells. Which sample fits best?",
+   "stimulus": "antibodies-s1",
+   "options": [
+    "Whole IgG",
+    "The stem",
+    "Two arms still joined",
+    "One arm"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Some real antivenoms are made of single arms for this reason.",
+    "options": [
+     "It is the largest sample, and it binds macrophages.",
+     "It is small, but it does not bind the toxin.",
+     "It would work, but it is twice the size of another sample that also binds the toxin.",
+     "Right: it binds the toxin, it is small, and it lacks the part that white blood cells hold."
+    ]
+   }
+  },
+  {
+   "id": "mbi-antibodies-6",
+   "unit": "adaptive-immunity",
+   "topic": "antibodies",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percentage of the virus did clone K stop at a dilution of 1 in 100?",
+   "stimulus": "antibodies-s2",
+   "why": {
+    "correct": "$\\frac{120 - 6}{120} = 95\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        120,
+        6
+       ]
+      },
+      120
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "That is the share that still got in. The question asks for the share that was stopped."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-antibodies-7",
+   "unit": "adaptive-immunity",
+   "topic": "antibodies",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "At which tested dilution does clone K stop half of the virus?",
+   "stimulus": "antibodies-s2",
+   "options": [
+    "1 in 10",
+    "1 in 100",
+    "1 in 1,000",
+    "At neither of the tested dilutions"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Labs often compare antibodies by the dilution that still stops half of the virus.",
+    "options": [
+     "That dilution was not tested. It would hold more antibody, not less.",
+     "There it stops 95%.",
+     "Right: 60 of 120 plaques are left, so half was stopped.",
+     "Compare 60 plaques with the 120 that form without antibody."
+    ]
+   }
+  },
+  {
+   "id": "mbi-antibodies-8",
+   "unit": "adaptive-immunity",
+   "topic": "antibodies",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Clone L binds the virus and yet stops almost none of it. What is the best explanation?",
+   "stimulus": "antibodies-s2",
+   "options": [
+    "Clone L binds the cells and not the virus",
+    "Its epitope is not on the part that the virus uses to enter cells",
+    "Clone L was diluted much more than clone K",
+    "Clone L has no variable region"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Binding is needed to block entry, but the antibody also has to sit in the right place.",
+    "options": [
+     "We are told that it binds the surface of the virus.",
+     "Right: the virus can still attach and enter with this antibody on board.",
+     "Both were tested at 1 in 100.",
+     "Without one it could not bind anything."
+    ]
+   }
+  },
+  {
+   "id": "mbi-antibodies-9",
+   "unit": "adaptive-immunity",
+   "topic": "antibodies",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Could clone L still help a person fight this virus?",
+   "stimulus": "antibodies-s2",
+   "options": [
+    "Yes, because phagocytes can hold its stem and swallow the coated virus",
+    "Yes, because it blocks entry better in a person than in a dish",
+    "No, because an antibody that does not block entry has no other use",
+    "No, because it would cover the epitope of clone K"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Blocking is one job. Marking for phagocytes and setting off complement are others.",
+    "options": [
+     "Right: marking a target helps even when the antibody does not block entry.",
+     "Nothing here suggests that.",
+     "Antibodies also mark targets and set off complement.",
+     "Then the two would compete, but we have no sign of that."
+    ]
+   }
+  },
+  {
+   "id": "mbi-antibodies-10",
+   "unit": "adaptive-immunity",
+   "topic": "antibodies",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which antibody is IgG?",
+   "stimulus": "antibodies-s3",
+   "options": [
+    "Antibody 1",
+    "Antibody 2",
+    "Antibody 3",
+    "Antibody 4"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "IgG is the class that crosses the placenta, so a newborn starts life with the mother's IgG.",
+    "options": [
+     "Five units and an early appearance point to IgM.",
+     "Right: one unit of 150 kDa, and it crossed the placenta from the mother.",
+     "Two units in tears and saliva point to IgA.",
+     "An antibody that sits on mast cells is IgE."
+    ]
+   }
+  },
+  {
+   "id": "mbi-antibodies-11",
+   "unit": "adaptive-immunity",
+   "topic": "antibodies",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many binding sites does one molecule of antibody 1 have?",
+   "stimulus": "antibodies-s3",
+   "why": {
+    "correct": "Each unit has 2 binding sites, so $5 \\times 2 = 10$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      5,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "That is the number of units. Each one has two arms."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-antibodies-12",
+   "unit": "adaptive-immunity",
+   "topic": "antibodies",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Compare the number of binding sites per kDa of protein in antibody 2 with that in antibody 1. Write the setup for the ratio, antibody 2 over antibody 1. Then give the number.",
+   "stimulus": "antibodies-s3",
+   "why": {
+    "correct": "Antibody 2 has 2 sites in 150 kDa, or 0.0133 per kDa. Antibody 1 has 10 in 970 kDa, or 0.0103 per kDa. The ratio is 1.29."
+   },
+   "setup": {
+    "answer": "(2/150) / (10/970)",
+    "mistakes": [
+     {
+      "expr": "(10/970) / (2/150)",
+      "why": "That is antibody 1 over antibody 2, which is upside down."
+     },
+     {
+      "expr": "(2/10) / (150)",
+      "why": "Divide the sites of each antibody by its own size first."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         2,
+         150
+        ]
+       },
+       {
+        "fn": "div",
+        "args": [
+         10,
+         970
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.02
+    }
+   }
+  },
+  {
+   "id": "mbi-antibodies-13",
+   "unit": "adaptive-immunity",
+   "topic": "antibodies",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Antibody 1 is the best of the four at clumping bacteria. Why?",
+   "stimulus": "antibodies-s3",
+   "options": [
+    "Its tips bind each epitope more tightly than any other class",
+    "It is found in the blood and the others are not",
+    "Its size lets it enter bacterial cells",
+    "Its ten binding sites can hold several bacteria at once"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "IgM makes up for weak single grips by having ten of them.",
+    "options": [
+     "Early antibodies often bind weakly at each single site.",
+     "Antibody 2 is in the blood too.",
+     "Antibodies bind the outside of a bacterium.",
+     "Right: many hands make many bridges, and weak grips add up."
+    ]
+   }
+  },
+  {
+   "id": "mbi-antibodies-14",
+   "unit": "adaptive-immunity",
+   "topic": "antibodies",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "IgG in the blood has a half-life of about 21 days. What percentage of a newborn's supply of the mother's IgG is left after 63 days?",
+   "why": {
+    "correct": "63 days is 3 half-lives, and $\\left(\\frac{1}{2}\\right)^3 = 12.5\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "pow",
+       "args": [
+        0.5,
+        {
+         "fn": "div",
+         "args": [
+          63,
+          21
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        100,
+        3
+       ]
+      },
+      "why": "Each half-life cuts what is left in half. It does not divide the start by the number of half-lives."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-antibodies-15",
+   "unit": "adaptive-immunity",
+   "topic": "antibodies",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of these jobs need the stem of the antibody? Select all that apply.",
+   "options": [
+    "Marking a bacterium for a phagocyte",
+    "Covering the part of a toxin that binds to a cell",
+    "Holding on to the epitope",
+    "Setting off complement on a bacterial surface"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Blocking takes arms. Calling for help takes a stem.",
+    "options": [
+     "Right: the phagocyte grips the stem.",
+     "Not right: arms alone can cover it.",
+     "Not right: that is the work of the tips.",
+     "Right: complement proteins bind to stems of IgG or IgM that sit on a surface."
+    ]
+   }
+  },
+  {
+   "id": "mbi-antibodies-16",
+   "unit": "adaptive-immunity",
+   "topic": "antibodies",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two plasma cells come from two different B cell clones. Both make IgG. What do their antibodies share? Select all that apply.",
+   "options": [
+    "The variable region",
+    "The constant region",
+    "The way that phagocytes grip them",
+    "The epitope that they bind"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "The clone sets the target. The class sets what happens after binding.",
+    "options": [
+     "Not right: different clones built different receptors, so the tips differ.",
+     "Right: the same class means the same constant region.",
+     "Right: phagocytes hold the stem, and the stem is part of the constant region.",
+     "Not right: each clone has its own target."
+    ]
+   }
+  },
+  {
+   "id": "mbi-antibodies-17",
+   "unit": "adaptive-immunity",
+   "topic": "antibodies",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A breastfed baby gets antibodies in milk. Which class makes up most of them? Select all that apply.",
+   "options": [
+    "IgG",
+    "IgE",
+    "IgA",
+    "IgM"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "IgA guards the surfaces that face the outside world.",
+    "options": [
+     "Not right: IgG reaches the baby mainly through the placenta, before birth.",
+     "Not right: IgE sits mostly on mast cells and is scarce in fluids.",
+     "Right: it is the main class in milk, tears, saliva and mucus.",
+     "Not right: milk holds some, but far less than IgA in mature milk."
+    ]
+   }
+  },
+  {
+   "id": "mbi-antibodies-18",
+   "unit": "adaptive-immunity",
+   "topic": "antibodies",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person has plenty of B cells, but they cannot turn into plasma cells. What do you expect?",
+   "options": [
+    "A normal amount of antibody, made more slowly",
+    "Very little antibody and many infections with bacteria that have capsules",
+    "No B cell receptors on any B cell",
+    "Trouble with viruses inside cells and no other trouble"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "B cells recognize. Plasma cells produce.",
+    "options": [
+     "Without plasma cells the main source of antibody is gone.",
+     "Right: antibodies are what lets phagocytes hold on to slippery capsules.",
+     "The receptors are made before this step.",
+     "Killing infected cells is mostly the work of T cells. Losing antibody shows elsewhere first."
+    ]
+   }
+  }
+ ]
+}
