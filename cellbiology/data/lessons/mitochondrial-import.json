@@ -1,0 +1,72 @@
+{
+ "topic": "mitochondrial-import",
+ "hook": "A mitochondrion makes only a handful of its own proteins, 13 in people. More than a thousand others are made outside and must be threaded, end first, through two membranes. The voltage across the inner one helps to pull them in.",
+ "prereq": [
+  {
+   "q": "A membrane has a voltage of −160 mV, inside minus outside. Which way does it push a positive charge?",
+   "options": [
+    "Inward",
+    "Outward",
+    "Neither way"
+   ],
+   "correct": 0,
+   "why": "The negative side attracts positive charges.",
+   "review": "membrane-potential"
+  },
+  {
+   "q": "What do chaperones do for a new protein chain?",
+   "options": [
+    "Bind it and keep it from clumping or folding too soon",
+    "Add amino acids to it",
+    "Cut it into pieces"
+   ],
+   "correct": 0,
+   "why": "A loose chain can be threaded through a narrow gate.",
+   "review": "chaperones-quality"
+  }
+ ],
+ "figure": {
+  "figure": "mitochondrial-import-gates",
+  "caption": "Through the outer gate, through the inner gate, with a pull from the voltage and from Hsp70."
+ },
+ "chain": [
+  {
+   "cause": "A precursor with a presequence is made in the cytosol",
+   "effect": "chaperones keep it loose"
+  },
+  {
+   "cause": "Receptors of the TOM complex bind the presequence",
+   "effect": "the chain passes the outer membrane"
+  },
+  {
+   "cause": "The matrix is negative",
+   "effect": "the positive presequence is pulled through the TIM23 complex"
+  },
+  {
+   "cause": "Hsp70 in the matrix binds the chain with the help of ATP",
+   "effect": "the rest is drawn in, and the presequence is cut off"
+  }
+ ],
+ "ideas": [
+  "<b>Mitochondria:</b> presequence, TOM, TIM23, voltage and ATP.",
+  "<b>Chloroplasts:</b> transit peptide, gates in both membranes, ATP and GTP, no voltage needed for the stroma.",
+  "Proteins cross these membranes unfolded, usually after they are finished.",
+  "<b>Protease protection:</b> survives outside protease and dies with detergent = inside.",
+  "A folded, locked end gets stuck outside."
+ ],
+ "misconception": {
+  "wrong": "Protein that survives a protease must be inside the organelle.",
+  "right": "It may simply be hard to cut. Open the membranes with a detergent. If the protease now destroys the protein, the membrane was protecting it."
+ },
+ "check": [
+  "cel-mitochondrial-import-1",
+  "cel-mitochondrial-import-2",
+  "cel-mitochondrial-import-3",
+  "cel-mitochondrial-import-5",
+  "cel-mitochondrial-import-7",
+  "cel-mitochondrial-import-9",
+  "cel-mitochondrial-import-13",
+  "cel-mitochondrial-import-14"
+ ],
+ "summary": "Proteins for the matrix carry a presequence. They pass the TOM and TIM23 complexes as loose chains, pulled by the voltage and by Hsp70 with ATP. Chloroplasts use a different signal and different gates, and entry into the stroma needs no voltage. Protease protection, with its detergent control, shows what is inside."
+}

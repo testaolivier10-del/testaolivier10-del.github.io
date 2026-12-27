@@ -1,0 +1,651 @@
+{
+ "stimuli": {
+  "mitochondrial-import-s1": {
+   "kind": "quantitative",
+   "title": "Import in a test tube",
+   "text": "A labeled precursor of 35 kDa is mixed with mitochondria for 15 minutes. A gel shows the precursor and a shorter form of 32 kDa. Half of each sample is then treated with a protease, which cannot cross membranes.",
+   "invented": true,
+   "table": {
+    "caption": "Percent of the labeled protein (invented data for practice)",
+    "cols": [
+     "Sample",
+     "35 kDa",
+     "32 kDa",
+     "35 kDa after protease",
+     "32 kDa after protease"
+    ],
+    "rows": [
+     [
+      "1. Complete",
+      "40",
+      "60",
+      "0",
+      "58"
+     ],
+     [
+      "2. With compound P",
+      "98",
+      "2",
+      "0",
+      "2"
+     ],
+     [
+      "3. Complete; detergent added with the protease",
+      "40",
+      "60",
+      "0",
+      "0"
+     ],
+     [
+      "4. No mitochondria",
+      "100",
+      "0",
+      "0",
+      "0"
+     ]
+    ]
+   }
+  },
+  "mitochondrial-import-s2": {
+   "kind": "quantitative",
+   "title": "Holding the end of a protein",
+   "text": "Precursors are built from a presequence, a stretch of <i>n</i> amino acids that does not fold, and an enzyme called DHFR. A drug locks DHFR in its folded shape. Import is run with the drug, and the share whose presequence has been cut in the matrix is measured.",
+   "invented": true,
+   "table": {
+    "caption": "Locked precursors (invented data for practice)",
+    "cols": [
+     "<i>n</i> (amino acids)",
+     "Presequence cut, no drug (%)",
+     "Presequence cut, with drug (%)",
+     "DHFR inside, with drug (%)"
+    ],
+    "rows": [
+     [
+      "15",
+      "85",
+      "2",
+      "1"
+     ],
+     [
+      "30",
+      "88",
+      "9",
+      "1"
+     ],
+     [
+      "50",
+      "90",
+      "74",
+      "2"
+     ],
+     [
+      "75",
+      "89",
+      "86",
+      "1"
+     ]
+    ]
+   }
+  },
+  "mitochondrial-import-s3": {
+   "kind": "quantitative",
+   "title": "Two organelles in a plant cell",
+   "text": "Two labeled precursors are tested with mitochondria and chloroplasts from the same leaf. Precursor 1 has a mitochondrial presequence, and precursor 2 has a transit peptide. ATP is present unless stated.",
+   "invented": true,
+   "table": {
+    "caption": "Precursor taken up (invented data for practice)",
+    "cols": [
+     "Condition",
+     "1 into mitochondria (%)",
+     "1 into chloroplasts (%)",
+     "2 into chloroplasts (%)"
+    ],
+    "rows": [
+     [
+      "Complete",
+      "72",
+      "3",
+      "81"
+     ],
+     [
+      "Compound P (no voltage)",
+      "4",
+      "3",
+      "78"
+     ],
+     [
+      "No ATP",
+      "9",
+      "2",
+      "5"
+     ],
+     [
+      "Outer face treated with protease first",
+      "6",
+      "2",
+      "4"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-mitochondrial-import-1",
+   "unit": "protein-sorting",
+   "topic": "mitochondrial-import",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the protease columns of sample 1 show?",
+   "stimulus": "mitochondrial-import-s1",
+   "options": [
+    "The 35 kDa form is inside, and the 32 kDa form is outside",
+    "Both forms are inside the mitochondria, behind two membranes",
+    "The 32 kDa form is inside, and the 35 kDa form is outside",
+    "Both forms are stuck to the outer surface"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Survives the protease: behind a membrane. Destroyed: within reach.",
+    "options": [
+     "It is the 35 kDa form that the protease destroys.",
+     "Then both would have survived.",
+     "Right: only the short form is out of reach of the protease.",
+     "Then both would have been destroyed."
+    ]
+   }
+  },
+  {
+   "id": "cel-mitochondrial-import-2",
+   "unit": "protein-sorting",
+   "topic": "mitochondrial-import",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is sample 3 needed?",
+   "stimulus": "mitochondrial-import-s1",
+   "options": [
+    "It shows that the 32 kDa form can be cut once the membranes are open",
+    "It shows that detergent has to be present for import of the precursor to finish",
+    "It shows that the protease is blocked by detergent",
+    "It shows that the 35 kDa form is made in the matrix"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Some folded proteins resist proteases by themselves. Without this control you could not tell.",
+    "options": [
+     "Right: so in sample 1 the membranes protected it, and not its own fold.",
+     "Import was finished before the detergent was added.",
+     "The protease destroys everything in this sample, so it works.",
+     "The precursor was added from outside."
+    ]
+   }
+  },
+  {
+   "id": "cel-mitochondrial-import-3",
+   "unit": "protein-sorting",
+   "topic": "mitochondrial-import",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Compound P lets protons leak across the inner membrane and so removes its voltage. What does sample 2 show?",
+   "stimulus": "mitochondrial-import-s1",
+   "options": [
+    "Compound P destroys the precursor",
+    "The voltage is needed to cut the precursor, not to import it",
+    "Import uses the voltage to make ATP and nothing else",
+    "Import into the matrix depends on the membrane potential"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Compound P also lowers ATP, because the leak drains the energy used to make it. A careful experiment adds ATP back, and import still fails.",
+    "options": [
+     "98% of it is still there before the protease.",
+     "Then uncut 35 kDa protein would be inside and safe. The protease destroys all of it.",
+     "This row cannot show that. Adding ATP with compound P would test it.",
+     "Right: without the voltage only 2% gets in."
+    ]
+   }
+  },
+  {
+   "id": "cel-mitochondrial-import-4",
+   "unit": "protein-sorting",
+   "topic": "mitochondrial-import",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A typical amino acid in a protein weighs 110 Da. About how many amino acids are cut off this precursor?",
+   "stimulus": "mitochondrial-import-s1",
+   "why": {
+    "correct": "$\\frac{35{,}000 - 32{,}000}{110} = 27$ amino acids. Most presequences have about 15 to 50."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        35000,
+        32000
+       ]
+      },
+      110
+     ]
+    },
+    "prob": false,
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        35000,
+        110
+       ]
+      },
+      "why": "That is the length of the whole precursor. Use the difference between the two forms."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-mitochondrial-import-5",
+   "unit": "protein-sorting",
+   "topic": "mitochondrial-import",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Compare the last two columns for <i>n</i> = 75. What do they show?",
+   "stimulus": "mitochondrial-import-s2",
+   "options": [
+    "The drug stops the presequence from being recognized",
+    "The protein is stuck, with its start inside and its end outside",
+    "The protein is cut in the cytosol, so it has no way to enter the mitochondria",
+    "The drug opens a larger hole for DHFR"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A protein caught halfway shows that it crosses as a thread, and that a folded part will not fit.",
+    "options": [
+     "86% of the presequences reach the matrix and are cut.",
+     "Right: the start has reached the matrix, and the locked DHFR cannot follow.",
+     "The enzyme that cuts presequences is in the matrix.",
+     "Then DHFR would be inside. Hardly any of it is."
+    ]
+   }
+  },
+  {
+   "id": "cel-mitochondrial-import-6",
+   "unit": "protein-sorting",
+   "topic": "mitochondrial-import",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A stretched chain is 0.35 nm long for each amino acid. How long, in nm, is the stretch of 50 amino acids that is enough to reach the cutting enzyme in most copies?",
+   "stimulus": "mitochondrial-import-s2",
+   "why": {
+    "correct": "$50 \\times 0.35 = 17.5$ nm. That is enough to cross both membranes at once, at places where they lie close together."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      50,
+      0.35
+     ]
+    },
+    "prob": false,
+    "unit": "nm",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        50,
+        0.15
+       ]
+      },
+      "why": "0.15 nm is the rise in an α helix. The chain is stretched out here."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-mitochondrial-import-7",
+   "unit": "protein-sorting",
+   "topic": "mitochondrial-import",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What do these data say about how the two membranes are crossed?",
+   "stimulus": "mitochondrial-import-s2",
+   "options": [
+    "One chain can be in both gates at the same time",
+    "The whole protein first folds in the space between the membranes",
+    "The outer membrane is crossed by diffusion through lipid",
+    "The two membranes are fused into one bilayer"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "About 15 or 30 amino acids do not reach. Around 50 do. The length measures the distance.",
+    "options": [
+     "Right: with 50 amino acids the start is cut in the matrix while DHFR is still outside.",
+     "Then DHFR would have left the outside, with or without its start being cut.",
+     "Nothing here measures a path through lipid, and a chain of polar amino acids would not take it.",
+     "Two gates in a row explain the length that is needed. One bilayer would need far fewer amino acids."
+    ]
+   }
+  },
+  {
+   "id": "cel-mitochondrial-import-8",
+   "unit": "protein-sorting",
+   "topic": "mitochondrial-import",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The drug is washed out of the sample with <i>n</i> = 75, and the mitochondria are kept supplied with ATP. What should happen?",
+   "stimulus": "mitochondrial-import-s2",
+   "options": [
+    "The stuck chains slide back out",
+    "Nothing, because the presequence is gone",
+    "DHFR unfolds and is drawn into the matrix",
+    "DHFR is cut off and stays outside"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is a strong test. It shows that the stuck form is a real step on the way and not a dead end.",
+    "options": [
+     "Chaperones in the matrix hold the part that is already in.",
+     "The presequence is needed to start. The rest is pulled in by chaperones in the matrix.",
+     "Right: once the lock is gone, import can finish.",
+     "The cutting enzyme acts on the presequence, in the matrix."
+    ]
+   }
+  },
+  {
+   "id": "cel-mitochondrial-import-9",
+   "unit": "protein-sorting",
+   "topic": "mitochondrial-import",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statement compares the energy needs correctly?",
+   "stimulus": "mitochondrial-import-s3",
+   "options": [
+    "Both need the voltage and ATP",
+    "Both need ATP, and mitochondria need a voltage as well",
+    "Mitochondria need ATP, and chloroplasts need a voltage in place of ATP",
+    "Neither needs ATP when the signal is right"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Read across each row: which numbers fall, and which stay?",
+    "options": [
+     "Chloroplasts still take up 78% with compound P.",
+     "Right: compound P stops import into mitochondria and leaves chloroplasts nearly unchanged.",
+     "Compound P has little effect on chloroplasts, and both fail without ATP.",
+     "Import falls to 9% and 5% without ATP."
+    ]
+   }
+  },
+  {
+   "id": "cel-mitochondrial-import-10",
+   "unit": "protein-sorting",
+   "topic": "mitochondrial-import",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the protease treatment before import show?",
+   "stimulus": "mitochondrial-import-s3",
+   "options": [
+    "That the precursors were destroyed",
+    "That the inner membranes were broken open",
+    "That import needs a protease on the surface",
+    "That import needs proteins on the outer face"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Such proteins read the signal. This is how receptors were first found.",
+    "options": [
+     "The protease acts on the organelles and is stopped before the precursors are added.",
+     "A protease does not cut lipid, and it stays outside.",
+     "Treatment with a protease stops import.",
+     "Right: receptors that stick out are cut off, and import fails."
+    ]
+   }
+  },
+  {
+   "id": "cel-mitochondrial-import-11",
+   "unit": "protein-sorting",
+   "topic": "mitochondrial-import",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The first 60 amino acids of precursor 2 are joined to GFP, and the fusion is made in a leaf cell. Where will the GFP be?",
+   "stimulus": "mitochondrial-import-s3",
+   "options": [
+    "In the stroma of chloroplasts",
+    "In the matrix of mitochondria",
+    "In the cytosol, because GFP is not a chloroplast protein",
+    "Outside the cell"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Plant cells keep two similar signals apart, though a few proteins go to both places.",
+    "options": [
+     "Right: the transit peptide is enough to bring a passenger in.",
+     "Precursor 2 has a transit peptide, not a presequence for mitochondria.",
+     "The signal decides, not the origin of the passenger.",
+     "That route starts with a signal for the ER."
+    ]
+   }
+  },
+  {
+   "id": "cel-mitochondrial-import-12",
+   "unit": "protein-sorting",
+   "topic": "mitochondrial-import",
+   "type": "single",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a typical presequence look like when it forms a helix?",
+   "options": [
+    "Hydrophobic on both sides, with no charge",
+    "Negative on both sides",
+    "Positive on one side and hydrophobic on the other",
+    "Uncharged, with many prolines"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The pattern matters, not the exact sequence. That is why presequences look so different on paper.",
+    "options": [
+     "That fits a helix that stays in a bilayer.",
+     "The matrix side is negative, so negative charges would be pushed away.",
+     "Right: one face fits the receptor, and the charges are drawn toward the matrix.",
+     "Prolines break helices."
+    ]
+   }
+  },
+  {
+   "id": "cel-mitochondrial-import-13",
+   "unit": "protein-sorting",
+   "topic": "mitochondrial-import",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "A presequence has a net charge of +4. The inner membrane has a voltage of −160 mV (matrix minus intermembrane space) at 37 °C. What is Δ<i>G</i>, in kJ/mol, for moving those charges into the matrix? Count the voltage alone. (<i>F</i> = 96.5 kJ/(V·mol).)",
+   "why": {
+    "correct": "$\\Delta G = zF\\Delta V = 4 \\times 96.5 \\times (-0.160) = -62$ kJ/mol. The voltage pulls the presequence in."
+   },
+   "numeric": {
+    "from": {
+     "fn": "transportDG",
+     "args": [
+      1,
+      1,
+      4,
+      -0.16,
+      310.15
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 61.75,
+      "why": "The matrix is negative and the charges are positive, so the move is downhill and the sign is negative."
+     },
+     {
+      "from": {
+       "fn": "transportDG",
+       "args": [
+        1,
+        1,
+        1,
+        -0.16,
+        310.15
+       ]
+      },
+      "why": "That is for one charge. There are four."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-mitochondrial-import-14",
+   "unit": "protein-sorting",
+   "topic": "mitochondrial-import",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which list puts import into the matrix in the right order?",
+   "options": [
+    "TIM23 complex, TOM complex, cut presequence, folding",
+    "TOM complex, TIM23 complex, cut presequence, folding",
+    "Folding, TOM complex, TIM23 complex, cut presequence",
+    "Cut presequence, TOM complex, TIM23 complex, folding"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Chaperones keep the chain loose in the cytosol and help it fold in the matrix.",
+    "options": [
+     "The outer membrane comes first.",
+     "Right: outer gate, inner gate, trimming, then the final fold.",
+     "A folded protein does not fit through the gates.",
+     "Without its presequence the protein would not be recognized."
+    ]
+   }
+  },
+  {
+   "id": "cel-mitochondrial-import-15",
+   "unit": "protein-sorting",
+   "topic": "mitochondrial-import",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A yeast mutant has a broken form of the matrix enzyme that cuts off presequences. Import itself still works. What does a protease protection test on its mitochondria show for the 35 kDa precursor above?",
+   "options": [
+    "A 35 kDa band that disappears with protease",
+    "A 32 kDa band that survives the protease",
+    "A 32 kDa band that disappears with protease",
+    "A 35 kDa band that survives the protease"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Size tells you about cutting. Protection tells you about place. They are two separate readings.",
+    "options": [
+     "That is a precursor waiting outside. Here it has gone in.",
+     "The cut that makes the 32 kDa form is missing.",
+     "No 32 kDa form is made, and imported protein is out of reach of the protease.",
+     "Right: the protein is inside, still carrying its presequence."
+    ]
+   }
+  },
+  {
+   "id": "cel-mitochondrial-import-16",
+   "unit": "protein-sorting",
+   "topic": "mitochondrial-import",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A yeast cell makes 9.0 × 10<sup>5</sup> mitochondrial proteins in 90 minutes. Each entry gate brings in 5.0 proteins each minute. Write the setup for the smallest number of gates needed. Then give the number.",
+   "why": {
+    "correct": "Each gate handles $90 \\times 5.0 = 450$ proteins. $\\frac{9.0 \\times 10^5}{450} = 2{,}000$ gates."
+   },
+   "setup": {
+    "answer": "9.0 * 10^5 / (90 * 5.0)",
+    "mistakes": [
+     {
+      "expr": "9.0 * 10^5 / 90",
+      "why": "That is the number of proteins each minute. Divide by what one gate handles."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       900000.0,
+       {
+        "fn": "mul",
+        "args": [
+         90,
+         5
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 20
+    }
+   }
+  },
+  {
+   "id": "cel-mitochondrial-import-17",
+   "unit": "protein-sorting",
+   "topic": "mitochondrial-import",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about import into the matrix are right? Select all that apply.",
+   "options": [
+    "Chaperones in the cytosol keep precursors from folding",
+    "The protein enters while it is being made by a ribosome in the matrix",
+    "A chaperone in the matrix uses ATP to help draw the chain in",
+    "Proteins for the outer membrane avoid the TOM complex and fuse with lipid"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The voltage starts the crossing, and ATP finishes it.",
+    "options": [
+     "Right: they hold the chain in a loose form, and letting go costs ATP.",
+     "Not right: most mitochondrial proteins are made in the cytosol and enter after they are finished.",
+     "Right: it binds the chain as it appears and keeps it from sliding back.",
+     "Not right: most of them also use the TOM complex or proteins near it."
+    ]
+   }
+  }
+ ]
+}
