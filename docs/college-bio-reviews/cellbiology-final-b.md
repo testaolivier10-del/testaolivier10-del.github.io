@@ -13,10 +13,13 @@
 - Result titles only, no match seen: resealed ghosts, sided lysine tag, wash table, FRAP pair, gut vesicles, glucose uptake, opened-cell
   import, regulator in and out, SRP rows, SKL by chance, SRP window, Endo H, COPII, UPR, LC3, heteroplasmy, microtubule lengths, keratin mix,
   hormone counts, filter migration, Notch, cell hybrids, retinoblastoma counts, rad9, Spo11, annexin, gap junction dyes.
-- **Not searched:** lipid sides and scramblase, cholesterol, positive-inside, tail swap, dynamin, Rab5, SNARE recycling, sac colors, long rods,
-  B12 carrier, insulin release, yeast vacuole, two-color mitochondria, organelle mixing, strain gels, squid axon, three switches, GLUT4, ring
-  closing, shugoshin, mouse eggs, seal, gel stiffness, iPS factors, oxygen depth, and the written problems on the sponge compound,
-  mitochondria adaptor (its author did search) and secretion switch. Textbook banks behind a login could not be seen for any set.
+- Closing pass, **match rewritten:** `electron-transport-cell` 11 asked what a *Biology* 5e chapter 7 problem asks (vaia.com: half of the light-driven
+  pumps face the other way). Now pump and synthase sit in separate liposomes in one tube: close to 1 (rows 3 and 4). Key position kept.
+- Closing pass, page opened, differs: B12 carrier (MIT 7.012 LDL problem), secretion switch (MIT 7.012 signaling), lipid sides (Middlebury A1).
+  Result titles only, no match seen: sponge compound, mitochondria adaptor, scramblase, cholesterol, positive-inside, tail swap, dynamin, SNARE
+  recycling with Rab5, sac colors with long rods, insulin, yeast vacuole, two-color mitochondria, strain gels, squid axon, GTP timer, three
+  switches, GLUT4, glass ball egg, furrow drugs, shugoshin, mouse eggs, seal, gel stiffness, iPS factors, electron sources, actin seeds, oxygen
+  depth. **Not searched:** organelle mixing beyond the two-color search. Banks behind a login stay unseen.
 
 ## Second read of what reviewers rewrote
 Changed sets and items were solved without keys, and numbers redone by hand or in Python. All keys agree. Three stems were loose:
@@ -34,11 +37,20 @@ Changed sets and items were solved without keys, and numbers redone by hand or i
 
 ## New questions and hints
 - 13.4, set 4 (18 to 20): filaments with troponin on myosin, a sarcomere's 40 ms, slow relaxation. 14.2, set 4 (18 to 20): CaM kinase, resting
-  and raised calcium, 1.1 million ions. A second reader has not seen them. Nitric oxide and cyclic GMP still have no question.
+  and raised calcium, 1.1 million ions. A second reader solved all six
+  without keys: they agree (D, 40 ms, A; B, C, 1.1 million), and so does `nuclear-transport` 13 (60 s). Nitric oxide and cyclic GMP still have no question.
 - The three typing hints now show an unrelated number (0.0072 is 7.2e-3).
 
-## Still unconfirmed
-- A key leans on it: DCMU does not change ATP in the acid bath (follows from the dark, no page opened); water through bare lipid depends more
-  on warmth (only the channel's value was found); an S-phase cell does not restart a G2 nucleus; RGE as an inactive control.
-- No key: CFTR at 27 °C (page empty), branch angle of 70 degrees, porin limit, ATP at 50 to 55 kJ/mol, stall force, Ras 19%, APC 80%, oxygen
-  100 to 200 µm, *GJB2*, brefeldin A in plants, Paget, about 1,100 mitochondrial proteins, neurofibromatosis and tuberous sclerosis lines.
+## Closing pass: facts, page opened
+- Keys that lean on a fact: RGE is inactive (PMC391843); G2 nuclei do not copy again (J. Cell Sci. article citing Rao and Johnson 1970);
+  water through bare lipid needs over 10 kcal/mol, aquaporin 4 to 5 (s42004-023-00919-0). All three keys stand.
+- Changed: brefeldin A lets part of a cell plate form but not a complete one (PubMed 7539746), so `cytokinesis` 14 says "no finished wall".
+  Potassium recycling as the job of connexin 26 is disputed (PMC5445178): dropped from the notes; *GJB2* as a common cause holds.
+- Confirmed: CFTR at 27 °C (PMC2830406); Ras 19% (PubMed 32209560); APC over 80% (PMC5963831); Paget 1889 (Wikipedia); everolimus in tuberous
+  sclerosis (PMC3797614); neurofibromin turns Ras off (MedlinePlus); oxygen 100 to 200 µm (PMC4843681); branches at 70 degrees (PMC9018471); 1,136
+  mitochondrial genes (PMC7778944); porin 5 kDa (BioNumbers, from Lodish 5e); ATP 40 to 60 kJ/mol in cells (Slavov lab key numbers).
+- Stem cells: both approvals on 6 March 2026, seven years, eye and type 1 diabetes trials still running (JST, May 2026). Notes stand.
+
+## Still open
+- DCMU in the acid bath: seven pages opened, none reports it. The key can be read from the table, and the test runs in the dark.
+- Kinesin stall force: one page gives 5.0 pN; the upper end, 7 pN, was not seen.
