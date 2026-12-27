@@ -1,0 +1,72 @@
+{
+ "topic": "glycogen-synthesis",
+ "hook": "If your liver kept its stored sugar as plain glucose, its cells would swell with water and burst. Packed into glycogen, tens of thousands of glucose units count as a single particle. Building that particle takes its own set of enzymes.",
+ "prereq": [
+  {
+   "q": "What does phosphoglucomutase do?",
+   "options": [
+    "Moves the phosphate of glucose between C1 and C6",
+    "Adds a phosphate from ATP to glucose",
+    "Joins glucose to UDP"
+   ],
+   "correct": 0,
+   "why": "It works in both directions, so storage and release share it.",
+   "review": "other-sugars"
+  },
+  {
+   "q": "How does phosphorylase take glucose off a chain?",
+   "options": [
+    "With phosphate, giving glucose 1-phosphate",
+    "With water, giving free glucose",
+    "With UTP, giving UDP-glucose"
+   ],
+   "correct": 0,
+   "why": "In cells this runs toward breakdown only, so building needs another path.",
+   "review": "glycogen-breakdown"
+  }
+ ],
+ "figure": {
+  "figure": "glycogen-synthesis-branching",
+  "caption": "Synthase lengthens a chain. The branching enzyme turns one end into two."
+ },
+ "chain": [
+  {
+   "cause": "Glucose 1-phosphate is joined to UTP",
+   "effect": "UDP-glucose forms, and splitting pyrophosphate pulls the step along"
+  },
+  {
+   "cause": "Glycogenin starts a short chain on itself",
+   "effect": "glycogen synthase has something to add to"
+  },
+  {
+   "cause": "Synthase adds glucose from UDP-glucose",
+   "effect": "chains grow at the nonreducing ends"
+  },
+  {
+   "cause": "The branching enzyme moves pieces of about seven units",
+   "effect": "more ends form, and the grain stays soluble"
+  }
+ ],
+ "ideas": [
+  "<b>Path:</b> glucose 6-phosphate → glucose 1-phosphate → UDP-glucose → glycogen.",
+  "<b>Cost:</b> 1 ATP for each glucose 6-phosphate stored, or 2 for each glucose from the blood.",
+  "<b>Synthase needs a primer.</b> Glycogenin supplies it.",
+  "<b>Branching enzyme:</b> cuts α1→4, makes α1→6, and uses no ATP.",
+  "<b>Why branch?</b> Grains stay soluble, and enzymes can work at many ends at once."
+ ],
+ "misconception": {
+  "wrong": "Cells build glycogen by running phosphorylase backward.",
+  "right": "In cells there is far too much phosphate for that. Building uses UDP-glucose and glycogen synthase."
+ },
+ "check": [
+  "bch-glycogen-synthesis-1",
+  "bch-glycogen-synthesis-2",
+  "bch-glycogen-synthesis-3",
+  "bch-glycogen-synthesis-5",
+  "bch-glycogen-synthesis-6",
+  "bch-glycogen-synthesis-9",
+  "bch-glycogen-synthesis-11",
+  "bch-glycogen-synthesis-16"
+ ],
+ "summary": "To store glucose, the cell makes UDP-glucose from glucose 1-phosphate and UTP. Glycogenin starts a chain, glycogen synthase makes it longer, and the branching enzyme gives it more ends. Each unit costs one ATP from glucose 6-phosphate and two from blood glucose."
+}

@@ -1,0 +1,660 @@
+{
+ "stimuli": {
+  "glycogen-synthesis-s1": {
+   "kind": "quantitative",
+   "title": "Five tubes with glycogen synthase",
+   "text": "Each tube holds active glycogen synthase. The table gives what is added and how many nmol of glucose join a chain in 10 minutes.",
+   "invented": true,
+   "table": {
+    "caption": "Making chains (invented data for practice)",
+    "cols": [
+     "Tube",
+     "Added",
+     "Glucose joined (nmol)"
+    ],
+    "rows": [
+     [
+      "1",
+      "UDP-glucose + glycogen",
+      "85"
+     ],
+     [
+      "2",
+      "UDP-glucose",
+      "0"
+     ],
+     [
+      "3",
+      "Glucose 1-phosphate + glycogen",
+      "0"
+     ],
+     [
+      "4",
+      "UDP-glucose + glycogenin",
+      "19"
+     ],
+     [
+      "5",
+      "UDP-glucose + single glucose molecules",
+      "0"
+     ]
+    ]
+   }
+  },
+  "glycogen-synthesis-s2": {
+   "kind": "quantitative",
+   "title": "Building a grain in tiers",
+   "text": "In a simple model, one chain starts at the center. Each chain carries two new chains, except in the outermost tier. Each chain has 13 glucose units. The largest grains have 12 tiers, and many grains in muscle are closer to 7.",
+   "invented": true,
+   "table": {
+    "caption": "The first tiers (invented data for practice)",
+    "cols": [
+     "Tier",
+     "Chains in the tier"
+    ],
+    "rows": [
+     [
+      "1",
+      "1"
+     ],
+     [
+      "2",
+      "2"
+     ],
+     [
+      "3",
+      "4"
+     ],
+     [
+      "4",
+      "8"
+     ]
+    ]
+   }
+  },
+  "glycogen-synthesis-s3": {
+   "kind": "quantitative",
+   "title": "Free energies of storing glucose",
+   "text": "Standard values for the reactions between glucose 1-phosphate and glycogen.",
+   "source": "Published standard transformed values, rounded; values for pyrophosphate differ between sources",
+   "table": {
+    "caption": "Three steps",
+    "cols": [
+     "Reaction",
+     "Δ<i>G</i>′° (kJ/mol)"
+    ],
+    "rows": [
+     [
+      "Glucose 1-phosphate + UTP → UDP-glucose + pyrophosphate",
+      "about 0"
+     ],
+     [
+      "Pyrophosphate + H<sub>2</sub>O → 2 phosphate",
+      "−19.2"
+     ],
+     [
+      "UDP-glucose + glycogen → longer glycogen + UDP",
+      "−13.4"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-glycogen-synthesis-1",
+   "unit": "glycogen",
+   "topic": "glycogen-synthesis",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which molecule gives glucose to glycogen synthase?",
+   "options": [
+    "Glucose 1-phosphate",
+    "Glucose 6-phosphate",
+    "UDP-glucose",
+    "Free glucose, together with ATP"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Phosphorylase makes glucose 1-phosphate, and synthase uses UDP-glucose. Two directions, two different sugars.",
+    "options": [
+     "It has to be joined to UTP first.",
+     "It turns the enzyme on, but it is not the donor.",
+     "Right: UDP is a good leaving group, so the glucose is easy to pass on.",
+     "Free glucose has to be given a phosphate and then a UDP."
+    ]
+   }
+  },
+  {
+   "id": "bch-glycogen-synthesis-2",
+   "unit": "glycogen",
+   "topic": "glycogen-synthesis",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do tubes 1, 2 and 5 show together?",
+   "stimulus": "glycogen-synthesis-s1",
+   "options": [
+    "The enzyme can add to a chain but cannot start one",
+    "The enzyme needs a branch point to add to",
+    "The enzyme makes chains best from free glucose",
+    "UDP-glucose blocks the enzyme unless glycogen is there"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Glycogen synthase needs a primer: a chain of several units that is already there.",
+    "options": [
+     "Right: with no chain, or with single glucose, nothing is joined.",
+     "Glycogen has branches, but these tubes do not test that.",
+     "Tube 5 gives nothing.",
+     "It is the donor. It has nothing to be added to in tube 2."
+    ]
+   }
+  },
+  {
+   "id": "bch-glycogen-synthesis-3",
+   "unit": "glycogen",
+   "topic": "glycogen-synthesis",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How can tube 4 work, with no glycogen in it?",
+   "stimulus": "glycogen-synthesis-s1",
+   "options": [
+    "Glycogenin breaks UDP-glucose down into free glucose",
+    "Glycogenin carries traces of phosphorylase",
+    "Glycogenin changes glycogen synthase so it can start on its own",
+    "Glycogenin puts glucose on itself and makes the first chain"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Glycogenin is both an enzyme and the anchor for the chain it starts.",
+    "options": [
+     "Free glucose would not help, as tube 5 shows.",
+     "Phosphorylase does not use UDP-glucose.",
+     "It supplies the start itself.",
+     "Right: that chain is the primer for the synthase."
+    ]
+   }
+  },
+  {
+   "id": "bch-glycogen-synthesis-4",
+   "unit": "glycogen",
+   "topic": "glycogen-synthesis",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Glucose 1-phosphate with phosphorylase can lengthen glycogen in a tube. Why does tube 3 give nothing?",
+   "stimulus": "glycogen-synthesis-s1",
+   "options": [
+    "Glucose 1-phosphate does not dissolve in water without UDP",
+    "This tube has synthase, which needs UDP-glucose",
+    "Glycogen has no free ends for glucose to join",
+    "Phosphate in the tube splits the chains"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Cells keep the two directions apart by using different enzymes and different sugars.",
+    "options": [
+     "It is charged and dissolves well.",
+     "Right: each enzyme is specific for its own form of glucose.",
+     "Tube 1 shows that it has.",
+     "Synthase does not use phosphate to split chains."
+    ]
+   }
+  },
+  {
+   "id": "bch-glycogen-synthesis-5",
+   "unit": "glycogen",
+   "topic": "glycogen-synthesis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many chains are in tier 7?",
+   "stimulus": "glycogen-synthesis-s2",
+   "why": {
+    "correct": "Each tier doubles the one before: $2^{7-1} = 64$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      2,
+      6
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 128,
+      "why": "Tier 1 has one chain, which is 2 to the power 0. So tier 7 is 2 to the power 6."
+     },
+     {
+      "value": 14,
+      "why": "The number doubles with each tier. It does not go up by 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-glycogen-synthesis-6",
+   "unit": "glycogen",
+   "topic": "glycogen-synthesis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many glucose units does a grain with 7 tiers hold?",
+   "stimulus": "glycogen-synthesis-s2",
+   "why": {
+    "correct": "Chains in all: $1 + 2 + 4 + ... + 64 = 127$. Units: $127 \\times 13 = 1651$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      13,
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "pow",
+         "args": [
+          2,
+          7
+         ]
+        },
+        1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 15,
+    "mistakes": [
+     {
+      "value": 832,
+      "why": "That is the outer tier alone. Add the chains of all seven tiers."
+     },
+     {
+      "value": 91,
+      "why": "That has one chain in each tier. The number of chains doubles."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-glycogen-synthesis-7",
+   "unit": "glycogen",
+   "topic": "glycogen-synthesis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What percent of the glucose in a 7 tier grain can phosphorylase release from the outer tier before any debranching? It leaves 4 units on each chain.",
+   "stimulus": "glycogen-synthesis-s2",
+   "why": {
+    "correct": "64 outer chains give $13 - 4 = 9$ units each: 576. $\\frac{576}{1651} = 35\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          64,
+          9
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          127,
+          13
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          64,
+          127
+         ]
+        }
+       ]
+      },
+      "why": "That is the share of chains in the outer tier. Phosphorylase leaves 4 of the 13 units on each."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-glycogen-synthesis-8",
+   "unit": "glycogen",
+   "topic": "glycogen-synthesis",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is a grain with 12 tiers close to the largest that can form?",
+   "stimulus": "glycogen-synthesis-s2",
+   "options": [
+    "Glycogenin can hold no more than 12 chains",
+    "The cell runs out of UDP-glucose at that size",
+    "The outer tier gets too crowded for the enzymes",
+    "The α1→4 bonds near the center break under the weight"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Doubling soon outruns the space at the surface.",
+    "options": [
+     "It holds the first chain. The others grow from chains.",
+     "UDP-glucose is made all the time.",
+     "Right: chains double with each tier, but the surface grows more slowly.",
+     "Bonds do not break from the size of the grain."
+    ]
+   }
+  },
+  {
+   "id": "bch-glycogen-synthesis-9",
+   "unit": "glycogen",
+   "topic": "glycogen-synthesis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is Δ<i>G</i>′° for the three steps together?",
+   "stimulus": "glycogen-synthesis-s3",
+   "why": {
+    "correct": "$0 - 19.2 - 13.4 = -32.6$ kJ/mol. The path from glucose 1-phosphate to glycogen runs one way."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      0,
+      -19.2,
+      -13.4
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": -13.4,
+      "why": "That is the last step alone. Splitting pyrophosphate counts too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-glycogen-synthesis-10",
+   "unit": "glycogen",
+   "topic": "glycogen-synthesis",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would happen if the cell could not split pyrophosphate?",
+   "stimulus": "glycogen-synthesis-s3",
+   "options": [
+    "Glycogen synthase would use pyrophosphate as its donor",
+    "Pyrophosphate would build up and hold back UDP-glucose",
+    "UTP would no longer be needed to make UDP-glucose",
+    "Nothing, since the first step has a large negative value"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Removing a product pulls a reversible step forward. Cells use this trick in many building paths.",
+    "options": [
+     "The donor is UDP-glucose.",
+     "Right: the first step is near equilibrium, so its product has to be removed.",
+     "UTP is a substrate either way.",
+     "Its value is about 0. The pull comes from the next step."
+    ]
+   }
+  },
+  {
+   "id": "bch-glycogen-synthesis-11",
+   "unit": "glycogen",
+   "topic": "glycogen-synthesis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The UDP that comes off is turned back into UTP with one ATP. How many ATP does it cost to store 250 glucose from the blood as glycogen?",
+   "stimulus": "glycogen-synthesis-s3",
+   "why": {
+    "correct": "One ATP at hexokinase and one to remake UTP: $250 \\times 2 = 500$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      250,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 3,
+    "mistakes": [
+     {
+      "value": 250,
+      "why": "That counts the UTP. Hexokinase also uses an ATP for each glucose."
+     },
+     {
+      "value": 750,
+      "why": "Two for each glucose: hexokinase and UTP. Splitting pyrophosphate costs no further ATP."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-glycogen-synthesis-12",
+   "unit": "glycogen",
+   "topic": "glycogen-synthesis",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Put these forms of glucose in the order in which they appear when blood glucose is stored in muscle.",
+   "options": [
+    "Glucose 6-phosphate",
+    "Glucose 1-phosphate",
+    "UDP-glucose",
+    "A unit in a straight α1→4 chain",
+    "A unit next to an α1→6 branch"
+   ],
+   "why": {
+    "correct": "Hexokinase, phosphoglucomutase, UDP-glucose pyrophosphorylase, glycogen synthase and the branching enzyme act in that order."
+   }
+  },
+  {
+   "id": "bch-glycogen-synthesis-13",
+   "unit": "glycogen",
+   "topic": "glycogen-synthesis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A liver cell holds glucose units at 0.35 M in the form of glycogen, in grains of 50,000 units. What is the concentration of the grains?",
+   "why": {
+    "correct": "$\\frac{0.35}{50000} = 7.0 \\times 10^{-6}$ M, or 7.0 µM. As free glucose, 0.35 M would draw in so much water that the cell would burst."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000000.0,
+      {
+       "fn": "div",
+       "args": [
+        0.35,
+        50000
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "µM",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 0.35,
+      "why": "That is in units of M, and it counts glucose units. Divide by the units in each grain."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-glycogen-synthesis-14",
+   "unit": "glycogen",
+   "topic": "glycogen-synthesis",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Liver cells build glycogen from plain glucose for an hour, and then from radioactive glucose for five minutes. Phosphorylase is then turned on. When does the radioactive glucose come out?",
+   "options": [
+    "First, because the newest units sit at the outer ends",
+    "Last, because the newest units sit next to glycogenin",
+    "Evenly, because units are added along the whole length of a chain",
+    "Not at all, because phosphorylase does not accept labeled units"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Synthase and phosphorylase share the nonreducing ends.",
+    "options": [
+     "Right: units are added and removed at the same ends, so the last in are the first out.",
+     "The oldest units are at the center.",
+     "They are added at the ends.",
+     "The label does not change the chemistry."
+    ]
+   }
+  },
+  {
+   "id": "bch-glycogen-synthesis-15",
+   "unit": "glycogen",
+   "topic": "glycogen-synthesis",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "After a race a runner eats, and the leg muscles store 27 g of glucose from the blood (180 g/mol) as glycogen. Write the setup for the moles of ATP this costs. Then give the number.",
+   "why": {
+    "correct": "$\\frac{27}{180} = 0.15$ mol of glucose, and each costs 2 ATP: 0.30 mol."
+   },
+   "setup": {
+    "answer": "27 / 180 * 2",
+    "mistakes": [
+     {
+      "expr": "27 * 180 * 2",
+      "why": "Divide grams by grams per mole to get moles."
+     },
+     {
+      "expr": "27 / 180 * 3",
+      "why": "Two for each glucose: one at hexokinase and one to remake UTP."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         27,
+         180
+        ]
+       },
+       2
+      ]
+     },
+     "prob": false,
+     "unit": "mol",
+     "askUnit": false,
+     "tol": 0.005
+    }
+   }
+  },
+  {
+   "id": "bch-glycogen-synthesis-16",
+   "unit": "glycogen",
+   "topic": "glycogen-synthesis",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A cell has normal glycogen synthase but no branching enzyme. What does its glycogen look like, and what is the problem?",
+   "options": [
+    "Short straight chains, because synthase stops at 11 units",
+    "Normal grains, because glycogenin also makes the branches",
+    "Grains with too many branches and hardly any chain ends",
+    "Long straight chains that dissolve poorly"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Branches keep glycogen soluble and give it many ends. This happens in a rare storage disease.",
+    "options": [
+     "Synthase does not stop there. It goes on adding.",
+     "Glycogenin makes α1→4 bonds on itself.",
+     "Without the enzyme there are no branches.",
+     "Right: they are more like starch, and they have few ends to work on."
+    ]
+   }
+  },
+  {
+   "id": "bch-glycogen-synthesis-17",
+   "unit": "glycogen",
+   "topic": "glycogen-synthesis",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about building glycogen are right? Select all that apply.",
+   "options": [
+    "Units are added at the reducing end, near glycogenin",
+    "The branching enzyme cuts an α1→4 bond and makes an α1→6 bond",
+    "Glycogen synthase makes the bonds at the branch points",
+    "Each glucose added takes one GTP"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Synthase makes chains longer. The branching enzyme makes more of them.",
+    "options": [
+     "Not right: they are added at the nonreducing ends, on the outside.",
+     "Right: it moves a piece of chain and uses no ATP for it.",
+     "Not right: it makes α1→4 bonds.",
+     "Not right: the nucleotide is UTP."
+    ]
+   }
+  }
+ ]
+}
