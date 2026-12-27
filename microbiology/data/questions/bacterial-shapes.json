@@ -1,0 +1,685 @@
+{
+ "stimuli": {
+  "bacterial-shapes-s1": {
+   "kind": "visual",
+   "title": "Four samples",
+   "text": "Four samples were stained and are shown at one scale. The bar stands for 5 µm.",
+   "invented": true,
+   "figure": "bacterial-shapes-fields"
+  },
+  "bacterial-shapes-s2": {
+   "kind": "quantitative",
+   "title": "Small, medium, large",
+   "text": "Three round cells take up sugar through their whole surface. For a ball, surface divided by volume is 3 divided by the radius.",
+   "invented": true,
+   "table": {
+    "caption": "Three round cells (invented data for practice)",
+    "cols": [
+     "Cell",
+     "Radius (µm)",
+     "Surface to volume (per µm)"
+    ],
+    "rows": [
+     [
+      "Small coccus",
+      "0.5",
+      "6.0"
+     ],
+     [
+      "Yeast",
+      "2.5",
+      "?"
+     ],
+     [
+      "Large protozoan",
+      "50",
+      "0.06"
+     ]
+    ]
+   }
+  },
+  "bacterial-shapes-s3": {
+   "kind": "quantitative",
+   "title": "Why cells stay together",
+   "text": "A round bacterium, 0.80 µm across, divides, and its daughter cells stay attached. The planes in which it divides depend on the species.",
+   "invented": true,
+   "table": {
+    "caption": "Planes of division (invented data for practice)",
+    "cols": [
+     "Species",
+     "Planes of division"
+    ],
+    "rows": [
+     [
+      "1",
+      "One, always parallel"
+     ],
+     [
+      "2",
+      "Two, at right angles, taking turns"
+     ],
+     [
+      "3",
+      "Three, at right angles, taking turns"
+     ],
+     [
+      "4",
+      "Changing without a pattern"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-bacterial-shapes-1",
+   "unit": "prokaryotic-cells",
+   "topic": "bacterial-shapes",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A bacterium shaped like a ball is called a",
+   "options": [
+    "bacillus",
+    "spirillum",
+    "coccus",
+    "spirochete"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Many names use the word: <i>Streptococcus</i> means a twisted chain of berries.",
+    "options": [
+     "That is a rod.",
+     "That is a stiff spiral.",
+     "Right: cocci are round, and they often stay together in pairs, chains or clusters.",
+     "That is a thin, flexible corkscrew."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-shapes-2",
+   "unit": "prokaryotic-cells",
+   "topic": "bacterial-shapes",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which description fits sample P?",
+   "stimulus": "bacterial-shapes-s1",
+   "options": [
+    "Gram-positive cocci in heaps",
+    "Gram-positive cocci in chains",
+    "Gram-negative cocci in clusters",
+    "Gram-positive rods in clusters"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Give the gram stain, the shape and the arrangement, in that order.",
+    "options": [
+     "Right: purple spheres, heaped like grapes.",
+     "Chains are lines of cells. These lie in heaps.",
+     "Gram-negative cells are pink. These are purple.",
+     "The cells are round, not longer than wide."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-shapes-3",
+   "unit": "prokaryotic-cells",
+   "topic": "bacterial-shapes",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which genus is the best guess for sample Q?",
+   "stimulus": "bacterial-shapes-s1",
+   "options": [
+    "<i>Escherichia</i>",
+    "<i>Staphylococcus</i>",
+    "<i>Mycobacterium</i>",
+    "<i>Streptococcus</i>"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The prefix helps: strepto- for chains, staphylo- for clusters.",
+    "options": [
+     "It is a gram-negative rod.",
+     "It is purple and round but grows in clusters.",
+     "It is a thin rod with a waxy wall.",
+     "Right: purple spheres in chains."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-shapes-4",
+   "unit": "prokaryotic-cells",
+   "topic": "bacterial-shapes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "On a printed copy the bar is 13 mm long and one rod in sample R is 5.2 mm long. How long is the real rod, in µm?",
+   "stimulus": "bacterial-shapes-s1",
+   "why": {
+    "correct": "The rod is $\\frac{5.2}{13} = 0.40$ of the bar, and $0.40 \\times 5 = 2.0$ µm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        5.2,
+        13
+       ]
+      },
+      5
+     ]
+    },
+    "prob": false,
+    "unit": "µm",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          13,
+          5.2
+         ]
+        },
+        5
+       ]
+      },
+      "why": "You divided the bar by the rod. The rod is shorter than the bar, so it must be under 5 µm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-shapes-5",
+   "unit": "prokaryotic-cells",
+   "topic": "bacterial-shapes",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The cells in sample S bend and flex as they move when they are watched live. What are they?",
+   "stimulus": "bacterial-shapes-s1",
+   "options": [
+    "Spirilla, since they are wound like a spiral",
+    "Spirochetes, since they are thin and flexible",
+    "Chains of cocci that were pulled out thin",
+    "Rods that were bent when the slide dried"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Stiff or flexible is the difference between the two kinds of spiral cell.",
+    "options": [
+     "Spirilla are stiff. These flex.",
+     "Right: thin, tightly wound and flexible is the description of a spirochete.",
+     "Each is one smooth cell with no separate spheres.",
+     "They were seen flexing while alive."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-shapes-6",
+   "unit": "prokaryotic-cells",
+   "topic": "bacterial-shapes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the surface-to-volume ratio of the yeast, per µm?",
+   "stimulus": "bacterial-shapes-s2",
+   "why": {
+    "correct": "$\\frac{3}{2.5} = 1.2$ per µm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "surfaceToVolume",
+     "args": [
+      2.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3,
+        5
+       ]
+      },
+      "why": "You used the width. The formula uses the radius, 2.5 µm."
+     },
+     {
+      "value": 7.5,
+      "why": "You multiplied. Divide 3 by the radius."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-shapes-7",
+   "unit": "prokaryotic-cells",
+   "topic": "bacterial-shapes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times more surface does the small coccus have for each unit of volume than the protozoan?",
+   "stimulus": "bacterial-shapes-s2",
+   "why": {
+    "correct": "$\\frac{6.0}{0.06} = 100$ times. The radius is 100 times smaller, so the ratio is 100 times larger."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "surfaceToVolume",
+       "args": [
+        0.5
+       ]
+      },
+      {
+       "fn": "surfaceToVolume",
+       "args": [
+        50
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 10000,
+      "why": "You squared the ratio of the radii. The surface-to-volume ratio changes with the radius itself."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-shapes-8",
+   "unit": "prokaryotic-cells",
+   "topic": "bacterial-shapes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The time for sugar to spread from the surface to the center grows with the square of the distance. If it takes 0.10 ms in the small coccus, how many ms does it take in the protozoan?",
+   "stimulus": "bacterial-shapes-s2",
+   "why": {
+    "correct": "The distance is 100 times longer, so the time is $100^2 = 10{,}000$ times longer: $0.10 \\times 10{,}000 = 1000$ ms, a full second."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.1,
+      {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          50,
+          0.5
+         ]
+        },
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "ms",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "You multiplied by 100. The time grows with the square of the distance."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-shapes-9",
+   "unit": "prokaryotic-cells",
+   "topic": "bacterial-shapes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How do large protozoa cope with their low surface-to-volume ratio?",
+   "stimulus": "bacterial-shapes-s2",
+   "options": [
+    "They divide much faster than most bacteria do",
+    "They fold membranes and stir their contents",
+    "They live without taking in any food",
+    "They keep their enzymes outside of the cell"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Bacteria can mostly rely on spreading by chance motion. Large cells cannot.",
+    "options": [
+     "They divide far more slowly.",
+     "Right: folds add surface, and stirring moves material faster than spreading alone.",
+     "They need food, and many swallow whole cells.",
+     "Most of their reactions run inside, as in other cells."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-shapes-10",
+   "unit": "prokaryotic-cells",
+   "topic": "bacterial-shapes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "One cell of species 1 divides 3 times and no cells break off. How long is the chain, in µm?",
+   "stimulus": "bacterial-shapes-s3",
+   "why": {
+    "correct": "Three divisions give $2^3 = 8$ cells in a row, and $8 \\times 0.80 = 6.4$ µm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      8,
+      0.8
+     ]
+    },
+    "prob": false,
+    "unit": "µm",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        3,
+        0.8
+       ]
+      },
+      "why": "Three divisions do not give 3 cells. Each one doubles the number: 2, 4, 8."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        6,
+        0.8
+       ]
+      },
+      "why": "You doubled 3. The number doubles at each division: 2, 4, 8."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-shapes-11",
+   "unit": "prokaryotic-cells",
+   "topic": "bacterial-shapes",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which species forms a cube of eight cells after 3 divisions?",
+   "stimulus": "bacterial-shapes-s3",
+   "options": [
+    "Species 1",
+    "Species 2",
+    "Species 3",
+    "Species 4"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "<i>Sarcina</i> grows in such packets.",
+    "options": [
+     "Parallel planes give a chain of eight.",
+     "Two planes give a flat sheet.",
+     "Right: one division in each direction gives 2 × 2 × 2 cells.",
+     "Planes without a pattern give an uneven cluster."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-shapes-12",
+   "unit": "prokaryotic-cells",
+   "topic": "bacterial-shapes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A mutant of species 4 makes too little of the enzymes that separate daughter cells after division. What do you expect to see?",
+   "stimulus": "bacterial-shapes-s3",
+   "options": [
+    "Larger clusters of cells",
+    "Long chains and no clusters",
+    "Single cells and no clusters",
+    "Cubes of eight and no clusters"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Two things decide the arrangement: the planes of division, and whether the cells let go.",
+    "options": [
+     "Right: the planes are the same, but more cells stay attached.",
+     "Chains need parallel planes. The planes have not changed.",
+     "That would follow from better separation, not from worse.",
+     "That needs three planes in a fixed order."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-shapes-13",
+   "unit": "prokaryotic-cells",
+   "topic": "bacterial-shapes",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the note from a lab report.",
+   "why": {
+    "correct": "Shape words and genus names look alike. The capital and the italics tell them apart."
+   },
+   "specific": {
+    "frame": "The word bacillus with a small letter means ___. <i>Bacillus</i> in italics means ___. <i>E. coli</i> is ___.",
+    "slots": {
+     "a": {
+      "label": "Small letter",
+      "options": [
+       "any rod-shaped cell",
+       "any round cell"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A round cell is a coccus."
+      }
+     },
+     "b": {
+      "label": "Italics",
+      "options": [
+       "one genus",
+       "one shape",
+       "one domain"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The italics and capital mark a name in taxonomy.",
+       "2": "Its domain is Bacteria."
+      }
+     },
+     "c": {
+      "label": "E. coli",
+      "options": [
+       "a bacillus but not a <i>Bacillus</i>",
+       "a <i>Bacillus</i> but not a bacillus"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It is a rod. It belongs to the genus <i>Escherichia</i>."
+      }
+     }
+    },
+    "model": "The word bacillus with a small letter means any rod-shaped cell. In italics, <i>Bacillus</i> is one genus. <i>E. coli</i> is a rod, so it is a bacillus, but it is not a <i>Bacillus</i>."
+   }
+  },
+  {
+   "id": "mbi-bacterial-shapes-14",
+   "unit": "prokaryotic-cells",
+   "topic": "bacterial-shapes",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A lab sees gram-positive cocci in clusters. Which statements are sound? Select all that apply.",
+   "options": [
+    "The microbe is <i>Staphylococcus aureus</i>",
+    "<i>Staphylococcus</i> is a likely genus",
+    "The microbe caused the patient's illness",
+    "Two cells that look alike belong to one species"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Shape and arrangement narrow the list. They do not name the species.",
+    "options": [
+     "Not right: many species of <i>Staphylococcus</i> and some other genera look the same.",
+     "Right: the picture fits, and further tests can check it.",
+     "Not right: harmless staphylococci live on everyone's skin.",
+     "Not right: unrelated species share simple shapes."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-shapes-15",
+   "unit": "prokaryotic-cells",
+   "topic": "bacterial-shapes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "<i>Mycoplasma</i> has no cell wall. What does that predict about its shape?",
+   "options": [
+    "It forms a cube with sharp corners",
+    "It is a stiff rod like <i>E. coli</i>",
+    "It is a chain of cocci held by a wall",
+    "It varies from cell to cell"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The wall holds the shape of most bacteria. The next page shows how.",
+    "options": [
+     "A soft cell has no reason to be a cube.",
+     "The wall is what makes a rod stiff.",
+     "It has no wall to hold a chain.",
+     "Right: it is pleomorphic, and cells of one culture differ in shape."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-shapes-16",
+   "unit": "prokaryotic-cells",
+   "topic": "bacterial-shapes",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A rod is 3.0 µm long and 1.0 µm wide. Its ends are half balls, so its surface is $2\\pi r L$ and its volume is $\\pi r^2 (L - \\frac{2r}{3})$. Write the setup for surface divided by volume, with π canceled. Then give the number, per µm.",
+   "why": {
+    "correct": "$\\frac{2 \\times 0.5 \\times 3.0}{0.25 \\times 2.667} = \\frac{3.0}{0.667} = 4.5$ per µm. A ball with the same volume has about 3.8, so the rod has more surface."
+   },
+   "setup": {
+    "answer": "2 * 0.5 * 3.0 / (0.5^2 * (3.0 - 2*0.5/3))",
+    "mistakes": [
+     {
+      "expr": "2 * 1.0 * 3.0 / (1.0^2 * (3.0 - 2*1.0/3))",
+      "why": "You used the width. The radius is half of it, 0.5 µm."
+     },
+     {
+      "expr": "0.5^2 * (3.0 - 2*0.5/3) / (2 * 0.5 * 3.0)",
+      "why": "That is volume over surface. Turn it upside down."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         2,
+         0.5,
+         3
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         0.25,
+         {
+          "fn": "sub",
+          "args": [
+           3,
+           {
+            "fn": "div",
+            "args": [
+             1,
+             3
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.06
+    }
+   }
+  },
+  {
+   "id": "mbi-bacterial-shapes-17",
+   "unit": "prokaryotic-cells",
+   "topic": "bacterial-shapes",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A slide from a pure culture shows 58 chains of cocci, 14 pairs and 3 single cells. What is the best description of its arrangement?",
+   "options": [
+    "Mixed, since three arrangements are present",
+    "Chains, since pairs and singles can break off",
+    "Pairs, since a chain is made of pairs",
+    "Not known, since the counts are not equal"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Report what is typical, and look at many fields before you do.",
+    "options": [
+     "A culture with one typical pattern still shows pieces of it.",
+     "Right: most groups are chains, and shorter pieces come from chains that broke or have just started.",
+     "Then the long chains would not be the most common group.",
+     "Unequal counts are what shows the typical pattern."
+    ]
+   }
+  }
+ ]
+}
