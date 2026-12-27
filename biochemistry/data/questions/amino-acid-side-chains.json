@@ -1,0 +1,714 @@
+{
+ "stimuli": {
+  "amino-acid-side-chains-s1": {
+   "kind": "quantitative",
+   "title": "Four unknown side chains",
+   "text": "A chemist tests four amino acids. The charge is that of the side chain alone.",
+   "invented": true,
+   "table": {
+    "caption": "Tests on four amino acids (invented data for practice)",
+    "cols": [
+     "Unknown",
+     "Side chain charge at pH 7.0",
+     "Absorbs light at 280 nm?",
+     "Contains sulfur?"
+    ],
+    "rows": [
+     [
+      "1",
+      "0",
+      "Strongly",
+      "No"
+     ],
+     [
+      "2",
+      "0",
+      "No",
+      "Yes"
+     ],
+     [
+      "3",
+      "−1",
+      "No",
+      "No"
+     ],
+     [
+      "4",
+      "+1",
+      "No",
+      "No"
+     ]
+    ]
+   }
+  },
+  "amino-acid-side-chains-s2": {
+   "kind": "quantitative",
+   "title": "Measuring protein with light",
+   "text": "At 280 nm a protein in water absorbs light almost only through its tryptophan and tyrosine side chains. Add up the values for all of them to get the ε of the protein. Then use $A = \\varepsilon c l$, with a path length <i>l</i> of 1 cm.",
+   "source": "Pace and colleagues, Protein Science, 1995",
+   "table": {
+    "caption": "Average absorption in folded proteins",
+    "cols": [
+     "Side chain",
+     "ε at 280 nm (M<sup>−1</sup> cm<sup>−1</sup>)"
+    ],
+    "rows": [
+     [
+      "Tryptophan",
+      "5500"
+     ],
+     [
+      "Tyrosine",
+      "1490"
+     ],
+     [
+      "Disulfide bond",
+      "125"
+     ]
+    ]
+   }
+  },
+  "amino-acid-side-chains-s3": {
+   "kind": "quantitative",
+   "title": "Two positions in an enzyme",
+   "text": "At each position the usual amino acid is replaced by others, one at a time. Position 40 is buried in the middle of the enzyme. Position 112 is near the substrate.",
+   "invented": true,
+   "table": {
+    "caption": "Activity after one change (invented data for practice)",
+    "cols": [
+     "Position 40",
+     "Activity (%)",
+     "Position 112",
+     "Activity (%) "
+    ],
+    "rows": [
+     [
+      "Valine (usual)",
+      "100",
+      "Glutamate (usual)",
+      "100"
+     ],
+     [
+      "Isoleucine",
+      "91",
+      "Aspartate",
+      "38"
+     ],
+     [
+      "Alanine",
+      "46",
+      "Glutamine",
+      "3"
+     ],
+     [
+      "Aspartate",
+      "2",
+      "Alanine",
+      "2"
+     ],
+     [
+      "Lysine",
+      "1",
+      "Lysine",
+      "0.5"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-amino-acid-side-chains-1",
+   "unit": "amino-acids-peptides",
+   "topic": "amino-acid-side-chains",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which list has only side chains that carry a positive charge at pH 7, fully or in part?",
+   "options": [
+    "Lysine, arginine, glutamine",
+    "Lysine, asparagine, histidine",
+    "Lysine, arginine, histidine",
+    "Arginine, histidine, tyrosine"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Positive: Lys, Arg and partly His. Negative: Asp and Glu.",
+    "options": [
+     "Glutamine has an amide, which carries no charge.",
+     "Asparagine has an amide, which carries no charge.",
+     "Right: lysine and arginine almost fully, histidine for a small share of the molecules.",
+     "Tyrosine is uncharged at pH 7 and becomes negative at high pH."
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-side-chains-2",
+   "unit": "amino-acids-peptides",
+   "topic": "amino-acid-side-chains",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which amino acid is unknown 1?",
+   "stimulus": "amino-acid-side-chains-s1",
+   "options": [
+    "Phenylalanine",
+    "Tryptophan",
+    "Histidine",
+    "Methionine"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "At 280 nm, tryptophan absorbs most, tyrosine less, and the rest nearly nothing.",
+    "options": [
+     "Its ring absorbs weakly, and near 257 nm. It hardly absorbs at 280 nm.",
+     "Right: it absorbs more light at 280 nm than any other amino acid.",
+     "Its ring does not absorb at 280 nm.",
+     "It has no ring, and it contains sulfur."
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-side-chains-3",
+   "unit": "amino-acids-peptides",
+   "topic": "amino-acid-side-chains",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Unknown 2 could be one of two amino acids. Which test tells them apart?",
+   "stimulus": "amino-acid-side-chains-s1",
+   "options": [
+    "Expose it to oxygen and see whether two molecules join through sulfur",
+    "Measure its side chain charge at pH 2, where sulfur side chains gain a proton",
+    "Look for light absorbed at 280 nm by the sulfur atom in the side chain",
+    "Check for a chiral α-carbon, which one of the two amino acids lacks"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The two sulfur amino acids are cysteine and methionine. Only cysteine has a thiol.",
+    "options": [
+     "Right: cysteine does, by forming a disulfide bond. Methionine has no S–H, so it does not.",
+     "Neither cysteine nor methionine gains a charge there.",
+     "A single cysteine or methionine does not absorb at 280 nm.",
+     "Both have a chiral α-carbon. Only glycine lacks one."
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-side-chains-4",
+   "unit": "amino-acids-peptides",
+   "topic": "amino-acid-side-chains",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why is unknown 4 not histidine?",
+   "stimulus": "amino-acid-side-chains-s1",
+   "options": [
+    "Histidine has a negative side chain at pH 7",
+    "Histidine would absorb strongly at 280 nm",
+    "Histidine contains a sulfur atom, and the table shows that unknown 4 does not",
+    "At pH 7.0 only about 9% of histidine side chains are charged"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "One unit above the p<i>K</i><sub>a</sub> means 1 charged for every 10 uncharged.",
+    "options": [
+     "Histidine is never negative in this range. It is neutral or positive.",
+     "The imidazole ring does not absorb there.",
+     "There is no sulfur in histidine.",
+     "Right: pH 7.0 is one unit above its p<i>K</i><sub>a</sub> of 6.0, so its average charge is about +0.1."
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-side-chains-5",
+   "unit": "amino-acids-peptides",
+   "topic": "amino-acid-side-chains",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A protein has 2 tryptophans, 4 tyrosines and no disulfide bonds. Write the setup for its ε at 280 nm. Then give the value.",
+   "stimulus": "amino-acid-side-chains-s2",
+   "why": {
+    "correct": "$2 \\times 5500 + 4 \\times 1490 = 16960$ M<sup>−1</sup> cm<sup>−1</sup>."
+   },
+   "setup": {
+    "answer": "2*5500 + 4*1490",
+    "mistakes": [
+     {
+      "expr": "5500 + 1490",
+      "why": "Count each side chain: there are 2 tryptophans and 4 tyrosines."
+     },
+     {
+      "expr": "4*5500 + 2*1490",
+      "why": "The counts are switched. There are 2 tryptophans and 4 tyrosines."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         2,
+         5500
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         4,
+         1490
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.005
+    }
+   }
+  },
+  {
+   "id": "bch-amino-acid-side-chains-6",
+   "unit": "amino-acids-peptides",
+   "topic": "amino-acid-side-chains",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A solution of that protein has an absorbance of 0.424 in a 1 cm cell. What is its concentration, in µM?",
+   "stimulus": "amino-acid-side-chains-s2",
+   "why": {
+    "correct": "$c = \\frac{0.424}{16960 \\times 1} = 2.50 \\times 10^{-5}$ M, which is 25.0 µM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000000.0,
+      {
+       "fn": "beerLambert",
+       "args": [
+        0.424,
+        16960,
+        1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "µM",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000000.0,
+        {
+         "fn": "beerLambert",
+         "args": [
+          0.424,
+          6990,
+          1
+         ]
+        }
+       ]
+      },
+      "why": "That uses one tryptophan and one tyrosine. The protein has 2 and 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-side-chains-7",
+   "unit": "amino-acids-peptides",
+   "topic": "amino-acid-side-chains",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A second protein has no tryptophan and no tyrosine. You measure an absorbance of 0.01 at 280 nm. What can you conclude?",
+   "stimulus": "amino-acid-side-chains-s2",
+   "options": [
+    "There is very little of this protein in the sample",
+    "Hardly anything: this method cannot see the protein well",
+    "The protein has lost its side chains by breaking down in the tube",
+    "The protein is made of D-amino acids"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A method that depends on two side chains is blind to proteins without them.",
+    "options": [
+     "This method cannot tell. A lot of this protein would give almost no signal too.",
+     "Right: with ε near zero, even a high concentration gives a low reading.",
+     "A low reading fits a protein that never had those two side chains.",
+     "Mirror images absorb ordinary light equally."
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-side-chains-8",
+   "unit": "amino-acids-peptides",
+   "topic": "amino-acid-side-chains",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does position 40 seem to need?",
+   "stimulus": "amino-acid-side-chains-s3",
+   "options": [
+    "A long side chain that can hold an extra proton at pH 7",
+    "A side chain with a negative charge at pH 7",
+    "An oily side chain of about the right size",
+    "A side chain as small as it can be"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Buried positions usually need an oily side chain that fills the space.",
+    "options": [
+     "Lysine holds one, and it gives almost no activity.",
+     "Aspartate has one, and it gives 2%.",
+     "Right: isoleucine works nearly as well, the smaller alanine half as well, and charged ones fail.",
+     "Alanine is smaller than valine and works less well."
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-side-chains-9",
+   "unit": "amino-acids-peptides",
+   "topic": "amino-acid-side-chains",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At position 112, glutamine has almost the same size and shape as glutamate. What does its 3% tell you?",
+   "stimulus": "amino-acid-side-chains-s3",
+   "options": [
+    "The size of the side chain is what matters most",
+    "Glutamine is too oily for a position near the substrate",
+    "The enzyme needs a hydrogen bond donor at this place",
+    "The negative charge matters more than the shape"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Good tests change one thing at a time. Glutamate to glutamine takes away the charge and little else.",
+    "options": [
+     "Size hardly changed, and activity was nearly lost.",
+     "Glutamine has a polar amide and is not oily.",
+     "Glutamine offers a donor, and the enzyme still fails.",
+     "Right: glutamine keeps the shape and loses the charge."
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-side-chains-10",
+   "unit": "amino-acids-peptides",
+   "topic": "amino-acid-side-chains",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Predict the activity if threonine replaces valine at position 40. The two have nearly the same shape, but threonine has an OH in place of one CH<sub>3</sub>.",
+   "stimulus": "amino-acid-side-chains-s3",
+   "options": [
+    "Between that of isoleucine and that of aspartate",
+    "Close to zero, the same as with lysine",
+    "Above 100%, because the OH adds a hydrogen bond",
+    "Exactly 46%, because it is as small as alanine"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Compare size and polarity one at a time, then place the new side chain between the known ones.",
+    "options": [
+     "Right: the shape fits, but burying an OH without a partner costs something. No charge is buried.",
+     "A buried OH is far less costly than a buried full charge.",
+     "The pocket fits an oily group, so there is probably no partner waiting.",
+     "Threonine is about as large as valine, so it leaves no gap."
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-side-chains-11",
+   "unit": "amino-acids-peptides",
+   "topic": "amino-acid-side-chains",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A small protein has 6 cysteines, and all of them are in disulfide bonds within the protein. By how many Da is it lighter than the same protein with no disulfide bonds? A hydrogen atom has a mass of 1.008 Da.",
+   "why": {
+    "correct": "Six cysteines make 3 disulfide bonds, and each sulfur loses one hydrogen: $6 \\times 1.008 = 6.05$ Da."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      6,
+      1.008
+     ]
+    },
+    "prob": false,
+    "unit": "Da",
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 3.024,
+      "why": "Each disulfide bond costs two hydrogens, one from each cysteine. Three bonds cost six."
+     },
+     {
+      "value": 12.096,
+      "why": "Count one hydrogen for each cysteine, not two."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-side-chains-12",
+   "unit": "amino-acids-peptides",
+   "topic": "amino-acid-side-chains",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of a cysteine side chain with p<i>K</i><sub>a</sub> 8.2 is in the thiolate form, S<sup>−</sup>, at pH 7.4?",
+   "why": {
+    "correct": "$10^{7.4 - 8.2} = 0.158$, so the share is $\\frac{0.158}{1.158} = 14\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "fractionBase",
+       "args": [
+        7.4,
+        8.2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 15.8,
+      "why": "0.158 is the ratio of S− to SH. The share is 0.158 out of 1.158."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "fractionAcid",
+         "args": [
+          7.4,
+          8.2
+         ]
+        }
+       ]
+      },
+      "why": "That is the share that still holds its proton, SH."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-side-chains-13",
+   "unit": "amino-acids-peptides",
+   "topic": "amino-acid-side-chains",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A protein has 4 cysteines. In how many different ways can all 4 be paired into 2 disulfide bonds?",
+   "why": {
+    "correct": "Take one cysteine: it has 3 possible partners. The two that are left must then pair with each other. So there are 3 ways."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        3
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "There are 6 possible pairs, but each full set uses two pairs at once. That makes 3 sets."
+     },
+     {
+      "value": 2,
+      "why": "Two is the number of bonds in each set. Count the sets."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-side-chains-14",
+   "unit": "amino-acids-peptides",
+   "topic": "amino-acid-side-chains",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Read the one-letter code <b>K D W</b>. Complete the statement.",
+   "why": {
+    "correct": "The two acids take neighboring letters: aspartate is D and glutamate is E."
+   },
+   "specific": {
+    "frame": "K is ___, D is ___ and W is ___.",
+    "slots": {
+     "a": {
+      "label": "K",
+      "options": [
+       "lysine",
+       "leucine",
+       "cysteine"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Leucine is L. Lysine took K, the letter just before L.",
+       "2": "Cysteine has the code C."
+      }
+     },
+     "b": {
+      "label": "D",
+      "options": [
+       "aspartate",
+       "glutamate",
+       "asparagine"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Glutamate has the code E.",
+       "2": "Asparagine has the code N."
+      }
+     },
+     "c": {
+      "label": "W",
+      "options": [
+       "tryptophan",
+       "tyrosine",
+       "threonine"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Tyrosine has the code Y.",
+       "2": "Threonine has the code T."
+      }
+     }
+    },
+    "model": "K is lysine, D is aspartate and W is tryptophan."
+   }
+  },
+  {
+   "id": "bch-amino-acid-side-chains-15",
+   "unit": "amino-acids-peptides",
+   "topic": "amino-acid-side-chains",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these changes are conservative substitutions? Select all that apply.",
+   "options": [
+    "Leucine to isoleucine",
+    "Glycine to tryptophan",
+    "Arginine to glutamate",
+    "Serine to threonine"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Compare charge, polarity and size. In a conservative substitution all three stay close.",
+    "options": [
+     "Right: both are oily, with the same number of carbons.",
+     "Not right: this swaps the smallest side chain for the largest.",
+     "Not right: this turns a positive charge into a negative one.",
+     "Right: both are small and carry an OH."
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-side-chains-16",
+   "unit": "amino-acids-peptides",
+   "topic": "amino-acid-side-chains",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A histidine sits right beside two aspartates in a protein. How does that change its p<i>K</i><sub>a</sub> of 6.0?",
+   "options": [
+    "It falls, because the aspartates pull the proton away",
+    "It rises, because the negative neighbors favor the form with the proton",
+    "It does not change, because a p<i>K</i><sub>a</sub> is a fixed property of each amino acid",
+    "It rises, because the aspartates block water from reaching it"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ask which form the neighbors like. Negative neighbors favor the positive form, so that form holds its proton longer.",
+    "options": [
+     "The aspartates have already lost their protons. Their negative charges attract a positive one.",
+     "Right: the charged form of histidine is held in place, so the proton is harder to remove.",
+     "The surroundings can move a p<i>K</i><sub>a</sub> by several units.",
+     "The effect comes from their charge. Losing contact with water would favor the uncharged form."
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-side-chains-17",
+   "unit": "amino-acids-peptides",
+   "topic": "amino-acid-side-chains",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about special amino acids are right? Select all that apply.",
+   "options": [
+    "Methionine side chains join in pairs to form disulfide bonds",
+    "Glycine is the stiffest amino acid, because it is so small",
+    "The side chain of proline is joined to its own nitrogen",
+    "Serine is negatively charged at pH 7, because it has an OH"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Learn the odd ones by what they do: glycine bends, proline is stiff, cysteine links.",
+    "options": [
+     "Not right: that is cysteine. The sulfur of methionine carries a CH<sub>3</sub> and no hydrogen.",
+     "Not right: with only a hydrogen in the way, glycine is the most flexible.",
+     "Right: this makes a ring, so proline is stiffer than the others.",
+     "Not right: the OH holds its proton at pH 7. Its p<i>K</i><sub>a</sub> is near 13."
+    ]
+   }
+  }
+ ]
+}
