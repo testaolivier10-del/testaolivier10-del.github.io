@@ -1,0 +1,75 @@
+{
+ "topic": "chaperones-quality",
+ "hook": "Boil an egg and the clear part turns white and solid for good. The proteins have unfolded and clumped. Something like this threatens in every cell each time a new chain leaves a ribosome, and there is a crew whose job is to prevent it.",
+ "prereq": [
+  {
+   "q": "What decides the shape of a protein?",
+   "options": [
+    "Its amino acid sequence",
+    "The ribosome that made it",
+    "The length of its mRNA"
+   ],
+   "correct": 0,
+   "why": "Chaperones help on the way. They do not decide the goal.",
+   "review": "protein-shape"
+  },
+  {
+   "q": "Where are hydrophobic side chains in most folded proteins of the cytosol?",
+   "options": [
+    "Buried inside",
+    "On the outside",
+    "At the two ends"
+   ],
+   "correct": 0,
+   "why": "When a chain is unfolded, they are exposed and stick to each other.",
+   "review": "protein-shape"
+  }
+ ],
+ "figure": {
+  "figure": "chaperones-quality-fates",
+  "caption": "Folding and clumping compete for the same chain."
+ },
+ "chain": [
+  {
+   "cause": "A new or heated chain shows its hydrophobic parts",
+   "effect": "it can stick to other chains"
+  },
+  {
+   "cause": "Hsp70 covers these parts for a while",
+   "effect": "the chain cannot clump, and it gets time"
+  },
+  {
+   "cause": "ATP is used, and the chain is let go",
+   "effect": "it tries to fold"
+  },
+  {
+   "cause": "Some chains go into a chaperonin",
+   "effect": "they fold alone in a closed cage"
+  },
+  {
+   "cause": "Many proteins unfold at once",
+   "effect": "the heat shock response makes more chaperones"
+  }
+ ],
+ "ideas": [
+  "Clumping needs two chains, so it gets worse with concentration. Folding needs one.",
+  "Chaperones hold and release. ATP pays for the change of grip.",
+  "A chaperone test needs ATP, a no-ATP tube and an unrelated protein as controls.",
+  "In a clump test, spin the sample: folded protein stays in solution, and clumps go into the pellet."
+ ],
+ "misconception": {
+  "wrong": "Chaperones tell a protein which shape to take.",
+  "right": "The sequence holds that information. Chaperones keep the chain from clumping until it gets there."
+ },
+ "check": [
+  "cel-chaperones-quality-1",
+  "cel-chaperones-quality-3",
+  "cel-chaperones-quality-4",
+  "cel-chaperones-quality-6",
+  "cel-chaperones-quality-8",
+  "cel-chaperones-quality-10",
+  "cel-chaperones-quality-13",
+  "cel-chaperones-quality-16"
+ ],
+ "summary": "A chain can fold by itself, but in a crowded cell exposed hydrophobic parts make it clump. Chaperones prevent this. Hsp70 holds and releases short sticky stretches, and chaperonins such as GroEL shut one chain into a cage. Both run on ATP. When many proteins unfold, the heat shock response makes more chaperones."
+}

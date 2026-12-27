@@ -1,0 +1,686 @@
+{
+ "stimuli": {
+  "chaperones-quality-s1": {
+   "kind": "quantitative",
+   "title": "Refolding an enzyme in a tube",
+   "text": "An enzyme is unfolded with a chemical and then diluted into fresh buffer. After an hour its activity is measured. The activity of enzyme that was never unfolded is 100%.",
+   "invented": true,
+   "table": {
+    "caption": "Activity after refolding (invented data for practice)",
+    "cols": [
+     "Enzyme (µM)",
+     "Added",
+     "Activity (%)"
+    ],
+    "rows": [
+     [
+      "0.05",
+      "Nothing",
+      "82"
+     ],
+     [
+      "1.0",
+      "Nothing",
+      "9"
+     ],
+     [
+      "1.0",
+      "GroEL, GroES and ATP",
+      "78"
+     ],
+     [
+      "1.0",
+      "GroEL and GroES, no ATP",
+      "4"
+     ],
+     [
+      "1.0",
+      "Albumin (a blood protein) and ATP",
+      "10"
+     ]
+    ]
+   }
+  },
+  "chaperones-quality-s2": {
+   "kind": "quantitative",
+   "title": "Clearing up after a heat shock",
+   "text": "Yeast cells are warmed to 43 °C for 20 minutes and then returned to 30 °C. The cells are opened, and clumped protein is spun down.",
+   "invented": true,
+   "table": {
+    "caption": "Clumped protein before and after heat (invented data for practice)",
+    "cols": [
+     "Moment",
+     "Usual cells: protein in clumps (%)",
+     "Cells short of Hsp70: protein in clumps (%)"
+    ],
+    "rows": [
+     [
+      "Before the heat",
+      "4",
+      "5"
+     ],
+     [
+      "Right after the heat",
+      "35",
+      "60"
+     ],
+     [
+      "Two hours later",
+      "8",
+      "52"
+     ]
+    ]
+   }
+  },
+  "chaperones-quality-s3": {
+   "kind": "quantitative",
+   "title": "A mild warning helps",
+   "text": "Yeast cells are heated to 50 °C for 10 minutes, which is close to deadly. Some of them get an hour at 37 °C first.",
+   "invented": true,
+   "table": {
+    "caption": "Survival at 50 °C (invented data for practice)",
+    "cols": [
+     "Cells",
+     "Before the 50 °C test",
+     "Alive after it (%)"
+    ],
+    "rows": [
+     [
+      "Usual",
+      "Kept at 25 °C",
+      "2"
+     ],
+     [
+      "Usual",
+      "One hour at 37 °C",
+      "64"
+     ],
+     [
+      "Usual",
+      "One hour at 37 °C with cycloheximide",
+      "5"
+     ],
+     [
+      "Lacking the protein that turns on heat shock genes",
+      "One hour at 37 °C",
+      "4"
+     ]
+    ]
+   }
+  },
+  "chaperones-quality-s4": {
+   "kind": "quantitative",
+   "title": "Hsp70 with ATP and with ADP",
+   "text": "A short hydrophobic peptide is bound to Hsp70, and its release is timed.",
+   "invented": true,
+   "table": {
+    "caption": "Release of a peptide from Hsp70 (invented data for practice)",
+    "cols": [
+     "Form of Hsp70",
+     "Time for half of the peptide to leave"
+    ],
+    "rows": [
+     [
+      "With ATP",
+      "2 seconds"
+     ],
+     [
+      "With ADP",
+      "20 minutes"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-chaperones-quality-1",
+   "unit": "translation-proteins",
+   "topic": "chaperones-quality",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the first two rows show?",
+   "stimulus": "chaperones-quality-s1",
+   "options": [
+    "The sequence of this enzyme does not hold enough information to fold",
+    "The enzyme is destroyed when it is diluted into the fresh buffer",
+    "The enzyme can fold alone, but crowded chains hinder each other",
+    "The enzyme needs other copies of itself as a mold for folding"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Folding happens within one chain. Clumping needs two, so it wins when chains are crowded.",
+    "options": [
+     "At 0.05 µM it folds well without any help.",
+     "Dilution to 0.05 µM leaves 82% of the activity.",
+     "Right: at the higher concentration the chains meet and clump before they are folded.",
+     "Then the higher concentration would be better, and it is worse."
+    ]
+   }
+  },
+  {
+   "id": "cel-chaperones-quality-2",
+   "unit": "translation-proteins",
+   "topic": "chaperones-quality",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times more active enzyme does the complete chaperone mix give at 1.0 µM, compared with nothing added?",
+   "stimulus": "chaperones-quality-s1",
+   "why": {
+    "correct": "$\\frac{78}{9} = 8.7$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      78,
+      9
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "value": 69,
+      "why": "That is the difference in points. Divide for the number of times."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        78,
+        10
+       ]
+      },
+      "why": "You compared with albumin. The question compares with nothing added."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-chaperones-quality-3",
+   "unit": "translation-proteins",
+   "topic": "chaperones-quality",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the albumin row for?",
+   "stimulus": "chaperones-quality-s1",
+   "options": [
+    "To show that not just any added protein helps",
+    "To show that albumin is a weak chaperone",
+    "To show that ATP is able to fold the enzyme alone",
+    "To show how the enzyme behaves in blood"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It also holds ATP, so it tells you that ATP without the right protein does nothing.",
+    "options": [
+     "Right: albumin adds protein to the tube without helping, so GroEL does something special.",
+     "10% is the same as with nothing added, within error.",
+     "ATP is there, and the activity stays low.",
+     "The test takes place in a buffer."
+    ]
+   }
+  },
+  {
+   "id": "cel-chaperones-quality-4",
+   "unit": "translation-proteins",
+   "topic": "chaperones-quality",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Without ATP, GroEL makes the result even worse than nothing. What is the most likely reason?",
+   "stimulus": "chaperones-quality-s1",
+   "options": [
+    "GroEL digests the enzyme when it has no ATP",
+    "GroEL joins copies of the enzyme into one very long chain",
+    "ATP is the substrate of the enzyme being tested",
+    "GroEL holds the unfolded enzyme and does not let go"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Holding is half of the job. The energy pays for letting go.",
+    "options": [
+     "Chaperones do not cut proteins.",
+     "It does not form bonds between proteins.",
+     "The tubes with no additions have no ATP and still show activity.",
+     "Right: binding needs no ATP, but the release into the cage does. The enzyme stays trapped."
+    ]
+   }
+  },
+  {
+   "id": "cel-chaperones-quality-5",
+   "unit": "translation-proteins",
+   "topic": "chaperones-quality",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the clumped protein that was there right after the heat has gone from the clumps of usual cells two hours later?",
+   "stimulus": "chaperones-quality-s2",
+   "why": {
+    "correct": "$35 - 8 = 27$ points are gone. $\\frac{27}{35} = 77\\%$ of the clumped protein."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      27,
+      35
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 27,
+      "why": "That is the drop in points. Divide by the 35 that were there."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        8,
+        35
+       ]
+      },
+      "why": "That is what is left. The question asks for what has gone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-chaperones-quality-6",
+   "unit": "translation-proteins",
+   "topic": "chaperones-quality",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do these data say about Hsp70?",
+   "stimulus": "chaperones-quality-s2",
+   "options": [
+    "It matters during the heat and has no role in the time after it",
+    "It keeps protein from clumping and helps to undo clumps",
+    "It matters after the heat and has no role during it",
+    "It is needed for proteins to stay folded at 30 °C"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare both columns at each moment, not just at the end.",
+    "options": [
+     "Two hours later the cells short of it still have 52% in clumps.",
+     "Right: when it is scarce, more protein clumps during the heat, and little of it is cleared afterward.",
+     "Right after the heat the difference is already 35% against 60%.",
+     "Before the heat there is hardly any difference between the two."
+    ]
+   }
+  },
+  {
+   "id": "cel-chaperones-quality-7",
+   "unit": "translation-proteins",
+   "topic": "chaperones-quality",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The clumped protein could have been digested, or taken apart and folded again. Which test tells these apart?",
+   "stimulus": "chaperones-quality-s2",
+   "options": [
+    "Warm the cells to 43 °C for a longer time",
+    "Weigh the cells at the start and at the end of the two hours",
+    "Count the living cells two hours after the heat",
+    "Follow one damaged enzyme with translation blocked"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Blocking translation removes the third way to get active enzyme: making it anew.",
+    "options": [
+     "That makes more clumps. It does not show where they go.",
+     "The change would be tiny and could have many causes.",
+     "Survival does not tell you what happened to the protein.",
+     "Right: if its activity comes back while no new enzyme can be made, the old copies were refolded."
+    ]
+   }
+  },
+  {
+   "id": "cel-chaperones-quality-8",
+   "unit": "translation-proteins",
+   "topic": "chaperones-quality",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the third row show?",
+   "stimulus": "chaperones-quality-s3",
+   "options": [
+    "Cycloheximide protects cells from heat",
+    "Warming to 37 °C kills most cells by itself",
+    "The protection needs new proteins to be made",
+    "The protection comes from a change in the DNA"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The warm hour is used to make something. The next row tells you what kind of thing.",
+    "options": [
+     "Survival is low when it is present.",
+     "The second row has the same warming and 64% alive.",
+     "Right: with translation blocked in that hour, the mild warming hardly helps.",
+     "A changed gene would not be needed, and an hour is too short to select one."
+    ]
+   }
+  },
+  {
+   "id": "cel-chaperones-quality-9",
+   "unit": "translation-proteins",
+   "topic": "chaperones-quality",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do you predict for cells whose heat shock genes are switched on all the time, kept at 25 °C and then tested at 50 °C?",
+   "stimulus": "chaperones-quality-s3",
+   "options": [
+    "Most survive, because the chaperones are already there",
+    "Most die, because they had no warm hour in which to prepare",
+    "Most die, because too many proteins are being made",
+    "Half survive, since they lie between the two cases"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "If the response is the cause, giving the response without the warning should protect too.",
+    "options": [
+     "Right: the warm hour matters since it raises the chaperones. These cells have them without it.",
+     "The warm hour is just one way to raise the chaperones.",
+     "Extra chaperones have a cost for growth, but they help in a heat test.",
+     "Nothing suggests a value in the middle. The state of the cells resembles that of row 2."
+    ]
+   }
+  },
+  {
+   "id": "cel-chaperones-quality-10",
+   "unit": "translation-proteins",
+   "topic": "chaperones-quality",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How can a cell sense that it is too hot? One model says that chaperones hold a gene-activating protein back in calm times. What happens in the heat in this model?",
+   "stimulus": "chaperones-quality-s3",
+   "options": [
+    "The chaperones melt and can no longer hold anything",
+    "Unfolded proteins draw the chaperones away and set it free",
+    "The heat breaks the activating protein into two active halves",
+    "The ribosomes run faster and make more of the activating protein"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The cell senses the damage and not the temperature. Other causes of unfolding turn on the same genes.",
+    "options": [
+     "Chaperones of this kind stay folded and are busy.",
+     "Right: it then turns on heat shock genes. When there are enough chaperones again, they catch it, and the response ends.",
+     "It is set free whole.",
+     "The model works without any new activating protein."
+    ]
+   }
+  },
+  {
+   "id": "cel-chaperones-quality-11",
+   "unit": "translation-proteins",
+   "topic": "chaperones-quality",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times faster does the peptide leave the ATP form?",
+   "stimulus": "chaperones-quality-s4",
+   "why": {
+    "correct": "20 minutes is 1,200 seconds: $\\frac{1200}{2} = 600$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        20,
+        60
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "You mixed minutes and seconds. Turn 20 minutes into 1,200 seconds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-chaperones-quality-12",
+   "unit": "translation-proteins",
+   "topic": "chaperones-quality",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What percent of the peptide is still bound to the ATP form after 8 seconds?",
+   "stimulus": "chaperones-quality-s4",
+   "why": {
+    "correct": "8 seconds is 4 half-lives: 100, 50, 25, 12.5, 6.25%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "pow",
+       "args": [
+        0.5,
+        4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "That is after two half-lives, 4 seconds."
+     },
+     {
+      "value": 0,
+      "why": "Decay removes half of what is left each time. It does not reach zero after 8 seconds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-chaperones-quality-13",
+   "unit": "translation-proteins",
+   "topic": "chaperones-quality",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 3,
+   "q": "An Hsp70 mutant binds ATP but cannot split it. How does it behave toward unfolded proteins?",
+   "stimulus": "chaperones-quality-s4",
+   "options": [
+    "It grips them tightly and keeps hold of them for hours",
+    "It grips them as usual, since binding does not need energy",
+    "It folds them faster because it saves the energy of ATP",
+    "It lets go of them within seconds, so it protects them poorly"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Bind in the ATP form, split ATP to close, swap ADP for ATP to open. A block at any step stops the cycle.",
+    "options": [
+     "That is the ADP form, and this mutant does not reach it.",
+     "The tight grip comes from the change to the ADP form.",
+     "Without the tight grip it can hardly protect them.",
+     "Right: it stays in the ATP form, in which peptides come and go quickly."
+    ]
+   }
+  },
+  {
+   "id": "cel-chaperones-quality-14",
+   "unit": "translation-proteins",
+   "topic": "chaperones-quality",
+   "type": "specific",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "Compare the two chaperones.",
+   "why": {
+    "correct": "Neither one tells the protein what its shape should be. The sequence does."
+   },
+   "specific": {
+    "frame": "Hsp70 binds ___. GroEL gives a protein ___. Both use ATP mainly to ___.",
+    "slots": {
+     "a": {
+      "label": "Hsp70 binds",
+      "options": [
+       "short hydrophobic stretches of a chain",
+       "the finished, folded protein"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "In a folded protein these stretches are buried, so there is nothing to grip."
+      }
+     },
+     "b": {
+      "label": "GroEL gives",
+      "options": [
+       "a closed cage to fold in",
+       "a new amino acid sequence"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A chaperone does not change the sequence."
+      }
+     },
+     "c": {
+      "label": "ATP is used to",
+      "options": [
+       "change shape and let go",
+       "join amino acids"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That happens on the ribosome."
+      }
+     }
+    },
+    "model": "Hsp70 binds short hydrophobic stretches of a chain. GroEL gives a protein a closed cage to fold in. Both use ATP mainly to change shape and let go."
+   }
+  },
+  {
+   "id": "cel-chaperones-quality-15",
+   "unit": "translation-proteins",
+   "topic": "chaperones-quality",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "One round in the GroEL cage costs 7 ATP. Suppose that a protein of 420 amino acids needs 6 rounds. Making the chain cost about 4 high-energy phosphates for each amino acid. What percent of that cost do the 6 rounds add?",
+   "why": {
+    "correct": "Folding: $7 \\times 6 = 42$. Making: $420 \\times 4 = 1680$. $\\frac{42}{1680} = 2.5\\%$. Saving a chain is far cheaper than making a new one."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        7,
+        6
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        420,
+        4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        42,
+        420
+       ]
+      },
+      "why": "You divided by the amino acids. Each costs 4, so divide by 1,680."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        7,
+        1680
+       ]
+      },
+      "why": "That is one round. The protein needs six."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-chaperones-quality-16",
+   "unit": "translation-proteins",
+   "topic": "chaperones-quality",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about chaperones are right? Select all that apply.",
+   "options": [
+    "They carry the plan for the shape of each protein",
+    "They raise the share of chains that reach the folded state",
+    "They are made at normal temperature as well",
+    "They stay attached and become a part of the finished protein"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Christian Anfinsen showed that sequence is enough in a tube. Chaperones make it work in a crowded cell.",
+    "options": [
+     "Not right: the plan is in the sequence of the protein.",
+     "Right: mainly by preventing clumps and by giving stuck chains another try.",
+     "Right: new chains need them all the time. Heat raises their number.",
+     "Not right: they let go and are used again."
+    ]
+   }
+  }
+ ]
+}
