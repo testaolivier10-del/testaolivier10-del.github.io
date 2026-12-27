@@ -1,0 +1,839 @@
+{
+ "stimuli": {
+  "proton-motive-force-s1": {
+   "kind": "quantitative",
+   "title": "Measuring the force in heart mitochondria",
+   "text": "A dye and an electrode give the values below. Use 25 °C: a pH difference of 1 is worth 5.7 kJ/mol (or 59 mV), and 1 V is worth 96.5 kJ/mol for one proton.",
+   "invented": true,
+   "table": {
+    "caption": "One set of measurements (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "pH between the membranes",
+      "7.0"
+     ],
+     [
+      "pH in the matrix",
+      "7.8"
+     ],
+     [
+      "Voltage across the inner membrane (matrix negative)",
+      "0.160 V"
+     ]
+    ]
+   }
+  },
+  "proton-motive-force-s2": {
+   "kind": "quantitative",
+   "title": "Is the link really the protons?",
+   "text": "Membrane vesicles are built with a proton pump that is driven by light and the enzyme that makes ATP. The pump comes from a microbe and has nothing to do with the respiratory chain.",
+   "invented": true,
+   "table": {
+    "caption": "ATP made in 10 minutes (invented data for practice)",
+    "cols": [
+     "Vesicles",
+     "Condition",
+     "ATP made (nmol)"
+    ],
+    "rows": [
+     [
+      "Pump + ATP-making enzyme",
+      "Light",
+      "590"
+     ],
+     [
+      "Pump + ATP-making enzyme",
+      "Dark",
+      "4"
+     ],
+     [
+      "ATP-making enzyme, no pump",
+      "Light",
+      "3"
+     ],
+     [
+      "Pump + ATP-making enzyme, detergent holes in the membrane",
+      "Light",
+      "5"
+     ]
+    ]
+   }
+  },
+  "proton-motive-force-s3": {
+   "kind": "quantitative",
+   "title": "ATP in the dark",
+   "text": "Closed membrane sacs from chloroplasts are soaked at pH 4.0 until the inside is at pH 4.0 as well. They are then moved into a fresh buffer with ADP and phosphate, in the dark. Assume no voltage across the membrane.",
+   "invented": true,
+   "table": {
+    "caption": "ATP made after the jump in pH (invented data for practice)",
+    "cols": [
+     "pH of the second buffer",
+     "ATP made (relative)"
+    ],
+    "rows": [
+     [
+      "5.0",
+      "0"
+     ],
+     [
+      "6.0",
+      "0"
+     ],
+     [
+      "7.0",
+      "21"
+     ],
+     [
+      "8.0",
+      "100"
+     ],
+     [
+      "8.0, with an agent that lets H<sup>+</sup> through",
+      "0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-proton-motive-force-1",
+   "unit": "oxidative-phosphorylation",
+   "topic": "proton-motive-force",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What are the two parts of the proton-motive force?",
+   "options": [
+    "A difference in ATP and a difference in ADP",
+    "A difference in charge and a difference in pH",
+    "A difference in NADH and a difference in O<sub>2</sub>",
+    "A difference in heat and a difference in pressure"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Protons are charged, so both the voltage and the concentration pull on them.",
+    "options": [
+     "Those are what the force is used for.",
+     "Right: the outside is more positive and has more protons.",
+     "Those feed the pumps. They are not stored across the membrane.",
+     "Neither one drives protons across this membrane."
+    ]
+   }
+  },
+  {
+   "id": "bch-proton-motive-force-2",
+   "unit": "oxidative-phosphorylation",
+   "topic": "proton-motive-force",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much free energy, in kJ/mol, is needed to move protons out of the matrix?",
+   "stimulus": "proton-motive-force-s1",
+   "why": {
+    "correct": "pH part: 0.8 × 5.7 = 4.6. Charge part: 0.160 × 96.5 = 15.4. Together 20.0 kJ/mol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "transportDG",
+     "args": [
+      {
+       "fn": "hFromPh",
+       "args": [
+        7.0
+       ]
+      },
+      {
+       "fn": "hFromPh",
+       "args": [
+        7.8
+       ]
+      },
+      1,
+      0.16
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        96.485,
+        0.16
+       ]
+      },
+      "why": "That is the charge part alone. Add the pH part."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        5.708,
+        0.8
+       ]
+      },
+      "why": "That is the pH part alone. Add the charge part."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          96.485,
+          0.16
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          5.708,
+          0.8
+         ]
+        }
+       ]
+      },
+      "why": "Both parts oppose the move out: the outside is more positive and has more protons. Add them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-proton-motive-force-3",
+   "unit": "oxidative-phosphorylation",
+   "topic": "proton-motive-force",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What percent of the force comes from the voltage?",
+   "stimulus": "proton-motive-force-s1",
+   "why": {
+    "correct": "15.4/20.0 = 77%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        96.485,
+        0.16
+       ]
+      },
+      {
+       "fn": "transportDG",
+       "args": [
+        {
+         "fn": "hFromPh",
+         "args": [
+          7.0
+         ]
+        },
+        {
+         "fn": "hFromPh",
+         "args": [
+          7.8
+         ]
+        },
+        1,
+        0.16
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        100,
+        {
+         "fn": "pct",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            96.485,
+            0.16
+           ]
+          },
+          {
+           "fn": "transportDG",
+           "args": [
+            {
+             "fn": "hFromPh",
+             "args": [
+              7.0
+             ]
+            },
+            {
+             "fn": "hFromPh",
+             "args": [
+              7.8
+             ]
+            },
+            1,
+            0.16
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is the share of the pH difference."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-proton-motive-force-4",
+   "unit": "oxidative-phosphorylation",
+   "topic": "proton-motive-force",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Oxidizing NADH releases about 219 kJ/mol and moves 10 protons. What percent of the energy is stored in the proton-motive force?",
+   "stimulus": "proton-motive-force-s1",
+   "why": {
+    "correct": "10 × 20.0 = 200 kJ, and 200/219 = 91%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        10,
+        {
+         "fn": "transportDG",
+         "args": [
+          {
+           "fn": "hFromPh",
+           "args": [
+            7.0
+           ]
+          },
+          {
+           "fn": "hFromPh",
+           "args": [
+            7.8
+           ]
+          },
+          1,
+          0.16
+         ]
+        }
+       ]
+      },
+      219
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        20,
+        219
+       ]
+      },
+      "why": "That is one proton. NADH moves 10."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-proton-motive-force-5",
+   "unit": "oxidative-phosphorylation",
+   "topic": "proton-motive-force",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The voltage drops to 0.120 V, but the total force stays the same. What must the pH difference have become?",
+   "stimulus": "proton-motive-force-s1",
+   "options": [
+    "About 0.1",
+    "About 0.8",
+    "About 1.5",
+    "About 4.7"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The two parts can stand in for each other.",
+    "options": [
+     "The pH difference has to grow to make up for the lost voltage.",
+     "That is the old value. With less voltage the total would fall.",
+     "Right: the voltage lost 0.040 V, or 3.9 kJ/mol. At 5.7 per unit that takes 0.7 more units.",
+     "That counts 3.9 kJ/mol as 3.9 pH units."
+    ]
+   }
+  },
+  {
+   "id": "bch-proton-motive-force-6",
+   "unit": "oxidative-phosphorylation",
+   "topic": "proton-motive-force",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which idea does the first row rule out?",
+   "stimulus": "proton-motive-force-s2",
+   "options": [
+    "The ATP-making enzyme must touch a respiratory complex",
+    "Protons take part in making ATP",
+    "The ATP-making enzyme sits in a membrane",
+    "Light can be a source of energy"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A pump from another branch of life works just as well. The proton difference is all they share.",
+    "options": [
+     "Right: there is no respiratory complex in these vesicles, and ATP is still made.",
+     "The row supports this idea.",
+     "It does sit in one here, so nothing is ruled out.",
+     "The row shows that it can."
+    ]
+   }
+  },
+  {
+   "id": "bch-proton-motive-force-7",
+   "unit": "oxidative-phosphorylation",
+   "topic": "proton-motive-force",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the detergent stop ATP from being made?",
+   "stimulus": "proton-motive-force-s2",
+   "options": [
+    "It breaks the ATP down again as soon as it forms",
+    "It blocks the light from reaching the pump",
+    "It keeps ADP out of the vesicles",
+    "It lets the protons run back freely"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The membrane has to be closed and tight. That was one of Mitchell's main predictions.",
+    "options": [
+     "Nothing in the table points to ATP being split.",
+     "A clear solution lets the light through.",
+     "Holes would let ADP in more easily.",
+     "Right: no difference can build up across a leaky membrane."
+    ]
+   }
+  },
+  {
+   "id": "bch-proton-motive-force-8",
+   "unit": "oxidative-phosphorylation",
+   "topic": "proton-motive-force",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The pump is built in backward, so light moves protons out of the vesicles instead of in. The ATP-making enzyme faces the same way as before. What do you expect in the light?",
+   "stimulus": "proton-motive-force-s2",
+   "options": [
+    "About 590 nmol, since the pump still works",
+    "Close to none, since the force is reversed",
+    "About 295 nmol, half as much",
+    "More than 590 nmol, since protons have more room outside"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A proton-motive force has a size and a direction.",
+    "options": [
+     "It works, but the force now points the other way.",
+     "Right: protons now flow in the direction that does not make ATP.",
+     "The amount depends on direction as well as size. This is not a half effect.",
+     "The space outside does not turn the enzyme around."
+    ]
+   }
+  },
+  {
+   "id": "bch-proton-motive-force-9",
+   "unit": "oxidative-phosphorylation",
+   "topic": "proton-motive-force",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much free energy is released, in kJ/mol, when protons leave the sacs into buffer at pH 8.0? Give a positive number.",
+   "stimulus": "proton-motive-force-s3",
+   "why": {
+    "correct": "The difference is 4.0 pH units, and each is worth 5.7 kJ/mol: 22.8 kJ/mol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      -1,
+      {
+       "fn": "transportDG",
+       "args": [
+        {
+         "fn": "hFromPh",
+         "args": [
+          8
+         ]
+        },
+        {
+         "fn": "hFromPh",
+         "args": [
+          4
+         ]
+        },
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        5.708,
+        8
+       ]
+      },
+      "why": "Use the difference between the two sides, 8.0 − 4.0."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        96.485,
+        4
+       ]
+      },
+      "why": "A pH unit is worth 5.7 kJ/mol. The number 96.5 belongs to volts."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-proton-motive-force-10",
+   "unit": "oxidative-phosphorylation",
+   "topic": "proton-motive-force",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Where did the energy for this ATP come from?",
+   "stimulus": "proton-motive-force-s3",
+   "options": [
+    "From light that the sacs took up before the test",
+    "From heat in the buffer",
+    "From the difference in pH across the membrane",
+    "From electrons moving to O<sub>2</sub>"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "No light and no electron transport: a proton difference is enough.",
+    "options": [
+     "The control rows at pH 5 and 6 had the same history and made none.",
+     "Both sides are at one temperature, and heat cannot be used then.",
+     "Right: ATP grows with the difference and vanishes when protons can leak.",
+     "There is no electron flow in the dark here."
+    ]
+   }
+  },
+  {
+   "id": "bch-proton-motive-force-11",
+   "unit": "oxidative-phosphorylation",
+   "topic": "proton-motive-force",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "No ATP forms at pH 6.0, although protons do flow out. What is the best explanation?",
+   "stimulus": "proton-motive-force-s3",
+   "options": [
+    "The force is too small to pay for ATP",
+    "The enzyme is destroyed at pH 6.0",
+    "The sacs have no ADP at pH 6.0",
+    "The protons flow in the wrong direction"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "There is a threshold: protons used per ATP times energy per proton must be more than the cost of ATP.",
+    "options": [
+     "Right: 2 units give 11 kJ/mol for each proton, and the few protons used per ATP do not add up to enough.",
+     "The more extreme jump from pH 4 to 8 leaves it working.",
+     "ADP and phosphate are in each of the buffers.",
+     "They flow out in each row, from pH 4.0 to a higher pH."
+    ]
+   }
+  },
+  {
+   "id": "bch-proton-motive-force-12",
+   "unit": "oxidative-phosphorylation",
+   "topic": "proton-motive-force",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Making one mole of ATP in the matrix costs 52 kJ, and each mole of protons gives 20 kJ as it returns. Write the setup for the smallest number of protons per ATP. Then give the number.",
+   "why": {
+    "correct": "52/20 = 2.6. A real enzyme has to use more than this."
+   },
+   "setup": {
+    "answer": "52 / 20",
+    "mistakes": [
+     {
+      "expr": "20 / 52",
+      "why": "That is upside down: it gives ATP per proton, not protons per ATP."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       52,
+       20
+      ]
+     },
+     "prob": false,
+     "tol": 0.03
+    }
+   }
+  },
+  {
+   "id": "bch-proton-motive-force-13",
+   "unit": "oxidative-phosphorylation",
+   "topic": "proton-motive-force",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A small mitochondrion has a matrix volume of 1.0 × 10<sup>−15</sup> L at pH 7.8. About how many free protons are in it? (1 mol is 6.0 × 10<sup>23</sup>.)",
+   "why": {
+    "correct": "10<sup>−7.8</sup> = 1.6 × 10<sup>−8</sup> M. Times 10<sup>−15</sup> L is 1.6 × 10<sup>−23</sup> mol, which is about 10 protons."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1e-15,
+      {
+       "fn": "hFromPh",
+       "args": [
+        7.8
+       ]
+      },
+      6e+23
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1e-15,
+        {
+         "fn": "hFromPh",
+         "args": [
+          7.0
+         ]
+        },
+        6e+23
+       ]
+      },
+      "why": "That is for pH 7.0. Use 7.8."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-proton-motive-force-14",
+   "unit": "oxidative-phosphorylation",
+   "topic": "proton-motive-force",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about the inner mitochondrial membrane fit the idea of chemiosmosis? Select all that apply.",
+   "options": [
+    "It lets protons pass freely so that they can return",
+    "It holds the respiratory chain on its outer side, where ATP is made",
+    "It must be closed, with no open edges",
+    "It works with ATP or with protons but not with both"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Pumps, a closed and tight membrane, and an enzyme that uses the return flow.",
+    "options": [
+     "Not right: free passage would let the force run down.",
+     "Not right: the chain spans the membrane, and ATP is made on the matrix side.",
+     "Right: a difference needs two separate spaces.",
+     "Not right: protons are the link that leads to ATP."
+    ]
+   }
+  },
+  {
+   "id": "bch-proton-motive-force-15",
+   "unit": "oxidative-phosphorylation",
+   "topic": "proton-motive-force",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A compound carries K<sup>+</sup> across the inner membrane but not H<sup>+</sup>. K<sup>+</sup> flows into the matrix. What happens to the force?",
+   "options": [
+    "Both parts grow, because positive ions move",
+    "The pH part falls, and the charge part grows",
+    "Nothing changes, because K<sup>+</sup> is not a proton",
+    "The charge part falls; the pH part stays"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The matrix is negative, so K<sup>+</sup> is drawn in until the voltage is gone.",
+    "options": [
+     "Positive ions moving in cancel the negative charge inside.",
+     "K<sup>+</sup> carries charge, so it acts on the charge part.",
+     "The voltage does not care which ion carries the charge.",
+     "Right: K<sup>+</sup> cancels the voltage. The pumps can then build a larger pH difference."
+    ]
+   }
+  },
+  {
+   "id": "bch-proton-motive-force-16",
+   "unit": "oxidative-phosphorylation",
+   "topic": "proton-motive-force",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A paper gives the force in millivolts. The voltage is 150 mV, the pH difference is 0.60, and one pH unit is worth 59 mV. What is the total, in mV?",
+   "why": {
+    "correct": "0.60 × 59 = 35 mV. Together 150 + 35 = 185 mV."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      150,
+      {
+       "fn": "mul",
+       "args": [
+        59.16,
+        0.6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mV",
+    "askUnit": false,
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        150,
+        {
+         "fn": "mul",
+         "args": [
+          59.16,
+          0.6
+         ]
+        }
+       ]
+      },
+      "why": "The two parts point the same way, so add them."
+     },
+     {
+      "value": 150.6,
+      "why": "Turn the pH difference into millivolts before you add."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-proton-motive-force-17",
+   "unit": "oxidative-phosphorylation",
+   "topic": "proton-motive-force",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "O<sub>2</sub> is let into a flask of mitochondria that had none. Complete the statement for the first seconds.",
+   "why": {
+    "correct": "Protons and their positive charge leave together, so pH and voltage change at once."
+   },
+   "specific": {
+    "frame": "The chain moves protons ___ the matrix. The pH of the fluid outside ___, and the matrix becomes more ___.",
+    "slots": {
+     "a": {
+      "label": "Direction",
+      "options": [
+       "out of",
+       "into"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The pumps move protons out. They come back in later through the enzyme that makes ATP."
+      }
+     },
+     "b": {
+      "label": "pH outside",
+      "options": [
+       "falls",
+       "rises",
+       "stays the same"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "More protons outside means a lower pH.",
+       "2": "This change is what the test measures."
+      }
+     },
+     "c": {
+      "label": "Charge of the matrix",
+      "options": [
+       "negative",
+       "positive"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Positive ions have left it, so it becomes negative."
+      }
+     }
+    },
+    "model": "The chain moves protons out of the matrix. The pH of the fluid outside falls, and the matrix becomes more negative."
+   }
+  }
+ ]
+}
