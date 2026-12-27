@@ -1,0 +1,72 @@
+{
+ "topic": "meiosis-machinery",
+ "hook": "To make an egg or a sperm, a cell first breaks its own chromosomes in many places. In yeast that cannot do it, almost no spore lives. A dose of X-rays brings some of them back.",
+ "prereq": [
+  {
+   "q": "How is a double-strand break mended by homologous recombination?",
+   "options": [
+    "By copying from a matching DNA molecule",
+    "By joining any two ends",
+    "By removing the chromosome"
+   ],
+   "correct": 0,
+   "why": "In meiosis the match that is used is often the homolog.",
+   "review": "homologous-recombination"
+  },
+  {
+   "q": "What frees sister chromatids in mitosis?",
+   "options": [
+    "Separase cuts cohesin",
+    "Microtubules tear them apart",
+    "CDK1 cuts the centromere"
+   ],
+   "correct": 0,
+   "why": "Meiosis uses the same enzyme twice, in two places.",
+   "review": "mitotic-spindle"
+  }
+ ],
+ "figure": {
+  "figure": "meiosis-machinery-bivalent",
+  "caption": "Follow the gold rings: along the arms first, at the centromeres later."
+ },
+ "chain": [
+  {
+   "cause": "Spo11 breaks DNA early in division I",
+   "effect": "homologs find each other and some breaks become crossovers"
+  },
+  {
+   "cause": "Crossovers and arm cohesin join the homologs",
+   "effect": "the pair can be held from opposite poles"
+  },
+  {
+   "cause": "Separase cuts arm cohesin",
+   "effect": "homologs part, while shugoshin guards the centromeres"
+  },
+  {
+   "cause": "Separase acts again in division II",
+   "effect": "sisters part, and four cells have one set each"
+  }
+ ],
+ "ideas": [
+  "One S phase, then two divisions: 4C, 2C, 1C.",
+  "<b>Division I</b> separates homologs. <b>Division II</b> separates sisters.",
+  "Spo11 breaks, recombination repairs, and at least one crossover for each pair holds it together.",
+  "Shugoshin keeps separase away from centromere cohesin in division I.",
+  "Nondisjunction in I or II gives a wrong chromosome number."
+ ],
+ "misconception": {
+  "wrong": "Crossing over is there only to mix alleles.",
+  "right": "It also holds homologs together so that they can be pulled both ways. Without it they separate at random."
+ },
+ "check": [
+  "cel-meiosis-machinery-1",
+  "cel-meiosis-machinery-2",
+  "cel-meiosis-machinery-3",
+  "cel-meiosis-machinery-5",
+  "cel-meiosis-machinery-6",
+  "cel-meiosis-machinery-8",
+  "cel-meiosis-machinery-10",
+  "cel-meiosis-machinery-11"
+ ],
+ "summary": "Meiosis pairs homologs, joins them with crossovers that begin as breaks made by Spo11, and separates them in division I. Shugoshin saves the cohesin at centromeres, so sisters stay together until division II. When the ties are lost too early, cells end up with a wrong number of chromosomes."
+}
