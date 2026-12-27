@@ -500,53 +500,42 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "In a liver cell PFK-1 runs at 9.0 µmol per minute and fructose 1,6-bisphosphatase at 7.5. Then a signal makes PFK-1 20% faster and the phosphatase 20% slower. How many times does the net flow toward pyruvate rise?",
+   "q": "In a liver cell PFK-1 runs at 9.0 µmol per minute and fructose 1,6-bisphosphatase at 7.5. Then glucagon arrives: PFK-1 becomes 30% slower and the phosphatase 12% faster. What is the net flow toward glucose now?",
    "why": {
-    "correct": "Before: $9.0 - 7.5 = 1.5$. After: $10.8 - 6.0 = 4.8$. That is $\\frac{4.8}{1.5} = 3.2$ times."
+    "correct": "The phosphatase runs at $7.5 \\times 1.12 = 8.4$ and PFK-1 at $9.0 \\times 0.70 = 6.3$. The net is $8.4 - 6.3 = 2.1$ µmol per minute toward glucose. Before the signal it was 1.5 the other way."
    },
    "numeric": {
     "from": {
-     "fn": "div",
+     "fn": "sub",
      "args": [
       {
-       "fn": "sub",
+       "fn": "mul",
        "args": [
-        {
-         "fn": "mul",
-         "args": [
-          9,
-          1.2
-         ]
-        },
-        {
-         "fn": "mul",
-         "args": [
-          7.5,
-          0.8
-         ]
-        }
+        7.5,
+        1.12
        ]
       },
       {
-       "fn": "sub",
+       "fn": "mul",
        "args": [
         9,
-        7.5
+        0.7
        ]
       }
      ]
     },
     "prob": false,
-    "unit": "times",
+    "unit": "µmol/min",
+    "askUnit": false,
     "tol": 0.05,
     "mistakes": [
      {
-      "value": 1.2,
-      "why": "That is the change in PFK-1 alone. The net flow is a difference, so small changes count for more."
+      "value": 8.4,
+      "why": "That is the phosphatase alone. PFK-1 still runs at 6.3 in the other direction, so take it away."
      },
      {
-      "value": 4.8,
-      "why": "That is the new net flow. Divide it by the old one."
+      "value": 1.5,
+      "why": "That is the net flow before glucagon, and it ran toward pyruvate."
      }
     ]
    }
@@ -611,7 +600,7 @@
    "practice": "1",
    "level": "analyze",
    "diff": 3,
-   "q": "Pyruvate carboxylase works only when acetyl-CoA is bound to it. In a fast, acetyl-CoA is high because the liver burns fat. Why does this control make sense?",
+   "q": "Pyruvate carboxylase hardly works unless acetyl-CoA is bound to it. In a fast, acetyl-CoA is high because the liver burns fat. Why does this control make sense?",
    "options": [
     "Acetyl-CoA supplies the carbon for the new glucose",
     "Acetyl-CoA gives its energy straight to PEPCK",
@@ -668,7 +657,7 @@
     "A rise in AMP",
     "A rise in citrate",
     "A rise in fructose 2,6-bisphosphate",
-    "A rise in glucose 6-phosphate"
+    "A rise in ATP"
    ],
    "correct": [
     0,
@@ -680,7 +669,7 @@
      "Right: AMP lifts the brake that ATP puts on PFK-1.",
      "Not right: citrate says that building blocks and fuel are plentiful, and it slows PFK-1.",
      "Right: it is the strongest activator of PFK-1.",
-     "Not right: it slows muscle hexokinase, the first step."
+     "Not right: ATP at the control site of PFK-1 slows the enzyme, and ATP slows pyruvate kinase too."
     ]
    }
   },

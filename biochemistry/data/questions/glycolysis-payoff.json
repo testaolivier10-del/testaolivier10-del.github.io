@@ -45,7 +45,7 @@
    "kind": "quantitative",
    "title": "Standard free energies of the payoff phase",
    "text": "Values are for one three carbon unit, at pH 7 and 25 °C.",
-   "source": "Published standard transformed values, rounded; the value for enolase differs between sources (about +2 to +8)",
+   "source": "Published standard transformed values, rounded; other sources give −18.5 for step 7 and from about −3 to +7.5 for enolase",
    "table": {
     "caption": "Payoff steps",
     "cols": [
@@ -62,7 +62,7 @@
      [
       "7",
       "Phosphoglycerate kinase",
-      "−18.5"
+      "−18.8"
      ],
      [
       "8",
@@ -72,7 +72,7 @@
      [
       "9",
       "Enolase",
-      "+7.5"
+      "+1.8"
      ],
      [
       "10",
@@ -273,14 +273,14 @@
    "q": "What is Δ<i>G</i>′° for steps 6 and 7 taken together?",
    "stimulus": "glycolysis-payoff-s2",
    "why": {
-    "correct": "$6.3 + (-18.5) = -12.2$ kJ/mol. The unfavorable oxidation is pulled along by the ATP step."
+    "correct": "$6.3 + (-18.8) = -12.5$ kJ/mol. The unfavorable oxidation is pulled along by the ATP step."
    },
    "numeric": {
     "from": {
      "fn": "add",
      "args": [
       6.3,
-      -18.5
+      -18.8
      ]
     },
     "prob": false,
@@ -288,7 +288,7 @@
     "tol": 0.15,
     "mistakes": [
      {
-      "value": 24.8,
+      "value": 25.1,
       "why": "The second value is negative, so it is taken away, not added."
      }
     ]
@@ -370,7 +370,7 @@
    "q": "Steps 8 and 9 together turn 3-phosphoglycerate into PEP. With the values in the table, how many 3-phosphoglycerate are there for each PEP at equilibrium at 25 °C?",
    "stimulus": "glycolysis-payoff-s2",
    "why": {
-    "correct": "$4.4 + 7.5 = 11.9$ kJ/mol, so $K_{eq} = e^{-11.9/2.479} = 0.0082$. That is 1 PEP for about 120 of the other."
+    "correct": "$4.4 + 1.8 = 6.2$ kJ/mol, so $K_{eq} = e^{-6.2/2.479} = 0.082$. That is 1 PEP for about 12 of the other."
    },
    "numeric": {
     "from": {
@@ -380,19 +380,19 @@
       {
        "fn": "keq",
        "args": [
-        11.9
+        6.2
        ]
       }
      ]
     },
     "prob": false,
-    "tol": 4,
+    "tol": 0.5,
     "mistakes": [
      {
       "from": {
        "fn": "keq",
        "args": [
-        11.9
+        6.2
        ]
       },
       "why": "That is PEP over 3-phosphoglycerate. Turn it over."
@@ -405,7 +405,7 @@
         {
          "fn": "keq",
          "args": [
-          7.5
+          1.8
          ]
         }
        ]

@@ -6,13 +6,13 @@
 <thead><tr><th>Step</th><th>Enzyme</th><th>What changes</th><th>Δ<i>G</i>′° (kJ/mol)</th></tr></thead>
 <tbody>
 <tr><th>6</th><td>Glyceraldehyde 3-phosphate dehydrogenase (GAPDH)</td><td>Oxidation; phosphate is added; NADH forms</td><td>+6.3</td></tr>
-<tr><th>7</th><td>Phosphoglycerate kinase</td><td>Phosphate to ADP: ATP</td><td>−18.5</td></tr>
+<tr><th>7</th><td>Phosphoglycerate kinase</td><td>Phosphate to ADP: ATP</td><td>−18.8</td></tr>
 <tr><th>8</th><td>Phosphoglycerate mutase</td><td>Phosphate moves from C3 to C2</td><td>+4.4</td></tr>
-<tr><th>9</th><td>Enolase</td><td>Water leaves: PEP</td><td>+7.5</td></tr>
+<tr><th>9</th><td>Enolase</td><td>Water leaves: PEP</td><td>+1.8</td></tr>
 <tr><th>10</th><td>Pyruvate kinase</td><td>Phosphate to ADP: ATP and pyruvate</td><td>−31.4</td></tr>
 </tbody>
 </table>
-<p>The value for enolase differs between textbooks, from about +2 to about +8 kJ/mol. The story does not change: the step is close to equilibrium in cells.</p>
+<p>Your textbook may print +7.5 for enolase or −18.5 for step 7. For enolase, recent careful measurements give about −3. The story does not change: the enolase step is close to equilibrium in cells.</p>
 
 <h2>Step 6: an oxidation that pays for a phosphate</h2>
 <p>Turning an aldehyde into an acid releases a lot of free energy. If that happened in open water, the energy would be lost as heat. <b>GAPDH</b> keeps it. A cysteine in the active site holds the carbon while its electrons go to NAD<sup>+</sup>. The result is a thioester, a bond between carbon and sulfur that is rich in energy. Then phosphate, taken from the solution, pushes the cysteine off.</p>
@@ -29,8 +29,8 @@
 <p>Fluoride blocks <b>enolase</b>. Hospital tubes for blood glucose often contain it, because blood cells left in the tube would otherwise go on using up the glucose before the test is run.</p>
 <div class="worked">
 <p><b>Worked problem: does step 7 really pull step 6?</b> Find Δ<i>G</i>′° and <i>K</i><sub>eq</sub> for the two together at 25 °C.</p>
-<p><b>1. Add.</b> 1,3-Bisphosphoglycerate is made and then used, so it cancels: $6.3 - 18.5 = -12.2$ kJ/mol.</p>
-<p><b>2. Turn it into a constant.</b> $K_{eq} = e^{12.2/2.479} = 137$.</p>
+<p><b>1. Add.</b> 1,3-Bisphosphoglycerate is made and then used, so it cancels: $6.3 - 18.8 = -12.5$ kJ/mol.</p>
+<p><b>2. Turn it into a constant.</b> $K_{eq} = e^{12.5/2.479} = 155$.</p>
 <p><b>3. Read it.</b> Alone, step 6 favors GAP ($K_{eq} = 0.08$). With step 7 behind it, the pair favors products strongly.</p>
 </div>
 
@@ -45,7 +45,17 @@
 <p><b>5. Net.</b> −2 + 0 + 2 = 0 ATP. The pathway runs and the cell gains nothing, which is part of why arsenate is a poison.</p>
 </div>
 
-<p>Red blood cells have no mitochondria, so these four ATP are all they make. People born with too little working pyruvate kinase make less, their red cells break down early, and anemia follows. The products before the block pile up as well, 2,3-bisphosphoglycerate among them. It loosens the grip of hemoglobin on oxygen, which partly makes up for the lost cells.</p>
+<p>Red blood cells have no mitochondria, so the ATP of steps 7 and 10 is all they make: four for each glucose, two of them net. People born with too little working pyruvate kinase make less, their red cells break down early, and anemia follows. The products before the block pile up as well, 2,3-bisphosphoglycerate among them. It loosens the grip of hemoglobin on oxygen, which partly makes up for the lost cells.</p>
+
+<h2>Do the ten standard values add up?</h2>
+<div class="worked">
+<p><b>Worked problem: the whole path.</b> Add up Δ<i>G</i>′° for one glucose.</p>
+<p><b>1. Steps 1 to 5.</b> $-16.7 + 1.7 - 14.2 + 23.8 + 7.5 = +2.1$ kJ/mol.</p>
+<p><b>2. Steps 6 to 10, once.</b> $6.3 - 18.8 + 4.4 + 1.8 - 31.4 = -37.7$ kJ/mol.</p>
+<p><b>3. Twice for each glucose.</b> $2(-37.7) = -75.4$ kJ/mol.</p>
+<p><b>4. Total.</b> $2.1 - 75.4 = -73.3$ kJ/mol, with the two ATP already counted.</p>
+</div>
+<p>Many books print about −85 kJ/mol for the whole path, and you have not made a mistake. That number is worked out from the overall reaction, not by adding steps. The ten step values were measured in different labs, at different levels of salt and magnesium, and any error in steps 6 to 10 counts twice. When one research group corrected the measurements to a single set of conditions, at 37 °C with the salts of a cell, their steps add up to about −88. Take the message, not the last digit: overall, glycolysis runs strongly downhill.</p>
 
 <h2>Finishing the carbon trace</h2>
 <p>The aldehyde of GAP becomes the carboxylate of pyruvate. The end with the phosphate becomes the methyl group. So C3 and C4 of glucose give the carboxylate, C2 and C5 the keto carbon, and C1 and C6 the methyl. You will need this again as soon as pyruvate loses a carbon.</p>
