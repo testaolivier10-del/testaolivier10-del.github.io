@@ -2,41 +2,41 @@
  "stimuli": {
   "genetic-code-trna-s1": {
    "kind": "quantitative",
-   "title": "The first word of the code",
-   "text": "An extract of bacteria makes protein from any RNA that is added. Each tube gets all 20 amino acids, but just one of them is radioactive. The radioactivity in new protein is counted.",
+   "title": "One codon, twenty suspects",
+   "text": "An extract of bacteria makes protein from any RNA that is added. The 20 amino acids are sorted into five groups of four. Each tube gets all 20, but only one group, or a single amino acid, is radioactive. The radioactivity in new protein is counted.",
    "invented": true,
    "table": {
-    "caption": "Protein made from simple RNAs (invented data for practice)",
+    "caption": "Protein made from an RNA of C alone (invented data for practice)",
     "cols": [
      "RNA added",
-     "Radioactive amino acid",
+     "Radioactive",
      "Counts per minute in protein"
     ],
     "rows": [
      [
       "None",
-      "Phenylalanine",
-      "60"
+      "Group 3",
+      "80"
      ],
      [
-      "Poly(U)",
-      "Phenylalanine",
-      "38,400"
+      "Poly(C)",
+      "Group 1, 2, 4 or 5 (each in its own tube)",
+      "70 to 95"
      ],
      [
-      "Poly(U)",
-      "Proline",
-      "70"
+      "Poly(C)",
+      "Group 3: alanine, glycine, proline, tryptophan",
+      "20,800"
      ],
      [
-      "Poly(A)",
-      "Phenylalanine",
-      "55"
+      "Poly(C)",
+      "Proline alone",
+      "20,100"
      ],
      [
-      "Poly(U), treated with an enzyme that cuts RNA",
-      "Phenylalanine",
-      "65"
+      "Poly(C), treated with an enzyme that cuts RNA",
+      "Group 3",
+      "85"
      ]
     ]
    }
@@ -54,20 +54,20 @@
     ],
     "rows": [
      [
-      "ACACACAC...",
-      "One kind: threonine and histidine in turn"
+      "CACGCACGCACG...",
+      "One kind: histidine, alanine, arginine and threonine, over and over in this order"
      ],
      [
-      "CAACAACAA...",
-      "Three kinds: all glutamine, all asparagine, or all threonine"
+      "GCAGCAGCA...",
+      "Three kinds: all alanine, all glutamine, or all serine"
      ],
      [
-      "AAGAAGAAG...",
-      "Three kinds: all lysine, all arginine, or all glutamic acid"
+      "UGGUGGUGG...",
+      "Three kinds: all tryptophan, all glycine, or all valine"
      ],
      [
-      "GAUGAUGAU...",
-      "Two kinds: all aspartic acid or all methionine"
+      "GUAGUAGUA...",
+      "Two kinds: all valine or all serine"
      ]
     ]
    }
@@ -75,7 +75,7 @@
   "genetic-code-trna-s3": {
    "kind": "quantitative",
    "title": "What does the ribosome check?",
-   "text": "RNA made of U and G in turn holds the codons UGU (cysteine) and GUG (valine). tRNA is loaded with a radioactive amino acid. In the second row, cysteine was changed into alanine by chemistry <i>after</i> it had been joined to its tRNA.",
+   "text": "An mRNA holds a start codon and then AAC, the codon for asparagine, forty times. Loaded tRNAs are added, and in each tube one amino acid is radioactive. In the second row, the anticodon of the tRNA for alanine was changed so that it pairs with AAC. The synthetase for alanine does not touch the anticodon, so it still loads this tRNA with alanine.",
    "invented": true,
    "table": {
     "caption": "Amino acids on different tRNAs (invented data for practice)",
@@ -86,24 +86,24 @@
     ],
     "rows": [
      [
-      "Cysteine",
-      "tRNA for cysteine",
-      "9,200"
+      "Asparagine",
+      "tRNA for asparagine",
+      "7,400"
      ],
      [
       "Alanine",
-      "tRNA for cysteine",
-      "8,800"
+      "tRNA for alanine, anticodon changed",
+      "6,900"
      ],
      [
       "Alanine",
-      "tRNA for alanine",
-      "110"
+      "tRNA for alanine, usual anticodon",
+      "120"
      ],
      [
       "None",
       "",
-      "95"
+      "90"
      ]
     ]
    }
@@ -144,19 +144,19 @@
    "q": "What do these tubes show?",
    "stimulus": "genetic-code-trna-s1",
    "options": [
-    "UUU stands for proline",
-    "AAA stands for phenylalanine",
-    "UUU stands for phenylalanine",
-    "Any RNA stands for phenylalanine"
+    "CCC stands for tryptophan",
+    "CCC stands for the four amino acids of group 3 alike",
+    "CCC stands for proline",
+    "CCC stands for one amino acid, but the tubes cannot say which"
    ],
    "correct": 2,
    "why": {
-    "correct": "With just one kind of nucleotide in the RNA, each group of three has to be UUU.",
+    "correct": "With just one kind of nucleotide in the RNA, each group of three has to be CCC. The groups narrow the search, and a single labeled amino acid ends it.",
     "options": [
-     "With proline as the radioactive one, the count stays at background.",
-     "RNA made of A alone gives no more than background with phenylalanine.",
-     "Right: RNA made of U alone leads to protein with phenylalanine, and the other rows stay near 60.",
-     "RNA made of A alone does not work."
+     "With proline as the only radioactive one, the count is nearly as high. Tryptophan adds nothing.",
+     "Then proline alone would give about a quarter of the count, and it gives nearly all of it.",
+     "Right: group 3 is the only group that works, and proline alone accounts for its count.",
+     "The tube with proline alone settles it."
     ]
    }
   },
@@ -168,26 +168,32 @@
    "practice": "4",
    "level": "apply",
    "diff": 1,
-   "q": "How many times above the tube with no RNA is the count with poly(U) and phenylalanine?",
+   "q": "How many times above the tube with no RNA is the count with poly(C) and group 3?",
    "stimulus": "genetic-code-trna-s1",
    "why": {
-    "correct": "$\\frac{38400}{60} = 640$ times."
+    "correct": "$\\frac{20800}{80} = 260$ times."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
-      38400,
-      60
+      20800,
+      80
      ]
     },
     "prob": false,
     "unit": "times",
     "askUnit": false,
-    "tol": 5,
+    "tol": 2,
     "mistakes": [
      {
-      "value": 38340,
+      "from": {
+       "fn": "sub",
+       "args": [
+        20800,
+        80
+       ]
+      },
       "why": "That is the difference in counts. \"How many times\" asks for a ratio."
      }
     ]
@@ -205,8 +211,8 @@
    "stimulus": "genetic-code-trna-s1",
    "options": [
     "It shows that the RNA itself is needed for the effect",
-    "It shows that the extract is able to make its own poly(U)",
-    "It shows that phenylalanine is destroyed by the extract",
+    "It shows that the extract is able to make its own poly(C)",
+    "It shows that proline is destroyed by the extract",
     "It shows that RNA slows down the making of protein"
    ],
    "correct": 0,
@@ -214,9 +220,9 @@
     "correct": "Destroy the part you think is active. If the effect goes away, you were probably right.",
     "options": [
      "Right: cutting the RNA removes the effect, so the message is in the RNA chain.",
-     "If it could, the first row would have a high count.",
-     "Then the second row would be low as well.",
-     "Poly(U) raises it 640 times."
+     "If it could, the tube with no RNA would have a high count.",
+     "Then the tubes with whole poly(C) would be low as well.",
+     "The whole RNA raises it 260 times."
     ]
    }
   },
@@ -228,10 +234,10 @@
    "practice": "5",
    "level": "analyze",
    "diff": 3,
-   "q": "Why do the tubes contain all 20 amino acids when just one is counted?",
+   "q": "Why do the tubes contain all 20 amino acids when just some of them are radioactive?",
    "stimulus": "genetic-code-trna-s1",
    "options": [
-    "To keep the radioactive one from being joined to tRNA",
+    "To keep the radioactive ones from being joined to tRNA",
     "To make the count of radioactivity as high as possible",
     "To feed the bacteria so that they can go on growing",
     "To make a missing amino acid no reason for a low count"
@@ -240,10 +246,10 @@
    "why": {
     "correct": "A good negative result needs a tube in which everything else would have worked.",
     "options": [
-     "Joining to tRNA is needed for it to reach the protein.",
+     "Joining to tRNA is needed for them to reach the protein.",
      "Unlabeled amino acids do not add to the count.",
      "The cells are broken. Nothing grows in the tube.",
-     "Right: with all of them there, a low count means that the RNA does not call for the labeled one."
+     "Right: with all of them there, a low count means that the RNA does not call for the labeled ones."
     ]
    }
   },
@@ -255,22 +261,22 @@
    "practice": "5",
    "level": "apply",
    "diff": 2,
-   "q": "Compare the first two RNAs. Which codon stands for threonine?",
+   "q": "Earlier tests showed that CAC stands for histidine. Use the first RNA. Which amino acid does CGC stand for?",
    "stimulus": "genetic-code-trna-s2",
    "options": [
-    "CAC",
-    "ACA",
-    "CAA",
-    "AAC"
+    "Alanine",
+    "Arginine",
+    "Histidine",
+    "Threonine"
    ],
    "correct": 1,
    "why": {
-    "correct": "List the codons of each RNA: ACA and CAC against CAA, AAC and ACA. The shared codon goes with the shared amino acid.",
+    "correct": "Write the RNA in threes, starting at CAC: CAC, GCA, CGC, ACG, and then CAC again. The amino acids follow in the same order.",
     "options": [
-     "It is in the first RNA but not in the second. It stands for histidine.",
-     "Right: it is the one codon that both RNAs contain, and threonine is the one amino acid that both give.",
-     "It is in the second RNA but not in the first.",
-     "It is in the second RNA but not in the first."
+     "It comes right after histidine, so it goes with GCA.",
+     "Right: CGC is the second codon after CAC, and arginine is the second amino acid after histidine.",
+     "That is CAC, the codon you were given.",
+     "It is the third after histidine, so it goes with ACG."
     ]
    }
   },
@@ -282,22 +288,22 @@
    "practice": "3",
    "level": "analyze",
    "diff": 2,
-   "q": "Why does the RNA with a repeat of two give one protein, while a repeat of three gives up to three?",
+   "q": "Why does the RNA with a repeat of four give one protein, while a repeat of three gives up to three?",
    "stimulus": "genetic-code-trna-s2",
    "options": [
-    "Reading in threes, a repeat of two gives the same two codons in any frame",
-    "A repeat of two is shorter, so the ribosome has less room to choose from",
+    "Reading in threes, a repeat of four gives the same four codons in any frame",
+    "A repeat of four is longer, so the ribosome has fewer places to choose from",
     "A repeat of three is read by three ribosomes at once, each with its own code",
-    "The code reads two nucleotides at a time in the first RNA"
+    "The code reads four nucleotides at a time in the first RNA"
    ],
    "correct": 0,
    "why": {
     "correct": "Results like these showed that the code is read in threes.",
     "options": [
-     "Right: ACA and CAC take turns from any start. A repeat of three gives one codon over and over, and which one depends on the start.",
+     "Right: the same four codons take turns from any start. A repeat of three gives one codon over and over, and which one depends on the start.",
      "The RNAs can be equally long. The pattern is what matters.",
      "The code is the same for all ribosomes.",
-     "Then the protein would hold a single amino acid."
+     "Then each step would read the same four letters, and the protein would hold a single amino acid."
     ]
    }
   },
@@ -309,22 +315,22 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "The fourth RNA has three frames but gives two proteins. What happens in the third frame, UGA UGA UGA?",
+   "q": "The fourth RNA has three frames but gives two proteins. What happens in the third frame, UAG UAG UAG?",
    "stimulus": "genetic-code-trna-s2",
    "options": [
     "It gives a protein that lacks the radioactive label",
-    "It gives the same protein as the frame with GAU",
-    "It gives no protein because UGA means stop",
-    "It gives no protein because UGA has no G at the start"
+    "It gives the same protein as the frame with GUA",
+    "It gives no protein because UAG means stop",
+    "It gives no protein because UAG has no G at the start"
    ],
    "correct": 2,
    "why": {
     "correct": "Three of the 64 codons, UAA, UAG and UGA, stand for stop.",
     "options": [
      "No amino acid is joined at all in this frame.",
-     "Each codon has one meaning here. UGA differs from GAU.",
+     "Each codon has one meaning here. UAG differs from GUA.",
      "Right: the first codon already ends translation.",
-     "A codon does not need a G at the start. AUG gives methionine here."
+     "A codon does not need a G at the start. CAC gives histidine here."
     ]
    }
   },
@@ -339,9 +345,9 @@
    "q": "What does the second row show?",
    "stimulus": "genetic-code-trna-s3",
    "options": [
-    "The ribosome changes alanine back into cysteine",
-    "The codon UGU stands for both cysteine and alanine",
-    "The tRNA for cysteine can read the codon for alanine",
+    "The ribosome changes alanine into asparagine",
+    "The ribosome picks alanine because it is smaller than asparagine",
+    "The usual tRNA for alanine can read the codon AAC",
     "The ribosome goes by the tRNA, not by the amino acid"
    ],
    "correct": 3,
@@ -349,9 +355,9 @@
     "correct": "The ribosome matches codon and anticodon. It trusts that the tRNA carries the right amino acid.",
     "options": [
      "The radioactive amino acid that is found in the protein is alanine.",
-     "On its own tRNA, alanine is not used. The tRNA made the difference.",
-     "There is no alanine codon in this RNA.",
-     "Right: alanine on the wrong tRNA is placed where cysteine belongs."
+     "On its usual tRNA, alanine is not used. The tRNA made the difference.",
+     "The third row shows that it cannot.",
+     "Right: alanine on a tRNA that pairs with AAC is placed where asparagine belongs."
     ]
    }
   },
@@ -376,7 +382,7 @@
     "correct": "Without this control, someone could say that alanine gets into any protein.",
     "options": [
      "The count is for labeled alanine that got into protein.",
-     "Right: on its own tRNA, alanine stays out. So in the second row it got in because of the tRNA.",
+     "Right: on its usual tRNA, alanine stays out. So in the second row it got in because of the new anticodon.",
      "Nothing suggests damage. This RNA has no codon for it.",
      "Alanine is part of many proteins, and it is joined in the second row."
     ]
@@ -404,7 +410,7 @@
     "options": [
      "The polymerase copies letters. It does not know amino acids.",
      "The experiment shows that it does not check it.",
-     "Right: this enzyme is the one place where an amino acid and its anticodon are matched.",
+     "Right: this enzyme is the one place where an amino acid is matched with its tRNA.",
      "Amino acids do not pair with mRNA. The tRNA stands between them."
     ]
    }

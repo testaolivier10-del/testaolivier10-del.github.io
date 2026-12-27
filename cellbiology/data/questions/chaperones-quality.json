@@ -75,34 +75,34 @@
   "chaperones-quality-s3": {
    "kind": "quantitative",
    "title": "A mild warning helps",
-   "text": "Yeast cells are heated to 50 °C for 10 minutes, which is close to deadly. Some of them get an hour at 37 °C first.",
+   "text": "Mouse cells in a dish are heated to 45 °C for 40 minutes, which few of them survive. Some get a mild warning first: 20 minutes at 42 °C and then six hours at 37 °C.",
    "invented": true,
    "table": {
-    "caption": "Survival at 50 °C (invented data for practice)",
+    "caption": "Survival at 45 °C (invented data for practice)",
     "cols": [
      "Cells",
-     "Before the 50 °C test",
+     "Before the 45 °C test",
      "Alive after it (%)"
     ],
     "rows": [
      [
       "Usual",
-      "Kept at 25 °C",
+      "Kept at 37 °C",
       "2"
      ],
      [
       "Usual",
-      "One hour at 37 °C",
+      "Mild warning",
       "64"
      ],
      [
       "Usual",
-      "One hour at 37 °C with cycloheximide",
+      "Mild warning, with cycloheximide",
       "5"
      ],
      [
       "Lacking the protein that turns on heat shock genes",
-      "One hour at 37 °C",
+      "Mild warning",
       "4"
      ]
     ]
@@ -365,18 +365,18 @@
    "stimulus": "chaperones-quality-s3",
    "options": [
     "Cycloheximide protects cells from heat",
-    "Warming to 37 °C kills most cells by itself",
+    "The mild warning kills most cells by itself",
     "The protection needs new proteins to be made",
     "The protection comes from a change in the DNA"
    ],
    "correct": 2,
    "why": {
-    "correct": "The warm hour is used to make something. The next row tells you what kind of thing.",
+    "correct": "The cells use the hours after the warning to make something. The next row tells you what kind of thing. Not all cells work this way: yeast can become heat tolerant without a large rise in heat shock proteins.",
     "options": [
      "Survival is low when it is present.",
      "The second row has the same warming and 64% alive.",
-     "Right: with translation blocked in that hour, the mild warming hardly helps.",
-     "A changed gene would not be needed, and an hour is too short to select one."
+     "Right: with translation blocked in those hours, the mild warning hardly helps.",
+     "A changed gene would not be needed, and a few hours are too short to select one."
     ]
    }
   },
@@ -388,11 +388,11 @@
    "practice": "6",
    "level": "apply",
    "diff": 2,
-   "q": "What do you predict for cells whose heat shock genes are switched on all the time, kept at 25 °C and then tested at 50 °C?",
+   "q": "What do you predict for mouse cells whose heat shock genes are switched on all the time, kept at 37 °C and then tested at 45 °C?",
    "stimulus": "chaperones-quality-s3",
    "options": [
     "Most survive, because the chaperones are already there",
-    "Most die, because they had no warm hour in which to prepare",
+    "Most die, because they had no mild warning to prepare them",
     "Most die, because too many proteins are being made",
     "Half survive, since they lie between the two cases"
    ],
@@ -400,8 +400,8 @@
    "why": {
     "correct": "If the response is the cause, giving the response without the warning should protect too.",
     "options": [
-     "Right: the warm hour matters since it raises the chaperones. These cells have them without it.",
-     "The warm hour is just one way to raise the chaperones.",
+     "Right: the warning matters since it raises the chaperones. These cells have them without it.",
+     "The warning is just one way to raise the chaperones.",
      "Extra chaperones have a cost for growth, but they help in a heat test.",
      "Nothing suggests a value in the middle. The state of the cells resembles that of row 2."
     ]
