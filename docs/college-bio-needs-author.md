@@ -5,3 +5,4 @@
 - Cell biology 13.4 and 14.2: the new passages on muscle and on calcium have no questions yet. Add 2 or 3 to each bank?
 - Microbiology, biochemical-tests: Proteus mirabilis Voges-Proskauer and citrate are given as "varies"; the tables the reviewer opened print negative and positive. No key depends on it.
 - Biochemistry, hormonal-control: glucokinase half point is 8.0 mM in the course; the two reviews opened give about 6 and 7 mM. Keep the round textbook value or change it?
+- Biochemistry 5.5 `hemoglobin-variants`: the fiber delay uses the 20th power of concentration, called a model. A review (PMC5437829) gives about the 30th. Change the set and the worked problem to 30?

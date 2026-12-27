@@ -393,7 +393,7 @@
    "practice": "6",
    "level": "analyze",
    "diff": 3,
-   "q": "What happens to the preference of compound 1 for the target if the free compound is raised to 20,000 nM?",
+   "q": "At 20 nM, compound 1 fills far more of the target than of the related protein. What happens to that gap if the free compound is raised to 20,000 nM?",
    "stimulus": "binding-equilibria-s2",
    "options": [
     "It rises, because more compound is there for the target",
@@ -635,9 +635,9 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "A bag that keeps protein in but lets a small ligand through holds 10 µM protein with one site each. At equilibrium the solution outside has 3.0 µM ligand, and the bag has 8.0 µM in total. What is the <i>K</i><sub>d</sub> in µM?",
+   "q": "A bag that keeps protein in but lets a small ligand through holds 9.0 µM protein with one site each. At equilibrium the solution outside has 2.0 µM ligand, and the bag has 8.0 µM in total. What is the <i>K</i><sub>d</sub> in µM?",
    "why": {
-    "correct": "Free ligand is the same inside and outside, 3.0 µM. So 8.0 − 3.0 = 5.0 µM is bound, and 5.0 µM of the protein is free. $K_d = \\frac{5.0 \\times 3.0}{5.0} = 3.0$ µM."
+    "correct": "Free ligand is the same inside and outside, 2.0 µM. So 8.0 − 2.0 = 6.0 µM is bound, and 3.0 µM of the protein is free. $K_d = \\frac{3.0 \\times 2.0}{6.0} = 1.0$ µM."
    },
    "numeric": {
     "from": {
@@ -649,24 +649,24 @@
         {
          "fn": "sub",
          "args": [
-          10,
+          9,
           {
            "fn": "sub",
            "args": [
             8,
-            3
+            2
            ]
           }
          ]
         },
-        3
+        2
        ]
       },
       {
        "fn": "sub",
        "args": [
         8,
-        3
+        2
        ]
       }
      ]
@@ -674,7 +674,7 @@
     "prob": false,
     "unit": "uM",
     "askUnit": false,
-    "tol": 0.1,
+    "tol": 0.05,
     "mistakes": [
      {
       "from": {
@@ -683,14 +683,14 @@
         {
          "fn": "mul",
          "args": [
-          2,
-          3
+          1,
+          2
          ]
         },
         8
        ]
       },
-      "why": "That counts all the ligand in the bag as bound. Of the 8.0 µM, 3.0 is free."
+      "why": "That counts all the ligand in the bag as bound. Of the 8.0 µM, 2.0 is free."
      }
     ]
    }
