@@ -1,0 +1,690 @@
+{
+ "stimuli": {
+  "counting-viruses-s1": {
+   "kind": "quantitative",
+   "title": "A plaque assay",
+   "text": "A virus stock is diluted ten times at each step. From each dilution, 0.1 mL is added to a dish holding a layer of cells, and the plaques are counted two days later.",
+   "invented": true,
+   "table": {
+    "caption": "Plaques at four dilutions (invented data for practice)",
+    "cols": [
+     "Dilution",
+     "Plaques on the dish"
+    ],
+    "rows": [
+     [
+      "10<sup>-4</sup>",
+      "too many to count"
+     ],
+     [
+      "10<sup>-5</sup>",
+      "164"
+     ],
+     [
+      "10<sup>-6</sup>",
+      "19"
+     ],
+     [
+      "10<sup>-7</sup>",
+      "2"
+     ]
+    ]
+   }
+  },
+  "counting-viruses-s2": {
+   "kind": "quantitative",
+   "title": "Setting up an experiment",
+   "text": "A flask holds 2.0 × 10<sup>6</sup> cells. The virus stock is 1.0 × 10<sup>8</sup> PFU/mL.",
+   "invented": true,
+   "table": {
+    "caption": "The flask and the stock (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Cells in the flask",
+      "2.0 × 10<sup>6</sup>"
+     ],
+     [
+      "Stock",
+      "1.0 × 10<sup>8</sup> PFU/mL"
+     ],
+     [
+      "MOI wanted for experiment 1",
+      "5"
+     ],
+     [
+      "MOI wanted for experiment 2",
+      "0.01"
+     ]
+    ]
+   }
+  },
+  "counting-viruses-s3": {
+   "kind": "quantitative",
+   "title": "Scoring damage by eye",
+   "text": "The same stock is tested a second way. Dilutions are added to cell cultures and a technician scores the damage visible under the microscope after three days, from none to complete.",
+   "invented": true,
+   "table": {
+    "caption": "Cytopathic effect by dilution (invented data for practice)",
+    "cols": [
+     "Dilution",
+     "Cultures with visible damage",
+     "Damage score"
+    ],
+    "rows": [
+     [
+      "10<sup>-5</sup>",
+      "4 of 4",
+      "complete"
+     ],
+     [
+      "10<sup>-6</sup>",
+      "4 of 4",
+      "heavy"
+     ],
+     [
+      "10<sup>-7</sup>",
+      "2 of 4",
+      "patchy"
+     ],
+     [
+      "10<sup>-8</sup>",
+      "0 of 4",
+      "none"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-counting-viruses-1",
+   "unit": "viruses",
+   "topic": "counting-viruses",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 1,
+   "q": "Which dish should be used to work out the amount of virus in the stock?",
+   "stimulus": "counting-viruses-s1",
+   "options": [
+    "The 10<sup>-4</sup> dish, because it holds the most virus",
+    "The 10<sup>-5</sup> dish, with 164 plaques",
+    "The 10<sup>-7</sup> dish, because the plaques are easiest to see",
+    "The average of the four dishes, taken as one figure"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Very low counts are ruled by chance, and very high ones cannot be read. Use a dish in between.",
+    "options": [
+     "Plaques that run together cannot be counted, so the number is lost.",
+     "Right: enough plaques for the count to be reliable, and still separate enough to count.",
+     "With 2 plaques, one plaque more or less changes the answer by half.",
+     "The dishes hold different dilutions, so their counts are not comparable until each is scaled."
+    ]
+   }
+  },
+  {
+   "id": "mbi-counting-viruses-2",
+   "unit": "viruses",
+   "topic": "counting-viruses",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the amount of virus in the stock, in PFU per mL?",
+   "stimulus": "counting-viruses-s1",
+   "why": {
+    "correct": "$\\frac{164}{10^{-5} \\times 0.1\\ \\text{mL}} = 1.64 \\times 10^8$ PFU/mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "cfu",
+     "args": [
+      164,
+      1e-05,
+      0.1
+     ]
+    },
+    "prob": false,
+    "unit": "PFU/mL",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        164,
+        1e-05
+       ]
+      },
+      "why": "You left out the volume added to the dish. Only 0.1 mL went on, so divide by that as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-counting-viruses-3",
+   "unit": "viruses",
+   "topic": "counting-viruses",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Write the setup for the stock amount using the 10<sup>-6</sup> dish instead, then give the number.",
+   "stimulus": "counting-viruses-s1",
+   "why": {
+    "correct": "$\\frac{19}{10^{-6} \\times 0.1} = 1.9 \\times 10^8$ PFU/mL, which agrees with the other dish to within the scatter you expect."
+   },
+   "setup": {
+    "answer": "19 / (1e-6 * 0.1)",
+    "mistakes": [
+     {
+      "expr": "19 / (1e-5 * 0.1)",
+      "why": "That uses the dilution of the other dish. This dish was diluted ten times further."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "cfu",
+      "args": [
+       19,
+       1e-06,
+       0.1
+      ]
+     },
+     "prob": false,
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "mbi-counting-viruses-4",
+   "unit": "viruses",
+   "topic": "counting-viruses",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The two usable dishes give 1.64 × 10<sup>8</sup> and 1.9 × 10<sup>8</sup> PFU/mL. What should the report say?",
+   "stimulus": "counting-viruses-s1",
+   "options": [
+    "One of the dishes was contaminated, since the numbers differ",
+    "The stock holds exactly 1.64 × 10<sup>8</sup> PFU/mL, from the dish with more plaques",
+    "About 1.8 × 10<sup>8</sup> PFU/mL, the two dishes agreeing",
+    "The assay failed, because no two dishes gave the same answer"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "An assay like this is good to within a factor of about two. Reporting more precision than that is false comfort.",
+    "options": [
+     "A difference of this size is ordinary scatter in an assay of this kind.",
+     "A single dish is not more exact for being fuller.",
+     "Right: the two agree to within about 15%, which is normal, so report a rounded figure.",
+     "Two dishes almost never give the same answer in this assay."
+    ]
+   }
+  },
+  {
+   "id": "mbi-counting-viruses-5",
+   "unit": "viruses",
+   "topic": "counting-viruses",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many PFU are needed for experiment 1?",
+   "stimulus": "counting-viruses-s2",
+   "why": {
+    "correct": "An MOI of 5 means 5 infectious particles per cell: $2.0 \\times 10^6 \\times 5 = 1.0 \\times 10^7$ PFU."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2000000.0,
+      5
+     ]
+    },
+    "prob": false,
+    "unit": "PFU",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2000000.0,
+        5
+       ]
+      },
+      "why": "That divides the cells by the MOI. An MOI above 1 needs more particles than cells."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-counting-viruses-6",
+   "unit": "viruses",
+   "topic": "counting-viruses",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the volume of stock needed for experiment 1, in mL, then give the number.",
+   "stimulus": "counting-viruses-s2",
+   "why": {
+    "correct": "$1.0 \\times 10^7$ PFU are needed and the stock holds $1.0 \\times 10^8$ PFU in each mL, so $\\frac{1.0 \\times 10^7}{1.0 \\times 10^8} = 0.1$ mL."
+   },
+   "setup": {
+    "answer": "2.0e6 * 5 / 1.0e8",
+    "mistakes": [
+     {
+      "expr": "2.0e6 / 5 / 1.0e8",
+      "why": "You divided by the MOI. The number of particles needed is the cells multiplied by the MOI."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         2000000.0,
+         5
+        ]
+       },
+       100000000.0
+      ]
+     },
+     "prob": false,
+     "unit": "mL",
+     "rel": 0.03
+    }
+   }
+  },
+  {
+   "id": "mbi-counting-viruses-7",
+   "unit": "viruses",
+   "topic": "counting-viruses",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In experiment 2, at an MOI of 0.01, how many cells in the flask receive at least one infectious particle, if no cell receives more than one?",
+   "stimulus": "counting-viruses-s2",
+   "why": {
+    "correct": "$2.0 \\times 10^6 \\times 0.01 = 2.0 \\times 10^4$ cells, which is 1 cell in 100."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2000000.0,
+      0.01
+     ]
+    },
+    "prob": false,
+    "unit": "cells",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2000000.0,
+        0.99
+       ]
+      },
+      "why": "That is the number of cells left uninfected. The MOI gives the share that are infected."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-counting-viruses-8",
+   "unit": "viruses",
+   "topic": "counting-viruses",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why would you choose the low MOI of experiment 2 to watch a virus spread through a culture?",
+   "stimulus": "counting-viruses-s2",
+   "options": [
+    "Most cells start uninfected, so spread can be seen",
+    "A low MOI makes each infected cell release more particles",
+    "A low MOI keeps the cells from being damaged during the experiment",
+    "A low MOI speeds up the first cycle of infection"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "High MOI for one clean round; low MOI to watch spread. The choice follows the question you are asking.",
+    "options": [
+     "Right: with almost every cell infected at once there is nothing left to spread to.",
+     "Yield per cell is not set by how many cells were infected at the start.",
+     "Damage still appears; it appears later and in patches.",
+     "The first cycle takes the same time whatever the MOI."
+    ]
+   }
+  },
+  {
+   "id": "mbi-counting-viruses-9",
+   "unit": "viruses",
+   "topic": "counting-viruses",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does the damage in these cultures tell you?",
+   "stimulus": "counting-viruses-s3",
+   "options": [
+    "How many infectious particles were added, to the nearest particle",
+    "Which of the Baltimore groups the virus belongs to",
+    "That the cells were killed by something toxic in the medium",
+    "That the virus is growing in the cells"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Damage is a yes or no answer for growth. The number comes from a plaque assay.",
+    "options": [
+     "This scoring gives no count of particles.",
+     "Damage in a culture says nothing about the genome type.",
+     "The highest dilutions caused no damage, which rules the medium out.",
+     "Right: visible damage to the cells is what a cytopathic effect is."
+    ]
+   }
+  },
+  {
+   "id": "mbi-counting-viruses-10",
+   "unit": "viruses",
+   "topic": "counting-viruses",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At 10<sup>-7</sup>, 2 of 4 cultures show damage. What is the simplest explanation?",
+   "stimulus": "counting-viruses-s3",
+   "options": [
+    "Two of the cultures were made with unhealthy cells",
+    "At that dilution some portions hold a particle and others do not",
+    "This virus grows in about half the cell cultures it is put into",
+    "The technician scored two of the cultures wrongly"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is why an end point like this is reported as the dilution at which half the cultures are infected, rather than as a count.",
+    "options": [
+     "Nothing points to the cells, and the lower dilutions damaged every culture.",
+     "Right: near the end point the particles are so few that chance decides which tube gets one.",
+     "The same cells were damaged in each culture at 10<sup>-5</sup> and 10<sup>-6</sup>.",
+     "Half of four is exactly what you expect by chance near the end point."
+    ]
+   }
+  },
+  {
+   "id": "mbi-counting-viruses-11",
+   "unit": "viruses",
+   "topic": "counting-viruses",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does a plaque assay give a number while this scoring does not?",
+   "stimulus": "counting-viruses-s3",
+   "options": [
+    "Plaques grow faster than visible damage does",
+    "A plaque assay uses a stronger microscope",
+    "Each plaque came from one particle, so plaques can be counted",
+    "Damage scoring is used for bacteria rather than for animal cells"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A countable, separate mark for each infecting particle is what turns an assay into a count.",
+    "options": [
+     "Speed is not the difference; both take days.",
+     "Plaques are usually seen with the naked eye once stained.",
+     "Right: a count of separate plaques is a count of particles that could infect.",
+     "This scoring is done on animal cell cultures."
+    ]
+   }
+  },
+  {
+   "id": "mbi-counting-viruses-12",
+   "unit": "viruses",
+   "topic": "counting-viruses",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why can viruses not be grown on an ordinary plate of nutrient medium?",
+   "options": [
+    "They need living cells, which a plate does not provide",
+    "They are too small to settle on a plate",
+    "They are killed by the gel that is used to set the plates",
+    "They grow faster than bacteria and use the plate up"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Cell cultures, fertilized eggs and laboratory animals are the three usual ways to supply living cells.",
+    "options": [
+     "Right: a virus uses the machinery of a cell, and nutrients alone give it nothing to use.",
+     "Size is not what stops them.",
+     "The gel is harmless to them.",
+     "Growth on a plate would still be visible if it happened at all."
+    ]
+   }
+  },
+  {
+   "id": "mbi-counting-viruses-13",
+   "unit": "viruses",
+   "topic": "counting-viruses",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A plaque appears as a clear hole in a layer of cells. What produced the hole?",
+   "options": [
+    "One cell that had already died before the virus arrived",
+    "One particle, whose offspring spread to the cells around it",
+    "A bubble in the gel laid over the cells",
+    "A patch of cells that failed to attach to the dish at the start"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A gel over the cells keeps the released particles close by, which is what makes the hole round.",
+    "options": [
+     "A single dead cell leaves no visible hole in the layer.",
+     "Right: the hole grows outward from the first cell infected.",
+     "Bubbles appear at random and would not grow for days.",
+     "Those gaps are there from the start, and a plaque appears over time."
+    ]
+   }
+  },
+  {
+   "id": "mbi-counting-viruses-14",
+   "unit": "viruses",
+   "topic": "counting-viruses",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A dish counted at a dilution of 10<sup>-3</sup> with 0.2 mL added shows 48 plaques. What is the stock in PFU per mL?",
+   "why": {
+    "correct": "$\\frac{48}{10^{-3} \\times 0.2} = 2.4 \\times 10^5$ PFU/mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "cfu",
+     "args": [
+      48,
+      0.001,
+      0.2
+     ]
+    },
+    "prob": false,
+    "unit": "PFU/mL",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        48,
+        0.001
+       ]
+      },
+      "why": "You left out the 0.2 mL that was added. Divide by the volume as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-counting-viruses-15",
+   "unit": "viruses",
+   "topic": "counting-viruses",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An electron microscope count of the same stock gives 100 particles for every 1 PFU measured by plaque assay. What does that mean?",
+   "options": [
+    "The plaque assay was done wrongly by a factor of 100",
+    "The electron microscope counted the cells as well as the particles",
+    "There are 100 different viruses in the stock",
+    "Most particles in the stock cannot start an infection"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A particle count and an infectious count answer different questions, and the two rarely agree.",
+    "options": [
+     "A gap of this size is usual, and it is a feature of the stock, not a mistake.",
+     "Cells are far larger and are not confused with virions.",
+     "They are particles of one virus, most of them unable to infect.",
+     "Right: a plaque assay counts only particles that can, and many are damaged or incomplete."
+    ]
+   }
+  },
+  {
+   "id": "mbi-counting-viruses-16",
+   "unit": "viruses",
+   "topic": "counting-viruses",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which choices make a plaque assay result more trustworthy? Select all that apply.",
+   "options": [
+    "Counting a dish with a moderate number of separate plaques",
+    "Counting the dish with the most plaques, however crowded",
+    "Counting dishes from two neighboring dilutions and comparing",
+    "Leaving the gel off the cells so that the plaques spread further"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Most of the error in this assay comes from the dilution steps and the volumes, not from miscounting the plaques.",
+    "options": [
+     "Right: too few is ruled by chance, too many cannot be read.",
+     "Crowded plaques run together and are undercounted.",
+     "Right: agreement between two dilutions is a check on the whole series.",
+     "Without the gel the released particles drift and no round hole forms."
+    ]
+   }
+  },
+  {
+   "id": "mbi-counting-viruses-17",
+   "unit": "viruses",
+   "topic": "counting-viruses",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "An experiment is planned. Complete the account.",
+   "why": {
+    "correct": "Where it grows, how it is counted, and in what unit."
+   },
+   "specific": {
+    "frame": "Virus is grown in a ___ of living cells. To count the stock you use a ___, and the result is given in ___ per mL.",
+    "slots": {
+     "a": {
+      "label": "Where it grows",
+      "options": [
+       "cell culture",
+       "nutrient plate",
+       "broth of salts and sugar"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A nutrient plate has no living cells on it.",
+       "2": "Nothing in broth can be used by a virus."
+      }
+     },
+     "b": {
+      "label": "How it is counted",
+      "options": [
+       "plaque assay",
+       "damage score",
+       "electron micrograph"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Scoring damage says whether the virus grows, not how much.",
+       "2": "A micrograph counts particles, including ones that cannot infect."
+      }
+     },
+     "c": {
+      "label": "The unit",
+      "options": [
+       "plaque-forming units",
+       "plaques",
+       "cells"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The count is turned into a rate for each mL.",
+       "2": "Cells are what the virus is grown on."
+      }
+     }
+    },
+    "model": "Virus is grown in a cell culture, counted by a plaque assay, and the result is given in plaque-forming units per mL."
+   }
+  },
+  {
+   "id": "mbi-counting-viruses-18",
+   "unit": "viruses",
+   "topic": "counting-viruses",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does an MOI of 10 mean?",
+   "options": [
+    "Ten cells in the culture for each infectious particle added",
+    "Ten plaques on the counted dish",
+    "Ten infectious particles per cell in the culture",
+    "Ten rounds of infection before the cells are destroyed"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "At an MOI well above 1 nearly every cell is infected at once, which is what you want for a single clean cycle.",
+    "options": [
+     "That would be an MOI of one tenth.",
+     "Plaque counts are not what the MOI describes.",
+     "Right: the multiplicity of infection is particles per cell.",
+     "The MOI is set at the start and says nothing about rounds."
+    ]
+   }
+  }
+ ]
+}

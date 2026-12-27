@@ -1,0 +1,73 @@
+{
+ "topic": "counting-viruses",
+ "hook": "Hold a stained dish up to the light after a plaque assay and you see a lawn of cells with small clear holes punched through it. Each hole was started by one virus particle, two days earlier, somewhere in the middle of it. Counting those holes is how a number is put on a virus stock.",
+ "prereq": [
+  {
+   "q": "What does a virus need in order to multiply?",
+   "options": [
+    "A living cell",
+    "A warm nutrient broth",
+    "Oxygen and a carbon source"
+   ],
+   "correct": 0,
+   "why": "A virus uses the machinery of a cell, so nutrients alone are no use to it.",
+   "review": "virus-structure"
+  },
+  {
+   "q": "What happens at the end of a cycle for a virus with no envelope?",
+   "options": [
+    "The cell breaks open and releases the particles at once",
+    "The particles bud out and the cell lives on",
+    "The genome is inserted into a chromosome"
+   ],
+   "correct": 0,
+   "why": "Bare particles usually come out when the cell breaks open, which is what destroys the cells around a plaque.",
+   "review": "animal-virus-replication"
+  }
+ ],
+ "figure": {
+  "figure": "plaque-assay",
+  "caption": "Dilute, add a fixed volume, count the holes, and scale back up."
+ },
+ "chain": [
+  {
+   "cause": "Viruses need living cells to grow in",
+   "effect": "they are grown in cell cultures, fertilized eggs or animals, never on a plain nutrient plate"
+  },
+  {
+   "cause": "A virus growing in a layer of cells damages them",
+   "effect": "the damage, a cytopathic effect, shows that the virus is growing"
+  },
+  {
+   "cause": "One infectious particle lands on a layer of cells under a gel",
+   "effect": "its offspring spread to the neighbors and clear a round hole, a plaque"
+  },
+  {
+   "cause": "Plaques on a dish are counted and scaled by the dilution and the volume",
+   "effect": "the stock is reported in PFU per mL"
+  }
+ ],
+ "ideas": [
+  "Viruses are grown in living cells: cell cultures, fertilized eggs or laboratory animals.",
+  "A cytopathic effect is visible damage to a cell culture. It shows growth but gives no number.",
+  "A plaque is a clear hole where one infectious particle and its offspring destroyed the cells; a plaque assay counts them.",
+  "PFU per mL = plaques divided by (dilution × volume added to the dish). Use a dish with a moderate, countable number of plaques.",
+  "A PFU count counts only particles that can infect; electron microscope counts are often a hundred times higher.",
+  "MOI is infectious particles per cell: high for one clean round of infection, low to watch a virus spread."
+ ],
+ "misconception": {
+  "wrong": "A plaque assay counts the virus particles in a sample.",
+  "right": "It counts the particles that can start an infection. Many particles in a stock are damaged or incomplete, so a particle count under an electron microscope is usually far higher."
+ },
+ "check": [
+  "mbi-counting-viruses-1",
+  "mbi-counting-viruses-2",
+  "mbi-counting-viruses-4",
+  "mbi-counting-viruses-6",
+  "mbi-counting-viruses-8",
+  "mbi-counting-viruses-11",
+  "mbi-counting-viruses-14",
+  "mbi-counting-viruses-17"
+ ],
+ "summary": "Viruses grow only in living cells, so they are raised in cell cultures, fertilized eggs or animals, and a cytopathic effect, the visible damage to a culture, shows that growth is happening without measuring it. The measurement is the plaque assay: dilute the sample step by step, add a fixed volume to a layer of cells, and count the round holes that appear, since each one started from a single infectious particle. PFU per mL is the plaque count divided by the dilution and the volume added, read from a dish with a moderate number of separate plaques. The result counts infectious particles only, which is usually a small fraction of all the particles present, and the multiplicity of infection, the particles added per cell, is chosen high for a single clean cycle and low to watch a virus spread."
+}
