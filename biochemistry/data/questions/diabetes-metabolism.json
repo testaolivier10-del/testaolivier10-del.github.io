@@ -1,0 +1,764 @@
+{
+ "stimuli": {
+  "diabetes-metabolism-s1": {
+   "kind": "quantitative",
+   "title": "Three glucose tolerance tests",
+   "text": "Three adults drink 75 g of glucose after a night without food. The 2026 criteria of the American Diabetes Association count as diabetes a fasting glucose of 7.0 mM or more, or 11.1 mM or more at 2 hours. Prediabetes is 5.6 to 6.9 mM fasting, or 7.8 to 11.0 mM at 2 hours.",
+   "invented": true,
+   "table": {
+    "caption": "Results of three tests (invented data for practice)",
+    "cols": [
+     "Person",
+     "Glucose, fasting (mM)",
+     "Glucose at 2 h (mM)",
+     "Insulin at 1 h (µU/mL)"
+    ],
+    "rows": [
+     [
+      "Ana",
+      "5.1",
+      "6.3",
+      "55"
+     ],
+     [
+      "Ben",
+      "6.3",
+      "9.4",
+      "140"
+     ],
+     [
+      "Cal",
+      "8.4",
+      "15.2",
+      "9"
+     ]
+    ]
+   }
+  },
+  "diabetes-metabolism-s2": {
+   "kind": "quantitative",
+   "title": "An emergency",
+   "text": "A 19-year-old with type 1 diabetes has had no insulin for two days. They breathe deeply and fast, and their breath smells of acetone. These are the blood results on arrival.",
+   "invented": true,
+   "table": {
+    "caption": "Blood results of one patient (invented data for practice)",
+    "cols": [
+     "Measurement",
+     "Patient",
+     "Usual range"
+    ],
+    "rows": [
+     [
+      "Glucose (mM)",
+      "28",
+      "4 to 8"
+     ],
+     [
+      "β-hydroxybutyrate (mM)",
+      "9.0",
+      "below 0.6"
+     ],
+     [
+      "HCO<sub>3</sub><sup>−</sup> (mM)",
+      "6.6",
+      "22 to 28"
+     ],
+     [
+      "Partial pressure of CO<sub>2</sub> (mmHg)",
+      "22",
+      "35 to 45"
+     ],
+     [
+      "Na<sup>+</sup> (mM)",
+      "132",
+      "135 to 145"
+     ],
+     [
+      "Cl<sup>−</sup> (mM)",
+      "96",
+      "98 to 107"
+     ]
+    ]
+   }
+  },
+  "diabetes-metabolism-s3": {
+   "kind": "quantitative",
+   "title": "When the kidney lets glucose through",
+   "text": "In a simplified kidney, 0.125 L of plasma is filtered each minute. Transporters bring back up to 2.0 mmol of glucose per minute. What is beyond that stays in the urine. (In real kidneys some glucose begins to spill over at about 10 mM.)",
+   "invented": true,
+   "table": {
+    "caption": "Glucose in a model kidney (invented data for practice)",
+    "cols": [
+     "Blood glucose (mM)",
+     "Filtered (mmol/min)",
+     "Brought back (mmol/min)"
+    ],
+    "rows": [
+     [
+      "5.0",
+      "0.625",
+      "0.625"
+     ],
+     [
+      "12",
+      "1.50",
+      "1.50"
+     ],
+     [
+      "20",
+      "2.50",
+      "2.00"
+     ]
+    ]
+   }
+  },
+  "diabetes-metabolism-s4": {
+   "kind": "quantitative",
+   "title": "Measuring resistance",
+   "text": "Insulin is infused at a steady rate, and just enough glucose is given to hold blood glucose at 5 mM. The glucose needed shows how strongly the body answers. Two groups are compared.",
+   "invented": true,
+   "table": {
+    "caption": "Glucose needed to hold 5 mM (invented data for practice)",
+    "cols": [
+     "Insulin (µU/mL)",
+     "Group 1: glucose needed (mg per kg per min)",
+     "Group 2"
+    ],
+    "rows": [
+     [
+      "20",
+      "2.9",
+      "0.9"
+     ],
+     [
+      "50",
+      "5.0",
+      "1.8"
+     ],
+     [
+      "120",
+      "7.1",
+      "3.0"
+     ],
+     [
+      "1000",
+      "9.5",
+      "5.4"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-diabetes-metabolism-1",
+   "unit": "metabolic-integration",
+   "topic": "diabetes-metabolism",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the main difference between type 1 and type 2 diabetes?",
+   "options": [
+    "Type 1 has too much insulin, and type 2 has too much glucagon in the blood",
+    "Type 1 affects the liver, and type 2 affects the muscle and the brain",
+    "Type 1 lacks insulin, and type 2 starts with a weak response to it",
+    "Type 1 comes from eating sugar, and type 2 is inherited from the parents"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Both lead to high blood glucose. The amount of insulin explains most of the differences.",
+    "options": [
+     "In type 1 the beta cells are destroyed, so insulin is very low.",
+     "Both forms affect metabolism in the whole body.",
+     "Right: in type 2 the beta cells also fall behind over time.",
+     "Type 1 is an autoimmune disease. Type 2 has both inherited and other causes."
+    ]
+   }
+  },
+  {
+   "id": "bch-diabetes-metabolism-2",
+   "unit": "metabolic-integration",
+   "topic": "diabetes-metabolism",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which person meets both cutoffs for diabetes?",
+   "stimulus": "diabetes-metabolism-s1",
+   "options": [
+    "Cal",
+    "Ben",
+    "Ana",
+    "Ben and Cal"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Without clear symptoms, a diagnosis needs two abnormal results. Here the two values of one test agree.",
+    "options": [
+     "Right: 8.4 mM is above 7.0, and 15.2 mM is above 11.1.",
+     "Both of Ben's values lie in the range called prediabetes.",
+     "Both of Ana's values are below the prediabetes range.",
+     "Ben stays below both cutoffs."
+    ]
+   }
+  },
+  {
+   "id": "bch-diabetes-metabolism-3",
+   "unit": "metabolic-integration",
+   "topic": "diabetes-metabolism",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Laboratories in the United States report mg/dL. What is Cal's fasting glucose in mg/dL? (Glucose is 180 g/mol.)",
+   "stimulus": "diabetes-metabolism-s1",
+   "why": {
+    "correct": "$8.4$ mmol/L $\\times 180$ mg/mmol = 1512 mg/L, and there are 10 dL in a liter: 151 mg/dL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      8.4,
+      18
+     ]
+    },
+    "prob": false,
+    "unit": "mg/dL",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        8.4,
+        180
+       ]
+      },
+      "why": "That is mg per liter. Divide by 10 for mg per deciliter."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-diabetes-metabolism-4",
+   "unit": "metabolic-integration",
+   "topic": "diabetes-metabolism",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do Ben's numbers suggest?",
+   "stimulus": "diabetes-metabolism-s1",
+   "options": [
+    "Loss of most beta cells, with too little insulin made",
+    "A high sensitivity to insulin with a normal glucose",
+    "A lack of glucokinase in the beta cells of the pancreas",
+    "Insulin resistance with beta cells that still work hard"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Read glucose and insulin together. High insulin with high glucose means a weak response to insulin.",
+    "options": [
+     "Then insulin would be low, as in Cal.",
+     "High sensitivity would give a low glucose at this insulin level.",
+     "That would make the insulin response weaker, not stronger.",
+     "Right: insulin is far higher than Ana's, and glucose is still raised."
+    ]
+   }
+  },
+  {
+   "id": "bch-diabetes-metabolism-5",
+   "unit": "metabolic-integration",
+   "topic": "diabetes-metabolism",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Over ten years Ben's glucose climbs further and his 1-hour insulin falls from 140 to 40. What is the best explanation?",
+   "stimulus": "diabetes-metabolism-s1",
+   "options": [
+    "His tissues have become more sensitive to insulin",
+    "His beta cells no longer make up for it",
+    "His liver has stopped making glucose",
+    "His muscles now take up glucose without insulin"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Resistance alone rarely gives diabetes. Glucose rises when the beta cells fall behind.",
+    "options": [
+     "Then glucose would fall.",
+     "Right: this is the usual way from prediabetes to type 2 diabetes.",
+     "That would lower his glucose.",
+     "That would also lower his glucose."
+    ]
+   }
+  },
+  {
+   "id": "bch-diabetes-metabolism-6",
+   "unit": "metabolic-integration",
+   "topic": "diabetes-metabolism",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the pH of the blood? Use pH = 6.1 + log([HCO<sub>3</sub><sup>−</sup>]/(0.03 × P<sub>CO2</sub>)).",
+   "stimulus": "diabetes-metabolism-s2",
+   "why": {
+    "correct": "$0.03 \\times 22 = 0.66$ mM dissolved CO<sub>2</sub>. $pH = 6.1 + \\log \\frac{6.6}{0.66} = 6.1 + 1.0 = 7.10$. The usual value is 7.35 to 7.45."
+   },
+   "numeric": {
+    "from": {
+     "fn": "bicarbonatePh",
+     "args": [
+      6.6,
+      22
+     ]
+    },
+    "prob": false,
+    "tol": 0.015,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "bicarbonatePh",
+       "args": [
+        24,
+        22
+       ]
+      },
+      "why": "Use the patient's bicarbonate, 6.6 mM."
+     },
+     {
+      "from": {
+       "fn": "bicarbonatePh",
+       "args": [
+        6.6,
+        40
+       ]
+      },
+      "why": "Use the patient's carbon dioxide, 22 mmHg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-diabetes-metabolism-7",
+   "unit": "metabolic-integration",
+   "topic": "diabetes-metabolism",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the anion gap, in mM?",
+   "stimulus": "diabetes-metabolism-s2",
+   "why": {
+    "correct": "$132 - 96 - 6.6 = 29$ mM. The usual value is about 12 or less, so acids that were not measured in this sum are there. β-hydroxybutyrate and acetoacetate explain most of it."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      132,
+      {
+       "fn": "add",
+       "args": [
+        96,
+        6.6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mM",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 36,
+      "why": "That is sodium minus chloride. Subtract the bicarbonate too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-diabetes-metabolism-8",
+   "unit": "metabolic-integration",
+   "topic": "diabetes-metabolism",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the patient breathe so deeply?",
+   "stimulus": "diabetes-metabolism-s2",
+   "options": [
+    "To take in more O<sub>2</sub> for burning the glucose",
+    "To blow off CO<sub>2</sub>, which raises the pH",
+    "To blow off ketone bodies, which are mostly gases",
+    "To hold back CO<sub>2</sub>, which keeps the pH steady"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The buffer has lost bicarbonate. Lowering CO<sub>2</sub> keeps the ratio from falling even further.",
+    "options": [
+     "Oxygen is not what limits the use of glucose here.",
+     "Right: it takes acid out of the bicarbonate buffer.",
+     "Only acetone leaves in the breath, and it is not the acid.",
+     "Deep breathing lowers CO<sub>2</sub>, as the 22 mmHg shows."
+    ]
+   }
+  },
+  {
+   "id": "bch-diabetes-metabolism-9",
+   "unit": "metabolic-integration",
+   "topic": "diabetes-metabolism",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Insulin is one part of the treatment. How does it stop the ketone bodies from rising?",
+   "stimulus": "diabetes-metabolism-s2",
+   "options": [
+    "It breaks down ketone bodies in the blood by itself",
+    "It turns the ketone bodies back into glucose in the liver",
+    "It makes the liver burn the ketone bodies that it has made",
+    "It holds back lipolysis, the source of the fatty acids"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Fluids and potassium are the other parts. Insulin moves K<sup>+</sup> into cells, so its level in the blood has to be watched.",
+    "options": [
+     "Insulin is a signal. It does not react with ketone bodies.",
+     "Ketone bodies do not become glucose in useful amounts.",
+     "The liver lacks the transferase for that.",
+     "Right: that cuts off the raw material. Malonyl-CoA also rises and slows the carnitine shuttle."
+    ]
+   }
+  },
+  {
+   "id": "bch-diabetes-metabolism-10",
+   "unit": "metabolic-integration",
+   "topic": "diabetes-metabolism",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many grams of glucose leave in the urine per day at 20 mM? (180 g/mol; 1440 min in a day.)",
+   "stimulus": "diabetes-metabolism-s3",
+   "why": {
+    "correct": "$2.50 - 2.00 = 0.50$ mmol per min. In a day: $0.50 \\times 1440 = 720$ mmol, and $0.720 \\times 180 = 130$ g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          2.5,
+          2
+         ]
+        },
+        1440,
+        180
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "g/day",
+    "units": [
+     "g"
+    ],
+    "askUnit": false,
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2.5,
+          1440,
+          180
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "That is all that is filtered. Take away what is brought back."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-diabetes-metabolism-11",
+   "unit": "metabolic-integration",
+   "topic": "diabetes-metabolism",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At what blood glucose does this model kidney begin to lose glucose, in mM?",
+   "stimulus": "diabetes-metabolism-s3",
+   "why": {
+    "correct": "Filtered = brought back at the limit: $0.125 \\times c = 2.0$, so $c = 16$ mM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      2,
+      0.125
+     ]
+    },
+    "prob": false,
+    "unit": "mM",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2,
+        0.125
+       ]
+      },
+      "why": "Divide the limit by the filtration rate."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-diabetes-metabolism-12",
+   "unit": "metabolic-integration",
+   "topic": "diabetes-metabolism",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A drug blocks many of these transporters, so that they bring back at most 0.50 mmol per min. What happens at a blood glucose of 8.0 mM?",
+   "stimulus": "diabetes-metabolism-s3",
+   "options": [
+    "0.50 mmol per min leaves in the urine, and blood glucose falls",
+    "No glucose leaves in the urine, because 8.0 mM is below 16 mM",
+    "1.0 mmol per min leaves in the urine, because nothing comes back",
+    "0.50 mmol per min leaves in the urine, and insulin rises"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "SGLT2 inhibitors work like this. They lower blood glucose without needing insulin.",
+    "options": [
+     "Right: 1.0 is filtered and 0.50 comes back. Water goes along.",
+     "The limit is now $\\frac{0.50}{0.125} = 4.0$ mM.",
+     "The drug leaves a part of the transport working.",
+     "Insulin is released when glucose rises, and here it falls."
+    ]
+   }
+  },
+  {
+   "id": "bch-diabetes-metabolism-13",
+   "unit": "metabolic-integration",
+   "topic": "diabetes-metabolism",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which group is resistant to insulin, and how can you tell?",
+   "stimulus": "diabetes-metabolism-s4",
+   "options": [
+    "Group 1, because it needs more glucose at the same insulin",
+    "Group 2, because its blood glucose is higher in the test",
+    "Group 2, because it needs less glucose at the same insulin",
+    "Group 1, because it reaches its largest response later"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In this test a large glucose infusion is a sign of a strong response.",
+    "options": [
+     "Needing more glucose means that insulin is working well.",
+     "The test holds both groups at 5 mM.",
+     "Right: its tissues take up less, so less has to be put back.",
+     "Group 1 answers more strongly at each insulin level."
+    ]
+   }
+  },
+  {
+   "id": "bch-diabetes-metabolism-14",
+   "unit": "metabolic-integration",
+   "topic": "diabetes-metabolism",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The largest response is 10 in group 1 and 6.0 in group 2, and both follow a simple binding curve. What insulin level gives half of the largest response in group 2, in µU/mL?",
+   "stimulus": "diabetes-metabolism-s4",
+   "why": {
+    "correct": "At 120 µU/mL group 2 needs 3.0, which is half of 6.0. So the level is 120. In group 1 it is 50, where 5.0 is half of 10."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        120,
+        {
+         "fn": "sub",
+         "args": [
+          6,
+          3
+         ]
+        }
+       ]
+      },
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "That is group 1. Look for half of 6.0 in the column of group 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-diabetes-metabolism-15",
+   "unit": "metabolic-integration",
+   "topic": "diabetes-metabolism",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Group 2 has both a higher half point and a lower top. What does the lower top suggest?",
+   "stimulus": "diabetes-metabolism-s4",
+   "options": [
+    "Insulin is broken down faster, so its level is lower than planned",
+    "Fewer receptors are present, but there are many to spare",
+    "A later step is weaker, so more insulin does not make up for it",
+    "The liver releases more glucose, so more has to be infused"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Compare the two kinds of antagonists: a shift can be overcome by a higher dose, and a lower top cannot.",
+    "options": [
+     "The insulin level is measured and is the same in the two groups.",
+     "Loss of spare receptors would shift the curve and leave its top.",
+     "Right: a problem at the receptors alone could often be overcome with more insulin.",
+     "More glucose from the liver would mean less to infuse."
+    ]
+   }
+  },
+  {
+   "id": "bch-diabetes-metabolism-16",
+   "unit": "metabolic-integration",
+   "topic": "diabetes-metabolism",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The average blood glucose in mg/dL can be estimated from hemoglobin A1C (in %) as 28.7 × A1C − 46.7. What average goes with an A1C of 8.0%?",
+   "why": {
+    "correct": "$28.7 \\times 8.0 - 46.7 = 183$ mg/dL, or about 10 mM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        28.7,
+        8
+       ]
+      },
+      46.7
+     ]
+    },
+    "prob": false,
+    "unit": "mg/dL",
+    "askUnit": false,
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        28.7,
+        8
+       ]
+      },
+      "why": "That is only the first part of the formula. Subtract 46.7."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-diabetes-metabolism-17",
+   "unit": "metabolic-integration",
+   "topic": "diabetes-metabolism",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person's red blood cells live half as long as usual, but their blood glucose is average. What happens to their hemoglobin A1C?",
+   "options": [
+    "It reads too low",
+    "It reads too high",
+    "It is not affected",
+    "It falls to zero"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Glucose reacts slowly with hemoglobin without an enzyme, and the bond lasts for the life of the cell.",
+    "options": [
+     "Right: young cells have had less time to pick up glucose.",
+     "That happens when red blood cells live longer than usual.",
+     "The value depends on glucose and on time.",
+     "Glucose still attaches, just for a shorter time."
+    ]
+   }
+  },
+  {
+   "id": "bch-diabetes-metabolism-18",
+   "unit": "metabolic-integration",
+   "topic": "diabetes-metabolism",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "In untreated type 1 diabetes the body acts as if it were starving, in spite of high glucose. Which of these fit? Select all that apply.",
+   "options": [
+    "The liver goes on making glucose",
+    "Fatty acids pour out of adipose tissue",
+    "Muscle brings more GLUT4 to its surface",
+    "The liver makes a lot of malonyl-CoA"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Cells read insulin, not glucose. Without insulin the message is \"fasting\".",
+    "options": [
+     "Right: low insulin and high glucagon keep gluconeogenesis running.",
+     "Right: nothing holds back lipolysis.",
+     "Not right: that takes insulin.",
+     "Not right: acetyl-CoA carboxylase is switched off, so the carnitine shuttle is wide open."
+    ]
+   }
+  }
+ ]
+}

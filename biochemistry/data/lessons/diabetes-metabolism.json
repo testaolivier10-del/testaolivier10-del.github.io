@@ -1,0 +1,72 @@
+{
+ "topic": "diabetes-metabolism",
+ "hook": "For most of history, type 1 diabetes was fatal within a year or two. People wasted away with blood full of sugar. In January 1922 a 14-year-old, Leonard Thompson, received insulin and lived. What had been missing was not fuel but a message.",
+ "prereq": [
+  {
+   "q": "How much insulin does it take to hold back lipolysis, compared with opening muscle to glucose?",
+   "options": [
+    "Less",
+    "More",
+    "The same"
+   ],
+   "correct": 0,
+   "why": "A trace of insulin already holds back fatty acids.",
+   "review": "hormonal-control"
+  },
+  {
+   "q": "What lets fatty acids into liver mitochondria in a fast?",
+   "options": [
+    "Low malonyl-CoA",
+    "High malonyl-CoA",
+    "High insulin"
+   ],
+   "correct": 0,
+   "why": "Malonyl-CoA blocks the carnitine shuttle.",
+   "review": "fed-fasted-states"
+  }
+ ],
+ "figure": {
+  "figure": "diabetes-metabolism-no-insulin",
+  "caption": "High glucose outside, and a body that acts as if it were starving."
+ },
+ "chain": [
+  {
+   "cause": "Insulin is missing, or tissues respond weakly",
+   "effect": "the liver goes on making glucose and muscle takes up less"
+  },
+  {
+   "cause": "Blood glucose climbs past what the kidney can bring back",
+   "effect": "glucose and water are lost in the urine"
+  },
+  {
+   "cause": "With hardly any insulin, lipolysis runs free",
+   "effect": "fatty acids flood the liver and become ketone bodies"
+  },
+  {
+   "cause": "Ketone bodies are acids",
+   "effect": "bicarbonate is used up and the pH falls"
+  }
+ ],
+ "ideas": [
+  "<b>Type 1:</b> beta cells destroyed, insulin nearly absent. Insulin has to be replaced.",
+  "<b>Type 2:</b> insulin resistance, with beta cells that fall behind over the years.",
+  "Ketoacidosis is mainly a risk in type 1, because the little insulin in type 2 usually holds back lipolysis.",
+  "<b>Acid:</b> low HCO<sub>3</sub><sup>−</sup>, low CO<sub>2</sub>, high anion gap.",
+  "<b>Hemoglobin A1C</b> is a record of average glucose over two to three months."
+ ],
+ "misconception": {
+  "wrong": "In diabetes the liver stops making glucose, because there is so much of it in the blood.",
+  "right": "The liver follows insulin and glucagon more than glucose. Without enough insulin it goes on making glucose, and that is a large part of the problem."
+ },
+ "check": [
+  "bch-diabetes-metabolism-1",
+  "bch-diabetes-metabolism-2",
+  "bch-diabetes-metabolism-3",
+  "bch-diabetes-metabolism-4",
+  "bch-diabetes-metabolism-6",
+  "bch-diabetes-metabolism-7",
+  "bch-diabetes-metabolism-8",
+  "bch-diabetes-metabolism-17"
+ ],
+ "summary": "Diabetes is a failure of the message that says \"fed\". In type 1 there is hardly any insulin. In type 2 the tissues respond weakly, and the beta cells fall behind. The liver keeps making glucose, muscle takes up too little, and glucose spills into the urine. When insulin is nearly absent, fatty acids flood the liver, and ketone bodies turn the blood acidic."
+}
