@@ -190,33 +190,56 @@
    "topic": "membrane-structure",
    "type": "numeric",
    "practice": "4",
-   "level": "apply",
-   "diff": 1,
-   "q": "What is the ratio of unsaturated to saturated fatty acids at 15 °C?",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Cells grown at 41 °C are given time to adapt to 15 °C. They trade saturated tails for cis unsaturated ones and keep the total the same. What percent of their saturated tails do they have to trade?",
    "stimulus": "membrane-structure-s1",
    "why": {
-    "correct": "$\\frac{70}{30} = 2.3$. At 41 °C it is only 0.61."
+    "correct": "Out of every 100 tails, the saturated ones go from 62 to 30, so 32 are traded. $\\frac{32}{62} = 52\\%$, about half of them."
    },
    "numeric": {
     "from": {
-     "fn": "div",
+     "fn": "mul",
      "args": [
-      70,
-      30
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          62,
+          30
+         ]
+        },
+        62
+       ]
+      }
      ]
     },
     "prob": false,
-    "tol": 0.05,
+    "unit": "%",
+    "tol": 1,
     "mistakes": [
      {
+      "value": 32,
+      "why": "That is the share of all tails. The question asks for the share of the saturated tails, and there were 62 of those."
+     },
+     {
       "from": {
-       "fn": "div",
+       "fn": "mul",
        "args": [
-        30,
-        70
+        100,
+        {
+         "fn": "div",
+         "args": [
+          30,
+          62
+         ]
+        }
        ]
       },
-      "why": "That is upside down: saturated over unsaturated."
+      "why": "That is the share of the saturated tails that stay."
      }
     ]
    }

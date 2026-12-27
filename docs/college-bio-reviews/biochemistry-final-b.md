@@ -38,9 +38,23 @@ Phosphorylase +3.1, synthase −13.4 (Rose-Hulman); no isocitrate lyase in mamma
 (PMC3863641); dATP off and ATP on for ribonucleotide reductase, OTC X-linked and the other urea cycle defects recessive, 16 ATP per N2, no proven gain from HDL
 drugs, DNP sale from 1933 and the 1938 ban, penguin 65 to 75 days on the egg (all Wikipedia).
 
+## Closing pass (2026-12-27, evening; 100 searches for this file and final-a together)
+- Solved cold by a third reader: gluconeogenesis 3 and 15, fermentation 9 and 12, fatty-acid-synthesis 1 to 4, biological-redox 14,
+  glycolysis-preparatory 7, and every item whose constant was changed above. No wrong key.
+- Rewritten: `glycogen-synthesis` set 2, items 5 to 7. Chains in a tier, units in a grain and the share phosphorylase can reach are parts d to f of
+  Lehninger 6e 15.17 (vaia.com, opened). Now: tubes in which branches change the pace of synthase; keys 96, 180 and 6. Item 8 has a new stem.
+- Searched, no match in data and question: the signaling sets (not the desensitization set), actual-free-energy, atp-coupling, metabolic-control 1 and 2,
+  synthase tubes, cascade, grip test, citric acid cycle regulation, transamination 1 and 2, nitrogenase, shared first step, Chapter 18, the three
+  written problems, and the seven sets that had been judged by titles. Opened: problem lists of Berg 8e chapters 14, 21 and 27, CMU set 7, MIT 5.07 set 4,
+  MIT 7.01 set 1.6, an NSTA ketoacidosis case.
+- Shared ideas left alone, since the data and tasks differ: AMP as the better alarm (Tymoczko 3e 16.40), pyrophosphatase (Lehninger 6e 13.21).
+- Changed: energy charge "above 0.8" is now 0.7 to 0.95 (Wikipedia, PMC4193753); liver CPT1 "a few uM" is now under 1 to about 10 uM (PMC1153351);
+  the hexokinase source line gives the range 0.05 to 0.3 mM (0.3 in PMC10141071).
+- Confirmed (page opened): ubiquinone +0.045 and cytochrome c +0.254 V (HyperPhysics); PDH -33.5 (Pomona College); PFK-1 -14 (CMU), so FBPase-1 at -16.3
+  follows from ATP at -30.5; carbohydrate worsens Tarui disease (eMedicine); renal spill at 8.9 to 10 mM (Wikipedia); ground squirrels 5 to 6 months without
+  food (PMC2643978); birds that double their weight (Audubon); SREBP-1c and PPAR alpha (Genes Dev 35:635).
+
 ## Still unchecked
-- Originality, never searched: signaling sets other than those in its report; actual-free-energy, atp-coupling and metabolic-control sets 1 and 2; glycogen tiers, synthase tubes, cascade, grip
-  test; citric acid cycle regulation; transamination, shared first step, nitrogenase; most of Chapter 18; written problems `insulin-fault`, `night-shift`, `two-families`.
-- Searched by result titles only, nothing opened: three poisons, light-driven vesicles, leaky mitochondria, sucrose bacteria, heart fuels, diuron, carnitine patients.
-- Facts not confirmed: FBPase-1 −16.3, PDH −33.4, ubiquinone +0.045 and cytochrome c +0.254 V (all printed in the stems); muscle hexokinase at 0.10 mM (one rat heart paper gives 0.045);
-  liver CPT1 "a few µM"; Tarui and sugar; renal spill near 10 mM; energy charge 0.8; ground squirrel and migrating bird hooks; SREBP and PPARα.
+- Originality: `signaling-principles` set 4 (desensitization) and `transamination` set 3 (leg muscle) had no search. Most others were judged by result titles, not by opened pages.
+- Berg 8e chapter 15 problems could not be found.
+- No page opened gives one agreed Km for muscle hexokinase; 0.10 mM is a rounded middle value.

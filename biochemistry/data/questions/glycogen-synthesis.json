@@ -43,31 +43,36 @@
   },
   "glycogen-synthesis-s2": {
    "kind": "quantitative",
-   "title": "Building a grain in tiers",
-   "text": "In a simple model, one chain starts at the center. Each chain carries two new chains, except in the outermost tier. Each chain has 13 glucose units. The largest grains have 12 tiers, and many grains in muscle are closer to 7.",
+   "title": "How branches change the pace",
+   "text": "Every tube starts with straight chains of 100 glucose units joined by α1→4 bonds. In some tubes the branching enzyme first cuts pieces of 7 units off these chains and joins them back on as branches. It is then removed. Next, glycogen synthase and plenty of UDP-glucose are added, enough to keep every nonreducing end busy.",
    "invented": true,
    "table": {
-    "caption": "The first tiers (invented data for practice)",
+    "caption": "Four tubes (invented data for practice)",
     "cols": [
-     "Tier",
-     "Chains in the tier"
+     "Tube",
+     "Pieces moved in each molecule",
+     "Glucose added to each molecule per minute"
     ],
     "rows": [
      [
-      "1",
-      "1"
-     ],
-     [
-      "2",
+      "A",
+      "0",
       "2"
      ],
      [
-      "3",
+      "B",
+      "1",
       "4"
      ],
      [
-      "4",
-      "8"
+      "C",
+      "3",
+      "not measured"
+     ],
+     [
+      "D",
+      "not counted",
+      "14"
      ]
     ]
    }
@@ -214,31 +219,37 @@
    "topic": "glycogen-synthesis",
    "type": "numeric",
    "practice": "4",
-   "level": "apply",
+   "level": "analyze",
    "diff": 2,
-   "q": "How many chains are in tier 7?",
+   "q": "How many α1→4 bonds does a molecule in tube C have before the synthase is added?",
    "stimulus": "glycogen-synthesis-s2",
    "why": {
-    "correct": "Each tier doubles the one before: $2^{7-1} = 64$."
+    "correct": "A straight chain of 100 units has 99 bonds. Each move cuts one α1→4 bond and makes one α1→6 bond, so three moves leave $99 - 3 = 96$. No glucose is gained or lost."
    },
    "numeric": {
     "from": {
-     "fn": "pow",
+     "fn": "sub",
      "args": [
-      2,
-      6
+      {
+       "fn": "sub",
+       "args": [
+        100,
+        1
+       ]
+      },
+      3
      ]
     },
     "prob": false,
     "tol": 0.3,
     "mistakes": [
      {
-      "value": 128,
-      "why": "Tier 1 has one chain, which is 2 to the power 0. So tier 7 is 2 to the power 6."
+      "value": 99,
+      "why": "That is the count before any piece is moved. Each move cuts one α1→4 bond."
      },
      {
-      "value": 14,
-      "why": "The number doubles with each tier. It does not go up by 2."
+      "value": 97,
+      "why": "A chain of 100 units has 99 bonds between them, not 100."
      }
     ]
    }
@@ -251,41 +262,36 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "How many glucose units does a grain with 7 tiers hold?",
+   "q": "How many glucose units does each molecule in tube C hold after 10 minutes with the synthase?",
    "stimulus": "glycogen-synthesis-s2",
    "why": {
-    "correct": "Chains in all: $1 + 2 + 4 + ... + 64 = 127$. Units: $127 \\times 13 = 1651$."
+    "correct": "The first two tubes show 2 units per minute for each end. Tube C has the first end and three new ones: $4 \\times 2 \\times 10 = 80$ units added. With the 100 from the start, that is 180."
    },
    "numeric": {
     "from": {
-     "fn": "mul",
+     "fn": "add",
      "args": [
-      13,
+      100,
       {
-       "fn": "sub",
+       "fn": "mul",
        "args": [
-        {
-         "fn": "pow",
-         "args": [
-          2,
-          7
-         ]
-        },
-        1
+        4,
+        2,
+        10
        ]
       }
      ]
     },
     "prob": false,
-    "tol": 15,
+    "tol": 1,
     "mistakes": [
      {
-      "value": 832,
-      "why": "That is the outer tier alone. Add the chains of all seven tiers."
+      "value": 80,
+      "why": "That is what was added. The molecule held 100 units at the start."
      },
      {
-      "value": 91,
-      "why": "That has one chain in each tier. The number of chains doubles."
+      "value": 160,
+      "why": "Three pieces give three new ends, and the first end is still there. Count 4."
      }
     ]
    }
@@ -297,57 +303,36 @@
    "type": "numeric",
    "practice": "4",
    "level": "analyze",
-   "diff": 3,
-   "q": "What percent of the glucose in a 7 tier grain can phosphorylase release from the outer tier before any debranching? It leaves 4 units on each chain.",
+   "diff": 2,
+   "q": "How many pieces were moved in each molecule of tube D?",
    "stimulus": "glycogen-synthesis-s2",
    "why": {
-    "correct": "64 outer chains give $13 - 4 = 9$ units each: 576. $\\frac{576}{1651} = 35\\%$."
+    "correct": "At 2 units per minute for each end, 14 per minute means 7 ends. One end was there from the start, so 6 pieces were moved."
    },
    "numeric": {
     "from": {
-     "fn": "mul",
+     "fn": "sub",
      "args": [
-      100,
       {
        "fn": "div",
        "args": [
-        {
-         "fn": "mul",
-         "args": [
-          64,
-          9
-         ]
-        },
-        {
-         "fn": "mul",
-         "args": [
-          127,
-          13
-         ]
-        }
+        14,
+        2
        ]
-      }
+      },
+      1
      ]
     },
     "prob": false,
-    "unit": "%",
-    "tol": 0.7,
+    "tol": 0.1,
     "mistakes": [
      {
-      "from": {
-       "fn": "mul",
-       "args": [
-        100,
-        {
-         "fn": "div",
-         "args": [
-          64,
-          127
-         ]
-        }
-       ]
-      },
-      "why": "That is the share of chains in the outer tier. Phosphorylase leaves 4 of the 13 units on each."
+      "value": 7,
+      "why": "That is the number of ends. One of them was there before any piece was moved."
+     },
+     {
+      "value": 14,
+      "why": "That is the speed. Divide by the 2 units per minute that each end takes, then leave out the first end."
      }
     ]
    }
@@ -360,7 +345,7 @@
    "practice": "2",
    "level": "analyze",
    "diff": 2,
-   "q": "Why is a grain with 12 tiers close to the largest that can form?",
+   "q": "In a cell, branching goes on in tiers, and each tier has twice as many chains as the one before. Why is a grain with about 12 tiers close to the largest that can form?",
    "stimulus": "glycogen-synthesis-s2",
    "options": [
     "Glycogenin can hold no more than 12 chains",

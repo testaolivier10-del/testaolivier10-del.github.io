@@ -28,12 +28,20 @@ gram of protein; 20 to 30% of genes for membrane proteins and over half of medic
 formic acid 3.75 and BPG near 5 mM (Lehninger problems).
 Softened: Edman degradation "about 50 at best, many runs stop near 30"; "thorough" cooking unfolds avidin (some survives in soft eggs).
 
+## Closing pass (2026-12-27, evening; 100 searches for this file and final-b together)
+- Solved cold by a third reader: acids-ph-pka set 2, peptide-bond 2, protein-chromatography set 1. No wrong key.
+- Rewritten: `membrane-structure` 4. The ratio of unsaturated to saturated tails at each temperature is asked in OpenStax AP Biology 2e, chapter 5,
+  question 39 (page opened). Now: what share of the saturated tails must be traded; key 52%.
+- Searched, no match among the result titles: irreversible inhibitor sets 1 to 3, protease on vesicles, four disaccharides, mass spectrum peaks,
+  Hill plot points, absorbance at 280 nm, glycogen and osmosis. Opened: SMU homework 5 and CMU problem set 4 (Hill plots with other data).
+- `kcat-efficiency`: the source line no longer names a book nobody opened. The four rows match a College of St. Benedict / St. John's course table (opened).
+  BioNumbers 103917 says that Lehninger 4e table 6-8 takes its values from Fersht (1999), p. 166.
+- Confirmed (page opened): K+ over Na+ 10,000 to 1 (Science 280:69); NMR near 30 kDa (PMC8071422); PMSF (Wikipedia); oseltamivir placed its
+  double bond to resemble the transition state (Milano-Bicocca slides); V-amylose, 6 units and 0.8 nm a turn (LibreTexts); wool (PMC7405893);
+  low affinity and cyanosis in Hb Kansas (UCLouvain), and that changes at Asn102 of the beta chain weaken the oxy form (scilit abstract).
+- Changed: "a third or more" of enzymes with a metal is now "about a third" (BioNumbers 107485, 30%); 30% identity "almost always" is now "usually"
+  (Rost: 90% of pairs above the cutoff).
+
 ## Still unchecked
-- Web search ran out partway. Searched, with no match among the titles: Michaelis-Menten table, rate constants, pump cost, four ions, Levinthal, burst,
-  methylation, helix length, urea curve, locked hemoglobins, subunit masses. Most of those result pages were not opened.
-- Compared by eye with problem lists that opened (Lehninger 6e chapters 2 to 7, 10, 11, some incomplete; Berg 8e chapters 1, 3, 7, 13): the other sets.
-- No search at all: irreversible inhibitor sets, protease on vesicles, four disaccharides, mass spectrum peaks, bacteria at three temperatures, Hill
-  plot points, absorbance at 280 nm, glycogen and osmosis. Voet, Garrett, Moran and Berg chapters 2, 8 to 12 were not compared.
-- From memory only: amylose 0.80 nm a turn and cellulose 0.52 nm a unit (both given in the question), K+ over Na+ 10,000 to 1, a third of enzymes
-  with a metal, NMR size limit, 30% identity rule, PMSF, oseltamivir as a transition state design (the page opened does not say so),
-  wool and collagen compositions, Hb Kansas.
+- Originality: most searches were judged by result titles, not by opened pages. Voet, Garrett, Moran and Berg chapters 2 and 8 to 12 were not compared.
+- Facts: cellulose 0.52 nm a unit (given in the question); collagen and silk compositions.
