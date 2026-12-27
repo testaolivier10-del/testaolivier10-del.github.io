@@ -1,0 +1,660 @@
+{
+ "stimuli": {
+  "quorum-sensing-s1": {
+   "kind": "quantitative",
+   "title": "A culture begins to glow",
+   "text": "A marine bacterium that can give off light grows in a flask. Its signal and its light are measured. Light is given per cell, and the first value is set to 1.",
+   "invented": true,
+   "table": {
+    "caption": "Growth, signal and light (invented data for practice)",
+    "cols": [
+     "Time (hours)",
+     "Cells per mL",
+     "Signal (nM)",
+     "Light per cell"
+    ],
+    "rows": [
+     [
+      "0",
+      "1.0 × 10<sup>6</sup>",
+      "0.2",
+      "1"
+     ],
+     [
+      "2",
+      "1.6 × 10<sup>7</sup>",
+      "3.2",
+      "1"
+     ],
+     [
+      "3",
+      "6.4 × 10<sup>7</sup>",
+      "12.8",
+      "3"
+     ],
+     [
+      "4",
+      "2.6 × 10<sup>8</sup>",
+      "104",
+      "200"
+     ],
+     [
+      "5",
+      "1.0 × 10<sup>9</sup>",
+      "400",
+      "900"
+     ]
+    ]
+   }
+  },
+  "quorum-sensing-s2": {
+   "kind": "quantitative",
+   "title": "Four strains",
+   "text": "The original strain and three mutants are tested. In the last column, thin cultures of the <i>original</i> strain are given filtered fluid from a dense culture of each strain.",
+   "invented": true,
+   "table": {
+    "caption": "Light per cell (invented data for practice)",
+    "cols": [
+     "Strain",
+     "Dense culture",
+     "Dense, signal added",
+     "Original cells given its fluid"
+    ],
+    "rows": [
+     [
+      "Original",
+      "900",
+      "900",
+      "850"
+     ],
+     [
+      "Mutant 1",
+      "2",
+      "880",
+      "1"
+     ],
+     [
+      "Mutant 2",
+      "1",
+      "1",
+      "12"
+     ],
+     [
+      "Mutant 3",
+      "0",
+      "0",
+      "860"
+     ]
+    ]
+   }
+  },
+  "quorum-sensing-s3": {
+   "kind": "quantitative",
+   "title": "How many is a crowd?",
+   "text": "In a certain species the switch turns on at about 1 × 10<sup>8</sup> cells per mL, as long as the signal cannot escape.",
+   "invented": true,
+   "table": {
+    "caption": "Cells and space (invented data for practice)",
+    "cols": [
+     "Place",
+     "Cells",
+     "Volume (mL)"
+    ],
+    "rows": [
+     [
+      "Sea water",
+      "500",
+      "1"
+     ],
+     [
+      "A pocket in an animal's light organ",
+      "4 × 10<sup>6</sup>",
+      "2 × 10<sup>−4</sup>"
+     ],
+     [
+      "A tiny droplet",
+      "20",
+      "1 × 10<sup>−8</sup>"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-quorum-sensing-1",
+   "unit": "microbial-genetics",
+   "topic": "quorum-sensing",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a cell measure in quorum sensing?",
+   "options": [
+    "The number of cells that touch its surface",
+    "The amount of food left in the broth",
+    "The concentration of a signal that cells release",
+    "The time since the last cell division"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Each cell adds a little signal. The concentration tells how many neighbors are close by.",
+    "options": [
+     "Touch is not needed. The signal travels through the liquid.",
+     "Cells sense food as well, but by other means.",
+     "Right: more cells in the same space give more signal.",
+     "No clock is involved."
+    ]
+   }
+  },
+  {
+   "id": "mbi-quorum-sensing-2",
+   "unit": "microbial-genetics",
+   "topic": "quorum-sensing",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Between which two samples does the big change in light per cell happen?",
+   "stimulus": "quorum-sensing-s1",
+   "options": [
+    "0 and 2 hours",
+    "3 and 4 hours",
+    "2 and 3 hours",
+    "4 and 5 hours"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A switch, not a slope: little happens until the signal passes a certain level.",
+    "options": [
+     "Light per cell stays at 1.",
+     "Right: from 3 to 200, while the number of cells rises 4 times.",
+     "It rises from 1 to 3. The large jump comes next.",
+     "It rises 4.5 times here. The step before is about 67 times."
+    ]
+   }
+  },
+  {
+   "id": "mbi-quorum-sensing-3",
+   "unit": "microbial-genetics",
+   "topic": "quorum-sensing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor does the <i>total</i> light of the culture rise from 2 to 5 hours?",
+   "stimulus": "quorum-sensing-s1",
+   "why": {
+    "correct": "Cells rise $\\frac{10^9}{1.6 \\times 10^7} = 62.5$ times and light per cell 900 times: $62.5 \\times 900 = 56{,}250$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "fold",
+       "args": [
+        1000000000.0,
+        16000000.0
+       ]
+      },
+      {
+       "fn": "fold",
+       "args": [
+        900,
+        1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 900,
+      "why": "That is light per cell. There are also 62.5 times more cells, and the two factors multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-quorum-sensing-4",
+   "unit": "microbial-genetics",
+   "topic": "quorum-sensing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How much signal is there for each 10<sup>6</sup> cells per mL at 4 hours, in nM?",
+   "stimulus": "quorum-sensing-s1",
+   "why": {
+    "correct": "2.6 × 10<sup>8</sup> is 260 times 10<sup>6</sup>, and $\\frac{104}{260} = 0.4$ nM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      104,
+      260
+     ]
+    },
+    "prob": false,
+    "unit": "nM",
+    "askUnit": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0.2,
+      "why": "That is the value up to 3 hours. Work it out from the 4 hour row."
+     },
+     {
+      "value": 104,
+      "why": "That is the signal of the whole culture. Divide it by 260."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-quorum-sensing-5",
+   "unit": "microbial-genetics",
+   "topic": "quorum-sensing",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Up to 3 hours the signal is 0.2 nM for each 10<sup>6</sup> cells per mL. At 4 and 5 hours it is 0.4. What does this show?",
+   "stimulus": "quorum-sensing-s1",
+   "options": [
+    "Each cell makes more signal once the switch is on",
+    "Each cell makes the same amount of signal throughout",
+    "The signal is broken down faster in a dense culture",
+    "The cells have become twice as large by then"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is positive feedback. It makes the change sharp and keeps the cells in step.",
+    "options": [
+     "Right: the gene for making the signal is one of those it turns on.",
+     "Then the ratio would stay at 0.2.",
+     "That would lower the ratio.",
+     "Cell size was not measured, and size alone would not explain the jump in light."
+    ]
+   }
+  },
+  {
+   "id": "mbi-quorum-sensing-6",
+   "unit": "microbial-genetics",
+   "topic": "quorum-sensing",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Purified signal is added at 0 hours to give 400 nM. What happens to the light per cell?",
+   "stimulus": "quorum-sensing-s1",
+   "options": [
+    "It stays at 1 until there are 10<sup>8</sup> cells per mL",
+    "It falls, because the cells stop making their own signal",
+    "It rises after the cells have used the signal as food",
+    "It rises early, although there are few cells"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This experiment proves the point: the signal is enough, and crowding matters because it builds the signal up.",
+    "options": [
+     "The cells do not count each other. They respond to the signal.",
+     "High signal turns their signal gene up, not down.",
+     "The signal acts by binding a protein, not as food.",
+     "Right: a high signal looks like a crowd, so the genes switch on."
+    ]
+   }
+  },
+  {
+   "id": "mbi-quorum-sensing-7",
+   "unit": "microbial-genetics",
+   "topic": "quorum-sensing",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is wrong with mutant 1?",
+   "stimulus": "quorum-sensing-s2",
+   "options": [
+    "It no longer senses the signal",
+    "It no longer makes the signal",
+    "It no longer makes the light enzyme",
+    "It no longer grows to a high density"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Repaired by the signal, and gives none away: the sender is broken.",
+    "options": [
+     "It lights up as soon as signal is added.",
+     "Right: its fluid does nothing, and added signal repairs it.",
+     "With signal it gives 880, close to the original.",
+     "It was tested in a dense culture."
+    ]
+   }
+  },
+  {
+   "id": "mbi-quorum-sensing-8",
+   "unit": "microbial-genetics",
+   "topic": "quorum-sensing",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Mutant 3 stays dark with added signal, yet its fluid works well. What is wrong with it?",
+   "stimulus": "quorum-sensing-s2",
+   "options": [
+    "It no longer makes the signal",
+    "It no longer releases the signal",
+    "It no longer makes the light",
+    "It no longer senses the signal"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Follow the chain from signal to sensor to light, and find the first step that fails.",
+    "options": [
+     "Its fluid gives 860, so it makes plenty.",
+     "The signal is in its fluid.",
+     "Right: signal and sensing work, so the fault lies in the light genes.",
+     "Then the feedback would fail, and its fluid would be weak, as in mutant 2."
+    ]
+   }
+  },
+  {
+   "id": "mbi-quorum-sensing-9",
+   "unit": "microbial-genetics",
+   "topic": "quorum-sensing",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Mutant 2 cannot sense the signal. Why does its fluid have a weak effect and not a full one?",
+   "stimulus": "quorum-sensing-s2",
+   "options": [
+    "It makes signal at the low starting rate, with no feedback",
+    "It makes no signal, and the fluid holds food instead",
+    "It makes signal at the full rate and then breaks it down",
+    "It makes a different signal that blocks the original one"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A broken sensor has two effects: no response, and no boost to the signal.",
+    "options": [
+     "Right: turning the signal gene up needs a working sensor.",
+     "Mutant 1 makes no signal, and its fluid gives 1, not 12.",
+     "Nothing in the table points to breakdown. A missing sensor explains it.",
+     "A blocker would not switch the original cells on at all."
+    ]
+   }
+  },
+  {
+   "id": "mbi-quorum-sensing-10",
+   "unit": "microbial-genetics",
+   "topic": "quorum-sensing",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Mutants 1 and 3 are grown together to a high density. What do you expect?",
+   "stimulus": "quorum-sensing-s2",
+   "options": [
+    "Both stay dark, because each one has a broken gene",
+    "Both glow, because they repair each other's genes",
+    "Mutant 3 glows, because it gets signal from mutant 1",
+    "Mutant 1 glows, because it gets signal from mutant 3"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Signals are public. That is why one strain can help another, and why some cells can cheat.",
+    "options": [
+     "Mutant 1 has working light genes. It lacks the signal.",
+     "No genes are exchanged here, and mutant 3 still cannot make light.",
+     "Mutant 1 is the one without signal.",
+     "Right: a signal in the liquid is shared by all cells."
+    ]
+   }
+  },
+  {
+   "id": "mbi-quorum-sensing-11",
+   "unit": "microbial-genetics",
+   "topic": "quorum-sensing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the density in the pocket, in cells per mL? You may type it as 3e9.",
+   "stimulus": "quorum-sensing-s3",
+   "why": {
+    "correct": "$\\frac{4 \\times 10^6}{2 \\times 10^{-4}} = 2 \\times 10^{10}$ cells per mL, far above the switch point."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      4000000.0,
+      0.0002
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "unit": "cells/mL",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 800,
+      "why": "You multiplied by the volume. Density is cells divided by volume."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-quorum-sensing-12",
+   "unit": "microbial-genetics",
+   "topic": "quorum-sensing",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the droplet show?",
+   "stimulus": "quorum-sensing-s3",
+   "options": [
+    "Twenty cells are too few for quorum sensing to work",
+    "Twenty cells can be a crowd if the space is small",
+    "Twenty cells make more signal each than cells at sea",
+    "Twenty cells will leave the droplet to find others"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "\"How many cells?\" is the wrong question. \"How much signal around each cell?\" is the right one.",
+    "options": [
+     "Their density is what counts, and it is very high.",
+     "Right: 20 in 10<sup>−8</sup> mL is 2 × 10<sup>9</sup> per mL, 20 times the switch point.",
+     "The table gives numbers and volumes, not signal per cell.",
+     "Nothing in the table is about movement."
+    ]
+   }
+  },
+  {
+   "id": "mbi-quorum-sensing-13",
+   "unit": "microbial-genetics",
+   "topic": "quorum-sensing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many cells are needed in the droplet to reach the switch point?",
+   "stimulus": "quorum-sensing-s3",
+   "why": {
+    "correct": "$10^8 \\times 10^{-8} = 1$ cell. A single trapped cell can switch itself on."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100000000.0,
+      1e-08
+     ]
+    },
+    "prob": false,
+    "unit": "cells",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 1e+16,
+      "why": "You divided. Cells = density times volume."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-quorum-sensing-14",
+   "unit": "microbial-genetics",
+   "topic": "quorum-sensing",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the comparison.",
+   "why": {
+    "correct": "A peptide is too large and too fond of water to drift through a membrane, so it must be pumped out and sensed from outside."
+   },
+   "specific": {
+    "frame": "Gram-negative bacteria mostly use ___, which bind a protein ___. Gram-positive bacteria mostly use ___, sensed at the surface.",
+    "slots": {
+     "a": {
+      "label": "Gram-negative signal",
+      "options": [
+       "acyl-homoserine lactones",
+       "short peptides"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Those are typical of gram-positive bacteria."
+      }
+     },
+     "b": {
+      "label": "Where it is sensed",
+      "options": [
+       "inside the cell",
+       "on a pilus"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Pili attach. They do not read these signals."
+      }
+     },
+     "c": {
+      "label": "Gram-positive signal",
+      "options": [
+       "short peptides",
+       "acyl-homoserine lactones"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Those are typical of gram-negative bacteria."
+      }
+     }
+    },
+    "model": "Gram-negative bacteria mostly use acyl-homoserine lactones, which bind a protein inside the cell. Gram-positive bacteria mostly use short peptides, sensed at the surface."
+   }
+  },
+  {
+   "id": "mbi-quorum-sensing-15",
+   "unit": "microbial-genetics",
+   "topic": "quorum-sensing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The bobtail squid pushes out about 95% of its glowing bacteria each morning. How many doublings bring the remaining 5% back to full number?",
+   "why": {
+    "correct": "The cells must rise $\\frac{100}{5} = 20$ times: $n = \\frac{\\log 20}{\\log 2} = 4.3$ doublings, easily done by night."
+   },
+   "numeric": {
+    "from": {
+     "fn": "generations",
+     "args": [
+      5,
+      100
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That is the fold increase. Count the doublings that give it."
+     },
+     {
+      "from": {
+       "fn": "generations",
+       "args": [
+        95,
+        100
+       ]
+      },
+      "why": "You started from 95%. That share was pushed out, and 5% stayed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-quorum-sensing-16",
+   "unit": "microbial-genetics",
+   "topic": "quorum-sensing",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why would a disease-causing bacterium wait for a high density before it releases tissue-digesting enzymes?",
+   "options": [
+    "A single cell has no genes for such enzymes yet",
+    "The enzymes work on other bacteria, not on the host",
+    "A few cells would alert the body and gain little",
+    "A dense group has more food for each of its cells"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Work that pays only when shared is the kind of work that quorum sensing controls: light, enzymes, biofilms.",
+    "options": [
+     "All the cells have the genes from the start.",
+     "They digest tissue, which belongs to the host.",
+     "Right: the enzymes pay off when many cells release them at once.",
+     "Crowded cells have less food each."
+    ]
+   }
+  },
+  {
+   "id": "mbi-quorum-sensing-17",
+   "unit": "microbial-genetics",
+   "topic": "quorum-sensing",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A new substance destroys acyl-homoserine lactones but does not slow growth. What do you expect in an infection by a bacterium that uses them? Select all that apply.",
+   "options": [
+    "The bacteria die within minutes of the treatment",
+    "The bacteria make less of the products of their crowd genes",
+    "The bacteria that use peptide signals are affected as well",
+    "The bacteria can no longer copy their DNA"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "This is quorum quenching. The hope is to disarm bacteria without killing them. As of 2026 it is still mostly a research idea.",
+    "options": [
+     "Not right: the substance does not harm the cells.",
+     "Right: without the signal the switch stays off.",
+     "Not right: peptides are different molecules and would not be destroyed.",
+     "Not right: growth is not affected."
+    ]
+   }
+  }
+ ]
+}

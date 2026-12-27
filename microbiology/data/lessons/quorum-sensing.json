@@ -1,0 +1,71 @@
+{
+ "topic": "quorum-sensing",
+ "hook": "A bobtail squid hunts at night in shallow water. Its belly glows softly, so it casts no shadow on fish below. The light comes from bacteria, and they shine only when they are packed together.",
+ "prereq": [
+  {
+   "q": "How does an inducer switch on the lac operon?",
+   "options": [
+    "It binds the repressor, which lets go of the DNA",
+    "It cuts the operator out of the DNA",
+    "It carries RNA polymerase into the cell"
+   ],
+   "correct": 0,
+   "why": "A small molecule changes a protein that sits on DNA. Quorum sensing works with the same trick.",
+   "review": "bacterial-gene-expression"
+  },
+  {
+   "q": "What holds the cells of a biofilm together?",
+   "options": [
+    "A sticky matrix that they make",
+    "Their flagella",
+    "Shared cell walls"
+   ],
+   "correct": 0,
+   "why": "Many bacteria start making a matrix when they are crowded.",
+   "review": "biofilms"
+  }
+ ],
+ "figure": {
+  "figure": "quorum-thin-dense",
+  "caption": "Yellow dots are signal molecules. Light genes switch on when there are enough of them."
+ },
+ "chain": [
+  {
+   "cause": "Each cell releases a little signal",
+   "effect": "in thin cultures it drifts away"
+  },
+  {
+   "cause": "The cells multiply in a closed space",
+   "effect": "the signal builds up around them"
+  },
+  {
+   "cause": "The signal binds its sensor protein",
+   "effect": "genes for group work switch on"
+  },
+  {
+   "cause": "One of these genes makes more signal",
+   "effect": "the switch is sharp, and nearby cells act together"
+  }
+ ],
+ "ideas": [
+  "Cells sense the signal, not each other. Density and space both matter.",
+  "Gram-negative bacteria mostly use AHLs, sensed inside. Gram-positive bacteria mostly use peptides, sensed at the surface.",
+  "Positive feedback turns a slow rise into a switch.",
+  "To place a mutant, ask: does added signal repair it, and does its fluid work on others?"
+ ],
+ "misconception": {
+  "wrong": "Bacteria start to glow when a fixed number of cells is present.",
+  "right": "They respond to the concentration of a signal. Twenty cells in a tiny droplet can be enough, and billions in the open sea are not."
+ },
+ "check": [
+  "mbi-quorum-sensing-1",
+  "mbi-quorum-sensing-2",
+  "mbi-quorum-sensing-3",
+  "mbi-quorum-sensing-7",
+  "mbi-quorum-sensing-8",
+  "mbi-quorum-sensing-11",
+  "mbi-quorum-sensing-12",
+  "mbi-quorum-sensing-16"
+ ],
+ "summary": "Bacteria release small signals. When cells are crowded in a small space the signal builds up, binds a sensor and switches on genes for work that pays off in a group, such as light, enzymes and biofilms. Because the signal also boosts its own making, the switch is sharp."
+}
