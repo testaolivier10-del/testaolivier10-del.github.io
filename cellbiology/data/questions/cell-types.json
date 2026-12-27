@@ -1,0 +1,757 @@
+{
+ "stimuli": {
+  "cell-types-s1": {
+   "kind": "quantitative",
+   "title": "Four cells under study",
+   "text": "A student describes four cells. \"70S\" and \"80S\" are two classes of ribosome: 70S is the smaller, bacterial kind.",
+   "invented": true,
+   "table": {
+    "caption": "What the student saw (invented data for practice)",
+    "cols": [
+     "Cell",
+     "Nucleus",
+     "Ribosomes outside organelles",
+     "Cell wall",
+     "Chloroplasts"
+    ],
+    "rows": [
+     [
+      "1",
+      "No",
+      "70S",
+      "Yes",
+      "No"
+     ],
+     [
+      "2",
+      "Yes",
+      "80S",
+      "No",
+      "No"
+     ],
+     [
+      "3",
+      "Yes",
+      "80S",
+      "Yes",
+      "Yes"
+     ],
+     [
+      "4",
+      "Yes",
+      "80S",
+      "Yes",
+      "No"
+     ]
+    ]
+   }
+  },
+  "cell-types-s2": {
+   "kind": "quantitative",
+   "title": "Genomes in numbers",
+   "text": "Rounded sizes and gene counts from published genomes. Sizes are in millions of DNA letters.",
+   "source": "Published genome sequences, rounded",
+   "table": {
+    "caption": "Four genomes",
+    "cols": [
+     "Organism",
+     "Kind of cell",
+     "DNA (millions of letters)",
+     "Protein-coding genes"
+    ],
+    "rows": [
+     [
+      "<i>Escherichia coli</i>",
+      "Prokaryote",
+      "4.6",
+      "4,300"
+     ],
+     [
+      "Baker's yeast",
+      "Eukaryote",
+      "12",
+      "6,000"
+     ],
+     [
+      "The worm <i>C. elegans</i>",
+      "Eukaryote",
+      "100",
+      "20,000"
+     ],
+     [
+      "Human",
+      "Eukaryote",
+      "3,100",
+      "20,000"
+     ]
+    ]
+   }
+  },
+  "cell-types-s3": {
+   "kind": "quantitative",
+   "title": "Which ribosomes does a drug hit?",
+   "text": "A lab measures protein synthesis in three samples, with and without each drug: living bacteria, the cytosol of animal cells, and mitochondria taken out of animal cells.",
+   "invented": true,
+   "table": {
+    "caption": "Protein synthesis (% of no drug) (invented data for practice)",
+    "cols": [
+     "Drug",
+     "Bacteria",
+     "Animal cytosol",
+     "Animal mitochondria"
+    ],
+    "rows": [
+     [
+      "None",
+      "100",
+      "100",
+      "100"
+     ],
+     [
+      "P",
+      "4",
+      "97",
+      "11"
+     ],
+     [
+      "Q",
+      "98",
+      "3",
+      "94"
+     ],
+     [
+      "R",
+      "5",
+      "4",
+      "8"
+     ]
+    ]
+   }
+  },
+  "cell-types-s4": {
+   "kind": "quantitative",
+   "title": "Counting membranes",
+   "text": "A small molecule moves from one place in a plant cell to another. To cross an organelle with two membranes, it crosses both. Water-filled channels are ignored here.",
+   "source": "Standard cell structure",
+   "table": {
+    "caption": "How many membranes surround each place",
+    "cols": [
+     "Place",
+     "Membranes around it"
+    ],
+    "rows": [
+     [
+      "Cytosol",
+      "1 (the outer membrane of the cell)"
+     ],
+     [
+      "Inside of the ER",
+      "1"
+     ],
+     [
+      "Inner space of a mitochondrion",
+      "2"
+     ],
+     [
+      "Inner fluid of a chloroplast",
+      "2"
+     ],
+     [
+      "Inside the thylakoid sacs of a chloroplast",
+      "1 more than the inner fluid"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-cell-types-1",
+   "unit": "cells-and-methods",
+   "topic": "cell-types",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What sets a eukaryotic cell apart from a prokaryotic one?",
+   "options": [
+    "It has ribosomes that make its proteins",
+    "It keeps its DNA inside a nucleus",
+    "It has a membrane around the whole cell",
+    "It stores its genes in DNA instead of RNA"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The nucleus is the defining difference. Ribosomes, DNA and an outer membrane are shared by all cells.",
+    "options": [
+     "Both kinds have ribosomes. No cell can make protein without them.",
+     "Right: a membrane envelope around the DNA is what the name refers to.",
+     "Every cell has one, prokaryotes included.",
+     "All cells use DNA for their genes."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-types-2",
+   "unit": "cells-and-methods",
+   "topic": "cell-types",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which cell is most likely an animal cell?",
+   "stimulus": "cell-types-s1",
+   "options": [
+    "Cell 1",
+    "Cell 2",
+    "Cell 3",
+    "Cell 4"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Start with the nucleus, then the wall, then the chloroplasts.",
+    "options": [
+     "It has no nucleus, so it is a prokaryote.",
+     "Right: a nucleus, and neither a wall nor chloroplasts.",
+     "Chloroplasts and a wall point to a plant or an alga.",
+     "Animal cells have no cell wall."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-types-3",
+   "unit": "cells-and-methods",
+   "topic": "cell-types",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which cell could be a yeast, which is a fungus?",
+   "stimulus": "cell-types-s1",
+   "options": [
+    "Cell 1",
+    "Cell 2",
+    "Cell 3",
+    "Cell 4"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Fungi have walls, as plants do, but they get their food from outside.",
+    "options": [
+     "A yeast is a eukaryote, so it has a nucleus.",
+     "Fungi have a cell wall, and this cell has none.",
+     "Fungi do not carry out photosynthesis, so they have no chloroplasts.",
+     "Right: a nucleus and a wall, but no chloroplasts."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-types-4",
+   "unit": "cells-and-methods",
+   "topic": "cell-types",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A drug blocks 70S ribosomes and leaves 80S ribosomes alone. In which cell would it stop protein synthesis in the cytosol?",
+   "stimulus": "cell-types-s1",
+   "options": [
+    "Cell 1",
+    "Cell 2",
+    "Cell 3",
+    "Cell 4"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Many antibiotics work this way: they hit a part that bacteria have and our cytosol does not.",
+    "options": [
+     "Right: its cytosol has 70S ribosomes, so nothing there can make protein.",
+     "Its cytosol has 80S ribosomes, which the drug leaves alone.",
+     "The ribosomes in its cytosol are 80S. Those inside its chloroplasts are another matter.",
+     "A wall does not decide this. The ribosome type does, and it is 80S."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-types-5",
+   "unit": "cells-and-methods",
+   "topic": "cell-types",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many genes does <i>E. coli</i> have for each million letters of DNA?",
+   "stimulus": "cell-types-s2",
+   "why": {
+    "correct": "$\\frac{4300}{4.6} = 935$ genes for each million letters. That is about one gene every 1,100 letters."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      4300,
+      4.6
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        4.6,
+        4300
+       ]
+      },
+      "why": "Upside down: divide genes by millions of letters."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-types-6",
+   "unit": "cells-and-methods",
+   "topic": "cell-types",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times more densely are genes packed in <i>E. coli</i> than in the human genome?",
+   "stimulus": "cell-types-s2",
+   "why": {
+    "correct": "<i>E. coli</i> has 935 genes for each million letters and humans have $\\frac{20000}{3100} = 6.5$. The ratio is $\\frac{935}{6.45} = 145$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        4300,
+        4.6
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        20000,
+        3100
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3100,
+        4.6
+       ]
+      },
+      "why": "That compares the sizes of the genomes. Compare genes for each million letters."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        20000,
+        4300
+       ]
+      },
+      "why": "That compares the numbers of genes. Divide each by its genome size first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-types-7",
+   "unit": "cells-and-methods",
+   "topic": "cell-types",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the worm and the human show about DNA and genes?",
+   "stimulus": "cell-types-s2",
+   "options": [
+    "A larger genome holds more protein-coding genes",
+    "The worm sequence was probably missing many genes",
+    "Most of the extra human DNA does not code for protein",
+    "Human genes are each 31 times longer than worm genes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In eukaryotes, genome size is a poor guide to the number of genes.",
+    "options": [
+     "The human genome is 31 times larger, with about the same number of these genes.",
+     "The worm genome is complete. The two gene counts really are close.",
+     "Right: 3,000 million more letters bring almost no more protein-coding genes.",
+     "The coding parts are of similar length. The extra DNA lies mostly between and within genes."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-types-8",
+   "unit": "cells-and-methods",
+   "topic": "cell-types",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which drug would be the most useful starting point for an antibiotic?",
+   "stimulus": "cell-types-s3",
+   "options": [
+    "Drug P",
+    "Drug Q",
+    "Drug R",
+    "Drugs P and R equally"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "An antibiotic needs selective toxicity: it harms the microbe far more than the patient.",
+    "options": [
+     "Right: it stops bacteria and spares the cytosol of animal cells.",
+     "It spares bacteria and stops our own cytosol, the reverse of what you want.",
+     "It stops bacteria, but it also stops protein synthesis in our cells.",
+     "Both stop bacteria, but R also shuts down animal cytosol."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-types-9",
+   "unit": "cells-and-methods",
+   "topic": "cell-types",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What do drugs P and Q together suggest about the ribosomes inside mitochondria?",
+   "stimulus": "cell-types-s3",
+   "options": [
+    "They are the same as those in the cytosol around them",
+    "They are absent, and mitochondria import their proteins",
+    "They are a mixture of the two kinds in equal parts",
+    "They resemble the ribosomes of bacteria"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Mitochondria react to these drugs as bacteria do. That fits a bacterial ancestor.",
+    "options": [
+     "Then Q would stop mitochondria and P would not. The data show the reverse.",
+     "With no ribosomes there would be no synthesis for P to stop.",
+     "Then each drug would remove about half. P removes 89% and Q only 6%.",
+     "Right: P stops both and Q spares both, so mitochondria behave like bacteria."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-types-10",
+   "unit": "cells-and-methods",
+   "topic": "cell-types",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A patient takes a high dose of drug P for months. Which side effect does the table make you watch for?",
+   "stimulus": "cell-types-s3",
+   "options": [
+    "Loss of the proteins made in the cytosol",
+    "Trouble in tissues that need much ATP",
+    "Damage to the DNA in the nucleus",
+    "Faster growth of the patient's cells"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Selective is not the same as harmless. Mitochondria kept part of their bacterial past.",
+    "options": [
+     "P leaves 97% of that synthesis running.",
+     "Right: P cuts mitochondrial protein synthesis to 11%, and some of those proteins are needed to make ATP.",
+     "The table measures protein synthesis, and nothing in it points to DNA damage.",
+     "Losing mitochondrial proteins would slow cells, not speed them up."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-types-11",
+   "unit": "cells-and-methods",
+   "topic": "cell-types",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Sugar moves from the inner fluid of a chloroplast into the inner space of a mitochondrion in the same cell. How many membranes does it cross?",
+   "stimulus": "cell-types-s4",
+   "why": {
+    "correct": "Two on the way out of the chloroplast, then two on the way into the mitochondrion: 4. The cytosol lies between them."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      2,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is one organelle. It leaves one and enters another."
+     },
+     {
+      "value": 5,
+      "why": "That would start inside a thylakoid. The inner fluid is outside those sacs."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-types-12",
+   "unit": "cells-and-methods",
+   "topic": "cell-types",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Oxygen forms inside the thylakoid sacs and leaves the cell. How many membranes does it cross?",
+   "stimulus": "cell-types-s4",
+   "why": {
+    "correct": "One for the thylakoid, two for the chloroplast and one for the cell itself: 4."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      2,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "Check that you counted the thylakoid, both chloroplast membranes and the outer membrane of the cell."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-types-13",
+   "unit": "cells-and-methods",
+   "topic": "cell-types",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does the endosymbiotic theory explain the two membranes of a mitochondrion?",
+   "stimulus": "cell-types-s4",
+   "options": [
+    "Each membrane was made by a different gene in the nucleus",
+    "The cell wrapped it twice to keep oxygen away",
+    "A bacterium with its own membrane came to live inside another cell",
+    "Two mitochondria fused, one inside the other"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The guest arrived with membranes of its own, so an organelle with a double membrane is what you would expect.",
+    "options": [
+     "Membranes are not made one gene at a time, and this does not explain why there are two.",
+     "Mitochondria use oxygen, and oxygen crosses membranes easily.",
+     "Right: the inner membrane goes back to the bacterium. The outer one formed as the guest became an organelle.",
+     "Mitochondria can fuse, but fusing leaves the number of membranes at two."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-types-14",
+   "unit": "cells-and-methods",
+   "topic": "cell-types",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which observations support the idea that mitochondria descend from bacteria? Select all that apply.",
+   "options": [
+    "They are found in the cells of animals and plants",
+    "They have a small circular DNA of their own",
+    "They make most of the ATP in an animal cell",
+    "They arise when a mitochondrion divides, not from scratch"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Look for features that a bacterium would leave behind: DNA, ribosomes, dividing in two, a double membrane.",
+    "options": [
+     "That says they are old and widespread. It does not say where they came from.",
+     "Right: most mitochondrial DNA is circular, as in many bacteria.",
+     "Making ATP is a function. It does not point to an ancestor.",
+     "Right: like bacteria, they come only from others of their kind."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-types-15",
+   "unit": "cells-and-methods",
+   "topic": "cell-types",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Compare where the first steps of gene expression happen. Complete the statement.",
+   "why": {
+    "correct": "A nucleus separates making RNA from reading it. That gives the cell time to edit the RNA first."
+   },
+   "specific": {
+    "frame": "In a bacterium, RNA is made ___. A ribosome can start on it ___. In an animal cell, RNA from the nucleus is read ___.",
+    "slots": {
+     "a": {
+      "label": "Place in a bacterium",
+      "options": [
+       "in the same space as the ribosomes",
+       "inside a nucleus"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Bacteria have no nucleus. Their DNA lies in the nucleoid."
+      }
+     },
+     "b": {
+      "label": "Timing in a bacterium",
+      "options": [
+       "while it is still being made",
+       "after it leaves through a membrane"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "No membrane separates DNA from ribosomes in a bacterium."
+      }
+     },
+     "c": {
+      "label": "Place in an animal cell",
+      "options": [
+       "in the cytosol",
+       "in the nucleus"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Ribosomes at work are outside the nucleus, so the RNA has to leave first."
+      }
+     }
+    },
+    "model": "In a bacterium, RNA is made in the same space as the ribosomes. A ribosome can start on it while it is still being made. In an animal cell, RNA from the nucleus is read in the cytosol."
+   }
+  },
+  {
+   "id": "cel-cell-types-16",
+   "unit": "cells-and-methods",
+   "topic": "cell-types",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Archaea look like bacteria under a microscope. Why are they put in a group of their own?",
+   "options": [
+    "Their genes and membrane lipids differ from those of bacteria",
+    "Their DNA is kept in a small nucleus",
+    "They are much larger cells than bacteria are",
+    "They are found in hot springs and nowhere else"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Shape can mislead. Comparing genes showed that archaea and bacteria separated very long ago.",
+    "options": [
+     "Right: in how they copy and read genes they are closer to us in many ways.",
+     "Archaea are prokaryotes, so they have no nucleus.",
+     "Their sizes overlap with those of bacteria.",
+     "Many live in the sea, in soil and in the human gut."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-types-17",
+   "unit": "cells-and-methods",
+   "topic": "cell-types",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Mature human red blood cells have no nucleus. Are they prokaryotes?",
+   "options": [
+    "Yes, because a cell with no nucleus is a prokaryote by definition",
+    "Yes, because they have a nucleoid instead",
+    "No, because they still have mitochondria",
+    "No, because they formed from cells that had one"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "They are eukaryotic cells that threw away their nucleus. They cannot divide or make new RNA.",
+    "options": [
+     "The word describes a kind of organism and its cells, not a stage in one cell's life.",
+     "They have no DNA region at all.",
+     "They lose their mitochondria too as they mature.",
+     "Right: they push the nucleus out while maturing, which leaves room for hemoglobin."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-types-18",
+   "unit": "cells-and-methods",
+   "topic": "cell-types",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a drawing, a bacterium is a cylinder 1 unit wide and 2 units long. An animal cell is a cube 15 units on each side. Write the setup for how many times more volume the animal cell has. (Cylinder volume is 3.14 × radius<sup>2</sup> × length.) Then give the number.",
+   "why": {
+    "correct": "$\\frac{15^3}{3.14 \\times 0.5^2 \\times 2} = \\frac{3375}{1.57} = 2150$ times."
+   },
+   "setup": {
+    "answer": "15^3 / (3.14 * 0.5^2 * 2)",
+    "mistakes": [
+     {
+      "expr": "15^3 / (3.14 * 1^2 * 2)",
+      "why": "That uses the width as the radius. The radius is half of the width."
+     },
+     {
+      "expr": "15^2 / (3.14 * 0.5^2 * 2)",
+      "why": "That is one face of the cube. Volume needs the third power."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "pow",
+        "args": [
+         15,
+         3
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         3.14,
+         0.25,
+         2
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.03
+    }
+   }
+  }
+ ]
+}
