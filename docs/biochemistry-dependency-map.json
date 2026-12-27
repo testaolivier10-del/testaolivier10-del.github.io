@@ -1897,6 +1897,101 @@
    ]
   },
   {
+   "id": "peptide-bond",
+   "term": "peptide bond",
+   "aliases": [
+    "peptide bonds"
+   ],
+   "taughtIn": "peptide-bond",
+   "dependsOn": [
+    "alpha-carbon"
+   ]
+  },
+  {
+   "id": "residue",
+   "term": "residue",
+   "aliases": [
+    "residues"
+   ],
+   "taughtIn": "peptide-bond",
+   "dependsOn": [
+    "peptide-bond"
+   ]
+  },
+  {
+   "id": "polypeptide",
+   "term": "polypeptide",
+   "aliases": [
+    "polypeptides",
+    "peptide",
+    "peptides",
+    "dipeptide",
+    "tripeptide"
+   ],
+   "taughtIn": "peptide-bond",
+   "dependsOn": [
+    "peptide-bond"
+   ]
+  },
+  {
+   "id": "peptide-backbone",
+   "term": "peptide backbone",
+   "aliases": [],
+   "taughtIn": "peptide-bond",
+   "dependsOn": [
+    "polypeptide"
+   ]
+  },
+  {
+   "id": "n-terminus",
+   "term": "N-terminus",
+   "aliases": [
+    "N-terminal",
+    "amino end"
+   ],
+   "taughtIn": "peptide-bond",
+   "dependsOn": [
+    "polypeptide"
+   ]
+  },
+  {
+   "id": "c-terminus",
+   "term": "C-terminus",
+   "aliases": [
+    "C-terminal",
+    "carboxyl end"
+   ],
+   "taughtIn": "peptide-bond",
+   "dependsOn": [
+    "polypeptide"
+   ]
+  },
+  {
+   "id": "partial-double-bond",
+   "term": "partial double bond",
+   "aliases": [
+    "partial double-bond",
+    "double-bond character"
+   ],
+   "taughtIn": "peptide-bond",
+   "dependsOn": [
+    "peptide-bond"
+   ]
+  },
+  {
+   "id": "cis-peptide-bond",
+   "term": "cis peptide bond",
+   "aliases": [
+    "cis peptide bonds",
+    "trans peptide bond",
+    "trans peptide bonds"
+   ],
+   "taughtIn": "peptide-bond",
+   "dependsOn": [
+    "partial-double-bond"
+   ]
+  },
+  {
    "id": "crude-extract",
    "term": "crude extract",
    "aliases": [
@@ -2186,6 +2281,15 @@
    ]
   },
   {
+   "id": "chymotrypsin",
+   "term": "chymotrypsin",
+   "aliases": [],
+   "taughtIn": "protein-sequencing",
+   "dependsOn": [
+    "protease"
+   ]
+  },
+  {
    "id": "mass-spectrometry",
    "term": "mass spectrometry",
    "aliases": [
@@ -2433,11 +2537,7 @@
    "id": "serine-protease",
    "term": "serine protease",
    "aliases": [
-    "serine proteases",
-    "chymotrypsin",
-    "trypsin",
-    "elastase",
-    "subtilisin"
+    "serine proteases"
    ],
    "taughtIn": "serine-proteases",
    "dependsOn": [
