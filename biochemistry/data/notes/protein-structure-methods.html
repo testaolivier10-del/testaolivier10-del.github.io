@@ -1,0 +1,54 @@
+<p>Two atoms joined by a single bond between carbons are about 1.5 Å apart. An ångström (Å) is 0.1 nm. Visible light has waves thousands of times longer, so no light microscope will show you a protein's atoms. You need something with a much shorter wavelength, or a method that does not make a picture at all.</p>
+<figure id="fig-routes" data-fig="protein-structure-methods-routes"><figcaption>All three methods end in a model. They start from very different samples.</figcaption></figure>
+
+<h2>X-ray crystallography</h2>
+<p>X-rays have waves about 1 Å long, and electrons scatter them. One molecule scatters far too weakly to measure. A crystal holds a huge number of copies in the same orientation, and their signals add up.</p>
+<p>The result is a <b>diffraction pattern</b>: thousands of spots. A computer turns them into an <b>electron density map</b>. The spots alone lack one piece of information, called the phase, which has to come from elsewhere, often from a similar known structure. Then a model of the chain is built to fit the map.</p>
+<p>The spots farthest from the center carry the finest detail. For X-rays of wavelength λ, a spot at angle θ comes from planes a distance <i>d</i> apart:</p>
+<p>$$\lambda = 2d \sin\theta$$</p>
+<div class="worked">
+<p><b>Worked problem: how fine is the detail?</b> A crystal scatters X-rays of 1.00 Å. The farthest spots you can measure have sin θ = 0.20. What is the smallest spacing seen?</p>
+<p><b>1. Solve for <i>d</i>.</b> $d = \frac{\lambda}{2\sin\theta}$</p>
+<p><b>2. Put in the numbers.</b> $d = \frac{1.00}{2 \times 0.20} = 2.5$ Å.</p>
+<p><b>3. Say what it means.</b> The chain and most side chains will be clear. Single atoms will not.</p>
+</div>
+
+<h2>Resolution: what can you trust?</h2>
+<p><b>Resolution</b> is the size of the smallest detail. Smaller is better.</p>
+<figure id="fig-resolution" data-fig="protein-structure-methods-resolution"><figcaption>Density computed for one phenylalanine. The orange sticks are the same each time. Only the detail in the data changes.</figcaption></figure>
+<table class="compare">
+<thead><tr><th>Resolution</th><th>You can see</th><th>Be careful with</th></tr></thead>
+<tbody>
+<tr><th>About 6 Å</th><td>Helices as rods, the overall shape</td><td>Any side chain</td></tr>
+<tr><th>About 3 Å</th><td>The path of the chain, large side chains</td><td>Hydrogen bonds, small side chains</td></tr>
+<tr><th>About 2 Å</th><td>Side chains, bound water</td><td>Telling N from O</td></tr>
+<tr><th>About 1 Å</th><td>Single atoms, some hydrogens</td><td>Parts that move</td></tr>
+</tbody>
+</table>
+<p>A loop that takes different positions in different molecules is smeared out in the average. It may not show at all. It is still part of the protein.</p>
+
+<h2>Cryo-EM</h2>
+<p>In <b>cryo-EM</b> a thin film of the sample is frozen so fast that the water becomes a glass instead of ice crystals. An electron microscope then takes pictures of single particles lying in all directions. Each picture is very noisy, because a strong beam would destroy the protein. A computer sorts the pictures by direction and averages them.</p>
+<div class="worked">
+<p><b>Worked problem: why so many pictures?</b> In one picture the noise is 20 times as strong as the signal. How many pictures must you average to make the signal 5 times as strong as the noise?</p>
+<p><b>1. How much must the noise fall?</b> From 20 times the signal to one fifth of it: 20 × 5 = 100 times.</p>
+<p><b>2. Use the square root rule.</b> Noise falls as $\sqrt{N}$, so $\sqrt{N} = 100$.</p>
+<p><b>3. Solve.</b> N = 10,000 pictures. You need this many for each direction, so real data sets hold hundreds of thousands.</p>
+</div>
+<p>There is no need for crystals, and large complexes are easier than small ones. Better detectors made the method take off after about 2013. In 2026, more than four in ten new protein structures came from it.</p>
+
+<h2>NMR</h2>
+<p>Some atomic nuclei, such as <sup>1</sup>H, <sup>13</sup>C and <sup>15</sup>N, act like tiny magnets. In <b>NMR spectroscopy</b> a strong magnet and radio waves make them give signals that depend on what is around them. Pairs of protons closer than about 5 Å affect each other, and a long list of such pairs pins down the fold.</p>
+<p>The protein is in solution, so you can watch parts of it move and see which amino acids respond when a partner binds. The cost is size. Signals broaden and overlap as proteins grow, so full structures are usually of proteins below about 30 to 40 kDa.</p>
+
+<h2>Prediction</h2>
+<p>Structures found by experiment are kept in the <b>Protein Data Bank</b>, which held about 265,000 entries in December 2026. Programs such as AlphaFold learned from these, and from comparing related sequences, to predict a structure from sequence alone. More than 200 million predictions are free to look up.</p>
+<p>Each amino acid gets a confidence score from 0 to 100. Above 90 the prediction is usually close to experiment. Below 50, the chain there may have no fixed shape. A prediction does not reliably show how the protein moves or changes when it binds something.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Thinking that a higher number is better.</b> 1.5 Å beats 3 Å.</li>
+<li><b>Reading missing density as a missing piece.</b> It is usually a part that moves.</li>
+<li><b>Trusting each part of a model equally.</b> Look at the local quality, not just the headline number.</li>
+<li><b>Expecting hydrogens.</b> Most X-ray structures do not show them, so protonation states are worked out from distances and chemistry.</li>
+</ul>
