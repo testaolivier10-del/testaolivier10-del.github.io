@@ -1,0 +1,793 @@
+{
+ "stimuli": {
+  "light-electron-microscopy-s1": {
+   "kind": "quantitative",
+   "title": "Three objectives on one microscope",
+   "text": "The microscope uses green light of 520 nm. For a lens, resolution = wavelength / (2 × numerical aperture). The eyepiece magnifies 10 times.",
+   "invented": true,
+   "table": {
+    "caption": "Lenses (invented data for practice)",
+    "cols": [
+     "Objective",
+     "Magnification",
+     "Numerical aperture"
+    ],
+    "rows": [
+     [
+      "X",
+      "10×",
+      "0.25"
+     ],
+     [
+      "Y",
+      "40×",
+      "0.75"
+     ],
+     [
+      "Z",
+      "100×, with oil",
+      "1.40"
+     ]
+    ]
+   }
+  },
+  "light-electron-microscopy-s2": {
+   "kind": "quantitative",
+   "title": "Choosing a microscope",
+   "text": "Typical values for cell samples. Real instruments vary.",
+   "source": "Typical published values, rounded",
+   "table": {
+    "caption": "Four methods",
+    "cols": [
+     "Method",
+     "Detail it can show",
+     "Living cells?",
+     "Shows which protein is which?"
+    ],
+    "rows": [
+     [
+      "Ordinary fluorescence",
+      "about 200 nm",
+      "Yes",
+      "Yes"
+     ],
+     [
+      "Confocal",
+      "about 200 nm, in thin slices",
+      "Yes",
+      "Yes"
+     ],
+     [
+      "Super-resolution",
+      "about 20 to 100 nm",
+      "Sometimes",
+      "Yes"
+     ],
+     [
+      "Electron (TEM)",
+      "a few nm",
+      "No",
+      "Not without extra labels"
+     ]
+    ]
+   }
+  },
+  "light-electron-microscopy-s3": {
+   "kind": "quantitative",
+   "title": "Is the glow real?",
+   "text": "A lab stains fixed cells for protein K. A primary antibody made in rabbits binds K. A secondary antibody with a green fluorophore binds rabbit antibodies. The table shows the mean brightness.",
+   "invented": true,
+   "table": {
+    "caption": "Staining for protein K (invented data for practice)",
+    "cols": [
+     "Cells",
+     "Primary antibody",
+     "Secondary antibody",
+     "Brightness"
+    ],
+    "rows": [
+     [
+      "Ordinary",
+      "Yes",
+      "Yes",
+      "860"
+     ],
+     [
+      "Ordinary",
+      "No",
+      "Yes",
+      "95"
+     ],
+     [
+      "Ordinary",
+      "No",
+      "No",
+      "60"
+     ],
+     [
+      "Lacking the gene for K",
+      "Yes",
+      "Yes",
+      "110"
+     ]
+    ]
+   }
+  },
+  "light-electron-microscopy-s4": {
+   "kind": "quantitative",
+   "title": "Measuring an electron micrograph",
+   "text": "A thin slice of a cell was photographed in a TEM at 40,000 times. A student measures four things on the print.",
+   "invented": true,
+   "table": {
+    "caption": "Widths on the print (invented data for practice)",
+    "cols": [
+     "Object",
+     "Width on the print"
+    ],
+    "rows": [
+     [
+      "Mitochondrion",
+      "22 mm"
+     ],
+     [
+      "Vesicle",
+      "3.2 mm"
+     ],
+     [
+      "Ribosome",
+      "1.0 mm"
+     ],
+     [
+      "Membrane",
+      "0.3 mm"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-light-electron-microscopy-1",
+   "unit": "cells-and-methods",
+   "topic": "light-electron-microscopy",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the resolution of a microscope tell you?",
+   "options": [
+    "The smallest distance at which two points look like two",
+    "How many times larger the picture is than the sample",
+    "How bright the sample looks against its background",
+    "How deep into a thick sample the light can reach"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Resolution is about telling neighbors apart. You can enlarge a blurry picture as much as you like and it stays blurry.",
+    "options": [
+     "Right: below that distance they blur into one.",
+     "That is magnification.",
+     "That is contrast, which stains and labels improve.",
+     "That is penetration depth, a separate matter."
+    ]
+   }
+  },
+  {
+   "id": "cel-light-electron-microscopy-2",
+   "unit": "cells-and-methods",
+   "topic": "light-electron-microscopy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the resolution of objective Z, in nm?",
+   "stimulus": "light-electron-microscopy-s1",
+   "why": {
+    "correct": "$\\frac{520}{2 \\times 1.40} = 186$ nm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      520,
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        1.4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "nm",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        520,
+        1.4
+       ]
+      },
+      "why": "Divide by twice the numerical aperture."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          1.4
+         ]
+        },
+        520
+       ]
+      },
+      "why": "Upside down: the wavelength goes on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-light-electron-microscopy-3",
+   "unit": "cells-and-methods",
+   "topic": "light-electron-microscopy",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two small spheres sit 400 nm apart. Which objectives show them as two?",
+   "stimulus": "light-electron-microscopy-s1",
+   "options": [
+    "X, Y and Z",
+    "Z and no other lens",
+    "Y and Z",
+    "X and Y"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Work out each limit and compare it with 400 nm. The limit has to be smaller than the gap.",
+    "options": [
+     "X resolves only 1040 nm, so it shows one blur.",
+     "Y resolves 347 nm, which is also finer than 400 nm.",
+     "Right: they resolve 347 nm and 186 nm. X resolves 1040 nm.",
+     "X is the coarsest of the three, at 1040 nm."
+    ]
+   }
+  },
+  {
+   "id": "cel-light-electron-microscopy-4",
+   "unit": "cells-and-methods",
+   "topic": "light-electron-microscopy",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student swaps the 10× eyepiece for a 20× one to separate two dots that blur together with objective Z. What happens?",
+   "stimulus": "light-electron-microscopy-s1",
+   "options": [
+    "The dots separate, because magnification doubles",
+    "The blur gets larger and still looks like one blur",
+    "The dots separate if the lamp is made brighter",
+    "The picture shrinks and the detail gets sharper"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is called empty magnification. Resolution is set by the wavelength and the numerical aperture.",
+    "options": [
+     "Magnification spreads the blur out along with everything else.",
+     "Right: the objective has already lost the detail, and the eyepiece cannot bring it back.",
+     "Brightness does not change the wavelength or the numerical aperture.",
+     "A 20× eyepiece enlarges the picture."
+    ]
+   }
+  },
+  {
+   "id": "cel-light-electron-microscopy-5",
+   "unit": "cells-and-methods",
+   "topic": "light-electron-microscopy",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The student switches to violet light of 405 nm with objective Z. What is the resolution now, in nm?",
+   "stimulus": "light-electron-microscopy-s1",
+   "why": {
+    "correct": "$\\frac{405}{2 \\times 1.40} = 145$ nm. Shorter wavelengths resolve finer detail."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      405,
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        1.4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "nm",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        520,
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          1.4
+         ]
+        }
+       ]
+      },
+      "why": "That is the value for 520 nm. Use the new wavelength."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-light-electron-microscopy-6",
+   "unit": "cells-and-methods",
+   "topic": "light-electron-microscopy",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "You want to follow labeled cells deep inside a living fish embryo for an hour. Which method fits best?",
+   "stimulus": "light-electron-microscopy-s2",
+   "options": [
+    "Electron microscopy",
+    "Ordinary fluorescence microscopy",
+    "Super-resolution microscopy",
+    "Confocal microscopy"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Match the method to the question. Here the needs are living, thick and only cell-sized detail.",
+    "options": [
+     "The sample is fixed, sliced and in a vacuum, so nothing in it is alive.",
+     "It works on living samples, but a thick embryo gives a haze of light from other depths.",
+     "It is slow and bright, and you do not need detail that fine to follow whole cells.",
+     "Right: it works on living samples and removes light from above and below the slice."
+    ]
+   }
+  },
+  {
+   "id": "cel-light-electron-microscopy-7",
+   "unit": "cells-and-methods",
+   "topic": "light-electron-microscopy",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "The two membranes of a mitochondrion lie roughly 20 nm apart. Which method shows them as two lines most clearly?",
+   "stimulus": "light-electron-microscopy-s2",
+   "options": [
+    "Electron microscopy",
+    "Confocal microscopy",
+    "Ordinary fluorescence with a 100× lens",
+    "A light microscope with a second eyepiece"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Compare the distance with the limit of each method: 20 nm is well below what ordinary light can do.",
+    "options": [
+     "Right: it shows details of a few nanometers, and stained membranes appear as dark lines.",
+     "Its limit of about 200 nm is ten times too coarse.",
+     "A strong lens still stops at about 200 nm.",
+     "More magnification adds no detail."
+    ]
+   }
+  },
+  {
+   "id": "cel-light-electron-microscopy-8",
+   "unit": "cells-and-methods",
+   "topic": "light-electron-microscopy",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A protein forms rings 120 nm across. In ordinary fluorescence each ring looks like a filled dot. Which method shows rings and proves that this protein makes them?",
+   "stimulus": "light-electron-microscopy-s2",
+   "options": [
+    "Confocal, because it removes light from out of focus",
+    "TEM with no labels, because it has the finest detail",
+    "Super-resolution, with a label on the protein",
+    "Ordinary fluorescence, with a larger camera"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Two needs: detail finer than 120 nm, and a label for one protein.",
+    "options": [
+     "Its limit in the plane is still about 200 nm, wider than the ring.",
+     "It might show rings, but it would not say which protein they are made of.",
+     "Right: detail of 20 to 100 nm is enough, and the label names the protein.",
+     "The ring is lost in the lens, before the camera."
+    ]
+   }
+  },
+  {
+   "id": "cel-light-electron-microscopy-9",
+   "unit": "cells-and-methods",
+   "topic": "light-electron-microscopy",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the sample with no antibodies measure?",
+   "stimulus": "light-electron-microscopy-s3",
+   "options": [
+    "The amount of protein K in the cell",
+    "The light that the cells give off by themselves",
+    "How well the primary antibody binds",
+    "How many secondary antibodies stick to the wrong places"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Each control removes one thing. With both antibodies left out, only the cell itself can glow.",
+    "options": [
+     "Without an antibody nothing marks K.",
+     "Right: cells contain some molecules that glow a little. This is called autofluorescence.",
+     "There is no primary antibody in this sample.",
+     "That takes the sample with secondary antibody alone."
+    ]
+   }
+  },
+  {
+   "id": "cel-light-electron-microscopy-10",
+   "unit": "cells-and-methods",
+   "topic": "light-electron-microscopy",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "In ordinary cells with both antibodies, what percent of the brightness depends on protein K itself?",
+   "stimulus": "light-electron-microscopy-s3",
+   "why": {
+    "correct": "Cells without K still give 110, so $\\frac{860 - 110}{860} = 87\\%$ comes from K."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        860,
+        110
+       ]
+      },
+      860
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          860,
+          60
+         ]
+        },
+        860
+       ]
+      },
+      "why": "That takes away only the glow of the cells. The cells without K also count antibodies stuck to other things."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        110,
+        860
+       ]
+      },
+      "why": "That is the share that does not depend on K. Subtract it from 100%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-light-electron-microscopy-11",
+   "unit": "cells-and-methods",
+   "topic": "light-electron-microscopy",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which row is the strongest evidence that the primary antibody binds K and little else?",
+   "stimulus": "light-electron-microscopy-s3",
+   "options": [
+    "The row with both antibodies on ordinary cells",
+    "The row with secondary antibody alone",
+    "The row with no antibodies",
+    "The row with cells lacking the gene for K"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The best test of an antibody is a cell that cannot make its target.",
+    "options": [
+     "It gives the signal, but it cannot say what the antibody bound.",
+     "It tests the secondary antibody. The primary one is missing.",
+     "It tests the glow of the cells, not an antibody.",
+     "Right: with K gone and the antibody still there, the signal nearly disappears."
+    ]
+   }
+  },
+  {
+   "id": "cel-light-electron-microscopy-12",
+   "unit": "cells-and-methods",
+   "topic": "light-electron-microscopy",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Many secondary antibodies can bind one primary antibody. What does that do to the picture?",
+   "stimulus": "light-electron-microscopy-s3",
+   "options": [
+    "It improves the resolution",
+    "It makes the antibodies enter living cells",
+    "It makes the signal brighter",
+    "It lets one color mark two proteins at once"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Adding a second layer multiplies the number of fluorophores for each target.",
+    "options": [
+     "Resolution depends on the light and the lens, not on the number of labels.",
+     "Antibodies are too large to cross a membrane. Cells are fixed and opened first.",
+     "Right: several fluorophores mark each molecule of the protein.",
+     "Two proteins need two colors to be told apart."
+    ]
+   }
+  },
+  {
+   "id": "cel-light-electron-microscopy-13",
+   "unit": "cells-and-methods",
+   "topic": "light-electron-microscopy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How wide is the vesicle really, in nm? (1 mm is 10<sup>6</sup> nm.)",
+   "stimulus": "light-electron-microscopy-s4",
+   "why": {
+    "correct": "$\\frac{3.2 \\times 10^{6}}{40000} = 80$ nm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "realSize",
+     "args": [
+      3200000.0,
+      40000
+     ]
+    },
+    "prob": false,
+    "unit": "nm",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          3.2,
+          1000
+         ]
+        },
+        40000
+       ]
+      },
+      "why": "That is in µm: 0.08 µm. Multiply by 1000 to get nm."
+     },
+     {
+      "value": 8,
+      "why": "Check the powers of ten: 3.2 mm is 3,200,000 nm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-light-electron-microscopy-14",
+   "unit": "cells-and-methods",
+   "topic": "light-electron-microscopy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How long should a scale bar for 200 nm be on this print, in mm?",
+   "stimulus": "light-electron-microscopy-s4",
+   "why": {
+    "correct": "$200 \\times 40000 = 8 \\times 10^{6}$ nm, which is 8 mm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        200,
+        40000
+       ]
+      },
+      1000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1000000.0,
+        {
+         "fn": "mul",
+         "args": [
+          200,
+          1000
+         ]
+        }
+       ]
+      },
+      "why": "Multiply the real length by the magnification, then change nm to mm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-light-electron-microscopy-15",
+   "unit": "cells-and-methods",
+   "topic": "light-electron-microscopy",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of these objects is wide enough for ordinary light microscopy to show its real width?",
+   "stimulus": "light-electron-microscopy-s4",
+   "options": [
+    "The mitochondrion, at 550 nm",
+    "The vesicle, at 80 nm",
+    "The ribosome, at 25 nm",
+    "The membrane, at 7.5 nm"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A labeled object smaller than the limit can still be seen as a dot. Its size on the picture is then the size of the blur.",
+    "options": [
+     "Right: 550 nm is well above the limit of about 200 nm.",
+     "It would look like a dot about 200 nm wide, whatever its real width.",
+     "It is eight times smaller than the limit.",
+     "You can see where a labeled membrane is, but not how thick it is."
+    ]
+   }
+  },
+  {
+   "id": "cel-light-electron-microscopy-16",
+   "unit": "cells-and-methods",
+   "topic": "light-electron-microscopy",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A fluorophore takes in blue light at 490 nm. Which light can it give off?",
+   "options": [
+    "Violet, at 420 nm",
+    "Green, at 520 nm",
+    "Ultraviolet, at 350 nm",
+    "Blue, at the same 490 nm that went in"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The gap between the two colors is what lets a filter block the lamp and pass the glow.",
+    "options": [
+     "That photon would carry more energy than the one taken in.",
+     "Right: some energy is lost as heat, so the light given off has a longer wavelength.",
+     "Shorter wavelengths carry more energy, and none was added.",
+     "Some energy is lost first, so most of the light comes out at a longer wavelength."
+    ]
+   }
+  },
+  {
+   "id": "cel-light-electron-microscopy-17",
+   "unit": "cells-and-methods",
+   "topic": "light-electron-microscopy",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about electron microscopy are right? Select all that apply.",
+   "options": [
+    "It works well on cells that are alive and moving",
+    "Its pictures show the natural colors of the cell",
+    "Its fine detail comes from the short wavelength of electrons",
+    "A scanning instrument (SEM) looks through a thin slice"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "TEM sends electrons through a thin slice. SEM scans the surface. Neither shows living cells.",
+    "options": [
+     "Not right: samples are fixed or frozen and sit in a vacuum.",
+     "Not right: electrons have no color. Any color was added later.",
+     "Right: it is thousands of times shorter than that of visible light.",
+     "Not right: that is TEM. SEM scans the surface of a sample."
+    ]
+   }
+  },
+  {
+   "id": "cel-light-electron-microscopy-18",
+   "unit": "cells-and-methods",
+   "topic": "light-electron-microscopy",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Explain how a confocal microscope works. Complete the statement.",
+   "why": {
+    "correct": "Slices taken at many depths can be stacked into a picture in three dimensions."
+   },
+   "specific": {
+    "frame": "A laser lights up the sample ___. A pinhole in front of the detector ___. The result is ___.",
+    "slots": {
+     "a": {
+      "label": "How it lights the sample",
+      "options": [
+       "point by point",
+       "all at once"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Lighting everything at once is what an ordinary microscope does."
+      }
+     },
+     "b": {
+      "label": "What the pinhole does",
+      "options": [
+       "blocks light from other depths",
+       "makes the light brighter"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A pinhole can only take light away. That is why the lasers are strong."
+      }
+     },
+     "c": {
+      "label": "What you get",
+      "options": [
+       "a sharp optical slice",
+       "detail of a few nanometers"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The limit is still set by light, at about 200 nm."
+      }
+     }
+    },
+    "model": "A laser lights up the sample point by point. A pinhole in front of the detector blocks light from other depths. The result is a sharp optical slice."
+   }
+  }
+ ]
+}

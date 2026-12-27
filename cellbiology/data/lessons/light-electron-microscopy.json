@@ -1,0 +1,72 @@
+{
+ "topic": "light-electron-microscopy",
+ "hook": "For three hundred years, no light microscope could show two points closer than about 200 nm as two. The glass was not the problem. Light itself was, because it is a wave.",
+ "prereq": [
+  {
+   "q": "How wide is a typical animal cell?",
+   "options": [
+    "10 to 20 µm",
+    "10 to 20 nm",
+    "1 to 2 mm"
+   ],
+   "correct": 0,
+   "why": "A cell is about 50 to 100 times wider than the 200 nm limit of light.",
+   "review": "cell-size"
+  },
+  {
+   "q": "Which of these is smaller than 200 nm?",
+   "options": [
+    "A ribosome",
+    "A bacterium such as <i>E. coli</i>",
+    "The nucleus of an animal cell"
+   ],
+   "correct": 0,
+   "why": "A ribosome is about 25 nm across, so light alone cannot show its shape.",
+   "review": "cell-size"
+  }
+ ],
+ "figure": {
+  "figure": "light-electron-microscopy-resolution",
+  "caption": "As two dots move closer, their blurs run together."
+ },
+ "chain": [
+  {
+   "cause": "Light spreads as it passes through a lens",
+   "effect": "every point becomes a small blur"
+  },
+  {
+   "cause": "Two blurs overlap when points are close",
+   "effect": "below about 200 nm you see one spot"
+  },
+  {
+   "cause": "A label that glows marks one kind of molecule",
+   "effect": "you see where it is, even if it is smaller than the limit"
+  },
+  {
+   "cause": "Electrons have a much shorter wavelength",
+   "effect": "an electron microscope shows details of a few nanometers"
+  }
+ ],
+ "ideas": [
+  "Resolution = wavelength / (2 × numerical aperture). A smaller number is better.",
+  "Magnification makes things larger. Resolution makes them clear.",
+  "A <b>fluorophore</b> takes in one color and gives off a longer wavelength.",
+  "<b>Confocal:</b> thin optical slices. <b>Super-resolution:</b> about 20 to 100 nm. <b>Electron:</b> a few nm, on fixed cells.",
+  "A stain is only as good as its controls."
+ ],
+ "misconception": {
+  "wrong": "A stronger lens can always show finer detail.",
+  "right": "Past the limit set by wavelength and numerical aperture, more magnification only enlarges the blur."
+ },
+ "check": [
+  "cel-light-electron-microscopy-1",
+  "cel-light-electron-microscopy-2",
+  "cel-light-electron-microscopy-3",
+  "cel-light-electron-microscopy-4",
+  "cel-light-electron-microscopy-6",
+  "cel-light-electron-microscopy-9",
+  "cel-light-electron-microscopy-10",
+  "cel-light-electron-microscopy-15"
+ ],
+ "summary": "What a microscope can show depends on its resolution, not on its magnification. Light stops near 200 nm, electrons go down to a few nanometers, and fluorescent labels pick out one protein among thousands. Pick the method by asking how small, how thick, and whether the cell has to stay alive."
+}
