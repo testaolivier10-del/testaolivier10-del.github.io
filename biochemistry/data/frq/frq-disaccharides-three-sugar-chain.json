@@ -1,0 +1,168 @@
+{
+ "id": "frq-disaccharides-three-sugar-chain",
+ "type": "problem",
+ "points": 8,
+ "title": "A chain of three sugars",
+ "units": [
+  "carbohydrates"
+ ],
+ "topics": [
+  "disaccharides",
+  "sugar-rings"
+ ],
+ "practices": [
+  "2",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Taking a trisaccharide apart",
+  "invented": true,
+  "text": "A lab isolates sugar T from a bacterium. Its molar mass is 504 g/mol, and it is made of three hexoses. The lab treats it with one enzyme at a time. Enzyme 1 cuts β-linked galactose off a nonreducing end. Enzyme 2 cuts α-linked glucose.",
+  "table": {
+   "caption": "Tests on sugar T and what is left of it (invented data for practice)",
+   "cols": [
+    "Sample",
+    "Copper test",
+    "Sugars set free"
+   ],
+   "rows": [
+    [
+     "T, untreated",
+     "Negative",
+     "none"
+    ],
+    [
+     "T after enzyme 1",
+     "Positive",
+     "galactose, leaving sugar U"
+    ],
+    [
+     "Pure U, untreated",
+     "Negative",
+     "none"
+    ],
+    [
+     "Pure U after enzyme 2",
+     "Positive",
+     "glucose only"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "What does the negative copper test on T tell you about its three anomeric carbons? Explain.",
+   "rubric": [
+    {
+     "point": "All three are tied up in glycosidic bonds.",
+     "accept": [
+      "none is free",
+      "no free anomeric –OH"
+     ]
+    },
+    {
+     "point": "So no ring can open to give the aldehyde that reduces Cu<sup>2+</sup>.",
+     "accept": [
+      "no open form",
+      "no free aldehyde"
+     ]
+    }
+   ],
+   "sample": "All three anomeric carbons must be in glycosidic bonds. None of the rings can open, so there is no aldehyde to give electrons to Cu<sup>2+</sup>."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Name the two sugars in U and give the bond between them, including α or β. Explain how the data show it.",
+   "rubric": [
+    {
+     "point": "U is two glucoses, since enzyme 2 sets free only glucose.",
+     "accept": [
+      "glucose + glucose"
+     ]
+    },
+    {
+     "point": "The bond is α1→1α: U is not reducing, so both anomeric carbons are in the bond, and enzyme 2 cuts α-linked glucose.",
+     "accept": [
+      "alpha 1,1-alpha",
+      "trehalose with a reason"
+     ]
+    }
+   ],
+   "sample": "Enzyme 2 sets free only glucose, so U is two glucoses. U is not reducing, so carbon 1 of each must be in the bond between them. Enzyme 2 cuts α-linked glucose. The bond is α1→1α, as in trehalose."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Why is the copper test positive in the row \"T after enzyme 1\", although U is not a reducing sugar? What mass of galactose (180 g/mol) comes from 1.26 g of T?",
+   "rubric": [
+    {
+     "point": "The free galactose has a free anomeric carbon, so it reduces the copper.",
+     "accept": [
+      "galactose is a reducing sugar"
+     ]
+    },
+    {
+     "point": "1.26 ÷ 504 = 0.00250 mol, and 0.00250 × 180 = 0.450 g.",
+     "accept": [
+      "0.45 g"
+     ]
+    }
+   ],
+   "sample": "The mix holds free galactose, whose anomeric carbon is now free, so it reduces copper. The mass is $\\frac{1.26}{504} \\times 180 = 0.450$ g.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         1.26,
+         504
+        ]
+       },
+       180
+      ]
+     },
+     "prob": false,
+     "unit": "g",
+     "tol": 0.005,
+     "mistakes": [
+      {
+       "value": 0.42,
+       "why": "That is a third of the mass of T. Water is added when the bond is cut, so use 180 g/mol for galactose."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Name one thing about the structure of T that these data leave open, and describe an experiment that would settle it.",
+   "rubric": [
+    {
+     "point": "The carbon of glucose that galactose is joined to.",
+     "accept": [
+      "whether the bond is 1→2, 1→3, 1→4 or 1→6",
+      "the position on the second ring"
+     ]
+    },
+    {
+     "point": "Cap every free –OH with methyl groups, cut the bonds, and see which –OH of the glucose has no cap (or use NMR, or an enzyme that cuts one kind of bond).",
+     "accept": [
+      "methylation analysis",
+      "NMR",
+      "a linkage-specific enzyme"
+     ]
+    }
+   ],
+   "sample": "The data do not show which carbon of glucose carries the galactose. Cap all free –OH groups with methyl groups and then cut the bonds. The –OH that held the galactose is the one with no cap."
+  }
+ ]
+}
