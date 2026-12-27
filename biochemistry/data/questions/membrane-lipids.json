@@ -1,0 +1,596 @@
+{
+ "stimuli": {
+  "membrane-lipids-s1": {
+   "kind": "quantitative",
+   "title": "Charges on the heads",
+   "text": "Each phospholipid has a phosphate that carries −1 at pH 7. The table lists the other charged groups in the head at pH 7.",
+   "source": "Standard structures of the four lipids",
+   "table": {
+    "caption": "Head groups at pH 7",
+    "cols": [
+     "Lipid",
+     "Other charged groups in the head"
+    ],
+    "rows": [
+     [
+      "Phosphatidylcholine (PC)",
+      "one N(CH<sub>3</sub>)<sub>3</sub><sup>+</sup>"
+     ],
+     [
+      "Phosphatidylethanolamine (PE)",
+      "one NH<sub>3</sub><sup>+</sup>"
+     ],
+     [
+      "Phosphatidylserine (PS)",
+      "one NH<sub>3</sub><sup>+</sup> and one COO<sup>−</sup>"
+     ],
+     [
+      "Phosphatidylinositol (PI)",
+      "none"
+     ]
+    ]
+   }
+  },
+  "membrane-lipids-s2": {
+   "kind": "visual",
+   "title": "Four enzymes, four cuts",
+   "text": "The figure shows one phosphatidylcholine with four numbered bonds. Each of four phospholipases cuts one of them by adding water.",
+   "invented": true,
+   "figure": "membrane-lipids-cuts"
+  },
+  "membrane-lipids-s3": {
+   "kind": "quantitative",
+   "title": "A storage disease in cell culture",
+   "text": "Cells from two people with rare inherited diseases are grown in dishes. Each disease is caused by the loss of one enzyme that breaks down sphingolipids in the lysosome. Amounts are compared with cells from an unaffected person, set to 1.0.",
+   "invented": true,
+   "table": {
+    "caption": "Lipids in cells of two people (invented data for practice)",
+    "cols": [
+     "Lipid",
+     "Person 1",
+     "Person 2"
+    ],
+    "rows": [
+     [
+      "Ceramide",
+      "1.0",
+      "0.9"
+     ],
+     [
+      "Ceramide with one glucose",
+      "1.1",
+      "14"
+     ],
+     [
+      "Sphingomyelin",
+      "12",
+      "1.0"
+     ],
+     [
+      "Phosphatidylcholine",
+      "1.0",
+      "1.1"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-membrane-lipids-1",
+   "unit": "lipids-membranes",
+   "topic": "membrane-lipids",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the net charge of the head of phosphatidylserine at pH 7?",
+   "stimulus": "membrane-lipids-s1",
+   "why": {
+    "correct": "Phosphate −1, amino group +1, carboxylate −1: the sum is −1."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "That leaves out the carboxylate of serine."
+     },
+     {
+      "value": -2,
+      "why": "That leaves out the positive amino group."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-membrane-lipids-2",
+   "unit": "lipids-membranes",
+   "topic": "membrane-lipids",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A vesicle has 80,000 lipids: 65% PC, 20% PE and 15% PS. What is the total charge of its lipids at pH 7?",
+   "stimulus": "membrane-lipids-s1",
+   "why": {
+    "correct": "PC and PE have no net charge. PS gives −1 each: $80000 \\times 0.15 \\times (-1) = -12000$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      80000,
+      0.15,
+      -1
+     ]
+    },
+    "prob": false,
+    "tol": 50,
+    "mistakes": [
+     {
+      "value": -28000,
+      "why": "That counts PE as −1. Its phosphate and amino group cancel."
+     },
+     {
+      "value": 12000,
+      "why": "The size is right. Each PS carries a negative charge."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-membrane-lipids-3",
+   "unit": "lipids-membranes",
+   "topic": "membrane-lipids",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A protein has a patch of lysine and arginine side chains on one face. Which change makes it bind the vesicle more tightly?",
+   "stimulus": "membrane-lipids-s1",
+   "options": [
+    "Replace PC with PE",
+    "Replace PS with PC",
+    "Replace PC with PS",
+    "Replace PI with PE"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Opposite charges attract. Many proteins find the inner side of the cell membrane this way, since PS sits there.",
+    "options": [
+     "Both have no net charge.",
+     "That takes away negative charge, which the patch needs.",
+     "Right: more negative heads attract the positive patch.",
+     "That takes away negative charge."
+    ]
+   }
+  },
+  {
+   "id": "bch-membrane-lipids-4",
+   "unit": "lipids-membranes",
+   "topic": "membrane-lipids",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The amino group in PE has a p<i>K</i><sub>a</sub> near 9.5 in this membrane. What happens to PE when the pH goes from 7 to 11?",
+   "stimulus": "membrane-lipids-s1",
+   "options": [
+    "Its net charge goes from −1 to 0",
+    "Its net charge goes from 0 to −1",
+    "Its net charge goes from 0 to +1",
+    "Its net charge stays at 0 throughout"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "NH<sub>3</sub><sup>+</sup> becomes NH<sub>2</sub> above its p<i>K</i><sub>a</sub>.",
+    "options": [
+     "It starts at 0 and loses a positive charge.",
+     "Right: the amino group loses its proton and its positive charge. The phosphate stays −1.",
+     "A rise in pH takes protons away.",
+     "That is true of PC, whose nitrogen has no proton to lose."
+    ]
+   }
+  },
+  {
+   "id": "bch-membrane-lipids-5",
+   "unit": "lipids-membranes",
+   "topic": "membrane-lipids",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which cut sets free the bent fatty acid with a C=C bond?",
+   "stimulus": "membrane-lipids-s2",
+   "options": [
+    "Cut 1",
+    "Cut 2",
+    "Cut 3",
+    "Cut 4"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The fatty acid on carbon 2 of glycerol is usually unsaturated. This is how cells set free the fatty acids that become some of their signals.",
+    "options": [
+     "That frees the straight fatty acid on carbon 1 of glycerol.",
+     "Right: the unsaturated tail is on carbon 2, as in most of these lipids.",
+     "That frees the head with its phosphate.",
+     "That frees choline alone."
+    ]
+   }
+  },
+  {
+   "id": "bch-membrane-lipids-6",
+   "unit": "lipids-membranes",
+   "topic": "membrane-lipids",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is left in the membrane after cut 3?",
+   "stimulus": "membrane-lipids-s2",
+   "options": [
+    "Glycerol with two fatty acids and a free –OH",
+    "Glycerol with one fatty acid and a phosphate",
+    "Glycerol with two fatty acids and a phosphate",
+    "Ceramide with a free –OH"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Cut 3 is between glycerol and the phosphate.",
+    "options": [
+     "Right: the whole phosphate head has gone into the water.",
+     "Cut 3 does not touch the fatty acids.",
+     "That is the result of cut 4.",
+     "Ceramide has sphingosine and an amide bond, not glycerol."
+    ]
+   }
+  },
+  {
+   "id": "bch-membrane-lipids-7",
+   "unit": "lipids-membranes",
+   "topic": "membrane-lipids",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "After many cuts of type 1 or 2, a membrane starts to leak. Why?",
+   "stimulus": "membrane-lipids-s2",
+   "options": [
+    "The fatty acids set free turn into triacylglycerols",
+    "The phosphate heads are lost, so tails face the water",
+    "The lipids left have two tails and pack too tightly",
+    "The lipids left have one tail, so they act like soap"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Some snake and bee venoms break open cells with this kind of enzyme.",
+    "options": [
+     "That would need glycerol, energy and other enzymes.",
+     "Cuts 1 and 2 leave the heads in place.",
+     "Each lipid that is cut has one tail left.",
+     "Right: a wide head on one tail is wedge shaped and favors curved, leaky structures."
+    ]
+   }
+  },
+  {
+   "id": "bch-membrane-lipids-8",
+   "unit": "lipids-membranes",
+   "topic": "membrane-lipids",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which reaction is most likely blocked in person 1?",
+   "stimulus": "membrane-lipids-s3",
+   "options": [
+    "Ceramide and phosphocholine joining to make sphingomyelin",
+    "Glucose being cut from ceramide",
+    "Phosphocholine being cut from sphingomyelin",
+    "A fatty acid being cut from phosphatidylcholine"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In a storage disease, look for what builds up. It is the substrate of the missing step.",
+    "options": [
+     "Then sphingomyelin would be low.",
+     "That lipid is normal in person 1.",
+     "Right: the substrate of the missing enzyme piles up.",
+     "Phosphatidylcholine is at 1.0."
+    ]
+   }
+  },
+  {
+   "id": "bch-membrane-lipids-9",
+   "unit": "lipids-membranes",
+   "topic": "membrane-lipids",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is ceramide not low in person 2, although its supply from the glucose lipid is blocked?",
+   "stimulus": "membrane-lipids-s3",
+   "options": [
+    "Cells also make ceramide in other ways",
+    "Ceramide is not a product of that step",
+    "Ceramide is made from phosphatidylcholine",
+    "The lipid that piles up counts as ceramide"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A block raises the substrate much more reliably than it lowers the product.",
+    "options": [
+     "Right: they build it new and get it from other sphingolipids.",
+     "It is: cutting off the glucose gives ceramide.",
+     "It is built on sphingosine, not glycerol.",
+     "The table lists the two separately."
+    ]
+   }
+  },
+  {
+   "id": "bch-membrane-lipids-10",
+   "unit": "lipids-membranes",
+   "topic": "membrane-lipids",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "One treatment for diseases like that of person 2 is a drug that slows the enzyme that puts glucose on ceramide. Why could it help?",
+   "stimulus": "membrane-lipids-s3",
+   "options": [
+    "It replaces the enzyme that is missing in the lysosome",
+    "Less of the lipid is made, so less piles up",
+    "It turns the glucose lipid into sphingomyelin",
+    "It carries the lipid out through the membrane"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Think of a sink with a slow drain: turn down the tap.",
+    "options": [
+     "The drug slows a different enzyme and replaces none.",
+     "Right: slowing the supply brings it closer to what the cell can clear.",
+     "Slowing one enzyme does not make another product.",
+     "The drug acts on an enzyme, not as a carrier."
+    ]
+   }
+  },
+  {
+   "id": "bch-membrane-lipids-11",
+   "unit": "lipids-membranes",
+   "topic": "membrane-lipids",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A dish of cells from person 1 holds 3.6 nmol of sphingomyelin for each mg of protein. How much would cells from an unaffected person hold, in nmol for each mg?",
+   "stimulus": "membrane-lipids-s3",
+   "why": {
+    "correct": "Person 1 has 12 times the usual amount: $\\frac{3.6}{12} = 0.30$ nmol for each mg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3.6,
+      12
+     ]
+    },
+    "prob": false,
+    "unit": "nmol",
+    "askUnit": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 43.2,
+      "why": "Person 1 has more than usual, so divide by 12."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-membrane-lipids-12",
+   "unit": "lipids-membranes",
+   "topic": "membrane-lipids",
+   "type": "single",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which feature do phosphatidylcholine and sphingomyelin share?",
+   "options": [
+    "A phosphocholine head and two long tails",
+    "A glycerol that holds the two tails together",
+    "An amide bond to one of the fatty acids",
+    "Four joined rings with a small –OH head"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Same shape from two different frames.",
+    "options": [
+     "Right: they look alike from outside, but their middles differ.",
+     "Sphingomyelin has sphingosine in place of glycerol.",
+     "Phosphatidylcholine has two ester bonds.",
+     "That describes cholesterol."
+    ]
+   }
+  },
+  {
+   "id": "bch-membrane-lipids-13",
+   "unit": "lipids-membranes",
+   "topic": "membrane-lipids",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How is cholesterol amphipathic?",
+   "options": [
+    "It has a phosphate head and two fatty acid tails",
+    "It has a sugar head and a tail of four rings",
+    "It has a charged amino group at one end",
+    "It has one –OH, and the rest is oily rings and tail"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The –OH sits near the heads of the other lipids, and the rings lie along their tails.",
+    "options": [
+     "Cholesterol has neither.",
+     "Its head is one –OH.",
+     "It has no nitrogen.",
+     "Right: a very small head on a stiff, oily body."
+    ]
+   }
+  },
+  {
+   "id": "bch-membrane-lipids-14",
+   "unit": "lipids-membranes",
+   "topic": "membrane-lipids",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Mild base cuts ester bonds but leaves amide bonds alone. A lab treats a mix of PC, PS and sphingomyelin with it. Which phospholipid is still whole?",
+   "options": [
+    "PC, since its head has no net charge",
+    "PS, since it carries a negative charge",
+    "Sphingomyelin, since its fatty acid is on a nitrogen",
+    "No phospholipid here, since each one has two long tails"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Labs use this to separate sphingolipids from glycerophospholipids.",
+    "options": [
+     "The head does not matter here. PC has two ester bonds to fatty acids.",
+     "PS has two ester bonds to fatty acids, and they are cut.",
+     "Right: that bond is an amide, and the other tail is part of the frame.",
+     "What counts is how the tails are attached, not how many there are."
+    ]
+   }
+  },
+  {
+   "id": "bch-membrane-lipids-15",
+   "unit": "lipids-membranes",
+   "topic": "membrane-lipids",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A membrane has 0.80 mol of cholesterol for each mole of phospholipid, and nothing else. What percent of its lipid molecules are cholesterol?",
+   "why": {
+    "correct": "$\\frac{0.80}{0.80 + 1.00} = 44\\%$. This is close to the membrane of a red blood cell."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        0.8,
+        1.8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 80,
+      "why": "That is the ratio to phospholipid. Divide by all of the lipid, 1.80 mol."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-membrane-lipids-16",
+   "unit": "lipids-membranes",
+   "topic": "membrane-lipids",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these contain ceramide as a part? Select all that apply.",
+   "options": [
+    "Sphingomyelin",
+    "Phosphatidylinositol",
+    "A ganglioside, with several sugars and sialic acid",
+    "Cholesterol"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Sphingosine plus a fatty acid makes ceramide. Then a head is added.",
+    "options": [
+     "Right: ceramide with phosphocholine.",
+     "Not right: it is built on glycerol.",
+     "Right: ceramide with a branched sugar head.",
+     "Not right: it is a sterol."
+    ]
+   }
+  },
+  {
+   "id": "bch-membrane-lipids-17",
+   "unit": "lipids-membranes",
+   "topic": "membrane-lipids",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Build a sphingolipid step by step. Complete the statement.",
+   "why": {
+    "correct": "Frame, fatty acid, then head."
+   },
+   "specific": {
+    "frame": "A fatty acid joins the nitrogen of sphingosine through an ___ bond, which gives ___. Adding a sugar as the head then gives a ___.",
+    "slots": {
+     "a": {
+      "label": "Bond",
+      "options": [
+       "amide",
+       "ester"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Ester bonds join acids to an –OH. Here the partner is a nitrogen."
+      }
+     },
+     "b": {
+      "label": "Product",
+      "options": [
+       "ceramide",
+       "sphingomyelin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That already has a phosphocholine head."
+      }
+     },
+     "c": {
+      "label": "Class",
+      "options": [
+       "glycolipid",
+       "glycerophospholipid"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That class is built on glycerol and has a phosphate."
+      }
+     }
+    },
+    "model": "A fatty acid joins the nitrogen of sphingosine through an amide bond, which gives ceramide. Adding a sugar as the head then gives a glycolipid."
+   }
+  }
+ ]
+}
