@@ -75,7 +75,7 @@
   "amino-acid-charge-s3": {
    "kind": "quantitative",
    "title": "Titrating an unknown amino acid",
-   "text": "You dissolve 2.0 mmol of a pure amino acid in strong acid, so that every group holds its proton. Then you add NaOH. One equivalent is 2.0 mmol. The values are corrected for the free H<sup>+</sup> of the strong acid.",
+   "text": "You dissolve 2.0 mmol of a pure amino acid in strong acid, so that every group holds its proton. Then you add NaOH. One equivalent is 2.0 mmol. The values are corrected for the free H<sup>+</sup> of the strong acid. Where two p<i>K</i><sub>a</sub> values lie close together, their steps overlap, and the halfway pH is about 0.1 away from the p<i>K</i><sub>a</sub>.",
    "invented": true,
    "table": {
     "caption": "Titration of an unknown amino acid (invented data for practice)",
@@ -90,11 +90,11 @@
      ],
      [
       "1.0",
-      "5.9"
+      "5.8"
      ],
      [
       "1.5",
-      "9.5"
+      "9.4"
      ],
      [
       "2.0",
@@ -102,7 +102,7 @@
      ],
      [
       "2.5",
-      "10.5"
+      "10.6"
      ],
      [
       "3.0",
@@ -443,10 +443,10 @@
    ],
    "correct": 1,
    "why": {
-    "correct": "Read the pH at 0.5, 1.5 and 2.5 equivalents. Those are the three p<i>K</i><sub>a</sub> values.",
+    "correct": "Read the pH at 0.5, 1.5 and 2.5 equivalents. Those are close to the three p<i>K</i><sub>a</sub> values.",
     "options": [
      "Its three values would be 2.2, 4.2 and 9.5.",
-     "Right: the half-way points are at 2.2, 9.5 and 10.5.",
+     "Right: the halfway points are at 2.2, 9.4 and 10.6, which fits 2.2, 9.5 and 10.5.",
      "Its three values would be 2.2, 6.0 and 9.5.",
      "It has two groups, so it would be finished after 2 equivalents."
     ]
@@ -483,7 +483,7 @@
      },
      {
       "value": 3.0,
-      "why": "At 1.5 equivalents the pH equals a pKa, and the average charge is +0.5."
+      "why": "After 1.5 equivalents the average charge is still +0.5. Half a proton more has to come off each molecule."
      }
     ]
    }
