@@ -1,0 +1,742 @@
+{
+ "stimuli": {
+  "reversible-inhibition-s1": {
+   "kind": "quantitative",
+   "title": "A drug candidate named J",
+   "text": "The constants of an enzyme were measured with and without J.",
+   "invented": true,
+   "table": {
+    "caption": "Effect of J (invented data for practice)",
+    "cols": [
+     "Sample",
+     "Apparent <i>V</i><sub>max</sub> (nmol/min)",
+     "Apparent <i>K</i><sub>m</sub> (μM)"
+    ],
+    "rows": [
+     [
+      "No J",
+      "120",
+      "2.0"
+     ],
+     [
+      "6.0 μM J",
+      "120",
+      "8.0"
+     ]
+    ]
+   }
+  },
+  "reversible-inhibition-s2": {
+   "kind": "quantitative",
+   "title": "A drug candidate named L",
+   "text": "The same enzyme was tested with L.",
+   "invented": true,
+   "table": {
+    "caption": "Effect of L (invented data for practice)",
+    "cols": [
+     "Sample",
+     "Apparent <i>V</i><sub>max</sub> (nmol/min)",
+     "Apparent <i>K</i><sub>m</sub> (μM)"
+    ],
+    "rows": [
+     [
+      "No L",
+      "120",
+      "2.0"
+     ],
+     [
+      "30 μM L",
+      "40",
+      "0.67"
+     ]
+    ]
+   }
+  },
+  "reversible-inhibition-s3": {
+   "kind": "quantitative",
+   "title": "A mixed inhibitor",
+   "text": "An enzyme has a <i>V</i><sub>max</sub> of 200 units and a <i>K</i><sub>m</sub> of 50 μM. An inhibitor binds the free enzyme with <i>K</i><sub>i</sub> = 5.0 μM and ES with <i>K</i><sub>i</sub>′ = 20 μM. It is used at 10 μM. Use α = 1 + [I]/<i>K</i><sub>i</sub> and α′ = 1 + [I]/<i>K</i><sub>i</sub>′.",
+   "invented": true,
+   "table": {
+    "caption": "The constants (invented data for practice)",
+    "cols": [
+     "Constant",
+     "Value"
+    ],
+    "rows": [
+     [
+      "<i>V</i><sub>max</sub>",
+      "200 units"
+     ],
+     [
+      "<i>K</i><sub>m</sub>",
+      "50 μM"
+     ],
+     [
+      "<i>K</i><sub>i</sub> (free enzyme)",
+      "5.0 μM"
+     ],
+     [
+      "<i>K</i><sub>i</sub>′ (ES)",
+      "20 μM"
+     ],
+     [
+      "[I]",
+      "10 μM"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-reversible-inhibition-1",
+   "unit": "enzyme-kinetics",
+   "topic": "reversible-inhibition",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which kind of inhibitor can be overcome by adding much more substrate?",
+   "options": [
+    "A competitive inhibitor",
+    "An uncompetitive inhibitor",
+    "A noncompetitive inhibitor",
+    "A mixed inhibitor"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Only competition for the free enzyme can be won with more substrate.",
+    "options": [
+     "Right: inhibitor and substrate cannot be bound at once, so the more common one wins.",
+     "It binds ES, and more substrate makes more ES for it to bind.",
+     "It binds ES just as well as free enzyme, so substrate does not push it off.",
+     "It also binds ES, so part of the effect stays."
+    ]
+   }
+  },
+  {
+   "id": "bch-reversible-inhibition-2",
+   "unit": "enzyme-kinetics",
+   "topic": "reversible-inhibition",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What kind of inhibitor is J?",
+   "stimulus": "reversible-inhibition-s1",
+   "options": [
+    "Uncompetitive",
+    "Noncompetitive",
+    "Competitive",
+    "Mixed"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "<i>V</i><sub>max</sub> unchanged means that enough substrate still fills every site.",
+    "options": [
+     "That would lower both numbers by the same factor.",
+     "That would lower <i>V</i><sub>max</sub> and leave <i>K</i><sub>m</sub> alone.",
+     "Right: the apparent <i>K</i><sub>m</sub> goes up and <i>V</i><sub>max</sub> does not change.",
+     "That would lower <i>V</i><sub>max</sub> as well."
+    ]
+   }
+  },
+  {
+   "id": "bch-reversible-inhibition-3",
+   "unit": "enzyme-kinetics",
+   "topic": "reversible-inhibition",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is α, the factor by which J raises the apparent <i>K</i><sub>m</sub>?",
+   "stimulus": "reversible-inhibition-s1",
+   "why": {
+    "correct": "$\\alpha = \\frac{8.0}{2.0} = 4.0$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      8,
+      2
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "That is the difference. α is a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-reversible-inhibition-4",
+   "unit": "enzyme-kinetics",
+   "topic": "reversible-inhibition",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the <i>K</i><sub>i</sub> of J, in μM? Use α = 1 + [I]/<i>K</i><sub>i</sub>.",
+   "stimulus": "reversible-inhibition-s1",
+   "why": {
+    "correct": "$4.0 = 1 + \\frac{6.0}{K_i}$, so $\\frac{6.0}{K_i} = 3.0$ and $K_i = 2.0$ μM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      6,
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "μM",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 1.5,
+      "why": "Take off the 1 first: [I]/Ki is 3.0, not 4.0."
+     },
+     {
+      "value": 18,
+      "why": "Divide the inhibitor concentration by 3.0. Do not multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-reversible-inhibition-5",
+   "unit": "enzyme-kinetics",
+   "topic": "reversible-inhibition",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the rate with 6.0 μM J when the substrate is at 2.0 μM, in nmol per minute?",
+   "stimulus": "reversible-inhibition-s1",
+   "why": {
+    "correct": "$\\frac{120 \\times 2.0}{8.0 + 2.0} = 24$ nmol/min. Without J it would be 60."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mixed",
+     "args": [
+      120,
+      2,
+      2,
+      6,
+      2,
+      null
+     ],
+     "pick": "v"
+    },
+    "prob": false,
+    "unit": "nmol/min",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "That is the rate without J. Use the apparent Km of 8.0 μM."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-reversible-inhibition-6",
+   "unit": "enzyme-kinetics",
+   "topic": "reversible-inhibition",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "With J still at 6.0 μM, the substrate is raised from 2.0 to 800 μM. What happens?",
+   "stimulus": "reversible-inhibition-s1",
+   "options": [
+    "The rate stays near 24, since J is still bound",
+    "The rate comes close to 120",
+    "The rate rises to 60 and stops there",
+    "The rate falls, since more ES gives J more to bind"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A competitive inhibitor loses at high substrate.",
+    "options": [
+     "At 800 μM the substrate pushes nearly all of the J off.",
+     "Right: 800 μM is 100 times the apparent <i>K</i><sub>m</sub>, so 99% of the sites hold substrate.",
+     "60 was the rate without J at 2.0 μM. The maximum is 120.",
+     "J does not bind ES. That would be uncompetitive."
+    ]
+   }
+  },
+  {
+   "id": "bch-reversible-inhibition-7",
+   "unit": "enzyme-kinetics",
+   "topic": "reversible-inhibition",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Where does L bind?",
+   "stimulus": "reversible-inhibition-s2",
+   "options": [
+    "To the free enzyme alone",
+    "To the free enzyme and to ES equally well",
+    "To the substrate, before it meets the enzyme",
+    "To the ES complex"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "L traps ES. Less ES reacts, so <i>V</i><sub>max</sub> falls. E and S are pulled toward ES, so <i>K</i><sub>m</sub> falls too.",
+    "options": [
+     "That would raise the apparent <i>K</i><sub>m</sub> and leave <i>V</i><sub>max</sub> alone.",
+     "That would leave <i>K</i><sub>m</sub> at 2.0 μM.",
+     "That would lower the free substrate, not the maximum rate.",
+     "Right: both constants fall by the same factor of 3, the mark of an uncompetitive inhibitor."
+    ]
+   }
+  },
+  {
+   "id": "bch-reversible-inhibition-8",
+   "unit": "enzyme-kinetics",
+   "topic": "reversible-inhibition",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is <i>K</i><sub>i</sub>′ for L, in μM? Use α′ = 1 + [I]/<i>K</i><sub>i</sub>′.",
+   "stimulus": "reversible-inhibition-s2",
+   "why": {
+    "correct": "$\\alpha' = \\frac{120}{40} = 3.0$. Then $\\frac{30}{K_i'} = 2.0$, so $K_i' = 15$ μM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      30,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "μM",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "Take off the 1 first: 30 divided by the constant is 2.0, not 3.0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-reversible-inhibition-9",
+   "unit": "enzyme-kinetics",
+   "topic": "reversible-inhibition",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At which substrate concentration does L slow the enzyme by the largest factor?",
+   "stimulus": "reversible-inhibition-s2",
+   "options": [
+    "At 200 μM, where nearly all enzyme is ES",
+    "At 0.02 μM, where 99% of the enzyme is free",
+    "At 2.0 μM, where half of the sites are full",
+    "At any of them, by the same factor"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "More substrate makes an uncompetitive inhibitor work better. It is the reverse of competition.",
+    "options": [
+     "Right: L can bind nothing but ES, so its full threefold effect shows there.",
+     "There is almost no ES to bind, so L does next to nothing.",
+     "The factor there is 2, less than the full 3.",
+     "That describes a noncompetitive inhibitor."
+    ]
+   }
+  },
+  {
+   "id": "bch-reversible-inhibition-10",
+   "unit": "enzyme-kinetics",
+   "topic": "reversible-inhibition",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "On a Lineweaver-Burk plot, how do the lines with and without L look?",
+   "stimulus": "reversible-inhibition-s2",
+   "options": [
+    "They meet on the upright axis",
+    "They meet on the horizontal axis",
+    "They are parallel",
+    "They cross to the right of the upright axis"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "$\\frac{2.0}{120} = \\frac{0.67}{40}$: equal slopes.",
+    "options": [
+     "That needs the same <i>V</i><sub>max</sub>, as with a competitive inhibitor.",
+     "That needs the same <i>K</i><sub>m</sub>, as with a noncompetitive inhibitor.",
+     "Right: the slope is <i>K</i><sub>m</sub>/<i>V</i><sub>max</sub>, and both fell threefold.",
+     "Real inhibitor patterns meet on or to the left of the axis, or not at all."
+    ]
+   }
+  },
+  {
+   "id": "bch-reversible-inhibition-11",
+   "unit": "enzyme-kinetics",
+   "topic": "reversible-inhibition",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the apparent <i>V</i><sub>max</sub>, in units?",
+   "stimulus": "reversible-inhibition-s3",
+   "why": {
+    "correct": "$\\alpha' = 1 + \\frac{10}{20} = 1.5$, and $\\frac{200}{1.5} = 133$ units."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mixed",
+     "args": [
+      200,
+      50,
+      50,
+      10,
+      5,
+      20
+     ],
+     "pick": "vmaxApp"
+    },
+    "prob": false,
+    "unit": "units",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        200,
+        3
+       ]
+      },
+      "why": "That uses α, the factor for free enzyme. At full sites only ES counts, so use α′."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-reversible-inhibition-12",
+   "unit": "enzyme-kinetics",
+   "topic": "reversible-inhibition",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the apparent <i>K</i><sub>m</sub>, in μM?",
+   "stimulus": "reversible-inhibition-s3",
+   "why": {
+    "correct": "$\\alpha = 1 + \\frac{10}{5.0} = 3.0$. The apparent <i>K</i><sub>m</sub> is $\\frac{\\alpha K_m}{\\alpha'} = \\frac{3.0 \\times 50}{1.5} = 100$ μM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mixed",
+     "args": [
+      200,
+      50,
+      50,
+      10,
+      5,
+      20
+     ],
+     "pick": "kmApp"
+    },
+    "prob": false,
+    "unit": "μM",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 150,
+      "why": "That leaves out α′. Binding to ES pulls the apparent Km down again."
+     },
+     {
+      "value": 25,
+      "why": "That is upside down: α goes on top and α′ below."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-reversible-inhibition-13",
+   "unit": "enzyme-kinetics",
+   "topic": "reversible-inhibition",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What percent of the uninhibited rate is left when the substrate is at 50 μM?",
+   "stimulus": "reversible-inhibition-s3",
+   "why": {
+    "correct": "With inhibitor: $\\frac{200 \\times 50}{3.0 \\times 50 + 1.5 \\times 50} = \\frac{10000}{225} = 44$ units. Without it: 100 units. So 44% is left."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "mixed",
+       "args": [
+        200,
+        50,
+        50,
+        10,
+        5,
+        20
+       ],
+       "pick": "v"
+      },
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        100,
+        1.5
+       ]
+      },
+      "why": "That is the share left at very high substrate. At 50 μM half of the enzyme is free, and α counts too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-reversible-inhibition-14",
+   "unit": "enzyme-kinetics",
+   "topic": "reversible-inhibition",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The substrate is raised until the sites are full. What happens to the inhibition?",
+   "stimulus": "reversible-inhibition-s3",
+   "options": [
+    "It disappears, as with a competitive inhibitor",
+    "It gets weaker but stays: the rate levels off at 133",
+    "It gets stronger, as with an uncompetitive inhibitor",
+    "It stays the same, as with a noncompetitive inhibitor"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare <i>K</i><sub>i</sub> and <i>K</i><sub>i</sub>′. The smaller one tells you where the inhibitor would rather bind.",
+    "options": [
+     "The inhibitor still binds ES, so the rate cannot get back to 200.",
+     "Right: the part from free enzyme goes away, and the part from ES remains.",
+     "This inhibitor prefers free enzyme, so filling the sites weakens it.",
+     "That needs <i>K</i><sub>i</sub> and <i>K</i><sub>i</sub>′ to be equal."
+    ]
+   }
+  },
+  {
+   "id": "bch-reversible-inhibition-15",
+   "unit": "enzyme-kinetics",
+   "topic": "reversible-inhibition",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A competitive inhibitor has a <i>K</i><sub>i</sub> of 0.40 μM. Write the setup for α at 2.0 μM of inhibitor. Then give the number.",
+   "why": {
+    "correct": "$\\alpha = 1 + \\frac{[I]}{K_i} = 1 + \\frac{2.0}{0.40} = 6.0$."
+   },
+   "setup": {
+    "answer": "1 + 2.0/0.40",
+    "mistakes": [
+     {
+      "expr": "1 + 0.40/2.0",
+      "why": "Upside down: more inhibitor must give a larger α."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       1,
+       {
+        "fn": "div",
+        "args": [
+         2,
+         0.4
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "bch-reversible-inhibition-16",
+   "unit": "enzyme-kinetics",
+   "topic": "reversible-inhibition",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For a competitive inhibitor, IC50 = <i>K</i><sub>i</sub>(1 + [S]/<i>K</i><sub>m</sub>). A drug has a <i>K</i><sub>i</sub> of 0.20 μM. What is its IC50 in a test with [S] at 3 times <i>K</i><sub>m</sub>, in μM?",
+   "why": {
+    "correct": "$0.20 \\times (1 + 3) = 0.80$ μM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.2,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "μM",
+    "askUnit": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "value": 0.6,
+      "why": "Do not forget the 1 in the brackets."
+     },
+     {
+      "value": 0.2,
+      "why": "The two are equal only when there is almost no substrate."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-reversible-inhibition-17",
+   "unit": "enzyme-kinetics",
+   "topic": "reversible-inhibition",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Lab 1 reports an IC50 of 0.4 μM for a competitive drug and lab 2 reports 2.0 μM for the same drug and enzyme. Both worked carefully. What is the likely reason?",
+   "options": [
+    "Lab 1 used much more enzyme than lab 2",
+    "The drug has two different values of <i>K</i><sub>i</sub>",
+    "Lab 2 measured for a shorter time",
+    "Lab 2 used a higher substrate concentration"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "<i>K</i><sub>i</sub> belongs to the enzyme and the drug. IC50 belongs to one experiment.",
+    "options": [
+     "In these tests the enzyme is far below the inhibitor, so its amount hardly matters.",
+     "One drug and one enzyme under the same conditions have one <i>K</i><sub>i</sub>.",
+     "Initial rates give the same percent of inhibition over any short time.",
+     "Right: more substrate competes harder, so more drug is needed."
+    ]
+   }
+  },
+  {
+   "id": "bch-reversible-inhibition-18",
+   "unit": "enzyme-kinetics",
+   "topic": "reversible-inhibition",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Match the pattern of the lines to the inhibitor.",
+   "why": {
+    "correct": "Upright axis: <i>V</i><sub>max</sub>. Horizontal axis: <i>K</i><sub>m</sub>. Where the lines meet, that constant is unchanged."
+   },
+   "specific": {
+    "frame": "Lines that meet on the upright axis: ___. Lines that never meet: ___. Lines that meet on the horizontal axis: ___.",
+    "slots": {
+     "a": {
+      "label": "Upright axis",
+      "options": [
+       "competitive",
+       "uncompetitive",
+       "noncompetitive"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Its lines are parallel.",
+       "2": "It changes <i>V</i><sub>max</sub>, so the crossing on the upright axis moves."
+      }
+     },
+     "b": {
+      "label": "Never meet",
+      "options": [
+       "uncompetitive",
+       "competitive",
+       "mixed"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Its lines share 1/<i>V</i><sub>max</sub>.",
+       "2": "Its lines meet to the left of the upright axis."
+      }
+     },
+     "c": {
+      "label": "Horizontal axis",
+      "options": [
+       "noncompetitive",
+       "competitive",
+       "uncompetitive"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It changes the apparent <i>K</i><sub>m</sub>, so the crossing on the horizontal axis moves.",
+       "2": "It lowers the apparent <i>K</i><sub>m</sub>, so that crossing moves left."
+      }
+     }
+    },
+    "model": "Lines that meet on the upright axis mean a competitive inhibitor, parallel lines an uncompetitive one, and lines that meet on the horizontal axis a noncompetitive one."
+   }
+  },
+  {
+   "id": "bch-reversible-inhibition-19",
+   "unit": "enzyme-kinetics",
+   "topic": "reversible-inhibition",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statement about a pure noncompetitive inhibitor is right? Select all that apply.",
+   "options": [
+    "It binds at the place where the substrate binds",
+    "It can be overcome with enough substrate",
+    "It lowers the rate by the same factor at low and at high substrate",
+    "It raises the apparent <i>K</i><sub>m</sub>"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "It is as if part of the enzyme had been taken out of the tube.",
+    "options": [
+     "Not right: then it could not bind ES as well.",
+     "Not right: the apparent <i>V</i><sub>max</sub> is lower at any substrate concentration.",
+     "Right: α and α′ are equal, so the factor does not depend on [S].",
+     "Not right: with α = α′ the apparent <i>K</i><sub>m</sub> stays the same."
+    ]
+   }
+  }
+ ]
+}

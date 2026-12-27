@@ -1,0 +1,72 @@
+{
+ "topic": "reversible-inhibition",
+ "hook": "Many drugs work by sitting in the active site of one enzyme, where its natural substrate should go. Others bind a different spot, and then flooding the enzyme with substrate does not help it escape. Two numbers from a rate experiment tell the two apart.",
+ "prereq": [
+  {
+   "q": "What does the crossing point on the upright axis of a Lineweaver-Burk plot give you?",
+   "options": [
+    "1/Vmax",
+    "−1/Km",
+    "The slope"
+   ],
+   "correct": 0,
+   "why": "If two lines cross there at the same point, the maximum rate has not changed.",
+   "review": "lineweaver-burk"
+  },
+  {
+   "q": "What does a dissociation constant of 2 μM tell you about an inhibitor?",
+   "options": [
+    "Half of the sites are filled at 2 μM of free inhibitor",
+    "The enzyme slows down by 2 μM",
+    "2 μM of enzyme is needed"
+   ],
+   "correct": 0,
+   "why": "Inhibition constants are dissociation constants.",
+   "review": "binding-equilibria"
+  }
+ ],
+ "figure": {
+  "figure": "reversible-inhibition-lines",
+  "caption": "Where the lines meet tells you what has not changed."
+ },
+ "chain": [
+  {
+   "cause": "The inhibitor binds free enzyme",
+   "effect": "less enzyme is open to substrate: the apparent <i>K</i><sub>m</sub> rises by α"
+  },
+  {
+   "cause": "It binds ES",
+   "effect": "trapped ES makes no product: the apparent <i>V</i><sub>max</sub> falls by α′"
+  },
+  {
+   "cause": "Substrate is added",
+   "effect": "free enzyme turns into ES"
+  },
+  {
+   "cause": "If the inhibitor binds free enzyme alone",
+   "effect": "substrate wins and the inhibition disappears"
+  }
+ ],
+ "ideas": [
+  "α = 1 + [I]/<i>K</i><sub>i</sub>, for free enzyme. α′ = 1 + [I]/<i>K</i><sub>i</sub>′, for ES.",
+  "<i>v</i><sub>0</sub> = <i>V</i><sub>max</sub>[S]/(α<i>K</i><sub>m</sub> + α′[S])",
+  "<b>Competitive:</b> α alone. <i>V</i><sub>max</sub> same, <i>K</i><sub>m</sub> up.",
+  "<b>Uncompetitive:</b> α′ alone. Both down by the same factor.",
+  "<b>Mixed:</b> both. <i>V</i><sub>max</sub> down, and <i>K</i><sub>m</sub> up if <i>K</i><sub>i</sub> is the smaller one. <b>Noncompetitive:</b> α = α′, so <i>K</i><sub>m</sub> stays."
+ ],
+ "misconception": {
+  "wrong": "A noncompetitive inhibitor is any inhibitor that binds outside the active site.",
+  "right": "The names describe how the rates change. An inhibitor bound at a distant site is still competitive if it and the substrate cannot be bound at the same time."
+ },
+ "check": [
+  "bch-reversible-inhibition-1",
+  "bch-reversible-inhibition-2",
+  "bch-reversible-inhibition-4",
+  "bch-reversible-inhibition-7",
+  "bch-reversible-inhibition-9",
+  "bch-reversible-inhibition-16",
+  "bch-reversible-inhibition-18",
+  "bch-reversible-inhibition-19"
+ ],
+ "summary": "Ask two questions: does the inhibitor bind free enzyme, and does it bind ES? Binding to free enzyme multiplies <i>K</i><sub>m</sub> by α. Binding to ES multiplies [S] in the bottom of the equation by α′, which lowers both constants. Competitive, uncompetitive and mixed inhibitors are the three answers."
+}
