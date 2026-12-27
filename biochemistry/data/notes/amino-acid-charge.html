@@ -1,0 +1,61 @@
+<p>Newborn babies in many countries have a few drops of blood taken from the heel. Labs measure the amino acids in those drops to find rare inherited diseases early. Doing so means telling very similar small molecules apart, and charge is one of the best handles. This topic shows how to work out the charge of any amino acid at any pH.</p>
+
+<h2>Add up the groups</h2>
+<p>An <b>ionizable group</b> is one that can gain or lose a proton. Each free amino acid has two of them on its α-carbon, and seven of the twenty have a third in the side chain.</p>
+<p>Use the course values: 2.2 and 9.5 for the shared groups, and for the side chains D 3.7, E 4.2, H 6.0, C 8.2, Y 10.1, K 10.5 and R 12.5.</p>
+<table class="compare">
+<thead><tr><th>Kind of group</th><th>With its proton</th><th>Without its proton</th></tr></thead>
+<tbody>
+<tr><th>Acid type: COOH, SH, tyrosine OH</th><td>0</td><td>−1</td></tr>
+<tr><th>Amine type: amino groups, H, K, R</th><td>+1</td><td>0</td></tr>
+</tbody>
+</table>
+<p>If the pH is more than about 2 units away from a p<i>K</i><sub>a</sub>, treat the group as fully one or the other. If it is closer, use a fraction.</p>
+<div class="worked">
+<p><b>Worked problem: the charge of histidine at pH 6.5.</b></p>
+<p><b>1. Carboxyl group, 2.2.</b> The pH is far above it: −1.</p>
+<p><b>2. Amino group, 9.5.</b> The pH is 3 units below it: +1.</p>
+<p><b>3. Side chain, 6.0.</b> The pH is 0.5 above it. The share that still holds its proton is $\frac{1}{1 + 10^{6.5 - 6.0}} = \frac{1}{4.16} = 0.24$, so this group adds +0.24.</p>
+<p><b>4. Add.</b> −1 + 1 + 0.24 = +0.24.</p>
+</div>
+<p>No single molecule has a charge of +0.24. At any instant about a quarter of the molecules are +1 and the rest are 0. Protons hop on and off so fast that the average is what you observe.</p>
+
+<h2>The isoelectric point</h2>
+<p>The <b>isoelectric point</b>, or <b>pI</b>, is the pH at which the average charge is zero. To find it, follow the molecule from low pH to high pH.</p>
+<figure id="fig-asp" data-fig="amino-acid-charge-aspartate"><figcaption>Four forms, three steps. The zero form, in yellow, lies between the steps at 2.2 and 3.7.</figcaption></figure>
+<ol>
+<li>Start with every proton on, and add up the charge.</li>
+<li>Take protons off one at a time, lowest p<i>K</i><sub>a</sub> first. Each step lowers the charge by one.</li>
+<li>Find the form with charge zero.</li>
+<li>Average the p<i>K</i><sub>a</sub> before it and the p<i>K</i><sub>a</sub> after it.</li>
+</ol>
+<div class="worked">
+<p><b>Worked problem: the pI of arginine.</b> The values are 2.2, 9.5 and 12.5.</p>
+<p><b>1. All protons on.</b> COOH is 0, the amino group is +1, and the side chain is +1. Total +2.</p>
+<p><b>2. Take them off.</b> +2 to +1 at 2.2. +1 to 0 at 9.5. 0 to −1 at 12.5.</p>
+<p><b>3. The zero form</b> lies between 9.5 and 12.5.</p>
+<p><b>4. Average.</b> $pI = \frac{9.5 + 12.5}{2} = 11.0$.</p>
+<p><b>5. Check at pH 11.0.</b> Carboxyl −1. Amino group: 1.5 units above its p<i>K</i><sub>a</sub>, so +0.03. Side chain: 1.5 units below its p<i>K</i><sub>a</sub>, so +0.97. The sum is 0.</p>
+</div>
+<p>This gives a quick rule. With an acidic side chain, average the two lowest values. With a basic side chain, average the two highest. With no side chain to count, average the only two. Tyrosine and cysteine behave like acids: their side chains go from 0 to −1, so the pI is again the average of the two lowest values.</p>
+
+<h2>Reading the charge from pH and pI</h2>
+<figure id="fig-curves" data-fig="amino-acid-charge-curves"><figcaption>Curves computed from the course p<i>K</i><sub>a</sub> values. Each step in a curve is one group losing its proton.</figcaption></figure>
+<ul>
+<li><b>pH below the pI:</b> more protons on, positive.</li>
+<li><b>pH above the pI:</b> more protons off, negative.</li>
+<li><b>pH at the pI:</b> zero on average.</li>
+</ul>
+<p>Look at the flat parts. Between pH 5 and 8 aspartate stays at −1 and lysine at +1, because no p<i>K</i><sub>a</sub> is near. Small pH changes there do nothing to their charge. The histidine side chain is the one that changes most in this range.</p>
+<p>In an electric field, positive molecules move toward the negative electrode, and negative ones toward the positive electrode. At its pI a molecule stays where it is. The farther the pH is from the pI, the larger the charge usually is.</p>
+
+<h2>Why the pI matters in the lab</h2>
+<p>With no overall charge, molecules repel each other less, so many amino acids and proteins are least soluble at their pI. Cheese makers use this. Milk protein clumps when the pH falls to about 4.6, the pI of its main proteins, the caseins.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Averaging all three values.</b> Only the two around the zero form count.</li>
+<li><b>Taking the two values that are closest together.</b> That happens to work for aspartate and lysine. For tyrosine it gives 9.8, which is wrong: the zero form lies between 2.2 and 9.5.</li>
+<li><b>Giving tyrosine a positive charge.</b> Its OH is neutral with the proton and negative without it.</li>
+<li><b>Mixing up pI and p<i>K</i><sub>a</sub>.</b> A group has a p<i>K</i><sub>a</sub>. A whole molecule has a pI.</li>
+</ul>

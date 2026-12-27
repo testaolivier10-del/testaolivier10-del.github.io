@@ -1,0 +1,746 @@
+{
+ "stimuli": {
+  "amino-acid-charge-s1": {
+   "kind": "quantitative",
+   "title": "Four amino acids and their p<i>K</i><sub>a</sub> values",
+   "text": "Use these values for free amino acids.",
+   "source": "Typical values at 25 °C, rounded",
+   "table": {
+    "caption": "p<i>K</i><sub>a</sub> values used in this course",
+    "cols": [
+     "Amino acid",
+     "α-carboxyl",
+     "α-amino",
+     "Side chain"
+    ],
+    "rows": [
+     [
+      "Alanine",
+      "2.2",
+      "9.5",
+      "none"
+     ],
+     [
+      "Aspartate",
+      "2.2",
+      "9.5",
+      "3.7"
+     ],
+     [
+      "Histidine",
+      "2.2",
+      "9.5",
+      "6.0"
+     ],
+     [
+      "Lysine",
+      "2.2",
+      "9.5",
+      "10.5"
+     ]
+    ]
+   }
+  },
+  "amino-acid-charge-s2": {
+   "kind": "quantitative",
+   "title": "Spots on wet paper",
+   "text": "A drop with a mixture of four amino acids is placed on the middle of wet paper at pH 6.0, and an electric field is turned on for an hour. The four are alanine, histidine, lysine and glutamate. Assume that the distance depends only on the average charge.",
+   "invented": true,
+   "table": {
+    "caption": "Where the four spots end up (invented data for practice)",
+    "cols": [
+     "Spot",
+     "Distance from the start"
+    ],
+    "rows": [
+     [
+      "1",
+      "40 mm toward the negative electrode"
+     ],
+     [
+      "2",
+      "20 mm toward the negative electrode"
+     ],
+     [
+      "3",
+      "Less than 1 mm"
+     ],
+     [
+      "4",
+      "39 mm toward the positive electrode"
+     ]
+    ]
+   }
+  },
+  "amino-acid-charge-s3": {
+   "kind": "quantitative",
+   "title": "Titrating an unknown amino acid",
+   "text": "You dissolve 2.0 mmol of a pure amino acid in strong acid, so that every group holds its proton. Then you add NaOH. One equivalent is 2.0 mmol. The values are corrected for the free H<sup>+</sup> of the strong acid.",
+   "invented": true,
+   "table": {
+    "caption": "Titration of an unknown amino acid (invented data for practice)",
+    "cols": [
+     "Equivalents of NaOH",
+     "pH"
+    ],
+    "rows": [
+     [
+      "0.5",
+      "2.2"
+     ],
+     [
+      "1.0",
+      "5.9"
+     ],
+     [
+      "1.5",
+      "9.5"
+     ],
+     [
+      "2.0",
+      "10.0"
+     ],
+     [
+      "2.5",
+      "10.5"
+     ],
+     [
+      "3.0",
+      "11.7"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-amino-acid-charge-1",
+   "unit": "amino-acids-peptides",
+   "topic": "amino-acid-charge",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A molecule sits in a solution whose pH equals its isoelectric point. What is true of it?",
+   "options": [
+    "It has lost its charged groups",
+    "It has lost half of the protons it can lose",
+    "Its average charge is zero",
+    "It has a single p<i>K</i><sub>a</sub>, equal to its pI"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "p<i>K</i><sub>a</sub> is about one group. pI is about the whole molecule.",
+    "options": [
+     "An amino acid at its pI usually has a plus and a minus. They cancel.",
+     "That describes one group at its p<i>K</i><sub>a</sub>, not a whole molecule at its pI.",
+     "Right: that is the definition of the pI.",
+     "A molecule has several p<i>K</i><sub>a</sub> values. The pI lies between two of them."
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-charge-2",
+   "unit": "amino-acids-peptides",
+   "topic": "amino-acid-charge",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the pI of aspartate?",
+   "stimulus": "amino-acid-charge-s1",
+   "why": {
+    "correct": "Fully protonated, aspartate is +1. Losing the proton at 2.2 makes it 0, and losing the one at 3.7 makes it −1. The zero form lies between those two: $\\frac{2.2 + 3.7}{2} = 2.95$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pI",
+     "args": [
+      2.2,
+      3.7
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pI",
+       "args": [
+        2.2,
+        9.5
+       ]
+      },
+      "why": "That skips the side chain. By pH 5.85 the side chain has already lost its proton, and the charge is −1."
+     },
+     {
+      "from": {
+       "fn": "mean",
+       "args": [
+        2.2,
+        3.7,
+        9.5
+       ]
+      },
+      "why": "Do not average all three. Use the two values on either side of the zero form."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-charge-3",
+   "unit": "amino-acids-peptides",
+   "topic": "amino-acid-charge",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the pI of lysine?",
+   "stimulus": "amino-acid-charge-s1",
+   "why": {
+    "correct": "Fully protonated, lysine is +2. The steps are +2 to +1 at 2.2, +1 to 0 at 9.5, and 0 to −1 at 10.5. The zero form lies between 9.5 and 10.5, so the pI is 10.0."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pI",
+     "args": [
+      9.5,
+      10.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pI",
+       "args": [
+        2.2,
+        9.5
+       ]
+      },
+      "why": "Between 2.2 and 9.5 the charge is +1, not 0. The side chain still holds its proton."
+     },
+     {
+      "from": {
+       "fn": "mean",
+       "args": [
+        2.2,
+        9.5,
+        10.5
+       ]
+      },
+      "why": "Do not average all three. Use the two values on either side of the zero form."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-charge-4",
+   "unit": "amino-acids-peptides",
+   "topic": "amino-acid-charge",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the average charge of histidine at pH 6.0? Give the sign.",
+   "stimulus": "amino-acid-charge-s1",
+   "why": {
+    "correct": "The carboxyl group is −1, the amino group is +1, and the side chain is at its p<i>K</i><sub>a</sub>, so half of it is charged: $-1 + 1 + 0.5 = +0.5$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "netCharge",
+     "args": [
+      6.0,
+      [
+       2.2
+      ],
+      [
+       9.5,
+       6.0
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 1.5,
+      "why": "The carboxyl group adds −1. Count all three groups."
+     },
+     {
+      "value": 1,
+      "why": "At its pKa, only half of the side chains carry the charge."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-charge-5",
+   "unit": "amino-acids-peptides",
+   "topic": "amino-acid-charge",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "All four are placed in an electric field at pH 6.0. Which one moves toward the positive electrode?",
+   "stimulus": "amino-acid-charge-s1",
+   "options": [
+    "Alanine",
+    "Aspartate",
+    "Histidine",
+    "Lysine"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "pH above the pI: negative. Negative molecules move toward the positive electrode.",
+    "options": [
+     "pH 6.0 is close to its pI of 5.85, so its average charge is almost zero.",
+     "Right: pH 6.0 is far above its pI, so its charge is close to −1.",
+     "Its average charge is about +0.5, so it moves the other way.",
+     "pH 6.0 is far below its pI of 10.0. Its charge is +1."
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-charge-6",
+   "unit": "amino-acids-peptides",
+   "topic": "amino-acid-charge",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which amino acid is spot 2?",
+   "stimulus": "amino-acid-charge-s2",
+   "options": [
+    "Glutamate",
+    "Alanine",
+    "Lysine",
+    "Histidine"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Half the charge, half the distance.",
+    "options": [
+     "It is negative at pH 6.0, so it moves toward the positive electrode.",
+     "Its average charge is almost zero at pH 6.0, so it hardly moves.",
+     "Its charge is +1 at pH 6.0. It is the one that moves twice as far.",
+     "Right: its average charge at pH 6.0 is +0.5, half that of lysine."
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-charge-7",
+   "unit": "amino-acids-peptides",
+   "topic": "amino-acid-charge",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At what pH would histidine stay at the start? Its p<i>K</i><sub>a</sub> values are 2.2, 6.0 and 9.5.",
+   "stimulus": "amino-acid-charge-s2",
+   "why": {
+    "correct": "The charges are +2, +1, 0 and −1. The zero form lies between 6.0 and 9.5: $\\frac{6.0 + 9.5}{2} = 7.75$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pI",
+     "args": [
+      6.0,
+      9.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 6.0,
+      "why": "At pH 6.0 half of the side chains are still charged, so the average charge is +0.5."
+     },
+     {
+      "from": {
+       "fn": "pI",
+       "args": [
+        2.2,
+        9.5
+       ]
+      },
+      "why": "At pH 5.85 more than half of the side chains are charged. Include the side chain."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-charge-8",
+   "unit": "amino-acids-peptides",
+   "topic": "amino-acid-charge",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The run is repeated at pH 3.2. How does glutamate (p<i>K</i><sub>a</sub> 2.2, 4.2 and 9.5) behave now?",
+   "stimulus": "amino-acid-charge-s2",
+   "options": [
+    "It stays near the start",
+    "It moves toward the positive electrode, just as far as before",
+    "It moves as far as lysine did, in the same direction",
+    "It splits into two spots, one for each form"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Work out the pI and compare. At the pI there is no movement.",
+    "options": [
+     "Right: pH 3.2 is its pI, halfway between 2.2 and 4.2.",
+     "It would if the side chain were still negative. At pH 3.2 only a tenth of the side chains are.",
+     "That would need an average charge of +1.",
+     "The forms trade protons far faster than they move, so there is one spot at the average."
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-charge-9",
+   "unit": "amino-acids-peptides",
+   "topic": "amino-acid-charge",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A classmate wants to separate lysine from arginine (p<i>K</i><sub>a</sub> 2.2, 9.5 and 12.5) in the same way. Which pH gives the largest difference in charge?",
+   "stimulus": "amino-acid-charge-s2",
+   "options": [
+    "pH 6.0",
+    "pH 8.0",
+    "pH 11.0",
+    "pH 1.0"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Choose a pH between the two side chain p<i>K</i><sub>a</sub> values, where one side chain has lost its proton and the other still has it.",
+    "options": [
+     "Both have a charge of +1 there, so they move together.",
+     "Both are still very close to +1.",
+     "Right: lysine is close to −0.7 and arginine is close to 0.",
+     "Both are close to +2 there."
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-charge-10",
+   "unit": "amino-acids-peptides",
+   "topic": "amino-acid-charge",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which amino acid is it?",
+   "stimulus": "amino-acid-charge-s3",
+   "options": [
+    "Glutamate",
+    "Lysine",
+    "Histidine",
+    "Alanine"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Read the pH at 0.5, 1.5 and 2.5 equivalents. Those are the three p<i>K</i><sub>a</sub> values.",
+    "options": [
+     "Its three values would be 2.2, 4.2 and 9.5.",
+     "Right: the half-way points are at 2.2, 9.5 and 10.5.",
+     "Its three values would be 2.2, 6.0 and 9.5.",
+     "It has two groups, so it would be finished after 2 equivalents."
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-charge-11",
+   "unit": "amino-acids-peptides",
+   "topic": "amino-acid-charge",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many mmol of NaOH bring the 2.0 mmol of amino acid to its pI?",
+   "stimulus": "amino-acid-charge-s3",
+   "why": {
+    "correct": "Fully protonated lysine is +2. Taking off 2 protons for each molecule makes the average charge 0: $2 \\times 2.0 = 4.0$ mmol. The pH there is 10.0."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      2.0
+     ]
+    },
+    "prob": false,
+    "unit": "mmol",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 2.0,
+      "why": "After one equivalent the charge is +1. A second proton has to come off."
+     },
+     {
+      "value": 3.0,
+      "why": "At 1.5 equivalents the pH equals a pKa, and the average charge is +0.5."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-charge-12",
+   "unit": "amino-acids-peptides",
+   "topic": "amino-acid-charge",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the average charge after 2.5 equivalents?",
+   "stimulus": "amino-acid-charge-s3",
+   "options": [
+    "+0.5",
+    "0",
+    "−0.5",
+    "−1"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Each equivalent of base takes one positive charge away from the total.",
+    "options": [
+     "That is the charge after 1.5 equivalents.",
+     "That is the charge after 2.0 equivalents.",
+     "Right: start at +2 and take away 2.5 protons for each molecule.",
+     "That is the charge after 3.0 equivalents, when all three protons are gone."
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-charge-13",
+   "unit": "amino-acids-peptides",
+   "topic": "amino-acid-charge",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "Lysine is in a solution at pH 9.5. Its amino group has p<i>K</i><sub>a</sub> 9.5, its side chain has p<i>K</i><sub>a</sub> 10.5, and the carboxyl group is fully negative. Write the setup for the average charge. Then give the value.",
+   "why": {
+    "correct": "Amino group: half charged, +0.5. Side chain: $\\frac{1}{1 + 10^{9.5 - 10.5}} = 0.91$. Carboxyl group: −1. Total: +0.41."
+   },
+   "setup": {
+    "answer": "0.5 + 1/(1 + 10^(9.5 - 10.5)) - 1",
+    "mistakes": [
+     {
+      "expr": "0.5 + 1/(1 + 10^(10.5 - 9.5)) - 1",
+      "why": "That uses the share of the side chain without its proton. For an amine, the charged form is the one with the proton."
+     },
+     {
+      "expr": "0.5 + 1/(1 + 10^(9.5 - 10.5)) + 1",
+      "why": "The carboxyl group is negative, so its charge is subtracted."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "netCharge",
+      "args": [
+       9.5,
+       [
+        2.2
+       ],
+       [
+        9.5,
+        10.5
+       ]
+      ]
+     },
+     "prob": false,
+     "tol": 0.01
+    }
+   }
+  },
+  {
+   "id": "bch-amino-acid-charge-14",
+   "unit": "amino-acids-peptides",
+   "topic": "amino-acid-charge",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the average charge of alanine (p<i>K</i><sub>a</sub> 2.2 and 9.5) at pH 9.5? Give the sign.",
+   "why": {
+    "correct": "The carboxyl group is −1. Half of the amino groups are +1, which adds +0.5. The total is −0.5."
+   },
+   "numeric": {
+    "from": {
+     "fn": "netCharge",
+     "args": [
+      9.5,
+      [
+       2.2
+      ],
+      [
+       9.5
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "Zero is the charge near the pI of 5.85. Here half of the amino groups have lost their charge."
+     },
+     {
+      "value": 0.5,
+      "why": "That leaves out the −1 of the carboxyl group."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-charge-15",
+   "unit": "amino-acids-peptides",
+   "topic": "amino-acid-charge",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Tyrosine has p<i>K</i><sub>a</sub> values of 2.2 (carboxyl), 9.5 (amino) and 10.1 (side chain, uncharged when it holds its proton). What is its pI?",
+   "why": {
+    "correct": "Fully protonated, tyrosine is +1. At 2.2 it becomes 0 and at 9.5 it becomes −1. The zero form lies between those two: $\\frac{2.2 + 9.5}{2} = 5.85$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pI",
+     "args": [
+      2.2,
+      9.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pI",
+       "args": [
+        9.5,
+        10.1
+       ]
+      },
+      "why": "That is between −1 and −2. The tyrosine side chain goes from 0 to −1, not from +1 to 0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-charge-16",
+   "unit": "amino-acids-peptides",
+   "topic": "amino-acid-charge",
+   "type": "specific",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "An amino acid has a pI of 3.2 and is in blood at pH 7.4. Complete the statement.",
+   "why": {
+    "correct": "High pH, few protons, more negative."
+   },
+   "specific": {
+    "frame": "The pH is ___ the pI, so the average charge is ___. In an electric field the molecule moves toward the ___ electrode.",
+    "slots": {
+     "a": {
+      "label": "pH and pI",
+      "options": [
+       "above",
+       "below"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "7.4 is a higher number than 3.2."
+      }
+     },
+     "b": {
+      "label": "Charge",
+      "options": [
+       "negative",
+       "positive",
+       "zero"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Above the pI, more protons have come off, so the molecule is negative.",
+       "2": "The charge is zero at the pI itself."
+      }
+     },
+     "c": {
+      "label": "Electrode",
+      "options": [
+       "positive",
+       "negative"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Opposite charges attract."
+      }
+     }
+    },
+    "model": "The pH is above the pI, so the average charge is negative. In an electric field the molecule moves toward the positive electrode."
+   }
+  },
+  {
+   "id": "bch-amino-acid-charge-17",
+   "unit": "amino-acids-peptides",
+   "topic": "amino-acid-charge",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about the pI are right? Select all that apply.",
+   "options": [
+    "Many amino acids and proteins dissolve least well at their pI",
+    "An amino acid with an acidic side chain has a pI above 7",
+    "Raising the pH through the pI turns the average charge from positive to negative",
+    "The pI is the average of the full list of p<i>K</i><sub>a</sub> values"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Below the pI: positive. Above it: negative.",
+    "options": [
+     "Right: with no overall charge, the molecules repel one another less and clump more easily.",
+     "Not right: acidic side chains lower the pI. For aspartate it is 2.95.",
+     "Right: protons come off as the pH rises.",
+     "Not right: use only the two on either side of the zero form."
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-charge-18",
+   "unit": "amino-acids-peptides",
+   "topic": "amino-acid-charge",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Cysteine has p<i>K</i><sub>a</sub> values of 2.2, 8.2 (side chain) and 9.5. A student gets a pI of 8.85 by averaging the two highest values. Which check shows the mistake?",
+   "options": [
+    "The pI of an amino acid should come out below 7",
+    "The three values add up to 19.9, not to 14",
+    "The side chain has a sulfur, so it has no charge",
+    "At pH 8.85 the charge is about −1, not 0"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Always test your pI: add up the charges at that pH. The right value is $\\frac{2.2 + 8.2}{2} = 5.2$.",
+    "options": [
+     "Lysine has a pI of 10.0, so this is not a safe check.",
+     "No rule ties the sum of p<i>K</i><sub>a</sub> values to 14.",
+     "Its thiol loses a proton at high pH and becomes negative.",
+     "Right: the carboxyl is −1, most thiols are S<sup>−</sup>, and most amino groups are still +1."
+    ]
+   }
+  }
+ ]
+}
