@@ -670,7 +670,7 @@
     }
     function paintParent(){
       var g = G, out = [], w = st.w, d = st.d, P = D.parentStyle(w, d), k = g.kitchen, ph = g.ph, fl = k[3] - (ph ? 26 : 40);
-      var hh = Math.min(k[3] * (ph ? 0.6 : 0.58), k[2] * 0.6), px = k[0] + k[2] * 0.3, tx2 = k[0] + k[2] * 0.68;
+      var hh = Math.min(k[3] * (ph ? 0.6 : 0.58), k[2] * 0.6, ph ? k[3] - 26 - 96 : 9999), px = k[0] + k[2] * 0.3, tx2 = k[0] + k[2] * 0.68;
       // the table
       out.push('<rect class="dv2-table" x="' + r1(k[0] + k[2] * 0.36) + '" y="' + r1(fl - hh * 0.42) + '" width="' + r1(k[2] * 0.24) + '" height="10" rx="3"/><line class="dv2-tleg" x1="' + r1(k[0] + k[2] * 0.48) + '" y1="' + r1(fl - hh * 0.42) + '" x2="' + r1(k[0] + k[2] * 0.48) + '" y2="' + r1(fl) + '"/>');
       out.push(person({ x: px, y: fl, h: hh, age: 42, skin: SKIN[0], hair: '#6B4A2E', hairStyle: 'bun', shirt: 'var(--dv-shirt2)', pose: P.id === 'uninvolved' ? 'phone' : P.id === 'authoritarian' ? 'point' : P.id === 'permissive' ? 'reach' : 'hold', facing: 1, face: P.warm ? 'smile' : 'neutral',

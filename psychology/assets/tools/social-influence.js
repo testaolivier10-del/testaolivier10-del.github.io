@@ -721,7 +721,7 @@
       o.push('<rect class="si-table" x="' + r1(pbx - 10) + '" y="' + r1(pby + pbw * 0.36) + '" width="' + r1(pbw + 20) + '" height="10" rx="3"/><rect class="si2-pegb" x="' + r1(pbx) + '" y="' + r1(pby) + '" width="' + r1(pbw) + '" height="' + r1(pbw * 0.36) + '" rx="4"/>');
       for(var r = 0; r < 3; r++) for(var c = 0; c < 8; c++) o.push('<rect class="si2-peg" x="' + r1(pbx + 8 + c * (pbw - 16) / 8) + '" y="' + r1(pby + 6 + r * pbw * 0.1) + '" width="' + r1(pbw * 0.05) + '" height="' + r1(pbw * 0.05) + '" transform="rotate(' + ((r + c) % 2 ? 45 : 0) + ' ' + r1(pbx + 8 + c * (pbw - 16) / 8 + pbw * 0.025) + ' ' + r1(pby + 6 + r * pbw * 0.1 + pbw * 0.025) + ')"/>');
       o.push(person({ x: tx, y: floor, h: hh, age: 20, skin: SKIN[1], hair: '#3B2A20', shirt: 'var(--cink)', seat: 1, pose: 'sit', facing: 1, face: 'neutral' }));
-      o.push(txt(pbx + pbw / 2 + 14, pby - 10, 'An hour of turning pegs', 'si2-note', 'middle', 12));
+      o.push(txt(pbx + pbw / 2 + (G.ph ? -4 : 14), pby - 10, G.ph ? 'An hour of pegs' : 'An hour of turning pegs', 'si2-note', 'middle', 12));
       // then: telling the next student it was fun (or not)
       var sx = S.x + S.w * 0.7, lie = clamp(pay, 0, 1);
       o.push(person({ x: sx, y: floor, h: hh, age: 20, skin: SKIN[1], hair: '#3B2A20', shirt: 'var(--cink)', pose: 'stand', facing: 1, face: 'worried', prop: kNow > 0 ? function(p){ return '<rect class="si2-bill" x="' + r1(p.far[0] - p.HH * 1.0) + '" y="' + r1(p.far[1] - p.HH * 0.25) + '" width="' + r1(p.HH * 0.95) + '" height="' + r1(p.HH * 0.48) + '" rx="2"/>' + txt(p.far[0] - p.HH * 1.12, p.far[1] + p.HH * 0.1, kNow === 1 ? '$1' : '$20', 'si2-money', 'end', 15); } : null }));
