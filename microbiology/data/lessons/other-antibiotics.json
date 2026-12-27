@@ -1,0 +1,71 @@
+{
+ "topic": "other-antibiotics",
+ "hook": "Your ribosomes and those of a bacterium do the same job, letter by letter. Yet a drug can stall one and leave the other running. The difference is a few atoms in the right place.",
+ "prereq": [
+  {
+   "q": "Which ribosomes does the cytoplasm of a bacterium have?",
+   "options": [
+    "70S",
+    "80S",
+    "90S"
+   ],
+   "correct": 0,
+   "why": "Bacterial ribosomes are 70S. Those in our cytoplasm are 80S.",
+   "review": "bacterial-cytoplasm"
+  },
+  {
+   "q": "Why does penicillin do nothing to human cells directly?",
+   "options": [
+    "They have no peptidoglycan",
+    "They pump it out",
+    "They are too small"
+   ],
+   "correct": 0,
+   "why": "No wall, no target.",
+   "review": "cell-wall-antibiotics"
+  }
+ ],
+ "figure": {
+  "figure": "ribosome-drug-sites",
+  "caption": "Four drugs, four places. Which step does each one stop?"
+ },
+ "chain": [
+  {
+   "cause": "A drug fits the bacterial ribosome",
+   "effect": "protein making stops or goes wrong, and ours goes on"
+  },
+  {
+   "cause": "A fluoroquinolone traps gyrase on cut DNA",
+   "effect": "the copying of DNA stops, and the breaks can kill the cell"
+  },
+  {
+   "cause": "Rifampin blocks RNA polymerase",
+   "effect": "no new mRNA is made, and protein making fades as well"
+  },
+  {
+   "cause": "A sulfonamide takes the place of PABA",
+   "effect": "folate runs out, and with it the bases for DNA and RNA"
+  }
+ ],
+ "ideas": [
+  "Ribosome: <b>tetracyclines</b> and <b>aminoglycosides</b> on the small subunit, <b>macrolides</b> and chloramphenicol on the large one.",
+  "DNA: <b>fluoroquinolones</b> trap <b>gyrase</b>. RNA: <b>rifampin</b> blocks RNA polymerase.",
+  "Folate: <b>sulfonamides</b> and trimethoprim block two steps of one pathway.",
+  "Two drugs that do far more together than alone show <b>synergy</b>."
+ ],
+ "misconception": {
+  "wrong": "Drugs that block the ribosome have no effect on human cells.",
+  "right": "They hardly touch 80S ribosomes, but mitochondria have ribosomes that resemble bacterial ones. Some side effects come from there."
+ },
+ "check": [
+  "mbi-other-antibiotics-1",
+  "mbi-other-antibiotics-2",
+  "mbi-other-antibiotics-3",
+  "mbi-other-antibiotics-4",
+  "mbi-other-antibiotics-9",
+  "mbi-other-antibiotics-10",
+  "mbi-other-antibiotics-11",
+  "mbi-other-antibiotics-16"
+ ],
+ "summary": "Many antibiotics work inside the cell. Some jam the 70S ribosome at different steps, fluoroquinolones trap the enzymes that untwist DNA, and rifampin blocks RNA polymerase. Sulfonamides and trimethoprim cut off folate at two steps, and together they show synergy. To find out what a drug hits, see which kind of synthesis stops first."
+}

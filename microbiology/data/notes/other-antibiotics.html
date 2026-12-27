@@ -1,0 +1,51 @@
+<p>A lab has a new compound that stops bacteria, and nobody knows how. So the lab feeds the cells four labeled building blocks: an amino acid, a piece of RNA, a piece of DNA and a wall sugar. Then it adds the compound and watches which label stops going in first. Ten minutes later the answer is on the screen. Protein making has stopped, and the rest goes on.</p>
+
+<h2>Jamming the ribosome</h2>
+<p>All cells make protein on ribosomes. Bacteria have the 70S type, with a small (30S) and a large (50S) subunit. The ribosomes in our cytoplasm are 80S. They do the same work with slightly different parts, and that is enough for a drug to tell them apart.</p>
+<figure id="fig-ribosome" data-fig="ribosome-drug-sites"><figcaption>The dashed outline is the place where the next tRNA has to dock.</figcaption></figure>
+<table class="compare">
+<thead><tr><th>Drug group</th><th>Subunit</th><th>What goes wrong</th><th>Kill or stop?</th></tr></thead>
+<tbody>
+<tr><th>Aminoglycosides (gentamicin)</th><td>Small</td><td>The mRNA is misread, and faulty proteins are made</td><td>Usually kill</td></tr>
+<tr><th>Tetracyclines (doxycycline)</th><td>Small</td><td>New tRNAs can't dock</td><td>Usually stop</td></tr>
+<tr><th>Macrolides (azithromycin)</th><td>Large</td><td>The growing protein gets stuck in the tunnel</td><td>Usually stop</td></tr>
+<tr><th>Chloramphenicol</th><td>Large</td><td>The peptide bond isn't made</td><td>Usually stop</td></tr>
+</tbody>
+</table>
+<p>The ribosomes in our mitochondria are closer to the bacterial type. That is one source of side effects. Chloramphenicol, for example, can harm the bone marrow, so it is rarely used where there are other choices. Aminoglycosides have another limit. Bacteria need oxygen-based respiration to take them in, so they don't work on anaerobes.</p>
+
+<h2>Blocking DNA and RNA</h2>
+<p>Bacterial DNA is tightly twisted. To copy it, the cell uses <b>DNA gyrase</b>, an enzyme that cuts both strands, passes DNA through the gap and joins the ends again. <b>Fluoroquinolones</b> such as ciprofloxacin catch gyrase, or its relative topoisomerase IV, right after the cut. The ends stay open, and the broken DNA can kill the cell.</p>
+<p><b>Rifampin</b> blocks bacterial RNA polymerase. No new mRNA appears, and since bacterial mRNA lasts just minutes, protein making fades soon after. Rifampin is a key drug against tuberculosis, always as part of a combination.</p>
+<div class="worked">
+<p><b>Worked problem: naming the target.</b> With compound T, the speed of synthesis after 5 minutes is: protein 97%, RNA 96%, DNA 8%, wall 95%. After 40 minutes all four are below 30%. Where does it act?</p>
+<p><b>1. Look at the early time.</b> DNA is the only column that has fallen.</p>
+<p><b>2. Read the late time with care.</b> Dying cells slow down everything, so the 40 minute numbers don't point to a target.</p>
+<p><b>3. Conclusion:</b> it blocks the copying of DNA. Gyrase is a good candidate, and the next test would use the purified enzyme.</p>
+</div>
+
+<h2>Cutting off folate</h2>
+<p>Cells need folate to make the bases of DNA and RNA. We get it from food. Most bacteria can't take it in, so they build their own from a small ring molecule called PABA. A <b>sulfonamide</b> looks so much like PABA that it sits in the enzyme's slot and blocks it.</p>
+<figure id="fig-paba" data-fig="sulfonamide-paba-lookalike"><figcaption>One slot, two molecules. Trimethoprim blocks a later step of the same pathway.</figcaption></figure>
+<p>Because the two compete, a lot of PABA can push the drug aside. Trimethoprim blocks the last step. We have an enzyme for that step too, but the drug fits the bacterial version far better.</p>
+
+<h2>When two drugs beat the sum</h2>
+<p>Sulfonamide and trimethoprim are given together. Each alone only slows the pathway. Together they shut it down. That is <b>synergy</b>. To measure it, compare how much of each drug you need in the pair and alone, and add the two fractions:</p>
+<div class="worked">
+<p><b>Worked problem: is it synergy?</b> Drug G alone stops a bacterium at 16 mg/L, and drug H alone at 4 mg/L. Together, 8 mg/L of G and 2 mg/L of H are enough. Is the pair synergistic?</p>
+<p><b>1. Fraction of G:</b> 8 / 16 = 0.5.</p>
+<p><b>2. Fraction of H:</b> 2 / 4 = 0.5.</p>
+<p><b>3. Add:</b> 1.0. Half of one and half of the other did the job of one whole dose.</p>
+<p><b>4. Compare with 0.5:</b> labs call a pair synergistic when the sum is 0.5 or less. This pair just adds up.</p>
+</div>
+
+<h2>Breaking membranes</h2>
+<p>Polymyxins, such as colistin, hold on to LPS and push into the membranes of gram-negative cells. Daptomycin does something similar to gram-positive cells. Our cells have membranes as well, so polymyxins can harm the kidneys. They are kept for infections that few other drugs can treat.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Mixing up the subunits.</b> Tetracyclines and aminoglycosides bind the small one. Macrolides and chloramphenicol bind the large one.</li>
+<li><b>Reading late data.</b> The target shows in what stops first.</li>
+<li><b>Saying that sulfonamides block folate in us.</b> We don't make it, so there is nothing to block.</li>
+<li><b>Calling any pair of drugs synergistic.</b> The sum of the fractions has to be 0.5 or less.</li>
+</ul>
