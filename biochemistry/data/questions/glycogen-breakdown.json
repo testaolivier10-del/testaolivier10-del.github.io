@@ -1,0 +1,706 @@
+{
+ "stimuli": {
+  "glycogen-breakdown-s1": {
+   "kind": "quantitative",
+   "title": "Two outer chains and one branch point",
+   "text": "Part of a glycogen molecule has one branch point with two outer chains growing from it. Phosphorylase and the debranching enzyme are both present. The debranching enzyme moves its piece onto the main chain.",
+   "invented": true,
+   "table": {
+    "caption": "Lengths of two outer chains (invented data for practice)",
+    "cols": [
+     "Chain",
+     "Glucose units beyond the branch point"
+    ],
+    "rows": [
+     [
+      "Main chain",
+      "12"
+     ],
+     [
+      "Side branch (its first unit has the α1→6 bond)",
+      "9"
+     ]
+    ]
+   }
+  },
+  "glycogen-breakdown-s2": {
+   "kind": "quantitative",
+   "title": "Two extracts",
+   "text": "Pure glycogen is mixed with phosphate and a muscle extract. Extract 1 is complete. Extract 2 has had one enzyme removed. After two hours the reaction has stopped in both.",
+   "invented": true,
+   "table": {
+    "caption": "Products from glycogen (invented data for practice)",
+    "cols": [
+     "Extract",
+     "Glucose units released (%)",
+     "As glucose 1-phosphate (%)",
+     "As free glucose (%)"
+    ],
+    "rows": [
+     [
+      "1",
+      "100",
+      "92",
+      "8"
+     ],
+     [
+      "2",
+      "36",
+      "36",
+      "0"
+     ]
+    ]
+   }
+  },
+  "glycogen-breakdown-s3": {
+   "kind": "quantitative",
+   "title": "Which way does phosphorylase run?",
+   "text": "Δ<i>G</i>′° for releasing one glucose 1-phosphate from glycogen is +3.1 kJ/mol. The table gives the levels in a muscle at 37 °C (310 K). Glycogen counts as 1 in <i>Q</i>, because the chain is almost the same after one unit leaves.",
+   "invented": true,
+   "table": {
+    "caption": "Levels in muscle (invented data for practice)",
+    "cols": [
+     "Compound",
+     "Concentration (mM)"
+    ],
+    "rows": [
+     [
+      "Phosphate",
+      "6.0"
+     ],
+     [
+      "Glucose 1-phosphate",
+      "0.040"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-glycogen-breakdown-1",
+   "unit": "glycogen",
+   "topic": "glycogen-breakdown",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does glycogen phosphorylase release from the end of a chain?",
+   "options": [
+    "Free glucose, with no phosphate",
+    "Glucose 1-phosphate",
+    "Glucose 6-phosphate",
+    "UDP-glucose"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Phosphate takes the place of water, so the sugar leaves with its phosphate already on.",
+    "options": [
+     "That comes from the last unit of a branch, cut by the debranching enzyme.",
+     "Right: phosphate splits the bond and stays on C1.",
+     "Phosphoglucomutase makes that in the next step.",
+     "That is used to build glycogen, not to break it."
+    ]
+   }
+  },
+  {
+   "id": "bch-glycogen-breakdown-2",
+   "unit": "glycogen",
+   "topic": "glycogen-breakdown",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many glucose 1-phosphate form before phosphorylase stops for the first time on both chains?",
+   "stimulus": "glycogen-breakdown-s1",
+   "why": {
+    "correct": "It leaves 4 units on each chain: $(12 - 4) + (9 - 4) = 13$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        12,
+        4
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        9,
+        4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 21,
+      "why": "It cannot go all the way. It stops 4 units from the branch."
+     },
+     {
+      "value": 17,
+      "why": "It leaves 4 units on both chains, not on one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-glycogen-breakdown-3",
+   "unit": "glycogen",
+   "topic": "glycogen-breakdown",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The debranching enzyme now does both of its jobs at this branch. How many units long is the main chain, beyond the old branch point, just after?",
+   "stimulus": "glycogen-breakdown-s1",
+   "why": {
+    "correct": "Four units were left on each chain. Three move from the branch to the main chain: $4 + 3 = 7$. The last one is cut off as glucose."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      4,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "It moves three units, not four. The one with the α1→6 bond is cut off with water."
+     },
+     {
+      "value": 5,
+      "why": "Three units move, not one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-glycogen-breakdown-4",
+   "unit": "glycogen",
+   "topic": "glycogen-breakdown",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the 21 units in the table leave as free glucose and not as glucose 1-phosphate?",
+   "stimulus": "glycogen-breakdown-s1",
+   "why": {
+    "correct": "One branch point gives one free glucose: $\\frac{1}{21} = 4.8\\%$. The other 20 leave as glucose 1-phosphate in the end."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      1,
+      21
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        4,
+        21
+       ]
+      },
+      "why": "Three of those four units are moved to the main chain and then leave with a phosphate."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-glycogen-breakdown-5",
+   "unit": "glycogen",
+   "topic": "glycogen-breakdown",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which enzyme is missing from extract 2?",
+   "stimulus": "glycogen-breakdown-s2",
+   "options": [
+    "Glycogen phosphorylase",
+    "Phosphoglucomutase",
+    "Hexokinase",
+    "The debranching enzyme"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "What remains is a limit dextrin: the core, with short stubs at each branch.",
+    "options": [
+     "Then no glucose 1-phosphate would form.",
+     "That works on glucose 1-phosphate later and does not stop its release.",
+     "It plays no part in taking glycogen apart.",
+     "Right: the outer chains are cut down, and then everything stops at the branches."
+    ]
+   }
+  },
+  {
+   "id": "bch-glycogen-breakdown-6",
+   "unit": "glycogen",
+   "topic": "glycogen-breakdown",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "From extract 1, how many glucose units are there for each branch point in this glycogen?",
+   "stimulus": "glycogen-breakdown-s2",
+   "why": {
+    "correct": "Each branch point gives one free glucose. 8 in 100 units is one in 12.5."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      100,
+      8
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "That is the percent. Divide 100 by it."
+     },
+     {
+      "value": 11.5,
+      "why": "That leaves out the free glucose itself. All 100 units count."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-glycogen-breakdown-7",
+   "unit": "glycogen",
+   "topic": "glycogen-breakdown",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Muscle turns all the products from extract 1 into lactate. What is the average net ATP for each glucose unit of glycogen?",
+   "stimulus": "glycogen-breakdown-s2",
+   "why": {
+    "correct": "Glucose 1-phosphate becomes glucose 6-phosphate with no ATP, so it nets 3. Free glucose needs hexokinase and nets 2. $0.92(3) + 0.08(2) = 2.92$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.92,
+        3
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.08,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is the yield for glucose from the blood. Most units here skip the hexokinase step."
+     },
+     {
+      "value": 3,
+      "why": "Close, but 8% of the units leave as free glucose and need an ATP."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-glycogen-breakdown-8",
+   "unit": "glycogen",
+   "topic": "glycogen-breakdown",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the actual Δ<i>G</i> in this muscle?",
+   "stimulus": "glycogen-breakdown-s3",
+   "why": {
+    "correct": "$Q = \\frac{0.040}{6.0} = 0.0067$. $\\Delta G = 3.1 + (2.58)\\ln(0.0067) = 3.1 - 12.9 = -9.8$ kJ/mol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "dG",
+     "args": [
+      3.1,
+      {
+       "fn": "div",
+       "args": [
+        0.04,
+        6
+       ]
+      },
+      310
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "dG",
+       "args": [
+        3.1,
+        {
+         "fn": "div",
+         "args": [
+          6,
+          0.04
+         ]
+        },
+        310
+       ]
+      },
+      "why": "<i>Q</i> is product over reactant, so glucose 1-phosphate goes on top."
+     },
+     {
+      "value": 3.1,
+      "why": "That is the standard value, for equal levels of the two."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-glycogen-breakdown-9",
+   "unit": "glycogen",
+   "topic": "glycogen-breakdown",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At what ratio of phosphate to glucose 1-phosphate would the reaction be at equilibrium at 37 °C?",
+   "stimulus": "glycogen-breakdown-s3",
+   "why": {
+    "correct": "$K_{eq} = e^{-3.1/2.58} = 0.30$ is glucose 1-phosphate over phosphate. Turned over: 3.3."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      {
+       "fn": "keq",
+       "args": [
+        3.1,
+        310
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "keq",
+       "args": [
+        3.1,
+        310
+       ]
+      },
+      "why": "That is glucose 1-phosphate over phosphate. The question asks for the other way around."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-glycogen-breakdown-10",
+   "unit": "glycogen",
+   "topic": "glycogen-breakdown",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Phosphorylase can add glucose units to a chain in a test tube. Why does it not build glycogen in this muscle?",
+   "stimulus": "glycogen-breakdown-s3",
+   "options": [
+    "The ratio of phosphate to product is far too high",
+    "The enzyme in cells has lost the site it uses for building",
+    "Glycogen in cells has no free ends to build on",
+    "Glucose 1-phosphate is too large to enter the active site"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Direction depends on concentrations. Cells build glycogen with a different enzyme and a different donor.",
+    "options": [
+     "Right: the ratio here is 150 to 1, and equilibrium is about 3 to 1.",
+     "It is one site for both directions.",
+     "It has a great many ends.",
+     "It is the product, so it fits."
+    ]
+   }
+  },
+  {
+   "id": "bch-glycogen-breakdown-11",
+   "unit": "glycogen",
+   "topic": "glycogen-breakdown",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does a muscle gain by using phosphate, and not water, to split glycogen?",
+   "options": [
+    "It gets free glucose, which can leave the cell faster",
+    "It avoids the need for an enzyme at the branches",
+    "It saves one ATP for each unit it releases",
+    "It gets a sugar with more carbons in it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Water would give plain glucose, and the cell would spend an ATP to put a phosphate on it.",
+    "options": [
+     "Muscle keeps its glucose. Leaving would be a loss.",
+     "The debranching enzyme is still needed.",
+     "Right: the sugar already has a phosphate, so hexokinase is not needed, and the charged product stays in the cell.",
+     "The number of carbons is the same: six."
+    ]
+   }
+  },
+  {
+   "id": "bch-glycogen-breakdown-12",
+   "unit": "glycogen",
+   "topic": "glycogen-breakdown",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Liver and muscle both make glucose 6-phosphate from glycogen. Why can only the liver raise blood glucose with it?",
+   "options": [
+    "Liver phosphorylase makes free glucose directly",
+    "Liver has glucose 6-phosphatase, and muscle does not",
+    "Muscle has no phosphoglucomutase to use on its glucose 1-phosphate",
+    "Liver glycogen has no branches"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The liver stores glycogen for the body. Muscle stores it for itself.",
+    "options": [
+     "Both forms of phosphorylase make glucose 1-phosphate.",
+     "Right: the phosphate has to come off before glucose can leave.",
+     "Muscle needs it to feed glucose 1-phosphate into glycolysis.",
+     "It is branched, as muscle glycogen is."
+    ]
+   }
+  },
+  {
+   "id": "bch-glycogen-breakdown-13",
+   "unit": "glycogen",
+   "topic": "glycogen-breakdown",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A runner's leg muscles hold 1.8 mol of glucose units as glycogen. All of it is turned into lactate, and 10% of the units leave as free glucose first. Write the setup for the net ATP in mol. Then give the number.",
+   "why": {
+    "correct": "$1.8 \\times (2.7 + 0.2) = 5.2$ mol."
+   },
+   "setup": {
+    "answer": "1.8 * (0.90 * 3 + 0.10 * 2)",
+    "mistakes": [
+     {
+      "expr": "1.8 * 3 + 0.10 * 2",
+      "why": "Take the average yield for one unit first, and then multiply it by 1.8."
+     },
+     {
+      "expr": "1.8 * (0.90 * 2 + 0.10 * 3)",
+      "why": "The units that leave with a phosphate net 3 ATP. The free ones net 2."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       1.8,
+       {
+        "fn": "add",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           0.9,
+           3
+          ]
+         },
+         {
+          "fn": "mul",
+          "args": [
+           0.1,
+           2
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "mol",
+     "askUnit": false,
+     "tol": 0.06
+    }
+   }
+  },
+  {
+   "id": "bch-glycogen-breakdown-14",
+   "unit": "glycogen",
+   "topic": "glycogen-breakdown",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A glycogen grain has 2100 nonreducing ends, and phosphorylase is at work on 6.0% of them. Each enzyme releases 15 units a second. A chain of starch with one such end is cut by one enzyme at the same speed. How many units leave the grain each second?",
+   "why": {
+    "correct": "$2100 \\times 0.060 = 126$ ends at work, and $126 \\times 15 = 1890$ units each second. The single chain gives 15."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2100,
+      0.06,
+      15
+     ]
+    },
+    "prob": false,
+    "tol": 20,
+    "mistakes": [
+     {
+      "value": 31500,
+      "why": "Only 6.0% of the ends have an enzyme at work."
+     },
+     {
+      "value": 15,
+      "why": "That is one end. The grain has many working at once."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-glycogen-breakdown-15",
+   "unit": "glycogen",
+   "topic": "glycogen-breakdown",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Two bonds are split in different ways when glycogen is taken apart. Complete the statement.",
+   "why": {
+    "correct": "Phosphate gives a sugar phosphate. Water gives a free sugar."
+   },
+   "specific": {
+    "frame": "The α1→4 bonds are split with ___ by phosphorylase. The α1→6 bond is split with ___ by the debranching enzyme, which frees ___.",
+    "slots": {
+     "a": {
+      "label": "Splits α1→4",
+      "options": [
+       "phosphate",
+       "water"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Then the sugar would leave with no phosphate."
+      }
+     },
+     "b": {
+      "label": "Splits α1→6",
+      "options": [
+       "water",
+       "phosphate"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Phosphorylase cannot reach this bond."
+      }
+     },
+     "c": {
+      "label": "Product at the branch",
+      "options": [
+       "glucose",
+       "glucose 1-phosphate"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "No phosphate takes part at the branch point."
+      }
+     }
+    },
+    "model": "The α1→4 bonds are split with phosphate by phosphorylase. The α1→6 bond is split with water by the debranching enzyme, which frees glucose."
+   }
+  },
+  {
+   "id": "bch-glycogen-breakdown-16",
+   "unit": "glycogen",
+   "topic": "glycogen-breakdown",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A liver cell frees glucose from a long outer chain of glycogen. Put the products in the order in which they form.",
+   "options": [
+    "A chain cut down to four units from the branch",
+    "Three units moved to a neighboring chain",
+    "One free glucose from the branch point",
+    "A longer straight chain that phosphorylase can go on cutting"
+   ],
+   "why": {
+    "correct": "Phosphorylase stops first. Then the debranching enzyme moves three units and cuts off the fourth, and phosphorylase can go on."
+   }
+  },
+  {
+   "id": "bch-glycogen-breakdown-17",
+   "unit": "glycogen",
+   "topic": "glycogen-breakdown",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about branches in glycogen are right? Select all that apply.",
+   "options": [
+    "More branches mean more ends, so glucose can be released faster",
+    "Phosphorylase alone leaves a limit dextrin",
+    "The α1→6 bond is split by phosphorylase with phosphate",
+    "The debranching enzyme gives glucose 1-phosphate from the branch point"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Branches speed up release and need one extra enzyme.",
+    "options": [
+     "Right: phosphorylase works at every nonreducing end at once.",
+     "Right: it cannot get past the last four units before a branch.",
+     "Not right: it is split by the debranching enzyme, with water.",
+     "Not right: that unit leaves as free glucose."
+    ]
+   }
+  }
+ ]
+}
