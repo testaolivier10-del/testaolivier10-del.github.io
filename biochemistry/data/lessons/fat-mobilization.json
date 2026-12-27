@@ -1,0 +1,72 @@
+{
+ "topic": "fat-mobilization",
+ "hook": "An emperor penguin sits on an egg for about two months without eating, through an Antarctic winter. It lives on fat. But fat does not dissolve in blood, and its fatty acids cannot cross into mitochondria by themselves. How does it get from the store to the fire?",
+ "prereq": [
+  {
+   "q": "What are the parts of a triacylglycerol?",
+   "options": [
+    "Three fatty acids joined to glycerol",
+    "Two fatty acids and a phosphate joined to glycerol",
+    "Three glycerols joined to one fatty acid"
+   ],
+   "correct": 0,
+   "why": "The three ester bonds are what the lipases cut.",
+   "review": "fatty-acids"
+  },
+  {
+   "q": "ATP is split to AMP and PPi, and the PPi is broken down too. How many ATP equivalents is that?",
+   "options": [
+    "Two",
+    "One",
+    "Three"
+   ],
+   "correct": 0,
+   "why": "Two high-energy phosphate bonds are used.",
+   "review": "atp-coupling"
+  }
+ ],
+ "figure": {
+  "figure": "fat-mobilization-carnitine",
+  "caption": "The chain is moved from CoA to carnitine and back to CoA. CoA itself does not cross."
+ },
+ "chain": [
+  {
+   "cause": "Epinephrine or glucagon raises cAMP in a fat cell",
+   "effect": "PKA phosphorylates perilipin and hormone-sensitive lipase"
+  },
+  {
+   "cause": "Lipases reach the droplet",
+   "effect": "triacylglycerol is cut into three fatty acids and glycerol"
+  },
+  {
+   "cause": "Albumin carries the fatty acids to muscle, heart and liver",
+   "effect": "each one is joined to CoA at a cost of 2 ATP equivalents"
+  },
+  {
+   "cause": "CPT1 moves the chain to carnitine",
+   "effect": "the translocase and CPT2 deliver it to the matrix as acyl-CoA"
+  }
+ ],
+ "ideas": [
+  "<b>From a meal:</b> chylomicrons carry the fat, and lipoprotein lipase cuts it at the vessel wall.",
+  "<b>From storage:</b> lipolysis frees fatty acids, and albumin carries them.",
+  "Activation costs <b>2 ATP equivalents</b>, because ATP becomes AMP.",
+  "Long chains need <b>carnitine</b>. Chains of 8 or 10 carbons do not.",
+  "CPT1 is the gate. It is the controlled step for burning fat."
+ ],
+ "misconception": {
+  "wrong": "Fatty acids travel into the matrix as acyl-CoA.",
+  "right": "The inner membrane does not let acyl-CoA through. Only the acyl group crosses, carried by carnitine. The CoA in the cytosol and the CoA in the matrix stay separate."
+ },
+ "check": [
+  "bch-fat-mobilization-1",
+  "bch-fat-mobilization-3",
+  "bch-fat-mobilization-5",
+  "bch-fat-mobilization-6",
+  "bch-fat-mobilization-9",
+  "bch-fat-mobilization-10",
+  "bch-fat-mobilization-11",
+  "bch-fat-mobilization-15"
+ ],
+ "summary": "Lipases cut stored fat into fatty acids and glycerol when hormones raise cAMP. Albumin carries the fatty acids through the blood. Inside a cell each is joined to CoA, which costs 2 ATP equivalents, and the carnitine shuttle brings long chains into the matrix. Fat from a meal arrives in chylomicrons and is cut by lipoprotein lipase."
+}

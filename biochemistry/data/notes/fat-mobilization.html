@@ -1,0 +1,69 @@
+<p>A lean adult carries around 10 kg of fat, enough energy for several weeks. The same person has about half a kilogram of glycogen, enough for about a day. Fat is a very good store, but it has two problems: it does not dissolve in water, and the place where it is burned lies behind two membranes. This topic follows a fatty acid from the store to the matrix.</p>
+
+<h2>Why store fat?</h2>
+<ul>
+<li><b>It is reduced.</b> Most of its carbons are CH<sub>2</sub> groups, so there are many electrons to pass to O<sub>2</sub>. Fat gives about 38 kJ/g and glycogen about 17 kJ/g.</li>
+<li><b>It is dry.</b> Glycogen holds two to three times its own mass of water. Fat is hydrophobic and holds almost none.</li>
+</ul>
+<div class="worked">
+<p><b>Worked problem: comparing two stores.</b> A small animal needs 1900 kJ for a long flight. How much fat does it need, and how much glycogen, if glycogen holds 3 g of water per gram?</p>
+<p><b>1. Fat.</b> $\frac{1900}{38} = 50$ g.</p>
+<p><b>2. Dry glycogen.</b> $\frac{1900}{17} = 112$ g.</p>
+<p><b>3. Add the water.</b> Each gram of glycogen comes with 3 g of water, so the mass is $112 \times 4 = 447$ g.</p>
+<p><b>4. Compare.</b> $\frac{447}{50} = 9$. Carrying glycogen would weigh about nine times as much.</p>
+</div>
+
+<h2>Fat from a meal</h2>
+<p>In the intestine, bile salts break fat into fine droplets, and pancreatic lipase cuts the triacylglycerol. The cells of the intestine take up the pieces, build triacylglycerol again and pack it into a <b>chylomicron</b>. This is a <b>lipoprotein</b>: a droplet of fat inside a coat of phospholipid, cholesterol and protein.</p>
+<p>Chylomicrons are too large to enter cells whole. On the walls of small vessels in fat tissue and muscle, <b>lipoprotein lipase</b> cuts the triacylglycerol inside them. The fatty acids go into the cells next door. After a meal, insulin raises this enzyme in fat tissue, so the fat is stored there.</p>
+
+<h2>Fat from storage</h2>
+<p>Between meals and during exercise, fat cells release what they stored. This is <b>lipolysis</b>. The droplet is coated with the protein perilipin, which keeps lipases away. Then a signal arrives:</p>
+<ol>
+<li>Epinephrine (or glucagon, mainly in animal studies) binds a receptor, and cAMP rises.</li>
+<li>Protein kinase A phosphorylates perilipin. The coat opens, and a helper protein is let go that switches on the first lipase.</li>
+<li>Protein kinase A also phosphorylates hormone-sensitive lipase, which moves to the droplet.</li>
+</ol>
+<p>Three lipases then work in a row, and each frees one fatty acid:</p>
+<table class="compare">
+<thead><tr><th>Enzyme</th><th>Cuts</th><th>Leaves</th></tr></thead>
+<tbody>
+<tr><th>Adipose triglyceride lipase</th><td>Triacylglycerol</td><td>Diacylglycerol</td></tr>
+<tr><th>Hormone-sensitive lipase</th><td>Diacylglycerol</td><td>Monoacylglycerol</td></tr>
+<tr><th>Monoacylglycerol lipase</th><td>Monoacylglycerol</td><td>Glycerol</td></tr>
+</tbody>
+</table>
+<p>Older books give the first cut to hormone-sensitive lipase. The enzyme that does most of that work was found in 2004. Insulin does the reverse of epinephrine: it lowers cAMP, and lipolysis slows.</p>
+<figure id="fig-route" data-fig="fat-mobilization-route"><figcaption>Fatty acids leave the fat cell and ride on albumin. Glycerol dissolves in blood by itself and goes to the liver.</figcaption></figure>
+<p>The <b>free fatty acids</b> enter the blood and bind to albumin. Each albumin molecule can hold several. They are "free" only in the sense of not being joined to glycerol. The glycerol goes to the liver, which turns it into dihydroxyacetone phosphate. That can enter glycolysis or become glucose.</p>
+
+<h2>Activation costs two</h2>
+<p>Inside the cell, <b>acyl-CoA synthetase</b> joins the fatty acid to coenzyme A:</p>
+<p>fatty acid + CoA + ATP → fatty acyl-CoA + AMP + PP<sub>i</sub></p>
+<p>A second enzyme breaks PP<sub>i</sub> into two phosphates. That pulls the reaction forward. ATP went all the way to AMP, so two high-energy bonds were used. Count this as <b>2 ATP equivalents</b> for each fatty acid, whatever its length.</p>
+<div class="worked">
+<p><b>Worked problem: why the pull matters.</b> The first reaction has ΔG°′ = −15 kJ/mol. Breaking PP<sub>i</sub> has ΔG°′ = −19 kJ/mol. Find the overall ΔG°′ and equilibrium constant at 25 °C.</p>
+<p><b>1. Add the free energies.</b> −15 + (−19) = −34 kJ/mol.</p>
+<p><b>2. Use ΔG°′ = −RT ln K.</b> RT is 2.48 kJ/mol, so $\ln K = \frac{34}{2.48} = 13.7$.</p>
+<p><b>3. Solve.</b> $K = e^{13.7} = 9 \times 10^5$.</p>
+<p><b>4. Compare.</b> Without the second reaction, $K = e^{15/2.48} = 420$. Breaking PP<sub>i</sub> makes the overall reaction about 2000 times more favorable.</p>
+</div>
+
+<h2>The carnitine shuttle</h2>
+<p>The chain is broken down in the matrix, and the inner mitochondrial membrane does not let acyl-CoA through. Long chains cross with the help of a small molecule, carnitine:</p>
+<ol>
+<li><b>CPT1</b> (carnitine palmitoyltransferase 1), in the outer membrane, moves the chain from CoA to carnitine.</li>
+<li>A <b>translocase</b> in the inner membrane brings the acylcarnitine in and sends a free carnitine out.</li>
+<li><b>CPT2</b>, on the matrix side of the inner membrane, moves the chain to a CoA of the matrix.</li>
+</ol>
+<figure id="fig-carnitine" data-fig="fat-mobilization-carnitine"><figcaption>The acyl chain (gold) changes partners twice. Carnitine is used again and again.</figcaption></figure>
+<p>CPT1 is the main control point for burning fat. Once a chain is in the matrix, it will be broken down. Medium chains, of about 8 or 10 carbons, cross without carnitine and are joined to CoA inside.</p>
+<p>People who lack CPT1 or CPT2 cannot burn long-chain fat well. A long fast or long exercise can then lead to low blood glucose or muscle damage. Regular meals help, and so can medium-chain fat.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Counting 1 ATP for activation.</b> One ATP molecule is used, but it goes to AMP, so count 2 equivalents.</li>
+<li><b>Mixing up the carriers.</b> Albumin works in blood. Carnitine works at the mitochondrion. Chylomicrons carry fat from a meal.</li>
+<li><b>Mixing up the two lipases.</b> Lipoprotein lipase works in vessels and stores fat. Hormone-sensitive lipase works inside fat cells and releases it.</li>
+<li><b>Forgetting glycerol.</b> It is the part of the fat that the liver can turn into glucose.</li>
+</ul>

@@ -1,0 +1,719 @@
+{
+ "stimuli": {
+  "fat-mobilization-s1": {
+   "kind": "quantitative",
+   "title": "Two fuel stores in one person",
+   "text": "An adult stores energy as fat in fat tissue and as glycogen in liver and muscle. The person uses 8.0 MJ a day (1 MJ is 1000 kJ).",
+   "invented": true,
+   "table": {
+    "caption": "Fuel stores of one adult (invented data for practice)",
+    "cols": [
+     "Store",
+     "Dry mass (kg)",
+     "Energy (kJ/g, dry)",
+     "Water held (g per g dry)"
+    ],
+    "rows": [
+     [
+      "Fat",
+      "12.0",
+      "38",
+      "about 0"
+     ],
+     [
+      "Glycogen",
+      "0.50",
+      "17",
+      "3"
+     ]
+    ]
+   }
+  },
+  "fat-mobilization-s2": {
+   "kind": "quantitative",
+   "title": "Fat tissue in a dish",
+   "text": "Slices of fat tissue are kept in buffer with albumin for one hour. Drug K is a new compound. With drug K, diacylglycerol builds up in the cells.",
+   "invented": true,
+   "table": {
+    "caption": "Products of fat breakdown (invented data for practice)",
+    "cols": [
+     "Added",
+     "Glycerol released (µmol/g)",
+     "Fatty acids released (µmol/g)"
+    ],
+    "rows": [
+     [
+      "Nothing",
+      "0.4",
+      "1.2"
+     ],
+     [
+      "Epinephrine",
+      "3.0",
+      "9.0"
+     ],
+     [
+      "Epinephrine + PKA inhibitor",
+      "0.5",
+      "1.5"
+     ],
+     [
+      "Epinephrine + insulin",
+      "1.1",
+      "3.3"
+     ],
+     [
+      "Epinephrine + drug K",
+      "0.2",
+      "1.6"
+     ]
+    ]
+   }
+  },
+  "fat-mobilization-s3": {
+   "kind": "quantitative",
+   "title": "Mitochondria from three people",
+   "text": "Mitochondria from muscle samples are given one fuel at a time, with carnitine and ADP. Oxygen use shows whether the fuel gets in and is burned. Octanoate has 8 carbons. Palmitate has 16.",
+   "invented": true,
+   "table": {
+    "caption": "Oxygen use, nmol per minute per mg of protein (invented data for practice)",
+    "cols": [
+     "Fuel",
+     "Unaffected person",
+     "Person P",
+     "Person Q"
+    ],
+    "rows": [
+     [
+      "Palmitoyl-CoA",
+      "60",
+      "4",
+      "5"
+     ],
+     [
+      "Palmitoylcarnitine",
+      "62",
+      "61",
+      "6"
+     ],
+     [
+      "Octanoate",
+      "48",
+      "47",
+      "49"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-fat-mobilization-1",
+   "unit": "lipid-metabolism",
+   "topic": "fat-mobilization",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much energy is in the fat store, in MJ?",
+   "stimulus": "fat-mobilization-s1",
+   "why": {
+    "correct": "12.0 kg is 12,000 g. $12{,}000 \\times 38 = 456{,}000$ kJ, which is 456 MJ."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        12000,
+        38
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "MJ",
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 456000,
+      "why": "That is in kJ. Divide by 1000 for MJ."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          12000,
+          17
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "That uses the energy density of glycogen. Fat holds 38 kJ/g."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-fat-mobilization-2",
+   "unit": "lipid-metabolism",
+   "topic": "fat-mobilization",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "For how many days could the glycogen store alone cover this person's energy use?",
+   "stimulus": "fat-mobilization-s1",
+   "why": {
+    "correct": "$500 \\times 17 = 8500$ kJ, and the person uses 8000 kJ a day. $\\frac{8500}{8000} = 1.1$ days. The fat would last 57 days."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        500,
+        17
+       ]
+      },
+      8000
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        456000,
+        8000
+       ]
+      },
+      "why": "That is how long the fat lasts. The question asks about glycogen."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-fat-mobilization-3",
+   "unit": "lipid-metabolism",
+   "topic": "fat-mobilization",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose the energy in the fat were stored as glycogen with its water instead. What would that store weigh, in kg?",
+   "stimulus": "fat-mobilization-s1",
+   "why": {
+    "correct": "$\\frac{456{,}000}{17} = 26{,}800$ g of dry glycogen. Each gram brings 3 g of water, so multiply by 4: 107 kg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          456000,
+          17
+         ]
+        },
+        4
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          456000,
+          17
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "That is the dry glycogen. Add 3 g of water for each gram."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            456000,
+            17
+           ]
+          },
+          3
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "That is the water alone. The glycogen itself also has mass, so multiply by 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-fat-mobilization-4",
+   "unit": "lipid-metabolism",
+   "topic": "fat-mobilization",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which two features of fat explain the difference in the table?",
+   "stimulus": "fat-mobilization-s1",
+   "options": [
+    "Its bonds are stronger, and it has more oxygen",
+    "It has more phosphate groups, and it dissolves well",
+    "Its carbons are reduced, and it packs dry",
+    "It is a polymer of many units, and it has many branches"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Reduced carbon gives up more electrons on the way to CO<sub>2</sub>. Being hydrophobic, fat is stored dry.",
+    "options": [
+     "Fat has less oxygen than glycogen, and strong bonds do not store usable energy.",
+     "Triacylglycerol has no phosphate and does not dissolve in water.",
+     "Right: more electrons to give to O<sub>2</sub>, and no water to carry along.",
+     "That describes glycogen."
+    ]
+   }
+  },
+  {
+   "id": "bch-fat-mobilization-5",
+   "unit": "lipid-metabolism",
+   "topic": "fat-mobilization",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "With epinephrine alone, what does the ratio of fatty acids to glycerol tell you?",
+   "stimulus": "fat-mobilization-s2",
+   "options": [
+    "Most of the fatty acids made stay in the cells",
+    "Most triacylglycerol that is attacked is cut fully",
+    "Glycerol is being used by the fat cells as a fuel",
+    "One fatty acid is made for each three glycerol molecules made"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One triacylglycerol gives 3 fatty acids and 1 glycerol.",
+    "options": [
+     "Then the ratio would be below 3 to 1.",
+     "Right: 9.0 to 3.0 is 3 to 1, and one triacylglycerol holds three fatty acids and one glycerol.",
+     "Fat cells hardly use glycerol. If they did, the ratio would be above 3.",
+     "That reads the ratio upside down."
+    ]
+   }
+  },
+  {
+   "id": "bch-fat-mobilization-6",
+   "unit": "lipid-metabolism",
+   "topic": "fat-mobilization",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which enzyme does drug K most likely block?",
+   "stimulus": "fat-mobilization-s2",
+   "options": [
+    "Adipose triglyceride lipase, which cuts triacylglycerol",
+    "Monoacylglycerol lipase, which cuts the last chain",
+    "Protein kinase A, which starts the response",
+    "Hormone-sensitive lipase, which cuts diacylglycerol"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The compound that piles up is the substrate of the blocked step.",
+    "options": [
+     "Then diacylglycerol would not form, so it could not build up.",
+     "Then monoacylglycerol would build up instead.",
+     "That row has far less release and no build-up of diacylglycerol.",
+     "Right: the first cut still happens, its product piles up, and little glycerol is freed."
+    ]
+   }
+  },
+  {
+   "id": "bch-fat-mobilization-7",
+   "unit": "lipid-metabolism",
+   "topic": "fat-mobilization",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What best explains the insulin result?",
+   "stimulus": "fat-mobilization-s2",
+   "options": [
+    "Insulin lowers cAMP, so less PKA is active",
+    "Insulin binds epinephrine and removes it from the dish",
+    "Insulin turns the released fatty acids into glycerol",
+    "Insulin raises cAMP, which shuts off the lipases"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The insulin row looks like a weaker version of the PKA inhibitor row, because both work on the same signal.",
+    "options": [
+     "Right: insulin turns on a phosphodiesterase that breaks down cAMP.",
+     "Insulin has its own receptor and does not bind epinephrine.",
+     "Animal cells do not turn fatty acids into glycerol.",
+     "A rise in cAMP does the opposite: it turns fat breakdown on."
+    ]
+   }
+  },
+  {
+   "id": "bch-fat-mobilization-8",
+   "unit": "lipid-metabolism",
+   "topic": "fat-mobilization",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much triacylglycerol did the epinephrine sample break down completely, in mg for each gram of tissue? Use 860 g/mol.",
+   "stimulus": "fat-mobilization-s2",
+   "why": {
+    "correct": "One glycerol is freed for each molecule cut completely, so 3.0 µmol. $3.0 \\times 860 = 2580$ µg, or 2.6 mg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        3.0,
+        860
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          9.0,
+          860
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "Fatty acids come out three at a time. Count glycerol, one for each triacylglycerol."
+     },
+     {
+      "value": 2580,
+      "why": "That is in µg. Divide by 1000 for mg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-fat-mobilization-9",
+   "unit": "lipid-metabolism",
+   "topic": "fat-mobilization",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which protein does person P most likely lack?",
+   "stimulus": "fat-mobilization-s3",
+   "options": [
+    "CPT2, on the inner membrane",
+    "CPT1, on the outer membrane",
+    "The enzymes that cut the chain in the matrix",
+    "ATP synthase, in the inner membrane"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Supplying the product of a missing step gets around it. That places the block at CPT1.",
+    "options": [
+     "Palmitoylcarnitine needs CPT2, and it works in person P.",
+     "Right: palmitoyl-CoA fails, but palmitoylcarnitine, the product of CPT1, works.",
+     "Then palmitoylcarnitine would fail too.",
+     "Octanoate is burned at a normal rate, so ATP synthase works."
+    ]
+   }
+  },
+  {
+   "id": "bch-fat-mobilization-10",
+   "unit": "lipid-metabolism",
+   "topic": "fat-mobilization",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which defects would explain the results of person Q? Select all that apply.",
+   "stimulus": "fat-mobilization-s3",
+   "options": [
+    "No acyl-CoA synthetase in the cytosol",
+    "No CPT2",
+    "No carnitine in the muscle",
+    "No carnitine translocase"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Both long-chain fuels fail and octanoate works. The block comes after CPT1 and before the breakdown of the chain.",
+    "options": [
+     "Not right: the fuels given here are already joined to CoA or carnitine.",
+     "Right: acylcarnitine gets in but is not turned back into acyl-CoA.",
+     "Not right: carnitine was added to the test, and palmitoylcarnitine still failed.",
+     "Right: acylcarnitine cannot cross the inner membrane."
+    ]
+   }
+  },
+  {
+   "id": "bch-fat-mobilization-11",
+   "unit": "lipid-metabolism",
+   "topic": "fat-mobilization",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does octanoate work in all three people?",
+   "stimulus": "fat-mobilization-s3",
+   "options": [
+    "It crosses the inner membrane without carnitine",
+    "It gives ATP without any oxygen being used",
+    "It is turned into palmitate before it enters",
+    "It is carried through the inner membrane by albumin"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Only long chains depend on the carnitine shuttle.",
+    "options": [
+     "Right: fatty acids of about 8 or 10 carbons enter freely and are joined to CoA in the matrix.",
+     "The table shows oxygen use, so it is burned in the usual way.",
+     "Making the chain longer takes energy and would not get around the block.",
+     "Albumin is a blood protein and does not enter mitochondria."
+    ]
+   }
+  },
+  {
+   "id": "bch-fat-mobilization-12",
+   "unit": "lipid-metabolism",
+   "topic": "fat-mobilization",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which plan suits persons P and Q best?",
+   "stimulus": "fat-mobilization-s3",
+   "options": [
+    "Long fasts, so that the body learns to burn fat",
+    "A diet high in palmitate to push more into the shuttle",
+    "Regular meals, with medium-chain fat as part of the fat eaten",
+    "Long exercise without food, to raise blood fatty acids"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Avoid relying on long-chain fat, and supply fuels that get around the block.",
+    "options": [
+     "Fasting is the time when long-chain fat is needed most, and it is dangerous here.",
+     "More substrate does not repair a missing enzyme.",
+     "Right: glucose covers most needs, and medium chains do not need the shuttle.",
+     "Muscle would have little fuel it could use, and its cells could be damaged."
+    ]
+   }
+  },
+  {
+   "id": "bch-fat-mobilization-13",
+   "unit": "lipid-metabolism",
+   "topic": "fat-mobilization",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put the steps in order as a stored fatty acid moves from a fat cell into the matrix of a muscle mitochondrion.",
+   "options": [
+    "Lipases on the fat droplet cut it free from glycerol",
+    "Albumin carries it through the blood",
+    "An enzyme uses ATP to join it to CoA",
+    "CPT1 moves it from CoA to carnitine",
+    "The translocase carries it across the inner membrane",
+    "CPT2 moves it back to CoA"
+   ],
+   "why": {
+    "correct": "Free it, carry it, activate it, then shuttle it. The chain goes onto carnitine on the outside and comes off on the inside."
+   }
+  },
+  {
+   "id": "bch-fat-mobilization-14",
+   "unit": "lipid-metabolism",
+   "topic": "fat-mobilization",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What carries free fatty acids through the blood?",
+   "options": [
+    "Hemoglobin",
+    "Carnitine",
+    "Chylomicrons",
+    "Albumin"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Fatty acids are amphipathic. Free in blood, they would damage membranes.",
+    "options": [
+     "Hemoglobin stays inside red blood cells and carries O<sub>2</sub>.",
+     "Carnitine moves them into mitochondria, inside cells.",
+     "These carry triacylglycerol from a meal, not free fatty acids from fat cells.",
+     "Right: each albumin holds several, which keeps them from acting as soap."
+    ]
+   }
+  },
+  {
+   "id": "bch-fat-mobilization-15",
+   "unit": "lipid-metabolism",
+   "topic": "fat-mobilization",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Joining a fatty acid to CoA has a ΔG°′ of −15 kJ/mol. A second enzyme then breaks PP<sub>i</sub>, with a ΔG°′ of −19 kJ/mol. By what factor does the second reaction raise the overall equilibrium constant at 25 °C?",
+   "why": {
+    "correct": "Standard free energies add, so equilibrium constants multiply. $K = e^{19/2.48} = 2100$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "keq",
+     "args": [
+      -19
+     ]
+    },
+    "prob": false,
+    "rel": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "keq",
+       "args": [
+        -34
+       ]
+      },
+      "why": "That is the overall constant for both reactions. The question asks for the part added by breaking PPi."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-fat-mobilization-16",
+   "unit": "lipid-metabolism",
+   "topic": "fat-mobilization",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A person is born without working lipoprotein lipase. What builds up in the blood after a fatty meal?",
+   "options": [
+    "Free fatty acids bound to albumin",
+    "Chylomicrons still full of fat",
+    "Glycerol that the liver has not yet used",
+    "Acylcarnitine from muscle mitochondria"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A missing enzyme leaves its substrate behind. The blood plasma can look milky.",
+    "options": [
+     "These come from fat cells. Without the enzyme, fewer fatty acids are released from the meal.",
+     "Right: the particles enter the blood, but their fat is not cut and taken up.",
+     "Glycerol is released when the fat is cut, and that is the missing step.",
+     "Muscle gets less fatty acid from the meal, so less acylcarnitine forms."
+    ]
+   }
+  },
+  {
+   "id": "bch-fat-mobilization-17",
+   "unit": "lipid-metabolism",
+   "topic": "fat-mobilization",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What happens to most of the glycerol that fat cells release?",
+   "options": [
+    "The liver turns it into dihydroxyacetone phosphate",
+    "Fat cells use it at once to rebuild triacylglycerol",
+    "Muscle joins it to carnitine and burns it",
+    "Red blood cells turn it into fatty acids"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Glycerol enters glycolysis or gluconeogenesis as a three-carbon compound. The fatty acids do not.",
+    "options": [
+     "Right: glycerol kinase, then a dehydrogenase. From there it can become glucose.",
+     "Fat cells have very little glycerol kinase. They make glycerol 3-phosphate from other sources.",
+     "Carnitine carries acyl groups. Glycerol has none.",
+     "Red blood cells do not make fatty acids."
+    ]
+   }
+  },
+  {
+   "id": "bch-fat-mobilization-18",
+   "unit": "lipid-metabolism",
+   "topic": "fat-mobilization",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Why can red blood cells not use fatty acids as fuel?",
+   "options": [
+    "They have no albumin around them",
+    "They have too little O<sub>2</sub> near them",
+    "They have no mitochondria",
+    "They store too much glycogen"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Burning fat needs mitochondria and O<sub>2</sub>. Red blood cells make ATP by glycolysis.",
+    "options": [
+     "Blood plasma is full of albumin.",
+     "They are packed with O<sub>2</sub>.",
+     "Right: the chain is broken down in the matrix, and red blood cells have none.",
+     "Red blood cells depend on glucose from the blood."
+    ]
+   }
+  }
+ ]
+}
