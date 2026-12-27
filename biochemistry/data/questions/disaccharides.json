@@ -1,0 +1,684 @@
+{
+ "stimuli": {
+  "disaccharides-s1": {
+   "kind": "visual",
+   "title": "A mystery disaccharide",
+   "text": "The figure shows a disaccharide in the Haworth style. Hydrogens on the rings are left out.",
+   "invented": true,
+   "figure": "disaccharides-mystery"
+  },
+  "disaccharides-s2": {
+   "kind": "quantitative",
+   "title": "Four disaccharides and two enzymes",
+   "text": "A lab tests four pure disaccharides. The first enzyme cuts off α-linked glucose. The second cuts off β-linked galactose.",
+   "invented": true,
+   "table": {
+    "caption": "Tests on four disaccharides (invented data for practice)",
+    "cols": [
+     "Sample",
+     "Copper test",
+     "α-Glucose enzyme",
+     "β-Galactose enzyme",
+     "Sugars released"
+    ],
+    "rows": [
+     [
+      "P",
+      "Positive",
+      "Cuts",
+      "No effect",
+      "Glucose only"
+     ],
+     [
+      "Q",
+      "Positive",
+      "No effect",
+      "Cuts",
+      "Glucose and galactose"
+     ],
+     [
+      "R",
+      "Negative",
+      "Cuts",
+      "No effect",
+      "Glucose and fructose"
+     ],
+     [
+      "S",
+      "Negative",
+      "Cuts",
+      "No effect",
+      "Glucose only"
+     ]
+    ]
+   }
+  },
+  "disaccharides-s3": {
+   "kind": "quantitative",
+   "title": "Three glasses of milk",
+   "text": "Three adults each drink milk with 12.0 g of lactose (342 g/mol). A tube samples what reaches the large intestine. Bacteria there turn sugar into acids and gases, and some of the hydrogen gas leaves in the breath.",
+   "invented": true,
+   "table": {
+    "caption": "Lactose in three adults (invented data for practice)",
+    "cols": [
+     "Person",
+     "Lactose cut in the small intestine (%)",
+     "Rise in breath hydrogen (ppm)"
+    ],
+    "rows": [
+     [
+      "1",
+      "96",
+      "3"
+     ],
+     [
+      "2",
+      "55",
+      "31"
+     ],
+     [
+      "3",
+      "10",
+      "74"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-disaccharides-1",
+   "unit": "carbohydrates",
+   "topic": "disaccharides",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the sugar on the left?",
+   "stimulus": "disaccharides-s1",
+   "options": [
+    "Glucose, with its groups in the usual places",
+    "Galactose, the epimer at carbon 4",
+    "Mannose, the epimer at carbon 2",
+    "Fructose, in its six-membered ring"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Compare with glucose: down, up, down for carbons 2, 3 and 4. Only carbon 2 differs.",
+    "options": [
+     "In glucose the –OH on carbon 2 points down.",
+     "In galactose the –OH on carbon 4 points up. Here it points down.",
+     "Right: the –OH on carbon 2 is up, inside the ring in the drawing.",
+     "Fructose would have two groups on its anomeric carbon besides hydrogen."
+    ]
+   }
+  },
+  {
+   "id": "bch-disaccharides-2",
+   "unit": "carbohydrates",
+   "topic": "disaccharides",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How do you name the bond between the two rings?",
+   "stimulus": "disaccharides-s1",
+   "options": [
+    "β1→4",
+    "α1→4",
+    "β1→6",
+    "β1→1"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Name the anomeric carbon first, with α or β, then the carbon it is joined to.",
+    "options": [
+     "Right: the bond leaves carbon 1 pointing up and reaches carbon 4 of the next ring.",
+     "An α bond leaves carbon 1 pointing down in this view.",
+     "Carbon 6 is the CH<sub>2</sub>OH outside the ring, and it is free here.",
+     "The right-hand ring still has a free –OH on its carbon 1."
+    ]
+   }
+  },
+  {
+   "id": "bch-disaccharides-3",
+   "unit": "carbohydrates",
+   "topic": "disaccharides",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Does this disaccharide reduce Cu<sup>2+</sup> in the copper test?",
+   "stimulus": "disaccharides-s1",
+   "options": [
+    "No, because its left-hand anomeric carbon is blocked",
+    "Yes, because its right-hand anomeric carbon is free",
+    "Yes, because disaccharides carry a free aldehyde",
+    "No, because a β bond is too stable to react"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Find each anomeric carbon. If at least one carries a free –OH, the sugar is reducing.",
+    "options": [
+     "One is blocked. The one on the right is still free.",
+     "Right: that ring can open and show an aldehyde.",
+     "Sucrose does not: both of its anomeric carbons are in the bond.",
+     "The test needs a ring that opens. It does not break the bond between the rings."
+    ]
+   }
+  },
+  {
+   "id": "bch-disaccharides-4",
+   "unit": "carbohydrates",
+   "topic": "disaccharides",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which enzyme is most likely to cut it?",
+   "stimulus": "disaccharides-s1",
+   "options": [
+    "An enzyme for α-glucose at the nonreducing end",
+    "An enzyme for β-galactose at the nonreducing end",
+    "An enzyme for α-mannose at the nonreducing end",
+    "An enzyme for β-mannose at the nonreducing end"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Glycosidases read two things: the sugar and whether its bond is α or β.",
+    "options": [
+     "The nonreducing end is mannose, and its bond is β.",
+     "The bond is β, but the sugar is mannose.",
+     "The sugar fits. The bond is β, not α.",
+     "Right: both the sugar and the kind of bond fit."
+    ]
+   }
+  },
+  {
+   "id": "bch-disaccharides-5",
+   "unit": "carbohydrates",
+   "topic": "disaccharides",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which sample fits lactose?",
+   "stimulus": "disaccharides-s2",
+   "options": [
+    "Sample P",
+    "Sample Q",
+    "Sample R",
+    "Sample S"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Lactose is galactose joined β1→4 to glucose.",
+    "options": [
+     "It releases only glucose, and lactose contains galactose.",
+     "Right: β-linked galactose on glucose, with a free anomeric carbon.",
+     "It releases fructose, which lactose does not contain.",
+     "It releases only glucose and gives a negative copper test."
+    ]
+   }
+  },
+  {
+   "id": "bch-disaccharides-6",
+   "unit": "carbohydrates",
+   "topic": "disaccharides",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What must be true of the bond in sample S?",
+   "stimulus": "disaccharides-s2",
+   "options": [
+    "It joins carbon 1 of one glucose to carbon 4 of the other",
+    "It joins carbon 1 of one glucose to carbon 6 of the other",
+    "It joins two carbons that are not anomeric",
+    "It joins carbon 1 of one glucose to carbon 1 of the other"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Glucose only, and not reducing: both carbon 1 atoms are in the bond. This is trehalose, a sugar in insect blood and mushrooms.",
+    "options": [
+     "Then the second glucose would have a free anomeric carbon.",
+     "Then the second glucose would have a free anomeric carbon.",
+     "Then both anomeric carbons would be free, and the test positive.",
+     "Right: only then are both anomeric carbons blocked."
+    ]
+   }
+  },
+  {
+   "id": "bch-disaccharides-7",
+   "unit": "carbohydrates",
+   "topic": "disaccharides",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Do these results show whether sample P is joined α1→4 or α1→6?",
+   "stimulus": "disaccharides-s2",
+   "options": [
+    "Yes, because the copper test is positive",
+    "Yes, because it releases just glucose",
+    "No, because both kinds would give these results",
+    "No, because the enzyme results contradict each other"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ask what each test reads. None of them reads the carbon on the second ring.",
+    "options": [
+     "Both kinds leave one free anomeric carbon.",
+     "Both kinds are made of two glucoses.",
+     "Right: maltose (α1→4) and isomaltose (α1→6) can both look like this.",
+     "They agree: the bond is α and the sugar is glucose."
+    ]
+   }
+  },
+  {
+   "id": "bch-disaccharides-8",
+   "unit": "carbohydrates",
+   "topic": "disaccharides",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A 0.500 g sample of R is cut completely. What is the total mass of free sugar at the end? Use 342 g/mol for the disaccharide and 180 g/mol for each product.",
+   "stimulus": "disaccharides-s2",
+   "why": {
+    "correct": "$\\frac{0.500}{342} = 0.00146$ mol. Each mole gives two moles of sugar at 180 g/mol: $0.00146 \\times 360 = 0.526$ g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        0.5,
+        342
+       ]
+      },
+      360
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "value": 0.5,
+      "why": "Water is added when the bond is cut, so the products weigh more than the start."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          0.5,
+          342
+         ]
+        },
+        180
+       ]
+      },
+      "why": "That is one of the two sugars."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-disaccharides-9",
+   "unit": "carbohydrates",
+   "topic": "disaccharides",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many millimoles of lactose reach the large intestine of person 3?",
+   "stimulus": "disaccharides-s3",
+   "why": {
+    "correct": "$\\frac{12.0}{342} = 0.0351$ mol, or 35.1 mmol. 90% of it is uncut: 31.6 mmol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        12,
+        342
+       ]
+      },
+      1000,
+      0.9
+     ]
+    },
+    "prob": false,
+    "unit": "mmol",
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          12,
+          342
+         ]
+        },
+        1000,
+        0.1
+       ]
+      },
+      "why": "That is the part that was cut. The rest goes on."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          12,
+          342
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "That is all of the lactose. Take the 90% that was not cut."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-disaccharides-10",
+   "unit": "carbohydrates",
+   "topic": "disaccharides",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Water follows the uncut sugar so that the gut contents stay near 0.29 M in dissolved particles. How much water does the lactose of person 3 hold, in mL?",
+   "stimulus": "disaccharides-s3",
+   "why": {
+    "correct": "31.6 mmol of particles at 0.29 mmol in each mL: $\\frac{31.6}{0.29} = 109$ mL. The acids that bacteria make hold still more."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          12,
+          342
+         ]
+        },
+        1000,
+        0.9
+       ]
+      },
+      0.29
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "tol": 3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "div",
+             "args": [
+              12,
+              342
+             ]
+            },
+            1000,
+            0.9
+           ]
+          },
+          0.29
+         ]
+        },
+        2
+       ]
+      },
+      "why": "That counts two particles for each lactose. Uncut lactose is one molecule."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-disaccharides-11",
+   "unit": "carbohydrates",
+   "topic": "disaccharides",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Lactose-free milk has had the enzyme lactase added. How does it differ from ordinary milk?",
+   "stimulus": "disaccharides-s3",
+   "options": [
+    "It tastes sweeter, and its sugar is glucose and galactose",
+    "It has no sugar left, because lactase burns the lactose",
+    "It has less sugar energy, because the bond has been used up",
+    "It holds sucrose, because the glucose has been rearranged"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Lactase does in the carton what it would do in the gut.",
+    "options": [
+     "Right: the two free sugars together taste sweeter than lactose.",
+     "Lactase cuts one bond. It does not burn the sugar.",
+     "Cutting the bond releases little of the energy in the sugar.",
+     "Lactase adds water across the bond. It does not make fructose."
+    ]
+   }
+  },
+  {
+   "id": "bch-disaccharides-12",
+   "unit": "carbohydrates",
+   "topic": "disaccharides",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Person 2 has yogurt with the same amount of lactose, and breath hydrogen rises by only 9 ppm. What is a good explanation?",
+   "stimulus": "disaccharides-s3",
+   "options": [
+    "Yogurt turns the lactose into cellulose before it is eaten",
+    "Bacteria in the yogurt bring an enzyme that cuts lactose",
+    "Yogurt stops the lungs from giving off hydrogen gas",
+    "The person has made new lactase after one serving"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Less hydrogen means less lactose reached the bacteria of the large intestine.",
+    "options": [
+     "Bacteria in yogurt do not make cellulose from it.",
+     "Right: more is cut before the large intestine, so less gas forms there.",
+     "Hydrogen in the blood passes into breath whatever was eaten.",
+     "Eating lactose does not switch the enzyme back on in adults."
+    ]
+   }
+  },
+  {
+   "id": "bch-disaccharides-13",
+   "unit": "carbohydrates",
+   "topic": "disaccharides",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the difference between a hemiacetal and an acetal in a sugar?",
+   "options": [
+    "A hemiacetal has a double bond to oxygen, and an acetal has two",
+    "A hemiacetal is in furanose rings, and an acetal is in pyranose rings",
+    "A hemiacetal joins two sugars, and an acetal is in single sugars",
+    "A hemiacetal carbon has a free –OH, and an acetal carbon has two –OR"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Replace the –OH of the anomeric carbon by –OR, and the ring is locked.",
+    "options": [
+     "Neither has a C=O.",
+     "Both ring sizes can carry either one.",
+     "It is the reverse: the bond between sugars makes an acetal.",
+     "Right: that free –OH is what lets a ring open."
+    ]
+   }
+  },
+  {
+   "id": "bch-disaccharides-14",
+   "unit": "carbohydrates",
+   "topic": "disaccharides",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does a solution of sucrose show no mutarotation?",
+   "options": [
+    "Its bond breaks and forms again too quickly to see",
+    "Fructose and glucose turn light by equal and opposite amounts",
+    "Neither ring can open, since both anomeric carbons are in the bond",
+    "Sucrose has no chiral carbons after the bond forms"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Mutarotation needs a ring that can open.",
+    "options": [
+     "The bond is stable for years in neutral water.",
+     "They do not cancel, and mutarotation is about change over time.",
+     "Right: with no opening, α and β cannot trade places.",
+     "It has nine, and it turns light by +66°."
+    ]
+   }
+  },
+  {
+   "id": "bch-disaccharides-15",
+   "unit": "carbohydrates",
+   "topic": "disaccharides",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the mass of glucose, in grams, from cutting 17.1 g of maltose completely. Use 342 g/mol for maltose and 180 g/mol for glucose. Then give the number.",
+   "why": {
+    "correct": "0.0500 mol of maltose gives 0.100 mol of glucose, or 18.0 g."
+   },
+   "setup": {
+    "answer": "17.1 / 342 * 2 * 180",
+    "mistakes": [
+     {
+      "expr": "17.1 / 342 * 180",
+      "why": "Each maltose gives two glucoses. Multiply by 2."
+     },
+     {
+      "expr": "17.1 / 180 * 2 * 180",
+      "why": "The 17.1 g is maltose, so divide by 342 first."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         17.1,
+         342
+        ]
+       },
+       2,
+       180
+      ]
+     },
+     "prob": false,
+     "rel": 0.01
+    }
+   }
+  },
+  {
+   "id": "bch-disaccharides-16",
+   "unit": "carbohydrates",
+   "topic": "disaccharides",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Sucrose turns light by +66°. After it is cut, the mix of glucose (+53°) and fructose (−92°) in equal masses reads the average of the two. What is that value, in degrees?",
+   "why": {
+    "correct": "$\\frac{53 + (-92)}{2} = -19.5$°. The sign flips from plus to minus, which is why the mix is called invert sugar."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mean",
+     "args": [
+      53,
+      -92
+     ]
+    },
+    "prob": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 72.5,
+      "why": "Keep the minus sign of fructose before you average."
+     },
+     {
+      "value": -39,
+      "why": "That is the sum. Divide by 2 for equal masses."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-disaccharides-17",
+   "unit": "carbohydrates",
+   "topic": "disaccharides",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are reducing sugars? Select all that apply.",
+   "options": [
+    "Lactose",
+    "Sucrose",
+    "Trehalose, joined α1→1α",
+    "Maltose"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Look for one free –OH on an anomeric carbon.",
+    "options": [
+     "Right: the glucose ring has a free anomeric carbon.",
+     "Not reducing: both anomeric carbons are in the bond.",
+     "Not reducing: both carbon 1 atoms are in the bond.",
+     "Right: the second glucose has a free anomeric carbon."
+    ]
+   }
+  }
+ ]
+}
