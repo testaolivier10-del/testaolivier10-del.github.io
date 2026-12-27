@@ -54,7 +54,7 @@
       if(a.c < 0.3) out.push({ t: 'No iodine, so no clumps', role: 'iod' });
       if(!t[2]) out.push({ t: 'No alcohol: nothing is washed out', role: 'alc' });
       else if(r.neg.n.purple) out.push({ t: 'Too little alcohol', role: 'alc' });
-      else if(a.c >= 0.3 && !st.old && r.pos.n.purple !== N) out.push({ t: 'Too much alcohol: even the thick mesh lets go', role: 'alc' });
+      else if(a.c >= 0.3 && field('pos', t).n.purple !== N) out.push({ t: 'Too much alcohol: even the thick mesh lets go', role: 'alc' });
       else if(a.c >= 0.3 && st.old) out.push({ t: r.pos.n.purple !== N ? 'Damaged old walls let go' : 'These old walls still hold', role: 'pos' });
       else if(a.c >= 0.3) out.push({ t: 'Thick mesh traps clumps', role: 'pos' }, { t: 'thin mesh lets go', role: 'neg', join: '+' });
     }
@@ -152,7 +152,7 @@
     wall: function(r){
       var c = r.pick(CASES), t = usual(r), g = SPEC[c.sp ? r.pick(c.sp) : 'staph']; if(c.f) c.f(t);
       var f = field(c.kind, t), key = f.color;
-      return base('wall', { one: { kind: c.kind, look: c.look || c.kind, shape: c.shape || g.shape, name: c.name || cap(g.w) }, id: c.id, st: { t: t, old: false }, up: 4, answer: key, practice: '6', level: 'analyze', diff: 3,
+      return base('wall', { one: { kind: c.kind, shape: c.shape || g.shape, name: c.name || cap(g.w) }, id: c.id, st: { t: t, old: false }, up: 4, answer: key, practice: '6', level: 'analyze', diff: 3,
         options: [{ key: 'purple', t: 'Purple' }, { key: 'pink', t: 'Pink' }, { key: 'mixed', t: 'Some purple, some pink' }, { key: 'colorless', t: 'Colorless' }],
         text: c.t.replace('{n}', g.n) + ' ' + (c.f ? 'Otherwise the stain is done as usual.' : 'The stain is done as usual.') + ' What color are the cells at the end?', todo: 'The wall is on the picture. Ask what it can hold during the wash.',
         hints: ['Purple stays only where a thick, whole mesh traps the clumps during the wash.', c.h], solution: c.w.concat('So the cells are ' + f.words + '.') });
@@ -169,7 +169,6 @@
   var CASES = [
     { id: 'lysozyme', kind: 'none', sp: ['staph', 'baci'], shape: 'cluster', name: 'Cells without their wall', t: 'Fresh {n}, a gram-positive species, is treated with an enzyme that removes its whole wall. A sugar solution keeps the cells from bursting.', h: 'The species is gram-positive, but the dye is held by the mesh, and the mesh is gone.', w: ['Crystal violet and iodine still color the cells.', 'In the alcohol nothing holds the clumps, and they wash out. Safranin then colors the cells.', 'Gram-positive is not a color that the species owns. It is what its wall does.'] },
     { id: 'myco', kind: 'none', shape: 'cluster', name: 'Mycoplasma', t: '<i>Mycoplasma</i> has a cell membrane and no wall at all.', h: 'No mesh means nothing to trap the clumps.', w: ['The clumps wash out in the alcohol.', 'Safranin colors what is left. In real life these cells are so small and faint that they are often missed.'] },
-    { id: 'noom', kind: 'neg', look: 'noom', sp: ['coli'], t: 'Suppose the outer membrane of {n} is stripped off before the stain, and the thin mesh stays.', h: 'The outer membrane is not what holds the purple. Alcohol opens it anyway.', w: ['Alcohol damages the outer membrane in any gram-negative cell, so taking it off first changes little.', 'The mesh is still thin, and the clumps wash out. Safranin colors the cells.'] },
     { id: 'heat', kind: 'pos', sp: ['staph', 'strep', 'baci'], t: 'Fresh {n} is killed by gentle heat a minute before the stain.', h: 'Does the cell have to be alive for the mesh to hold clumps?', w: ['Killing the cells does not take the wall away. Fixing a slide with heat kills most cells anyway.', 'The thick mesh is whole and traps the clumps.'] },
     { id: 'old', kind: 'weak', sp: ['staph', 'baci'], t: '{n}, a gram-positive species, comes from a culture that is four days old. Many cells are dying, and their walls are damaged.', h: 'Not every cell in an old culture is in the same state.', w: ['Cells with a whole wall keep the clumps.', 'Cells with a damaged wall lose them, and safranin colors those cells.', 'That is why labs stain young cultures.'] },
     { id: 'moredye', kind: 'neg', sp: ['coli', 'vib', 'neis'], f: function(t){ t[0] = 120; t[1] = 120; }, t: 'To help {n} keep the purple, a student doubles the time in crystal violet and in iodine, to 120 s each.', h: 'More dye goes in. What decides how much stays?', w: ['The cells are deep purple before the wash, but they were that at 60 s too.', 'The thin mesh cannot hold the clumps, however many there are.'] },

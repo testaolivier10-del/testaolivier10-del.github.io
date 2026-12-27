@@ -3,6 +3,8 @@
 .gs-stage{display:flex;flex-direction:column;gap:8px;min-height:0;}
 .ls-root .gs-stage{flex:1;}
 .gs-stage [hidden]{display:none !important;}
+/* the site's reduced motion rule gives everything a tiny transition; the layout reads the new height at once, so none here */
+.gs-stage .gs-scene{transition:none !important;}
 .gs-scene{position:relative;flex:1 1 auto;min-height:480px;border-radius:18px;overflow:hidden;background:#DCE7EC;font-family:var(--font-ui);}
 :root[data-theme="dark"] .gs-scene{background:#17242C;}
 .gs-size{position:absolute;left:0;top:0;pointer-events:none;}

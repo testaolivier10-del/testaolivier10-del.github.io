@@ -27,7 +27,7 @@
     light: { f0: '#EAF6FA', f1: '#D3EAF2', in0: '#FBF1DC', in1: '#F1DDB4', lab: '#0B1B33', halo: 'rgba(255,255,255,.92)', panel: '#FFFFFF', edge: '#5B6B78', b0: '#F3E7D3', b1: '#D9BF97', b2: '#B08E5E', room0: '#EAF1F4', room1: '#D9E5EA', chip: 'rgba(255,255,255,.9)', chipS: 'rgba(11,27,51,.22)' },
     dark: { f0: '#21414D', f1: '#1A3440', in0: '#4A3F2A', in1: '#37301F', lab: '#F6F3EA', halo: 'rgba(12,20,26,.88)', panel: '#16232C', edge: '#8FA3B1', b0: '#4A3D2A', b1: '#382E1F', b2: '#241D13', room0: '#1B2A33', room1: '#14212A', chip: 'rgba(16,26,33,.88)', chipS: 'rgba(255,255,255,.25)' }
   }, P;
-  function rr(c, x, y, w, h, r){ r = Math.min(r, w / 2, h / 2); c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+  function rr(c, x, y, w, h, r){ r = Math.max(0, Math.min(r, w / 2, h / 2)); c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
 
   /* ---- where the cells lie in the lens: groups dealt into the round field in a fixed order (unit circle) */
   var UNIT = 0.105;
@@ -266,7 +266,7 @@
       var R = G.R, x = G.lx, y = G.ly, g, u = UNIT * R;       c.save(); c.beginPath(); c.arc(x, y, R - (G.nar ? 5 : 9), 0, 7); c.clip(); g = c.createRadialGradient(x, y, R * 0.2, x, y, R); g.addColorStop(0, '#FFFEF9'); g.addColorStop(1, '#ECEBDD'); c.fillStyle = g; c.fillRect(x - R, y - R, R * 2, R * 2);
       var sc = R * (G.nar ? 0.95 : 0.94); CELLS.forEach(function(q){
         var kd = X.kindOf(q.k.g, S.st.old), z = X.cell(kd, A.t, X.factor(kd, q.u, q.n)), col = shade(z), ink = Math.max(z.p, z.s * 0.8); c.save(); c.translate(x + q.x * sc, y + q.y * sc); c.rotate(q.a); cellShape(c, q, u * 1.02);
-        c.fillStyle = css(col, mix(0.6, 1, ink)); c.fill(); c.lineWidth = G.nar ? 1 : 1.5; c.strokeStyle = z.p >= 0.5 ? '#241038' : ink > 0.4 ? '#A33A60' : '#9AA5A6'; if(ink <= 0.4) c.setLineDash([3, 2.5]); c.stroke(); c.setLineDash([]);
+        c.fillStyle = css(col, mix(0.6, 1, ink)); c.fill(); c.lineWidth = G.nar ? 1 : 1.5; c.strokeStyle = z.p >= 0.5 ? '#241038' : ink > 0.4 ? (z.s >= 0.5 ? '#A33A60' : '#6B5384') : '#9AA5A6'; if(ink <= 0.4) c.setLineDash([3, 2.5]); c.stroke(); c.setLineDash([]);
         if(ink > 0.4){ c.clip(); c.beginPath(); c.ellipse(-u * 0.16, -u * 0.2, u * 0.3, u * 0.14, -0.4, 0, 7); c.fillStyle = 'rgba(255,255,255,.3)'; c.fill(); } c.restore();
       });
       if(A.fl > 0){ c.fillStyle = css(rgb(LIQ[A.fi]), 0.2 * A.fl); c.fillRect(x - R, y - R, 2 * R, 2 * R); }
@@ -288,7 +288,7 @@
     }
     /* ---- one wall, cut across */
     function wall(c, i){
-      var x = G.wx[i], w = G.ww, y0 = G.wT, y1 = G.wB, h = y1 - y0, nar = G.nar, kind = wallKind(i), p = S.q && S.q.p, look = p && p.one ? p.one.look : kind, f = keep(i), al = A.t[2], hdr = nar ? 21 : 34, g, j, r = M.rng(9 + i), R = bead('cm').R;
+      var x = G.wx[i], w = G.ww, y0 = G.wT, y1 = G.wB, h = y1 - y0, nar = G.nar, kind = wallKind(i), p = S.q && S.q.p, f = keep(i), al = A.t[2], hdr = nar ? 21 : 34, g, j, r = M.rng(9 + i), R = bead('cm').R;
       c.save(); rr(c, x, y0, w, h, nar ? 11 : 16); c.clip();
       var top = y0 + hdr, mt = R * 2 + (nar ? 13 : 22), inH = clamp((y1 - top) * 0.14, nar ? 15 : 22, 46), mB = y1 - inH, mT = mB - mt; // the cell membrane
       g = c.createLinearGradient(0, top, 0, mT); g.addColorStop(0, P.f0); g.addColorStop(1, P.f1); c.fillStyle = g; c.fillRect(x, top, w, y1 - top); if(A.fl > 0){ c.fillStyle = css(rgb(LIQ[A.fi]), 0.42 * A.fl); c.fillRect(x, top, w, mT - top); }
@@ -302,10 +302,10 @@
       }
       var space = mT - top, dry = clamp(al / 8, 0, 1), W0, a, b, L = []; // W0: the wall's top edge
       if(kind === 'pos' || kind === 'weak'){ b = mT - (nar ? 5 : 8); var full = space - (nar ? 26 : 44); a = b - full * (1 - 0.24 * dry); W0 = a; c.lineCap = 'round'; c.strokeStyle = '#B4541A'; c.lineWidth = nar ? 2 : 3.2; [0.13, 0.42, 0.71, 0.93].forEach(function(u, q){ c.beginPath(); for(j = 0; j <= 18; j++){ var yy = mix(a - (nar ? 13 : 22), mT - 1, (j / 18) * (q % 2 ? 0.62 : 1)), xx = x + u * w + Math.sin(j * 0.62 + q) * (nar ? 3 : 6); if(j) c.lineTo(xx, yy); else c.moveTo(xx, yy); } c.stroke(); }); mesh(a, b, clamp(Math.round(full / (nar ? 17 : 27)) + 1, 4, 14), kind === 'weak'); L.push([mix(a, b, 0.5), kind === 'weak' ? 'damaged mesh' : 'thick mesh']); }
-      else if(kind === 'neg'){ var om = look !== 'noom', oY = top + Math.max(nar ? 17 : 26, space * (nar ? 0.16 : 0.24)); W0 = om ? oY : mT - (nar ? 24 : 42); b = mT - (nar ? 12 : 22); if(om){ row(oY, 'om', clamp(al / 4, 0, 1)); L.push([oY + mt / 2, 'outer membrane']); } mesh(b - (nar ? 7 : 11), b, 2); a = b - (nar ? 7 : 11); L.push([b - (nar ? 4 : 6), 'thin mesh']); if(om) W0 = oY + mt * 0.6; }
+      else if(kind === 'neg'){ var oY = top + Math.max(nar ? 17 : 26, space * (nar ? 0.16 : 0.24)); b = mT - (nar ? 12 : 22); row(oY, 'om', clamp(al / 4, 0, 1)); L.push([oY + mt / 2, 'outer membrane']); mesh(b - (nar ? 7 : 11), b, 2); a = b - (nar ? 7 : 11); L.push([b - (nar ? 4 : 6), 'thin mesh']); W0 = oY + mt * 0.6; }
       else { W0 = mT - (nar ? 12 : 20); L.push([mT - (nar ? 22 : 40), 'no mesh']); }
       row(mT, 'cm', 0); L.push([mT + mt / 2, 'cell membrane']);
-      geo[i] = { x: x, w: w, y0: y0 + hdr, y1: y1, W0: W0, top: top, kind: kind, look: look, y2: kind === 'none' ? mT + R : kind === 'neg' ? mT - 2 : mT - (nar ? 8 : 12), L: L };
+      geo[i] = { x: x, w: w, y0: y0 + hdr, y1: y1, W0: W0, top: top, kind: kind, y2: kind === 'none' ? mT + R : kind === 'neg' ? mT - 2 : mT - (nar ? 8 : 12), L: L };
       if(!nar) txt(c, x + w - 12, y1 - inH * 0.42, 'inside the cell', { al: 'right', s: 13, w: 800 });
       // the head: which kind, and the color it has now
       c.fillStyle = P.panel; c.fillRect(x, y0, w, hdr); var ks = field.ks[i] || field.ks[0], name = p && p.one ? p.one.name : i ? 'Gram-negative' : 'Gram-positive'; txt(c, x + (nar ? 7 : 14), y0 + hdr / 2 + 1, name, { al: 'left', s: nar ? 12.5 : w < 300 ? 14.5 : 17, w: 900, halo: false }); if(!nar) result(c, i, x + w - 12, y0 + hdr / 2 + 1, 'right');
@@ -316,7 +316,7 @@
       var g = geo[i], nar = G.nar, still = K.reduced(), cl = keep(i).c, ds = nar ? 2.5 : 4; if(!g) return; c.save(); c.beginPath(); c.rect(g.x + 1, g.y0, g.w - 2, g.y1 - g.y0 - 2); c.clip();
       A.sites.forEach(function(q){
         if(q.w !== i || q.o >= 1) return; var o = ease(q.o), x = g.x + q.u * g.w + (still ? 0 : Math.sin(now0 * 0.9 + q.a * 3) * 1.4), y = mix(mix(g.W0 + (nar ? 4 : 7), g.y2, q.v), g.top + 4, o) + (still ? 0 : Math.cos(now0 * 0.8 + q.a) * 1.2);
-        if(g.kind === 'neg' && g.look !== 'noom' && o > 0) x = mix(x, g.x + g.w * [0.2, 0.52, 0.82][Math.floor(q.u * 2.99)], Math.sin(Math.PI * Math.min(1, o * 1.3)) * 0.75); c.globalAlpha = clamp((1 - o) * 1.8, 0, 1);
+        if(g.kind === 'neg' && o > 0) x = mix(x, g.x + g.w * [0.2, 0.52, 0.82][Math.floor(q.u * 2.99)], Math.sin(Math.PI * Math.min(1, o * 1.3)) * 0.75); c.globalAlpha = clamp((1 - o) * 1.8, 0, 1);
         if(q.saf) saf(c, x, y, ds * 1.35); else dye(c, x, y, ds, cl, q.a);
       }); c.globalAlpha = 1; g.L.forEach(function(q){ chip(c, g.x + (nar ? 4 : 10), q[0], q[1], { s: nar ? 11 : 13.5 }); }); c.restore();
     }
@@ -380,8 +380,8 @@
       var st = S.st, o = ''; if(!S.q){ var r = X.result({ t: st.t, old: st.old }); o = '<p><button type="button" class="tk2-link" data-how>Show me how</button></p><h3 class="ls-title-l">This slide now</h3>' + T.dataTable(['Step', 'Time', 'Usual here'], STEPS.map(function(d, i){ return [d.name, st.t[i] ? st.t[i] + ' s' : st.kind === 'do' && i >= st.up ? 'not yet' : 'left out', d.usual[0] + ' to ' + d.usual[1] + ' s']; }), 'Gram-positive cells: ' + r.pos.words + '. Gram-negative cells: ' + r.neg.words + '.'); }
       ref.innerHTML = o + '<h3 class="ls-title-l">What each step does</h3><p><b>Crystal violet</b> is a purple dye. It colors all cells. <b>Iodine</b> forms large clumps with it. <b>Alcohol</b> dries and shrinks a thick mesh, so the clumps are caught. It also damages the outer membrane of a gram-negative cell, and the clumps leave through the thin mesh. <b>Safranin</b> is a pink dye for the cells that lost the purple. Purple cells take it up too, but it hardly shows.</p>' +
         '<h3 class="ls-title-l">Reading the picture</h3><p>The two walls are cut across. The mesh is peptidoglycan, and the brown threads in the thick one are teichoic acids. A group of three purple dots is dye, and orange dots on it are iodine. Pink diamonds are safranin. In the lens, spheres in clusters are <i>Staphylococcus aureus</i> (gram-positive) and rods are <i>Escherichia coli</i> (gram-negative). Dashed outlines are cells without color.</p>' +
-        '<h3 class="ls-title-l">When the colors are wrong</h3>' + T.dataTable(['What you see', 'What may have happened'], [['Both kinds purple', 'Too little alcohol, or none'], ['Both kinds pink', 'Too much alcohol, no iodine or no crystal violet'], ['Gram-negative cells colorless', 'No safranin'], ['Gram-positive cells purple and pink', 'An old culture, or a wash that is a little too long']]) +
-        '<h3 class="ls-title-l">What is simplified</h3><p>The slide is rinsed with water after every step, and the clock runs fast. Lab instructions differ: some give the dyes 15 s, others a minute. How fast alcohol works depends on the liquid (acetone is much quicker) and on how thick the smear is, so a real wash stops when the liquid runs off clear. The seconds here are a model.</p><p>A real thick mesh can be ten times thicker than a thin one, or more. The dye is drawn in the wall, where recent work (2015) finds much of it. Iodine alone would tint cells a little yellow; that is left out.</p>';
+        '<h3 class="ls-title-l">When the colors are wrong</h3>' + T.dataTable(['What you see', 'What may have happened'], [['Both kinds purple', 'Too little alcohol, none at all, or a smear that is too thick'], ['Both kinds pink', 'Too much alcohol, no iodine or no crystal violet'], ['Gram-negative cells colorless', 'No safranin'], ['Gram-positive cells purple and pink', 'An old culture, or a wash that is a little too long']]) +
+        '<h3 class="ls-title-l">What is simplified</h3><p>The slide is rinsed with water after every step, and the clock runs fast. Lab instructions differ: some give the dyes 15 s, others a minute. How fast alcohol works depends on the liquid (acetone is much quicker) and on how thick the smear is, so a real wash stops when the liquid runs off clear. The seconds here are a model.</p><p>Extra safranin does no harm here. On a real slide, safranin left on far too long can slowly push the purple dye out of gram-positive cells, so labs stop after about a minute.</p><p>A real thick mesh can be ten times thicker than a thin one, or more. The dye is drawn in the wall, where recent work (2015) finds much of it. Iodine alone would tint cells a little yellow; that is left out.</p>';
     }
     ref.addEventListener('click', function(e){ if(e.target.closest('[data-how]')){ s.close(); setTimeout(startTour, 280); } });
 
