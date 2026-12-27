@@ -1,0 +1,717 @@
+{
+ "stimuli": {
+  "endocytosis-lysosomes-s1": {
+   "kind": "quantitative",
+   "title": "A vitamin carrier enters cells",
+   "text": "Vitamin B12 travels in the blood on a carrier protein. Cells are first kept on ice with labeled carrier, then washed and warmed to 37 °C. Two cell lines, K and M, take up too little B12. Values are relative to unchanged cells on ice.",
+   "invented": true,
+   "table": {
+    "caption": "Uptake of a vitamin carrier (invented data for practice)",
+    "cols": [
+     "Cells",
+     "Carrier on the surface, on ice",
+     "Carrier inside after 10 min at 37 °C",
+     "Free B12 after 2 h"
+    ],
+    "rows": [
+     [
+      "Unchanged",
+      "100",
+      "81",
+      "72"
+     ],
+     [
+      "Line K",
+      "3",
+      "2",
+      "1"
+     ],
+     [
+      "Line M",
+      "96",
+      "5",
+      "4"
+     ],
+     [
+      "Unchanged, with bafilomycin",
+      "98",
+      "78",
+      "6"
+     ]
+    ]
+   }
+  },
+  "endocytosis-lysosomes-s2": {
+   "kind": "quantitative",
+   "title": "The pH on the way in",
+   "text": "A dye whose color depends on pH is fed to cells for one minute. The pH around it is then read at several times. The medium has a pH of 7.4.",
+   "invented": true,
+   "table": {
+    "caption": "pH around a dye taken up from the medium (invented data for practice)",
+    "cols": [
+     "Minutes after uptake",
+     "pH around the dye",
+     "Main place"
+    ],
+    "rows": [
+     [
+      "2",
+      "6.3",
+      "Early endosomes"
+     ],
+     [
+      "20",
+      "5.6",
+      "Late endosomes"
+     ],
+     [
+      "60",
+      "4.7",
+      "Lysosomes"
+     ]
+    ]
+   }
+  },
+  "endocytosis-lysosomes-s3": {
+   "kind": "quantitative",
+   "title": "Two pH values, one iron cycle",
+   "text": "Transferrin carries iron in the blood. Researchers measure how tightly its receptor holds transferrin with iron and without iron. \"Tight\" means that nearly all receptors are filled.",
+   "invented": true,
+   "table": {
+    "caption": "How the receptor holds transferrin (invented data for practice)",
+    "cols": [
+     "Form of transferrin",
+     "pH 7.4",
+     "pH 5.8"
+    ],
+    "rows": [
+     [
+      "With iron",
+      "Tight",
+      "Loses its iron"
+     ],
+     [
+      "Without iron",
+      "Weak",
+      "Tight"
+     ]
+    ]
+   }
+  },
+  "endocytosis-lysosomes-s4": {
+   "kind": "quantitative",
+   "title": "Enzymes that miss the lysosome",
+   "text": "Skin cells from a person with a rare inherited disease have lysosomes full of undigested material. Researchers measure where one lysosomal enzyme ends up. In some dishes, enzyme collected from unaffected cells is added to the medium. M6P stands for mannose 6-phosphate.",
+   "invented": true,
+   "table": {
+    "caption": "Lysosomal enzyme activity (invented data for practice)",
+    "cols": [
+     "Cells",
+     "Added to the medium",
+     "Enzyme activity in the lysosomes"
+    ],
+    "rows": [
+     [
+      "Unaffected",
+      "Nothing",
+      "100"
+     ],
+     [
+      "Affected",
+      "Nothing",
+      "6"
+     ],
+     [
+      "Affected",
+      "Enzyme from unaffected cells",
+      "58"
+     ],
+     [
+      "Affected",
+      "Enzyme from unaffected cells and much free M6P",
+      "7"
+     ],
+     [
+      "Affected",
+      "Enzyme from affected cells",
+      "6"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-endocytosis-lysosomes-1",
+   "unit": "vesicle-traffic",
+   "topic": "endocytosis-lysosomes",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Why were the cells first kept on ice?",
+   "stimulus": "endocytosis-lysosomes-s1",
+   "options": [
+    "To stop the carrier from falling apart in the medium",
+    "To let the carrier bind while uptake is stopped",
+    "To make the receptors hold the carrier forever",
+    "To kill the cells before the measurement"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Cold separates two steps, binding and entry. After warming, all bound carriers start their trip together.",
+    "options": [
+     "The carrier is stable. The point is what the membrane does.",
+     "Right: receptors still bind on ice, but vesicles hardly form.",
+     "The carrier can still be let go later, in the endosome.",
+     "Dead cells could not take up the carrier when warmed."
+    ]
+   }
+  },
+  {
+   "id": "cel-endocytosis-lysosomes-2",
+   "unit": "vesicle-traffic",
+   "topic": "endocytosis-lysosomes",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which change best explains line M?",
+   "stimulus": "endocytosis-lysosomes-s1",
+   "options": [
+    "It makes no receptor for the carrier",
+    "Its lysosomes are not acidic enough",
+    "It pumps free B12 out of the cell far too quickly",
+    "Its receptor has a tail that adaptors miss"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Normal binding with failed entry points to the part of the receptor that faces the cytosol.",
+    "options": [
+     "Then nothing would bind on ice, as in line K.",
+     "Then the carrier would get inside and B12 would stay bound, as with bafilomycin.",
+     "The block comes earlier: the carrier does not get inside.",
+     "Right: the receptor binds the carrier at 96 but is not gathered into coated pits."
+    ]
+   }
+  },
+  {
+   "id": "cel-endocytosis-lysosomes-3",
+   "unit": "vesicle-traffic",
+   "topic": "endocytosis-lysosomes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In unchanged cells with bafilomycin, what percent of the bound carrier got inside within 10 minutes?",
+   "stimulus": "endocytosis-lysosomes-s1",
+   "why": {
+    "correct": "$\\frac{78}{98} \\times 100 = 80\\%$, almost the same as without the drug (81%)."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      78,
+      98
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 78,
+      "why": "Divide by the 98 that were bound in this row."
+     },
+     {
+      "value": 6,
+      "why": "That is the free B12 after two hours. The question is about entry."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-endocytosis-lysosomes-4",
+   "unit": "vesicle-traffic",
+   "topic": "endocytosis-lysosomes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the row with bafilomycin tell you?",
+   "stimulus": "endocytosis-lysosomes-s1",
+   "options": [
+    "Entry works without acid, but freeing B12 needs it",
+    "Acid is needed to form the coated pits at the surface",
+    "The drug blocks the receptor on the outside of the cell",
+    "Free B12 is made in the medium and then taken up"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The enzymes that digest the carrier work in acid. Without the proton pump, the carrier reaches the lysosome and stays whole.",
+    "options": [
+     "Right: uptake is unchanged and free B12 falls from 72 to 6.",
+     "Then the carrier would stay outside. It got in as usual.",
+     "Binding on ice was 98, so the receptor is free.",
+     "Free B12 falls while uptake stays the same, so it is made inside."
+    ]
+   }
+  },
+  {
+   "id": "cel-endocytosis-lysosomes-5",
+   "unit": "vesicle-traffic",
+   "topic": "endocytosis-lysosomes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times more concentrated are protons around the dye at 60 minutes than in the medium?",
+   "stimulus": "endocytosis-lysosomes-s2",
+   "why": {
+    "correct": "The difference is 7.4 − 4.7 = 2.7 units, and each unit is a factor of 10: $10^{2.7} = 500$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ratio",
+     "args": [
+      7.4,
+      4.7
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "value": 2.7,
+      "why": "That is the difference in pH units. Raise 10 to that power."
+     },
+     {
+      "value": 27,
+      "why": "Each unit multiplies by 10. It does not add 10."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-endocytosis-lysosomes-6",
+   "unit": "vesicle-traffic",
+   "topic": "endocytosis-lysosomes",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A receptor lets go of its cargo below about pH 6.5. Why is this useful?",
+   "stimulus": "endocytosis-lysosomes-s2",
+   "options": [
+    "The receptor is digested together with the cargo",
+    "The cargo can return to the medium and be used by other cells",
+    "The empty receptor can go back to the surface and work again",
+    "The receptor can hold on to more cargo at the surface"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The change in pH tells the receptor where it is. It loads outside and unloads in the early endosome.",
+    "options": [
+     "Letting go early is what saves the receptor.",
+     "The cargo stays in the endosome and moves on to the lysosome.",
+     "Right: cargo stays behind in the early endosome while the receptor is recycled.",
+     "Outside, at pH 7.4, it binds one cargo at a time as before."
+    ]
+   }
+  },
+  {
+   "id": "cel-endocytosis-lysosomes-7",
+   "unit": "vesicle-traffic",
+   "topic": "endocytosis-lysosomes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Cells get a drug that lets protons leak out of all acidic compartments. Which receptors are hit hardest within an hour?",
+   "stimulus": "endocytosis-lysosomes-s2",
+   "options": [
+    "Receptors that stay at the surface and are not taken up",
+    "Receptors that must drop their cargo in endosomes",
+    "Receptors that bind their cargo in the nucleus",
+    "Receptors that are made in the ER during that hour"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "If a receptor cannot unload, it is as good as lost, even though it still goes around.",
+    "options": [
+     "They do not pass through acidic places.",
+     "Right: they return with the cargo still bound, so no free receptors are left outside.",
+     "The nucleus is not an acidic compartment.",
+     "The ER is near neutral, so it loses little."
+    ]
+   }
+  },
+  {
+   "id": "cel-endocytosis-lysosomes-8",
+   "unit": "vesicle-traffic",
+   "topic": "endocytosis-lysosomes",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What happens to transferrin after it drops its iron in the endosome?",
+   "stimulus": "endocytosis-lysosomes-s3",
+   "options": [
+    "It stays on the receptor and rides back to the surface",
+    "It falls off the receptor and is digested in the lysosome",
+    "It crosses into the cytosol together with the iron",
+    "It picks up new iron while it is still in the endosome"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Both the receptor and transferrin are saved. Only the iron stays.",
+    "options": [
+     "Right: without iron it is held tightly in acid, so it travels back and lets go outside at pH 7.4.",
+     "At pH 5.8 the receptor holds the empty form tightly.",
+     "Only the iron crosses, through a channel in the membrane.",
+     "It has just lost its iron because the place is acidic."
+    ]
+   }
+  },
+  {
+   "id": "cel-endocytosis-lysosomes-9",
+   "unit": "vesicle-traffic",
+   "topic": "endocytosis-lysosomes",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cell has 50,000 transferrin receptors. Each brings in 2 iron atoms per trip, and a trip takes 15 minutes. Write the setup for the iron atoms taken up in one hour. Then give the number.",
+   "stimulus": "endocytosis-lysosomes-s3",
+   "why": {
+    "correct": "There are $\\frac{60}{15} = 4$ trips an hour. 50,000 × 2 × 4 = 400,000 atoms."
+   },
+   "setup": {
+    "answer": "50000 * 2 * 60 / 15",
+    "mistakes": [
+     {
+      "expr": "50000 * 2 * 15",
+      "why": "That multiplies by the length of a trip. Divide 60 minutes by it to count the trips."
+     },
+     {
+      "expr": "50000 * 60 / 15",
+      "why": "That leaves out that each trip brings 2 iron atoms."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       50000,
+       2,
+       {
+        "fn": "div",
+        "args": [
+         60,
+         15
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.01
+    }
+   }
+  },
+  {
+   "id": "cel-endocytosis-lysosomes-10",
+   "unit": "vesicle-traffic",
+   "topic": "endocytosis-lysosomes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A changed transferrin holds its iron just as well at pH 5.8 as at pH 7.4. What happens in cells that get only this form?",
+   "stimulus": "endocytosis-lysosomes-s3",
+   "options": [
+    "They take up more iron, because less is lost outside",
+    "They digest the receptor and stop taking up iron",
+    "They take up iron as before, because binding is normal",
+    "They run short of iron, because it stays on the carrier"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Uptake has several steps. Good binding is of no use when the cargo cannot be released inside.",
+    "options": [
+     "The iron must come off in the endosome to be used.",
+     "The receptor still has its signal to recycle.",
+     "Binding outside is normal, but the next step fails.",
+     "Right: the carrier goes in and comes back out with its load."
+    ]
+   }
+  },
+  {
+   "id": "cel-endocytosis-lysosomes-11",
+   "unit": "vesicle-traffic",
+   "topic": "endocytosis-lysosomes",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the last three rows show about the added enzyme?",
+   "stimulus": "endocytosis-lysosomes-s4",
+   "options": [
+    "It gets in by leaking through the membrane",
+    "It gets in when the cells are unaffected",
+    "A receptor that reads M6P brings it in",
+    "It gets in because the medium is acidic"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Free sugar tag fills the receptors. When it stops uptake, the receptor must read that tag.",
+    "options": [
+     "Free M6P would not stop a leak.",
+     "The affected cells took it up and reached 58.",
+     "Right: free M6P blocks uptake, and enzyme from affected cells, which has no tag, is not taken up.",
+     "All dishes had the same kind of medium."
+    ]
+   }
+  },
+  {
+   "id": "cel-endocytosis-lysosomes-12",
+   "unit": "vesicle-traffic",
+   "topic": "endocytosis-lysosomes",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Where is the fault in the affected cells?",
+   "stimulus": "endocytosis-lysosomes-s4",
+   "options": [
+    "In the receptor that reads the tag",
+    "In the Golgi step that adds the tag",
+    "In the acid pump of the lysosome",
+    "In the gene for this lysosomal enzyme"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is what happens in I-cell disease. Without the tag, many lysosomal enzymes follow the default path and leave the cell.",
+    "options": [
+     "Affected cells take up tagged enzyme, so their receptor works.",
+     "Right: their own enzyme does not carry the tag, so it is not sent to lysosomes.",
+     "The added enzyme is active in their lysosomes.",
+     "A single enzyme gene would not explain why many enzymes go missing. Their enzyme is also made, but it goes to the wrong place."
+    ]
+   }
+  },
+  {
+   "id": "cel-endocytosis-lysosomes-13",
+   "unit": "vesicle-traffic",
+   "topic": "endocytosis-lysosomes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The added enzyme raised the activity from 6 to 58. How much of the gap to the unaffected cells did it close, in percent?",
+   "stimulus": "endocytosis-lysosomes-s4",
+   "why": {
+    "correct": "The gap was 100 − 6 = 94, and the rise was 58 − 6 = 52. $\\frac{52}{94} = 55\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        58,
+        6
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        100,
+        6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "value": 58,
+      "why": "That is the new level. Compare the rise with the gap."
+     },
+     {
+      "value": 52,
+      "why": "That is the rise in units. Divide it by the gap of 94."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-endocytosis-lysosomes-14",
+   "unit": "vesicle-traffic",
+   "topic": "endocytosis-lysosomes",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do you expect to find in the medium around the affected cells?",
+   "stimulus": "endocytosis-lysosomes-s4",
+   "options": [
+    "More lysosomal enzymes than around unaffected cells",
+    "Fewer lysosomal enzymes than around unaffected cells",
+    "More lysosomes, pushed out whole",
+    "More M6P receptors, cut from the surface"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A soluble protein in the trans-Golgi network with no other signal is secreted.",
+    "options": [
+     "Right: enzymes without the tag are secreted.",
+     "Untagged enzymes are not held back in the cell.",
+     "Lysosomes stay in the cell. It is the enzymes that go the wrong way.",
+     "The receptors work and stay in their membranes."
+    ]
+   }
+  },
+  {
+   "id": "cel-endocytosis-lysosomes-15",
+   "unit": "vesicle-traffic",
+   "topic": "endocytosis-lysosomes",
+   "type": "specific",
+   "practice": "3",
+   "level": "recall",
+   "diff": 1,
+   "q": "Follow a cargo that enters by receptor.",
+   "why": {
+    "correct": "Each stop is more acidic than the one before."
+   },
+   "specific": {
+    "frame": "It enters in vesicles coated with ___. In the ___ it comes off its receptor. It ends in the ___, near pH 4.7.",
+    "slots": {
+     "a": {
+      "label": "Coat",
+      "options": [
+       "clathrin",
+       "COPI"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "COPI works at the Golgi."
+      }
+     },
+     "b": {
+      "label": "Where it is released",
+      "options": [
+       "early endosome",
+       "trans-Golgi network",
+       "ER"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is a sorting station on the way out of the cell.",
+       "2": "The ER is neutral and is not on this path."
+      }
+     },
+     "c": {
+      "label": "End of the path",
+      "options": [
+       "lysosome",
+       "nucleus"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Endocytosis does not lead to the nucleus."
+      }
+     }
+    },
+    "model": "It enters in vesicles coated with clathrin. In the early endosome it comes off its receptor. It ends in the lysosome, near pH 4.7."
+   }
+  },
+  {
+   "id": "cel-endocytosis-lysosomes-16",
+   "unit": "vesicle-traffic",
+   "topic": "endocytosis-lysosomes",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about phagocytosis are right? Select all that apply.",
+   "options": [
+    "Most cells in the body use it to take up fluid",
+    "It uses the same small clathrin-coated vesicles as LDL",
+    "The particle ends in a compartment that fuses with lysosomes",
+    "The particle enters the cytosol before it is digested"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Phagocytosis is for large particles. Smaller cargo enters in vesicles about 0.1 µm wide.",
+    "options": [
+     "Not right: it is mostly the work of special cells such as macrophages, and it takes up particles.",
+     "Not right: a bacterium is about ten times wider than such a vesicle.",
+     "Right: digestion works as it does for other cargo.",
+     "Not right: a membrane surrounds it the whole time."
+    ]
+   }
+  },
+  {
+   "id": "cel-endocytosis-lysosomes-17",
+   "unit": "vesicle-traffic",
+   "topic": "endocytosis-lysosomes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Fluid is taken up at random, but receptors gather one cargo in coated pits. A vesicle that forms at random would hold 0.2 copies of the cargo on average. A coated vesicle holds 150. How many times more cargo does each coated vesicle bring in?",
+   "why": {
+    "correct": "$\\frac{150}{0.2} = 750$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      150,
+      0.2
+     ]
+    },
+    "prob": false,
+    "rel": 0.01,
+    "mistakes": [
+     {
+      "value": 30,
+      "why": "That multiplies 150 by 0.2. \"How many times more\" asks for a division."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-endocytosis-lysosomes-18",
+   "unit": "vesicle-traffic",
+   "topic": "endocytosis-lysosomes",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A lysosomal enzyme leaks into the cytosol. Why does it usually do little harm there?",
+   "options": [
+    "It is recognized and folded again by the nucleus",
+    "It has no substrate, since the cytosol holds no protein",
+    "It works poorly at the neutral pH of the cytosol",
+    "It is sent straight back by its mannose 6-phosphate"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Needing acid is a safety lock. A large leak can still damage a cell.",
+    "options": [
+     "The nucleus does not refold enzymes from the cytosol.",
+     "The cytosol is full of protein, sugars and nucleic acids.",
+     "Right: most of these enzymes need acid, near pH 4.7.",
+     "The receptor for the tag faces the inside of the Golgi and endosomes."
+    ]
+   }
+  }
+ ]
+}

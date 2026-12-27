@@ -1,0 +1,72 @@
+{
+ "topic": "endocytosis-lysosomes",
+ "hook": "One receptor for LDL, a particle that carries cholesterol, goes into the cell and back every 10 to 20 minutes, about a hundred times in its life. What tells it when to grab and when to let go? The answer is the pH.",
+ "prereq": [
+  {
+   "q": "What forms a pit at the plasma membrane and is linked to cargo by AP2?",
+   "options": [
+    "Clathrin",
+    "COPII",
+    "A tether"
+   ],
+   "correct": 0,
+   "why": "AP2 holds cargo tails on one side and clathrin on the other.",
+   "review": "vesicle-coats"
+  },
+  {
+   "q": "A protein leaves the trans-Golgi network with no special signal. Where does it end up in most cells?",
+   "options": [
+    "Outside the cell",
+    "In the nucleus",
+    "Back in the ER"
+   ],
+   "correct": 0,
+   "why": "Secretion is what happens when nothing says otherwise.",
+   "review": "golgi"
+  }
+ ],
+ "figure": {
+  "figure": "endocytosis-lysosomes-path",
+  "caption": "Every stop on the way in is more acidic. Receptors turn back early and the cargo goes on."
+ },
+ "chain": [
+  {
+   "cause": "Receptors gather cargo in coated pits",
+   "effect": "one kind of cargo enters far faster than the fluid"
+  },
+  {
+   "cause": "Proton pumps acidify the endosome",
+   "effect": "cargo comes off its receptor"
+  },
+  {
+   "cause": "Empty receptors return to the surface",
+   "effect": "each can be used many times"
+  },
+  {
+   "cause": "Cargo moves on to the lysosome",
+   "effect": "enzymes that work in acid break it down"
+  }
+ ],
+ "ideas": [
+  "<b>Path in:</b> coated pit, early endosome, late endosome, lysosome. The pH falls from 7.4 to about 4.7.",
+  "The pH tells receptors where they are: hold outside, let go inside.",
+  "Transferrin is special. It drops its iron, stays on the receptor and comes back out.",
+  "Lysosomal enzymes come from the Golgi and carry the tag mannose 6-phosphate.",
+  "No tag: the enzymes are secreted and the lysosomes fill up."
+ ],
+ "misconception": {
+  "wrong": "Receptors are digested in the lysosome together with their cargo each time.",
+  "right": "Many receptors let go in the early endosome and go back to the surface. Some are sent on to be digested, which is one way for a cell to turn a signal down."
+ },
+ "check": [
+  "cel-endocytosis-lysosomes-1",
+  "cel-endocytosis-lysosomes-2",
+  "cel-endocytosis-lysosomes-3",
+  "cel-endocytosis-lysosomes-4",
+  "cel-endocytosis-lysosomes-6",
+  "cel-endocytosis-lysosomes-11",
+  "cel-endocytosis-lysosomes-12",
+  "cel-endocytosis-lysosomes-15"
+ ],
+ "summary": "Receptors gather cargo into coated pits. In the early endosome the pH falls, cargo comes off and receptors go back. The cargo moves on to the lysosome, where enzymes that the Golgi tagged with mannose 6-phosphate digest it. A fault in any step shows up as a certain pattern of binding, uptake and digestion."
+}
