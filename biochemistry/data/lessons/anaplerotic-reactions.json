@@ -1,0 +1,71 @@
+{
+ "topic": "anaplerotic-reactions",
+ "hook": "A sunflower seed is packed with oil. When it sprouts in the dark, it turns that oil into sugar and builds a stem. You have the same citric acid cycle as the seed, and you cannot do that. The difference is two enzymes.",
+ "prereq": [
+  {
+   "q": "In one turn of the cycle, how many carbons come in and how many leave as CO<sub>2</sub>?",
+   "options": [
+    "Two in and two out",
+    "Two in and one out",
+    "Four in and two out"
+   ],
+   "correct": 0,
+   "why": "So the number of oxaloacetate molecules does not change.",
+   "review": "citric-acid-cycle-accounting"
+  },
+  {
+   "q": "What does pyruvate carboxylase make from pyruvate, CO<sub>2</sub> and ATP?",
+   "options": [
+    "Oxaloacetate",
+    "Acetyl-CoA",
+    "Lactate"
+   ],
+   "correct": 0,
+   "why": "It is also the first step on the way from pyruvate to glucose.",
+   "review": "gluconeogenesis"
+  }
+ ],
+ "figure": {
+  "figure": "anaplerotic-reactions-pool",
+  "caption": "Each drain takes a carrier away. The tap has to match the drains."
+ },
+ "chain": [
+  {
+   "cause": "Cells take intermediates to build with",
+   "effect": "oxaloacetate runs low"
+  },
+  {
+   "cause": "With little oxaloacetate, acetyl-CoA waits",
+   "effect": "acetyl-CoA builds up"
+  },
+  {
+   "cause": "Acetyl-CoA turns on pyruvate carboxylase",
+   "effect": "pyruvate becomes new oxaloacetate"
+  },
+  {
+   "cause": "The pool is full again",
+   "effect": "the cycle keeps its speed"
+  }
+ ],
+ "ideas": [
+  "<b>Amphibolic:</b> the cycle both burns fuel and supplies parts.",
+  "<b>Drains:</b> citrate for fats, α-ketoglutarate for glutamate, succinyl-CoA for heme, oxaloacetate for aspartate and glucose.",
+  "<b>Tap:</b> in animals mainly pyruvate carboxylase, which needs biotin and ATP and is turned on by acetyl-CoA.",
+  "<b>Glyoxylate cycle:</b> plants, fungi and many bacteria make one four-carbon molecule from two acetyl-CoA."
+ ],
+ "misconception": {
+  "wrong": "More acetyl-CoA fills up the cycle.",
+  "right": "Acetyl-CoA is the fuel. The pool grows only when a molecule of three or more carbons becomes an intermediate."
+ },
+ "check": [
+  "bch-anaplerotic-reactions-1",
+  "bch-anaplerotic-reactions-2",
+  "bch-anaplerotic-reactions-3",
+  "bch-anaplerotic-reactions-5",
+  "bch-anaplerotic-reactions-6",
+  "bch-anaplerotic-reactions-8",
+  "bch-anaplerotic-reactions-11",
+  "bch-anaplerotic-reactions-12"
+ ],
+ "summary": "Cells pull intermediates out of the citric acid cycle to build with, so the pool has to be refilled. In animals pyruvate carboxylase does most of this. Acetyl-CoA cannot, because its two carbons are matched by two CO<sub>2</sub>. The glyoxylate cycle avoids those two losses, so plants and many bacteria can build sugar from fat."
+}

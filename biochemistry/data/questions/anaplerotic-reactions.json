@@ -1,0 +1,685 @@
+{
+ "stimuli": {
+  "anaplerotic-reactions-s1": {
+   "kind": "quantitative",
+   "title": "A heart that slows down",
+   "text": "Isolated hearts pump with different fuels in the fluid. The cycle rate is given relative to a heart with acetate and pyruvate together.",
+   "invented": true,
+   "table": {
+    "caption": "Cycle rate with four fuel mixtures (invented data for practice)",
+    "cols": [
+     "Fuel in the fluid",
+     "Oxaloacetate (relative)",
+     "Cycle rate after 30 min (%)"
+    ],
+    "rows": [
+     [
+      "Acetate",
+      "0.2",
+      "31"
+     ],
+     [
+      "Acetate, twice as much",
+      "0.2",
+      "30"
+     ],
+     [
+      "Acetate + pyruvate",
+      "1.0",
+      "100"
+     ],
+     [
+      "Acetate + pyruvate + blocker of pyruvate carboxylase",
+      "0.3",
+      "38"
+     ]
+    ]
+   }
+  },
+  "anaplerotic-reactions-s2": {
+   "kind": "quantitative",
+   "title": "Balancing the pool",
+   "text": "A growing cell takes intermediates from the cycle to build other molecules. Each one taken removes one carrier from the pool. Pyruvate carboxylase refills it, using one ATP for each oxaloacetate.",
+   "invented": true,
+   "table": {
+    "caption": "What leaves the cycle (invented data for practice)",
+    "cols": [
+     "Taken from the cycle",
+     "Used for",
+     "µmol per minute"
+    ],
+    "rows": [
+     [
+      "Citrate",
+      "Fats",
+      "4.0"
+     ],
+     [
+      "α-Ketoglutarate",
+      "Glutamate and its relatives",
+      "3.0"
+     ],
+     [
+      "Succinyl-CoA",
+      "Heme",
+      "0.5"
+     ],
+     [
+      "Oxaloacetate",
+      "Aspartate and its relatives",
+      "2.5"
+     ]
+    ]
+   }
+  },
+  "anaplerotic-reactions-s3": {
+   "kind": "quantitative",
+   "title": "Living on acetate",
+   "text": "A soil bacterium can grow with one simple carbon source. Three mutants are tested on plates. \"+\" means growth.",
+   "invented": true,
+   "table": {
+    "caption": "Growth on three media (invented data for practice)",
+    "cols": [
+     "Strain",
+     "Glucose",
+     "Acetate",
+     "Acetate + malate"
+    ],
+    "rows": [
+     [
+      "Original",
+      "+",
+      "+",
+      "+"
+     ],
+     [
+      "Mutant 1",
+      "+",
+      "−",
+      "+"
+     ],
+     [
+      "Mutant 2",
+      "−",
+      "+",
+      "+"
+     ],
+     [
+      "Mutant 3",
+      "−",
+      "−",
+      "−"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-anaplerotic-reactions-1",
+   "unit": "citric-acid-cycle",
+   "topic": "anaplerotic-reactions",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does an anaplerotic reaction do?",
+   "options": [
+    "It releases CO<sub>2</sub> from an intermediate of the cycle",
+    "It moves electrons from the cycle to O<sub>2</sub>",
+    "It takes an intermediate out to build something",
+    "It adds a new intermediate to the cycle"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Building reactions take intermediates out. Anaplerotic reactions put them back.",
+    "options": [
+     "That is what steps 3 and 4 do in every turn.",
+     "That is the job of the respiratory chain.",
+     "That is the drain. An anaplerotic reaction is the refill.",
+     "Right: the word comes from Greek for \"filling up\"."
+    ]
+   }
+  },
+  {
+   "id": "bch-anaplerotic-reactions-2",
+   "unit": "citric-acid-cycle",
+   "topic": "anaplerotic-reactions",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Acetate is turned into acetyl-CoA. Why does the cycle slow when acetate is the sole fuel?",
+   "stimulus": "anaplerotic-reactions-s1",
+   "options": [
+    "Acetyl-CoA from acetate is not a substrate for citrate synthase",
+    "Intermediates leak away, and acetate cannot replace them",
+    "Acetate gives no NADH, so nothing reaches the respiratory chain",
+    "The heart turns acetate into acetyl-CoA far too slowly"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Acetyl-CoA is fuel for the cycle. It is not material for making more of the cycle.",
+    "options": [
+     "It is the same acetyl-CoA as from any other source.",
+     "Right: two carbons come in and two leave, so oxaloacetate is never topped up.",
+     "Each acetyl group gives 3 NADH and 1 FADH<sub>2</sub>.",
+     "Then twice as much acetate would help. It did not."
+    ]
+   }
+  },
+  {
+   "id": "bch-anaplerotic-reactions-3",
+   "unit": "citric-acid-cycle",
+   "topic": "anaplerotic-reactions",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which row shows best that pyruvate helps by way of oxaloacetate?",
+   "stimulus": "anaplerotic-reactions-s1",
+   "options": [
+    "Acetate by itself",
+    "Acetate, twice as much",
+    "The mixture with the blocker",
+    "Acetate + pyruvate"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "To test a route, block that route and leave everything else in place.",
+    "options": [
+     "It shows the problem but says nothing about pyruvate.",
+     "It shows that more fuel does not help.",
+     "Right: pyruvate is present, but without pyruvate carboxylase the gain is nearly gone.",
+     "Pyruvate could also have helped as extra acetyl-CoA. This row cannot tell the two apart."
+    ]
+   }
+  },
+  {
+   "id": "bch-anaplerotic-reactions-4",
+   "unit": "citric-acid-cycle",
+   "topic": "anaplerotic-reactions",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What would you expect if malate were added to the heart with acetate alone?",
+   "stimulus": "anaplerotic-reactions-s1",
+   "options": [
+    "The rate rises, since malate becomes oxaloacetate",
+    "The rate stays low, since malate has to become acetyl-CoA first",
+    "The rate falls, since malate competes with acetate for CoA",
+    "The rate stays low, since malate brings no carbon to the pool"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Four-carbon molecules fill the pool. Two-carbon molecules do not.",
+    "options": [
+     "Right: any intermediate of the cycle refills the pool.",
+     "Malate enters as itself and is oxidized to oxaloacetate in one step.",
+     "Malate is not joined to CoA here.",
+     "It brings four carbons, which is just what is missing."
+    ]
+   }
+  },
+  {
+   "id": "bch-anaplerotic-reactions-5",
+   "unit": "citric-acid-cycle",
+   "topic": "anaplerotic-reactions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many µmol of oxaloacetate must pyruvate carboxylase make per minute to keep the pool constant?",
+   "stimulus": "anaplerotic-reactions-s2",
+   "why": {
+    "correct": "In a steady state, what comes in equals what goes out: 4.0 + 3.0 + 0.5 + 2.5 = 10.0 µmol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      4,
+      3,
+      0.5,
+      2.5
+     ]
+    },
+    "prob": false,
+    "unit": "µmol/min",
+    "units": [
+     "µmol"
+    ],
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 2.5,
+      "why": "That replaces only the oxaloacetate taken. The loss of any intermediate means one oxaloacetate fewer."
+     },
+     {
+      "value": 6,
+      "why": "That leaves out citrate. It takes a carrier with it as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-anaplerotic-reactions-6",
+   "unit": "citric-acid-cycle",
+   "topic": "anaplerotic-reactions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In the cytosol, citrate is split into acetyl-CoA and oxaloacetate. Suppose 75% of that oxaloacetate returns to the matrix as malate. How many µmol per minute must pyruvate carboxylase make now?",
+   "stimulus": "anaplerotic-reactions-s2",
+   "why": {
+    "correct": "Only 25% of the 4.0 µmol is lost for good: 1.0 + 3.0 + 0.5 + 2.5 = 7.0 µmol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        0.25
+       ]
+      },
+      3,
+      0.5,
+      2.5
+     ]
+    },
+    "prob": false,
+    "unit": "µmol/min",
+    "units": [
+     "µmol"
+    ],
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        10,
+        0.25
+       ]
+      },
+      "why": "Only the citrate part returns, not all four."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          4,
+          0.75
+         ]
+        },
+        3,
+        0.5,
+        2.5
+       ]
+      },
+      "why": "75% comes back, so the loss is the other 25%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-anaplerotic-reactions-7",
+   "unit": "citric-acid-cycle",
+   "topic": "anaplerotic-reactions",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The cell stops making heme but builds everything else as before. What happens to the need for refilling?",
+   "stimulus": "anaplerotic-reactions-s2",
+   "options": [
+    "It stays the same, since succinyl-CoA turns into succinate anyway",
+    "It falls by 0.5 µmol per minute",
+    "It falls to zero, since succinyl-CoA is the main drain",
+    "It rises, since succinyl-CoA piles up and blocks the cycle"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Add up the drains again without that line.",
+    "options": [
+     "That is right for the cycle itself, but the drain to heme has stopped, so less must be replaced.",
+     "Right: one drain is closed, and each succinyl-CoA kept is one carrier kept.",
+     "Heme is the smallest drain in the table.",
+     "The extra succinyl-CoA simply goes on to succinate."
+    ]
+   }
+  },
+  {
+   "id": "bch-anaplerotic-reactions-8",
+   "unit": "citric-acid-cycle",
+   "topic": "anaplerotic-reactions",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which strain has most likely lost isocitrate lyase?",
+   "stimulus": "anaplerotic-reactions-s3",
+   "options": [
+    "Mutant 1",
+    "Mutant 2",
+    "Mutant 3",
+    "Mutants 1 and 2 alike"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Isocitrate lyase is needed when acetate is the sole source of carbon, and not when four-carbon molecules are supplied.",
+    "options": [
+     "Right: it cannot build four-carbon molecules from acetate, but a supply of malate gets around that.",
+     "It grows on acetate, so its route from acetate to four-carbon molecules works.",
+     "It fails even with malate, so it lacks something needed on each of these media.",
+     "They fail on opposite media, so they lack different things."
+    ]
+   }
+  },
+  {
+   "id": "bch-anaplerotic-reactions-9",
+   "unit": "citric-acid-cycle",
+   "topic": "anaplerotic-reactions",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Mutant 2 fails on glucose but grows on acetate. Which loss fits?",
+   "stimulus": "anaplerotic-reactions-s3",
+   "options": [
+    "Citrate synthase, which starts the cycle from acetyl-CoA",
+    "Malate synthase",
+    "Succinate dehydrogenase",
+    "The enzyme that adds CO<sub>2</sub> to refill the cycle"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "On each food, ask where new four-carbon molecules come from.",
+    "options": [
+     "It is needed on acetate as well.",
+     "Then it would fail on acetate and grow on glucose.",
+     "Growth on acetate depends on it, since it turns succinate into fumarate.",
+     "Right: on glucose that refill is needed. On acetate the glyoxylate cycle does the job."
+    ]
+   }
+  },
+  {
+   "id": "bch-anaplerotic-reactions-10",
+   "unit": "citric-acid-cycle",
+   "topic": "anaplerotic-reactions",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The bacterium makes glucose from acetate. Two oxaloacetate are needed for one glucose, and each loses one CO<sub>2</sub> on the way. How many acetyl-CoA does one glucose take?",
+   "stimulus": "anaplerotic-reactions-s3",
+   "why": {
+    "correct": "The glyoxylate cycle makes one four-carbon molecule from two acetyl-CoA. Two of them take 4 acetyl-CoA: 8 carbons in, 2 lost as CO<sub>2</sub>, 6 in glucose."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "Six carbons divided by two ignores the two CO2 lost when oxaloacetate becomes phosphoenolpyruvate."
+     },
+     {
+      "value": 2,
+      "why": "That gives one four-carbon molecule. A glucose needs two."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-anaplerotic-reactions-11",
+   "unit": "citric-acid-cycle",
+   "topic": "anaplerotic-reactions",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which signal turns pyruvate carboxylase on when the cycle needs oxaloacetate?",
+   "options": [
+    "A high level of ADP",
+    "A high level of oxaloacetate",
+    "A high level of acetyl-CoA",
+    "A low level of biotin"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Acetyl-CoA is an allosteric activator. It calls for the molecule it has to join.",
+    "options": [
+     "ADP turns on steps that make ATP. This enzyme spends ATP.",
+     "A pool that is already full needs no refill.",
+     "Right: acetyl-CoA is waiting for a partner, so the enzyme makes more oxaloacetate.",
+     "Biotin is its coenzyme. With little of it the enzyme works less."
+    ]
+   }
+  },
+  {
+   "id": "bch-anaplerotic-reactions-12",
+   "unit": "citric-acid-cycle",
+   "topic": "anaplerotic-reactions",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Mice get acetate labeled with <sup>14</sup>C, and some <sup>14</sup>C turns up in their blood glucose. Does this prove that mice can make a net gain of glucose from acetate?",
+   "options": [
+    "Yes, because the carbon atoms of acetate are now in glucose",
+    "No, because two carbons leave as CO<sub>2</sub> for each two that come in",
+    "Yes, because oxaloacetate can be turned into glucose",
+    "No, because <sup>14</sup>C from acetate leaves in the first turn"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Label shows a path for atoms. Net gain is a question of counting.",
+    "options": [
+     "Atoms can pass through without any gain in number.",
+     "Right: labeled carbons replace unlabeled ones in oxaloacetate. The amount of oxaloacetate does not grow.",
+     "It can, but taking it out has to be paid back by a true refill.",
+     "The acetyl carbons stay through the first turn, which is why label can reach glucose."
+    ]
+   }
+  },
+  {
+   "id": "bch-anaplerotic-reactions-13",
+   "unit": "citric-acid-cycle",
+   "topic": "anaplerotic-reactions",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which reactions refill the citric acid cycle? Select all that apply.",
+   "options": [
+    "Pyruvate + CO<sub>2</sub> + ATP giving oxaloacetate",
+    "Acetyl-CoA + oxaloacetate giving citrate",
+    "Oxaloacetate + GTP giving phosphoenolpyruvate",
+    "Pyruvate + CO<sub>2</sub> + NADPH giving malate"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "A refill turns something from outside the cycle into an intermediate.",
+    "options": [
+     "Right: pyruvate carboxylase, the main refill in animals.",
+     "Not right: one carrier goes in and one comes out, so the pool does not grow.",
+     "Not right: this takes oxaloacetate out of the pool.",
+     "Right: malic enzyme, running toward malate."
+    ]
+   }
+  },
+  {
+   "id": "bch-anaplerotic-reactions-14",
+   "unit": "citric-acid-cycle",
+   "topic": "anaplerotic-reactions",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Follow the glyoxylate cycle from isocitrate. Complete the statement.",
+   "why": {
+    "correct": "The shortcut exists to save the two carbons that the normal cycle burns."
+   },
+   "specific": {
+    "frame": "Isocitrate is split into ___ and glyoxylate. Glyoxylate then joins ___ and gives malate. In one round, ___ CO<sub>2</sub> are released.",
+    "slots": {
+     "a": {
+      "label": "Four-carbon product",
+      "options": [
+       "succinate",
+       "oxaloacetate",
+       "α-ketoglutarate"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It is made later, from malate.",
+       "2": "That is the five-carbon product of the normal cycle."
+      }
+     },
+     "b": {
+      "label": "Partner",
+      "options": [
+       "acetyl-CoA",
+       "pyruvate",
+       "CO<sub>2</sub>"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Two carbons plus three would give five. Malate has four.",
+       "2": "Two carbons plus one would give three. Malate has four."
+      }
+     },
+     "c": {
+      "label": "Number of CO<sub>2</sub>",
+      "options": [
+       "no",
+       "one",
+       "two"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Both CO2 steps lie between isocitrate and succinyl-CoA, and both are skipped.",
+       "2": "That is the normal cycle."
+      }
+     }
+    },
+    "model": "Isocitrate is split into succinate and glyoxylate. Glyoxylate then joins acetyl-CoA and gives malate. In one round, no CO2 are released."
+   }
+  },
+  {
+   "id": "bch-anaplerotic-reactions-15",
+   "unit": "citric-acid-cycle",
+   "topic": "anaplerotic-reactions",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "<i>Mycobacterium tuberculosis</i> depends on isocitrate lyase during long infections. Why is this enzyme an attractive drug target?",
+   "options": [
+    "Human cells need it even more, so they respond quickly",
+    "Blocking it stops glycolysis in the bacterium",
+    "Blocking it stops the bacterium from releasing CO<sub>2</sub>",
+    "Human cells lack it, so a blocker could spare them"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The bacterium lives largely on fat inside the host, so it must build from acetyl-CoA.",
+    "options": [
+     "Human cells do not have the enzyme.",
+     "It has no role in glycolysis.",
+     "The enzyme is part of a shortcut that avoids CO<sub>2</sub>.",
+     "Right: a drug works best on something the patient does not have."
+    ]
+   }
+  },
+  {
+   "id": "bch-anaplerotic-reactions-16",
+   "unit": "citric-acid-cycle",
+   "topic": "anaplerotic-reactions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two acetyl-CoA can go once around the glyoxylate cycle, which gives 1 NADH and a succinate that is saved for building. Or both can be burned in the citric acid cycle. How many ATP does the cell give up by saving the carbon?",
+   "why": {
+    "correct": "Burning two gives 2 × 10 = 20 ATP. The shortcut gives 1 NADH, or 2.5 ATP. The difference is 17.5 ATP."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        10
+       ]
+      },
+      2.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "The shortcut still makes 1 NADH, at the step from malate to oxaloacetate. Take its 2.5 ATP off."
+     },
+     {
+      "value": 7.5,
+      "why": "Two acetyl-CoA are involved, so burning them gives 20 ATP, not 10."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-anaplerotic-reactions-17",
+   "unit": "citric-acid-cycle",
+   "topic": "anaplerotic-reactions",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A child is born with very little working pyruvate carboxylase. Which change do you expect? Select all that apply.",
+   "options": [
+    "Low lactate, because pyruvate is used up faster",
+    "Trouble keeping up blood glucose during a fast",
+    "High aspartate, because oxaloacetate builds up",
+    "Low acetyl-CoA, because pyruvate has no way to enter the mitochondria"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "One enzyme, two jobs: a full cycle and new glucose.",
+    "options": [
+     "Not right: a use of pyruvate is lost, so pyruvate and lactate rise.",
+     "Right: the enzyme refills the cycle and also starts the path from pyruvate to glucose.",
+     "Not right: oxaloacetate runs low, and so does aspartate, which is made from it.",
+     "Not right: pyruvate still enters and still becomes acetyl-CoA."
+    ]
+   }
+  }
+ ]
+}
