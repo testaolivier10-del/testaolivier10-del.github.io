@@ -1,0 +1,717 @@
+{
+ "stimuli": {
+  "expression-profiling-s1": {
+   "kind": "quantitative",
+   "title": "Four genes of a small virus",
+   "text": "Researchers sequenced the RNA in infected cells and counted the reads for the four genes of a virus. For this problem, treat the four genes as the whole sample.",
+   "invented": true,
+   "table": {
+    "caption": "Reads for each gene (invented data for practice)",
+    "cols": [
+     "Gene",
+     "Length (kb)",
+     "Reads"
+    ],
+    "rows": [
+     [
+      "g1",
+      "2.0",
+      "4,000"
+     ],
+     [
+      "g2",
+      "4.0",
+      "4,000"
+     ],
+     [
+      "g3",
+      "1.0",
+      "1,000"
+     ],
+     [
+      "g4",
+      "0.5",
+      "3,000"
+     ]
+    ]
+   }
+  },
+  "expression-profiling-s2": {
+   "kind": "quantitative",
+   "title": "Which genes answered?",
+   "text": "Plants were kept with or without salt, five plants in each group. RNA-seq gave the average TPM for each gene.",
+   "invented": true,
+   "table": {
+    "caption": "Five genes out of 25,000 (invented data for practice)",
+    "cols": [
+     "Gene",
+     "TPM, no salt",
+     "TPM, salt",
+     "log2 fold change",
+     "False discovery rate"
+    ],
+    "rows": [
+     [
+      "s1",
+      "10",
+      "80",
+      "3.0",
+      "0.001"
+     ],
+     [
+      "s2",
+      "200",
+      "210",
+      "0.07",
+      "0.60"
+     ],
+     [
+      "s3",
+      "64",
+      "4",
+      "−4.0",
+      "0.002"
+     ],
+     [
+      "s4",
+      "0.1",
+      "0.8",
+      "3.0",
+      "0.40"
+     ],
+     [
+      "s5",
+      "500",
+      "1,000",
+      "?",
+      "0.0004"
+     ]
+    ]
+   }
+  },
+  "expression-profiling-s3": {
+   "kind": "quantitative",
+   "title": "Single cells from the pancreas",
+   "text": "Cells of a pancreas were separated, and single-cell RNA-seq was done on 630 of them. A computer sorted them into three clusters. The insulin gene is active in β cells and the glucagon gene in α cells.",
+   "invented": true,
+   "table": {
+    "caption": "Average counts in three clusters (invented data for practice)",
+    "cols": [
+     "Cluster",
+     "Cells",
+     "Insulin mRNA per cell",
+     "Glucagon mRNA per cell"
+    ],
+    "rows": [
+     [
+      "1",
+      "420",
+      "950",
+      "5"
+     ],
+     [
+      "2",
+      "180",
+      "4",
+      "880"
+     ],
+     [
+      "3",
+      "30",
+      "480",
+      "450"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-expression-profiling-1",
+   "unit": "molecular-techniques",
+   "topic": "expression-profiling",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does RNA-seq count?",
+   "options": [
+    "Pieces of RNA from each gene",
+    "Proteins made by each gene",
+    "Copies of each gene in the genome",
+    "Transcription factors on each promoter"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "You do not have to choose the genes in advance. Every RNA that is common enough shows up.",
+    "options": [
+     "Right: the RNA is copied to cDNA and sequenced, and each read is matched to its gene.",
+     "Proteins are not sequenced here. mRNA and protein often differ in amount.",
+     "That would be DNA sequencing.",
+     "That takes a method that looks at proteins on DNA."
+    ]
+   }
+  },
+  {
+   "id": "cel-expression-profiling-2",
+   "unit": "molecular-techniques",
+   "topic": "expression-profiling",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Genes g1 and g2 have the same number of reads. Which one has more mRNA molecules?",
+   "stimulus": "expression-profiling-s1",
+   "options": [
+    "Neither, since the reads are equal",
+    "g1, since it is shorter",
+    "g2, since it is longer",
+    "It depends on the protein that they code for"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "First divide by the length. Then compare.",
+    "options": [
+     "A longer mRNA gives more pieces, so equal reads do not mean equal numbers.",
+     "Right: g2 is twice as long, so each of its molecules gives twice as many pieces.",
+     "Its length gives it more reads from each molecule. It needs fewer molecules to reach 4,000.",
+     "The count is about RNA. The protein plays no part in it."
+    ]
+   }
+  },
+  {
+   "id": "cel-expression-profiling-3",
+   "unit": "molecular-techniques",
+   "topic": "expression-profiling",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the value for g3 in reads per kb?",
+   "stimulus": "expression-profiling-s1",
+   "why": {
+    "correct": "$\\frac{1000}{1.0} = 1,000$ reads per kb, the same as g2 with $\\frac{4000}{4.0} = 1,000$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1000,
+      1.0
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1000,
+        12000
+       ]
+      },
+      "why": "That is its share of all reads. Divide by the length of the gene."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-expression-profiling-4",
+   "unit": "molecular-techniques",
+   "topic": "expression-profiling",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Write the setup for the TPM of g1: its reads per kb, divided by the sum of the reads per kb of all four genes, times one million. Then give the number.",
+   "stimulus": "expression-profiling-s1",
+   "why": {
+    "correct": "The four values are 2,000, 1,000, 1,000 and 6,000, which add up to 10,000. $\\frac{2000}{10000} \\times 10^6 = 200,000$."
+   },
+   "setup": {
+    "answer": "1e6 * (4000/2.0) / (4000/2.0 + 4000/4.0 + 1000/1.0 + 3000/0.5)",
+    "mistakes": [
+     {
+      "expr": "1e6 * 4000 / (4000 + 4000 + 1000 + 3000)",
+      "why": "That skips the lengths. Divide each count by its length before you add."
+     },
+     {
+      "expr": "1e6 * (4000/2.0) / (4000 + 4000 + 1000 + 3000)",
+      "why": "The bottom needs reads per kb as well, not plain reads."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       1000000.0,
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           4000,
+           2
+          ]
+         },
+         {
+          "fn": "add",
+          "args": [
+           {
+            "fn": "div",
+            "args": [
+             4000,
+             2
+            ]
+           },
+           {
+            "fn": "div",
+            "args": [
+             4000,
+             4
+            ]
+           },
+           {
+            "fn": "div",
+            "args": [
+             1000,
+             1
+            ]
+           },
+           {
+            "fn": "div",
+            "args": [
+             3000,
+             0.5
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.01
+    }
+   }
+  },
+  {
+   "id": "cel-expression-profiling-5",
+   "unit": "molecular-techniques",
+   "topic": "expression-profiling",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Later in the infection the cell holds twice as much g4 mRNA. The mRNA of the other three genes has not changed. What happens to the TPM of g1?",
+   "stimulus": "expression-profiling-s1",
+   "options": [
+    "It stays the same, since g1 has not changed",
+    "It rises, since the infection has moved on",
+    "It falls, since g4 takes a larger share",
+    "It falls to zero, since g4 takes up the reads"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A share can fall while the amount stays the same. When a few genes change a lot, look twice at the rest.",
+    "options": [
+     "TPM is a share of the total. The total has grown.",
+     "The amount of g1 mRNA is the same, and its share is smaller.",
+     "Right: the sum of the reads per kb goes from 10,000 to 16,000, so g1 drops to 125,000.",
+     "There are still plenty of reads for g1."
+    ]
+   }
+  },
+  {
+   "id": "cel-expression-profiling-6",
+   "unit": "molecular-techniques",
+   "topic": "expression-profiling",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the log2 fold change of s5?",
+   "stimulus": "expression-profiling-s2",
+   "why": {
+    "correct": "$\\frac{1000}{500} = 2$, and $\\log_2 2 = 1$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "log10",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1000,
+          500
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "log10",
+       "args": [
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is the fold change. Take the log, base 2: how many doublings is it?"
+     },
+     {
+      "value": 500,
+      "why": "That is the difference. The fold change is a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-expression-profiling-7",
+   "unit": "molecular-techniques",
+   "topic": "expression-profiling",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Genes s1 and s4 have the same log2 fold change. Why is only s1 a safe result?",
+   "stimulus": "expression-profiling-s2",
+   "options": [
+    "s4 changed in the wrong direction",
+    "s4 is a longer gene than s1",
+    "s1 was measured in more plants",
+    "s4 has very few reads, so chance alone moves it a lot"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A ratio of two tiny numbers jumps around. Look at the level and at the statistics, not just the fold change.",
+    "options": [
+     "Both went up eightfold.",
+     "TPM already corrects for length.",
+     "The same ten plants gave both values.",
+     "Right: from 0.1 to 0.8 can be a handful of reads. The false discovery rate of 0.40 says the same."
+    ]
+   }
+  },
+  {
+   "id": "cel-expression-profiling-8",
+   "unit": "molecular-techniques",
+   "topic": "expression-profiling",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A study asks for at least a twofold change in either direction and a false discovery rate below 0.05. Which genes pass?",
+   "stimulus": "expression-profiling-s2",
+   "options": [
+    "s1, s3, s4 and s5",
+    "s1, s3 and s5",
+    "s1 and s5",
+    "s1 and s4"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Twofold in either direction means a log2 fold change of at least 1 or at most −1.",
+    "options": [
+     "The false discovery rate of s4 is 0.40.",
+     "Right: their log2 fold changes are 3.0, −4.0 and 1.0, and all three have a low false discovery rate.",
+     "s3 fell 16 times, which is a large change too.",
+     "s4 fails the second test. s3 and s5 pass both."
+    ]
+   }
+  },
+  {
+   "id": "cel-expression-profiling-9",
+   "unit": "molecular-techniques",
+   "topic": "expression-profiling",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Would you conclude that gene s5 makes twice as much protein in salt?",
+   "stimulus": "expression-profiling-s2",
+   "options": [
+    "No, because translation and decay were not measured",
+    "No, because the false discovery rate is too high",
+    "Yes, because each mRNA is translated the same number of times",
+    "Yes, because TPM is a measure of protein"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "To make a claim about protein, measure protein, for example with a western blot.",
+    "options": [
+     "Right: RNA-seq measures RNA. Protein can follow it closely, loosely or not at all.",
+     "It is 0.0004, the lowest in the table.",
+     "Translation differs from gene to gene and can change with salt.",
+     "TPM stands for transcripts, which are RNA."
+    ]
+   }
+  },
+  {
+   "id": "cel-expression-profiling-10",
+   "unit": "molecular-techniques",
+   "topic": "expression-profiling",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which cells form cluster 1?",
+   "stimulus": "expression-profiling-s3",
+   "options": [
+    "α cells",
+    "A mixture of both kinds",
+    "β cells",
+    "Cells that make neither hormone"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Clusters get their names from genes that are known to mark a cell type.",
+    "options": [
+     "They would be rich in glucagon mRNA.",
+     "A mixture would show both mRNAs at a good level.",
+     "Right: insulin mRNA is high, and glucagon mRNA is close to zero.",
+     "The insulin count is 950 per cell."
+    ]
+   }
+  },
+  {
+   "id": "cel-expression-profiling-11",
+   "unit": "molecular-techniques",
+   "topic": "expression-profiling",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Cluster 3 has about half of each mRNA. Before you announce a new cell type, what should you rule out?",
+   "stimulus": "expression-profiling-s3",
+   "options": [
+    "That these cells have two nuclei of each kind",
+    "That two cells shared one label",
+    "That the insulin gene has a mutation",
+    "That the reads came from DNA"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Pairs of cells caught together are common in this method. They also tend to have more RNA in total than single cells.",
+    "options": [
+     "This would not give half of each count.",
+     "Right: a drop with one β cell and one α cell looks like a single cell with both mRNAs.",
+     "A mutation would not add glucagon mRNA.",
+     "The counts match the two known cell types too well."
+    ]
+   }
+  },
+  {
+   "id": "cel-expression-profiling-12",
+   "unit": "molecular-techniques",
+   "topic": "expression-profiling",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "If all 630 cells had been ground up together, what average count of insulin mRNA per cell would you have found?",
+   "stimulus": "expression-profiling-s3",
+   "why": {
+    "correct": "$\\frac{420 \\times 950 + 180 \\times 4 + 30 \\times 480}{630} = \\frac{414120}{630} = 657$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          420,
+          950
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          180,
+          4
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          30,
+          480
+         ]
+        }
+       ]
+      },
+      630
+     ]
+    },
+    "prob": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 478,
+      "why": "That is the plain mean of the three clusters. Weight each one by its number of cells."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-expression-profiling-13",
+   "unit": "molecular-techniques",
+   "topic": "expression-profiling",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In ground-up tissue from a person with diabetes, insulin mRNA is half of the usual level. What can single-cell RNA-seq add?",
+   "stimulus": "expression-profiling-s3",
+   "options": [
+    "Whether there are fewer β cells or less mRNA in each",
+    "Whether the insulin protein is folded well",
+    "Whether the average was calculated correctly",
+    "Whether the insulin gene lies on a different chromosome"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "An average mixes two questions: how many cells, and how much in each?",
+    "options": [
+     "Right: both would give the same average. Counting cells and mRNA per cell tells them apart.",
+     "It measures RNA, not the state of a protein.",
+     "It gives a new view, not a check of the arithmetic.",
+     "The position of a gene does not come from counting RNA."
+    ]
+   }
+  },
+  {
+   "id": "cel-expression-profiling-14",
+   "unit": "molecular-techniques",
+   "topic": "expression-profiling",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A study lists 640 changed genes at a false discovery rate of 5%. About how many of them are expected to be false alarms?",
+   "why": {
+    "correct": "5% of the genes on the list: $640 \\times 0.05 = 32$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      640,
+      0.05
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        20000,
+        0.05
+       ]
+      },
+      "why": "The rate applies to the list of 640, not to all the genes that were tested."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-expression-profiling-15",
+   "unit": "molecular-techniques",
+   "topic": "expression-profiling",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "One mouse was treated and one was not. RNA-seq found 3,000 genes that differ by at least two times. What is the main weakness?",
+   "options": [
+    "RNA-seq is unable to measure 3,000 genes",
+    "A twofold change is too small to be measured",
+    "The mice should have been ground up together",
+    "Two mice differ anyway, treated or not"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "More reads from the same mouse do not help. More mice do.",
+    "options": [
+     "It measures all the genes that are active enough, often more than 10,000.",
+     "Twofold changes are easy to see when the gene has enough reads.",
+     "Then nothing could be compared.",
+     "Right: without several animals in each group, you do not know how much is normal variation."
+    ]
+   }
+  },
+  {
+   "id": "cel-expression-profiling-16",
+   "unit": "molecular-techniques",
+   "topic": "expression-profiling",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does ordinary RNA-seq on a piece of tissue tell you? Select all that apply.",
+   "options": [
+    "Which genes are more active on average after a treatment",
+    "Which cells in the tissue made each RNA",
+    "How stable each protein is",
+    "Which exons are joined in the mRNAs"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "It is an average of the cells, but it covers all the genes.",
+    "options": [
+     "Right: this is its main use.",
+     "Not right: the RNAs were mixed. This takes single cells.",
+     "Not right: it gives no data on proteins.",
+     "Right: reads that cross a junction show which exons were spliced together."
+    ]
+   }
+  },
+  {
+   "id": "cel-expression-profiling-17",
+   "unit": "molecular-techniques",
+   "topic": "expression-profiling",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In single-cell data, a gene has a count of 0 in one β cell. What is a fair conclusion? Select all that apply.",
+   "options": [
+    "The gene has been deleted from this cell",
+    "The cell does not belong to the β cells",
+    "The mRNA may be there and have been missed",
+    "The cell died before it was measured"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Zeros are common. Averages over a cluster are much safer than a single cell.",
+    "options": [
+     "Not right: the count is about RNA, not DNA.",
+     "Not right: cells are grouped by thousands of genes, not by one.",
+     "Right: the method catches a fraction of the RNA in each cell, so rare mRNAs often show 0.",
+     "Not right: its other genes show that it held RNA."
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "topic": "expression-profiling",
+ "hook": "A cell in your eye and a cell in your liver have the same genes. Read their RNA, and within a day you can list thousands of genes that one uses more than the other.",
+ "prereq": [
+  {
+   "q": "What does it mean if a position is covered by many reads?",
+   "options": [
+    "The place was read many times",
+    "The reads are very long",
+    "The DNA is damaged there"
+   ],
+   "correct": 0,
+   "why": "In RNA-seq, more reads on a gene mean more of its RNA.",
+   "review": "dna-sequencing"
+  },
+  {
+   "q": "Which enzyme turns RNA into a DNA copy?",
+   "options": [
+    "Reverse transcriptase",
+    "RNA polymerase",
+    "DNA ligase"
+   ],
+   "correct": 0,
+   "why": "The machines read DNA, so the RNA is copied first.",
+   "review": "pcr-qpcr"
+  }
+ ],
+ "figure": {
+  "figure": "expression-profiling-single",
+  "caption": "The same tissue, two ways of asking."
+ },
+ "chain": [
+  {
+   "cause": "RNA is copied into cDNA and sequenced",
+   "effect": "each read is matched to a gene"
+  },
+  {
+   "cause": "Reads are divided by gene length and by the total",
+   "effect": "genes and samples can be compared"
+  },
+  {
+   "cause": "Several samples in each group are compared",
+   "effect": "changes stand out from normal variation"
+  },
+  {
+   "cause": "Each cell gets its own label",
+   "effect": "cell types and rare cells become visible"
+  }
+ ],
+ "ideas": [
+  "<b>TPM:</b> reads per kb of gene, as a share of one million. Always corrected for length first.",
+  "<b>log2 fold change:</b> 1 is doubled, −1 is halved, 3 is eight times.",
+  "<b>False discovery rate</b> of 5%: about 5 in 100 genes on the list are expected to be false alarms.",
+  "<b>Single-cell RNA-seq</b> separates \"fewer cells\" from \"less RNA in each cell\".",
+  "RNA is not protein. Check the ones that matter with another method."
+ ],
+ "misconception": {
+  "wrong": "The gene with the most reads has the most mRNA molecules.",
+  "right": "Long genes collect more reads from each molecule. Divide by length before you compare genes."
+ },
+ "check": [
+  "cel-expression-profiling-2",
+  "cel-expression-profiling-4",
+  "cel-expression-profiling-5",
+  "cel-expression-profiling-6",
+  "cel-expression-profiling-7",
+  "cel-expression-profiling-8",
+  "cel-expression-profiling-10",
+  "cel-expression-profiling-11"
+ ],
+ "summary": "RNA-seq counts the RNAs of all genes at once. Correct for length and total, then compare groups with several samples each. A good candidate has a clear fold change, enough reads and a low false discovery rate. Tissue gives an average. Single cells show who made the RNA."
+}
