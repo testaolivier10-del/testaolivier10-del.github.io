@@ -1,0 +1,717 @@
+{
+ "stimuli": {
+  "transition-state-s1": {
+   "kind": "quantitative",
+   "title": "One reaction, two paths",
+   "text": "The energies are in kJ/mol compared with free substrate (0). The reaction runs at 25 °C. Without the enzyme there is one peak. With the enzyme there are two peaks and a dip between them.",
+   "invented": true,
+   "table": {
+    "caption": "Energy along the two paths, in kJ/mol (invented data for practice)",
+    "cols": [
+     "Point on the path",
+     "Without enzyme",
+     "With enzyme"
+    ],
+    "rows": [
+     [
+      "Free substrate",
+      "0",
+      "0"
+     ],
+     [
+      "ES complex",
+      "",
+      "−8"
+     ],
+     [
+      "First peak",
+      "96",
+      "40"
+     ],
+     [
+      "Intermediate",
+      "",
+      "2"
+     ],
+     [
+      "Second peak",
+      "",
+      "57"
+     ],
+     [
+      "Product",
+      "−14",
+      "−14"
+     ]
+    ]
+   }
+  },
+  "transition-state-s2": {
+   "kind": "quantitative",
+   "title": "Four real enzymes",
+   "text": "The first rate is for the reaction with no enzyme at 25 °C. The second is for one enzyme molecule full of substrate.",
+   "source": "Radzicka and Wolfenden, Science 267:90 (1995)",
+   "table": {
+    "caption": "Rates with and without an enzyme",
+    "cols": [
+     "Enzyme",
+     "Without enzyme (per second)",
+     "With enzyme (per second)"
+    ],
+    "rows": [
+     [
+      "Carbonic anhydrase",
+      "0.13",
+      "1,000,000"
+     ],
+     [
+      "Chorismate mutase",
+      "2.6 × 10<sup>−5</sup>",
+      "50"
+     ],
+     [
+      "Carboxypeptidase A",
+      "3.0 × 10<sup>−9</sup>",
+      "578"
+     ],
+     [
+      "Staphylococcal nuclease",
+      "1.7 × 10<sup>−13</sup>",
+      "95"
+     ]
+    ]
+   }
+  },
+  "transition-state-s3": {
+   "kind": "quantitative",
+   "title": "Four molecules, one pocket",
+   "text": "An enzyme turns a flat ring into a product. At the peak of the reaction, one ring carbon has four partners and carries a negative charge next to it. Chemists measured how tightly four molecules bind.",
+   "invented": true,
+   "table": {
+    "caption": "Binding to the enzyme (invented data for practice)",
+    "cols": [
+     "Molecule",
+     "<i>K</i><sub>d</sub>"
+    ],
+    "rows": [
+     [
+      "Substrate",
+      "50 μM"
+     ],
+     [
+      "Product",
+      "300 μM"
+     ],
+     [
+      "Molecule 1: flat ring, no charge",
+      "60 μM"
+     ],
+     [
+      "Molecule 2: the ring carbon has four partners and a stable negative group beside it",
+      "1.2 nM"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-transition-state-1",
+   "unit": "enzyme-mechanisms",
+   "topic": "transition-state",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How does a transition state differ from an intermediate?",
+   "options": [
+    "A transition state is lower in energy than the substrate",
+    "A transition state is a peak, and an intermediate sits in a dip between peaks",
+    "A transition state forms on enzymes, and an intermediate forms in plain water",
+    "An intermediate has half-broken bonds, and a transition state has complete ones"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Peaks are transition states. Dips are molecules.",
+    "options": [
+     "It is the highest point on the path, above both substrate and product.",
+     "Right: the intermediate is a real molecule with a short life. The transition state is a passing arrangement.",
+     "Both occur with and without enzymes.",
+     "It is the other way round. The bonds are half made and half broken at the peak."
+    ]
+   }
+  },
+  {
+   "id": "bch-transition-state-2",
+   "unit": "enzyme-mechanisms",
+   "topic": "transition-state",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does an enzyme change about a reaction?",
+   "options": [
+    "How fast it reaches equilibrium",
+    "Where the equilibrium lies",
+    "How much energy the reaction releases",
+    "Which side of the reaction has less energy"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The ends of the path are fixed. The enzyme offers a lower pass over the mountain.",
+    "options": [
+     "Right: it lowers the activation energy in both directions.",
+     "The equilibrium depends on the energies of substrate and product, and the enzyme changes neither.",
+     "That is the difference between substrate and product, which stays the same.",
+     "The enzyme leaves both ends of the path alone."
+    ]
+   }
+  },
+  {
+   "id": "bch-transition-state-3",
+   "unit": "enzyme-mechanisms",
+   "topic": "transition-state",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the activation energy of the reverse reaction (product to substrate) without the enzyme, in kJ/mol?",
+   "stimulus": "transition-state-s1",
+   "why": {
+    "correct": "Climb from the product to the same peak: $96 - (-14) = 110$ kJ/mol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      96,
+      -14
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 96,
+      "why": "That is the forward direction. For the reverse, start at the product."
+     },
+     {
+      "value": 82,
+      "why": "Mind the sign: the product lies below zero, so the climb is longer."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-transition-state-4",
+   "unit": "enzyme-mechanisms",
+   "topic": "transition-state",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the climb from the ES complex to the highest peak on the enzyme path, in kJ/mol?",
+   "stimulus": "transition-state-s1",
+   "why": {
+    "correct": "$57 - (-8) = 65$ kJ/mol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      57,
+      -8
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 57,
+      "why": "That is measured from free substrate. ES lies 8 kJ/mol lower."
+     },
+     {
+      "value": 49,
+      "why": "Mind the sign: ES lies below zero, so subtracting it adds 8."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-transition-state-5",
+   "unit": "enzyme-mechanisms",
+   "topic": "transition-state",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "On the enzyme path, which step holds the reaction back?",
+   "stimulus": "transition-state-s1",
+   "options": [
+    "Forming the ES complex",
+    "Going from ES over the first peak",
+    "Releasing the product",
+    "Going from the intermediate over the second peak"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The slowest step sets the pace of the whole path.",
+    "options": [
+     "No large climb is listed for that step, and ES lies in a dip.",
+     "That climb is 48 kJ/mol. A larger one follows.",
+     "The table lists no peak for release.",
+     "Right: it has the highest peak and also the larger climb, 55 against 48 kJ/mol."
+    ]
+   }
+  },
+  {
+   "id": "bch-transition-state-6",
+   "unit": "enzyme-mechanisms",
+   "topic": "transition-state",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The climb is 96 kJ/mol without the enzyme and 65 kJ/mol with it. About how many times faster is the reaction with the enzyme? (At 25 °C, RT is 2.48 kJ/mol.)",
+   "stimulus": "transition-state-s1",
+   "why": {
+    "correct": "$e^{31/2.48} = 2.7 \\times 10^5$, so about 270,000 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "keq",
+     "args": [
+      -31
+     ]
+    },
+    "prob": false,
+    "rel": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        31,
+        2.48
+       ]
+      },
+      "why": "A small number means a step is missing. Divide the difference, 31, by RT, then raise <i>e</i> to that power."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-transition-state-7",
+   "unit": "enzyme-mechanisms",
+   "topic": "transition-state",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "A mutation raises the second peak to 68 kJ/mol. What happens to the energy released overall?",
+   "stimulus": "transition-state-s1",
+   "options": [
+    "It falls by 11 kJ/mol",
+    "It rises by 11 kJ/mol",
+    "It stays at 14 kJ/mol",
+    "It drops to zero, because the enzyme is damaged"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Peaks set the speed. The two ends set the energy released.",
+    "options": [
+     "The peak is not part of the overall difference.",
+     "A higher peak slows the reaction, and that is all.",
+     "Right: that is the gap between substrate and product.",
+     "Even with no enzyme at all, the gap between the ends is 14 kJ/mol."
+    ]
+   }
+  },
+  {
+   "id": "bch-transition-state-8",
+   "unit": "enzyme-mechanisms",
+   "topic": "transition-state",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the rate enhancement of carbonic anhydrase?",
+   "stimulus": "transition-state-s2",
+   "why": {
+    "correct": "$\\frac{10^6}{0.13} = 7.7 \\times 10^6$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1000000.0,
+      0.13
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000000.0,
+        0.13
+       ]
+      },
+      "why": "Divide the rate with the enzyme by the rate without it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-transition-state-9",
+   "unit": "enzyme-mechanisms",
+   "topic": "transition-state",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Without an enzyme, how long does it take for half of the chorismate to react, in hours? (For this kind of reaction the half-life is 0.693 divided by the rate constant.)",
+   "stimulus": "transition-state-s2",
+   "why": {
+    "correct": "$\\frac{0.693}{2.6 \\times 10^{-5}} = 26700$ s, which is 7.4 hours."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        0.693,
+        2.6e-05
+       ]
+      },
+      3600
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "askUnit": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.693,
+        2.6e-05
+       ]
+      },
+      "why": "That is in seconds. Divide by 3600."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-transition-state-10",
+   "unit": "enzyme-mechanisms",
+   "topic": "transition-state",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which enzyme in the table lowers the activation energy most?",
+   "stimulus": "transition-state-s2",
+   "options": [
+    "Carbonic anhydrase",
+    "Staphylococcal nuclease",
+    "Chorismate mutase",
+    "Carboxypeptidase A"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The change in activation energy follows the ratio of the two rates, not the final speed.",
+    "options": [
+     "It is the fastest, but its reaction was already fairly quick without help.",
+     "Right: 95 divided by 1.7 × 10<sup>−13</sup> is about 6 × 10<sup>14</sup>, the largest ratio here.",
+     "Its ratio, about 2 × 10<sup>6</sup>, is the smallest of the four.",
+     "Its ratio is about 2 × 10<sup>11</sup>, roughly 3000 times smaller than the largest."
+    ]
+   }
+  },
+  {
+   "id": "bch-transition-state-11",
+   "unit": "enzyme-mechanisms",
+   "topic": "transition-state",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "By how much does chorismate mutase lower the activation energy, in kJ/mol? Use the energy as RT ln(rate enhancement), with RT = 2.48 kJ/mol.",
+   "stimulus": "transition-state-s2",
+   "why": {
+    "correct": "The enhancement is $\\frac{50}{2.6 \\times 10^{-5}} = 1.9 \\times 10^6$. Then $2.48 \\times \\ln(1.9 \\times 10^6) = 36$ kJ/mol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      -1,
+      {
+       "fn": "dG0",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          50,
+          2.6e-05
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "askUnit": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2.479,
+        {
+         "fn": "log10",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            50,
+            2.6e-05
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That uses log base 10. The formula needs the natural log."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-transition-state-12",
+   "unit": "enzyme-mechanisms",
+   "topic": "transition-state",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which molecule is a transition state analog?",
+   "stimulus": "transition-state-s3",
+   "options": [
+    "The product",
+    "Molecule 1",
+    "Molecule 2",
+    "The substrate"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Two clues agree: the shape copies the peak, and the binding is very tight.",
+    "options": [
+     "It is where the path ends, and it binds weakly.",
+     "It looks like the substrate and binds about as well as the substrate.",
+     "Right: it copies the shape and charge at the peak, and it binds far more tightly than the rest.",
+     "It is the starting point. The enzyme holds it only moderately well."
+    ]
+   }
+  },
+  {
+   "id": "bch-transition-state-13",
+   "unit": "enzyme-mechanisms",
+   "topic": "transition-state",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times more tightly does molecule 2 bind than the substrate?",
+   "stimulus": "transition-state-s3",
+   "why": {
+    "correct": "50 μM is 50,000 nM. $\\frac{50000}{1.2} = 42,000$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      50000,
+      1.2
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        50,
+        1.2
+       ]
+      },
+      "why": "The units differ. Change 50 μM into 50,000 nM first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-transition-state-14",
+   "unit": "enzyme-mechanisms",
+   "topic": "transition-state",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose a mutant held the substrate itself as tightly as it holds molecule 2, with the peak at the same energy as before. What would happen at high substrate?",
+   "stimulus": "transition-state-s3",
+   "options": [
+    "The reaction would be slower, because ES would lie in a deep hole",
+    "The reaction would be faster, because more substrate would be bound",
+    "The reaction would be faster, because the climb from ES gets shorter",
+    "The speed would stay the same, because the peak has not moved"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "An enzyme gains by holding the peak tightly, not the substrate.",
+    "options": [
+     "Right: the climb from ES to the peak grows by the amount that ES drops.",
+     "At high substrate the sites are already full. What counts is the climb from ES.",
+     "A lower ES with the same peak makes the climb longer.",
+     "The climb is measured from ES, and ES has moved down."
+    ]
+   }
+  },
+  {
+   "id": "bch-transition-state-15",
+   "unit": "enzyme-mechanisms",
+   "topic": "transition-state",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "One side chain touches the negative charge at the peak but does not touch the substrate. It is changed to Ala. What do you expect?",
+   "stimulus": "transition-state-s3",
+   "options": [
+    "Substrate binds much more weakly, and the reaction speed is unchanged",
+    "Substrate and molecule 2 both bind as before, and the reaction is slower",
+    "Molecule 2 binds more tightly, and the reaction is faster",
+    "Molecule 2 binds more weakly, and the reaction is slower"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Whatever holds the analog holds the peak. Lose it and both suffer.",
+    "options": [
+     "The side chain does not touch the substrate, so substrate binding should hardly change.",
+     "Molecule 2 copies the charge, so it should lose the same contact.",
+     "Taking away a helpful contact cannot make the peak easier to reach.",
+     "Right: both depend on the contact with the charge at the peak."
+    ]
+   }
+  },
+  {
+   "id": "bch-transition-state-16",
+   "unit": "enzyme-mechanisms",
+   "topic": "transition-state",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At 25 °C, every 5.7 kJ/mol taken off the activation energy makes a reaction 10 times faster. A group of new contacts lowers it by 17.1 kJ/mol. Write the setup for how many times faster the reaction gets. Then give the number.",
+   "why": {
+    "correct": "$\\frac{17.1}{5.7} = 3$ steps of ten, so $10^3 = 1000$ times."
+   },
+   "setup": {
+    "answer": "10^(17.1/5.7)",
+    "mistakes": [
+     {
+      "expr": "10*(17.1/5.7)",
+      "why": "Each step multiplies by 10. Three steps are 10 × 10 × 10, not 10 × 3."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pow",
+      "args": [
+       10,
+       {
+        "fn": "div",
+        "args": [
+         17.1,
+         5.7
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "bch-transition-state-17",
+   "unit": "enzyme-mechanisms",
+   "topic": "transition-state",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A reaction has an equilibrium constant of 20. An enzyme speeds up the forward direction a million times. What is true?",
+   "options": [
+    "The equilibrium constant becomes 20 million",
+    "The reverse direction is also a million times faster",
+    "The reverse direction slows down a million times",
+    "The reaction no longer reaches equilibrium"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The equilibrium constant is the forward rate constant over the reverse one. Multiply both by a million and the ratio is still 20.",
+    "options": [
+     "The enzyme speeds up both directions equally, so the constant stays at 20.",
+     "Right: the same peak is lower from both sides.",
+     "Then the equilibrium would shift, and a catalyst does not shift it.",
+     "It reaches the same equilibrium, just sooner."
+    ]
+   }
+  },
+  {
+   "id": "bch-transition-state-18",
+   "unit": "enzyme-mechanisms",
+   "topic": "transition-state",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these can an enzyme do? Select all that apply.",
+   "options": [
+    "Split one tall peak into two lower ones",
+    "Make a reaction release more energy than it does without the enzyme",
+    "Turn an unfavorable equilibrium into a favorable one by itself",
+    "Pay for part of the climb with weak interactions"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "A catalyst changes the path between the two ends.",
+    "options": [
+     "Right: a new path through an intermediate is common.",
+     "Not right: that is fixed by substrate and product.",
+     "Not right: it would need energy from another reaction.",
+     "Right: binding energy is released as contacts form at the peak."
+    ]
+   }
+  }
+ ]
+}
