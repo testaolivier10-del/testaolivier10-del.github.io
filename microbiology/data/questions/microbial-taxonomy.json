@@ -197,7 +197,7 @@
      ]
     },
     "prob": false,
-    "tol": 0.6,
+    "tol": 0.4,
     "mistakes": [
      {
       "from": {
@@ -208,6 +208,10 @@
        ]
       },
       "why": "You used 13%. The gap from 98.7% to 100% is 1.3%, or 0.013."
+     },
+     {
+      "value": 20,
+      "why": "20 differences leave 98.67% identity, just under the cutoff. Round 19.5 down."
      }
     ]
    }
