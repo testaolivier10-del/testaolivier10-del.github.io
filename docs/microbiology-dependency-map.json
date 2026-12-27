@@ -2064,6 +2064,70 @@
    ]
   },
   {
+   "id": "phototroph",
+   "term": "phototroph",
+   "aliases": [
+    "phototrophic"
+   ],
+   "taughtIn": "metabolic-diversity",
+   "dependsOn": []
+  },
+  {
+   "id": "chemotroph",
+   "term": "chemotroph",
+   "aliases": [
+    "chemotrophic"
+   ],
+   "taughtIn": "metabolic-diversity",
+   "dependsOn": []
+  },
+  {
+   "id": "organotroph",
+   "term": "organotroph",
+   "aliases": [
+    "chemoorganotroph",
+    "organotrophic"
+   ],
+   "taughtIn": "metabolic-diversity",
+   "dependsOn": [
+    "chemotroph"
+   ]
+  },
+  {
+   "id": "lithotroph",
+   "term": "lithotroph",
+   "aliases": [
+    "chemolithotroph",
+    "lithotrophic"
+   ],
+   "taughtIn": "metabolic-diversity",
+   "dependsOn": [
+    "chemotroph"
+   ]
+  },
+  {
+   "id": "autotroph",
+   "term": "autotroph",
+   "aliases": [
+    "photoautotroph",
+    "chemoautotroph",
+    "autotrophic"
+   ],
+   "taughtIn": "metabolic-diversity",
+   "dependsOn": []
+  },
+  {
+   "id": "heterotroph",
+   "term": "heterotroph",
+   "aliases": [
+    "photoheterotroph",
+    "chemoheterotroph",
+    "heterotrophic"
+   ],
+   "taughtIn": "metabolic-diversity",
+   "dependsOn": []
+  },
+  {
    "id": "binary-fission",
    "term": "binary fission",
    "aliases": [],
@@ -2091,6 +2155,679 @@
    "taughtIn": "generation-time",
    "dependsOn": [
     "binary-fission"
+   ]
+  },
+  {
+   "id": "sterilization",
+   "term": "sterilization",
+   "aliases": [
+    "sterilize",
+    "sterilized",
+    "sterilizing"
+   ],
+   "taughtIn": "sterilization-disinfection",
+   "dependsOn": []
+  },
+  {
+   "id": "disinfection",
+   "term": "disinfection",
+   "aliases": [
+    "disinfect",
+    "disinfected",
+    "disinfectant",
+    "disinfectants"
+   ],
+   "taughtIn": "sterilization-disinfection",
+   "dependsOn": []
+  },
+  {
+   "id": "antisepsis",
+   "term": "antisepsis",
+   "aliases": [
+    "antiseptic",
+    "antiseptics"
+   ],
+   "taughtIn": "sterilization-disinfection",
+   "dependsOn": [
+    "disinfection"
+   ]
+  },
+  {
+   "id": "sanitizing",
+   "term": "sanitizing",
+   "aliases": [
+    "sanitization",
+    "sanitized"
+   ],
+   "taughtIn": "sterilization-disinfection",
+   "dependsOn": []
+  },
+  {
+   "id": "bactericidal",
+   "term": "bactericidal",
+   "aliases": [],
+   "taughtIn": "sterilization-disinfection",
+   "dependsOn": []
+  },
+  {
+   "id": "bacteriostatic",
+   "term": "bacteriostatic",
+   "aliases": [],
+   "taughtIn": "sterilization-disinfection",
+   "dependsOn": []
+  },
+  {
+   "id": "critical-item",
+   "term": "critical item",
+   "aliases": [
+    "critical items",
+    "semicritical item",
+    "semicritical items",
+    "noncritical item",
+    "noncritical items"
+   ],
+   "taughtIn": "sterilization-disinfection",
+   "dependsOn": [
+    "sterilization",
+    "disinfection"
+   ]
+  },
+  {
+   "id": "colonization",
+   "term": "colonization",
+   "aliases": [
+    "colonize",
+    "colonizes",
+    "colonized"
+   ],
+   "taughtIn": "stages-of-infection",
+   "dependsOn": []
+  },
+  {
+   "id": "opportunistic-pathogen",
+   "term": "opportunistic pathogen",
+   "aliases": [
+    "opportunistic infection"
+   ],
+   "taughtIn": "stages-of-infection",
+   "dependsOn": []
+  },
+  {
+   "id": "incubation-period",
+   "term": "incubation period",
+   "aliases": [],
+   "taughtIn": "stages-of-infection",
+   "dependsOn": []
+  },
+  {
+   "id": "prodromal-period",
+   "term": "prodromal period",
+   "aliases": [
+    "prodrome"
+   ],
+   "taughtIn": "stages-of-infection",
+   "dependsOn": [
+    "incubation-period"
+   ]
+  },
+  {
+   "id": "period-of-illness",
+   "term": "period of illness",
+   "aliases": [],
+   "taughtIn": "stages-of-infection",
+   "dependsOn": [
+    "prodromal-period"
+   ]
+  },
+  {
+   "id": "convalescence",
+   "term": "convalescence",
+   "aliases": [],
+   "taughtIn": "stages-of-infection",
+   "dependsOn": [
+    "period-of-illness"
+   ]
+  },
+  {
+   "id": "latent-infection",
+   "term": "latent infection",
+   "aliases": [],
+   "taughtIn": "stages-of-infection",
+   "dependsOn": []
+  },
+  {
+   "id": "virulence",
+   "term": "virulence",
+   "aliases": [
+    "virulent"
+   ],
+   "taughtIn": "virulence-factors",
+   "dependsOn": []
+  },
+  {
+   "id": "virulence-factor",
+   "term": "virulence factor",
+   "aliases": [],
+   "taughtIn": "virulence-factors",
+   "dependsOn": [
+    "virulence"
+   ]
+  },
+  {
+   "id": "infectious-dose",
+   "term": "infectious dose",
+   "aliases": [
+    "ID50"
+   ],
+   "taughtIn": "virulence-factors",
+   "dependsOn": []
+  },
+  {
+   "id": "adhesin",
+   "term": "adhesin",
+   "aliases": [],
+   "taughtIn": "virulence-factors",
+   "dependsOn": [
+    "virulence-factor"
+   ]
+  },
+  {
+   "id": "siderophore",
+   "term": "siderophore",
+   "aliases": [],
+   "taughtIn": "virulence-factors",
+   "dependsOn": [
+    "virulence-factor"
+   ]
+  },
+  {
+   "id": "coagulase",
+   "term": "coagulase",
+   "aliases": [],
+   "taughtIn": "virulence-factors",
+   "dependsOn": [
+    "virulence-factor"
+   ]
+  },
+  {
+   "id": "secretion-system",
+   "term": "secretion system",
+   "aliases": [],
+   "taughtIn": "virulence-factors",
+   "dependsOn": [
+    "virulence-factor"
+   ]
+  },
+  {
+   "id": "exotoxin",
+   "term": "exotoxin",
+   "aliases": [],
+   "taughtIn": "toxins",
+   "dependsOn": [
+    "virulence-factor"
+   ]
+  },
+  {
+   "id": "endotoxin",
+   "term": "endotoxin",
+   "aliases": [],
+   "taughtIn": "toxins",
+   "dependsOn": []
+  },
+  {
+   "id": "ab-toxin",
+   "term": "AB toxin",
+   "aliases": [
+    "A-B toxin"
+   ],
+   "taughtIn": "toxins",
+   "dependsOn": [
+    "exotoxin"
+   ]
+  },
+  {
+   "id": "membrane-damaging-toxin",
+   "term": "membrane-damaging toxin",
+   "aliases": [
+    "pore-forming toxin"
+   ],
+   "taughtIn": "toxins",
+   "dependsOn": [
+    "exotoxin"
+   ]
+  },
+  {
+   "id": "superantigen",
+   "term": "superantigen",
+   "aliases": [],
+   "taughtIn": "toxins",
+   "dependsOn": [
+    "exotoxin"
+   ]
+  },
+  {
+   "id": "septic-shock",
+   "term": "septic shock",
+   "aliases": [],
+   "taughtIn": "toxins",
+   "dependsOn": [
+    "endotoxin"
+   ]
+  },
+  {
+   "id": "toxoid",
+   "term": "toxoid",
+   "aliases": [],
+   "taughtIn": "toxins",
+   "dependsOn": [
+    "exotoxin"
+   ]
+  },
+  {
+   "id": "antitoxin",
+   "term": "antitoxin",
+   "aliases": [],
+   "taughtIn": "toxins",
+   "dependsOn": [
+    "exotoxin"
+   ]
+  },
+  {
+   "id": "reservoir",
+   "term": "reservoir",
+   "aliases": [],
+   "taughtIn": "transmission",
+   "dependsOn": []
+  },
+  {
+   "id": "carrier",
+   "term": "asymptomatic carrier",
+   "aliases": [
+    "carrier state"
+   ],
+   "taughtIn": "transmission",
+   "dependsOn": [
+    "reservoir"
+   ]
+  },
+  {
+   "id": "zoonosis",
+   "term": "zoonosis",
+   "aliases": [
+    "zoonoses",
+    "zoonotic"
+   ],
+   "taughtIn": "transmission",
+   "dependsOn": [
+    "reservoir"
+   ]
+  },
+  {
+   "id": "fomite",
+   "term": "fomite",
+   "aliases": [],
+   "taughtIn": "transmission",
+   "dependsOn": []
+  },
+  {
+   "id": "droplet-transmission",
+   "term": "droplet transmission",
+   "aliases": [],
+   "taughtIn": "transmission",
+   "dependsOn": []
+  },
+  {
+   "id": "airborne-transmission",
+   "term": "airborne transmission",
+   "aliases": [],
+   "taughtIn": "transmission",
+   "dependsOn": [
+    "droplet-transmission"
+   ]
+  },
+  {
+   "id": "disease-vector",
+   "term": "disease vector",
+   "aliases": [
+    "biological vector",
+    "mechanical vector"
+   ],
+   "taughtIn": "transmission",
+   "dependsOn": []
+  },
+  {
+   "id": "healthcare-associated-infection",
+   "term": "healthcare-associated infection",
+   "aliases": [
+    "nosocomial infection",
+    "nosocomial"
+   ],
+   "taughtIn": "transmission",
+   "dependsOn": []
+  },
+  {
+   "id": "incidence",
+   "term": "incidence",
+   "aliases": [],
+   "taughtIn": "epidemiology-measures",
+   "dependsOn": []
+  },
+  {
+   "id": "prevalence",
+   "term": "prevalence",
+   "aliases": [],
+   "taughtIn": "epidemiology-measures",
+   "dependsOn": [
+    "incidence"
+   ]
+  },
+  {
+   "id": "attack-rate",
+   "term": "attack rate",
+   "aliases": [],
+   "taughtIn": "epidemiology-measures",
+   "dependsOn": [
+    "incidence"
+   ]
+  },
+  {
+   "id": "endemic",
+   "term": "endemic",
+   "aliases": [],
+   "taughtIn": "epidemiology-measures",
+   "dependsOn": []
+  },
+  {
+   "id": "epidemic",
+   "term": "epidemic",
+   "aliases": [],
+   "taughtIn": "epidemiology-measures",
+   "dependsOn": [
+    "endemic"
+   ]
+  },
+  {
+   "id": "pandemic",
+   "term": "pandemic",
+   "aliases": [],
+   "taughtIn": "epidemiology-measures",
+   "dependsOn": [
+    "epidemic"
+   ]
+  },
+  {
+   "id": "epidemic-curve",
+   "term": "epidemic curve",
+   "aliases": [],
+   "taughtIn": "epidemiology-measures",
+   "dependsOn": [
+    "epidemic"
+   ]
+  },
+  {
+   "id": "basic-reproduction-number",
+   "term": "basic reproduction number",
+   "aliases": [
+    "effective reproduction number"
+   ],
+   "taughtIn": "epidemiology-measures",
+   "dependsOn": []
+  },
+  {
+   "id": "causative-agent",
+   "term": "causative agent",
+   "aliases": [
+    "etiologic agent"
+   ],
+   "taughtIn": "kochs-postulates",
+   "dependsOn": []
+  },
+  {
+   "id": "molecular-kochs-postulates",
+   "term": "molecular Koch's postulates",
+   "aliases": [],
+   "taughtIn": "kochs-postulates",
+   "dependsOn": [
+    "virulence-factor"
+   ]
+  },
+  {
+   "id": "case-control-study",
+   "term": "case-control study",
+   "aliases": [],
+   "taughtIn": "kochs-postulates",
+   "dependsOn": []
+  },
+  {
+   "id": "odds-ratio",
+   "term": "odds ratio",
+   "aliases": [],
+   "taughtIn": "kochs-postulates",
+   "dependsOn": [
+    "case-control-study"
+   ]
+  },
+  {
+   "id": "innate-immunity",
+   "term": "innate immunity",
+   "aliases": [
+    "innate defenses"
+   ],
+   "taughtIn": "barriers",
+   "dependsOn": []
+  },
+  {
+   "id": "mucociliary-escalator",
+   "term": "mucociliary escalator",
+   "aliases": [],
+   "taughtIn": "barriers",
+   "dependsOn": [
+    "innate-immunity"
+   ]
+  },
+  {
+   "id": "antimicrobial-peptide",
+   "term": "antimicrobial peptide",
+   "aliases": [
+    "defensin"
+   ],
+   "taughtIn": "barriers",
+   "dependsOn": [
+    "innate-immunity"
+   ]
+  },
+  {
+   "id": "lactoferrin",
+   "term": "lactoferrin",
+   "aliases": [],
+   "taughtIn": "barriers",
+   "dependsOn": [
+    "innate-immunity"
+   ]
+  },
+  {
+   "id": "sebum",
+   "term": "sebum",
+   "aliases": [],
+   "taughtIn": "barriers",
+   "dependsOn": [
+    "innate-immunity"
+   ]
+  },
+  {
+   "id": "neutrophil",
+   "term": "neutrophil",
+   "aliases": [],
+   "taughtIn": "innate-cells-phagocytosis",
+   "dependsOn": []
+  },
+  {
+   "id": "macrophage",
+   "term": "macrophage",
+   "aliases": [],
+   "taughtIn": "innate-cells-phagocytosis",
+   "dependsOn": []
+  },
+  {
+   "id": "dendritic-cell",
+   "term": "dendritic cell",
+   "aliases": [],
+   "taughtIn": "innate-cells-phagocytosis",
+   "dependsOn": []
+  },
+  {
+   "id": "natural-killer-cell",
+   "term": "natural killer cell",
+   "aliases": [
+    "NK cell"
+   ],
+   "taughtIn": "innate-cells-phagocytosis",
+   "dependsOn": []
+  },
+  {
+   "id": "mast-cell",
+   "term": "mast cell",
+   "aliases": [],
+   "taughtIn": "innate-cells-phagocytosis",
+   "dependsOn": []
+  },
+  {
+   "id": "phagocytosis",
+   "term": "phagocytosis",
+   "aliases": [
+    "phagocyte",
+    "phagocytic"
+   ],
+   "taughtIn": "innate-cells-phagocytosis",
+   "dependsOn": [
+    "neutrophil",
+    "macrophage"
+   ]
+  },
+  {
+   "id": "phagolysosome",
+   "term": "phagolysosome",
+   "aliases": [],
+   "taughtIn": "innate-cells-phagocytosis",
+   "dependsOn": [
+    "phagocytosis"
+   ]
+  },
+  {
+   "id": "pattern-recognition-receptor",
+   "term": "pattern recognition receptor",
+   "aliases": [
+    "toll-like receptor",
+    "TLR"
+   ],
+   "taughtIn": "innate-cells-phagocytosis",
+   "dependsOn": [
+    "phagocytosis"
+   ]
+  },
+  {
+   "id": "inflammation",
+   "term": "inflammation",
+   "aliases": [
+    "inflammatory"
+   ],
+   "taughtIn": "inflammation-fever",
+   "dependsOn": []
+  },
+  {
+   "id": "cytokine",
+   "term": "cytokine",
+   "aliases": [],
+   "taughtIn": "inflammation-fever",
+   "dependsOn": [
+    "macrophage"
+   ]
+  },
+  {
+   "id": "histamine",
+   "term": "histamine",
+   "aliases": [],
+   "taughtIn": "inflammation-fever",
+   "dependsOn": [
+    "mast-cell"
+   ]
+  },
+  {
+   "id": "chemokine",
+   "term": "chemokine",
+   "aliases": [],
+   "taughtIn": "inflammation-fever",
+   "dependsOn": [
+    "cytokine"
+   ]
+  },
+  {
+   "id": "diapedesis",
+   "term": "diapedesis",
+   "aliases": [],
+   "taughtIn": "inflammation-fever",
+   "dependsOn": [
+    "neutrophil"
+   ]
+  },
+  {
+   "id": "pyrogen",
+   "term": "pyrogen",
+   "aliases": [],
+   "taughtIn": "inflammation-fever",
+   "dependsOn": [
+    "cytokine"
+   ]
+  },
+  {
+   "id": "acute-phase-protein",
+   "term": "acute-phase protein",
+   "aliases": [
+    "C-reactive protein"
+   ],
+   "taughtIn": "inflammation-fever",
+   "dependsOn": [
+    "cytokine"
+   ]
+  },
+  {
+   "id": "complement",
+   "term": "complement system",
+   "aliases": [
+    "complement protein"
+   ],
+   "taughtIn": "complement-interferon",
+   "dependsOn": []
+  },
+  {
+   "id": "opsonization",
+   "term": "opsonization",
+   "aliases": [
+    "opsonin",
+    "opsonized"
+   ],
+   "taughtIn": "complement-interferon",
+   "dependsOn": [
+    "complement",
+    "phagocytosis"
+   ]
+  },
+  {
+   "id": "membrane-attack-complex",
+   "term": "membrane attack complex",
+   "aliases": [],
+   "taughtIn": "complement-interferon",
+   "dependsOn": [
+    "complement"
+   ]
+  },
+  {
+   "id": "interferon",
+   "term": "interferon",
+   "aliases": [],
+   "taughtIn": "complement-interferon",
+   "dependsOn": [
+    "cytokine"
    ]
   }
  ],

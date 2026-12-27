@@ -1,0 +1,686 @@
+{
+ "stimuli": {
+  "sterilization-disinfection-s1": {
+   "kind": "quantitative",
+   "title": "Swabs from an exam table",
+   "text": "A clinic swabs the same area of an exam table four times in one day and counts the colonies that grow.",
+   "invented": true,
+   "table": {
+    "caption": "Living bacteria on the table (invented data for practice)",
+    "cols": [
+     "When the swab was taken",
+     "CFU per swab"
+    ],
+    "rows": [
+     [
+      "Before cleaning",
+      "5,000"
+     ],
+     [
+      "After washing with detergent and water",
+      "1,250"
+     ],
+     [
+      "After a disinfectant is wiped on and dries",
+      "10"
+     ],
+     [
+      "After 4 hours of patient visits",
+      "640"
+     ]
+    ]
+   }
+  },
+  "sterilization-disinfection-s2": {
+   "kind": "quantitative",
+   "title": "Four items to process",
+   "text": "A clinic is deciding how to treat its equipment between patients.",
+   "invented": true,
+   "table": {
+    "caption": "Equipment and contact (invented data for practice)",
+    "cols": [
+     "Item",
+     "What it touches"
+    ],
+    "rows": [
+     [
+      "Scalpel handle",
+      "Tissue under the skin during minor surgery"
+     ],
+     [
+      "Colonoscope",
+      "The lining of the large intestine"
+     ],
+     [
+      "Blood pressure cuff",
+      "Unbroken skin of the upper arm"
+     ],
+     [
+      "Surgical needle holder",
+      "Tissue under the skin during minor surgery"
+     ]
+    ]
+   }
+  },
+  "sterilization-disinfection-s3": {
+   "kind": "quantitative",
+   "title": "Stopped or killed?",
+   "text": "Three tubes hold the same bacterium at 1.0 × 10<sup>6</sup> cells per mL. Two get a chemical. After 6 hours the cells are washed, put in fresh broth without the chemical, and grown for 5 more hours.",
+   "invented": true,
+   "table": {
+    "caption": "Counts of living cells (invented data for practice)",
+    "cols": [
+     "Tube",
+     "Start (CFU per mL)",
+     "After 6 h with the chemical",
+     "After 5 h in fresh broth"
+    ],
+    "rows": [
+     [
+      "Chemical P",
+      "1.0 × 10<sup>6</sup>",
+      "1.0 × 10<sup>6</sup>",
+      "3.2 × 10<sup>7</sup>"
+     ],
+     [
+      "Chemical Q",
+      "1.0 × 10<sup>6</sup>",
+      "1.0 × 10<sup>3</sup>",
+      "3.2 × 10<sup>4</sup>"
+     ],
+     [
+      "No chemical",
+      "1.0 × 10<sup>6</sup>",
+      "6.4 × 10<sup>7</sup>",
+      "2.0 × 10<sup>9</sup>"
+     ]
+    ]
+   }
+  },
+  "sterilization-disinfection-s4": {
+   "kind": "quantitative",
+   "title": "Is the pack sterile?",
+   "text": "A lab puts the same number of endospores into 60 small instrument packs. After treatment, each instrument is dropped into its own tube of rich broth and kept warm for 14 days. Cloudy broth means something grew.",
+   "invented": true,
+   "table": {
+    "caption": "Growth after treatment (invented data for practice)",
+    "cols": [
+     "Treatment",
+     "Tubes tested",
+     "Cloudy tubes"
+    ],
+    "rows": [
+     [
+      "None",
+      "20",
+      "20"
+     ],
+     [
+      "Soaked 10 minutes in a common disinfectant",
+      "20",
+      "6"
+     ],
+     [
+      "Pressurized steam",
+      "20",
+      "0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-sterilization-disinfection-1",
+   "unit": "controlling-microbes",
+   "topic": "sterilization-disinfection",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What sets sterilization apart from disinfection?",
+   "options": [
+    "Sterilization is done with heat, and disinfection is done with chemicals",
+    "Sterilization leaves no living microbes, endospores included",
+    "Sterilization is used on skin, and disinfection is used on instruments",
+    "Sterilization stops growth for a while, and disinfection kills the cells"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The word describes an end point: nothing alive is left. An object is sterile or it is not.",
+    "options": [
+     "Both can use heat or chemicals. The result is what differs.",
+     "Right: disinfection lowers the number of dangerous microbes and may leave endospores alive.",
+     "Living skin cannot be sterilized. Instruments can.",
+     "Stopping growth for a while is a third thing. It leaves the cells alive."
+    ]
+   }
+  },
+  {
+   "id": "mbi-sterilization-disinfection-2",
+   "unit": "controlling-microbes",
+   "topic": "sterilization-disinfection",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percentage of the bacteria did washing with detergent and water remove?",
+   "stimulus": "sterilization-disinfection-s1",
+   "why": {
+    "correct": "$\\frac{5000 - 1250}{5000} = 0.75$, or 75%. Washing alone does a lot of the work."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        5000,
+        1250
+       ]
+      },
+      5000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "That is the percentage left on the table. The question asks for the part removed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-sterilization-disinfection-3",
+   "unit": "controlling-microbes",
+   "topic": "sterilization-disinfection",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percentage of the bacteria that were left after washing did the disinfectant destroy? Give one decimal place.",
+   "stimulus": "sterilization-disinfection-s1",
+   "why": {
+    "correct": "Start from what was there when the disinfectant went on: $\\frac{1250 - 10}{1250} = 0.992$, or 99.2%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        1250,
+        10
+       ]
+      },
+      1250
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 99.8,
+      "why": "You started from 5,000. Washing had already removed most of those, so start from 1,250."
+     },
+     {
+      "value": 0.8,
+      "why": "That is the percentage that survived the disinfectant."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-sterilization-disinfection-4",
+   "unit": "controlling-microbes",
+   "topic": "sterilization-disinfection",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which description fits the table right after the disinfectant has dried?",
+   "stimulus": "sterilization-disinfection-s1",
+   "options": [
+    "Sterile, because fewer than 1% of the bacteria are left",
+    "Untreated, because some of the bacteria survived",
+    "Sterile for as long as nobody touches it",
+    "Disinfected, with a few living bacteria left"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Percentages near 100 sound like sterile. The test for sterile is zero survivors.",
+    "options": [
+     "A sterile object has no living microbes. Here 10 CFU still grew.",
+     "The count fell from 1,250 to 10. That is a real effect.",
+     "Living cells are already there, touched or not.",
+     "Right: the number is far lower, and 10 CFU still grew from the swab."
+    ]
+   }
+  },
+  {
+   "id": "mbi-sterilization-disinfection-5",
+   "unit": "controlling-microbes",
+   "topic": "sterilization-disinfection",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What best explains the count after 4 hours of visits?",
+   "stimulus": "sterilization-disinfection-s1",
+   "options": [
+    "New microbes arrived from hands, skin and clothing",
+    "The disinfectant turned dead bacteria back into living ones",
+    "The detergent fed the bacteria that were left",
+    "Endospores on the table divided while still dormant"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Disinfection describes one moment. That is why surfaces are cleaned again between patients.",
+    "options": [
+     "Right: a disinfected table is touched again and again, and nothing keeps new microbes away.",
+     "Cells that were killed stay dead.",
+     "The table is dry and holds little food. Contact with people adds far more.",
+     "A dormant endospore does not divide."
+    ]
+   }
+  },
+  {
+   "id": "mbi-sterilization-disinfection-6",
+   "unit": "controlling-microbes",
+   "topic": "sterilization-disinfection",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which treatment does the scalpel handle need?",
+   "stimulus": "sterilization-disinfection-s2",
+   "options": [
+    "Washing with soap, because it is made of metal",
+    "Low-level disinfection, because it is used for minutes",
+    "Sterilization, because it enters deep tissue",
+    "Antisepsis, because it is used on a living patient"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "An item that enters sterile tissue is called a critical item, and critical items must be sterile.",
+    "options": [
+     "What the item is made of does not set the goal. What it touches does.",
+     "Even a short contact can carry a microbe into tissue under the skin.",
+     "Right: that tissue has no microbes of its own, so even one endospore could start an infection.",
+     "Antisepsis is for the skin of the patient. The handle is an object."
+    ]
+   }
+  },
+  {
+   "id": "mbi-sterilization-disinfection-7",
+   "unit": "controlling-microbes",
+   "topic": "sterilization-disinfection",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The colonoscope is damaged by high heat and touches a mucous membrane. What is the minimum treatment for it?",
+   "stimulus": "sterilization-disinfection-s2",
+   "options": [
+    "A wipe with a detergent cloth between two patients and a rinse",
+    "High-level disinfection, which spares at most a few endospores",
+    "An antiseptic made for skin",
+    "Nothing, because the intestine has bacteria already"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Devices like this are semicritical items. Sterilizing them is even better when the device can take it.",
+    "options": [
+     "A mucous membrane is easier to infect than unbroken skin. Wiping is too little.",
+     "Right: it kills all other microbes, and an intact mucous membrane resists endospores well.",
+     "Antiseptics are mild enough for skin. They are too weak for this device.",
+     "The danger is carrying microbes from one patient to the next."
+    ]
+   }
+  },
+  {
+   "id": "mbi-sterilization-disinfection-8",
+   "unit": "controlling-microbes",
+   "topic": "sterilization-disinfection",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which items in the table touch nothing but unbroken skin, so that low-level disinfection is enough? Select all that apply.",
+   "stimulus": "sterilization-disinfection-s2",
+   "options": [
+    "Scalpel handle",
+    "Colonoscope",
+    "Blood pressure cuff",
+    "Surgical needle holder"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Sort by the most delicate thing the item touches. That idea comes from Earle Spaulding, and hospitals still use it.",
+    "options": [
+     "Not right: it enters tissue under the skin.",
+     "Not right: it touches a mucous membrane.",
+     "Right: unbroken skin is a strong barrier, so this is a noncritical item.",
+     "Not right: it is used in tissue under the skin, like the scalpel."
+    ]
+   }
+  },
+  {
+   "id": "mbi-sterilization-disinfection-9",
+   "unit": "controlling-microbes",
+   "topic": "sterilization-disinfection",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How should the two chemicals be described?",
+   "stimulus": "sterilization-disinfection-s3",
+   "options": [
+    "P is bacteriostatic and Q is bactericidal",
+    "P is bactericidal and Q is bacteriostatic",
+    "Both are bactericidal, because both tubes had fewer cells than the control",
+    "Both are bacteriostatic, because both tubes grew in fresh broth"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Compare each count with the start of the same tube, not just with the control.",
+    "options": [
+     "Right: with P the count held steady and growth came back. With Q most of the cells died.",
+     "A bactericidal agent makes the count fall. P left it at 1.0 × 10<sup>6</sup>.",
+     "P has fewer because its cells did not multiply. None were lost.",
+     "Q killed 999 of every 1,000 cells. The survivors are what grew."
+    ]
+   }
+  },
+  {
+   "id": "mbi-sterilization-disinfection-10",
+   "unit": "controlling-microbes",
+   "topic": "sterilization-disinfection",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percentage of the cells did chemical Q kill in 6 hours? Give one decimal place.",
+   "stimulus": "sterilization-disinfection-s3",
+   "why": {
+    "correct": "$\\frac{10^6 - 10^3}{10^6} = 0.999$, or 99.9%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        1000000.0,
+        1000.0
+       ]
+      },
+      1000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "value": 0.1,
+      "why": "That is the percentage still alive."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-sterilization-disinfection-11",
+   "unit": "controlling-microbes",
+   "topic": "sterilization-disinfection",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the generation time of the cells from tube P in fresh broth, in minutes?",
+   "stimulus": "sterilization-disinfection-s3",
+   "why": {
+    "correct": "The count rose 32 times, which is 5 doublings, in 300 minutes: 60 minutes each. The cells recovered fully."
+   },
+   "numeric": {
+    "from": {
+     "fn": "generationTime",
+     "args": [
+      300,
+      1000000.0,
+      32000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        300,
+        32
+       ]
+      },
+      "why": "You divided by the fold increase. Divide by the 5 doublings."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-sterilization-disinfection-12",
+   "unit": "controlling-microbes",
+   "topic": "sterilization-disinfection",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Tube Q could have looked like a success after 6 hours. What does its last column warn about?",
+   "stimulus": "sterilization-disinfection-s3",
+   "options": [
+    "The survivors were changed into a new species",
+    "Chemical Q had made the cells grow faster than normal",
+    "The washing step put new bacteria into the tube",
+    "A 99.9% kill leaves enough cells to grow back"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "What is left matters more than what is gone, because survivors multiply.",
+    "options": [
+     "The table counts cells. It shows no change of species.",
+     "They grew 32 times in 5 hours, the same as the cells from tube P.",
+     "Then the other tubes would show extra cells as well. The numbers fit growth of survivors.",
+     "Right: 1,000 cells per mL were still alive, and they doubled 5 times."
+    ]
+   }
+  },
+  {
+   "id": "mbi-sterilization-disinfection-13",
+   "unit": "controlling-microbes",
+   "topic": "sterilization-disinfection",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percentage of the soaked instruments still carried something alive?",
+   "stimulus": "sterilization-disinfection-s4",
+   "why": {
+    "correct": "$\\frac{6}{20} = 0.30$, or 30%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      6,
+      20
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 70,
+      "why": "That is the percentage of tubes that stayed clear."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-sterilization-disinfection-14",
+   "unit": "controlling-microbes",
+   "topic": "sterilization-disinfection",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did the lab drop each whole instrument into rich broth, when it could have counted colonies on a plate?",
+   "stimulus": "sterilization-disinfection-s4",
+   "options": [
+    "Broth kills the cells that the treatment had weakened",
+    "Broth shows how many endospores were on the instrument",
+    "One survivor can turn a whole tube cloudy",
+    "Endospores do not grow on a plate, whatever the food"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Sterile means zero, so the test has to be able to notice one.",
+    "options": [
+     "Rich broth helps weak cells recover. That is why it is used.",
+     "Cloudy broth says that something grew. It does not say how many cells there were.",
+     "Right: the question is yes or no, and a single living cell gives a yes.",
+     "They can germinate and form colonies on a plate as well."
+    ]
+   }
+  },
+  {
+   "id": "mbi-sterilization-disinfection-15",
+   "unit": "controlling-microbes",
+   "topic": "sterilization-disinfection",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the most careful conclusion from the steam row?",
+   "stimulus": "sterilization-disinfection-s4",
+   "options": [
+    "Steam sterilizes instruments whatever is on them and however they are packed",
+    "Steam killed this load of endospores in all 20 packs tested",
+    "Steam worked because these endospores were already dead",
+    "Steam slowed the endospores down for 14 days, and they are alive"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The untreated row is what makes the zero worth something. Without it, clear tubes might mean dead endospores at the start.",
+    "options": [
+     "One load with one kind of endospore cannot show that.",
+     "Right: that is what was seen. Packs with more endospores or more dirt might need longer.",
+     "All 20 untreated tubes turned cloudy, so the endospores were alive.",
+     "Steam can slow damaged endospores, and that is why the test runs for 14 days. Nothing here points to it."
+    ]
+   }
+  },
+  {
+   "id": "mbi-sterilization-disinfection-16",
+   "unit": "controlling-microbes",
+   "topic": "sterilization-disinfection",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A nurse prepares a patient and a tray for a small procedure. Complete the statement.",
+   "why": {
+    "correct": "Ask two questions: is it living tissue or an object, and must every endospore be gone?"
+   },
+   "specific": {
+    "frame": "Cleaning the skin of the patient with chlorhexidine is ___. Wiping the metal tray with a bleach solution is ___. Treating the scalpel with pressurized steam is ___.",
+    "slots": {
+     "a": {
+      "label": "Skin",
+      "options": [
+       "antisepsis",
+       "disinfection",
+       "sterilization"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Disinfection is for objects and surfaces. Skin is living tissue.",
+       "2": "Skin cannot be made sterile without harming it."
+      }
+     },
+     "b": {
+      "label": "Tray",
+      "options": [
+       "disinfection",
+       "antisepsis",
+       "sterilization"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Antisepsis is for living tissue. A tray is an object.",
+       "2": "A quick wipe with bleach is not counted on to destroy every endospore."
+      }
+     },
+     "c": {
+      "label": "Scalpel",
+      "options": [
+       "sterilization",
+       "sanitizing",
+       "antisepsis"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Sanitizing lowers numbers to a safe level. Steam under pressure goes all the way.",
+       "2": "Antisepsis is for living tissue."
+      }
+     }
+    },
+    "model": "Cleaning the skin is antisepsis, wiping the tray is disinfection, and steam under pressure is sterilization."
+   }
+  },
+  {
+   "id": "mbi-sterilization-disinfection-17",
+   "unit": "controlling-microbes",
+   "topic": "sterilization-disinfection",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements are right? Select all that apply.",
+   "options": [
+    "An antiseptic has to spare the cells of the skin",
+    "A sterile object stays sterile after its pack is opened",
+    "A plate that has been sanitized has no microbes on it",
+    "A disinfected surface may still carry endospores"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Each word promises a certain result and no more.",
+    "options": [
+     "Right: that limits how strong it can be, so it lowers numbers without making skin sterile.",
+     "Not right: microbes land on it from air and hands as soon as it is exposed.",
+     "Not right: sanitizing lowers the number to a safe level.",
+     "Right: many disinfectants do not destroy them."
+    ]
+   }
+  }
+ ]
+}

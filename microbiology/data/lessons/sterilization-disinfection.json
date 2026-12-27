@@ -1,0 +1,71 @@
+{
+ "topic": "sterilization-disinfection",
+ "hook": "A surgeon scrubs both arms for several minutes and then puts on sterile gloves. If scrubbing worked so well, why bother with the gloves? Because no scrub can make living skin sterile.",
+ "prereq": [
+  {
+   "q": "Which of these survives boiling water best?",
+   "options": [
+    "A bacterial endospore",
+    "A growing bacterial cell",
+    "An enveloped virus"
+   ],
+   "correct": 0,
+   "why": "An endospore is a dormant form with tough coats and very little water inside.",
+   "review": "endospores"
+  },
+  {
+   "q": "What does one CFU on a plate stand for?",
+   "options": [
+    "One living cell or clump that grew into a colony",
+    "One dead cell on the plate",
+    "One milliliter of culture"
+   ],
+   "correct": 0,
+   "why": "Only cells that can multiply make a colony, so CFU counts the living.",
+   "review": "counting-cells"
+  }
+ ],
+ "figure": {
+  "figure": "control-words-compared",
+  "caption": "Look at what is still alive in each panel."
+ },
+ "chain": [
+  {
+   "cause": "An item will enter sterile tissue",
+   "effect": "even one endospore matters, so it must be sterilized"
+  },
+  {
+   "cause": "An item touches a mucous membrane",
+   "effect": "high-level disinfection is the minimum"
+  },
+  {
+   "cause": "An item touches only unbroken skin",
+   "effect": "the skin is a barrier, so low-level disinfection is enough"
+  },
+  {
+   "cause": "The target is living skin",
+   "effect": "the chemical must be mild, so numbers fall but do not reach zero"
+  }
+ ],
+ "ideas": [
+  "<b>Sterilization</b> leaves nothing alive, endospores included.",
+  "<b>Disinfection</b> is for objects. <b>Antisepsis</b> is for living tissue. Both leave some microbes.",
+  "<b>Bactericidal</b> agents make the count of living cells fall. <b>Bacteriostatic</b> agents hold it steady.",
+  "Choose the treatment by what the item will touch, not by how dirty it looks."
+ ],
+ "misconception": {
+  "wrong": "A surface that has lost 99.9% of its bacteria is sterile.",
+  "right": "If it started with a million cells, 1,000 are still alive. Sterile means none."
+ },
+ "check": [
+  "mbi-sterilization-disinfection-1",
+  "mbi-sterilization-disinfection-2",
+  "mbi-sterilization-disinfection-3",
+  "mbi-sterilization-disinfection-4",
+  "mbi-sterilization-disinfection-5",
+  "mbi-sterilization-disinfection-6",
+  "mbi-sterilization-disinfection-9",
+  "mbi-sterilization-disinfection-17"
+ ],
+ "summary": "Sterilization ends with nothing alive. Disinfection lowers the number of dangerous microbes on objects, and antisepsis does so on living tissue. A bactericidal agent kills, while a bacteriostatic one only stops growth. In a hospital the choice depends on what the item touches: sterile tissue, a mucous membrane or unbroken skin."
+}
