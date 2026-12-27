@@ -1,0 +1,712 @@
+{
+ "stimuli": {
+  "protein-chromatography-s1": {
+   "kind": "quantitative",
+   "title": "Four proteins in one extract",
+   "text": "You want the target protein. The table lists what is known about it and about three other proteins that are plentiful in the same extract.",
+   "invented": true,
+   "table": {
+    "caption": "Mass and isoelectric point (invented data for practice)",
+    "cols": [
+     "Protein",
+     "Mass (kDa)",
+     "pI"
+    ],
+    "rows": [
+     [
+      "Target",
+      "62",
+      "5.4"
+     ],
+     [
+      "W",
+      "60",
+      "8.9"
+     ],
+     [
+      "X",
+      "21",
+      "5.5"
+     ],
+     [
+      "Y",
+      "240",
+      "5.2"
+     ]
+    ]
+   }
+  },
+  "protein-chromatography-s2": {
+   "kind": "quantitative",
+   "title": "A size-exclusion column with known proteins",
+   "text": "Four compact proteins of known mass were run on one column. Very large molecules that cannot enter the beads come out at 8.0 mL. On this column a plot of log(mass) against volume is a straight line that falls by 0.25 for each mL.",
+   "invented": true,
+   "table": {
+    "caption": "Known proteins on the column (invented data for practice)",
+    "cols": [
+     "Protein",
+     "Mass (kDa)",
+     "Comes out at (mL)"
+    ],
+    "rows": [
+     [
+      "1",
+      "200",
+      "10.0"
+     ],
+     [
+      "2",
+      "100",
+      "11.2"
+     ],
+     [
+      "3",
+      "50",
+      "12.4"
+     ],
+     [
+      "4",
+      "20",
+      "14.0"
+     ]
+    ]
+   }
+  },
+  "protein-chromatography-s3": {
+   "kind": "quantitative",
+   "title": "One pass through a nickel column",
+   "text": "The target was made with six histidines added to one end, a His tag, which binds nickel ions on the beads. Free imidazole, the ring of histidine, competes for the nickel. The target was measured with a separate test.",
+   "invented": true,
+   "table": {
+    "caption": "Protein in each step (invented data for practice)",
+    "cols": [
+     "Step",
+     "Total protein (mg)",
+     "Target (mg)"
+    ],
+    "rows": [
+     [
+      "Loaded",
+      "120.0",
+      "3.0"
+     ],
+     [
+      "Flowed through",
+      "114.0",
+      "0.3"
+     ],
+     [
+      "Wash, no imidazole",
+      "2.8",
+      "0.1"
+     ],
+     [
+      "250 mM imidazole",
+      "3.2",
+      "2.6"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-protein-chromatography-1",
+   "unit": "studying-proteins",
+   "topic": "protein-chromatography",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "You load the extract at pH 7.5 onto beads that carry positive charges. Which protein flows straight through?",
+   "stimulus": "protein-chromatography-s1",
+   "options": [
+    "Target",
+    "W",
+    "X",
+    "Y"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare the pH with the pI. pH above the pI: net negative. pH below the pI: net positive.",
+    "options": [
+     "Its pI is 5.4, so at pH 7.5 it is negative and sticks to positive beads.",
+     "Right: pH 7.5 is below its pI of 8.9, so it is positive and the positive beads do not hold it.",
+     "Its pI of 5.5 is below the pH, so it is negative and binds.",
+     "Its pI of 5.2 is far below the pH, so it is negative and binds."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-chromatography-2",
+   "unit": "studying-proteins",
+   "topic": "protein-chromatography",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The target, X and Y all bound and came off together. Which column should come next?",
+   "stimulus": "protein-chromatography-s1",
+   "options": [
+    "The same positive beads again, at the same pH",
+    "Negative beads, still at pH 7.5",
+    "Beads with pores that sort by size",
+    "A second round on beads that hold W"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Pick a property in which the proteins still differ. Here that is size, not charge.",
+    "options": [
+     "They bound and came off together once. The same step would give the same result.",
+     "All three are negative at pH 7.5, so all three would flow through together.",
+     "Right: the three have nearly the same pI, but their masses are 21, 62 and 240 kDa.",
+     "W is already gone. This would not separate the other three."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-chromatography-3",
+   "unit": "studying-proteins",
+   "topic": "protein-chromatography",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "In what order do those three proteins leave a size-exclusion column?",
+   "stimulus": "protein-chromatography-s1",
+   "options": [
+    "Y, target, X",
+    "X, target, Y",
+    "Target, X, Y",
+    "The three together"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Large first, small last. Small proteins wander into the pores and lose time.",
+    "options": [
+     "Right: the largest stays outside the beads and takes the shortest way out.",
+     "That is the order in a gel, where small molecules run ahead. Here the small ones take detours through the pores.",
+     "The order follows size, and the target is in the middle.",
+     "They would come out together only if none of them, or each of them equally, could enter the pores."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-chromatography-4",
+   "unit": "studying-proteins",
+   "topic": "protein-chromatography",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A coworker wants the target to stick to negatively charged beads instead. Which buffer could work?",
+   "stimulus": "protein-chromatography-s1",
+   "options": [
+    "pH 8.5 with little salt",
+    "pH 7.0 with little salt",
+    "pH 5.4 with little salt",
+    "pH 4.4 with little salt"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Negative beads hold positive proteins, so the pH has to be below the pI. In practice you would also check that the protein stays folded at that pH.",
+    "options": [
+     "The target is more negative at pH 8.5, and negative beads push it away.",
+     "pH 7.0 is still above the pI of 5.4, so the target is negative.",
+     "At its pI the target has no net charge, so it is held weakly at best.",
+     "Right: the pH is now one unit below the pI, so the target has a net positive charge."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-chromatography-5",
+   "unit": "studying-proteins",
+   "topic": "protein-chromatography",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "An unknown compact protein comes out at 12.0 mL. What is its mass?",
+   "stimulus": "protein-chromatography-s2",
+   "why": {
+    "correct": "From protein 1, go 2.0 mL further, so log(mass) falls by 0.50. $\\log M = 2.30 - 0.50 = 1.80$, and $10^{1.80} = 63$ kDa."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      200,
+      {
+       "fn": "pow",
+       "args": [
+        10,
+        {
+         "fn": "mul",
+         "args": [
+          -0.25,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kDa",
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        100,
+        {
+         "fn": "mul",
+         "args": [
+          50,
+          {
+           "fn": "div",
+           "args": [
+            0.8,
+            1.2
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That draws a straight line through the masses. The straight line is in log(mass)."
+     },
+     {
+      "value": 1.8,
+      "why": "That is the log of the mass. Raise 10 to that power."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-chromatography-6",
+   "unit": "studying-proteins",
+   "topic": "protein-chromatography",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The amino acid sequence of the unknown adds up to 31.5 kDa. What is the best explanation?",
+   "stimulus": "protein-chromatography-s2",
+   "options": [
+    "The protein lost half of its chain on the column",
+    "The protein is unfolded, so it runs like a small one",
+    "The protein is made of two copies of the chain",
+    "The column measured its charge as well as its size"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Size exclusion is run on folded protein in a mild buffer, so it reports the size of the whole assembly.",
+    "options": [
+     "Then it would look smaller than its sequence, not larger.",
+     "An unfolded chain takes up more room and comes out earlier, but the question says it is compact.",
+     "Right: 63 kDa is twice 31.5 kDa, and this column does not break subunits apart.",
+     "The pores sort by size. Charge has little effect here."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-chromatography-7",
+   "unit": "studying-proteins",
+   "topic": "protein-chromatography",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Another protein comes out at 8.0 mL. What can you say about its mass?",
+   "stimulus": "protein-chromatography-s2",
+   "options": [
+    "It is close to 630 kDa, from the straight line",
+    "It is too large to enter the pores, and no more than that",
+    "It is smaller than 20 kDa",
+    "It is exactly 200 kDa, like the largest standard"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The volume outside the beads is the shortest path. All molecules that are too big share it.",
+    "options": [
+     "The line fits proteins that enter the pores. At 8.0 mL nothing has entered.",
+     "Right: every molecule above the limit comes out at the same volume.",
+     "Small proteins come out last, after 14 mL here.",
+     "That standard came out at 10.0 mL, so it did enter some of the pores."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-chromatography-8",
+   "unit": "studying-proteins",
+   "topic": "protein-chromatography",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A protein of 50 kDa is shaped like a long thin rod. Where should it come out on this column?",
+   "stimulus": "protein-chromatography-s2",
+   "options": [
+    "Before 12.4 mL",
+    "At 12.4 mL",
+    "After 12.4 mL",
+    "At the very end, after 14.0 mL"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The mass you read from the line assumes the same compact shape as the known proteins.",
+    "options": [
+     "Right: a rod sweeps out more space than a ball of the same mass, so it enters fewer pores.",
+     "That is where a compact 50 kDa protein comes out. The column senses size in solution, not mass.",
+     "A rod is less able to enter the pores, so it does not take the longer path.",
+     "That is where small proteins go, which fit into nearly every pore."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-chromatography-9",
+   "unit": "studying-proteins",
+   "topic": "protein-chromatography",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the loaded target came off with 250 mM imidazole?",
+   "stimulus": "protein-chromatography-s3",
+   "why": {
+    "correct": "$\\frac{2.6}{3.0} = 87\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      2.6,
+      3.0
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        2.6,
+        3.2
+       ]
+      },
+      "why": "That is the share of the final protein that is target. The question asks how much of the starting target was kept."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-chromatography-10",
+   "unit": "studying-proteins",
+   "topic": "protein-chromatography",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How pure is the target after this step, as a percent of the protein in that tube?",
+   "stimulus": "protein-chromatography-s3",
+   "why": {
+    "correct": "$\\frac{2.6}{3.2} = 81\\%$. It started at $\\frac{3.0}{120} = 2.5\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      2.6,
+      3.2
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        2.6,
+        3.0
+       ]
+      },
+      "why": "That is the share of the target that was kept. Purity compares the target with all the protein in the same tube."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        3.2,
+        120
+       ]
+      },
+      "why": "That is the share of total protein that came off, whatever protein it was."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-chromatography-11",
+   "unit": "studying-proteins",
+   "topic": "protein-chromatography",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Some target flowed through. Which quick test would show whether the beads had simply been full?",
+   "stimulus": "protein-chromatography-s3",
+   "options": [
+    "Raise the imidazole to 500 mM and wash the same beads",
+    "Measure the total protein that flowed through once more",
+    "Run the final tube on a size-exclusion column",
+    "Load the flow-through onto fresh beads and see if target binds"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "If the target in the flow-through still cannot bind, look for another cause, such as a tag that is hidden or cut off.",
+    "options": [
+     "That tells you if target is still stuck to the beads, not why some was never held.",
+     "That number is already known, and it does not say if the target could bind.",
+     "That would show the size of the target you did catch.",
+     "Right: if it binds now, the target was fine and the first beads had run out of room."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-chromatography-12",
+   "unit": "studying-proteins",
+   "topic": "protein-chromatography",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The final tube holds 0.6 mg of other proteins that stick weakly to nickel. Which change is most likely to remove them and keep the target?",
+   "stimulus": "protein-chromatography-s3",
+   "options": [
+    "Wash with 250 mM imidazole",
+    "Wash with about 20 mM imidazole",
+    "Load the extract at pH 4",
+    "Load twice as much extract"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Weak binders need less competitor to come off than strong ones.",
+    "options": [
+     "That is enough to take the target off as well.",
+     "Right: a little competitor removes weak binders, while six histidines in a row hold on.",
+     "Histidines pick up protons at pH 4 and let go of nickel, so the target would not bind.",
+     "That adds more of the other proteins and may fill the beads."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-chromatography-13",
+   "unit": "studying-proteins",
+   "topic": "protein-chromatography",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does an anion exchanger hold?",
+   "options": [
+    "Negatively charged proteins, on positively charged beads",
+    "Positively charged proteins, on negatively charged beads",
+    "Small proteins, inside the pores of its beads",
+    "Nonpolar proteins, on greasy beads"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The name tells you what is held and exchanged, not the charge on the beads.",
+    "options": [
+     "Right: it is named after what it holds. Anions are negative.",
+     "That is a cation exchanger.",
+     "That describes size exclusion.",
+     "That is a different method, based on hydrophobic patches."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-chromatography-14",
+   "unit": "studying-proteins",
+   "topic": "protein-chromatography",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "At pH 8.0, protein M has a net charge of −4 and protein N has −12. Both are bound to positive beads. You slowly raise the salt. What do you expect?",
+   "options": [
+    "N comes off first, because it repels the salt ions most",
+    "Both come off at once, because salt acts on the beads",
+    "M comes off first, because fewer charges hold it",
+    "Neither comes off until the pH is changed"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Chloride ions take the places on the beads. The more charges a protein has, the more salt it usually takes, though how the charges are spread matters too.",
+    "options": [
+     "N is held at more points, so it needs more salt.",
+     "Salt ions compete at every contact, and the two proteins have different numbers of contacts.",
+     "Right: fewer charges usually mean weaker binding, so less salt is needed.",
+     "Salt alone is enough, and it is the most common way to do it."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-chromatography-15",
+   "unit": "studying-proteins",
+   "topic": "protein-chromatography",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A protein with pI 6.2 binds weakly to positive beads at pH 7.0. Which changes should make it bind more tightly? Select all that apply.",
+   "options": [
+    "Lower the pH to 6.0",
+    "Raise the pH to 8.0",
+    "Add 0.5 M NaCl",
+    "Use a buffer with less salt"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Two things control this binding: the charge on the protein, set by pH and pI, and the competition from salt.",
+    "options": [
+     "Not right: below its pI the protein turns positive and lets go.",
+     "Right: further above its pI, the protein is more negative.",
+     "Not right: chloride ions compete for the beads.",
+     "Right: fewer ions compete with the protein."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-chromatography-16",
+   "unit": "studying-proteins",
+   "topic": "protein-chromatography",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A 10 mL protein sample contains 2000 mM salt. You put it in a bag whose pores let salt out but keep protein in, and leave it in 990 mL of water until the salt has spread evenly. Then you move the bag to a fresh 990 mL of water and wait again. Write the setup for the final salt concentration in mM. Then give the number.",
+   "why": {
+    "correct": "Each round spreads the salt from 10 mL into 1000 mL, a factor of 100. $2000 \\times \\left(\\frac{10}{1000}\\right)^2 = 0.20$ mM."
+   },
+   "setup": {
+    "answer": "2000 * (10/1000)^2",
+    "mistakes": [
+     {
+      "expr": "2000 * (10/1000)",
+      "why": "That is one round, which leaves 20 mM. The fresh water dilutes it 100 times again."
+     },
+     {
+      "expr": "2000 * (10/990)^2",
+      "why": "The salt ends up in the bag and the water together, 1000 mL."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       2000,
+       {
+        "fn": "pow",
+        "args": [
+         0.01,
+         2
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "mM",
+     "tol": 0.004
+    }
+   }
+  },
+  {
+   "id": "bch-protein-chromatography-17",
+   "unit": "studying-proteins",
+   "topic": "protein-chromatography",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 2,
+   "q": "Adding a lot of ammonium sulfate makes many proteins fall out of solution. Why?",
+   "options": [
+    "The salt breaks the peptide bonds, and the pieces clump",
+    "The salt ties up water, and nonpolar patches on proteins meet",
+    "The salt gives each protein a strong negative charge",
+    "The salt raises the pH far above each pI"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It is a gentle, cheap first step, and proteins fall out at different amounts of salt.",
+    "options": [
+     "The chain stays whole. Most proteins dissolve and work again when the salt is removed.",
+     "Right: less water is free to surround the proteins, so they stick to one another.",
+     "Like charges would keep the proteins apart.",
+     "Ammonium sulfate does not do that, and proteins far from the pI tend to stay dissolved."
+    ]
+   }
+  },
+  {
+   "id": "bch-protein-chromatography-18",
+   "unit": "studying-proteins",
+   "topic": "protein-chromatography",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about size exclusion.",
+   "why": {
+    "correct": "This is the reverse of a sieve that lets small things fall through first."
+   },
+   "specific": {
+    "frame": "A protein that is too big for the pores travels ___ the beads. Its path is ___, so it comes out ___.",
+    "slots": {
+     "a": {
+      "label": "Where",
+      "options": [
+       "around",
+       "through"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A protein that cannot enter the pores stays in the liquid outside."
+      }
+     },
+     "b": {
+      "label": "Path",
+      "options": [
+       "shorter",
+       "longer"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The longer path goes in and out of the pores, which only small proteins can take."
+      }
+     },
+     "c": {
+      "label": "When",
+      "options": [
+       "first",
+       "last"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The shortest path is finished soonest."
+      }
+     }
+    },
+    "model": "A protein that is too big for the pores travels around the beads. Its path is shorter, so it comes out first."
+   }
+  }
+ ]
+}

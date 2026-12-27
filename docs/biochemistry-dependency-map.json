@@ -1987,6 +1987,77 @@
    "dependsOn": []
   },
   {
+   "id": "monosaccharide",
+   "term": "monosaccharide",
+   "aliases": [
+    "monosaccharides",
+    "simple sugar"
+   ],
+   "taughtIn": "monosaccharides",
+   "dependsOn": []
+  },
+  {
+   "id": "aldose",
+   "term": "aldose",
+   "aliases": [
+    "aldoses",
+    "aldohexose",
+    "aldopentose"
+   ],
+   "taughtIn": "monosaccharides",
+   "dependsOn": [
+    "monosaccharide"
+   ]
+  },
+  {
+   "id": "ketose",
+   "term": "ketose",
+   "aliases": [
+    "ketoses",
+    "ketohexose",
+    "ketopentose"
+   ],
+   "taughtIn": "monosaccharides",
+   "dependsOn": [
+    "monosaccharide"
+   ]
+  },
+  {
+   "id": "fischer-projection",
+   "term": "Fischer projection",
+   "aliases": [
+    "Fischer projections"
+   ],
+   "taughtIn": "monosaccharides",
+   "dependsOn": [
+    "monosaccharide"
+   ]
+  },
+  {
+   "id": "d-sugar",
+   "term": "D sugar",
+   "aliases": [
+    "D sugars",
+    "L sugar"
+   ],
+   "taughtIn": "monosaccharides",
+   "dependsOn": [
+    "fischer-projection"
+   ]
+  },
+  {
+   "id": "epimer",
+   "term": "epimer",
+   "aliases": [
+    "epimers",
+    "epimeric"
+   ],
+   "taughtIn": "monosaccharides",
+   "dependsOn": [
+    "fischer-projection"
+   ]
+  },
+  {
    "id": "signal-transduction",
    "term": "signal transduction",
    "aliases": [],
@@ -2070,6 +2141,89 @@
    "taughtIn": "signaling-principles",
    "dependsOn": [
     "signal-transduction"
+   ]
+  },
+  {
+   "id": "gpcr",
+   "term": "G protein-coupled receptor",
+   "aliases": [
+    "GPCR",
+    "GPCRs",
+    "G protein-coupled receptors"
+   ],
+   "taughtIn": "g-protein-coupled-receptors",
+   "dependsOn": [
+    "signal-transduction"
+   ]
+  },
+  {
+   "id": "heterotrimeric-g-protein",
+   "term": "heterotrimeric G protein",
+   "aliases": [
+    "G protein",
+    "G proteins"
+   ],
+   "taughtIn": "g-protein-coupled-receptors",
+   "dependsOn": [
+    "gpcr"
+   ]
+  },
+  {
+   "id": "adenylyl-cyclase",
+   "term": "adenylyl cyclase",
+   "aliases": [
+    "adenylate cyclase"
+   ],
+   "taughtIn": "g-protein-coupled-receptors",
+   "dependsOn": [
+    "heterotrimeric-g-protein"
+   ]
+  },
+  {
+   "id": "camp",
+   "term": "cyclic AMP",
+   "aliases": [
+    "cAMP"
+   ],
+   "taughtIn": "g-protein-coupled-receptors",
+   "dependsOn": [
+    "second-messenger",
+    "adenylyl-cyclase"
+   ]
+  },
+  {
+   "id": "protein-kinase-a",
+   "term": "protein kinase A",
+   "aliases": [
+    "PKA"
+   ],
+   "taughtIn": "g-protein-coupled-receptors",
+   "dependsOn": [
+    "camp"
+   ]
+  },
+  {
+   "id": "phosphodiesterase",
+   "term": "phosphodiesterase",
+   "aliases": [
+    "phosphodiesterases"
+   ],
+   "taughtIn": "g-protein-coupled-receptors",
+   "dependsOn": [
+    "camp"
+   ]
+  },
+  {
+   "id": "arrestin",
+   "term": "arrestin",
+   "aliases": [
+    "beta-arrestin",
+    "arrestins"
+   ],
+   "taughtIn": "g-protein-coupled-receptors",
+   "dependsOn": [
+    "gpcr",
+    "receptor-desensitization"
    ]
   },
   {
@@ -2600,6 +2754,120 @@
    "taughtIn": "glycogen-storage-diseases",
    "dependsOn": [
     "glycogen-storage-disease"
+   ]
+  },
+  {
+   "id": "pyruvate-dehydrogenase-complex",
+   "term": "pyruvate dehydrogenase complex",
+   "aliases": [
+    "PDH complex"
+   ],
+   "taughtIn": "pyruvate-dehydrogenase",
+   "dependsOn": []
+  },
+  {
+   "id": "oxidative-decarboxylation",
+   "term": "oxidative decarboxylation",
+   "aliases": [],
+   "taughtIn": "pyruvate-dehydrogenase",
+   "dependsOn": []
+  },
+  {
+   "id": "lipoamide",
+   "term": "lipoamide",
+   "aliases": [
+    "dihydrolipoamide",
+    "lipoyl arm",
+    "lipoyl arms"
+   ],
+   "taughtIn": "pyruvate-dehydrogenase",
+   "dependsOn": [
+    "pyruvate-dehydrogenase-complex"
+   ]
+  },
+  {
+   "id": "substrate-channeling",
+   "term": "substrate channeling",
+   "aliases": [
+    "channeling"
+   ],
+   "taughtIn": "pyruvate-dehydrogenase",
+   "dependsOn": [
+    "pyruvate-dehydrogenase-complex"
+   ]
+  },
+  {
+   "id": "lipoprotein",
+   "term": "lipoprotein",
+   "aliases": [
+    "lipoproteins"
+   ],
+   "taughtIn": "fat-mobilization",
+   "dependsOn": []
+  },
+  {
+   "id": "chylomicron",
+   "term": "chylomicron",
+   "aliases": [
+    "chylomicrons"
+   ],
+   "taughtIn": "fat-mobilization",
+   "dependsOn": [
+    "lipoprotein"
+   ]
+  },
+  {
+   "id": "lipoprotein-lipase",
+   "term": "lipoprotein lipase",
+   "aliases": [],
+   "taughtIn": "fat-mobilization",
+   "dependsOn": [
+    "chylomicron"
+   ]
+  },
+  {
+   "id": "lipolysis",
+   "term": "lipolysis",
+   "aliases": [
+    "fat mobilization"
+   ],
+   "taughtIn": "fat-mobilization",
+   "dependsOn": []
+  },
+  {
+   "id": "free-fatty-acid",
+   "term": "free fatty acid",
+   "aliases": [
+    "free fatty acids"
+   ],
+   "taughtIn": "fat-mobilization",
+   "dependsOn": [
+    "lipolysis"
+   ]
+  },
+  {
+   "id": "acyl-coa-synthetase",
+   "term": "acyl-CoA synthetase",
+   "aliases": [
+    "fatty acid activation"
+   ],
+   "taughtIn": "fat-mobilization",
+   "dependsOn": [
+    "free-fatty-acid"
+   ]
+  },
+  {
+   "id": "carnitine-shuttle",
+   "term": "carnitine shuttle",
+   "aliases": [
+    "carnitine",
+    "acylcarnitine",
+    "CPT1",
+    "CPT2"
+   ],
+   "taughtIn": "fat-mobilization",
+   "dependsOn": [
+    "acyl-coa-synthetase"
    ]
   }
  ],
