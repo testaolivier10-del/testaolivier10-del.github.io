@@ -1,0 +1,709 @@
+{
+ "stimuli": {
+  "growth-requirements-s1": {
+   "kind": "quantitative",
+   "title": "Where can it grow?",
+   "text": "These are the outer limits for growth reported for five bacteria that cause foodborne illness. Water activity is a scale from 0 (no free water) to 1 (pure water). Salt and drying lower it.",
+   "source": "U.S. Food and Drug Administration, Fish and Fishery Products Hazards and Controls Guidance, Appendix 4 (selected rows).",
+   "table": {
+    "caption": "Limits for growth",
+    "cols": [
+     "Bacterium",
+     "Lowest temp. (°C)",
+     "Highest temp. (°C)",
+     "Lowest pH",
+     "Lowest water activity",
+     "Oxygen"
+    ],
+    "rows": [
+     [
+      "<i>Campylobacter jejuni</i>",
+      "30",
+      "45",
+      "4.9",
+      "0.987",
+      "microaerophile"
+     ],
+     [
+      "<i>Clostridium perfringens</i>",
+      "10",
+      "52",
+      "5.0",
+      "0.93",
+      "anaerobe"
+     ],
+     [
+      "<i>Listeria monocytogenes</i>",
+      "−0.4",
+      "45",
+      "4.4",
+      "0.92",
+      "facultative"
+     ],
+     [
+      "<i>Salmonella</i>",
+      "5.2",
+      "46.2",
+      "3.7",
+      "0.94",
+      "facultative"
+     ],
+     [
+      "<i>Staphylococcus aureus</i>",
+      "7",
+      "50",
+      "4.0",
+      "0.83",
+      "facultative"
+     ]
+    ]
+   }
+  },
+  "growth-requirements-s2": {
+   "kind": "quantitative",
+   "title": "Growth at three oxygen levels",
+   "text": "Five bacteria are grown in the same broth under gas with 0%, 5% or 21% oxygen. Air has 21%.",
+   "invented": true,
+   "table": {
+    "caption": "Cells formed (mg per liter) (invented data for practice)",
+    "cols": [
+     "Bacterium",
+     "0% oxygen",
+     "5% oxygen",
+     "21% oxygen"
+    ],
+    "rows": [
+     [
+      "A",
+      "0",
+      "42",
+      "100"
+     ],
+     [
+      "B",
+      "30",
+      "70",
+      "100"
+     ],
+     [
+      "C",
+      "0",
+      "55",
+      "0"
+     ],
+     [
+      "D",
+      "90",
+      "0",
+      "0"
+     ],
+     [
+      "E",
+      "50",
+      "50",
+      "50"
+     ]
+    ]
+   }
+  },
+  "growth-requirements-s3": {
+   "kind": "quantitative",
+   "title": "Three strains and a thermometer",
+   "text": "Three strains grow in rich broth at seven temperatures. The table gives their doublings per hour.",
+   "invented": true,
+   "table": {
+    "caption": "Doublings per hour (invented data for practice)",
+    "cols": [
+     "Temperature (°C)",
+     "Strain P",
+     "Strain Q",
+     "Strain R"
+    ],
+    "rows": [
+     [
+      "5",
+      "0.20",
+      "0",
+      "0"
+     ],
+     [
+      "15",
+      "0.40",
+      "0.20",
+      "0"
+     ],
+     [
+      "25",
+      "0",
+      "0.90",
+      "0"
+     ],
+     [
+      "37",
+      "0",
+      "2.0",
+      "0"
+     ],
+     [
+      "45",
+      "0",
+      "0.80",
+      "0.60"
+     ],
+     [
+      "55",
+      "0",
+      "0",
+      "1.7"
+     ],
+     [
+      "65",
+      "0",
+      "0",
+      "1.1"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-growth-requirements-1",
+   "unit": "microbial-growth",
+   "topic": "growth-requirements",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a facultative anaerobe?",
+   "options": [
+    "A microbe that is killed by oxygen",
+    "A microbe that grows with or without oxygen",
+    "A microbe that needs a trace of oxygen",
+    "A microbe that ignores oxygen altogether"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "\"Facultative\" means optional. <i>E. coli</i> is the usual example.",
+    "options": [
+     "That is an obligate anaerobe.",
+     "Right: it respires when oxygen is there and has another way when it is not.",
+     "That is a microaerophile.",
+     "That one is called aerotolerant. It grows the same with oxygen as without."
+    ]
+   }
+  },
+  {
+   "id": "mbi-growth-requirements-2",
+   "unit": "microbial-growth",
+   "topic": "growth-requirements",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which of these can multiply in a refrigerator at 4 °C?",
+   "stimulus": "growth-requirements-s1",
+   "options": [
+    "<i>Salmonella</i>",
+    "<i>Staphylococcus aureus</i>",
+    "<i>Listeria monocytogenes</i>",
+    "<i>Clostridium perfringens</i>"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "That is why people who are pregnant are told to avoid some chilled ready-to-eat foods.",
+    "options": [
+     "Its lower limit is 5.2 °C. It can survive in the cold, but it does not multiply at 4 °C.",
+     "Its lower limit is 7 °C.",
+     "Right: its lower limit is −0.4 °C. It grows slowly in the refrigerator.",
+     "Its lower limit is 10 °C."
+    ]
+   }
+  },
+  {
+   "id": "mbi-growth-requirements-3",
+   "unit": "microbial-growth",
+   "topic": "growth-requirements",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A salted ham has a water activity of 0.88. It lies at 25 °C at pH 6. Which one can grow on it?",
+   "stimulus": "growth-requirements-s1",
+   "options": [
+    "<i>Salmonella</i>",
+    "<i>Listeria monocytogenes</i>",
+    "<i>Clostridium perfringens</i>",
+    "<i>Staphylococcus aureus</i>"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Salt ties up water. <i>Staphylococcus</i> lives on salty skin and copes better than most.",
+    "options": [
+     "It needs at least 0.94.",
+     "It stands salt well, but it needs at least 0.92.",
+     "It needs at least 0.93.",
+     "Right: it grows down to 0.83, lower than the others."
+    ]
+   }
+  },
+  {
+   "id": "mbi-growth-requirements-4",
+   "unit": "microbial-growth",
+   "topic": "growth-requirements",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "<i>Campylobacter</i> causes many infections from poultry, yet it seldom multiplies in food on a kitchen counter at 21 °C. Which limit explains this best?",
+   "stimulus": "growth-requirements-s1",
+   "options": [
+    "Its lowest temperature is 30 °C",
+    "Its lowest pH is 4.9",
+    "Its highest temperature is 45 °C",
+    "Its lowest water activity is 0.987"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A germ that does not multiply in food can still make you ill. The dose arrives with the food.",
+    "options": [
+     "Right: 21 °C is far too cold for growth. It arrives with the raw meat, and few cells are enough to cause illness.",
+     "Meat has a pH near 6, which suits it.",
+     "A kitchen counter is well below that.",
+     "Fresh meat is wet enough, at about 0.99."
+    ]
+   }
+  },
+  {
+   "id": "mbi-growth-requirements-5",
+   "unit": "microbial-growth",
+   "topic": "growth-requirements",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Over how many degrees Celsius can <i>Listeria</i> grow?",
+   "stimulus": "growth-requirements-s1",
+   "why": {
+    "correct": "45 − (−0.4) = 45.4 degrees, the widest range in the table."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      45,
+      -0.4
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 44.6,
+      "why": "The lower limit is below zero. Subtracting a negative number adds it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-growth-requirements-6",
+   "unit": "microbial-growth",
+   "topic": "growth-requirements",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which one is a microaerophile?",
+   "stimulus": "growth-requirements-s2",
+   "options": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Growth only in the middle column is the sign.",
+    "options": [
+     "A grows best in air. It is an obligate aerobe.",
+     "B grows at all three levels. It is a facultative anaerobe.",
+     "Right: it needs some oxygen, and the amount in air is too much.",
+     "D grows only without oxygen. It is an obligate anaerobe."
+    ]
+   }
+  },
+  {
+   "id": "mbi-growth-requirements-7",
+   "unit": "microbial-growth",
+   "topic": "growth-requirements",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times more cells does B form in air than without oxygen?",
+   "stimulus": "growth-requirements-s2",
+   "why": {
+    "correct": "$\\frac{100}{30} = 3.3$ times. Respiration gives more ATP from the same food."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      100,
+      30
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 70,
+      "why": "That is the difference in milligrams. \"How many times\" asks you to divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-growth-requirements-8",
+   "unit": "microbial-growth",
+   "topic": "growth-requirements",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Extracts of the five are tested for two enzymes that remove harmful forms of oxygen. Which one most likely has the least of both?",
+   "stimulus": "growth-requirements-s2",
+   "options": [
+    "A",
+    "D",
+    "B",
+    "E"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Oxygen itself is not the main problem. Cells turn part of it into superoxide and hydrogen peroxide, which damage them.",
+    "options": [
+     "A lives in air, so it needs these enzymes.",
+     "Right: it does not grow at even 5% oxygen, which fits a cell with little protection.",
+     "B grows best in air, so it must be able to deal with the by-products of oxygen.",
+     "E grows in air, so it has some way to protect itself."
+    ]
+   }
+  },
+  {
+   "id": "mbi-growth-requirements-9",
+   "unit": "microbial-growth",
+   "topic": "growth-requirements",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "E forms the same amount of cells at every level. What does this say about how it gets its energy?",
+   "stimulus": "growth-requirements-s2",
+   "options": [
+    "It ferments, whether oxygen is there or not",
+    "It respires with oxygen at each level",
+    "It switches between two ways, like B",
+    "It lives on light, so gas does not matter"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This type is called aerotolerant: it puts up with oxygen and does not use it. Many lactic acid bacteria live this way.",
+    "options": [
+     "Right: if it used oxygen, it would form more cells in air, as B does.",
+     "At 0% there is no oxygen, and it grew just as well.",
+     "A switch to respiration would show as more cells in air.",
+     "Nothing here points to light. The broth is its food."
+    ]
+   }
+  },
+  {
+   "id": "mbi-growth-requirements-10",
+   "unit": "microbial-growth",
+   "topic": "growth-requirements",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which one is most likely to come from the human body?",
+   "stimulus": "growth-requirements-s3",
+   "options": [
+    "Strain P",
+    "Strain Q",
+    "Strain R",
+    "P and R"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The best temperature usually matches the place where a microbe lives.",
+    "options": [
+     "It does not grow at 25 °C or above. It fits a cold sea.",
+     "Right: it grows best at 37 °C, so it is a mesophile.",
+     "It does not grow at 37 °C. It would fit hot compost.",
+     "One stops far below body temperature, and the other starts above it."
+    ]
+   }
+  },
+  {
+   "id": "mbi-growth-requirements-11",
+   "unit": "microbial-growth",
+   "topic": "growth-requirements",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many minutes does strain R need for one doubling at 55 °C?",
+   "stimulus": "growth-requirements-s3",
+   "why": {
+    "correct": "$\\frac{60}{1.7} = 35$ minutes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      60,
+      1.7
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        60,
+        1.7
+       ]
+      },
+      "why": "Divide the 60 minutes by the number of doublings in them."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        60,
+        2.0
+       ]
+      },
+      "why": "That is strain Q at 37 °C."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-growth-requirements-12",
+   "unit": "microbial-growth",
+   "topic": "growth-requirements",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Strain Q is moved from 37 °C to 15 °C. How many hours does it now need for as many doublings as it had in 1 hour at 37 °C?",
+   "stimulus": "growth-requirements-s3",
+   "why": {
+    "correct": "It had 2.0 doublings in that hour. At 0.20 per hour, $\\frac{2.0}{0.20} = 10$ hours."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      2.0,
+      0.2
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2,
+        0.2
+       ]
+      },
+      "why": "Divide the doublings that are needed by the doublings per hour."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-growth-requirements-13",
+   "unit": "microbial-growth",
+   "topic": "growth-requirements",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Below its best temperature, growth of Q falls off slowly. Above it, growth stops within a few degrees. Why the difference?",
+   "stimulus": "growth-requirements-s3",
+   "options": [
+    "Hot broth holds less food than cold broth",
+    "Cold cells store heat that they use later",
+    "Hot cells divide too fast to survive",
+    "Cold slows reactions, while heat unfolds proteins"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "That is also why cold keeps food and heat makes it safe.",
+    "options": [
+     "The food is dissolved in the same amount at each temperature.",
+     "Cells do not store heat.",
+     "They divide more slowly above the best temperature, as the table shows.",
+     "Right: slow enzymes still work, and unfolded ones do not."
+    ]
+   }
+  },
+  {
+   "id": "mbi-growth-requirements-14",
+   "unit": "microbial-growth",
+   "topic": "growth-requirements",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Meat is packed in dry salt. Complete the explanation.",
+   "why": {
+    "correct": "Sugar works the same way, which is why jam keeps."
+   },
+   "specific": {
+    "frame": "Water leaves the bacterial cells because there is ___ outside. The cells ___, and most of them ___.",
+    "slots": {
+     "a": {
+      "label": "Outside",
+      "options": [
+       "more dissolved salt",
+       "more free water"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Then water would move into the cells."
+      }
+     },
+     "b": {
+      "label": "What happens",
+      "options": [
+       "lose water and shrink from their walls",
+       "swell and burst",
+       "take up salt as food"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That can happen in pure water, when the wall is weak.",
+       "2": "Salt is not a food. Its effect is on water."
+      }
+     },
+     "c": {
+      "label": "Result",
+      "options": [
+       "stop growing",
+       "turn into halophiles"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A single cell does not change its type. Salt selects those that can stand it."
+      }
+     }
+    },
+    "model": "Water leaves the bacterial cells because there is more dissolved salt outside. The cells lose water and shrink from their walls, and most of them stop growing."
+   }
+  },
+  {
+   "id": "mbi-growth-requirements-15",
+   "unit": "microbial-growth",
+   "topic": "growth-requirements",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a sealed jar, the air above a food comes to a relative humidity of 100 times its water activity. The air over some dried fruit settles at 78%. What is the water activity?",
+   "why": {
+    "correct": "$\\frac{78}{100} = 0.78$. That is below the limit of all the bacteria in the table of this topic, though some molds can still grow."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      78,
+      100
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        22,
+        100
+       ]
+      },
+      "why": "That is the part that is missing to reach 1. The water activity is 0.78."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-growth-requirements-16",
+   "unit": "microbial-growth",
+   "topic": "growth-requirements",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A protein from a hyperthermophile of a hot spring is compared with the same protein from <i>E. coli</i>. Which are likely? Select all that apply.",
+   "options": [
+    "It works better at 37 °C than the <i>E. coli</i> protein",
+    "It unfolds as soon as the water is warm",
+    "It keeps its shape at 90 °C",
+    "It is made of amino acids that other cells lack"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "A heat-stable enzyme from <i>Thermus aquaticus</i>, a thermophile, is what made copying DNA in a tube practical.",
+    "options": [
+     "Not likely: it is built to be stiff, so it is usually slow at 37 °C.",
+     "Not likely: that would leave the cell without working enzymes.",
+     "Right: more bonds between its parts hold it together.",
+     "Not likely: it uses the same 20 amino acids in a different order."
+    ]
+   }
+  },
+  {
+   "id": "mbi-growth-requirements-17",
+   "unit": "microbial-growth",
+   "topic": "growth-requirements",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "<i>Helicobacter pylori</i> lives in the stomach, yet in broth it grows best near pH 7. How can it live there?",
+   "options": [
+    "It has a thick cell wall that keeps the acid out",
+    "It makes ammonia, which neutralizes acid around it",
+    "It rests without reactions until the acid is gone",
+    "It lives on acid as its source of energy"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It lives in the mucus layer, where the pH is higher than in the open stomach. A microbe can change its surroundings.",
+    "options": [
+     "Protons do get in. It survives by dealing with them.",
+     "Right: its urease splits urea, and the ammonia raises the pH around and inside the cell.",
+     "It is active there for years.",
+     "Acid is not its food. It uses organic compounds."
+    ]
+   }
+  }
+ ]
+}
