@@ -1,0 +1,837 @@
+{
+ "stimuli": {
+  "cooperativity-s1": {
+   "kind": "quantitative",
+   "title": "Three oxygen carriers",
+   "text": "Three proteins were tested. The table gives the oxygen pressure at which each was 10%, 50% and 90% full.",
+   "invented": true,
+   "table": {
+    "caption": "Pressures for three carriers (invented data for practice)",
+    "cols": [
+     "Protein",
+     "10% full (mmHg)",
+     "50% full (mmHg)",
+     "90% full (mmHg)"
+    ],
+    "rows": [
+     [
+      "1",
+      "2.0",
+      "18",
+      "162"
+     ],
+     [
+      "2",
+      "10",
+      "30",
+      "90"
+     ],
+     [
+      "3",
+      "20",
+      "34.6",
+      "60"
+     ]
+    ]
+   }
+  },
+  "cooperativity-s2": {
+   "kind": "quantitative",
+   "title": "Points for a Hill plot",
+   "text": "Oxygen binding to a protein with four sites was measured near the middle of its curve. θ is the fraction of sites that are full.",
+   "invented": true,
+   "table": {
+    "caption": "Data for a Hill plot (invented data for practice)",
+    "cols": [
+     "log(<i>p</i>O<sub>2</sub>)",
+     "log(θ/(1 − θ))"
+    ],
+    "rows": [
+     [
+      "1.2",
+      "−0.60"
+     ],
+     [
+      "1.4",
+      "−0.04"
+     ],
+     [
+      "1.6",
+      "0.52"
+     ],
+     [
+      "1.8",
+      "1.08"
+     ]
+    ]
+   }
+  },
+  "cooperativity-s3": {
+   "kind": "quantitative",
+   "title": "Hemoglobins stuck in one shape",
+   "text": "Two altered hemoglobins cannot switch shape. One is locked in T and one in R. Usual hemoglobin is listed for comparison.",
+   "invented": true,
+   "table": {
+    "caption": "Hemoglobins that can and cannot switch (invented data for practice)",
+    "cols": [
+     "Protein",
+     "<i>P</i><sub>50</sub> (mmHg)",
+     "Hill coefficient"
+    ],
+    "rows": [
+     [
+      "Usual",
+      "26",
+      "2.8"
+     ],
+     [
+      "Altered 1",
+      "2",
+      "1.0"
+     ],
+     [
+      "Altered 2",
+      "120",
+      "1.0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-cooperativity-1",
+   "unit": "ligand-binding",
+   "topic": "cooperativity",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which protein shows no cooperativity?",
+   "stimulus": "cooperativity-s1",
+   "options": [
+    "Protein 1",
+    "Protein 2",
+    "Protein 3",
+    "Proteins 1 and 2"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Compare the 90% pressure with the 10% pressure. A factor of 81 means a Hill coefficient of 1.",
+    "options": [
+     "Right: from 10% to 90% takes 81 times more oxygen, as for independent sites.",
+     "It goes from 10% to 90% over a factor of 9, so it is steeper than independent sites allow.",
+     "It is the steepest of the three, with a factor of only 3.",
+     "Protein 2 needs a factor of 9, far below 81."
+    ]
+   }
+  },
+  {
+   "id": "bch-cooperativity-2",
+   "unit": "ligand-binding",
+   "topic": "cooperativity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the Hill coefficient of protein 2?",
+   "stimulus": "cooperativity-s1",
+   "why": {
+    "correct": "At 90% the ratio of full to empty is 9, and at 10% it is 1/9, a change of 81. So $n = \\frac{\\log 81}{\\log(90/10)} = \\frac{1.908}{0.954} = 2.0$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "log10",
+       "args": [
+        81
+       ]
+      },
+      {
+       "fn": "log10",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          90,
+          10
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "That is the factor in pressure. The Hill coefficient is log 81 divided by the log of that factor."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "log10",
+         "args": [
+          81
+         ]
+        },
+        {
+         "fn": "log10",
+         "args": [
+          3
+         ]
+        }
+       ]
+      },
+      "why": "That is protein 3, which goes from 10% to 90% over a factor of 3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-cooperativity-3",
+   "unit": "ligand-binding",
+   "topic": "cooperativity",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Protein 3 has a Hill coefficient of 4. What percent of its sites does it empty going from 90 to 30 mmHg?",
+   "stimulus": "cooperativity-s1",
+   "why": {
+    "correct": "At 90: $\\frac{90^4}{90^4 + 34.6^4} = 0.98$. At 30: $\\frac{30^4}{30^4 + 34.6^4} = 0.36$. It empties 62%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "hill",
+         "args": [
+          90,
+          34.6,
+          4
+         ]
+        },
+        {
+         "fn": "hill",
+         "args": [
+          30,
+          34.6,
+          4
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "sub",
+         "args": [
+          {
+           "fn": "bound",
+           "args": [
+            90,
+            34.6
+           ]
+          },
+          {
+           "fn": "bound",
+           "args": [
+            30,
+            34.6
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That leaves out the exponent of 4, which makes the curve steep."
+     },
+     {
+      "value": 36,
+      "why": "That is what stays bound at 30 mmHg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-cooperativity-4",
+   "unit": "ligand-binding",
+   "topic": "cooperativity",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent does protein 1 empty over the same range?",
+   "stimulus": "cooperativity-s1",
+   "why": {
+    "correct": "$\\frac{90}{108} - \\frac{30}{48} = 0.83 - 0.63 = 0.21$, so 21%. The steep protein delivers three times as much."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "bound",
+         "args": [
+          90,
+          18
+         ]
+        },
+        {
+         "fn": "bound",
+         "args": [
+          30,
+          18
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "bound",
+         "args": [
+          30,
+          18
+         ]
+        }
+       ]
+      },
+      "why": "That is what stays bound at 30 mmHg. Subtract it from the value at 90."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-cooperativity-5",
+   "unit": "ligand-binding",
+   "topic": "cooperativity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the Hill coefficient?",
+   "stimulus": "cooperativity-s2",
+   "why": {
+    "correct": "The slope is $\\frac{1.08 - (-0.60)}{1.8 - 1.2} = \\frac{1.68}{0.6} = 2.8$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        1.08,
+        -0.6
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        1.8,
+        1.2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          1.08,
+          0.6
+         ]
+        },
+        0.6
+       ]
+      },
+      "why": "Watch the sign: 1.08 − (−0.60) is 1.68."
+     },
+     {
+      "value": 4,
+      "why": "That is the number of sites. The slope is lower, because the sites do not fill all at once."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-cooperativity-6",
+   "unit": "ligand-binding",
+   "topic": "cooperativity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the <i>P</i><sub>50</sub>, in mmHg?",
+   "stimulus": "cooperativity-s2",
+   "why": {
+    "correct": "Half full means θ/(1 − θ) = 1, and its log is 0. The line reaches 0 at 1.4 + $\\frac{0.04}{2.8}$ = 1.414, and $10^{1.414} = 26$ mmHg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      10,
+      {
+       "fn": "add",
+       "args": [
+        1.4,
+        {
+         "fn": "div",
+         "args": [
+          0.04,
+          2.8
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 1.414,
+      "why": "That is the log of the pressure. Raise 10 to that power."
+     },
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        10,
+        1.6
+       ]
+      },
+      "why": "At 1.6 the value is 0.52, which is already past half full."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-cooperativity-7",
+   "unit": "ligand-binding",
+   "topic": "cooperativity",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the sites is full when log(<i>p</i>O<sub>2</sub>) is 1.8?",
+   "stimulus": "cooperativity-s2",
+   "why": {
+    "correct": "$\\frac{\\theta}{1-\\theta} = 10^{1.08} = 12$, so $\\theta = \\frac{12}{13} = 0.92$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "pow",
+         "args": [
+          10,
+          1.08
+         ]
+        },
+        {
+         "fn": "add",
+         "args": [
+          1,
+          {
+           "fn": "pow",
+           "args": [
+            10,
+            1.08
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "That is the ratio of full to empty sites. The share is 12 out of 13."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-cooperativity-8",
+   "unit": "ligand-binding",
+   "topic": "cooperativity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The protein has four sites. What does a slope of 2.8 tell you?",
+   "stimulus": "cooperativity-s2",
+   "options": [
+    "That 2.8 of the four sites work and the rest are broken",
+    "That each molecule holds 2.8 oxygens when it is full",
+    "That binding is random, with no link between sites",
+    "That the sites are strongly linked, though not fully"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The Hill coefficient measures how strongly sites are linked. The number of sites is its upper limit.",
+    "options": [
+     "Each site can fill. The slope is not a count of working sites.",
+     "It holds four when it is full.",
+     "Then the slope would be 1.",
+     "Right: 4 would mean that a molecule is either empty or full, with nothing in between."
+    ]
+   }
+  },
+  {
+   "id": "bch-cooperativity-9",
+   "unit": "ligand-binding",
+   "topic": "cooperativity",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which protein is locked in the T state?",
+   "stimulus": "cooperativity-s3",
+   "options": [
+    "Altered 1",
+    "The usual protein",
+    "Altered 2",
+    "Both altered proteins"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "T binds weakly and has a high <i>P</i><sub>50</sub>. R binds tightly and has a low one.",
+    "options": [
+     "Its <i>P</i><sub>50</sub> is very low, so it binds tightly. That is the R shape.",
+     "It switches between the two, which is why its Hill coefficient is above 1.",
+     "Right: a <i>P</i><sub>50</sub> of 120 mmHg means weak binding, the mark of T.",
+     "Their affinities differ by a factor of 60, so they are not in the same shape."
+    ]
+   }
+  },
+  {
+   "id": "bch-cooperativity-10",
+   "unit": "ligand-binding",
+   "topic": "cooperativity",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do both altered proteins have a Hill coefficient of 1.0, although each has four hemes?",
+   "stimulus": "cooperativity-s3",
+   "options": [
+    "Three of their four hemes have been lost",
+    "Their hemes no longer affect one another",
+    "They bind one oxygen to each molecule",
+    "Their curves are too steep to measure"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Cooperativity in hemoglobin comes from the switch, not from having four sites.",
+    "options": [
+     "The table compares shape, and each protein has its four hemes.",
+     "Right: without a switch the four sites act alone, each with the affinity of the locked shape.",
+     "Each can still bind four.",
+     "A coefficient of 1 is the least steep of these curves."
+    ]
+   }
+  },
+  {
+   "id": "bch-cooperativity-11",
+   "unit": "ligand-binding",
+   "topic": "cooperativity",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the sites of altered 2 fill in the lungs at 100 mmHg?",
+   "stimulus": "cooperativity-s3",
+   "why": {
+    "correct": "With independent sites, $\\frac{100}{100 + 120} = 45\\%$. It leaves the lungs less than half full."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "bound",
+       "args": [
+        100,
+        120
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "hill",
+         "args": [
+          100,
+          120,
+          2.8
+         ]
+        }
+       ]
+      },
+      "why": "That uses the exponent of the usual protein. This one has a Hill coefficient of 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-cooperativity-12",
+   "unit": "ligand-binding",
+   "topic": "cooperativity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why would altered 1 fail as a carrier, although it fills well in the lungs?",
+   "stimulus": "cooperativity-s3",
+   "options": [
+    "It is still 91% full at 20 mmHg",
+    "It carries a quarter of the oxygen that the usual protein does",
+    "It lets go of its oxygen before the blood leaves the lungs",
+    "It takes up carbon dioxide in place of oxygen"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Filling is half of the job. The switch gives a protein that fills like R and empties like T.",
+    "options": [
+     "Right: with a <i>P</i><sub>50</sub> of 2 mmHg it holds on at the pressures found in tissues.",
+     "It carries four oxygens like the usual one. It does not let go of them.",
+     "It binds tightly, so it does the reverse.",
+     "Nothing in the table points to that."
+    ]
+   }
+  },
+  {
+   "id": "bch-cooperativity-13",
+   "unit": "ligand-binding",
+   "topic": "cooperativity",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does positive cooperativity mean?",
+   "options": [
+    "Two different ligands compete for one site",
+    "A protein has more than one binding site",
+    "Ligand at one site helps the other sites to bind",
+    "A ligand binds more tightly the longer you wait"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It shows up as an S-shaped curve and a Hill coefficient above 1.",
+    "options": [
+     "That is competition. Cooperativity links separate sites.",
+     "Several sites are needed, but they can also be independent.",
+     "Right: the first ones bind with difficulty and the later ones easily.",
+     "At equilibrium time plays no part."
+    ]
+   }
+  },
+  {
+   "id": "bch-cooperativity-14",
+   "unit": "ligand-binding",
+   "topic": "cooperativity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Binding of a first ligand to an enzyme with two identical sites makes the second bind 50 times more weakly. Which model can explain this?",
+   "options": [
+    "The concerted model, because both subunits switch together",
+    "The sequential model, because one subunit can hinder the next",
+    "Both models, because each has a T and an R shape",
+    "Neither model, because identical sites have to bind equally"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Negative cooperativity rules out the simple concerted model.",
+    "options": [
+     "In that model ligand can only shift the balance toward the tight shape, so later sites never bind more weakly.",
+     "Right: a change in one subunit may help or hinder the next.",
+     "The concerted model has no way to make the second site weaker.",
+     "They start out equal. Binding at one can change the other."
+    ]
+   }
+  },
+  {
+   "id": "bch-cooperativity-15",
+   "unit": "ligand-binding",
+   "topic": "cooperativity",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "A protein binds a ligand with a Hill coefficient of 3.0 and is half full at 10 µM. Write the setup for the fraction that is full at 20 µM. Then give the number.",
+   "why": {
+    "correct": "$\\theta = \\frac{20^3}{20^3 + 10^3} = \\frac{8000}{9000} = 0.89$. With independent sites it would be 0.67."
+   },
+   "setup": {
+    "answer": "20^3 / (20^3 + 10^3)",
+    "mistakes": [
+     {
+      "expr": "20 / (20 + 10)",
+      "why": "That is the equation for independent sites. Raise each concentration to the power 3."
+     },
+     {
+      "expr": "20^3 / (20^3 + 10)",
+      "why": "The half-filling concentration is raised to the power too."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "hill",
+      "args": [
+       20,
+       10,
+       3
+      ]
+     },
+     "prob": false,
+     "tol": 0.01
+    }
+   }
+  },
+  {
+   "id": "bch-cooperativity-16",
+   "unit": "ligand-binding",
+   "topic": "cooperativity",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statement about the concerted model is right? Select all that apply.",
+   "options": [
+    "One molecule can have two subunits in T and two in R",
+    "Oxygen has to bind before any molecule can be in the R state",
+    "Oxygen binds better to R, so each oxygen shifts the balance toward R",
+    "T and R bind oxygen equally well"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Real hemoglobin follows this model well in many tests, though not in each detail.",
+    "options": [
+     "Not right: that is the sequential model. Here the subunits switch together.",
+     "Not right: a few molecules are in R without oxygen. Oxygen makes them more common.",
+     "Right: the ligand pulls the equilibrium by holding on to one of the two shapes.",
+     "Not right: then oxygen could not shift the balance."
+    ]
+   }
+  },
+  {
+   "id": "bch-cooperativity-17",
+   "unit": "ligand-binding",
+   "topic": "cooperativity",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about a Hill plot of hemoglobin.",
+   "why": {
+    "correct": "The first oxygen meets T and the last one meets R. In between, the protein switches."
+   },
+   "specific": {
+    "frame": "At very low and very high oxygen the slope is close to ___. In the middle it rises to about ___. The line crosses zero at the ___.",
+    "slots": {
+     "a": {
+      "label": "Slope at the ends",
+      "options": [
+       "1",
+       "4"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "At the ends one site binds at a time, with no help from the others."
+      }
+     },
+     "b": {
+      "label": "Slope in the middle",
+      "options": [
+       "2.8",
+       "1"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would mean independent sites."
+      }
+     },
+     "c": {
+      "label": "Crosses zero at",
+      "options": [
+       "P<sub>50</sub>",
+       "highest saturation"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The log of θ/(1 − θ) is zero when θ is one half."
+      }
+     }
+    },
+    "model": "At very low and very high oxygen the slope is close to 1. In the middle it rises to about 2.8. The line crosses zero at the P<sub>50</sub>."
+   }
+  }
+ ]
+}

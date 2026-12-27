@@ -1,0 +1,72 @@
+{
+ "topic": "cooperativity",
+ "hook": "Pressures of 30 and 60 mmHg are only a factor of two apart. For a protein with independent sites that is a small step. For a cooperative one it can be the difference between nearly empty and nearly full.",
+ "prereq": [
+  {
+   "q": "How much more ligand takes a protein with independent sites from 10% to 90% full?",
+   "options": [
+    "81 times",
+    "9 times",
+    "2 times"
+   ],
+   "correct": 0,
+   "why": "It goes from <i>K</i><sub>d</sub>/9 to 9 × <i>K</i><sub>d</sub>.",
+   "review": "binding-equilibria"
+  },
+  {
+   "q": "Which shape of hemoglobin binds oxygen more tightly?",
+   "options": [
+    "The R state",
+    "The T state",
+    "Both equally"
+   ],
+   "correct": 0,
+   "why": "R is favored once oxygen is bound. T is held by extra salt bridges and binds weakly.",
+   "review": "myoglobin-hemoglobin"
+  }
+ ],
+ "figure": {
+  "figure": "cooperativity-models",
+  "caption": "Squares bind weakly and circles tightly. In both models oxygen favors the circles."
+ },
+ "chain": [
+  {
+   "cause": "Oxygen binds to a tetramer in the T state",
+   "effect": "binding is weak, and the curve starts shallow"
+  },
+  {
+   "cause": "Each oxygen makes the R state more likely",
+   "effect": "the remaining sites bind more tightly"
+  },
+  {
+   "cause": "More sites fill over a small change in pressure",
+   "effect": "the curve becomes steep"
+  },
+  {
+   "cause": "Most molecules are in R",
+   "effect": "the last sites fill like independent, tight ones"
+  }
+ ],
+ "ideas": [
+  "<b>Hill equation:</b> $\\theta = \\frac{L^n}{L^n + L_{50}^n}$.",
+  "<i>n</i><sub>H</sub> = 1: independent sites. <i>n</i><sub>H</sub> > 1: positive cooperativity. <i>n</i><sub>H</sub> < 1: negative cooperativity, or sites that differ.",
+  "From 10% to 90% full takes a factor of $81^{1/n}$.",
+  "On a <b>Hill plot</b> the slope near the middle is <i>n</i><sub>H</sub>, and zero marks half full.",
+  "<b>Concerted:</b> all subunits switch together. <b>Sequential:</b> one at a time."
+ ],
+ "misconception": {
+  "wrong": "The Hill coefficient is the number of binding sites.",
+  "right": "It says how strongly the sites are linked. Hemoglobin has four sites and a coefficient of about 2.8. The number of sites is only its upper limit."
+ },
+ "check": [
+  "bch-cooperativity-1",
+  "bch-cooperativity-2",
+  "bch-cooperativity-3",
+  "bch-cooperativity-5",
+  "bch-cooperativity-8",
+  "bch-cooperativity-9",
+  "bch-cooperativity-13",
+  "bch-cooperativity-15"
+ ],
+ "summary": "Cooperative sites affect one another, which makes a binding curve S-shaped and steep. The Hill coefficient measures how steep. In hemoglobin the link is the switch from T to R, which the concerted and sequential models describe in two ways."
+}
