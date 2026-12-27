@@ -1,0 +1,73 @@
+{
+ "topic": "rtk-ras-mapk",
+ "hook": "One protein in your cells works as a timer that runs for minutes. Change a single amino acid in it, and the timer never runs out. About one in five people with cancer has a tumor with such a change in a Ras gene.",
+ "prereq": [
+  {
+   "q": "What turns a small GTP-binding switch off?",
+   "options": [
+    "Splitting its GTP",
+    "Binding GTP",
+    "Adding a second GTP"
+   ],
+   "correct": 0,
+   "why": "A GAP speeds this up. Ras needs that help.",
+   "review": "protein-regulation"
+  },
+  {
+   "q": "What does a loading control in a western blot show?",
+   "options": [
+    "That each lane got the same amount of sample",
+    "That the antibody is fresh",
+    "That the gel ran for the right time"
+   ],
+   "correct": 0,
+   "why": "Without it, a weak band could just mean less sample.",
+   "review": "gels-blots"
+  }
+ ],
+ "figure": {
+  "figure": "rtk-ras-mapk-path",
+  "caption": "Follow the green parts: this is where GTP does its work."
+ },
+ "chain": [
+  {
+   "cause": "A growth factor pairs two receptors",
+   "effect": "they add phosphates to each other on tyrosines"
+  },
+  {
+   "cause": "Grb2 binds a phosphate and brings Sos",
+   "effect": "Sos loads Ras with GTP"
+  },
+  {
+   "cause": "Ras recruits Raf, and Raf turns on MEK",
+   "effect": "MEK turns on ERK"
+  },
+  {
+   "cause": "ERK acts on transcription factors",
+   "effect": "genes for growth and division turn on"
+  }
+ ],
+ "ideas": [
+  "Order: receptor, Grb2, Sos, <b>Ras</b>, Raf, MEK, <b>ERK</b>.",
+  "SH2 domains bind phosphates on tyrosines.",
+  "GEF = on (loads GTP). GAP = off (helps to split GTP).",
+  "Changed Ras ignores the receptor and still needs MEK.",
+  "A dead receptor that pairs with normal ones is <b>dominant negative</b>.",
+  "Compare P-ERK with total ERK, never bands alone."
+ ],
+ "misconception": {
+  "wrong": "Changed Ras in cancer is extra active because it binds GTP faster.",
+  "right": "The usual changes keep it from splitting GTP. It turns on as before and does not turn off."
+ },
+ "check": [
+  "cel-rtk-ras-mapk-1",
+  "cel-rtk-ras-mapk-2",
+  "cel-rtk-ras-mapk-3",
+  "cel-rtk-ras-mapk-4",
+  "cel-rtk-ras-mapk-7",
+  "cel-rtk-ras-mapk-8",
+  "cel-rtk-ras-mapk-10",
+  "cel-rtk-ras-mapk-13"
+ ],
+ "summary": "Growth factors pair up receptor tyrosine kinases, which put phosphates on each other. Grb2 and Sos turn on Ras, and Ras starts the row Raf, MEK, ERK. Blockers and mutants show the order: a mutant ignores blocks above it and obeys blocks below it."
+}

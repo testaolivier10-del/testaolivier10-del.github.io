@@ -1,0 +1,57 @@
+<p>Cells in a dish with plenty of sugar and amino acids still do not divide. They wait for permission. It comes from <b>growth factors</b>, proteins released by other cells. This page follows that message from the membrane to the nucleus, and shows what goes wrong when one step gets stuck.</p>
+
+<h2>Two receptors make a signal</h2>
+<p>A <b>receptor tyrosine kinase</b> has an outer part that binds the signal, one helix through the membrane, and an inner part that is a kinase. When a growth factor holds two receptors together, each kinase adds phosphates to tyrosines of its partner. This does two things. It turns the kinases fully on, and it creates landing sites.</p>
+<p>Proteins with an <b>SH2 domain</b> land there. An SH2 domain binds a phosphate on a tyrosine and reads the few amino acids beside it, so different sites attract different proteins.</p>
+<p>The insulin receptor is a relative that is already a pair before insulin arrives.</p>
+
+<h2>From receptor to Ras to ERK</h2>
+<figure id="fig-path" data-fig="rtk-ras-mapk-path"><figcaption>Sos is always present in the cytosol. Being brought to the membrane, where Ras is, is what makes it effective.</figcaption></figure>
+<ol>
+<li>The adaptor <b>Grb2</b> binds a phosphate with its SH2 domain and carries <b>Sos</b> along.</li>
+<li>Sos is a GEF. It makes <b>Ras</b> drop GDP, and Ras picks up GTP.</li>
+<li>Ras with GTP brings <b>Raf</b> to the membrane, where Raf becomes active.</li>
+<li>Raf turns on <b>MEK</b>, and MEK turns on <b>ERK</b>. These three form a <b>MAP kinase cascade</b>.</li>
+<li>ERK acts on proteins in the cytosol and on transcription factors in the nucleus.</li>
+</ol>
+
+<h2>A timer that sticks</h2>
+<p>Ras splits its GTP slowly on its own. A GAP makes this many thousand times faster, so in a cell Ras is on only for a short time. The most common changes in cancer are at amino acids 12, 13 and 61. With them, even a GAP cannot help, and Ras stays on. A 2020 analysis estimated that about 19% of people with cancer have a tumor with a changed Ras gene.</p>
+<p>For decades Ras was called "undruggable". The first drug that binds one changed form, KRAS with cysteine at position 12, was approved in the United States in 2021.</p>
+<div class="worked">
+<p><b>Worked problem: normalize, then compare.</b> A blot gives these bands (P-ERK, total ERK). No treatment: 5, 100. Growth factor: 60, 75. Growth factor + drug: 30, 120. By what percent does the drug lower the signal?</p>
+<p><b>1. Form the ratios:</b> $\frac{5}{100} = 0.05$, $\frac{60}{75} = 0.80$, $\frac{30}{120} = 0.25$.</p>
+<p><b>2. Subtract the resting level:</b> 0.80 − 0.05 = 0.75, and 0.25 − 0.05 = 0.20.</p>
+<p><b>3. Compare:</b> $\frac{0.75 - 0.20}{0.75} = 73\%$ lower.</p>
+<p><b>4. Look back.</b> The raw bands, 60 and 30, suggest a drop of half. The loading was uneven and hid part of the effect.</p>
+</div>
+
+<h2>How the order was worked out</h2>
+<p>You can place each protein with two kinds of tools: something that blocks a step, and something that is stuck on.</p>
+<table class="compare">
+<thead><tr><th>Test</th><th>If the signal stops</th><th>If the signal goes on</th></tr></thead>
+<tbody>
+<tr><th>Protein stuck on + block of X</th><td>X acts after the stuck protein</td><td>X acts before it (or on another path)</td></tr>
+<tr><th>Signal added + block of X</th><td>X is needed for the signal</td><td>X is not needed, or the block failed</td></tr>
+</tbody>
+</table>
+<div class="worked">
+<p><b>Worked problem: place an unknown protein.</b> Growth factor raises P-ERK. A blocker of protein T stops this. In cells with changed Ras, P-ERK is high without growth factor, and the blocker of T does nothing. Where is T?</p>
+<p><b>1. Needed?</b> Yes. Blocking T stops the growth factor.</p>
+<p><b>2. Before or after Ras?</b> Changed Ras ignores the block, so T acts before Ras.</p>
+<p><b>3. Control for the drug.</b> In the cells with changed Ras, "no effect" could also mean that the drug did not get in. Show that it reached them, for example by adding growth factor to normal cells in the same batch.</p>
+<p><b>4. What T could be:</b> the receptor, Grb2 or Sos. More tests are needed to choose.</p>
+</div>
+
+<h2>A bad partner</h2>
+<p>Receptors work in pairs, and that makes them easy to spoil. A receptor whose kinase is dead still binds the signal and still pairs. A pair with one dead member does not signal well. If dead receptors are in excess, nearly every normal receptor ends up with a dead partner. Such a protein is called <b>dominant negative</b>.</p>
+<figure id="fig-pairs" data-fig="rtk-ras-mapk-pairs"><figcaption>Gray marks a dead kinase. The percentages come from multiplying chances: 0.1 × 0.1, 2 × 0.1 × 0.9 and 0.9 × 0.9.</figcaption></figure>
+<p>It is a useful tool, because it turns off a receptor without touching its gene. It also happens in people. In one form of inherited resistance to insulin, one changed copy of the receptor gene is enough to weaken the response, because most receptor pairs contain a changed member.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Swapping GEF and GAP.</b> GEF: GTP on. GAP: GTP split, switch off.</li>
+<li><b>Expecting a receptor blocker to stop changed Ras.</b> The block lies above the fault.</li>
+<li><b>Reading P-ERK without total ERK.</b> A weak band may be a poorly loaded lane.</li>
+<li><b>Calling each mutant that lowers a signal dominant negative.</b> The word is for a bad copy that blocks the good copy in the same cell.</li>
+</ul>

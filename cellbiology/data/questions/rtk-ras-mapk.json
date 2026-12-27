@@ -1,0 +1,717 @@
+{
+ "stimuli": {
+  "rtk-ras-mapk-s1": {
+   "kind": "quantitative",
+   "title": "Phosphate on ERK",
+   "text": "Cells are treated, and two western blots are made from the same samples: one for ERK that carries phosphates (P-ERK) and one for all ERK. \"Changed Ras\" cannot split GTP. The cells with changed Ras get no growth factor.",
+   "invented": true,
+   "table": {
+    "caption": "Band strength (invented data for practice)",
+    "cols": [
+     "Lane and treatment",
+     "P-ERK band",
+     "Total ERK band"
+    ],
+    "rows": [
+     [
+      "1 Nothing",
+      "4",
+      "100"
+     ],
+     [
+      "2 Growth factor",
+      "100",
+      "98"
+     ],
+     [
+      "3 Growth factor, half as much sample loaded",
+      "51",
+      "49"
+     ],
+     [
+      "4 Growth factor + receptor kinase blocker",
+      "6",
+      "101"
+     ],
+     [
+      "5 Growth factor + MEK blocker",
+      "5",
+      "99"
+     ],
+     [
+      "6 Changed Ras",
+      "88",
+      "97"
+     ],
+     [
+      "7 Changed Ras + receptor kinase blocker",
+      "86",
+      "102"
+     ],
+     [
+      "8 Changed Ras + MEK blocker",
+      "4",
+      "100"
+     ]
+    ]
+   }
+  },
+  "rtk-ras-mapk-s2": {
+   "kind": "quantitative",
+   "title": "How long does Ras stay on?",
+   "text": "Purified Ras is loaded with GTP. A GAP is a protein that helps Ras to split GTP. The share of Ras that still holds GTP is measured.",
+   "invented": true,
+   "table": {
+    "caption": "Ras with GTP (invented data for practice)",
+    "cols": [
+     "Sample",
+     "0 min (%)",
+     "10 min (%)",
+     "30 min (%)"
+    ],
+    "rows": [
+     [
+      "Normal Ras",
+      "100",
+      "79",
+      "50"
+     ],
+     [
+      "Normal Ras + GAP",
+      "100",
+      "2",
+      "0"
+     ],
+     [
+      "Changed Ras",
+      "100",
+      "98",
+      "94"
+     ],
+     [
+      "Changed Ras + GAP",
+      "100",
+      "98",
+      "94"
+     ]
+    ]
+   }
+  },
+  "rtk-ras-mapk-s3": {
+   "kind": "quantitative",
+   "title": "A receptor that spoils its partner",
+   "text": "Cells carry a normal receptor for a growth factor. A second gene is added so that nine added receptors are made for each normal one. \"Dead\" receptors have a kinase that does not work.",
+   "invented": true,
+   "table": {
+    "caption": "Effect of added receptors (invented data for practice)",
+    "cols": [
+     "Added to the cells",
+     "P-ERK after growth factor (%)"
+    ],
+    "rows": [
+     [
+      "nothing",
+      "100"
+     ],
+     [
+      "empty DNA vector",
+      "97"
+     ],
+     [
+      "normal receptor",
+      "105"
+     ],
+     [
+      "dead receptor",
+      "4"
+     ],
+     [
+      "dead receptor that is also unable to pair",
+      "94"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-rtk-ras-mapk-1",
+   "unit": "cell-signaling",
+   "topic": "rtk-ras-mapk",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How is a receptor tyrosine kinase usually switched on?",
+   "options": [
+    "A G protein adds phosphates to its outer part",
+    "The signal enters the cell and binds the kinase part from inside",
+    "The signal pairs two receptors, which add phosphates to each other",
+    "A protein kinase A molecule adds a phosphate to its tyrosines"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One helix through the membrane can hardly pass on a change of shape by itself. Bringing two together solves the problem.",
+    "options": [
+     "G proteins are not kinases, and the phosphates sit on the inner part.",
+     "The signal stays outside and binds the outer part.",
+     "Right: each kinase reaches across to its partner.",
+     "PKA works on serines and threonines, and it is not needed here."
+    ]
+   }
+  },
+  {
+   "id": "cel-rtk-ras-mapk-2",
+   "unit": "cell-signaling",
+   "topic": "rtk-ras-mapk",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "P-ERK in lane 3 is only half as strong as in lane 2. What does this mean?",
+   "stimulus": "rtk-ras-mapk-s1",
+   "options": [
+    "The growth factor worked half as well in lane 3",
+    "The cells in lane 3 responded just as well",
+    "Half of the ERK in lane 3 was destroyed in the cell",
+    "The antibody against P-ERK does not work in lane 3"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Divide by the loading control before you compare lanes.",
+    "options": [
+     "Compare P-ERK with total ERK. The ratio is the same in both lanes.",
+     "Right: 51/49 and 100/98 are both about 1.0.",
+     "Less sample was loaded, so each band is weaker.",
+     "It gives a clear band of the expected strength."
+    ]
+   }
+  },
+  {
+   "id": "cel-rtk-ras-mapk-3",
+   "unit": "cell-signaling",
+   "topic": "rtk-ras-mapk",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do lanes 4 and 7 show together?",
+   "stimulus": "rtk-ras-mapk-s1",
+   "options": [
+    "Changed Ras no longer needs the receptor",
+    "The receptor is switched on by changed Ras",
+    "The receptor kinase blocker does not enter the cells",
+    "Changed Ras adds phosphates to ERK directly"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A block works only on what comes after it. If a mutant ignores the block, it acts further down.",
+    "options": [
+     "Right: the blocker stops the growth factor signal and does nothing to changed Ras.",
+     "Then the blocker would lower P-ERK in lane 7.",
+     "It works in lane 4.",
+     "Lane 8 speaks against this: a MEK blocker stops the signal."
+    ]
+   }
+  },
+  {
+   "id": "cel-rtk-ras-mapk-4",
+   "unit": "cell-signaling",
+   "topic": "rtk-ras-mapk",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which order of steps fits all eight lanes?",
+   "stimulus": "rtk-ras-mapk-s1",
+   "options": [
+    "Receptor, MEK, Ras, ERK",
+    "Ras, receptor, MEK, ERK",
+    "MEK, receptor, Ras, ERK",
+    "Receptor, Ras, MEK, ERK"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Two tests on one mutant place Ras between the receptor and MEK.",
+    "options": [
+     "Then the MEK blocker would not stop the signal from changed Ras.",
+     "Then the receptor blocker would stop the signal from changed Ras.",
+     "Then changed Ras would ignore the MEK blocker.",
+     "Right: changed Ras ignores the receptor blocker and still needs MEK."
+    ]
+   }
+  },
+  {
+   "id": "cel-rtk-ras-mapk-5",
+   "unit": "cell-signaling",
+   "topic": "rtk-ras-mapk",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Divide P-ERK by total ERK. How many times higher is this ratio in lane 6 than in lane 1?",
+   "stimulus": "rtk-ras-mapk-s1",
+   "why": {
+    "correct": "Lane 6: $\\frac{88}{97} = 0.907$. Lane 1: $\\frac{4}{100} = 0.040$. The ratio is $\\frac{0.907}{0.040} = 23$ times higher."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        88,
+        97
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        4,
+        100
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        88,
+        4
+       ]
+      },
+      "why": "That is the difference between the bands. Form both ratios, then divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-rtk-ras-mapk-6",
+   "unit": "cell-signaling",
+   "topic": "rtk-ras-mapk",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 3,
+   "q": "A tumor grows because of changed Ras. Which drug is least likely to help?",
+   "stimulus": "rtk-ras-mapk-s1",
+   "options": [
+    "A drug that blocks MEK",
+    "A drug that blocks the growth factor receptor",
+    "A drug that holds changed Ras in its GDP form",
+    "A drug that blocks ERK"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is why some tumors are tested for changes in Ras before a drug against the receptor is chosen.",
+    "options": [
+     "It acts below Ras, and lane 8 shows a clear effect.",
+     "Right: the signal starts below the point where this drug acts.",
+     "It hits the cause itself.",
+     "It acts below Ras as well."
+    ]
+   }
+  },
+  {
+   "id": "cel-rtk-ras-mapk-7",
+   "unit": "cell-signaling",
+   "topic": "rtk-ras-mapk",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the main fault of changed Ras?",
+   "stimulus": "rtk-ras-mapk-s2",
+   "options": [
+    "It takes up GTP much faster than normal Ras does",
+    "It binds GDP so firmly that it is seldom switched on",
+    "It does not split GTP, even when the GAP is there",
+    "It destroys the GAP, which then does not work on normal Ras"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The usual changes, at amino acids 12, 13 and 61, all spoil the splitting of GTP.",
+    "options": [
+     "The test starts with GTP already bound, so it does not measure loading.",
+     "It stays in the GTP form, which is on.",
+     "Right: 94% still hold GTP after 30 minutes in either case.",
+     "The table has no sample in which the two kinds of Ras are mixed."
+    ]
+   }
+  },
+  {
+   "id": "cel-rtk-ras-mapk-8",
+   "unit": "cell-signaling",
+   "topic": "rtk-ras-mapk",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Normal Ras without GAP loses half of its GTP form every 30 minutes. What percent is still on after 90 minutes?",
+   "stimulus": "rtk-ras-mapk-s2",
+   "why": {
+    "correct": "90 minutes are 3 half-lives: $\\left(\\frac{1}{2}\\right)^3 = 12.5\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "pow",
+       "args": [
+        0.5,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          1,
+          3
+         ]
+        }
+       ]
+      },
+      "why": "Halve once for each 30 minutes. Do not divide by 3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-rtk-ras-mapk-9",
+   "unit": "cell-signaling",
+   "topic": "rtk-ras-mapk",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Cells lose the gene for a GAP that acts on Ras. The Ras gene itself is normal. What do you expect?",
+   "stimulus": "rtk-ras-mapk-s2",
+   "options": [
+    "More Ras with GTP, because the brake is missing",
+    "Less Ras with GTP, because GAPs load GTP onto Ras",
+    "No change in Ras, because Ras splits its own GTP",
+    "No change in Ras, because GAPs act on changed Ras and leave normal Ras alone"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This happens in people with neurofibromatosis type 1, who have one faulty copy of the gene for such a GAP.",
+    "options": [
+     "Right: the switch still works, and it turns off slowly.",
+     "GEFs such as Sos load GTP. GAPs help to split it.",
+     "It does so slowly. The table shows how much the GAP adds.",
+     "The table shows the reverse."
+    ]
+   }
+  },
+  {
+   "id": "cel-rtk-ras-mapk-10",
+   "unit": "cell-signaling",
+   "topic": "rtk-ras-mapk",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Of the receptors in the cell, 1 in 10 is normal, and pairs form at random. What percent of the pairs have two normal receptors?",
+   "stimulus": "rtk-ras-mapk-s3",
+   "why": {
+    "correct": "$\\frac{1}{10} \\times \\frac{1}{10} = \\frac{1}{100}$, or 1%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "pow",
+       "args": [
+        0.1,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "That is the share of single receptors. Both members of the pair have to be normal."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-rtk-ras-mapk-11",
+   "unit": "cell-signaling",
+   "topic": "rtk-ras-mapk",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the last row tell you about how the dead receptor does its harm?",
+   "stimulus": "rtk-ras-mapk-s3",
+   "options": [
+    "It uses up the growth factor before the normal receptors can bind it",
+    "It adds the wrong phosphates to ERK",
+    "It stops the cell from making the normal receptor",
+    "It has to pair with the normal receptor to do harm"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is what \"dominant negative\" means: the bad copy blocks the good one by working with it.",
+    "options": [
+     "The receptor in the last row could bind it too, and it does no harm.",
+     "Its kinase does not work, so it adds no phosphates.",
+     "The receptor in the last row would do the same, and P-ERK stays at 94%.",
+     "Right: take away the pairing, and the harm is gone."
+    ]
+   }
+  },
+  {
+   "id": "cel-rtk-ras-mapk-12",
+   "unit": "cell-signaling",
+   "topic": "rtk-ras-mapk",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which row shows that a large extra amount of receptor is not harmful in itself?",
+   "stimulus": "rtk-ras-mapk-s3",
+   "options": [
+    "nothing",
+    "empty DNA vector",
+    "normal receptor",
+    "dead receptor"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The control has the same amount and the same shape, and it differs in the one feature under test.",
+    "options": [
+     "No extra receptor was made in this row.",
+     "This controls for adding DNA. No extra receptor is made.",
+     "Right: nine times as much of the working receptor leaves the answer unchanged.",
+     "This is the row to be explained."
+    ]
+   }
+  },
+  {
+   "id": "cel-rtk-ras-mapk-13",
+   "unit": "cell-signaling",
+   "topic": "rtk-ras-mapk",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "In a resting cell, 2% of the Ras with GDP is loaded with GTP each second, and 18% of the Ras with GTP is turned off each second. At the steady level the share with GTP is the \"on\" rate divided by the sum of both rates. Write the setup for this share. Then give the number.",
+   "why": {
+    "correct": "$\\frac{0.02}{0.02 + 0.18} = 0.10$, so 10% of Ras is on."
+   },
+   "setup": {
+    "answer": "0.02 / (0.02 + 0.18)",
+    "mistakes": [
+     {
+      "expr": "0.02 / 0.18",
+      "why": "That is Ras with GTP compared with Ras with GDP. For the share of the total, divide by the sum."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       0.02,
+       {
+        "fn": "add",
+        "args": [
+         0.02,
+         0.18
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.004
+    }
+   }
+  },
+  {
+   "id": "cel-rtk-ras-mapk-14",
+   "unit": "cell-signaling",
+   "topic": "rtk-ras-mapk",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Changed Ras is loaded at the same 2% per second, and only 0.5% is turned off each second. What percent of it is on at the steady level?",
+   "why": {
+    "correct": "$\\frac{0.02}{0.02 + 0.005} = 80\\%$. The loading did not change. A weak \"off\" step alone takes Ras from 10% to 80%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        0.02,
+        {
+         "fn": "add",
+         "args": [
+          0.02,
+          0.005
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "Divide the \"on\" rate by the sum of both rates. You divided the \"off\" rate by the \"on\" rate."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-rtk-ras-mapk-15",
+   "unit": "cell-signaling",
+   "topic": "rtk-ras-mapk",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Put the path in order.",
+   "why": {
+    "correct": "Receptor, Grb2, Sos, Ras, Raf, MEK, ERK. Say it a few times."
+   },
+   "specific": {
+    "frame": "The receptor pair carries phosphates on ___. The adaptor Grb2 binds one of them with its ___ and brings Sos to the membrane. Sos is a ___ for Ras. Ras with GTP then recruits ___.",
+    "slots": {
+     "a": {
+      "label": "Phosphates on",
+      "options": [
+       "tyrosines",
+       "lipids"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "This kinase works on proteins. Lipid kinases come in the next topic."
+      }
+     },
+     "b": {
+      "label": "Binds with",
+      "options": [
+       "SH2 domain",
+       "kinase domain"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Grb2 has no kinase. It is only a connector."
+      }
+     },
+     "c": {
+      "label": "Sos is",
+      "options": [
+       "GEF",
+       "GAP"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A GAP would turn Ras off."
+      }
+     },
+     "d": {
+      "label": "Next kinase",
+      "options": [
+       "Raf",
+       "ERK"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "ERK is the last of the three kinases."
+      }
+     }
+    },
+    "model": "The receptor pair carries phosphates on tyrosines. The adaptor Grb2 binds one of them with its SH2 domain and brings Sos to the membrane. Sos is a GEF for Ras. Ras with GTP then recruits Raf."
+   }
+  },
+  {
+   "id": "cel-rtk-ras-mapk-16",
+   "unit": "cell-signaling",
+   "topic": "rtk-ras-mapk",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "You pull a receptor out of a cell extract with an antibody. Grb2 comes along if the cells had growth factor, and not if they had none. Which change to the receptor would you test to show that Grb2 binds a phosphate?",
+   "options": [
+    "Remove the part of the receptor that lies outside the cell",
+    "Replace the tyrosine that carries the phosphate with phenylalanine",
+    "Replace the helix that crosses the membrane with another helix",
+    "Raise the amount of receptor in the cell about tenfold"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Tyrosine and phenylalanine differ by one OH group. It is the smallest change that takes the phosphate away.",
+    "options": [
+     "Then the growth factor would not bind, and several steps would be lost at once.",
+     "Right: phenylalanine is nearly the same shape and has no place for the phosphate.",
+     "This does not touch the site where Grb2 is thought to bind.",
+     "More receptor does not tell you what Grb2 holds on to."
+    ]
+   }
+  },
+  {
+   "id": "cel-rtk-ras-mapk-17",
+   "unit": "cell-signaling",
+   "topic": "rtk-ras-mapk",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about the cascade Raf, MEK, ERK are right? Select all that apply.",
+   "options": [
+    "Each kinase can act on many copies of the next, so the signal can grow",
+    "ERK turns on Raf, which then turns on MEK",
+    "Phosphatases that act on ERK help to end the signal",
+    "MEK adds phosphates to a wide range of proteins in the nucleus"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Three steps also give three places where the cell can adjust the signal.",
+    "options": [
+     "Right: that is one use of having several steps.",
+     "Not right: the order is Raf, MEK, ERK.",
+     "Right: without them, ERK would stay on after Ras is off.",
+     "Not right: MEK is very choosy and acts mainly on ERK. ERK is the one with many targets."
+    ]
+   }
+  }
+ ]
+}
