@@ -1,0 +1,71 @@
+{
+ "topic": "diagnosing-infections",
+ "hook": "A lump on a finger resisted two weeks of antibiotics, and the culture stayed empty. One question solved the case: \"What do you do for a living?\"",
+ "prereq": [
+  {
+   "q": "What does specificity tell you about a test?",
+   "options": [
+    "How often it is negative in people without the disease",
+    "How often it is positive in people with the disease",
+    "How fast it gives a result"
+   ],
+   "correct": 0,
+   "why": "Sensitivity is about people with the disease.",
+   "review": "immunoassays"
+  },
+  {
+   "q": "Which antibody appears first in a new infection?",
+   "options": [
+    "IgM",
+    "IgG",
+    "IgE"
+   ],
+   "correct": 0,
+   "why": "IgG follows and lasts longer.",
+   "review": "antibodies"
+  }
+ ],
+ "figure": {
+  "figure": "one-thousand-tests",
+  "caption": "Compare the red dots with the yellow ones."
+ },
+ "chain": [
+  {
+   "cause": "Signs show which organ is affected",
+   "effect": "the list of causes gets shorter"
+  },
+  {
+   "cause": "Exposure, season, travel and time narrow it more",
+   "effect": "you know which test to ask for"
+  },
+  {
+   "cause": "The right sample goes to the right test",
+   "effect": "a stain, a culture, a NAAT or antibodies point to one cause"
+  },
+  {
+   "cause": "The result is weighed against the whole story",
+   "effect": "a fit means treatment and prevention; no fit means go back"
+  }
+ ],
+ "ideas": [
+  "Four questions: Which organ? What exposure? How many days? What would each cause look like in the laboratory?",
+  "A negative result counts only if the test would have found the microbe.",
+  "A positive result means more when the disease was likely before the test.",
+  "Sample first, then treat. Do not wait for the result if the person is very ill."
+ ],
+ "misconception": {
+  "wrong": "A test that is 95% specific is right in 95% of positive results.",
+  "right": "Specificity is about people without the disease. How many positives are right depends on how common the disease is."
+ },
+ "check": [
+  "mbi-diagnosing-infections-1",
+  "mbi-diagnosing-infections-2",
+  "mbi-diagnosing-infections-3",
+  "mbi-diagnosing-infections-4",
+  "mbi-diagnosing-infections-12",
+  "mbi-diagnosing-infections-13",
+  "mbi-diagnosing-infections-14",
+  "mbi-diagnosing-infections-15"
+ ],
+ "summary": "To work out a cause, combine the affected organ, the exposure, the time course and the laboratory. List the possible causes, choose tests that can separate them, and take samples before antibiotics. Weigh each result against how likely the disease was. Then ask what the answer means for treatment and for the people nearby."
+}

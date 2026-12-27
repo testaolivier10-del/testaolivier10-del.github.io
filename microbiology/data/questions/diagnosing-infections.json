@@ -1,0 +1,652 @@
+{
+ "stimuli": {
+  "diagnosing-infections-s1": {
+   "kind": "quantitative",
+   "title": "A lump that will not heal",
+   "text": "Rafa works in an aquarium shop. For 7 weeks there has been a firm lump on one finger, and new lumps now run up the arm. Two weeks of cephalexin, a drug like penicillin, did nothing. A small piece of tissue goes to the laboratory.",
+   "invented": true,
+   "table": {
+    "caption": "Laboratory results (invented data for practice)",
+    "cols": [
+     "Test",
+     "Result"
+    ],
+    "rows": [
+     [
+      "Gram stain",
+      "White blood cells, no bacteria seen"
+     ],
+     [
+      "Acid-fast stain",
+      "A few red rods"
+     ],
+     [
+      "Culture at 37 °C, 4 weeks",
+      "No growth"
+     ],
+     [
+      "Culture at 30 °C, 2 weeks",
+      "Yellow colonies"
+     ],
+     [
+      "KOH scraping",
+      "No hyphae"
+     ]
+    ]
+   }
+  },
+  "diagnosing-infections-s2": {
+   "kind": "quantitative",
+   "title": "Three fevers",
+   "text": "Three people come to the same clinic with fever.",
+   "invented": true,
+   "table": {
+    "caption": "Exposure, signs and results (invented data for practice)",
+    "cols": [
+     "Person",
+     "What happened before",
+     "Signs",
+     "First results"
+    ],
+    "rows": [
+     [
+      "Uma",
+      "Home 10 days from a family visit in Pakistan",
+      "Fever climbing for a week, belly pain, no cough",
+      "Blood culture: gram-negative rods; no lactose used; malaria smears negative three times"
+     ],
+     [
+      "Theo",
+      "Home 4 days from 3 weeks in Thailand",
+      "Sudden fever, pain behind the eyes, rash",
+      "Low platelets; dengue antigen positive; first malaria smear negative"
+     ],
+     [
+      "Wes",
+      "Has two new kittens",
+      "Swollen, sore lymph node in the armpit, scratch on the hand",
+      "Blood culture negative; antibodies to <i>Bartonella henselae</i>"
+     ]
+    ]
+   }
+  },
+  "diagnosing-infections-s3": {
+   "kind": "quantitative",
+   "title": "Which antibody rose?",
+   "text": "A person had pneumonia. The laboratory measures antibody titers against three microbes in paired sera.",
+   "invented": true,
+   "table": {
+    "caption": "Antibody titers (invented data for practice)",
+    "cols": [
+     "Microbe",
+     "Titer on day 3",
+     "Titer on day 24"
+    ],
+    "rows": [
+     [
+      "J",
+      "1:16",
+      "1:256"
+     ],
+     [
+      "K",
+      "1:128",
+      "1:128"
+     ],
+     [
+      "L",
+      "below 1:8",
+      "below 1:8"
+     ]
+    ]
+   }
+  },
+  "diagnosing-infections-s4": {
+   "kind": "quantitative",
+   "title": "The same test in two places",
+   "text": "A rapid test finds 90% of infected people (sensitivity) and is negative in 95% of people who are not infected (specificity). Each clinic tests 1,000 people.",
+   "invented": true,
+   "table": {
+    "caption": "People tested (invented data for practice)",
+    "cols": [
+     "Clinic",
+     "Infected",
+     "Not infected"
+    ],
+    "rows": [
+     [
+      "General check-ups",
+      "20",
+      "980"
+     ],
+     [
+      "Contacts of a known case, with signs",
+      "400",
+      "600"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-diagnosing-infections-1",
+   "unit": "infectious-diseases",
+   "topic": "diagnosing-infections",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "To which genus does the microbe belong?",
+   "stimulus": "diagnosing-infections-s1",
+   "options": [
+    "<i>Staphylococcus</i>",
+    "<i>Trichophyton</i>",
+    "<i>Mycobacterium</i>",
+    "<i>Pseudomonas</i>"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The aquarium is the exposure, and the acid-fast stain is the proof of the group.",
+    "options": [
+     "It would show as gram-positive cocci and grow overnight at 37 °C.",
+     "It is a fungus and would show hyphae in KOH.",
+     "Right: acid-fast rods that grow slowly. This one is <i>M. marinum</i>, which lives in water and infects fish.",
+     "It also likes water, but it is a gram-negative rod that grows overnight."
+    ]
+   }
+  },
+  {
+   "id": "mbi-diagnosing-infections-2",
+   "unit": "infectious-diseases",
+   "topic": "diagnosing-infections",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does this infection stay in the arm and not spread to the lungs or liver?",
+   "stimulus": "diagnosing-infections-s1",
+   "options": [
+    "The microbe grows best near 30 °C",
+    "The microbe needs light to grow",
+    "Antibodies block it at the elbow",
+    "The lungs hold too much oxygen for it"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The same fact explains the empty plate at 37 °C. If nobody had told the laboratory about the aquarium, the culture could have been reported as negative.",
+    "options": [
+     "Right: skin of the hands and arms is cooler than the 37 °C of the inner organs.",
+     "It grows in tissue, where there is no light.",
+     "Antibodies travel everywhere in the blood.",
+     "<i>Mycobacterium</i> uses oxygen."
+    ]
+   }
+  },
+  {
+   "id": "mbi-diagnosing-infections-3",
+   "unit": "infectious-diseases",
+   "topic": "diagnosing-infections",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did cephalexin do nothing?",
+   "stimulus": "diagnosing-infections-s1",
+   "options": [
+    "The finger has no blood supply",
+    "The microbe is a virus",
+    "The dose killed the normal skin bacteria first",
+    "The microbe has a waxy wall and enzymes"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This infection is treated for months with other antibiotics.",
+    "options": [
+     "Blood reaches a finger well.",
+     "It took an acid-fast stain and formed colonies.",
+     "That would not protect the microbe in the lump.",
+     "Right: mycolic acids slow the drug, and many mycobacteria break down beta-lactams."
+    ]
+   }
+  },
+  {
+   "id": "mbi-diagnosing-infections-4",
+   "unit": "infectious-diseases",
+   "topic": "diagnosing-infections",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What should Rafa's colleagues do?",
+   "stimulus": "diagnosing-infections-s1",
+   "options": [
+    "Take antibiotics for a month",
+    "Wear gloves and cover cuts at the tanks",
+    "Stay away from Rafa until the lumps heal",
+    "Get a tetanus vaccine against this microbe"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Naming the source protects the next person. That is part of the diagnosis.",
+    "options": [
+     "They are not ill, and the infection does not pass between people.",
+     "Right: the bacterium enters through broken skin from the water.",
+     "It does not spread from person to person.",
+     "That vaccine works against tetanus toxin."
+    ]
+   }
+  },
+  {
+   "id": "mbi-diagnosing-infections-5",
+   "unit": "infectious-diseases",
+   "topic": "diagnosing-infections",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the most likely cause of Uma's illness?",
+   "stimulus": "diagnosing-infections-s2",
+   "options": [
+    "<i>Plasmodium falciparum</i>",
+    "<i>Salmonella</i> Typhi",
+    "<i>Escherichia coli</i>",
+    "<i>Neisseria meningitidis</i>"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is typhoid fever. Many strains resist several drugs, so the laboratory tests which ones still work.",
+    "options": [
+     "Three negative smears make malaria unlikely, and rods grew in the blood.",
+     "Right: a slowly rising fever after such a journey, and gram-negative rods that do not use lactose in the blood.",
+     "Most strains use lactose.",
+     "It is a coccus, not a rod."
+    ]
+   }
+  },
+  {
+   "id": "mbi-diagnosing-infections-6",
+   "unit": "infectious-diseases",
+   "topic": "diagnosing-infections",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 3,
+   "q": "Uma cooks in a restaurant and feels well after treatment. Why does the health department still want stool tests?",
+   "stimulus": "diagnosing-infections-s2",
+   "options": [
+    "To see whether the antibiotic is still in the gut",
+    "To count how many antibodies are left",
+    "To learn which dish made Uma ill",
+    "To see whether Uma still sheds it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "An asymptomatic carrier who handles food can start an outbreak without knowing it.",
+    "options": [
+     "The drug is gone within days, and the test looks for bacteria.",
+     "Antibodies are measured in blood.",
+     "Stool tests do not show that.",
+     "Right: a small share of people carry it for a year or longer without signs."
+    ]
+   }
+  },
+  {
+   "id": "mbi-diagnosing-infections-7",
+   "unit": "infectious-diseases",
+   "topic": "diagnosing-infections",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Theo's dengue test is positive. Why would a doctor still repeat the malaria smear?",
+   "stimulus": "diagnosing-infections-s2",
+   "options": [
+    "One smear can miss malaria, and Theo could have both",
+    "The dengue antigen test also detects malaria parasites",
+    "Malaria turns into dengue after some days",
+    "The smear shows which dengue type it is"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "One answer does not close the case. The most dangerous causes on the list are ruled out with care.",
+    "options": [
+     "Right: both are carried by mosquitoes in some of the same places, and malaria can kill within days.",
+     "It detects a protein of dengue virus.",
+     "One is a protozoan, the other a virus.",
+     "Viruses are not visible in a smear."
+    ]
+   }
+  },
+  {
+   "id": "mbi-diagnosing-infections-8",
+   "unit": "infectious-diseases",
+   "topic": "diagnosing-infections",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Wes's blood culture is negative. How does that fit with cat scratch disease?",
+   "stimulus": "diagnosing-infections-s2",
+   "options": [
+    "It proves that the kittens are healthy",
+    "It shows that the antibodies are false",
+    "This bacterium is hard to grow",
+    "It shows that a virus is the cause"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Before you trust \"no growth\", ask whether this microbe would have grown.",
+    "options": [
+     "The kittens were not tested. They often carry the bacterium without signs.",
+     "The scratch, the node and the antibodies all agree.",
+     "Right: it is slow and needs special conditions, so antibodies or DNA are used.",
+     "<i>Bartonella henselae</i> is a bacterium."
+    ]
+   }
+  },
+  {
+   "id": "mbi-diagnosing-infections-9",
+   "unit": "infectious-diseases",
+   "topic": "diagnosing-infections",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what factor did the titer against microbe J rise?",
+   "stimulus": "diagnosing-infections-s3",
+   "why": {
+    "correct": "$\\frac{256}{16} = 16$. That is more than the fourfold rise that counts as evidence of a recent infection."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      256,
+      16
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "You counted doubling steps: 16, 32, 64, 128, 256. Each step doubles, so 4 steps are 16-fold."
+     },
+     {
+      "value": 240,
+      "why": "You subtracted. Titers are compared by dividing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-diagnosing-infections-10",
+   "unit": "infectious-diseases",
+   "topic": "diagnosing-infections",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "K has the highest titer on day 3. Why is K not the likely cause?",
+   "stimulus": "diagnosing-infections-s3",
+   "options": [
+    "A high titer means the test has failed",
+    "The titer stayed the same, so it is old",
+    "Antibodies to K protect against pneumonia",
+    "The person made antibodies to J but not to K"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One sample cannot tell old from new. The change can.",
+    "options": [
+     "High titers are common after vaccines and old infections.",
+     "Right: antibodies from an old infection or a vaccine are steady. A new infection makes them rise.",
+     "They would protect against K, and the table does not test for that.",
+     "The titer against K is 1:128, so there are antibodies."
+    ]
+   }
+  },
+  {
+   "id": "mbi-diagnosing-infections-11",
+   "unit": "infectious-diseases",
+   "topic": "diagnosing-infections",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why do paired sera rarely change how a very ill person is treated?",
+   "stimulus": "diagnosing-infections-s3",
+   "options": [
+    "Antibody tests are too expensive for a hospital",
+    "Antibodies appear in healthy people alone",
+    "The second sample harms the patient",
+    "The answer comes weeks after the decision"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Paired sera are used to study outbreaks and to name causes that are hard to grow. For the person in bed, a NAAT or a culture helps sooner.",
+    "options": [
+     "They are cheap. Time is the problem.",
+     "People who are ill make them as well.",
+     "A small blood sample does little harm.",
+     "Right: treatment starts on the first day, and the second sample is taken weeks later."
+    ]
+   }
+  },
+  {
+   "id": "mbi-diagnosing-infections-12",
+   "unit": "infectious-diseases",
+   "topic": "diagnosing-infections",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the check-up clinic, how many positive results are expected in all?",
+   "stimulus": "diagnosing-infections-s4",
+   "why": {
+    "correct": "True positives: $0.90 \\times 20 = 18$. False positives: $0.05 \\times 980 = 49$. Together 67."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.9,
+        20
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.05,
+        980
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 18,
+      "why": "Those are the true positives. Add the 5% of 980 people who test positive without the infection."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-diagnosing-infections-13",
+   "unit": "infectious-diseases",
+   "topic": "diagnosing-infections",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Write the setup for the fraction of positive results that are right among the contacts with signs. Then give the number.",
+   "stimulus": "diagnosing-infections-s4",
+   "why": {
+    "correct": "360 true positives and 30 false positives: $\\frac{360}{390} = 0.92$. In the check-up clinic it was only $\\frac{18}{67} = 0.27$."
+   },
+   "setup": {
+    "answer": "0.90 * 400 / (0.90 * 400 + 0.05 * 600)",
+    "mistakes": [
+     {
+      "expr": "0.90 * 400 / 1000",
+      "why": "You divided by everyone tested. Divide by all positive results, true and false."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       360,
+       390
+      ]
+     },
+     "prob": false,
+     "tol": 0.01
+    }
+   }
+  },
+  {
+   "id": "mbi-diagnosing-infections-14",
+   "unit": "infectious-diseases",
+   "topic": "diagnosing-infections",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A person in the check-up clinic tests positive and feels well. What is the best next step?",
+   "stimulus": "diagnosing-infections-s4",
+   "options": [
+    "Do a second, different test",
+    "Tell the person that the infection is proven",
+    "Ignore the result, because the test is poor",
+    "Repeat the test on the first clinic's contacts"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The same number, \"90% sensitive\", means different things for different people. Pretest probability makes the difference.",
+    "options": [
+     "Right: the first test raised the chance from 2% to 27%. A second kind of test can raise it to near certainty or lower it.",
+     "About 3 in 4 positive results are false in this clinic.",
+     "It raised the chance more than tenfold, so it carries information.",
+     "That tells nothing about this person."
+    ]
+   }
+  },
+  {
+   "id": "mbi-diagnosing-infections-15",
+   "unit": "infectious-diseases",
+   "topic": "diagnosing-infections",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "When should samples for culture be taken from a very ill person?",
+   "options": [
+    "After the first full day of antibiotics",
+    "Just before the first dose of antibiotics",
+    "After the fever has gone down",
+    "When the other tests have come back negative"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Empiric treatment then starts at once, and is narrowed when the laboratory has named the microbe.",
+    "options": [
+     "The drug may already have stopped the growth.",
+     "Right: the sample still holds living bacteria, and treatment is not delayed.",
+     "By then the bacteria may be gone from the sample.",
+     "Waiting costs time and makes growth less likely."
+    ]
+   }
+  },
+  {
+   "id": "mbi-diagnosing-infections-16",
+   "unit": "infectious-diseases",
+   "topic": "diagnosing-infections",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A NAAT for a cold virus is still positive 3 weeks after a person got well. Which explanation fits best? Select all that apply.",
+   "options": [
+    "The person has caught a second virus",
+    "The test detects antibodies from the illness",
+    "RNA from dead virus can remain for weeks",
+    "The virus has joined the person's chromosomes"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "A culture of the virus would show whether it is alive, but it is slow and seldom done.",
+    "options": [
+     "Not right: nothing suggests a new illness.",
+     "Not right: a NAAT detects DNA or RNA.",
+     "Right: the test finds pieces of RNA and cannot tell whether the virus can still infect.",
+     "Not right: cold viruses do not do that."
+    ]
+   }
+  },
+  {
+   "id": "mbi-diagnosing-infections-17",
+   "unit": "infectious-diseases",
+   "topic": "diagnosing-infections",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Match the test to the question.",
+   "why": {
+    "correct": "Ask what each test really detects: a living cell, genetic material or antibody."
+   },
+   "specific": {
+    "frame": "To see whether bacteria can be killed by a drug, you need ___. To find a virus in the first days, use ___. To find out whether a person was vaccinated years ago, use ___.",
+    "slots": {
+     "a": {
+      "label": "Drug question",
+      "options": [
+       "a culture",
+       "a Gram stain",
+       "an antibody test"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A stain shows shape and wall, not the effect of a drug.",
+       "2": "Antibodies tell about the person, not about the bacterium."
+      }
+     },
+     "b": {
+      "label": "Early virus",
+      "options": [
+       "a NAAT",
+       "an IgG test"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "IgG takes a week or more to appear."
+      }
+     },
+     "c": {
+      "label": "Old vaccination",
+      "options": [
+       "an antibody test",
+       "a blood culture",
+       "an acid-fast stain"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A culture finds living microbes, and a vaccine leaves none.",
+       "2": "That finds mycobacteria."
+      }
+     }
+    },
+    "model": "You need a culture for the drug question, a NAAT for an early virus, and an antibody test for an old vaccination."
+   }
+  }
+ ]
+}
