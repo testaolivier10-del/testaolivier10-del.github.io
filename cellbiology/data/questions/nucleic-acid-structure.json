@@ -1,0 +1,776 @@
+{
+ "stimuli": {
+  "nucleic-acid-structure-s1": {
+   "kind": "quantitative",
+   "title": "Counting bases",
+   "text": "The bases of three nucleic acids were measured.",
+   "invented": true,
+   "table": {
+    "caption": "Base composition (invented data for practice)",
+    "cols": [
+     "Sample",
+     "A (%)",
+     "G (%)",
+     "C (%)",
+     "T (%)",
+     "U (%)"
+    ],
+    "rows": [
+     [
+      "P",
+      "31",
+      "19",
+      "19",
+      "31",
+      "0"
+     ],
+     [
+      "Q",
+      "24",
+      "24",
+      "18",
+      "34",
+      "0"
+     ],
+     [
+      "R",
+      "28",
+      "22",
+      "22",
+      "0",
+      "28"
+     ]
+    ]
+   }
+  },
+  "nucleic-acid-structure-s2": {
+   "kind": "quantitative",
+   "title": "Taking short helices apart",
+   "text": "Four short double helices are warmed in the same salt solution. For such short DNA a rough rule is: melting temperature in °C = 2 × (number of A–T pairs) + 4 × (number of G–C pairs).",
+   "invented": true,
+   "table": {
+    "caption": "Melting of short DNA (invented data for practice)",
+    "cols": [
+     "Helix",
+     "Base pairs",
+     "G–C pairs",
+     "Melting temperature (°C)"
+    ],
+    "rows": [
+     [
+      "1",
+      "20",
+      "6",
+      "52"
+     ],
+     [
+      "2",
+      "20",
+      "12",
+      "64"
+     ],
+     [
+      "3: like 2, with one mismatch",
+      "20",
+      "11",
+      "57"
+     ],
+     [
+      "4",
+      "12",
+      "8",
+      "40"
+     ]
+    ]
+   }
+  },
+  "nucleic-acid-structure-s3": {
+   "kind": "quantitative",
+   "title": "How long is it?",
+   "text": "In the usual form of the double helix, each base pair adds 0.34 nm and one turn takes about 10.5 base pairs.",
+   "source": "Published genome sizes, rounded",
+   "table": {
+    "caption": "Three lengths of DNA",
+    "cols": [
+     "DNA",
+     "Base pairs"
+    ],
+    "rows": [
+     [
+      "A gene region",
+      "2,100"
+     ],
+     [
+      "The <i>E. coli</i> chromosome",
+      "4.6 × 10<sup>6</sup>"
+     ],
+     [
+      "All DNA of a human body cell",
+      "6.2 × 10<sup>9</sup>"
+     ]
+    ]
+   }
+  },
+  "nucleic-acid-structure-s4": {
+   "kind": "quantitative",
+   "title": "Shape or sequence?",
+   "text": "A protein binds an RNA that folds into a stem-loop. The lab changes bases and measures binding. \"Left\" and \"right\" are the two sides of the stem.",
+   "invented": true,
+   "table": {
+    "caption": "Binding of an RNA to a protein (invented data for practice)",
+    "cols": [
+     "RNA",
+     "Binding (%)"
+    ],
+    "rows": [
+     [
+      "Ordinary",
+      "100"
+     ],
+     [
+      "Three bases changed on the left side",
+      "4"
+     ],
+     [
+      "Three bases changed on the right side",
+      "6"
+     ],
+     [
+      "Both changes, so that the sides pair again",
+      "93"
+     ],
+     [
+      "Loop bases changed",
+      "3"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-nucleic-acid-structure-1",
+   "unit": "molecules-of-cells",
+   "topic": "nucleic-acid-structure",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What do the 5′ and 3′ ends of a DNA strand refer to?",
+   "options": [
+    "The number of bases at each end",
+    "The carbon atoms of the sugar that are free at each end",
+    "The number of hydrogen bonds in the first and last base pair",
+    "The two strands of the helix, the first and the second"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The direction matters because the enzymes that copy DNA add nucleotides only at the 3′ end.",
+    "options": [
+     "The numbers count carbon atoms in the sugar, not bases.",
+     "Right: a phosphate usually sits on the 5′ carbon, and the 3′ carbon carries an –OH.",
+     "Those numbers are 2 or 3 and depend on the pair.",
+     "Each strand has both a 5′ end and a 3′ end."
+    ]
+   }
+  },
+  {
+   "id": "cel-nucleic-acid-structure-2",
+   "unit": "molecules-of-cells",
+   "topic": "nucleic-acid-structure",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which sample is most likely single-stranded DNA?",
+   "stimulus": "nucleic-acid-structure-s1",
+   "options": [
+    "P",
+    "Q",
+    "R",
+    "P and R equally"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "First ask T or U. Then ask whether A matches its partner and G matches C.",
+    "options": [
+     "A equals T and G equals C, as expected for two paired strands.",
+     "Right: it has T, so it is DNA, and A differs from T.",
+     "It has U and no T, so it is RNA.",
+     "Both show matching pairs, which points to two strands."
+    ]
+   }
+  },
+  {
+   "id": "cel-nucleic-acid-structure-3",
+   "unit": "molecules-of-cells",
+   "topic": "nucleic-acid-structure",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the best description of sample R?",
+   "stimulus": "nucleic-acid-structure-s1",
+   "options": [
+    "Double-stranded DNA with damaged T",
+    "Single-stranded RNA for certain",
+    "RNA, most likely in two paired strands",
+    "A mixture of DNA and RNA"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Matching amounts are strong evidence for pairing, though a single strand could match by chance.",
+    "options": [
+     "Not one T was found. U in its place is the rule in RNA.",
+     "A strand alone would rarely have A = U and G = C so exactly.",
+     "Right: U instead of T, with A = U and G = C. Some viruses have such genomes.",
+     "DNA would bring in some T."
+    ]
+   }
+  },
+  {
+   "id": "cel-nucleic-acid-structure-4",
+   "unit": "molecules-of-cells",
+   "topic": "nucleic-acid-structure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Another DNA is double-stranded and has 23% G. What percent of its bases are A?",
+   "stimulus": "nucleic-acid-structure-s1",
+   "why": {
+    "correct": "C is 23% as well, so G and C make 46%. A and T share the other 54%, which is 27% each."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        100,
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          23
+         ]
+        }
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        100,
+        46
+       ]
+      },
+      "why": "That is A and T together. Divide by 2."
+     },
+     {
+      "value": 23,
+      "why": "G matches C, not A. Work out what is left for A and T."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-nucleic-acid-structure-5",
+   "unit": "molecules-of-cells",
+   "topic": "nucleic-acid-structure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Use the rule for a helix of 18 base pairs with 9 G–C pairs. What is its melting temperature, in °C?",
+   "stimulus": "nucleic-acid-structure-s2",
+   "why": {
+    "correct": "There are also 9 A–T pairs: $2 \\times 9 + 4 \\times 9 = 54$ °C."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        9
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        9
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          18
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          4,
+          9
+         ]
+        }
+       ]
+      },
+      "why": "Use 9 A–T pairs, not all 18 pairs."
+     },
+     {
+      "value": 36,
+      "why": "That counts the G–C pairs and leaves out the 9 A–T pairs."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-nucleic-acid-structure-6",
+   "unit": "molecules-of-cells",
+   "topic": "nucleic-acid-structure",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does helix 2 melt at a higher temperature than helix 1?",
+   "stimulus": "nucleic-acid-structure-s2",
+   "options": [
+    "It is longer, so it has more pairs to break",
+    "Its strands are joined by covalent bonds",
+    "It holds more salt",
+    "It has more G–C pairs, which hold more firmly"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Stacking of the flat bases on each other adds much of the stability. G–C pairs are better at both.",
+    "options": [
+     "Both have 20 base pairs.",
+     "Then warming would not separate them at all.",
+     "All four are in the same solution.",
+     "Right: a G–C pair has three hydrogen bonds, and it also stacks better on its neighbors."
+    ]
+   }
+  },
+  {
+   "id": "cel-nucleic-acid-structure-7",
+   "unit": "molecules-of-cells",
+   "topic": "nucleic-acid-structure",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "You want a probe strand to stay on its perfect match (helix 2) and fall off the version with one mismatch (helix 3). Which temperature is best?",
+   "stimulus": "nucleic-acid-structure-s2",
+   "options": [
+    "45 °C",
+    "60 °C",
+    "70 °C",
+    "25 °C"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A strict wash uses a temperature just below the melting point of the perfect match.",
+    "options": [
+     "Both would stay together, since both melt well above this.",
+     "Right: above 57 °C and below 64 °C, so the mismatched one comes apart first.",
+     "Both would come apart.",
+     "At room temperature a mismatch is easily tolerated."
+    ]
+   }
+  },
+  {
+   "id": "cel-nucleic-acid-structure-8",
+   "unit": "molecules-of-cells",
+   "topic": "nucleic-acid-structure",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What happens to the melting temperature if you lower the salt concentration?",
+   "stimulus": "nucleic-acid-structure-s2",
+   "options": [
+    "It falls, because the strands repel each other more",
+    "It rises, because salt gets in the way of the base pairs and weakens them",
+    "It rises, because pure water forms more hydrogen bonds",
+    "It stays the same, because salt touches no base"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Each strand carries one negative charge for each nucleotide. Two such strands need help to lie side by side.",
+    "options": [
+     "Right: positive ions hide the negative phosphates from each other. Fewer ions means more repulsion.",
+     "Salt helps the strands to stay together.",
+     "Water competes for the hydrogen bonds of the bases either way.",
+     "It acts on the backbone, and that is enough."
+    ]
+   }
+  },
+  {
+   "id": "cel-nucleic-acid-structure-9",
+   "unit": "molecules-of-cells",
+   "topic": "nucleic-acid-structure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many turns does the gene region make?",
+   "stimulus": "nucleic-acid-structure-s3",
+   "why": {
+    "correct": "$\\frac{2100}{10.5} = 200$ turns."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      2100,
+      10.5
+     ]
+    },
+    "prob": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2100,
+        0.34
+       ]
+      },
+      "why": "That is the length in nm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-nucleic-acid-structure-10",
+   "unit": "molecules-of-cells",
+   "topic": "nucleic-acid-structure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How long is the <i>E. coli</i> chromosome when stretched out, in mm? (1 mm is 10<sup>6</sup> nm.)",
+   "stimulus": "nucleic-acid-structure-s3",
+   "why": {
+    "correct": "$4.6 \\times 10^6 \\times 0.34 = 1.56 \\times 10^6$ nm, or about 1.6 mm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        4600000.0,
+        0.34
+       ]
+      },
+      1000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "rel": 0.04,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        4.6,
+        340
+       ]
+      },
+      "why": "That is in µm. Divide by 1000 to get mm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-nucleic-acid-structure-11",
+   "unit": "molecules-of-cells",
+   "topic": "nucleic-acid-structure",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The <i>E. coli</i> cell is about 2 µm long. How does its DNA compare?",
+   "stimulus": "nucleic-acid-structure-s3",
+   "options": [
+    "It fits stretched out from end to end",
+    "It is about 8 times longer than the cell",
+    "It is about 800 times longer than the cell",
+    "It is about 800,000 times longer than the cell"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A human cell has the harder task: about 2 m of DNA in a nucleus of about 6 µm.",
+    "options": [
+     "1.6 mm is 1600 µm, far more than 2 µm.",
+     "Check the units: 1.6 mm is 1600 µm.",
+     "Right: 1600 µm against 2 µm, so it has to be folded many times.",
+     "That mixes up nm and µm."
+    ]
+   }
+  },
+  {
+   "id": "cel-nucleic-acid-structure-12",
+   "unit": "molecules-of-cells",
+   "topic": "nucleic-acid-structure",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does the RNA with both changes show about the stem?",
+   "stimulus": "nucleic-acid-structure-s4",
+   "options": [
+    "Pairing matters there, and the exact bases hardly do",
+    "The exact bases matter there, whatever they pair with",
+    "The stem has no role in binding",
+    "The protein repairs the RNA"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Break the pair, then restore it with other bases. If function returns, the pairing is what counts.",
+    "options": [
+     "Right: with new bases that pair, binding is back.",
+     "Then two changes would be worse than one.",
+     "Each change by itself nearly ends the binding.",
+     "Binding does not change the bases."
+    ]
+   }
+  },
+  {
+   "id": "cel-nucleic-acid-structure-13",
+   "unit": "molecules-of-cells",
+   "topic": "nucleic-acid-structure",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the simplest reading of the loop result?",
+   "stimulus": "nucleic-acid-structure-s4",
+   "options": [
+    "The loop holds the stem together",
+    "The loop bases pair with each other",
+    "The loop is there to use up space at the end of the stem",
+    "The protein touches particular bases in the loop"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Stem for shape, loop for sequence: that is a common pattern in RNAs that bind proteins.",
+    "options": [
+     "A stem is held by its own base pairs and forms with many different loops.",
+     "Bases in a loop are the ones that are not paired.",
+     "Changing it costs 97% of the binding.",
+     "Right: unpaired bases have their edges free, so a protein can read them."
+    ]
+   }
+  },
+  {
+   "id": "cel-nucleic-acid-structure-14",
+   "unit": "molecules-of-cells",
+   "topic": "nucleic-acid-structure",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The left side of the stem reads 5′-GGCAC-3′. What must the right side read, from 5′ to 3′?",
+   "stimulus": "nucleic-acid-structure-s4",
+   "options": [
+    "5′-CCGUG-3′",
+    "5′-GUGCC-3′",
+    "5′-GGCAC-3′",
+    "5′-GTGCC-3′"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Write the partner under each base first. Then read it backward.",
+    "options": [
+     "That matches base by base but runs in the same direction. Read it from the other end.",
+     "Right: pair each base and reverse the order, because the two sides are antiparallel.",
+     "G does not pair with G.",
+     "The direction is right, but RNA has U in place of T."
+    ]
+   }
+  },
+  {
+   "id": "cel-nucleic-acid-structure-15",
+   "unit": "molecules-of-cells",
+   "topic": "nucleic-acid-structure",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Compare DNA and RNA. Complete the statement.",
+   "why": {
+    "correct": "DNA is built to last. RNA is a working copy."
+   },
+   "specific": {
+    "frame": "The sugar of RNA has one more ___ than that of DNA. RNA has U where DNA has ___. The extra group makes RNA ___.",
+    "slots": {
+     "a": {
+      "label": "Extra group",
+      "options": [
+       "–OH",
+       "phosphate"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Both have one phosphate for each nucleotide."
+      }
+     },
+     "b": {
+      "label": "Base",
+      "options": [
+       "T",
+       "C"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "C is found in both."
+      }
+     },
+     "c": {
+      "label": "Effect",
+      "options": [
+       "easier to break",
+       "more stable"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The –OH on the 2′ carbon can attack the bond next to it, so RNA falls apart sooner."
+      }
+     }
+    },
+    "model": "The sugar of RNA has one more –OH than that of DNA. RNA has U where DNA has T. The extra group makes RNA easier to break."
+   }
+  },
+  {
+   "id": "cel-nucleic-acid-structure-16",
+   "unit": "molecules-of-cells",
+   "topic": "nucleic-acid-structure",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Many proteins find their place on DNA without opening the helix. Which statements explain how? Select all that apply.",
+   "options": [
+    "The edges of the bases can be reached from the grooves",
+    "The backbone carries a different charge for each base",
+    "The protein reads the hydrogen bonds between the bases",
+    "The bases swing out one after another as the protein slides by"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "An α-helix fits well into the major groove. Side chains on it touch the edges of the bases.",
+    "options": [
+     "Right: each pair shows its own pattern of groups in the major groove.",
+     "Not right: the backbone is the same all along, whatever the sequence.",
+     "Not right: those lie in the middle of the helix and are in use.",
+     "Not right: a few enzymes flip out a base, but reading a site does not need it."
+    ]
+   }
+  },
+  {
+   "id": "cel-nucleic-acid-structure-17",
+   "unit": "molecules-of-cells",
+   "topic": "nucleic-acid-structure",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A double-stranded DNA has 1500 base pairs, and 40% of its pairs are G–C. Write the setup for its number of hydrogen bonds between bases. Then give it.",
+   "why": {
+    "correct": "600 G–C pairs with 3 each make 1800, and 900 A–T pairs with 2 each make 1800. Together 3600."
+   },
+   "setup": {
+    "answer": "1500*0.40*3 + 1500*0.60*2",
+    "mistakes": [
+     {
+      "expr": "1500*0.40*2 + 1500*0.60*3",
+      "why": "A–T pairs have two hydrogen bonds, and G–C pairs have three."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         1500,
+         0.4,
+         3
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         1500,
+         0.6,
+         2
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.01
+    }
+   }
+  },
+  {
+   "id": "cel-nucleic-acid-structure-18",
+   "unit": "molecules-of-cells",
+   "topic": "nucleic-acid-structure",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Boiled DNA is cooled slowly and then behaves like the original. What happened?",
+   "options": [
+    "The nucleotides joined again into strands",
+    "New DNA was made from the old strands",
+    "Matching strands found each other and paired",
+    "Each strand folded back on itself for good"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The strands carry the information about which partner is theirs.",
+    "options": [
+     "The strands stayed whole. Boiling breaks weak contacts and few covalent bonds.",
+     "That needs enzymes and free nucleotides.",
+     "Right: this is hybridization. Slow cooling gives wrong pairs time to come apart again.",
+     "Short stretches may do so for a moment. The full match holds much better."
+    ]
+   }
+  }
+ ]
+}
