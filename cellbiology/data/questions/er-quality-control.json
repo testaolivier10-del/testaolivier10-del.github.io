@@ -1,0 +1,676 @@
+{
+ "stimuli": {
+  "er-quality-control-s1": {
+   "kind": "quantitative",
+   "title": "What happens to a protein that cannot fold?",
+   "text": "A mutant secreted protein never leaves the ER. Cells get labeled amino acids for 10 minutes and then unlabeled ones. The labeled mutant protein that remains is measured.",
+   "invented": true,
+   "table": {
+    "caption": "Labeled mutant protein that remains (invented data for practice)",
+    "cols": [
+     "Added to the cells",
+     "0 min (%)",
+     "60 min (%)",
+     "120 min (%)"
+    ],
+    "rows": [
+     [
+      "Nothing",
+      "100",
+      "40",
+      "16"
+     ],
+     [
+      "Proteasome inhibitor",
+      "100",
+      "92",
+      "85"
+     ],
+     [
+      "Blocker of ubiquitin tagging",
+      "100",
+      "94",
+      "88"
+     ],
+     [
+      "Blocker of lysosome enzymes",
+      "100",
+      "41",
+      "17"
+     ]
+    ]
+   }
+  },
+  "er-quality-control-s2": {
+   "kind": "quantitative",
+   "title": "An alarm in the ER",
+   "text": "Cells get tunicamycin or the solvent it is dissolved in. After 4 hours two things are measured: the mRNA of BiP, a chaperone of the ER, and the share of XBP1 mRNA that has been spliced. IRE1 is a protein of the ER membrane.",
+   "invented": true,
+   "table": {
+    "caption": "Response to tunicamycin (invented data for practice)",
+    "cols": [
+     "Cells",
+     "Added",
+     "BiP mRNA (times the start)",
+     "XBP1 mRNA spliced (%)"
+    ],
+    "rows": [
+     [
+      "Natural",
+      "solvent",
+      "1.1",
+      "4"
+     ],
+     [
+      "Natural",
+      "tunicamycin",
+      "8.4",
+      "76"
+     ],
+     [
+      "Without IRE1",
+      "solvent",
+      "1.0",
+      "0"
+     ],
+     [
+      "Without IRE1",
+      "tunicamycin",
+      "4.1",
+      "0"
+     ]
+    ]
+   }
+  },
+  "er-quality-control-s3": {
+   "kind": "quantitative",
+   "title": "A channel that hardly reaches the surface",
+   "text": "A mutation takes one amino acid out of a chloride channel. The data are modeled on CFTR, the protein that is changed in cystic fibrosis. \"Open\" is the share of time that a channel at the surface is open.",
+   "invented": true,
+   "table": {
+    "caption": "A chloride channel and its mutant (invented data for practice)",
+    "cols": [
+     "Channel",
+     "Condition",
+     "Reaches the surface (%)",
+     "Open (%)"
+    ],
+    "rows": [
+     [
+      "Natural",
+      "37 °C",
+      "60",
+      "40"
+     ],
+     [
+      "Mutant",
+      "37 °C",
+      "2",
+      "15"
+     ],
+     [
+      "Mutant",
+      "28 °C",
+      "20",
+      "15"
+     ],
+     [
+      "Mutant",
+      "37 °C, drug F",
+      "30",
+      "16"
+     ],
+     [
+      "Mutant",
+      "37 °C, drugs F and P",
+      "30",
+      "36"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-er-quality-control-1",
+   "unit": "protein-sorting",
+   "topic": "er-quality-control",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which path breaks this protein down?",
+   "stimulus": "er-quality-control-s1",
+   "options": [
+    "Enzymes of the lysosome",
+    "Proteases inside the ER that work alone",
+    "Ubiquitin and the proteasome",
+    "Secretion into the medium"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Compare each blocker with the row that has nothing added.",
+    "options": [
+     "Blocking them changes nothing: 41% and 17%.",
+     "Then proteasome inhibitors would have little effect.",
+     "Right: blocking either one keeps the protein.",
+     "The protein never leaves the ER, and it is lost by breakdown."
+    ]
+   }
+  },
+  {
+   "id": "cel-er-quality-control-2",
+   "unit": "protein-sorting",
+   "topic": "er-quality-control",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "If the loss goes on at the same rate, what percent of the labeled protein is left at 180 min with nothing added?",
+   "stimulus": "er-quality-control-s1",
+   "why": {
+    "correct": "Each hour leaves 40% of what was there: $0.40^3 = 0.064$, or 6.4%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "pow",
+       "args": [
+        0.4,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 0.001,
+      "why": "The loss slows as less protein is left. Multiply by 0.40 for each hour, and do not subtract 60 points."
+     },
+     {
+      "value": 4,
+      "why": "That subtracts 12 from 16. Multiply 16 by 0.40."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-er-quality-control-3",
+   "unit": "protein-sorting",
+   "topic": "er-quality-control",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Proteasomes are in the cytosol, and the protein was inside the ER. What does this tell you?",
+   "stimulus": "er-quality-control-s1",
+   "options": [
+    "The protein is moved back across the ER membrane first",
+    "Proteasomes enter the ER through the translocon",
+    "The ER breaks open when a protein misfolds",
+    "The protein was in the cytosol from the start and had not entered the ER"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "With a proteasome inhibitor, some of the protein can be found in the cytosol without its sugars. That supports the step backward.",
+    "options": [
+     "Right: this step is part of ERAD, and an enzyme in the cytosol uses ATP to pull.",
+     "They are far too large for it.",
+     "The ER stays whole, and other proteins in it are not lost.",
+     "It had entered the ER, or it could not be called an ER protein at all."
+    ]
+   }
+  },
+  {
+   "id": "cel-er-quality-control-4",
+   "unit": "protein-sorting",
+   "topic": "er-quality-control",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the last column show?",
+   "stimulus": "er-quality-control-s2",
+   "options": [
+    "Tunicamycin splices XBP1 mRNA by itself",
+    "IRE1 is needed for the splicing of XBP1 mRNA",
+    "XBP1 is needed to make IRE1",
+    "The solvent causes some stress in both kinds of cell"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "IRE1 cuts this one mRNA in the cytosol. The usual spliceosome of the nucleus has no part in it.",
+    "options": [
+     "Without IRE1 it has no effect on the splicing.",
+     "Right: without IRE1 the share is 0, even under stress.",
+     "The table removes IRE1, not XBP1.",
+     "The solvent rows give 4% and 0%, close to nothing."
+    ]
+   }
+  },
+  {
+   "id": "cel-er-quality-control-5",
+   "unit": "protein-sorting",
+   "topic": "er-quality-control",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the rise of BiP mRNA to 4.1 in cells without IRE1 mean?",
+   "stimulus": "er-quality-control-s2",
+   "options": [
+    "The measurement in these cells has to be wrong",
+    "BiP mRNA rises because of the solvent",
+    "IRE1 has no effect on BiP",
+    "At least one other sensor also turns on the BiP gene"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "When you remove one part and some response stays, look for a second path.",
+    "options": [
+     "The solvent row gives 1.0, so the method works.",
+     "The solvent row for the same cells gives 1.0.",
+     "With IRE1 the rise is about twice as large.",
+     "Right: half of the response is left without IRE1. ATF6 is such a sensor."
+    ]
+   }
+  },
+  {
+   "id": "cel-er-quality-control-6",
+   "unit": "protein-sorting",
+   "topic": "er-quality-control",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does a compound that blocks sugars cause this alarm?",
+   "stimulus": "er-quality-control-s2",
+   "options": [
+    "Many proteins of the ER cannot fold well without their sugars",
+    "IRE1 is a sensor for the amount of free sugar in the cytosol",
+    "BiP is made of sugar and has to be replaced",
+    "Without sugars, translation starts to run faster"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Reducing agents, which break disulfide bonds, and compounds that empty the ER of Ca<sup>2+</sup> cause the same alarm.",
+    "options": [
+     "Right: they pile up unfolded, and the sensors detect this.",
+     "IRE1 responds to unfolded protein inside the ER.",
+     "BiP is a protein.",
+     "Translation is slowed during the response."
+    ]
+   }
+  },
+  {
+   "id": "cel-er-quality-control-7",
+   "unit": "protein-sorting",
+   "topic": "er-quality-control",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "IRE1 removes 26 nucleotides from XBP1 mRNA. A PCR product across this place is 412 base pairs long before splicing. How long is it, in base pairs, after splicing?",
+   "stimulus": "er-quality-control-s2",
+   "why": {
+    "correct": "$412 - 26 = 386$ base pairs. The two bands separate on a fine gel. Since 26 is not a multiple of 3, the reading frame shifts, and a different, active protein is made."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      412,
+      26
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 438,
+      "why": "Splicing takes nucleotides out, so the product gets shorter."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-er-quality-control-8",
+   "unit": "protein-sorting",
+   "topic": "er-quality-control",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the row at 28 °C tell you about the mutant?",
+   "stimulus": "er-quality-control-s3",
+   "options": [
+    "It is made much faster in the cold, so more copies reach the surface",
+    "It has lost the part that lets chloride through",
+    "It can fold well enough to pass, if folding is given an easier chance",
+    "It reaches the surface without passing through the ER"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This result gave hope for drugs that help folding.",
+    "options": [
+     "Making more does not raise the share that reaches the surface.",
+     "15% open shows that some channels work.",
+     "Right: the defect is mainly one of folding, so it can be corrected.",
+     "Membrane proteins of this kind all start in the ER."
+    ]
+   }
+  },
+  {
+   "id": "cel-er-quality-control-9",
+   "unit": "protein-sorting",
+   "topic": "er-quality-control",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Total work is the share at the surface times the share of time open. What percent of the natural level does the mutant reach at 37 °C with both drugs?",
+   "stimulus": "er-quality-control-s3",
+   "why": {
+    "correct": "Mutant: $0.30 \\times 0.36 = 0.108$. Natural: $0.60 \\times 0.40 = 0.24$. $\\frac{0.108}{0.24} = 45\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          30,
+          36
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          60,
+          40
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "That compares the share at the surface and leaves out how long the channels are open."
+     },
+     {
+      "value": 10.8,
+      "why": "That is the work of the mutant. Divide it by that of the natural channel."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-er-quality-control-10",
+   "unit": "protein-sorting",
+   "topic": "er-quality-control",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How do drugs F and P differ?",
+   "stimulus": "er-quality-control-s3",
+   "options": [
+    "F opens channels, and P helps them fold",
+    "F brings more channels to the surface, and P keeps them open longer",
+    "F blocks the step out of the ER, and P blocks the proteasome that follows",
+    "F works in the cold, and P at body temperature"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Real treatments for cystic fibrosis combine the two kinds. They are called correctors and potentiators.",
+    "options": [
+     "The numbers show the reverse.",
+     "Right: F changes the first number from 2 to 30, and P changes the second from 16 to 36.",
+     "Neither is tested here, and those two would act on the same path.",
+     "Both were given at 37 °C."
+    ]
+   }
+  },
+  {
+   "id": "cel-er-quality-control-11",
+   "unit": "protein-sorting",
+   "topic": "er-quality-control",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does BiP do in the ER?",
+   "options": [
+    "It cuts signal sequences off new proteins",
+    "It adds blocks of sugar to asparagine",
+    "It carries folded proteins in small sacs to the Golgi",
+    "It binds unfolded chains and keeps them from clumping"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It also helps to pull some chains in through the translocon.",
+    "options": [
+     "That is signal peptidase.",
+     "Another enzyme does that.",
+     "BiP stays in the ER. It ends in KDEL.",
+     "Right: it is an Hsp70 and works with ATP."
+    ]
+   }
+  },
+  {
+   "id": "cel-er-quality-control-12",
+   "unit": "protein-sorting",
+   "topic": "er-quality-control",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A new glycoprotein has one glucose left on its sugar block and is bound to calnexin. An enzyme removes this last glucose. The protein is still not folded. What happens next?",
+   "options": [
+    "Another enzyme puts one glucose back, and calnexin binds again",
+    "It leaves for the Golgi, since calnexin has let go of the protein by now",
+    "It is secreted at once, without its sugars",
+    "It moves to a mitochondrion to finish folding"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The glucose works like a tag that says \"not ready\". Trimming of mannose works as a slow timer that ends the tries.",
+    "options": [
+     "Right: this enzyme acts on proteins that are not folded, so they get another try.",
+     "Unfolded proteins are held back, also by BiP.",
+     "The sugars stay on, and unfolded proteins are not sent out.",
+     "Proteins do not go from the ER to mitochondria to fold."
+    ]
+   }
+  },
+  {
+   "id": "cel-er-quality-control-13",
+   "unit": "protein-sorting",
+   "topic": "er-quality-control",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "You suspect that a mutant protein is held in the ER. Which result would support this best?",
+   "options": [
+    "A gel shows that cells make as much of it as of the natural protein",
+    "A glowing form of it overlaps with a marker of the ER, and the natural form does not",
+    "Its mRNA is found on ribosomes bound to the ER",
+    "The mutant protein is broken down faster than the natural one"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A location claim needs a location test, with the natural protein tested in the same way.",
+    "options": [
+     "That tells you about the amount, not the place.",
+     "Right: this shows the place, and the natural form is the comparison.",
+     "That is true for the natural protein as well.",
+     "Fast loss has many causes and can happen in other places."
+    ]
+   }
+  },
+  {
+   "id": "cel-er-quality-control-14",
+   "unit": "protein-sorting",
+   "topic": "er-quality-control",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A plasma cell makes 2,000 antibodies each second. Each antibody has 16 disulfide bonds. Write the setup for the number of disulfide bonds its ER forms in one minute. Then give the number, in millions.",
+   "why": {
+    "correct": "$2000 \\times 16 \\times 60 = 1.92 \\times 10^6$, or 1.92 million each minute. Such a cell needs a very large ER."
+   },
+   "setup": {
+    "answer": "2000 * 16 * 60 / 10^6",
+    "mistakes": [
+     {
+      "expr": "2000 * 16 / 10^6",
+      "why": "That is for one second. There are 60 in a minute."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         2000,
+         16,
+         60
+        ]
+       },
+       1000000.0
+      ]
+     },
+     "prob": false,
+     "tol": 0.03
+    }
+   }
+  },
+  {
+   "id": "cel-er-quality-control-15",
+   "unit": "protein-sorting",
+   "topic": "er-quality-control",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The sensor PERK puts a phosphate on the initiation factor eIF2 during ER stress. Why does this help the cell?",
+   "options": [
+    "It makes ribosomes work faster, so more chaperones are made",
+    "It destroys the mRNA of secreted proteins",
+    "It lowers the flow of new proteins into the ER",
+    "It opens the translocon so that proteins can leave"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A few mRNAs with special start regions are translated better at this time, among them one for a factor that turns on helpful genes.",
+    "options": [
+     "Phosphate on eIF2 slows the start of translation.",
+     "This arm acts on the start of translation, not by destroying all mRNA.",
+     "Right: fewer new chains arrive while the ER works through what it has.",
+     "The path out is ERAD, and PERK does not open it."
+    ]
+   }
+  },
+  {
+   "id": "cel-er-quality-control-16",
+   "unit": "protein-sorting",
+   "topic": "er-quality-control",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about the unfolded protein response.",
+   "why": {
+    "correct": "Less load, more help, and a last resort."
+   },
+   "specific": {
+    "frame": "At first it ___ general translation and ___ the genes for chaperones. If the stress lasts too long, the cell may ___.",
+    "slots": {
+     "a": {
+      "label": "Translation",
+      "options": [
+       "slows",
+       "speeds up"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "More new protein would add to the problem."
+      }
+     },
+     "b": {
+      "label": "Chaperone genes",
+      "options": [
+       "turns on",
+       "turns off"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "More chaperones are needed, so their genes are turned on."
+      }
+     },
+     "c": {
+      "label": "Long stress",
+      "options": [
+       "be made to die",
+       "double its DNA"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Copying DNA would do nothing for unfolded protein."
+      }
+     }
+    },
+    "model": "At first it slows general translation and turns on the genes for chaperones. If the stress lasts too long, the cell may be made to die."
+   }
+  },
+  {
+   "id": "cel-er-quality-control-17",
+   "unit": "protein-sorting",
+   "topic": "er-quality-control",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Cells get tunicamycin. Which results would you expect for a glycoprotein that is normally secreted? Select all that apply.",
+   "options": [
+    "New copies run smaller on a gel",
+    "New copies stay in the cytosol, because SRP needs sugar",
+    "Less of it is secreted, and more is held in the ER",
+    "Copies made before the treatment lose their sugars"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Compare with cells that got the solvent alone, for the same length of time.",
+    "options": [
+     "Right: the sugar blocks of 2.5 kDa each are missing.",
+     "SRP reads the hydrophobic signal. Sugars come later.",
+     "Right: many glycoproteins fold poorly without their sugars.",
+     "The compound blocks the making of new blocks. It does not remove old ones."
+    ]
+   }
+  }
+ ]
+}

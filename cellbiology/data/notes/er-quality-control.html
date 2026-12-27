@@ -1,0 +1,53 @@
+<p>Most people with cystic fibrosis carry at least one copy of a variant called F508del. It takes one phenylalanine out of CFTR, a chloride channel of 1,480 amino acids. In cells grown at body temperature, almost none of this CFTR reaches the surface. Grow the same cells at 27 °C, and some does, and it lets chloride through. So the main problem is not a dead channel. The channel folds poorly, and the ER does not let it go.</p>
+
+<h2>Help with folding</h2>
+<p>The inside of the ER is a good place to fold. It has several kinds of helpers.</p>
+<ul>
+<li><b>BiP</b> is the Hsp70 of the ER. It binds hydrophobic stretches that should be hidden and lets go with the help of ATP.</li>
+<li>Enzymes form <b>disulfide bonds</b> between cysteines and swap the wrong ones. This works because the ER is more oxidizing than the cytosol.</li>
+<li><b>Calnexin</b> and its soluble partner calreticulin bind proteins through their sugars.</li>
+</ul>
+<p>The sugar part is clever. The block of 14 sugars ends in three glucoses. Two are removed at once. While the third is still there, calnexin holds the protein. Then the third is removed, and the protein is let go. If it has folded, it leaves. If not, a sensor enzyme puts one glucose back, and calnexin holds it again. Each trip gives it another chance.</p>
+<figure id="fig-paths" data-fig="er-quality-control-paths"><figcaption>The red sugar is a glucose. It says "not ready". The sensor enzyme adds it only to proteins that are not folded.</figcaption></figure>
+
+<h2>When folding fails: ERAD</h2>
+<p>A protein cannot keep trying forever. Other enzymes slowly trim mannoses from the same sugar block. A protein that stays too long loses several of them, and that marks it for <b>ER-associated degradation</b> (ERAD). It is passed back through the membrane into the cytosol, tagged with ubiquitin and broken down by a proteasome.</p>
+<div class="worked">
+<p><b>Worked problem: find the path of loss.</b> A mutant protein of the ER is labeled for 10 minutes. After 90 minutes, 25% of the label is left. With a proteasome inhibitor 90% is left. With a blocker of lysosomes 26% is left. How fast is the loss, and by which path?</p>
+<p><b>1. Find the half-life.</b> 25% is one half of one half, so two half-lives fit into 90 minutes. The half-life is 45 minutes.</p>
+<p><b>2. Compare the blockers.</b> The lysosome blocker does nothing. The proteasome inhibitor stops the loss.</p>
+<p><b>3. Conclude.</b> The protein leaves the ER and is broken down in the cytosol, which fits ERAD.</p>
+<p><b>4. Name a missing control.</b> Follow a well-folded protein with the inhibitor too, to see that it does not simply upset the whole cell.</p>
+</div>
+
+<h2>Calling for help: the unfolded protein response</h2>
+<p>If unfolded protein piles up, the cell is in <b>ER stress</b>. Three sensors in the ER membrane notice, and together they start the <b>unfolded protein response</b> (UPR).</p>
+<table class="compare">
+<thead><tr><th>Sensor</th><th>What it does</th><th>Result</th></tr></thead>
+<tbody>
+<tr><th>IRE1</th><td>Cuts 26 nucleotides out of XBP1 mRNA in the cytosol</td><td>A strong gene regulator is made: more chaperones, ERAD and lipid</td></tr>
+<tr><th>PERK</th><td>Puts a phosphate on eIF2</td><td>Most translation slows, so fewer proteins arrive</td></tr>
+<tr><th>ATF6</th><td>Travels to the Golgi and is cut there</td><td>The freed part goes to the nucleus and turns on genes such as the one for BiP</td></tr>
+</tbody>
+</table>
+<figure id="fig-ire1" data-fig="er-quality-control-ire1"><figcaption>One way to turn IRE1 on. BiP letting go and unfolded protein binding to IRE1 itself may both play a part.</figcaption></figure>
+<p>Because 26 is not a multiple of 3, taking out these nucleotides changes the reading frame. The new frame adds a strong activation domain to the XBP1 protein. This splicing happens in the cytosol and does not use the spliceosome.</p>
+<p>The response is useful in healthy cells as well. Cells that become antibody factories need it to build a large ER. If the stress does not end, though, the same sensors can lead the cell to its death.</p>
+<div class="worked">
+<p><b>Worked problem: read the alarm.</b> Cells get tunicamycin, which blocks N-linked sugars. PCR across the splice region of XBP1 gives bands of 300 and 274 base pairs. At 0 hours 95% is in the upper band, and at 4 hours 20% is. What does this show?</p>
+<p><b>1. Name the bands.</b> $300 - 274 = 26$, so the lower band is the spliced form.</p>
+<p><b>2. Read the change.</b> Spliced mRNA rises from 5% to 80%. IRE1 is active.</p>
+<p><b>3. Explain why.</b> Without sugars, many new proteins cannot use calnexin and fold poorly.</p>
+<p><b>4. Ask for controls.</b> Cells with the solvent alone should stay near 5%. Cells without IRE1 should stay near 0% even with tunicamycin.</p>
+</div>
+
+<h2>When inspection is too strict</h2>
+<p>F508del CFTR shows that a protein can fail inspection and still be of use. Drugs called correctors help it fold and reach the surface. Others, called potentiators, hold the channel open once it is there. Many people with cystic fibrosis now take two correctors and one potentiator together, a combination approved in the United States in 2019.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Placing the proteasome in the ER.</b> It is in the cytosol and the nucleus. The protein has to come out.</li>
+<li><b>Calling the UPR a breakdown path.</b> It is a signal. ERAD is the breakdown path, and the UPR makes more of its parts.</li>
+<li><b>Mixing up the two splicing systems.</b> XBP1 mRNA is cut by IRE1 in the cytosol.</li>
+<li><b>Thinking that tunicamycin removes sugars.</b> It keeps new ones from being added.</li>
+</ul>
