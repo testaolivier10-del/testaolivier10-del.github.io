@@ -1,0 +1,689 @@
+{
+ "stimuli": {
+  "bacterial-cell-walls-s1": {
+   "kind": "quantitative",
+   "title": "Enzyme and salt",
+   "text": "Lysozyme cuts the sugar chains of the wall. EDTA takes away the calcium and magnesium ions that hold the outer membrane together. A cloudy culture turns clear when its cells burst. All of the cells are put in plain water unless the table says something else.",
+   "invented": true,
+   "table": {
+    "caption": "Cloudiness after 20 minutes (invented data for practice)",
+    "cols": [
+     "Species",
+     "Treatment",
+     "Cloudiness left (%)"
+    ],
+    "rows": [
+     [
+      "Gram-positive",
+      "None",
+      "99"
+     ],
+     [
+      "Gram-positive",
+      "Lysozyme",
+      "6"
+     ],
+     [
+      "Gram-positive",
+      "Lysozyme, in 0.5 M sucrose",
+      "96"
+     ],
+     [
+      "Gram-negative",
+      "Lysozyme",
+      "94"
+     ],
+     [
+      "Gram-negative",
+      "EDTA",
+      "91"
+     ],
+     [
+      "Gram-negative",
+      "Lysozyme and EDTA",
+      "9"
+     ]
+    ]
+   }
+  },
+  "bacterial-cell-walls-s2": {
+   "kind": "quantitative",
+   "title": "Pressure on the wall",
+   "text": "At 37 °C, the pressure in atm is 25.4 times the difference in dissolved matter between inside and outside, in mol per liter. This cell holds 0.32 mol/L of dissolved matter.",
+   "invented": true,
+   "table": {
+    "caption": "Three surroundings (invented data for practice)",
+    "cols": [
+     "Liquid around the cell",
+     "Dissolved matter (mol/L)"
+    ],
+    "rows": [
+     [
+      "Fresh water",
+      "0.00"
+     ],
+     [
+      "Broth",
+      "0.22"
+     ],
+     [
+      "Sea water",
+      "1.1"
+     ]
+    ]
+   }
+  },
+  "bacterial-cell-walls-s3": {
+   "kind": "quantitative",
+   "title": "What is in the envelope?",
+   "text": "Four pure cultures are analyzed. The table shows what each envelope contains.",
+   "invented": true,
+   "table": {
+    "caption": "Envelopes of four cultures (invented data for practice)",
+    "cols": [
+     "Culture",
+     "Peptidoglycan (% of envelope dry mass)",
+     "Also found"
+    ],
+    "rows": [
+     [
+      "1",
+      "60",
+      "Teichoic acids"
+     ],
+     [
+      "2",
+      "7",
+      "A second membrane"
+     ],
+     [
+      "3",
+      "0",
+      "Sterols in the membrane"
+     ],
+     [
+      "4",
+      "20",
+      "Very long waxy fatty acids"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-bacterial-cell-walls-1",
+   "unit": "prokaryotic-cells",
+   "topic": "bacterial-cell-walls",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is peptidoglycan made of?",
+   "options": [
+    "Sheets of protein tied together by fats",
+    "Sugar chains tied by short peptides",
+    "Long chains of glucose, as in plant walls",
+    "Two layers of lipids with proteins in them"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The sugars NAG and NAM take turns along each chain, and the peptides hang from NAM.",
+    "options": [
+     "It holds no fat, and its long chains are sugars.",
+     "Right: \"peptido\" for the short peptides and \"glycan\" for the sugar chains.",
+     "That is cellulose, which has no peptides.",
+     "That is a membrane."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-cell-walls-2",
+   "unit": "prokaryotic-cells",
+   "topic": "bacterial-cell-walls",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does lysozyme alone hardly affect the gram-negative species?",
+   "stimulus": "bacterial-cell-walls-s1",
+   "options": [
+    "Its wall is made of protein and not of sugars",
+    "Its wall is too thick for the enzyme to cut",
+    "Its outer membrane keeps the enzyme out",
+    "It makes no turgor pressure in plain water"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Compare the last three rows: neither treatment does much alone, and together they clear the culture.",
+    "options": [
+     "Both species have peptidoglycan. With EDTA the enzyme works well.",
+     "The gram-negative wall is the thin one.",
+     "Right: once EDTA loosens that membrane, the same enzyme bursts the cells.",
+     "It bursts when the wall is cut, so there is pressure."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-cell-walls-3",
+   "unit": "prokaryotic-cells",
+   "topic": "bacterial-cell-walls",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What happened to the gram-positive cells in lysozyme and sucrose?",
+   "stimulus": "bacterial-cell-walls-s1",
+   "options": [
+    "They lost the wall but did not burst",
+    "They kept the wall, since sucrose blocks lysozyme",
+    "They burst, and the sucrose made the liquid cloudy",
+    "They grew faster because of the added sugar"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Such a cell without its wall is called a protoplast. Lysozyme cuts the wall. Water does the bursting.",
+    "options": [
+     "Right: sugar outside balances the matter inside, so little water flows in. The bare cells turn round and stay whole.",
+     "Then moving them to water would not harm them. In fact such cells burst at once.",
+     "Dissolved sucrose is clear.",
+     "20 minutes is short, and 96% is no increase."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-cell-walls-4",
+   "unit": "prokaryotic-cells",
+   "topic": "bacterial-cell-walls",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The round cells from the sucrose tube are moved into plain water. What happens?",
+   "stimulus": "bacterial-cell-walls-s1",
+   "options": [
+    "They shrink, since water leaves them",
+    "They stay round and whole",
+    "They turn back into rods at once",
+    "They swell and burst"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The wall is what lets a bacterium live in fresh water.",
+    "options": [
+     "Water flows toward the dissolved matter, which is now inside.",
+     "That needed sucrose outside to balance the inside.",
+     "A cell needs time and enzymes to build a new wall.",
+     "Right: water flows in and there is no wall to hold the membrane."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-cell-walls-5",
+   "unit": "prokaryotic-cells",
+   "topic": "bacterial-cell-walls",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many times more cloudiness was lost with lysozyme and EDTA than you would expect from adding their separate losses?",
+   "stimulus": "bacterial-cell-walls-s1",
+   "why": {
+    "correct": "Alone they took away 6 and 9 points, 15 together. Combined they took away 91, and $\\frac{91}{15} = 6.1$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        100,
+        9
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          100,
+          94
+         ]
+        },
+        {
+         "fn": "sub",
+         "args": [
+          100,
+          91
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        9,
+        {
+         "fn": "add",
+         "args": [
+          94,
+          91
+         ]
+        }
+       ]
+      },
+      "why": "You used what is left. Turn each number into a loss first: 100 minus the value."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-cell-walls-6",
+   "unit": "prokaryotic-cells",
+   "topic": "bacterial-cell-walls",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the turgor pressure in fresh water, in atm?",
+   "stimulus": "bacterial-cell-walls-s2",
+   "why": {
+    "correct": "$25.4 \\times (0.32 - 0) = 8.1$ atm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      25.4,
+      0.32
+     ]
+    },
+    "prob": false,
+    "unit": "atm",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.32,
+        25.4
+       ]
+      },
+      "why": "You divided. The pressure is 25.4 times the difference."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-cell-walls-7",
+   "unit": "prokaryotic-cells",
+   "topic": "bacterial-cell-walls",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the turgor pressure in broth, in atm. Then give the number.",
+   "stimulus": "bacterial-cell-walls-s2",
+   "why": {
+    "correct": "$25.4 \\times 0.10 = 2.5$ atm."
+   },
+   "setup": {
+    "answer": "25.4 * (0.32 - 0.22)",
+    "mistakes": [
+     {
+      "expr": "25.4 * (0.32 + 0.22)",
+      "why": "What counts is the difference between inside and outside, so subtract."
+     },
+     {
+      "expr": "25.4 * 0.22",
+      "why": "That uses the outside alone. Take the inside minus the outside."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       25.4,
+       {
+        "fn": "sub",
+        "args": [
+         0.32,
+         0.22
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "atm",
+     "askUnit": false,
+     "tol": 0.05
+    }
+   }
+  },
+  {
+   "id": "mbi-bacterial-cell-walls-8",
+   "unit": "prokaryotic-cells",
+   "topic": "bacterial-cell-walls",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The cell is moved from broth into sea water, and it cannot adjust. What happens?",
+   "stimulus": "bacterial-cell-walls-s2",
+   "options": [
+    "Water rushes in and the wall bursts",
+    "Water leaves and the cell shrinks",
+    "Nothing, since the wall blocks the water",
+    "Salt dissolves the peptide bonds of the wall"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "That is how salting keeps many microbes from growing on food.",
+    "options": [
+     "Water flows toward more dissolved matter, and here that is outside.",
+     "Right: there is less dissolved matter inside than outside, so the membrane pulls away from the wall and stops growing.",
+     "The mesh is full of holes. Water passes freely.",
+     "Salt does not cut those bonds."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-cell-walls-9",
+   "unit": "prokaryotic-cells",
+   "topic": "bacterial-cell-walls",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which culture will be purple after a careful gram stain of young cells?",
+   "stimulus": "bacterial-cell-walls-s3",
+   "options": [
+    "Culture 1",
+    "Culture 2",
+    "Culture 3",
+    "Culture 4"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Teichoic acids are found in gram-positive bacteria, so they are a clue on their own.",
+    "options": [
+     "Right: a thick mesh with teichoic acids is a gram-positive wall.",
+     "Little peptidoglycan and a second membrane mean gram-negative.",
+     "It has no wall to hold the dye.",
+     "A waxy wall takes the gram dyes poorly."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-cell-walls-10",
+   "unit": "prokaryotic-cells",
+   "topic": "bacterial-cell-walls",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Penicillin stops the enzymes that make cross-links in peptidoglycan. Which culture will it not harm?",
+   "stimulus": "bacterial-cell-walls-s3",
+   "options": [
+    "Culture 1",
+    "Culture 2",
+    "Culture 3",
+    "Culture 4"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "<i>Mycoplasma</i> is such a microbe. Infections with it need drugs with another target.",
+    "options": [
+     "Its wall is mostly peptidoglycan.",
+     "Its thin wall also needs cross-links. The drug may reach it less easily, but the target is there.",
+     "Right: it makes no peptidoglycan, so the drug has nothing to act on.",
+     "It has peptidoglycan with cross-links under the wax."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-cell-walls-11",
+   "unit": "prokaryotic-cells",
+   "topic": "bacterial-cell-walls",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the identification of culture 4.",
+   "stimulus": "bacterial-cell-walls-s3",
+   "why": {
+    "correct": "Structure predicts the stain, and the stain is a quick way to see the structure."
+   },
+   "specific": {
+    "frame": "The waxy fatty acids are ___. They point to the genus ___, and the right stain is ___.",
+    "slots": {
+     "a": {
+      "label": "Fatty acids",
+      "options": [
+       "mycolic acids",
+       "teichoic acids"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Those are charged chains in gram-positive walls. They are not waxy."
+      }
+     },
+     "b": {
+      "label": "Genus",
+      "options": [
+       "<i>Mycobacterium</i>",
+       "<i>Mycoplasma</i>",
+       "<i>Escherichia</i>"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The names look alike, but <i>Mycoplasma</i> has no wall.",
+       "2": "It is gram-negative and has no such wax."
+      }
+     },
+     "c": {
+      "label": "Stain",
+      "options": [
+       "the acid-fast stain",
+       "a negative stain"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That shows the outline of a cell. It does not detect wax."
+      }
+     }
+    },
+    "model": "The waxy fatty acids are mycolic acids. They point to <i>Mycobacterium</i>, and the right stain is the acid-fast stain."
+   }
+  },
+  {
+   "id": "mbi-bacterial-cell-walls-12",
+   "unit": "prokaryotic-cells",
+   "topic": "bacterial-cell-walls",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements compare gram-positive and gram-negative envelopes correctly? Select all that apply.",
+   "options": [
+    "Both have a cell membrane under the wall",
+    "The gram-negative wall is the thicker one",
+    "Teichoic acids lie in the gram-negative periplasm",
+    "Peptidoglycan is found in both of them"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Count the layers from the inside out: membrane, wall, and then a second membrane or not.",
+    "options": [
+     "Right: every cell has one. Gram-negative bacteria have another one outside the wall.",
+     "Not right: it is a few nm thick. The gram-positive wall is about 20 to 80 nm.",
+     "Not right: they belong to gram-positive walls.",
+     "Right: thick in one and thin in the other."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-cell-walls-13",
+   "unit": "prokaryotic-cells",
+   "topic": "bacterial-cell-walls",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "One NAG and NAM pair is 1.0 nm long. How many pairs does a sugar chain need to go once around a rod that is 0.80 µm wide? The distance around is π times the width.",
+   "why": {
+    "correct": "$\\pi \\times 800 = 2510$ nm, so about 2,500 pairs. Real chains are much shorter, so many of them share the way around."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3.141592653589793,
+      800
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 800,
+      "why": "That is the width in nm. The distance around is π times the width."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        3.141592653589793,
+        0.8
+       ]
+      },
+      "why": "You left the width in µm. Turn 0.80 µm into 800 nm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-cell-walls-14",
+   "unit": "prokaryotic-cells",
+   "topic": "bacterial-cell-walls",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An enzyme cuts all the peptide cross-links and leaves the sugar chains whole. What happens to a cell in fresh water?",
+   "options": [
+    "Nothing, since the sugar chains hold the pressure",
+    "It turns gram-negative, with a second membrane",
+    "It shrinks, since the wall no longer pulls on it",
+    "It bursts, since loose chains slide apart"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Cutting the chains, as lysozyme does, or losing the ties, as with penicillin, ends in the same way.",
+    "options": [
+     "Loose chains slide apart. Only ties between them make a mesh.",
+     "Losing a structure does not build another one.",
+     "The wall does not pull in. It holds against a push from inside.",
+     "Right: the strength lies in the chains and the ties together."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-cell-walls-15",
+   "unit": "prokaryotic-cells",
+   "topic": "bacterial-cell-walls",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is peptidoglycan a good target for drugs?",
+   "options": [
+    "It is found on the outside of human cells",
+    "Bacteria need it, and human cells have none",
+    "It is the same in bacteria, fungi and viruses",
+    "It is made just once in the life of a cell"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The best targets are parts that the microbe needs and that we do not have.",
+    "options": [
+     "Then drugs against it would harm the patient.",
+     "Right: a drug can block it with little direct harm to our cells.",
+     "Fungi have other walls, and viruses have none.",
+     "A growing cell builds it all the time."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-cell-walls-16",
+   "unit": "prokaryotic-cells",
+   "topic": "bacterial-cell-walls",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "On a micrograph marked 45,000×, the wall of a young cell is 1.8 mm thick. How thick is the real wall, in nm?",
+   "why": {
+    "correct": "1.8 mm is 1,800,000 nm, and $\\frac{1800000}{45000} = 40$ nm. That fits a gram-positive wall."
+   },
+   "numeric": {
+    "from": {
+     "fn": "realSize",
+     "args": [
+      1800000,
+      45000
+     ]
+    },
+    "prob": false,
+    "unit": "nm",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 0.04,
+      "why": "That is in µm. Multiply by 1,000 for nm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-cell-walls-17",
+   "unit": "prokaryotic-cells",
+   "topic": "bacterial-cell-walls",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Penicillin clears most bacteria from a patient's urine, but a few survive as soft round cells without a wall. Why can such cells last in urine and not in tap water?",
+   "options": [
+    "Urine holds much dissolved matter",
+    "Urine has the enzymes that build walls",
+    "Urine has no water that could enter",
+    "Urine removes penicillin from the cells"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The surroundings decide whether a bare cell can live.",
+    "options": [
+     "Right: it balances the inside of the cell, so little water flows in. In tap water they would burst.",
+     "The enzymes come from the bacterium, not from urine.",
+     "Urine is mostly water. What counts is what is dissolved in it.",
+     "The cells survive because the lost wall is not needed there."
+    ]
+   }
+  }
+ ]
+}
