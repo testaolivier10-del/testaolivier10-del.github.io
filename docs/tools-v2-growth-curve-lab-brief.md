@@ -2,7 +2,7 @@
 
 Status file for `microbiology/tools/growth-curve-lab.html` (Chapter 6, topic growth-curve, also listed under
 generation-time; free, the first tool of the course). Standard: `docs/tools-v2-standard.md`. Pattern:
-`genetics/assets/tools/chi-square-lab.js`. Built 2026-12-27. Independent review: not done yet.
+`genetics/assets/tools/chi-square-lab.js`. Built 2026-12-27. Independent review: PASS 2026-12-27 (below).
 
 ## The one main idea
 **Steady doubling makes a straight line on a log scale; the line bends when food runs out or a drug acts.**
@@ -33,7 +33,7 @@ One closed flask, stepped every 0.01 h; equations at the top of `math/growth-cur
 | Food at half speed | 5 × 10⁵ cells' worth, about 0.3 mg glucose per L | Chosen low for a clean bend. BioNumbers 111049 gives 77 to 99 mg/L and says reports span over three orders of magnitude |
 | Bursting drug | Kills in proportion to the growth rate; nothing without growth | Tuomanen 1986, PubMed 3534137 (abstract, by a summary). The factor 2 is ours |
 | Kills every cell | Tenfold each hour, growing or not | Ours, for illustration |
-| Cloudiness | OD 1 is about 8 × 10⁸ cells per mL, 5 cm of broth | Textbook value from memory, not looked up; clear below 10⁷ as in the notes |
+| Cloudiness | OD 1 is about 8 × 10⁸ cells per mL, 5 cm of broth | Agilent's OD600 calculator (8 × 10⁸); BioNumbers 104831 measured 7 × 10⁸ (MG1655 in LB, Sezonov 2007). It varies by instrument and strain; clear below 10⁷ as in the notes |
 Organism: a harmless laboratory strain of *E. coli*. No drug doses, no pathogen.
 
 ## Checks run (2026-12-27)
@@ -47,6 +47,16 @@ Organism: a harmless laboratory strain of *E. coli*. No drug doses, no pathogen.
 - No cover in `assets/covers/tools/microbiology/` (outside the builder's files), so the Tools page card shows no picture.
 - No real phone, no screen reader program, no students. On a phone the question stands above the picture, as the frame does it.
 - The close up shows about the same number of cells at any count; only "?" says so.
+
+## Independent review (2026-12-27): PASS
+- **Science:** the flask stepped again with a separate solver at 1/10 of the step (45 setups, 4 times each): within 0.03 on the log scale.
+  300 problems each of measure, count and lag solved again: no differences. Cloudiness value now has a source (table above).
+- **Fixed:** "?" now says the killing speeds are made up; a living count under 100 ran along the axis as a flat line (it now leaves
+  the graph, labeled "living: under 100"); the key said "dead" before a death phase question was answered; on a phone the key
+  covered the card behind the flask; at 320 the count card covered the close up.
+- **Driven:** keys on all four knobs (Home, End, arrows, Page keys), a mouse drag with motion on, a touch drag at 320, 390 and 844 by 390;
+  all five problem types wrong then right (typed ones also blank) at 390 light, and 390, 768 and 1440 dark. No page errors, no sideways scroll.
+- **Not checked:** a real phone, a screen reader, frame times, the Test yourself finished cards by eye at 768 and 1440 in light.
 
 ## Files
 `microbiology/assets/tools/growth-curve-lab.js`, `.css`, `math/growth-curve-lab.js` (`MbiMath.growthCurveLab`),

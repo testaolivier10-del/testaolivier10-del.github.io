@@ -70,7 +70,8 @@
     var m = measure(at(c, lo).L, at(c, hi).L, hi - lo);
     return lo >= c.o.lag - 0.05 && (c.stat == null || hi <= c.stat + 0.05) && Math.abs(m.g / c.o.g - 1) < 0.04;
   }
-  /* Light through about 5 cm of culture; an optical density of 1 (1 cm) is about 8 x 10^8 E. coli cells per mL. */
+  /* Light through about 5 cm of culture; an optical density of 1 (1 cm) is about 8 x 10^8 E. coli cells per mL
+     (Agilent's calculator; BioNumbers 104831 measured 7 x 10^8 in LB). */
   function cloud(W){ return 1 - Math.pow(10, -W * 5 / 8e8); }
 
   /* ---- words */

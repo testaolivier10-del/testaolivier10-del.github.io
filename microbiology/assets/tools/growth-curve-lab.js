@@ -110,7 +110,7 @@
         g.s2 = Math.min(H * 0.34, g.LW * 0.44); g.x2 = [g.LW * 0.27, g.LW * 0.73];
       } else {
         g.LW = W; g.TH = g.pair ? 190 : g.two ? 194 : 6; g.P = [6, g.TH, W - 12, H - g.TH - 6]; g.bench = 146; g.base = 174; g.fh = !S.q && st.tab === 'drug' ? 122 : 150; g.fx = Math.max(76, W * 0.19); g.R = clamp(W * 0.145, 48, 72); g.lx = W * 0.515; g.ly = g.R + 12;
-        g.key = [g.lx, g.ly + g.R + 6]; g.read = [W * 0.83, 64];
+        g.key = [Math.max(g.lx, g.fx + g.fh * 0.42 + 90), g.ly + g.R + 6]; g.read = [W < 350 ? W - 52 : W * 0.83, 64]; // the key stays clear of the card behind the flask
       }
       var ml = g.wide ? 74 : 54;
       g.x0 = g.P[0] + ml; g.x1 = g.P[0] + g.P[2] - (g.wide ? 26 : 16); g.y0 = g.P[1] + (g.wide ? 50 : 44); g.y1 = g.P[1] + g.P[3] - (g.wide ? 48 : 42);
@@ -129,8 +129,9 @@
       fitHeight(); var W = Math.round(scene.clientWidth), H = Math.round(scene.clientHeight);
       if(W < 240 || H < 200) return;
       if(!force && G && G.W === W && G.H === H) return;
-      G = geo(W, H); svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('width', W); svg.setAttribute('height', H); scene.classList.toggle('is-narrow', !G.wide);
-      loupe.hidden = key.hidden = read.hidden = !G.pair; sheet.hidden = !G.two;
+      G = geo(W, H); svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('width', W); svg.setAttribute('height', H); scene.classList.toggle('is-narrow', !G.wide); scene.classList.toggle('is-tiny', W < 350);
+      loupe.hidden = read.hidden = !G.pair; key.hidden = !G.pair || !!(S.q && S.q.p.type === 'phase' && !S.q.done); // "dead" in the key would give the phase away
+      sheet.hidden = !G.two;
       loupe.style.cssText = 'left:' + f1(G.lx - G.R) + 'px;top:' + f1(G.ly - G.R) + 'px;width:' + f1(2 * G.R) + 'px;height:' + f1(2 * G.R) + 'px';
       key.style.left = f1(G.key[0]) + 'px'; key.style.top = f1(G.key[1]) + 'px'; read.style.left = f1(G.read[0]) + 'px'; read.style.top = f1(G.read[1]) + 'px';
       sheet.style.width = (G.wide ? G.LW - 34 : G.W - 14) + 'px'; sheet.style.left = (G.wide ? 17 : 7) + 'px'; sheet.style.top = (G.wide ? 14 : 6) + 'px';
@@ -178,7 +179,8 @@
     }
     function line(arr, a, b){
       var d = '', i0 = Math.ceil(a / st.T * NS - 1e-6), i1 = Math.floor(b / st.T * NS + 1e-6), i;
-      function p(t, v){ d += (d ? 'L' : 'M') + f1(xo(t)) + ' ' + f1(yo(v)); }
+      var fl = D.lin > 0.5 ? 0 : Math.pow(10, st.lo) * 0.999, out = false; // a count under the paper leaves it: no flat line along the axis
+      function p(t, v){ if(out) return; if(v < fl){ out = true; if(!d) return; } d += (d ? 'L' : 'M') + f1(xo(t)) + ' ' + f1(yo(v)); }
       if(b <= a) return ''; p(a, val(arr, a)); for(i = i0; i <= i1; i++) p(i / NS * st.T, Math.pow(10, arr[i])); p(b, val(arr, b)); return d;
     }
     var TW = {}, tcx = document.createElement('canvas').getContext('2d');
@@ -231,7 +233,7 @@
         var xd = xo(st.at), tot = st.type === 'kill' || Math.abs(D.W[NS] - D.L[NS]) > 0.15;
         o = '<rect class="gc-dz" x="' + f1(xd) + '" y="' + f1(G.y0) + '" width="' + f1(G.x1 - xd) + '" height="' + f1(G.y1 - G.y0) + '"/><path class="gc-dl" d="M' + f1(xd) + ' ' + f1(G.y0 - 20) + 'V' + f1(G.y1) + '"/><path class="gc-nod" d="' + line(D.N, 0, st.T) + '"/>' + (tot ? '<path class="gc-tot" d="' + line(D.W, st.at, st.T) + '"/>' : '') +
           '<path class="gc-fut" d="' + line(D.L, st.t, st.T) + '"/><path class="gc-liv" d="' + line(D.L, 0, st.t) + '"/>' + drop(st.t, cur.L) +
-          ends(Math.abs(D.N[NS] - D.L[NS]) < 0.12 ? [{ y: yo(val(D.L, st.T)), t: 'with or without the drug', c: 'is-liv' }] : [{ y: Math.min(yo(val(D.N, st.T)), yo(val(D.N, st.T * 0.84))), t: 'no drug', c: 'is-nod' }, tot ? { y: yo(val(D.W, st.T)), t: G.wide ? 'living and dead' : 'all cells', c: 'is-tot' } : null, { y: yo(val(D.L, st.T)), t: 'living', c: 'is-liv' }]);
+          ends(Math.abs(D.N[NS] - D.L[NS]) < 0.12 ? [{ y: yo(val(D.L, st.T)), t: 'with or without the drug', c: 'is-liv' }] : [{ y: Math.min(yo(val(D.N, st.T)), yo(val(D.N, st.T * 0.84))), t: 'no drug', c: 'is-nod' }, tot ? { y: yo(val(D.W, st.T)), t: G.wide ? 'living and dead' : 'all cells', c: 'is-tot' } : null, { y: yo(val(D.L, st.T)), t: val(D.L, st.T) < Math.pow(10, st.lo) * 0.999 ? 'living: under ' + X.com(Math.pow(10, st.lo)) : 'living', c: 'is-liv' }]);
       }
       gCv.innerHTML = o;
       if(G.pair){ setCloud('f', cur.W); paintRead(); paintPip(); } else if(G.two){ setCloud('A', val(D.W, st.A)); setCloud('B', val(D.W, st.B)); paintSheet(); }
@@ -372,7 +374,7 @@
         '<h3 class="ls-title-l">The four phases</h3>' + T.dataTable(['Phase', 'Living cells', 'What is going on'], [['Lag', 'flat, low', 'Cells make enzymes, copy DNA and grow in size.'], ['Log', 'steady climb', 'Every cell doubles at the same steady rate.'], ['Stationary', 'flat, high', 'Food is short. Few divide, and about as many die.'], ['Death', 'falling', 'More cells die than form.']], 'Phases of the growth curve') +
         '<h3 class="ls-title-l">Three kinds of drug</h3>' + T.dataTable(['The drug', 'Living cells', 'The broth', 'For example'], [['stops growth', 'stay level', 'stays as cloudy as it was', 'many drugs that block ribosomes'], ['bursts growing cells', 'fall, but only if they were growing', 'clears', 'penicillin'], ['kills every cell', 'fall', 'stays cloudy: dead cells stay whole', 'some disinfectants']], 'How each drug bends the curve') + '<p>What a drug does also depends on the species and the dose. Here every dose is high enough to work.</p>' +
         '<h3 class="ls-title-l">Reading the picture</h3><p>The flask stands in front of a card with lines. Below about 10 million cells per mL the broth still looks clear, although the cells have been doubling for hours.</p><p>The close up shows what the cells are doing, not how many there are. It keeps about the same number in view, and it runs much faster than real time.</p>' +
-        '<h3 class="ls-title-l">What is simplified</h3><p>This is a computer model of one closed flask with a harmless laboratory strain of <i>E. coli</i>. The flask starts with 100,000 cells per mL and a 2 hour lag. Full broth can feed about 2 billion cells per mL, and here food is the only limit. In a real flask, oxygen or acid can end growth first.</p><p>How long each phase lasts differs a lot between species and conditions. Real bends are often more gradual. After a real drug a few cells often survive and may grow again. The graph stops at 100 cells per mL in “Add a drug”.</p>';
+        '<h3 class="ls-title-l">What is simplified</h3><p>This is a computer model of one closed flask with a harmless laboratory strain of <i>E. coli</i>. The flask starts with 100,000 cells per mL and a 2 hour lag. Full broth can feed about 2 billion cells per mL, and here food is the only limit. In a real flask, oxygen or acid can end growth first.</p><p>How long each phase lasts differs a lot between species and conditions. Real bends are often more gradual. How fast each drug kills here is made up to show the shape of the line. Real rates depend on the drug, the dose and the strain, and a few cells often survive and may grow again. The graph stops at 100 cells per mL in “Add a drug”.</p>';
     }
     ref.addEventListener('click', function(e){ if(e.target.closest('[data-how]')){ s.close(); setTimeout(startTour, 280); } });
 
