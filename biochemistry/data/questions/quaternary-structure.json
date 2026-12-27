@@ -1,0 +1,680 @@
+{
+ "stimuli": {
+  "quaternary-structure-s1": {
+   "kind": "quantitative",
+   "title": "How many chains?",
+   "text": "The mass of each protein is measured twice: as it is in the cell, and after a strong detergent has pulled all noncovalent contacts apart.",
+   "invented": true,
+   "table": {
+    "caption": "Masses before and after a detergent (invented data for practice)",
+    "cols": [
+     "Protein",
+     "Mass as it is (kDa)",
+     "Chains after the detergent (kDa)"
+    ],
+    "rows": [
+     [
+      "P",
+      "104",
+      "26"
+     ],
+     [
+      "Q",
+      "150",
+      "50 and 25, equal numbers"
+     ],
+     [
+      "R",
+      "62",
+      "62"
+     ],
+     [
+      "S",
+      "90",
+      "45"
+     ]
+    ]
+   }
+  },
+  "quaternary-structure-s2": {
+   "kind": "quantitative",
+   "title": "Taking a dimer apart",
+   "text": "An enzyme works only as a dimer of two equal chains. Four versions are tested at the same concentration.",
+   "invented": true,
+   "table": {
+    "caption": "Changes in a dimer (invented data for practice)",
+    "cols": [
+     "Version",
+     "In dimers (%)",
+     "Activity (%)"
+    ],
+    "rows": [
+     [
+      "Original",
+      "96",
+      "100"
+     ],
+     [
+      "Leucine to aspartate, where the chains touch",
+      "5",
+      "6"
+     ],
+     [
+      "Lysine to alanine, where the chains touch",
+      "71",
+      "75"
+     ],
+     [
+      "Serine to alanine, on the far side",
+      "96",
+      "99"
+     ]
+    ]
+   }
+  },
+  "quaternary-structure-s3": {
+   "kind": "quantitative",
+   "title": "Building a shell from one kind of chain",
+   "text": "The shell of a small virus is made of 60 equal subunits. Each subunit is a chain of 210 residues.",
+   "invented": true,
+   "table": {
+    "caption": "A simple virus shell (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Subunits in one shell",
+      "60"
+     ],
+     [
+      "Residues in each subunit",
+      "210"
+     ],
+     [
+      "Nucleotides needed to code for one residue",
+      "3"
+     ],
+     [
+      "Chance of a wrong residue at each place",
+      "1 in 10,000"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-quaternary-structure-1",
+   "unit": "protein-structure",
+   "topic": "quaternary-structure",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which proteins have a quaternary structure?",
+   "options": [
+    "Those with more than one domain",
+    "Those with both helices and sheets",
+    "Those made of two or more separate chains",
+    "Those that have reached their final, fully folded shape"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One chain: tertiary is the last level. Several chains: quaternary.",
+    "options": [
+     "Several domains can belong to one chain. That is tertiary structure.",
+     "That is a matter of secondary structure within one chain.",
+     "Right: quaternary structure is how the chains fit together.",
+     "A protein of one chain also has a final shape."
+    ]
+   }
+  },
+  {
+   "id": "bch-quaternary-structure-2",
+   "unit": "protein-structure",
+   "topic": "quaternary-structure",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many subunits does protein P have?",
+   "stimulus": "quaternary-structure-s1",
+   "why": {
+    "correct": "$\\frac{104}{26} = 4$, so P is a tetramer of equal chains."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      104,
+      26
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 26,
+      "why": "That is the mass of one chain. Divide the full mass by it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-quaternary-structure-3",
+   "unit": "protein-structure",
+   "topic": "quaternary-structure",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many chains does protein Q have in total?",
+   "stimulus": "quaternary-structure-s1",
+   "why": {
+    "correct": "One of each chain weighs 75 kDa, and $\\frac{150}{75} = 2$. So there are two of each, 4 chains in total."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "div",
+       "args": [
+        150,
+        {
+         "fn": "add",
+         "args": [
+          50,
+          25
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is the number of each kind. There are two kinds."
+     },
+     {
+      "value": 3,
+      "why": "Three chains of 50 would give 150, but then there is no room for the smaller chain."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-quaternary-structure-4",
+   "unit": "protein-structure",
+   "topic": "quaternary-structure",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What can you say about protein R?",
+   "stimulus": "quaternary-structure-s1",
+   "options": [
+    "It is a dimer of two equal chains of 31 kDa each",
+    "It is a single chain with no quaternary structure",
+    "It is not folded, because nothing came apart",
+    "It has many disulfide bonds that hold it as one"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Same mass before and after: one chain is the simplest reading.",
+    "options": [
+     "The detergent would have shown chains of 31 kDa.",
+     "Right: its mass is the same before and after.",
+     "The detergent test says nothing about whether it was folded before.",
+     "Possible, but nothing here shows it. One chain explains the data."
+    ]
+   }
+  },
+  {
+   "id": "bch-quaternary-structure-5",
+   "unit": "protein-structure",
+   "topic": "quaternary-structure",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Protein S is treated again, this time with the detergent and a reagent that breaks disulfide bonds. Now the chains weigh 22.5 kDa. What is protein S?",
+   "stimulus": "quaternary-structure-s1",
+   "options": [
+    "A dimer of two chains of 45 kDa",
+    "A tetramer held together just by noncovalent contacts",
+    "A single chain that was cut into four parts",
+    "Four chains, joined in pairs by disulfide bonds"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The detergent undoes noncovalent contacts. The reagent undoes disulfide bonds. Use both to see each kind.",
+    "options": [
+     "The 45 kDa piece still came apart when disulfide bonds were broken.",
+     "Then the detergent alone would have given chains of 22.5 kDa.",
+     "The reagent breaks S–S bonds and not peptide bonds.",
+     "Right: the pairs stay together in the detergent and separate when the S–S bonds are broken."
+    ]
+   }
+  },
+  {
+   "id": "bch-quaternary-structure-6",
+   "unit": "protein-structure",
+   "topic": "quaternary-structure",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the leucine probably do?",
+   "stimulus": "quaternary-structure-s2",
+   "options": [
+    "It is part of an oily patch between the two chains",
+    "It forms an ionic interaction with the other chain",
+    "It takes part directly in the reaction of the enzyme",
+    "It keeps each single chain from being cut by other enzymes"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Compare the two columns. If they fall together, losing the dimer is enough to explain the loss of activity.",
+    "options": [
+     "Right: a charge there ruins the contact, and the dimer falls apart.",
+     "Leucine has no charge. That role would fit the lysine.",
+     "Activity falls just as far as the share of dimers does, so the loss of the dimer explains it.",
+     "Nothing in the data is about being cut."
+    ]
+   }
+  },
+  {
+   "id": "bch-quaternary-structure-7",
+   "unit": "protein-structure",
+   "topic": "quaternary-structure",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The lysine lies across from a glutamate of the other chain. What would a high concentration of salt do to the original enzyme?",
+   "stimulus": "quaternary-structure-s2",
+   "options": [
+    "Nothing, because salt does not affect a protein as large as this",
+    "Raise the share of dimers to 100% by adding more charge",
+    "Lower the share of dimers somewhat, by weakening the pull between charges",
+    "Break up most of the dimers, because salt takes the chains of a protein apart"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The lysine version shows what the enzyme is like without this contact.",
+    "options": [
+     "Salt ions gather around charged side chains as well.",
+     "Salt ions weaken the pull between charges. They do not add to it.",
+     "Right: the ions screen the pair. The oily patch would still hold most dimers together.",
+     "The change that removed the lysine left 71% in dimers, so this contact is not the main one."
+    ]
+   }
+  },
+  {
+   "id": "bch-quaternary-structure-8",
+   "unit": "protein-structure",
+   "topic": "quaternary-structure",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The original enzyme is diluted 1000 times. What happens to the share in dimers?",
+   "stimulus": "quaternary-structure-s2",
+   "options": [
+    "It stays at 96%, because dilution does not change the protein",
+    "It falls, because single chains meet each other less often",
+    "It rises, because each chain has more room to find a partner",
+    "It stays the same, but each dimer works 1000 times more slowly"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Coming apart needs one dimer. Forming needs two chains to meet, and that depends on concentration.",
+    "options": [
+     "The balance between dimer and single chains depends on how often two chains meet.",
+     "Right: dimers fall apart as before, but they form more slowly.",
+     "More room makes partners harder to find.",
+     "Dilution does not slow down a dimer that is still intact."
+    ]
+   }
+  },
+  {
+   "id": "bch-quaternary-structure-9",
+   "unit": "protein-structure",
+   "topic": "quaternary-structure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many nucleotides of the virus genome code for this subunit? Leave out start and stop signals.",
+   "stimulus": "quaternary-structure-s3",
+   "why": {
+    "correct": "$210 \\times 3 = 630$ nucleotides. One short gene is enough for the whole shell."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      210,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        60,
+        210,
+        3
+       ]
+      },
+      "why": "That would be the length if the shell were one long chain. The same gene is used 60 times."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-quaternary-structure-10",
+   "unit": "protein-structure",
+   "topic": "quaternary-structure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What percent of the subunits are made without any wrong residue?",
+   "stimulus": "quaternary-structure-s3",
+   "why": {
+    "correct": "Each place is right with a chance of 0.9999, and there are 210 places: $0.9999^{210} = 0.979$, or 97.9%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          1,
+          0.0001
+         ]
+        },
+        210
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 99.99,
+      "why": "That is the chance for one residue. All 210 have to be right."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-quaternary-structure-11",
+   "unit": "protein-structure",
+   "topic": "quaternary-structure",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "If the shell were one chain of 12,600 residues, only about 28% of shells would be free of errors. Why is building from subunits better?",
+   "stimulus": "quaternary-structure-s3",
+   "options": [
+    "A faulty subunit can be left out, and little is lost",
+    "Subunits are made with fewer errors at each place",
+    "Short chains are free of wrong residues",
+    "Subunits are alike, so the virus can do without a gene for them"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Small parts, checked one at a time: less waste and a shorter genome.",
+    "options": [
+     "Right: one wrong residue spoils 210 residues of work, not 12,600.",
+     "The error rate at each place is the same in both cases.",
+     "About 2% of them do have one.",
+     "They need a gene, but only one short gene."
+    ]
+   }
+  },
+  {
+   "id": "bch-quaternary-structure-12",
+   "unit": "protein-structure",
+   "topic": "quaternary-structure",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A cell makes a normal and a faulty form of a chain in equal amounts. Four chains join at random into a tetramer, and one faulty chain is enough to spoil it. Write the setup for the share of tetramers that work. Then give it as a decimal.",
+   "why": {
+    "correct": "All four chains must be normal: $(1/2)^4 = 1/16 = 0.0625$. So half the chains are normal, but only about 6% of the tetramers work."
+   },
+   "setup": {
+    "answer": "(1/2)^4",
+    "mistakes": [
+     {
+      "expr": "1/2 * 4",
+      "why": "Four chains must all be normal, so multiply 1/2 by itself four times."
+     },
+     {
+      "expr": "1 - (1/2)^4",
+      "why": "That is the share of tetramers with at least one faulty chain."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pow",
+      "args": [
+       0.5,
+       4
+      ]
+     },
+     "prob": false,
+     "tol": 0.001
+    }
+   }
+  },
+  {
+   "id": "bch-quaternary-structure-13",
+   "unit": "protein-structure",
+   "topic": "quaternary-structure",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Describe the oxygen carrier of red blood cells, hemoglobin.",
+   "why": {
+    "correct": "It is written α<sub>2</sub>β<sub>2</sub>: two α chains and two β chains."
+   },
+   "specific": {
+    "frame": "Adult hemoglobin has ___ subunits of ___. They are held together mainly by ___.",
+    "slots": {
+     "a": {
+      "label": "Number",
+      "options": [
+       "four",
+       "two"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "There are two α chains and two β chains, four in all."
+      }
+     },
+     "b": {
+      "label": "Kinds",
+      "options": [
+       "two kinds",
+       "one kind"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The α chain and the β chain are similar but not the same."
+      }
+     },
+     "c": {
+      "label": "Held by",
+      "options": [
+       "noncovalent contacts",
+       "peptide bonds",
+       "disulfide bonds"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Peptide bonds link residues within a chain.",
+       "2": "No disulfide bonds link the chains of hemoglobin."
+      }
+     }
+    },
+    "model": "Adult hemoglobin has four subunits of two kinds. They are held together mainly by noncovalent contacts."
+   }
+  },
+  {
+   "id": "bch-quaternary-structure-14",
+   "unit": "protein-structure",
+   "topic": "quaternary-structure",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What can a protein gain by being made of several subunits? Select all that apply.",
+   "options": [
+    "Binding at one subunit can change the others",
+    "One short gene can give a large structure",
+    "The peptide bonds in each chain become stronger",
+    "A binding pocket can lie between two chains",
+    "Each subunit gets a new primary structure",
+    "The protein no longer depends on pH"
+   ],
+   "correct": [
+    0,
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Size, control and shared pockets are the main gains.",
+    "options": [
+     "Right: hemoglobin works this way, as a later chapter shows.",
+     "Right: the same chain is used many times.",
+     "Not right: assembly does not change peptide bonds.",
+     "Right: many enzymes use side chains of two subunits in one pocket.",
+     "Not right: the sequence is set when the chain is made.",
+     "Not right: charges at the contacts still change with pH."
+    ]
+   }
+  },
+  {
+   "id": "bch-quaternary-structure-15",
+   "unit": "protein-structure",
+   "topic": "quaternary-structure",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An oily patch on the surface of a single subunit is hidden in the tetramer. What would you expect if you kept the subunits apart?",
+   "options": [
+    "They would become more soluble than the tetramer",
+    "They would each unfold and turn into a long, stretched chain",
+    "They would form disulfide bonds through the patch",
+    "They would tend to stick to each other or to other proteins"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Hiding oily surface is what holds most subunits together.",
+    "options": [
+     "An oily patch in contact with water lowers solubility.",
+     "Some would become less stable, but the patch alone does not undo the fold.",
+     "Oily side chains do not form disulfide bonds.",
+     "Right: oily surface in water looks for something to cover it."
+    ]
+   }
+  },
+  {
+   "id": "bch-quaternary-structure-16",
+   "unit": "protein-structure",
+   "topic": "quaternary-structure",
+   "type": "numeric",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cell makes two kinds of chain, 1 and 2, that join freely into tetramers. How many different makeups are possible, if only the number of each kind counts?",
+   "why": {
+    "correct": "A tetramer can have 0, 1, 2, 3 or 4 chains of the first kind, and the rest are of the second. That makes 5."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      4,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "Count the tetramer with none of the first kind as well."
+     },
+     {
+      "value": 16,
+      "why": "That counts every order of the chains. Here only the numbers matter."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-quaternary-structure-17",
+   "unit": "protein-structure",
+   "topic": "quaternary-structure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Hemoglobin weighs 64 kDa, and each of its four subunits can bind one O<sub>2</sub>. How many µmol of O<sub>2</sub> can 3.2 mg of hemoglobin hold at most?",
+   "why": {
+    "correct": "3.2 mg is 3200 µg, and $\\frac{3200}{64000} = 0.050$ µmol of hemoglobin. Four O<sub>2</sub> each gives 0.20 µmol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      4,
+      {
+       "fn": "div",
+       "args": [
+        3200,
+        64000
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "µmol",
+    "askUnit": false,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "value": 0.05,
+      "why": "That is the amount of hemoglobin. Each molecule holds four O2."
+     }
+    ]
+   }
+  }
+ ]
+}
