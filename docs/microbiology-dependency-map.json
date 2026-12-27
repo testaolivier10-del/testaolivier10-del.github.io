@@ -2431,6 +2431,88 @@
    ]
   },
   {
+   "id": "ph-indicator",
+   "term": "pH indicator",
+   "aliases": [
+    "phenol red"
+   ],
+   "taughtIn": "biochemical-tests",
+   "dependsOn": []
+  },
+  {
+   "id": "catalase",
+   "term": "catalase",
+   "aliases": [
+    "catalase test"
+   ],
+   "taughtIn": "biochemical-tests",
+   "dependsOn": []
+  },
+  {
+   "id": "oxidase-test",
+   "term": "oxidase test",
+   "aliases": [
+    "oxidase-positive",
+    "oxidase-negative"
+   ],
+   "taughtIn": "biochemical-tests",
+   "dependsOn": [
+    "electron-transport-chain"
+   ]
+  },
+  {
+   "id": "indole-test",
+   "term": "indole test",
+   "aliases": [
+    "indole"
+   ],
+   "taughtIn": "biochemical-tests",
+   "dependsOn": []
+  },
+  {
+   "id": "methyl-red-test",
+   "term": "methyl red test",
+   "aliases": [
+    "methyl red"
+   ],
+   "taughtIn": "biochemical-tests",
+   "dependsOn": [
+    "mixed-acid-fermentation",
+    "ph-indicator"
+   ]
+  },
+  {
+   "id": "voges-proskauer-test",
+   "term": "Voges-Proskauer test",
+   "aliases": [
+    "Voges-Proskauer"
+   ],
+   "taughtIn": "biochemical-tests",
+   "dependsOn": [
+    "butanediol-fermentation"
+   ]
+  },
+  {
+   "id": "citrate-test",
+   "term": "citrate test",
+   "aliases": [],
+   "taughtIn": "biochemical-tests",
+   "dependsOn": [
+    "ph-indicator"
+   ]
+  },
+  {
+   "id": "urease",
+   "term": "urease",
+   "aliases": [
+    "urease test"
+   ],
+   "taughtIn": "biochemical-tests",
+   "dependsOn": [
+    "ph-indicator"
+   ]
+  },
+  {
    "id": "binary-fission",
    "term": "binary fission",
    "aliases": [],
@@ -2734,6 +2816,79 @@
    "dependsOn": [
     "sterilization",
     "alkylating-chemical"
+   ]
+  },
+  {
+   "id": "antimicrobial-drug",
+   "term": "antimicrobial drug",
+   "aliases": [
+    "antimicrobial drugs"
+   ],
+   "taughtIn": "selective-toxicity",
+   "dependsOn": []
+  },
+  {
+   "id": "selective-toxicity",
+   "term": "selective toxicity",
+   "aliases": [
+    "selectively toxic"
+   ],
+   "taughtIn": "selective-toxicity",
+   "dependsOn": [
+    "antimicrobial-drug"
+   ]
+  },
+  {
+   "id": "drug-target",
+   "term": "drug target",
+   "aliases": [
+    "drug targets"
+   ],
+   "taughtIn": "selective-toxicity",
+   "dependsOn": [
+    "antimicrobial-drug"
+   ]
+  },
+  {
+   "id": "therapeutic-index",
+   "term": "therapeutic index",
+   "aliases": [],
+   "taughtIn": "selective-toxicity",
+   "dependsOn": [
+    "selective-toxicity"
+   ]
+  },
+  {
+   "id": "narrow-spectrum",
+   "term": "narrow-spectrum",
+   "aliases": [
+    "narrow spectrum"
+   ],
+   "taughtIn": "selective-toxicity",
+   "dependsOn": [
+    "antimicrobial-drug"
+   ]
+  },
+  {
+   "id": "broad-spectrum",
+   "term": "broad-spectrum",
+   "aliases": [
+    "broad spectrum"
+   ],
+   "taughtIn": "selective-toxicity",
+   "dependsOn": [
+    "antimicrobial-drug"
+   ]
+  },
+  {
+   "id": "semisynthetic-drug",
+   "term": "semisynthetic drug",
+   "aliases": [
+    "semisynthetic"
+   ],
+   "taughtIn": "selective-toxicity",
+   "dependsOn": [
+    "antimicrobial-drug"
    ]
   },
   {

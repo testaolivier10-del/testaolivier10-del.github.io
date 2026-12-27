@@ -1,0 +1,725 @@
+{
+ "stimuli": {
+  "biochemical-tests-s1": {
+   "kind": "quantitative",
+   "title": "Two unknown rods",
+   "text": "A lab has two unknown gram-negative rods. The first four rows give the usual results for known species.",
+   "source": "Species rows: usual results in general microbiology references; some strains differ. Unknowns: invented for practice.",
+   "table": {
+    "caption": "Test results. All six are oxidase-negative",
+    "cols": [
+     "Culture",
+     "Lactose",
+     "Indole",
+     "Methyl red",
+     "Voges-Proskauer",
+     "Citrate",
+     "Urease",
+     "H<sub>2</sub>S"
+    ],
+    "rows": [
+     [
+      "<i>Escherichia coli</i>",
+      "+",
+      "+",
+      "+",
+      "−",
+      "−",
+      "−",
+      "−"
+     ],
+     [
+      "<i>Klebsiella pneumoniae</i>",
+      "+",
+      "−",
+      "−",
+      "+",
+      "+",
+      "+ (slow)",
+      "−"
+     ],
+     [
+      "<i>Salmonella enterica</i>",
+      "−",
+      "−",
+      "+",
+      "−",
+      "+",
+      "−",
+      "+"
+     ],
+     [
+      "<i>Proteus mirabilis</i>",
+      "−",
+      "−",
+      "+",
+      "varies",
+      "varies",
+      "+ (fast)",
+      "+"
+     ],
+     [
+      "Unknown 1",
+      "+",
+      "−",
+      "−",
+      "+",
+      "+",
+      "+ (slow)",
+      "−"
+     ],
+     [
+      "Unknown 2",
+      "−",
+      "−",
+      "+",
+      "−",
+      "+",
+      "−",
+      "+"
+     ]
+    ]
+   }
+  },
+  "biochemical-tests-s2": {
+   "kind": "quantitative",
+   "title": "A code from nine tests",
+   "text": "A small test strip has nine wells. In each group of three, a positive test scores 1, 2 or 4, as shown. The scores in a group are added, and the three sums make a three-digit code.",
+   "invented": true,
+   "table": {
+    "caption": "Strip for one culture (invented data for practice)",
+    "cols": [
+     "Group",
+     "Test",
+     "Score if positive",
+     "Result"
+    ],
+    "rows": [
+     [
+      "1",
+      "Lactose",
+      "1",
+      "+"
+     ],
+     [
+      "1",
+      "Gas from glucose",
+      "2",
+      "+"
+     ],
+     [
+      "1",
+      "Indole",
+      "4",
+      "+"
+     ],
+     [
+      "2",
+      "Voges-Proskauer",
+      "1",
+      "−"
+     ],
+     [
+      "2",
+      "Citrate",
+      "2",
+      "−"
+     ],
+     [
+      "2",
+      "Urease",
+      "4",
+      "−"
+     ],
+     [
+      "3",
+      "H<sub>2</sub>S",
+      "1",
+      "−"
+     ],
+     [
+      "3",
+      "Lysine use",
+      "2",
+      "+"
+     ],
+     [
+      "3",
+      "Motility",
+      "4",
+      "+"
+     ]
+    ]
+   }
+  },
+  "biochemical-tests-s3": {
+   "kind": "quantitative",
+   "title": "A tube with sugar and phenol red",
+   "text": "Three strains grow in tubes with a little glucose, plenty of peptides (short pieces of protein) and phenol red. The dye is yellow below about pH 6.8, red near 7.4 and pink above about 8.2.",
+   "invented": true,
+   "table": {
+    "caption": "pH in the tubes (invented data for practice)",
+    "cols": [
+     "Time (h)",
+     "Strain X (pH)",
+     "Strain Y (pH)",
+     "Strain Z (pH)"
+    ],
+    "rows": [
+     [
+      "0",
+      "7.4",
+      "7.4",
+      "7.4"
+     ],
+     [
+      "12",
+      "5.6",
+      "7.5",
+      "6.3"
+     ],
+     [
+      "24",
+      "5.4",
+      "7.9",
+      "6.9"
+     ],
+     [
+      "48",
+      "5.3",
+      "8.3",
+      "8.3"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-biochemical-tests-1",
+   "unit": "microbial-metabolism",
+   "topic": "biochemical-tests",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A drop of hydrogen peroxide on a smear of cells bubbles at once. What are the bubbles?",
+   "options": [
+    "Carbon dioxide from sugar",
+    "Hydrogen from the water",
+    "Oxygen from the peroxide",
+    "Air trapped between cells"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Bubbles mean catalase. Staphylococci have it, and streptococci do not.",
+    "options": [
+     "There is no sugar in the drop. The gas comes from the peroxide.",
+     "No enzyme here splits water into hydrogen.",
+     "Right: catalase splits it into water and oxygen gas.",
+     "Trapped air would not keep forming. The bubbling is a reaction."
+    ]
+   }
+  },
+  {
+   "id": "mbi-biochemical-tests-2",
+   "unit": "microbial-metabolism",
+   "topic": "biochemical-tests",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is unknown 1?",
+   "stimulus": "biochemical-tests-s1",
+   "options": [
+    "<i>Escherichia coli</i>",
+    "<i>Klebsiella pneumoniae</i>",
+    "<i>Salmonella enterica</i>",
+    "<i>Proteus mirabilis</i>"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare the whole row and not just one column.",
+    "options": [
+     "<i>E. coli</i> is indole positive and citrate negative. Unknown 1 is the reverse.",
+     "Right: every column agrees.",
+     "It does not ferment lactose, and it makes H<sub>2</sub>S.",
+     "It does not ferment lactose, and it splits urea fast."
+    ]
+   }
+  },
+  {
+   "id": "mbi-biochemical-tests-3",
+   "unit": "microbial-metabolism",
+   "topic": "biochemical-tests",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Unknown 2 could be <i>Salmonella</i> or <i>Proteus</i> from its lactose and H<sub>2</sub>S results. Which column decides?",
+   "stimulus": "biochemical-tests-s1",
+   "options": [
+    "Indole",
+    "Methyl red",
+    "Citrate",
+    "Urease"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The best test between two candidates is one where they differ clearly. A test that varies within a species is weak evidence.",
+    "options": [
+     "Both species are negative.",
+     "Both species are positive.",
+     "<i>Proteus</i> varies, so a positive result fits both.",
+     "Right: unknown 2 is negative, <i>Proteus</i> is positive and fast."
+    ]
+   }
+  },
+  {
+   "id": "mbi-biochemical-tests-4",
+   "unit": "microbial-metabolism",
+   "topic": "biochemical-tests",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "<i>E. coli</i> is methyl red positive and Voges-Proskauer negative. <i>Klebsiella</i> is the reverse. Why do the two tests usually give opposite answers?",
+   "stimulus": "biochemical-tests-s1",
+   "options": [
+    "They detect two ways to use the same pyruvate",
+    "They use two dyes that cancel each other",
+    "One of them measures oxygen use",
+    "One of them kills the cells that the other needs"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Pyruvate that becomes butanediol cannot also become acid.",
+    "options": [
+     "Right: much of it goes either to mixed acids or to acetoin and butanediol.",
+     "The tests are done in separate tubes.",
+     "Neither does. Both look at products made from glucose.",
+     "They are run on separate portions of the culture."
+    ]
+   }
+  },
+  {
+   "id": "mbi-biochemical-tests-5",
+   "unit": "microbial-metabolism",
+   "topic": "biochemical-tests",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A third culture is lactose +, indole +, methyl red +, Voges-Proskauer + and citrate +. No row fits. What should be checked first?",
+   "stimulus": "biochemical-tests-s1",
+   "options": [
+    "Whether the species is new to science",
+    "Whether the reagents were too cold",
+    "Whether the culture holds two species",
+    "Whether the cells are gram-positive"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "These tests mean something only for a pure culture. Grow it again from a single colony and repeat.",
+    "options": [
+     "That is far less likely than a simple mistake.",
+     "Cold reagents would more likely give weak results than extra positives.",
+     "Right: <i>E. coli</i> mixed with <i>Klebsiella</i> would give the positives of both.",
+     "The Gram stain comes before these tests, and it would not explain this pattern."
+    ]
+   }
+  },
+  {
+   "id": "mbi-biochemical-tests-6",
+   "unit": "microbial-metabolism",
+   "topic": "biochemical-tests",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the first digit of the code?",
+   "stimulus": "biochemical-tests-s2",
+   "why": {
+    "correct": "All three tests in group 1 are positive: 1 + 2 + 4 = 7."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      2,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That is the number of positive tests. Add their scores."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-biochemical-tests-7",
+   "unit": "microbial-metabolism",
+   "topic": "biochemical-tests",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the third digit of the code?",
+   "stimulus": "biochemical-tests-s2",
+   "why": {
+    "correct": "H<sub>2</sub>S is negative and scores 0. Lysine use and motility give 2 + 4 = 6."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      0,
+      2,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 7,
+      "why": "You counted H<sub>2</sub>S as positive. It is negative here."
+     },
+     {
+      "value": 2,
+      "why": "That is the number of positive tests. Add their scores."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-biochemical-tests-8",
+   "unit": "microbial-metabolism",
+   "topic": "biochemical-tests",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Another culture has 5 as its second digit. What does it tell you?",
+   "stimulus": "biochemical-tests-s2",
+   "options": [
+    "Five tests in the group are positive",
+    "Voges-Proskauer and urease are positive",
+    "Citrate and urease are positive",
+    "Voges-Proskauer and citrate are positive"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The scores 1, 2 and 4 are chosen so that each sum can come about in just one way.",
+    "options": [
+     "A group has three tests, so five is not possible.",
+     "Right: 1 + 4 is the only way to make 5. Citrate is negative.",
+     "That would be 2 + 4 = 6.",
+     "That would be 1 + 2 = 3."
+    ]
+   }
+  },
+  {
+   "id": "mbi-biochemical-tests-9",
+   "unit": "microbial-metabolism",
+   "topic": "biochemical-tests",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many different codes can the strip give?",
+   "stimulus": "biochemical-tests-s2",
+   "why": {
+    "correct": "Nine tests, each + or −, give $2^9 = 512$ patterns, and each pattern has its own code."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      2,
+      9
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2,
+        9
+       ]
+      },
+      "why": "Each added test doubles the number of patterns. Multiply 2 by itself nine times."
+     },
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        10,
+        3
+       ]
+      },
+      "why": "Digits 8 and 9 cannot occur, because the largest sum is 7."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-biochemical-tests-10",
+   "unit": "microbial-metabolism",
+   "topic": "biochemical-tests",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does strain X do in this tube?",
+   "stimulus": "biochemical-tests-s3",
+   "options": [
+    "It ferments glucose to acid",
+    "It splits urea to ammonia",
+    "It uses peptides and leaves the glucose",
+    "It does not grow"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Yellow means acid, and acid here comes from the sugar.",
+    "options": [
+     "Right: the pH falls below 6.8, so the tube turns yellow and stays yellow.",
+     "There is no urea in the tube, and ammonia would raise the pH.",
+     "That would raise the pH, as in strain Y.",
+     "A pH that falls by 2 units shows that cells are at work."
+    ]
+   }
+  },
+  {
+   "id": "mbi-biochemical-tests-11",
+   "unit": "microbial-metabolism",
+   "topic": "biochemical-tests",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the pH rise with strain Y?",
+   "stimulus": "biochemical-tests-s3",
+   "options": [
+    "It makes lactic acid from the glucose",
+    "It takes up the dye",
+    "It respires the glucose to CO<sub>2</sub> and water",
+    "It breaks down peptides and releases ammonia"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A cell that does not ferment the sugar lives on the peptides instead.",
+    "options": [
+     "Acid lowers the pH.",
+     "The pH was measured. The dye only shows it.",
+     "CO<sub>2</sub> makes water slightly acid, so this would not raise the pH.",
+     "Right: amino acids hold nitrogen, which leaves as ammonia, a base."
+    ]
+   }
+  },
+  {
+   "id": "mbi-biochemical-tests-12",
+   "unit": "microbial-metabolism",
+   "topic": "biochemical-tests",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times more concentrated are the protons in the tube of strain X at 24 hours than at the start?",
+   "stimulus": "biochemical-tests-s3",
+   "why": {
+    "correct": "The pH fell by 2.0, so protons are $10^{2.0} = 100$ times more concentrated."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      10,
+      {
+       "fn": "sub",
+       "args": [
+        7.4,
+        5.4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is the change in pH. Each unit is a factor of 10."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-biochemical-tests-13",
+   "unit": "microbial-metabolism",
+   "topic": "biochemical-tests",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A student reads the tubes only at 48 hours and records strain Z as unable to ferment glucose. What went wrong?",
+   "stimulus": "biochemical-tests-s3",
+   "options": [
+    "Strain Z made acid from the dye",
+    "Strain Z had not started to grow yet",
+    "Strain Z had used up the glucose and gone on to peptides",
+    "Strain Z stopped changing the pH at 24 hours"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Each test has a time at which it must be read. Too late can be as wrong as too early.",
+    "options": [
+     "The dye is present in a trace and is not a food.",
+     "Its pH had already moved by 12 hours.",
+     "Right: acid came first, and ammonia then hid it. At 12 hours the tube was yellow.",
+     "It rose from 6.9 to 8.3 after that."
+    ]
+   }
+  },
+  {
+   "id": "mbi-biochemical-tests-14",
+   "unit": "microbial-metabolism",
+   "topic": "biochemical-tests",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "<i>Pseudomonas aeruginosa</i> and <i>E. coli</i> are both gram-negative rods. Complete the reasoning.",
+   "why": {
+    "correct": "A negative test means that this one enzyme is missing. It does not mean that there is no respiration."
+   },
+   "specific": {
+    "frame": "The oxidase test looks for an enzyme of the ___. <i>Pseudomonas</i> turns the dye ___, and <i>E. coli</i> does not. So the result ___.",
+    "slots": {
+     "a": {
+      "label": "Where the enzyme works",
+      "options": [
+       "electron transport chain",
+       "fermentation of lactose"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The enzyme passes electrons to oxygen. It has no part in fermentation."
+      }
+     },
+     "b": {
+      "label": "Positive color",
+      "options": [
+       "purple",
+       "yellow"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Yellow is the color of phenol red in acid. The oxidase dye turns dark purple."
+      }
+     },
+     "c": {
+      "label": "What it tells you",
+      "options": [
+       "separates the two",
+       "shows that <i>E. coli</i> cannot use oxygen"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "<i>E. coli</i> uses oxygen with a different enzyme, which does not react with this dye."
+      }
+     }
+    },
+    "model": "The oxidase test looks for an enzyme of the electron transport chain. <i>Pseudomonas</i> turns the dye purple, and <i>E. coli</i> does not. So the result separates the two."
+   }
+  },
+  {
+   "id": "mbi-biochemical-tests-15",
+   "unit": "microbial-metabolism",
+   "topic": "biochemical-tests",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A technician picks a colony from a plate made with blood, tests it with peroxide and sees weak bubbling. Why repeat the test from a plate without blood?",
+   "options": [
+    "Blood uses up the peroxide without any gas",
+    "Red blood cells carry catalase of their own",
+    "Bacteria lose their catalase on blood",
+    "Blood turns the bubbles red, so they are missed"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A test finds an enzyme. It cannot tell whose enzyme it is.",
+    "options": [
+     "Blood does make gas from peroxide, and that is the problem.",
+     "Right: a little blood picked up with the colony can bubble, although the bacteria are negative.",
+     "Growth on blood does not take the enzyme away.",
+     "Bubbles were seen. The question is where they came from."
+    ]
+   }
+  },
+  {
+   "id": "mbi-biochemical-tests-16",
+   "unit": "microbial-metabolism",
+   "topic": "biochemical-tests",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "A person swallows urea with labeled carbon. Twenty minutes later the label is in the CO<sub>2</sub> of their breath. What does this suggest?",
+   "options": [
+    "Human cells have split the urea in the blood",
+    "The person has a kidney infection",
+    "The label has moved from urea to oxygen",
+    "Bacteria with urease live in the stomach"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This breath test is a biochemical test done inside the patient. The ammonia also helps the bacterium to live in stomach acid.",
+    "options": [
+     "Human cells have no enzyme that splits urea.",
+     "Urea is made in the liver and leaves by the kidneys. The breath points to the stomach here.",
+     "The label is on carbon, and carbon stays carbon.",
+     "Right: <i>Helicobacter pylori</i> splits urea to ammonia and CO<sub>2</sub>, which reaches the breath."
+    ]
+   }
+  },
+  {
+   "id": "mbi-biochemical-tests-17",
+   "unit": "microbial-metabolism",
+   "topic": "biochemical-tests",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A colony is gram-positive, round and catalase negative. Which conclusions are sound? Select all that apply.",
+   "options": [
+    "It is not a <i>Staphylococcus</i>",
+    "It is surely <i>Streptococcus pyogenes</i>",
+    "It is unable to make any ATP",
+    "It is not harmful to people"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "One test narrows the list. It seldom ends it.",
+    "options": [
+     "Right: staphylococci are catalase positive, with very rare exceptions.",
+     "Not sound: all streptococci and enterococci fit so far. More tests are needed.",
+     "Not sound: many catalase-negative bacteria live by fermentation.",
+     "Not sound: some catalase-negative cocci cause serious disease."
+    ]
+   }
+  }
+ ]
+}
