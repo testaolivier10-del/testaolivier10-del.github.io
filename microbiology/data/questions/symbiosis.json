@@ -1,0 +1,720 @@
+{
+ "stimuli": {
+  "symbiosis-s1": {
+   "kind": "quantitative",
+   "title": "Beans in poor sand",
+   "text": "Bean plants grow for six weeks in clean sand that contains no nitrogen. Some pots get rhizobia, the bacteria that live in bean roots. Some get nitrate fertilizer.",
+   "invented": true,
+   "table": {
+    "caption": "Growth of bean plants (invented data for practice)",
+    "cols": [
+     "Rhizobia added?",
+     "Nitrate added?",
+     "Dry mass (g per plant)",
+     "Nodules per plant"
+    ],
+    "rows": [
+     [
+      "no",
+      "no",
+      "2.1",
+      "0"
+     ],
+     [
+      "yes",
+      "no",
+      "8.4",
+      "46"
+     ],
+     [
+      "no",
+      "yes",
+      "8.9",
+      "0"
+     ],
+     [
+      "yes",
+      "yes",
+      "8.6",
+      "3"
+     ]
+    ]
+   }
+  },
+  "symbiosis-s2": {
+   "kind": "quantitative",
+   "title": "Who gains?",
+   "text": "Four pairs of species are grown alone and together. The numbers are growth, in the same units for both.",
+   "invented": true,
+   "table": {
+    "caption": "Growth alone and together (invented data for practice)",
+    "cols": [
+     "Pair",
+     "First species, alone",
+     "First species, together",
+     "Second species, alone",
+     "Second species, together"
+    ],
+    "rows": [
+     [
+      "1",
+      "10",
+      "16",
+      "8",
+      "13"
+     ],
+     [
+      "2",
+      "10",
+      "10",
+      "6",
+      "9"
+     ],
+     [
+      "3",
+      "12",
+      "5",
+      "4",
+      "9"
+     ],
+     [
+      "4",
+      "9",
+      "5",
+      "10",
+      "6"
+     ]
+    ]
+   }
+  },
+  "symbiosis-s3": {
+   "kind": "quantitative",
+   "title": "Trading sugar for phosphorus",
+   "text": "Clover is grown with and without a root fungus, in soil with little phosphorus and in soil with plenty. The plants with the fungus pass 15% of the carbon they fix to it.",
+   "invented": true,
+   "table": {
+    "caption": "Clover with and without a root fungus (invented data for practice)",
+    "cols": [
+     "Soil",
+     "Fungus?",
+     "Phosphorus taken up (mg)",
+     "Plant mass (g)"
+    ],
+    "rows": [
+     [
+      "Little phosphorus",
+      "no",
+      "1.2",
+      "3.0"
+     ],
+     [
+      "Little phosphorus",
+      "yes",
+      "4.8",
+      "7.5"
+     ],
+     [
+      "Plenty of phosphorus",
+      "no",
+      "6.0",
+      "9.4"
+     ],
+     [
+      "Plenty of phosphorus",
+      "yes",
+      "6.1",
+      "8.6"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-symbiosis-1",
+   "unit": "microbial-ecology",
+   "topic": "symbiosis",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the word symbiosis tell you about two species?",
+   "options": [
+    "That both of them gain from each other",
+    "That they live closely together for long",
+    "That one of them lives at the other's expense",
+    "That neither of them can live alone"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Symbiosis is the umbrella. Mutualism, commensalism and parasitism are the three kinds under it.",
+    "options": [
+     "That is one kind, mutualism.",
+     "Right: the word says nothing about who gains.",
+     "That is one kind, parasitism.",
+     "Some partners can. The word does not demand it."
+    ]
+   }
+  },
+  {
+   "id": "mbi-symbiosis-2",
+   "unit": "microbial-ecology",
+   "topic": "symbiosis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times heavier are the plants with rhizobia than those without, when no nitrate is given?",
+   "stimulus": "symbiosis-s1",
+   "why": {
+    "correct": "$\\frac{8.4}{2.1} = 4$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      8.4,
+      2.1
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 6.3,
+      "why": "That is the difference in grams. \"How many times\" asks for a division."
+     },
+     {
+      "from": {
+       "fn": "fold",
+       "args": [
+        8.9,
+        2.1
+       ]
+      },
+      "why": "That is the effect of nitrate without bacteria. Use the second row."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-symbiosis-3",
+   "unit": "microbial-ecology",
+   "topic": "symbiosis",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which comparison shows that the bacteria help by supplying nitrogen, and not in some other way?",
+   "stimulus": "symbiosis-s1",
+   "options": [
+    "Both treatments give heavier plants than no treatment",
+    "Plants with bacteria have nodules, and others do not",
+    "With nitrate given, bacteria add no growth",
+    "Plants with nitrate and no bacteria have no nodules"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "If two treatments repair the same shortage, adding both does no more than adding one.",
+    "options": [
+     "Two different kinds of help could do that.",
+     "That shows where the bacteria live, not what they supply.",
+     "Right: 8.9 without them and 8.6 with them. Once nitrogen is supplied, their help is no longer needed.",
+     "That is expected without bacteria."
+    ]
+   }
+  },
+  {
+   "id": "mbi-symbiosis-4",
+   "unit": "microbial-ecology",
+   "topic": "symbiosis",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do plants that get nitrate have so few nodules?",
+   "stimulus": "symbiosis-s1",
+   "options": [
+    "The plant limits them when it has enough nitrogen",
+    "The nitrate kills the bacteria in the sand",
+    "The nitrate is turned into sugar for the plant",
+    "The bacteria move out to use the nitrate instead"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A partnership is worth its price when the goods are scarce.",
+    "options": [
+     "Right: nodules cost sugar, so the plant builds fewer.",
+     "Nitrate at this level is food for many bacteria, not a poison.",
+     "Nitrate has no carbon. It cannot become sugar.",
+     "The plant controls how many nodules form. Few were built at all."
+    ]
+   }
+  },
+  {
+   "id": "mbi-symbiosis-5",
+   "unit": "microbial-ecology",
+   "topic": "symbiosis",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A mutant of the bacteria enters roots and forms nodules but makes no nitrogenase. What do you expect in sand without nitrogen?",
+   "stimulus": "symbiosis-s1",
+   "options": [
+    "Plants of about 8.4 g with many nodules",
+    "Plants of about 8.9 g with no nodules",
+    "Plants of about 4 g with half as many nodules",
+    "Plants of about 2 g or less, with nodules"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Such a strain takes sugar and gives nothing back. In effect it is a parasite. Plants can cut off the food to nodules like these.",
+    "options": [
+     "Nodules alone bring no nitrogen. The enzyme does the work.",
+     "The mutant still forms them.",
+     "Nothing suggests half an effect. No enzyme means no nitrogen.",
+     "Right: they stay short of nitrogen and also pay for useless nodules."
+    ]
+   }
+  },
+  {
+   "id": "mbi-symbiosis-6",
+   "unit": "microbial-ecology",
+   "topic": "symbiosis",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which pair shows commensalism?",
+   "stimulus": "symbiosis-s2",
+   "options": [
+    "Pair 1",
+    "Pair 2",
+    "Pair 3",
+    "Pair 4"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare each species with itself, alone and together, and write +, 0 or −.",
+    "options": [
+     "Both species gain, so this is mutualism.",
+     "Right: one stays at 10, and the other rises from 6 to 9.",
+     "One is harmed and the other gains, so this is parasitism.",
+     "Both do worse. That is competition."
+    ]
+   }
+  },
+  {
+   "id": "mbi-symbiosis-7",
+   "unit": "microbial-ecology",
+   "topic": "symbiosis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent does the first species of pair 3 lose growth when the second is present?",
+   "stimulus": "symbiosis-s2",
+   "why": {
+    "correct": "$\\frac{12 - 5}{12} \\times 100 = 58\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        12,
+        5
+       ]
+      },
+      12
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        5,
+        12
+       ]
+      },
+      "why": "That is the share that is left. The question asks for the loss."
+     },
+     {
+      "value": 140,
+      "why": "You divided by 5. Compare the loss with growth alone, 12."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-symbiosis-8",
+   "unit": "microbial-ecology",
+   "topic": "symbiosis",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Pair 2 is grown again on poor food. The first species now reaches 7 alone and 5 with its partner. What does this show?",
+   "stimulus": "symbiosis-s2",
+   "options": [
+    "The first result was a mistake",
+    "The two species have turned into other species",
+    "The relation depends on the conditions",
+    "The second species has stopped growing"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Labels such as commensalism describe a relation under given conditions, not a fixed property of a species.",
+    "options": [
+     "Both can be right. The conditions differ.",
+     "Their relation changed, not their identity.",
+     "Right: harmless on rich food, harmful when food is scarce.",
+     "Its growth was not given."
+    ]
+   }
+  },
+  {
+   "id": "mbi-symbiosis-9",
+   "unit": "microbial-ecology",
+   "topic": "symbiosis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent does the second species of pair 1 gain growth from the partnership?",
+   "stimulus": "symbiosis-s2",
+   "why": {
+    "correct": "$\\frac{13 - 8}{8} \\times 100 = 62.5\\%$. The first species gains 60%, so both profit about equally."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        13,
+        8
+       ]
+      },
+      8
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        5,
+        13
+       ]
+      },
+      "why": "You divided by growth together. Compare with growth alone, 8."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-symbiosis-10",
+   "unit": "microbial-ecology",
+   "topic": "symbiosis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In poor soil, by what factor does the fungus raise the uptake of phosphorus?",
+   "stimulus": "symbiosis-s3",
+   "why": {
+    "correct": "$\\frac{4.8}{1.2} = 4$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      4.8,
+      1.2
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 3.6,
+      "why": "That is the difference in milligrams. A factor is a division."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-symbiosis-11",
+   "unit": "microbial-ecology",
+   "topic": "symbiosis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In poor soil, by what percent does the fungus raise the mass of the plants?",
+   "stimulus": "symbiosis-s3",
+   "why": {
+    "correct": "$\\frac{7.5 - 3.0}{3.0} \\times 100 = 150\\%$, although they give away 15% of their carbon."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        7.5,
+        3.0
+       ]
+      },
+      3.0
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "value": 250,
+      "why": "That is the new mass as a percent of the old. The rise is 100 less."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-symbiosis-12",
+   "unit": "microbial-ecology",
+   "topic": "symbiosis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A plant with the fungus fixes 400 mg of carbon in a day. How many mg does the fungus receive?",
+   "stimulus": "symbiosis-s3",
+   "why": {
+    "correct": "$0.15 \\times 400 = 60$ mg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.15,
+      400
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 340,
+      "why": "That is what the plant keeps. The fungus gets 15%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-symbiosis-13",
+   "unit": "microbial-ecology",
+   "topic": "symbiosis",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In rich soil the plants with the fungus are a little smaller. What is the best explanation?",
+   "stimulus": "symbiosis-s3",
+   "options": [
+    "They pay the sugar and gain little in return",
+    "They take up too much phosphorus and are poisoned",
+    "They lose phosphorus to the fungus in this soil",
+    "They fail to form the partnership in rich soil"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The same partner can be a bargain in poor soil and a small burden in rich soil.",
+    "options": [
+     "Right: 6.1 against 6.0 mg, for 15% of their carbon.",
+     "Uptake is almost the same as without the fungus.",
+     "They hold slightly more, not less.",
+     "The table lists plants with the fungus, and they pay for it."
+    ]
+   }
+  },
+  {
+   "id": "mbi-symbiosis-14",
+   "unit": "microbial-ecology",
+   "topic": "symbiosis",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the trade in a root nodule.",
+   "why": {
+    "correct": "The protein, leghemoglobin, holds oxygen and hands it out slowly: enough for respiration, too little to harm nitrogenase."
+   },
+   "specific": {
+    "frame": "The plant sends ___ to the bacteria. The bacteria send ___ back. A red protein in the nodule keeps free ___ low.",
+    "slots": {
+     "a": {
+      "label": "From the plant",
+      "options": [
+       "sugar-based food",
+       "nitrogen gas"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The gas comes from the air in the soil."
+      }
+     },
+     "b": {
+      "label": "From the bacteria",
+      "options": [
+       "ammonium",
+       "nitrate"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Nitrate is made by nitrifying microbes in soil."
+      }
+     },
+     "c": {
+      "label": "Kept low",
+      "options": [
+       "oxygen",
+       "water"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Cells need water. It is oxygen that ruins the enzyme."
+      }
+     }
+    },
+    "model": "The plant sends sugar-based food to the bacteria. The bacteria send ammonium back. A red protein in the nodule keeps free oxygen low."
+   }
+  },
+  {
+   "id": "mbi-symbiosis-15",
+   "unit": "microbial-ecology",
+   "topic": "symbiosis",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cow eats grass but makes no enzyme that breaks down cellulose, the main fiber in it. How does it live on grass?",
+   "options": [
+    "It gets its food from the sugar in the grass alone",
+    "It breaks cellulose down with strong stomach acid",
+    "It turns cellulose into protein by chewing it twice",
+    "Its microbes ferment it, and it uses their products"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The rumen is a warm tank without oxygen. The microbes get food and shelter, and the cow gets a meal it could not digest.",
+    "options": [
+     "There is some sugar, but far too little for a cow.",
+     "Acid at body temperature does not do that.",
+     "Chewing makes pieces smaller. It does not change them into protein.",
+     "Right: the cow absorbs the acids they give off and digests many of the microbes too."
+    ]
+   }
+  },
+  {
+   "id": "mbi-symbiosis-16",
+   "unit": "microbial-ecology",
+   "topic": "symbiosis",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Aphids are given an antibiotic that kills the bacteria inside them. They then grow poorly on plant sap. They grow well again if amino acids are added to the sap. What did the bacteria supply?",
+   "options": [
+    "Protection from the antibiotic itself",
+    "Amino acids that the sap lacks",
+    "Sugar that the aphids live on",
+    "Enzymes that break down cellulose"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Remove a partner, then replace what it gave. If growth returns, you have found its part in the trade.",
+    "options": [
+     "Then added amino acids would not repair growth.",
+     "Right: supplying them takes the place of the bacteria.",
+     "Sap is rich in sugar.",
+     "Aphids suck sap. They do not eat fiber."
+    ]
+   }
+  },
+  {
+   "id": "mbi-symbiosis-17",
+   "unit": "microbial-ecology",
+   "topic": "symbiosis",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which facts support the idea that mitochondria come from bacteria that once lived inside another cell? Select all that apply.",
+   "options": [
+    "They have their own circular DNA",
+    "They are found in the cells of plants and animals",
+    "Their ribosomes resemble those of bacteria",
+    "They supply the cell with ATP"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Evidence for a shared origin must be something that bacteria and mitochondria share and the rest of the cell does not.",
+    "options": [
+     "Right: like that of bacteria.",
+     "Not right: that shows they are common, not where they come from.",
+     "Right: some antibiotics even act on both.",
+     "Not right: that is what they do. It says nothing about their origin."
+    ]
+   }
+  },
+  {
+   "id": "mbi-symbiosis-18",
+   "unit": "microbial-ecology",
+   "topic": "symbiosis",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Reef corals turn white when the water stays too warm. Which statements are right? Select all that apply.",
+   "options": [
+    "The coral has died and left its white skeleton behind",
+    "The coral has lost most of the algae that live in its cells",
+    "The coral has gained white bacteria from the warm water",
+    "The coral no longer needs its algae in warm water"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "A mutualism can break down when conditions change. Both partners then lose.",
+    "options": [
+     "Not right: a bleached coral is still alive at first and can recover if the water cools soon.",
+     "Right: the algae gave it color and most of its food.",
+     "Not right: the white is the skeleton, seen through clear tissue.",
+     "Not right: without them it slowly starves."
+    ]
+   }
+  }
+ ]
+}
