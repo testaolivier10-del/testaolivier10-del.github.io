@@ -2157,6 +2157,80 @@
    ]
   },
   {
+   "id": "edman-degradation",
+   "term": "Edman degradation",
+   "aliases": [
+    "Edman"
+   ],
+   "taughtIn": "protein-sequencing",
+   "dependsOn": []
+  },
+  {
+   "id": "protease",
+   "term": "protease",
+   "aliases": [
+    "proteases"
+   ],
+   "taughtIn": "protein-sequencing",
+   "dependsOn": []
+  },
+  {
+   "id": "trypsin",
+   "term": "trypsin",
+   "aliases": [
+    "tryptic"
+   ],
+   "taughtIn": "protein-sequencing",
+   "dependsOn": [
+    "protease"
+   ]
+  },
+  {
+   "id": "mass-spectrometry",
+   "term": "mass spectrometry",
+   "aliases": [
+    "mass spectrometer",
+    "mass spectrum",
+    "mass spectra"
+   ],
+   "taughtIn": "protein-sequencing",
+   "dependsOn": []
+  },
+  {
+   "id": "mass-to-charge",
+   "term": "mass-to-charge ratio",
+   "aliases": [
+    "m/z"
+   ],
+   "taughtIn": "protein-sequencing",
+   "dependsOn": [
+    "mass-spectrometry"
+   ]
+  },
+  {
+   "id": "residue-mass",
+   "term": "residue mass",
+   "aliases": [
+    "residue masses"
+   ],
+   "taughtIn": "protein-sequencing",
+   "dependsOn": [
+    "mass-spectrometry"
+   ]
+  },
+  {
+   "id": "tandem-mass-spectrometry",
+   "term": "tandem mass spectrometry",
+   "aliases": [
+    "MS/MS"
+   ],
+   "taughtIn": "protein-sequencing",
+   "dependsOn": [
+    "mass-spectrometry",
+    "residue-mass"
+   ]
+  },
+  {
    "id": "active-site",
    "term": "active site",
    "aliases": [
@@ -2353,6 +2427,87 @@
    "taughtIn": "catalytic-strategies",
    "dependsOn": [
     "acid-base-catalysis"
+   ]
+  },
+  {
+   "id": "serine-protease",
+   "term": "serine protease",
+   "aliases": [
+    "serine proteases",
+    "chymotrypsin",
+    "trypsin",
+    "elastase",
+    "subtilisin"
+   ],
+   "taughtIn": "serine-proteases",
+   "dependsOn": [
+    "covalent-catalysis"
+   ]
+  },
+  {
+   "id": "catalytic-triad",
+   "term": "catalytic triad",
+   "aliases": [
+    "catalytic triads"
+   ],
+   "taughtIn": "serine-proteases",
+   "dependsOn": [
+    "serine-protease",
+    "acid-base-catalysis"
+   ]
+  },
+  {
+   "id": "tetrahedral-intermediate",
+   "term": "tetrahedral intermediate",
+   "aliases": [
+    "tetrahedral intermediates"
+   ],
+   "taughtIn": "serine-proteases",
+   "dependsOn": [
+    "reaction-intermediate"
+   ]
+  },
+  {
+   "id": "oxyanion-hole",
+   "term": "oxyanion hole",
+   "aliases": [
+    "oxyanion holes"
+   ],
+   "taughtIn": "serine-proteases",
+   "dependsOn": [
+    "tetrahedral-intermediate"
+   ]
+  },
+  {
+   "id": "acyl-enzyme",
+   "term": "acyl-enzyme",
+   "aliases": [
+    "acyl-enzyme intermediate",
+    "acyl-enzymes"
+   ],
+   "taughtIn": "serine-proteases",
+   "dependsOn": [
+    "covalent-catalysis"
+   ]
+  },
+  {
+   "id": "specificity-pocket",
+   "term": "specificity pocket",
+   "aliases": [
+    "specificity pockets"
+   ],
+   "taughtIn": "serine-proteases",
+   "dependsOn": [
+    "active-site"
+   ]
+  },
+  {
+   "id": "burst-phase",
+   "term": "burst phase",
+   "aliases": [],
+   "taughtIn": "serine-proteases",
+   "dependsOn": [
+    "acyl-enzyme"
    ]
   },
   {

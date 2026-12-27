@@ -1,0 +1,76 @@
+{
+ "topic": "receptor-tyrosine-kinases",
+ "hook": "After a meal, muscle can take up glucose many times faster than before. No new transporter has to be built for that. They were waiting inside the cell, and insulin called them to the surface.",
+ "prereq": [
+  {
+   "q": "What do phosphatases do in a signaling path?",
+   "options": [
+    "They remove phosphate groups and help to end the signal",
+    "They add phosphate groups",
+    "They make ATP"
+   ],
+   "correct": 0,
+   "why": "Each kinase step has a phosphatase that undoes it.",
+   "review": "covalent-regulation"
+  },
+  {
+   "q": "A G protein is on when it holds which nucleotide?",
+   "options": [
+    "GTP",
+    "GDP",
+    "cAMP"
+   ],
+   "correct": 0,
+   "why": "Ras, in this topic, uses the same rule.",
+   "review": "g-protein-coupled-receptors"
+  }
+ ],
+ "figure": {
+  "figure": "receptor-tyrosine-kinases-insulin",
+  "caption": "Read from left to right: receptor, docking protein, lipid, kinase, transporter."
+ },
+ "chain": [
+  {
+   "cause": "Insulin binds its receptor",
+   "effect": "the two halves phosphorylate each other on tyrosine"
+  },
+  {
+   "cause": "The active receptor phosphorylates a docking protein, IRS",
+   "effect": "PI3K binds there through its SH2 domains"
+  },
+  {
+   "cause": "PI3K turns PIP<sub>2</sub> into PIP<sub>3</sub>",
+   "effect": "PKB gathers at the membrane and is switched on"
+  },
+  {
+   "cause": "PKB phosphorylates its targets",
+   "effect": "vesicles with GLUT4 fuse with the plasma membrane"
+  },
+  {
+   "cause": "Phosphatases remove the phosphates from tyrosine and from PIP<sub>3</sub>",
+   "effect": "the transporters go back inside"
+  }
+ ],
+ "ideas": [
+  "A <b>receptor tyrosine kinase</b> is receptor and enzyme in one. It works as a pair.",
+  "Phosphotyrosine is a <b>docking site</b>. Proteins with an SH2 domain bind it.",
+  "<b>Insulin and glucose:</b> receptor, IRS, PI3K, PIP<sub>3</sub>, PKB, GLUT4.",
+  "<b>Growth:</b> receptor, Ras with GTP, then three kinases in a row (Raf, MEK, ERK).",
+  "More transporters raise <i>V</i><sub>max</sub> for uptake. <i>K</i><sub>m</sub> stays the same."
+ ],
+ "misconception": {
+  "wrong": "Insulin opens the insulin receptor, and glucose flows in through it.",
+  "right": "The receptor is a kinase, not a channel. Glucose enters through GLUT4, a separate transporter that insulin brings to the surface."
+ },
+ "check": [
+  "bch-receptor-tyrosine-kinases-1",
+  "bch-receptor-tyrosine-kinases-2",
+  "bch-receptor-tyrosine-kinases-3",
+  "bch-receptor-tyrosine-kinases-4",
+  "bch-receptor-tyrosine-kinases-6",
+  "bch-receptor-tyrosine-kinases-7",
+  "bch-receptor-tyrosine-kinases-8",
+  "bch-receptor-tyrosine-kinases-12"
+ ],
+ "summary": "Insulin makes the two halves of its receptor phosphorylate each other. The phosphotyrosines gather other proteins, PI3K makes PIP<sub>3</sub>, and PKB is switched on. PKB sends GLUT4 to the surface, so more glucose comes in. Other receptors of this family use Ras and a kinase cascade to start growth. Phosphatases end both paths."
+}

@@ -1,0 +1,718 @@
+{
+ "stimuli": {
+  "receptor-tyrosine-kinases-s1": {
+   "kind": "quantitative",
+   "title": "Four muscle cell lines and insulin",
+   "text": "You add insulin to four cell lines and measure three things after 15 minutes. Values are percent of the parent line with insulin.",
+   "invented": true,
+   "table": {
+    "caption": "Three steps of the insulin path (invented data for practice)",
+    "cols": [
+     "Cell line",
+     "Tyrosine phosphate on the receptor",
+     "Active PKB",
+     "Glucose transporters at the surface"
+    ],
+    "rows": [
+     [
+      "Parent, no insulin",
+      "4",
+      "5",
+      "12"
+     ],
+     [
+      "Parent, insulin",
+      "100",
+      "100",
+      "100"
+     ],
+     [
+      "Line R, insulin",
+      "6",
+      "7",
+      "13"
+     ],
+     [
+      "Line S, insulin",
+      "98",
+      "8",
+      "15"
+     ],
+     [
+      "Line T, no insulin",
+      "4",
+      "70",
+      "74"
+     ]
+    ]
+   }
+  },
+  "receptor-tyrosine-kinases-s2": {
+   "kind": "quantitative",
+   "title": "What insulin does to glucose uptake",
+   "text": "You measure how fast muscle cells take up glucose at four concentrations, with and without insulin.",
+   "invented": true,
+   "table": {
+    "caption": "Rate of uptake (nmol per min per mg) (invented data for practice)",
+    "cols": [
+     "Glucose (mM)",
+     "No insulin",
+     "With insulin"
+    ],
+    "rows": [
+     [
+      "2.5",
+      "3.3",
+      "26.7"
+     ],
+     [
+      "5.0",
+      "5.0",
+      "40.0"
+     ],
+     [
+      "10",
+      "6.7",
+      "53.3"
+     ],
+     [
+      "20",
+      "8.0",
+      "64.0"
+     ]
+    ]
+   }
+  },
+  "receptor-tyrosine-kinases-s3": {
+   "kind": "quantitative",
+   "title": "Mixing good and bad receptor halves",
+   "text": "A growth factor receptor works as a pair, and each half phosphorylates the other. Assume that a pair signals only if both halves have a working kinase, and that halves pair at random. You make cells with different shares of a mutant half that has no kinase activity.",
+   "invented": true,
+   "table": {
+    "caption": "Signal against share of mutant (invented data for practice)",
+    "cols": [
+     "Mutant share of all halves",
+     "Signal measured (%)"
+    ],
+    "rows": [
+     [
+      "0",
+      "100"
+     ],
+     [
+      "0.50",
+      "26"
+     ],
+     [
+      "0.75",
+      "6"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-receptor-tyrosine-kinases-1",
+   "unit": "signal-transduction",
+   "topic": "receptor-tyrosine-kinases",
+   "type": "single",
+   "practice": "3",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the first thing the insulin receptor does after insulin binds?",
+   "options": [
+    "It swaps GDP for GTP on a G protein beside it",
+    "It opens a channel that lets glucose into the cell",
+    "Its halves phosphorylate each other on tyrosine",
+    "It adds a phosphate to the lipid PIP<sub>2</sub>"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A receptor tyrosine kinase is an enzyme itself. Its first target is its own partner.",
+    "options": [
+     "That is how a seven-helix receptor begins.",
+     "Glucose comes in through a separate transporter, later in the path.",
+     "Right: this is autophosphorylation, and it makes the kinase more active.",
+     "A different kinase, PI3K, does that a few steps later."
+    ]
+   }
+  },
+  {
+   "id": "bch-receptor-tyrosine-kinases-2",
+   "unit": "signal-transduction",
+   "topic": "receptor-tyrosine-kinases",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which change would explain line R?",
+   "stimulus": "receptor-tyrosine-kinases-s1",
+   "options": [
+    "A receptor whose kinase does not work",
+    "A PI3K that does not work",
+    "A PKB that does not work",
+    "A glucose transporter that is stuck inside"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Find the first column that is wrong. Everything after it follows from it.",
+    "options": [
+     "Right: the very first step after binding is missing, so the later ones are too.",
+     "Then the receptor would still carry its phosphate groups, as in line S.",
+     "That would leave the receptor phosphorylated.",
+     "PKB would then be active, but it is at 7%."
+    ]
+   }
+  },
+  {
+   "id": "bch-receptor-tyrosine-kinases-3",
+   "unit": "signal-transduction",
+   "topic": "receptor-tyrosine-kinases",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The receptor of line S is normal. Where is the fault?",
+   "stimulus": "receptor-tyrosine-kinases-s1",
+   "options": [
+    "Between insulin and the receptor",
+    "Between PKB and the transporters",
+    "In the transporter protein itself",
+    "Between the receptor and PKB"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The fault lies between the last step that works and the first that does not.",
+    "options": [
+     "The receptor is at 98%, so insulin was bound and passed on.",
+     "PKB is already low, so the fault is before it.",
+     "That would not lower the activity of PKB.",
+     "Right: the receptor is phosphorylated, but PKB is not switched on. PI3K is one candidate."
+    ]
+   }
+  },
+  {
+   "id": "bch-receptor-tyrosine-kinases-4",
+   "unit": "signal-transduction",
+   "topic": "receptor-tyrosine-kinases",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Line T lacks one enzyme. Which one fits?",
+   "stimulus": "receptor-tyrosine-kinases-s1",
+   "options": [
+    "A kinase that turns PIP<sub>2</sub> into PIP<sub>3</sub>",
+    "A phosphatase that turns PIP<sub>3</sub> back into PIP<sub>2</sub>",
+    "A phosphatase that acts on the receptor",
+    "The kinase that switches on PKB"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A high signal with no input points to a lost \"off\" step. This phosphatase is called PTEN, and many tumors have lost it.",
+    "options": [
+     "Losing that one would keep PKB off.",
+     "Right: without it PIP<sub>3</sub> builds up, and PKB is active with no insulin.",
+     "The receptor carries no more phosphate than in the parent line.",
+     "Without that kinase, PKB would not be active."
+    ]
+   }
+  },
+  {
+   "id": "bch-receptor-tyrosine-kinases-5",
+   "unit": "signal-transduction",
+   "topic": "receptor-tyrosine-kinases",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "You treat the parent line with a PI3K inhibitor, then add insulin. Which row should it look like?",
+   "stimulus": "receptor-tyrosine-kinases-s1",
+   "options": [
+    "Line R with insulin",
+    "Line S with insulin",
+    "Line T without insulin",
+    "Parent line with insulin"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "An inhibitor of a step looks like a mutant that lacks the step.",
+    "options": [
+     "The inhibitor acts after the receptor, so the receptor still works.",
+     "Right: the receptor is phosphorylated, but the signal stops before PKB.",
+     "That line has too much PIP<sub>3</sub>, and the inhibitor gives too little.",
+     "PIP<sub>3</sub> is needed to switch on PKB."
+    ]
+   }
+  },
+  {
+   "id": "bch-receptor-tyrosine-kinases-6",
+   "unit": "signal-transduction",
+   "topic": "receptor-tyrosine-kinases",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "Uptake follows the Michaelis-Menten equation. Use the values at 5.0 and 20 mM without insulin. What is <i>K</i><sub>m</sub>, in mM?",
+   "stimulus": "receptor-tyrosine-kinases-s2",
+   "why": {
+    "correct": "Write $v(K_m + S) = V_{max}S$ for both points: $5(K_m + 5) = 5V_{max}$ and $8(K_m + 20) = 20V_{max}$. The first gives $V_{max} = K_m + 5$. Then $8K_m + 160 = 20K_m + 100$, so $K_m = 5.0$ mM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        8,
+        5
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          5,
+          5
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          8,
+          20
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mM",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "At 10 mM the rate is 6.7. The top is 10, so half of it, 5.0, comes at a lower concentration."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-receptor-tyrosine-kinases-7",
+   "unit": "signal-transduction",
+   "topic": "receptor-tyrosine-kinases",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor does insulin change the largest rate of uptake?",
+   "stimulus": "receptor-tyrosine-kinases-s2",
+   "why": {
+    "correct": "The rate rises 8 times at each concentration: $\\frac{26.7}{3.3} = \\frac{64}{8} = 8$. The same factor everywhere means that <i>K</i><sub>m</sub> is unchanged and <i>V</i><sub>max</sub> is 8 times higher."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      64,
+      8
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 56,
+      "why": "That is the difference at 20 mM. A factor is a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-receptor-tyrosine-kinases-8",
+   "unit": "signal-transduction",
+   "topic": "receptor-tyrosine-kinases",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the best explanation of the change?",
+   "stimulus": "receptor-tyrosine-kinases-s2",
+   "options": [
+    "Each transporter now binds glucose more tightly",
+    "A new kind of transporter with a lower <i>K</i><sub>m</sub> appears",
+    "Glucose now crosses the lipid bilayer by itself",
+    "More copies of the same transporter are at the surface"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Insulin moves transporters called GLUT4 from vesicles inside the cell to the plasma membrane.",
+    "options": [
+     "Tighter binding would lower <i>K</i><sub>m</sub>, but it is still 5 mM.",
+     "The factor would then be largest at low glucose and shrink at high glucose.",
+     "Uptake would then rise in a straight line and not level off.",
+     "Right: more of the same protein raises <i>V</i><sub>max</sub> and leaves <i>K</i><sub>m</sub> alone."
+    ]
+   }
+  },
+  {
+   "id": "bch-receptor-tyrosine-kinases-9",
+   "unit": "signal-transduction",
+   "topic": "receptor-tyrosine-kinases",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What signal does the model predict when 50% of the halves are mutant, in percent?",
+   "stimulus": "receptor-tyrosine-kinases-s3",
+   "why": {
+    "correct": "Both halves must be good: $0.50 \\times 0.50 = 0.25$, or 25%. The measured 26% fits."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "pow",
+       "args": [
+        0.5,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "That is the chance that one half is good. A pair needs two."
+     },
+     {
+      "value": 75,
+      "why": "That is the share of pairs with at least one bad half."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-receptor-tyrosine-kinases-10",
+   "unit": "signal-transduction",
+   "topic": "receptor-tyrosine-kinases",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What mutant share would leave a signal of 64%? Give it as a decimal.",
+   "stimulus": "receptor-tyrosine-kinases-s3",
+   "why": {
+    "correct": "The good share <i>g</i> satisfies $g^2 = 0.64$, so $g = 0.80$ and the mutant share is 0.20."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1,
+      {
+       "fn": "pow",
+       "args": [
+        0.64,
+        0.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.36,
+      "why": "That treats the signal as equal to the good share. The signal is the good share squared."
+     },
+     {
+      "value": 0.8,
+      "why": "That is the share of good halves. The mutant share is the rest."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-receptor-tyrosine-kinases-11",
+   "unit": "signal-transduction",
+   "topic": "receptor-tyrosine-kinases",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A person has one gene copy for the good half and one for the mutant. Another has one good copy and one that makes no protein. Who has the stronger signal, if all else is equal?",
+   "stimulus": "receptor-tyrosine-kinases-s3",
+   "options": [
+    "The one whose second copy makes no protein",
+    "The one whose second copy makes the mutant half",
+    "Both have the same signal of about 50%",
+    "Both have the same signal of about 25%"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A bad partner can be worse than no partner. This happens with many proteins that work as pairs or larger groups.",
+    "options": [
+     "Right: half as many pairs, but all of them are good. That is about 50% against 25%.",
+     "The mutant halves pair with good ones and spoil them.",
+     "The mutant protein takes part in pairs, so it does more harm than a missing one.",
+     "With no mutant protein, each good half finds another good half."
+    ]
+   }
+  },
+  {
+   "id": "bch-receptor-tyrosine-kinases-12",
+   "unit": "signal-transduction",
+   "topic": "receptor-tyrosine-kinases",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "An SH2 domain binds a peptide with a phosphorylated tyrosine with a <i>K</i><sub>d</sub> of 0.20 µM, and the same peptide without the phosphate with a <i>K</i><sub>d</sub> of 200 µM. At 1.8 µM free peptide, what percent of the domain is bound to the phosphorylated form (tested alone)?",
+   "why": {
+    "correct": "$\\frac{1.8}{1.8 + 0.20} = 90\\%$. For the form without the phosphate it is $\\frac{1.8}{201.8} = 0.9\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "bound",
+       "args": [
+        1.8,
+        0.2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "bound",
+         "args": [
+          1.8,
+          200
+         ]
+        }
+       ]
+      },
+      "why": "That uses the Kd for the peptide without its phosphate."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-receptor-tyrosine-kinases-13",
+   "unit": "signal-transduction",
+   "topic": "receptor-tyrosine-kinases",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which feature lets an SH2 domain tell phosphotyrosine from phosphoserine?",
+   "options": [
+    "A flat surface that is covered with leucine",
+    "A shallow groove that is lined with glutamate",
+    "A deep pocket with a positive arginine at its bottom",
+    "A site that holds ATP and moves its phosphate"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Charge holds the phosphate, and depth checks the length of the side chain.",
+    "options": [
+     "A nonpolar surface would not hold a charged phosphate.",
+     "Negative side chains would push the phosphate away.",
+     "Right: the long tyrosine side chain reaches the arginine, and a serine is too short.",
+     "SH2 domains bind. They are not kinases."
+    ]
+   }
+  },
+  {
+   "id": "bch-receptor-tyrosine-kinases-14",
+   "unit": "signal-transduction",
+   "topic": "receptor-tyrosine-kinases",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are true of Ras? Select all that apply.",
+   "options": [
+    "It is on when GTP is bound and off when GDP is bound",
+    "A mutation that stops it from breaking down GTP can drive cell growth without a signal",
+    "It is a kinase that phosphorylates the insulin receptor",
+    "It crosses the membrane seven times and binds hormones"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Ras is a switch, not a kinase. Behind it stands a cascade of three kinases: Raf, MEK and ERK.",
+    "options": [
+     "Right: it works like the alpha subunit of a G protein.",
+     "Right: the switch stays on.",
+     "Not right: Ras has no kinase activity. It switches on the first kinase of a cascade.",
+     "Not right: it is a small protein held to the inner side by a lipid group."
+    ]
+   }
+  },
+  {
+   "id": "bch-receptor-tyrosine-kinases-15",
+   "unit": "signal-transduction",
+   "topic": "receptor-tyrosine-kinases",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which change would weaken the response to insulin? Select all that apply.",
+   "options": [
+    "Loss of a phosphatase that acts on phosphotyrosine",
+    "Serine phosphorylation of the docking protein that keeps it from binding PI3K",
+    "A PKB mutant that stays at the membrane without PIP<sub>3</sub>",
+    "Loss of the phosphatase that removes a phosphate from PIP<sub>3</sub>"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Losing an \"off\" step makes the signal stronger. Blocking an \"on\" step makes it weaker. Serine phosphorylation of the docking protein is one of the changes seen in insulin resistance.",
+    "options": [
+     "Not right: the receptor would stay on for longer.",
+     "Right: the signal is cut between the receptor and PI3K.",
+     "Not right: PKB would then be active more easily.",
+     "Not right: PIP<sub>3</sub> would last longer."
+    ]
+   }
+  },
+  {
+   "id": "bch-receptor-tyrosine-kinases-16",
+   "unit": "signal-transduction",
+   "topic": "receptor-tyrosine-kinases",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "GDP on Ras is swapped for GTP at 0.010 per min, and a helper protein lets Ras break down GTP at 2.0 per min. If the helper is lost, the breakdown falls to 0.020 per min. What percent of Ras is then on? (In the steady state, the share that is on is the swap rate divided by the sum of both rates.)",
+   "why": {
+    "correct": "$\\frac{0.010}{0.010 + 0.020} = 33\\%$. With the helper it is $\\frac{0.010}{2.01} = 0.5\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        0.01,
+        {
+         "fn": "add",
+         "args": [
+          0.01,
+          0.02
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "That divides one rate by the other. Divide the swap rate by the sum of the two."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          0.01,
+          2.01
+         ]
+        }
+       ]
+      },
+      "why": "That is the share with the helper in place."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-receptor-tyrosine-kinases-17",
+   "unit": "signal-transduction",
+   "topic": "receptor-tyrosine-kinases",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A drug fills the ATP site of a growth factor receptor. What do you expect when the growth factor is added?",
+   "options": [
+    "It no longer binds to the outer part of the receptor",
+    "It binds, and SH2 proteins gather more than before",
+    "It binds, but no tyrosine is phosphorylated",
+    "It binds, and the receptor uses GTP in the place of ATP"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Several cancer medicines work in this way. They stop the kinase, not the binding of the signal.",
+    "options": [
+     "The drug sits inside the cell, far from the growth factor site.",
+     "SH2 domains need phosphotyrosine, which is not made.",
+     "Right: the outer part still works, and the kinase has no phosphate to give.",
+     "This kinase takes its phosphate from ATP."
+    ]
+   }
+  },
+  {
+   "id": "bch-receptor-tyrosine-kinases-18",
+   "unit": "signal-transduction",
+   "topic": "receptor-tyrosine-kinases",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A cell makes a normal insulin receptor, but its PI3K has lost its SH2 domains. Which step fails first?",
+   "options": [
+    "The meeting of PI3K with IRS",
+    "The phosphorylation of IRS by the receptor",
+    "The making of GLUT4 in the cell",
+    "The binding of insulin to its receptor"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "SH2 domains are what bring PI3K to the phosphorylated docking protein at the membrane.",
+    "options": [
+     "Right: IRS has its phosphotyrosines, but PI3K does not dock on them.",
+     "The receptor and IRS are normal, so this step still happens.",
+     "The transporter is made as before. It stays in vesicles.",
+     "That happens outside the cell and is not affected."
+    ]
+   }
+  }
+ ]
+}
