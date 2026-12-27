@@ -1,0 +1,175 @@
+{
+ "id": "frq-dna-damage-repair-choice",
+ "type": "problem",
+ "points": 8,
+ "title": "Which repair path does protein W serve?",
+ "units": [
+  "dna-replication-repair"
+ ],
+ "topics": [
+  "dna-damage-repair",
+  "homologous-recombination",
+  "replication-fidelity"
+ ],
+ "practices": [
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Cells without protein W",
+  "invented": true,
+  "text": "Human cells without protein W were compared with usual cells. Survival was measured one week after ultraviolet light, after X-rays (which break both strands), and after a week with a drug that blocks PARP. In a separate test, a cut in a faulty gene for a fluorescent protein can be repaired by copying, and the cell then glows.",
+  "table": {
+   "caption": "Survival and repair (invented data for practice)",
+   "cols": [
+    "Measurement",
+    "Usual cells",
+    "Cells without W",
+    "Cells without W, W added back"
+   ],
+   "rows": [
+    [
+     "Alive after ultraviolet light (%)",
+     "70",
+     "68",
+     "71"
+    ],
+    [
+     "Alive after X-rays (%)",
+     "60",
+     "12",
+     "58"
+    ],
+    [
+     "Alive with the PARP drug (%)",
+     "92",
+     "6",
+     "90"
+    ],
+    [
+     "Glow after the cut (%)",
+     "4.0",
+     "0.2",
+     "3.8"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Which kind of damage are cells without W unable to handle well? Use two rows, one of them as a contrast.",
+   "rubric": [
+    {
+     "point": "Double-strand breaks: survival after X-rays falls from 60% to 12%.",
+     "accept": [
+      "X-ray damage, with numbers"
+     ]
+    },
+    {
+     "point": "Survival after ultraviolet light is about the same (70% and 68%), so removal of dimers does not need W.",
+     "accept": [
+      "nucleotide excision repair works"
+     ]
+    }
+   ],
+   "sample": "They handle double-strand breaks badly: survival after X-rays falls from 60% to 12%. Survival after ultraviolet light hardly changes, so nucleotide excision repair does not need W."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "By what percent does the loss of W reduce repair by copying in the glow test?",
+   "rubric": [
+    {
+     "point": "Uses (4.0 − 0.2)/4.0.",
+     "accept": [
+      "3.8/4.0"
+     ]
+    },
+    {
+     "point": "95%.",
+     "accept": [
+      "95"
+     ]
+    }
+   ],
+   "sample": "$\\frac{4.0 - 0.2}{4.0} = 95\\%$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       100,
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "sub",
+          "args": [
+           4.0,
+           0.2
+          ]
+         },
+         4.0
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.5,
+     "mistakes": [
+      {
+       "value": 5,
+       "why": "That is the share that is left. Subtract it from 100%."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Explain why the PARP drug kills cells without W but not usual cells.",
+   "rubric": [
+    {
+     "point": "Blocking PARP leaves breaks in one strand, which become double-strand breaks at forks.",
+     "accept": [
+      "damage at forks"
+     ]
+    },
+    {
+     "point": "Usual cells repair them by homologous recombination, and cells without W cannot.",
+     "accept": [
+      "the loss of both paths kills the cell, synthetic lethality"
+     ]
+    }
+   ],
+   "sample": "When PARP is blocked, damage in one strand is not repaired and turns into double-strand breaks at forks. Usual cells repair these by copying the sister chromatid. Cells without W have lost that path, so they lose both and die."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "RAD51 normally gathers at breaks. In cells without W, breaks form but RAD51 does not gather. What does this suggest about the job of W, and which known protein does it resemble?",
+   "rubric": [
+    {
+     "point": "W acts before RAD51, helping to load it on the single-stranded ends.",
+     "accept": [
+      "W is needed for RAD51 to reach breaks"
+     ]
+    },
+    {
+     "point": "BRCA2.",
+     "accept": [
+      "BRCA2 (BRCA1 also accepted, since it acts before RAD51)"
+     ]
+    }
+   ],
+   "sample": "W is needed for RAD51 to get onto the single-stranded ends, so it acts before RAD51. That is what BRCA2 does."
+  }
+ ]
+}

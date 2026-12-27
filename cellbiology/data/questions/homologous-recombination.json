@@ -1,0 +1,705 @@
+{
+ "stimuli": {
+  "homologous-recombination-s1": {
+   "kind": "quantitative",
+   "title": "A broken gene that can glow",
+   "text": "Cells carry a gene for green fluorescent protein that has been made useless by an insert. They also carry a piece of the good gene, too short to work by itself. An enzyme cuts the DNA once, inside the insert. A cell glows only if the break is repaired by copying the good piece.",
+   "invented": true,
+   "table": {
+    "caption": "Cells that repaired the gene by copying (invented data for practice)",
+    "cols": [
+     "Cells",
+     "Cutting enzyme",
+     "Cells that glow (%)"
+    ],
+    "rows": [
+     [
+      "Usual",
+      "No",
+      "0.01"
+     ],
+     [
+      "Usual",
+      "Yes",
+      "4.2"
+     ],
+     [
+      "RAD51 lowered",
+      "Yes",
+      "0.3"
+     ],
+     [
+      "BRCA2 lowered",
+      "Yes",
+      "0.4"
+     ],
+     [
+      "Ku protein missing",
+      "Yes",
+      "6.9"
+     ]
+    ]
+   }
+  },
+  "homologous-recombination-s2": {
+   "kind": "quantitative",
+   "title": "Reading the joints",
+   "text": "A break was made at the same place in many cells. The DNA around it was then read in 200 repaired copies from each kind of cell.",
+   "invented": true,
+   "table": {
+    "caption": "200 repaired copies from each group (invented data for practice)",
+    "cols": [
+     "Repaired copies",
+     "Resting cells, not copying DNA",
+     "Cells that have just copied their DNA"
+    ],
+    "rows": [
+     [
+      "Exactly the original sequence",
+      "62",
+      "131"
+     ],
+     [
+      "1 to 20 bp lost",
+      "104",
+      "52"
+     ],
+     [
+      "1 to 5 bp added",
+      "30",
+      "14"
+     ],
+     [
+      "More than 20 bp lost",
+      "4",
+      "3"
+     ]
+    ]
+   }
+  },
+  "homologous-recombination-s3": {
+   "kind": "quantitative",
+   "title": "Two weak spots",
+   "text": "PARP is an enzyme that helps to repair breaks in one strand. A drug blocks it. Unrepaired breaks in one strand turn into double-strand breaks when a fork reaches them. Cells with different BRCA2 genes were grown with the drug for a week.",
+   "invented": true,
+   "table": {
+    "caption": "Survival after one week (invented data for practice)",
+    "cols": [
+     "Cells",
+     "Survival without the drug (%)",
+     "Survival with the drug (%)"
+    ],
+    "rows": [
+     [
+      "Two good copies of BRCA2",
+      "100",
+      "91"
+     ],
+     [
+      "One good copy",
+      "98",
+      "89"
+     ],
+     [
+      "No good copy",
+      "72",
+      "2"
+     ],
+     [
+      "No good copy, then a good one added",
+      "96",
+      "87"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-homologous-recombination-1",
+   "unit": "dna-replication-repair",
+   "topic": "homologous-recombination",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the row without the cutting enzyme show?",
+   "stimulus": "homologous-recombination-s1",
+   "options": [
+    "That the cutting enzyme is harmful to cells",
+    "That exchange is rare with no break",
+    "That the good piece can make a protein by itself",
+    "That usual cells do not have RAD51"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It is the background: how often the gene is restored with no break.",
+    "options": [
+     "Survival was not measured.",
+     "Right: a break raises it from 0.01% to 4.2%.",
+     "It is too short, and hardly any cells glow.",
+     "They have it. The third row shows what happens without it."
+    ]
+   }
+  },
+  {
+   "id": "cel-homologous-recombination-2",
+   "unit": "dna-replication-repair",
+   "topic": "homologous-recombination",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent does lowering RAD51 reduce repair by copying? Leave out the small background.",
+   "stimulus": "homologous-recombination-s1",
+   "why": {
+    "correct": "$\\frac{4.2 - 0.3}{4.2} = 93\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          4.2,
+          0.3
+         ]
+        },
+        4.2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          0.3,
+          4.2
+         ]
+        }
+       ]
+      },
+      "why": "That is the share that is left. Subtract it from 100%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-homologous-recombination-3",
+   "unit": "dna-replication-repair",
+   "topic": "homologous-recombination",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Ku binds broken ends and starts end joining. Why do more cells glow without it?",
+   "stimulus": "homologous-recombination-s1",
+   "options": [
+    "Ku normally blocks the light of the fluorescent protein",
+    "Ku cuts the good piece of the gene",
+    "Without Ku, the enzyme cuts more often",
+    "More breaks are left for the path that copies"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "If one route is closed, more traffic takes the other.",
+    "options": [
+     "Ku acts on DNA ends and not on the protein.",
+     "Nothing suggests that Ku cuts it.",
+     "The enzyme works by itself. Ku deals with the break afterward.",
+     "Right: the two paths compete for the same ends."
+    ]
+   }
+  },
+  {
+   "id": "cel-homologous-recombination-4",
+   "unit": "dna-replication-repair",
+   "topic": "homologous-recombination",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In usual cells 96% do not glow after the cut. What happened in most of them?",
+   "stimulus": "homologous-recombination-s1",
+   "options": [
+    "The break was joined end to end, or the enzyme did not cut",
+    "The cells died, since a cut in DNA is beyond repair",
+    "They repaired the gene by copying, but did not make protein",
+    "They lost the good piece when the DNA was cut"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This test counts one kind of repair. All other outcomes look the same: dark.",
+    "options": [
+     "Right: neither one restores the gene.",
+     "Cells repair such breaks every day.",
+     "Copying the good piece restores a gene that works.",
+     "The cut is inside the insert, far from the good piece."
+    ]
+   }
+  },
+  {
+   "id": "cel-homologous-recombination-5",
+   "unit": "dna-replication-repair",
+   "topic": "homologous-recombination",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the copies from resting cells have lost or gained DNA?",
+   "stimulus": "homologous-recombination-s2",
+   "why": {
+    "correct": "$200 - 62 = 138$ copies are changed, and $\\frac{138}{200} = 69\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          200,
+          62
+         ]
+        },
+        200
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 31,
+      "why": "That is the share with the original sequence."
+     },
+     {
+      "value": 52,
+      "why": "That counts just those that lost 1 to 20 bp."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-homologous-recombination-6",
+   "unit": "dna-replication-repair",
+   "topic": "homologous-recombination",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is exact repair more common in cells that have just copied their DNA?",
+   "stimulus": "homologous-recombination-s2",
+   "options": [
+    "Their DNA polymerases work faster",
+    "They have more Ku protein to join the ends",
+    "They have a sister chromatid to copy from",
+    "Their DNA breaks with cleaner ends"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The best template for a broken chromosome is its own twin.",
+    "options": [
+     "Speed does not make a joint exact.",
+     "Joining is the route that changes the sequence.",
+     "Right: an identical sequence lies right next to the break.",
+     "The same break was made in both groups."
+    ]
+   }
+  },
+  {
+   "id": "cel-homologous-recombination-7",
+   "unit": "dna-replication-repair",
+   "topic": "homologous-recombination",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "62 copies from resting cells have the original sequence. A student says that they were repaired by copying the other chromosome of the pair. What else could explain them?",
+   "stimulus": "homologous-recombination-s2",
+   "options": [
+    "The cut failed, or the broken ends fell apart and were lost",
+    "The cut failed, or the ends were joined with nothing lost",
+    "The missing DNA was made again from a protein",
+    "The missing DNA was copied from a sister chromatid"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "An outcome can have more than one cause. A perfect joint does not prove copying.",
+    "options": [
+     "Ends that fall apart would not leave the original sequence.",
+     "Right: end joining is often untidy, but it can be exact.",
+     "Sequence does not flow from protein to DNA.",
+     "Resting cells have not copied their DNA, so they have none."
+    ]
+   }
+  },
+  {
+   "id": "cel-homologous-recombination-8",
+   "unit": "dna-replication-repair",
+   "topic": "homologous-recombination",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the drug kill mainly the cells with no good copy of BRCA2?",
+   "stimulus": "homologous-recombination-s3",
+   "options": [
+    "They cannot repair by copying the breaks that the drug leaves at forks",
+    "They take up more of the drug than other cells do through their membranes",
+    "They have no PARP, so the drug finds nothing to block in them",
+    "They do not divide, so the drug builds up in them over the week"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Losing either is survived. Losing both is not. That is synthetic lethality.",
+    "options": [
+     "Right: one route is lost by mutation and the other by the drug.",
+     "Nothing suggests that, and adding BRCA2 back would not change uptake.",
+     "If they had no PARP, the drug would make no difference.",
+     "Forks are needed for the damage, so they must be copying DNA."
+    ]
+   }
+  },
+  {
+   "id": "cel-homologous-recombination-9",
+   "unit": "dna-replication-repair",
+   "topic": "homologous-recombination",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In cells with no good copy, what percent of those that would have lived without the drug are killed by it?",
+   "stimulus": "homologous-recombination-s3",
+   "why": {
+    "correct": "Compare with 72, not with 100: $\\frac{72 - 2}{72} = 97\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          2,
+          72
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 70,
+      "why": "That is the difference in percentage points. Divide it by the 72% that live without the drug."
+     },
+     {
+      "value": 98,
+      "why": "That compares with 100%, but 28% are lost even without the drug."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-homologous-recombination-10",
+   "unit": "dna-replication-repair",
+   "topic": "homologous-recombination",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A person inherited one broken copy of BRCA2, and a tumor has lost the other. Why can such a drug harm the tumor more than the rest of the body?",
+   "stimulus": "homologous-recombination-s3",
+   "options": [
+    "The drug is carried to tumors by the blood and does not reach other tissues",
+    "Healthy cells of this person have two good copies",
+    "Healthy cells still have one good copy, and that is enough",
+    "Healthy cells of this person have lost PARP and do not need it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The difference between tumor and body is the second copy. The drug makes use of it.",
+    "options": [
+     "It reaches all tissues.",
+     "They have one good copy and one broken one.",
+     "Right: in the table, one good copy does as well as two.",
+     "They have PARP, and the drug blocks it there too."
+    ]
+   }
+  },
+  {
+   "id": "cel-homologous-recombination-11",
+   "unit": "dna-replication-repair",
+   "topic": "homologous-recombination",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why is a double-strand break harder to repair than damage to one strand?",
+   "options": [
+    "The ends of the DNA are too short for ligase to hold",
+    "There is no intact strand opposite it to copy",
+    "DNA polymerase stops working on broken DNA",
+    "The bases next to the break lose their hydrogen bonds"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "All excision repair relies on the good strand. Here both are cut.",
+    "options": [
+     "The ends are the ends of very long molecules.",
+     "Right: so the cell must join the ends blindly or find another copy.",
+     "It extends 3′ ends, and a break has them.",
+     "They can pair as usual once the ends are held."
+    ]
+   }
+  },
+  {
+   "id": "cel-homologous-recombination-12",
+   "unit": "dna-replication-repair",
+   "topic": "homologous-recombination",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Follow repair by copying.",
+   "why": {
+    "correct": "Trim, search, copy, seal."
+   },
+   "specific": {
+    "frame": "First, enzymes trim the ends to leave single strands with ___ ends. Then ___ coats them and finds a matching sequence. The end pairs with it, and ___ extends the end by copying.",
+    "slots": {
+     "a": {
+      "label": "Ends",
+      "options": [
+       "3′",
+       "5′"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "DNA polymerase needs a 3′ end to extend, so the other strand is trimmed."
+      }
+     },
+     "b": {
+      "label": "Search",
+      "options": [
+       "RAD51",
+       "Ku",
+       "ligase"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Ku holds ends for joining without a template.",
+       "2": "Ligase seals the last breaks."
+      }
+     },
+     "c": {
+      "label": "Copy",
+      "options": [
+       "DNA polymerase",
+       "primase"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "No RNA primer is needed. The 3′ end is there."
+      }
+     }
+    },
+    "model": "First, enzymes trim the ends to leave single strands with 3′ ends. Then RAD51 coats them and finds a matching sequence. The end pairs with it, and DNA polymerase extends the end by copying."
+   }
+  },
+  {
+   "id": "cel-homologous-recombination-13",
+   "unit": "dna-replication-repair",
+   "topic": "homologous-recombination",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Compare the two ways to repair a double-strand break. Which statement is right? Select all that apply.",
+   "options": [
+    "End joining is a backup for when copying has failed",
+    "Copying is most useful after the DNA has been copied",
+    "End joining needs RAD51 to line up the ends",
+    "Both restore the sequence exactly in most cases"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Fast and rough against slow and exact.",
+    "options": [
+     "It is the main route in most human cells, and it is fast.",
+     "Right: then a sister chromatid is close by.",
+     "RAD51 belongs to the route that copies.",
+     "End joining often loses or adds a few bp."
+    ]
+   }
+  },
+  {
+   "id": "cel-homologous-recombination-14",
+   "unit": "dna-replication-repair",
+   "topic": "homologous-recombination",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "X-rays make about 40 double-strand breaks in a human cell for each gray of dose. A dish of cells gets 1.5 gray, and after 24 hours 3 breaks are left in each cell. What percent were repaired?",
+   "why": {
+    "correct": "$40 \\times 1.5 = 60$ breaks at the start. $\\frac{60 - 3}{60} = 95\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          3,
+          {
+           "fn": "mul",
+           "args": [
+            40,
+            1.5
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 92.5,
+      "why": "That starts from 40 breaks. The dose is 1.5 gray, so there were 60."
+     },
+     {
+      "value": 5,
+      "why": "That is the share left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-homologous-recombination-15",
+   "unit": "dna-replication-repair",
+   "topic": "homologous-recombination",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At one site, the two chromosomes of a pair differ: one has an A-T pair and the other a G-C pair. A break removes the A-T site. The cell repairs it by copying the other chromosome of the pair. What does it have now?",
+   "options": [
+    "A-T on one chromosome and G-C on the other, as before",
+    "A mispair on the repaired chromosome",
+    "G-C on both chromosomes",
+    "No base pair at that site on the repaired chromosome"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Copying is exact, but exact to the template. With the other chromosome of the pair, the cell loses one of its two versions.",
+    "options": [
+     "That would need the sister chromatid as the template.",
+     "The whole stretch is copied, so the strands match.",
+     "Right: the lost site was filled in from a chromosome with G-C.",
+     "That is what end joining might leave."
+    ]
+   }
+  },
+  {
+   "id": "cel-homologous-recombination-16",
+   "unit": "dna-replication-repair",
+   "topic": "homologous-recombination",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A mutation leaves 75% of cells alive. A drug leaves 88% of usual cells alive. If the two effects have nothing to do with each other, what percent of the mutant cells should live with the drug?",
+   "why": {
+    "correct": "Unrelated effects multiply: $0.75 \\times 0.88 = 0.66$, or 66%. A value far below this points to synthetic lethality."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      0.75,
+      0.88
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "value": 63,
+      "why": "That adds the losses, 25% and 12%. The drug acts on the 75% that are left, so multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-homologous-recombination-17",
+   "unit": "dna-replication-repair",
+   "topic": "homologous-recombination",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two chromosomes each break once, at the same moment, in one cell. What can end joining do that copying from a sister would not?",
+   "options": [
+    "Restore both chromosomes without any loss",
+    "Add telomere repeats to the four broken ends",
+    "Copy each chromosome from its own sister",
+    "Join the end of one chromosome to the other"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Exchanges of this kind between chromosomes are found in many cancers.",
+    "options": [
+     "Copying is the better route for that.",
+     "That is the work of telomerase.",
+     "That describes the other route.",
+     "Right: it joins ends, and it does not check where they came from."
+    ]
+   }
+  }
+ ]
+}

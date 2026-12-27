@@ -1,0 +1,55 @@
+<p>All the repair you have met so far relies on one good strand. A <b>double-strand break</b> leaves none. X-rays cause such breaks, and so do forks that run into a nick. A cell has perhaps ten or more on a normal day. One that is left open can cost it a piece of a chromosome, so there are two ways to deal with it.</p>
+
+<h2>Join the ends, or copy a twin</h2>
+<figure id="fig-paths" data-fig="homologous-recombination-paths"><figcaption>Left: fast, with small errors. Right: slower, and it restores the sequence.</figcaption></figure>
+<table class="compare">
+<thead><tr><th></th><th>End joining (NHEJ)</th><th>Homologous recombination</th></tr></thead>
+<tbody>
+<tr><th>Template</th><td>None</td><td>A matching DNA, usually the sister chromatid</td></tr>
+<tr><th>When</th><td>At any time</td><td>Mostly after the DNA has been copied</td></tr>
+<tr><th>Key proteins</th><td>Ku, a kinase, a special ligase</td><td>BRCA1, BRCA2, RAD51</td></tr>
+<tr><th>Result</th><td>Often a few bp lost or added</td><td>Nearly always exact</td></tr>
+</tbody>
+</table>
+<p><b>Nonhomologous end joining</b> is the simple way. Ku protein grips each end, other proteins tidy them, and a ligase joins them. Speed is its strength. It does not check what was lost, or even whether the two ends belong together.</p>
+<p><b>Homologous recombination</b> goes in steps:</p>
+<ol>
+<li><b>Trim.</b> Enzymes cut back one strand at each end, so that single strands with 3′ ends stick out.</li>
+<li><b>Search.</b> BRCA2 loads <b>RAD51</b> onto these strands. The coated end moves along other DNA until it finds a match.</li>
+<li><b>Copy.</b> The end pairs with the match. Its 3′ end is just what DNA polymerase needs, and the missing part is copied.</li>
+<li><b>Finish.</b> The new strand returns to its partner or is untangled from it, and ligase seals the breaks.</li>
+</ol>
+<p>The match could be the other chromosome of the pair, but its sequence differs in places. The <b>sister chromatid</b> is identical and is held close by cohesin. That is why this route is used mostly after a chromosome has been copied.</p>
+
+<h2>Telling the two apart in cells</h2>
+<p>A clever cell line makes the choice visible. It has a broken gene for a fluorescent protein and a short piece of the good gene. An enzyme cuts the broken gene once. If the cell copies the good piece, the gene works and the cell glows. If it just joins the ends, it stays dark.</p>
+<div class="worked">
+<p><b>Worked problem: which path does a protein serve?</b> In usual cells, 5.0% glow after the cut. Without protein Z, 0.5% glow. Without Ku, 8.0% glow. Without both, 0.6% glow. What does Z do?</p>
+<p><b>1. Z alone.</b> $\frac{0.5}{5.0} = 10\%$ of the glow is left. Z is needed for repair by copying.</p>
+<p><b>2. Ku alone.</b> The glow rises 1.6 times. The breaks that Ku would have joined are now free for copying.</p>
+<p><b>3. Both.</b> Freeing more breaks does not help if Z is missing. So Z acts within the copying path.</p>
+<p><b>4. One more control.</b> Check that the enzyme cuts equally well without Z. If it did not, fewer cells would glow for that reason.</p>
+</div>
+
+<h2>BRCA1, BRCA2 and cancer</h2>
+<p>A person who inherits one broken copy of <i>BRCA1</i> or <i>BRCA2</i> has cells that repair well, because one good copy is enough. If a cell loses that copy, it can no longer repair breaks by copying. It relies on rougher ways, its chromosomes are rearranged, and cancer becomes more likely. According to the National Cancer Institute, more than 60% of women with such a change develop breast cancer in their lifetime, compared with about 13% of women in general. The risks of ovarian cancer and some other cancers are higher too, and men can also be affected.</p>
+<p>The same loss is a weak spot. <b>PARP</b> helps to repair breaks in one strand, and PARP inhibitors block it and trap it on DNA. Forks run into the trouble and break. Healthy cells repair these breaks by copying. Tumor cells without BRCA2 cannot, and they die. Losing either path is survived, but not losing both. This is <b>synthetic lethality</b>. The first PARP inhibitor, olaparib, was approved in the United States in 2014.</p>
+<figure id="fig-parp" data-fig="homologous-recombination-parp"><figcaption>One good copy of BRCA2 protects as well as two (invented data).</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: testing for synthetic lethality.</b> Cells without gene S have 80% survival. Usual cells with drug D have 90%. Cells without S given D have 5%. Is that more than two separate effects added up?</p>
+<p><b>1. Work out what two unrelated effects would give.</b> Multiply the survivals: $0.80 \times 0.90 = 0.72$, or 72%.</p>
+<p><b>2. Compare with the data.</b> 5% is far below 72%.</p>
+<p><b>3. Conclude.</b> The two are linked: without S, cells depend on what D blocks.</p>
+<p><b>4. Control.</b> Put S back. If survival with D returns to about 90%, the loss of S was the reason.</p>
+</div>
+
+<h2>Breaks on purpose</h2>
+<p>Cells that make eggs and sperm cut their own DNA and repair it by copying from the matching chromosome of the pair. This exchanges pieces between the two and also helps the pair to line up. The same machinery that protects chromosomes also mixes them.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Mixing up the sister and the pair.</b> The sister chromatid is an exact copy made by the last fork. The other chromosome of the pair came from the other parent.</li>
+<li><b>Thinking that end joining is a mistake.</b> It saves cells that have no sister to copy. A few lost bp are a small price in most of our DNA.</li>
+<li><b>Saying that people inherit cancer.</b> They inherit a higher risk.</li>
+<li><b>Reading dark cells as unrepaired.</b> In the glow test, joined ends are dark too.</li>
+</ul>
