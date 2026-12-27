@@ -1,0 +1,54 @@
+<p>Before a cell divides it copies all of its DNA. The structure of DNA suggests how: pull the strands apart and use each as a template. Whether cells really do that, and how they get around the limits of their enzymes, took clever experiments to find out.</p>
+
+<h2>Where do the old strands go?</h2>
+<p>There were three ideas. The old double helix could stay whole, with a new one made beside it. Each new helix could keep one old strand. Or old and new pieces could be mixed within every strand. In 1958 Matthew Meselson and Franklin Stahl told them apart by weight. They grew bacteria in heavy nitrogen, moved them to light nitrogen, and sorted the DNA by density after each doubling.</p>
+<p>The figure shows the same test run the other way, from light to heavy. After one doubling all the DNA is halfway. That rules out the first idea, which predicts two bands. After two doublings there are two bands. That rules out the third, which predicts one band that slides along. Copying is <b>semiconservative</b>.</p>
+<figure id="fig-density" data-fig="replication-fork-density"><figcaption>Each old strand stays whole and gets a new partner.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: after more doublings.</b> Cells with light DNA are moved to heavy nitrogen and double 5 times. What share of the DNA is halfway?</p>
+<p><b>1. Count helices.</b> One helix becomes $2^5 = 32$.</p>
+<p><b>2. Count old strands.</b> There were 2, and there are still 2, each in its own helix.</p>
+<p><b>3. Divide.</b> $\frac{2}{32} = 6.25\%$ halfway. The rest is heavy.</p>
+<p><b>4. Check with one doubling.</b> $\frac{2}{2} = 100\%$, which matches.</p>
+</div>
+
+<h2>Two limits of DNA polymerase</h2>
+<p><b>DNA polymerase</b> adds nucleotides to the 3′ end of a strand, matching each to the template. It has two limits.</p>
+<ul>
+<li><b>It cannot start.</b> It needs a 3′ end to add to. <b>Primase</b> makes a short piece of RNA, the primer, and polymerase goes on from there.</li>
+<li><b>It builds in one direction.</b> A new strand grows from 5′ to 3′. The two templates run in opposite directions, so the two new strands must grow in opposite directions.</li>
+</ul>
+
+<h2>At the fork</h2>
+<figure id="fig-parts" data-fig="replication-fork-parts"><figcaption>The leading strand follows the fork. The lagging strand is made in pieces, each starting near the fork.</figcaption></figure>
+<p>The <b>leading strand</b> grows toward the <b>replication fork</b> and is made in one run. The <b>lagging strand</b> grows away from it. As the fork opens more template, a new piece is started, again and again. These Okazaki fragments are about 1,000 to 2,000 nucleotides long in bacteria and 100 to 200 in our cells.</p>
+<table class="compare">
+<thead><tr><th>Protein</th><th>Job</th><th>If it is missing</th></tr></thead>
+<tbody>
+<tr><th>Helicase</th><td>Pulls the strands apart, using ATP</td><td>The fork does not move</td></tr>
+<tr><th>Single-strand binding protein</th><td>Covers the open strands</td><td>They pair up again</td></tr>
+<tr><th>Topoisomerase</th><td>Takes out twist ahead of the fork</td><td>The fork stalls</td></tr>
+<tr><th>Primase</th><td>Makes RNA primers</td><td>No new pieces can start</td></tr>
+<tr><th>Sliding clamp</th><td>A ring that holds polymerase on the DNA</td><td>Polymerase falls off after a short stretch</td></tr>
+<tr><th>DNA ligase</th><td>Seals the breaks between pieces</td><td>The lagging strand stays in pieces</td></tr>
+</tbody>
+</table>
+<p>The RNA primers do not stay. They are removed, the gaps are filled with DNA, and <b>DNA ligase</b> seals the last bond.</p>
+
+<h2>Seeing the pieces</h2>
+<p>How would you find pieces that exist for only a few seconds? In the 1960s Reiji and Tsuneko Okazaki and their colleagues gave bacteria a very short pulse of labeled nucleotides. The newest DNA was in short pieces. With a little more time, the label was in long strands. In cells with a faulty ligase, the pieces built up.</p>
+<div class="worked">
+<p><b>Worked problem: which protein is faulty?</b> A strain copies DNA normally at 30 °C. At 42 °C, label from a short pulse goes only into long DNA, about half as much as usual, and no short pieces form. Which protein fails?</p>
+<p><b>1. What still works?</b> Long strands grow, so helicase, polymerase and nucleotides are fine.</p>
+<p><b>2. What is lost?</b> The lagging strand is not made at all. It is not just left in pieces, so ligase is not the problem.</p>
+<p><b>3. What does the lagging strand need again and again?</b> New primers.</p>
+<p><b>4. Answer.</b> Primase. The leading strand already had its primer when the temperature rose.</p>
+</div>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Saying the lagging strand is built 3′ to 5′.</b> Each piece is built 5′ to 3′, like all DNA.</li>
+<li><b>Losing the old strands.</b> However many doublings, the two old strands are still there.</li>
+<li><b>Mixing up helicase and topoisomerase.</b> Helicase separates strands at the fork. Topoisomerase works ahead of it, on DNA that is still paired.</li>
+<li><b>Calling a primer DNA.</b> At the fork it is RNA, and it is replaced.</li>
+</ul>

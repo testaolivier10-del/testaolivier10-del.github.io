@@ -1,0 +1,72 @@
+{
+ "topic": "replication-fork",
+ "hook": "A bacterium copies 4.6 million letters in about 40 minutes with two forks, each adding close to a thousand letters a second. The enzyme that does it can only build in one direction. The cell had to find a way around that.",
+ "prereq": [
+  {
+   "q": "How do the two strands of a double helix run?",
+   "options": [
+    "In opposite directions",
+    "In the same direction",
+    "It depends on the sequence"
+   ],
+   "correct": 0,
+   "why": "One runs 5′ to 3′ and its partner 3′ to 5′. This is the source of the whole problem at the fork.",
+   "review": "nucleic-acid-structure"
+  },
+  {
+   "q": "Which enzyme makes DNA by copying RNA?",
+   "options": [
+    "Reverse transcriptase",
+    "A nuclease",
+    "A histone acetyltransferase"
+   ],
+   "correct": 0,
+   "why": "The enzyme in this topic makes DNA by copying DNA.",
+   "review": "genome-organization"
+  }
+ ],
+ "figure": {
+  "figure": "replication-fork-parts",
+  "caption": "Both new strands grow at their 3′ ends, so they grow in opposite directions."
+ },
+ "chain": [
+  {
+   "cause": "Helicase pulls the two old strands apart",
+   "effect": "each becomes a template"
+  },
+  {
+   "cause": "Primase lays down a short RNA primer",
+   "effect": "DNA polymerase has a 3′ end to add to"
+  },
+  {
+   "cause": "The two templates run in opposite directions",
+   "effect": "one new strand is made in a run, the other in pieces"
+  },
+  {
+   "cause": "The RNA is replaced and ligase seals the gaps",
+   "effect": "each daughter helix has one old strand and one new one"
+  }
+ ],
+ "ideas": [
+  "Copying is <b>semiconservative</b>: one old strand and one new strand in each double helix.",
+  "<b>DNA polymerase</b> needs a template and a 3′ end. It builds 5′ to 3′.",
+  "The <b>leading strand</b> grows toward the fork. The <b>lagging strand</b> is made as Okazaki fragments, away from it.",
+  "<b>Helicase</b> opens the strands, a binding protein holds them open, <b>primase</b> starts, polymerase builds, <b>ligase</b> seals.",
+  "<b>Topoisomerase</b> takes out the twist ahead of the fork."
+ ],
+ "misconception": {
+  "wrong": "The lagging strand is built from 3′ to 5′.",
+  "right": "Both strands are built 5′ to 3′. The lagging strand seems to grow the other way because its pieces are laid down one after another."
+ },
+ "check": [
+  "cel-replication-fork-1",
+  "cel-replication-fork-2",
+  "cel-replication-fork-3",
+  "cel-replication-fork-5",
+  "cel-replication-fork-7",
+  "cel-replication-fork-8",
+  "cel-replication-fork-9",
+  "cel-replication-fork-13"
+ ],
+ "summary": "DNA is copied at forks. Each new helix keeps one old strand. Because polymerase builds in one direction and needs a primer, the leading strand is made in one run and the lagging strand in short pieces that ligase joins."
+}

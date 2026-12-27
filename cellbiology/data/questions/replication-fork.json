@@ -1,0 +1,691 @@
+{
+ "stimuli": {
+  "replication-fork-s1": {
+   "kind": "quantitative",
+   "title": "From light to heavy",
+   "text": "A green alga was grown for many generations with ordinary (light) nitrogen. At time 0 it was moved to heavy nitrogen, <sup>15</sup>N, so all DNA made from then on is heavy. DNA was sorted by density in a spinning tube. The cells double together, once a day.",
+   "invented": true,
+   "table": {
+    "caption": "DNA sorted by density (invented data for practice)",
+    "cols": [
+     "Days in heavy nitrogen",
+     "Light DNA (%)",
+     "Halfway DNA (%)",
+     "Heavy DNA (%)"
+    ],
+    "rows": [
+     [
+      "0",
+      "100",
+      "0",
+      "0"
+     ],
+     [
+      "1",
+      "0",
+      "100",
+      "0"
+     ],
+     [
+      "2",
+      "0",
+      "50",
+      "50"
+     ]
+    ]
+   }
+  },
+  "replication-fork-s2": {
+   "kind": "quantitative",
+   "title": "Catching new DNA",
+   "text": "Bacteria were given labeled nucleotides for 5 seconds. Some were stopped at once. Others were moved to unlabeled nucleotides for 2 more minutes. The DNA strands were separated and sorted by length. \"Short\" means under 2,000 nucleotides.",
+   "invented": true,
+   "table": {
+    "caption": "Where the label is found (invented data for practice)",
+    "cols": [
+     "Strain",
+     "Label in short pieces after 5 s (%)",
+     "Label in short pieces after 2 more min (%)"
+    ],
+    "rows": [
+     [
+      "Normal",
+      "47",
+      "2"
+     ],
+     [
+      "DNA ligase that fails at 42 °C, kept at 42 °C",
+      "49",
+      "44"
+     ],
+     [
+      "The same strain, kept at 30 °C",
+      "48",
+      "3"
+     ]
+    ]
+   }
+  },
+  "replication-fork-s3": {
+   "kind": "quantitative",
+   "title": "Copying DNA in a tube",
+   "text": "Researchers mixed purified proteins with a DNA circle that already has a fork on it, with the leading strand started. They left out one protein at a time. Values are percent of the full mix.",
+   "invented": true,
+   "table": {
+    "caption": "A mix with one protein missing (invented data for practice)",
+    "cols": [
+     "Left out",
+     "Leading strand made",
+     "Lagging strand made",
+     "Length of the lagging strand"
+    ],
+    "rows": [
+     [
+      "Nothing",
+      "100",
+      "100",
+      "Long"
+     ],
+     [
+      "Primase",
+      "96",
+      "3",
+      "None to measure"
+     ],
+     [
+      "Helicase",
+      "4",
+      "2",
+      "None to measure"
+     ],
+     [
+      "DNA ligase",
+      "98",
+      "95",
+      "Short pieces"
+     ],
+     [
+      "Topoisomerase",
+      "12",
+      "11",
+      "Short"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-replication-fork-1",
+   "unit": "dna-replication-repair",
+   "topic": "replication-fork",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Suppose copying left the old double helix whole and made a completely new one beside it. What would day 1 look like?",
+   "stimulus": "replication-fork-s1",
+   "options": [
+    "Half light and half heavy",
+    "Halfway, just as in the table",
+    "Heavy, with the light DNA gone",
+    "One quarter light and three quarters heavy"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Work out what each idea predicts, then see which predictions the data rule out.",
+    "options": [
+     "Right: that is not what was seen, so this idea is out.",
+     "That needs each double helix to mix old and new.",
+     "The old double helices would still be there and still light.",
+     "The DNA doubles once, so old and new would be equal."
+    ]
+   }
+  },
+  {
+   "id": "cel-replication-fork-2",
+   "unit": "dna-replication-repair",
+   "topic": "replication-fork",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Day 1 also fits an idea in which each strand is a patchwork of old and new pieces. What rules that out?",
+   "stimulus": "replication-fork-s1",
+   "options": [
+    "No light DNA is left on day 1",
+    "The DNA on day 1 is halfway",
+    "On day 2 there are two separate bands",
+    "The total amount of DNA doubles each day"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A result supports one idea over another only if the two predict different things.",
+    "options": [
+     "The patchwork idea predicts that as well.",
+     "Both ideas predict this.",
+     "Right: patchwork strands would all shift together and form one band, three quarters of the way to heavy.",
+     "Any way of copying gives that."
+    ]
+   }
+  },
+  {
+   "id": "cel-replication-fork-3",
+   "unit": "dna-replication-repair",
+   "topic": "replication-fork",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the DNA will be halfway DNA on day 4?",
+   "stimulus": "replication-fork-s1",
+   "why": {
+    "correct": "The old strands never vanish. Each day the DNA doubles, so the halfway share halves: 100, 50, 25, 12.5%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "pow",
+       "args": [
+        0.5,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 6.25,
+      "why": "That is day 5. The halfway share is 100% on day 1, so three halvings bring you to day 4."
+     },
+     {
+      "value": 25,
+      "why": "That is day 3. One more doubling halves it again."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-replication-fork-4",
+   "unit": "dna-replication-repair",
+   "topic": "replication-fork",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The day 1 DNA is heated so that its strands come apart, and the single strands are sorted by density. What do you expect?",
+   "stimulus": "replication-fork-s1",
+   "options": [
+    "One band, halfway between light and heavy",
+    "Two bands of equal size, one light and one heavy",
+    "One heavy band, since the DNA was made in heavy nitrogen",
+    "Three bands, light, halfway and heavy"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Halfway DNA is not half-heavy strands. It is one light strand paired with one heavy strand.",
+    "options": [
+     "That fits patchwork strands, which are ruled out.",
+     "Right: each double helix has one whole old strand and one whole new one.",
+     "Half of the strands are the old light ones.",
+     "A single strand is either old or new. None is halfway."
+    ]
+   }
+  },
+  {
+   "id": "cel-replication-fork-5",
+   "unit": "dna-replication-repair",
+   "topic": "replication-fork",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "In normal cells, what happens to the short pieces during the 2 minutes?",
+   "stimulus": "replication-fork-s2",
+   "options": [
+    "They are broken down and their nucleotides leave the cell",
+    "They stay short, but their label fades with time",
+    "They are copied again, which thins out the label",
+    "They are joined into long strands"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A short pulse followed by a wait shows where new material goes.",
+    "options": [
+     "Then the label would be lost, not moved into long DNA.",
+     "The label is a part of the DNA. It does not fade in 2 minutes.",
+     "Copying would leave the labeled pieces the same length.",
+     "Right: the label is now nearly all in long DNA."
+    ]
+   }
+  },
+  {
+   "id": "cel-replication-fork-6",
+   "unit": "dna-replication-repair",
+   "topic": "replication-fork",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the role of the strain kept at 30 °C?",
+   "stimulus": "replication-fork-s2",
+   "options": [
+    "It shows that the short pieces are not made at 30 °C",
+    "It shows that the defect comes from ligase failing",
+    "It shows how fast normal cells grow at a lower temperature",
+    "It shows that 42 °C stops the making of DNA in the strain"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A protein that fails only when warm lets one strain act as its own control.",
+    "options": [
+     "48% of the label is in short pieces there, as in normal cells.",
+     "Right: it is the same strain with a ligase that still works.",
+     "Growth was not measured.",
+     "That row is about 30 °C, and label still goes in at 42 °C."
+    ]
+   }
+  },
+  {
+   "id": "cel-replication-fork-7",
+   "unit": "dna-replication-repair",
+   "topic": "replication-fork",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why is it about half of the new DNA, and not all of it, that shows up in short pieces after 5 seconds?",
+   "stimulus": "replication-fork-s2",
+   "options": [
+    "One new strand is made in one run, the other in pieces",
+    "Half of the cells were not copying DNA when the label came",
+    "Ligase had already joined half of the pieces in 5 seconds",
+    "Half of the label went into the RNA that starts each piece"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Compare with the strain that lacks ligase: joining is not the reason, since it also starts near half.",
+    "options": [
+     "Right: both start from the same fork, so each gets about half of the label.",
+     "Those cells would take up no label at all.",
+     "The strain without working ligase shows the same half.",
+     "The label was in DNA nucleotides, and those RNA pieces are very short."
+    ]
+   }
+  },
+  {
+   "id": "cel-replication-fork-8",
+   "unit": "dna-replication-repair",
+   "topic": "replication-fork",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the leading strand go on without primase?",
+   "stimulus": "replication-fork-s3",
+   "options": [
+    "DNA polymerase starts the leading strand without a primer",
+    "The leading strand is made of RNA and not of DNA",
+    "It was already started, and one start is enough",
+    "Another protein in the mix takes over the work of primase"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The lagging strand needs a new primer for each piece. The leading strand needs one.",
+    "options": [
+     "No strand is started from nothing. This one had been started before the test.",
+     "Both new strands are DNA.",
+     "Right: a strand made in one run just needs its 3′ end extended.",
+     "Then the lagging strand would be made as well."
+    ]
+   }
+  },
+  {
+   "id": "cel-replication-fork-9",
+   "unit": "dna-replication-repair",
+   "topic": "replication-fork",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Without topoisomerase, copying starts and then stops at about one tenth. What is the best explanation?",
+   "stimulus": "replication-fork-s3",
+   "options": [
+    "The DNA polymerase runs out of nucleotides",
+    "The strands join together again behind the fork",
+    "The new pieces are not sealed, and the fork falls apart",
+    "Twist builds up in front of the fork"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Pulling apart a twisted rope makes the rest tighter. Topoisomerase cuts and reseals the DNA to let the twist out.",
+    "options": [
+     "The full mix has the same nucleotides and goes to the end.",
+     "They are copied behind the fork, so each is already paired.",
+     "Without ligase the fork went on to 98%.",
+     "Right: the DNA is a closed circle, so the extra twist has nowhere to go, and helicase stalls."
+    ]
+   }
+  },
+  {
+   "id": "cel-replication-fork-10",
+   "unit": "dna-replication-repair",
+   "topic": "replication-fork",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Using the last two columns of numbers, by how many percentage points does losing primase cut the lagging strand more than the leading strand?",
+   "stimulus": "replication-fork-s3",
+   "why": {
+    "correct": "Lagging falls by $100 - 3 = 97$ points and leading by $100 - 96 = 4$. The difference is 93."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        100,
+        3
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        100,
+        96
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 97,
+      "why": "That is the drop in the lagging strand alone. Take away the drop in the leading strand."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-replication-fork-11",
+   "unit": "dna-replication-repair",
+   "topic": "replication-fork",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What can DNA polymerase not do?",
+   "options": [
+    "Add a nucleotide to a 3′ end",
+    "Start a new strand with no primer",
+    "Pick the nucleotide that pairs with the template",
+    "Copy a strand that has been pulled away from its partner"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It needs a template and a 3′ end to add to.",
+    "options": [
+     "That is its main job.",
+     "Right: it can extend a strand but not begin one. Primase begins it.",
+     "It does this at each step.",
+     "That is the template it needs."
+    ]
+   }
+  },
+  {
+   "id": "cel-replication-fork-12",
+   "unit": "dna-replication-repair",
+   "topic": "replication-fork",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A fork moves to the right. Follow the two new strands.",
+   "why": {
+    "correct": "The two old strands run in opposite directions, and the enzyme builds in one direction."
+   },
+   "specific": {
+    "frame": "DNA polymerase adds nucleotides to the ___ end. So the strand that grows to the right, toward the fork, is the ___ strand. On the other template, each piece grows ___.",
+    "slots": {
+     "a": {
+      "label": "End",
+      "options": [
+       "3′",
+       "5′"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The 5′ end is where a strand begins. Growth is at the 3′ end."
+      }
+     },
+     "b": {
+      "label": "Strand",
+      "options": [
+       "leading",
+       "lagging"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The lagging strand is the one made in pieces, away from the fork."
+      }
+     },
+     "c": {
+      "label": "Direction",
+      "options": [
+       "to the left, away from the fork",
+       "to the right, toward the fork"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The templates run in opposite directions, so the two new strands grow in opposite directions."
+      }
+     }
+    },
+    "model": "DNA polymerase adds nucleotides to the 3′ end. So the strand that grows to the right, toward the fork, is the leading strand. On the other template, each piece grows to the left, away from the fork."
+   }
+  },
+  {
+   "id": "cel-replication-fork-13",
+   "unit": "dna-replication-repair",
+   "topic": "replication-fork",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In human cells an Okazaki fragment is about 150 nucleotides long. About how many are needed to copy 6.1 × 10<sup>9</sup> bp of DNA, if half of the new DNA is lagging strand? One round makes 2 new strands of that length. Write the setup, then give the number in millions.",
+   "why": {
+    "correct": "Two new strands of $6.1 \\times 10^9$ are made, and half of that is lagging: $6.1 \\times 10^9$ nucleotides. $\\frac{6.1 \\times 10^9}{150} = 4.1 \\times 10^7$, or about 41 million."
+   },
+   "setup": {
+    "answer": "(6100000000 / 150) / 1000000",
+    "mistakes": [
+     {
+      "expr": "(6100000000 * 2 / 150) / 1000000",
+      "why": "That counts the leading strand too. It is not made in pieces."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         6100000000.0,
+         150
+        ]
+       },
+       1000000.0
+      ]
+     },
+     "prob": false,
+     "rel": 0.03
+    }
+   }
+  },
+  {
+   "id": "cel-replication-fork-14",
+   "unit": "dna-replication-repair",
+   "topic": "replication-fork",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "<i>E. coli</i> copies its circle of 4.6 million bp with two forks that start together and move apart. Each covers 900 bp per second. How many minutes does it take?",
+   "why": {
+    "correct": "Each fork copies half: $2.3 \\times 10^6$ bp. $\\frac{2.3 \\times 10^6}{900} = 2560$ s, which is 43 minutes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          4600000.0,
+          2
+         ]
+        },
+        900
+       ]
+      },
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "askUnit": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          4600000.0,
+          900
+         ]
+        },
+        60
+       ]
+      },
+      "why": "That uses one fork. Two forks share the work."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          4600000.0,
+          2
+         ]
+        },
+        900
+       ]
+      },
+      "why": "That is in seconds. Divide by 60."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-replication-fork-15",
+   "unit": "dna-replication-repair",
+   "topic": "replication-fork",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Part of a template reads 3′-TACGGA-5′. Which new strand is made on it?",
+   "options": [
+    "5′-TACGGA-3′",
+    "3′-ATGCCT-5′",
+    "5′-ATGCCT-3′",
+    "5′-AUGCCU-3′"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Pair the letters, flip the ends, and use T, not U, for DNA.",
+    "options": [
+     "That repeats the template letters. The new strand pairs with them.",
+     "The letters pair, but this runs the same way as the template.",
+     "Right: each letter pairs, the strands run in opposite directions, and growth ends at the 3′ end.",
+     "U is found in RNA. A primer could look like this, but not the DNA strand."
+    ]
+   }
+  },
+  {
+   "id": "cel-replication-fork-16",
+   "unit": "dna-replication-repair",
+   "topic": "replication-fork",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about the lagging strand are right? Select all that apply.",
+   "options": [
+    "Each of its pieces starts with a short stretch of RNA",
+    "It is made by an enzyme that builds from 3′ to 5′",
+    "Its template is copied once for each piece, so it is copied many times",
+    "Its pieces are joined by DNA ligase"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "The pieces solve one problem: the template runs the wrong way for a single long run.",
+    "options": [
+     "Right: primase makes it, and it is later replaced with DNA.",
+     "No known DNA polymerase does that. The pieces are the way around it.",
+     "Each part of the template is copied once. The pieces lie end to end.",
+     "Right: after the RNA has been replaced."
+    ]
+   }
+  },
+  {
+   "id": "cel-replication-fork-17",
+   "unit": "dna-replication-repair",
+   "topic": "replication-fork",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A drug blocks the protein that coats single-stranded DNA at the fork. What is the most direct effect?",
+   "options": [
+    "The separated strands pair up again",
+    "Primers are no longer removed from the finished DNA",
+    "The twist ahead of the fork is no longer released",
+    "The new strands grow from their 5′ ends instead"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Helicase opens the strands. They would close again unless something holds them open.",
+    "options": [
+     "Right: or they fold on themselves. The protein keeps them apart and straight.",
+     "Other enzymes do that later.",
+     "Topoisomerase does that, ahead of the fork.",
+     "The chemistry of the polymerase does not depend on that protein."
+    ]
+   }
+  }
+ ]
+}
