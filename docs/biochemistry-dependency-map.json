@@ -2323,6 +2323,100 @@
    ]
   },
   {
+   "id": "fibrous-protein",
+   "term": "fibrous protein",
+   "aliases": [
+    "fibrous proteins",
+    "fibrous"
+   ],
+   "taughtIn": "fibrous-proteins",
+   "dependsOn": [
+    "tertiary-structure"
+   ]
+  },
+  {
+   "id": "keratin",
+   "term": "keratin",
+   "aliases": [
+    "keratins",
+    "α-keratin"
+   ],
+   "taughtIn": "fibrous-proteins",
+   "dependsOn": [
+    "fibrous-protein",
+    "alpha-helix"
+   ]
+  },
+  {
+   "id": "coiled-coil",
+   "term": "coiled coil",
+   "aliases": [
+    "coiled coils"
+   ],
+   "taughtIn": "fibrous-proteins",
+   "dependsOn": [
+    "alpha-helix",
+    "subunit"
+   ]
+  },
+  {
+   "id": "heptad-repeat",
+   "term": "heptad repeat",
+   "aliases": [
+    "heptad repeats",
+    "heptad"
+   ],
+   "taughtIn": "fibrous-proteins",
+   "dependsOn": [
+    "coiled-coil"
+   ]
+  },
+  {
+   "id": "collagen",
+   "term": "collagen",
+   "aliases": [
+    "collagens"
+   ],
+   "taughtIn": "fibrous-proteins",
+   "dependsOn": [
+    "fibrous-protein"
+   ]
+  },
+  {
+   "id": "triple-helix",
+   "term": "triple helix",
+   "aliases": [
+    "triple helices"
+   ],
+   "taughtIn": "fibrous-proteins",
+   "dependsOn": [
+    "collagen"
+   ]
+  },
+  {
+   "id": "hydroxyproline",
+   "term": "hydroxyproline",
+   "aliases": [
+    "Hyp"
+   ],
+   "taughtIn": "fibrous-proteins",
+   "dependsOn": [
+    "collagen"
+   ]
+  },
+  {
+   "id": "silk-fibroin",
+   "term": "silk fibroin",
+   "aliases": [
+    "fibroin"
+   ],
+   "taughtIn": "fibrous-proteins",
+   "dependsOn": [
+    "fibrous-protein",
+    "beta-sheet"
+   ]
+  },
+  {
    "id": "crude-extract",
    "term": "crude extract",
    "aliases": [
@@ -3823,6 +3917,73 @@
    "taughtIn": "enzyme-allostery",
    "dependsOn": [
     "allosteric-enzyme"
+   ]
+  },
+  {
+   "id": "protein-phosphorylation",
+   "term": "phosphorylation",
+   "aliases": [
+    "phosphorylated",
+    "phosphorylate",
+    "phosphorylates",
+    "dephosphorylation",
+    "dephosphorylated"
+   ],
+   "taughtIn": "covalent-regulation",
+   "dependsOn": []
+  },
+  {
+   "id": "protein-kinase",
+   "term": "protein kinase",
+   "aliases": [
+    "protein kinases"
+   ],
+   "taughtIn": "covalent-regulation",
+   "dependsOn": [
+    "protein-phosphorylation"
+   ]
+  },
+  {
+   "id": "protein-phosphatase",
+   "term": "protein phosphatase",
+   "aliases": [
+    "protein phosphatases"
+   ],
+   "taughtIn": "covalent-regulation",
+   "dependsOn": [
+    "protein-phosphorylation"
+   ]
+  },
+  {
+   "id": "consensus-sequence",
+   "term": "consensus sequence",
+   "aliases": [
+    "consensus sequences"
+   ],
+   "taughtIn": "covalent-regulation",
+   "dependsOn": [
+    "protein-kinase"
+   ]
+  },
+  {
+   "id": "zymogen",
+   "term": "zymogen",
+   "aliases": [
+    "zymogens",
+    "proenzyme",
+    "proenzymes"
+   ],
+   "taughtIn": "covalent-regulation",
+   "dependsOn": []
+  },
+  {
+   "id": "proteolytic-activation",
+   "term": "proteolytic activation",
+   "aliases": [],
+   "taughtIn": "covalent-regulation",
+   "dependsOn": [
+    "zymogen",
+    "serine-protease"
    ]
   },
   {
@@ -6832,6 +6993,78 @@
    "taughtIn": "urea-cycle",
    "dependsOn": [
     "hyperammonemia"
+   ]
+  },
+  {
+   "id": "glucogenic",
+   "term": "glucogenic",
+   "aliases": [
+    "glucogenic amino acid",
+    "glucogenic amino acids"
+   ],
+   "taughtIn": "amino-acid-breakdown",
+   "dependsOn": []
+  },
+  {
+   "id": "ketogenic",
+   "term": "ketogenic",
+   "aliases": [
+    "ketogenic amino acid",
+    "ketogenic amino acids"
+   ],
+   "taughtIn": "amino-acid-breakdown",
+   "dependsOn": [
+    "ketone-body"
+   ]
+  },
+  {
+   "id": "branched-chain-amino-acid",
+   "term": "branched-chain amino acid",
+   "aliases": [
+    "branched-chain amino acids"
+   ],
+   "taughtIn": "amino-acid-breakdown",
+   "dependsOn": []
+  },
+  {
+   "id": "branched-chain-dehydrogenase",
+   "term": "branched-chain α-keto acid dehydrogenase",
+   "aliases": [
+    "maple syrup urine disease"
+   ],
+   "taughtIn": "amino-acid-breakdown",
+   "dependsOn": [
+    "branched-chain-amino-acid"
+   ]
+  },
+  {
+   "id": "phenylalanine-hydroxylase",
+   "term": "phenylalanine hydroxylase",
+   "aliases": [],
+   "taughtIn": "amino-acid-breakdown",
+   "dependsOn": []
+  },
+  {
+   "id": "tetrahydrobiopterin",
+   "term": "tetrahydrobiopterin",
+   "aliases": [
+    "BH<sub>4</sub>",
+    "BH4"
+   ],
+   "taughtIn": "amino-acid-breakdown",
+   "dependsOn": [
+    "phenylalanine-hydroxylase"
+   ]
+  },
+  {
+   "id": "phenylketonuria",
+   "term": "phenylketonuria",
+   "aliases": [
+    "PKU"
+   ],
+   "taughtIn": "amino-acid-breakdown",
+   "dependsOn": [
+    "phenylalanine-hydroxylase"
    ]
   },
   {

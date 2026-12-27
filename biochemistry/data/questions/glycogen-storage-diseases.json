@@ -1,0 +1,716 @@
+{
+ "stimuli": {
+  "glycogen-storage-diseases-s1": {
+   "kind": "quantitative",
+   "title": "Three children with an enlarged liver",
+   "text": "Three children have large livers full of glycogen. Doctors measure blood glucose and lactate after 6 hours without food. Then they give glucagon twice on different days: once 2 hours after a meal and once after the fast.",
+   "invented": true,
+   "table": {
+    "caption": "Tests in three children (invented data for practice)",
+    "cols": [
+     "Child",
+     "Fasting glucose (mM)",
+     "Fasting lactate (mM)",
+     "Glucose rise, glucagon after a meal",
+     "Glucose rise, glucagon after the fast"
+    ],
+    "rows": [
+     [
+      "1",
+      "2.1",
+      "8.4",
+      "none",
+      "none"
+     ],
+     [
+      "2",
+      "2.9",
+      "1.3",
+      "clear",
+      "none"
+     ],
+     [
+      "3",
+      "3.4",
+      "1.2",
+      "very small",
+      "none"
+     ],
+     [
+      "Typical child",
+      "4.6",
+      "1.0",
+      "clear",
+      "clear"
+     ]
+    ]
+   }
+  },
+  "glycogen-storage-diseases-s2": {
+   "kind": "quantitative",
+   "title": "A hand grip test",
+   "text": "Two adults squeeze a grip as hard as they can for one minute. Blood is taken from the same arm before and after. Ammonia comes from muscle that runs short of ATP and breaks down AMP.",
+   "invented": true,
+   "table": {
+    "caption": "Blood from the working arm (invented data for practice)",
+    "cols": [
+     "Time after exercise (min)",
+     "Lactate, person 1 (mM)",
+     "Lactate, person 2 (mM)",
+     "Ammonia, person 1 (µM)",
+     "Ammonia, person 2 (µM)"
+    ],
+    "rows": [
+     [
+      "before",
+      "1.0",
+      "1.1",
+      "35",
+      "38"
+     ],
+     [
+      "1",
+      "5.2",
+      "1.1",
+      "88",
+      "290"
+     ],
+     [
+      "3",
+      "4.6",
+      "1.0",
+      "80",
+      "265"
+     ],
+     [
+      "10",
+      "2.0",
+      "1.0",
+      "50",
+      "120"
+     ]
+    ]
+   }
+  },
+  "glycogen-storage-diseases-s3": {
+   "kind": "quantitative",
+   "title": "Muscle samples and four fuels",
+   "text": "Extracts of muscle from two people and a healthy volunteer are given one fuel at a time, with everything else that glycolysis needs. The table gives lactate made, in nmol per minute.",
+   "invented": true,
+   "table": {
+    "caption": "Lactate from each fuel (invented data for practice)",
+    "cols": [
+     "Fuel added",
+     "Volunteer",
+     "Person 3",
+     "Person 4"
+    ],
+    "rows": [
+     [
+      "Glycogen",
+      "20",
+      "0",
+      "0"
+     ],
+     [
+      "Glucose 6-phosphate",
+      "21",
+      "22",
+      "0"
+     ],
+     [
+      "Fructose 6-phosphate",
+      "20",
+      "21",
+      "0"
+     ],
+     [
+      "Fructose 1,6-bisphosphate",
+      "22",
+      "20",
+      "21"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-glycogen-storage-diseases-1",
+   "unit": "glycogen",
+   "topic": "glycogen-storage-diseases",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which enzyme is missing in type I, von Gierke disease?",
+   "options": [
+    "Glucose 6-phosphatase",
+    "Liver glycogen phosphorylase",
+    "Glycogen debranching enzyme",
+    "Acid α-glucosidase of the lysosome"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It is the last step before glucose leaves the liver, so both glycogen and gluconeogenesis are blocked.",
+    "options": [
+     "Right: in type Ia. In type Ib the transporter that feeds this enzyme is missing.",
+     "That is type VI, Hers disease.",
+     "That is type III, Cori disease.",
+     "That is type II, Pompe disease."
+    ]
+   }
+  },
+  {
+   "id": "bch-glycogen-storage-diseases-2",
+   "unit": "glycogen",
+   "topic": "glycogen-storage-diseases",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which child most likely has type I, and which clue is the strongest?",
+   "stimulus": "glycogen-storage-diseases-s1",
+   "options": [
+    "Child 2, because glucagon works after a meal but not after the fast",
+    "Child 1, because lactate is high and glucagon frees no glucose",
+    "Child 3, because fasting glucose is closest to typical",
+    "Child 2, because fasting lactate is near the typical value"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Only type I blocks the way out for every source of glucose, and the extra glucose 6-phosphate overflows into lactate.",
+    "options": [
+     "In type I it works at neither time.",
+     "Right: glucose 6-phosphate cannot become glucose, so it goes down glycolysis to lactate.",
+     "Type I gives the lowest fasting glucose of all these forms.",
+     "Type I raises lactate."
+    ]
+   }
+  },
+  {
+   "id": "bch-glycogen-storage-diseases-3",
+   "unit": "glycogen",
+   "topic": "glycogen-storage-diseases",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Child 2 responds to glucagon after a meal but not after the fast. What explains this?",
+   "stimulus": "glycogen-storage-diseases-s1",
+   "options": [
+    "Glucagon receptors are lost during a fast",
+    "Phosphorylase is missing, but the liver has a second form of it for meals",
+    "The debranching enzyme is missing, so only outer chains can be used",
+    "Glucose 6-phosphatase works after meals but not in a fast"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "After a meal, the outer chains are long again. After the fast, what is left is a limit dextrin.",
+    "options": [
+     "Then a typical child would not respond after a fast either.",
+     "Without phosphorylase there would be little response at any time.",
+     "Right: phosphorylase can work on the outer chains until it reaches the branches, and after a fast they are used up.",
+     "That enzyme does not switch off in a fast."
+    ]
+   }
+  },
+  {
+   "id": "bch-glycogen-storage-diseases-4",
+   "unit": "glycogen",
+   "topic": "glycogen-storage-diseases",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Lactate and alanine are given to child 3, who lacks liver phosphorylase. What happens to blood glucose?",
+   "stimulus": "glycogen-storage-diseases-s1",
+   "options": [
+    "It does not change, because the liver has lost its way to release glucose",
+    "It falls, because lactate blocks glycogen breakdown",
+    "It rises, because lactate turns on phosphorylase",
+    "It rises, because gluconeogenesis is normal"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "That is why type VI is milder than type I: one of the two sources of blood glucose still works.",
+    "options": [
+     "Glucose 6-phosphatase is normal in this child.",
+     "Lactate is a fuel for making glucose.",
+     "The enzyme is missing.",
+     "Right: new glucose does not depend on phosphorylase."
+    ]
+   }
+  },
+  {
+   "id": "bch-glycogen-storage-diseases-5",
+   "unit": "glycogen",
+   "topic": "glycogen-storage-diseases",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many times above the typical value is the fasting lactate of child 1?",
+   "stimulus": "glycogen-storage-diseases-s1",
+   "why": {
+    "correct": "$\\frac{8.4}{1.0} = 8.4$ times. The liver sends out lactate at a time when it should be taking it up."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      8.4,
+      1.0
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 7.4,
+      "why": "That is the difference. The question asks how many times."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-glycogen-storage-diseases-6",
+   "unit": "glycogen",
+   "topic": "glycogen-storage-diseases",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the results of person 2 show?",
+   "stimulus": "glycogen-storage-diseases-s2",
+   "options": [
+    "Their muscle runs short of ATP and makes no lactate",
+    "Their muscle did hardly any work, so little changed in the blood",
+    "Their liver removes lactate much faster than usual",
+    "Their muscle burns lactate as fast as it forms"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Flat lactate with high ammonia points to a block between glycogen and pyruvate in muscle.",
+    "options": [
+     "Right: no fuel came from glycogen, and ammonia rose far more than in person 1.",
+     "Ammonia rose to 290 µM, so the muscle worked hard.",
+     "The blood is from the arm, before it reaches the liver.",
+     "In a hard grip, blood flow and oxygen are too low for that, and ATP would not run short."
+    ]
+   }
+  },
+  {
+   "id": "bch-glycogen-storage-diseases-7",
+   "unit": "glycogen",
+   "topic": "glycogen-storage-diseases",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which two conditions could both give the flat lactate of person 2?",
+   "stimulus": "glycogen-storage-diseases-s2",
+   "options": [
+    "Lack of glucose 6-phosphatase or of liver phosphorylase",
+    "Lack of the liver debranching enzyme or of glycogenin in the liver",
+    "Lack of muscle phosphorylase or of muscle PFK-1",
+    "Lack of glucagon or of its receptor"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A block at any step from glycogen to lactate in muscle gives the same test result. Other tests have to separate them.",
+    "options": [
+     "Those affect the liver, not the working arm.",
+     "The test is about muscle.",
+     "Right: McArdle disease and Tarui disease both block the path from glycogen to lactate.",
+     "Muscle does not use glucagon."
+    ]
+   }
+  },
+  {
+   "id": "bch-glycogen-storage-diseases-8",
+   "unit": "glycogen",
+   "topic": "glycogen-storage-diseases",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Person 2 turns out to have McArdle disease. Why does a sugary drink shortly before exercise help?",
+   "stimulus": "glycogen-storage-diseases-s2",
+   "options": [
+    "Sugar turns on the missing phosphorylase",
+    "Blood glucose does not need phosphorylase",
+    "Sugar refills the muscle glycogen, which was empty",
+    "Sugar makes the muscle use less ATP"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In Tarui disease, where PFK-1 is missing, glucose from the blood is blocked too, and sugar does not help.",
+    "options": [
+     "The enzyme is absent. Nothing can turn it on.",
+     "Right: it enters by way of hexokinase, and the rest of glycolysis is normal.",
+     "The glycogen store is full. The muscle cannot get at it.",
+     "The work needs the same ATP."
+    ]
+   }
+  },
+  {
+   "id": "bch-glycogen-storage-diseases-9",
+   "unit": "glycogen",
+   "topic": "glycogen-storage-diseases",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which enzyme does person 4 lack?",
+   "stimulus": "glycogen-storage-diseases-s3",
+   "options": [
+    "Glycogen phosphorylase",
+    "Phosphoglucose isomerase",
+    "Aldolase",
+    "PFK-1"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Go down the list until lactate appears. The block is just before that fuel.",
+    "options": [
+     "Then glucose 6-phosphate would still give lactate.",
+     "Then fructose 6-phosphate would still give lactate.",
+     "Then fructose 1,6-bisphosphate would give nothing.",
+     "Right: every fuel before that step fails, and the one after it works."
+    ]
+   }
+  },
+  {
+   "id": "bch-glycogen-storage-diseases-10",
+   "unit": "glycogen",
+   "topic": "glycogen-storage-diseases",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What can you say about the block in person 3?",
+   "stimulus": "glycogen-storage-diseases-s3",
+   "options": [
+    "It lies between glycogen and glucose 6-phosphate",
+    "It lies between glucose 6-phosphate and pyruvate",
+    "It lies in the branching enzyme, which shapes the glycogen",
+    "It lies after pyruvate, at lactate dehydrogenase"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The table finds the stretch, and a test of single enzymes finds the exact one.",
+    "options": [
+     "Right: phosphorylase is the most common cause.",
+     "Glucose 6-phosphate gives as much lactate as in the volunteer.",
+     "This enzyme builds glycogen. It is not used to break it.",
+     "Then no fuel would give lactate."
+    ]
+   }
+  },
+  {
+   "id": "bch-glycogen-storage-diseases-11",
+   "unit": "glycogen",
+   "topic": "glycogen-storage-diseases",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Pure phosphorylase kinase and ATP are added to the extract from person 3. Glycogen now gives 19 nmol of lactate per minute. Which enzyme was missing?",
+   "stimulus": "glycogen-storage-diseases-s3",
+   "options": [
+    "Glycogen phosphorylase",
+    "The debranching enzyme",
+    "Phosphorylase kinase",
+    "Phosphoglucomutase"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Adding back one piece at a time shows which one was missing. This person would have a muscle form of type IX.",
+    "options": [
+     "A kinase cannot help if there is no phosphorylase for it to act on.",
+     "The kinase does not remove branches.",
+     "Right: phosphorylase was there all along, in its idle b form.",
+     "Then glucose 1-phosphate would still be stuck, and no lactate would form."
+    ]
+   }
+  },
+  {
+   "id": "bch-glycogen-storage-diseases-12",
+   "unit": "glycogen",
+   "topic": "glycogen-storage-diseases",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In Pompe disease, blood glucose is normal between meals, but the heart and muscles weaken. Why?",
+   "options": [
+    "The missing enzyme makes glucose in the heart and muscles",
+    "The main path works, but lysosomes fill with glycogen",
+    "The liver makes up for the loss with extra glycogen",
+    "The heart uses glucagon to raise blood glucose"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It is a disease of the lysosome. That is also why an enzyme given by vein can help: cells take it up into their lysosomes.",
+    "options": [
+     "The missing enzyme breaks glycogen inside lysosomes.",
+     "Right: phosphorylase is normal in the cytosol. The harm comes from swollen lysosomes.",
+     "The loss is in lysosomes and is not made up.",
+     "The heart does not supply blood glucose."
+    ]
+   }
+  },
+  {
+   "id": "bch-glycogen-storage-diseases-13",
+   "unit": "glycogen",
+   "topic": "glycogen-storage-diseases",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A child with type I weighs 18 kg and uses about 6.0 mg of glucose for each kg every minute. In a simple model, uncooked cornstarch gives its own weight in glucose at just that speed. For how many hours does 36 g of cornstarch last?",
+   "why": {
+    "correct": "Use: $18 \\times 6.0 = 108$ mg each minute. $\\frac{36000}{108} = 333$ minutes, or 5.6 hours."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        36000,
+        {
+         "fn": "mul",
+         "args": [
+          18,
+          6
+         ]
+        }
+       ]
+      },
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 333,
+      "why": "That is in minutes. Divide by 60."
+     },
+     {
+      "value": 100,
+      "why": "That leaves out the weight of the child. The use is 6.0 mg for each kg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-glycogen-storage-diseases-14",
+   "unit": "glycogen",
+   "topic": "glycogen-storage-diseases",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A liver holds 90 g of glycogen when full. In a child with type III, phosphorylase can release 35% of it before it stops at the branches. The body needs 7.0 g of glucose an hour from this store. Write the setup for the hours it lasts. Then give the number.",
+   "why": {
+    "correct": "$\\frac{90 \\times 0.35}{7.0} = 4.5$ hours. With a working debranching enzyme it would be about 13 hours."
+   },
+   "setup": {
+    "answer": "90 * 0.35 / 7.0",
+    "mistakes": [
+     {
+      "expr": "90 * 0.35 * 7.0",
+      "why": "Divide the amount that can be reached by the hourly need."
+     },
+     {
+      "expr": "90 * 0.65 / 7.0",
+      "why": "The 65% is the part that stays behind."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         90,
+         0.35
+        ]
+       },
+       7
+      ]
+     },
+     "prob": false,
+     "unit": "h",
+     "askUnit": false,
+     "tol": 0.1
+    }
+   }
+  },
+  {
+   "id": "bch-glycogen-storage-diseases-15",
+   "unit": "glycogen",
+   "topic": "glycogen-storage-diseases",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a sprint, a gram of muscle uses 1.2 µmol of ATP each second. In someone with McArdle disease it can take in 0.040 µmol of glucose from the blood each second and turn it into lactate. What percent of the ATP does this supply?",
+   "why": {
+    "correct": "$0.040 \\times 2 = 0.080$ µmol of ATP, and $\\frac{0.080}{1.2} = 6.7\\%$. Blood glucose alone comes nowhere near what a sprint needs."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.04,
+          2
+         ]
+        },
+        1.2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.04,
+            3
+           ]
+          },
+          1.2
+         ]
+        }
+       ]
+      },
+      "why": "A yield of 3 is for a unit from glycogen. Glucose from the blood nets 2."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          0.04,
+          1.2
+         ]
+        }
+       ]
+      },
+      "why": "Each glucose nets 2 ATP, not 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-glycogen-storage-diseases-16",
+   "unit": "glycogen",
+   "topic": "glycogen-storage-diseases",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Type I and type VI both affect the liver. Complete the comparison.",
+   "why": {
+    "correct": "Glucose 6-phosphatase is the shared last step of glycogen breakdown and gluconeogenesis."
+   },
+   "specific": {
+    "frame": "In type I, ___ blood glucose are blocked. In type VI, ___ still works. That is why fasting glucose is lower in ___.",
+    "slots": {
+     "a": {
+      "label": "Blocked in type I",
+      "options": [
+       "both sources of",
+       "glycogen as the one source of"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Gluconeogenesis also ends at glucose 6-phosphatase."
+      }
+     },
+     "b": {
+      "label": "Works in type VI",
+      "options": [
+       "gluconeogenesis",
+       "liver phosphorylase"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the enzyme missing in type VI."
+      }
+     },
+     "c": {
+      "label": "Lower fasting glucose",
+      "options": [
+       "type I",
+       "type VI"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It keeps one of its two sources."
+      }
+     }
+    },
+    "model": "In type I, both sources of blood glucose are blocked. In type VI, gluconeogenesis still works. That is why fasting glucose is lower in type I."
+   }
+  },
+  {
+   "id": "bch-glycogen-storage-diseases-17",
+   "unit": "glycogen",
+   "topic": "glycogen-storage-diseases",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which problems follow from too much glucose 6-phosphate in the liver in type I? Select all that apply.",
+   "options": [
+    "High lactate in the blood",
+    "High blood glucose after a night without food",
+    "Muscle cramps in the first minute of a sprint",
+    "Extra glycogen stored in the liver"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Follow the block both ways: what cannot be made, and what piles up and spills over.",
+    "options": [
+     "Right: the extra sugar phosphate goes down glycolysis.",
+     "Not right: glucose cannot leave, so it is very low.",
+     "Not right: that is typical of type V.",
+     "Right: glucose 6-phosphate turns on glycogen synthase and feeds it."
+    ]
+   }
+  }
+ ]
+}
