@@ -1458,7 +1458,9 @@
    "equilibrium",
    "charge",
    "product",
-   "products"
+   "products",
+   "substrate",
+   "substrates"
   ]
  },
  "concepts": [
@@ -1727,6 +1729,877 @@
    "taughtIn": "titration-curves",
    "dependsOn": [
     "titration-curve"
+   ]
+  },
+  {
+   "id": "alpha-carbon",
+   "term": "α-carbon",
+   "aliases": [
+    "alpha carbon",
+    "α-carbons"
+   ],
+   "taughtIn": "amino-acid-structure",
+   "dependsOn": []
+  },
+  {
+   "id": "r-group",
+   "term": "R group",
+   "aliases": [
+    "R groups"
+   ],
+   "taughtIn": "amino-acid-structure",
+   "dependsOn": [
+    "alpha-carbon"
+   ]
+  },
+  {
+   "id": "zwitterion",
+   "term": "zwitterion",
+   "aliases": [
+    "zwitterions",
+    "zwitterionic"
+   ],
+   "taughtIn": "amino-acid-structure",
+   "dependsOn": [
+    "pka",
+    "protonation-state"
+   ]
+  },
+  {
+   "id": "chiral-center",
+   "term": "chiral center",
+   "aliases": [
+    "chiral",
+    "chiral centers",
+    "chirality",
+    "achiral"
+   ],
+   "taughtIn": "amino-acid-structure",
+   "dependsOn": [
+    "alpha-carbon"
+   ]
+  },
+  {
+   "id": "enantiomer",
+   "term": "enantiomer",
+   "aliases": [
+    "enantiomers",
+    "enantiomeric"
+   ],
+   "taughtIn": "amino-acid-structure",
+   "dependsOn": [
+    "chiral-center"
+   ]
+  },
+  {
+   "id": "l-amino-acid",
+   "term": "L-amino acid",
+   "aliases": [
+    "L-amino acids",
+    "D-amino acid",
+    "D-amino acids"
+   ],
+   "taughtIn": "amino-acid-structure",
+   "dependsOn": [
+    "enantiomer"
+   ]
+  },
+  {
+   "id": "crude-extract",
+   "term": "crude extract",
+   "aliases": [
+    "crude extracts",
+    "lysate"
+   ],
+   "taughtIn": "protein-chromatography",
+   "dependsOn": []
+  },
+  {
+   "id": "salting-out",
+   "term": "salting out",
+   "aliases": [
+    "ammonium sulfate precipitation"
+   ],
+   "taughtIn": "protein-chromatography",
+   "dependsOn": [
+    "hydrophobic-effect"
+   ]
+  },
+  {
+   "id": "chromatography",
+   "term": "chromatography",
+   "aliases": [
+    "chromatographic"
+   ],
+   "taughtIn": "protein-chromatography",
+   "dependsOn": [
+    "crude-extract"
+   ]
+  },
+  {
+   "id": "resin",
+   "term": "resin",
+   "aliases": [
+    "resins"
+   ],
+   "taughtIn": "protein-chromatography",
+   "dependsOn": [
+    "chromatography"
+   ]
+  },
+  {
+   "id": "elution",
+   "term": "elution",
+   "aliases": [
+    "elute",
+    "elutes",
+    "eluted",
+    "eluting"
+   ],
+   "taughtIn": "protein-chromatography",
+   "dependsOn": [
+    "chromatography"
+   ]
+  },
+  {
+   "id": "ion-exchange-chromatography",
+   "term": "ion-exchange chromatography",
+   "aliases": [
+    "ion exchange",
+    "ion-exchange",
+    "anion exchanger",
+    "cation exchanger",
+    "anion exchangers",
+    "cation exchangers"
+   ],
+   "taughtIn": "protein-chromatography",
+   "dependsOn": [
+    "chromatography",
+    "ionic-interaction"
+   ]
+  },
+  {
+   "id": "size-exclusion-chromatography",
+   "term": "size-exclusion chromatography",
+   "aliases": [
+    "size exclusion",
+    "size-exclusion",
+    "gel filtration",
+    "void volume"
+   ],
+   "taughtIn": "protein-chromatography",
+   "dependsOn": [
+    "chromatography"
+   ]
+  },
+  {
+   "id": "affinity-chromatography",
+   "term": "affinity chromatography",
+   "aliases": [
+    "affinity column",
+    "His tag",
+    "affinity tag"
+   ],
+   "taughtIn": "protein-chromatography",
+   "dependsOn": [
+    "chromatography"
+   ]
+  },
+  {
+   "id": "active-site",
+   "term": "active site",
+   "aliases": [
+    "active sites"
+   ],
+   "taughtIn": "enzyme-basics",
+   "dependsOn": [
+    "noncovalent-interaction"
+   ]
+  },
+  {
+   "id": "es-complex",
+   "term": "enzyme-substrate complex",
+   "aliases": [
+    "ES complex"
+   ],
+   "taughtIn": "enzyme-basics",
+   "dependsOn": [
+    "active-site"
+   ]
+  },
+  {
+   "id": "induced-fit",
+   "term": "induced fit",
+   "aliases": [],
+   "taughtIn": "enzyme-basics",
+   "dependsOn": [
+    "active-site"
+   ]
+  },
+  {
+   "id": "cofactor",
+   "term": "cofactor",
+   "aliases": [
+    "cofactors"
+   ],
+   "taughtIn": "enzyme-basics",
+   "dependsOn": [
+    "active-site"
+   ]
+  },
+  {
+   "id": "coenzyme",
+   "term": "coenzyme",
+   "aliases": [
+    "coenzymes"
+   ],
+   "taughtIn": "enzyme-basics",
+   "dependsOn": [
+    "cofactor"
+   ]
+  },
+  {
+   "id": "apoenzyme",
+   "term": "apoenzyme",
+   "aliases": [
+    "holoenzyme",
+    "apoenzymes",
+    "holoenzymes"
+   ],
+   "taughtIn": "enzyme-basics",
+   "dependsOn": [
+    "cofactor"
+   ]
+  },
+  {
+   "id": "enzyme-class",
+   "term": "enzyme class",
+   "aliases": [
+    "oxidoreductase",
+    "transferase",
+    "hydrolase",
+    "lyase",
+    "isomerase",
+    "ligase",
+    "translocase"
+   ],
+   "taughtIn": "enzyme-basics",
+   "dependsOn": []
+  },
+  {
+   "id": "signal-transduction",
+   "term": "signal transduction",
+   "aliases": [],
+   "taughtIn": "signaling-principles",
+   "dependsOn": []
+  },
+  {
+   "id": "second-messenger",
+   "term": "second messenger",
+   "aliases": [
+    "second messengers"
+   ],
+   "taughtIn": "signaling-principles",
+   "dependsOn": [
+    "signal-transduction"
+   ]
+  },
+  {
+   "id": "signal-amplification",
+   "term": "signal amplification",
+   "aliases": [],
+   "taughtIn": "signaling-principles",
+   "dependsOn": [
+    "signal-transduction"
+   ]
+  },
+  {
+   "id": "signaling-cascade",
+   "term": "signaling cascade",
+   "aliases": [
+    "kinase cascade",
+    "signaling cascades",
+    "kinase cascades"
+   ],
+   "taughtIn": "signaling-principles",
+   "dependsOn": [
+    "signal-amplification"
+   ]
+  },
+  {
+   "id": "agonist",
+   "term": "agonist",
+   "aliases": [
+    "agonists"
+   ],
+   "taughtIn": "signaling-principles",
+   "dependsOn": [
+    "signal-transduction"
+   ]
+  },
+  {
+   "id": "antagonist",
+   "term": "antagonist",
+   "aliases": [
+    "antagonists"
+   ],
+   "taughtIn": "signaling-principles",
+   "dependsOn": [
+    "agonist"
+   ]
+  },
+  {
+   "id": "ec50",
+   "term": "EC50",
+   "aliases": [
+    "half-maximal effective concentration"
+   ],
+   "taughtIn": "signaling-principles",
+   "dependsOn": [
+    "agonist"
+   ]
+  },
+  {
+   "id": "receptor-desensitization",
+   "term": "receptor desensitization",
+   "aliases": [
+    "desensitization",
+    "desensitized",
+    "desensitize"
+   ],
+   "taughtIn": "signaling-principles",
+   "dependsOn": [
+    "signal-transduction"
+   ]
+  },
+  {
+   "id": "glycolysis",
+   "term": "glycolysis",
+   "aliases": [
+    "glycolytic"
+   ],
+   "taughtIn": "glycolysis-preparatory",
+   "dependsOn": []
+  },
+  {
+   "id": "preparatory-phase",
+   "term": "preparatory phase",
+   "aliases": [],
+   "taughtIn": "glycolysis-preparatory",
+   "dependsOn": [
+    "glycolysis"
+   ]
+  },
+  {
+   "id": "phosphofructokinase-1",
+   "term": "phosphofructokinase-1",
+   "aliases": [
+    "PFK-1"
+   ],
+   "taughtIn": "glycolysis-preparatory",
+   "dependsOn": [
+    "glycolysis"
+   ]
+  },
+  {
+   "id": "aldolase-reaction",
+   "term": "aldolase",
+   "aliases": [],
+   "taughtIn": "glycolysis-preparatory",
+   "dependsOn": [
+    "glycolysis"
+   ]
+  },
+  {
+   "id": "triose-phosphate",
+   "term": "triose phosphate",
+   "aliases": [
+    "triose phosphates"
+   ],
+   "taughtIn": "glycolysis-preparatory",
+   "dependsOn": [
+    "aldolase-reaction"
+   ]
+  },
+  {
+   "id": "carbon-trace",
+   "term": "carbon trace",
+   "aliases": [
+    "carbon tracing"
+   ],
+   "taughtIn": "glycolysis-preparatory",
+   "dependsOn": []
+  },
+  {
+   "id": "payoff-phase",
+   "term": "payoff phase",
+   "aliases": [],
+   "taughtIn": "glycolysis-payoff",
+   "dependsOn": [
+    "glycolysis"
+   ]
+  },
+  {
+   "id": "gapdh",
+   "term": "glyceraldehyde 3-phosphate dehydrogenase",
+   "aliases": [
+    "GAPDH"
+   ],
+   "taughtIn": "glycolysis-payoff",
+   "dependsOn": [
+    "triose-phosphate"
+   ]
+  },
+  {
+   "id": "substrate-level-phosphorylation",
+   "term": "substrate-level phosphorylation",
+   "aliases": [],
+   "taughtIn": "glycolysis-payoff",
+   "dependsOn": [
+    "payoff-phase"
+   ]
+  },
+  {
+   "id": "phosphoglycerate-kinase",
+   "term": "phosphoglycerate kinase",
+   "aliases": [],
+   "taughtIn": "glycolysis-payoff",
+   "dependsOn": [
+    "substrate-level-phosphorylation"
+   ]
+  },
+  {
+   "id": "enolase",
+   "term": "enolase",
+   "aliases": [],
+   "taughtIn": "glycolysis-payoff",
+   "dependsOn": [
+    "payoff-phase"
+   ]
+  },
+  {
+   "id": "pyruvate-kinase",
+   "term": "pyruvate kinase",
+   "aliases": [],
+   "taughtIn": "glycolysis-payoff",
+   "dependsOn": [
+    "substrate-level-phosphorylation"
+   ]
+  },
+  {
+   "id": "fermentation",
+   "term": "fermentation",
+   "aliases": [
+    "ferment",
+    "ferments",
+    "fermenting"
+   ],
+   "taughtIn": "fermentation",
+   "dependsOn": [
+    "glycolysis"
+   ]
+  },
+  {
+   "id": "redox-balance",
+   "term": "redox balance",
+   "aliases": [],
+   "taughtIn": "fermentation",
+   "dependsOn": [
+    "fermentation"
+   ]
+  },
+  {
+   "id": "lactate-dehydrogenase",
+   "term": "lactate dehydrogenase",
+   "aliases": [],
+   "taughtIn": "fermentation",
+   "dependsOn": [
+    "fermentation"
+   ]
+  },
+  {
+   "id": "pyruvate-decarboxylase",
+   "term": "pyruvate decarboxylase",
+   "aliases": [],
+   "taughtIn": "fermentation",
+   "dependsOn": [
+    "fermentation"
+   ]
+  },
+  {
+   "id": "alcohol-dehydrogenase",
+   "term": "alcohol dehydrogenase",
+   "aliases": [],
+   "taughtIn": "fermentation",
+   "dependsOn": [
+    "pyruvate-decarboxylase"
+   ]
+  },
+  {
+   "id": "fructokinase",
+   "term": "fructokinase",
+   "aliases": [],
+   "taughtIn": "other-sugars",
+   "dependsOn": []
+  },
+  {
+   "id": "aldolase-b",
+   "term": "aldolase B",
+   "aliases": [],
+   "taughtIn": "other-sugars",
+   "dependsOn": [
+    "fructokinase"
+   ]
+  },
+  {
+   "id": "udp-glucose",
+   "term": "UDP-glucose",
+   "aliases": [],
+   "taughtIn": "other-sugars",
+   "dependsOn": []
+  },
+  {
+   "id": "leloir-pathway",
+   "term": "Leloir pathway",
+   "aliases": [],
+   "taughtIn": "other-sugars",
+   "dependsOn": [
+    "udp-glucose"
+   ]
+  },
+  {
+   "id": "galactosemia",
+   "term": "galactosemia",
+   "aliases": [],
+   "taughtIn": "other-sugars",
+   "dependsOn": [
+    "leloir-pathway"
+   ]
+  },
+  {
+   "id": "hereditary-fructose-intolerance",
+   "term": "hereditary fructose intolerance",
+   "aliases": [],
+   "taughtIn": "other-sugars",
+   "dependsOn": [
+    "aldolase-b"
+   ]
+  },
+  {
+   "id": "gluconeogenesis",
+   "term": "gluconeogenesis",
+   "aliases": [
+    "gluconeogenic"
+   ],
+   "taughtIn": "gluconeogenesis",
+   "dependsOn": [
+    "glycolysis"
+   ]
+  },
+  {
+   "id": "pyruvate-carboxylase",
+   "term": "pyruvate carboxylase",
+   "aliases": [],
+   "taughtIn": "gluconeogenesis",
+   "dependsOn": [
+    "gluconeogenesis"
+   ]
+  },
+  {
+   "id": "pepck",
+   "term": "PEP carboxykinase",
+   "aliases": [
+    "PEPCK"
+   ],
+   "taughtIn": "gluconeogenesis",
+   "dependsOn": [
+    "gluconeogenesis"
+   ]
+  },
+  {
+   "id": "fbpase-1",
+   "term": "fructose 1,6-bisphosphatase",
+   "aliases": [
+    "FBPase-1"
+   ],
+   "taughtIn": "gluconeogenesis",
+   "dependsOn": [
+    "gluconeogenesis"
+   ]
+  },
+  {
+   "id": "glucose-6-phosphatase",
+   "term": "glucose 6-phosphatase",
+   "aliases": [],
+   "taughtIn": "gluconeogenesis",
+   "dependsOn": [
+    "gluconeogenesis"
+   ]
+  },
+  {
+   "id": "cori-cycle",
+   "term": "Cori cycle",
+   "aliases": [],
+   "taughtIn": "gluconeogenesis",
+   "dependsOn": [
+    "gluconeogenesis",
+    "lactate-dehydrogenase"
+   ]
+  },
+  {
+   "id": "glucokinase",
+   "term": "glucokinase",
+   "aliases": [],
+   "taughtIn": "glucose-regulation",
+   "dependsOn": []
+  },
+  {
+   "id": "reciprocal-regulation",
+   "term": "reciprocal regulation",
+   "aliases": [
+    "reciprocally regulated"
+   ],
+   "taughtIn": "glucose-regulation",
+   "dependsOn": [
+    "glycolysis",
+    "gluconeogenesis"
+   ]
+  },
+  {
+   "id": "fructose-2-6-bisphosphate",
+   "term": "fructose 2,6-bisphosphate",
+   "aliases": [
+    "F2,6BP"
+   ],
+   "taughtIn": "glucose-regulation",
+   "dependsOn": [
+    "phosphofructokinase-1",
+    "fbpase-1"
+   ]
+  },
+  {
+   "id": "pfk-2",
+   "term": "phosphofructokinase-2",
+   "aliases": [
+    "PFK-2",
+    "FBPase-2"
+   ],
+   "taughtIn": "glucose-regulation",
+   "dependsOn": [
+    "fructose-2-6-bisphosphate"
+   ]
+  },
+  {
+   "id": "pentose-phosphate-pathway",
+   "term": "pentose phosphate pathway",
+   "aliases": [],
+   "taughtIn": "pentose-phosphate",
+   "dependsOn": [
+    "glycolysis"
+   ]
+  },
+  {
+   "id": "g6pd",
+   "term": "glucose 6-phosphate dehydrogenase",
+   "aliases": [
+    "G6PD"
+   ],
+   "taughtIn": "pentose-phosphate",
+   "dependsOn": [
+    "pentose-phosphate-pathway"
+   ]
+  },
+  {
+   "id": "oxidative-phase",
+   "term": "oxidative phase",
+   "aliases": [],
+   "taughtIn": "pentose-phosphate",
+   "dependsOn": [
+    "pentose-phosphate-pathway"
+   ]
+  },
+  {
+   "id": "nonoxidative-phase",
+   "term": "nonoxidative phase",
+   "aliases": [],
+   "taughtIn": "pentose-phosphate",
+   "dependsOn": [
+    "pentose-phosphate-pathway"
+   ]
+  },
+  {
+   "id": "transketolase",
+   "term": "transketolase",
+   "aliases": [],
+   "taughtIn": "pentose-phosphate",
+   "dependsOn": [
+    "nonoxidative-phase"
+   ]
+  },
+  {
+   "id": "transaldolase",
+   "term": "transaldolase",
+   "aliases": [],
+   "taughtIn": "pentose-phosphate",
+   "dependsOn": [
+    "nonoxidative-phase"
+   ]
+  },
+  {
+   "id": "glycogen-phosphorylase",
+   "term": "glycogen phosphorylase",
+   "aliases": [],
+   "taughtIn": "glycogen-breakdown",
+   "dependsOn": []
+  },
+  {
+   "id": "phosphorolysis",
+   "term": "phosphorolysis",
+   "aliases": [],
+   "taughtIn": "glycogen-breakdown",
+   "dependsOn": [
+    "glycogen-phosphorylase"
+   ]
+  },
+  {
+   "id": "limit-dextrin",
+   "term": "limit dextrin",
+   "aliases": [],
+   "taughtIn": "glycogen-breakdown",
+   "dependsOn": [
+    "glycogen-phosphorylase"
+   ]
+  },
+  {
+   "id": "debranching-enzyme",
+   "term": "debranching enzyme",
+   "aliases": [],
+   "taughtIn": "glycogen-breakdown",
+   "dependsOn": [
+    "limit-dextrin"
+   ]
+  },
+  {
+   "id": "phosphoglucomutase",
+   "term": "phosphoglucomutase",
+   "aliases": [],
+   "taughtIn": "glycogen-breakdown",
+   "dependsOn": [
+    "glycogen-phosphorylase"
+   ]
+  },
+  {
+   "id": "glycogen-synthase",
+   "term": "glycogen synthase",
+   "aliases": [],
+   "taughtIn": "glycogen-synthesis",
+   "dependsOn": [
+    "udp-glucose"
+   ]
+  },
+  {
+   "id": "udp-glucose-pyrophosphorylase",
+   "term": "UDP-glucose pyrophosphorylase",
+   "aliases": [],
+   "taughtIn": "glycogen-synthesis",
+   "dependsOn": [
+    "udp-glucose"
+   ]
+  },
+  {
+   "id": "glycogen-branching-enzyme",
+   "term": "branching enzyme",
+   "aliases": [],
+   "taughtIn": "glycogen-synthesis",
+   "dependsOn": [
+    "glycogen-synthase"
+   ]
+  },
+  {
+   "id": "glycogenin",
+   "term": "glycogenin",
+   "aliases": [],
+   "taughtIn": "glycogen-synthesis",
+   "dependsOn": [
+    "glycogen-synthase"
+   ]
+  },
+  {
+   "id": "phosphorylase-a",
+   "term": "phosphorylase a",
+   "aliases": [
+    "phosphorylase b"
+   ],
+   "taughtIn": "glycogen-regulation",
+   "dependsOn": [
+    "glycogen-phosphorylase"
+   ]
+  },
+  {
+   "id": "phosphorylase-kinase",
+   "term": "phosphorylase kinase",
+   "aliases": [],
+   "taughtIn": "glycogen-regulation",
+   "dependsOn": [
+    "phosphorylase-a"
+   ]
+  },
+  {
+   "id": "protein-phosphatase-1",
+   "term": "protein phosphatase 1",
+   "aliases": [
+    "PP1"
+   ],
+   "taughtIn": "glycogen-regulation",
+   "dependsOn": [
+    "phosphorylase-a"
+   ]
+  },
+  {
+   "id": "glycogen-synthase-kinase-3",
+   "term": "glycogen synthase kinase 3",
+   "aliases": [
+    "GSK-3"
+   ],
+   "taughtIn": "glycogen-regulation",
+   "dependsOn": [
+    "glycogen-synthase"
+   ]
+  },
+  {
+   "id": "glycogen-storage-disease",
+   "term": "glycogen storage disease",
+   "aliases": [],
+   "taughtIn": "glycogen-storage-diseases",
+   "dependsOn": [
+    "glycogen-phosphorylase"
+   ]
+  },
+  {
+   "id": "von-gierke-disease",
+   "term": "von Gierke disease",
+   "aliases": [],
+   "taughtIn": "glycogen-storage-diseases",
+   "dependsOn": [
+    "glucose-6-phosphatase"
+   ]
+  },
+  {
+   "id": "mcardle-disease",
+   "term": "McArdle disease",
+   "aliases": [],
+   "taughtIn": "glycogen-storage-diseases",
+   "dependsOn": [
+    "glycogen-phosphorylase"
+   ]
+  },
+  {
+   "id": "pompe-disease",
+   "term": "Pompe disease",
+   "aliases": [],
+   "taughtIn": "glycogen-storage-diseases",
+   "dependsOn": [
+    "glycogen-storage-disease"
    ]
   }
  ],
