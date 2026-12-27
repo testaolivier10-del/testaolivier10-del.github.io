@@ -1701,3 +1701,7 @@ in each tool's brief.
 | 2026-12-27 | EMT Reference cards, Scenario simulator | Burns shade on the back view of the adult; the not-feeding baby lies on a blanket on his mother's lap instead of between drawn arms |
 | 2026-12-27 | Cell Biology Membrane Potential Lab (new) | Two tabs (Open channels, Change a gradient) instead of every slider on one screen; rest is 80 K⁺ and 3 Na⁺ channels so it reads the notes' −72 mV; free, as the course's first tool | One idea per screen; same numbers as Chapter 9 | `docs/tools-v2-membrane-potential-lab-brief.md` |
 | 2026-12-27 | Cell Biology Membrane Potential Lab (new) | Left out: temperature, the pump, action potentials and a voltage graph over time (the pump and the fixed 37 °C are explained behind "?") | They teach other ideas | `docs/tools-v2-membrane-potential-lab-brief.md` |
+| 2026-12-27 | Microbiology Growth Curve Lab (tools v2) | Free, as the first tool of the course; listed under both growth curve and generation time |
+| 2026-12-27 | Microbiology Growth Curve Lab (tools v2) | Three tabs (Growth curve, Measure doubling, Add a drug); time is dragged, there is no Play button; Measure starts with a point in the lag, so the first answer is too long on purpose |
+| 2026-12-27 | Microbiology Growth Curve Lab (tools v2) | Drugs are named by what they do, with no doses; survivors and regrowth are left out and said on "?" |
+| 2026-12-27 | Microbiology Growth Curve Lab (tools v2) | Food is the only limit in the flask; temperature, oxygen and acid are left out (temperature belongs to topic 6.1) |
