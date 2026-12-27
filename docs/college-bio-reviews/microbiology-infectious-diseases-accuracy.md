@@ -1,6 +1,6 @@
 # Microbiology, Chapter 14 (Infectious diseases by body system): accuracy review, 2026-12-27
 
-Reviewer did not write the chapter. 119 items solved without keys, 26 numeric keys recomputed in plain Python, notes, lessons, glossary,
+Reviewer did not write the chapter. 119 items solved without keys, 25 numeric keys recomputed in plain Python, notes, lessons, glossary,
 7 figures and 2 written problems read. **Wrong keys: none.** Content check ok for all 7 topics.
 
 ## A second defensible answer, fixed
@@ -20,7 +20,7 @@ Reviewer did not write the chapter. 119 items solved without keys, 26 numeric ke
 - Polio (item 14): "In December 2026" became "in late 2026". The Afghan figure found is from October.
 - Blood culture goal (item 12): under 3%, and 1% or less is better. Gonorrhea notes: clearer wording for the two new drugs.
 
-## Checked, page opened 2026-12-27
+## Checked, page read 2026-12-27 (through a fetch tool that sometimes served a copy a few days or weeks old)
 - CDC: measles data and clinical pages, STI 2024 (provisional), gonorrhea and pregnancy syphilis guidelines, foodborne burden, shingles vaccine,
   sepsis, rabies, dengue vaccine (Sept 2026: none in the US), HIV testing, TB treatment, erythema migrans, strep throat, West Nile, Legionella,
   Tdap in pregnancy, hepatitis C, C. difficile, spotted fever, tetanus.
