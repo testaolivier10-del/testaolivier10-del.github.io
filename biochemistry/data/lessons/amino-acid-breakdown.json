@@ -1,0 +1,72 @@
+{
+ "topic": "amino-acid-breakdown",
+ "hook": "Many diet drinks carry a line in small print: \"contains phenylalanine\". Most people can ignore it. For about 1 baby in 10,000 to 15,000 in the United States, one missing liver enzyme makes that line important, and a blood test in the first days of life changes the whole story.",
+ "prereq": [
+  {
+   "q": "What is left when alanine loses its amino group by transamination?",
+   "options": [
+    "Pyruvate",
+    "Oxaloacetate",
+    "α-Ketoglutarate"
+   ],
+   "correct": 0,
+   "why": "The skeleton keeps its three carbons.",
+   "review": "transamination"
+  },
+  {
+   "q": "Why does acetyl-CoA give no net glucose?",
+   "options": [
+    "Two carbons leave as CO2 for the two that come in",
+    "It cannot enter the citric acid cycle",
+    "It has no energy left"
+   ],
+   "correct": 0,
+   "why": "Amino acids that end as acetyl-CoA have the same limit as fat.",
+   "review": "gluconeogenesis"
+  }
+ ],
+ "figure": {
+  "figure": "amino-acid-breakdown-entry",
+  "caption": "Green entries can become glucose. Red entries cannot."
+ },
+ "chain": [
+  {
+   "cause": "The amino group is removed",
+   "effect": "a carbon skeleton is left"
+  },
+  {
+   "cause": "The skeleton is broken down to one of a few common compounds",
+   "effect": "it enters glycolysis or the citric acid cycle"
+  },
+  {
+   "cause": "It enters at pyruvate or inside the cycle",
+   "effect": "oxaloacetate rises, and glucose can be made"
+  },
+  {
+   "cause": "It ends as acetyl-CoA or acetoacetate",
+   "effect": "it can become ketone bodies or fat, or be burned"
+  }
+ ],
+ "ideas": [
+  "<b>Ketogenic and not glucogenic:</b> leucine and lysine.",
+  "<b>Both:</b> isoleucine, phenylalanine, tyrosine and tryptophan.",
+  "<b>Glucogenic:</b> the rest.",
+  "Branched amino acids are used mostly in muscle. One dehydrogenase handles all three keto acids.",
+  "<b>Phenylalanine to tyrosine</b> needs the hydroxylase, O<sub>2</sub> and BH<sub>4</sub>."
+ ],
+ "misconception": {
+  "wrong": "An amino acid is either glucogenic or ketogenic.",
+  "right": "Some are both. Their skeleton is cut into two pieces, and one piece can become glucose while the other cannot."
+ },
+ "check": [
+  "bch-amino-acid-breakdown-1",
+  "bch-amino-acid-breakdown-2",
+  "bch-amino-acid-breakdown-4",
+  "bch-amino-acid-breakdown-5",
+  "bch-amino-acid-breakdown-6",
+  "bch-amino-acid-breakdown-12",
+  "bch-amino-acid-breakdown-14",
+  "bch-amino-acid-breakdown-16"
+ ],
+ "summary": "After the amino group is gone, the skeletons of the 20 amino acids are broken down to a few common compounds. Those that enter at pyruvate or inside the citric acid cycle are glucogenic. Those that end as acetyl-CoA or acetoacetate are ketogenic. Missing enzymes on these paths cause phenylketonuria and maple syrup urine disease."
+}

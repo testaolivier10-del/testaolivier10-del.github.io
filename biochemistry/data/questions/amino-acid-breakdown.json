@@ -1,0 +1,705 @@
+{
+ "stimuli": {
+  "amino-acid-breakdown-s1": {
+   "kind": "quantitative",
+   "title": "What a liver makes from one amino acid",
+   "text": "A liver with no glycogen left is given one amino acid at a time. The extra glucose and extra ketone bodies that it releases are measured.",
+   "invented": true,
+   "table": {
+    "caption": "Products made by the liver (invented data for practice)",
+    "cols": [
+     "Amino acid",
+     "Extra glucose (µmol/g)",
+     "Extra ketone bodies (µmol/g)"
+    ],
+    "rows": [
+     [
+      "Valine",
+      "42",
+      "0"
+     ],
+     [
+      "Aspartate",
+      "45",
+      "0"
+     ],
+     [
+      "Leucine",
+      "0",
+      "58"
+     ],
+     [
+      "Isoleucine",
+      "20",
+      "23"
+     ],
+     [
+      "Unknown",
+      "0",
+      "49"
+     ]
+    ]
+   }
+  },
+  "amino-acid-breakdown-s2": {
+   "kind": "quantitative",
+   "title": "Newborn screening results",
+   "text": "A drop of blood is taken from each baby on the second day. Some babies are then given tetrahydrobiopterin (BH<sub>4</sub>) by mouth, and phenylalanine is measured again a day later.",
+   "invented": true,
+   "table": {
+    "caption": "Amino acids in blood (invented data for practice)",
+    "cols": [
+     "Baby",
+     "Phenylalanine (µM)",
+     "Tyrosine (µM)",
+     "Leucine (µM)",
+     "Phenylalanine after BH<sub>4</sub> (µM)"
+    ],
+    "rows": [
+     [
+      "Healthy",
+      "60",
+      "70",
+      "130",
+      "not tested"
+     ],
+     [
+      "D",
+      "1450",
+      "34",
+      "125",
+      "1410"
+     ],
+     [
+      "E",
+      "62",
+      "68",
+      "1900",
+      "not tested"
+     ],
+     [
+      "F",
+      "900",
+      "38",
+      "120",
+      "110"
+     ]
+    ]
+   }
+  },
+  "amino-acid-breakdown-s3": {
+   "kind": "quantitative",
+   "title": "Two skeletons as fuel",
+   "text": "After the amino groups are gone, the two skeletons are burned. Use 2.5 ATP for NADH, 1.5 for FADH<sub>2</sub>, 10 for acetyl-CoA and 19 for acetoacetate (burned in another tissue).",
+   "source": "Standard pathways of the two amino acids",
+   "table": {
+    "caption": "Steps before the citric acid cycle",
+    "cols": [
+     "Skeleton",
+     "NADH made",
+     "FADH<sub>2</sub> made",
+     "ATP used",
+     "Final products"
+    ],
+    "rows": [
+     [
+      "Pyruvate, from alanine",
+      "1",
+      "0",
+      "0",
+      "1 acetyl-CoA"
+     ],
+     [
+      "Keto acid of leucine",
+      "1",
+      "1",
+      "1",
+      "1 acetyl-CoA, 1 acetoacetate"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-amino-acid-breakdown-1",
+   "unit": "nitrogen-metabolism",
+   "topic": "amino-acid-breakdown",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "How would you describe leucine from these data?",
+   "stimulus": "amino-acid-breakdown-s1",
+   "options": [
+    "Glucogenic",
+    "Ketogenic",
+    "Both glucogenic and ketogenic",
+    "Neither glucogenic nor ketogenic"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Glucose tells you that carbon reached oxaloacetate with a net gain. Ketone bodies tell you that it ended as acetyl-CoA or acetoacetate.",
+    "options": [
+     "It gives no extra glucose.",
+     "Right: its carbon ends as acetyl-CoA and acetoacetate.",
+     "Then both numbers would be above zero, as for isoleucine.",
+     "It clearly raises ketone bodies."
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-breakdown-2",
+   "unit": "nitrogen-metabolism",
+   "topic": "amino-acid-breakdown",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What best explains the two products of isoleucine?",
+   "stimulus": "amino-acid-breakdown-s1",
+   "options": [
+    "Half of its molecules are changed into leucine first",
+    "Its amino group makes glucose, and its carbon makes ketone bodies",
+    "Its skeleton is cut into acetyl-CoA and propionyl-CoA",
+    "It is turned into glucose, which then becomes ketone bodies"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One skeleton can be cut into two pieces with different fates.",
+    "options": [
+     "Animals do not turn isoleucine into leucine.",
+     "The amino group holds no carbon, so it cannot make glucose.",
+     "Right: propionyl-CoA becomes succinyl-CoA, which can give glucose.",
+     "Then the other glucogenic amino acids would give ketone bodies too."
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-breakdown-3",
+   "unit": "nitrogen-metabolism",
+   "topic": "amino-acid-breakdown",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which amino acid is the unknown most likely to be?",
+   "stimulus": "amino-acid-breakdown-s1",
+   "options": [
+    "Alanine",
+    "Glutamate",
+    "Methionine",
+    "Lysine"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Two of the 20 give no net glucose: leucine and lysine.",
+    "options": [
+     "It gives pyruvate, so glucose would rise.",
+     "It gives α-ketoglutarate, so glucose would rise.",
+     "It gives succinyl-CoA, so glucose would rise.",
+     "Right: lysine and leucine are the two that are ketogenic and not glucogenic."
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-breakdown-4",
+   "unit": "nitrogen-metabolism",
+   "topic": "amino-acid-breakdown",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which step is most likely blocked in baby D?",
+   "stimulus": "amino-acid-breakdown-s2",
+   "options": [
+    "Phenylalanine to tyrosine",
+    "Tyrosine to the next compound",
+    "Phenylalanine to phenylpyruvate",
+    "Leucine to its α-keto acid"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "High before the block, low after it.",
+    "options": [
+     "Right: the substrate is high and the product is low.",
+     "Then tyrosine would be high.",
+     "This side path runs more than usual when phenylalanine is high.",
+     "Leucine is normal in this baby."
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-breakdown-5",
+   "unit": "nitrogen-metabolism",
+   "topic": "amino-acid-breakdown",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Baby E has urine that smells of burnt sugar. What else should be high in the blood?",
+   "stimulus": "amino-acid-breakdown-s2",
+   "options": [
+    "Phenylpyruvate and phenyllactate",
+    "Valine and isoleucine",
+    "Tyrosine and its breakdown products",
+    "Citrulline and ornithine"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is maple syrup urine disease. The three α-keto acids share one dehydrogenase.",
+    "options": [
+     "These come from phenylalanine, which is normal here.",
+     "Right: one enzyme complex handles the keto acids of all three branched amino acids.",
+     "Tyrosine is normal here.",
+     "These belong to the urea cycle."
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-breakdown-6",
+   "unit": "nitrogen-metabolism",
+   "topic": "amino-acid-breakdown",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What do the results of baby F suggest?",
+   "stimulus": "amino-acid-breakdown-s2",
+   "options": [
+    "The hydroxylase is missing, as in baby D",
+    "The transporter for tyrosine is missing",
+    "BH<sub>4</sub> is short, or the hydroxylase binds it weakly",
+    "BH<sub>4</sub> blocks the uptake of phenylalanine from milk"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "If BH<sub>4</sub> itself is not made, dopamine and serotonin are short too. Such a baby needs more than a diet, so doctors test for it.",
+    "options": [
+     "Then BH<sub>4</sub> would not help.",
+     "That would not raise phenylalanine this much, nor explain the effect of BH<sub>4</sub>.",
+     "Right: extra cofactor brings the enzyme back to work.",
+     "BH<sub>4</sub> acts on the enzyme in the liver."
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-breakdown-7",
+   "unit": "nitrogen-metabolism",
+   "topic": "amino-acid-breakdown",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why must baby D get tyrosine from food, when healthy people do not have to?",
+   "stimulus": "amino-acid-breakdown-s2",
+   "options": [
+    "Tyrosine is lost in the urine in this condition",
+    "Tyrosine is used up to bring phenylalanine down",
+    "Healthy babies make tyrosine from glucose",
+    "The usual source of tyrosine is phenylalanine"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "An amino acid that we can normally make becomes essential when the step that makes it is lost.",
+    "options": [
+     "The low value comes from making too little.",
+     "Tyrosine is not turned back into phenylalanine.",
+     "Animals cannot build its ring from glucose.",
+     "Right: with the hydroxylase missing, that source is closed."
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-breakdown-8",
+   "unit": "nitrogen-metabolism",
+   "topic": "amino-acid-breakdown",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much ATP comes from the skeleton of one alanine?",
+   "stimulus": "amino-acid-breakdown-s3",
+   "why": {
+    "correct": "Pyruvate dehydrogenase makes 1 NADH (2.5), and acetyl-CoA gives 10: 12.5."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      2.5,
+      10
+     ]
+    },
+    "prob": false,
+    "unit": "ATP",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "That leaves out the NADH made by pyruvate dehydrogenase."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-breakdown-9",
+   "unit": "nitrogen-metabolism",
+   "topic": "amino-acid-breakdown",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How much ATP comes from the skeleton of one leucine?",
+   "stimulus": "amino-acid-breakdown-s3",
+   "why": {
+    "correct": "$2.5 + 1.5 - 1 + 10 + 19 = 32$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          2.5,
+          1.5
+         ]
+        },
+        1
+       ]
+      },
+      10,
+      19
+     ]
+    },
+    "prob": false,
+    "unit": "ATP",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 34,
+      "why": "One step adds CO2 and uses 1 ATP. Take it away, not add it."
+     },
+     {
+      "value": 33,
+      "why": "Take away the 1 ATP used by the carboxylase."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-breakdown-10",
+   "unit": "nitrogen-metabolism",
+   "topic": "amino-acid-breakdown",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The keto acid of leucine has 6 carbons. It loses one as CO<sub>2</sub>, and later a carboxylase adds one CO<sub>2</sub>. The final products are one acetyl-CoA and one acetoacetate. How many carbons are in the products, not counting CoA?",
+   "stimulus": "amino-acid-breakdown-s3",
+   "why": {
+    "correct": "$6 - 1 + 1 = 6$. Check: acetyl has 2 and acetoacetate has 4."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        6,
+        1
+       ]
+      },
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "One carbon leaves, but another is added by the carboxylase."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-breakdown-11",
+   "unit": "nitrogen-metabolism",
+   "topic": "amino-acid-breakdown",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which amino acids give succinyl-CoA? Select all that apply.",
+   "options": [
+    "Valine",
+    "Leucine",
+    "Methionine",
+    "Lysine"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Valine, isoleucine, methionine and threonine pass through propionyl-CoA. That step needs vitamin B<sub>12</sub>.",
+    "options": [
+     "Right: by way of propionyl-CoA.",
+     "Not right: it gives acetyl-CoA and acetoacetate.",
+     "Right: by way of propionyl-CoA.",
+     "Not right: it ends as acetyl units."
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-breakdown-12",
+   "unit": "nitrogen-metabolism",
+   "topic": "amino-acid-breakdown",
+   "type": "single",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which two amino acids are ketogenic but not glucogenic?",
+   "options": [
+    "Leucine and isoleucine",
+    "Leucine and lysine",
+    "Lysine and tyrosine",
+    "Phenylalanine and tryptophan"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The two that begin with L.",
+    "options": [
+     "Isoleucine also gives succinyl-CoA.",
+     "Right: neither gives a net gain of a citric acid cycle compound.",
+     "Tyrosine also gives fumarate.",
+     "Both also give glucogenic pieces."
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-breakdown-13",
+   "unit": "nitrogen-metabolism",
+   "topic": "amino-acid-breakdown",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "After a meal rich in protein, leucine rises in the blood more than most amino acids do. Why?",
+   "options": [
+    "The liver has little of the enzyme for its first step",
+    "The intestine makes leucine from other amino acids",
+    "Leucine needs a branched sugar to enter cells",
+    "Muscle releases leucine whenever insulin is high"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The aminotransferase for branched-chain amino acids is common in muscle and scarce in liver.",
+    "options": [
+     "Right: branched amino acids pass the liver and are used in muscle and other tissues.",
+     "Animals cannot make leucine.",
+     "Leucine enters through amino acid transporters.",
+     "Insulin makes muscle take amino acids up."
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-breakdown-14",
+   "unit": "nitrogen-metabolism",
+   "topic": "amino-acid-breakdown",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The sweetener aspartame (294 g/mol) holds one phenylalanine (165 g/mol). How many mg of phenylalanine does a person get from 200 mg of aspartame?",
+   "why": {
+    "correct": "$200 \\times \\frac{165}{294} = 112$ mg. That is why products with aspartame carry a warning for people with phenylketonuria."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      200,
+      {
+       "fn": "div",
+       "args": [
+        165,
+        294
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 200,
+      "why": "Phenylalanine is only part of the molecule. Multiply by its share of the mass."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        200,
+        {
+         "fn": "div",
+         "args": [
+          294,
+          165
+         ]
+        }
+       ]
+      },
+      "why": "That is upside down. The part weighs less than the whole."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-breakdown-15",
+   "unit": "nitrogen-metabolism",
+   "topic": "amino-acid-breakdown",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Some people with a mild form of maple syrup urine disease get better with large doses of thiamine. Why thiamine?",
+   "options": [
+    "It helps kidneys remove leucine",
+    "It replaces the amino group that leucine loses",
+    "It is needed to turn leucine into glucose",
+    "It is a cofactor of the dehydrogenase complex"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A weak enzyme can sometimes be helped by more of its cofactor.",
+    "options": [
+     "Thiamine acts on enzymes, not on the kidneys' filters.",
+     "That job belongs to pyridoxal phosphate and glutamate.",
+     "Leucine gives no net glucose.",
+     "Right: the complex works like pyruvate dehydrogenase and uses thiamine pyrophosphate."
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-breakdown-16",
+   "unit": "nitrogen-metabolism",
+   "topic": "amino-acid-breakdown",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Tyrosine is broken down to fumarate and acetoacetate. How should it be classified?",
+   "options": [
+    "Ketogenic, because acetoacetate is a ketone body",
+    "Glucogenic, because fumarate is in the citric acid cycle",
+    "Both, because each product has a different fate",
+    "Neither, because its ring stays closed"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Look at each piece by itself.",
+    "options": [
+     "That is half of the answer. Fumarate leads to glucose.",
+     "That is half of the answer. Acetoacetate is a ketone body.",
+     "Right: fumarate can become glucose, and acetoacetate cannot.",
+     "Enzymes that use O<sub>2</sub> open the ring."
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-breakdown-17",
+   "unit": "nitrogen-metabolism",
+   "topic": "amino-acid-breakdown",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A baby with phenylketonuria weighs 3.4 kg and may have 45 mg of phenylalanine per kg each day. Standard formula holds 80 mg in 100 mL. How many mL of it fit in the daily plan?",
+   "why": {
+    "correct": "$45 \\times 3.4 = 153$ mg a day. $\\frac{153}{80} \\times 100 = 191$ mL. A special formula without phenylalanine covers the rest of the baby\\'s needs. (Invented numbers. A clinic sets the real plan from blood tests.)"
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          45,
+          3.4
+         ]
+        },
+        80
+       ]
+      },
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "tol": 3,
+    "mistakes": [
+     {
+      "value": 153,
+      "why": "That is mg of phenylalanine. Turn it into mL of formula."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          45,
+          80
+         ]
+        },
+        100
+       ]
+      },
+      "why": "That is the amount for 1 kg. The baby weighs 3.4 kg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-breakdown-18",
+   "unit": "nitrogen-metabolism",
+   "topic": "amino-acid-breakdown",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Tyrosine is broken down by way of homogentisate. A person whose urine turns dark in air lacks the enzyme that uses homogentisate. What would a meal rich in phenylalanine do?",
+   "options": [
+    "Raise phenylalanine and lower homogentisate",
+    "Raise homogentisate in the urine",
+    "Raise tyrosine by blocking the hydroxylase",
+    "Leave homogentisate as it was"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "What comes in above a block piles up in front of it.",
+    "options": [
+     "The hydroxylase works, so phenylalanine moves on along the path.",
+     "Right: phenylalanine becomes tyrosine, then homogentisate, and there the path stops.",
+     "The hydroxylase is not blocked in this condition.",
+     "More material enters the path, so more reaches the block."
+    ]
+   }
+  }
+ ]
+}
