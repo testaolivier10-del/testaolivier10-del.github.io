@@ -18,7 +18,8 @@
 <h2>Most twists are blocked</h2>
 <p>Turn φ and ψ through all values and measure the distances between atoms. For many pairs, an oxygen, a hydrogen or the first carbon of the side chain is pushed into its neighbor. This is a <b>steric clash</b>. Its cost is so high that such shapes hardly exist.</p>
 <p>A <b>Ramachandran plot</b> shows ψ against φ. The pairs without clashes are the allowed regions.</p>
-<figure id="fig-map" data-fig="ramachandran-map"><figcaption>Computed for this course with atoms as hard balls. Real proteins show the same regions with softer edges.</figcaption></figure>
+<figure id="fig-map" data-fig="ramachandran-map"><figcaption>Our own calculation with atoms as hard balls, not a map of real proteins.</figcaption></figure>
+<p>Read this map with care. The open share depends on how close two atoms may come. We eased the usual limits by 0.1 Å, which opens about 32% of the map to alanine. Published hard-ball estimates are mostly between 20 and 30%. Real residues do not fill the blue evenly either. They crowd into smaller, slanted areas around the helix and the strand, because hydrogen bonds and charges matter too. The left and right edges of the map meet, so the thin strip at the far right of the alanine map is the edge of the strand region.</p>
 <table class="compare">
 <thead><tr><th>Shape</th><th>φ</th><th>ψ</th></tr></thead>
 <tbody>
@@ -31,11 +32,11 @@
 <p>The helix and the strand have good hydrogen bonds, as you saw in the last topic. Now you see the second half of the story: they are also shapes without clashes. A regular shape forms when every residue takes the same pair of angles and both conditions are met.</p>
 
 <h2>Glycine and proline again</h2>
-<p><b>Glycine</b> has a hydrogen where the others have a carbon. In the hard-ball model, about two-thirds of the map is open to it, twice as much as for alanine. So glycine can go where others cannot, such as the tight corner of a turn. Replacing that glycine with a larger residue can harm the whole protein.</p>
+<p><b>Glycine</b> has a hydrogen where the others have a carbon. In our hard-ball model, about two-thirds of the map is open to it, twice as much as for alanine. With stricter limits both shares shrink, and glycine is even further ahead. So glycine can go where others cannot, such as the tight corner of a turn. Replacing that glycine with a larger residue can harm the whole protein.</p>
 <p><b>Proline</b> is the opposite. Its ring holds φ near −65. ψ can still turn. Proline also limits the residue before it, whose next plate now carries a bulky ring.</p>
 
 <h2>A test for structures</h2>
-<p>The plot depends only on the sizes of atoms, not on any one experiment. That makes it a fair judge of a new structure. In a careful model, about 98% of residues lie in the best regions, and outliers are rare.</p>
+<p>The plot depends mainly on the sizes of atoms, not on any one experiment. That makes it a fair judge of a new structure. In a careful model, about 98% of residues lie in the best regions, and outliers are rare.</p>
 <div class="worked">
 <p><b>Worked problem: one outlier.</b> In a model of 250 residues, one serine has φ +70 and ψ −60. All of the others are fine. What do you make of it?</p>
 <p><b>1. Find it on the map.</b> φ is positive and ψ is negative. For alanine this area is closed, and serine is about as bulky.</p>

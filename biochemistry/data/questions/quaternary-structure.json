@@ -75,30 +75,25 @@
   "quaternary-structure-s3": {
    "kind": "quantitative",
    "title": "Building a shell from one kind of chain",
-   "text": "The shell of a small virus is made of 60 equal subunits. Each subunit is a chain of 210 residues.",
+   "text": "The shell of a small virus is made of 60 equal subunits. Each subunit is a chain of 210 residues, and 3 nucleotides code for each residue. A lab mixes purified subunits and measures how many end up in complete shells.",
    "invented": true,
    "table": {
-    "caption": "A simple virus shell (invented data for practice)",
+    "caption": "Shells that form in a tube (invented data for practice)",
     "cols": [
-     "Quantity",
-     "Value"
+     "Sample",
+     "Subunits in the tube (µM)",
+     "Subunits that end up in shells (%)"
     ],
     "rows": [
      [
-      "Subunits in one shell",
-      "60"
+      "1: all subunits well folded",
+      "5.0",
+      "80"
      ],
      [
-      "Residues in each subunit",
-      "210"
-     ],
-     [
-      "Nucleotides needed to code for one residue",
-      "3"
-     ],
-     [
-      "Chance of a wrong residue at each place",
-      "1 in 10,000"
+      "2: one subunit in ten misfolded",
+      "5.0",
+      "71, and none of the misfolded ones"
      ]
     ]
    }
@@ -217,7 +212,7 @@
    "practice": "5",
    "level": "apply",
    "diff": 2,
-   "q": "What can you say about protein R?",
+   "q": "Protein R has no cysteines. What can you say about it?",
    "stimulus": "quaternary-structure-s1",
    "options": [
     "It is a dimer of two equal chains of 31 kDa each",
@@ -227,12 +222,12 @@
    ],
    "correct": 1,
    "why": {
-    "correct": "Same mass before and after: one chain is the simplest reading.",
+    "correct": "Same mass before and after, and no cysteines to link chains: R is one chain.",
     "options": [
      "The detergent would have shown chains of 31 kDa.",
      "Right: its mass is the same before and after.",
      "The detergent test says nothing about whether it was folded before.",
-     "Possible, but nothing here shows it. One chain explains the data."
+     "Disulfide bonds form between cysteines, and R has none."
     ]
    }
   },
@@ -390,38 +385,43 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "What percent of the subunits are made without any wrong residue?",
+   "q": "What is the concentration of complete shells in sample 1, in nM?",
    "stimulus": "quaternary-structure-s3",
    "why": {
-    "correct": "Each place is right with a chance of 0.9999, and there are 210 places: $0.9999^{210} = 0.979$, or 97.9%."
+    "correct": "80% of 5.0 µM is 4.0 µM of subunits in shells, or 4000 nM. Each shell takes 60: $\\frac{4000}{60} = 67$ nM."
    },
    "numeric": {
     "from": {
-     "fn": "mul",
+     "fn": "div",
      "args": [
-      100,
       {
-       "fn": "pow",
+       "fn": "mul",
        "args": [
-        {
-         "fn": "sub",
-         "args": [
-          1,
-          0.0001
-         ]
-        },
-        210
+        5000,
+        0.8
        ]
-      }
+      },
+      60
      ]
     },
     "prob": false,
-    "unit": "%",
-    "tol": 0.2,
+    "unit": "nM",
+    "askUnit": false,
+    "tol": 1,
     "mistakes": [
      {
-      "value": 99.99,
-      "why": "That is the chance for one residue. All 210 have to be right."
+      "value": 4000,
+      "why": "That is the concentration of subunits in shells. Each shell uses 60 of them."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        5000,
+        60
+       ]
+      },
+      "why": "That counts all of the subunits. Only 80% of them are in shells."
      }
     ]
    }
@@ -434,22 +434,22 @@
    "practice": "6",
    "level": "analyze",
    "diff": 3,
-   "q": "If the shell were one chain of 12,600 residues, only about 28% of shells would be free of errors. Why is building from subunits better?",
+   "q": "Compare the two samples. What does the virus gain by building its shell from many small subunits?",
    "stimulus": "quaternary-structure-s3",
    "options": [
     "A faulty subunit can be left out, and little is lost",
-    "Subunits are made with fewer errors at each place",
-    "Short chains are free of wrong residues",
-    "Subunits are alike, so the virus can do without a gene for them"
+    "Joining a shell mends subunits that are misfolded",
+    "Subunits hold together without any contacts between them",
+    "The virus can do without a gene for its shell"
    ],
    "correct": 0,
    "why": {
-    "correct": "Small parts, checked one at a time: less waste and a shorter genome.",
+    "correct": "Small parts, checked one at a time: a faulty one costs 210 residues and not a whole shell.",
     "options": [
-     "Right: one wrong residue spoils 210 residues of work, not 12,600.",
-     "The error rate at each place is the same in both cases.",
-     "About 2% of them do have one.",
-     "They need a gene, but only one short gene."
+     "Right: the misfolded ones do not fit, and most of the good ones still build shells.",
+     "The misfolded subunits stayed out of the shells. Nothing in the data shows them being mended.",
+     "The shell is held together by contacts between subunits.",
+     "It needs a gene, but one short gene for one subunit is enough."
     ]
    }
   },

@@ -73,8 +73,8 @@
   "ramachandran-s3": {
    "kind": "quantitative",
    "title": "How much of the map is open?",
-   "text": "A computer turns φ and ψ through all values for one residue between two flat peptide groups. It counts the share of angle pairs that put no two atoms too close. Atoms are treated as hard balls, and the side chain may turn to avoid a clash.",
-   "source": "LevlPrep calculation, 2026, with ideal bond lengths and angles",
+   "text": "A computer turns φ and ψ through all values for one residue between two flat peptide groups. It counts the share of angle pairs that put no two atoms too close. Atoms are treated as hard balls, and the side chain of valine may take any of its three relaxed (staggered) positions. Stricter limits for \"too close\" give smaller shares, in the same order.",
+   "source": "LevlPrep calculation, 2026, with ideal bond lengths and angles and the usual contact limits eased by 0.1 Å",
    "table": {
     "caption": "A hard-ball model of one residue",
     "cols": [
