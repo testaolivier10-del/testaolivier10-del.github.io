@@ -10,9 +10,7 @@ Essential Biochemistry problem 48 on Vaia (TB resistance, same classic method), 
 7.014 (swamp strains), WWU chapter 7 (Hfr), Hardison transposition, Portland State exam, FIU growth problems, Pearson (lysozyme in
 sucrose; replica plating), Arizona ELISA, Southampton test quiz, NSTA bioreactors, College of the Canyons plate counts, OUP meningitis case.
 
-**Never searched by anyone:**
-- Data sets, Chapters 8 to 14 (set numbers; the 52 of Chapters 1, 2, 5, 6 and 7 are done, see section 4): vaccines 3; skin-eye 3; diagnosing 2 (the rest is done, see section 5).
-- The worked problems in the notes: read; none searched in Chapters 8 to 14, 48 of 55 not searched in Chapters 1, 2, 5, 6 and 7.
+**Not searched, on purpose:** 21 worked problems that only show a formula or a definition (listed in section 6). All data sets are searched.
 
 ## 2. Second read of what reviewers rewrote: done
 Every item changed in the reviewers' commits, the items in changed sets, both changed written problems and the new worked problem in
@@ -35,9 +33,7 @@ not a claim; biofilm drug doses ("sometimes hundreds of times"); cloudy broth ("
 
 **Not confirmed, still from memory:**
 - Health: the list that stood here is settled, see section 5.
-- Other: IgG half-life of 21 days (the items
-  state it or give the data); vancomycin's five hydrogen bonds. Chapters 1, 2, 5, 6 and 7: see section 4. For the other chapters, the remaining facts under "could not be
-  confirmed" in the chapter reports were not looked up either.
+- Other: see section 4. For the other chapters, the remaining facts under "could not be confirmed" in the chapter reports were not looked up.
 
 ## Decisions (lines deleted in `docs/college-bio-needs-author.md`)
 - **Gram stain**, with a capital G, and gram-positive, gram-negative in small letters (CDC, EID preferred usage). Changed in all course data,
@@ -65,20 +61,16 @@ about 0.23 min and 3 minutes in practice; D 0.21 min and z about 10 °C for spor
 (Wikipedia). Genome copies in *T. magnifica* (Berkeley Lab). UV at 260 nm, 15 psi and 121 °C (OpenStax). Jerky: water activity 0.85 or lower
 (Wisconsin), under 0.80 (Manitoba).
 
-**Still from memory.** Water activity of sea water; least cells for a chamber count and a light reading; wall thickness 20 to 80 nm (OpenStax
-gives 30 to 100); roles of the small spore proteins; size of the smallest cells; the big sac in *T. magnifica*; glucose 2,870 kJ/mol; iron
+**Still from memory.** Roles of the small spore proteins; size of the smallest cells; the big sac in *T. magnifica*; glucose 2,870 kJ/mol; iron
 +0.77 V; place of manganese; "slow" *Klebsiella* urease; plate recipes; generation times of *E. coli* and *M. tuberculosis*; ethylene oxide
 details; vaccinia and the 0.22 µm filter; dates in the history table; the 2015 Gram stain work.
-
-**For the author.** River isolate part c (NADH to nitrate, −143 kJ/mol) is the same calculation as the worked problem in the notes of
-`bacterial-respiration`, so a student who read the notes has seen the answer. Not changed.
 
 ## 5. Closing pass, Chapters 8, 9, 10, 13 and 14 (70 searches, the limit)
 **Originality.** 56 of 59 open data sets and the 4 written problems searched (59 searches, 11 more went to facts). Mostly result titles only.
 Opened, different in data: Pearson (resistant mutants, superinfection, FIC index, herd threshold, titers), BU drug problem, MIT 7.01SC lac,
 Portland State exam, LSU serology, UW syphilis, Pitt predictive values, urine counts (Open Exam Prep).
 **Rewritten:** `nervous-system` set 1. A published assignment (academe-microbiology) had the same design, 2,400 cells and a glucose of 18. New
-values for P, Q and S, and S is now a transplant patient. Keys recomputed in plain Python: 0.20 and 0.70.
+values for P, Q and S, and S is now a transplant patient. Keys recomputed in plain Python: 0.20 and 0.70 (P changed again in section 6).
 
 **Facts confirmed on an opened page.** Plague row (CDC testing page and Yellow Book); group B strep, week 36 or 37 (CDC); tetanus booster every 10
 years (CDC, September 2026); 95% measles goal (CDC); sorbitol agar and sources of Shiga toxin *E. coli* (MMWR 2009); C-reactive protein, about
@@ -90,3 +82,29 @@ not on the CDC pages opened. Prion cycle: CDC's 1 hour at 134 °C; the table in 
 say a tenth.
 **Dated figures.** Measles 9,210 by December 17 is still the newest (CDC). Ebola 13,759 cases and 6,917 deaths by December 21 (ECDC), also in
 `blood-lymph` item 16, key now 50.3%. Polio: Pakistan 12 cases by December 22 (GPEI); no December total for Afghanistan was found.
+
+## 6. Last open points (100 searches, the limit)
+**Solved without keys:** `nervous-system` 1 to 4, `blood-lymph` 16, `prions-viroids` 1 to 4 and cell biology `electron-transport-cell` 11. All keys hold.
+- `nervous-system` 1 gave 0.20, the same ratio as the worked problem in the notes. P now has 27 / 108, key 0.25.
+- `electron-transport-cell` 11, right option: "both a gradient and a synthase".
+
+**River isolate.** The worked problem in `bacterial-respiration` now uses fumarate (drop 0.35 V, −68 kJ/mol). No question or written problem asks
+for that number. The old version also gave away question 3 (oxygen, −220 kJ/mol); that line is gone.
+
+**Originality.** Searched, no match in data and question: `vaccines` 3, `skin-eye` 3, `diagnosing` 2. Worked problems: 87 searched, one search
+each, mostly result titles only; with the 7 of section 4 that is 94 of 115. **Skipped, 21:** both or one of the formula problems in `microbe-groups`,
+`microbial-taxonomy`, `microscopy` (2), `bacterial-shapes`, `bacterial-cell-walls`, `outer-membrane`, `bacterial-cytoplasm`, `bacterial-respiration`
+(2), `microbial-fermentation`, `chemolithotrophs-phototrophs`, `biochemical-tests`, `growth-requirements`, `culture-media`, `physical-control` (2),
+`selective-toxicity`, `plasmids-transposons`, `microbial-genomics`, `immune-memory`. Chapters 3, 4, 11 and 12 are not in these counts.
+**Rewritten, too close to a Pearson question:**
+- `immune-memory`, borrowed protection: Pearson has 200 units, a limit of 25 and 21 days, the same eightfold fall. Now the student works backward
+  from the length of a trip: 4 halvings, 50 units at the end, 800 at the start.
+- `vaccines`, coverage: Pearson also uses *R*<sub>0</sub> = 5. Now 8, with a vaccine that works in 96%: 87.5% immune, 91% vaccinated.
+Opened, different: Pearson (one drug and 10⁹ cells, FIC index, narrow spectrum), KevinMD (diarrhea after a hike), Lafayette BOD homework (also
+ends at 90 mg/L, other data), Wisconsin plate count. Two Pearson and MRCEM pages did not show the question.
+
+**Facts confirmed on an opened page.** Sea water 0.98 (*The Biochemist* 30(4)); saturated salt 0.755 (PMC4438321). 30 to 300 colonies (CCBC;
+LibreTexts, City College of San Francisco). About 10 million cells per mL for a light reading (King Saud University lecture). Wall 20 to 80 nm (BioNumbers 111939
+and 106723). IgG about 21 days (PMC8002405). Vancomycin, five hydrogen bonds, one lost with D-Lac (PMC4335874). Vienna 1844 (Wikipedia).
+**Sources differ:** least cells for a chamber count, 100,000 to 1 million (University of Maryland) or 10 million (King Saud). The notes keep
+"roughly a million".

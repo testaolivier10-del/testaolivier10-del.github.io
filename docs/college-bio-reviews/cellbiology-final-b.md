@@ -19,7 +19,8 @@
   Result titles only, no match seen: sponge compound, mitochondria adaptor, scramblase, cholesterol, positive-inside, tail swap, dynamin, SNARE
   recycling with Rab5, sac colors with long rods, insulin, yeast vacuole, two-color mitochondria, strain gels, squid axon, GTP timer, three
   switches, GLUT4, glass ball egg, furrow drugs, shugoshin, mouse eggs, seal, gel stiffness, iPS factors, electron sources, actin seeds, oxygen
-  depth. **Not searched:** organelle mixing beyond the two-color search. Banks behind a login stay unseen.
+  depth, organelle mixing (fusion in the cold, two tRNA mutants; research papers only). Banks behind a login stay unseen.
+- `electron-transport-cell` 11 was solved without its key by another reader: it holds.
 
 ## Second read of what reviewers rewrote
 Changed sets and items were solved without keys, and numbers redone by hand or in Python. All keys agree. Three stems were loose:
