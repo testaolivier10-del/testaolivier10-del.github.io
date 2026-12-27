@@ -14,7 +14,7 @@ examples on this engine: `genetics/assets/tools/chi-square-lab.js` and `lac-oper
 | Microbiology | `mic-lab` | 8, susceptibility testing | A zone or a clear tube means growth stopped; size alone does not rank drugs | |
 | Cell Biology | `membrane-potential-lab` | 9, membrane potential | The voltage sits near the equilibrium potential of whichever ion can cross | Built and reviewed 2026-12-27: PASS |
 | Cell Biology | `gel-lab` | 8, restriction maps and gels | Cut sites set the fragment lengths, and small fragments run farther | |
-| Cell Biology | `cell-cycle-lab` | 15, checkpoints | Cyclin builds up until it throws a switch, and checkpoints can hold the switch | |
+| Cell Biology | `cell-cycle-lab` | 15, checkpoints | Cyclin builds up until it throws a switch, and checkpoints can hold the switch | Built 2026-12-27; waiting for the independent review |
 
 ## Builder
 You own only your slug: `assets/tools/<slug>.js/.css`, `assets/tools/math/<slug>.js`, `data/tools/<slug>.json`, the check in

@@ -1,0 +1,58 @@
+/* Cell Cycle Lab (cellbiology/assets/tools/cell-cycle-lab.js). OWNED BY THIS TOOL ONLY.
+   One color per idea, as in the Chapter 15 figures: blue cyclin B, amber CDK1 switched on, red blocked or stopped, green APC/C,
+   purple DNA, rose Wee1, teal Cdc25, magenta p53. */
+.cc-stage{display:flex;flex-direction:column;gap:8px;min-height:0;}
+.ls-root .cc-stage{flex:1;}
+.cc-stage [hidden]{display:none !important;}
+.cc-scene{position:relative;flex:1 1 auto;min-height:480px;border-radius:18px;overflow:hidden;background:#DCEAF0;font-family:var(--font-ui);}
+:root[data-theme="dark"] .cc-scene{background:#14252E;}
+.cc-size{position:absolute;left:0;top:0;pointer-events:none;}
+.cc-cv{position:absolute;left:0;top:0;display:block;pointer-events:none;}
+.cc-scene.is-fade .cc-cv{animation:cc-fade .3s ease;}
+@keyframes cc-fade{from{opacity:.25;}to{opacity:1;}}
+.cc-bar{position:absolute;display:flex;gap:8px;z-index:3;}
+.cc-run{top:10px;left:12px;} .cc-do{left:12px;bottom:12px;flex-direction:column;align-items:flex-start;}
+.cc-b{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;min-width:44px;padding:0 14px;margin:0;border:2px solid #4A5B68;border-radius:999px;background:#fff;color:#22323F;font:900 15px/1 var(--font-ui);white-space:nowrap;cursor:pointer;box-shadow:0 3px 8px rgba(11,27,51,.2);touch-action:manipulation;}
+.cc-b:hover{background:#EDF3F7;} .cc-b svg{flex:none;width:18px;height:18px;} .cc-b.is-ic{padding:0;}
+.cc-b.is-dna{border-color:#6A48A6;color:#4B2F85;} .cc-b.is-dna:hover{background:#F2ECFB;}
+.cc-b.is-dna[aria-pressed="true"]{background:#4B2F85;color:#fff;} .cc-b:disabled{opacity:.75;cursor:default;}
+.cc-b:focus-visible{outline:3px solid #0B1B33;outline-offset:2px;box-shadow:0 0 0 2px #fff;}
+.cc-scene .tk2-handle{--white:#fff;--card:#fff;--cink:#0F4C75;}
+.cc-scene .tk2-handle.is-quiet .tk2-dot{width:34px;height:34px;border:3px solid #7A5520;background:radial-gradient(circle,#8B6FC4 0 24%,#5E3F9E 25% 30%,#FFF3D2 31% 100%);} .cc-scene .tk2-handle .tk2-ar{display:none;}
+.cc-scene .tk2-tap.is-new::after{display:none;}
+.cc-scene .tk2-tap{border-radius:14px;--cink:#27506B;} :root[data-theme="dark"] .cc-scene .tk2-tap{--cink:#A9CBE0;}
+.cc-scene .tk2-tap[aria-pressed="true"]{border:2px solid #C6401F;background:transparent;} .cc-scene .tk2-tap[aria-pressed="true"] .tk2-badge{display:none;} .cc-scene .tk2-tap .tk2-badge{width:20px;height:20px;right:3px;top:3px;} .cc-scene .tk2-tap .tk2-badge .tk2-i{width:12px;height:12px;}
+/* why */
+.cc-why{flex:none;min-height:43px;}
+.cc-why .tk2-cz{background:var(--cz);}
+.cc-why .is-cyc{--cz:#E1EEF6;--cz-ink:#1B5277;} .cc-why .is-on{--cz:#FDEFD0;--cz-ink:#7A4E00;} .cc-why .is-stop{--cz:#FCE6DF;--cz-ink:#A32A0A;} .cc-why .is-apc{--cz:#E0F2E8;--cz-ink:#1F6044;} .cc-why .is-dna{--cz:#EFE8F9;--cz-ink:#573A92;} .cc-why .is-wee{--cz:#F8E6EA;--cz-ink:#8A2C46;} .cc-why .is-cdc{--cz:#DDF2F2;--cz-ink:#12595F;} .cc-why .is-p53{--cz:#F9E5F2;--cz-ink:#8B2468;} .cc-why .is-off{--cz:#EDEFEE;--cz-ink:#3D4643;}
+:root[data-theme="dark"] .cc-why .is-cyc{--cz:rgba(130,190,230,.15);--cz-ink:#A9D3EE;} :root[data-theme="dark"] .cc-why .is-on{--cz:rgba(245,190,80,.15);--cz-ink:#F5CD84;} :root[data-theme="dark"] .cc-why .is-stop{--cz:rgba(255,154,122,.15);--cz-ink:#FFB59C;} :root[data-theme="dark"] .cc-why .is-apc{--cz:rgba(130,215,170,.14);--cz-ink:#A3E0C0;} :root[data-theme="dark"] .cc-why .is-dna{--cz:rgba(201,176,240,.15);--cz-ink:#D9C8F5;} :root[data-theme="dark"] .cc-why .is-wee{--cz:rgba(240,150,175,.15);--cz-ink:#F5B5C6;} :root[data-theme="dark"] .cc-why .is-cdc{--cz:rgba(120,215,215,.14);--cz-ink:#9ADFE0;} :root[data-theme="dark"] .cc-why .is-p53{--cz:rgba(240,150,210,.15);--cz-ink:#F2B3DB;} :root[data-theme="dark"] .cc-why .is-off{--cz:rgba(255,255,255,.09);--cz-ink:#D5DCDA;}
+/* Test yourself */
+.tk2-qs .ls-task-t sup{line-height:0;}
+.cc-q,.cc-form,.cc-msg,.cc-act{display:flex;flex-direction:column;gap:12px;}
+.cc-msg:empty,.cc-act:empty,.cc-sol:empty,.cc-q:empty,.cc-below:empty{display:none;}
+.cc-below{display:flex;flex-direction:column;gap:12px;padding:6px 8px 18px;}
+.cc-ops{margin:0;padding:0;border:0;display:flex;flex-direction:column;gap:8px;min-width:0;}
+.cc-op{display:flex;align-items:center;gap:10px;min-height:48px;padding:7px 12px;border:2px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink);font:800 16px/1.3 var(--font-ui);cursor:pointer;}
+.cc-op small{font:700 13px var(--font-ui);color:var(--muted);margin-left:6px;}
+.cc-op:hover{border-color:var(--cink);} .cc-op:has(input:checked){border-color:var(--cink);background:var(--ctint);} .cc-op:has(input:focus-visible){outline:3px solid var(--cink);outline-offset:2px;}
+.cc-op input{flex:none;width:19px;height:19px;margin:0;accent-color:var(--cink);}
+:root[data-theme="dark"] .cc-op input{color-scheme:dark;}
+.cc-op.is-no{border-color:var(--bad);} .cc-op.is-ok{border-color:var(--good);} .cc-op.is-off{opacity:.55;cursor:default;}
+/* on a phone an answered problem keeps its tables; the verdict above them names the answer */
+.cc-below .tk2-ok-t{margin-top:4px;} .cc-below .cc-msg:has(.tk2-ok-t) ~ .cc-form .cc-ops{display:none;}
+.cc-check{align-self:flex-start;min-width:130px;} .cc-check[hidden]{display:none;}
+.cc-msg ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;} .cc-msg .tk2-ok-t{margin:0;}
+.cc-sol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px;font:600 14.5px/1.45 var(--font-ui);color:var(--ink);}
+.cc-act .tk2-btn{align-self:stretch;} .cc-quiet{background:transparent;color:var(--cink);box-shadow:inset 0 0 0 2px var(--cink);}
+.cc-tally{margin:0;font:700 13.5px var(--font-ui);color:var(--muted);text-align:center;}
+.cc-ref p{margin:0 0 10px;} .cc-ref h3{margin:16px 0 8px;}
+/* the readings of a question */
+.cc-tab{width:100%;border-collapse:collapse;font:700 14.5px/1.35 var(--font-ui);color:var(--ink);} .cc-tab th,.cc-tab td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;} .cc-tab th{font-weight:700;color:var(--muted);} .cc-tab td{font-weight:900;} .cc-tab tr:first-child th,.cc-tab tr:first-child td{border-top:1px solid var(--line);}
+@media (min-width:1000px){ .ls-root .cc-scene{min-height:430px;} }
+@media (max-width:640px){
+  .cc-scene{border-radius:14px;min-height:0;} .cc-run{left:5px;top:6px;gap:5px;} .cc-run .cc-b span{display:none;} .cc-run .cc-b{padding:0;} .cc-do{left:auto;right:5px;top:6px;bottom:auto;flex-direction:row;gap:5px;} .cc-do .cc-b{padding:0 10px;font-size:13.5px;} .cc-do .cc-b svg{display:none;} .cc-scene .tk2-tap .tk2-badge{display:none;}
+}
+@media (max-width:374px){ .cc-do .cc-b{font-size:12px;padding:0 5px;} }
+@media (max-width:999.98px) and (max-height:540px) and (orientation:landscape){ .ls-root.tk2 .ls-main{display:flex;flex-direction:column;} .ls-root.tk2 .ls-dock{height:auto;} }
+@media (prefers-reduced-motion:no-preference){ .cc-scene.is-fade .cc-cv{animation-duration:.2s;} }
