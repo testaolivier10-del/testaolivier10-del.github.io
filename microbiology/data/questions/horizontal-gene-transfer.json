@@ -1,0 +1,697 @@
+{
+ "stimuli": {
+  "horizontal-gene-transfer-s1": {
+   "kind": "quantitative",
+   "title": "Three pairs of strains",
+   "text": "In each pair a donor strain can make histidine and a recipient cannot. The two are mixed, and recipients that have gained the ability are counted. Two tests are added. DNase is an enzyme that destroys loose DNA. The filter keeps the two strains apart but lets DNA and viruses through.",
+   "invented": true,
+   "table": {
+    "caption": "Recipients that gained the gene (per mL) (invented data for practice)",
+    "cols": [
+     "Pair",
+     "Mixed",
+     "Mixed with DNase",
+     "Filter between them"
+    ],
+    "rows": [
+     [
+      "1",
+      "400",
+      "390",
+      "0"
+     ],
+     [
+      "2",
+      "250",
+      "2",
+      "240"
+     ],
+     [
+      "3",
+      "60",
+      "58",
+      "55"
+     ]
+    ]
+   }
+  },
+  "horizontal-gene-transfer-s2": {
+   "kind": "quantitative",
+   "title": "Who enters first?",
+   "text": "An Hfr strain passes its chromosome to a recipient that lacks four working genes, <i>p</i>, <i>q</i>, <i>r</i> and <i>s</i>. Samples are shaken hard at different times to pull the pairs apart. The <i>E. coli</i> chromosome is about 4,600 kb long, and a full transfer takes about 100 minutes.",
+   "invented": true,
+   "table": {
+    "caption": "Entry of four genes (invented data for practice)",
+    "cols": [
+     "Gene",
+     "First seen in recipients (min)",
+     "Recipients with the gene at 60 min (%)"
+    ],
+    "rows": [
+     [
+      "<i>r</i>",
+      "27",
+      "30"
+     ],
+     [
+      "<i>p</i>",
+      "8",
+      "78"
+     ],
+     [
+      "<i>s</i>",
+      "36",
+      "14"
+     ],
+     [
+      "<i>q</i>",
+      "15",
+      "61"
+     ]
+    ]
+   }
+  },
+  "horizontal-gene-transfer-s3": {
+   "kind": "quantitative",
+   "title": "Counting a mating",
+   "text": "A donor carries a plasmid with the genes for using the sugar arabinose, but it cannot make leucine. The recipient makes leucine and cannot use arabinose. After an hour together the mixture is diluted, and 0.1 mL is spread on each plate.",
+   "invented": true,
+   "table": {
+    "caption": "Counts after an hour (invented data for practice)",
+    "cols": [
+     "Plate",
+     "Sugar",
+     "Leucine added?",
+     "Dilution",
+     "Colonies"
+    ],
+    "rows": [
+     [
+      "1",
+      "arabinose",
+      "no",
+      "10<sup>−2</sup>",
+      "60"
+     ],
+     [
+      "2",
+      "arabinose",
+      "yes",
+      "10<sup>−6</sup>",
+      "20"
+     ],
+     [
+      "3",
+      "glucose",
+      "no",
+      "10<sup>−6</sup>",
+      "50"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-horizontal-gene-transfer-1",
+   "unit": "microbial-genetics",
+   "topic": "horizontal-gene-transfer",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which event is horizontal gene transfer?",
+   "options": [
+    "A cell divides, and both daughters get the parent's genes",
+    "A copying error changes one base in a gene",
+    "A cell takes up a gene released by a dead neighbor",
+    "A cell copies its chromosome before it divides"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Division hands genes down. Horizontal transfer hands them across.",
+    "options": [
+     "That is inheritance from parent to offspring.",
+     "That is a mutation. No DNA moves between cells.",
+     "Right: the gene comes from a cell that is not its parent.",
+     "Copying happens inside one cell."
+    ]
+   }
+  },
+  {
+   "id": "mbi-horizontal-gene-transfer-2",
+   "unit": "microbial-genetics",
+   "topic": "horizontal-gene-transfer",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How does the gene move in pair 1?",
+   "stimulus": "horizontal-gene-transfer-s1",
+   "options": [
+    "By conjugation",
+    "By transformation",
+    "By transduction",
+    "By mutation in the recipient"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Blocked by the filter and not by DNase: contact is what matters.",
+    "options": [
+     "Right: loose DNA is not needed, but the cells must touch.",
+     "DNase would have stopped it. The count hardly changed.",
+     "A virus would pass the filter. Here the filter stops all transfer.",
+     "Mutation back would still appear with the filter in place."
+    ]
+   }
+  },
+  {
+   "id": "mbi-horizontal-gene-transfer-3",
+   "unit": "microbial-genetics",
+   "topic": "horizontal-gene-transfer",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How does the gene move in pair 2?",
+   "stimulus": "horizontal-gene-transfer-s1",
+   "options": [
+    "By conjugation",
+    "By transduction",
+    "By mutation in the recipient",
+    "By transformation"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Blocked by DNase and not by the filter: the DNA travels bare.",
+    "options": [
+     "The filter would have stopped it.",
+     "DNA inside a virus is protected from DNase, so the count would stay high.",
+     "DNase outside the cells would not change the number of mutations.",
+     "Right: destroying loose DNA stops it, and contact is not needed."
+    ]
+   }
+  },
+  {
+   "id": "mbi-horizontal-gene-transfer-4",
+   "unit": "microbial-genetics",
+   "topic": "horizontal-gene-transfer",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What should happen in pair 3 if the filter is replaced by one that also holds back viruses?",
+   "stimulus": "horizontal-gene-transfer-s1",
+   "options": [
+    "The count rises, because viruses no longer kill the recipients",
+    "The count falls close to zero, because the carrier is stopped",
+    "The count stays at 55, because the DNA is loose",
+    "The count stays at 55, because the cells still touch"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "When neither test blocks transfer, the DNA is protected and moves without contact. That is transduction.",
+    "options": [
+     "The gene itself arrives in virus particles, so stopping them stops the gain.",
+     "Right: DNase and the first filter had no effect, which points to a virus as the carrier.",
+     "DNase would have lowered the count if the DNA were loose.",
+     "They do not touch with any filter in between."
+    ]
+   }
+  },
+  {
+   "id": "mbi-horizontal-gene-transfer-5",
+   "unit": "microbial-genetics",
+   "topic": "horizontal-gene-transfer",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which extra control matters most before we trust the numbers?",
+   "stimulus": "horizontal-gene-transfer-s1",
+   "options": [
+    "The donor strain alone on a plate with histidine",
+    "The recipient strain alone on a plate with histidine",
+    "The recipient strain alone on a plate without histidine",
+    "The two strains mixed on a plate with histidine"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "If the recipient alone gave 50 colonies, pair 3 would mean very little.",
+    "options": [
+     "It grows there in any case. This tells nothing about transfer.",
+     "That shows that it is alive, not how the gene arrived.",
+     "Right: it shows how many colonies come from cells that simply mutated back.",
+     "All cells grow there, so gains cannot be seen."
+    ]
+   }
+  },
+  {
+   "id": "mbi-horizontal-gene-transfer-6",
+   "unit": "microbial-genetics",
+   "topic": "horizontal-gene-transfer",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "In what order do the genes lie, starting from the point where transfer begins?",
+   "stimulus": "horizontal-gene-transfer-s2",
+   "options": [
+    "<i>r</i>, <i>p</i>, <i>s</i>, <i>q</i>",
+    "<i>p</i>, <i>q</i>, <i>r</i>, <i>s</i>",
+    "<i>s</i>, <i>r</i>, <i>q</i>, <i>p</i>",
+    "<i>q</i>, <i>p</i>, <i>s</i>, <i>r</i>"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The DNA goes in as a thread, so time of entry is position.",
+    "options": [
+     "That is the order of the table rows. Sort by time of entry.",
+     "Right: 8, 15, 27 and 36 minutes.",
+     "That is the reverse. The earliest gene lies closest to the start.",
+     "The gene seen at 8 minutes enters before the one seen at 15."
+    ]
+   }
+  },
+  {
+   "id": "mbi-horizontal-gene-transfer-7",
+   "unit": "microbial-genetics",
+   "topic": "horizontal-gene-transfer",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "About how far apart are <i>p</i> and <i>r</i>, in kb?",
+   "stimulus": "horizontal-gene-transfer-s2",
+   "why": {
+    "correct": "The transfer runs at $\\frac{4600}{100} = 46$ kb per minute, and $27 - 8 = 19$ minutes: $19 \\times 46 = 874$ kb."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        27,
+        8
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        4600,
+        100
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kb",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        27,
+        46
+       ]
+      },
+      "why": "That is the distance from the start to <i>r</i>. Subtract the entry time of <i>p</i> first."
+     },
+     {
+      "value": 19,
+      "why": "That is the distance in minutes. Multiply by 46 kb per minute."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-horizontal-gene-transfer-8",
+   "unit": "microbial-genetics",
+   "topic": "horizontal-gene-transfer",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do fewer recipients have <i>s</i> than <i>p</i> at 60 minutes?",
+   "stimulus": "horizontal-gene-transfer-s2",
+   "options": [
+    "<i>s</i> is a shorter gene than <i>p</i>",
+    "<i>s</i> is copied more slowly than <i>p</i>",
+    "<i>s</i> is destroyed by the shaking",
+    "Many pairs came apart before <i>s</i> entered"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The falling percentages give the same order as the entry times.",
+    "options": [
+     "Gene length hardly matters next to a thread of thousands of kb.",
+     "The thread moves at about the same speed throughout.",
+     "Shaking breaks the link between cells. It does not pick out genes.",
+     "Right: pairs separate on their own all the time, so late genes arrive less often."
+    ]
+   }
+  },
+  {
+   "id": "mbi-horizontal-gene-transfer-9",
+   "unit": "microbial-genetics",
+   "topic": "horizontal-gene-transfer",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A second Hfr strain has the F plasmid built in at another place. It passes <i>r</i> first, then <i>q</i>, then <i>p</i>. What does this mean?",
+   "stimulus": "horizontal-gene-transfer-s2",
+   "options": [
+    "Its transfer runs in the opposite direction",
+    "Its genes have been shuffled into a new order",
+    "Its transfer begins between <i>p</i> and <i>q</i>",
+    "Its chromosome is shorter than that of the first strain"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "F can insert in either direction and at many places. Comparing such strains showed that the chromosome is a circle.",
+    "options": [
+     "Right: same gene order on the chromosome, read the other way.",
+     "The neighbors are the same: <i>r</i>, <i>q</i>, <i>p</i>.",
+     "Then <i>r</i> could not be first with <i>q</i> next.",
+     "The order of entry says nothing about total length."
+    ]
+   }
+  },
+  {
+   "id": "mbi-horizontal-gene-transfer-10",
+   "unit": "microbial-genetics",
+   "topic": "horizontal-gene-transfer",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which cells form the colonies on plate 1?",
+   "stimulus": "horizontal-gene-transfer-s3",
+   "options": [
+    "Donors that have not passed on the plasmid",
+    "Recipients that have not received the plasmid",
+    "Recipients that have received the plasmid",
+    "A mixture of donors and recipients that touch"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The plate asks for two abilities, one from each parent. This is how a rare event is found among millions of cells.",
+    "options": [
+     "They need leucine, and none was added.",
+     "They cannot use arabinose, the one sugar on this plate.",
+     "Right: they make leucine and can now use arabinose.",
+     "Each colony must have both abilities. Neither parent does."
+    ]
+   }
+  },
+  {
+   "id": "mbi-horizontal-gene-transfer-11",
+   "unit": "microbial-genetics",
+   "topic": "horizontal-gene-transfer",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many recipients with the plasmid are there per mL of the mixture? You may type it as 3e4.",
+   "stimulus": "horizontal-gene-transfer-s3",
+   "why": {
+    "correct": "$\\frac{60}{10^{-2} \\times 0.1} = 6 \\times 10^4$ per mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "cfu",
+     "args": [
+      60,
+      0.01,
+      0.1
+     ]
+    },
+    "prob": false,
+    "unit": "cells/mL",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "cfu",
+       "args": [
+        60,
+        0.01,
+        1
+       ]
+      },
+      "why": "You left out the volume. Only 0.1 mL was spread."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-horizontal-gene-transfer-12",
+   "unit": "microbial-genetics",
+   "topic": "horizontal-gene-transfer",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Express the success of the mating as recipients with the plasmid per donor. Write the setup from the colony counts, then give the number.",
+   "stimulus": "horizontal-gene-transfer-s3",
+   "why": {
+    "correct": "$\\frac{6 \\times 10^4}{2 \\times 10^8} = 3 \\times 10^{-4}$, or 3 for every 10,000 donors."
+   },
+   "setup": {
+    "answer": "(60 / (0.01 * 0.1)) / (20 / (0.000001 * 0.1))",
+    "mistakes": [
+     {
+      "expr": "60 / 20 * 1",
+      "why": "The two plates had very different dilutions. Turn each count into cells per mL first."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "cfu",
+        "args": [
+         60,
+         0.01,
+         0.1
+        ]
+       },
+       {
+        "fn": "cfu",
+        "args": [
+         20,
+         1e-06,
+         0.1
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "mbi-horizontal-gene-transfer-13",
+   "unit": "microbial-genetics",
+   "topic": "horizontal-gene-transfer",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The mating is repeated with the two strains on opposite sides of a filter that cells cannot cross. What do you expect on plate 1?",
+   "stimulus": "horizontal-gene-transfer-s3",
+   "options": [
+    "About 60 colonies, because the plasmid passes through",
+    "Close to none, because the cells must touch",
+    "About 120 colonies, because the cells grow better apart",
+    "About 20 colonies, the same as on plate 2"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Contact is the mark of conjugation.",
+    "options": [
+     "A plasmid does not leave the cell by itself in conjugation.",
+     "Right: the pilus has to reach the partner and pull it close.",
+     "Growth is not the issue. The transfer is.",
+     "Plate 2 counts donors at another dilution."
+    ]
+   }
+  },
+  {
+   "id": "mbi-horizontal-gene-transfer-14",
+   "unit": "microbial-genetics",
+   "topic": "horizontal-gene-transfer",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "An F<sup>+</sup> cell meets an F<sup>−</sup> cell. Complete the account.",
+   "why": {
+    "correct": "Each cell completes its single strand, so F is copied, not moved."
+   },
+   "specific": {
+    "frame": "A ___ draws the cells together. One ___ of the plasmid passes across, and afterwards ___.",
+    "slots": {
+     "a": {
+      "label": "Structure",
+      "options": [
+       "pilus",
+       "flagellum",
+       "capsule"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A flagellum is for swimming.",
+       "2": "A capsule is a coat around one cell."
+      }
+     },
+     "b": {
+      "label": "What crosses",
+      "options": [
+       "strand",
+       "gene"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The whole plasmid is passed, as a single strand."
+      }
+     },
+     "c": {
+      "label": "Result",
+      "options": [
+       "both cells have F",
+       "the donor has lost F",
+       "neither cell has F"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The donor keeps the other strand and fills in its partner.",
+       "2": "Each has one strand and makes the second."
+      }
+     }
+    },
+    "model": "A pilus draws the cells together. One strand of the plasmid passes across, and afterwards both cells have F."
+   }
+  },
+  {
+   "id": "mbi-horizontal-gene-transfer-15",
+   "unit": "microbial-genetics",
+   "topic": "horizontal-gene-transfer",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "In conjugation with an Hfr donor, most recipients stay F<sup>−</sup>. Why?",
+   "options": [
+    "F is destroyed as soon as it enters the recipient",
+    "The donor keeps a tight hold on its chromosome",
+    "Part of F enters last, and the pair separates first",
+    "The recipient breaks down the pilus genes it receives"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "F<sup>+</sup> donors pass on F and few other genes. Hfr donors pass on other genes and rarely F.",
+    "options": [
+     "The recipient copies incoming F without trouble when it gets all of it.",
+     "Chromosomal genes do enter. That is what makes the strain useful.",
+     "Right: the transfer starts inside F, so the rest of F lies at the far end of a 100 minute thread.",
+     "It would keep and use them if all of F arrived."
+    ]
+   }
+  },
+  {
+   "id": "mbi-horizontal-gene-transfer-16",
+   "unit": "microbial-genetics",
+   "topic": "horizontal-gene-transfer",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A phage of <i>E. coli</i> can carry about 100 kb of DNA. What percent of the 4,600 kb chromosome can one particle carry?",
+   "why": {
+    "correct": "$\\frac{100}{4600} \\times 100 = 2.2\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      100,
+      4600
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 46,
+      "why": "That is how many particles it takes to carry the whole chromosome once."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-horizontal-gene-transfer-17",
+   "unit": "microbial-genetics",
+   "topic": "horizontal-gene-transfer",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two genes lie 20 kb apart, and a third lies 900 kb away. A phage that carries 100 kb moves DNA by accident from any part of the chromosome. What do you expect?",
+   "options": [
+    "The two near genes are often carried together",
+    "The far gene is carried less often than the others",
+    "The three genes are carried together in most cases",
+    "The two near genes are carried in separate particles"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Genes that travel together must be close. This was once a main way to map bacterial genes finely.",
+    "options": [
+     "Right: one 100 kb piece can hold both.",
+     "A random piece can come from anywhere, so each single gene is moved about equally often.",
+     "A gene 900 kb away cannot fit into the same 100 kb.",
+     "Then being neighbors would not matter. A piece that long usually holds both."
+    ]
+   }
+  },
+  {
+   "id": "mbi-horizontal-gene-transfer-18",
+   "unit": "microbial-genetics",
+   "topic": "horizontal-gene-transfer",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about gene transfer in bacteria are right? Select all that apply.",
+   "options": [
+    "Transformation needs a pilus between two living cells",
+    "A linear piece of DNA is lost unless it joins the chromosome",
+    "Transduction moves genes that the phage needs to grow",
+    "Genes can pass between different species"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Getting in is half the job. The DNA must also be copied each time the cell divides.",
+    "options": [
+     "Not right: that is conjugation. The donor in transformation can be dead.",
+     "Right: it has no way to be copied by itself, and enzymes soon break it down.",
+     "Not right: it moves bacterial genes, packed by mistake or picked up when a prophage leaves.",
+     "Right: this is one reason why resistance spreads among unrelated bacteria."
+    ]
+   }
+  }
+ ]
+}

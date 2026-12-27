@@ -1,0 +1,72 @@
+{
+ "topic": "horizontal-gene-transfer",
+ "hook": "People inherit genes from their parents. Bacteria do too, but they can also pick up a gene from a neighbor, a dead cell or a virus, even one of another species, in minutes.",
+ "prereq": [
+  {
+   "q": "What does a pilus do?",
+   "options": [
+    "It attaches a cell to a surface or to another cell",
+    "It spins to make the cell swim",
+    "It stores food inside the cell"
+   ],
+   "correct": 0,
+   "why": "Pili are thin protein threads on the outside.",
+   "review": "capsules-appendages"
+  },
+  {
+   "q": "A recipient cannot make histidine. Where will it fail to form colonies?",
+   "options": [
+    "On minimal medium",
+    "On full medium",
+    "On minimal medium with histidine"
+   ],
+   "correct": 0,
+   "why": "It must be given the amino acid it cannot make.",
+   "review": "bacterial-mutation"
+  }
+ ],
+ "figure": {
+  "figure": "three-routes-for-genes",
+  "caption": "The red gene reaches a new cell in three ways."
+ },
+ "chain": [
+  {
+   "cause": "A gene leaves one cell",
+   "effect": "loose, inside a phage, or through a link between two cells"
+  },
+  {
+   "cause": "It enters a recipient",
+   "effect": "enzymes there will break it down if it stays loose"
+  },
+  {
+   "cause": "It joins the chromosome, or arrives as a plasmid that copies itself",
+   "effect": "it is passed to the offspring"
+  },
+  {
+   "cause": "The gene helps the cell",
+   "effect": "its descendants spread, and so does the gene"
+  }
+ ],
+ "ideas": [
+  "Transformation: loose DNA. DNase stops it.",
+  "Transduction: a phage carries the DNA. DNase does not stop it, and neither does a filter that lets viruses through.",
+  "Conjugation: the cells must touch. A filter between them stops it.",
+  "F<sup>+</sup> donors pass on the plasmid. Hfr donors pass on chromosomal genes in order.",
+  "In an Hfr cross, time of entry is distance."
+ ],
+ "misconception": {
+  "wrong": "In conjugation the donor gives its plasmid away and loses it.",
+  "right": "One strand crosses, and each cell makes the missing strand. Both end up with the plasmid."
+ },
+ "check": [
+  "mbi-horizontal-gene-transfer-1",
+  "mbi-horizontal-gene-transfer-2",
+  "mbi-horizontal-gene-transfer-3",
+  "mbi-horizontal-gene-transfer-6",
+  "mbi-horizontal-gene-transfer-7",
+  "mbi-horizontal-gene-transfer-10",
+  "mbi-horizontal-gene-transfer-11",
+  "mbi-horizontal-gene-transfer-14"
+ ],
+ "summary": "Bacteria swap genes in three ways: they take up loose DNA, a phage carries it, or two cells touch and pass it across. DNase and a filter tell the three apart. In crosses with Hfr donors genes enter in a fixed order, so entry times give a map."
+}
