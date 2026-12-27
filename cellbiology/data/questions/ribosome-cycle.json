@@ -1,0 +1,624 @@
+{
+ "stimuli": {
+  "ribosome-cycle-s1": {
+   "kind": "quantitative",
+   "title": "Two mRNAs, two kinds of ribosome",
+   "text": "Bases just before the start codon of a bacterial mRNA are changed. Separately, the matching bases in the rRNA of the small subunit are changed, and these ribosomes are purified. Protein is made in a tube.",
+   "invented": true,
+   "table": {
+    "caption": "Protein made (relative amounts) (invented data for practice)",
+    "cols": [
+     "Ribosomes",
+     "Usual mRNA",
+     "Changed mRNA"
+    ],
+    "rows": [
+     [
+      "Usual",
+      "100",
+      "4"
+     ],
+     [
+      "Changed rRNA",
+      "5",
+      "86"
+     ]
+    ]
+   }
+  },
+  "ribosome-cycle-s2": {
+   "kind": "quantitative",
+   "title": "What stops a scanning ribosome?",
+   "text": "An mRNA for a light-making enzyme is changed in the stretch before its start codon and placed in animal cells.",
+   "invented": true,
+   "table": {
+    "caption": "Light from changed mRNAs (invented data for practice)",
+    "cols": [
+     "Change",
+     "Light (%)"
+    ],
+    "rows": [
+     [
+      "None",
+      "100"
+     ],
+     [
+      "No cap",
+      "4"
+     ],
+     [
+      "60 more bases, with no AUG in them",
+      "96"
+     ],
+     [
+      "Very stable hairpin",
+      "3"
+     ],
+     [
+      "Extra AUG in good surroundings, other frame",
+      "9"
+     ],
+     [
+      "Extra AUG in poor surroundings, other frame",
+      "78"
+     ]
+    ]
+   }
+  },
+  "ribosome-cycle-s3": {
+   "kind": "quantitative",
+   "title": "Starting in the middle?",
+   "text": "One mRNA carries two reporters, red first and then green. A piece of a virus genome is placed between them to test whether ribosomes can start there without a cap.",
+   "invented": true,
+   "table": {
+    "caption": "Light from mRNAs with two reporters (invented data for practice)",
+    "cols": [
+     "Construct",
+     "Red",
+     "Green"
+    ],
+    "rows": [
+     [
+      "Red, green",
+      "100",
+      "1"
+     ],
+     [
+      "Red, virus piece, green",
+      "98",
+      "44"
+     ],
+     [
+      "Hairpin near the cap, red, virus piece, green",
+      "3",
+      "43"
+     ],
+     [
+      "Same as row 2, promoter removed",
+      "0",
+      "0"
+     ]
+    ]
+   }
+  },
+  "ribosome-cycle-s4": {
+   "kind": "quantitative",
+   "title": "How busy is an mRNA?",
+   "text": "Two mRNAs in the same cells have coding parts of 500 codons. Ribosomes move along both at 5 codons per second.",
+   "invented": true,
+   "table": {
+    "caption": "Ribosomes on two mRNAs (invented data for practice)",
+    "cols": [
+     "mRNA",
+     "Ribosomes on each mRNA (average)"
+    ],
+    "rows": [
+     [
+      "V",
+      "10"
+     ],
+     [
+      "W",
+      "2"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-ribosome-cycle-1",
+   "unit": "translation-proteins",
+   "topic": "ribosome-cycle",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the four values show together?",
+   "stimulus": "ribosome-cycle-s1",
+   "options": [
+    "The changed ribosomes are weaker in most of their steps",
+    "The mRNA and the rRNA find each other by base pairing",
+    "The changed mRNA has lost its start codon",
+    "The bases before the start codon code for amino acids"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "What counts is the match, not the particular bases. That is the mark of base pairing.",
+    "options": [
+     "With the changed mRNA they reach 86, close to the usual pair.",
+     "Right: protein is made when the two match, whether both are usual or both are changed.",
+     "Then no ribosome could use it well, and one does.",
+     "Translation begins at the start codon, after these bases."
+    ]
+   }
+  },
+  {
+   "id": "cel-ribosome-cycle-2",
+   "unit": "translation-proteins",
+   "topic": "ribosome-cycle",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cell keeps its usual ribosomes and is also given some with the changed rRNA. It is then given one gene with the changed mRNA. What do you expect?",
+   "stimulus": "ribosome-cycle-s1",
+   "options": [
+    "The changed ribosomes stop the cell from making its own proteins",
+    "The usual ribosomes start to translate the changed mRNA as well",
+    "The two kinds of ribosome swap mRNAs back and forth",
+    "The changed ribosomes translate that one gene and little else"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A lock and key can be changed together without touching the other locks.",
+    "options": [
+     "They bind usual mRNA poorly, and the usual ribosomes are still there.",
+     "They reach just 4% on it.",
+     "Each prefers the mRNA that matches it.",
+     "Right: the pair works beside the cell's own system. Researchers use such pairs as a private channel."
+    ]
+   }
+  },
+  {
+   "id": "cel-ribosome-cycle-3",
+   "unit": "translation-proteins",
+   "topic": "ribosome-cycle",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The Shine-Dalgarno sequence usually lies 5 to 10 bases before the start codon. In a new mRNA it is perfect but lies 25 bases before it. What is the likely result?",
+   "stimulus": "ribosome-cycle-s1",
+   "options": [
+    "Little protein, because the start codon misses the P site",
+    "More protein, because the ribosome has more room to bind",
+    "The same amount, because the ribosome slides to the start",
+    "A longer protein, because reading starts at the sequence"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "As with the two boxes of a promoter, sequence and distance both count.",
+    "options": [
+     "Right: the pairing fixes the mRNA on the small subunit, and at this distance the start codon is in the wrong place.",
+     "The sequence and the start codon have to fit the same ribosome at once.",
+     "Sliding from a distance is typical of eukaryotes. Here the pairing sets the place.",
+     "It is a landing site and holds no start codon."
+    ]
+   }
+  },
+  {
+   "id": "cel-ribosome-cycle-4",
+   "unit": "translation-proteins",
+   "topic": "ribosome-cycle",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which idea fits all the rows?",
+   "stimulus": "ribosome-cycle-s2",
+   "options": [
+    "The ribosome binds directly at the right start codon",
+    "The ribosome pairs its rRNA with the bases before the AUG",
+    "The small subunit slides from the cap to the first good AUG",
+    "The ribosome starts at each AUG that it can find"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is the scanning model of Marilyn Kozak.",
+    "options": [
+     "Then a hairpin or an extra AUG earlier on would do little harm.",
+     "That is how bacteria do it. Sixty more bases or a missing cap would then matter less.",
+     "Right: it needs the cap to get on, a hairpin blocks its way, and it stops at the first AUG in good surroundings.",
+     "Then the usual AUG would still give full light when another AUG is added."
+    ]
+   }
+  },
+  {
+   "id": "cel-ribosome-cycle-5",
+   "unit": "translation-proteins",
+   "topic": "ribosome-cycle",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the row with 60 more bases contribute?",
+   "stimulus": "ribosome-cycle-s2",
+   "options": [
+    "It shows that a long mRNA is destroyed faster",
+    "It shows that length alone does no harm",
+    "It shows that the ribosome can start without a cap",
+    "It shows that 60 bases code for 20 more amino acids"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Each insertion makes the stretch longer. This row removes length as an explanation.",
+    "options": [
+     "The light hardly changes, so nothing of the kind is seen.",
+     "Right: so the hairpin and the extra AUG act by what they are, not by making the stretch longer.",
+     "This mRNA has its cap.",
+     "They lie before the start codon and are not translated."
+    ]
+   }
+  },
+  {
+   "id": "cel-ribosome-cycle-6",
+   "unit": "translation-proteins",
+   "topic": "ribosome-cycle",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 3,
+   "q": "In another version, the extra AUG in good surroundings is followed closely by a stop codon, still before the usual start. The light is 35%. What explains the rise from 9%?",
+   "stimulus": "ribosome-cycle-s2",
+   "options": [
+    "The stop codon removes the extra AUG from the mRNA",
+    "The stop codon brings in a second cap further along",
+    "The ribosomes skip the extra AUG when a stop is near",
+    "Some ribosomes finish the short stretch and scan on"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Such short stretches before the real start are common, and cells use them to tune how much protein is made.",
+    "options": [
+     "Both are still there. A codon does not cut the RNA.",
+     "The cap is added to the 5′ end when the RNA is made.",
+     "If they skipped it, light would be close to 100%.",
+     "Right: after a very short reading stretch, some small subunits stay on the mRNA and can start again."
+    ]
+   }
+  },
+  {
+   "id": "cel-ribosome-cycle-7",
+   "unit": "translation-proteins",
+   "topic": "ribosome-cycle",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which row shows best that ribosomes start at the virus piece and do not simply run on from red?",
+   "stimulus": "ribosome-cycle-s3",
+   "options": [
+    "Row 1, where green is almost dark without the piece",
+    "Row 2, where red and green are both bright",
+    "Row 3, where green stays bright while red goes dark",
+    "Row 4, where both of them are dark"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Block one route and see whether the other still works.",
+    "options": [
+     "This shows that the piece is needed. Ribosomes might still come from red.",
+     "Ribosomes that run on from red could give this too.",
+     "Right: with scanning from the cap blocked, green is unchanged. Its ribosomes come in at the piece.",
+     "Without a promoter there is no mRNA, so there is nothing to translate."
+    ]
+   }
+  },
+  {
+   "id": "cel-ribosome-cycle-8",
+   "unit": "translation-proteins",
+   "topic": "ribosome-cycle",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why was the version without a promoter made?",
+   "stimulus": "ribosome-cycle-s3",
+   "options": [
+    "To check that the virus piece does not itself start RNA",
+    "To check that the cells can live without the reporters",
+    "To check that green is translated before red",
+    "To check that a cap is needed for the red reporter"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This control has sunk several claims of internal starts. Always ask whether one mRNA or two are present.",
+    "options": [
+     "Right: if the piece worked as a promoter in the DNA, a short mRNA with green alone and its own cap would give light.",
+     "The survival of the cells is not measured.",
+     "The row shows no light at all, so it says nothing about order.",
+     "The hairpin row speaks to that."
+    ]
+   }
+  },
+  {
+   "id": "cel-ribosome-cycle-9",
+   "unit": "translation-proteins",
+   "topic": "ribosome-cycle",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A virus cuts the protein that links the cap to the small subunit. Which mRNAs are still translated well?",
+   "stimulus": "ribosome-cycle-s3",
+   "options": [
+    "The mRNAs of the cell with the longest tails",
+    "Those that let ribosomes in at an internal site",
+    "Those with a hairpin right behind the cap",
+    "Hardly any, because each start depends on a cap"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Poliovirus does this. Its RNA has no cap and holds an internal ribosome entry site.",
+    "options": [
+     "They depend on the cap like most mRNAs of the cell.",
+     "Right: the virus shuts down most of the cell's translation and keeps its own going.",
+     "They were translated poorly to begin with.",
+     "Row 3 shows starts that do not depend on the cap."
+    ]
+   }
+  },
+  {
+   "id": "cel-ribosome-cycle-10",
+   "unit": "translation-proteins",
+   "topic": "ribosome-cycle",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How long does one ribosome take to translate the coding part, in seconds?",
+   "stimulus": "ribosome-cycle-s4",
+   "why": {
+    "correct": "$\\frac{500}{5} = 100$ seconds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      500,
+      5
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 300,
+      "why": "You counted nucleotides. The rate is given in codons."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-ribosome-cycle-11",
+   "unit": "translation-proteins",
+   "topic": "ribosome-cycle",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many protein molecules does one copy of mRNA V give per minute?",
+   "stimulus": "ribosome-cycle-s4",
+   "why": {
+    "correct": "Ten ribosomes each finish in 100 seconds, so one finishes every 10 seconds. That is 6 per minute."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      60,
+      {
+       "fn": "div",
+       "args": [
+        10,
+        100
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "/min",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "That is the number of ribosomes. Each needs 100 seconds, not a minute."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        60,
+        100
+       ]
+      },
+      "why": "That is for a single ribosome. There are ten."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-ribosome-cycle-12",
+   "unit": "translation-proteins",
+   "topic": "ribosome-cycle",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does W carry fewer ribosomes than V?",
+   "stimulus": "ribosome-cycle-s4",
+   "options": [
+    "Its ribosomes move faster along the mRNA",
+    "Its coding part is shorter than that of V",
+    "Its ribosomes finish and leave more quickly",
+    "Its ribosomes get started less often"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ribosomes on an mRNA = starts per second × time to cross it. Usually starting is the slow step.",
+    "options": [
+     "The rate is the same on both, 5 codons per second.",
+     "Both have 500 codons.",
+     "Same length and same speed give the same time.",
+     "Right: with equal length and speed, the number of ribosomes depends on how often a new one starts."
+    ]
+   }
+  },
+  {
+   "id": "cel-ribosome-cycle-13",
+   "unit": "translation-proteins",
+   "topic": "ribosome-cycle",
+   "type": "specific",
+   "practice": "3",
+   "level": "recall",
+   "diff": 1,
+   "q": "Complete the statement about one round of elongation.",
+   "why": {
+    "correct": "The order for a tRNA is A, P, E. The whole chain hops onto the newcomer, not the other way round."
+   },
+   "specific": {
+    "frame": "A loaded tRNA enters the ___ site. The chain is moved from the tRNA in the ___ site onto the new amino acid. The ribosome then moves by ___.",
+    "slots": {
+     "a": {
+      "label": "Enters",
+      "options": [
+       "A",
+       "P",
+       "E"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That site holds the tRNA with the growing chain. Just the first tRNA of all starts there.",
+       "2": "That is the exit for empty tRNAs."
+      }
+     },
+     "b": {
+      "label": "Chain comes from",
+      "options": [
+       "P",
+       "E"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The tRNA there has already given up its chain."
+      }
+     },
+     "c": {
+      "label": "Moves by",
+      "options": [
+       "three nucleotides",
+       "one nucleotide"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would change the frame at each step."
+      }
+     }
+    },
+    "model": "A loaded tRNA enters the A site. The chain is moved from the tRNA in the P site onto the new amino acid. The ribosome then moves by three nucleotides."
+   }
+  },
+  {
+   "id": "cel-ribosome-cycle-14",
+   "unit": "translation-proteins",
+   "topic": "ribosome-cycle",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Loading one tRNA costs the equal of 2 ATP, and adding one amino acid on the ribosome costs 2 GTP. About how many high-energy phosphates does a protein of 350 amino acids cost? Leave out starting and stopping.",
+   "why": {
+    "correct": "$350 \\times (2 + 2) = 1400$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      350,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "value": 700,
+      "why": "That counts either the loading or the ribosome. Add both."
+     },
+     {
+      "value": 1050,
+      "why": "Loading uses ATP to AMP, which counts as 2, not 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-ribosome-cycle-15",
+   "unit": "translation-proteins",
+   "topic": "ribosome-cycle",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In 1992 large subunits from a heat-loving bacterium were treated with enzymes and chemicals that remove protein. They could still join amino acids. After treatment with an enzyme that cuts RNA, they could not. What do the two tests suggest?",
+   "options": [
+    "The bond is made by a protein that resists such treatment",
+    "The bond forms by itself, without any catalyst",
+    "The bond is made with the help of rRNA",
+    "The bond is made by the tRNA of the large subunit"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Some protein was left, so this was not final proof. In 2000 the structure showed just RNA at the place where the bond forms.",
+    "options": [
+     "The enzyme that cuts RNA would then not have mattered.",
+     "Then cutting the RNA would not have stopped it.",
+     "Right: removing most protein left the activity, and cutting the RNA destroyed it.",
+     "tRNAs come and go. They are not a part of the subunit."
+    ]
+   }
+  },
+  {
+   "id": "cel-ribosome-cycle-16",
+   "unit": "translation-proteins",
+   "topic": "ribosome-cycle",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A ribosome reaches the stop codon UAA. Which statements are right? Select all that apply.",
+   "options": [
+    "A release factor, which is a protein, enters the A site",
+    "A tRNA with the anticodon for UAA brings the last amino acid",
+    "The last amino acid of the protein is the one coded by UAA",
+    "RNA polymerase lets go of the DNA at this point"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "After release, other factors use energy to split the ribosome into its two subunits again.",
+    "options": [
+     "Right: it has a shape like a tRNA and lets water cut the chain off the last tRNA.",
+     "Not right: no usual tRNA reads a stop codon.",
+     "Not right: UAA stands for no amino acid. The last one comes from the codon before.",
+     "Not right: that is the end of transcription, which has its own signals."
+    ]
+   }
+  }
+ ]
+}
