@@ -1,0 +1,71 @@
+{
+ "topic": "microbial-fermentation",
+ "hook": "Bread rises, milk turns to yogurt and teeth decay for the same reason. A microbe with no use for oxygen must put its electrons somewhere, and it puts them on what is left of its own food.",
+ "prereq": [
+  {
+   "q": "What is the job of the terminal electron acceptor in respiration?",
+   "options": [
+    "To take electrons at the end of the chain",
+    "To bring glucose into the cell",
+    "To make ATP by itself"
+   ],
+   "correct": 0,
+   "why": "It empties the chain, so that NADH can become NAD<sup>+</sup> again. Fermentation must do that in another way.",
+   "review": "bacterial-respiration"
+  },
+  {
+   "q": "A chemoheterotroph takes its carbon from what?",
+   "options": [
+    "Organic compounds",
+    "Carbon dioxide",
+    "Light"
+   ],
+   "correct": 0,
+   "why": "Fermenting microbes live on organic food such as sugar, for both energy and carbon.",
+   "review": "metabolic-diversity"
+  }
+ ],
+ "figure": {
+  "figure": "microbial-fermentation-loop",
+  "caption": "Follow the gold loop. It is the reason why lactate or ethanol is made at all."
+ },
+ "chain": [
+  {
+   "cause": "Glucose is split into two pyruvate",
+   "effect": "2 ATP are made and 2 NAD<sup>+</sup> become 2 NADH"
+  },
+  {
+   "cause": "No outside acceptor takes the electrons",
+   "effect": "NADH would pile up and NAD<sup>+</sup> would run out"
+  },
+  {
+   "cause": "NADH gives its electrons to pyruvate or a product of it",
+   "effect": "lactate, ethanol or other products form"
+  },
+  {
+   "cause": "NAD<sup>+</sup> is back",
+   "effect": "the next glucose can be split"
+  }
+ ],
+ "ideas": [
+  "Fermentation has no electron transport chain and no outside acceptor. ATP comes from substrate-level phosphorylation, usually 1 to 3 per glucose.",
+  "The products are ways to get NAD<sup>+</sup> back. Which ones appear depends on the enzymes of the species.",
+  "Homolactic: lactate. Heterolactic: lactate, ethanol and CO<sub>2</sub>. Yeast: ethanol and CO<sub>2</sub>. <i>E. coli</i>: mixed acids.",
+  "To check a list of products, count carbons: what went in must come out."
+ ],
+ "misconception": {
+  "wrong": "Fermentation is just another name for respiration without oxygen.",
+  "right": "Anaerobic respiration has a chain and an outside acceptor such as nitrate. Fermentation has neither."
+ },
+ "check": [
+  "mbi-microbial-fermentation-1",
+  "mbi-microbial-fermentation-2",
+  "mbi-microbial-fermentation-4",
+  "mbi-microbial-fermentation-6",
+  "mbi-microbial-fermentation-8",
+  "mbi-microbial-fermentation-13",
+  "mbi-microbial-fermentation-14",
+  "mbi-microbial-fermentation-16"
+ ],
+ "summary": "Fermentation splits glucose, makes a little ATP by substrate-level phosphorylation and then hands the electrons of NADH back to pyruvate or something made from it. That returns NAD<sup>+</sup>, so the splitting can go on. The products, such as lactic acid, ethanol and CO<sub>2</sub>, still hold most of the energy. They also help to identify the microbe and give many foods their taste."
+}
