@@ -1,0 +1,59 @@
+/* Buffer Lab (biochemistry/assets/tools/buffer-lab.js). OWNED BY THIS TOOL ONLY.
+   One color per idea: orange acid and H+, blue base, violet the pH, green a buffer that works. */
+.bl-stage{display:flex;flex-direction:column;gap:8px;min-height:0;}
+.ls-root .bl-stage{flex:1;}
+.bl-stage [hidden]{display:none !important;}
+.bl-row{display:flex;gap:8px;align-items:stretch;}
+.bl-chips{display:flex;flex-wrap:nowrap;flex:1;gap:8px;min-width:0;}
+.bl-chip{flex:1 1 0;min-width:0;min-height:46px;display:flex;align-items:center;justify-content:center;gap:9px;padding:3px 6px;margin:0;border:2px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink);font:900 16px/1.1 var(--font-ui);cursor:pointer;touch-action:manipulation;}
+.bl-chip small{font:800 13px/1.1 var(--font-ui);color:var(--muted);white-space:nowrap;}
+.bl-chip small i{font-style:normal;} .bl-chip:hover{border-color:#6A3FA0;} .bl-chip[aria-pressed="true"]{border-color:#6A3FA0;background:#F1EAFA;color:#4A2678;} .bl-chip[aria-pressed="true"] small{color:#4A2678;}
+:root[data-theme="dark"] .bl-chip[aria-pressed="true"]{background:rgba(200,170,245,.16);border-color:#CBB0F2;color:#E6D9FB;} :root[data-theme="dark"] .bl-chip[aria-pressed="true"] small{color:#E6D9FB;}
+.bl-b{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:46px;min-width:46px;padding:0 14px;margin:0;border:2px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink);font:900 15px/1 var(--font-ui);white-space:nowrap;cursor:pointer;touch-action:manipulation;}
+.bl-b:hover{background:var(--ctint);} .bl-b .tk2-i{width:18px;height:18px;}
+.bl-chip:focus-visible,.bl-b:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.bl-scene{position:relative;flex:1 1 auto;min-height:480px;border-radius:18px;overflow:hidden;background:#E9F0F2;font-family:var(--font-ui);}
+:root[data-theme="dark"] .bl-scene{background:#1B2830;}
+.bl-size{transition:none !important;/* with reduced motion the site gives every change a 0.01 ms transition, and the knobs read this width at once */position:absolute;left:0;top:0;pointer-events:none;}
+.bl-cv{position:absolute;left:0;top:0;display:block;pointer-events:none;}
+.bl-hit{position:absolute;touch-action:pan-y;cursor:ew-resize;}
+/* the knobs keep a light face in both themes */
+.bl-scene .tk2-drag{--white:#fff;--card:#fff;} .bl-scene .is-x{--cink:#4A5B68;} .bl-scene .is-set{--cink:#6A3FA0;}
+:root[data-theme="dark"] .bl-scene .tk2-dot{background:#fff;} :root[data-theme="dark"] .bl-scene .tk2-groove::before{background:repeating-linear-gradient(90deg,rgba(255,255,255,.62) 0 6px,transparent 6px 10px);}
+/* why */
+.bl-why{flex:none;min-height:43px;}
+.bl-why .tk2-cz{background:var(--cz);}
+.bl-why .is-a{--cz:#FBE7D9;--cz-ink:#97410F;} .bl-why .is-b{--cz:#DFF0F6;--cz-ink:#14566C;} .bl-why .is-ph{--cz:#F1EAFA;--cz-ink:#5B3290;} .bl-why .is-ok{--cz:#E2F4E9;--cz-ink:#1F6340;} .bl-why .is-no{--cz:#EDEFEE;--cz-ink:#3D4643;}
+:root[data-theme="dark"] .bl-why .is-a{--cz:rgba(245,180,135,.15);--cz-ink:#F6C19C;} :root[data-theme="dark"] .bl-why .is-b{--cz:rgba(150,215,235,.14);--cz-ink:#A6DDEE;} :root[data-theme="dark"] .bl-why .is-ph{--cz:rgba(200,170,245,.15);--cz-ink:#DCC9F8;} :root[data-theme="dark"] .bl-why .is-ok{--cz:rgba(150,220,175,.14);--cz-ink:#A9E0BD;} :root[data-theme="dark"] .bl-why .is-no{--cz:rgba(255,255,255,.09);--cz-ink:#D5DCDA;}
+/* Test yourself */
+.tk2-qs .ls-task-t sup{line-height:0;}
+.bl-num{display:flex;flex-direction:column;gap:5px;} .bl-lab{font:800 14px var(--font-ui);color:var(--ink);}
+.bl-in{display:flex;align-items:center;gap:9px;font:800 16px var(--font-ui);color:var(--ink);}
+.bl-in input{width:128px;min-height:46px;box-sizing:border-box;padding:6px 12px;border:2px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);font:800 18px var(--font-ui);}
+.bl-in input:focus-visible{outline:3px solid var(--cink);outline-offset:1px;} .bl-num.is-no input{border-color:var(--bad);} .bl-num.is-ok input{border-color:var(--good);opacity:1;-webkit-text-fill-color:var(--ink);}
+.bl-op sup,.bl-num sup{line-height:0;font-size:.74em;}
+.bl-q,.bl-form,.bl-msg,.bl-act{display:flex;flex-direction:column;gap:12px;}
+.bl-msg:empty,.bl-act:empty,.bl-sol:empty,.bl-q:empty,.bl-below:empty{display:none;}
+.bl-below{display:flex;flex-direction:column;gap:12px;padding:6px 8px 18px;}
+.bl-ops{margin:0;padding:0;border:0;display:flex;flex-direction:column;gap:8px;min-width:0;}
+.bl-op{display:flex;align-items:center;gap:10px;min-height:48px;padding:7px 12px;border:2px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink);font:800 16px/1.3 var(--font-ui);cursor:pointer;}
+.bl-op small{font:700 13px var(--font-ui);color:var(--muted);margin-left:6px;}
+.bl-op:hover{border-color:var(--cink);} .bl-op:has(input:checked){border-color:var(--cink);background:var(--ctint);} .bl-op:has(input:focus-visible){outline:3px solid var(--cink);outline-offset:2px;}
+.bl-op input{flex:none;width:19px;height:19px;margin:0;accent-color:var(--cink);}
+:root[data-theme="dark"] .bl-op input{color-scheme:dark;}
+.bl-op.is-no{border-color:var(--bad);} .bl-op.is-ok{border-color:var(--good);} .bl-op.is-off{opacity:.55;cursor:default;}
+/* on a phone an answered problem keeps its tables; the verdict above them names the answer */
+.bl-below .tk2-ok-t{margin-top:4px;} .bl-below .bl-msg:has(.tk2-ok-t) ~ .bl-form .bl-ops{display:none;}
+.bl-check{align-self:flex-start;min-width:130px;} .bl-check[hidden]{display:none;}
+.bl-msg ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;} .bl-msg .tk2-ok-t{margin:0;}
+.bl-act .tk2-btn{align-self:stretch;} .bl-quiet{background:transparent;color:var(--cink);box-shadow:inset 0 0 0 2px var(--cink);}
+.bl-tally{margin:0;font:700 13.5px var(--font-ui);color:var(--muted);text-align:center;}
+.bl-ref p{margin:0 0 10px;} .bl-ref h3{margin:16px 0 8px;}
+.bl-sg{min-height:46px;padding:0 13px;border:2px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);font:900 15px var(--font-ui);cursor:pointer;} .bl-sg:hover{background:var(--ctint);} .bl-sg:focus-visible{outline:3px solid var(--cink);outline-offset:1px;} .bl-sg[hidden]{display:none;}
+@media (min-width:1000px){ .ls-root .bl-scene{min-height:430px;} }
+@media (max-width:1100px){ .bl-chip{flex-direction:column;gap:3px;} }
+@media (max-width:640px){
+  .bl-scene{border-radius:14px;min-height:0;} .bl-row,.bl-chips{gap:4px;} .bl-chip{flex:1 1 auto;padding:3px 2px;font-size:12.5px;border-radius:11px;} .bl-chip small{font-size:11.5px;} .bl-b{padding:0;} .bl-b span{display:none;}
+}
+@media (max-width:379px){ .bl-chip{font-size:11.5px;padding:3px 0;} .bl-chip small i{display:none;} .bl-chip small{font-size:11px;} .ls-root .bl-why .tk2-cz{font-size:12.5px;padding-left:6px;padding-right:6px;} .ls-root .bl-why .tk2-cause{gap:4px;} }
+@media (max-width:999.98px) and (max-height:540px) and (orientation:landscape){ .ls-root.tk2 .ls-main{display:flex;flex-direction:column;} .ls-root.tk2 .ls-dock{height:auto;} }
