@@ -1,0 +1,51 @@
+<p>Suppose you want a large amount of one human protein. The gene is one of 20,000, on DNA billions of base pairs long. You need to take it out, copy it, and have cells read it. Three things from bacteria make that possible: enzymes that cut, an enzyme that joins, and small circles of DNA that cells copy.</p>
+
+<h2>Scissors that read</h2>
+<p>A <b>restriction enzyme</b> cuts DNA at one short sequence, its restriction site. Bacteria use these enzymes against viruses. Most sites read the same on both strands when each is read from its 5′ end. EcoRI, for example, cuts GAATTC between the G and the first A, on both strands.</p>
+<p>The two cuts are four bases apart, so each piece has a short single strand hanging over. That is a <b>sticky end</b>. Two sticky ends with matching overhangs pair with each other, wherever the DNA came from. DNA ligase then seals the backbones. Other enzymes cut both strands at the same place and leave <b>blunt ends</b>. These can also be joined, but nothing holds them together while ligase works.</p>
+<figure id="fig-ends" data-fig="restriction-cloning-ends"><figcaption>Blue DNA is from the plasmid, orange from the gene. The AATT overhangs hold them in place for ligase.</figcaption></figure>
+
+<h2>A circle that carries a gene</h2>
+<p>A <b>cloning vector</b> is DNA that carries a gene into a cell and is copied there. A plasmid for this purpose has three parts: an origin where copying starts, a <b>selectable marker</b> such as a gene for resistance to an antibiotic, and a single site where it can be opened. With the gene joined in, it is a <b>recombinant plasmid</b>.</p>
+<p>Very few bacteria take up DNA when it is offered. That is what the marker is for. Spread the cells on a plate with the antibiotic, and those without a plasmid die. Each colony that grows comes from one cell, so all its cells hold copies of the same plasmid.</p>
+<figure id="fig-plasmid" data-fig="restriction-cloning-plasmid"><figcaption>The antibiotic keeps the cells that took up a plasmid, with or without the gene.</figcaption></figure>
+
+<h2>Controls that tell you what the colonies mean</h2>
+<table class="compare">
+<thead><tr><th>Plate</th><th>What it measures</th><th>What you hope to see</th></tr></thead>
+<tbody>
+<tr><th>No DNA</th><td>Does the antibiotic kill cells without a plasmid?</td><td>No colonies</td></tr>
+<tr><th>Cut plasmid, no ligase</th><td>How much plasmid was never cut?</td><td>Very few</td></tr>
+<tr><th>Cut plasmid with ligase, no gene</th><td>How often does the plasmid close again empty?</td><td>Clearly fewer than with the gene</td></tr>
+<tr><th>Uncut plasmid</th><td>Do these cells take up DNA?</td><td>Very many</td></tr>
+</tbody>
+</table>
+<p>Cutting with two different enzymes helps twice. The plasmid cannot close by itself, because its ends no longer match. And the gene can go in just one way around.</p>
+
+<h2>Reading the pieces</h2>
+<p>To check a plasmid, cut it and sort the pieces by size. From the pieces you can draw a <b>restriction map</b>. Start by asking if the molecule is a circle or a line. One cut opens a circle and gives one piece. One cut in a line gives two.</p>
+<div class="worked">
+<p><b>Worked problem: draw the map.</b> A circular plasmid of 5.0 kb is cut three ways. SalI gives 5.0 kb. PstI gives 3.6 and 1.4 kb. Both together give 3.6, 1.1 and 0.3 kb. Where are the sites?</p>
+<p><b>1. Check the totals.</b> Each adds up to 5.0 kb. Good.</p>
+<p><b>2. Count the cuts.</b> In a circle, pieces equal cuts: SalI has 1 site and PstI has 2.</p>
+<p><b>3. Find the piece that vanished.</b> The 1.4 kb piece is gone. It became 1.1 + 0.3.</p>
+<p><b>4. Place the sites.</b> The PstI sites are 1.4 kb apart the short way. SalI cuts between them, 0.3 kb from one and 1.1 kb from the other.</p>
+</div>
+<div class="worked">
+<p><b>Worked problem: which way around?</b> A 2.0 kb gene is joined into a 4.0 kb plasmid at one site. A second enzyme, X, cuts the plasmid once, 1.0 kb to the left of the join. It cuts the gene once, 0.4 kb from the start. What pieces does X give if the start of the gene is on the left?</p>
+<p><b>1. Total.</b> 4.0 + 2.0 = 6.0 kb.</p>
+<p><b>2. Distance between the X sites.</b> 1.0 kb of plasmid and 0.4 kb of gene make 1.4 kb.</p>
+<p><b>3. The rest.</b> 6.0 − 1.4 = 4.6 kb. So you see 4.6 and 1.4 kb.</p>
+<p><b>4. The other way around.</b> The site is now 2.0 − 0.4 = 1.6 kb from the left join: 1.0 + 1.6 = 2.6 kb, and 3.4 kb for the rest. The two cases are easy to tell apart.</p>
+</div>
+
+<h2>Getting bacteria to make the protein</h2>
+<p>Bacteria read a human gene only if it comes with signals they know: a bacterial promoter and a Shine-Dalgarno sequence. They also cannot remove introns. So researchers start from finished mRNA and use reverse transcriptase to make a DNA copy, called cDNA.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Counting pieces of a circle as if it were a line.</b> Ask about the shape first.</li>
+<li><b>Thinking that a colony proves the gene is there.</b> It proves that a plasmid is there.</li>
+<li><b>Matching whole sites instead of overhangs.</b> Two enzymes with different sites can leave the same overhang, and those ends will join.</li>
+<li><b>Forgetting to add up the pieces.</b> If the total is off, two pieces of the same size may be hiding in one band.</li>
+</ul>

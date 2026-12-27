@@ -1,0 +1,686 @@
+{
+ "stimuli": {
+  "restriction-cloning-s1": {
+   "kind": "quantitative",
+   "title": "Mapping a small plasmid",
+   "text": "A circular plasmid of 6.0 kb (1 kb is 1,000 bp) was cut with EcoRI, with HindIII, and with both. The pieces were sorted by size.",
+   "invented": true,
+   "table": {
+    "caption": "Pieces of a 6.0 kb plasmid (invented data for practice)",
+    "cols": [
+     "Enzyme",
+     "Pieces (kb)"
+    ],
+    "rows": [
+     [
+      "EcoRI",
+      "6.0"
+     ],
+     [
+      "HindIII",
+      "4.2 and 1.8"
+     ],
+     [
+      "Both",
+      "2.7, 1.8 and 1.5"
+     ]
+    ]
+   }
+  },
+  "restriction-cloning-s2": {
+   "kind": "quantitative",
+   "title": "What grew on the plates?",
+   "text": "Researchers cut a plasmid with one restriction enzyme and tried to join a gene into it. The plasmid carries a gene for resistance to ampicillin. Bacteria were mixed with each tube and spread on plates with ampicillin.",
+   "invented": true,
+   "table": {
+    "caption": "Colonies on ampicillin plates (invented data for practice)",
+    "cols": [
+     "Tube",
+     "DNA",
+     "Ligase",
+     "Colonies"
+    ],
+    "rows": [
+     [
+      "1",
+      "Cut plasmid and gene",
+      "Yes",
+      "240"
+     ],
+     [
+      "2",
+      "Cut plasmid, no gene",
+      "Yes",
+      "60"
+     ],
+     [
+      "3",
+      "Cut plasmid and gene",
+      "No",
+      "3"
+     ],
+     [
+      "4",
+      "Uncut plasmid",
+      "No",
+      "5,000"
+     ],
+     [
+      "5",
+      "No DNA",
+      "No",
+      "0"
+     ]
+    ]
+   }
+  },
+  "restriction-cloning-s3": {
+   "kind": "quantitative",
+   "title": "Which way did it go in?",
+   "text": "A 1.2 kb gene was joined into the single EcoRI site of a 3.0 kb plasmid. It can go in either way around. The plasmid has one HindIII site, 0.5 kb to the left of the EcoRI site. The gene has one HindIII site, 0.3 kb from its start. Plasmids from four colonies were cut with HindIII.",
+   "invented": true,
+   "table": {
+    "caption": "HindIII pieces from four colonies (invented data for practice)",
+    "cols": [
+     "Colony",
+     "Pieces (kb)"
+    ],
+    "rows": [
+     [
+      "1",
+      "3.0"
+     ],
+     [
+      "2",
+      "3.4 and 0.8"
+     ],
+     [
+      "3",
+      "2.8 and 1.4"
+     ],
+     [
+      "4",
+      "2.8 and 1.4"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-restriction-cloning-1",
+   "unit": "molecular-techniques",
+   "topic": "restriction-cloning",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a restriction enzyme recognize?",
+   "options": [
+    "The free end of a DNA molecule",
+    "Damaged bases in a double strand",
+    "One short DNA sequence",
+    "The start codon of a gene"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Bacteria use these enzymes to cut the DNA of invading viruses. They protect their own sites with methyl groups.",
+    "options": [
+     "It cuts inside a DNA molecule, wherever its site is.",
+     "Repair enzymes do that.",
+     "Right: EcoRI, for example, cuts at GAATTC and at no other sequence under the usual conditions.",
+     "It reads DNA by sequence. It does not know where genes begin."
+    ]
+   }
+  },
+  {
+   "id": "cel-restriction-cloning-2",
+   "unit": "molecular-techniques",
+   "topic": "restriction-cloning",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many sites does each enzyme have in this plasmid?",
+   "stimulus": "restriction-cloning-s1",
+   "options": [
+    "EcoRI has 1 and HindIII has 2",
+    "EcoRI has 0 and HindIII has 1",
+    "EcoRI has 1 and HindIII has 1",
+    "EcoRI has 2 and HindIII has 3"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The first cut opens a circle into one long piece. Each further cut adds one piece.",
+    "options": [
+     "Right: in a circle, the number of cuts equals the number of pieces.",
+     "That is the rule for a linear molecule, where one cut gives two pieces.",
+     "One cut in a circle gives one piece. HindIII gives two.",
+     "The numbers of pieces are 1 and 2, and a circle has one site for each piece."
+    ]
+   }
+  },
+  {
+   "id": "cel-restriction-cloning-3",
+   "unit": "molecular-techniques",
+   "topic": "restriction-cloning",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Where does EcoRI cut in relation to the two HindIII sites?",
+   "stimulus": "restriction-cloning-s1",
+   "options": [
+    "Inside the 1.8 kb piece",
+    "Inside the 4.2 kb piece",
+    "Exactly at one of the HindIII sites",
+    "It cuts at a place that this test does not show"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Look for the piece that vanishes, and find the two new ones that add up to it.",
+    "options": [
+     "That piece is still whole after cutting with both enzymes.",
+     "Right: it is gone in the double cut, and 2.7 + 1.5 = 4.2.",
+     "Then the double cut would still give two pieces.",
+     "The double cut shows it: the piece that disappears is the one that was cut."
+    ]
+   }
+  },
+  {
+   "id": "cel-restriction-cloning-4",
+   "unit": "molecular-techniques",
+   "topic": "restriction-cloning",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the shortest distance along the circle from the EcoRI site to a HindIII site, in kb?",
+   "stimulus": "restriction-cloning-s1",
+   "why": {
+    "correct": "EcoRI cuts the 4.2 kb piece into 2.7 and 1.5 kb. The nearer HindIII site is 1.5 kb away."
+   },
+   "numeric": {
+    "from": {
+     "fn": "min",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        4.2,
+        2.7
+       ]
+      },
+      2.7
+     ]
+    },
+    "prob": false,
+    "unit": "kb",
+    "askUnit": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "value": 1.8,
+      "why": "That is the distance between the two HindIII sites. EcoRI does not cut there."
+     },
+     {
+      "value": 2.7,
+      "why": "That is the way to the other HindIII site. The question asks for the nearer one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-restriction-cloning-5",
+   "unit": "molecular-techniques",
+   "topic": "restriction-cloning",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A second plasmid is a linear molecule with 3 sites for EcoRI. How many pieces does EcoRI make?",
+   "stimulus": "restriction-cloning-s1",
+   "why": {
+    "correct": "Each cut in a linear molecule adds one piece to the one you started with: 3 + 1 = 4."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      3,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That holds for a circle. A linear molecule already counts as one piece before the first cut."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-restriction-cloning-6",
+   "unit": "molecular-techniques",
+   "topic": "restriction-cloning",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Where do the 60 colonies from tube 2 come from?",
+   "stimulus": "restriction-cloning-s2",
+   "options": [
+    "Bacteria that took up the gene without a plasmid",
+    "Bacteria that resist ampicillin without a plasmid",
+    "Plasmid that was cut and stayed open",
+    "Plasmids that closed again without the gene"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is the background of the method. Tube 2 measures it.",
+    "options": [
+     "There was no gene in tube 2.",
+     "Tube 5 shows none of those.",
+     "Tube 3 shows that open plasmid gives almost nothing.",
+     "Right: both ends were made by the same enzyme, so they fit each other."
+    ]
+   }
+  },
+  {
+   "id": "cel-restriction-cloning-7",
+   "unit": "molecular-techniques",
+   "topic": "restriction-cloning",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "About what percent of the colonies from tube 1 should carry the gene? Use tube 2 as the background.",
+   "stimulus": "restriction-cloning-s2",
+   "why": {
+    "correct": "About 60 of the 240 are plasmids that closed on themselves: $\\frac{240 - 60}{240} = 75\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        240,
+        60
+       ]
+      },
+      240
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "That is the share without the gene."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        60,
+        {
+         "fn": "add",
+         "args": [
+          240,
+          60
+         ]
+        }
+       ]
+      },
+      "why": "The two plates are separate. The background is part of the 240, so do not add it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-restriction-cloning-8",
+   "unit": "molecular-techniques",
+   "topic": "restriction-cloning",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What would you conclude if tube 5 had given 300 colonies?",
+   "stimulus": "restriction-cloning-s2",
+   "options": [
+    "That the gene had joined the plasmid well",
+    "That the ampicillin was not working",
+    "That ligase is not needed for joining",
+    "That the bacteria took up a lot of DNA"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The boring control with no DNA protects all the other results.",
+    "options": [
+     "Tube 5 has neither gene nor plasmid.",
+     "Right: bacteria with no resistance gene should die. If they grow, no plate in the test can be trusted.",
+     "There was no DNA to join in tube 5.",
+     "They were given none."
+    ]
+   }
+  },
+  {
+   "id": "cel-restriction-cloning-9",
+   "unit": "molecular-techniques",
+   "topic": "restriction-cloning",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which change would lower the colonies in tube 2 and keep those that carry the gene?",
+   "stimulus": "restriction-cloning-s2",
+   "options": [
+    "Add more ligase to each tube",
+    "Leave out the ampicillin",
+    "Cut both DNAs with two different enzymes",
+    "Use the uncut plasmid from tube 4"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Two different ends also fix the direction in which the gene goes in.",
+    "options": [
+     "More ligase would also close more empty plasmids.",
+     "Then every cell would grow, with or without a plasmid.",
+     "Right: the two ends of the plasmid no longer fit each other. They fit the ends of the gene.",
+     "It would grow very well and carry no gene."
+    ]
+   }
+  },
+  {
+   "id": "cel-restriction-cloning-10",
+   "unit": "molecular-techniques",
+   "topic": "restriction-cloning",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does colony 1 contain?",
+   "stimulus": "restriction-cloning-s3",
+   "options": [
+    "The plasmid without the gene",
+    "The gene without the plasmid",
+    "The plasmid with two copies of the gene",
+    "The plasmid with the gene, not yet cut"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Add up the pieces first. The total tells you what is there: 3.0 kb or 4.2 kb.",
+    "options": [
+     "Right: one HindIII site and the size of the empty plasmid, 3.0 kb.",
+     "The gene is 1.2 kb long. It also could not be copied by itself.",
+     "That would add up to 5.4 kb and give more pieces.",
+     "With the gene, the total would be 4.2 kb."
+    ]
+   }
+  },
+  {
+   "id": "cel-restriction-cloning-11",
+   "unit": "molecular-techniques",
+   "topic": "restriction-cloning",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The start of the gene can lie on the left, next to the side with the plasmid's HindIII site. Write the setup for the size of the <i>larger</i> piece in that case. Then give the number in kb.",
+   "stimulus": "restriction-cloning-s3",
+   "why": {
+    "correct": "The two HindIII sites lie 0.5 + 0.3 = 0.8 kb apart. The whole circle is 4.2 kb, so the larger piece is 3.4 kb."
+   },
+   "setup": {
+    "answer": "(3.0 + 1.2) - (0.5 + 0.3)",
+    "mistakes": [
+     {
+      "expr": "(3.0 + 1.2) - (0.5 + 0.9)",
+      "why": "That is the other direction. With the start on the left, the site in the gene is 0.3 kb from the junction."
+     },
+     {
+      "expr": "3.0 - (0.5 + 0.3)",
+      "why": "The gene is now part of the circle, so the total is 3.0 + 1.2."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "add",
+        "args": [
+         3.0,
+         1.2
+        ]
+       },
+       {
+        "fn": "add",
+        "args": [
+         0.5,
+         0.3
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "kb",
+     "askUnit": false,
+     "tol": 0.04
+    }
+   }
+  },
+  {
+   "id": "cel-restriction-cloning-12",
+   "unit": "molecular-techniques",
+   "topic": "restriction-cloning",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In which colonies does the start of the gene lie on the right?",
+   "stimulus": "restriction-cloning-s3",
+   "options": [
+    "In colony 2",
+    "In colonies 3 and 4",
+    "In colonies 1 and 2",
+    "In no colony, because the enzyme cuts the gene"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A site that is off center in the insert tells you which way around it lies.",
+    "options": [
+     "Its small piece is 0.8 kb, which is 0.5 + 0.3. The start is on the left.",
+     "Right: the small piece is 0.5 + 0.9 = 1.4 kb, so the far end of the gene is on the left.",
+     "Colony 1 has no gene, and colony 2 has the start on the left.",
+     "Cutting the gene is what makes the test work."
+    ]
+   }
+  },
+  {
+   "id": "cel-restriction-cloning-13",
+   "unit": "molecular-techniques",
+   "topic": "restriction-cloning",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "BamHI cuts G|GATCC and BglII cuts A|GATCT. The bar shows the cut on each strand, read from the 5′ end.",
+   "why": {
+    "correct": "Matching overhangs pair. Ligase then seals the two backbones."
+   },
+   "specific": {
+    "frame": "An end made by BamHI and an end made by BglII ___ be joined by ligase, because their overhangs are ___. The new junction, GGATCT, is cut by ___.",
+    "slots": {
+     "a": {
+      "label": "Joining",
+      "options": [
+       "can",
+       "cannot"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The overhang, not the whole site, decides. Both leave GATC."
+      }
+     },
+     "b": {
+      "label": "The overhangs",
+      "options": [
+       "the same, GATC",
+       "different, GGATCC and AGATCT"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Those are the whole sites. The part that hangs over is GATC in both."
+      }
+     },
+     "c": {
+      "label": "Cut again by",
+      "options": [
+       "neither enzyme",
+       "both enzymes",
+       "BamHI"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "GGATCT is not GGATCC and not AGATCT, so neither enzyme knows it.",
+       "2": "BamHI needs GGATCC. The last base here is T."
+      }
+     }
+    },
+    "model": "An end made by BamHI and an end made by BglII can be joined by ligase, because their overhangs are the same, GATC. The new junction, GGATCT, is cut by neither enzyme."
+   }
+  },
+  {
+   "id": "cel-restriction-cloning-14",
+   "unit": "molecular-techniques",
+   "topic": "restriction-cloning",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "About how many times would an enzyme with a 6 bp site cut a virus genome of 52,000 bp, if the bases were random and equally common? Write the setup, then give the number.",
+   "why": {
+    "correct": "The site turns up once in $4^6 = 4,096$ bp: $\\frac{52000}{4096} = 13$ times."
+   },
+   "setup": {
+    "answer": "52000 / 4^6",
+    "mistakes": [
+     {
+      "expr": "52000 / 6^4",
+      "why": "The base is the number of choices, 4. The exponent is the length of the site, 6."
+     },
+     {
+      "expr": "52000 / (4 * 6)",
+      "why": "Each position is 1 in 4, and the chances multiply."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       52000,
+       {
+        "fn": "pow",
+        "args": [
+         4,
+         6
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.4
+    }
+   }
+  },
+  {
+   "id": "cel-restriction-cloning-15",
+   "unit": "molecular-techniques",
+   "topic": "restriction-cloning",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A human gene with five introns is joined into a plasmid behind a bacterial promoter. The bacteria make the RNA but no working protein. What is the likely reason?",
+   "options": [
+    "Human DNA uses a different genetic code",
+    "Bacteria lack ribosomes for foreign mRNA",
+    "The plasmid is too small to hold a human gene",
+    "Bacteria do not splice out the introns"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Such a copy, made by reverse transcriptase, is called cDNA.",
+    "options": [
+     "The code is nearly the same in all living things.",
+     "Bacterial ribosomes translate any mRNA with the right start signals.",
+     "It was joined in, and the RNA was made.",
+     "Right: use DNA copied from the finished mRNA instead. It has no introns."
+    ]
+   }
+  },
+  {
+   "id": "cel-restriction-cloning-16",
+   "unit": "molecular-techniques",
+   "topic": "restriction-cloning",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does a plasmid need in order to be a useful cloning vector? Select all that apply.",
+   "options": [
+    "A sequence where the cell starts copying it",
+    "A gene that lets you find the cells that took it up",
+    "Copies of the genes that the host needs to live",
+    "Many sites for the enzyme used in the cloning"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Copy it, find it, open it in one place.",
+    "options": [
+     "Right: without an origin it is lost as the cells divide.",
+     "Right: most cells take up nothing, so you need a selectable marker.",
+     "Not right: the host has its own chromosome.",
+     "Not right: one site is best. With many, the plasmid falls into pieces."
+    ]
+   }
+  },
+  {
+   "id": "cel-restriction-cloning-17",
+   "unit": "molecular-techniques",
+   "topic": "restriction-cloning",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The place where the gene goes in lies inside another gene, <i>lacZ</i>, whose enzyme turns a colorless compound blue. What do you expect on a plate with ampicillin and this compound? Select all that apply.",
+   "options": [
+    "Cells without a plasmid form white colonies",
+    "Cells whose plasmid took up the gene form white colonies",
+    "Cells with an empty plasmid form white colonies",
+    "Blue colonies are the ones to keep"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Ampicillin asks if there is a plasmid. The color asks if something went in.",
+    "options": [
+     "Not right: they have no resistance, so they form no colonies.",
+     "Right: the inserted DNA breaks <i>lacZ</i>, so no blue color forms.",
+     "Not right: their <i>lacZ</i> is whole, so they turn blue.",
+     "Not right: blue marks a plasmid that closed without the gene."
+    ]
+   }
+  }
+ ]
+}
