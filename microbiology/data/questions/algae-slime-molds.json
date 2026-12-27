@@ -1,0 +1,724 @@
+{
+ "stimuli": {
+  "algae-slime-molds-s1": {
+   "kind": "quantitative",
+   "title": "A lake through one summer",
+   "text": "A city takes drinking water from a lake and samples it every two weeks. Cells are the light-capturing microbes in the surface water, counted under a microscope. The toxin level is a laboratory measurement on the same sample, and the health guideline the city uses is 1.0 micrograms per liter.",
+   "invented": true,
+   "table": {
+    "caption": "Lake samples (invented data for practice)",
+    "cols": [
+     "Week",
+     "Cells per mL",
+     "Toxin (µg/L)",
+     "Water clarity (m)"
+    ],
+    "rows": [
+     [
+      "22",
+      "2,000",
+      "0.0",
+      "3.4"
+     ],
+     [
+      "26",
+      "30,000",
+      "0.2",
+      "1.8"
+     ],
+     [
+      "30",
+      "900,000",
+      "4.5",
+      "0.4"
+     ],
+     [
+      "34",
+      "120,000",
+      "6.1",
+      "1.1"
+     ]
+    ]
+   }
+  },
+  "algae-slime-molds-s2": {
+   "kind": "quantitative",
+   "title": "Oxygen in a pond, day and night",
+   "text": "A pond with a heavy bloom is fitted with an oxygen probe. Readings are taken at 3 p.m. and 5 a.m. on three days. The fish in this pond are in trouble below 3.0 mg/L.",
+   "invented": true,
+   "table": {
+    "caption": "Dissolved oxygen (invented data for practice)",
+    "cols": [
+     "Day",
+     "Oxygen at 3 p.m. (mg/L)",
+     "Oxygen at 5 a.m. (mg/L)"
+    ],
+    "rows": [
+     [
+      "1",
+      "14.0",
+      "4.2"
+     ],
+     [
+      "2",
+      "13.4",
+      "3.1"
+     ],
+     [
+      "3, bloom dying",
+      "6.0",
+      "1.4"
+     ]
+    ]
+   }
+  },
+  "algae-slime-molds-s3": {
+   "kind": "quantitative",
+   "title": "A slime mold crawling",
+   "text": "A piece of damp soil is placed on a plate of damp paper dotted with bacteria. A slime mold spreads out of it as one flat crawling mass. The advancing front is measured each hour.",
+   "invented": true,
+   "table": {
+    "caption": "The crawling front (invented data for practice)",
+    "cols": [
+     "Hour",
+     "Distance from the start (mm)"
+    ],
+    "rows": [
+     [
+      "1",
+      "3"
+     ],
+     [
+      "2",
+      "7"
+     ],
+     [
+      "3",
+      "11"
+     ],
+     [
+      "4",
+      "15"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-algae-slime-molds-1",
+   "unit": "eukaryotic-microbes",
+   "topic": "algae-slime-molds",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what factor did the cell count rise between week 22 and week 30?",
+   "stimulus": "algae-slime-molds-s1",
+   "why": {
+    "correct": "$\\frac{900{,}000}{2{,}000} = 450$, so the count was 450 times the week 22 figure."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      900000.0,
+      2000.0
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        900000.0,
+        2000.0
+       ]
+      },
+      "why": "That is the increase in the number of cells. A factor is a ratio, so divide rather than subtract."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-algae-slime-molds-2",
+   "unit": "eukaryotic-microbes",
+   "topic": "algae-slime-molds",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "By what percentage is the week 34 toxin level above the guideline of 1.0 µg/L?",
+   "stimulus": "algae-slime-molds-s1",
+   "why": {
+    "correct": "The level is 5.1 µg/L above the guideline, and $\\frac{5.1}{1.0} \\times 100 = 510\\%$ above it."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        6.1,
+        1.0
+       ]
+      },
+      1.0
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        6.1,
+        1.0
+       ]
+      },
+      "why": "That is the level as a percentage of the guideline. Above the guideline means the excess, so subtract the guideline first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-algae-slime-molds-3",
+   "unit": "eukaryotic-microbes",
+   "topic": "algae-slime-molds",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Between week 30 and week 34 the cell count fell by almost nine tenths while the toxin level rose. What is the best explanation to offer the city?",
+   "stimulus": "algae-slime-molds-s1",
+   "options": [
+    "The laboratory measured cells in one sample and toxin in another",
+    "The surviving cells each make much more toxin as the count falls",
+    "Toxin from the cells that died stays in the water",
+    "The toxin level for that week was measured in the wrong units and should be far lower"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A falling cell count is not an all clear. That is why advisories are lifted on toxin measurements rather than on the look of the water.",
+    "options": [
+     "Both figures come from the same sample, as the table states.",
+     "Nothing here measures toxin per cell, and the simpler reading does not need that.",
+     "Right: counting cells does not count what the dead ones left behind, so the water can stay unsafe as the bloom collapses.",
+     "The units are the same across the table, and the week 30 figure already crossed the guideline."
+    ]
+   }
+  },
+  {
+   "id": "mbi-algae-slime-molds-4",
+   "unit": "eukaryotic-microbes",
+   "topic": "algae-slime-molds",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Water clarity drops from 3.4 m to 0.4 m as the count rises. What does that cost the lake?",
+   "stimulus": "algae-slime-molds-s1",
+   "options": [
+    "Nothing, since the microbes at the surface capture the light instead",
+    "Light no longer reaches the deeper water",
+    "The water becomes colder at the surface than at the bottom",
+    "Fish lose their food supply, since the microbes at the surface are not food for them"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Shading first, then the oxygen crash when the bloom dies and bacteria break it down.",
+    "options": [
+     "They capture it at the surface, which is exactly the problem for everything below.",
+     "Right: a dense surface layer shades everything under it.",
+     "A dense surface layer absorbs light and warms, rather than cooling.",
+     "Many of these microbes are food. Shading and the oxygen drop that follows are the real trouble."
+    ]
+   }
+  },
+  {
+   "id": "mbi-algae-slime-molds-5",
+   "unit": "eukaryotic-microbes",
+   "topic": "algae-slime-molds",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percentage does the oxygen fall between 3 p.m. and 5 a.m. on day 1?",
+   "stimulus": "algae-slime-molds-s2",
+   "why": {
+    "correct": "The fall is $14.0 - 4.2 = 9.8$ mg/L, and $\\frac{9.8}{14.0} \\times 100 = 70\\%$ of the afternoon level."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        14.0,
+        4.2
+       ]
+      },
+      14.0
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        4.2,
+        14.0
+       ]
+      },
+      "why": "That is what is left in the morning, as a percentage. The question asks for the drop."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-algae-slime-molds-6",
+   "unit": "eukaryotic-microbes",
+   "topic": "algae-slime-molds",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the oxygen so much higher in the afternoon than before dawn?",
+   "stimulus": "algae-slime-molds-s2",
+   "options": [
+    "In daylight they release oxygen; in the dark they use it up",
+    "Oxygen dissolves better in warm afternoon water than in cold night water",
+    "Wind is stronger in the afternoon and stirs oxygen into the pond from the air above it",
+    "Fish rest at night and stop breathing until morning"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A bloom is a huge oxygen source for twelve hours and a huge oxygen user for the other twelve.",
+    "options": [
+     "Right: the gain stops at night while the using up goes on all the time.",
+     "Gases dissolve less readily in warm water, so this would work the other way.",
+     "Wind helps a little, but a swing of 10 mg/L in one night is far beyond what it does.",
+     "Fish go on using oxygen through the night, which is part of the problem."
+    ]
+   }
+  },
+  {
+   "id": "mbi-algae-slime-molds-7",
+   "unit": "eukaryotic-microbes",
+   "topic": "algae-slime-molds",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "On day 3 the afternoon reading falls to 6.0 mg/L as the bloom dies. What is happening?",
+   "stimulus": "algae-slime-molds-s2",
+   "options": [
+    "Dead cells stop using oxygen, so the afternoon reading should be higher than it was on day 1",
+    "The probe reads low in cloudy water and needs to be cleaned",
+    "The dead cells sink, taking dissolved oxygen down with them",
+    "Few cells are left to release oxygen, and bacteria use up more"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A fish kill often comes days after a bloom looks as if it is going away.",
+    "options": [
+     "Dead cells do stop. The bacteria that break them down more than make up for it.",
+     "Nothing points to the instrument, and the morning reading fell too.",
+     "Oxygen is dissolved in the water. It does not ride down on sinking particles.",
+     "Right: the source is gone and a large new demand has appeared."
+    ]
+   }
+  },
+  {
+   "id": "mbi-algae-slime-molds-8",
+   "unit": "eukaryotic-microbes",
+   "topic": "algae-slime-molds",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many of the six readings in the table are below the 3.0 mg/L level at which these fish are in trouble?",
+   "stimulus": "algae-slime-molds-s2",
+   "why": {
+    "correct": "The 5 a.m. readings on day 2 (3.1) and day 1 (4.2) are above it. Only the day 3 readings at 1.4 mg/L fall below, so one of the six does, plus none of the afternoon ones: 1 reading. Counting the day 3 morning figure alone gives 1."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "readings",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "Check each figure against 3.0 mg/L. The 3.1 reading is above it, not below."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-algae-slime-molds-9",
+   "unit": "eukaryotic-microbes",
+   "topic": "algae-slime-molds",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How fast is the front moving, in millimeters per hour?",
+   "stimulus": "algae-slime-molds-s3",
+   "why": {
+    "correct": "Each hour adds 4 mm, so the front moves 4 mm/h."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      4,
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "mm/h",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 15,
+      "why": "That is the distance reached after 4 hours. A speed is distance divided by time."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-algae-slime-molds-10",
+   "unit": "eukaryotic-microbes",
+   "topic": "algae-slime-molds",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The plate is 90 mm across and the mass started at one edge. If it keeps this speed, how many hours after the start does it reach the far edge?",
+   "stimulus": "algae-slime-molds-s3",
+   "why": {
+    "correct": "At 4 mm/h, covering 90 mm takes $\\frac{90}{4} = 22.5$ hours."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      90,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        90,
+        15
+       ]
+      },
+      "why": "You divided the plate by the distance reached at hour 4. Use the speed, 4 mm per hour."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-algae-slime-molds-11",
+   "unit": "eukaryotic-microbes",
+   "topic": "algae-slime-molds",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The bacteria on the plate are used up on day 2. The mass stops crawling, gathers into small heaps and raises stalks with spore balls on top. Why is that a sensible response to running out of food?",
+   "stimulus": "algae-slime-molds-s3",
+   "options": [
+    "A spore digests the paper of the plate, which the crawling mass is unable to do",
+    "Spores are light and dry, so they can leave",
+    "A stalk lets the mass reach food held higher up on the plate",
+    "Raising a stalk cools the cells, which slows how fast they use food"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Feed where you are, and when that fails, make something that can leave.",
+    "options": [
+     "A spore does not feed at all while it is a spore.",
+     "Right: when the food here is gone, the way out is a stage that travels.",
+     "There is no food above the plate. The stalk is there to launch spores.",
+     "Cooling is not what a stalk does, and the food is already gone."
+    ]
+   }
+  },
+  {
+   "id": "mbi-algae-slime-molds-12",
+   "unit": "eukaryotic-microbes",
+   "topic": "algae-slime-molds",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is an alga?",
+   "options": [
+    "Any green microbe that lives in water, whether or not it has a nucleus",
+    "A small water plant with roots, a stem and leaves",
+    "A fungus that has taken up light-capturing partners",
+    "A eukaryotic microbe that captures light energy to build its own food"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Being able to build its own food is what separates an alga from the fungi and protozoa in this chapter.",
+    "options": [
+     "Some green water microbes are bacteria, which have no nucleus and are not algae.",
+     "Algae have no roots, stems or leaves, even the large seaweeds.",
+     "That describes a partnership rather than an alga itself.",
+     "Right: a nucleus, and food built rather than taken in."
+    ]
+   }
+  },
+  {
+   "id": "mbi-algae-slime-molds-13",
+   "unit": "eukaryotic-microbes",
+   "topic": "algae-slime-molds",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Blooms in freshwater lakes are often called blue-green algae, yet many of them are caused by bacteria that capture light. Why does the difference matter in practice?",
+   "options": [
+    "The two groups differ in what harms them",
+    "Toxin in a lake comes from algae rather than from bacteria that capture light",
+    "Bacterial blooms stay at the lake bottom where no one is exposed",
+    "Eukaryotes grow fast enough to form a bloom while light-capturing bacteria do not"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The common name is older than what we know about the cells. The name on the warning sign has stuck.",
+    "options": [
+     "Right: a bacterium and a eukaryote have different cell machinery, and the treatments differ accordingly.",
+     "Several bloom-forming bacteria release toxins. That is much of the worry.",
+     "These blooms gather at the surface, which is where people and animals meet them.",
+     "Bacteria grow faster than most eukaryotic microbes, not slower."
+    ]
+   }
+  },
+  {
+   "id": "mbi-algae-slime-molds-14",
+   "unit": "eukaryotic-microbes",
+   "topic": "algae-slime-molds",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Light-capturing microbes drifting in the surface water of the sea release a large share of the oxygen that enters the air each year. Which feature of the sea makes that possible?",
+   "options": [
+    "The sea is salty, and salt water holds far more oxygen than fresh water",
+    "The sea is deep, so there is a long column of water for microbes to fill",
+    "A thin lit layer covers most of the planet",
+    "Waves push air down into the water, which the microbes use as raw material"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Most of the sea is dark. Almost all of the work happens in the top tens of meters.",
+    "options": [
+     "Salt water actually holds slightly less dissolved oxygen.",
+     "Below the lit layer there is not enough light for any of them to work.",
+     "Right: the layer is shallow, but it is spread over most of the surface of the earth.",
+     "What they take in is carbon dioxide dissolved in the water, and they give oxygen back."
+    ]
+   }
+  },
+  {
+   "id": "mbi-algae-slime-molds-15",
+   "unit": "eukaryotic-microbes",
+   "topic": "algae-slime-molds",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A lake has had a bloom. Which steps follow from what causes blooms and what they leave behind? Select all that apply.",
+   "options": [
+    "Cut the fertilizer and sewage reaching the lake from the land around it",
+    "Lift the swimming advisory as soon as the water looks clear again",
+    "Keep testing the water for toxin while the bloom collapses",
+    "Add dye to the lake surface to block the light"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Blooms are managed at the source, on the land, long before the water turns green.",
+    "options": [
+     "Right: the nutrients arriving are what allow the bloom in the first place.",
+     "Toxin can stay in the water after the cells that made it have died.",
+     "Right: the dangerous weeks can come after the count has fallen.",
+     "Shading the lake would starve everything else living in it as well."
+    ]
+   }
+  },
+  {
+   "id": "mbi-algae-slime-molds-16",
+   "unit": "eukaryotic-microbes",
+   "topic": "algae-slime-molds",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A slime mold spends part of its life as separate amoeba-like cells feeding on bacteria in soil and part as one crawling mass. Which comparison with the fungi of this chapter is correct?",
+   "options": [
+    "Both feed by engulfing bacteria into the cell",
+    "Both make spores on raised stalks, though their feeding differs",
+    "Both grow as threads divided by cross walls",
+    "Both are built from cells with a wall of chitin around them"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Slime molds were once filed with the fungi for the way they look, and moved once their feeding and relationships were understood.",
+    "options": [
+     "Fungi digest outside the cell and absorb the products. They do not engulf bacteria.",
+     "Right: the stalks and spores look alike, and the feeding is different.",
+     "A slime mold has no hyphae. It crawls as a mass of cytoplasm.",
+     "The crawling stage of a slime mold has no such wall, which is how it changes shape so freely."
+    ]
+   }
+  },
+  {
+   "id": "mbi-algae-slime-molds-17",
+   "unit": "eukaryotic-microbes",
+   "topic": "algae-slime-molds",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A lake turns bright green in August and a warning sign goes up. Complete the account.",
+   "why": {
+    "correct": "Name the event, then the cause on land, then the measurement that lifts the warning."
+   },
+   "specific": {
+    "frame": "The green color comes from a dense ___ of light-capturing microbes, fed by ___. The warning sign stays up until the ___ measurements come back low.",
+    "slots": {
+     "a": {
+      "label": "What the green is",
+      "options": [
+       "algal bloom",
+       "slime mold",
+       "mycelium"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Slime molds live in damp soil, not as green surface water.",
+       "2": "A mycelium is the body of a fungus."
+      }
+     },
+     "b": {
+      "label": "What feeds it",
+      "options": [
+       "nutrients running off the land",
+       "sunlight alone",
+       "a drop in water temperature"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Sunlight falls on the lake every summer. The nutrients are what changed.",
+       "2": "Blooms build in warm water, not cold."
+      }
+     },
+     "c": {
+      "label": "What is measured",
+      "options": [
+       "toxin",
+       "cell count",
+       "water clarity"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The count can fall while the water is still unsafe.",
+       "2": "Clarity returns before the toxin does."
+      }
+     }
+    },
+    "model": "The green color comes from a dense algal bloom of light-capturing microbes, fed by nutrients running off the land. The sign stays up until the toxin measurements come back low."
+   }
+  },
+  {
+   "id": "mbi-algae-slime-molds-18",
+   "unit": "eukaryotic-microbes",
+   "topic": "algae-slime-molds",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which product of algae is used in almost every microbiology laboratory?",
+   "options": [
+    "The gel that sets solid growth plates",
+    "The dye used in the common staining methods",
+    "The glass of the microscope slides",
+    "The oil used with the highest power lens"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It holds its shape at 37 °C and almost nothing growing on it can eat it, which is exactly what you want in a plate.",
+    "options": [
+     "Right: the gelling material is extracted from seaweed, and few microbes can digest it.",
+     "Those dyes are made in a factory, not taken from seaweed.",
+     "Slides are glass, which is made from sand.",
+     "That oil is a manufactured product."
+    ]
+   }
+  },
+  {
+   "id": "mbi-algae-slime-molds-19",
+   "unit": "eukaryotic-microbes",
+   "topic": "algae-slime-molds",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about phytoplankton follow from where they live? Select all that apply.",
+   "options": [
+    "They have to stay in the top layer of the water or they stop building food",
+    "They feed on bacteria that sink from above",
+    "They grow fastest in the dark, when nothing competes for light",
+    "Anything that cuts the light reaching the surface, such as thick ice or a dense bloom above them, cuts their growth"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Drifting in a thin lit layer is the whole job description, and it explains most of what they do.",
+    "options": [
+     "Right: below the lit layer there is not enough light to work with.",
+     "They build their own food rather than eating other microbes.",
+     "Nothing is built in the dark, so growth stops rather than speeding up.",
+     "Right: their supply of energy is the light that gets through."
+    ]
+   }
+  }
+ ]
+}
