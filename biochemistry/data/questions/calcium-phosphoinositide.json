@@ -1,0 +1,763 @@
+{
+ "stimuli": {
+  "calcium-phosphoinositide-s1": {
+   "kind": "quantitative",
+   "title": "Tools that act at different points",
+   "text": "You load cells with a dye that reports Ca<sup>2+</sup> in the cytosol and treat them in six ways. An ionophore lets Ca<sup>2+</sup> cross membranes freely. A phorbol ester takes the place of DAG.",
+   "invented": true,
+   "table": {
+    "caption": "Ca<sup>2+</sup> and protein kinase C (invented data for practice)",
+    "cols": [
+     "Treatment",
+     "Peak Ca<sup>2+</sup> in the first minute (nM)",
+     "Ca<sup>2+</sup> at 10 min (nM)",
+     "PKC activity (%)"
+    ],
+    "rows": [
+     [
+      "Hormone",
+      "900",
+      "400",
+      "100"
+     ],
+     [
+      "Hormone, no Ca<sup>2+</sup> in the medium",
+      "850",
+      "100",
+      "60"
+     ],
+     [
+      "IP<sub>3</sub> put into the cell",
+      "800",
+      "130",
+      "15"
+     ],
+     [
+      "Ionophore, Ca<sup>2+</sup> in the medium",
+      "1200",
+      "1100",
+      "25"
+     ],
+     [
+      "Phorbol ester",
+      "100",
+      "100",
+      "75"
+     ],
+     [
+      "Hormone with a phospholipase C blocker",
+      "100",
+      "100",
+      "3"
+     ]
+    ]
+   }
+  },
+  "calcium-phosphoinositide-s2": {
+   "kind": "quantitative",
+   "title": "Calmodulin as a switch",
+   "text": "The activity of a kinase that depends on calmodulin follows the Hill equation with half activity at 1000 nM free Ca<sup>2+</sup> and a Hill coefficient of 3.",
+   "invented": true,
+   "table": {
+    "caption": "Activity against free Ca<sup>2+</sup> (invented data for practice)",
+    "cols": [
+     "Free Ca<sup>2+</sup> (nM)",
+     "Activity (%)"
+    ],
+    "rows": [
+     [
+      "100",
+      "0.1"
+     ],
+     [
+      "500",
+      "11"
+     ],
+     [
+      "1000",
+      "50"
+     ],
+     [
+      "2000",
+      "89"
+     ]
+    ]
+   }
+  },
+  "calcium-phosphoinositide-s3": {
+   "kind": "quantitative",
+   "title": "The energy of keeping Ca<sup>2+</sup> out",
+   "text": "In a cell at 37 °C, the inside of the plasma membrane is at −60 mV compared with the outside. There is no voltage across the membrane of the endoplasmic reticulum. (<i>RT</i> = 2.58 kJ/mol; <i>F</i> = 96.5 kJ per V per mol.)",
+   "invented": true,
+   "table": {
+    "caption": "Free Ca<sup>2+</sup> in three places (invented data for practice)",
+    "cols": [
+     "Place",
+     "Free Ca<sup>2+</sup>"
+    ],
+    "rows": [
+     [
+      "Cytosol at rest",
+      "1.0 × 10<sup>−7</sup> M"
+     ],
+     [
+      "Endoplasmic reticulum",
+      "5.0 × 10<sup>−4</sup> M"
+     ],
+     [
+      "Outside the cell",
+      "1.2 × 10<sup>−3</sup> M"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-calcium-phosphoinositide-1",
+   "unit": "signal-transduction",
+   "topic": "calcium-phosphoinositide",
+   "type": "single",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "Phospholipase C cuts PIP<sub>2</sub>. Where do the two products go?",
+   "options": [
+    "DAG moves through the cytosol and IP<sub>3</sub> stays in the membrane",
+    "Both of them leave the cell to reach nearby cells",
+    "IP<sub>3</sub> moves through the cytosol and DAG stays in the membrane",
+    "Both of them stay in the membrane near the enzyme"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Look at the structure: tails keep a molecule in the bilayer, and charges send it into water.",
+    "options": [
+     "These are swapped. DAG carries the fatty acid tails.",
+     "They are second messengers and act inside the cell.",
+     "Right: IP<sub>3</sub> is charged and soluble, and DAG has two fatty acid tails.",
+     "IP<sub>3</sub> has no tails to hold it there."
+    ]
+   }
+  },
+  {
+   "id": "bch-calcium-phosphoinositide-2",
+   "unit": "signal-transduction",
+   "topic": "calcium-phosphoinositide",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Where does the Ca<sup>2+</sup> of the first minute come from after the hormone?",
+   "stimulus": "calcium-phosphoinositide-s1",
+   "options": [
+    "From inside the cell",
+    "From the medium",
+    "From the dye that was loaded",
+    "From breakdown of PIP<sub>2</sub>"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Remove one source and see what changes. The early peak barely changes without outside Ca<sup>2+</sup>, so it comes from a store.",
+    "options": [
+     "Right: the peak is almost the same with none in the medium.",
+     "Taking Ca<sup>2+</sup> out of the medium lowers the peak by only 50 nM.",
+     "The dye reports Ca<sup>2+</sup>. It does not supply it.",
+     "That lipid gives IP<sub>3</sub> and DAG, not Ca<sup>2+</sup>."
+    ]
+   }
+  },
+  {
+   "id": "bch-calcium-phosphoinositide-3",
+   "unit": "signal-transduction",
+   "topic": "calcium-phosphoinositide",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What keeps Ca<sup>2+</sup> raised at 10 minutes after the hormone?",
+   "stimulus": "calcium-phosphoinositide-s1",
+   "options": [
+    "IP<sub>3</sub> that stays in the cell for good",
+    "A store that does not run out",
+    "PKC activity in the membrane",
+    "Ca<sup>2+</sup> coming in from the medium"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Compare the first two rows at 10 minutes: 400 nM with outside Ca<sup>2+</sup> and 100 nM without.",
+    "options": [
+     "Then the level would also stay up with no Ca<sup>2+</sup> in the medium.",
+     "A store that lasted would work without outside Ca<sup>2+</sup> too.",
+     "The phorbol ester gives high PKC activity but no Ca<sup>2+</sup> rise.",
+     "Right: without it in the medium, the level is back to 100 nM."
+    ]
+   }
+  },
+  {
+   "id": "bch-calcium-phosphoinositide-4",
+   "unit": "signal-transduction",
+   "topic": "calcium-phosphoinositide",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which conclusion about PKC fits all six rows?",
+   "stimulus": "calcium-phosphoinositide-s1",
+   "options": [
+    "It needs Ca<sup>2+</sup> most, and the DAG signal adds little",
+    "It needs the DAG signal most, and Ca<sup>2+</sup> adds to it",
+    "It is switched on by IP<sub>3</sub> that binds to it directly",
+    "It works before phospholipase C and switches it on"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare rows that change one messenger at a time. The two together, as after the hormone, give the full activity.",
+    "options": [
+     "The ionophore gives the highest Ca<sup>2+</sup> but only 25% activity.",
+     "Right: a DAG mimic alone gives 75%, and high Ca<sup>2+</sup> alone gives only 25%.",
+     "IP<sub>3</sub> put into the cell gives just 15%.",
+     "Blocking phospholipase C takes PKC activity down to 3%, so PKC comes after it."
+    ]
+   }
+  },
+  {
+   "id": "bch-calcium-phosphoinositide-5",
+   "unit": "signal-transduction",
+   "topic": "calcium-phosphoinositide",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "You give the cells the hormone and an Ca<sup>2+</sup> binder that has been loaded into the cytosol. What do you expect?",
+   "stimulus": "calcium-phosphoinositide-s1",
+   "options": [
+    "PKC fully on, and a normal peak of free Ca<sup>2+</sup>",
+    "PKC partly on, and little change in free Ca<sup>2+</sup>",
+    "PKC off, because no IP<sub>3</sub> or DAG can be made",
+    "PKC off, because the hormone does not bind"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The binder removes one of the two messengers. The other one, DAG, is still made.",
+    "options": [
+     "The binder takes up free Ca<sup>2+</sup> as it is released.",
+     "Right: DAG is still made, while the binder takes up the Ca<sup>2+</sup> that is released.",
+     "The cut of PIP<sub>2</sub> comes before the Ca<sup>2+</sup> release.",
+     "The binder is inside the cell, away from the hormone site."
+    ]
+   }
+  },
+  {
+   "id": "bch-calcium-phosphoinositide-6",
+   "unit": "signal-transduction",
+   "topic": "calcium-phosphoinositide",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent activity do you expect at 1500 nM?",
+   "stimulus": "calcium-phosphoinositide-s2",
+   "why": {
+    "correct": "$1.5^3 = 3.38$, and $\\frac{3.38}{1 + 3.38} = 77\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "hill",
+       "args": [
+        1500,
+        1000,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "That uses a Hill coefficient of 1: 1.5/2.5. Raise 1.5 to the third power first."
+     },
+     {
+      "value": 69.5,
+      "why": "That is halfway between the values at 1000 and 2000 nM. The curve bends."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-calcium-phosphoinositide-7",
+   "unit": "signal-transduction",
+   "topic": "calcium-phosphoinositide",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "By what factor does the activity rise when Ca<sup>2+</sup> goes from 100 to 2000 nM?",
+   "stimulus": "calcium-phosphoinositide-s2",
+   "why": {
+    "correct": "At 100 nM: $\\frac{0.001}{1.001} = 0.0999\\%$. At 2000 nM: $\\frac{8}{9} = 88.9\\%$. The ratio is about 890, while Ca<sup>2+</sup> rises only 20 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "hill",
+       "args": [
+        2000,
+        1000,
+        3
+       ]
+      },
+      {
+       "fn": "hill",
+       "args": [
+        100,
+        1000,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That is the change in the concentration of calcium. The question asks about activity."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-calcium-phosphoinositide-8",
+   "unit": "signal-transduction",
+   "topic": "calcium-phosphoinositide",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A mutant binds Ca<sup>2+</sup> at one site only, with half activity still at 1000 nM. How does its response compare?",
+   "stimulus": "calcium-phosphoinositide-s2",
+   "options": [
+    "It is less active at 100 nM and more active at 2000 nM",
+    "It is less active at both 100 nM and 2000 nM",
+    "It has the same activity at both 100 nM and 2000 nM",
+    "It is more active at 100 nM and less active at 2000 nM"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Several sites that work together make a switch: nearly off at rest and nearly on after a small rise.",
+    "options": [
+     "That would be an even steeper switch, which needs more cooperation, not less.",
+     "At rest, a curve that is less steep lies higher.",
+     "The two curves meet only at 1000 nM.",
+     "Right: with a Hill coefficient of 1, activity goes from 9% to 67%."
+    ]
+   }
+  },
+  {
+   "id": "bch-calcium-phosphoinositide-9",
+   "unit": "signal-transduction",
+   "topic": "calcium-phosphoinositide",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times higher is free Ca<sup>2+</sup> in the endoplasmic reticulum than in the cytosol?",
+   "stimulus": "calcium-phosphoinositide-s3",
+   "why": {
+    "correct": "$\\frac{5.0 \\times 10^{-4}}{1.0 \\times 10^{-7}} = 5000$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.0005,
+      1e-07
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "rel": 0.01,
+    "mistakes": [
+     {
+      "value": 12000,
+      "why": "That compares the outside of the cell with the cytosol."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-calcium-phosphoinositide-10",
+   "unit": "signal-transduction",
+   "topic": "calcium-phosphoinositide",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the free energy change for moving Ca<sup>2+</sup> from the cytosol to the outside, in kJ/mol?",
+   "stimulus": "calcium-phosphoinositide-s3",
+   "why": {
+    "correct": "$\\Delta G = RT \\ln \\frac{c_{out}}{c_{in}} + zF\\Delta V = 2.58 \\ln(12000) + (2)(96.5)(0.060) = 24.2 + 11.6 = 35.8$ kJ/mol. Both terms are uphill: the ion goes to where it is more concentrated and to the more positive side."
+   },
+   "numeric": {
+    "from": {
+     "fn": "transportDG",
+     "args": [
+      0.0012,
+      1e-07,
+      2,
+      0.06,
+      310.15
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "transportDG",
+       "args": [
+        0.0012,
+        1e-07,
+        2,
+        -0.06,
+        310.15
+       ]
+      },
+      "why": "The ion is positive and moves to the more positive side, so the voltage term costs energy. Its sign is plus."
+     },
+     {
+      "from": {
+       "fn": "transportDG",
+       "args": [
+        0.0012,
+        1e-07,
+        1,
+        0.06,
+        310.15
+       ]
+      },
+      "why": "The charge of calcium is +2, so z is 2."
+     },
+     {
+      "from": {
+       "fn": "transportDG",
+       "args": [
+        0.0012,
+        1e-07,
+        2,
+        0,
+        310.15
+       ]
+      },
+      "why": "That leaves out the voltage across the membrane."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-calcium-phosphoinositide-11",
+   "unit": "signal-transduction",
+   "topic": "calcium-phosphoinositide",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The pump of the endoplasmic reticulum moves 2 Ca<sup>2+</sup> for each ATP. What is the least free energy it needs per mole of ATP, in kJ/mol?",
+   "stimulus": "calcium-phosphoinositide-s3",
+   "why": {
+    "correct": "For one: $2.58 \\ln(5000) = 22.0$ kJ/mol, with no voltage term. For two: 43.9 kJ/mol. ATP in a living cell releases more than this."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "transportDG",
+       "args": [
+        0.0005,
+        1e-07,
+        2,
+        0,
+        310.15
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "transportDG",
+       "args": [
+        0.0005,
+        1e-07,
+        2,
+        0,
+        310.15
+       ]
+      },
+      "why": "That is for one calcium ion. The pump moves two for each ATP."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-calcium-phosphoinositide-12",
+   "unit": "signal-transduction",
+   "topic": "calcium-phosphoinositide",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does Ca<sup>2+</sup> work well as a signal?",
+   "options": [
+    "Its level in the cytosol is so low that a small inflow changes it many times",
+    "Its level in the cytosol is so high that a small inflow is hard to notice",
+    "It is made from ATP at the membrane whenever a hormone has bound",
+    "It passes through the bilayer without any help, so the signal is fast"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Pumps keep the resting level very low. Opening a channel then gives a large and fast change.",
+    "options": [
+     "Right: from 100 nM, adding 900 nM makes it ten times higher.",
+     "The resting level is about 100 nM, more than a thousand times lower than outside.",
+     "That describes cAMP. An ion is moved, not made.",
+     "Ions need channels. That is why the gradient can be kept."
+    ]
+   }
+  },
+  {
+   "id": "bch-calcium-phosphoinositide-13",
+   "unit": "signal-transduction",
+   "topic": "calcium-phosphoinositide",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which order is right for a hormone that acts through G<sub>q</sub>?",
+   "options": [
+    "PIP<sub>2</sub> cut, G<sub>q</sub> on, Ca<sup>2+</sup> released, IP<sub>3</sub> binds its channel",
+    "G<sub>q</sub> on, Ca<sup>2+</sup> released, PIP<sub>2</sub> cut, IP<sub>3</sub> binds its channel",
+    "G<sub>q</sub> on, PIP<sub>2</sub> cut, IP<sub>3</sub> binds its channel, Ca<sup>2+</sup> released",
+    "IP<sub>3</sub> binds its channel, G<sub>q</sub> on, PIP<sub>2</sub> cut, Ca<sup>2+</sup> released"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Receptor, G<sub>q</sub>, phospholipase C, IP<sub>3</sub>, channel, Ca<sup>2+</sup>.",
+    "options": [
+     "G<sub>q</sub> switches on the enzyme that cuts the lipid, so it comes first.",
+     "IP<sub>3</sub> has to be made before the store can open.",
+     "Right: the enzyme makes the messenger, which opens the store.",
+     "No IP<sub>3</sub> has been made at the start."
+    ]
+   }
+  },
+  {
+   "id": "bch-calcium-phosphoinositide-14",
+   "unit": "signal-transduction",
+   "topic": "calcium-phosphoinositide",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A drug blocks the pump that returns Ca<sup>2+</sup> to the endoplasmic reticulum. The cells are then left for 30 minutes in a medium without Ca<sup>2+</sup>. What do you expect when a hormone that acts through G<sub>q</sub> is added? Select all that apply.",
+   "options": [
+    "IP<sub>3</sub> is made, but little Ca<sup>2+</sup> is released",
+    "No DAG is made, because the store is empty",
+    "Ca<sup>2+</sup> rises more than usual, because the pump is off",
+    "The hormone does not bind, because Ca<sup>2+</sup> is missing"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "A pump and a leak balance at rest. Stop the pump and the store runs down.",
+    "options": [
+     "Right: the store slowly leaked empty and was not refilled.",
+     "Not right: cutting PIP<sub>2</sub> does not depend on the store.",
+     "Not right: the pump was also what filled the store.",
+     "Not right: nothing here says that this receptor needs Ca<sup>2+</sup> to bind."
+    ]
+   }
+  },
+  {
+   "id": "bch-calcium-phosphoinositide-15",
+   "unit": "signal-transduction",
+   "topic": "calcium-phosphoinositide",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "One kinase that depends on calmodulin can phosphorylate itself, and it then stays active without Ca<sup>2+</sup>. What follows? Select all that apply.",
+   "options": [
+    "It stays active for a while after the Ca<sup>2+</sup> signal ends",
+    "A phosphatase is needed to switch it off",
+    "It responds less strongly to repeated Ca<sup>2+</sup> pulses",
+    "It no longer needs ATP for its reactions"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "This is CaM kinase II. In nerve cells it can carry the trace of a short signal, which matters for memory.",
+    "options": [
+     "Right: the phosphate takes the place of the signal.",
+     "Right: removing Ca<sup>2+</sup> is no longer enough.",
+     "Not right: each pulse can add to the share that is phosphorylated.",
+     "Not right: ATP is still the phosphate donor."
+    ]
+   }
+  },
+  {
+   "id": "bch-calcium-phosphoinositide-16",
+   "unit": "signal-transduction",
+   "topic": "calcium-phosphoinositide",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The cytosol of one cell has a volume of 2.0 × 10<sup>−12</sup> L and free Ca<sup>2+</sup> of 1.0 × 10<sup>−7</sup> M. Write the setup for the number of free Ca<sup>2+</sup> ions in it. Then give the number. (1 mol is 6.02 × 10<sup>23</sup>.)",
+   "why": {
+    "correct": "Moles are concentration times volume: $2.0 \\times 10^{-19}$ mol. Times $6.02 \\times 10^{23}$ gives about 120,000 ions."
+   },
+   "setup": {
+    "answer": "1.0*10^(-7) * 2.0*10^(-12) * 6.02*10^23",
+    "mistakes": [
+     {
+      "expr": "1.0*10^(-7) / (2.0*10^(-12)) * 6.02*10^23",
+      "why": "Moles are M times L, so multiply by the volume."
+     },
+     {
+      "expr": "1.0*10^(-7) * 2.0*10^(-12)",
+      "why": "That is in moles. Multiply by the number of ions in a mole."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       1e-07,
+       2e-12,
+       6.02e+23
+      ]
+     },
+     "prob": false,
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "bch-calcium-phosphoinositide-17",
+   "unit": "signal-transduction",
+   "topic": "calcium-phosphoinositide",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In the same cell, 99 of each 100 Ca<sup>2+</sup> ions that enter the cytosol are caught by proteins and 1 stays free. How many ions have to enter to raise free Ca<sup>2+</sup> from 100 to 1000 nM? Give the answer in millions.",
+   "why": {
+    "correct": "The free rise is 900 nM: $9.0 \\times 10^{-7} \\times 2.0 \\times 10^{-12} \\times 6.02 \\times 10^{23} = 1.08 \\times 10^6$ ions. Only 1 in 100 stays free, so 100 times as many must enter: 108 million."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        9e-07,
+        2e-12,
+        6.02e+23,
+        100
+       ]
+      },
+      1000000.0
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          9e-07,
+          2e-12,
+          6.02e+23
+         ]
+        },
+        1000000.0
+       ]
+      },
+      "why": "That is the rise in free ions. Another 99 are caught for each one that stays free."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1e-06,
+          2e-12,
+          6.02e+23,
+          100
+         ]
+        },
+        1000000.0
+       ]
+      },
+      "why": "The rise is 1000 − 100 = 900 nM."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-calcium-phosphoinositide-18",
+   "unit": "signal-transduction",
+   "topic": "calcium-phosphoinositide",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A cell has no working protein kinase C. Which part of the response to a hormone that acts through G<sub>q</sub> should be left?",
+   "options": [
+    "Phosphorylation by protein kinase C",
+    "A response to a phorbol ester",
+    "Activation of the CaM kinases",
+    "No response of any kind"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The path splits when PIP<sub>2</sub> is cut. Losing one branch leaves the other.",
+    "options": [
+     "The kinase does not work, so its own targets stay as they were.",
+     "That acts in the place of DAG, mainly through protein kinase C.",
+     "Right: they depend on IP<sub>3</sub>, Ca<sup>2+</sup> and calmodulin.",
+     "The cut of PIP<sub>2</sub> has two products, and one branch is intact."
+    ]
+   }
+  }
+ ]
+}
