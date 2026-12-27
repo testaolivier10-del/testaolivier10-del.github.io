@@ -1,0 +1,71 @@
+{
+ "topic": "citric-acid-cycle-accounting",
+ "hook": "Breathe out. Some of that CO<sub>2</sub> came from the citric acid cycle, but none of it came from an acetyl group in its first turn. The carbons that come in are not the carbons that go out.",
+ "prereq": [
+  {
+   "q": "In step 3 and step 4 of the cycle, what leaves the molecule?",
+   "options": [
+    "One CO<sub>2</sub> in each step",
+    "One O<sub>2</sub> in each step",
+    "One acetyl group in each step"
+   ],
+   "correct": 0,
+   "why": "Six carbons become five, and then four.",
+   "review": "citric-acid-cycle-steps"
+  },
+  {
+   "q": "Which glucose carbons become the CH<sub>3</sub> of acetyl-CoA?",
+   "options": [
+    "Carbons 1 and 6",
+    "Carbons 3 and 4",
+    "Carbons 2 and 5"
+   ],
+   "correct": 0,
+   "why": "The ends of glucose become the methyl groups of the two pyruvates.",
+   "review": "pyruvate-dehydrogenase"
+  }
+ ],
+ "figure": {
+  "figure": "citric-acid-cycle-accounting-trace",
+  "caption": "Carbons 1 and 4 of oxaloacetate leave. Both acetyl carbons are still there at the end."
+ },
+ "chain": [
+  {
+   "cause": "Acetyl joins oxaloacetate",
+   "effect": "its two carbons form one arm of citrate"
+  },
+  {
+   "cause": "Aconitase works on the other arm",
+   "effect": "both CO<sub>2</sub> come from oxaloacetate carbons"
+  },
+  {
+   "cause": "Succinate has two matching ends",
+   "effect": "the label is spread over both halves"
+  },
+  {
+   "cause": "Carboxylates are lost in the next turn",
+   "effect": "the C=O label leaves in turn 2, the CH<sub>3</sub> label from turn 3 on"
+  }
+ ],
+ "ideas": [
+  "<b>One acetyl-CoA:</b> 3 NADH + 1 FADH<sub>2</sub> + 1 GTP = 7.5 + 1.5 + 1 = 10 ATP.",
+  "<b>One pyruvate:</b> one more NADH, so 12.5 ATP.",
+  "<b>Why 2.5 and 1.5?</b> They come from the protons pumped per electron pair and the protons used per ATP (next chapter). Older books use 3 and 2.",
+  "<b>Electrons:</b> 8 for each acetyl group. Each O<sub>2</sub> takes 4, so a turn needs 2 O<sub>2</sub>."
+ ],
+ "misconception": {
+  "wrong": "The two CO<sub>2</sub> released in a turn are the two carbons that just came in.",
+  "right": "They come from oxaloacetate. The acetyl carbons stay for at least one more turn."
+ },
+ "check": [
+  "bch-citric-acid-cycle-accounting-1",
+  "bch-citric-acid-cycle-accounting-2",
+  "bch-citric-acid-cycle-accounting-3",
+  "bch-citric-acid-cycle-accounting-6",
+  "bch-citric-acid-cycle-accounting-7",
+  "bch-citric-acid-cycle-accounting-8",
+  "bch-citric-acid-cycle-accounting-13",
+  "bch-citric-acid-cycle-accounting-16"
+ ],
+ "summary": "One turn gives 3 NADH, 1 FADH<sub>2</sub> and 1 GTP, worth 10 ATP, and it takes 8 electrons off the carbons. The CO<sub>2</sub> of a turn comes from oxaloacetate. Label at the C=O carbon leaves in turn 2. Label at the CH<sub>3</sub> carbon starts to leave in turn 3, half of the rest each time."
+}
