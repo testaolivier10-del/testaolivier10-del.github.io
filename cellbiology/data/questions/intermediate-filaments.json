@@ -1,0 +1,672 @@
+{
+ "stimuli": {
+  "intermediate-filaments-s1": {
+   "kind": "quantitative",
+   "title": "Three gels under strain",
+   "text": "Gels with equal amounts of protein are made from each filament and sheared sideways. The force that each gel pushes back with is measured.",
+   "invented": true,
+   "table": {
+    "caption": "Stress in each gel (invented data for practice)",
+    "cols": [
+     "Strain (%)",
+     "Actin (Pa)",
+     "Microtubules (Pa)",
+     "Vimentin (Pa)"
+    ],
+    "rows": [
+     [
+      "10",
+      "9",
+      "4",
+      "1"
+     ],
+     [
+      "50",
+      "broken",
+      "7",
+      "4"
+     ],
+     [
+      "100",
+      "broken",
+      "broken",
+      "12"
+     ],
+     [
+      "200",
+      "broken",
+      "broken",
+      "45"
+     ]
+    ]
+   }
+  },
+  "intermediate-filaments-s2": {
+   "kind": "quantitative",
+   "title": "Rubbing mouse skin",
+   "text": "Keratin 14 is one of the two main keratins in the bottom layer of the skin. Mice with different copies of its gene are compared. \"Changed\" means one amino acid in the rod is different.",
+   "invented": true,
+   "table": {
+    "caption": "Keratin 14 in mouse skin (invented data for practice)",
+    "cols": [
+     "The two copies of the gene",
+     "Keratin 14 protein (% of normal)",
+     "Blisters after gentle rubbing (% of mice)"
+    ],
+    "rows": [
+     [
+      "Normal and normal",
+      "100",
+      "2"
+     ],
+     [
+      "Normal and missing",
+      "53",
+      "3"
+     ],
+     [
+      "Missing and missing",
+      "0",
+      "95"
+     ],
+     [
+      "Normal and changed",
+      "98",
+      "86"
+     ]
+    ]
+   }
+  },
+  "intermediate-filaments-s3": {
+   "kind": "quantitative",
+   "title": "Squeezing nuclei",
+   "text": "Cells crawl through pores narrower than their nucleus. The A-type lamin is lowered with siRNA. A resistant version makes the same protein from an mRNA that the siRNA cannot bind.",
+   "invented": true,
+   "table": {
+    "caption": "Nuclei after passing narrow pores (invented data for practice)",
+    "cols": [
+     "Cells",
+     "Lamin A (% of normal)",
+     "Nuclei that rupture (%)"
+    ],
+    "rows": [
+     [
+      "Control siRNA",
+      "100",
+      "6"
+     ],
+     [
+      "Lamin siRNA 1",
+      "18",
+      "33"
+     ],
+     [
+      "Lamin siRNA 2",
+      "21",
+      "31"
+     ],
+     [
+      "Lamin siRNA 1 + resistant lamin A",
+      "96",
+      "7"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-intermediate-filaments-1",
+   "unit": "cytoskeleton",
+   "topic": "intermediate-filaments",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the main job of intermediate filaments?",
+   "options": [
+    "To serve as tracks for carrying vesicles through the cell",
+    "To push the front edge of a moving cell forward",
+    "To pull chromosomes apart when a cell divides",
+    "To let cells take stretching without being torn"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Tissues that are pulled and rubbed a lot, such as skin and muscle, are full of them.",
+    "options": [
+     "Tracks need a direction, and intermediate filaments have two ends that are alike.",
+     "Growing actin filaments do that.",
+     "Microtubules do that.",
+     "Right: they are tough ropes that run from one side of the cell to the other."
+    ]
+   }
+  },
+  {
+   "id": "cel-intermediate-filaments-2",
+   "unit": "cytoskeleton",
+   "topic": "intermediate-filaments",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which description fits the vimentin gel?",
+   "stimulus": "intermediate-filaments-s1",
+   "options": [
+    "Stiff at first, and it breaks early",
+    "Soft at first, and it stiffens as it is stretched",
+    "Soft at first, and it stays equally soft",
+    "Stiff at first, and it softens slowly before it finally breaks"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A cell can move freely with such a network inside it. The network takes over when the stretch becomes dangerous.",
+    "options": [
+     "That is the actin gel: 9 Pa at 10% strain, broken by 50%.",
+     "Right: 1 Pa at 10% strain, 45 Pa at 200%, and it does not break.",
+     "The stress rises much more than the strain does.",
+     "It starts as the softest of the three."
+    ]
+   }
+  },
+  {
+   "id": "cel-intermediate-filaments-3",
+   "unit": "cytoskeleton",
+   "topic": "intermediate-filaments",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "From 10% to 200% strain, how many times larger does the stress in vimentin become?",
+   "stimulus": "intermediate-filaments-s1",
+   "why": {
+    "correct": "$\\frac{45}{1} = 45$ times, while the strain rose only 20 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      45,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        200,
+        10
+       ]
+      },
+      "why": "That is how many times the strain grew. The question is about the stress."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-intermediate-filaments-4",
+   "unit": "cytoskeleton",
+   "topic": "intermediate-filaments",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A fourth gel mixes actin and vimentin. What would you predict?",
+   "stimulus": "intermediate-filaments-s1",
+   "options": [
+    "It breaks at 50% strain, just as actin alone does",
+    "It is softer than vimentin at each strain in the table",
+    "It is stiff at small strain and holds together at large strain",
+    "It behaves like microtubules, which lie between the two"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Cells use the same mix. Each filament covers a range in which the others are weak.",
+    "options": [
+     "The actin part would break, but the vimentin ropes would still hold.",
+     "Adding stiff actin does not make a gel softer at small strain.",
+     "Right: actin resists first, and vimentin carries the load once actin has broken.",
+     "Two materials in one gel each keep their own properties."
+    ]
+   }
+  },
+  {
+   "id": "cel-intermediate-filaments-5",
+   "unit": "cytoskeleton",
+   "topic": "intermediate-filaments",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Mice with one missing copy are fine, and mice with one changed copy blister. What explains this?",
+   "stimulus": "intermediate-filaments-s2",
+   "options": [
+    "The changed protein gets built into filaments and weakens them",
+    "The changed copy makes far less keratin protein than the missing copy does",
+    "Half of the normal amount of keratin is too little for the skin",
+    "The changed copy turns off the normal copy of the gene"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Compare the two rows that both have one normal copy. The amount of protein does not explain the blisters. The kind of protein does.",
+    "options": [
+     "Right: half the amount of good keratin is enough, but bad subunits spoil ropes they share with good ones.",
+     "The changed mice have 98% of the normal amount.",
+     "Mice with 53% hardly blister.",
+     "Then the amount of protein would fall, and it stays at 98%."
+    ]
+   }
+  },
+  {
+   "id": "cel-intermediate-filaments-6",
+   "unit": "cytoskeleton",
+   "topic": "intermediate-filaments",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Each tetramer of skin keratin holds 2 keratin 14 chains. If half of these chains are changed and they mix at random, what percent of tetramers have none that is changed?",
+   "stimulus": "intermediate-filaments-s2",
+   "why": {
+    "correct": "Each chain has a chance of 1/2 to be normal: $\\frac{1}{2} \\times \\frac{1}{2} = \\frac{1}{4}$, or 25%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "pow",
+       "args": [
+        0.5,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "That is the chance for one chain. Two chains both have to be normal."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-intermediate-filaments-7",
+   "unit": "cytoskeleton",
+   "topic": "intermediate-filaments",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A slice through the filament holds 8 tetramers. What is the chance that all of them are free of changed chains? You may type it as 1.5e-5.",
+   "stimulus": "intermediate-filaments-s2",
+   "why": {
+    "correct": "$\\left(\\frac{1}{4}\\right)^8 = 1.5 \\times 10^{-5}$. In practice, no stretch of filament escapes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      0.25,
+      8
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.25,
+        8
+       ]
+      },
+      "why": "For \"this and this and this\", multiply the chances. Do not divide."
+     },
+     {
+      "value": 0.25,
+      "why": "That is for one tetramer. There are 8."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-intermediate-filaments-8",
+   "unit": "cytoskeleton",
+   "topic": "intermediate-filaments",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A treatment removes 90% of the changed mRNA and leaves the normal mRNA alone. What would you expect in \"normal and changed\" mice?",
+   "stimulus": "intermediate-filaments-s2",
+   "options": [
+    "No change, because the mice still have the changed gene",
+    "Worse blisters, because there is less keratin in total",
+    "Fewer blisters, because most filaments would be built from good chains",
+    "Fewer blisters, because the cells would make another kind of filament"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "When a bad subunit is the problem, removing it can help even though nothing is added.",
+    "options": [
+     "The gene matters through the protein it makes, and little of that is left.",
+     "About half the normal amount is enough, as the second row shows.",
+     "Right: they would come close to the mice with one missing copy.",
+     "The keratin 14 from the normal copy is what does the work."
+    ]
+   }
+  },
+  {
+   "id": "cel-intermediate-filaments-9",
+   "unit": "cytoskeleton",
+   "topic": "intermediate-filaments",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the last row add?",
+   "stimulus": "intermediate-filaments-s3",
+   "options": [
+    "It shows that the siRNA does not enter these cells",
+    "It shows that lamin A builds up in the nuclei that rupture",
+    "It shows that the pores are too wide to do harm to a cell nucleus",
+    "It shows that the loss of lamin A causes the ruptures"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is a rescue experiment. It answers the worry that the siRNA also hit some other mRNA.",
+    "options": [
+     "The second row shows that the siRNA works in these cells.",
+     "Lamin A is highest in the cells whose nuclei hold.",
+     "Six percent and more rupture, so the pores do harm.",
+     "Right: putting lamin A back, with the siRNA still there, brings the number back to normal."
+    ]
+   }
+  },
+  {
+   "id": "cel-intermediate-filaments-10",
+   "unit": "cytoskeleton",
+   "topic": "intermediate-filaments",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why use two different siRNAs against the same mRNA?",
+   "stimulus": "intermediate-filaments-s3",
+   "options": [
+    "To lower the amount of the protein twice as far as one siRNA would",
+    "To make it unlikely that an off-target effect explains the result",
+    "To find out which half of the protein matters more",
+    "To measure how much lamin A a single nucleus holds"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Two tools that share only their target are stronger evidence than one tool used twice.",
+    "options": [
+     "They were used in separate dishes, and each gives about 20%.",
+     "Right: two siRNAs with different sequences would hit different wrong targets.",
+     "Either siRNA removes the mRNA for the whole protein.",
+     "The blot does that, with one siRNA or two."
+    ]
+   }
+  },
+  {
+   "id": "cel-intermediate-filaments-11",
+   "unit": "cytoskeleton",
+   "topic": "intermediate-filaments",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many percentage points did siRNA 1 raise the share of ruptured nuclei above the control?",
+   "stimulus": "intermediate-filaments-s3",
+   "why": {
+    "correct": "33 − 6 = 27 percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      33,
+      6
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        33,
+        6
+       ]
+      },
+      "why": "That is how many times larger it is. The question asks for the difference."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-intermediate-filaments-12",
+   "unit": "cytoskeleton",
+   "topic": "intermediate-filaments",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why do intermediate filaments have two ends that are alike?",
+   "options": [
+    "They are built from tetramers whose two halves point opposite ways",
+    "They are built from round subunits that have no front and back",
+    "They split the nucleotide they carry before they join the filament",
+    "They lose their direction when they attach to the cell membrane"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "No direction means no plus end, and nothing that walks can read which way to go.",
+    "options": [
+     "Right: the two dimers lie side by side in opposite directions, so the direction cancels out.",
+     "The subunits are long proteins with a clear head and tail.",
+     "They do not bind ATP or GTP for assembly.",
+     "The ends are alike before the filament is attached to anything."
+    ]
+   }
+  },
+  {
+   "id": "cel-intermediate-filaments-13",
+   "unit": "cytoskeleton",
+   "topic": "intermediate-filaments",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Put the assembly of a keratin filament in order.",
+   "why": {
+    "correct": "8 tetramers are 32 chains across. Many weak bonds side by side make the rope tough."
+   },
+   "specific": {
+    "frame": "Two proteins wind around each other as a ___. Two of these lie side by side, facing ___ ways, as a tetramer. About ___ tetramers make up the width of the rope. No ___ is needed.",
+    "slots": {
+     "a": {
+      "label": "First step",
+      "options": [
+       "dimer",
+       "ring"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The proteins are long rods, and they wind around each other lengthwise."
+      }
+     },
+     "b": {
+      "label": "Direction",
+      "options": [
+       "opposite",
+       "the same"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Then the filament would have two different ends, like actin."
+      }
+     },
+     "c": {
+      "label": "Number",
+      "options": [
+       "8",
+       "13"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Thirteen is the number of rows in a microtubule."
+      }
+     },
+     "d": {
+      "label": "Not needed",
+      "options": [
+       "ATP or GTP",
+       "protein"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The filament is made of protein."
+      }
+     }
+    },
+    "model": "Two proteins wind around each other as a dimer. Two of these lie side by side, facing opposite ways, as a tetramer. About 8 tetramers make up the width of the rope. No ATP or GTP is needed."
+   }
+  },
+  {
+   "id": "cel-intermediate-filaments-14",
+   "unit": "cytoskeleton",
+   "topic": "intermediate-filaments",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a dish of cells the changed chains are 10% of all keratin 14, mixed at random. Write the setup for the share of tetramers (2 such chains each) that hold at least one changed chain. Then give the number.",
+   "why": {
+    "correct": "All normal: $0.90^2 = 0.81$. At least one changed: $1 - 0.81 = 0.19$."
+   },
+   "setup": {
+    "answer": "1 - 0.90^2",
+    "mistakes": [
+     {
+      "expr": "0.10^2",
+      "why": "That is the share in which both chains are changed."
+     },
+     {
+      "expr": "0.90^2",
+      "why": "That is the share with no changed chain. Take it away from 1."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       1,
+       {
+        "fn": "pow",
+        "args": [
+         0.9,
+         2
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.005
+    }
+   }
+  },
+  {
+   "id": "cel-intermediate-filaments-15",
+   "unit": "cytoskeleton",
+   "topic": "intermediate-filaments",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A pathologist stains a tumor of unknown origin. The cells are full of keratin and have no vimentin. What does this suggest?",
+   "options": [
+    "It grew from muscle cells",
+    "It grew from nerve cells",
+    "It grew from cells that cover or line an organ",
+    "It grew from cells of the connective tissue"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Cells usually keep the filament type of the tissue they came from. That is evidence, not proof, so several markers are read together.",
+    "options": [
+     "Muscle has desmin, another intermediate filament protein.",
+     "Nerve cells have neurofilaments.",
+     "Right: keratins mark the cells of skin, gut, airways and glands.",
+     "These typically carry vimentin."
+    ]
+   }
+  },
+  {
+   "id": "cel-intermediate-filaments-16",
+   "unit": "cytoskeleton",
+   "topic": "intermediate-filaments",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Cells are washed with detergent and strong salt. Actin and tubulin wash out, and a net of 10 nm filaments stays. What does this tell you?",
+   "options": [
+    "Intermediate filaments are made after the cell has been washed",
+    "Intermediate filaments hold together under conditions that dissolve the other two",
+    "Intermediate filaments are fixed to the glass and hold the whole cell there while it is washed",
+    "Actin and tubulin are not present in this type of cell"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This simple test is how the three kinds were first separated in the lab.",
+    "options": [
+     "Pictures of whole cells show the same net before washing.",
+     "Right: their long side-by-side contacts are hard to pull apart.",
+     "The wash tests what dissolves. It does not test what sticks to glass.",
+     "They washed out, so they were there."
+    ]
+   }
+  },
+  {
+   "id": "cel-intermediate-filaments-17",
+   "unit": "cytoskeleton",
+   "topic": "intermediate-filaments",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about lamins are right? Select all that apply.",
+   "options": [
+    "They lie on the outer face of the nucleus, in the cytosol",
+    "Adding phosphates to them helps take the nucleus apart when a cell divides",
+    "They are the tracks along which mRNA leaves the nucleus",
+    "They are made in skin cells but not in other animal cells"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "\"More stable than actin\" does not mean fixed. Cells can take these filaments apart when they need to.",
+    "options": [
+     "Not right: they lie under the inner nuclear membrane.",
+     "Right: the phosphates loosen the filaments, and removing them lets the mesh form again.",
+     "Not right: mRNA leaves through nuclear pores, and lamins are not tracks.",
+     "Not right: nuclei in most animal cells have a lamina, and keratins are the ones that mark skin."
+    ]
+   }
+  }
+ ]
+}
