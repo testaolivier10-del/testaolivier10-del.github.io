@@ -1,0 +1,72 @@
+{
+ "topic": "fluorescent-proteins",
+ "hook": "In 1994 a worm glowed green under the microscope. Researchers had given it one gene from a jellyfish, and nothing else was needed. Since then, biologists have been able to watch single kinds of protein at work in living cells.",
+ "prereq": [
+  {
+   "q": "What does a fluorophore do?",
+   "options": [
+    "Takes in one color and gives off a longer wavelength",
+    "Takes in heat and gives off blue light",
+    "Makes cells transparent"
+   ],
+   "correct": 0,
+   "why": "GFP carries a fluorophore that it builds by itself.",
+   "review": "light-electron-microscopy"
+  },
+  {
+   "q": "Why does immunofluorescence not work for filming living cells?",
+   "options": [
+    "Antibodies cannot get in unless cells are fixed and opened",
+    "Antibodies do not bind proteins in cells",
+    "Living cells have no proteins to bind"
+   ],
+   "correct": 0,
+   "why": "A label that the cell makes itself gets around that.",
+   "review": "light-electron-microscopy"
+  }
+ ],
+ "figure": {
+  "figure": "fluorescent-proteins-fusion",
+  "caption": "Join two genes and you get one protein that shows you where it is."
+ },
+ "chain": [
+  {
+   "cause": "The gene for GFP is joined to the gene of a protein",
+   "effect": "the cell makes one long protein that glows"
+  },
+  {
+   "cause": "The protein goes where it always goes",
+   "effect": "its location and movement show up in a living cell"
+  },
+  {
+   "cause": "A second color marks another protein",
+   "effect": "you see whether the two are in the same place"
+  },
+  {
+   "cause": "Energy passes between two close fluorophores",
+   "effect": "a change in color shows that they came within 10 nm"
+  }
+ ],
+ "ideas": [
+  "<b>GFP</b> makes its own fluorophore. One gene is enough.",
+  "A <b>fusion protein</b> must be tested: does it still work, and does it go to the right place?",
+  "<b>Colocalization</b> means within about 200 nm. It does not mean binding.",
+  "<b>FRET</b> works only within about 10 nm, so it hints at contact.",
+  "Every film spends fluorophores. <b>Photobleaching</b> is permanent."
+ ],
+ "misconception": {
+  "wrong": "If two proteins glow at the same spot, they are bound to each other.",
+  "right": "A spot in a light microscope is about 200 nm wide. Dozens of proteins fit across it without touching."
+ },
+ "check": [
+  "cel-fluorescent-proteins-1",
+  "cel-fluorescent-proteins-2",
+  "cel-fluorescent-proteins-3",
+  "cel-fluorescent-proteins-6",
+  "cel-fluorescent-proteins-9",
+  "cel-fluorescent-proteins-10",
+  "cel-fluorescent-proteins-12",
+  "cel-fluorescent-proteins-13"
+ ],
+ "summary": "Fluorescent proteins let a cell label its own proteins, so you can follow them while the cell lives. Test every fusion protein in cells that lack the original. Two colors in one spot mean close, FRET means very close, and light slowly destroys the label."
+}
