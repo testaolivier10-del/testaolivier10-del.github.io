@@ -1,0 +1,677 @@
+{
+ "stimuli": {
+  "selective-toxicity-s1": {
+   "kind": "quantitative",
+   "title": "Four new compounds",
+   "text": "A lab measures the lowest concentration that stops a bacterium and the lowest one that harms human cells in a dish.",
+   "invented": true,
+   "table": {
+    "caption": "Effect on bacteria and human cells (invented data for practice)",
+    "cols": [
+     "Compound",
+     "Stops the bacterium (mg/L)",
+     "Harms human cells (mg/L)"
+    ],
+    "rows": [
+     [
+      "W",
+      "0.5",
+      "500"
+     ],
+     [
+      "X",
+      "2",
+      "4"
+     ],
+     [
+      "Y",
+      "40",
+      "4,000"
+     ],
+     [
+      "Z",
+      "0.1",
+      "0.3"
+     ]
+    ]
+   }
+  },
+  "selective-toxicity-s2": {
+   "kind": "quantitative",
+   "title": "Which bacteria does it stop?",
+   "text": "Three drugs are tested on five bacteria. A plus means that growth stopped.",
+   "invented": true,
+   "table": {
+    "caption": "Spectrum of three drugs (invented data for practice)",
+    "cols": [
+     "Bacterium",
+     "Drug K",
+     "Drug L",
+     "Drug M"
+    ],
+    "rows": [
+     [
+      "<i>Staphylococcus aureus</i> (gram-positive)",
+      "+",
+      "+",
+      "−"
+     ],
+     [
+      "<i>Streptococcus pyogenes</i> (gram-positive)",
+      "+",
+      "+",
+      "−"
+     ],
+     [
+      "<i>Escherichia coli</i> (gram-negative)",
+      "−",
+      "+",
+      "−"
+     ],
+     [
+      "<i>Klebsiella pneumoniae</i> (gram-negative)",
+      "−",
+      "+",
+      "−"
+     ],
+     [
+      "<i>Mycobacterium tuberculosis</i> (acid-fast)",
+      "−",
+      "−",
+      "+"
+     ]
+    ]
+   }
+  },
+  "selective-toxicity-s3": {
+   "kind": "quantitative",
+   "title": "Looking for a target",
+   "text": "Researchers list four enzymes of a pathogen. They want a drug that blocks one of them.",
+   "invented": true,
+   "table": {
+    "caption": "Four possible targets (invented data for practice)",
+    "cols": [
+     "Enzyme",
+     "Can the pathogen live without it?",
+     "Similar enzyme in human cells?",
+     "Found in other bacteria?"
+    ],
+    "rows": [
+     [
+      "1",
+      "No",
+      "None",
+      "In nearly all"
+     ],
+     [
+      "2",
+      "No",
+      "Yes, 85% the same",
+      "In nearly all"
+     ],
+     [
+      "3",
+      "Yes",
+      "None",
+      "In nearly all"
+     ],
+     [
+      "4",
+      "No",
+      "None",
+      "In two close relatives"
+     ]
+    ]
+   }
+  },
+  "selective-toxicity-s4": {
+   "kind": "quantitative",
+   "title": "Drug alone or drug plus blood cells",
+   "text": "Bacteria at 1.0 × 10<sup>6</sup> CFU per mL are kept for 24 hours with a drug, with or without human white blood cells, which swallow and kill bacteria.",
+   "invented": true,
+   "table": {
+    "caption": "Counts after 24 hours (invented data for practice)",
+    "cols": [
+     "Tube",
+     "CFU per mL after 24 h"
+    ],
+    "rows": [
+     [
+      "Bacteriostatic drug, no white blood cells",
+      "1.0 × 10<sup>6</sup>"
+     ],
+     [
+      "Bacteriostatic drug with white blood cells",
+      "2.0 × 10<sup>3</sup>"
+     ],
+     [
+      "Bactericidal drug, no white blood cells",
+      "1.0 × 10<sup>3</sup>"
+     ],
+     [
+      "White blood cells, no drug",
+      "5.0 × 10<sup>7</sup>"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-selective-toxicity-1",
+   "unit": "antimicrobial-drugs",
+   "topic": "selective-toxicity",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does selective toxicity mean?",
+   "options": [
+    "The drug harms the microbe far more than the patient",
+    "The drug harms one species of bacteria and spares the rest",
+    "The drug is harmful to patients who are sensitive to it",
+    "The drug collects in the infected part of the body"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Bleach kills bacteria as well, but it has no selective toxicity. That is why it stays on the floor.",
+    "options": [
+     "Right: that gap is what turns a poison into a medicine.",
+     "That describes a very narrow spectrum. Selective toxicity compares the microbe with the patient.",
+     "That is an unwanted effect in some people, not a goal.",
+     "That can help, but the term is about harm to microbe and patient."
+    ]
+   }
+  },
+  {
+   "id": "mbi-selective-toxicity-2",
+   "unit": "antimicrobial-drugs",
+   "topic": "selective-toxicity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the ratio of the harmful to the useful concentration for compound W?",
+   "stimulus": "selective-toxicity-s1",
+   "why": {
+    "correct": "500 / 0.5 = 1,000. A concentration 1,000 times higher than needed is where harm begins."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      500,
+      0.5
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        500,
+        0.5
+       ]
+      },
+      "why": "You multiplied. Divide the harmful concentration by the useful one."
+     },
+     {
+      "value": 0.001,
+      "why": "That is upside down. Put the harmful concentration on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-selective-toxicity-3",
+   "unit": "antimicrobial-drugs",
+   "topic": "selective-toxicity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Compound Z works at the lowest concentration of the four. Why is it still a poor drug candidate?",
+   "stimulus": "selective-toxicity-s1",
+   "options": [
+    "It acts too slowly on the bacterium",
+    "It works against just one bacterium",
+    "It takes more of it to stop the bacterium",
+    "The harmful level is just 3 times the useful one"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A strong effect on bacteria is not enough. What counts is the gap.",
+    "options": [
+     "The table has no information about speed.",
+     "Only one bacterium was tested with any of the compounds.",
+     "It takes the least of the four.",
+     "Right: small differences between patients could use up that margin."
+    ]
+   }
+  },
+  {
+   "id": "mbi-selective-toxicity-4",
+   "unit": "antimicrobial-drugs",
+   "topic": "selective-toxicity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How do compounds W and Y compare as candidates?",
+   "stimulus": "selective-toxicity-s1",
+   "options": [
+    "Y is unsafe, because it needs 40 mg/L to work",
+    "Both have a wide margin, and W has the wider one",
+    "They are the same, because both stop the bacterium",
+    "Y is better, because its harmful level is higher"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The ratio is the therapeutic index of the compound, here measured in a dish.",
+    "options": [
+     "Its harmful level is 100 times higher than that.",
+     "Right: the ratios are 1,000 and 100. W also works at a lower concentration.",
+     "They stop it at very different concentrations and with different margins.",
+     "The harmful level has to be compared with the level that works."
+    ]
+   }
+  },
+  {
+   "id": "mbi-selective-toxicity-5",
+   "unit": "antimicrobial-drugs",
+   "topic": "selective-toxicity",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Compound X is too harsh for use inside the body. Where might it still be useful?",
+   "stimulus": "selective-toxicity-s1",
+   "options": [
+    "As a tablet given at half the usual amount",
+    "As an injection for severe infections",
+    "On the floor of a clinic",
+    "As a treatment for virus infections"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Many disinfectants began as compounds that were too toxic to be drugs.",
+    "options": [
+     "Half of 2 mg/L would no longer stop the bacterium.",
+     "Its useful and harmful levels are only 2 times apart.",
+     "Right: a surface has no human cells to protect, so selective toxicity matters less.",
+     "Nothing in the table is about viruses."
+    ]
+   }
+  },
+  {
+   "id": "mbi-selective-toxicity-6",
+   "unit": "antimicrobial-drugs",
+   "topic": "selective-toxicity",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How should drug L be described?",
+   "stimulus": "selective-toxicity-s2",
+   "options": [
+    "Broad-spectrum",
+    "Narrow-spectrum",
+    "Active against the full range of bacteria",
+    "Active against gram-negative species alone"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The spectrum is the list of microbes a drug works on.",
+    "options": [
+     "Right: it stops both gram-positive and gram-negative species.",
+     "It stops four of the five, from two very different groups.",
+     "It did not stop <i>M. tuberculosis</i>. Broad does not mean without limits.",
+     "It stops the gram-positive species as well."
+    ]
+   }
+  },
+  {
+   "id": "mbi-selective-toxicity-7",
+   "unit": "antimicrobial-drugs",
+   "topic": "selective-toxicity",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Drug K is a large molecule that acts on peptidoglycan. Which structure best explains its minus signs for <i>E. coli</i> and <i>K. pneumoniae</i>?",
+   "stimulus": "selective-toxicity-s2",
+   "options": [
+    "Their cell walls have no peptidoglycan",
+    "Their ribosomes are of the 70S type",
+    "Their outer membrane",
+    "Their flagella"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A drug has to reach its target. The outer membrane keeps many drugs away from gram-negative cells.",
+    "options": [
+     "Both have a thin layer of it.",
+     "So are those of the gram-positive species, and the drug acts on the wall.",
+     "Right: a large molecule does not fit through porins, so it never reaches the peptidoglycan.",
+     "A flagellum is for swimming. It does not keep molecules out."
+    ]
+   }
+  },
+  {
+   "id": "mbi-selective-toxicity-8",
+   "unit": "antimicrobial-drugs",
+   "topic": "selective-toxicity",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Drug L is used for a week. Why might it disturb the gut more than drug K?",
+   "stimulus": "selective-toxicity-s2",
+   "options": [
+    "It is a larger molecule and blocks the gut",
+    "It stops more kinds of the harmless bacteria that live there",
+    "It acts on human cells, and drug K does not",
+    "It stops gram-positive bacteria, and drug K does not"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Once the cause of an infection is known, a narrower drug spares more of the harmless bacteria.",
+    "options": [
+     "Nothing suggests that, and size does not block a gut.",
+     "Right: with fewer of them, other microbes such as <i>C. difficile</i> get room to grow.",
+     "The table compares bacteria. It shows nothing about human cells.",
+     "Both drugs stop the gram-positive species."
+    ]
+   }
+  },
+  {
+   "id": "mbi-selective-toxicity-9",
+   "unit": "antimicrobial-drugs",
+   "topic": "selective-toxicity",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which enzyme is the best starting point for a broad-spectrum drug with few side effects?",
+   "stimulus": "selective-toxicity-s3",
+   "options": [
+    "Enzyme 1",
+    "Enzyme 2",
+    "Enzyme 3",
+    "Enzyme 4"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A good target passes three tests: needed by the microbe, missing or different in us, and shared by the microbes you want to hit.",
+    "options": [
+     "Right: the pathogen needs it, human cells lack it, and most bacteria have it.",
+     "A drug that blocks it would probably block the human enzyme as well.",
+     "Blocking something the cell can do without changes little.",
+     "It is safe and needed, but a drug against it would work on just a few species."
+    ]
+   }
+  },
+  {
+   "id": "mbi-selective-toxicity-10",
+   "unit": "antimicrobial-drugs",
+   "topic": "selective-toxicity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A drug that blocks enzyme 3 perfectly is added to a culture. What happens?",
+   "stimulus": "selective-toxicity-s3",
+   "options": [
+    "The cells burst within minutes",
+    "Growth stops for good",
+    "The drug harms human cells and spares the pathogen",
+    "The cells keep growing"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Being different from us is not enough. The microbe has to depend on it.",
+    "options": [
+     "Nothing in the table links this enzyme to the wall or membrane.",
+     "The pathogen can live without the enzyme.",
+     "Human cells have no similar enzyme.",
+     "Right: the target is unique to bacteria, but they can do without it."
+    ]
+   }
+  },
+  {
+   "id": "mbi-selective-toxicity-11",
+   "unit": "antimicrobial-drugs",
+   "topic": "selective-toxicity",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What would a drug against enzyme 4 be like?",
+   "stimulus": "selective-toxicity-s3",
+   "options": [
+    "Broad-spectrum with many side effects",
+    "Narrow-spectrum with few side effects",
+    "Broad-spectrum with few side effects",
+    "Useless, because the enzyme is rare"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A narrow drug is most useful when a lab can name the pathogen quickly.",
+    "options": [
+     "Few bacteria have the enzyme, and human cells have none.",
+     "Right: it would hit this pathogen and two relatives, and spare most harmless bacteria.",
+     "Most bacteria do not have the enzyme.",
+     "For an infection with this pathogen it could work very well. It would need a good test to identify the cause first."
+    ]
+   }
+  },
+  {
+   "id": "mbi-selective-toxicity-12",
+   "unit": "antimicrobial-drugs",
+   "topic": "selective-toxicity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many log reductions did the bacteriostatic drug reach together with the white blood cells? Give one decimal place.",
+   "stimulus": "selective-toxicity-s4",
+   "why": {
+    "correct": "The count fell 500 times, and log 500 = 2.7."
+   },
+   "numeric": {
+    "from": {
+     "fn": "log10",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1000000.0,
+        2000.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 500,
+      "why": "That is the factor. Take its log."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-selective-toxicity-13",
+   "unit": "antimicrobial-drugs",
+   "topic": "selective-toxicity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the bacteriostatic drug do for the white blood cells?",
+   "stimulus": "selective-toxicity-s4",
+   "options": [
+    "It kills the bacteria, so that nothing is left for them to do",
+    "It turns them into bacteria killers",
+    "It holds the bacteria still, so killing outpaces growth",
+    "It has no effect on the result"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In the body, a drug rarely works alone. The immune system finishes the job.",
+    "options": [
+     "Alone it left the count at 1.0 × 10<sup>6</sup>.",
+     "They are killers anyway. Without the drug they were simply outrun.",
+     "Right: without the drug, the bacteria multiplied faster than they were swallowed.",
+     "The count was 25,000 times lower than with white blood cells alone."
+    ]
+   }
+  },
+  {
+   "id": "mbi-selective-toxicity-14",
+   "unit": "antimicrobial-drugs",
+   "topic": "selective-toxicity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do these data suggest about a person who has very few white blood cells?",
+   "stimulus": "selective-toxicity-s4",
+   "options": [
+    "Drugs have no effect in that person",
+    "Bacteria stop growing without white blood cells",
+    "Bacteriostatic drugs turn into bactericidal ones",
+    "Stopping growth alone may not clear the infection"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A dish is simpler than a patient. In practice, doctors weigh much more than this one label.",
+    "options": [
+     "The bactericidal drug worked without any white blood cells.",
+     "The opposite is more likely, since nothing holds them back.",
+     "The drug stays the same. What is missing is the helper.",
+     "Right: in the tube without white blood cells the bacteriostatic drug left a million CFU per mL."
+    ]
+   }
+  },
+  {
+   "id": "mbi-selective-toxicity-15",
+   "unit": "antimicrobial-drugs",
+   "topic": "selective-toxicity",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about where bacteria and human cells differ.",
+   "why": {
+    "correct": "A drug can do nothing where its target is missing."
+   },
+   "specific": {
+    "frame": "Penicillin works on ___, which human cells do not have. Tetracycline works on ribosomes, which are ___ in bacteria. Neither drug helps against a cold, because a virus has ___.",
+    "slots": {
+     "a": {
+      "label": "Penicillin",
+      "options": [
+       "the cell wall",
+       "the outer membrane",
+       "the nucleus"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Penicillin acts on the building of peptidoglycan.",
+       "2": "Bacteria have no nucleus, and human cells do."
+      }
+     },
+     "b": {
+      "label": "Ribosomes",
+      "options": [
+       "70S",
+       "80S",
+       "missing"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the size in the cytoplasm of human cells.",
+       "2": "All cells have ribosomes."
+      }
+     },
+     "c": {
+      "label": "Virus",
+      "options": [
+       "neither structure",
+       "both structures",
+       "a wall but no ribosomes"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A virus is no cell. It has no wall and no ribosomes of its own.",
+       "2": "A virus has a protein shell, not a cell wall."
+      }
+     }
+    },
+    "model": "Penicillin works on the cell wall. Bacterial ribosomes are 70S. A virus has neither structure."
+   }
+  },
+  {
+   "id": "mbi-selective-toxicity-16",
+   "unit": "antimicrobial-drugs",
+   "topic": "selective-toxicity",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is it harder to find safe drugs against fungi than against bacteria? Select all that apply.",
+   "options": [
+    "Fungi divide much faster than bacteria",
+    "Fungal cells are eukaryotic, so they share many structures with ours",
+    "Fungi have no cell wall to attack",
+    "Fungi are too large for a drug to get into"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "The closer a microbe is related to us, the fewer differences a drug can use.",
+    "options": [
+     "Not right: most fungi grow more slowly.",
+     "Right: 80S ribosomes and most enzymes are alike, so few targets are left.",
+     "Not right: they have a wall with chitin and glucans, and some drugs use it.",
+     "Not right: size does not keep small molecules out."
+    ]
+   }
+  },
+  {
+   "id": "mbi-selective-toxicity-17",
+   "unit": "antimicrobial-drugs",
+   "topic": "selective-toxicity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A drug works at 4 mg per liter of blood, and harm begins at 30 mg per liter. A patient whose kidneys clear the drug slowly reaches 12 mg per liter. How many times higher could the level still rise before harm begins?",
+   "why": {
+    "correct": "30 / 12 = 2.5 times. The full margin was 30 / 4 = 7.5, and slow clearing has used up part of it."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      30,
+      12
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 7.5,
+      "why": "That is the margin from the working level. This patient is already at 12 mg per liter."
+     }
+    ]
+   }
+  }
+ ]
+}

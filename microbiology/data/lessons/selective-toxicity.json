@@ -1,0 +1,71 @@
+{
+ "topic": "selective-toxicity",
+ "hook": "Bleach, fire and concentrated acid all kill bacteria. None of them is a medicine. The hard part was never killing the microbe. It was leaving the patient alone.",
+ "prereq": [
+  {
+   "q": "What is the wall of a bacterium made of?",
+   "options": [
+    "Peptidoglycan",
+    "Phospholipid",
+    "Chitin"
+   ],
+   "correct": 0,
+   "why": "Peptidoglycan is found in bacteria and not in human cells.",
+   "review": "bacterial-cell-walls"
+  },
+  {
+   "q": "What does a bacteriostatic agent do?",
+   "options": [
+    "It stops growth",
+    "It kills the cells",
+    "It removes the cells"
+   ],
+   "correct": 0,
+   "why": "The cells stay alive, and growth can start again.",
+   "review": "sterilization-disinfection"
+  }
+ ],
+ "figure": {
+  "figure": "selective-drug-targets",
+  "caption": "Find each colored part in the bacterium, and then look for it in the human cell."
+ },
+ "chain": [
+  {
+   "cause": "Bacteria have parts that our cells lack or build differently",
+   "effect": "a drug can bind to those parts and leave ours alone"
+  },
+  {
+   "cause": "The microbe is more like us",
+   "effect": "fewer targets are left, and side effects become more likely"
+  },
+  {
+   "cause": "A drug works on many kinds of bacteria",
+   "effect": "it also hits the harmless ones that live on and in us"
+  },
+  {
+   "cause": "A target is missing, as in a virus",
+   "effect": "the drug has nothing to act on"
+  }
+ ],
+ "ideas": [
+  "<b>Selective toxicity</b>: harm to the microbe, little harm to the patient.",
+  "A good target is needed by the microbe, missing or different in us, and within reach of the drug.",
+  "<b>Therapeutic index</b> = harmful level / useful level. Bigger is safer.",
+  "<b>Broad-spectrum</b> drugs hit many species. <b>Narrow-spectrum</b> drugs spare more of the harmless ones."
+ ],
+ "misconception": {
+  "wrong": "Antibiotics help against colds and flu, because they kill germs.",
+  "right": "Colds and flu are caused by viruses. A virus has no wall and no ribosomes of its own, so an antibiotic has no target there."
+ },
+ "check": [
+  "mbi-selective-toxicity-1",
+  "mbi-selective-toxicity-2",
+  "mbi-selective-toxicity-3",
+  "mbi-selective-toxicity-6",
+  "mbi-selective-toxicity-7",
+  "mbi-selective-toxicity-9",
+  "mbi-selective-toxicity-16",
+  "mbi-selective-toxicity-17"
+ ],
+ "summary": "An antimicrobial drug has to harm the microbe much more than the patient. It does so by aiming at parts that human cells lack or build differently, such as the wall, the 70S ribosome or the making of folate. The therapeutic index puts a number on the safety margin. Spectrum tells you which microbes a drug reaches, and no antibiotic reaches viruses."
+}
