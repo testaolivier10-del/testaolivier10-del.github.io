@@ -1,0 +1,653 @@
+{
+ "stimuli": {
+  "fatty-acids-s1": {
+   "kind": "quantitative",
+   "title": "Why some fats are solid",
+   "text": "The table gives melting points of six fatty acids. The name 18:1(Δ<sup>9</sup>) means 18 carbons and one C=C bond, between carbons 9 and 10.",
+   "source": "Published melting points, rounded; sources differ by a few degrees",
+   "table": {
+    "caption": "Melting points of fatty acids",
+    "cols": [
+     "Fatty acid",
+     "C=C bonds",
+     "Melting point (°C)"
+    ],
+    "rows": [
+     [
+      "14:0",
+      "none",
+      "54"
+     ],
+     [
+      "16:0",
+      "none",
+      "63"
+     ],
+     [
+      "18:0",
+      "none",
+      "70"
+     ],
+     [
+      "18:1(Δ<sup>9</sup>)",
+      "one, cis",
+      "13"
+     ],
+     [
+      "18:1(Δ<sup>9</sup>)",
+      "one, trans",
+      "45"
+     ],
+     [
+      "18:2(Δ<sup>9,12</sup>)",
+      "two, cis",
+      "−5"
+     ]
+    ]
+   }
+  },
+  "fatty-acids-s2": {
+   "kind": "quantitative",
+   "title": "Two ways to carry fuel",
+   "text": "Fat gives 38 kJ per gram. Glycogen gives 17 kJ per gram when dry, but in a cell each gram of glycogen holds about 2 g of water with it. A person uses 9000 kJ in a day.",
+   "invented": true,
+   "table": {
+    "caption": "Fuel stores of one adult (invented data for practice)",
+    "cols": [
+     "Store",
+     "Mass in the body, dry (kg)",
+     "Energy (kJ per dry gram)"
+    ],
+    "rows": [
+     [
+      "Fat",
+      "12",
+      "38"
+     ],
+     [
+      "Glycogen",
+      "0.45",
+      "17"
+     ]
+    ]
+   }
+  },
+  "fatty-acids-s3": {
+   "kind": "quantitative",
+   "title": "Three triacylglycerols",
+   "text": "A lab has three pure triacylglycerols. In each, all three fatty acids have 18 carbons. It measures how much H<sub>2</sub> each one takes up when every C=C becomes C–C.",
+   "invented": true,
+   "table": {
+    "caption": "Hydrogen taken up by three samples (invented data for practice)",
+    "cols": [
+     "Sample",
+     "H<sub>2</sub> taken up (mol per mol)",
+     "Molar mass (g/mol)"
+    ],
+    "rows": [
+     [
+      "1",
+      "0",
+      "891"
+     ],
+     [
+      "2",
+      "3",
+      "885"
+     ],
+     [
+      "3",
+      "7",
+      "877"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-fatty-acids-1",
+   "unit": "lipids-membranes",
+   "topic": "fatty-acids",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which change lowers the melting point the most?",
+   "stimulus": "fatty-acids-s1",
+   "options": [
+    "Shortening 18:0 by two carbons",
+    "Shortening 18:0 by four carbons",
+    "Adding one trans C=C to 18:0",
+    "Adding one cis C=C to 18:0"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A cis bond bends the chain, and bent chains cannot lie close together.",
+    "options": [
+     "That lowers it by 7 °C.",
+     "That lowers it by 16 °C.",
+     "That lowers it by 25 °C.",
+     "Right: it falls by 57 °C, from 70 to 13."
+    ]
+   }
+  },
+  {
+   "id": "bch-fatty-acids-2",
+   "unit": "lipids-membranes",
+   "topic": "fatty-acids",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the trans 18:1 acid melt much higher than the cis one?",
+   "stimulus": "fatty-acids-s1",
+   "options": [
+    "It has more hydrogens on its chain",
+    "Its chain is nearly straight, so it packs better",
+    "It has a stronger C=C bond to break",
+    "Its carboxylic acid has a lower p<i>K</i><sub>a</sub>"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Melting is about how well whole molecules pack.",
+    "options": [
+     "They have the same formula.",
+     "Right: more contact between chains means more van der Waals attraction.",
+     "Melting pulls molecules apart. It breaks no covalent bonds.",
+     "The C=C is too far from the acid group to change that."
+    ]
+   }
+  },
+  {
+   "id": "bch-fatty-acids-3",
+   "unit": "lipids-membranes",
+   "topic": "fatty-acids",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which would be liquid at 37 °C but solid in a refrigerator at 4 °C?",
+   "stimulus": "fatty-acids-s1",
+   "options": [
+    "16:0",
+    "Trans 18:1",
+    "Cis 18:1",
+    "Cis,cis 18:2"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Look for a melting point between the two temperatures.",
+    "options": [
+     "It melts at 63 °C, so it is solid at both temperatures.",
+     "It melts at 45 °C, so it is solid at both temperatures.",
+     "Right: its melting point, 13 °C, lies between 4 and 37.",
+     "It melts at −5 °C, so it is liquid at both temperatures."
+    ]
+   }
+  },
+  {
+   "id": "bch-fatty-acids-4",
+   "unit": "lipids-membranes",
+   "topic": "fatty-acids",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Use the trend to predict the melting point of 20:0.",
+   "stimulus": "fatty-acids-s1",
+   "options": [
+    "About 63 °C",
+    "About 70 °C",
+    "About 76 °C",
+    "About 95 °C"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The published value is about 76 °C. Each pair of carbons adds a little less than the one before.",
+    "options": [
+     "That is 16:0. Longer chains melt higher.",
+     "That is 18:0. Two more carbons add contact.",
+     "Right: the steps are 9 and then 7 °C, so the next should be a little smaller still.",
+     "The steps get smaller as chains grow, not larger."
+    ]
+   }
+  },
+  {
+   "id": "bch-fatty-acids-5",
+   "unit": "lipids-membranes",
+   "topic": "fatty-acids",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many days would the fat last if nothing else were used?",
+   "stimulus": "fatty-acids-s2",
+   "why": {
+    "correct": "$12000 \\times 38 = 456000$ kJ, and $\\frac{456000}{9000} = 51$ days."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        12000,
+        38
+       ]
+      },
+      9000
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          450,
+          17
+         ]
+        },
+        9000
+       ]
+      },
+      "why": "That is the glycogen, which lasts less than one day."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-fatty-acids-6",
+   "unit": "lipids-membranes",
+   "topic": "fatty-acids",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the energy in one gram of glycogen as it really sits in a cell, with its water. Then give the number, in kJ/g.",
+   "stimulus": "fatty-acids-s2",
+   "why": {
+    "correct": "17 kJ is spread over 1 g of glycogen and 2 g of water: 5.7 kJ/g."
+   },
+   "setup": {
+    "answer": "17 / (1 + 2)",
+    "mistakes": [
+     {
+      "expr": "17 / 2 + 0",
+      "why": "The total mass is the glycogen and its water: 3 g, not 2."
+     },
+     {
+      "expr": "17 * (1 + 2)",
+      "why": "Water adds mass and no energy. Divide by the total mass."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       17,
+       3
+      ]
+     },
+     "prob": false,
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "bch-fatty-acids-7",
+   "unit": "lipids-membranes",
+   "topic": "fatty-acids",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What mass of glycogen with its water would hold the same energy as the 12 kg of fat? Answer in kg.",
+   "stimulus": "fatty-acids-s2",
+   "why": {
+    "correct": "$\\frac{12 \\times 38}{5.67} = 80$ kg. That would more than double the weight of many people."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        12,
+        38
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        17,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          12,
+          38
+         ]
+        },
+        17
+       ]
+      },
+      "why": "That is dry glycogen. In a cell each gram brings 2 g of water with it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-fatty-acids-8",
+   "unit": "lipids-membranes",
+   "topic": "fatty-acids",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does a gram of fat give so much more energy than a gram of dry sugar?",
+   "stimulus": "fatty-acids-s2",
+   "options": [
+    "Its carbons carry more hydrogen and less oxygen",
+    "Its ester bonds release a great deal of energy when cut",
+    "Its molecules are larger, so each has more energy",
+    "Its chains are packed under pressure in the cell"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The carbons of sugar are already partly oxidized.",
+    "options": [
+     "Right: they are more reduced, so there are more electrons to pass to oxygen.",
+     "Cutting the ester bonds gives very little.",
+     "The comparison is per gram, so size of the molecule does not matter.",
+     "A fat droplet is not under high pressure."
+    ]
+   }
+  },
+  {
+   "id": "bch-fatty-acids-9",
+   "unit": "lipids-membranes",
+   "topic": "fatty-acids",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which list of fatty acids fits sample 3?",
+   "stimulus": "fatty-acids-s3",
+   "options": [
+    "18:1, 18:1 and 18:1",
+    "18:2, 18:2 and 18:3",
+    "18:3, 18:3 and 18:3",
+    "18:0, 18:3 and 18:3"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Each C=C takes up one H<sub>2</sub>. Add the C=C bonds of the three chains.",
+    "options": [
+     "That takes up 3 mol of H<sub>2</sub>.",
+     "Right: 2 + 2 + 3 = 7 C=C bonds.",
+     "That takes up 9 mol of H<sub>2</sub>.",
+     "That takes up 6 mol of H<sub>2</sub>."
+    ]
+   }
+  },
+  {
+   "id": "bch-fatty-acids-10",
+   "unit": "lipids-membranes",
+   "topic": "fatty-acids",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which sample is most likely a hard solid at room temperature?",
+   "stimulus": "fatty-acids-s3",
+   "options": [
+    "Sample 1",
+    "Sample 2",
+    "Sample 3",
+    "Samples 2 and 3 equally"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "No C=C: a fat like tallow. Many cis C=C: an oil.",
+    "options": [
+     "Right: with no C=C bonds, its chains are straight and pack well.",
+     "It has one C=C in each chain on average, like olive oil.",
+     "With seven C=C bonds, its chains are the most bent of the three.",
+     "Both have C=C bonds, and neither packs as well as the first."
+    ]
+   }
+  },
+  {
+   "id": "bch-fatty-acids-11",
+   "unit": "lipids-membranes",
+   "topic": "fatty-acids",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What mass of NaOH (40.0 g/mol) is needed to cut all the ester bonds in 44.25 g of sample 2 and form soap?",
+   "stimulus": "fatty-acids-s3",
+   "why": {
+    "correct": "$\\frac{44.25}{885} = 0.0500$ mol. Three ester bonds each: 0.150 mol of NaOH, or 6.00 g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        44.25,
+        885
+       ]
+      },
+      3,
+      40
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "Each triacylglycerol has three ester bonds, so it needs three NaOH."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-fatty-acids-12",
+   "unit": "lipids-membranes",
+   "topic": "fatty-acids",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A factory adds just enough H<sub>2</sub> to sample 3 to leave some C=C bonds. The product is firmer than expected from its number of C=C bonds. Why?",
+   "stimulus": "fatty-acids-s3",
+   "options": [
+    "Hydrogen gas stays trapped between the chains",
+    "The ester bonds move to other carbons of glycerol",
+    "Some of the cis bonds left have turned into trans bonds",
+    "The chains have become longer by joining end to end"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is where most trans fat in processed food came from. Many countries now limit or ban it.",
+    "options": [
+     "Gas bubbles would not make the chains pack better.",
+     "That would not change the shape of the chains.",
+     "Right: the catalyst can turn a C=C around, and trans chains pack like saturated ones.",
+     "Adding hydrogen does not join chains."
+    ]
+   }
+  },
+  {
+   "id": "bch-fatty-acids-13",
+   "unit": "lipids-membranes",
+   "topic": "fatty-acids",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Linolenic acid is 18:3(Δ<sup>9,12,15</sup>). What makes it an omega-3 fatty acid?",
+   "options": [
+    "It has three C=C bonds",
+    "Its first C=C is three carbons from carbon 12",
+    "Its C=C bonds are three carbons apart",
+    "Its last C=C starts three carbons from the CH<sub>3</sub> end"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Omega counts from the CH<sub>3</sub> end. Delta counts from the acid end.",
+    "options": [
+     "That is a coincidence. An omega-3 can have other numbers.",
+     "The name does not use carbon 12.",
+     "That spacing is common to nearly all polyunsaturated fatty acids.",
+     "Right: 18 − 15 = 3."
+    ]
+   }
+  },
+  {
+   "id": "bch-fatty-acids-14",
+   "unit": "lipids-membranes",
+   "topic": "fatty-acids",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Stearic acid, 18:0, is C<sub>18</sub>H<sub>36</sub>O<sub>2</sub>. How many hydrogens does an acid with the name 20:4 have?",
+   "why": {
+    "correct": "A saturated acid with 20 carbons has 40 hydrogens. Each C=C takes away two: $40 - 2 \\times 4 = 32$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      40,
+      8
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 36,
+      "why": "Each C=C removes two hydrogens, not one."
+     },
+     {
+      "value": 40,
+      "why": "That is 20:0. The four C=C bonds take hydrogens away."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-fatty-acids-15",
+   "unit": "lipids-membranes",
+   "topic": "fatty-acids",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "An omega-6 fatty acid has 18 carbons. Counting from the acid end, at which carbon does its last C=C start?",
+   "why": {
+    "correct": "Omega 6 means six carbons from the CH<sub>3</sub> end: $18 - 6 = 12$. This fits linoleic acid, 18:2(Δ<sup>9,12</sup>)."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      18,
+      6
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "That counts from the CH3 end. The question asks from the acid end."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-fatty-acids-16",
+   "unit": "lipids-membranes",
+   "topic": "fatty-acids",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What form does a fatty acid (p<i>K</i><sub>a</sub> about 4.8) have in blood at pH 7.4?",
+   "options": [
+    "Mostly uncharged, so it dissolves well in the blood",
+    "Mostly a negative ion, carried on a protein",
+    "Mostly a positive ion, held by water alone",
+    "Half ion and half uncharged, in small droplets"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The protein is albumin. Its pockets hide the tail from water.",
+    "options": [
+     "The pH is far above the p<i>K</i><sub>a</sub>, so the proton is mostly gone.",
+     "Right: the head is charged, but the long tail still needs a protein to hide in.",
+     "A carboxylic acid does not become positive.",
+     "That would be so at pH 4.8."
+    ]
+   }
+  },
+  {
+   "id": "bch-fatty-acids-17",
+   "unit": "lipids-membranes",
+   "topic": "fatty-acids",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about triacylglycerols are right? Select all that apply.",
+   "options": [
+    "They form bilayers in water",
+    "They are stored with almost no water",
+    "They are soluble in blood without help",
+    "They hold three fatty acids by amide bonds"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Three tails and no charged head: oily, dry and dense in energy.",
+    "options": [
+     "Not right: they have no charged head, so they gather in droplets.",
+     "Right: that makes them a light way to carry fuel.",
+     "Not right: they travel inside particles with a coat of protein and polar lipid.",
+     "Not right: the bonds are esters."
+    ]
+   }
+  }
+ ]
+}
