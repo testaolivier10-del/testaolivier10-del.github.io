@@ -1,0 +1,696 @@
+{
+ "stimuli": {
+  "outer-membrane-s1": {
+   "kind": "quantitative",
+   "title": "What gets in?",
+   "text": "Uptake is measured in a gram-negative species and in a mutant that lacks its main porin. The rate of glucose uptake by the parent is set to 100.",
+   "invented": true,
+   "table": {
+    "caption": "Uptake through the outer membrane (invented data for practice)",
+    "cols": [
+     "Molecule",
+     "Mass (Da)",
+     "Parent",
+     "Mutant"
+    ],
+    "rows": [
+     [
+      "Glucose",
+      "180",
+      "100",
+      "12"
+     ],
+     [
+      "Drug R, dissolves in water",
+      "350",
+      "40",
+      "5"
+     ],
+     [
+      "Drug V, dissolves in water",
+      "1,450",
+      "under 1",
+      "under 1"
+     ],
+     [
+      "Lysozyme",
+      "14,300",
+      "0",
+      "0"
+     ]
+    ]
+   }
+  },
+  "outer-membrane-s2": {
+   "kind": "quantitative",
+   "title": "Shorter and shorter",
+   "text": "Two mutants make shortened LPS. The growth of each is measured with an additive and given as a percent of its growth without it. Bile salts and dye C are oily. Drug V is large and dissolves in water.",
+   "invented": true,
+   "table": {
+    "caption": "Growth with an additive (% of growth without) (invented data for practice)",
+    "cols": [
+     "Bacterium",
+     "LPS",
+     "Bile salts",
+     "Dye C",
+     "Drug V"
+    ],
+    "rows": [
+     [
+      "Parent",
+      "complete",
+      "98",
+      "97",
+      "99"
+     ],
+     [
+      "Mutant 1",
+      "no O polysaccharide",
+      "95",
+      "92",
+      "97"
+     ],
+     [
+      "Mutant 2",
+      "lipid A and a stub of the core",
+      "6",
+      "9",
+      "21"
+     ]
+    ]
+   }
+  },
+  "outer-membrane-s3": {
+   "kind": "quantitative",
+   "title": "Counting LPS",
+   "text": "A rod-shaped cell has 6.0 µm<sup>2</sup> of outer surface. LPS covers 75% of it, and each LPS molecule takes up 1.6 nm<sup>2</sup>. In this strain the O polysaccharide has 35 repeats of 1.2 nm each.",
+   "invented": true,
+   "table": {
+    "caption": "LPS on one cell (invented data for practice)",
+    "cols": [
+     "Measure",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Outer surface",
+      "6.0 µm<sup>2</sup>"
+     ],
+     [
+      "Share covered by LPS",
+      "75%"
+     ],
+     [
+      "Area for each LPS",
+      "1.6 nm<sup>2</sup>"
+     ],
+     [
+      "Repeats in the O chain",
+      "35"
+     ],
+     [
+      "Length of a repeat",
+      "1.2 nm"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-outer-membrane-1",
+   "unit": "prokaryotic-cells",
+   "topic": "outer-membrane",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which part of LPS holds it in the outer membrane?",
+   "options": [
+    "The O polysaccharide",
+    "The core sugars",
+    "A porin next to it",
+    "Lipid A"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "From the membrane outward: lipid A, core, O polysaccharide.",
+    "options": [
+     "That is the far end, which reaches out into the surroundings.",
+     "They lie between the anchor and the outer chain.",
+     "Porins are proteins. They do not hold LPS.",
+     "Right: its fatty acid tails sit among the lipids of the membrane."
+    ]
+   }
+  },
+  {
+   "id": "mbi-outer-membrane-2",
+   "unit": "prokaryotic-cells",
+   "topic": "outer-membrane",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the numbers for glucose and drug R show?",
+   "stimulus": "outer-membrane-s1",
+   "options": [
+    "Both dissolve through the lipid part of the membrane",
+    "Both enter mostly through the porin",
+    "Both are pushed out of the cell by the porin",
+    "Both are too large to pass the outer membrane"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Take away one part and see what changes. That is how a mutant shows what a part does.",
+    "options": [
+     "Then the loss of a porin would hardly matter.",
+     "Right: without it, uptake falls to about an eighth.",
+     "Then uptake would rise when the porin is missing.",
+     "Their rates in the parent are the highest in the table."
+    ]
+   }
+  },
+  {
+   "id": "mbi-outer-membrane-3",
+   "unit": "prokaryotic-cells",
+   "topic": "outer-membrane",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent does the uptake of drug R fall in the mutant?",
+   "stimulus": "outer-membrane-s1",
+   "why": {
+    "correct": "$\\frac{40 - 5}{40} = 87.5\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        40,
+        5
+       ]
+      },
+      40
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 12.5,
+      "why": "That is the percent that is left. The fall is the rest."
+     },
+     {
+      "value": 35,
+      "why": "That is the difference in points. Divide it by the starting value, 40."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-outer-membrane-4",
+   "unit": "prokaryotic-cells",
+   "topic": "outer-membrane",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Drug V kills many gram-positive species but not this one. What is the best explanation?",
+   "stimulus": "outer-membrane-s1",
+   "options": [
+    "This species has no wall for the drug to act on",
+    "Drug V is destroyed by glucose in the medium",
+    "Drug V is too large for porins",
+    "Drug V enters and leaves at the same rate"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Real drugs of this size that block wall building are used against gram-positive bacteria for this reason.",
+    "options": [
+     "Gram-negative species have a wall. The table shows a problem of entry.",
+     "Nothing in the table points to that.",
+     "Right: channels like these pass molecules up to about 600 Da, and this drug has 1,450. A gram-positive wall has wider holes.",
+     "It hardly enters at all."
+    ]
+   }
+  },
+  {
+   "id": "mbi-outer-membrane-5",
+   "unit": "prokaryotic-cells",
+   "topic": "outer-membrane",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Under treatment with drug R, bacteria with fewer porins become more common. What does this gain cost them?",
+   "stimulus": "outer-membrane-s1",
+   "options": [
+    "They take up food more slowly",
+    "They lose the outer membrane",
+    "They become gram-positive",
+    "They let in more of drug V"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A closed door keeps out drugs and food alike. When the drug is gone, such mutants often lose out to the others.",
+    "options": [
+     "Right: glucose uses the same channels, and its uptake falls to 12%.",
+     "The membrane is still there. It has fewer channels.",
+     "Porins do not decide the gram stain.",
+     "It passes neither the parent nor the mutant."
+    ]
+   }
+  },
+  {
+   "id": "mbi-outer-membrane-6",
+   "unit": "prokaryotic-cells",
+   "topic": "outer-membrane",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which part of LPS matters most for keeping oily substances out?",
+   "stimulus": "outer-membrane-s2",
+   "options": [
+    "The O polysaccharide",
+    "Lipid A",
+    "The core",
+    "No part, since both mutants still grow"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The core carries negative charges. Magnesium and calcium ions tie neighboring LPS molecules together there, and the packing keeps oily molecules out.",
+    "options": [
+     "Mutant 1 lacks it and still grows at 92% or more.",
+     "Both mutants have it, and one of them is sensitive.",
+     "Right: the sharp drop comes when most of the core is gone.",
+     "Mutant 2 grows at under 10% with the oily substances."
+    ]
+   }
+  },
+  {
+   "id": "mbi-outer-membrane-7",
+   "unit": "prokaryotic-cells",
+   "topic": "outer-membrane",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Where would mutant 2 have the most trouble living?",
+   "stimulus": "outer-membrane-s2",
+   "options": [
+    "In fresh water at room temperature",
+    "In the small intestine",
+    "On a plate with glucose and salts",
+    "In the parent's broth without additives"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The outer membrane is one reason why gut bacteria such as <i>E. coli</i> can live with bile. Labs use bile salts to select for them.",
+    "options": [
+     "There are no bile salts there.",
+     "Right: bile from the liver flows in there, and this mutant hardly grows with bile salts.",
+     "It is grown in a lab without trouble when nothing is added.",
+     "The numbers compare with just such growth."
+    ]
+   }
+  },
+  {
+   "id": "mbi-outer-membrane-8",
+   "unit": "prokaryotic-cells",
+   "topic": "outer-membrane",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "EDTA removes magnesium and calcium ions. What would you expect if it is added to the parent along with dye C?",
+   "stimulus": "outer-membrane-s2",
+   "options": [
+    "Growth like that without EDTA, near 97%",
+    "Better growth, since EDTA feeds the cells",
+    "No entry of the dye, since EDTA blocks porins",
+    "Poor growth, closer to that of mutant 2"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Two different routes lead to the same leak: a missing core, or missing ions between cores.",
+    "options": [
+     "The ions hold the LPS layer together. Taking them away opens it.",
+     "EDTA is not a food for them.",
+     "It does not act on porins, and the dye passes through the lipid part.",
+     "Right: without the ions the LPS layer loosens, as if the core were damaged."
+    ]
+   }
+  },
+  {
+   "id": "mbi-outer-membrane-9",
+   "unit": "prokaryotic-cells",
+   "topic": "outer-membrane",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How long is the O chain when it is stretched out, in nm?",
+   "stimulus": "outer-membrane-s3",
+   "why": {
+    "correct": "$35 \\times 1.2 = 42$ nm. The membrane itself is about 7 to 8 nm thick, so the chains stand out like tall grass."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      35,
+      1.2
+     ]
+    },
+    "prob": false,
+    "unit": "nm",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        35,
+        1.2
+       ]
+      },
+      "why": "You divided. There are 35 pieces of 1.2 nm each."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-outer-membrane-10",
+   "unit": "prokaryotic-cells",
+   "topic": "outer-membrane",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Write the setup for the number of LPS molecules on the cell. One µm<sup>2</sup> is 10<sup>6</sup> nm<sup>2</sup>. Then give the number. You may type it as 2.8e6.",
+   "stimulus": "outer-membrane-s3",
+   "why": {
+    "correct": "$\\frac{6.0 \\times 10^6 \\times 0.75}{1.6} = 2.8 \\times 10^6$, nearly 3 million."
+   },
+   "setup": {
+    "answer": "6.0 * 1e6 * 0.75 / 1.6",
+    "mistakes": [
+     {
+      "expr": "6.0 * 1e3 * 0.75 / 1.6",
+      "why": "1 µm is 1,000 nm, but 1 µm² is 1,000 × 1,000 nm²."
+     },
+     {
+      "expr": "6.0 * 1e6 / 1.6",
+      "why": "LPS covers 75% of the surface. Multiply by 0.75."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         6000000.0,
+         0.75
+        ]
+       },
+       1.6
+      ]
+     },
+     "prob": false,
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "mbi-outer-membrane-11",
+   "unit": "prokaryotic-cells",
+   "topic": "outer-membrane",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The cell divides every 30 minutes, so it must double its LPS in that time. How many molecules must it make per second? You may type it as 1.6e3.",
+   "stimulus": "outer-membrane-s3",
+   "why": {
+    "correct": "$\\frac{2.8 \\times 10^6}{1800} = 1560$ molecules each second."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          6000000.0,
+          0.75
+         ]
+        },
+        1.6
+       ]
+      },
+      1800
+     ]
+    },
+    "prob": false,
+    "unit": "per second",
+    "askUnit": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            6000000.0,
+            0.75
+           ]
+          },
+          1.6
+         ]
+        },
+        30
+       ]
+      },
+      "why": "That is per minute. There are 1,800 seconds in 30 minutes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-outer-membrane-12",
+   "unit": "prokaryotic-cells",
+   "topic": "outer-membrane",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A salt solution for infusion held many gram-negative bacteria. It was heated until none could be grown from it. Why can it still cause fever?",
+   "options": [
+    "Lipid A from the dead cells is still active",
+    "Heated salt is itself a cause of fever",
+    "The dead cells come back to life in blood",
+    "Porins from the dead cells become drugs"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Medicines for injection are tested for traces of it. \"No living bacteria\" and \"safe to inject\" are two different claims.",
+    "options": [
+     "Right: it stands up to heat, and the immune system reacts to very small amounts of it.",
+     "Salt solutions without such remains are safe.",
+     "Dead cells do not multiply.",
+     "Porins are channels. They are not the cause here."
+    ]
+   }
+  },
+  {
+   "id": "mbi-outer-membrane-13",
+   "unit": "prokaryotic-cells",
+   "topic": "outer-membrane",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the comparison.",
+   "why": {
+    "correct": "The two halves of this membrane are made of different molecules, which is rare among membranes."
+   },
+   "specific": {
+    "frame": "The outer half of the outer membrane is mostly ___. The inner half is mostly ___. Small molecules that dissolve in water cross through ___.",
+    "slots": {
+     "a": {
+      "label": "Outer half",
+      "options": [
+       "LPS",
+       "ordinary phospholipids"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Those are in the other half."
+      }
+     },
+     "b": {
+      "label": "Inner half",
+      "options": [
+       "phospholipids",
+       "LPS",
+       "peptidoglycan"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "LPS faces outward.",
+       "2": "That is the wall in the periplasm. It is not part of a membrane."
+      }
+     },
+     "c": {
+      "label": "Way across",
+      "options": [
+       "porins",
+       "lipid A"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Lipid A is an anchor. It is not a channel."
+      }
+     }
+    },
+    "model": "The outer half is mostly LPS and the inner half mostly phospholipids. Small molecules that dissolve in water cross through porins."
+   }
+  },
+  {
+   "id": "mbi-outer-membrane-14",
+   "unit": "prokaryotic-cells",
+   "topic": "outer-membrane",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the \"O157\" in <i>E. coli</i> O157:H7 describe?",
+   "options": [
+    "The number of genes that the strain has",
+    "Which kind of O polysaccharide it carries",
+    "The number of repeats in its O chain",
+    "The year and place where it was found"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Labs use the O type to sort strains, for example when they trace an outbreak.",
+    "options": [
+     "It has more than 5,000.",
+     "Right: more than 180 kinds are known in <i>E. coli</i>, and each has a number.",
+     "Chain length varies even within one cell.",
+     "It is not a date. The H number describes another surface part."
+    ]
+   }
+  },
+  {
+   "id": "mbi-outer-membrane-15",
+   "unit": "prokaryotic-cells",
+   "topic": "outer-membrane",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which properties help a drug reach the periplasm of a gram-negative cell through porins? Select all that apply.",
+   "options": [
+    "A mass well under 600 Da",
+    "A size like that of a small protein",
+    "It dissolves well in water",
+    "It is long, waxy and uncharged"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Small and at home in water: that is the profile of a porin passenger.",
+    "options": [
+     "Right: the channels are narrow.",
+     "Not right: even the smallest proteins weigh several thousand Da.",
+     "Right: the channel is filled with water.",
+     "Not right: such molecules do not enter a water-filled channel, and packed LPS holds them back too."
+    ]
+   }
+  },
+  {
+   "id": "mbi-outer-membrane-16",
+   "unit": "prokaryotic-cells",
+   "topic": "outer-membrane",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A drug enters a porin mutant at 12% of the normal rate. The parent takes 3.0 minutes to reach a deadly level inside. If nothing leaves or breaks the drug down, how many minutes does the mutant take?",
+   "why": {
+    "correct": "At 0.12 of the rate it takes $\\frac{3.0}{0.12} = 25$ minutes. An enzyme that destroys the drug then has eight times longer to work."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3,
+      0.12
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        3,
+        0.12
+       ]
+      },
+      "why": "A slower entry takes longer. Divide by 0.12."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-outer-membrane-17",
+   "unit": "prokaryotic-cells",
+   "topic": "outer-membrane",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The drug colistin carries positive charges and binds LPS tightly. It pushes magnesium and calcium aside. What follows?",
+   "options": [
+    "The porins close and keep the drug outside",
+    "The O chains grow longer and seal the surface",
+    "The LPS layer comes apart and the membrane leaks",
+    "The cell turns purple in the next gram stain"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "What protects the cell, its LPS layer, is here the target of the drug. Colistin can harm the kidneys, so it is kept for infections with few other choices.",
+    "options": [
+     "Porins are not its target, and it does not need them.",
+     "A drug that binds LPS does not lengthen sugar chains.",
+     "Right: those ions hold neighboring molecules together. Without them the outer membrane opens.",
+     "A leaking outer membrane does not give the cell a thick wall."
+    ]
+   }
+  }
+ ]
+}
