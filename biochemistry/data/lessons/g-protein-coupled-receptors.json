@@ -1,0 +1,76 @@
+{
+ "topic": "g-protein-coupled-receptors",
+ "hook": "Epinephrine, the scent of coffee and the light on this page all reach you through the same kind of receptor. About a third of approved medicines act on this family. Learn one path well and you can read hundreds.",
+ "prereq": [
+  {
+   "q": "What is a second messenger?",
+   "options": [
+    "A small molecule inside the cell that passes the signal on",
+    "The second hormone to arrive",
+    "A receptor made of two parts"
+   ],
+   "correct": 0,
+   "why": "Its level rises and falls quickly.",
+   "review": "signaling-principles"
+  },
+  {
+   "q": "Which step of a pathway can amplify a signal?",
+   "options": [
+    "One in which an enzyme acts again and again",
+    "One in which two proteins bind",
+    "One in which a hormone leaves"
+   ],
+   "correct": 0,
+   "why": "Enzymes multiply. Binding does not.",
+   "review": "signaling-principles"
+  }
+ ],
+ "figure": {
+  "figure": "g-protein-coupled-receptors-switch",
+  "caption": "The alpha subunit with GTP leaves the receptor and moves along the membrane to the cyclase."
+ },
+ "chain": [
+  {
+   "cause": "Epinephrine binds its receptor",
+   "effect": "the receptor makes the G protein swap GDP for GTP"
+  },
+  {
+   "cause": "The alpha subunit with GTP lets go of beta and gamma",
+   "effect": "it moves to adenylyl cyclase and switches it on"
+  },
+  {
+   "cause": "Adenylyl cyclase makes cyclic AMP from ATP",
+   "effect": "cyclic AMP binds the regulatory subunits of PKA"
+  },
+  {
+   "cause": "The catalytic subunits of PKA are free",
+   "effect": "they phosphorylate their target proteins"
+  },
+  {
+   "cause": "Alpha breaks down its GTP, and phosphodiesterase breaks down cyclic AMP",
+   "effect": "the signal ends"
+  }
+ ],
+ "ideas": [
+  "<b>GTP on, GDP off.</b> The receptor speeds up the swap. The alpha subunit turns itself off by breaking down its GTP.",
+  "Different alpha subunits do different things: one kind switches adenylyl cyclase on, another slows it.",
+  "Cyclic AMP frees the catalytic subunits of <b>PKA</b>, which phosphorylate serine and threonine.",
+  "<b>Phosphodiesterase</b> ends the messenger. Block it, and the signal is larger and lasts longer.",
+  "<b>To find a broken part,</b> start the pathway at later and later points and see where it begins to work."
+ ],
+ "misconception": {
+  "wrong": "The receptor gives a phosphate to GDP and so makes GTP.",
+  "right": "GDP leaves and a whole GTP takes its place. The phosphate comes off later, when the alpha subunit breaks GTP down to GDP."
+ },
+ "check": [
+  "bch-g-protein-coupled-receptors-1",
+  "bch-g-protein-coupled-receptors-2",
+  "bch-g-protein-coupled-receptors-3",
+  "bch-g-protein-coupled-receptors-5",
+  "bch-g-protein-coupled-receptors-6",
+  "bch-g-protein-coupled-receptors-7",
+  "bch-g-protein-coupled-receptors-9",
+  "bch-g-protein-coupled-receptors-13"
+ ],
+ "summary": "A G protein-coupled receptor makes its G protein swap GDP for GTP. The alpha subunit then switches adenylyl cyclase on or slows it, which sets the level of cyclic AMP and so the activity of protein kinase A. Each step has its own off switch: GTP breakdown, phosphodiesterase, phosphatases and arrestin."
+}

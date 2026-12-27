@@ -1,0 +1,68 @@
+<p>Epinephrine speeds up your heart, odor molecules reach your nose and light reaches your eye. All three signals arrive at the same kind of receptor, a <b>G protein-coupled receptor</b> (GPCR). Humans have roughly 800 of them, and about a third of approved medicines act on one. We follow one path in full: epinephrine and its beta receptor.</p>
+
+<h2>The parts</h2>
+<ul>
+<li><b>The receptor</b> crosses the membrane seven times as alpha helices. The signal binds on the outside, or in a pocket between the helices. The inner side meets the G protein.</li>
+<li><b>The G protein</b> has three subunits, alpha, beta and gamma, and lies on the inner side of the membrane. The alpha subunit holds GDP when it is off and GTP when it is on.</li>
+<li><b>Adenylyl cyclase</b> is an enzyme in the membrane. It makes <b>cyclic AMP</b> (cAMP) from ATP.</li>
+</ul>
+<figure id="fig-switch" data-fig="g-protein-coupled-receptors-switch"><figcaption>Off: alpha holds GDP and stays with beta and gamma. On: alpha holds GTP, leaves the receptor and switches on the cyclase.</figcaption></figure>
+
+<h2>The path, step by step</h2>
+<ol>
+<li>Epinephrine binds. The helices of the receptor shift.</li>
+<li>The receptor makes the alpha subunit let go of GDP. GTP, which is more common in the cell, takes the empty place.</li>
+<li>Alpha with GTP lets go of beta and gamma and reaches adenylyl cyclase, which starts to make cAMP.</li>
+<li>cAMP binds <b>protein kinase A</b> (PKA). In its resting form, two regulatory subunits block two catalytic subunits. Four cAMP molecules bind the regulatory pair, and the catalytic subunits are free.</li>
+<li>PKA phosphorylates serine and threonine side chains on its targets. In the liver, the targets make the cell release glucose.</li>
+</ol>
+<p>While the hormone stays bound, one receptor can switch on many G proteins, and each cyclase makes many cAMP. Those are the amplifying steps.</p>
+
+<h2>A switch with a timer</h2>
+<p>The alpha subunit is also a slow enzyme: it breaks its own GTP down to GDP and turns itself off. With other proteins to help, this takes seconds. So the share of G protein that is on is a balance between the swap and the timer.</p>
+<div class="worked">
+<p><b>Worked problem: how much of the switch is on?</b> With hormone, GDP is swapped for GTP at 0.6 per min. GTP is broken down at 3.0 per min. What share is on, and what happens if a mutation cuts the breakdown to 0.05 per min?</p>
+<p><b>1. Write the steady state.</b> In each minute, as many switches turn on as turn off, so $share = \frac{k_{on}}{k_{on} + k_{off}}$.</p>
+<p><b>2. Unchanged protein.</b> $\frac{0.6}{0.6 + 3.0} = 0.17$, or 17%.</p>
+<p><b>3. Mutant.</b> $\frac{0.6}{0.6 + 0.05} = 0.92$, or 92%.</p>
+<p><b>4. Read it.</b> A slower "off" acts just like a stronger "on". Cholera toxin does this to the alpha subunit in cells of the gut wall. Their cAMP stays high, chloride leaves the cells, and water follows.</p>
+</div>
+
+<h2>Go and slow on the same enzyme</h2>
+<p>There are several kinds of alpha subunit, and which one a receptor uses decides what the signal does.</p>
+<table class="compare">
+<thead><tr><th>Alpha subunit</th><th>What it does</th><th>Example of a signal</th></tr></thead>
+<tbody>
+<tr><th>G<sub>s</sub> (stimulates)</th><td>Switches adenylyl cyclase on</td><td>Epinephrine at beta receptors; glucagon</td></tr>
+<tr><th>G<sub>i</sub> (inhibits)</th><td>Slows adenylyl cyclase</td><td>Epinephrine at alpha-2 receptors</td></tr>
+<tr><th>G<sub>q</sub></th><td>Switches on another enzyme, the subject of the next topic</td><td>Epinephrine at alpha-1 receptors</td></tr>
+</tbody>
+</table>
+<p>Look at the last column. The same hormone can raise cAMP in one cell and lower it in another, because the receptors differ.</p>
+
+<h2>Five ways to end it</h2>
+<ul>
+<li>The hormone leaves the receptor as its level in the blood falls.</li>
+<li>The alpha subunit breaks down its GTP.</li>
+<li><b>Phosphodiesterase</b> turns cAMP into AMP, which does not bind PKA. Sildenafil blocks a related enzyme that acts on cyclic GMP.</li>
+<li>Phosphatases take the phosphates off PKA's targets.</li>
+<li>If the hormone stays, a kinase phosphorylates the receptor. <b>Arrestin</b> then binds, blocks the way to the G protein and helps take the receptor into the cell. This is one form of desensitization.</li>
+</ul>
+
+<h2>Finding the broken part</h2>
+<p>Three tools start the path at three points. The hormone starts at the receptor. GTPγS, a GTP that cannot be broken down, starts at the G protein. Forskolin, from a plant, starts at the cyclase.</p>
+<div class="worked">
+<p><b>Worked problem: read a mutant.</b> A cell line makes no cAMP with the hormone. It makes a normal amount with GTPγS and with forskolin. What is missing?</p>
+<p><b>1. Start at the end.</b> Forskolin works, so the cyclase and its ATP are fine.</p>
+<p><b>2. Move one step up.</b> GTPγS works, so the G protein is there and reaches the cyclase.</p>
+<p><b>3. Move up again.</b> The hormone fails, so the fault is before the G protein: the receptor is missing or does not pass on the signal.</p>
+<p><b>4. Test it.</b> Put the receptor gene back in. The hormone should work again.</p>
+</div>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Saying that GDP is phosphorylated.</b> The nucleotide is swapped. The phosphate comes off later, when GTP is broken down.</li>
+<li><b>Having cAMP phosphorylate things.</b> cAMP binds PKA. PKA does the phosphorylating, with ATP.</li>
+<li><b>Thinking that a G protein always raises cAMP.</b> It depends on the alpha subunit.</li>
+<li><b>Mixing up the two blocks.</b> A blocked receptor makes the signal smaller. A blocked phosphodiesterase makes it larger.</li>
+</ul>
