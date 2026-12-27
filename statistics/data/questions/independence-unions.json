@@ -476,6 +476,33 @@
      }
     ]
    }
+  },
+  {
+   "id": "stat-independence-unions-17",
+   "type": "numeric",
+   "unit": "unit-2",
+   "topic": "independence-unions",
+   "practice": "3.C",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Events $R$ and $T$ are independent. $P(R) = 0.4$ and $P(R \\cup T) = 0.7$. What is $P(T)$?",
+   "numeric": {
+    "answer": 0.5,
+    "kind": "prob",
+    "mistakes": [
+     {
+      "value": 0.3,
+      "why": "That treats the events as mutually exclusive. Independent events overlap, so subtract the overlap."
+     },
+     {
+      "value": 0.28,
+      "why": "That multiplies the two given values. Use the addition rule and solve for the unknown."
+     }
+    ]
+   },
+   "why": {
+    "correct": "$P(R \\cup T) = P(R) + P(T) - P(R)P(T)$, so $0.7 = 0.4 + 0.6\\,P(T)$ and $P(T) = 0.5$."
+   }
   }
  ]
 }

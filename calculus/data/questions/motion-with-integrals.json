@@ -557,6 +557,28 @@
      "The integral says nothing about when $v = 0$."
     ]
    }
+  },
+  {
+   "id": "calc-motion-with-integrals-17",
+   "type": "numeric",
+   "unit": "unit-8",
+   "topic": "motion-with-integrals",
+   "practice": "1.E",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A particle starts at $x = 2$ at time $t = 0$ and moves with velocity $v(t) = 6 - 2t$. At what time $t > 0$ is it back at $x = 2$?",
+   "numeric": {
+    "answer": 6,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That is when it stops and turns around ($v = 0$). It then needs as long again to come back."
+     }
+    ]
+   },
+   "why": {
+    "correct": "It is back when its displacement is 0: $\\int_0^T (6 - 2t)\\,dt = 6T - T^2 = 0$, so $T = 6$."
+   }
   }
  ]
 }

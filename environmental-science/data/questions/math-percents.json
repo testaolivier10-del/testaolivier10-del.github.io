@@ -602,6 +602,51 @@
      "Right: percent change compares each change with its own starting value."
     ]
    }
+  },
+  {
+   "id": "env-math-percents-17",
+   "type": "numeric",
+   "unit": "skills-math",
+   "topic": "math-percents",
+   "practice": "6.C",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A river's nitrate rises 50% one year and falls 50% the next. What is the overall percent change? Give a negative number for a decrease.",
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1.5,
+          0.5
+         ]
+        },
+        1
+       ]
+      },
+      100
+     ]
+    },
+    "unit": "%",
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "The second 50% is taken from the larger number, so the changes do not cancel."
+     },
+     {
+      "value": -75,
+      "why": "75 is what is left out of 100. The change is 75 − 100 = −25."
+     }
+    ]
+   },
+   "why": {
+    "correct": "Start at 100: up 50% is 150, then down 50% of 150 is 75. That is 25% below the start: −25%."
+   }
   }
  ]
 }

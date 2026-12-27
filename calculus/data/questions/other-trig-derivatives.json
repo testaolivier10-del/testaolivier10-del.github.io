@@ -538,6 +538,44 @@
      "No product $\\sin x\\cos x$ survives: each term multiplies a function by itself."
     ]
    }
+  },
+  {
+   "id": "calc-other-trig-derivatives-17",
+   "type": "expr",
+   "unit": "unit-2",
+   "topic": "other-trig-derivatives",
+   "practice": "1.C",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Find $f'(x)$ for $f(x) = x^2 \\sec x$.",
+   "expr": {
+    "answer": "2x sec(x) + x^2 sec(x) tan(x)",
+    "vars": [
+     "x"
+    ],
+    "domain": [
+     -1.2,
+     1.2
+    ],
+    "lhs": "f'(x) =",
+    "mistakes": [
+     {
+      "expr": "2x sec(x) tan(x)",
+      "why": "The derivative of a product is not the product of the derivatives. Use $u'v + uv'$."
+     },
+     {
+      "expr": "2x sec(x) + x^2 tan(x)",
+      "why": "$\\frac{d}{dx} \\sec x = \\sec x \\tan x$, not $\\tan x$."
+     },
+     {
+      "expr": "2x sec(x) + x^2 sec(x)^2",
+      "why": "$\\sec^2 x$ is the derivative of $\\tan x$. For $\\sec x$ it is $\\sec x \\tan x$."
+     }
+    ]
+   },
+   "why": {
+    "correct": "Product rule: $(x^2)' \\sec x + x^2 (\\sec x)' = 2x \\sec x + x^2 \\sec x \\tan x$."
+   }
   }
  ]
 }

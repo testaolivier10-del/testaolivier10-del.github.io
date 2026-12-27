@@ -465,6 +465,33 @@
     0,
     2
    ]
+  },
+  {
+   "id": "stat-probability-intro-17",
+   "type": "numeric",
+   "unit": "unit-2",
+   "topic": "probability-intro",
+   "practice": "3.C",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A spinner lands on red, blue or green. Red is twice as likely as blue, and blue is three times as likely as green. What is the probability of red?",
+   "numeric": {
+    "answer": 0.6,
+    "kind": "prob",
+    "mistakes": [
+     {
+      "value": 0.5,
+      "why": "Red is twice blue, and blue is three times green, so the parts are 6, 3 and 1, not 3, 2 and 1."
+     },
+     {
+      "value": 0.3,
+      "why": "That is the probability of blue. Red is twice as likely."
+     }
+    ]
+   },
+   "why": {
+    "correct": "Let green be $g$. Blue is $3g$ and red is $6g$. $10g = 1$, so $g = 0.1$ and red is $0.6$."
+   }
   }
  ]
 }

@@ -585,6 +585,32 @@
      "The 6 meters back come after 30 meters forward; she is still ahead of where she began."
     ]
    }
+  },
+  {
+   "id": "calc-accumulation-of-change-17",
+   "type": "numeric",
+   "unit": "unit-6",
+   "topic": "accumulation-of-change",
+   "practice": "1.E",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Water enters a tank at 6 gallons per minute for 4 minutes, then the rate drops steadily in a straight line to 0 over the next 6 minutes. How many gallons enter in the 10 minutes?",
+   "numeric": {
+    "answer": 42,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "That keeps the rate at 6 for all 10 minutes. After $t = 4$ the region is a triangle with area $\\frac{1}{2} \\cdot 6 \\cdot 6$."
+     },
+     {
+      "value": 24,
+      "why": "That is only the first 4 minutes. Add the area of the triangle from $t = 4$ to $t = 10$."
+     }
+    ]
+   },
+   "why": {
+    "correct": "The area under the rate graph is a rectangle plus a triangle: $6 \\cdot 4 + \\frac{1}{2} \\cdot 6 \\cdot 6 = 24 + 18 = 42$ gallons."
+   }
   }
  ]
 }

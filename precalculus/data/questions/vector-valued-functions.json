@@ -469,6 +469,32 @@
    "why": {
     "correct": "Positions, then their difference, then divide by the elapsed time, then read each component with its units."
    }
+  },
+  {
+   "id": "pcalc-vector-valued-functions-17",
+   "type": "single",
+   "unit": "unit-4",
+   "topic": "vector-valued-functions",
+   "practice": "3.A",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A particle's position is $p(t) = \\left\\langle t^2 - 4t, 3t \\right\\rangle$. At which time is it directly above its position at $t = 1$?",
+   "options": [
+    "$t = 5$",
+    "$t = 4$",
+    "$t = 2$",
+    "$t = 3$"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Directly above means the same $x$ and a larger $y$. $t^2 - 4t = -3$ gives $t = 1$ or $t = 3$, and $y(3) = 9 > y(1) = 3$.",
+    "options": [
+     "$x(5) = 5$, which is not equal to $x(1) = -3$.",
+     "$x(4) = 0$, but $x(1) = -3$, so the points are not on one vertical line.",
+     "$x(2) = -4$ is the smallest $x$, not equal to $x(1) = -3$.",
+     "Correct: $9 - 12 = -3 = 1 - 4$, and $y$ is larger."
+    ]
+   }
   }
  ]
 }

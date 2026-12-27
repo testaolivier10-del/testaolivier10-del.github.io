@@ -789,6 +789,32 @@
    "why": {
     "correct": "Active, silent, active: the allele changes state with the sex of each parent who passes it on, while its sequence stays the same."
    }
+  },
+  {
+   "id": "gen-genomic-imprinting-21",
+   "type": "single",
+   "unit": "sex-linkage",
+   "topic": "genomic-imprinting",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A gene is expressed only from the copy inherited from the father. A man has a broken copy of it on the chromosome from his mother and a normal copy from his father, and he is healthy. What fraction of his children could be affected?",
+   "options": [
+    "All, since they all inherit from their father",
+    "Half of the sons only",
+    "Half, whatever their sex",
+    "None, since he is healthy himself"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Imprints are reset in each generation. The broken copy did nothing when it came from his mother, but he passes it on as the paternal copy, the only one that is expressed.",
+    "options": [
+     "Half receive his normal chromosome instead.",
+     "Imprinting depends on the parent's sex, not the child's.",
+     "Right: half get the broken copy, now from their father.",
+     "He is healthy because his silent copy is the broken one. His children would inherit it from their father."
+    ]
+   }
   }
  ]
 }

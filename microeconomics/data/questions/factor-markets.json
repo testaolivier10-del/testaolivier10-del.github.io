@@ -710,6 +710,45 @@
      "The lower price lowers the revenue from every worker's output."
     ]
    }
+  },
+  {
+   "id": "mic-factor-markets-21",
+   "type": "numeric",
+   "unit": "unit-5",
+   "topic": "factor-markets",
+   "practice": "1.C",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A firm sells its product in a competitive market. The fourth worker raises output from 60 to 75 units a day and has an MRP of \\$45. What is the product's price, in dollars?",
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      45,
+      {
+       "fn": "sub",
+       "args": [
+        75,
+        60
+       ]
+      }
+     ]
+    },
+    "unit": "$",
+    "mistakes": [
+     {
+      "value": 0.6,
+      "why": "That divides by the total output of 75. Use the marginal product, 15."
+     },
+     {
+      "value": 675,
+      "why": "That multiplies MRP by marginal product. Divide instead."
+     }
+    ]
+   },
+   "why": {
+    "correct": "Marginal product: $75 - 60 = 15$ units. $\\text{MRP} = \\text{MP} \\times P$, so $P = \\frac{45}{15} = 3$ dollars."
+   }
   }
  ]
 }

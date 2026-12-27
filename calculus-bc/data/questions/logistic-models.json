@@ -508,6 +508,32 @@
    "why": {
     "correct": "For $y > 7$ the rate is negative, so $y$ decreases toward the carrying capacity 7."
    }
+  },
+  {
+   "id": "cbc-logistic-models-17",
+   "type": "single",
+   "unit": "unit-7",
+   "topic": "logistic-models",
+   "practice": "2.B",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A population follows $\\frac{dP}{dt} = 0.4P\\left(1 - \\frac{P}{600}\\right)$ with $P(0) = 100$. How fast is it growing at the moment its growth is fastest?",
+   "options": [
+    "300 per unit of time",
+    "60 per unit of time",
+    "240 per unit of time",
+    "120 per unit of time"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Growth is fastest at half the carrying capacity, $P = 300$, which the population passes on its way up from 100. There $\\frac{dP}{dt} = 0.4(300)\\left(\\frac{1}{2}\\right) = 60$.",
+    "options": [
+     "300 is the population when growth is fastest, not the rate of growth.",
+     "Correct: $0.4 \\cdot 300 \\cdot \\frac{1}{2}$.",
+     "This is $0.4 \\cdot 600$. At $P = 600$ the growth rate is 0.",
+     "This leaves out the factor $1 - \\frac{300}{600} = \\frac{1}{2}$."
+    ]
+   }
   }
  ]
 }

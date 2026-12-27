@@ -463,6 +463,36 @@
      "It does, with a Riemann sum of $\\frac{1}{2}r^2$, as for any definite integral."
     ]
    }
+  },
+  {
+   "id": "cbc-polar-area-17",
+   "type": "numeric",
+   "unit": "unit-9",
+   "topic": "polar-area",
+   "practice": "1.E",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Find the area enclosed by one petal of $r = 4\\cos(2\\theta)$. Give the exact value.",
+   "numeric": {
+    "answer": "2pi",
+    "mistakes": [
+     {
+      "value": "8pi",
+      "why": "That is all four petals. One petal is a quarter of it."
+     },
+     {
+      "value": "4pi",
+      "why": "Keep the $\\frac{1}{2}$ in $\\frac{1}{2}\\int r^2\\,d\\theta$."
+     },
+     {
+      "value": "pi",
+      "why": "That is half a petal, from 0 to $\\frac{\\pi}{4}$. Double it."
+     }
+    ]
+   },
+   "why": {
+    "correct": "One petal runs from $\\theta = -\\frac{\\pi}{4}$ to $\\frac{\\pi}{4}$: $\\frac{1}{2}\\int 16\\cos^2(2\\theta)\\,d\\theta = 4\\int_{-\\pi/4}^{\\pi/4} (1 + \\cos 4\\theta)\\,d\\theta = 4 \\cdot \\frac{\\pi}{2} = 2\\pi$."
+   }
   }
  ]
 }

@@ -539,6 +539,33 @@
    "correct": [
     0
    ]
+  },
+  {
+   "id": "stat-two-categorical-summaries-17",
+   "type": "numeric",
+   "unit": "unit-2",
+   "topic": "two-categorical-summaries",
+   "practice": "3.B",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Of 200 students, 80 play a sport. Of those who play, 50% have a job. Of those who do not play, 25% have a job. Among students with a job, what proportion play a sport? Give three decimal places.",
+   "numeric": {
+    "answer": 0.5714285714285714,
+    "kind": "prob",
+    "mistakes": [
+     {
+      "value": 0.5,
+      "why": "That is the proportion of players who have a job. The question starts from students with a job."
+     },
+     {
+      "value": 0.2,
+      "why": "That divides by all 200 students. Divide by the 70 who have a job."
+     }
+    ]
+   },
+   "why": {
+    "correct": "With a job: $0.50 \\times 80 = 40$ who play and $0.25 \\times 120 = 30$ who do not, 70 in all. $\\frac{40}{70} \\approx 0.571$."
+   }
   }
  ]
 }

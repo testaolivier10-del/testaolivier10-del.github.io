@@ -613,6 +613,45 @@
    "why": {
     "correct": "Divide the largest city by the rank: 12, 12/2 = 6, 12/3 = 4, 12/4 = 3 million."
    }
+  },
+  {
+   "id": "hug-city-size-distribution-16",
+   "type": "numeric",
+   "unit": "unit-6",
+   "topic": "city-size-distribution",
+   "practice": "3.C",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a country that follows the rank-size rule, the third-largest city has 2,400,000 people. How many people would the sixth-largest city have?",
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2400000,
+        3
+       ]
+      },
+      6
+     ]
+    },
+    "unit": "people",
+    "mistakes": [
+     {
+      "value": 7200000,
+      "why": "That is the largest city. Divide it by the rank, 6."
+     },
+     {
+      "value": 400000,
+      "why": "Dividing 2,400,000 by 6 treats the third city as the largest. Find the largest city first."
+     }
+    ]
+   },
+   "why": {
+    "correct": "The largest city has $2{,}400{,}000 \\times 3 = 7{,}200{,}000$ people. The sixth has $\\frac{7{,}200{,}000}{6} = 1{,}200{,}000$."
+   }
   }
  ]
 }

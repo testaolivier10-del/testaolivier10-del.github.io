@@ -556,5 +556,42 @@
         "High hydrostatic pressure would oppose uptake. Peritubular blood has already lost pressure through the afferent and efferent arterioles."
       ]
     }
+  },
+  {
+    "id": "anp-tubular-transport-21",
+    "type": "predict",
+    "level": "analyze",
+    "diff": 3,
+    "core": [
+      "mass-balance",
+      "gradients"
+    ],
+    "predictLevel": 3,
+    "q": "A drug blocks the sodium-potassium-chloride carrier in the thick ascending limb. Predict how each quantity changes.",
+    "variables": [
+      {
+        "name": "Salt concentration of the medulla",
+        "answer": "down",
+        "why": "The carrier is what loads salt into the medulla."
+      },
+      {
+        "name": "Volume of urine",
+        "answer": "up",
+        "why": "With a weaker gradient, the collecting duct reclaims less water."
+      },
+      {
+        "name": "Potassium lost in the urine",
+        "answer": "up",
+        "why": "More sodium reaches the later tubule, where it is exchanged for potassium."
+      },
+      {
+        "name": "Glucose in the urine",
+        "answer": "none",
+        "why": "Glucose is reabsorbed earlier, in the proximal tubule."
+      }
+    ],
+    "why": {
+      "correct": "Some water pills work this way. They wash out the medullary gradient, so the kidney cannot concentrate urine well, and potassium is lost along the way."
+    }
   }
 ]

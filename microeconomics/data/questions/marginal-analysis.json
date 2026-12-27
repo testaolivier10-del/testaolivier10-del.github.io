@@ -659,6 +659,44 @@
      "The ticket cannot be resold."
     ]
    }
+  },
+  {
+   "id": "mic-marginal-analysis-20",
+   "type": "numeric",
+   "unit": "unit-1",
+   "topic": "marginal-analysis",
+   "practice": "2.C",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Sam's total benefit from 1, 2, 3 and 4 hours of tennis is \\$20, \\$34, \\$43 and \\$47. Each hour costs \\$8. How many hours should he play?",
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        1,
+        1
+       ]
+      },
+      1
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "Total benefit is highest at 4 hours, but the fourth hour adds \\$4 and costs \\$8."
+     },
+     {
+      "value": 1,
+      "why": "The first hour adds the most, but the second and third also add more than \\$8."
+     }
+    ]
+   },
+   "why": {
+    "correct": "Marginal benefits are 20, 14, 9 and 4 dollars. The third hour is worth \\$9 against a cost of \\$8, but the fourth is worth only \\$4."
+   }
   }
  ]
 }

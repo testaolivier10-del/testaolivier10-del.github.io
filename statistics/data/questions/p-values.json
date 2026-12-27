@@ -838,6 +838,32 @@
      "A p-value is compared with $\\alpha$, chosen in advance, not with 0.5."
     ]
    }
+  },
+  {
+   "id": "stat-p-values-18",
+   "type": "single",
+   "unit": "unit-3",
+   "topic": "p-values",
+   "practice": "4.F",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A test of $H_0: \\mu = 50$ against $H_a: \\mu \\ne 50$ gives a $p$-value of 0.03. Which statement interprets it correctly?",
+   "options": [
+    "If $\\mu \\ne 50$, this result would happen 3% of the time",
+    "There is a 0.03 probability that $\\mu$ is equal to 50",
+    "There is a 0.97 probability that the alternative is true",
+    "If $\\mu = 50$, a result at least this extreme has probability 0.03"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A $p$-value is a conditional probability: the chance of a statistic at least as extreme as the one observed, given that $H_0$ is true. A small one is evidence against $H_0$.",
+    "options": [
+     "The $p$-value is computed assuming $H_0$, not $H_a$.",
+     "$\\mu$ is a fixed number, and the $p$-value assumes $H_0$ rather than judging its chance.",
+     "A $p$-value is not the probability of either hypothesis.",
+     "Right: the $p$-value assumes $H_0$ is true."
+    ]
+   }
   }
  ]
 }

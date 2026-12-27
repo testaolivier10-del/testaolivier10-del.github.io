@@ -565,6 +565,32 @@
      "An asymptote means unbounded outputs, not outputs heading to 2."
     ]
    }
+  },
+  {
+   "id": "calc-limits-from-plots-17",
+   "type": "single",
+   "unit": "unit-1",
+   "topic": "limits-from-plots",
+   "practice": "2.C",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The graphs of $f$ and $g$ both jump at $x = 2$. From the left, $f$ approaches 5 and $g$ approaches 1. From the right, $f$ approaches 1 and $g$ approaches 5. What is $\\lim_{x \\to 2} \\left(f(x) + g(x)\\right)$?",
+   "options": [
+    "It cannot be found without $f(2)$ and $g(2)$",
+    "It does not exist, because $f$ and $g$ have no limit",
+    "6, even though neither function has a limit there",
+    "5, because that is the larger of the two values"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Left side: $5 + 1 = 6$. Right side: $1 + 5 = 6$. Both sides agree, so the limit of the sum is 6.",
+    "options": [
+     "A limit does not depend on the values at the point.",
+     "The sum law needs both limits, but the sum can still have one. Check each side.",
+     "Correct: the sum approaches $5 + 1$ from the left and $1 + 5$ from the right.",
+     "Add the values approached on the same side: $5 + 1$ and $1 + 5$."
+    ]
+   }
   }
  ]
 }

@@ -684,6 +684,26 @@
     "The digit 0 should have been counted as a success, too"
    ],
    "correct": 1
+  },
+  {
+   "id": "stat-simulation-17",
+   "type": "order",
+   "unit": "unit-2",
+   "topic": "simulation",
+   "practice": "3.C",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A basketball player makes 70% of free throws. Put the steps for simulating the chance that she makes 8 or more of 10 in order.",
+   "options": [
+    "Let digits 0 to 6 stand for a make and 7 to 9 for a miss",
+    "Read 10 random digits as one set of 10 shots",
+    "Record whether the set has 8 or more makes",
+    "Repeat for many sets of 10 digits",
+    "Divide the number of sets with 8 or more makes by the number of sets"
+   ],
+   "why": {
+    "correct": "Assign digits that match the probability, carry out one trial, record the result, repeat many times, then use the proportion of successes as the estimate."
+   }
   }
  ]
 }

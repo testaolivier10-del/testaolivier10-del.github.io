@@ -82,6 +82,16 @@ measured, what was fixed and what is still open, so a later session can carry on
   Test: `scripts/test/tools-no-repeat.test.mjs`. Not covered: the two tools with their own loops
   (`chem/assets/tools/units-sig-figs.js`, `physics/assets/tools/free-body-diagrams.js`).
 
+## Added 2026-12-26 (owner: more practice questions in all courses, mixed types and difficulties)
+
+332 new questions: 289 in the fourteen topic-file courses, 20 NREMT, 23 organic chemistry. Aim: the gaps, not volume.
+210 topics had no hard (diff 3) question; now every topic in the fourteen courses has one. AP® Microeconomics and AP®
+Psychology had about 20 easy items each and got 20 more. Types: single, numeric, select-all, order, predict,
+write-an-expression, vignette, find-the-error, and NREMT table and drag-and-drop.
+Checked: each course's content and ordering check, the graders on every key and mistake, the symbolic math recomputed,
+and each new stem compared with the others in its topic (18 near repeats replaced or reworked). NOT done: a second, independent
+accuracy read. `practice` (science practice) tags follow the topic's usual tag for that item type.
+
 ## Live data (2026-11-06)
 
 About 576 answers in total since 2026-10-20 (owner's signed-in browsers excluded): AP® Biology 387 (330 of them on

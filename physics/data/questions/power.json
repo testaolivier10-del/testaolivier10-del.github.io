@@ -464,6 +464,35 @@
    "why": {
     "correct": "P = W/Δt, so W = PΔt = (60. W)(120 s) = 7200 J = 7.2 × 10³ J. A watt is a joule per second, so the time must be in seconds."
    }
+  },
+  {
+   "id": "phys-power-17",
+   "type": "numeric",
+   "unit": "unit-3",
+   "topic": "power",
+   "practice": "2.B",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A 1,000 kg car drives up a hill at a steady 20 m/s, gaining 1.0 m of height for every 10 m of road. Friction and air drag total 500 N. What power must the engine deliver, in kilowatts?",
+   "numeric": {
+    "answer": 30,
+    "tol": 1,
+    "unit": "kW",
+    "sigfigs": 2,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "Value: that covers only the drag. The car also gains gravitational energy as it climbs."
+     },
+     {
+      "value": 20,
+      "why": "Value: that covers only the climb. Add 500 N × 20 m/s = 10 kW for the drag."
+     }
+    ]
+   },
+   "why": {
+    "correct": "Height gained each second: 20 × 0.10 = 2.0 m. Against gravity: 1,000 kg × 9.8 m/s² × 2.0 m/s = 19.6 kW. Against drag: 500 N × 20 m/s = 10 kW. Total: 29.6 kW, about 30 kW."
+   }
   }
  ]
 }

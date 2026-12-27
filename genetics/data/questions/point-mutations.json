@@ -769,6 +769,32 @@
     },
     "model": "Seven is not a multiple of 3, so the codons after the deletion are read in a new frame. The protein ends at the first stop codon in the new frame."
    }
+  },
+  {
+   "id": "gen-point-mutations-21",
+   "type": "single",
+   "unit": "mutation-repair-cancer",
+   "topic": "point-mutations",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two mutations hit the same gene. One changes a single base near the start and creates a stop codon. The other deletes three bases in a row near the end. Which is more likely to destroy the protein's function?",
+   "options": [
+    "Neither, because each changes only one gene",
+    "The deletion, because it removes more bases",
+    "The new stop codon, because most of the protein is missing",
+    "The deletion, because it shifts the reading frame"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A nonsense mutation near the start cuts the protein short. A deletion of three bases removes about one amino acid, which may or may not matter.",
+    "options": [
+     "One gene is enough to lose the function of its protein.",
+     "What matters is the effect on the protein, not the number of bases.",
+     "Right: an early nonsense mutation leaves a short fragment.",
+     "Three bases are one codon's worth, so the frame after them is kept."
+    ]
+   }
   }
  ]
 }

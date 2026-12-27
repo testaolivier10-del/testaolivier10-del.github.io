@@ -787,6 +787,63 @@
      }
     ]
    }
+  },
+  {
+   "id": "env-human-population-19",
+   "type": "numeric",
+   "unit": "unit-3",
+   "topic": "human-population",
+   "practice": "6.C",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A country of 25 million has a birth rate of 30 per 1,000 and a death rate of 10 per 1,000. Each year 125,000 more people leave than arrive. What is its yearly growth rate, in percent?",
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          30,
+          10
+         ]
+        },
+        10
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          125000,
+          25000000
+         ]
+        },
+        100
+       ]
+      }
+     ]
+    },
+    "unit": "%",
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is natural increase only. Subtract the 0.5% lost to migration."
+     },
+     {
+      "value": 2.5,
+      "why": "More people leave than arrive, so migration is subtracted, not added."
+     }
+    ]
+   },
+   "why": {
+    "correct": "Natural increase: (30 − 10) ÷ 10 = 2.0%. Net migration: −125,000 ÷ 25,000,000 = −0.5%. Growth: 2.0 − 0.5 = 1.5%."
+   }
   }
  ]
 }
