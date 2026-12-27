@@ -1,0 +1,59 @@
+<p>A sprinter's leg muscle can run down its ATP in seconds, yet it keeps contracting. Much of the refill comes from five reactions that need no oxygen and no membrane. They are the <b>payoff phase</b>, steps 6 to 10 of glycolysis. Every step here happens twice for each glucose, because the preparatory phase made two GAP.</p>
+
+<h2>The five steps</h2>
+<figure id="fig-steps" data-fig="glycolysis-payoff-steps"><figcaption>BPG is bisphosphoglycerate, PG is phosphoglycerate and PEP is phosphoenolpyruvate. Colors match the carbon numbers of the three carbon unit.</figcaption></figure>
+<table class="compare">
+<thead><tr><th>Step</th><th>Enzyme</th><th>What changes</th><th>Δ<i>G</i>′° (kJ/mol)</th></tr></thead>
+<tbody>
+<tr><th>6</th><td>Glyceraldehyde 3-phosphate dehydrogenase (GAPDH)</td><td>Oxidation; phosphate is added; NADH forms</td><td>+6.3</td></tr>
+<tr><th>7</th><td>Phosphoglycerate kinase</td><td>Phosphate to ADP: ATP</td><td>−18.5</td></tr>
+<tr><th>8</th><td>Phosphoglycerate mutase</td><td>Phosphate moves from C3 to C2</td><td>+4.4</td></tr>
+<tr><th>9</th><td>Enolase</td><td>Water leaves: PEP</td><td>+7.5</td></tr>
+<tr><th>10</th><td>Pyruvate kinase</td><td>Phosphate to ADP: ATP and pyruvate</td><td>−31.4</td></tr>
+</tbody>
+</table>
+<p>The value for enolase differs between textbooks, from about +2 to about +8 kJ/mol. The story does not change: the step is close to equilibrium in cells.</p>
+
+<h2>Step 6: an oxidation that pays for a phosphate</h2>
+<p>Turning an aldehyde into an acid releases a lot of free energy. If that happened in open water, the energy would be lost as heat. <b>GAPDH</b> keeps it. A cysteine in the active site holds the carbon while its electrons go to NAD<sup>+</sup>. The result is a thioester, a bond between carbon and sulfur that is rich in energy. Then phosphate, taken from the solution, pushes the cysteine off.</p>
+<figure id="fig-gapdh" data-fig="glycolysis-payoff-gapdh"><figcaption>R is the rest of the molecule. The energy of the oxidation passes to the thioester (red) and then to the new phosphate bond.</figcaption></figure>
+<p>The product, 1,3-bisphosphoglycerate, has one ordinary phosphate and one it gives away easily.</p>
+
+<h2>Steps 7 and 10: ATP without a membrane</h2>
+<p>Moving a phosphate straight from a metabolite to ADP is <b>substrate-level phosphorylation</b>. It works when the donor releases more free energy than ATP does (30.5 kJ/mol under standard conditions).</p>
+<ul>
+<li><b>Phosphoglycerate kinase</b> uses 1,3-bisphosphoglycerate. The enzyme is named for the reverse reaction, which it also carries out.</li>
+<li><b>Pyruvate kinase</b> uses PEP. Without its phosphate, PEP is free to turn into the much more stable keto form of pyruvate, and that makes the step one way in cells.</li>
+</ul>
+<p>Between them, the mutase and <b>enolase</b> change a molecule with a poor phosphate to give, 3-phosphoglycerate, into one with an excellent one. Nothing is added except a shift in place and the loss of water.</p>
+<p>Fluoride blocks <b>enolase</b>. Hospital tubes for blood glucose often contain it, because blood cells left in the tube would otherwise go on using up the glucose before the test is run.</p>
+<div class="worked">
+<p><b>Worked problem: does step 7 really pull step 6?</b> Find Δ<i>G</i>′° and <i>K</i><sub>eq</sub> for the two together at 25 °C.</p>
+<p><b>1. Add.</b> 1,3-Bisphosphoglycerate is made and then used, so it cancels: $6.3 - 18.5 = -12.2$ kJ/mol.</p>
+<p><b>2. Turn it into a constant.</b> $K_{eq} = e^{12.2/2.479} = 137$.</p>
+<p><b>3. Read it.</b> Alone, step 6 favors GAP ($K_{eq} = 0.08$). With step 7 behind it, the pair favors products strongly.</p>
+</div>
+
+<h2>The balance sheet</h2>
+<p>Glucose + 2 ADP + 2 P<sub>i</sub> + 2 NAD<sup>+</sup> → 2 pyruvate + 2 ATP + 2 NADH + 2 H<sup>+</sup> + 2 H<sub>2</sub>O.</p>
+<div class="worked">
+<p><b>Worked problem: arsenate.</b> Arsenate looks like phosphate and takes its place at step 6. The product falls apart in water to 3-phosphoglycerate. What is the net yield for each glucose?</p>
+<p><b>1. Spent.</b> 2 ATP, as usual.</p>
+<p><b>2. Step 6.</b> The oxidation still happens: 2 NADH.</p>
+<p><b>3. Step 7.</b> There is no phosphate to pass on: 0 ATP.</p>
+<p><b>4. Step 10.</b> Carbon still reaches PEP: 2 ATP.</p>
+<p><b>5. Net.</b> −2 + 0 + 2 = 0 ATP. The pathway runs and the cell gains nothing, which is part of why arsenate is a poison.</p>
+</div>
+
+<p>Red blood cells have no mitochondria, so these four ATP are all they make. People born with too little working pyruvate kinase make less, their red cells break down early, and anemia follows. The products before the block pile up as well, 2,3-bisphosphoglycerate among them. It loosens the grip of hemoglobin on oxygen, which partly makes up for the lost cells.</p>
+
+<h2>Finishing the carbon trace</h2>
+<p>The aldehyde of GAP becomes the carboxylate of pyruvate. The end with the phosphate becomes the methyl group. So C3 and C4 of glucose give the carboxylate, C2 and C5 the keto carbon, and C1 and C6 the methyl. You will need this again as soon as pyruvate loses a carbon.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Forgetting to double.</b> Yields for one GAP are half the yields for one glucose.</li>
+<li><b>Thinking step 6 uses ATP.</b> Its phosphate comes from the solution.</li>
+<li><b>Reading the names of kinases as directions.</b> Both kinases here make ATP.</li>
+<li><b>Losing the NAD<sup>+</sup>.</b> The cell has little of it. If NADH is not turned back, step 6 stops. That is the next topic.</li>
+</ul>

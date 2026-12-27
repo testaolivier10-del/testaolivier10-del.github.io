@@ -1,0 +1,745 @@
+{
+ "stimuli": {
+  "glycolysis-payoff-s1": {
+   "kind": "quantitative",
+   "title": "Three poisons in a cell extract",
+   "text": "An extract holds all the enzymes of glycolysis with plenty of ATP, ADP, phosphate and NAD<sup>+</sup>. Each run gets a different poison. A steady run turns glucose over until the poison stops it, and the results are given for each glucose used.",
+   "invented": true,
+   "table": {
+    "caption": "Result for each glucose (invented data for practice)",
+    "cols": [
+     "Run",
+     "Net ATP",
+     "NADH",
+     "Pyruvate"
+    ],
+    "rows": [
+     [
+      "No poison",
+      "+2",
+      "2",
+      "2"
+     ],
+     [
+      "Poison 1",
+      "−2",
+      "0",
+      "0"
+     ],
+     [
+      "Poison 2",
+      "0",
+      "2",
+      "0"
+     ],
+     [
+      "Poison 3",
+      "0",
+      "2",
+      "2"
+     ]
+    ]
+   }
+  },
+  "glycolysis-payoff-s2": {
+   "kind": "quantitative",
+   "title": "Standard free energies of the payoff phase",
+   "text": "Values are for one three carbon unit, at pH 7 and 25 °C.",
+   "source": "Published standard transformed values, rounded; the value for enolase differs between sources (about +2 to +8)",
+   "table": {
+    "caption": "Payoff steps",
+    "cols": [
+     "Step",
+     "Enzyme",
+     "Δ<i>G</i>′° (kJ/mol)"
+    ],
+    "rows": [
+     [
+      "6",
+      "GAPDH",
+      "+6.3"
+     ],
+     [
+      "7",
+      "Phosphoglycerate kinase",
+      "−18.5"
+     ],
+     [
+      "8",
+      "Phosphoglycerate mutase",
+      "+4.4"
+     ],
+     [
+      "9",
+      "Enolase",
+      "+7.5"
+     ],
+     [
+      "10",
+      "Pyruvate kinase",
+      "−31.4"
+     ]
+    ]
+   }
+  },
+  "glycolysis-payoff-s3": {
+   "kind": "quantitative",
+   "title": "Watching NADH form",
+   "text": "A cuvette with a 1.00 cm path holds a little glucose and an extract that carries it as far as 3-phosphoglycerate. NADH absorbs at 340 nm with ε = 6220 M<sup>−1</sup> cm<sup>−1</sup>. NAD<sup>+</sup> does not.",
+   "invented": true,
+   "table": {
+    "caption": "Absorbance over time (invented data for practice)",
+    "cols": [
+     "Time (min)",
+     "Absorbance at 340 nm"
+    ],
+    "rows": [
+     [
+      "0",
+      "0.040"
+     ],
+     [
+      "1",
+      "0.164"
+     ],
+     [
+      "2",
+      "0.288"
+     ],
+     [
+      "3",
+      "0.351"
+     ],
+     [
+      "4",
+      "0.351"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-glycolysis-payoff-1",
+   "unit": "glucose-metabolism",
+   "topic": "glycolysis-payoff",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which enzyme of the payoff phase makes NADH?",
+   "options": [
+    "Glyceraldehyde 3-phosphate dehydrogenase",
+    "Phosphoglycerate kinase, the enzyme of step 7",
+    "Phosphoglycerate mutase, the enzyme of step 8",
+    "Pyruvate kinase, the enzyme of the last step"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A dehydrogenase passes electrons to a carrier such as NAD<sup>+</sup>.",
+    "options": [
+     "Right: it is the one oxidation in glycolysis.",
+     "It makes ATP, not NADH.",
+     "It moves a phosphate from C3 to C2.",
+     "It makes ATP and pyruvate."
+    ]
+   }
+  },
+  {
+   "id": "bch-glycolysis-payoff-2",
+   "unit": "glucose-metabolism",
+   "topic": "glycolysis-payoff",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which step does poison 1 block?",
+   "stimulus": "glycolysis-payoff-s1",
+   "options": [
+    "Hexokinase, step 1",
+    "GAPDH, step 6",
+    "Phosphoglycerate kinase, step 7",
+    "Pyruvate kinase, step 10"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Net −2 means the preparatory phase ran and the payoff phase did not start.",
+    "options": [
+     "Then no ATP would be spent, and the net would be 0.",
+     "Right: both ATP are spent, and nothing after GAP is made.",
+     "Then NADH would still form at step 6.",
+     "Then NADH and two ATP from step 7 would still form."
+    ]
+   }
+  },
+  {
+   "id": "bch-glycolysis-payoff-3",
+   "unit": "glucose-metabolism",
+   "topic": "glycolysis-payoff",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Poison 2 lets NADH form but not pyruvate. Which enzymes could it block?",
+   "stimulus": "glycolysis-payoff-s1",
+   "options": [
+    "Hexokinase or PFK-1",
+    "GAPDH or phosphoglycerate kinase",
+    "Aldolase or triose phosphate isomerase",
+    "Enolase or phosphoglycerate mutase"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Net 0 with no pyruvate: step 7 worked, step 10 did not. The block is between them or at step 10.",
+    "options": [
+     "Those come before NADH is made.",
+     "Blocking GAPDH stops NADH. Blocking the kinase would leave a net of −2 ATP.",
+     "Blocking aldolase stops NADH from forming at all.",
+     "Right: step 7 has made two ATP, which pays back the two spent."
+    ]
+   }
+  },
+  {
+   "id": "bch-glycolysis-payoff-4",
+   "unit": "glucose-metabolism",
+   "topic": "glycolysis-payoff",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "With poison 3, pyruvate and NADH are normal but two ATP are missing. What does it do?",
+   "stimulus": "glycolysis-payoff-s1",
+   "options": [
+    "It blocks pyruvate kinase, so PEP piles up in the extract",
+    "It stops both kinases of the preparatory phase from using ATP",
+    "It takes the place of phosphate at step 6 and gives a product that falls apart",
+    "It keeps NADH from leaving GAPDH, so each enzyme molecule works a single time"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Carbon and electrons flow as usual, but the phosphate on C1 is lost to water before phosphoglycerate kinase can use it.",
+    "options": [
+     "Then no pyruvate would form.",
+     "Then no NADH or pyruvate would form.",
+     "Right: arsenate does this. Step 7 has nothing to pass to ADP, but carbon still flows.",
+     "Then there would be far less than 2 NADH for each glucose."
+    ]
+   }
+  },
+  {
+   "id": "bch-glycolysis-payoff-5",
+   "unit": "glucose-metabolism",
+   "topic": "glycolysis-payoff",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Predict the net ATP for each glucose if poisons 2 and 3 are added together.",
+   "stimulus": "glycolysis-payoff-s1",
+   "why": {
+    "correct": "Two ATP are spent. Poison 3 removes the two of step 7, and poison 2 stops carbon before step 10. Net −2."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      -2,
+      0,
+      0
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "Each poison alone gives 0 for a different reason: one loses step 10, the other loses step 7. Together they lose both."
+     },
+     {
+      "value": 2,
+      "why": "Both poisons take ATP away, so the net must fall."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-glycolysis-payoff-6",
+   "unit": "glucose-metabolism",
+   "topic": "glycolysis-payoff",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is Δ<i>G</i>′° for steps 6 and 7 taken together?",
+   "stimulus": "glycolysis-payoff-s2",
+   "why": {
+    "correct": "$6.3 + (-18.5) = -12.2$ kJ/mol. The unfavorable oxidation is pulled along by the ATP step."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      6.3,
+      -18.5
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "value": 24.8,
+      "why": "The second value is negative, so it is taken away, not added."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-glycolysis-payoff-7",
+   "unit": "glucose-metabolism",
+   "topic": "glycolysis-payoff",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "ATP hydrolysis has a Δ<i>G</i>′° of −30.5 kJ/mol. What is Δ<i>G</i>′° for the hydrolysis of PEP?",
+   "stimulus": "glycolysis-payoff-s2",
+   "why": {
+    "correct": "Step 10 is PEP hydrolysis (<i>x</i>) plus making ATP (+30.5). $x + 30.5 = -31.4$, so $x = -61.9$ kJ/mol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      -31.4,
+      -30.5
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        -31.4,
+        -30.5
+       ]
+      },
+      "why": "Making ATP costs +30.5, so hydrolysis of PEP must release that much more than step 10 does."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-glycolysis-payoff-8",
+   "unit": "glucose-metabolism",
+   "topic": "glycolysis-payoff",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does PEP release so much more free energy than 2-phosphoglycerate when its phosphate is removed?",
+   "stimulus": "glycolysis-payoff-s2",
+   "options": [
+    "PEP holds two phosphates, and 2-phosphoglycerate holds one",
+    "Without the phosphate, PEP can change into the stable keto form of pyruvate",
+    "PEP has one more carbon than 2-phosphoglycerate, so there is more of it to break down",
+    "Enolase adds energy to PEP by using an ATP"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Taking off the phosphate frees the enol, which quickly becomes pyruvate. That second change supplies most of the push.",
+    "options": [
+     "Both have one phosphate.",
+     "Right: the phosphate held it in the enol form.",
+     "Both have three carbons.",
+     "Enolase uses no ATP. It takes away water."
+    ]
+   }
+  },
+  {
+   "id": "bch-glycolysis-payoff-9",
+   "unit": "glucose-metabolism",
+   "topic": "glycolysis-payoff",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Steps 8 and 9 together turn 3-phosphoglycerate into PEP. With the values in the table, how many 3-phosphoglycerate are there for each PEP at equilibrium at 25 °C?",
+   "stimulus": "glycolysis-payoff-s2",
+   "why": {
+    "correct": "$4.4 + 7.5 = 11.9$ kJ/mol, so $K_{eq} = e^{-11.9/2.479} = 0.0082$. That is 1 PEP for about 120 of the other."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      {
+       "fn": "keq",
+       "args": [
+        11.9
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "keq",
+       "args": [
+        11.9
+       ]
+      },
+      "why": "That is PEP over 3-phosphoglycerate. Turn it over."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        {
+         "fn": "keq",
+         "args": [
+          7.5
+         ]
+        }
+       ]
+      },
+      "why": "That covers the enolase step. Add the mutase step first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-glycolysis-payoff-10",
+   "unit": "glucose-metabolism",
+   "topic": "glycolysis-payoff",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the concentration of NADH made by the end?",
+   "stimulus": "glycolysis-payoff-s3",
+   "why": {
+    "correct": "The change is 0.311. $\\frac{0.311}{6220} = 5.0 \\times 10^{-5}$ M, which is 50 µM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000000.0,
+      {
+       "fn": "beerLambert",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          0.351,
+          0.04
+         ]
+        },
+        6220,
+        1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "µM",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000000.0,
+        {
+         "fn": "beerLambert",
+         "args": [
+          0.351,
+          6220,
+          1
+         ]
+        }
+       ]
+      },
+      "why": "Take away the 0.040 that was there at the start."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-glycolysis-payoff-11",
+   "unit": "glucose-metabolism",
+   "topic": "glycolysis-payoff",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What concentration of glucose was in the cuvette at the start, if all of it was used?",
+   "stimulus": "glycolysis-payoff-s3",
+   "why": {
+    "correct": "Each glucose gives 2 GAP and so 2 NADH: $\\frac{50}{2} = 25$ µM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1000000.0,
+        {
+         "fn": "beerLambert",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            0.351,
+            0.04
+           ]
+          },
+          6220,
+          1
+         ]
+        }
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "µM",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000000.0,
+        {
+         "fn": "beerLambert",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            0.351,
+            0.04
+           ]
+          },
+          6220,
+          1
+         ]
+        }
+       ]
+      },
+      "why": "That is the NADH. Each glucose makes two of them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-glycolysis-payoff-12",
+   "unit": "glucose-metabolism",
+   "topic": "glycolysis-payoff",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You repeat the run and leave out phosphate. What happens to the absorbance?",
+   "stimulus": "glycolysis-payoff-s3",
+   "options": [
+    "It rises to the same level at the same speed",
+    "It rises twice as high, since no phosphate is used up",
+    "It hardly rises, since GAPDH gets stuck",
+    "It falls below its starting value of 0.040"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Phosphate is a substrate of step 6. Without it, the enzyme is stuck with its product attached.",
+    "options": [
+     "GAPDH needs phosphate to finish its reaction.",
+     "Without phosphate the reaction cannot keep going.",
+     "Right: phosphate is what frees the acyl group from the enzyme.",
+     "Nothing in the cuvette uses up NADH."
+    ]
+   }
+  },
+  {
+   "id": "bch-glycolysis-payoff-13",
+   "unit": "glucose-metabolism",
+   "topic": "glycolysis-payoff",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Glucose is labeled at C1. Which carbon of pyruvate carries the label?",
+   "options": [
+    "The carboxylate carbon",
+    "The middle, keto carbon",
+    "The three carbons in equal amounts",
+    "The methyl carbon"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The aldehyde of GAP becomes the carboxylate. The phosphate end becomes the methyl group.",
+    "options": [
+     "That one comes from C3 or C4 of glucose.",
+     "That one comes from C2 or C5 of glucose.",
+     "Glycolysis does not mix the positions.",
+     "Right: C1 holds the phosphate in GAP, and that end becomes CH<sub>3</sub>."
+    ]
+   }
+  },
+  {
+   "id": "bch-glycolysis-payoff-14",
+   "unit": "glucose-metabolism",
+   "topic": "glycolysis-payoff",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Red cells can turn 1,3-bisphosphoglycerate into 2,3-bisphosphoglycerate and then 3-phosphoglycerate, which skips step 7. If 25% of it takes this side path, what is the net ATP for each glucose?",
+   "why": {
+    "correct": "$-2 + 2(0.75) + 2 = 1.5$. Step 10 still makes its two ATP."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      -2,
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        0.75
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 1.75,
+      "why": "That treats one of the two three carbon units. Both can take the side path."
+     },
+     {
+      "value": 2,
+      "why": "That is the yield with no side path. The part that skips step 7 makes no ATP there."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-glycolysis-payoff-15",
+   "unit": "glucose-metabolism",
+   "topic": "glycolysis-payoff",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A cell runs 18 glucose through glycolysis. Write the setup for the net ATP: ATP made minus ATP spent. Then give the number.",
+   "why": {
+    "correct": "$18 \\times 4 - 18 \\times 2 = 72 - 36 = 36$ ATP."
+   },
+   "setup": {
+    "answer": "18 * 4 - 18 * 2",
+    "mistakes": [
+     {
+      "expr": "18 * 2 - 18 * 2",
+      "why": "Each glucose gives 4 ATP in the payoff phase: two steps, two three carbon units."
+     },
+     {
+      "expr": "18 * 4 + 18 * 2",
+      "why": "The 2 ATP of the preparatory phase are spent, so they are taken away."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         18,
+         4
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         18,
+         2
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.01
+    }
+   }
+  },
+  {
+   "id": "bch-glycolysis-payoff-16",
+   "unit": "glucose-metabolism",
+   "topic": "glycolysis-payoff",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about substrate-level phosphorylation in glycolysis are right? Select all that apply.",
+   "options": [
+    "The phosphate goes straight from a metabolite to ADP",
+    "It needs a proton gradient across a membrane",
+    "Oxygen takes the electrons, so it stops without oxygen",
+    "It happens at two steps, and twice at each for one glucose"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Substrate-level phosphorylation needs a donor whose phosphate transfer releases more than ATP hydrolysis does.",
+    "options": [
+     "Right: 1,3-bisphosphoglycerate at step 7 and PEP at step 10.",
+     "Not right: it happens on soluble enzymes in the cytosol.",
+     "Not right: neither step uses oxygen.",
+     "Right: that is 4 ATP in all."
+    ]
+   }
+  },
+  {
+   "id": "bch-glycolysis-payoff-17",
+   "unit": "glucose-metabolism",
+   "topic": "glycolysis-payoff",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "People with too little pyruvate kinase in their red cells have high 2,3-bisphosphoglycerate there. What does that do to their hemoglobin?",
+   "options": [
+    "It holds oxygen less tightly, so tissues get more of it",
+    "It holds oxygen more tightly, so less of it reaches the tissues",
+    "It no longer binds oxygen, because its heme loses iron",
+    "Nothing, because 2,3-bisphosphoglycerate stays in the plasma"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A block near the end of the pathway raises everything before it, including the side product made from 1,3-bisphosphoglycerate.",
+    "options": [
+     "Right: products back up behind the slow step, and this one lowers oxygen affinity.",
+     "2,3-Bisphosphoglycerate favors the form with low affinity.",
+     "The heme is not changed.",
+     "It is made inside the red cell, next to hemoglobin, and binds its central cavity."
+    ]
+   }
+  }
+ ]
+}

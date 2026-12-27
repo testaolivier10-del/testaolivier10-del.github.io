@@ -1,0 +1,76 @@
+{
+ "topic": "glycolysis-payoff",
+ "hook": "At step 6 an enzyme takes a phosphate straight from the salty water of the cell and, one step later, it is part of ATP. No ATP was spent to put it there. The energy came from oxidizing an aldehyde.",
+ "prereq": [
+  {
+   "q": "How many GAP does one glucose give, and at what cost?",
+   "options": [
+    "Two, for two ATP",
+    "One, for one ATP",
+    "Two, for no ATP"
+   ],
+   "correct": 0,
+   "why": "So each step from here on happens twice, and the cell is two ATP down.",
+   "review": "glycolysis-preparatory"
+  },
+  {
+   "q": "What does NAD<sup>+</sup> do in a reaction?",
+   "options": [
+    "It takes two electrons and a proton as a hydride",
+    "It gives a phosphate to ADP",
+    "It takes oxygen from water"
+   ],
+   "correct": 0,
+   "why": "It becomes NADH and carries the electrons elsewhere.",
+   "review": "biological-redox"
+  }
+ ],
+ "figure": {
+  "figure": "glycolysis-payoff-steps",
+  "caption": "Watch the orange phosphates: two of them end up in ATP from each three carbon unit."
+ },
+ "chain": [
+  {
+   "cause": "GAPDH oxidizes the aldehyde",
+   "effect": "the energy is held in a thioester, and NADH forms"
+  },
+  {
+   "cause": "Phosphate frees the carbon from the enzyme",
+   "effect": "1,3-bisphosphoglycerate forms, with a phosphate it readily gives away"
+  },
+  {
+   "cause": "Phosphoglycerate kinase passes that phosphate on",
+   "effect": "the first ATP is made"
+  },
+  {
+   "cause": "The mutase and enolase rearrange what is left",
+   "effect": "PEP forms, held in an unstable enol shape"
+  },
+  {
+   "cause": "Pyruvate kinase takes the last phosphate",
+   "effect": "a second ATP and pyruvate are made"
+  }
+ ],
+ "ideas": [
+  "<b>Payoff for each glucose:</b> 4 ATP and 2 NADH. Net for all of glycolysis: 2 ATP and 2 NADH.",
+  "<b>Two ATP steps:</b> phosphoglycerate kinase and pyruvate kinase, both substrate-level phosphorylation.",
+  "<b>GAPDH needs NAD<sup>+</sup> and phosphate.</b> Take either away and glycolysis stops at step 6.",
+  "<b>Carbons:</b> the carboxylate of pyruvate comes from C3 and C4 of glucose, the middle from C2 and C5, the methyl from C1 and C6.",
+  "<b>One way in cells:</b> pyruvate kinase. The other four steps run near equilibrium."
+ ],
+ "misconception": {
+  "wrong": "Glycolysis makes four ATP for each glucose, so that is what the cell gains.",
+  "right": "Four are made, but two were spent in the preparatory phase. The gain is two."
+ },
+ "check": [
+  "bch-glycolysis-payoff-1",
+  "bch-glycolysis-payoff-2",
+  "bch-glycolysis-payoff-3",
+  "bch-glycolysis-payoff-4",
+  "bch-glycolysis-payoff-6",
+  "bch-glycolysis-payoff-7",
+  "bch-glycolysis-payoff-10",
+  "bch-glycolysis-payoff-14"
+ ],
+ "summary": "Two GAP become two pyruvate. GAPDH makes NADH and saves the energy of the oxidation in a phosphate bond, and two kinases pass phosphates to ADP. Four ATP are made, two were spent, and the net is two ATP and two NADH for each glucose."
+}
