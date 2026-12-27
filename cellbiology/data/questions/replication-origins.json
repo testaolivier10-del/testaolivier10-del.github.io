@@ -74,7 +74,7 @@
   "replication-origins-s3": {
    "kind": "quantitative",
    "title": "Once and only once",
-   "text": "Nuclei were followed through copying. \"Loader\" is a protein that puts MCM on origins. A group of kinases becomes active as copying starts. It switches the loader off.",
+   "text": "Nuclei were followed through copying. \"Loader\" is a protein that puts MCM on origins. A group of kinases becomes active as copying starts. It starts the origins and switches the loader off. In the last row the kinases were blocked for a short time and then allowed to work again.",
    "invented": true,
    "table": {
     "caption": "What is on origins and how much DNA there is (invented data for practice)",
@@ -104,7 +104,7 @@
       "1.0"
      ],
      [
-      "Kinases blocked halfway through",
+      "Kinases blocked for a short time, halfway through",
       "Yes",
       "Back on copied DNA",
       "2.9"
@@ -378,7 +378,7 @@
    "practice": "6",
    "level": "analyze",
    "diff": 3,
-   "q": "Why does blocking the kinases halfway through lead to 2.9 copies?",
+   "q": "Why does a short block of the kinases, halfway through, lead to 2.9 copies?",
    "stimulus": "replication-origins-s3",
    "options": [
     "Forks move faster without the kinases",
@@ -393,7 +393,7 @@
      "Speed would change how soon 2.0 is reached, not how far it goes.",
      "Then the amount would not rise above 2.0.",
      "ORC is still on the origins, and it copies nothing by itself.",
-     "Right: the loader is back on at a time when it should be off."
+     "Right: the loader works during the block. When the kinases return, the newly loaded origins start again."
     ]
    }
   },

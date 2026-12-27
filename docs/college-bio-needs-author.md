@@ -1,3 +1,4 @@
 # College biology courses: open points for a person
 - Biochemistry, kcat-efficiency: the four-enzyme kcat table names Fersht (1999) as its source. The values match a published course table, but nobody has opened the book (p. 166) to confirm them there.
 - Microbiology 10.3 `human-microbiome`: the notes say two donor-stool products were approved (2022, 2023). The first changed hands or may have since October 2025; check that both are still sold before launch.
+- Cell biology, `telomeres-telomerase`: "85 to 90% of cancers use telomerase" (older reviews) and a 2017 survey (TERT found in 73%, neither route in 22%) differ. The page gives the first figure; keep it?
