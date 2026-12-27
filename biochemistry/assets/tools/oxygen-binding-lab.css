@@ -1,0 +1,67 @@
+/* Oxygen Binding Lab (biochemistry/assets/tools/oxygen-binding-lab.js). OWNED BY THIS TOOL ONLY.
+   One color per idea: green the lungs, orange the muscle and its acid, amber BPG, purple the T state, blue the R state, red oxygen. */
+.ob-stage{display:flex;flex-direction:column;gap:8px;min-height:0;}
+.ls-root .ob-stage{flex:1;}
+.ob-stage [hidden]{display:none !important;}
+.ob-scene{position:relative;flex:1 1 auto;min-height:480px;border-radius:18px;overflow:hidden;background:#F3E3DA;font-family:var(--font-ui);}
+:root[data-theme="dark"] .ob-scene{background:#2B2321;}
+.ob-size{position:absolute;left:0;top:0;pointer-events:none;}
+.ob-cv{position:absolute;left:0;top:0;display:block;pointer-events:none;}
+.ob-bar{position:absolute;top:7px;left:12px;display:flex;gap:8px;z-index:3;}
+.ob-ions{display:flex;gap:6px;}
+.ob-b,.ob-ion{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;min-width:44px;padding:0 14px;margin:0;border:2px solid #4A5B68;border-radius:999px;background:#fff;color:#22323F;font:900 15px/1 var(--font-ui);white-space:nowrap;cursor:pointer;box-shadow:0 3px 8px rgba(11,27,51,.2);touch-action:manipulation;}
+.ob-b:hover{background:#EDF3F7;} .ob-b .tk2-i{width:18px;height:18px;} .ob-b.is-ic{padding:0;} .ob-b.is-ic span{display:none;}
+.ob-ion{padding:0 13px;}
+.ob-ion:hover{background:#F2F5F7;} .ob-ion[aria-pressed="true"]{background:#22323F;border-color:#22323F;color:#fff;}
+.ob-b:focus-visible,.ob-ion:focus-visible{outline:3px solid #0B1B33;outline-offset:2px;box-shadow:0 0 0 2px #fff;}
+/* each knob in its ion's color, on a picture that keeps light knobs in both themes */
+.ob-scene .tk2-drag{--white:#fff;--card:#fff;} .ob-scene .is-l{--cink:#11694D;} .ob-scene .is-m{--cink:#A8430C;} .ob-scene .is-b{--cink:#8A5A08;}
+:root[data-theme="dark"] .ob-scene .tk2-dot{background:#fff;} :root[data-theme="dark"] .ob-scene .tk2-groove::before{background:repeating-linear-gradient(90deg,rgba(255,255,255,.62) 0 6px,transparent 6px 10px);}
+.ob-scene .tk2-drag.is-quiet .tk2-groove::before{display:block;opacity:.6;} .ob-scene .tk2-drag.is-quiet .tk2-dot{width:20px;height:20px;background:#fff;box-shadow:0 0 0 2.5px var(--cink),0 1px 3px rgba(11,26,51,.3);}
+/* why */
+.ob-why{flex:none;min-height:43px;}
+.ob-why .tk2-cz{background:var(--cz);}
+.ob-why .is-l{--cz:#DFF3EB;--cz-ink:#11583F;} .ob-why .is-m{--cz:#FBE6DA;--cz-ink:#94390A;} .ob-why .is-h{--cz:#FBE6DA;--cz-ink:#94390A;} .ob-why .is-b{--cz:#FBEECF;--cz-ink:#6E4704;} .ob-why .is-T{--cz:#EBE2F4;--cz-ink:#4F3270;} .ob-why .is-R{--cz:#DCEEF5;--cz-ink:#1C5568;} .ob-why .is-o{--cz:#FCE3DF;--cz-ink:#A3200F;} .ob-why .is-mb{--cz:#FBE4E9;--cz-ink:#84293F;} .ob-why .is-one{--cz:#EFF3DD;--cz-ink:#4A5623;} .ob-why .is-hb{--cz:#E5EAF3;--cz-ink:#22304A;} .ob-why .is-off{--cz:#EDEFEE;--cz-ink:#3D4643;}
+:root[data-theme="dark"] .ob-why .is-l{--cz:rgba(159,224,198,.15);--cz-ink:#9FE0C6;} :root[data-theme="dark"] .ob-why .is-m{--cz:rgba(248,190,156,.15);--cz-ink:#F8BE9C;} :root[data-theme="dark"] .ob-why .is-h{--cz:rgba(248,190,156,.15);--cz-ink:#F8BE9C;} :root[data-theme="dark"] .ob-why .is-b{--cz:rgba(242,206,132,.15);--cz-ink:#F2CE84;} :root[data-theme="dark"] .ob-why .is-T{--cz:rgba(217,200,245,.15);--cz-ink:#D9C8F5;} :root[data-theme="dark"] .ob-why .is-R{--cz:rgba(166,221,238,.15);--cz-ink:#A6DDEE;} :root[data-theme="dark"] .ob-why .is-o{--cz:rgba(255,177,165,.15);--cz-ink:#FFB1A5;} :root[data-theme="dark"] .ob-why .is-mb{--cz:rgba(246,185,198,.15);--cz-ink:#F6B9C6;} :root[data-theme="dark"] .ob-why .is-one{--cz:rgba(203,216,150,.15);--cz-ink:#CBD896;} :root[data-theme="dark"] .ob-why .is-hb{--cz:rgba(220,230,245,.13);--cz-ink:#DCE6F5;} :root[data-theme="dark"] .ob-why .is-off{--cz:rgba(213,220,218,.15);--cz-ink:#D5DCDA;}
+/* Test yourself */
+.tk2-qs .ls-task-t sup{line-height:0;}
+.ob-num{display:flex;flex-direction:column;gap:5px;} .ob-lab{font:800 14px var(--font-ui);color:var(--ink);}
+.ob-in{display:flex;align-items:center;gap:9px;font:800 16px var(--font-ui);color:var(--ink);}
+.ob-in input{width:128px;min-height:46px;box-sizing:border-box;padding:6px 12px;border:2px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);font:800 18px var(--font-ui);}
+.ob-in input:focus-visible{outline:3px solid var(--cink);outline-offset:1px;} .ob-num.is-no input{border-color:var(--bad);} .ob-num.is-ok input{border-color:var(--good);opacity:1;-webkit-text-fill-color:var(--ink);}
+.ob-sg{min-height:46px;padding:0 13px;border:2px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);font:900 15px var(--font-ui);cursor:pointer;} .ob-sg:hover{background:var(--ctint);} .ob-sg:focus-visible{outline:3px solid var(--cink);outline-offset:1px;} .ob-sg[hidden]{display:none;}
+.ob-op sup,.ob-num sup,.ob-seg sup{line-height:0;font-size:.74em;}
+.ob-q,.ob-form,.ob-msg,.ob-act{display:flex;flex-direction:column;gap:12px;}
+.ob-msg:empty,.ob-act:empty,.ob-sol:empty,.ob-q:empty,.ob-below:empty{display:none;}
+.ob-below{display:flex;flex-direction:column;gap:12px;padding:6px 8px 18px;}
+.ob-seg{margin:0;padding:0;border:0;min-width:0;} .ob-seg legend{padding:0 0 4px;font:800 14px var(--font-ui);color:var(--ink);}
+.ob-segb{display:flex;border:2px solid var(--line);border-radius:14px;overflow:hidden;background:var(--white);}
+.ob-seg.is-no .ob-segb{border-color:var(--bad);} .ob-seg.is-ok .ob-segb{border-color:var(--good);}
+.ob-so{position:relative;flex:1 1 0;display:flex;align-items:center;justify-content:center;min-height:44px;padding:4px 6px;font:800 14.5px/1.15 var(--font-ui);color:var(--ink);text-align:center;cursor:pointer;}
+.ob-so + .ob-so{border-left:2px solid var(--line);}
+.ob-so input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;}
+.ob-so:hover{background:var(--ctint);}
+.ob-so:has(input:checked){background:var(--cink);color:var(--white);}
+.ob-so:has(input:focus-visible){outline:3px solid var(--cink);outline-offset:-5px;box-shadow:inset 0 0 0 3px var(--white);}
+.ob-ops{margin:0;padding:0;border:0;display:flex;flex-direction:column;gap:8px;min-width:0;}
+.ob-op{display:flex;align-items:center;gap:10px;min-height:48px;padding:7px 12px;border:2px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink);font:800 16px/1.3 var(--font-ui);cursor:pointer;}
+.ob-op small{font:700 13px var(--font-ui);color:var(--muted);margin-left:6px;}
+.ob-op:hover{border-color:var(--cink);} .ob-op:has(input:checked){border-color:var(--cink);background:var(--ctint);} .ob-op:has(input:focus-visible){outline:3px solid var(--cink);outline-offset:2px;}
+.ob-op input{flex:none;width:19px;height:19px;margin:0;accent-color:var(--cink);}
+:root[data-theme="dark"] .ob-op input{color-scheme:dark;}
+.ob-op.is-no{border-color:var(--bad);} .ob-op.is-ok{border-color:var(--good);} .ob-op.is-off{opacity:.55;cursor:default;}
+/* on a phone an answered problem keeps its tables; the verdict above them names the answer */
+.ob-below .tk2-ok-t{margin-top:4px;} .ob-below .ob-msg:has(.tk2-ok-t) ~ .ob-form .ob-ops{display:none;}
+.ob-check{align-self:flex-start;min-width:130px;} .ob-check[hidden]{display:none;}
+.ob-msg ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;} .ob-msg .tk2-ok-t{margin:0;}
+.ob-sol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px;font:600 14.5px/1.45 var(--font-ui);color:var(--ink);}
+.ob-act .tk2-btn{align-self:stretch;} .ob-quiet{background:transparent;color:var(--cink);box-shadow:inset 0 0 0 2px var(--cink);}
+.ob-tally{margin:0;font:700 13.5px var(--font-ui);color:var(--muted);text-align:center;}
+.ob-ref p{margin:0 0 10px;} .ob-ref h3{margin:16px 0 8px;}
+@media (min-width:1000px){ .ls-root .ob-scene{min-height:430px;} }
+@media (max-width:640px){
+  .ob-why{min-height:84px;}
+  .ob-scene{border-radius:14px;min-height:0;} .ob-bar{left:5px;gap:5px;} .ob-ions{gap:4px;} .ob-ion{min-width:44px;padding:0 4px;font-size:15px;} .ob-b{padding:0 12px;font-size:14px;}
+}
+@media (max-width:379px){ .ob-scene .ob-ion{padding:0 7px;font-size:13px;} .ob-scene .ob-ions{gap:3px;} .ob-scene .ob-bar{gap:4px;} .ls-root .ob-why .tk2-cz{font-size:12.5px;padding-left:6px;padding-right:6px;} .ls-root .ob-why .tk2-cause{gap:4px;} }
+@media (max-width:999.98px) and (max-height:540px) and (orientation:landscape){ .ls-root.tk2 .ls-main{display:flex;flex-direction:column;} .ls-root.tk2 .ls-dock{height:auto;} }
