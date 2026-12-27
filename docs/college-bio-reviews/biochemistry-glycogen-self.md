@@ -19,5 +19,5 @@ Open points
 - Cost of storage: we count one ATP for remaking UTP and none for splitting pyrophosphate. Some courses count it differently.
 - Type numbers after VII differ between sources (VIII is now part of IX). The table stops at VII and IX.
 - Average branch piece "about 7 units" and "chain of at least about 11" are the usual textbook figures, not checked in a primary source.
-- Pompe disease: first enzyme drug approved in 2006 (dated in the notes). Newer versions exist and are not named.
+- Pompe disease: first enzyme drug approved in 2006 (dated in the notes; from general knowledge, one review agrees on the mid-2000s). Newer versions exist and are not named.
 - Liver epinephrine by way of calcium is mentioned in one line; how much it matters in people is not discussed.
