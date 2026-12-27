@@ -1,0 +1,734 @@
+{
+ "stimuli": {
+  "genetic-code-trna-s1": {
+   "kind": "quantitative",
+   "title": "The first word of the code",
+   "text": "An extract of bacteria makes protein from any RNA that is added. Each tube gets all 20 amino acids, but just one of them is radioactive. The radioactivity in new protein is counted.",
+   "invented": true,
+   "table": {
+    "caption": "Protein made from simple RNAs (invented data for practice)",
+    "cols": [
+     "RNA added",
+     "Radioactive amino acid",
+     "Counts per minute in protein"
+    ],
+    "rows": [
+     [
+      "None",
+      "Phenylalanine",
+      "60"
+     ],
+     [
+      "Poly(U)",
+      "Phenylalanine",
+      "38,400"
+     ],
+     [
+      "Poly(U)",
+      "Proline",
+      "70"
+     ],
+     [
+      "Poly(A)",
+      "Phenylalanine",
+      "55"
+     ],
+     [
+      "Poly(U), treated with an enzyme that cuts RNA",
+      "Phenylalanine",
+      "65"
+     ]
+    ]
+   }
+  },
+  "genetic-code-trna-s2": {
+   "kind": "quantitative",
+   "title": "Repeating messages",
+   "text": "RNAs with a repeating pattern are translated in a tube. Ribosomes can start at any nucleotide under these conditions.",
+   "source": "Results follow the standard genetic code. The method is that of H. Gobind Khorana and coworkers in the 1960s",
+   "table": {
+    "caption": "Repeating RNAs and their proteins",
+    "cols": [
+     "RNA",
+     "Protein made"
+    ],
+    "rows": [
+     [
+      "ACACACAC...",
+      "One kind: threonine and histidine in turn"
+     ],
+     [
+      "CAACAACAA...",
+      "Three kinds: all glutamine, all asparagine, or all threonine"
+     ],
+     [
+      "AAGAAGAAG...",
+      "Three kinds: all lysine, all arginine, or all glutamic acid"
+     ],
+     [
+      "GAUGAUGAU...",
+      "Two kinds: all aspartic acid or all methionine"
+     ]
+    ]
+   }
+  },
+  "genetic-code-trna-s3": {
+   "kind": "quantitative",
+   "title": "What does the ribosome check?",
+   "text": "RNA made of U and G in turn holds the codons UGU (cysteine) and GUG (valine). tRNA is loaded with a radioactive amino acid. In the second row, cysteine was changed into alanine by chemistry <i>after</i> it had been joined to its tRNA.",
+   "invented": true,
+   "table": {
+    "caption": "Amino acids on different tRNAs (invented data for practice)",
+    "cols": [
+     "Radioactive amino acid",
+     "Carried by",
+     "Counts per minute in protein"
+    ],
+    "rows": [
+     [
+      "Cysteine",
+      "tRNA for cysteine",
+      "9,200"
+     ],
+     [
+      "Alanine",
+      "tRNA for cysteine",
+      "8,800"
+     ],
+     [
+      "Alanine",
+      "tRNA for alanine",
+      "110"
+     ],
+     [
+      "None",
+      "",
+      "95"
+     ]
+    ]
+   }
+  },
+  "genetic-code-trna-s4": {
+   "kind": "quantitative",
+   "title": "Two chances to be right",
+   "text": "A synthetase must choose isoleucine and refuse valine, which is smaller by one CH<sub>2</sub> group. The usual enzyme has a second pocket that cuts wrong amino acids off again. In a mutant this pocket does not work.",
+   "invented": true,
+   "table": {
+    "caption": "Mistakes of one synthetase (invented data for practice)",
+    "cols": [
+     "Enzyme",
+     "Valine loaded, for each isoleucine loaded"
+    ],
+    "rows": [
+     [
+      "Mutant without the second pocket",
+      "1 in 180"
+     ],
+     [
+      "Usual",
+      "1 in 3,600"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-genetic-code-trna-1",
+   "unit": "translation-proteins",
+   "topic": "genetic-code-trna",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What do these tubes show?",
+   "stimulus": "genetic-code-trna-s1",
+   "options": [
+    "UUU stands for proline",
+    "AAA stands for phenylalanine",
+    "UUU stands for phenylalanine",
+    "Any RNA stands for phenylalanine"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "With just one kind of nucleotide in the RNA, each group of three has to be UUU.",
+    "options": [
+     "With proline as the radioactive one, the count stays at background.",
+     "RNA made of A alone gives no more than background with phenylalanine.",
+     "Right: RNA made of U alone leads to protein with phenylalanine, and the other rows stay near 60.",
+     "RNA made of A alone does not work."
+    ]
+   }
+  },
+  {
+   "id": "cel-genetic-code-trna-2",
+   "unit": "translation-proteins",
+   "topic": "genetic-code-trna",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times above the tube with no RNA is the count with poly(U) and phenylalanine?",
+   "stimulus": "genetic-code-trna-s1",
+   "why": {
+    "correct": "$\\frac{38400}{60} = 640$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      38400,
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "value": 38340,
+      "why": "That is the difference in counts. \"How many times\" asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-genetic-code-trna-3",
+   "unit": "translation-proteins",
+   "topic": "genetic-code-trna",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the last row for?",
+   "stimulus": "genetic-code-trna-s1",
+   "options": [
+    "It shows that the RNA itself is needed for the effect",
+    "It shows that the extract is able to make its own poly(U)",
+    "It shows that phenylalanine is destroyed by the extract",
+    "It shows that RNA slows down the making of protein"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Destroy the part you think is active. If the effect goes away, you were probably right.",
+    "options": [
+     "Right: cutting the RNA removes the effect, so the message is in the RNA chain.",
+     "If it could, the first row would have a high count.",
+     "Then the second row would be low as well.",
+     "Poly(U) raises it 640 times."
+    ]
+   }
+  },
+  {
+   "id": "cel-genetic-code-trna-4",
+   "unit": "translation-proteins",
+   "topic": "genetic-code-trna",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why do the tubes contain all 20 amino acids when just one is counted?",
+   "stimulus": "genetic-code-trna-s1",
+   "options": [
+    "To keep the radioactive one from being joined to tRNA",
+    "To make the count of radioactivity as high as possible",
+    "To feed the bacteria so that they can go on growing",
+    "To make a missing amino acid no reason for a low count"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A good negative result needs a tube in which everything else would have worked.",
+    "options": [
+     "Joining to tRNA is needed for it to reach the protein.",
+     "Unlabeled amino acids do not add to the count.",
+     "The cells are broken. Nothing grows in the tube.",
+     "Right: with all of them there, a low count means that the RNA does not call for the labeled one."
+    ]
+   }
+  },
+  {
+   "id": "cel-genetic-code-trna-5",
+   "unit": "translation-proteins",
+   "topic": "genetic-code-trna",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Compare the first two RNAs. Which codon stands for threonine?",
+   "stimulus": "genetic-code-trna-s2",
+   "options": [
+    "CAC",
+    "ACA",
+    "CAA",
+    "AAC"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "List the codons of each RNA: ACA and CAC against CAA, AAC and ACA. The shared codon goes with the shared amino acid.",
+    "options": [
+     "It is in the first RNA but not in the second. It stands for histidine.",
+     "Right: it is the one codon that both RNAs contain, and threonine is the one amino acid that both give.",
+     "It is in the second RNA but not in the first.",
+     "It is in the second RNA but not in the first."
+    ]
+   }
+  },
+  {
+   "id": "cel-genetic-code-trna-6",
+   "unit": "translation-proteins",
+   "topic": "genetic-code-trna",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the RNA with a repeat of two give one protein, while a repeat of three gives up to three?",
+   "stimulus": "genetic-code-trna-s2",
+   "options": [
+    "Reading in threes, a repeat of two gives the same two codons in any frame",
+    "A repeat of two is shorter, so the ribosome has less room to choose from",
+    "A repeat of three is read by three ribosomes at once, each with its own code",
+    "The code reads two nucleotides at a time in the first RNA"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Results like these showed that the code is read in threes.",
+    "options": [
+     "Right: ACA and CAC take turns from any start. A repeat of three gives one codon over and over, and which one depends on the start.",
+     "The RNAs can be equally long. The pattern is what matters.",
+     "The code is the same for all ribosomes.",
+     "Then the protein would hold a single amino acid."
+    ]
+   }
+  },
+  {
+   "id": "cel-genetic-code-trna-7",
+   "unit": "translation-proteins",
+   "topic": "genetic-code-trna",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The fourth RNA has three frames but gives two proteins. What happens in the third frame, UGA UGA UGA?",
+   "stimulus": "genetic-code-trna-s2",
+   "options": [
+    "It gives a protein that lacks the radioactive label",
+    "It gives the same protein as the frame with GAU",
+    "It gives no protein because UGA means stop",
+    "It gives no protein because UGA has no G at the start"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Three of the 64 codons, UAA, UAG and UGA, stand for stop.",
+    "options": [
+     "No amino acid is joined at all in this frame.",
+     "Each codon has one meaning here. UGA differs from GAU.",
+     "Right: the first codon already ends translation.",
+     "A codon does not need a G at the start. AUG gives methionine here."
+    ]
+   }
+  },
+  {
+   "id": "cel-genetic-code-trna-8",
+   "unit": "translation-proteins",
+   "topic": "genetic-code-trna",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the second row show?",
+   "stimulus": "genetic-code-trna-s3",
+   "options": [
+    "The ribosome changes alanine back into cysteine",
+    "The codon UGU stands for both cysteine and alanine",
+    "The tRNA for cysteine can read the codon for alanine",
+    "The ribosome goes by the tRNA, not by the amino acid"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The ribosome matches codon and anticodon. It trusts that the tRNA carries the right amino acid.",
+    "options": [
+     "The radioactive amino acid that is found in the protein is alanine.",
+     "On its own tRNA, alanine is not used. The tRNA made the difference.",
+     "There is no alanine codon in this RNA.",
+     "Right: alanine on the wrong tRNA is placed where cysteine belongs."
+    ]
+   }
+  },
+  {
+   "id": "cel-genetic-code-trna-9",
+   "unit": "translation-proteins",
+   "topic": "genetic-code-trna",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why is the third row needed?",
+   "stimulus": "genetic-code-trna-s3",
+   "options": [
+    "It shows how much alanine the extract holds by itself",
+    "It shows that alanine by itself is not called for by this RNA",
+    "It shows that the tRNA for alanine is damaged in this test",
+    "It shows that alanine is too small to be joined into protein"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Without this control, someone could say that alanine gets into any protein.",
+    "options": [
+     "The count is for labeled alanine that got into protein.",
+     "Right: on its own tRNA, alanine stays out. So in the second row it got in because of the tRNA.",
+     "Nothing suggests damage. This RNA has no codon for it.",
+     "Alanine is part of many proteins, and it is joined in the second row."
+    ]
+   }
+  },
+  {
+   "id": "cel-genetic-code-trna-10",
+   "unit": "translation-proteins",
+   "topic": "genetic-code-trna",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What follows about where the code is really enforced?",
+   "stimulus": "genetic-code-trna-s3",
+   "options": [
+    "At RNA polymerase, when the mRNA is made",
+    "At the ribosome, when it checks the amino acid",
+    "At the synthetase, when it loads the tRNA",
+    "At the mRNA, when it pairs with the amino acid"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "If a synthetase makes a mistake that it does not repair, the ribosome will pass it on.",
+    "options": [
+     "The polymerase copies letters. It does not know amino acids.",
+     "The experiment shows that it does not check it.",
+     "Right: this enzyme is the one place where an amino acid and its anticodon are matched.",
+     "Amino acids do not pair with mRNA. The tRNA stands between them."
+    ]
+   }
+  },
+  {
+   "id": "cel-genetic-code-trna-11",
+   "unit": "translation-proteins",
+   "topic": "genetic-code-trna",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Of the wrong tRNAs made in the first pocket, what percent does the second pocket correct?",
+   "stimulus": "genetic-code-trna-s4",
+   "why": {
+    "correct": "Mistakes drop from 1 in 180 to 1 in 3,600, which is $\\frac{180}{3600} = 5\\%$ of the first value. So 95% are corrected."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          180,
+          3600
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        180,
+        3600
+       ]
+      },
+      "why": "That is the share that slips through. The question asks for the share that is corrected."
+     },
+     {
+      "value": 20,
+      "why": "That is how many times fewer mistakes there are, not a percent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-genetic-code-trna-12",
+   "unit": "translation-proteins",
+   "topic": "genetic-code-trna",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A protein has 30 isoleucines. With the mutant enzyme, what percent of the protein molecules have no valine in place of an isoleucine? Treat 1 in 180 as the chance at each position.",
+   "stimulus": "genetic-code-trna-s4",
+   "why": {
+    "correct": "Each position is right with a chance of $\\frac{179}{180}$. All 30 are right with $\\left(\\frac{179}{180}\\right)^{30} = 0.846$, or 85%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          1,
+          {
+           "fn": "div",
+           "args": [
+            1,
+            180
+           ]
+          }
+         ]
+        },
+        30
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          179,
+          180
+         ]
+        }
+       ]
+      },
+      "why": "That is for one position. Multiply the chance 30 times."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-genetic-code-trna-13",
+   "unit": "translation-proteins",
+   "topic": "genetic-code-trna",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the first pocket unable to keep valine out completely?",
+   "stimulus": "genetic-code-trna-s4",
+   "options": [
+    "Valine is smaller, so it fits into a pocket made for isoleucine",
+    "Valine is larger, so it pushes isoleucine out of the pocket",
+    "Valine has the opposite charge and is pulled in more strongly",
+    "Valine and isoleucine use the same tRNA in most cells"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The second pocket is too tight for isoleucine, so just the smaller valine enters and is cut off.",
+    "options": [
+     "Right: a pocket can shut out what is too big. It cannot shut out what is smaller and otherwise alike.",
+     "Valine lacks one CH<sub>2</sub> group. It is the smaller one.",
+     "Neither side chain has a charge.",
+     "Each has its own tRNAs. That is why the choice matters."
+    ]
+   }
+  },
+  {
+   "id": "cel-genetic-code-trna-14",
+   "unit": "translation-proteins",
+   "topic": "genetic-code-trna",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "An mRNA has the codon 5′-GAC-3′. Complete the statement.",
+   "why": {
+    "correct": "Write both strands with their ends. Most mistakes with anticodons are mistakes of direction."
+   },
+   "specific": {
+    "frame": "The matching anticodon is ___. The template strand of the gene reads ___ here. If the tRNA has G as the first base of its anticodon, it can also read ___.",
+    "slots": {
+     "a": {
+      "label": "Anticodon",
+      "options": [
+       "5′-GUC-3′",
+       "5′-CUG-3′",
+       "5′-GAC-3′"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is written backward. The two RNAs pair in opposite directions.",
+       "2": "That is the codon itself. Pair the bases."
+      }
+     },
+     "b": {
+      "label": "Template strand",
+      "options": [
+       "3′-CTG-5′",
+       "5′-GAC-3′"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the coding strand, which looks like the mRNA."
+      }
+     },
+     "c": {
+      "label": "Also reads",
+      "options": [
+       "GAU",
+       "GAA",
+       "AAC"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "G pairs with C or U at the wobble position, not with A.",
+       "2": "The first base of the codon pairs strictly."
+      }
+     }
+    },
+    "model": "The matching anticodon is 5′-GUC-3′. The template strand reads 3′-CTG-5′. A tRNA with G as the first base of its anticodon can also read GAU."
+   }
+  },
+  {
+   "id": "cel-genetic-code-trna-15",
+   "unit": "translation-proteins",
+   "topic": "genetic-code-trna",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "An RNA is made at random from a mix with 3 U for each G. What percent of its codons are UUG, in that order?",
+   "why": {
+    "correct": "$\\frac{3}{4} \\times \\frac{3}{4} \\times \\frac{1}{4} = \\frac{9}{64} = 14\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "mul",
+       "args": [
+        0.75,
+        0.75,
+        0.25
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "mul",
+         "args": [
+          3,
+          0.75,
+          0.75,
+          0.25
+         ]
+        }
+       ]
+      },
+      "why": "That counts UUG, UGU and GUU together. The question fixes the order."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "pow",
+         "args": [
+          0.75,
+          3
+         ]
+        }
+       ]
+      },
+      "why": "That is UUU. One of the three positions is G."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-genetic-code-trna-16",
+   "unit": "translation-proteins",
+   "topic": "genetic-code-trna",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A gene has lost one base early in its coding part, and the protein does not work. Which second changes could restore most of the protein? Select all that apply.",
+   "options": [
+    "Loss of a second base just after the first one",
+    "Gain of one base a short way after the first change",
+    "Gain of three bases a short way after the first change",
+    "Change of one base into another near the start"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Add up gains and losses. The frame is right again when the total is a multiple of three.",
+    "options": [
+     "Not right: two lost bases still leave the frame out of step.",
+     "Right: the frame is back in step after the second change, and just the short stretch between is wrong.",
+     "Not right: three bases add one amino acid and leave the frame out of step.",
+     "Not right: a swap does not move the frame."
+    ]
+   }
+  },
+  {
+   "id": "cel-genetic-code-trna-17",
+   "unit": "translation-proteins",
+   "topic": "genetic-code-trna",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A mutation changes the anticodon of one tRNA for tyrosine so that it pairs with UAG. What happens in cells that also make the usual tyrosine tRNAs?",
+   "options": [
+    "Tyrosine is no longer placed at its own codons",
+    "Proteins get a stop in place of each tyrosine",
+    "The synthetase now loads it with a stop signal",
+    "Tyrosine is sometimes put in where UAG means stop"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The meaning of a codon lies in the tRNA that reads it.",
+    "options": [
+     "The cell still has the usual tRNAs for those codons.",
+     "The changed tRNA reads a stop codon as tyrosine, not the other way round.",
+     "There is no such amino acid. This synthetase mainly loads tyrosine.",
+     "Right: some proteins then run past UAG. Such a tRNA can partly repair a gene with an early UAG."
+    ]
+   }
+  }
+ ]
+}
