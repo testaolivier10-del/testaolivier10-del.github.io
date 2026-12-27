@@ -1,0 +1,705 @@
+{
+ "stimuli": {
+  "microbial-genomics-s1": {
+   "kind": "quantitative",
+   "title": "Three runs of one genome",
+   "text": "A gut bacterium with a genome of 5.0 million base pairs (Mb) is sequenced three times.",
+   "invented": true,
+   "table": {
+    "caption": "Reads and assemblies (invented data for practice)",
+    "cols": [
+     "Run",
+     "Reads",
+     "Length of a read (bases)",
+     "Contigs after assembly"
+    ],
+    "rows": [
+     [
+      "1",
+      "1,000,000",
+      "150",
+      "96"
+     ],
+     [
+      "2",
+      "40,000",
+      "10,000",
+      "1"
+     ],
+     [
+      "3",
+      "100,000",
+      "150",
+      "2,900"
+     ]
+    ]
+   }
+  },
+  "microbial-genomics-s2": {
+   "kind": "quantitative",
+   "title": "Are these cases linked?",
+   "text": "Five people in one city fall ill with the same species of bacterium. It is also found in a cheese. The genomes are compared. This species gains about 2 changes per genome each year.",
+   "invented": true,
+   "table": {
+    "caption": "Number of SNPs between genomes (invented data for practice)",
+    "cols": [
+     "Sample",
+     "Person 1",
+     "Person 2",
+     "Person 3",
+     "Person 4",
+     "Cheese"
+    ],
+    "rows": [
+     [
+      "Person 1",
+      "0",
+      "2",
+      "51",
+      "3",
+      "1"
+     ],
+     [
+      "Person 2",
+      "2",
+      "0",
+      "50",
+      "3",
+      "1"
+     ],
+     [
+      "Person 3",
+      "51",
+      "50",
+      "0",
+      "52",
+      "50"
+     ],
+     [
+      "Person 4",
+      "3",
+      "3",
+      "52",
+      "0",
+      "2"
+     ],
+     [
+      "Person 5",
+      "190",
+      "188",
+      "201",
+      "189",
+      "189"
+     ]
+    ]
+   }
+  },
+  "microbial-genomics-s3": {
+   "kind": "quantitative",
+   "title": "How many genes does a species have?",
+   "text": "In 2010 researchers compared 61 genomes of <i>E. coli</i> and of <i>Shigella</i>, which belongs to the same species by its DNA. A single <i>E. coli</i> genome has roughly 4,800 genes.",
+   "source": "Lukjancenko, Wassenaar and Ussery, 2010, Microbial Ecology 60: 708 to 720",
+   "table": {
+    "caption": "Gene families in 61 genomes",
+    "cols": [
+     "Group of genes",
+     "Gene families"
+    ],
+    "rows": [
+     [
+      "Found in all 61 genomes",
+      "993"
+     ],
+     [
+      "Found in any of the 61 genomes",
+      "15,741"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-microbial-genomics-1",
+   "unit": "microbial-genetics",
+   "topic": "microbial-genomics",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why are most genomes read in many small pieces?",
+   "options": [
+    "The machines read stretches much shorter than a genome",
+    "The genome of a bacterium consists of many small pieces",
+    "The DNA is cut into single genes before it is read",
+    "The pieces are needed so that each cell is read just once"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Reading is done in pieces. Putting the pieces together is done by a computer.",
+    "options": [
+     "Right: from a few hundred bases to some tens of thousands, against millions in a genome.",
+     "Most bacteria have one long circular chromosome.",
+     "The cuts fall at random places, not at the ends of genes.",
+     "DNA from many cells is mixed, and each place is read many times."
+    ]
+   }
+  },
+  {
+   "id": "mbi-microbial-genomics-2",
+   "unit": "microbial-genetics",
+   "topic": "microbial-genomics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the coverage of run 1?",
+   "stimulus": "microbial-genomics-s1",
+   "why": {
+    "correct": "$\\frac{1{,}000{,}000 \\times 150}{5{,}000{,}000} = 30$. Each base was read 30 times on average."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1000000.0,
+        150
+       ]
+      },
+      5000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 0.2,
+      "why": "You left out the length of a read. Multiply the number of reads by 150 first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-microbial-genomics-3",
+   "unit": "microbial-genetics",
+   "topic": "microbial-genomics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "With random reads, the share of bases that no read touches is about e<sup>−<i>c</i></sup>, where <i>c</i> is the coverage. What percent of the genome does run 3 miss?",
+   "stimulus": "microbial-genomics-s1",
+   "why": {
+    "correct": "Coverage is $\\frac{100{,}000 \\times 150}{5{,}000{,}000} = 3$, and $e^{-3} = 0.050$, so about 5% is missing."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "pow",
+       "args": [
+        2.718281828,
+        -3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        100,
+        {
+         "fn": "mul",
+         "args": [
+          100,
+          {
+           "fn": "pow",
+           "args": [
+            2.718281828,
+            -3
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is the share that was read. The question asks for the share that was missed."
+     },
+     {
+      "value": 33.3,
+      "why": "One divided by the coverage is not the rule. Use e to the power of minus 3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-microbial-genomics-4",
+   "unit": "microbial-genetics",
+   "topic": "microbial-genomics",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Runs 1 and 2 both have plenty of coverage. Why does run 1 leave 96 contigs and run 2 just one?",
+   "stimulus": "microbial-genomics-s1",
+   "options": [
+    "Run 1 has fewer reads, so more places are missed",
+    "Run 1 has errors that cut the DNA into pieces",
+    "Its short reads cannot span the long repeats",
+    "Its short reads come from a different strain"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Insertion sequences and the ribosomal RNA genes are typical repeats. A 10,000 base read passes right through them.",
+    "options": [
+     "Run 1 has 25 times more reads than run 2.",
+     "Errors in reading do not cut the genome.",
+     "Right: a repeat longer than the read could belong in several places, so assembly stops there.",
+     "All runs used the same genome."
+    ]
+   }
+  },
+  {
+   "id": "mbi-microbial-genomics-5",
+   "unit": "microbial-genetics",
+   "topic": "microbial-genomics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many reads of 150 bases give a coverage of 60×?",
+   "stimulus": "microbial-genomics-s1",
+   "why": {
+    "correct": "$\\frac{60 \\times 5{,}000{,}000}{150} = 2{,}000{,}000$ reads, twice as many as run 1."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        60,
+        5000000.0
+       ]
+      },
+      150
+     ]
+    },
+    "prob": false,
+    "unit": "reads",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        60,
+        5000000.0
+       ]
+      },
+      "why": "That is the number of bases. Divide by 150 bases per read."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-microbial-genomics-6",
+   "unit": "microbial-genetics",
+   "topic": "microbial-genomics",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which people probably caught the bacterium from the same source as the cheese?",
+   "stimulus": "microbial-genomics-s2",
+   "options": [
+    "Persons 1, 2 and 3",
+    "Persons 1, 2 and 4",
+    "Persons 3, 4 and 5",
+    "Persons 1, 2, 4 and 5"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Few differences mean a recent shared ancestor. The same species and the same week are not enough.",
+    "options": [
+     "Person 3 differs from the cheese at 50 places.",
+     "Right: they differ from it at 1 or 2 places.",
+     "Two of these are far from the cheese, at 50 and 189 places.",
+     "Person 5 differs from the cheese at 189 places."
+    ]
+   }
+  },
+  {
+   "id": "mbi-microbial-genomics-7",
+   "unit": "microbial-genetics",
+   "topic": "microbial-genomics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Persons 3 and 1 have genomes with 51 differences. About how many years ago did their strains share an ancestor?",
+   "stimulus": "microbial-genomics-s2",
+   "why": {
+    "correct": "Both lines have been changing since they split, 2 a year each, so 4 a year between them: $\\frac{51}{4} \\approx 13$ years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      51,
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        51,
+        2
+       ]
+      },
+      "why": "That counts the changes in one line. Both lines change, so divide by 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-microbial-genomics-8",
+   "unit": "microbial-genetics",
+   "topic": "microbial-genomics",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Does the table prove that the cheese made person 1 ill?",
+   "stimulus": "microbial-genomics-s2",
+   "options": [
+    "Yes, because one SNP is within the error of the method",
+    "Yes, because the cheese strain was found first",
+    "No, because identical genomes are needed as proof",
+    "No, both could trace back to a source that is not listed"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Genomes say who is related. Interviews and dates say how it traveled. Both are needed.",
+    "options": [
+     "Closeness shows a shared origin, not the route it took.",
+     "The table does not say which was found first, and order alone proves little.",
+     "A few changes are expected, even between linked cases.",
+     "Right: a shared ingredient or a worker could be behind both. Ask what the people ate."
+    ]
+   }
+  },
+  {
+   "id": "mbi-microbial-genomics-9",
+   "unit": "microbial-genetics",
+   "topic": "microbial-genomics",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A sixth person falls ill three weeks later from the same cheese. About how many SNPs do you expect between this strain and the cheese strain?",
+   "stimulus": "microbial-genomics-s2",
+   "options": [
+    "0 to 3",
+    "20 to 30",
+    "About 50",
+    "About 190"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The clock is slow. Within one cluster of cases genomes are nearly identical.",
+    "options": [
+     "Right: three weeks at 2 changes a year is far less than one change, plus the small variety already in the cheese.",
+     "At 2 changes a year, that would take many years.",
+     "That is the distance to person 3, who has another strain.",
+     "That is the distance to person 5."
+    ]
+   }
+  },
+  {
+   "id": "mbi-microbial-genomics-10",
+   "unit": "microbial-genetics",
+   "topic": "microbial-genomics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of all the gene families belong to the core genome?",
+   "stimulus": "microbial-genomics-s3",
+   "why": {
+    "correct": "$\\frac{993}{15{,}741} \\times 100 = 6.3\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      993,
+      15741
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        993,
+        4800
+       ]
+      },
+      "why": "That compares the core with a single genome. The question asks about all the families together."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-microbial-genomics-11",
+   "unit": "microbial-genetics",
+   "topic": "microbial-genomics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "About what percent of the genes in one typical <i>E. coli</i> genome are core genes?",
+   "stimulus": "microbial-genomics-s3",
+   "why": {
+    "correct": "$\\frac{993}{4800} \\times 100 = 21\\%$. The rest vary from strain to strain."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      993,
+      4800
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        993,
+        15741
+       ]
+      },
+      "why": "That is the share of the whole pangenome. One genome has about 4,800 genes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-microbial-genomics-12",
+   "unit": "microbial-genetics",
+   "topic": "microbial-genomics",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The researchers add a 62nd genome from a new strain. What will most likely happen?",
+   "stimulus": "microbial-genomics-s3",
+   "options": [
+    "Both the core genome and the pangenome grow",
+    "The core genome grows and the pangenome shrinks",
+    "The core stays the same or shrinks, and the pangenome grows",
+    "Neither changes, because 61 genomes were enough"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Horizontal transfer is why the list keeps growing.",
+    "options": [
+     "The core can stay the same or shrink. A gene missing from an old genome cannot join it.",
+     "Adding a genome cannot remove a gene from the list of all genes.",
+     "Right: a new strain can lack a core gene, and it usually brings a few new ones.",
+     "New strains of this species keep bringing new genes."
+    ]
+   }
+  },
+  {
+   "id": "mbi-microbial-genomics-13",
+   "unit": "microbial-genetics",
+   "topic": "microbial-genomics",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Three reads are GGCATTAC, TTACGTCA and GTCAAGCC. How many bases long is the contig that they form?",
+   "why": {
+    "correct": "TTAC ends the first and begins the second. GTCA ends the second and begins the third. So GGCATTACGTCAAGCC, 24 − 8 = 16 bases."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        3,
+        8
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "bases",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 24,
+      "why": "You added the lengths. The reads overlap by 4 bases in two places."
+     },
+     {
+      "value": 20,
+      "why": "There are two overlaps of 4 bases, not one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-microbial-genomics-14",
+   "unit": "microbial-genetics",
+   "topic": "microbial-genomics",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does metagenomics give that growing colonies on plates does not?",
+   "options": [
+    "Proof that each microbe in the sample is alive",
+    "A view of microbes that do not grow on the plates",
+    "A living culture of each species for further tests",
+    "A complete genome for each species in the sample"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Each method misses something. Plates miss what does not grow, and sequencing cannot tell living from dead.",
+    "options": [
+     "DNA from dead cells is read as well.",
+     "Right: it needs DNA, not colonies, and most kinds in soil or sea water have not been grown.",
+     "It gives sequences. A culture still has to be grown.",
+     "Rare species leave just a few reads."
+    ]
+   }
+  },
+  {
+   "id": "mbi-microbial-genomics-15",
+   "unit": "microbial-genetics",
+   "topic": "microbial-genomics",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A genome holds a gene for resistance to an antibiotic, yet the drug stops the strain in a lab test. What is the best explanation?",
+   "options": [
+    "The sequence has an error in this gene",
+    "The antibiotic has removed the gene from the cells",
+    "The lab test is less reliable than the sequence",
+    "The gene is there but is not used, or barely"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A sequence says what a cell might do. A growth test says what it does.",
+    "options": [
+     "Possible, but one gene in good order is more often simply silent.",
+     "Antibiotics do not cut genes out.",
+     "The test shows directly what the cells do.",
+     "Right: a gene must be read into protein to have an effect."
+    ]
+   }
+  },
+  {
+   "id": "mbi-microbial-genomics-16",
+   "unit": "microbial-genetics",
+   "topic": "microbial-genomics",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which tasks can be done with 16S rRNA gene sequences alone? Select all that apply.",
+   "options": [
+    "Listing which genera of bacteria live in a sample",
+    "Telling two strains of one outbreak from two unrelated strains",
+    "Placing an unknown bacterium on a tree of life",
+    "Finding resistance genes that sit on plasmids"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "One gene is cheap and tells you roughly who is there. The whole genome tells you what they carry.",
+    "options": [
+     "Right: this gene differs enough between genera.",
+     "Not right: strains of a species usually have the same or nearly the same 16S gene. That takes whole genomes.",
+     "Right: that is what the gene is famous for.",
+     "Not right: one ribosomal gene says nothing about the others."
+    ]
+   }
+  },
+  {
+   "id": "mbi-microbial-genomics-17",
+   "unit": "microbial-genetics",
+   "topic": "microbial-genomics",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Coverage is raised from 30× to 300× with the same short reads. What do you expect? Select all that apply.",
+   "options": [
+    "The contigs join into a single chromosome",
+    "The genome turns out to be ten times larger",
+    "The number of genes found rises tenfold",
+    "Rare changes within the culture become easier to see"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "More of the same reads answers \"how sure?\", not \"how does it fit together?\"",
+    "options": [
+     "Not right: repeats longer than the reads still cannot be placed.",
+     "Not right: the same bases are read more often.",
+     "Not right: at 30× nearly all genes had been seen already.",
+     "Right: a change in 1% of the cells shows up in about 3 of 300 reads."
+    ]
+   }
+  }
+ ]
+}

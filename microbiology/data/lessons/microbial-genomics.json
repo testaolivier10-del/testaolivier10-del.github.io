@@ -1,0 +1,72 @@
+{
+ "topic": "microbial-genomics",
+ "hook": "People in three cities get sick in the same month. Are they part of one cluster or three? Twenty years ago that question could take weeks of guessing. Now the bacteria themselves can answer it, letter by letter.",
+ "prereq": [
+  {
+   "q": "How often does <i>E. coli</i> gain a new mutation?",
+   "options": [
+    "About once in 1,000 divisions",
+    "About 1,000 times in each division",
+    "Never without a mutagen"
+   ],
+   "correct": 0,
+   "why": "Changes are rare but steady, so they can serve as a clock.",
+   "review": "bacterial-mutation"
+  },
+  {
+   "q": "Why can two strains of one species have different genes?",
+   "options": [
+    "Genes arrive by horizontal transfer",
+    "Each cell invents its own genes",
+    "Strains have different genetic codes"
+   ],
+   "correct": 0,
+   "why": "Plasmids, phages and loose DNA bring genes in.",
+   "review": "horizontal-gene-transfer"
+  }
+ ],
+ "figure": {
+  "figure": "reads-coverage-contigs",
+  "caption": "Overlaps join the reads. Where no read lands, a gap remains."
+ },
+ "chain": [
+  {
+   "cause": "DNA is broken into pieces and read",
+   "effect": "millions of short sequences, with no order"
+  },
+  {
+   "cause": "A computer finds overlaps",
+   "effect": "the reads join into contigs"
+  },
+  {
+   "cause": "Genes are marked by comparing with known ones",
+   "effect": "you see what the microbe might do"
+  },
+  {
+   "cause": "Genomes are compared base by base",
+   "effect": "few differences mean a recent shared ancestor"
+  }
+ ],
+ "ideas": [
+  "Coverage = number of reads × read length / genome size.",
+  "High coverage makes each base certain. Long reads bridge repeats.",
+  "Few SNPs mean close relatives. Both lines change, so count the clock twice.",
+  "Core genome: in all strains. Pangenome: in any strain.",
+  "Metagenomics reads a whole community without growing it."
+ ],
+ "misconception": {
+  "wrong": "All strains of a species have the same genes.",
+  "right": "In <i>E. coli</i>, only about a fifth of a strain's genes are found in all strains that were compared."
+ },
+ "check": [
+  "mbi-microbial-genomics-2",
+  "mbi-microbial-genomics-3",
+  "mbi-microbial-genomics-4",
+  "mbi-microbial-genomics-6",
+  "mbi-microbial-genomics-7",
+  "mbi-microbial-genomics-10",
+  "mbi-microbial-genomics-11",
+  "mbi-microbial-genomics-14"
+ ],
+ "summary": "A genome is read in pieces and joined by overlaps. Coverage says how often each base was read. Comparing genomes shows which strains share a recent ancestor and which genes come and go. Metagenomics does this for a whole community at once. A sequence tells you what a microbe could do, and growth tests tell you what it does."
+}

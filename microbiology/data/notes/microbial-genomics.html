@@ -1,0 +1,54 @@
+<p>The first complete genome of a free-living organism, the bacterium <i>Haemophilus influenzae</i>, was published in 1995. It took a large team about a year. Today one laboratory can read dozens of bacterial genomes in a day. This changed how we identify microbes, how we follow infections and how many microbes we know about.</p>
+
+<h2>Reading in pieces</h2>
+<p>No machine reads a chromosome from end to end. The DNA of many cells is broken at random places, and each fragment gives one <b>sequencing read</b>. Common short reads are 100 to 300 bases long. Long-read machines give 10,000 bases or more.</p>
+<p>Because the breaks are random, reads overlap. A computer joins them where the ends match. The result is a <b>contig</b>, a longer sequence without gaps.</p>
+<figure id="fig-reads" data-fig="reads-coverage-contigs"><figcaption>Overlapping reads become contigs. The curve shows how often each place was read.</figcaption></figure>
+<p>How many reads are enough? The average number of times each base was read is the <b>coverage</b>:</p>
+<p>$$c = \frac{\text{number of reads} \times \text{read length}}{\text{genome size}}$$</p>
+<div class="worked">
+<p><b>Worked problem: is this run good enough?</b> A run gives 500,000 reads of 200 bases from a genome of 2.5 Mb. Find the coverage and the share of bases that were missed.</p>
+<p><b>1. Bases read:</b> 500,000 × 200 = 100,000,000.</p>
+<p><b>2. Coverage:</b> $\frac{100{,}000{,}000}{2{,}500{,}000} = 40$.</p>
+<p><b>3. Missed:</b> with random reads the missed share is about $e^{-c}$, and $e^{-40}$ is practically zero.</p>
+<p><b>4. Compare:</b> at a coverage of 2 it would be $e^{-2} = 0.14$, or 14% of the genome.</p>
+</div>
+<p>Even with perfect coverage, short reads usually leave gaps. A sequence that occurs in several places, such as an insertion sequence, looks the same in every read, and the computer cannot tell which copy a read came from. Long reads that pass through the whole repeat solve this.</p>
+
+<h2>From letters to genes</h2>
+<p><b>Genome annotation</b> marks where genes start and stop and guesses what they do by comparing them with known genes. Bacterial genomes are packed: about one gene for each 1,000 base pairs, with little space between. For a good share of the genes in a new genome, the honest label is still "function unknown".</p>
+<p>A gene in the list is a possibility, not a fact about behavior. It may be silent or broken. A resistance gene should be checked with a growth test when the answer matters for a patient.</p>
+
+<h2>Telling strains apart</h2>
+<p>A place where two genomes differ by one base is a <b>SNP</b>, said "snip". Mutations collect slowly and fairly steadily, so the number of SNPs works like a clock. Two genomes with a handful of SNPs share a recent ancestor. Two with hundreds do not.</p>
+<figure id="fig-tree" data-fig="case-tree-snps"><figcaption>Three people and a cheese share a branch. The other two people carry unrelated strains.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: how long since they split?</b> A species gains about 3 changes per genome each year. Two samples differ at 24 places. When did they share an ancestor?</p>
+<p><b>1. Count both lines.</b> Each line has been changing since the split, so differences pile up at 3 + 3 = 6 a year.</p>
+<p><b>2. Divide:</b> 24 / 6 = 4 years ago.</p>
+<p><b>3. Use it:</b> these two people did not catch it from each other last week.</p>
+</div>
+<p>Health agencies use this to find cases that belong together, even when people live far apart. How many SNPs count as "close" depends on the species, and the genomes are always read together with what people ate, where they were and when they fell ill.</p>
+
+<h2>One species, many gene lists</h2>
+<p>Compare the genomes of many strains and you find two groups of genes. The <b>core genome</b> is present in all of them. It holds the genes for basic life. Other genes are present in some strains and missing in others. All genes together, from any strain, make the <b>pangenome</b>.</p>
+<p>A study from 2010 compared 61 genomes of <i>E. coli</i> and its close relative <i>Shigella</i>. The core had 993 gene families. The pangenome had 15,741, about three times as many genes as any one strain has. With more genomes the pangenome keeps growing. Plasmids, phages and transposons are the reason. A harmless gut strain and one that causes disease can share a name and differ by a thousand genes.</p>
+
+<h2>Reading a whole community</h2>
+<table class="compare">
+<thead><tr><th>Method</th><th>What is read</th><th>Good for</th><th>Misses</th></tr></thead>
+<tbody>
+<tr><th>16S rRNA gene</th><td>one gene from all bacteria in a sample</td><td>a cheap list of who is there</td><td>most differences between strains, and what they can do</td></tr>
+<tr><th>Whole genome</th><td>all DNA of one pure culture</td><td>tracing cases, finding resistance genes</td><td>anything that does not grow</td></tr>
+<tr><th><b>Metagenomics</b></th><td>all DNA in a sample</td><td>who is there and which genes they have</td><td>rare members, and whether a cell was alive</td></tr>
+</tbody>
+</table>
+<p>Most kinds of microbes in soil and sea water have not been grown in a lab. We know them by their DNA alone.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Forgetting the read length in coverage.</b> It is bases read, not reads, over genome size.</li>
+<li><b>Expecting more short reads to close every gap.</b> Repeats need longer reads.</li>
+<li><b>Dividing SNPs by the rate of one line.</b> Both lines change.</li>
+<li><b>Treating a sequence as proof of a route.</b> It shows relatedness. It does not show who infected whom.</li>
+</ul>

@@ -3246,6 +3246,78 @@
    ]
   },
   {
+   "id": "sequencing-read",
+   "term": "sequencing read",
+   "aliases": [],
+   "taughtIn": "microbial-genomics",
+   "dependsOn": []
+  },
+  {
+   "id": "coverage",
+   "term": "coverage",
+   "aliases": [],
+   "taughtIn": "microbial-genomics",
+   "dependsOn": [
+    "sequencing-read"
+   ]
+  },
+  {
+   "id": "contig",
+   "term": "contig",
+   "aliases": [],
+   "taughtIn": "microbial-genomics",
+   "dependsOn": [
+    "sequencing-read"
+   ]
+  },
+  {
+   "id": "genome-annotation",
+   "term": "genome annotation",
+   "aliases": [],
+   "taughtIn": "microbial-genomics",
+   "dependsOn": [
+    "contig"
+   ]
+  },
+  {
+   "id": "snp",
+   "term": "SNP",
+   "aliases": [
+    "single-nucleotide polymorphism"
+   ],
+   "taughtIn": "microbial-genomics",
+   "dependsOn": []
+  },
+  {
+   "id": "core-genome",
+   "term": "core genome",
+   "aliases": [],
+   "taughtIn": "microbial-genomics",
+   "dependsOn": []
+  },
+  {
+   "id": "pangenome",
+   "term": "pangenome",
+   "aliases": [
+    "pan-genome"
+   ],
+   "taughtIn": "microbial-genomics",
+   "dependsOn": [
+    "core-genome"
+   ]
+  },
+  {
+   "id": "metagenomics",
+   "term": "metagenomics",
+   "aliases": [
+    "metagenome"
+   ],
+   "taughtIn": "microbial-genomics",
+   "dependsOn": [
+    "sequencing-read"
+   ]
+  },
+  {
    "id": "colonization",
    "term": "colonization",
    "aliases": [
