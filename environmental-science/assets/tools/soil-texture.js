@@ -229,7 +229,7 @@
     var PURPOSE = { texture: 'How the mix of sand, silt and clay names a soil and moves its water', horizons: 'How soil forms in layers from the top down' };
     var head = K.head({ purpose: PURPOSE[st.tab], how: { label: 'Show me how', onClick: function(){ startTour(true); } } });
     stage.appendChild(head.el);
-    var sceneBox = document.createElement('div'); sceneBox.className = 'stv-scene';
+    var sceneBox = document.createElement('div'); sceneBox.className = 'stv-scene'; window.LevlFx.live(sceneBox);
     // two svgs: the still scene, and the parts that change on their own layer, so a drag never repaints the scene
     sceneBox.innerHTML = '<svg class="stv-svg" role="img" xmlns="http://www.w3.org/2000/svg" data-ls-text="keep"><defs></defs><g class="stv-bg"></g></svg><svg class="stv-svg stv-fg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" data-ls-text="keep"><g class="stv-mid"></g><g class="stv-top"></g></svg><div class="stv-fade" aria-hidden="true"></div>';
     stage.appendChild(sceneBox);
@@ -306,7 +306,7 @@
     function cls(){ return S.classify(st.pt[0], st.pt[1], st.pt[2]); }
     function defsOnce(){
       if(defs.childNodes.length) return;
-      defs.innerHTML =
+      defs.innerHTML = '<linearGradient id="stv-deep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient><radialGradient id="stv-sandg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FBE3A6"/><stop offset=".55" stop-color="#DDA94E"/><stop offset="1" stop-color="#A8722A"/></radialGradient>' + 
         '<linearGradient id="stv-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="stv-sky0"/><stop offset="1" class="stv-sky1"/></linearGradient>' +
         '<linearGradient id="stv-cork" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="stv-cork0"/><stop offset="1" class="stv-cork1"/></linearGradient>' +
         '<linearGradient id="stv-glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="stv-gl0"/><stop offset="0.25" class="stv-gl1"/><stop offset="1" class="stv-gl0"/></linearGradient>' +
@@ -393,6 +393,7 @@
     }
     function wetDepth(){ var fc = fcOf(run.id); return Math.min(1, POUR / fc); }
 
+    var FXA = window.LevlFx.art;
     function drawTextureStatic(){
       var B = G.board, D = G.gd, out = [];
       // the board: a cork board on the wall, the chart pinned to it
@@ -425,8 +426,10 @@
       var gy = G.ground;
       for(var fx = D.x + 10; fx < D.x + D.w; fx += 26) out.push('<rect class="stv-fence" x="' + r1(fx) + '" y="' + r1(gy - 58) + '" width="9" height="58" rx="2"/>');
       out.push('<rect class="stv-rail" x="' + D.x + '" y="' + r1(gy - 46) + '" width="' + D.w + '" height="5"/><rect class="stv-rail" x="' + D.x + '" y="' + r1(gy - 22) + '" width="' + D.w + '" height="5"/>');
-      out.push('<rect class="stv-grass" x="' + D.x + '" y="' + r1(gy) + '" width="' + D.w + '" height="' + r1(D.y + D.h - gy) + '"/>');
-      for(var t = 0; t < 14; t++){ var tx0 = D.x + hash(t, 4) * D.w; out.push('<path class="stv-blade" d="M' + r1(tx0) + ' ' + r1(gy + 2) + ' q-2 -7 -5 -10 M' + r1(tx0) + ' ' + r1(gy + 2) + ' q1 -8 4 -12"/>'); }
+      out.push(FXA.sun(D.x + D.w * 0.9, D.y + 40, G.phone ? 12 : 18, { glow: 3 }), FXA.cloud(D.x + D.w * 0.36, D.y + D.h * 0.13, Math.min(96, D.w * 0.22), { i: 2, op: 0.9 }));
+      out.push('<rect class="stv-grass" x="' + D.x + '" y="' + r1(gy) + '" width="' + D.w + '" height="' + r1(D.y + D.h - gy) + '"/>' + FXA.grass(D.x, D.x + D.w, gy + 3, 14, Math.round(D.w / 8), 3));
+      [0.42, 0.55, 0.7, 0.84, 0.95].forEach(function(q, i){ var fh = 26 + 10 * (i % 3); out.push('<g transform="translate(' + r1(D.x + D.w * q) + ' ' + r1(gy + 3) + ')"><g class="fx-sway" style="--fx-l:-' + i * 1.1 + 's"><path fill="none" stroke="#3E7D35" stroke-width="2.4" stroke-linecap="round" d="M0 0Q2 ' + -fh / 2 + ' 0 ' + -fh + 'M0 ' + -fh * 0.35 + 'q8 -2 10 -9M0 ' + -fh * 0.5 + 'q-8 -2 -10 -9"/>' + [0, 1, 2, 3, 4].map(function(k){ var a = k * 1.2566; return '<circle cx="' + r1(Math.cos(a) * 5) + '" cy="' + r1(-fh + Math.sin(a) * 5) + '" r="4" fill="' + ['#E8583E', '#F2B63C', '#C45AA0'][i % 3] + '"/>'; }).join('') + '<circle cy="' + -fh + '" r="3.2" fill="#FFF1B8"/></g></g>'); });
+
       var C = G.col, bk = G.bk;
       // the stand: two legs and a ring holding the column
       out.push('<path class="stv-stand" d="M' + r1(C.x - 10) + ' ' + r1(C.y1 + 6) + ' L' + r1(bk.x - 8) + ' ' + r1(gy) + ' M' + r1(C.x + C.w + 10) + ' ' + r1(C.y1 + 6) + ' L' + r1(bk.x + bk.w + 8) + ' ' + r1(gy) + '"/><rect class="stv-ring" x="' + r1(C.x - 12) + '" y="' + r1(C.y1 + 2) + '" width="' + r1(C.w + 24) + '" height="7" rx="3"/>');
@@ -461,7 +464,7 @@
       E.drip = mk('path', 'stv-dripl', { d: 'M' + r1(C.x + C.w / 2) + ' ' + r1(C.y1 + 8) + ' V' + r1(bk.y0 + 4) }); gMid.appendChild(E.drip);
       E.bkw = mk('rect', 'stv-bkw', { x: bk.x + 2, y: bk.y1, width: bk.w - 4, height: 0 }); gMid.appendChild(E.bkw);
       // the can and its stream
-      E.can = mk('g', 'stv-can'); E.can.innerHTML = '<path class="stv-can-b" d="M-26 -14 H6 L4 12 H-24 Z"/><path class="stv-can-s" d="M4 -6 L22 -16 L25 -12 L6 0"/><path class="stv-can-h" d="M-22 -14 C-22 -28 -2 -28 0 -14"/><circle class="stv-can-r" cx="24" cy="-14" r="3.2"/>';
+      E.can = mk('g', 'stv-can'); E.can.innerHTML = '<path fill="none" stroke="#2F5F78" stroke-width="3.4" d="M-25 -10C-36 -8 -36 10 -24 8"/><path class="stv-can-h" d="M-22 -14 C-22 -30 0 -30 2 -14"/><path fill="#3B7A98" d="M3 2L22 -15L25.5 -11.5L5 9Z"/><path class="stv-can-b" d="M-26 -14 H6 L4 12 H-24 Z"/><path fill="#fff" opacity=".28" d="M-22 -12H-14L-13 10H-20Z"/><path fill="#2F5F78" d="M-26.4 -16H6.4V-12.6H-26.2ZM-24.4 9H4.4L4 12.6H-24Z"/><path class="stv-can-r" d="M20 -18L29 -9.6L26 -8L18.6 -15Z"/>';
       gMid.appendChild(E.can);
       E.stream = mk('path', 'stv-stream'); gMid.appendChild(E.stream);
       // the lens: grains made once at fixed spots; a count of each kind is shown
@@ -621,34 +624,42 @@
     /* ---------------------------------------------------- Horizons */
     function hzAt(cm){ for(var i = 0; i < DEPTHS.length; i++) if(cm < DEPTHS[i].d1) return DEPTHS[i]; return DEPTHS[DEPTHS.length - 1]; }
     function hzName(id){ return S.HORIZONS.filter(function(h){ return h.id === id; })[0].name; }
+    var A = window.LevlFx.art;
     function drawHorizonsStatic(){
       var W = G.W, H = G.H, out = [], s0 = G.surf, ph = G.phone;
       out.push('<rect x="0" y="0" width="' + W + '" height="' + (s0 + 4) + '" fill="url(#stv-sky)"/>');
       // the hill's skyline behind, the road at the foot of the cut
-      out.push('<path class="stv-hill" d="M0 ' + r1(s0 - 6) + ' C' + r1(W * 0.25) + ' ' + r1(s0 - 26) + ' ' + r1(W * 0.6) + ' ' + r1(s0 - 18) + ' ' + W + ' ' + r1(s0 - 34) + ' V' + r1(s0 + 2) + ' H0Z"/>');
+      out.push(A.sun(W * 0.93, s0 * 0.34, ph ? 9 : 13, { glow: 3 }), A.cloud(W * 0.4, s0 * 0.5, ph ? 50 : 84, { i: 1, op: 0.9 }), A.cloud(W * 0.7, s0 * 0.4, ph ? 40 : 64, { i: 3, op: 0.8 }));
+      out.push('<path class="stv-hill" opacity=".6" d="' + A.ridge(-10, W + 10, s0, 40, 9, 4, s0 + 2, 1) + '"/><path class="stv-hill" d="M0 ' + r1(s0 - 6) + ' C' + r1(W * 0.25) + ' ' + r1(s0 - 26) + ' ' + r1(W * 0.6) + ' ' + r1(s0 - 18) + ' ' + W + ' ' + r1(s0 - 34) + ' V' + r1(s0 + 2) + ' H0Z"/>');
       // layers, each drawn as what it is
       DEPTHS.forEach(function(z){
         var y0 = G.dy(z.d0), y1 = G.dy(z.d1);
-        out.push('<rect class="stv-hz is-' + z.id + '" x="0" y="' + r1(y0) + '" width="' + W + '" height="' + r1(y1 - y0 + 0.6) + '"/>');
+        // each layer's top edge waves a little (its mean is the depth on the ruler), and it darkens downward
+        var amp = z.d0 === 0 ? 0 : Math.min(ph ? 2.5 : 4, (y1 - y0) * 0.16), d = 'M0 ' + r1(y0), st0 = W / 26; for(var q = 0; q <= 26; q++) d += 'L' + r1(q * st0) + ' ' + r1(y0 + amp * (Math.sin(q * 1.7 + z.d0) * 0.6 + (hash(q, z.d0 + 1) - 0.5)));
+        out.push('<path class="stv-hz is-' + z.id + '" d="' + d + 'V' + r1(y1 + 6) + 'H0Z"/><path fill="url(#stv-deep)" d="' + d + 'V' + r1(y1 + 6) + 'H0Z"/>');
         var n = Math.round(W / (ph ? 22 : 16));
         for(var i = 0; i < n; i++){
           var x = hash(i, z.d0 + 3) * W, y = y0 + 3 + hash(i, z.d0 + 7) * Math.max(2, y1 - y0 - 6);
           if(z.id === 'O') out.push('<ellipse class="stv-leaf" cx="' + r1(x) + '" cy="' + r1(y) + '" rx="4.5" ry="1.6" transform="rotate(' + Math.round(hash(i, 2) * 160) + ' ' + r1(x) + ' ' + r1(y) + ')"/>');
           else if(z.id === 'A' || z.id === 'E') out.push('<circle class="stv-dot is-' + z.id + '" cx="' + r1(x) + '" cy="' + r1(y) + '" r="' + r1(0.8 + hash(i, 9) * 1.3) + '"/>');
           else if(z.id === 'B'){ if(i % 2) out.push('<ellipse class="stv-mottle" cx="' + r1(x) + '" cy="' + r1(y) + '" rx="' + r1(3 + hash(i, 4) * 5) + '" ry="' + r1(1.6 + hash(i, 5) * 2) + '"/>'); }
-          else if(z.id === 'C'){ var sz = 4 + hash(i, 6) * 9; out.push('<path class="stv-rock" d="M' + r1(x) + ' ' + r1(y) + ' l' + r1(sz) + ' ' + r1(-sz * 0.4) + ' l' + r1(sz * 0.7) + ' ' + r1(sz * 0.6) + ' l' + r1(-sz * 0.6) + ' ' + r1(sz * 0.7) + ' l' + r1(-sz * 0.9) + ' ' + r1(-sz * 0.2) + 'Z"/>'); }
+          else if(z.id === 'C'){ var sz = (5 + hash(i, 6) * 12) * (0.55 + 0.75 * (y - y0) / (y1 - y0)); out.push('<g transform="translate(' + r1(x) + ' ' + r1(y) + ') rotate(' + Math.round(hash(i, 8) * 60 - 30) + ')"><path fill="#5E584C" d="M0 0l' + r1(sz) + ' ' + r1(-sz * 0.5) + 'l' + r1(sz * 0.8) + ' ' + r1(sz * 0.6) + 'l' + r1(-sz * 0.5) + ' ' + r1(sz * 0.8) + 'l' + r1(-sz * 1.1) + ' ' + r1(-sz * 0.2) + 'Z"/><path fill="#A59D8B" d="M0 0l' + r1(sz) + ' ' + r1(-sz * 0.5) + 'l' + r1(sz * 0.8) + ' ' + r1(sz * 0.6) + 'l' + r1(-sz * 0.9) + ' ' + r1(sz * 0.12) + 'Z"/></g>'); }
         }
-        if(z.id === 'R') for(var c = 0; c < 4; c++){ var cx = W * (0.12 + c * 0.24) + hash(c, 1) * 30; out.push('<path class="stv-crack" d="M' + r1(cx) + ' ' + r1(y0 + 2) + ' l' + r1(8 + hash(c, 2) * 6) + ' ' + r1((y1 - y0) * 0.45) + ' l' + r1(-10) + ' ' + r1((y1 - y0) * 0.4) + '"/>'); }
+        if(z.id === 'R'){ // solid rock: long cracks and a few big faces, some lighter
+          var bw = ph ? 84 : 150; for(var c = -1; c < W / bw + 1; c++){ var cx = c * bw + hash(c + 9, 1) * bw * 0.35, nx = (c + 1) * bw + hash(c + 10, 1) * bw * 0.35, sk = 14 * (hash(c + 3, 4) - 0.5) + 10, my = (y0 + y1) / 2 + (hash(c + 5, 6) - 0.5) * (y1 - y0) * 0.4;
+            out.push('<path fill="#fff" opacity="' + (0.03 + hash(c + 4, 5) * 0.1).toFixed(2) + '" d="M' + r1(cx) + ' ' + r1(y0 + 5) + 'L' + r1(nx) + ' ' + r1(y0 + 5) + 'L' + r1(nx - sk) + ' ' + r1(my) + 'L' + r1(cx + sk) + ' ' + r1(my + 5) + 'Z"/><path class="stv-crack" d="M' + r1(cx) + ' ' + r1(y0 + 3) + 'l' + r1(sk * 0.8) + ' ' + r1((my - y0) * 0.5) + 'l' + r1(-sk * 0.5) + ' ' + r1((my - y0) * 0.45) + 'l' + r1(sk) + ' ' + r1((y1 - my) * 0.9) + 'M' + r1(cx + sk * 0.3) + ' ' + r1(my) + 'l' + r1(bw * 0.3) + ' ' + r1(-4) + 'l' + r1(bw * 0.3) + ' 6"/>'); } }
       });
       // roots from the grass and the tree, worms in the topsoil
       var tx = W * (ph ? 0.2 : 0.16), ty = s0;
       out.push('<path class="stv-root" d="M' + r1(tx) + ' ' + r1(ty) + ' C' + r1(tx - 10) + ' ' + r1(G.dy(20)) + ' ' + r1(tx + 26) + ' ' + r1(G.dy(50)) + ' ' + r1(tx + 14) + ' ' + r1(G.dy(85)) + ' M' + r1(tx) + ' ' + r1(ty) + ' C' + r1(tx + 30) + ' ' + r1(G.dy(15)) + ' ' + r1(tx + 50) + ' ' + r1(G.dy(28)) + ' ' + r1(tx + 70) + ' ' + r1(G.dy(40)) + ' M' + r1(tx) + ' ' + r1(ty) + ' C' + r1(tx - 30) + ' ' + r1(G.dy(18)) + ' ' + r1(tx - 34) + ' ' + r1(G.dy(36)) + ' ' + r1(tx - 52) + ' ' + r1(G.dy(48)) + '"/>');
       for(var g = 0; g < 9; g++){ var gx = W * (0.36 + g * 0.07) + hash(g, 8) * 10; out.push('<path class="stv-groot" d="M' + r1(gx) + ' ' + r1(s0) + ' q' + r1(-3 + hash(g, 3) * 6) + ' ' + r1(G.dy(10) - s0) + ' ' + r1(-2 + hash(g, 4) * 4) + ' ' + r1(G.dy(22) - s0) + '"/>'); }
-      [[0.42, 16], [0.78, 22], [0.3, 25]].forEach(function(w){ var wx = W * w[0], wy = G.dy(w[1]); out.push('<path class="stv-worm" d="M' + r1(wx) + ' ' + r1(wy) + ' c5 -4 9 4 14 0 s9 4 13 0"/>'); });
+      [[0.42, 16], [0.78, 22], [0.3, 25]].forEach(function(w){ var wx = W * w[0], wy = G.dy(w[1]); out.push('<g transform="translate(' + r1(wx) + ' ' + r1(wy) + ')"><g class="fx-sway" style="--fx-d:2.4s;--fx-l:-' + w[0] * 5 + 's"><path fill="none" stroke="#3A241A" stroke-opacity=".5" stroke-width="7" stroke-linecap="round" d="M-3 1c5 -4 9 4 14 0s9 4 16 0"/><path class="stv-worm" d="M0 0 c5 -4 9 4 14 0 s9 4 13 0"/></g></g>'); });
       // the grass line and a tree on top
       out.push('<rect class="stv-grass" x="0" y="' + r1(s0 - 3) + '" width="' + W + '" height="5"/>');
-      for(var b = 0; b < Math.round(W / 14); b++){ var bx = b * 14 + hash(b, 6) * 8; out.push('<path class="stv-blade" d="M' + r1(bx) + ' ' + r1(s0 - 1) + ' q-2 -6 -4 -9 M' + r1(bx) + ' ' + r1(s0 - 1) + ' q1 -7 3 -11"/>'); }
-      out.push('<g transform="translate(' + r1(tx) + ' ' + r1(s0) + ')"><rect class="stv-trunk" x="-4" y="' + r1(-(s0 - 14) * 0.62) + '" width="8" height="' + r1((s0 - 14) * 0.62) + '"/><ellipse class="stv-crown" cx="0" cy="' + r1(-(s0 - 14) * 0.7) + '" rx="' + r1(ph ? 24 : 30) + '" ry="' + r1((s0 - 14) * 0.36) + '"/></g>');
+      out.push(A.grass(0, W, s0 + 1, ph ? 10 : 14, Math.round(W / 6), 5));
+      // rain soaking in: water carries minerals down from the top layers to B
+      out.push('<path class="fx-flow stv-seep" style="--fx-d:2.6s;--fx-x:-26px" d="' + [0.28, 0.46, 0.56, 0.78, 0.88].map(function(q, i){ return 'M' + r1(W * q + 9) + ' ' + r1(G.dy(8)) + 'q' + (i % 2 ? 5 : -5) + ' ' + r1((G.dy(90) - G.dy(8)) * 0.5) + ' 0 ' + r1(G.dy(90) - G.dy(8)); }).join('') + '"/>');
+      out.push(A.tree(tx, s0 + 2, Math.min(s0 - 4, ph ? 60 : 92), 'oak', 1, 2), A.tree(tx + W * 0.09, s0 + 1, Math.min(s0 - 8, ph ? 40 : 58), 'pine', 1, 4));
       // the ruler on the left
       var rx = G.ruler; out.push('<rect class="stv-ruler" x="' + (rx - (ph ? 26 : 34)) + '" y="' + r1(s0) + '" width="' + (ph ? 26 : 34) + '" height="' + r1(G.cutB - s0) + '"/>');
       for(var cm = 0; cm <= 200; cm += 10){ var y = G.dy(cm), big = cm % 50 === 0; out.push('<line class="stv-rt" x1="' + (rx - (big ? 10 : 5)) + '" x2="' + rx + '" y1="' + r1(y) + '" y2="' + r1(y) + '"/>'); if(big && cm > 0) out.push(T_(rx - 12, y + 4, String(cm), 'stv-rtt', 'end', G.f.small)); }

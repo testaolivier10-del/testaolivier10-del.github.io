@@ -267,7 +267,7 @@
     var PURPOSE = { growth: 'How a population grows toward what its habitat can hold', survivorship: 'When in life each species tends to die', rk: 'Who bounces back after a disaster, and how fast' };
     var head = K.head({ purpose: PURPOSE[st.tab], how: { label: 'Show me how', onClick: function(){ startTour(true); } } });
     stage.appendChild(head.el);
-    var sceneBox = document.createElement('div'); sceneBox.className = 'pgv-scene';
+    var sceneBox = document.createElement('div'); sceneBox.className = 'pgv-scene'; window.LevlFx.live(sceneBox);
     sceneBox.innerHTML = '<svg class="pgv-svg pg-svg" role="img" xmlns="http://www.w3.org/2000/svg" data-ls-text="keep"><defs></defs><g class="pgv-bg"></g><g class="pgv-mid"></g><g class="pgv-top"></g></svg><div class="pgv-fade" aria-hidden="true"></div>';
     stage.appendChild(sceneBox);
     var svg = sceneBox.querySelector('svg'), defs = svg.querySelector('defs'), gBg = svg.querySelector('.pgv-bg'), gMid = svg.querySelector('.pgv-mid'), gTop = svg.querySelector('.pgv-top'), fade = sceneBox.querySelector('.pgv-fade');
@@ -345,6 +345,7 @@
     var MC = document.createElement('canvas').getContext('2d'), FAM = null;
     function tw(t, fs, wt){ if(!FAM) FAM = getComputedStyle(document.body).fontFamily || 'sans-serif'; MC.font = (wt || 800) + ' ' + fs + 'px ' + FAM; return MC.measureText(t).width; }
     function pill(x, y, t, cls, fs, anchor){ var w = tw(t, fs, 900) + 16, h = fs + 11, x0 = anchor === 'end' ? x - w : anchor === 'start' ? x : x - w / 2; return '<g class="pgv-pill ' + (cls || '') + '"><rect x="' + r1(x0) + '" y="' + r1(y - h / 2) + '" width="' + r1(w) + '" height="' + r1(h) + '" rx="' + r1(h / 2) + '"/>' + T_(x0 + w / 2, y + fs * 0.36, t, '', 'middle', fs) + '</g>'; }
+    var A = window.LevlFx.art, ANI = '../../assets/course/animals/';
     function defsOnce(){
       if(defs.childNodes.length) return;
       defs.innerHTML =
@@ -354,12 +355,12 @@
         '<linearGradient id="pgv-sav" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="pgv-s0"/><stop offset="1" class="pgv-s1"/></linearGradient>' +
         '<linearGradient id="pgv-riv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="pgv-r0"/><stop offset="1" class="pgv-r1"/></linearGradient>' +
         // a deer (facing right, about 26 x 20, feet at 0)
-        '<g id="pgv-deer"><path class="pgv-deer-leg" d="M-8 -6 L-9 0 M-5 -6 L-5 0 M5 -6 L5.5 0 M8 -6 L9 0"/><path class="pgv-deer-b" d="M-11 -9 C-11 -14 -4 -15 2 -14.5 C7 -14 10 -13 11 -11 L12 -16 L13.5 -20 L16 -20.5 L17.5 -18 L14.5 -15.5 L13 -9 C12 -6 9 -5.5 6 -5.5 L-7 -5.5 C-10 -5.5 -11 -7 -11 -9 Z"/><path class="pgv-deer-t" d="M-11 -11 L-13.5 -13"/><circle class="pgv-deer-e" cx="15.4" cy="-18.4" r="0.9"/><path class="pgv-deer-ear" d="M14 -20 L13 -23.5 L15.2 -21 Z"/></g>' +
-        '<g id="pgv-fawn"><path class="pgv-deer-leg" d="M-5 -4 L-5.5 0 M-3 -4 L-3 0 M3 -4 L3.4 0 M5 -4 L5.6 0"/><path class="pgv-fawn-b" d="M-7 -6 C-7 -9 -2 -9.5 2 -9 C5 -9 7 -8 7.5 -7 L8.4 -10.5 L10.6 -11 L11.4 -9.4 L9 -7.5 L8 -5.5 C7 -4 5 -3.6 3 -3.6 L-4.5 -3.6 C-6.5 -3.6 -7 -4.6 -7 -6 Z"/></g>' +
-        '<g id="pgv-mouse"><path class="pgv-mouse-t" d="M-7 -2.5 C-11 -2 -12 -5 -14 -4"/><ellipse class="pgv-mouse-b" cx="0" cy="-3" rx="7" ry="3.6"/><circle class="pgv-mouse-b" cx="6.5" cy="-4.2" r="2.6"/><circle class="pgv-mouse-ear" cx="5.6" cy="-6.6" r="1.6"/><circle class="pgv-mouse-e" cx="7.6" cy="-4.6" r="0.6"/></g>' +
-        '<g id="pgv-ele"><path class="pgv-ele-b" d="M-14 -4 L-14 -16 C-14 -24 -6 -27 2 -26 C8 -25.5 12 -23 13 -19 C15 -20 18 -19 18.5 -15 C19 -11 18 -6 19 -2 L16.5 -2 C16 -6 16 -9 15 -11 L13 -10 L13 -4 L9 -4 L9 -9 L-4 -9 L-4 -4 L-8 -4 L-8 -9 C-10 -8.5 -11 -6 -10.5 -4 Z"/><path class="pgv-ele-ear" d="M6 -22 C1 -21 0 -14 4 -11 C7 -10 9 -13 9 -17 Z"/><path class="pgv-ele-tusk" d="M15 -13 C16.5 -12 18 -12.5 19 -13.5"/><circle class="pgv-ele-e" cx="12.2" cy="-19.5" r="0.9"/></g>' +
-        '<g id="pgv-bird"><path class="pgv-bird-b" d="M-7 -4 C-6 -8 -1 -10 3 -9 L6 -11 C8 -11.5 9.5 -10.5 9.5 -9 L12 -8.5 L9.4 -7.6 C9 -5 7 -3 3 -2.6 L-3 -2.6 L-8 -0.6 Z"/><path class="pgv-bird-w" d="M-3 -6 C0 -8 4 -7.5 5 -5.5 C2 -4.5 -1 -4.6 -3 -6Z"/><circle class="pgv-bird-e" cx="7.4" cy="-9.2" r="0.8"/><path class="pgv-bird-leg" d="M1 -2.6 L0.4 0 M3 -2.6 L3.4 0"/></g>' +
-        '<g id="pgv-oyster"><path class="pgv-oys-b" d="M-8 -1 C-10 -6 -6 -11 0 -11 C6 -11 10 -6 8 -1 C5 1 -5 1 -8 -1Z"/><path class="pgv-oys-l" d="M-5 -2 C-5 -6 -3 -9 0 -9.5 M0 -1.4 C0 -5 1 -8 3 -9.4 M4.4 -2 C5 -5 5.8 -7 7 -7.6"/></g>' +
+        '<g id="pgv-deer"><ellipse cx="0" cy="-.4" rx="10" ry="1.6" fill="#12240F" opacity=".22"/><image href="' + ANI + 'deer.webp" x="-10.5" y="-25" width="21" height="25" transform="scale(-1 1)"/></g>' +
+        '<g id="pgv-fawn"><ellipse cx="0" cy="-.3" rx="6" ry="1.2" fill="#12240F" opacity=".22"/><image href="' + ANI + 'deer.webp" x="-6.7" y="-16" width="13.4" height="16" transform="scale(-1 1)"/></g>' +
+        '<g id="pgv-mouse"><ellipse cx="0" cy="0" rx="8" ry="1.2" fill="#12240F" opacity=".25"/><path fill="none" stroke="#C99A8D" stroke-width="1" stroke-linecap="round" d="M-7 -1.6C-10 -.6 -12 -2.6 -15 -1.6"/><path fill="#8D7355" d="M-8 -2C-8 -7.6 -2 -9 2.4 -7.6C4.4 -8.4 7 -7.6 8.6 -5.4L11 -3C11 -1.6 9 -1 7 -1H-6C-7.4 -1 -8 -1.4 -8 -2Z"/><path fill="#B79B78" d="M-7 -1.4C-4 -3 3 -3.4 6 -2.6L10.6 -2.4C10 -1.2 8.6 -1 7 -1H-6Z"/><circle cx="3.6" cy="-7.8" r="2.3" fill="#8D7355"/><circle cx="3.8" cy="-7.7" r="1.4" fill="#E2B0A4"/><circle cx="7" cy="-5" r=".8" fill="#1C140C"/><circle cx="11" cy="-3" r=".7" fill="#D98A80"/><path stroke="#C99A8D" stroke-width="1.1" stroke-linecap="round" d="M-3 -1V0M4.6 -1V0"/></g>' +
+        '<g id="pgv-ele"><ellipse cx="0" cy="-1.6" rx="17" ry="2" fill="#12240F" opacity=".22"/><path fill="#6E757E" d="M-9 -12H-4.4V-2H-9ZM6 -12H10.4V-2H6Z"/><path fill="#8B929B" d="M-15 -14C-15.6 -23 -8 -27.6 -1 -27C3 -26.8 6 -26.6 8 -27.4C13 -29.4 18.4 -26 19 -20C19.5 -15.5 18.4 -10 20 -5.6C20.4 -4 22 -4 22.6 -5L23.4 -4C22.6 -1.8 19 -1.6 17.8 -4.4C16.6 -7.6 16.6 -11 15.4 -13.6C13.6 -12.4 11.4 -12.6 9.6 -13.6L9 -2H3.4L3 -10.6C-1 -9.8 -4 -10 -7.2 -10.8L-7.6 -2H-13L-13.4 -10C-14.4 -11 -15 -12.4 -15 -14Z"/><path fill="#A7AEB6" opacity=".7" d="M-13 -20C-10 -25 -4 -26 2 -25.6C-3 -23.4 -8 -22 -13 -20Z"/><path fill="#757C86" d="M4.4 -25C.4 -23 .6 -14 4.6 -11.4C8.6 -12 11 -18 10.4 -23.4C9 -25.4 6.4 -26 4.4 -25Z"/><path fill="#9A8F92" d="M5 -23C2.6 -21 3 -15.4 5.2 -13.4C7.6 -14.6 9 -18.4 8.8 -22Z"/><path fill="#F7F1DF" d="M15 -13.4C16.8 -10.6 19.4 -10 21.4 -11.4C19.6 -12 18 -13.4 17.4 -15Z"/><circle cx="14.4" cy="-20.4" r="1" fill="#1B1B1B"/><path fill="none" stroke="#6E757E" stroke-width="1" stroke-linecap="round" d="M-15 -17C-17 -14 -16.6 -11 -16.8 -8.6"/><path fill="#E6E2D8" d="M-12.8 -3H-7.8V-2H-12.8ZM3.6 -3H8.8V-2H3.6Z"/></g>' +
+        '<g id="pgv-bird"><ellipse cx="0" cy="0" rx="6" ry="1" fill="#12240F" opacity=".2"/><path stroke="#7A5A38" stroke-width="1" stroke-linecap="round" fill="none" d="M.4 -3L0 0M-1.4 0H1.6M3 -3L3.2 0M1.8 0H4.8"/><path fill="#5D3B22" d="M-4 -6L-13 -2.6L-12.4 -5L-4 -9Z"/><path fill="#8A5A34" d="M-6 -6C-5 -10.4 0 -11.4 3 -11C3.6 -13.6 6 -14.6 8.2 -13.8C10 -13 10.6 -11.6 10.4 -10C10 -5.6 6 -2.4 1.4 -2.6C-2.4 -2.8 -5 -4 -6 -6Z"/><path fill="#E8743B" d="M9.9 -9.6C9.4 -5.8 6 -2.7 2 -2.7C3 -5.6 4.4 -8.4 7 -9.8Z"/><path fill="#5D3B22" d="M-6 -6.4C-4.6 -9.6 -.6 -10 2 -8.4C1 -5.4 -2 -4.4 -7.6 -4.4Z"/><path fill="#F2B63C" d="M10.2 -12.2L13.4 -11L10.3 -10.2Z"/><circle cx="8.2" cy="-11.6" r=".9" fill="#161009"/></g>' +
+        '<g id="pgv-oyster"><ellipse cx="0" cy="-.6" rx="9" ry="1.4" fill="#12240F" opacity=".22"/><path fill="#7F786B" d="M-9 -2C-11 -7 -6 -12.4 1 -12C7 -11.6 11 -7 9 -2C6 .6 -6 .6 -9 -2Z"/><path fill="#B9B1A1" d="M-7.6 -2.6C-9 -6.6 -5 -11 1 -10.8C6 -10.6 9 -6.8 7.8 -2.8C5 -1 -5 -.8 -7.6 -2.6Z"/><path fill="none" stroke="#7F786B" stroke-width=".9" d="M-5.6 -2.4C-6 -5.6 -3.4 -8.4 1 -8.6C5 -8.4 6.4 -5.6 6 -2.6M-3.2 -2C-3.4 -4.4 -1.6 -6.2 1 -6.2C3.4 -6.2 4.4 -4.4 4 -2.2"/><path fill="#EFE8DA" opacity=".8" d="M-6 -8.4C-4 -10.4 -1 -10.6 1 -10.4C-1 -9.6 -4 -9 -6 -8.4Z"/></g>' +
         '<g id="pgv-tuft"><path class="pgv-tuft" d="M-4 0 C-4 -4 -3 -6 -2 -8 M0 0 C0 -5 0 -7 0.5 -10 M3.5 0 C3.5 -3.5 3 -5.5 2 -7.5"/></g>' +
         '<g id="pgv-tree"><rect class="pgv-trunk" x="-2" y="-12" width="4" height="12"/><circle class="pgv-crown" cx="0" cy="-20" r="11"/><circle class="pgv-crown2" cx="-5" cy="-23" r="6"/></g>' +
         '<g id="pgv-acacia"><path class="pgv-trunk-l" d="M0 0 L0 -14 M0 -12 L-6 -20 M0 -13 L6 -19"/><ellipse class="pgv-crown" cx="0" cy="-22" rx="18" ry="5"/></g>';
@@ -408,21 +409,21 @@
     function drawGrowthStatic(){
       var I = G.isl, L = G.land, out = [];
       out.push('<rect x="' + I.x + '" y="' + I.y + '" width="' + I.w + '" height="' + I.h + '" fill="url(#pgv-sea)"/>');
-      // waves
-      for(var w = 0; w < 9; w++){ var wx = I.x + hash(w, 3) * I.w, wy = I.y + 16 + hash(w, 5) * (G.phone ? 34 : 40); out.push('<path class="pgv-wave" d="M' + r1(wx) + ' ' + r1(wy) + ' q6 -4 12 0 t12 0"/>'); }
+      // the sea: slow swells, clipped to the picture
+      out.push('<clipPath id="pgv-seac"><rect x="' + I.x + '" y="' + I.y + '" width="' + I.w + '" height="' + I.h + '"/></clipPath><g clip-path="url(#pgv-seac)">' + [0.05, 0.2, 0.38, 0.56, 0.74, 0.92].map(function(q, i){ return A.wave(I.x, I.x + I.w, I.y + I.h * q, 3, 56, null, 'fill="none" stroke="#fff" stroke-opacity=".34" stroke-width="2" stroke-dasharray="26 30"', { d: 7 + i, back: i % 2 }); }).join('') + '</g>');
       // the island: an irregular coast around the land box
       var cx = (L.x0 + L.x1) / 2, cy = (L.y0 + L.y1) / 2, rx = (L.x1 - L.x0) / 2, ry = (L.y1 - L.y0) / 2, pts = [], sand = [];
       for(var a = 0; a < 48; a++){ var t = a / 48 * Math.PI * 2, wob = 1 + 0.035 * Math.sin(3 * t + 1) + 0.025 * Math.sin(7 * t), sx = Math.cos(t), sy = Math.sin(t), sq = Math.pow(Math.abs(sx), 0.6) * Math.sign(sx), sqy = Math.pow(Math.abs(sy), 0.6) * Math.sign(sy);
         pts.push([cx + sq * rx * wob, cy + sqy * ry * wob]); sand.push([cx + sq * (rx + 9) * wob, cy + sqy * (ry + 8) * wob]); }
       var path = function(P){ return 'M' + P.map(function(p){ return r1(p[0]) + ' ' + r1(p[1]); }).join(' L') + 'Z'; };
       G.coast = pts;
-      out.push('<path class="pgv-sand" d="' + path(sand) + '"/>');
+      out.push('<path class="fx-breathe" style="--fx-d:5s" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="9" stroke-linejoin="round" d="' + path(sand) + '"/><path d="' + path(sand) + '" transform="translate(0 5)" fill="#8E7A48" opacity=".55"/><path class="pgv-sand" d="' + path(sand) + '"/>');
       out.push('<clipPath id="pgv-isl-clip"><path d="' + path(pts) + '"/></clipPath>');
       out.push('<path class="pgv-rough" d="' + path(pts) + '"/>');
       // the land the herd cannot use (rock, boulders, trees): the meadow is drawn over its left part, up to the fence
       out.push('<g clip-path="url(#pgv-isl-clip)"><rect class="pgv-rock" x="' + r1(L.x0 - 20) + '" y="' + r1(L.y0 - 20) + '" width="' + r1(L.x1 - L.x0 + 40) + '" height="' + r1(L.y1 - L.y0 + 40) + '"/>');
-      for(var b0 = 0; b0 < 44; b0++){ var bx = L.x0 + 10 + hash(b0, 7) * (L.x1 - L.x0), by = L.y0 + hash(b0, 8) * (L.y1 - L.y0); out.push('<ellipse class="pgv-boulder" cx="' + r1(bx) + '" cy="' + r1(by) + '" rx="' + r1(4 + hash(b0, 9) * 6) + '" ry="' + r1(3 + hash(b0, 9) * 3) + '"/>'); }
-      for(var t2 = 0; t2 < 14; t2++){ var tx2 = L.x0 + 16 + hash(t2, 11) * (L.x1 - L.x0 - 10), ty2 = L.y0 + 22 + hash(t2, 12) * (L.y1 - L.y0 - 30); if(tx2 < L.x1 - 6 && inIsland(tx2, ty2)) out.push('<use href="#pgv-tree" transform="translate(' + r1(tx2) + ' ' + r1(ty2) + ') scale(' + (G.phone ? 0.75 : 1) + ')"/>'); }
+      for(var b0 = 0; b0 < 44; b0++){ var bx = L.x0 + 10 + hash(b0, 7) * (L.x1 - L.x0), by = L.y0 + hash(b0, 8) * (L.y1 - L.y0); var bs = (0.6 + hash(b0, 9)) * (G.phone ? 0.75 : 1); out.push('<g transform="translate(' + r1(bx) + ' ' + r1(by) + ') scale(' + bs.toFixed(2) + ')"><ellipse cy="3" rx="9" ry="3" fill="#000" opacity=".18"/><path fill="#7E776B" d="M-8 3L-9 -2L-4 -7L3 -8L8 -3L8.4 3Z"/><path fill="#A9A294" d="M-9 -2L-4 -7L3 -8L1 -3L-5 -1Z"/><path fill="#918A7C" d="M1 -3L3 -8L8 -3L8.4 3L3 3Z"/></g>'); }
+      for(var t2 = 0; t2 < 14; t2++){ var tx2 = L.x0 + 16 + hash(t2, 11) * (L.x1 - L.x0 - 10), ty2 = L.y0 + 22 + hash(t2, 12) * (L.y1 - L.y0 - 30); if(tx2 < L.x1 - 6 && inIsland(tx2, ty2)) out.push(A.tree(tx2, ty2, G.phone ? 28 : 40, t2 % 3 ? 'pine' : 'oak', 1, t2)); }
       out.push('</g>');
       gBg.innerHTML = out.join('');
     }
@@ -486,8 +487,8 @@
         var sKey = r1(sx0) + '/' + st.lag;
         if(M0.sk !== sKey){ M0.sk = sKey; M0.sign.innerHTML = '<g class="pgv-sign' + (st.lag ? ' is-on' : '') + '"><rect x="' + r1(sx0) + '" y="' + r1(sgy - 14) + '" width="' + r1(w0) + '" height="28" rx="8"/><circle cx="' + r1(sx0 + 14) + '" cy="' + r1(sgy) + '" r="6" class="pgv-sign-dot"/>' + T_(sx0 + 25, sgy + fs * 0.36, lab, 'pgv-sign-t', 'start', fs) + '</g>'; }
       } else { G.sign = null; M0.sign.innerHTML = ''; M0.sk = null; }
-      if(M0.nf !== nf2){ M0.nf = nf2; var dd = ['<g class="pgv-doe"><use href="#pgv-deer" transform="translate(' + r1(G.doe.x) + ' ' + r1(G.doe.y) + ') scale(' + (G.phone ? 1.05 : 1.3) + ')"/>'];
-        for(var fw = 0; fw < nf2; fw++) dd.push('<use href="#pgv-fawn" transform="translate(' + r1(G.doe.x - (G.phone ? 26 : 34) - fw * (G.phone ? 15 : 19)) + ' ' + r1(G.doe.y + 2) + ') scale(' + (G.phone ? 1 : 1.25) + ')"/>');
+      if(M0.nf !== nf2){ M0.nf = nf2; var dd = ['<g class="pgv-doe">' + A.animal('deer-graze', G.doe.x, G.doe.y, G.phone ? 27 : 34, { flip: 1 })];
+        for(var fw = 0; fw < nf2; fw++) dd.push('<g class="fx-hop" style="--fx-l:-' + (fw * 1.1).toFixed(1) + 's"><use href="#pgv-fawn" transform="translate(' + r1(G.doe.x - (G.phone ? 26 : 34) - fw * (G.phone ? 15 : 19)) + ' ' + r1(G.doe.y + 2) + ') scale(' + (G.phone ? 1 : 1.25) + ')"/></g>');
         M0.doe.innerHTML = dd.join('') + '</g>'; }
       // the herd: one element per drawn deer, kept between frames (new ones grow in, removed ones fade)
       var n = Math.round(N / sc), sp = spots(fx, n), gh = gTop.querySelector('.pgv-herd');
@@ -498,7 +499,7 @@
       for(var i = 0; i < Math.max(fit, herdEls.length); i++){
         var e = herdEls[i];
         if(i < fit){
-          if(!e){ e = mk('use', 'pgv-d is-in', {}); e.setAttributeNS('http://www.w3.org/1999/xlink', 'href', '#pgv-deer'); e.setAttribute('href', '#pgv-deer'); gh.appendChild(e); herdEls[i] = e; requestAnimationFrame((function(x){ return function(){ x.classList.remove('is-in'); }; })(e)); }
+          if(!e){ if(i % 6 === 2 && i < 60){ e = mk('g', 'pgv-d is-in', {}); e.innerHTML = A.animal('deer-graze', 0, 0, 22.4, { flip: 1, l: -(i * 0.83 % 6).toFixed(1) }); } else { e = mk('use', 'pgv-d is-in', {}); e.setAttribute('href', '#pgv-deer'); } gh.appendChild(e); herdEls[i] = e; requestAnimationFrame((function(x){ return function(){ x.classList.remove('is-in'); }; })(e)); }
           e.classList.remove('is-out');
           var flip = hash(i, 41) > 0.5 ? -1 : 1, s0 = G.phone ? 0.78 : 0.95;
           e.style.transform = 'translate(' + r1(sp[i][0]) + 'px,' + r1(sp[i][1]) + 'px) scale(' + (flip * s0) + ',' + s0 + ')';
@@ -560,6 +561,8 @@
       SPECIES.forEach(function(sp, i){
         var b = G.sp[i], cx = b.x + b.w / 2;
         out.push('<rect class="pgv-spcard" x="' + r1(b.x) + '" y="' + r1(b.y) + '" width="' + r1(b.w) + '" height="' + r1(b.h) + '" rx="14"/>');
+        var ih = b.h - 26, ground = ['#D9BC74', '#9CCB6A', '#5FA8D3'][i], sk = ['#F6E3B8', '#CFE8F7', '#BFE3F3'][i], cid = 'pgv-spc' + i;
+        out.push('<clipPath id="' + cid + '"><rect x="' + r1(b.x + 5) + '" y="' + r1(b.y + 5) + '" width="' + r1(b.w - 10) + '" height="' + r1(ih - 2) + '" rx="10"/></clipPath><g clip-path="url(#' + cid + ')"><rect x="' + r1(b.x) + '" y="' + r1(b.y) + '" width="' + r1(b.w) + '" height="' + r1(b.h) + '" fill="' + sk + '"/>' + (i === 2 ? '<rect x="' + r1(b.x) + '" y="' + r1(b.y) + '" width="' + r1(b.w) + '" height="' + r1(b.h) + '" fill="#7CC0E0"/>' + A.wave(b.x, b.x + b.w, b.y + 14, 2, 26, b.y, 'fill="#D9F1FB"', { d: 4 }) + '<rect x="' + r1(b.x) + '" y="' + r1(b.y + b.h * 0.55) + '" width="' + r1(b.w) + '" height="' + r1(b.h) + '" fill="#D8C79A"/>' + A.weed(b.x + b.w * 0.16, b.y + b.h * 0.62, b.h * 0.34, 1) + A.weed(b.x + b.w * 0.86, b.y + b.h * 0.62, b.h * 0.28, 2) : '<path fill="' + ground + '" d="M' + r1(b.x) + ' ' + r1(b.y + b.h * 0.5) + 'q' + r1(b.w * 0.3) + ' -8 ' + r1(b.w * 0.55) + ' 0t' + r1(b.w * 0.5) + ' -3V' + r1(b.y + b.h) + 'H' + r1(b.x) + 'Z"/>') + '</g>');
         var sc = (G.phone ? 1.6 : 2.2) * (sp.key === 'elephant' ? 1 : sp.key === 'bird' ? 1.25 : 1.3), cy = b.y + b.h * 0.6;
         out.push('<use href="#pgv-' + (sp.key === 'elephant' ? 'ele' : sp.key) + '" transform="translate(' + r1(cx - 2) + ' ' + r1(cy) + ') scale(' + sc + ')"/>');
         out.push(T_(cx, b.y + b.h - 8, sp.name, 'pgv-spname', 'middle', G.f.lab));
@@ -646,8 +649,9 @@
         out.push('<rect x="' + r1(h.x) + '" y="' + r1(h.y) + '" width="' + r1(h.w) + '" height="' + r1(h.h) + '" fill="url(#pgv-sky)"/>');
         var gy = h.y + h.h * 0.42;
         out.push('<path class="pgv-hill' + (i ? ' is-sav' : '') + '" d="M' + r1(h.x) + ' ' + r1(gy) + ' C' + r1(h.x + h.w * 0.3) + ' ' + r1(gy - 18) + ' ' + r1(h.x + h.w * 0.6) + ' ' + r1(gy + 8) + ' ' + r1(h.x + h.w) + ' ' + r1(gy - 10) + ' L' + r1(h.x + h.w) + ' ' + r1(h.y + h.h) + ' L' + r1(h.x) + ' ' + r1(h.y + h.h) + 'Z" fill="url(#' + (i ? 'pgv-sav' : 'pgv-mead') + ')"/>');
-        if(i === 0){ for(var w = 0; w < 18; w++) out.push('<use href="#pgv-tuft" transform="translate(' + r1(h.x + 10 + hash(w, 51) * (h.w - 20)) + ' ' + r1(gy + 10 + hash(w, 52) * (h.h * 0.55)) + ') scale(1.2)"/>'); }
-        else { for(var a = 0; a < 3; a++) out.push('<use href="#pgv-acacia" transform="translate(' + r1(h.x + h.w * (0.18 + a * 0.32)) + ' ' + r1(gy + 2) + ') scale(' + (G.phone ? 1 : 1.3) + ')"/>'); }
+        out.push(A.cloud(h.x + h.w * 0.44, h.y + h.h * 0.24, Math.min(90, h.w * 0.2), { i: i + 1, op: 0.85, amp: 20 }));
+        if(i === 0){ out.push(A.grass(h.x, h.x + h.w, gy + 8, 11, Math.round(h.w / 7), 4)); for(var w = 0; w < 18; w++) out.push('<use href="#pgv-tuft" transform="translate(' + r1(h.x + 10 + hash(w, 51) * (h.w - 20)) + ' ' + r1(gy + 10 + hash(w, 52) * (h.h * 0.55)) + ') scale(1.2)"/>'); }
+        else { for(var a = 0; a < 3; a++) out.push('<g transform="translate(' + r1(h.x + h.w * (0.18 + a * 0.32)) + ' ' + r1(gy + 3) + ') scale(' + (G.phone ? 1 : 1.5) * [1, 1.2, 0.9][a] + ')"><ellipse rx="15" ry="1.8" fill="#000" opacity=".18"/><g class="fx-sway" style="--fx-l:-' + a * 1.4 + 's"><path fill="none" stroke="#6B4F2A" stroke-width="2" stroke-linecap="round" d="M0 0Q1 -8 0 -13M0 -11L-8 -20M0 -12L7 -20M0 -13L0 -21"/><path fill="#4E7A34" d="M-19 -20Q-17 -25 -8 -25Q0 -29 9 -25Q18 -25 19 -20Q0 -17 -19 -20Z"/><path fill="#7FA84C" d="M-15 -22Q-10 -25.6 0 -26Q9 -26 14 -22.6Q0 -23.6 -15 -22Z"/></g></g>'); }
         out.push(pill(h.x + 12, h.y + 22, i ? 'Elephants (K-selected)' : 'Field mice (r-selected)', 'pgv-hname', G.f.pill, 'start'));
       });
       gBg.innerHTML = out.join('');
@@ -679,7 +683,7 @@
       var R = G.river, rv = gMid.querySelector('.pgv-river'); if(!rv){ rv = mk('g', 'pgv-river'); gMid.appendChild(rv); }
       var lvl = st.rk === 'flood' ? Math.sin(Math.min(1, st.flood) * Math.PI) : 0, top = R.y - lvl * (G.phone ? 2 * G.hab[0].h * 0.6 : G.hab[0].h * 0.62);
       rv.innerHTML = '<rect class="pgv-water" x="0" y="' + r1(top) + '" width="' + G.W + '" height="' + r1(R.y + R.h - top) + '" fill="url(#pgv-riv)"/>' +
-        '<path class="pgv-ripple" d="M10 ' + r1(top + 14) + ' q12 -5 24 0 t24 0 M' + r1(G.W * 0.4) + ' ' + r1(top + 24) + ' q12 -5 24 0 t24 0 M' + r1(G.W * 0.75) + ' ' + r1(top + 16) + ' q12 -5 24 0 t24 0"/>' +
+        A.wave(0, G.W, top + 2, 2.5, 40, top + 10, 'fill="#fff" opacity=".4"', { d: 2.6 }) + [0.35, 0.7].map(function(q, i){ return A.wave(0, G.W, top + (R.y + R.h - top) * q, 2, 60, null, 'fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.8" stroke-dasharray="30 44"', { d: 3 + i }); }).join('') +
         (st.rk === 'before' ? T_(G.W / 2, R.y + R.h / 2 + 5, 'River', 'pgv-rname', 'middle', G.f.lab) : '');
       cRiver.place([G.W * 0.25, R.y + 2, G.W * 0.5, R.h - 4]);
       cRiver.el.hidden = st.rk !== 'before';

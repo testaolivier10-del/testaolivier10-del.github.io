@@ -2,7 +2,7 @@
    --fx-d duration, --fx-l delay, --fx-x distance. Everything loops smoothly and stops with motion off (the site's switch
    or the device's) and off screen (.fx-off). */
 .fx-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
-.fx-drift,.fx-sway,.fx-bob,.fx-swim,.fx-tail,.fx-fin,.fx-weed,.fx-wave,.fx-glow,.fx-twinkle,.fx-spin,.fx-breathe,.fx-flow,.fx-rise,.fx-blink,.fx-shake,.fx-wing,.fx-hop{animation-duration:var(--fx-d,6s);animation-delay:var(--fx-l,0s);animation-iteration-count:infinite;animation-timing-function:ease-in-out;}
+.fx-drift,.fx-sway,.fx-bob,.fx-swim,.fx-tail,.fx-fin,.fx-weed,.fx-wave,.fx-glow,.fx-twinkle,.fx-spin,.fx-breathe,.fx-flow,.fx-rise,.fx-blink,.fx-shake,.fx-wing,.fx-hop,.fx-strip,.fx-flash{animation-duration:var(--fx-d,6s);animation-delay:var(--fx-l,0s);animation-iteration-count:infinite;animation-timing-function:ease-in-out;}
 .fx-drift{animation-name:fx-drift;animation-direction:alternate;}
 .fx-sway{animation-name:fx-sway;animation-direction:alternate;transform-origin:0 0;}
 .fx-bob{animation-name:fx-bob;animation-direction:alternate;}
@@ -37,6 +37,10 @@
 @keyframes fx-flow{to{stroke-dashoffset:var(--fx-x,-24px);}}
 @keyframes fx-rise{0%{transform:translateY(0);opacity:0;}20%{opacity:var(--fx-o,.9);}100%{transform:translateY(var(--fx-x,-26px));opacity:0;}}
 @keyframes fx-blink{0%,94%,100%{transform:scaleY(1);}97%{transform:scaleY(.08);}}
+.fx-strip{animation-name:fx-strip;}
+.fx-flash{animation-name:fx-flash;animation-timing-function:linear;}
+@keyframes fx-strip{to{transform:translateX(var(--fx-x));}}
+@keyframes fx-flash{0%,8%{opacity:0;}9%{opacity:1;}14%{opacity:.35;}17%,30%{opacity:1;}44%,100%{opacity:0;}}
 @keyframes fx-shake{from{transform:translateX(-.7px);}to{transform:translateX(.7px);}}
 @keyframes fx-wing{from{transform:scaleY(.55);}to{transform:scaleY(1.05);}}
 @keyframes fx-hop{0%,78%,100%{transform:translateY(0);}88%{transform:translateY(var(--fx-x,-5px));}}
