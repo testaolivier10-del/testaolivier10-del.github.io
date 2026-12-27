@@ -36,7 +36,7 @@
   'use strict';
   if(window.NremtStationPatient) return;
   var NS = 'http://www.w3.org/2000/svg';
-  var FIG = 'adult-front';
+  var FIG = 'adult.base';
 
   function el(tag, attrs, parent){
     var n = document.createElementNS(NS, tag);
@@ -64,7 +64,7 @@
   var L = {
     wound: [186, 792],            // laceration, anterior right mid-thigh
     thighTop: 690,                // where the right thigh separates from the groin
-    kneeTop: 848, kneeBottom: 900,// the knee joint (patella) on the right leg
+    kneeTop: 832, kneeBottom: 884,// the knee joint (patella) on the right leg
     mouth: [240, 124], chin: [240, 150], forehead: [240, 46],
     carotid: [224, 176], shoulderR: [146, 214], shoulderL: [334, 214],
     stomach: [268, 372], sternum: [240, 280]
@@ -1689,14 +1689,14 @@
       '<ol class="sp-misses" hidden></ol>' +
       '<details class="sp-notes"><summary>What varies by program</summary><ul>' +
         def.notes.map(function(n){ return '<li>' + n + '</li>'; }).join('') + '</ul></details>' +
-      '<p class="sp-credit">Patient figure rendered from <a href="https://lifesciencedb.jp/bp3d/" target="_blank" rel="noopener">BodyParts3D</a>, © 2008 Life Science Integrated Database Center, <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en" target="_blank" rel="noopener">CC BY-SA 2.1 Japan</a>.</p>';
+      '<p class="sp-credit">Patient rendered from the MakeHuman model (CC0).</p>';
     this.svg = host.querySelector('.sp-svg');
     this.stage = host.querySelector('.sp-stage');
     this.cue = host.querySelector('.sp-cue');
     this.chips = host.querySelector('.sp-chips');
     this.placeBox = host.querySelector('.sp-place');
     this.sq = host.querySelector('.sp-squeeze');
-    if(window.LevlBodyFigs) window.LevlBodyFigs.load('body', function(F){ if(F && F.figs[FIG]) self.draw(F); else self.fail(); });
+    if(window.LevlBodyFigs) window.LevlBodyFigs.load('people/skills', function(F){ if(F && F.figs[FIG]) self.draw(F); else self.fail(); });
     else this.fail();
   }
 
@@ -1726,9 +1726,8 @@
     this.under = el('g', {}, this.world);
     this.skinLayer = el('g', {}, this.world);
     if(!parts){
-      el('path', { d:f.outline + (f.ends || ''), fill:'#1d241f', opacity:0.22, transform:'translate(5 8)', filter:'url(#' + this.uid + 'Soft)' }, this.shadowLayer);
+      el('path', { d:f.outline, fill:'#1d241f', opacity:0.22, transform:'translate(5 8)', filter:'url(#' + this.uid + 'Soft)' }, this.shadowLayer);
       // clipped to the traced outline, so the edge stays smooth when the camera is close
-      if(!f.ends) this.skinLayer.setAttribute('clip-path', 'url(#' + this.uid + 'Body)');
       el('image', { href:this.url, width:f.w, height:f.h, 'aria-hidden':'true' }, this.skinLayer);
     } else {
       /* A posed body (pose()): each part is the same rendered image, clipped to the part and to the outline, then
@@ -1738,15 +1737,13 @@
         [[self.shadowLayer, true], [self.skinLayer, false]].forEach(function(L){
           var g = el('g', pt.t ? { transform:pt.t } : {}, L[0]);
           var c = pt.clip ? el('g', { 'clip-path':'url(#' + pt.clip + ')' }, g) : g;
-          if(L[1]) el('path', { d:f.outline + (f.ends || ''), fill:'#1d241f', opacity:0.22, transform:'translate(5 8)', filter:'url(#' + uid + 'Soft)' }, c);
-          else el('image', { href:url, width:f.w, height:f.h, 'aria-hidden':'true', 'clip-path':f.ends ? 'none' : 'url(#' + uid + 'Body)' }, c);
+          if(L[1]) el('path', { d:f.outline, fill:'#1d241f', opacity:0.22, transform:'translate(5 8)', filter:'url(#' + uid + 'Soft)' }, c);
+          else el('image', { href:url, width:f.w, height:f.h, 'aria-hidden':'true', 'clip-path':'url(#' + uid + 'Body)' }, c);
         });
       });
     }
-    // his hair and eyes (nose and lips are in the picture): shut when he is unresponsive or collapsed
-    var fg = el('g', { 'aria-hidden':'true' }, this.skinLayer), HD = 'M199 70C196 30 214 5 240 4C267 5 285 30 281 70C276 50 266 38 254 34C244 31 236 31 226 34C214 38 204 50 199 70Z';
-    if(F.eye) fg.innerHTML = '<path d="' + HD + '" fill="#3A2A1E"/>' + F.strands(HD, 240, 5, 42) + '<path d="M213 65Q223 58 233 63M247 63Q257 58 267 65" fill="none" stroke="#4A3022" stroke-width="3" stroke-linecap="round"/>' +
-      (/unresponsive|collapsed/.test(this.def.intro) ? '<path d="M215 77Q224 82 233 77M247 77Q256 82 265 77" fill="none" stroke="#4A2F24" stroke-width="2.2" stroke-linecap="round"/>' : F.eye('sp-', 224, 77, 1) + F.eye('sp-', 256, 77, 1));
+    // unresponsive or collapsed: his eyes are shut
+    if(/unresponsive|collapsed/.test(this.def.intro)){ var fg = el('g', { 'aria-hidden':'true' }, this.skinLayer); fg.innerHTML = F.face('sp-', f, [['closed', 'sp-shut']]); }
     /* What is put on the patient and the marks draw on a second svg over the first, on its own layer: an item
        coming in repaints only that layer, never the body, its image and its filters (performance, tools v2). */
     this.svg2 = document.createElementNS(NS, 'svg');

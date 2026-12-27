@@ -96,7 +96,7 @@
     var B = [[[18, -14, 15], [38, -25, 20], [62, -21, 18], [82, -11, 12]], [[16, -10, 12], [33, -20, 16], [55, -30, 21], [79, -14, 15]], [[20, -13, 14], [44, -20, 17], [68, -26, 19], [86, -10, 10]], [[14, -9, 10], [30, -16, 14], [50, -19, 15], [72, -17, 14], [88, -8, 9]]][i];
     var s = B.map(function(b){ return '<circle cx="' + f(b[0] * k) + '" cy="' + f(b[1] * k) + '" r="' + f(b[2] * k) + '"/>'; }).join('') + '<rect x="' + f(3 * k) + '" y="' + f(-19 * k) + '" width="' + f(94 * k) + '" height="' + f(19 * k) + '" rx="' + f(9.5 * k) + '"/>';
     var hi = B.map(function(b){ return '<circle cx="' + f((b[0] - b[2] * 0.2) * k) + '" cy="' + f((b[1] - b[2] * 0.22) * k) + '" r="' + f(b[2] * 0.68 * k) + '"/>'; }).join('');
-    return '<g transform="translate(' + f(x) + ' ' + f(y) + ')"><g class="' + (o.cls == null ? 'fx-drift' : o.cls) + '"' + (o.op != null ? ' opacity="' + o.op + '"' : '') + ' style="--fx-d:' + (16 + i * 5) + 's;--fx-x:' + f(o.amp == null ? w * 0.16 : o.amp) + 'px"><g fill="' + (o.foot || '#D5E3EE') + '">' + s + '</g><g fill="' + (o.top || '#FFFFFF') + '" opacity="' + (o.hi == null ? 0.9 : o.hi) + '">' + hi + '</g></g></g>';
+    return '<g transform="translate(' + f(x) + ' ' + f(y) + ')"><g class="' + (o.cls == null ? 'fx-drift' : o.cls) + '"' + (o.op != null ? ' opacity="' + o.op + '"' : '') + ' style="--fx-d:' + (16 + i * 5) + 's;--fx-x:' + f(o.amp == null ? w * 0.16 : o.amp) + 'px"><g fill="' + (o.foot || '#E2ECF4') + '">' + s + '</g><g fill="' + (o.top || '#FFFFFF') + '" opacity="' + (o.hi == null ? 0.8 : o.hi) + '">' + hi + '</g></g></g>';
   };
   /* a mountain or hill line from x0 to x1: sharp (peaks) or soft; returns the path's d, closed at y1 */
   A.ridge = function(x0, x1, y, amp, n, seed, y1, soft){
@@ -134,7 +134,7 @@
     s += '<g transform="scale(1 ' + deep + ')"><path fill="url(#' + id + ')" stroke="' + c[3] + '" stroke-width="' + f(Math.max(0.8, 1.6 * u)) + '" d="' + p('M-48 1 Q-30 -20 -4 -19 Q20 -16 34 -4 Q36 0 34 4 Q18 18 -6 18 Q-32 18 -48 1 Z') + '"/>';
     if(kind === 'perch') s += '<path stroke="' + c[3] + '" stroke-width="' + f(4 * u) + '" stroke-linecap="round" opacity=".7" d="' + p('M-14 -15 L-12 4 M-2 -16 L0 7 M10 -13 L11 6 M21 -9 L22 4') + '"/>';
     if(kind === 'bass') s += '<path stroke="' + c[3] + '" stroke-width="' + f(5 * u) + '" stroke-linecap="round" stroke-dasharray="' + f(7 * u) + ' ' + f(3 * u) + '" opacity=".65" d="' + p('M-24 0 L30 0') + '"/>';
-    if(kind === 'trout') for(var i = 0; i < 12; i++) s += '<circle cx="' + f((-20 + rnd(i, 1) * 48) * u) + '" cy="' + f((-13 + rnd(i, 2) * 15) * u) + '" r="' + f(1.6 * u) + '" fill="' + (i % 3 ? c[3] : '#C8452F') + '"/>';
+    if(kind === 'trout') for(var i = 0; i < 12; i++) s += '<circle cx="' + f((-20 + rnd(i, 1) * 48) * u) + '" cy="' + f((-13 + rnd(i, 2) * 15) * u) + '" r="' + f(1.6 * u) + '" fill="' + (i % 3 || o.plain ? c[3] : '#C8452F') + '"/>';
     s += '<path fill="none" stroke="' + c[3] + '" stroke-width="' + f(1.6 * u) + '" opacity=".6" d="' + p('M-27 -14 Q-20 0 -27 13') + '"/></g>';
     s += '<path class="fx-fin" fill="' + c[3] + '" opacity=".75" d="' + p('M-16 3 Q-6 4 -2 13 Q-12 12 -16 3 Z') + '"/><circle cx="' + f(-37 * u) + '" cy="' + f(-4 * u) + '" r="' + f(4 * u) + '" fill="#fff"/><circle cx="' + f(-37.6 * u) + '" cy="' + f(-4 * u) + '" r="' + f(2.4 * u) + '" fill="#14202B"/><path fill="none" stroke="' + c[3] + '" stroke-width="' + f(1.4 * u) + '" stroke-linecap="round" d="' + p('M-47 3 Q-43 5 -39 4') + '"/>';
     return s;
