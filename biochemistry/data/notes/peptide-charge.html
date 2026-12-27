@@ -1,0 +1,63 @@
+<p>Histones are the proteins around which your DNA is wound. About one in five of their residues is a lysine or an arginine, so they are strongly positive. DNA is strongly negative. You can predict that they hold on to each other just by counting letters in a sequence.</p>
+
+<h2>What is left to be charged</h2>
+<p>The <b>primary structure</b> of a protein is the order of its residues, from the N-terminus to the C-terminus. In a chain, each α-amino and α-carboxyl group is used up in a peptide bond. So only three kinds of group can be charged:</p>
+<ul>
+<li>the amino group at the N-terminus,</li>
+<li>the carboxyl group at the C-terminus,</li>
+<li>the side chains of D, E, H, C, Y, K and R.</li>
+</ul>
+<p>The two ends have different p<i>K</i><sub>a</sub> values in a chain than in a free amino acid, because the other charged group is no longer next door. The side chains keep the values you know.</p>
+<table class="compare">
+<thead><tr><th>Group</th><th>Free amino acid</th><th>In a chain</th></tr></thead>
+<tbody>
+<tr><th>Carboxyl group</th><td>2.2</td><td>3.3 (C-terminus)</td></tr>
+<tr><th>Amino group</th><td>9.5</td><td>8.0 (N-terminus)</td></tr>
+<tr><th>Side chains</th><td colspan="2">D 3.7, E 4.2, H 6.0, C 8.2, Y 10.1, K 10.5, R 12.5</td></tr>
+</tbody>
+</table>
+<p>Some books use one set for both cases, and their answers differ from these by a few tenths. Use the values your course gives you.</p>
+
+<h2>Charge at a given pH</h2>
+<figure id="fig-beads" data-fig="peptide-charge-beads"><figcaption>As the pH rises, minus signs appear first and plus signs disappear later.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: the charge of DAKC at pH 7.2.</b></p>
+<p><b>1. List the groups.</b> C-terminus 3.3, D 3.7, N-terminus 8.0, C side chain 8.2, K 10.5.</p>
+<p><b>2. Groups far from 7.2.</b> C-terminus −1, D −1, K +1.</p>
+<p><b>3. Groups close to 7.2.</b> N-terminus: $\frac{1}{1 + 10^{7.2 - 8.0}} = 0.86$, so +0.86. Cysteine: the share without its proton is $\frac{1}{1 + 10^{8.2 - 7.2}} = 0.09$, so −0.09.</p>
+<p><b>4. Add.</b> −1 − 1 + 1 + 0.86 − 0.09 = −0.23.</p>
+</div>
+<p>For a whole protein at pH 7 a quick count is enough: add K and R, and subtract D and E. The ends nearly cancel, and histidine adds little.</p>
+
+<h2>The pI of a peptide</h2>
+<p>The method is the one you know. Start with every proton on, take them off from the lowest p<i>K</i><sub>a</sub> up, and find the zero form.</p>
+<div class="worked">
+<p><b>Worked problem: the pI of DAKC.</b></p>
+<p><b>1. All protons on.</b> N-terminus +1, K +1, everything else 0. Total +2.</p>
+<p><b>2. Go up in pH.</b> +2 to +1 at 3.3. +1 to 0 at 3.7. 0 to −1 at 8.0. −1 to −2 at 8.2. −2 to −3 at 10.5.</p>
+<p><b>3. The zero form</b> lies between 3.7 and 8.0.</p>
+<p><b>4. Average.</b> $pI = \frac{3.7 + 8.0}{2} = 5.85$.</p>
+<p><b>5. Check.</b> At pH 7.2 the charge was −0.23. That is above the pI, so negative is right.</p>
+</div>
+<figure id="fig-curve" data-fig="peptide-charge-curve"><figcaption>The curve for the peptide EAKHGR, added up from its six groups. It crosses zero at its pI.</figcaption></figure>
+<p>In a folded protein, buried groups and close neighbors shift some p<i>K</i><sub>a</sub> values. So a pI worked out from the sequence is a good estimate, not an exact number.</p>
+
+<h2>Size from the sequence</h2>
+<p>A residue has an average mass of about 110 Da, or 0.11 <b>kDa</b> (kilodalton). A chain of 300 residues is about 33 kDa. The average of the twenty free amino acids is higher, about 137 Da. Proteins contain more of the small ones, and each residue has lost a water.</p>
+
+<h2>Comparing sequences</h2>
+<p>Proteins that share an ancestor are <b>homologous proteins</b>. Line up two of them and count matches. The percent of matching positions is the <b>sequence identity</b>. In long chains, more than about 30% identity almost always means a shared ancestor and a similar shape.</p>
+<p>With several species side by side, look down each column:</p>
+<ul>
+<li><b>Same in all:</b> a <b>conserved residue</b>. It probably binds something, takes part in a reaction or holds the shape.</li>
+<li><b>Similar in all,</b> such as K or R: the character of the side chain matters.</li>
+<li><b>Anything goes:</b> this position is probably on the surface and has no special job.</li>
+</ul>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Giving every residue a plus and a minus.</b> Only the ends have free α-groups.</li>
+<li><b>Forgetting the ends.</b> In a short peptide they matter as much as any side chain.</li>
+<li><b>Using 137 Da for each residue.</b> Use 110.</li>
+<li><b>Counting N and Q as acids.</b> They are amides, with no charge.</li>
+</ul>

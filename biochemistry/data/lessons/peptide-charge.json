@@ -1,0 +1,72 @@
+{
+ "topic": "peptide-charge",
+ "hook": "Give a biochemist the sequence of a protein, and they can guess its size, its charge and where it will stick, before anyone has made a single gram of it. This topic shows you how.",
+ "prereq": [
+  {
+   "q": "How is the pI found?",
+   "options": [
+    "Average the two p<i>K</i><sub>a</sub> values around the zero form",
+    "Average all of the p<i>K</i><sub>a</sub> values",
+    "Take the highest p<i>K</i><sub>a</sub> value"
+   ],
+   "correct": 0,
+   "why": "Only the two steps on either side of the zero form count.",
+   "review": "amino-acid-charge"
+  },
+  {
+   "q": "What happens to the α-amino group of a residue in the middle of a chain?",
+   "options": [
+    "It is part of a peptide bond, with no charge",
+    "It stays free and positive",
+    "It becomes a carboxyl group"
+   ],
+   "correct": 0,
+   "why": "Each peptide bond uses up one amino and one carboxyl group.",
+   "review": "peptide-bond"
+  }
+ ],
+ "figure": {
+  "figure": "peptide-charge-beads",
+  "caption": "Follow each group from pH 2 to pH 12."
+ },
+ "chain": [
+  {
+   "cause": "Peptide bonds use up the α-groups",
+   "effect": "only the two ends and the side chains can be charged"
+  },
+  {
+   "cause": "More acids than bases",
+   "effect": "a low pI and a negative charge at pH 7"
+  },
+  {
+   "cause": "More bases than acids",
+   "effect": "a high pI and a positive charge at pH 7"
+  },
+  {
+   "cause": "A change at an important position does harm",
+   "effect": "that position stays the same in many species"
+  }
+ ],
+ "ideas": [
+  "<b>Ends of a chain in this course:</b> C-terminus 3.3, N-terminus 8.0. Side chains keep their values.",
+  "<b>Quick charge at pH 7:</b> (K + R) − (D + E). The two ends nearly cancel.",
+  "<b>Size:</b> residues × 110 Da.",
+  "<b>Identity:</b> matching positions divided by positions compared.",
+  "<b>Conserved</b> positions point to the parts of a protein that matter most."
+ ],
+ "misconception": {
+  "wrong": "Every residue in a peptide brings its own amino and carboxyl charges.",
+  "right": "Those groups are tied up in peptide bonds. A chain has one amino end and one carboxyl end, however long it is."
+ },
+ "check": [
+  "bch-peptide-charge-1",
+  "bch-peptide-charge-2",
+  "bch-peptide-charge-3",
+  "bch-peptide-charge-4",
+  "bch-peptide-charge-9",
+  "bch-peptide-charge-10",
+  "bch-peptide-charge-11",
+  "bch-peptide-charge-15"
+ ],
+ "summary": "In a chain, only the two ends and the ionizable side chains carry charge. Add them up at a given pH, or find the pI as you did for amino acids. The sequence also gives the approximate mass, and comparing it between species shows which residues matter."
+}
