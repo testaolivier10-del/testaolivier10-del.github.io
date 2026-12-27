@@ -1,7 +1,7 @@
 # Biochemistry, How enzymes work: author's self report (2026-12-27)
 
 Five topics: enzyme-basics (19 items), transition-state (18), catalytic-strategies (18), serine-proteases (19), enzyme-vitamins (17): 91 items,
-9 figures, 1 written problem (`frq-enzyme-mechanisms-unknown-ester-cutter`, 9 points). Content check and map check clean on 2026-12-27.
+8 figures, 1 written problem (`frq-enzyme-mechanisms-unknown-ester-cutter`, 9 points). Content check and map check clean on 2026-12-27.
 Every numeric key was compared with the hand-worked line in its explanation. Items were not re-solved by a second person.
 
 ## Sources looked up
