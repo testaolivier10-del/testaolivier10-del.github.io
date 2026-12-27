@@ -1,0 +1,689 @@
+{
+ "stimuli": {
+  "glycogen-regulation-s1": {
+   "kind": "quantitative",
+   "title": "Liver cells and two hormones",
+   "text": "Liver cells are given a hormone for 5 minutes. The table gives the share of each enzyme that is in its active form.",
+   "invented": true,
+   "table": {
+    "caption": "Enzymes in the active form (invented data for practice)",
+    "cols": [
+     "Hormone",
+     "cAMP (relative)",
+     "Phosphorylase, active (%)",
+     "Synthase, active (%)"
+    ],
+    "rows": [
+     [
+      "None",
+      "1.0",
+      "14",
+      "40"
+     ],
+     [
+      "Glucagon",
+      "8.5",
+      "79",
+      "6"
+     ],
+     [
+      "Insulin",
+      "0.8",
+      "7",
+      "72"
+     ],
+     [
+      "Glucagon + drug that blocks PKA",
+      "8.3",
+      "15",
+      "38"
+     ]
+    ]
+   }
+  },
+  "glycogen-regulation-s2": {
+   "kind": "quantitative",
+   "title": "Muscle phosphorylase in a test tube",
+   "text": "Phosphorylase b, the form without phosphate, is tested with different molecules at the levels found in muscle. The last row is phosphorylase a.",
+   "invented": true,
+   "table": {
+    "caption": "Speed of phosphorylase (invented data for practice)",
+    "cols": [
+     "Form and additions",
+     "Speed (% of highest)"
+    ],
+    "rows": [
+     [
+      "b, nothing added",
+      "1"
+     ],
+     [
+      "b + AMP",
+      "68"
+     ],
+     [
+      "b + AMP + ATP",
+      "9"
+     ],
+     [
+      "b + AMP + glucose 6-phosphate",
+      "12"
+     ],
+     [
+      "a, nothing added",
+      "92"
+     ]
+    ]
+   }
+  },
+  "glycogen-regulation-s3": {
+   "kind": "quantitative",
+   "title": "How a small signal grows",
+   "text": "In a model of one liver cell, each active molecule acts on many of the next kind before it is turned off.",
+   "invented": true,
+   "table": {
+    "caption": "Steps of the cascade (invented data for practice)",
+    "cols": [
+     "Step",
+     "How many of the next each one makes or changes"
+    ],
+    "rows": [
+     [
+      "Adenylyl cyclase → cAMP",
+      "200 each"
+     ],
+     [
+      "cAMP → active PKA subunit",
+      "1 for every 2 cAMP"
+     ],
+     [
+      "PKA → phosphorylase kinase",
+      "10 each"
+     ],
+     [
+      "Phosphorylase kinase → phosphorylase a",
+      "10 each"
+     ],
+     [
+      "Phosphorylase a → glucose 1-phosphate",
+      "400 each"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-glycogen-regulation-1",
+   "unit": "glycogen",
+   "topic": "glycogen-regulation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does adding a phosphate do to the two main enzymes of glycogen?",
+   "options": [
+    "It turns both of them on",
+    "It turns both of them off",
+    "It turns synthase on and phosphorylase off",
+    "It turns phosphorylase on and synthase off"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Phosphate means \"break glycogen down\" for both enzymes.",
+    "options": [
+     "Then glycogen would be built and broken at once.",
+     "Then the store could not be used at all.",
+     "It is the other way around.",
+     "Right: one kind of signal, two opposite effects."
+    ]
+   }
+  },
+  {
+   "id": "bch-glycogen-regulation-2",
+   "unit": "glycogen",
+   "topic": "glycogen-regulation",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the last row show?",
+   "stimulus": "glycogen-regulation-s1",
+   "options": [
+    "Glucagon does not raise cAMP when PKA is blocked",
+    "Glucagon acts on both enzymes by way of PKA",
+    "The drug acts like insulin and lowers cAMP",
+    "cAMP binds phosphorylase and turns it on directly"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The chain is cut after cAMP, and nothing below the cut responds.",
+    "options": [
+     "cAMP is 8.3, about the same as with glucagon alone.",
+     "Right: cAMP still rises, but neither enzyme changes much.",
+     "cAMP stays high.",
+     "Then phosphorylase would still be active in this row."
+    ]
+   }
+  },
+  {
+   "id": "bch-glycogen-regulation-3",
+   "unit": "glycogen",
+   "topic": "glycogen-regulation",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "By what factor does glucagon change the ratio of active phosphorylase to active synthase?",
+   "stimulus": "glycogen-regulation-s1",
+   "why": {
+    "correct": "Before: $\\frac{14}{40} = 0.35$. After: $\\frac{79}{6} = 13.2$. The ratio rises $\\frac{13.2}{0.35} = 38$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        79,
+        6
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        14,
+        40
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        79,
+        14
+       ]
+      },
+      "why": "That is the change in phosphorylase alone. Synthase falls at the same time."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        79,
+        6
+       ]
+      },
+      "why": "That is the ratio after. Divide it by the ratio before."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-glycogen-regulation-4",
+   "unit": "glycogen",
+   "topic": "glycogen-regulation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Glucagon has no direct effect on the glycogen of resting skeletal muscle. What is the best reason?",
+   "stimulus": "glycogen-regulation-s1",
+   "options": [
+    "Muscle glycogen has no branches to work on",
+    "Muscle has no PKA",
+    "Muscle has almost no glucagon receptors",
+    "Muscle phosphorylase has no serine to change"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It fits the job. Glucagon asks for blood glucose, and muscle cannot supply any.",
+    "options": [
+     "It is branched, as liver glycogen is.",
+     "It has PKA, and epinephrine uses it.",
+     "Right: no receptor, no signal.",
+     "It has one, and it is used when epinephrine arrives."
+    ]
+   }
+  },
+  {
+   "id": "bch-glycogen-regulation-5",
+   "unit": "glycogen",
+   "topic": "glycogen-regulation",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "In resting muscle ATP and glucose 6-phosphate are high. What do rows 3 and 4 predict?",
+   "stimulus": "glycogen-regulation-s2",
+   "options": [
+    "Phosphorylase b stays nearly idle",
+    "Phosphorylase b runs near its highest speed",
+    "Phosphorylase b is turned into phosphorylase a",
+    "Phosphorylase b starts to build glycogen"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Fuel is plentiful, so the store is left alone.",
+    "options": [
+     "Right: both cancel most of the effect of AMP.",
+     "It reaches 68% with AMP alone, and far less with either of the others.",
+     "That takes a kinase, which is not in the tube.",
+     "Its direction depends on phosphate and glucose 1-phosphate."
+    ]
+   }
+  },
+  {
+   "id": "bch-glycogen-regulation-6",
+   "unit": "glycogen",
+   "topic": "glycogen-regulation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a sprint, AMP rises within a second. What is the advantage of a control that acts on phosphorylase b directly?",
+   "stimulus": "glycogen-regulation-s2",
+   "options": [
+    "It lasts for hours after the sprint is over",
+    "It makes phosphorylase a, which is more active",
+    "It reaches the liver and the other muscles too",
+    "It needs no hormone and no kinase"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Binding takes milliseconds. A hormone has to be released, travel and pass through a cascade.",
+    "options": [
+     "It ends as soon as AMP falls.",
+     "AMP does not add a phosphate.",
+     "AMP acts inside one cell.",
+     "Right: the enzyme senses the state of its own cell, so the response is very fast."
+    ]
+   }
+  },
+  {
+   "id": "bch-glycogen-regulation-7",
+   "unit": "glycogen",
+   "topic": "glycogen-regulation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the phosphate do for phosphorylase, going by the last row?",
+   "stimulus": "glycogen-regulation-s2",
+   "options": [
+    "It makes the enzyme need more AMP to work",
+    "It lets the enzyme work well without AMP",
+    "It lets the enzyme use ATP as its phosphate",
+    "It makes the enzyme fall apart after use"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The hormone overrides the local signals: be ready, even if this cell is not short of ATP yet.",
+    "options": [
+     "It works at 92% with none.",
+     "Right: phosphorylase a is active whatever the energy state of the cell.",
+     "The enzyme still uses phosphate from the solution.",
+     "Nothing in the table suggests that."
+    ]
+   }
+  },
+  {
+   "id": "bch-glycogen-regulation-8",
+   "unit": "glycogen",
+   "topic": "glycogen-regulation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many phosphorylase a form from one active adenylyl cyclase?",
+   "stimulus": "glycogen-regulation-s3",
+   "why": {
+    "correct": "200 cAMP free 100 active PKA subunits. $100 \\times 10 \\times 10 = 10,000$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        200,
+        2
+       ]
+      },
+      10,
+      10
+     ]
+    },
+    "prob": false,
+    "tol": 50,
+    "mistakes": [
+     {
+      "value": 20000,
+      "why": "It takes 2 cAMP for each active PKA subunit, so start from 100, not 200."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-glycogen-regulation-9",
+   "unit": "glycogen",
+   "topic": "glycogen-regulation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many million glucose 1-phosphate come from that one adenylyl cyclase?",
+   "stimulus": "glycogen-regulation-s3",
+   "why": {
+    "correct": "$10000 \\times 400 = 4,000,000$, or 4.0 million."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          200,
+          2
+         ]
+        },
+        10,
+        10,
+        400
+       ]
+      },
+      1000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "million",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "That starts from 200 PKA subunits. Two cAMP are needed for each one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-glycogen-regulation-10",
+   "unit": "glycogen",
+   "topic": "glycogen-regulation",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Besides making the signal larger, what else does having many steps allow?",
+   "stimulus": "glycogen-regulation-s3",
+   "options": [
+    "It lets the signal skip PKA when ATP is low",
+    "It lets the hormone enter the cell and bind glycogen",
+    "It gives more places where other signals can join or stop it",
+    "It makes each response last for days"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Each step can be tuned. That is how insulin, calcium and energy levels all have a say.",
+    "options": [
+     "PKA is a link in the chain. It is not skipped.",
+     "The hormone stays outside.",
+     "Right: calcium joins at phosphorylase kinase, and phosphatases can act at several steps.",
+     "Phosphatases and phosphodiesterase end it within minutes."
+    ]
+   }
+  },
+  {
+   "id": "bch-glycogen-regulation-11",
+   "unit": "glycogen",
+   "topic": "glycogen-regulation",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Epinephrine reaches a muscle cell. Put the events in order.",
+   "options": [
+    "cAMP rises",
+    "PKA becomes active",
+    "Phosphorylase kinase gains a phosphate",
+    "Phosphorylase b becomes phosphorylase a",
+    "Glucose 1-phosphate is released"
+   ],
+   "why": {
+    "correct": "Each enzyme in the chain turns on the next. PKA acts on phosphorylase kinase, not on phosphorylase itself."
+   }
+  },
+  {
+   "id": "bch-glycogen-regulation-12",
+   "unit": "glycogen",
+   "topic": "glycogen-regulation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A muscle contracts because a nerve tells it to, with no epinephrine around. Phosphorylase a still rises. How?",
+   "options": [
+    "Calcium binds to calmodulin in phosphorylase kinase and turns it on",
+    "Calcium turns on adenylyl cyclase, which makes the usual cAMP signal",
+    "The nerve releases glucagon onto the muscle",
+    "Contraction uses up the phosphatase, so nothing removes phosphate"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Calmodulin is one of the subunits of phosphorylase kinase. Calcium turns it on in part, and PKA adds to the effect.",
+    "options": [
+     "Right: the same calcium that starts contraction also starts the supply of fuel.",
+     "cAMP is not needed here. Calcium acts on the kinase itself.",
+     "Glucagon comes from the pancreas through the blood.",
+     "The phosphatase is an enzyme and is not used up."
+    ]
+   }
+  },
+  {
+   "id": "bch-glycogen-regulation-13",
+   "unit": "glycogen",
+   "topic": "glycogen-regulation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A drug blocks glycogen synthase kinase 3 in the liver. What would you expect?",
+   "options": [
+    "Less glycogen, because synthase loses its activator",
+    "More glycogen, because synthase keeps fewer phosphates",
+    "Less glycogen, because phosphorylase kinase takes over",
+    "No change, because this kinase acts on phosphorylase alone"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Fewer phosphates on synthase means more of it in the active form.",
+    "options": [
+     "This kinase turns synthase down. It is no activator.",
+     "Right: insulin has the same effect through protein kinase B.",
+     "That kinase acts on phosphorylase.",
+     "It acts on synthase."
+    ]
+   }
+  },
+  {
+   "id": "bch-glycogen-regulation-14",
+   "unit": "glycogen",
+   "topic": "glycogen-regulation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Epinephrine is washed off a muscle, and the kinases shut down at once. Phosphatases remove half of the remaining phosphorylase a every 2.0 minutes. It starts at 72% of the enzyme. What percent is left after 6.0 minutes?",
+   "why": {
+    "correct": "6.0 minutes is three halvings: $72 \\times \\frac{1}{8} = 9.0\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      72,
+      {
+       "fn": "pow",
+       "args": [
+        0.5,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "Half of what is left goes each time, so it does not reach zero in three steps."
+     },
+     {
+      "value": 36,
+      "why": "That is after one halving, at 2.0 minutes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-glycogen-regulation-15",
+   "unit": "glycogen",
+   "topic": "glycogen-regulation",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A muscle holds 70 µM of phosphorylase. At rest 5.0% is in the a form, and in hard work 60% is. Write the setup for the µM that kinases have changed from b to a. Then give the number.",
+   "why": {
+    "correct": "$70 \\times 0.55 = 38.5$ µM."
+   },
+   "setup": {
+    "answer": "70 * (0.60 - 0.050)",
+    "mistakes": [
+     {
+      "expr": "70 * 0.60 - 0.050",
+      "why": "Take the percents away from each other first, and then multiply by 70."
+     },
+     {
+      "expr": "70 * (0.60 + 0.050)",
+      "why": "The 5.0% was already in the a form, so take it away."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       70,
+       {
+        "fn": "sub",
+        "args": [
+         0.6,
+         0.05
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "µM",
+     "askUnit": false,
+     "tol": 0.4
+    }
+   }
+  },
+  {
+   "id": "bch-glycogen-regulation-16",
+   "unit": "glycogen",
+   "topic": "glycogen-regulation",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "You have just eaten, and insulin is high. Complete the statement about a liver cell.",
+   "why": {
+    "correct": "One phosphatase takes phosphate off both enzymes, and that flips both in the direction of storage."
+   },
+   "specific": {
+    "frame": "Protein phosphatase 1 is ___. Phosphorylase ___ its phosphate and turns off. Glycogen synthase turns ___.",
+    "slots": {
+     "a": {
+      "label": "Phosphatase",
+      "options": [
+       "active",
+       "blocked"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It is blocked when glucagon and PKA are in charge."
+      }
+     },
+     "b": {
+      "label": "Phosphorylase",
+      "options": [
+       "loses",
+       "gains"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A gain would turn it on."
+      }
+     },
+     "c": {
+      "label": "Synthase",
+      "options": [
+       "on",
+       "off"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Without its phosphates it is active."
+      }
+     }
+    },
+    "model": "Protein phosphatase 1 is active. Phosphorylase loses its phosphate and turns off. Glycogen synthase turns on."
+   }
+  },
+  {
+   "id": "bch-glycogen-regulation-17",
+   "unit": "glycogen",
+   "topic": "glycogen-regulation",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these would raise the amount of phosphorylase a in a liver cell? Select all that apply.",
+   "options": [
+    "A drug that blocks phosphodiesterase",
+    "A rise in glucose inside the cell",
+    "A drug that blocks protein phosphatase 1",
+    "A mutation that breaks the glucagon receptor"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The amount of phosphorylase a is a balance between the kinase that makes it and the phosphatase that removes it.",
+    "options": [
+     "Right: cAMP lasts longer, so PKA stays on.",
+     "Not right: glucose binds phosphorylase a and makes it easier for the phosphatase to turn it off.",
+     "Right: the phosphate is not taken off.",
+     "Not right: the signal would not start."
+    ]
+   }
+  }
+ ]
+}

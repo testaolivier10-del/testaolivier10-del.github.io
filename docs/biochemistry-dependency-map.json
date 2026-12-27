@@ -6801,6 +6801,40 @@
    ],
    "taughtIn": "tissue-metabolism",
    "dependsOn": []
+  },
+  {
+   "id": "fed-state",
+   "term": "fed state",
+   "aliases": [
+    "absorptive state",
+    "well-fed state"
+   ],
+   "taughtIn": "fed-fasted-states",
+   "dependsOn": []
+  },
+  {
+   "id": "postabsorptive-state",
+   "term": "postabsorptive state",
+   "aliases": [
+    "fasted state",
+    "fasting state"
+   ],
+   "taughtIn": "fed-fasted-states",
+   "dependsOn": [
+    "fed-state"
+   ]
+  },
+  {
+   "id": "protein-sparing",
+   "term": "protein sparing",
+   "aliases": [
+    "spares protein",
+    "sparing of protein"
+   ],
+   "taughtIn": "fed-fasted-states",
+   "dependsOn": [
+    "postabsorptive-state"
+   ]
   }
  ],
  "circularDependencies": []
