@@ -1,0 +1,72 @@
+{
+ "topic": "kcat-efficiency",
+ "hook": "One molecule of catalase can split about 40 million molecules of hydrogen peroxide in a second. Yet by one important measure an enzyme that manages 800 a second beats it. To see why, you need to ask how much substrate each one needs.",
+ "prereq": [
+  {
+   "q": "What happens to the maximum rate if you double the enzyme?",
+   "options": [
+    "It doubles",
+    "It stays the same",
+    "It rises until the Km is reached"
+   ],
+   "correct": 0,
+   "why": "Twice as many sites, twice the rate when all are full.",
+   "review": "michaelis-menten"
+  },
+  {
+   "q": "What does a low Km mean?",
+   "options": [
+    "Half of the sites are full at a low substrate concentration",
+    "The enzyme is slow when it is full",
+    "The enzyme is present in a small amount"
+   ],
+   "correct": 0,
+   "why": "The Km is the substrate concentration at half of the maximum rate.",
+   "review": "michaelis-menten"
+  }
+ ],
+ "figure": {
+  "figure": "kcat-efficiency-slopes",
+  "caption": "Substrate 2 is faster when the sites are full, but at these concentrations they are nearly empty."
+ },
+ "chain": [
+  {
+   "cause": "The maximum rate depends on the amount of enzyme",
+   "effect": "divide by it to get <i>k</i><sub>cat</sub>, the speed of one site"
+  },
+  {
+   "cause": "Substrate is scarce",
+   "effect": "most sites are empty and the rate follows <i>k</i><sub>cat</sub>/<i>K</i><sub>m</sub>"
+  },
+  {
+   "cause": "Two substrates compete for one site",
+   "effect": "the one with the higher <i>k</i><sub>cat</sub>/<i>K</i><sub>m</sub> is used faster"
+  },
+  {
+   "cause": "Every meeting leads to product",
+   "effect": "the enzyme has reached the diffusion limit"
+  }
+ ],
+ "ideas": [
+  "<i>k</i><sub>cat</sub> = <i>V</i><sub>max</sub>/[E]<sub>t</sub>, in s<sup>−1</sup>. One round takes 1/<i>k</i><sub>cat</sub>.",
+  "<i>k</i><sub>cat</sub>/<i>K</i><sub>m</sub> is the <b>catalytic efficiency</b>, in M<sup>−1</sup> s<sup>−1</sup>.",
+  "<b>Full sites:</b> rate = <i>k</i><sub>cat</sub>[E]. <b>Mostly empty sites:</b> rate = (<i>k</i><sub>cat</sub>/<i>K</i><sub>m</sub>)[E][S].",
+  "In a mixture, the ratio of <i>k</i><sub>cat</sub>/<i>K</i><sub>m</sub> values gives the preference.",
+  "The ceiling is about 10<sup>8</sup> to 10<sup>9</sup> M<sup>−1</sup> s<sup>−1</sup>."
+ ],
+ "misconception": {
+  "wrong": "The enzyme with the highest <i>k</i><sub>cat</sub> is the best enzyme.",
+  "right": "A high <i>k</i><sub>cat</sub> helps only when the sites are full. In a cell, substrate is often scarce, and then <i>k</i><sub>cat</sub>/<i>K</i><sub>m</sub> decides."
+ },
+ "check": [
+  "bch-kcat-efficiency-1",
+  "bch-kcat-efficiency-3",
+  "bch-kcat-efficiency-5",
+  "bch-kcat-efficiency-7",
+  "bch-kcat-efficiency-8",
+  "bch-kcat-efficiency-11",
+  "bch-kcat-efficiency-14",
+  "bch-kcat-efficiency-16"
+ ],
+ "summary": "<i>V</i><sub>max</sub> describes a tube, so divide it by the enzyme to get <i>k</i><sub>cat</sub>, the pace of one full site. When substrate is scarce most sites are empty, and <i>k</i><sub>cat</sub>/<i>K</i><sub>m</sub> sets the pace instead. That ratio also tells you which substrate an enzyme prefers. It has a ceiling, because enzyme and substrate must first meet."
+}

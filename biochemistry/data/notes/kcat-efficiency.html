@@ -1,0 +1,53 @@
+<p>One molecule of catalase can split about 40 million molecules of hydrogen peroxide a second. Fumarase manages about 800. Which is the better enzyme? If there is plenty of substrate, catalase. If there is very little, fumarase. This topic gives you the two numbers behind that answer.</p>
+
+<h2>kcat: the speed of one site</h2>
+<p><i>V</i><sub>max</sub> depends on how much enzyme you put in the tube, so you cannot use it to compare enzymes. Divide it by the concentration of active sites and you get <b><i>k</i><sub>cat</sub></b>, the turnover number:</p>
+<p>$$k_{cat} = \frac{V_{max}}{[E]_t}$$</p>
+<p>It is the number of substrate molecules that one full site turns over each second. Its unit is s<sup>−1</sup>, and one round takes 1/<i>k</i><sub>cat</sub>. In the simplest scheme <i>k</i><sub>cat</sub> equals <i>k</i><sub>2</sub>. With more steps, it reflects the slowest ones.</p>
+<div class="worked">
+<p><b>Worked problem: from a tube to one molecule.</b> A tube holds 0.50 μg of an enzyme with one site and a mass of 25,000 g/mol. Its <i>V</i><sub>max</sub> is 0.24 μmol/min. Find <i>k</i><sub>cat</sub>.</p>
+<p><b>1. Enzyme in moles.</b> $\frac{0.50 \times 10^{-6}}{25000} = 2.0 \times 10^{-11}$ mol.</p>
+<p><b>2. Rate in mol/s.</b> $\frac{0.24 \times 10^{-6}}{60} = 4.0 \times 10^{-9}$ mol/s.</p>
+<p><b>3. Divide.</b> $\frac{4.0 \times 10^{-9}}{2.0 \times 10^{-11}} = 200$ s<sup>−1</sup>, so one round takes 5 ms.</p>
+<p><b>4. Check for hidden traps.</b> With two sites in each enzyme, divide by twice the moles. If part of the enzyme is dead, count only the working sites.</p>
+</div>
+
+<h2>kcat/Km: what counts when substrate is scarce</h2>
+<p>Look at the Michaelis-Menten equation when [S] is far below <i>K</i><sub>m</sub>. The [S] in the bottom hardly matters, and it becomes</p>
+<p>$$v_0 = \frac{k_{cat}}{K_m}[E][S]$$</p>
+<p>Now the enzyme is described by the single number <b><i>k</i><sub>cat</sub>/<i>K</i><sub>m</sub></b>, the <b>catalytic efficiency</b>. It is the starting slope of the curve for one enzyme molecule.</p>
+<figure id="fig-slopes" data-fig="kcat-efficiency-slopes"><figcaption>One enzyme with two substrates. Substrate 2 has the higher <i>k</i><sub>cat</sub>, but it would take several mM to show it. At the concentrations drawn here, substrate 1 wins.</figcaption></figure>
+<p><i>k</i><sub>cat</sub>/<i>K</i><sub>m</sub> is also called the <b>specificity constant</b>. When two substrates compete for the same site, the ratio of their rates is</p>
+<p>$$\frac{v_1}{v_2} = \frac{(k_{cat}/K_m)_1 [S_1]}{(k_{cat}/K_m)_2 [S_2]}$$</p>
+<p>This holds at any concentration, high or low. To compare two <i>different</i> enzymes, though, use <i>k</i><sub>cat</sub>/<i>K</i><sub>m</sub> only for low substrate.</p>
+<div class="worked">
+<p><b>Worked problem: which one is used first?</b> An enzyme takes sugar 1 (<i>k</i><sub>cat</sub> 40 s<sup>−1</sup>, <i>K</i><sub>m</sub> 0.20 mM) and sugar 2 (<i>k</i><sub>cat</sub> 120 s<sup>−1</sup>, <i>K</i><sub>m</sub> 6.0 mM). A cell has 0.10 mM of sugar 1 and 0.50 mM of sugar 2. Compare the two rates.</p>
+<p><b>1. Efficiency for each.</b> $\frac{40}{0.20} = 200$ and $\frac{120}{6.0} = 20$, both in mM<sup>−1</sup> s<sup>−1</sup>.</p>
+<p><b>2. Multiply by the concentrations.</b> 200 × 0.10 = 20 and 20 × 0.50 = 10.</p>
+<p><b>3. Ratio.</b> Sugar 1 is used twice as fast, although there is five times less of it and its <i>k</i><sub>cat</sub> is lower.</p>
+</div>
+
+<h2>The ceiling: diffusion</h2>
+<p>An enzyme cannot turn over a substrate before the two have met. In water, small molecules and proteins meet with a rate constant of about 10<sup>8</sup> to 10<sup>9</sup> M<sup>−1</sup> s<sup>−1</sup>. So <i>k</i><sub>cat</sub>/<i>K</i><sub>m</sub> cannot be higher than this <b>diffusion limit</b>.</p>
+<figure id="fig-ceiling" data-fig="kcat-efficiency-ceiling"><figcaption>A few enzymes are close to the limit. Nearly every meeting leads to product. The typical enzyme sits about a thousand times lower.</figcaption></figure>
+<p>Can a cell do better? One way is to stop the product of one enzyme from drifting away and pass it straight to the next, as some enzyme complexes do.</p>
+
+<h2>Which number should you use?</h2>
+<table class="compare">
+<thead><tr><th>Question</th><th>Use</th></tr></thead>
+<tbody>
+<tr><th>How fast is this tube at very high [S]?</th><td><i>V</i><sub>max</sub></td></tr>
+<tr><th>How fast is one site when full?</th><td><i>k</i><sub>cat</sub></td></tr>
+<tr><th>How well does it work when substrate is scarce?</th><td><i>k</i><sub>cat</sub>/<i>K</i><sub>m</sub></td></tr>
+<tr><th>Which of two competing substrates is preferred?</th><td><i>k</i><sub>cat</sub>/<i>K</i><sub>m</sub> for each</td></tr>
+<tr><th>What does it do at one known concentration?</th><td>The full equation</td></tr>
+</tbody>
+</table>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Leaving <i>V</i><sub>max</sub> per minute.</b> <i>k</i><sub>cat</sub> is given per second. Divide by 60.</li>
+<li><b>Forgetting to change mM or μM to M</b> before you give <i>k</i><sub>cat</sub>/<i>K</i><sub>m</sub> in M<sup>−1</sup> s<sup>−1</sup>.</li>
+<li><b>Judging an enzyme by <i>K</i><sub>m</sub> alone.</b> A very tight site can be very slow.</li>
+<li><b>Ignoring dead enzyme.</b> It counts as protein and does no work, so <i>k</i><sub>cat</sub> looks too low.</li>
+</ul>

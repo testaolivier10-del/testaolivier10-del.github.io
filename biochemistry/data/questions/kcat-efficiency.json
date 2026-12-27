@@ -1,0 +1,736 @@
+{
+ "stimuli": {
+  "kcat-efficiency-s1": {
+   "kind": "quantitative",
+   "title": "From a tube to one molecule",
+   "text": "A pure enzyme has one active site and a mass of 50,000 g/mol. A tube holds 2.0 μg of it.",
+   "invented": true,
+   "table": {
+    "caption": "The tube (invented data for practice)",
+    "cols": [
+     "Measurement",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Enzyme",
+      "2.0 μg"
+     ],
+     [
+      "<i>V</i><sub>max</sub>",
+      "3.0 μmol/min"
+     ],
+     [
+      "<i>K</i><sub>m</sub>",
+      "25 μM"
+     ]
+    ]
+   }
+  },
+  "kcat-efficiency-s2": {
+   "kind": "quantitative",
+   "title": "Four very good enzymes",
+   "text": "Published values for four enzymes, each with one of its natural substrates.",
+   "source": "Published values, rounded, as collected in A. Fersht, Structure and Mechanism in Protein Science",
+   "table": {
+    "caption": "Constants of four enzymes",
+    "cols": [
+     "Enzyme",
+     "<i>k</i><sub>cat</sub> (s<sup>−1</sup>)",
+     "<i>K</i><sub>m</sub> (M)"
+    ],
+    "rows": [
+     [
+      "Acetylcholinesterase",
+      "1.4 × 10<sup>4</sup>",
+      "9 × 10<sup>−5</sup>"
+     ],
+     [
+      "Carbonic anhydrase",
+      "1 × 10<sup>6</sup>",
+      "1.2 × 10<sup>−2</sup>"
+     ],
+     [
+      "Catalase",
+      "4 × 10<sup>7</sup>",
+      "1.1"
+     ],
+     [
+      "Fumarase",
+      "8 × 10<sup>2</sup>",
+      "5 × 10<sup>−6</sup>"
+     ]
+    ]
+   }
+  },
+  "kcat-efficiency-s3": {
+   "kind": "quantitative",
+   "title": "One enzyme, three substrates",
+   "text": "An enzyme accepts three related substrates.",
+   "invented": true,
+   "table": {
+    "caption": "Constants for each substrate (invented data for practice)",
+    "cols": [
+     "Substrate",
+     "<i>k</i><sub>cat</sub> (s<sup>−1</sup>)",
+     "<i>K</i><sub>m</sub> (mM)"
+    ],
+    "rows": [
+     [
+      "1",
+      "90",
+      "0.045"
+     ],
+     [
+      "2",
+      "300",
+      "3.0"
+     ],
+     [
+      "3",
+      "0.60",
+      "0.012"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-kcat-efficiency-1",
+   "unit": "enzyme-kinetics",
+   "topic": "kcat-efficiency",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does <i>k</i><sub>cat</sub> measure?",
+   "options": [
+    "How tightly an enzyme holds its substrate",
+    "How much enzyme is in the tube",
+    "How much substrate is needed to fill half of the sites",
+    "How many substrates one full site turns over each second"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "<i>V</i><sub>max</sub> belongs to a tube. <i>k</i><sub>cat</sub> belongs to one active site.",
+    "options": [
+     "That is closer to <i>K</i><sub>m</sub> or <i>K</i><sub>d</sub>. <i>k</i><sub>cat</sub> is about speed.",
+     "That is [E]<sub>t</sub>. <i>k</i><sub>cat</sub> is the same for one molecule or a billion.",
+     "That is <i>K</i><sub>m</sub>.",
+     "Right: its unit is s<sup>−1</sup>."
+    ]
+   }
+  },
+  {
+   "id": "bch-kcat-efficiency-2",
+   "unit": "enzyme-kinetics",
+   "topic": "kcat-efficiency",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much enzyme is in the tube, in pmol? (1 pmol is 10<sup>−12</sup> mol.)",
+   "stimulus": "kcat-efficiency-s1",
+   "why": {
+    "correct": "$\\frac{2.0 \\times 10^{-6}}{50000} = 4.0 \\times 10^{-11}$ mol, which is 40 pmol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      2e-06,
+      {
+       "fn": "mul",
+       "args": [
+        50000,
+        1e-12
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "pmol",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        50000,
+        2
+       ]
+      },
+      "why": "That is not an amount. Divide the mass in g by the molar mass."
+     },
+     {
+      "value": 0.04,
+      "why": "That is in nmol. Multiply by 1000 for pmol."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-kcat-efficiency-3",
+   "unit": "enzyme-kinetics",
+   "topic": "kcat-efficiency",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "What is <i>k</i><sub>cat</sub>, per second?",
+   "stimulus": "kcat-efficiency-s1",
+   "why": {
+    "correct": "<i>V</i><sub>max</sub> is $\\frac{3.0 \\times 10^{-6}}{60} = 5.0 \\times 10^{-8}$ mol/s. Divide by $4.0 \\times 10^{-11}$ mol of enzyme: 1250 s<sup>−1</sup>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        3e-06,
+        60
+       ]
+      },
+      4e-11
+     ]
+    },
+    "prob": false,
+    "unit": "s-1",
+    "askUnit": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "value": 75000,
+      "why": "That is per minute. Divide by 60."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-kcat-efficiency-4",
+   "unit": "enzyme-kinetics",
+   "topic": "kcat-efficiency",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How long does one round take at full speed, in ms?",
+   "stimulus": "kcat-efficiency-s1",
+   "why": {
+    "correct": "$\\frac{1}{1250} = 8.0 \\times 10^{-4}$ s, which is 0.80 ms."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1000,
+      1250
+     ]
+    },
+    "prob": false,
+    "unit": "ms",
+    "askUnit": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "value": 1.25,
+      "why": "That is upside down. The time for one round is 1 divided by the rounds per second."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-kcat-efficiency-5",
+   "unit": "enzyme-kinetics",
+   "topic": "kcat-efficiency",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is its catalytic efficiency, in M<sup>−1</sup> s<sup>−1</sup>?",
+   "stimulus": "kcat-efficiency-s1",
+   "why": {
+    "correct": "$\\frac{1250}{25 \\times 10^{-6}} = 5.0 \\times 10^7$ M<sup>−1</sup> s<sup>−1</sup>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1250,
+      2.5e-05
+     ]
+    },
+    "prob": false,
+    "unit": "M-1 s-1",
+    "askUnit": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "Change the Km from μM to M first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-kcat-efficiency-6",
+   "unit": "enzyme-kinetics",
+   "topic": "kcat-efficiency",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is <i>k</i><sub>cat</sub>/<i>K</i><sub>m</sub> for fumarase, in M<sup>−1</sup> s<sup>−1</sup>?",
+   "stimulus": "kcat-efficiency-s2",
+   "why": {
+    "correct": "$\\frac{8 \\times 10^2}{5 \\times 10^{-6}} = 1.6 \\times 10^8$ M<sup>−1</sup> s<sup>−1</sup>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      800,
+      5e-06
+     ]
+    },
+    "prob": false,
+    "unit": "M-1 s-1",
+    "askUnit": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        800,
+        5e-06
+       ]
+      },
+      "why": "That multiplies the two. Divide the turnover number by the Km."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-kcat-efficiency-7",
+   "unit": "enzyme-kinetics",
+   "topic": "kcat-efficiency",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Catalase has the highest <i>k</i><sub>cat</sub> by far. Why is it not the most efficient of the four?",
+   "stimulus": "kcat-efficiency-s2",
+   "options": [
+    "Its active site gets blocked by the oxygen it makes",
+    "It needs a lot of substrate to get half full",
+    "It is the slowest of the four when it is full",
+    "Its value for <i>K</i><sub>m</sub> is too low"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Efficiency weighs speed against the substrate needed to reach it.",
+    "options": [
+     "The table says nothing about that, and catalase releases oxygen quickly.",
+     "Right: its <i>K</i><sub>m</sub> is 1.1 M, so <i>k</i><sub>cat</sub>/<i>K</i><sub>m</sub> is about 4 × 10<sup>7</sup>, below fumarase.",
+     "It is the fastest when full.",
+     "Its <i>K</i><sub>m</sub> is the highest of the four."
+    ]
+   }
+  },
+  {
+   "id": "bch-kcat-efficiency-8",
+   "unit": "enzyme-kinetics",
+   "topic": "kcat-efficiency",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "All four substrates are at 1 nM, and each enzyme is present in the same small amount. Which works fastest?",
+   "stimulus": "kcat-efficiency-s2",
+   "options": [
+    "Fumarase and acetylcholinesterase, nearly tied",
+    "Catalase, because of its high <i>k</i><sub>cat</sub>",
+    "Carbonic anhydrase, at a million per second",
+    "The four of them tie, since they share the same upper limit"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Far below <i>K</i><sub>m</sub>, <i>k</i><sub>cat</sub>/<i>K</i><sub>m</sub> decides.",
+    "options": [
+     "Right: at such low [S] the rate follows <i>k</i><sub>cat</sub>/<i>K</i><sub>m</sub>, about 1.6 × 10<sup>8</sup> for both.",
+     "At 1 nM almost none of its sites are full.",
+     "That speed needs [S] far above 12 mM.",
+     "Their values of <i>k</i><sub>cat</sub>/<i>K</i><sub>m</sub> run from about 4 × 10<sup>7</sup> to 1.6 × 10<sup>8</sup>."
+    ]
+   }
+  },
+  {
+   "id": "bch-kcat-efficiency-9",
+   "unit": "enzyme-kinetics",
+   "topic": "kcat-efficiency",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does no simple enzyme in water reach a <i>k</i><sub>cat</sub>/<i>K</i><sub>m</sub> of 10<sup>12</sup>?",
+   "stimulus": "kcat-efficiency-s2",
+   "options": [
+    "Peptide bonds would break at that speed",
+    "The equilibrium constant sets a limit there",
+    "Enzyme and substrate do not meet often enough",
+    "The substrate runs out before it can be measured"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "If every meeting leads to product, better chemistry cannot help. Only more meetings could.",
+    "options": [
+     "The speed of catalysis does not pull on the backbone.",
+     "The equilibrium says nothing about speed.",
+     "Right: diffusion sets the limit, near 10<sup>8</sup> to 10<sup>9</sup> M<sup>−1</sup> s<sup>−1</sup>.",
+     "Initial rates are measured before much is used."
+    ]
+   }
+  },
+  {
+   "id": "bch-kcat-efficiency-10",
+   "unit": "enzyme-kinetics",
+   "topic": "kcat-efficiency",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is <i>k</i><sub>cat</sub>/<i>K</i><sub>m</sub> for substrate 1, in M<sup>−1</sup> s<sup>−1</sup>?",
+   "stimulus": "kcat-efficiency-s3",
+   "why": {
+    "correct": "0.045 mM is $4.5 \\times 10^{-5}$ M. $\\frac{90}{4.5 \\times 10^{-5}} = 2.0 \\times 10^6$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      90,
+      4.5e-05
+     ]
+    },
+    "prob": false,
+    "unit": "M-1 s-1",
+    "askUnit": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "value": 2000,
+      "why": "That uses mM. Change the Km to M first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-kcat-efficiency-11",
+   "unit": "enzyme-kinetics",
+   "topic": "kcat-efficiency",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which substrate does the enzyme prefer when all three are mixed at equal concentrations?",
+   "stimulus": "kcat-efficiency-s3",
+   "options": [
+    "Substrate 1",
+    "Substrate 2",
+    "Substrate 3",
+    "No preference, as they share a site"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Neither the best <i>k</i><sub>cat</sub> nor the best <i>K</i><sub>m</sub> wins alone. The ratio does.",
+    "options": [
+     "Right: it has the highest <i>k</i><sub>cat</sub>/<i>K</i><sub>m</sub>.",
+     "It is the fastest once bound, but it binds poorly.",
+     "It has the lowest <i>K</i><sub>m</sub>, but it reacts very slowly.",
+     "Sharing one site is what makes them compete, and one of them wins."
+    ]
+   }
+  },
+  {
+   "id": "bch-kcat-efficiency-12",
+   "unit": "enzyme-kinetics",
+   "topic": "kcat-efficiency",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Substrates 1 and 2 are mixed at equal concentrations. How many times faster is 1 used than 2?",
+   "stimulus": "kcat-efficiency-s3",
+   "why": {
+    "correct": "The ratio of the rates is the ratio of the two values of <i>k</i><sub>cat</sub>/<i>K</i><sub>m</sub>: $\\frac{2.0 \\times 10^6}{1.0 \\times 10^5} = 20$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        90,
+        0.045
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        300,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        90,
+        300
+       ]
+      },
+      "why": "That compares the two turnover numbers. Include the Km of each."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3,
+        0.045
+       ]
+      },
+      "why": "That compares the two Km values. Include the turnover numbers."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-kcat-efficiency-13",
+   "unit": "enzyme-kinetics",
+   "topic": "kcat-efficiency",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Each substrate is now tested alone at 100 mM. Which reacts fastest?",
+   "stimulus": "kcat-efficiency-s3",
+   "options": [
+    "Substrate 1, because it has the highest efficiency",
+    "Substrate 2, because its <i>k</i><sub>cat</sub> is the highest",
+    "Substrate 3, because its <i>K</i><sub>m</sub> is the lowest",
+    "The three tie, because the enzyme is saturated"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Full sites: look at <i>k</i><sub>cat</sub>. Nearly empty sites: look at <i>k</i><sub>cat</sub>/<i>K</i><sub>m</sub>.",
+    "options": [
+     "Efficiency decides at low substrate or in a mixture. Here every tube is far above its <i>K</i><sub>m</sub>.",
+     "Right: at 100 mM the sites are nearly full, so <i>k</i><sub>cat</sub> decides.",
+     "A low <i>K</i><sub>m</sub> fills the site early, but 0.60 per second is slow.",
+     "Full sites work at different speeds with different substrates."
+    ]
+   }
+  },
+  {
+   "id": "bch-kcat-efficiency-14",
+   "unit": "enzyme-kinetics",
+   "topic": "kcat-efficiency",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "An enzyme at 0.020 μM has a <i>V</i><sub>max</sub> of 6.0 μM/s. Write the setup for <i>k</i><sub>cat</sub>. Then give the number per second.",
+   "why": {
+    "correct": "$k_{cat} = \\frac{V_{max}}{[E]_t} = \\frac{6.0}{0.020} = 300$ s<sup>−1</sup>."
+   },
+   "setup": {
+    "answer": "6.0/0.020",
+    "mistakes": [
+     {
+      "expr": "6.0*0.020",
+      "why": "Divide by the enzyme concentration. You want the rate for each enzyme."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "kcat",
+      "args": [
+       6,
+       0.02
+      ]
+     },
+     "prob": false,
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "bch-kcat-efficiency-15",
+   "unit": "enzyme-kinetics",
+   "topic": "kcat-efficiency",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "An enzyme has a <i>k</i><sub>cat</sub>/<i>K</i><sub>m</sub> of 1.0 × 10<sup>7</sup> M<sup>−1</sup> s<sup>−1</sup>. In a cell, the enzyme is at 10 nM and the substrate at 2.0 μM, far below its <i>K</i><sub>m</sub>. What is the rate, in μM per second?",
+   "why": {
+    "correct": "Far below <i>K</i><sub>m</sub> the rate is (<i>k</i><sub>cat</sub>/<i>K</i><sub>m</sub>)[E][S] = $10^7 \\times 10^{-8} \\times 2.0 \\times 10^{-6} = 2.0 \\times 10^{-7}$ M/s, or 0.20 μM/s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000000.0,
+      {
+       "fn": "mul",
+       "args": [
+        10000000.0,
+        {
+         "fn": "mul",
+         "args": [
+          1e-08,
+          2e-06
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "μM/s",
+    "askUnit": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "Check the units: nM is 10⁻⁹ M and μM is 10⁻⁶ M."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-kcat-efficiency-16",
+   "unit": "enzyme-kinetics",
+   "topic": "kcat-efficiency",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A mutation lowers <i>k</i><sub>cat</sub> tenfold and raises <i>K</i><sub>m</sub> tenfold. What happens to <i>k</i><sub>cat</sub>/<i>K</i><sub>m</sub>?",
+   "options": [
+    "It stays the same, since the changes cancel",
+    "It falls tenfold, since one change is enough",
+    "It falls twentyfold, since ten and ten add up",
+    "It falls a hundredfold"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "$\\frac{1/10}{10} = \\frac{1}{100}$.",
+    "options": [
+     "They would cancel if both numbers fell tenfold.",
+     "Both changes push the ratio down, and they multiply.",
+     "Factors multiply. They do not add.",
+     "Right: a tenth on top and ten times more below."
+    ]
+   }
+  },
+  {
+   "id": "bch-kcat-efficiency-17",
+   "unit": "enzyme-kinetics",
+   "topic": "kcat-efficiency",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Choose the number that matters.",
+   "why": {
+    "correct": "Look at how full the sites are before you pick a number."
+   },
+   "specific": {
+    "frame": "Far above <i>K</i><sub>m</sub>, the rate for each enzyme molecule is close to ___. Far below <i>K</i><sub>m</sub>, it is close to ___. If you double the enzyme, <i>k</i><sub>cat</sub> ___.",
+    "slots": {
+     "a": {
+      "label": "Full sites",
+      "options": [
+       "<i>k</i><sub>cat</sub>",
+       "(<i>k</i><sub>cat</sub>/<i>K</i><sub>m</sub>)[S]",
+       "<i>K</i><sub>m</sub>"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the other end, where most sites are empty.",
+       "2": "<i>K</i><sub>m</sub> is a concentration, not a rate."
+      }
+     },
+     "b": {
+      "label": "Mostly empty sites",
+      "options": [
+       "(<i>k</i><sub>cat</sub>/<i>K</i><sub>m</sub>)[S]",
+       "<i>k</i><sub>cat</sub>",
+       "<i>K</i><sub>d</sub>"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That needs full sites.",
+       "2": "<i>K</i><sub>d</sub> is a concentration, not a rate."
+      }
+     },
+     "c": {
+      "label": "Twice the enzyme",
+      "options": [
+       "stays the same",
+       "doubles",
+       "falls by half"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "<i>V</i><sub>max</sub> doubles. <i>k</i><sub>cat</sub> is already per enzyme molecule.",
+       "2": "Each molecule works at the same pace as before."
+      }
+     }
+    },
+    "model": "Far above Km the rate per enzyme is close to kcat. Far below Km it is close to (kcat/Km)[S]. Doubling the enzyme leaves kcat the same."
+   }
+  },
+  {
+   "id": "bch-kcat-efficiency-18",
+   "unit": "enzyme-kinetics",
+   "topic": "kcat-efficiency",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements are right? Select all that apply.",
+   "options": [
+    "<i>k</i><sub>cat</sub> can be found only if you know how much active enzyme is present",
+    "A higher <i>V</i><sub>max</sub> in the tube means a higher <i>k</i><sub>cat</sub>",
+    "An enzyme near the diffusion limit turns nearly every meeting into product",
+    "<i>k</i><sub>cat</sub>/<i>K</i><sub>m</sub> has the same unit as <i>k</i><sub>cat</sub>"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "If part of the enzyme is dead, dividing by total protein gives a <i>k</i><sub>cat</sub> that is too low.",
+    "options": [
+     "Right: it is <i>V</i><sub>max</sub> divided by the concentration of working sites.",
+     "Not right: there may simply be more of it in the tube.",
+     "Right: that is what the limit means.",
+     "Not right: it is M<sup>−1</sup> s<sup>−1</sup>, the unit of a reaction between two molecules."
+    ]
+   }
+  }
+ ]
+}
