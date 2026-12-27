@@ -1,0 +1,72 @@
+{
+ "topic": "initial-rates",
+ "hook": "Two students test the same enzyme. One reads the tube after 1 minute and one after 20 minutes, and their rates differ by a third. Neither made a measuring error. Only one of them measured the rate they thought they were measuring.",
+ "prereq": [
+  {
+   "q": "What is one unit of enzyme activity?",
+   "options": [
+    "The amount that makes 1 μmol of product each minute",
+    "The amount of enzyme in 1 mg of protein",
+    "The amount that fits in 1 mL"
+   ],
+   "correct": 0,
+   "why": "It is a rate, so everything depends on measuring rates well.",
+   "review": "purification-tables"
+  },
+  {
+   "q": "What happens to the enzyme after it releases product?",
+   "options": [
+    "It is free to bind another substrate",
+    "It is used up",
+    "It becomes the next substrate"
+   ],
+   "correct": 0,
+   "why": "E + S makes ES, and then E comes back with P.",
+   "review": "enzyme-basics"
+  }
+ ],
+ "figure": {
+  "figure": "initial-rates-curve",
+  "caption": "The dashed line keeps the starting slope. The real curve falls behind."
+ },
+ "chain": [
+  {
+   "cause": "Enzyme and substrate are mixed",
+   "effect": "ES builds up within milliseconds"
+  },
+  {
+   "cause": "ES forms as fast as it breaks down",
+   "effect": "a steady state: product rises in a straight line"
+  },
+  {
+   "cause": "Substrate falls and product builds up",
+   "effect": "the curve bends"
+  },
+  {
+   "cause": "You read the slope before the bend",
+   "effect": "you get the initial rate at a substrate concentration you know"
+  }
+ ],
+ "ideas": [
+  "The <b>initial rate</b>, <i>v</i><sub>0</sub>, is the slope of the <b>progress curve</b> at the start.",
+  "Stay under about 10% of substrate used.",
+  "In the <b>linear range</b>, twice the enzyme gives twice the rate.",
+  "<b>Steady state</b>: [ES] holds because it forms and breaks down at the same rate.",
+  "The rate of product formation is <i>k</i><sub>2</sub>[ES]."
+ ],
+ "misconception": {
+  "wrong": "Steady state means that the reaction is at equilibrium.",
+  "right": "In a steady state product keeps forming. Only the concentration of ES holds still. At equilibrium the net rate is zero."
+ },
+ "check": [
+  "bch-initial-rates-1",
+  "bch-initial-rates-2",
+  "bch-initial-rates-3",
+  "bch-initial-rates-5",
+  "bch-initial-rates-7",
+  "bch-initial-rates-8",
+  "bch-initial-rates-15",
+  "bch-initial-rates-16"
+ ],
+ "summary": "To compare enzymes you need rates measured at a known substrate concentration, so you read the slope at the very start. Within milliseconds the enzyme reaches a steady state in which ES forms and breaks down at the same rate. Too much enzyme or too long a wait bends the curve, and the reading comes out too low."
+}
