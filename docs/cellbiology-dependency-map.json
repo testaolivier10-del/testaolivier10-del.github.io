@@ -1828,6 +1828,99 @@
    ]
   },
   {
+   "id": "peptide-bond",
+   "term": "peptide bond",
+   "aliases": [
+    "polypeptide",
+    "peptide bonds"
+   ],
+   "taughtIn": "protein-shape",
+   "dependsOn": [
+    "condensation-reaction"
+   ]
+  },
+  {
+   "id": "side-chain",
+   "term": "side chain",
+   "aliases": [],
+   "taughtIn": "protein-shape",
+   "dependsOn": [
+    "peptide-bond"
+   ]
+  },
+  {
+   "id": "primary-structure",
+   "term": "primary structure",
+   "aliases": [
+    "amino acid sequence"
+   ],
+   "taughtIn": "protein-shape",
+   "dependsOn": [
+    "peptide-bond"
+   ]
+  },
+  {
+   "id": "alpha-helix",
+   "term": "α-helix",
+   "aliases": [
+    "alpha helix",
+    "alpha helices",
+    "α-helices"
+   ],
+   "taughtIn": "protein-shape",
+   "dependsOn": [
+    "hydrogen-bond"
+   ]
+  },
+  {
+   "id": "beta-sheet",
+   "term": "β-sheet",
+   "aliases": [
+    "beta sheet",
+    "β-strand",
+    "beta strand"
+   ],
+   "taughtIn": "protein-shape",
+   "dependsOn": [
+    "hydrogen-bond"
+   ]
+  },
+  {
+   "id": "protein-domain",
+   "term": "protein domain",
+   "aliases": [],
+   "taughtIn": "protein-shape",
+   "dependsOn": [
+    "alpha-helix",
+    "beta-sheet"
+   ]
+  },
+  {
+   "id": "disulfide-bond",
+   "term": "disulfide bond",
+   "aliases": [
+    "disulfide"
+   ],
+   "taughtIn": "protein-shape",
+   "dependsOn": [
+    "covalent-bond",
+    "side-chain"
+   ]
+  },
+  {
+   "id": "denaturation",
+   "term": "denaturation",
+   "aliases": [
+    "denature",
+    "denatured",
+    "denatures"
+   ],
+   "taughtIn": "protein-shape",
+   "dependsOn": [
+    "noncovalent-interaction"
+   ]
+  },
+  {
    "id": "chromatin",
    "term": "chromatin",
    "aliases": [],

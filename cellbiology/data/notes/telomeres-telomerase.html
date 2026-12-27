@@ -1,0 +1,51 @@
+<p>In the early 1960s, Leonard Hayflick noticed that human cells in a dish divide about 40 to 60 times and then stop. They were not short of food, and they did not die. It took decades to find out how the cells kept count. The answer lies at the ends of their chromosomes.</p>
+
+<h2>The end-replication problem</h2>
+<p>Recall two facts about DNA polymerase: it needs a primer, and it builds 5′ to 3′. On the lagging strand, each piece starts with an RNA primer. When a primer is removed, polymerase fills the gap by extending the piece next to it. At the very end of a chromosome there is no piece on the far side. So the last gap stays, and the new strand is a little shorter than the old one. This is the <b>end-replication problem</b>.</p>
+<figure id="fig-end" data-fig="telomeres-telomerase-end"><figcaption>The gap cannot be filled, so telomerase makes the other strand longer.</figcaption></figure>
+<p>In human cells the loss is about 50 to 200 bp at each division. Part of it comes from enzymes that trim the ends on purpose. A bacterium with a circular chromosome has no such problem, since a circle has no end.</p>
+
+<h2>Telomeres take the loss</h2>
+<p>The ends of our chromosomes are <b>telomeres</b>: the sequence TTAGGG repeated for several thousand bp. No protein is coded there, so shortening does no harm at first. Telomeres do a second job. A group of proteins called <b>shelterin</b> binds the repeats and hides the end. Without shelterin the cell takes the end for a broken piece of DNA, and joins chromosomes to each other.</p>
+<div class="worked">
+<p><b>Worked problem: how many divisions are left?</b> A cell has telomeres of 7.5 kb, loses 70 bp at each division, and stops at an average of 5.0 kb. How many divisions are left?</p>
+<p><b>1. What can be lost.</b> $7500 - 5000 = 2500$ bp.</p>
+<p><b>2. Divide by the loss.</b> $\frac{2500}{70} = 36$ divisions.</p>
+<p><b>3. Mind the word "average".</b> A cell has 92 telomeres, and the shortest few give the signal. So the average can still be several kb when the cell stops.</p>
+</div>
+
+<h2>Telomerase carries its own template</h2>
+<p><b>Telomerase</b> solves the problem by making the longer strand even longer. It has a protein part, called TERT, and an RNA part. The RNA pairs with the last repeat, and the protein copies the rest of the RNA into DNA. Then the enzyme shifts along and does it again. Copying RNA into DNA makes it a reverse transcriptase. After that, primase and DNA polymerase fill in the other strand as usual.</p>
+<p>How do we know that the RNA is the template? Two findings fit together. Destroying RNA in an extract stops the reaction. And changing one base in the telomerase RNA changes the repeats to match. The first shows that RNA is needed. Only the second shows what it is for.</p>
+<table class="compare">
+<thead><tr><th></th><th>DNA polymerase at the fork</th><th>Telomerase</th></tr></thead>
+<tbody>
+<tr><th>Template</th><td>The old DNA strand</td><td>Its own RNA</td></tr>
+<tr><th>What it starts from</th><td>An RNA primer</td><td>The 3′ end of the chromosome</td></tr>
+<tr><th>What it makes</th><td>A copy of any sequence</td><td>One short repeat, over and over</td></tr>
+<tr><th>Where</th><td>All along the chromosome</td><td>Only at the ends</td></tr>
+</tbody>
+</table>
+
+<h2>Is length really the counter?</h2>
+<figure id="fig-graph" data-fig="telomeres-telomerase-graph"><figcaption>Skin cells with and without added telomerase (invented data, modeled on experiments from the late 1990s).</figcaption></figure>
+<p>Cells that reach their limit enter <b>replicative senescence</b>: they stay alive and stop dividing for good. Short telomeres and the stop go together, but that is only a link. The strong test came in 1998. Researchers added the TERT gene to human cells that lacked it. Telomeres stayed long, and the cells went on dividing far past their limit.</p>
+<div class="worked">
+<p><b>Worked problem: what control is missing?</b> A student adds TERT to cells and finds that they pass 90 divisions. Cells left alone stop at 50. The student concludes that telomerase activity removes the limit. What could a critic say?</p>
+<p><b>1. List what differs.</b> The treated cells have the TERT protein, an extra piece of DNA, and a round of handling.</p>
+<p><b>2. Find a control with all of those but no activity.</b> Add TERT with a dead active site in just the same way.</p>
+<p><b>3. Predict.</b> If activity matters, these cells stop near 50.</p>
+<p><b>4. Add a measurement.</b> Show that telomere length changed with the active form and not with the inactive one.</p>
+</div>
+
+<h2>Who has telomerase?</h2>
+<p>Most cells of the body have little or none. Cells that make eggs and sperm have it, and so, at lower levels, do cells that keep renewing tissues such as blood and skin. People who inherit faulty telomerase genes can develop failure of the bone marrow or scarring of the lungs, because cells there run out of divisions.</p>
+<p>About 85 to 90% of human cancers have switched telomerase back on. Most of the others lengthen telomeres by copying from other telomeres. A drug that blocks telomerase acts slowly: the cells must first divide until their telomeres run down.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Thinking that both strands lose their ends in the same way.</b> The primer problem belongs to the lagging strand.</li>
+<li><b>Saying that telomerase copies DNA.</b> It copies its RNA.</li>
+<li><b>Calling senescent cells dead.</b> They are alive and no longer divide.</li>
+<li><b>Treating telomerase as the cause of cancer.</b> It lets cells go on dividing. Other changes make them divide when they should not.</li>
+</ul>

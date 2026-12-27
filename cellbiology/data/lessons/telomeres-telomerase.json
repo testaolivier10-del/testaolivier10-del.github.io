@@ -1,0 +1,72 @@
+{
+ "topic": "telomeres-telomerase",
+ "hook": "Take skin cells from a person and grow them in a dish. They divide about 50 times and then stop, though they stay alive for months. Something in them keeps count. Add one enzyme and the count never runs out.",
+ "prereq": [
+  {
+   "q": "What does DNA polymerase need before it can add nucleotides?",
+   "options": [
+    "A primer with a 3′ end",
+    "A second DNA polymerase",
+    "A histone"
+   ],
+   "correct": 0,
+   "why": "At the end of a chromosome, this need becomes a problem.",
+   "review": "replication-fork"
+  },
+  {
+   "q": "What does reverse transcriptase do?",
+   "options": [
+    "It makes DNA by copying RNA",
+    "It makes RNA by copying DNA",
+    "It makes protein from RNA"
+   ],
+   "correct": 0,
+   "why": "Telomerase is a reverse transcriptase that brings its own RNA.",
+   "review": "genome-organization"
+  }
+ ],
+ "figure": {
+  "figure": "telomeres-telomerase-end",
+  "caption": "The gap at the end cannot be filled from the old strand, so telomerase makes the old strand longer."
+ },
+ "chain": [
+  {
+   "cause": "The last primer on the lagging strand is removed",
+   "effect": "a small gap is left at the end"
+  },
+  {
+   "cause": "Each round of copying leaves another gap",
+   "effect": "telomeres shorten division by division"
+  },
+  {
+   "cause": "A few telomeres become too short",
+   "effect": "the cell stops dividing for good"
+  },
+  {
+   "cause": "Telomerase adds repeats at the 3′ end",
+   "effect": "the loss is made up, and the cell can go on"
+  }
+ ],
+ "ideas": [
+  "Human <b>telomeres</b> are TTAGGG repeated thousands of times. They code for no protein, so losing some does no harm at first.",
+  "<b>Telomerase</b> = a protein (TERT) + an RNA template. It is a reverse transcriptase.",
+  "Most body cells have little or no telomerase. Cells that make eggs and sperm, and cells that renew tissues, have some.",
+  "<b>Shelterin</b> hides chromosome ends from the machinery that repairs breaks.",
+  "Most human cancers, about 85 to 90%, have switched telomerase on."
+ ],
+ "misconception": {
+  "wrong": "Telomerase copies the DNA of the telomere.",
+  "right": "It copies an RNA that it carries. That is why it can add DNA past the end of the chromosome, where there is no DNA template."
+ },
+ "check": [
+  "cel-telomeres-telomerase-1",
+  "cel-telomeres-telomerase-2",
+  "cel-telomeres-telomerase-3",
+  "cel-telomeres-telomerase-5",
+  "cel-telomeres-telomerase-6",
+  "cel-telomeres-telomerase-7",
+  "cel-telomeres-telomerase-8",
+  "cel-telomeres-telomerase-13"
+ ],
+ "summary": "Linear chromosomes lose a little at each round of copying, because the last primer cannot be replaced. Telomeres take the loss. Telomerase copies its own RNA to lengthen them. Cells without it stop dividing after a set number of rounds."
+}

@@ -1,0 +1,687 @@
+{
+ "stimuli": {
+  "telomeres-telomerase-s1": {
+   "kind": "quantitative",
+   "title": "Skin cells that count",
+   "text": "Human skin cells were grown in dishes, and their average telomere length was measured. Some received the gene for TERT, the protein part of telomerase. Others received TERT with one amino acid changed in its active site.",
+   "invented": true,
+   "table": {
+    "caption": "Average telomere length (invented data for practice)",
+    "cols": [
+     "Divisions",
+     "No gene added (kb)",
+     "TERT added (kb)",
+     "Changed TERT added (kb)"
+    ],
+    "rows": [
+     [
+      "0",
+      "9.2",
+      "9.2",
+      "9.2"
+     ],
+     [
+      "20",
+      "7.6",
+      "9.6",
+      "7.6"
+     ],
+     [
+      "40",
+      "6.0",
+      "10.1",
+      "5.9"
+     ],
+     [
+      "60",
+      "Stopped at 53",
+      "10.3",
+      "Stopped at 52"
+     ],
+     [
+      "100",
+      "",
+      "10.4",
+      ""
+     ]
+    ]
+   }
+  },
+  "telomeres-telomerase-s2": {
+   "kind": "quantitative",
+   "title": "Telomerase in a tube",
+   "text": "A cell extract was mixed with nucleotides and a short DNA that ends in TTAGGG. The researchers then looked at what had been added to the DNA. RNase is an enzyme that destroys RNA.",
+   "invented": true,
+   "table": {
+    "caption": "Making repeats in a tube (invented data for practice)",
+    "cols": [
+     "Mix",
+     "DNA added to the end"
+    ],
+    "rows": [
+     [
+      "Extract",
+      "(TTAGGG) repeats, in steps of 6"
+     ],
+     [
+      "Extract treated with RNase first",
+      "None"
+     ],
+     [
+      "Extract with RNase and an RNase blocker",
+      "(TTAGGG) repeats, in steps of 6"
+     ],
+     [
+      "Extract from cells with one base changed in the telomerase RNA",
+      "(TTTGGG) repeats, in steps of 6"
+     ],
+     [
+      "Extract, and DNA with a random sequence",
+      "None"
+     ]
+    ]
+   }
+  },
+  "telomeres-telomerase-s3": {
+   "kind": "quantitative",
+   "title": "Blocking telomerase in cancer cells",
+   "text": "Three lines of cancer cells were treated with a drug that blocks telomerase. Their telomeres shorten by 90 bp at each division if nothing lengthens them. Cells die when the average reaches about 1.5 kb.",
+   "invented": true,
+   "table": {
+    "caption": "Three lines and one drug (invented data for practice)",
+    "cols": [
+     "Line",
+     "Telomere length at the start (kb)",
+     "Telomerase before the drug",
+     "Effect of the drug"
+    ],
+    "rows": [
+     [
+      "K",
+      "3.3",
+      "Active",
+      "Cells die after some weeks"
+     ],
+     [
+      "L",
+      "8.7",
+      "Active",
+      "No effect yet at 6 weeks"
+     ],
+     [
+      "M",
+      "2 to 30, very uneven",
+      "None found",
+      "No effect"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-telomeres-telomerase-1",
+   "unit": "dna-replication-repair",
+   "topic": "telomeres-telomerase",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many bp of telomere do cells with no added gene lose at each division?",
+   "stimulus": "telomeres-telomerase-s1",
+   "why": {
+    "correct": "$9.2 - 6.0 = 3.2$ kb, or 3200 bp, over 40 divisions: 80 bp at each division."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1000,
+        {
+         "fn": "sub",
+         "args": [
+          9.2,
+          6.0
+         ]
+        }
+       ]
+      },
+      40
+     ]
+    },
+    "prob": false,
+    "unit": "bp",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1000,
+          9.2
+         ]
+        },
+        40
+       ]
+      },
+      "why": "That divides the whole telomere by 40. Use the part that was lost."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-telomeres-telomerase-2",
+   "unit": "dna-replication-repair",
+   "topic": "telomeres-telomerase",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the changed TERT show?",
+   "stimulus": "telomeres-telomerase-s1",
+   "options": [
+    "That the added gene harms the cells",
+    "That skin cells have telomerase of their own",
+    "That telomerase needs an active TERT",
+    "That TERT works with any amino acid in its active site"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Adding a gene has side effects of its own. The inactive form carries all of those and lacks just the reaction.",
+    "options": [
+     "They do as well as cells with no added gene.",
+     "Their telomeres shorten, so they have little or none.",
+     "Right: the protein without its activity makes no difference.",
+     "The changed form does not work."
+    ]
+   }
+  },
+  {
+   "id": "cel-telomeres-telomerase-3",
+   "unit": "dna-replication-repair",
+   "topic": "telomeres-telomerase",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Cells with no added gene stop at 53 divisions. What best supports the idea that short telomeres are the cause?",
+   "stimulus": "telomeres-telomerase-s1",
+   "options": [
+    "Keeping telomeres long lets the cells go past 100",
+    "The telomeres are short at the time when the cells stop",
+    "The cells had divided many times by then",
+    "Cells with the changed TERT stop at 52"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "To show a cause, change it and see what happens to the effect.",
+    "options": [
+     "Right: this changes the length and sees the stop disappear.",
+     "That is a link. Something else could change over the same time.",
+     "That is true of the cells with TERT as well, and they go on.",
+     "That shows that the inactive form does not help."
+    ]
+   }
+  },
+  {
+   "id": "cel-telomeres-telomerase-4",
+   "unit": "dna-replication-repair",
+   "topic": "telomeres-telomerase",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Estimate the telomere length, in kb, at which the cells with no added gene stop, using the loss for each division.",
+   "stimulus": "telomeres-telomerase-s1",
+   "why": {
+    "correct": "$53 \\times 0.080 = 4.2$ kb lost, so $9.2 - 4.2 = 5.0$ kb. There are still repeats left. It is a shortest few telomeres that send the signal."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      9.2,
+      {
+       "fn": "mul",
+       "args": [
+        53,
+        0.08
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kb",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 4.24,
+      "why": "That is the length lost. Take it away from 9.2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-telomeres-telomerase-5",
+   "unit": "dna-replication-repair",
+   "topic": "telomeres-telomerase",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does RNase stop the reaction?",
+   "stimulus": "telomeres-telomerase-s2",
+   "options": [
+    "It cuts the DNA that is being extended",
+    "It removes the primer that primase made",
+    "It destroys the messenger RNA for telomerase",
+    "It destroys a part of the enzyme itself"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "An enzyme that is killed by RNase must depend on RNA.",
+    "options": [
+     "RNase cuts RNA and leaves DNA alone.",
+     "No primase is needed: the DNA already has a 3′ end to add to.",
+     "The enzyme had been made before the extract was prepared.",
+     "Right: telomerase contains an RNA that it copies."
+    ]
+   }
+  },
+  {
+   "id": "cel-telomeres-telomerase-6",
+   "unit": "dna-replication-repair",
+   "topic": "telomeres-telomerase",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the reason for the mix with RNase and its blocker?",
+   "stimulus": "telomeres-telomerase-s2",
+   "options": [
+    "To show that the blocker can lengthen telomeres",
+    "To show that RNase acts here by cutting RNA",
+    "To show that telomerase works faster without RNA",
+    "To show that the DNA is free of RNA"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A preparation of an enzyme can contain salts or other proteins. Blocking its activity shows whether the activity matters.",
+    "options": [
+     "It was not tested alone, and the repeats look the same as with extract.",
+     "Right: with its cutting blocked, the same protein does no harm.",
+     "No speed was measured, and this mix still has its RNA.",
+     "The DNA was not tested for that."
+    ]
+   }
+  },
+  {
+   "id": "cel-telomeres-telomerase-7",
+   "unit": "dna-replication-repair",
+   "topic": "telomeres-telomerase",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which row shows best that the RNA is the template for the repeats?",
+   "stimulus": "telomeres-telomerase-s2",
+   "options": [
+    "The row with extract alone",
+    "The row with RNase",
+    "The row with one base changed in the RNA",
+    "The row with random DNA"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Change the template and the product changes to match. That is the clearest sign of copying.",
+    "options": [
+     "It shows what is made, not what it is copied from.",
+     "It shows that RNA is needed. That RNA could just hold the enzyme together.",
+     "Right: the new DNA carries the matching change.",
+     "It shows that the enzyme must recognize the end it adds to."
+    ]
+   }
+  },
+  {
+   "id": "cel-telomeres-telomerase-8",
+   "unit": "dna-replication-repair",
+   "topic": "telomeres-telomerase",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "About how many divisions can line K go through before its cells die?",
+   "stimulus": "telomeres-telomerase-s3",
+   "why": {
+    "correct": "$\\frac{3300 - 1500}{90} = 20$ divisions."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        3300,
+        1500
+       ]
+      },
+      90
+     ]
+    },
+    "prob": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3300,
+        90
+       ]
+      },
+      "why": "That runs the telomeres down to nothing. The cells die at 1.5 kb."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-telomeres-telomerase-9",
+   "unit": "dna-replication-repair",
+   "topic": "telomeres-telomerase",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "About how many divisions can line L go through before its cells die?",
+   "stimulus": "telomeres-telomerase-s3",
+   "why": {
+    "correct": "$\\frac{8700 - 1500}{90} = 80$ divisions, four times as many as line K. A drug of this kind is slow by nature."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        8700,
+        1500
+       ]
+      },
+      90
+     ]
+    },
+    "prob": false,
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        8700,
+        90
+       ]
+      },
+      "why": "Stop at 1.5 kb, not at 0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-telomeres-telomerase-10",
+   "unit": "dna-replication-repair",
+   "topic": "telomeres-telomerase",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How does line M keep dividing?",
+   "stimulus": "telomeres-telomerase-s3",
+   "options": [
+    "It has a form of telomerase that resists the drug",
+    "It copies new repeats from other telomeres",
+    "Its chromosomes are circles with no ends",
+    "It does not lose DNA from its ends as it copies"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Most human cancers, roughly 85 to 90%, use telomerase. Others use one telomere as a template for another.",
+    "options": [
+     "No telomerase was found before the drug was given.",
+     "Right: very uneven lengths are typical of this route, used by a minority of cancers.",
+     "It has telomeres, with lengths from 2 to 30 kb.",
+     "All linear chromosomes lose some without a way to replace it."
+    ]
+   }
+  },
+  {
+   "id": "cel-telomeres-telomerase-11",
+   "unit": "dna-replication-repair",
+   "topic": "telomeres-telomerase",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why do the ends of linear chromosomes shorten when they are copied?",
+   "options": [
+    "Helicase falls off before it reaches the end",
+    "DNA polymerase copies too fast near the end",
+    "The last lagging primer cannot be replaced",
+    "DNA ligase cuts off the last piece"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Elsewhere, the gap left by a primer is filled from the next piece. At the very end there is no next piece.",
+    "options": [
+     "The strands are separated all the way.",
+     "Speed is not the issue.",
+     "Right: there is no 3′ end beyond it to build from.",
+     "Ligase joins pieces. It does not cut them."
+    ]
+   }
+  },
+  {
+   "id": "cel-telomeres-telomerase-12",
+   "unit": "dna-replication-repair",
+   "topic": "telomeres-telomerase",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Telomerase and the ends. Complete the statement.",
+   "why": {
+    "correct": "Telomerase makes room at the end. The usual machinery does the rest."
+   },
+   "specific": {
+    "frame": "Telomerase adds repeats to the ___ end of the longer strand. It copies them from ___. The other strand is then filled in by ___.",
+    "slots": {
+     "a": {
+      "label": "End",
+      "options": [
+       "3′",
+       "5′"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "DNA is extended at the 3′ end."
+      }
+     },
+     "b": {
+      "label": "Template",
+      "options": [
+       "an RNA it carries",
+       "the other strand of the DNA"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The other strand is shorter. There is nothing there to copy."
+      }
+     },
+     "c": {
+      "label": "Fill in",
+      "options": [
+       "primase and DNA polymerase",
+       "telomerase as well",
+       "helicase"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It extends just one of the two strands.",
+       "2": "Helicase separates strands."
+      }
+     }
+    },
+    "model": "Telomerase adds repeats to the 3′ end of the longer strand. It copies them from an RNA it carries. The other strand is then filled in by primase and DNA polymerase."
+   }
+  },
+  {
+   "id": "cel-telomeres-telomerase-13",
+   "unit": "dna-replication-repair",
+   "topic": "telomeres-telomerase",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A telomere is 10,200 bp long and is made of the 6 bp unit TTAGGG. Write the setup for how many copies of the unit it has. Then give the number.",
+   "why": {
+    "correct": "$\\frac{10{,}200}{6} = 1700$ copies."
+   },
+   "setup": {
+    "answer": "10200 / 6",
+    "mistakes": [
+     {
+      "expr": "10200 * 6",
+      "why": "Ask how many units fit into the length, so divide."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       10200,
+       6
+      ]
+     },
+     "prob": false,
+     "rel": 0.01
+    }
+   }
+  },
+  {
+   "id": "cel-telomeres-telomerase-14",
+   "unit": "dna-replication-repair",
+   "topic": "telomeres-telomerase",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cell removes the RNA primer from the middle of a lagging strand. Why is that gap filled when the gap at the chromosome end is not?",
+   "options": [
+    "The piece next to it has a 3′ end that can be extended across it",
+    "Telomerase fills the gaps in the middle and runs out before the end",
+    "Primase puts a new primer in the gap and that one is allowed to stay",
+    "The gap in the middle is copied from the leading strand on the other side"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ask where the nearest 3′ end is. At the chromosome end there is none on the far side.",
+    "options": [
+     "Right: polymerase adds to that end until the gap is closed, and ligase seals it.",
+     "Telomerase works at the ends, not in the middle.",
+     "A new primer would have to be removed too.",
+     "Each gap is filled by copying the template it lies on."
+    ]
+   }
+  },
+  {
+   "id": "cel-telomeres-telomerase-15",
+   "unit": "dna-replication-repair",
+   "topic": "telomeres-telomerase",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which results would you expect in cells that suddenly lose shelterin? Select all that apply.",
+   "options": [
+    "Their telomeres lengthen without limit",
+    "The cell reacts to its chromosome ends as if DNA had broken",
+    "Some chromosomes are joined end to end",
+    "Origins of replication stop working"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "An unprotected end and a break look alike to the cell. Shelterin tells them apart.",
+    "options": [
+     "Without shelterin the ends are exposed, not extended.",
+     "Right: hiding the ends is the main job of these proteins.",
+     "Right: repair enzymes link ends that look broken.",
+     "Shelterin sits on telomeres, not on origins in general."
+    ]
+   }
+  },
+  {
+   "id": "cel-telomeres-telomerase-16",
+   "unit": "dna-replication-repair",
+   "topic": "telomeres-telomerase",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "<i>E. coli</i> has no telomerase, and its chromosome does not shorten. Why?",
+   "options": [
+    "Its chromosome is a circle, so there is no end to lose",
+    "Its DNA polymerase does not need primers",
+    "It has just one origin of replication, so it uses one primer",
+    "It divides too few times for a loss to be seen"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The problem belongs to linear DNA.",
+    "options": [
+     "Right: each primer has DNA next to it from which the gap is filled.",
+     "It does need them.",
+     "The lagging strand uses many primers.",
+     "It can divide without limit."
+    ]
+   }
+  },
+  {
+   "id": "cel-telomeres-telomerase-17",
+   "unit": "dna-replication-repair",
+   "topic": "telomeres-telomerase",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "People who inherit one weak copy of a telomerase gene have short telomeres. Which tissues would you expect to have trouble first?",
+   "options": [
+    "Nerve cells in the brain, since they live the longest",
+    "Heart muscle, since it works without rest",
+    "Tissues of the whole body, at the same time and to the same degree",
+    "Bone marrow, which makes new blood cells all the time"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Telomeres shorten with division. So look for tissues whose cells divide the most.",
+    "options": [
+     "They do not divide, so they lose little at their ends.",
+     "Its cells rarely divide.",
+     "Loss goes with divisions, and tissues differ greatly in that.",
+     "Right: failure of the bone marrow is common in these conditions."
+    ]
+   }
+  }
+ ]
+}
