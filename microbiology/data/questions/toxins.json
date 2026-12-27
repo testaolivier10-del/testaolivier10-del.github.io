@@ -1,0 +1,678 @@
+{
+ "stimuli": {
+  "toxins-s1": {
+   "kind": "quantitative",
+   "title": "Heating two preparations",
+   "text": "Two cell-free liquids are tested on human cells in a dish. Liquid E holds a protein exotoxin; liquid N holds material from broken gram-negative cells. Cell damage runs from 0 (none) to 10.",
+   "invented": true,
+   "table": {
+    "caption": "Damage after each treatment (invented data for practice)",
+    "cols": [
+     "Treatment",
+     "Liquid E: damage",
+     "Liquid N: damage"
+    ],
+    "rows": [
+     [
+      "Untreated",
+      "9",
+      "8"
+     ],
+     [
+      "Heated 60 °C, 30 min",
+      "1",
+      "8"
+     ],
+     [
+      "Heated 121 °C, 20 min",
+      "0",
+      "7"
+     ],
+     [
+      "Antitoxin against the exotoxin added",
+      "0",
+      "8"
+     ]
+    ]
+   }
+  },
+  "toxins-s2": {
+   "kind": "quantitative",
+   "title": "Three invented exotoxins",
+   "text": "Three toxins from different bacteria are tested on human cells in a dish.",
+   "invented": true,
+   "table": {
+    "caption": "Three toxins compared (invented data for practice)",
+    "cols": [
+     "Toxin",
+     "Binds one cell type only",
+     "Makes the cell leak at once",
+     "Needs to get inside the cell to act"
+    ],
+    "rows": [
+     [
+      "Toxin X",
+      "Yes",
+      "No",
+      "Yes"
+     ],
+     [
+      "Toxin Y",
+      "No",
+      "Yes",
+      "No"
+     ],
+     [
+      "Toxin Z",
+      "Yes",
+      "No",
+      "Yes"
+     ]
+    ]
+   }
+  },
+  "toxins-s3": {
+   "kind": "quantitative",
+   "title": "Measuring toxin by dilution",
+   "text": "A liquid holding an invented exotoxin is diluted step by step and added to cells. The end point is the last dilution that still damages the cells.",
+   "invented": true,
+   "table": {
+    "caption": "Damage at each dilution (invented data for practice)",
+    "cols": [
+     "Dilution",
+     "Toxin units per mL",
+     "Cells damaged"
+    ],
+    "rows": [
+     [
+      "Undiluted",
+      "1,000",
+      "Yes"
+     ],
+     [
+      "1 in 10",
+      "100",
+      "Yes"
+     ],
+     [
+      "1 in 100",
+      "10",
+      "Yes"
+     ],
+     [
+      "1 in 1,000",
+      "1",
+      "No"
+     ]
+    ]
+   }
+  },
+  "toxins-s4": {
+   "kind": "quantitative",
+   "title": "Two patients in an emergency department",
+   "text": "Two invented cases, each with a severe infection. Endotoxin in the blood is reported in units per mL (EU/mL).",
+   "invented": true,
+   "table": {
+    "caption": "Two cases of severe infection (invented data for practice)",
+    "cols": [
+     "Measure",
+     "Patient 1",
+     "Patient 2"
+    ],
+    "rows": [
+     [
+      "Bacterium grown from blood",
+      "A gram-negative rod",
+      "A gram-positive coccus"
+     ],
+     [
+      "Endotoxin (EU/mL)",
+      "0.9",
+      "< 0.01"
+     ],
+     [
+      "Temperature (°C)",
+      "39.4",
+      "39.1"
+     ],
+     [
+      "Blood pressure",
+      "Very low",
+      "Very low"
+     ],
+     [
+      "Toxin found by test",
+      "None",
+      "A superantigen"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-toxins-1",
+   "unit": "infection-epidemiology",
+   "topic": "toxins",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Where does endotoxin come from?",
+   "options": [
+    "It is secreted into the surroundings by gram-positive bacteria as they grow",
+    "It is a protein the bacterium releases when it is short of food",
+    "It is made by host cells in response to a wound",
+    "It is the lipid part of the LPS in a gram-negative outer membrane"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Because it is part of the envelope, you get the most of it when the bacteria are dying, including after a drug kills them.",
+    "options": [
+     "Gram-positive bacteria have no outer membrane and no LPS to release.",
+     "Endotoxin is a lipid, not a protein, and its release does not depend on hunger.",
+     "It comes from the bacterium, although the reaction to it is the body’s own.",
+     "Right: lipid A is part of the cell itself and is set free when cells break apart."
+    ]
+   }
+  },
+  {
+   "id": "mbi-toxins-2",
+   "unit": "infection-epidemiology",
+   "topic": "toxins",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 1,
+   "q": "Which result shows that the damage from liquid N is not caused by a protein exotoxin?",
+   "stimulus": "toxins-s1",
+   "options": [
+    "It damages cells when untreated",
+    "Its damage survives heating",
+    "Its damage score is lower than the score of liquid E",
+    "It is a liquid that holds no whole bacterial cells"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Lipid A stands up to heat that unfolds proteins. That is why sterilizing a solution does not make it free of endotoxin.",
+    "options": [
+     "Both liquids do that.",
+     "Right: the protein toxin is destroyed by heat, and whatever is in liquid N is not.",
+     "A smaller score does not say what the substance is made of.",
+     "Both liquids were prepared without cells."
+    ]
+   }
+  },
+  {
+   "id": "mbi-toxins-3",
+   "unit": "infection-epidemiology",
+   "topic": "toxins",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the antitoxin row add?",
+   "stimulus": "toxins-s1",
+   "options": [
+    "Liquid E damage comes from one specific protein",
+    "It shows the antitoxin kills bacteria",
+    "It shows the antitoxin neutralizes the material in liquid N as well",
+    "It shows that liquid E also holds endotoxin"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "An antitoxin matches one toxin, as a key matches one lock.",
+    "options": [
+     "Right: a preparation made against that one toxin wipes out the damage.",
+     "There are no bacteria in either liquid.",
+     "Liquid N still scores 8 when the antitoxin is added.",
+     "If it did, some damage would remain after heating."
+    ]
+   }
+  },
+  {
+   "id": "mbi-toxins-4",
+   "unit": "infection-epidemiology",
+   "topic": "toxins",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A salt solution for injection had gram-negative bacteria growing in it, and it is then sterilized by heat. What is the remaining risk?",
+   "stimulus": "toxins-s1",
+   "options": [
+    "Live bacteria could still grow in the patient",
+    "The protein toxins in it could still damage cells",
+    "Endotoxin left behind could still cause fever",
+    "The solution could turn into an exotoxin while it is stored"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Solutions for injection are tested for endotoxin, not only for sterility.",
+    "options": [
+     "Sterilizing kills them.",
+     "Those are destroyed by the same heating.",
+     "Right: it survives the heat, so drug makers test solutions for it separately.",
+     "A liquid does not make toxin by itself. Living microbes do."
+    ]
+   }
+  },
+  {
+   "id": "mbi-toxins-5",
+   "unit": "infection-epidemiology",
+   "topic": "toxins",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What do the two parts of an AB toxin do?",
+   "options": [
+    "The A part carries the toxin through the blood and the B part stores it",
+    "A binds the host cell and B is the active part",
+    "B binds the host cell and A damages it inside",
+    "Both parts cut holes in the membrane"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is why a vaccine or treatment that blocks the B part protects: the A part never gets in.",
+    "options": [
+     "Neither part is there for carrying or storing the toxin.",
+     "It is the other way round.",
+     "Right: no B part, no way in; no A part, no damage.",
+     "That describes a membrane-damaging toxin instead."
+    ]
+   }
+  },
+  {
+   "id": "mbi-toxins-6",
+   "unit": "infection-epidemiology",
+   "topic": "toxins",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which toxin behaves like a membrane-damaging toxin?",
+   "stimulus": "toxins-s2",
+   "options": [
+    "Toxin X",
+    "Toxin Y",
+    "Toxin Z",
+    "Each of the three in a different way"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A toxin that punches holes needs only lipid, which every cell has.",
+    "options": [
+     "It has to get inside the cell, which a pore-forming toxin does not.",
+     "Right: it damages the membrane straight away and is not choosy about the cell type.",
+     "It also acts only after getting inside.",
+     "The table shows one toxin that makes cells leak at once, and two that do not."
+    ]
+   }
+  },
+  {
+   "id": "mbi-toxins-7",
+   "unit": "infection-epidemiology",
+   "topic": "toxins",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An blocking protein that blocks the B part of toxin X is added. What should happen?",
+   "stimulus": "toxins-s2",
+   "options": [
+    "Toxin X damage stops, and toxin Y damage goes on",
+    "Both X and Y damage stop",
+    "Toxin Y damage stops and X damage goes on",
+    "Neither toxin causes damage anymore"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Blocking the entry step is one of the surest ways to stop an AB toxin.",
+    "options": [
+     "Right: the block keeps X out of cells, and Y does not use that route.",
+     "Toxin Y does not need to bind that receptor or get inside.",
+     "The blocking protein is made against X, not Y.",
+     "The toxin that matches the blocking protein is the one stopped."
+    ]
+   }
+  },
+  {
+   "id": "mbi-toxins-8",
+   "unit": "infection-epidemiology",
+   "topic": "toxins",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Toxin X damages only heart muscle cells, although it is carried everywhere in the blood. What explains this best?",
+   "stimulus": "toxins-s2",
+   "options": [
+    "Heart cells are the ones closest to the bacteria",
+    "Heart cells have a membrane that other body cells lack",
+    "The A part works at the temperature of the heart and nowhere else",
+    "Heart cells carry the molecule the B part binds"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Symptoms of a toxin disease follow the map of its receptor.",
+    "options": [
+     "It is carried in the blood, so it reaches tissues far from the bacteria.",
+     "Every cell in the body has a membrane.",
+     "The temperature is much the same across the body.",
+     "Right: the receptor decides which cells the toxin can enter."
+    ]
+   }
+  },
+  {
+   "id": "mbi-toxins-9",
+   "unit": "infection-epidemiology",
+   "topic": "toxins",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many toxin units per mL were in the last dilution that still damaged the cells?",
+   "stimulus": "toxins-s3",
+   "why": {
+    "correct": "The 1 in 100 dilution still damaged the cells, and it holds 10 units per mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1000,
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "units/mL",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "That dilution caused no damage, so it is below the end point."
+     },
+     {
+      "value": 1000,
+      "why": "That is the undiluted liquid, not the end point."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-toxins-10",
+   "unit": "infection-epidemiology",
+   "topic": "toxins",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A second batch has an end point at the 1 in 10,000 dilution. How many times more concentrated is its toxin than the first batch’s?",
+   "stimulus": "toxins-s3",
+   "why": {
+    "correct": "The end points are at 1 in 10,000 and 1 in 100, so the second batch is 100 times stronger."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      10000.0,
+      100.0
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        10000.0,
+        1000.0
+       ]
+      },
+      "why": "Compare the two end points, 1 in 10,000 against 1 in 100."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-toxins-11",
+   "unit": "infection-epidemiology",
+   "topic": "toxins",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A patient needs 400 neutralizing units of antitoxin per kg and weighs 68 kg. The antitoxin holds 2,000 units per mL. Write the setup for the volume in mL, then give the number.",
+   "stimulus": "toxins-s3",
+   "why": {
+    "correct": "$\\frac{400 \\times 68}{2000} = 13.6$ mL."
+   },
+   "setup": {
+    "answer": "400 * 68 / 2000",
+    "mistakes": [
+     {
+      "expr": "400 * 68 * 2000",
+      "why": "The strength divides, because each mL already holds 2,000 units."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         400,
+         68
+        ]
+       },
+       2000
+      ]
+     },
+     "prob": false,
+     "unit": "mL",
+     "askUnit": false,
+     "tol": 0.05
+    }
+   }
+  },
+  {
+   "id": "mbi-toxins-12",
+   "unit": "infection-epidemiology",
+   "topic": "toxins",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is an antitoxin given as early as possible in a toxin disease?",
+   "stimulus": "toxins-s3",
+   "options": [
+    "It works before the patient has a fever and not after",
+    "It binds toxin in the blood, not toxin inside cells",
+    "It loses its strength within a few hours of being made",
+    "It works by killing the bacteria, which multiply quickly"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Antitoxin stops the damage from getting worse. It cannot undo damage already done.",
+    "options": [
+     "A fever does not stop it from binding toxin.",
+     "Right: once the A part is in a cell, the binding proteins cannot reach it.",
+     "It is stored and keeps its strength until its expiry date.",
+     "It binds toxin. Killing the bacteria is the antibiotic’s job."
+    ]
+   }
+  },
+  {
+   "id": "mbi-toxins-13",
+   "unit": "infection-epidemiology",
+   "topic": "toxins",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why can a vaccine be made from an exotoxin but not from endotoxin?",
+   "options": [
+    "An exotoxin is a protein, so it can be treated to make a harmless toxoid",
+    "Endotoxin is harmless, so a vaccine would have no purpose",
+    "Exotoxins come from bacteria that are hard to grow in a laboratory",
+    "The body destroys endotoxin before its defenses can respond to it"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The tetanus and diphtheria parts of the common childhood vaccines are toxoids.",
+    "options": [
+     "Right: the shape the defenses recognize survives the treatment, and the harm does not.",
+     "It causes fever and can be life-threatening in large amounts.",
+     "Toxin-producing bacteria are grown in laboratories as a matter of routine.",
+     "The body reacts to it strongly, which is the whole problem."
+    ]
+   }
+  },
+  {
+   "id": "mbi-toxins-14",
+   "unit": "infection-epidemiology",
+   "topic": "toxins",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which conclusion do these two cases best support?",
+   "stimulus": "toxins-s4",
+   "options": [
+    "Very low blood pressure points to a gram-negative infection of the blood",
+    "Endotoxin is the cause of the fever in both patients",
+    "A body-wide reaction can start from more than one molecule",
+    "A fever shows which bacterium is responsible"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Shock is the body’s reaction running out of control, whatever set it off.",
+    "options": [
+     "Patient 2 has a gram-positive infection and very low blood pressure.",
+     "Patient 2 has almost no endotoxin in the blood.",
+     "Right: lipid A in one patient, a superantigen in the other, with a similar result.",
+     "Both temperatures are nearly the same, and the bacteria differ."
+    ]
+   }
+  },
+  {
+   "id": "mbi-toxins-15",
+   "unit": "infection-epidemiology",
+   "topic": "toxins",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What makes a superantigen dangerous?",
+   "stimulus": "toxins-s4",
+   "options": [
+    "It punches holes in red blood cells so the blood carries less oxygen",
+    "It blocks the nerves that keep the heart beating",
+    "It is a lipid, so heating it does not destroy it",
+    "It switches on a large share of the T cells at once"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Normally only the few T cells that match a microbe respond. A superantigen bypasses that.",
+    "options": [
+     "That is closer to what a membrane-damaging toxin does.",
+     "Superantigens do not act on nerves.",
+     "It is a protein. Lipid A is the lipid.",
+     "Right: the flood of signals that follows can drop the blood pressure dangerously."
+    ]
+   }
+  },
+  {
+   "id": "mbi-toxins-16",
+   "unit": "infection-epidemiology",
+   "topic": "toxins",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Patient 1 is given an antibiotic that bursts gram-negative cells. Why might the fever and low blood pressure get worse for a short time?",
+   "stimulus": "toxins-s4",
+   "options": [
+    "Breaking the cells sets free their endotoxin",
+    "The antibiotic is itself an endotoxin",
+    "Dying bacteria make much more exotoxin",
+    "The antibiotic raises the body temperature directly"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Doctors expect this and watch patients closely in the first hours of treatment.",
+    "options": [
+     "Right: more lipid A reaches the blood at once, even though the bacteria are dying.",
+     "It is a drug, not part of a bacterial envelope.",
+     "Patient 1 had no toxin found by test.",
+     "The drug does not act on temperature control."
+    ]
+   }
+  },
+  {
+   "id": "mbi-toxins-17",
+   "unit": "infection-epidemiology",
+   "topic": "toxins",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about exotoxins and endotoxin are correct? Select all that apply.",
+   "stimulus": "toxins-s4",
+   "options": [
+    "Exotoxins are proteins and each acts on a particular target",
+    "Endotoxin can be turned into a toxoid vaccine",
+    "Endotoxin is part of a gram-negative envelope rather than a secreted protein",
+    "Exotoxins keep working after heating at 121 °C for 20 minutes"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Protein and specific on one side, envelope lipid and general reaction on the other.",
+    "options": [
+     "Right: that is why one causes paralysis and another causes watery diarrhea.",
+     "Toxoids are made from protein exotoxins.",
+     "Right: it is lipid A, released as the cells break apart.",
+     "Most are proteins and are destroyed by that treatment."
+    ]
+   }
+  },
+  {
+   "id": "mbi-toxins-18",
+   "unit": "infection-epidemiology",
+   "topic": "toxins",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which steps help a patient with a disease caused by a protein exotoxin? Select all that apply.",
+   "stimulus": "toxins-s4",
+   "options": [
+    "Giving antitoxin early to neutralize toxin still in the blood",
+    "Giving extra endotoxin to distract the defenses",
+    "Waiting until the toxin has entered cells, where it is easier to reach",
+    "Giving an antibiotic so no further toxin is made"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Two separate jobs: stop the bacteria and neutralize the toxin.",
+    "options": [
+     "Right: it binds the toxin before the toxin reaches cells.",
+     "Endotoxin would add a second dangerous signal.",
+     "A neutralizing protein cannot follow the toxin into a cell.",
+     "Right: it stops the supply, though it does nothing to the toxin already released."
+    ]
+   }
+  }
+ ]
+}
