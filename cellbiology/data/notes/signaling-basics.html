@@ -1,0 +1,56 @@
+<p>A single cell in your body is reached by hundreds of different substances every minute. It ignores most of them and reacts strongly to a few, sometimes to a billionth of a mole in a liter. Two things decide: which receptors it carries, and what those receptors are connected to.</p>
+
+<h2>How far does the signal travel?</h2>
+<table class="compare">
+<thead><tr><th>Type</th><th>Path</th><th>Example</th></tr></thead>
+<tbody>
+<tr><th>Endocrine</th><td>Through the blood, to the whole body</td><td>Insulin, thyroid hormone</td></tr>
+<tr><th>Paracrine</th><td>To cells nearby</td><td>Histamine in a swollen insect bite</td></tr>
+<tr><th>Autocrine</th><td>Back to the cell that released it</td><td>Activated T cells that release a factor which makes them divide</td></tr>
+<tr><th>Synaptic</th><td>Across a gap of about 20 nm</td><td>Nerve to muscle</td></tr>
+<tr><th>Contact</th><td>The signal stays on the membrane of one cell</td><td>Neighbors in an embryo</td></tr>
+</tbody>
+</table>
+
+<h2>Two places for a receptor</h2>
+<p>Proteins and charged molecules cannot cross the membrane. Their receptors sit in it, with a part outside that binds the signal and a part inside that passes the message on. This passing on is called <b>signal transduction</b>. Often a <b>second messenger</b> appears, such as calcium ions or a small molecule called cyclic AMP. It spreads quickly and switches on kinases.</p>
+<p>Small oily signals, such as steroid hormones, slip through the membrane. They bind a <b>nuclear receptor</b>, which is a transcription factor that waits for its signal. The effects are slower, because RNA and protein have to be made first.</p>
+<figure id="fig-routes" data-fig="signaling-basics-routes"><figcaption>Some nuclear receptors wait in the cytosol and move into the nucleus once they have bound their signal.</figcaption></figure>
+<p>How can you tell the two apart? Fix the signal to beads that are too large to enter a cell. If it still works, the receptor reaches the surface. The key control is the liquid from the beads without the beads. It shows that no loose signal was at work.</p>
+
+<h2>Binding: count what is real</h2>
+<p>To count receptors, add a labeled signal, wash and measure what stays. Part of the label sticks to plastic, fat and other proteins. To find that part, run a second tube with a large excess of the same signal without the label. It fills the receptors, so the label that is still held must be somewhere else.</p>
+<p>$$specific = total - nonspecific$$</p>
+<p>Specific binding levels off when the receptors are full. The concentration that fills half of them is the dissociation constant, <i>K</i><sub>d</sub>. A low <i>K</i><sub>d</sub> means tight binding. The filled share at any concentration <i>L</i> is</p>
+<p>$$filled = \frac{L}{L + K_d}$$</p>
+<div class="worked">
+<p><b>Worked problem: from counts to <i>K</i><sub>d</sub>.</b> At 5 nM of a labeled hormone, cells hold 3,500 counts. With an excess of unlabeled hormone they hold 500. When all receptors are full, specific binding is 4,000 counts. Find the filled share and <i>K</i><sub>d</sub>.</p>
+<p><b>1. Specific binding:</b> 3,500 − 500 = 3,000 counts.</p>
+<p><b>2. Filled share:</b> $\frac{3000}{4000} = 0.75$.</p>
+<p><b>3. Solve for <i>K</i><sub>d</sub>:</b> $0.75 = \frac{5}{5 + K_d}$, so $5 + K_d = \frac{5}{0.75} = 6.67$ and $K_d = 1.67$ nM.</p>
+<p><b>4. Check:</b> 5 nM is 3 times <i>K</i><sub>d</sub>, and 3 out of 4 receptors are filled. That fits.</p>
+</div>
+
+<h2>Small signal, large answer</h2>
+<p>One active receptor can switch on many proteins, and each of those can switch on many more. This is <b>signal amplification</b>. It has a consequence that surprises many students: a cell may give half of its full response when only a few percent of its receptors are filled.</p>
+<figure id="fig-spare" data-fig="signaling-basics-spare"><figcaption>Two curves for the same cells. The gap between them comes from the steps after the receptor.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: how many receptors are enough?</b> A cell has 20,000 receptors with a <i>K</i><sub>d</sub> of 4 nM. It gives half of its full response at 0.10 nM hormone. How many receptors are filled at that point?</p>
+<p><b>1. Filled share:</b> $\frac{0.10}{0.10 + 4} = 0.024$.</p>
+<p><b>2. Number:</b> $20000 \times 0.024 = 490$ receptors, if you keep more digits (0.0244).</p>
+<p><b>3. Read it.</b> About 500 of 20,000 give half of the response. The others are not useless. With more receptors, the same few hundred get filled at a lower hormone level, so the cell is more sensitive.</p>
+</div>
+
+<h2>Turning it off</h2>
+<p>A signal that cannot be ended carries no information. So each step has a way back: the hormone lets go and is broken down, the second messenger is destroyed or pumped away, G proteins split their GTP, and phosphatases remove phosphates. When a signal goes on for a long time, many cells also turn down their response. They change the receptor or pull it inside. The cell then reacts to <i>changes</i> in the signal more than to its level.</p>
+
+<h2>Same signal, different answers</h2>
+<p>Adrenaline makes the heart beat harder and lets airway muscle relax. The hormone is the same. The receptors, the kinase targets and the genes in use differ from cell to cell. So "what does this hormone do?" is only half a question. Ask "in which cell?"</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using total counts.</b> Subtract the background before you do anything else.</li>
+<li><b>Treating binding and response as the same curve.</b> Half filled and half of the response are usually at different concentrations.</li>
+<li><b>Reading a high <i>K</i><sub>d</sub> as tight binding.</b> It is the reverse.</li>
+<li><b>Thinking that a signal has a built-in meaning.</b> The receiving cell gives it one.</li>
+</ul>
