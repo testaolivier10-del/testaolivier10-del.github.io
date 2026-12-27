@@ -1,0 +1,72 @@
+{
+ "topic": "membrane-transport",
+ "hook": "Your cells spend a large share of their ATP, about a fifth or more at rest, on one job: pushing sodium out and potassium in. Then other proteins spend that gradient like money.",
+ "prereq": [
+  {
+   "q": "A protein binds solute with K<sub>d</sub> 4 mM. How full is it at 4 mM?",
+   "options": [
+    "Half full",
+    "Completely full",
+    "One quarter full"
+   ],
+   "correct": 0,
+   "why": "At a concentration equal to K<sub>d</sub>, half of the sites are filled.",
+   "review": "binding-equilibria"
+  },
+  {
+   "q": "What lines the part of a protein that touches the lipid tails?",
+   "options": [
+    "Nonpolar side chains",
+    "Charged side chains",
+    "Sugars"
+   ],
+   "correct": 0,
+   "why": "The core of the membrane is oily.",
+   "review": "membrane-proteins"
+  }
+ ],
+ "figure": {
+  "figure": "membrane-transport-kinds",
+  "caption": "Look at which side is crowded, and which way each arrow points."
+ },
+ "chain": [
+  {
+   "cause": "The oily core keeps ions and sugars out",
+   "effect": "cells need proteins to move them"
+  },
+  {
+   "cause": "A pump spends ATP",
+   "effect": "Na<sup>+</sup> is kept low inside and K<sup>+</sup> high"
+  },
+  {
+   "cause": "Na<sup>+</sup> runs back in through a symporter",
+   "effect": "it pulls glucose in with it, even uphill"
+  },
+  {
+   "cause": "The pump stops",
+   "effect": "the gradient fades, and so does everything that lives on it"
+  }
+ ],
+ "ideas": [
+  "<b>Channel:</b> an open pore, up to about 10<sup>7</sup> to 10<sup>8</sup> ions a second, downhill only.",
+  "<b>Transporter:</b> binds, changes shape, lets go. Slower, and it levels off as an enzyme does.",
+  "<b>Primary active:</b> ATP pays directly. <b>Secondary active:</b> a gradient pays.",
+  "<b>Symporter:</b> same direction. <b>Antiporter:</b> opposite directions.",
+  "<b>Sodium-potassium pump:</b> 3 Na<sup>+</sup> out, 2 K<sup>+</sup> in, 1 ATP."
+ ],
+ "misconception": {
+  "wrong": "Any transport through a protein uses energy.",
+  "right": "Channels and many transporters only let solutes run downhill. A protein needs an energy source only to move something uphill."
+ },
+ "check": [
+  "bch-membrane-transport-1",
+  "bch-membrane-transport-2",
+  "bch-membrane-transport-6",
+  "bch-membrane-transport-7",
+  "bch-membrane-transport-9",
+  "bch-membrane-transport-10",
+  "bch-membrane-transport-13",
+  "bch-membrane-transport-14"
+ ],
+ "summary": "Small oily molecules cross the bilayer alone. Others need proteins. Channels are open pores and very fast. Transporters bind their solute and can be saturated. Pumps use ATP to move solutes uphill, and symporters and antiporters spend the gradients that pumps build."
+}
