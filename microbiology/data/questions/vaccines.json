@@ -1,0 +1,696 @@
+{
+ "stimuli": {
+  "vaccines-s1": {
+   "kind": "quantitative",
+   "title": "Measles in a school",
+   "text": "Measles reaches a school of 850 students. When the outbreak is over, the health department counts the cases.",
+   "invented": true,
+   "table": {
+    "caption": "An outbreak in one school (invented data for practice)",
+    "cols": [
+     "Group",
+     "Students",
+     "Cases"
+    ],
+    "rows": [
+     [
+      "Two doses of vaccine",
+      "800",
+      "16"
+     ],
+     [
+      "Not vaccinated",
+      "50",
+      "40"
+     ]
+    ]
+   }
+  },
+  "vaccines-s2": {
+   "kind": "quantitative",
+   "title": "Three diseases, three countries",
+   "text": "For three diseases that spread from person to person, the table gives the basic reproduction number, how well the vaccine stops infection, and the share of people vaccinated. Assume that nobody is immune for any other reason and that people mix evenly.",
+   "invented": true,
+   "table": {
+    "caption": "Spread and vaccination (invented data for practice)",
+    "cols": [
+     "Disease",
+     "<i>R</i><sub>0</sub>",
+     "Vaccine effectiveness (%)",
+     "People vaccinated (%)"
+    ],
+    "rows": [
+     [
+      "P",
+      "4",
+      "90",
+      "85"
+     ],
+     [
+      "Q",
+      "15",
+      "97",
+      "92"
+     ],
+     [
+      "R",
+      "2",
+      "60",
+      "70"
+     ]
+    ]
+   }
+  },
+  "vaccines-s3": {
+   "kind": "quantitative",
+   "title": "Three vaccines for one virus",
+   "text": "A lab tests three vaccines against the same virus in mice.",
+   "invented": true,
+   "table": {
+    "caption": "Results in mice (invented data for practice)",
+    "cols": [
+     "Vaccine",
+     "IgG after one dose (units)",
+     "IgG after two doses (units)",
+     "Cytotoxic T cell response",
+     "Illness in mice that lack T cells"
+    ],
+    "rows": [
+     [
+      "1",
+      "900",
+      "1,100",
+      "strong",
+      "yes"
+     ],
+     [
+      "2",
+      "60",
+      "800",
+      "very weak",
+      "no"
+     ],
+     [
+      "3",
+      "150",
+      "1,500",
+      "strong",
+      "no"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-vaccines-1",
+   "unit": "adaptive-immunity",
+   "topic": "vaccines",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a vaccine give the immune system?",
+   "options": [
+    "Ready-made antibodies that stick to the microbe at once",
+    "An antigen, or the instructions for one, without the disease",
+    "A drug that finds the microbe in the blood and kills it on contact",
+    "Memory cells taken from a person who has recovered"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A vaccine is a safe first meeting.",
+    "options": [
+     "That would be passive immunity. A vaccine makes your own cells do the work.",
+     "Right: lymphocytes are selected and leave memory, just as after an infection.",
+     "Vaccines do not act on microbes. They prepare lymphocytes.",
+     "The memory cells are your own."
+    ]
+   }
+  },
+  {
+   "id": "mbi-vaccines-2",
+   "unit": "adaptive-immunity",
+   "topic": "vaccines",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What was the attack rate among students who were not vaccinated, in percent?",
+   "stimulus": "vaccines-s1",
+   "why": {
+    "correct": "$\\frac{40}{50} = 80\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      40,
+      50
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        40,
+        56
+       ]
+      },
+      "why": "You divided by all the cases. Divide by the number of students in the group, 50."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-vaccines-3",
+   "unit": "adaptive-immunity",
+   "topic": "vaccines",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for vaccine effectiveness as a percentage, using the two attack rates in percent. Then give the number.",
+   "stimulus": "vaccines-s1",
+   "why": {
+    "correct": "The attack rate with vaccine is $\\frac{16}{800} = 2\\%$. So the effectiveness is $\\frac{80 - 2}{80} = 97.5\\%$."
+   },
+   "setup": {
+    "answer": "(80 - 2) / 80 * 100",
+    "mistakes": [
+     {
+      "expr": "(80 - 2) / 2 * 100",
+      "why": "Divide by the rate without the vaccine. That is the risk that the vaccine takes away from."
+     },
+     {
+      "expr": "(80 - 2) / 100 * 100",
+      "why": "A drop of 78 points is not the effectiveness. Compare the drop with the 80% you started from."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         80,
+         2
+        ]
+       },
+       80
+      ]
+     },
+     "prob": false,
+     "tol": 0.4
+    }
+   }
+  },
+  {
+   "id": "mbi-vaccines-4",
+   "unit": "adaptive-immunity",
+   "topic": "vaccines",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percentage of all the cases were vaccinated students?",
+   "stimulus": "vaccines-s1",
+   "why": {
+    "correct": "$\\frac{16}{16 + 40} = 28.6\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      16,
+      {
+       "fn": "add",
+       "args": [
+        16,
+        40
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is the attack rate among vaccinated students. The question asks for a share of the 56 cases."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-vaccines-5",
+   "unit": "adaptive-immunity",
+   "topic": "vaccines",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A parent says: \"More than a quarter of the cases were vaccinated, so the vaccine hardly works.\" What is the best reply?",
+   "stimulus": "vaccines-s1",
+   "options": [
+    "The vaccinated cases were probably counted by mistake, since vaccinated people are immune",
+    "The vaccine starts to work when the whole school has had it",
+    "There were 16 times more vaccinated students, and just 2% fell ill",
+    "A quarter is too small a share to matter in an outbreak"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "When most people are vaccinated, some cases will be vaccinated people. The rate in each group tells you what the vaccine does.",
+    "options": [
+     "No vaccine works in every person, so some cases are expected.",
+     "It protects each person who responds to it, whatever the others do.",
+     "Right: compare rates. In the smaller group 80% fell ill.",
+     "The share among cases is the wrong number to look at, large or small."
+    ]
+   }
+  },
+  {
+   "id": "mbi-vaccines-6",
+   "unit": "adaptive-immunity",
+   "topic": "vaccines",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "If nobody had been vaccinated and 80% of all the students had fallen ill, how many more cases would there have been?",
+   "stimulus": "vaccines-s1",
+   "why": {
+    "correct": "$0.80 \\times 850 = 680$ cases. There were 56, so 624 more."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.8,
+        850
+       ]
+      },
+      56
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 680,
+      "why": "That is the total. The question asks how many more than the 56 that happened."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-vaccines-7",
+   "unit": "adaptive-immunity",
+   "topic": "vaccines",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percentage of people must be immune to stop disease Q from spreading?",
+   "stimulus": "vaccines-s2",
+   "why": {
+    "correct": "$1 - \\frac{1}{R_0} = 1 - \\frac{1}{15} = 93.3\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "herd",
+       "args": [
+        15
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        100,
+        15
+       ]
+      },
+      "why": "That is the largest share that may be left without immunity. Subtract it from 100%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-vaccines-8",
+   "unit": "adaptive-immunity",
+   "topic": "vaccines",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percentage of people are immune to disease P?",
+   "stimulus": "vaccines-s2",
+   "why": {
+    "correct": "Of the 85% who were vaccinated, 90% are protected: $0.90 \\times 85 = 76.5\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.9,
+      85
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 85,
+      "why": "That is the share vaccinated. Not every vaccinated person is protected."
+     },
+     {
+      "value": 5,
+      "why": "Multiply the two shares. Do not subtract them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-vaccines-9",
+   "unit": "adaptive-immunity",
+   "topic": "vaccines",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What percentage of people would have to be vaccinated to stop disease Q?",
+   "stimulus": "vaccines-s2",
+   "why": {
+    "correct": "The immune share must reach 93.3%, and each 100 vaccinations give 97 immune people: $\\frac{93.3}{0.97} = 96.2\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "herd",
+       "args": [
+        15
+       ]
+      },
+      0.97
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        97,
+        {
+         "fn": "herd",
+         "args": [
+          15
+         ]
+        }
+       ]
+      },
+      "why": "You multiplied by the effectiveness. Because the vaccine is not perfect, you need more people and not fewer."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-vaccines-10",
+   "unit": "adaptive-immunity",
+   "topic": "vaccines",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which of these diseases can still cause a growing epidemic in its country?",
+   "stimulus": "vaccines-s2",
+   "options": [
+    "P and Q",
+    "P and R",
+    "Q alone",
+    "Q and R"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "High coverage is not enough by itself. What counts is coverage times effectiveness, against the threshold for that disease.",
+    "options": [
+     "For P, 76.5% are immune and 75% is enough.",
+     "For P, 76.5% are immune and 75% is enough.",
+     "R needs 50% immune, and it has $0.60 \\times 70 = 42\\%$.",
+     "Right: Q has 89% immune and needs 93%. R has 42% and needs 50%."
+    ]
+   }
+  },
+  {
+   "id": "mbi-vaccines-11",
+   "unit": "adaptive-immunity",
+   "topic": "vaccines",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which vaccine is most likely a live attenuated virus?",
+   "stimulus": "vaccines-s3",
+   "options": [
+    "Vaccine 1",
+    "Vaccine 2",
+    "Vaccine 3",
+    "Vaccines 2 and 3 alike"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A weakened virus is close to a real infection. That is its strength and its limit.",
+    "options": [
+     "Right: it multiplies, so one dose goes far, infected cells show its pieces on MHC class I, and mice without T cells fall ill.",
+     "It needs a second dose and hardly wakes cytotoxic T cells, which points to something that does not multiply or enter cells.",
+     "It gives a strong T cell response but does not make weak mice ill, so nothing is multiplying.",
+     "Neither makes the mice without T cells ill."
+    ]
+   }
+  },
+  {
+   "id": "mbi-vaccines-12",
+   "unit": "adaptive-immunity",
+   "topic": "vaccines",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Vaccine 3 contains no virus. It gives a strong cytotoxic T cell response all the same. What fits best?",
+   "stimulus": "vaccines-s3",
+   "options": [
+    "A purified viral protein mixed with salt water",
+    "The whole virus, killed with a chemical",
+    "mRNA for a viral protein",
+    "Antibodies from a mouse that recovered"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Proteins made inside a cell take the class I route. That holds for a virus and for an mRNA vaccine.",
+    "options": [
+     "Swallowed protein is shown mainly on MHC class II, so the cytotoxic response would be weak.",
+     "That contains virus, and it rarely wakes cytotoxic T cells well.",
+     "Right: the person's own cells make the protein inside, so pieces of it reach MHC class I.",
+     "They would be passive protection, with no T cell response at all."
+    ]
+   }
+  },
+  {
+   "id": "mbi-vaccines-13",
+   "unit": "adaptive-immunity",
+   "topic": "vaccines",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what factor does the second dose raise IgG for vaccine 3?",
+   "stimulus": "vaccines-s3",
+   "why": {
+    "correct": "$\\frac{1500}{150} = 10$ times. The second dose meets memory cells."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      1500,
+      150
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 1350,
+      "why": "That is the difference. A factor is a division."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-vaccines-14",
+   "unit": "adaptive-immunity",
+   "topic": "vaccines",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person takes strong drugs that hold back T cells after a kidney transplant. Judging by the table, which kind of vaccine calls for the most caution?",
+   "stimulus": "vaccines-s3",
+   "options": [
+    "One that contains a single viral protein",
+    "One with a weakened living virus",
+    "One that contains mRNA",
+    "One that contains a killed virus"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Doctors usually avoid live vaccines in people with a severely weakened immune system, and in pregnancy. Killed and subunit vaccines cannot cause the infection.",
+    "options": [
+     "It cannot multiply, so it cannot cause an infection. The response may be weak.",
+     "Right: with few working T cells, even a weakened virus can grow out of control.",
+     "It carries one message and no virus that could multiply.",
+     "A killed virus cannot multiply."
+    ]
+   }
+  },
+  {
+   "id": "mbi-vaccines-15",
+   "unit": "adaptive-immunity",
+   "topic": "vaccines",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A vaccine of pure capsule polysaccharide works poorly in babies. Joined to a protein, it works well. Why?",
+   "options": [
+    "The protein carries the sugar into the nucleus of the B cell",
+    "The B cells can now get help from T cells",
+    "The protein dissolves the capsules of living bacteria",
+    "Babies can digest the protein but not the sugar"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "T cells read protein pieces, not sugars. The protein is the ticket to their help.",
+    "options": [
+     "B cells do not need the sugar in the nucleus.",
+     "Right: a B cell that binds the sugar swallows the protein too and shows its pieces to helper T cells. Their help brings class switching, tighter antibodies and memory.",
+     "The protein is there for the lymphocytes. It does not act on bacteria.",
+     "Nothing is digested as food here. The vaccine goes into muscle."
+    ]
+   }
+  },
+  {
+   "id": "mbi-vaccines-16",
+   "unit": "adaptive-immunity",
+   "topic": "vaccines",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Tetanus bacteria live in soil and get into wounds. They do not pass from person to person. What does this mean for someone who is not vaccinated?",
+   "options": [
+    "They get no protection from the vaccination of others",
+    "They are protected once 80% of others are vaccinated",
+    "They are protected if their family is vaccinated",
+    "They can catch tetanus from vaccinated people"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "For tetanus, each person needs their own protection.",
+    "options": [
+     "Right: herd immunity works by breaking chains between people, and here there is no chain.",
+     "A threshold like this exists only for infections that pass between people.",
+     "Family members do not pass tetanus on, so their immunity changes nothing for this person.",
+     "The vaccine holds an inactive toxin, and tetanus does not spread from person to person."
+    ]
+   }
+  },
+  {
+   "id": "mbi-vaccines-17",
+   "unit": "adaptive-immunity",
+   "topic": "vaccines",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Coverage with a measles vaccine drops from 96% to 90% in a city. Which of these do you expect? Select all that apply.",
+   "options": [
+    "Vaccinated people lose their own memory cells",
+    "Babies too young for the vaccine are at higher risk",
+    "Outbreaks become less likely, because the virus has more hosts to compete for",
+    "One imported case can start a longer chain of cases"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Falling a few points matters for measles, because its threshold is so high.",
+    "options": [
+     "Not right: the choices of others do not touch the immunity that a person already has.",
+     "Right: they depend on the people around them.",
+     "Not right: more people without immunity give the virus more paths.",
+     "Right: below the threshold, each case leads to more than one new case on average."
+    ]
+   }
+  },
+  {
+   "id": "mbi-vaccines-18",
+   "unit": "adaptive-immunity",
+   "topic": "vaccines",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the job of an adjuvant? Select all that apply.",
+   "options": [
+    "It kills bacteria in the vaccine bottle",
+    "It gives the vaccine its color",
+    "It gives a danger signal, so that antigen-presenting cells respond more strongly",
+    "It is the antigen that memory cells recognize"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "A pure protein is a piece without an alarm. The adjuvant rings the bell.",
+    "options": [
+     "Not right: that is the job of a preservative.",
+     "Not right: it has nothing to do with looks.",
+     "Right: without such a signal, a pure protein may be ignored.",
+     "Not right: the antigen is the part of the microbe."
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+<p>In May 1980 the World Health Organization declared smallpox gone from the wild. It is still the only human disease that people have wiped out. The tool was a vaccine, and two ideas explain why it worked: memory in each person, and too few open paths between people.</p>
+
+<h2>A safe first meeting</h2>
+<p>You know that a second meeting with an antigen goes much better than the first. A vaccine makes the first meeting safe. It brings an antigen, or the instructions for one, without the disease. Lymphocytes are selected, divide and leave memory cells. When the real microbe comes, the body gives a secondary response.</p>
+
+<h2>Kinds of vaccine</h2>
+<table class="compare">
+<thead><tr><th>Kind</th><th>What is in it</th><th>Examples</th><th>Strength and limit</th></tr></thead>
+<tbody>
+<tr><th>Live attenuated</th><td>A weakened microbe that still multiplies a little</td><td>Measles, mumps and rubella (MMR), chickenpox, rotavirus</td><td>Strong and lasting, T cells included. Avoided in pregnancy and with a severely weakened immune system.</td></tr>
+<tr><th>Inactivated</th><td>Whole microbes that cannot multiply</td><td>Polio shot, hepatitis A, rabies</td><td>Cannot cause the infection. Mostly antibody. Needs several doses.</td></tr>
+<tr><th>Subunit</th><td>One or a few parts, or a toxoid</td><td>Hepatitis B, HPV, tetanus</td><td>Few side effects. Usually needs an <b>adjuvant</b>.</td></tr>
+<tr><th>Conjugate</th><td>Capsule sugar joined to a protein</td><td><i>Haemophilus influenzae</i> type b, pneumococcus</td><td>Works in babies, because helper T cells take part.</td></tr>
+<tr><th>mRNA</th><td>The message for one protein, in a fat droplet</td><td>COVID-19, RSV, influenza (first approved in the United States in August 2026)</td><td>Your cells make the protein, so T cells respond too. Quick to redesign. The message does not enter the nucleus and soon breaks down.</td></tr>
+</tbody>
+</table>
+<p>An <b>adjuvant</b>, often an aluminum salt, gives the danger signal that a pure protein lacks. Remember that T cells need two signals.</p>
+<p>Advice on who should get which vaccine, and when, differs between countries and changes over time. Your doctor or health department has the current version.</p>
+
+<h2>How well does it work?</h2>
+<p><b>Vaccine effectiveness</b> compares attack rates:</p>
+<p>$$VE = \frac{AR_{unvaccinated} - AR_{vaccinated}}{AR_{unvaccinated}}$$</p>
+<p>In a controlled trial the same number is called efficacy. Against measles, two doses of MMR are about 97% effective, and one dose about 93% (CDC, 2026).</p>
+<div class="worked">
+<p><b>Worked problem: compare rates, not counts.</b> In a town, 9,000 people are vaccinated against a virus and 1,000 are not. Over a winter 90 vaccinated and 100 unvaccinated people fall ill. How effective was the vaccine?</p>
+<p><b>1. Attack rates:</b> $\frac{90}{9000} = 1\%$ and $\frac{100}{1000} = 10\%$.</p>
+<p><b>2. Effectiveness:</b> $\frac{10 - 1}{10} = 90\%$.</p>
+<p><b>3. Avoid the trap.</b> Nearly half of the cases were vaccinated, 90 of 190. That happens because nine of ten people in the town were. The risk of each vaccinated person was ten times lower.</p>
+</div>
+
+<h2>Herd immunity</h2>
+<p>An infection that passes from person to person needs a new host each time. If one case would infect 4 others, and 3 of those 4 are immune, only 1 is infected. The outbreak can no longer grow. People who are not immune, such as young babies, are protected by those around them. This is <b>herd immunity</b>.</p>
+<figure id="fig-herd" data-fig="vaccines-herd-immunity"><figcaption>With 3 of 4 immune, each case leads to one more. Immunize a few more people and the chain dies out.</figcaption></figure>
+<p>The share that must be immune depends on the basic reproduction number <i>R</i><sub>0</sub>. The outbreak stops growing when $R_0 \times (1 - \text{immune share})$ falls below 1, which gives:</p>
+<p>$$\text{threshold} = 1 - \frac{1}{R_0}$$</p>
+<figure id="fig-threshold" data-fig="vaccines-threshold-curve"><figcaption>The curve is steep at first and then flattens. Very contagious infections need nearly everyone.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: from threshold to coverage.</b> A virus has <i>R</i><sub>0</sub> = 5, and the vaccine stops infection in 95% of people who get it. What coverage is needed?</p>
+<p><b>1. Threshold:</b> $1 - \frac{1}{5} = 80\%$ must be immune.</p>
+<p><b>2. Allow for the vaccine:</b> 100 vaccinations give 95 immune people, so $\frac{80}{0.95} = 84\%$ must be vaccinated.</p>
+<p><b>3. Allow for real life:</b> the formula assumes that people mix evenly. They do not. If the unvaccinated live close together, an outbreak can grow there even when the country as a whole is above the line.</p>
+</div>
+<p>Two limits are worth knowing. Herd immunity does not work for an infection that does not pass between people, such as tetanus. And it works poorly when a vaccine prevents illness but lets the microbe spread, or when protection fades quickly.</p>
+
+<h2>Measles shows the margin</h2>
+<p>The <i>R</i><sub>0</sub> of measles is usually given as 12 to 18, and estimates from different places vary more widely than that. The threshold is therefore about 92% to 94%, and health agencies aim for 95% coverage with two doses.</p>
+<ul>
+<li>Worldwide in 2025, 84% of children got a first dose and 77% a second (WHO and UNICEF, July 2026).</li>
+<li>Among kindergartners in the United States, coverage was 95.2% in 2019 to 2020 and 92.4% in 2025 to 2026 (CDC).</li>
+<li>The United States counted 7,828 confirmed cases in 2026 by December 10 (CDC). In November 2026 the Pan American Health Organization found that measles had become endemic there again, so the country lost the elimination status that it had held since 2000.</li>
+</ul>
+<p>A drop of three points sounds small. For a virus with such a high threshold, it is the difference between chains that end and chains that go on.</p>
+
+<h2>Safety</h2>
+<p>A sore arm, tiredness and a mild fever are common, and come from the immune response. Serious reactions, such as a severe allergic reaction, are rare. Vaccines are tested in trials and watched after approval. The claim that MMR causes autism began with a small 1998 paper that the journal later retracted. A Danish study of 657,461 children, published in 2019, found no increase in autism after MMR.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Dividing by the wrong rate.</b> The rate without the vaccine goes on the bottom.</li>
+<li><b>Comparing counts of cases.</b> Compare rates.</li>
+<li><b>Mixing up coverage and immunity.</b> Immune share = coverage × effectiveness.</li>
+<li><b>Reading 97% as "3% fall ill".</b> It is a drop in risk.</li>
+</ul>
