@@ -1,0 +1,707 @@
+{
+ "stimuli": {
+  "enzyme-vitamins-s1": {
+   "kind": "quantitative",
+   "title": "Watching NADH appear",
+   "text": "NADH absorbs light at 340 nm and NAD<sup>+</sup> does not. The absorption coefficient of NADH is 6220 M<sup>−1</sup> cm<sup>−1</sup>. An enzyme that turns NAD<sup>+</sup> into NADH runs in 1.0 mL, in a cuvette 1 cm wide.",
+   "invented": true,
+   "table": {
+    "caption": "Absorbance during the reaction (invented data for practice)",
+    "cols": [
+     "Time (min)",
+     "Absorbance at 340 nm"
+    ],
+    "rows": [
+     [
+      "0",
+      "0.020"
+     ],
+     [
+      "1",
+      "0.176"
+     ],
+     [
+      "2",
+      "0.331"
+     ],
+     [
+      "3",
+      "0.486"
+     ]
+    ]
+   }
+  },
+  "enzyme-vitamins-s2": {
+   "kind": "quantitative",
+   "title": "Is the enzyme missing its coenzyme?",
+   "text": "A lab measures two enzymes in red blood cells, first as they are and then with extra coenzyme added to the tube. Enzyme T needs TPP. Enzyme Q needs PLP.",
+   "invented": true,
+   "table": {
+    "caption": "Enzyme activity in units per liter (invented data for practice)",
+    "cols": [
+     "Person",
+     "Enzyme T, as is",
+     "Enzyme T + TPP",
+     "Enzyme Q, as is",
+     "Enzyme Q + PLP"
+    ],
+    "rows": [
+     [
+      "1",
+      "40",
+      "72",
+      "60",
+      "62"
+     ],
+     [
+      "2",
+      "70",
+      "72",
+      "25",
+      "60"
+     ],
+     [
+      "3",
+      "71",
+      "72",
+      "59",
+      "61"
+     ]
+    ]
+   }
+  },
+  "enzyme-vitamins-s3": {
+   "kind": "quantitative",
+   "title": "Four reactions, four helpers",
+   "text": "Each reaction needs a coenzyme other than ATP.",
+   "invented": true,
+   "table": {
+    "caption": "Four enzyme reactions (invented data for practice)",
+    "cols": [
+     "Reaction",
+     "What happens"
+    ],
+    "rows": [
+     [
+      "1",
+      "CO<sub>2</sub> is added to a three-carbon acid, with ATP paying"
+     ],
+     [
+      "2",
+      "The NH<sub>3</sub><sup>+</sup> group of an amino acid moves to a keto acid"
+     ],
+     [
+      "3",
+      "CO<sub>2</sub> is removed from an acid that has C=O next to its COO<sup>−</sup>"
+     ],
+     [
+      "4",
+      "A C=O group receives hydride and becomes an alcohol"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-enzyme-vitamins-1",
+   "unit": "enzyme-mechanisms",
+   "topic": "enzyme-vitamins",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does NAD<sup>+</sup> carry?",
+   "options": [
+    "Two electrons and one hydrogen, as hydride",
+    "An amino group, taken from an amino acid",
+    "A molecule of CO<sub>2</sub>, waiting to be added",
+    "An acyl group, held as a thioester"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It is used in many reactions that move electrons.",
+    "options": [
+     "Right: H<sup>−</sup> is a hydrogen with two electrons. NAD<sup>+</sup> becomes NADH.",
+     "That is the job of PLP, made from vitamin B<sub>6</sub>.",
+     "That is what biotin carries.",
+     "That is the job of coenzyme A."
+    ]
+   }
+  },
+  {
+   "id": "bch-enzyme-vitamins-2",
+   "unit": "enzyme-mechanisms",
+   "topic": "enzyme-vitamins",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "From which vitamin is coenzyme A made?",
+   "options": [
+    "Niacin",
+    "Thiamine",
+    "Pantothenic acid",
+    "Riboflavin"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The vitamin is one piece of the coenzyme. The reacting SH group comes from another piece.",
+    "options": [
+     "Niacin is part of NAD<sup>+</sup>.",
+     "Thiamine is part of TPP.",
+     "Right: this is vitamin B<sub>5</sub>, found in nearly all foods.",
+     "Riboflavin is part of FAD."
+    ]
+   }
+  },
+  {
+   "id": "bch-enzyme-vitamins-3",
+   "unit": "enzyme-mechanisms",
+   "topic": "enzyme-vitamins",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much NADH forms in the first 2 minutes, in μM?",
+   "stimulus": "enzyme-vitamins-s1",
+   "why": {
+    "correct": "The absorbance rises by 0.311. $\\frac{0.311}{6220 \\times 1} = 5.0 \\times 10^{-5}$ M, which is 50 μM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000000.0,
+      {
+       "fn": "beerLambert",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          0.331,
+          0.02
+         ]
+        },
+        6220,
+        1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "μM",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000000.0,
+        {
+         "fn": "beerLambert",
+         "args": [
+          0.331,
+          6220,
+          1
+         ]
+        }
+       ]
+      },
+      "why": "Take off the absorbance at time 0 first. It was there before the reaction began."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-enzyme-vitamins-4",
+   "unit": "enzyme-mechanisms",
+   "topic": "enzyme-vitamins",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many nmol of NADH form each minute in the cuvette? (1 μM is 1 nmol/mL.)",
+   "stimulus": "enzyme-vitamins-s1",
+   "why": {
+    "correct": "50 μM in 2 minutes is 25 μM each minute. In 1.0 mL that is 25 nmol/min."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1000000.0,
+        {
+         "fn": "beerLambert",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            0.331,
+            0.02
+           ]
+          },
+          6220,
+          1
+         ]
+        }
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "nmol/min",
+    "askUnit": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "That is the amount after 2 minutes. Divide by the time."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-enzyme-vitamins-5",
+   "unit": "enzyme-mechanisms",
+   "topic": "enzyme-vitamins",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What would you see if the enzyme ran the other way, starting with NADH?",
+   "stimulus": "enzyme-vitamins-s1",
+   "options": [
+    "The same rise, since the enzyme is the same",
+    "No change, since the enzyme itself is not used up",
+    "A rise followed by a fall back to 0.020",
+    "A steady fall in absorbance"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is why so many enzymes are measured through NADH: one color of light shows the reaction as it happens.",
+    "options": [
+     "The light is absorbed by NADH, and NADH would be used up.",
+     "The enzyme is not what absorbs at 340 nm here.",
+     "NADH is there at its highest level at the start.",
+     "Right: NADH turns into NAD<sup>+</sup>, which does not absorb at 340 nm."
+    ]
+   }
+  },
+  {
+   "id": "bch-enzyme-vitamins-6",
+   "unit": "enzyme-mechanisms",
+   "topic": "enzyme-vitamins",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent does added TPP raise enzyme T in person 1?",
+   "stimulus": "enzyme-vitamins-s2",
+   "why": {
+    "correct": "$\\frac{72 - 40}{40} = 80\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        32,
+        40
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        40,
+        72
+       ]
+      },
+      "why": "That is the share that was active before. The rise is measured from the starting value of 40."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-enzyme-vitamins-7",
+   "unit": "enzyme-mechanisms",
+   "topic": "enzyme-vitamins",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does that rise show about person 1?",
+   "stimulus": "enzyme-vitamins-s2",
+   "options": [
+    "The gene for enzyme T is damaged",
+    "Much of enzyme T was waiting without its coenzyme",
+    "The blood holds too much TPP",
+    "Enzyme T makes TPP from thiamine"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A big jump means an empty pocket. This kind of test finds a low vitamin before the damage shows.",
+    "options": [
+     "Then extra TPP would not bring the enzyme up to the level seen in the others.",
+     "Right: the protein is there as apoenzyme, and TPP completes it.",
+     "With plenty of TPP, adding more would change little, as in person 3.",
+     "Enzyme T uses TPP. The tube shows how much of it lacked the coenzyme."
+    ]
+   }
+  },
+  {
+   "id": "bch-enzyme-vitamins-8",
+   "unit": "enzyme-mechanisms",
+   "topic": "enzyme-vitamins",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which vitamin is most likely low in person 2?",
+   "stimulus": "enzyme-vitamins-s2",
+   "options": [
+    "Vitamin B<sub>1</sub> (thiamine)",
+    "Vitamin B<sub>3</sub> (niacin)",
+    "Vitamin B<sub>6</sub>",
+    "Vitamin C"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Match the enzyme that jumps with the vitamin behind its coenzyme.",
+    "options": [
+     "Enzyme T barely responds to TPP in person 2, so thiamine looks fine.",
+     "Neither enzyme here uses NAD<sup>+</sup>, so the test says nothing about niacin.",
+     "Right: enzyme Q more than doubles when PLP is added, and PLP is made from B<sub>6</sub>.",
+     "Vitamin C is not part of either coenzyme."
+    ]
+   }
+  },
+  {
+   "id": "bch-enzyme-vitamins-9",
+   "unit": "enzyme-mechanisms",
+   "topic": "enzyme-vitamins",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What percent of enzyme Q already had its coenzyme in person 2? Assume that the added PLP fills every site.",
+   "stimulus": "enzyme-vitamins-s2",
+   "why": {
+    "correct": "$\\frac{25}{60} = 42\\%$ was holoenzyme."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      25,
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        35,
+        60
+       ]
+      },
+      "why": "That is the share that was missing its coenzyme. The question asks for the share that had it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-enzyme-vitamins-10",
+   "unit": "enzyme-mechanisms",
+   "topic": "enzyme-vitamins",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which coenzyme does reaction 3 need?",
+   "stimulus": "enzyme-vitamins-s3",
+   "options": [
+    "TPP",
+    "Biotin",
+    "PLP",
+    "FAD"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Losing CO<sub>2</sub> next to a C=O is the usual sign of TPP.",
+    "options": [
+     "Right: it bonds to the C=O carbon and steadies the charge left behind when CO<sub>2</sub> goes.",
+     "Biotin helps to add CO<sub>2</sub>, not to remove it from this kind of acid.",
+     "PLP works on amino acids, through their amino group.",
+     "FAD carries electrons. No electrons are moved to it in this reaction."
+    ]
+   }
+  },
+  {
+   "id": "bch-enzyme-vitamins-11",
+   "unit": "enzyme-mechanisms",
+   "topic": "enzyme-vitamins",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Raw egg white contains avidin, a protein that holds one vitamin extremely tightly. If it is eaten in large amounts for months, which reaction suffers?",
+   "stimulus": "enzyme-vitamins-s3",
+   "options": [
+    "Reaction 1",
+    "Reaction 2",
+    "Reaction 3",
+    "Reaction 4"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Cooking unfolds avidin, so cooked eggs are no problem.",
+    "options": [
+     "Right: avidin binds biotin, the carrier of CO<sub>2</sub>.",
+     "That needs PLP, which avidin does not bind.",
+     "That needs TPP, which avidin does not bind.",
+     "That needs NADH or NADPH, which avidin does not bind."
+    ]
+   }
+  },
+  {
+   "id": "bch-enzyme-vitamins-12",
+   "unit": "enzyme-mechanisms",
+   "topic": "enzyme-vitamins",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In which pair do both reactions depend on a covalent bond between the coenzyme and part of the substrate?",
+   "stimulus": "enzyme-vitamins-s3",
+   "options": [
+    "Reaction 4 alone, with hydride bonded to the enzyme",
+    "Reactions 1 and 4",
+    "Reactions 3 and 4",
+    "Reactions 2 and 3"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "PLP and TPP are covalent catalysis with a borrowed tool.",
+    "options": [
+     "Hydride passes straight from NADH to the C=O carbon.",
+     "Reaction 1 does, since biotin holds the CO<sub>2</sub>, but in reaction 4 NADH just passes on a hydride. It does not hold the substrate.",
+     "Reaction 3 does, but in reaction 4 NADH passes on hydride and holds nothing.",
+     "Right: PLP bonds to the amino group and TPP bonds to the C=O carbon."
+    ]
+   }
+  },
+  {
+   "id": "bch-enzyme-vitamins-13",
+   "unit": "enzyme-mechanisms",
+   "topic": "enzyme-vitamins",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A cell holds 0.50 mM NAD<sup>+</sup>. One pathway turns it into NADH at 2.0 mM per minute. If nothing turned NADH back, for how many seconds would the NAD<sup>+</sup> last?",
+   "why": {
+    "correct": "$\\frac{0.50}{2.0} = 0.25$ min, which is 15 s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      60,
+      {
+       "fn": "div",
+       "args": [
+        0.5,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        60,
+        {
+         "fn": "div",
+         "args": [
+          2,
+          0.5
+         ]
+        }
+       ]
+      },
+      "why": "That is upside down. Divide the amount by the rate."
+     },
+     {
+      "value": 0.25,
+      "why": "That is in minutes. Multiply by 60."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-enzyme-vitamins-14",
+   "unit": "enzyme-mechanisms",
+   "topic": "enzyme-vitamins",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Compare the two electron-carrying coenzymes.",
+   "why": {
+    "correct": "NAD<sup>+</sup> travels with two electrons. FAD mostly stays and can handle one or two."
+   },
+   "specific": {
+    "frame": "NAD<sup>+</sup> accepts ___. It usually ___ after the reaction. FAD can also take ___, which NAD<sup>+</sup> does not.",
+    "slots": {
+     "a": {
+      "label": "Accepts",
+      "options": [
+       "a hydride (two electrons)",
+       "one proton and no electrons",
+       "an acetyl group"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would be a base. NAD<sup>+</sup> takes electrons.",
+       "2": "Acyl groups are carried by coenzyme A."
+      }
+     },
+     "b": {
+      "label": "Afterwards",
+      "options": [
+       "leaves the enzyme",
+       "stays bonded to the enzyme for good",
+       "is broken down"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That fits FAD in many enzymes. NAD<sup>+</sup> comes and goes like a substrate.",
+       "2": "It is used again and again."
+      }
+     },
+     "c": {
+      "label": "FAD can take",
+      "options": [
+       "one electron at a time",
+       "a CO<sub>2</sub> molecule",
+       "an amino group"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is what biotin carries.",
+       "2": "That is what PLP handles."
+      }
+     }
+    },
+    "model": "NAD+ accepts a hydride, which is two electrons, and usually leaves the enzyme after the reaction. FAD can also take one electron at a time."
+   }
+  },
+  {
+   "id": "bch-enzyme-vitamins-15",
+   "unit": "enzyme-mechanisms",
+   "topic": "enzyme-vitamins",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You need tens of grams of protein a day, but only micrograms to milligrams of each B vitamin. Why so little?",
+   "options": [
+    "Vitamins hold much more energy than protein does",
+    "Coenzymes are used again and again",
+    "Most vitamins are made in human cells",
+    "Enzymes work without them most of the time"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "You replace what is lost, not what is used.",
+    "options": [
+     "Vitamins are not used for energy.",
+     "Right: each one goes back to its starting form, so a small amount serves many rounds.",
+     "By definition the body cannot make enough of them.",
+     "Enzymes that need a coenzyme do not work without it."
+    ]
+   }
+  },
+  {
+   "id": "bch-enzyme-vitamins-16",
+   "unit": "enzyme-mechanisms",
+   "topic": "enzyme-vitamins",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Isoniazid, a drug for tuberculosis, reacts with PLP and lowers its level. Which supplement is often given with it?",
+   "options": [
+    "Vitamin B<sub>12</sub>",
+    "Folate",
+    "Vitamin B<sub>6</sub>",
+    "Riboflavin"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Knowing which vitamin makes which coenzyme lets you work this out.",
+    "options": [
+     "That vitamin helps to move methyl groups and has no link to PLP.",
+     "Folate becomes a carrier of one-carbon units, not PLP.",
+     "Right: extra B<sub>6</sub> replaces the lost PLP and helps to prevent nerve damage.",
+     "Riboflavin mainly becomes FAD and FMN."
+    ]
+   }
+  },
+  {
+   "id": "bch-enzyme-vitamins-17",
+   "unit": "enzyme-mechanisms",
+   "topic": "enzyme-vitamins",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which pairs of coenzyme and job are right? Select all that apply.",
+   "options": [
+    "Biotin: moves an amino group",
+    "Tetrahydrofolate: carries one-carbon units",
+    "Coenzyme A: carries electrons",
+    "PLP: works on amino acids"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Learn each coenzyme with one verb: carries, moves or removes.",
+    "options": [
+     "Not right: biotin carries CO<sub>2</sub>. PLP moves amino groups.",
+     "Right: it is needed to make building blocks of DNA.",
+     "Not right: it carries acyl groups. NAD<sup>+</sup> and FAD carry electrons.",
+     "Right: it bonds to the amino group."
+    ]
+   }
+  }
+ ]
+}
