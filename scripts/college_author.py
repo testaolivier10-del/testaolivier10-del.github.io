@@ -1,6 +1,6 @@
 """Compact authoring for the three college biology courses (docs/college-bio-courses.md). The JSON it writes is the source
 of truth afterwards; this only saves typing. Text shortcuts: @pKa and @Ka become the italic symbols."""
-import json, os
+import fcntl, json, os
 def rep(x):
     if isinstance(x, str): return x.replace('@pKa', 'p<i>K</i><sub>a</sub>').replace('@Ka', '<i>K</i><sub>a</sub>')
     if isinstance(x, list): return [rep(i) for i in x]
@@ -47,7 +47,27 @@ class Topic:
 def text(x, y, s, size=14, fill='#1F2A28', anchor='middle', bold=False): return f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" fill="{fill}" text-anchor="{anchor}"' + (' font-weight="bold"' if bold else '') + f'>{s}</text>'
 def concepts(course, topic, rows):
     """rows: (id, term, [aliases], [depends on]); replaces what the topic taught before."""
-    p = f'docs/{course}-dependency-map.json'; m = json.load(open(p)); m['concepts'] = [c for c in m['concepts'] if c['taughtIn'] != topic]
-    m['concepts'] += [dict(id=i, term=t, aliases=a, taughtIn=topic, dependsOn=d) for i, t, a, d in rows]
-    order = {t['id']: n for n, t in enumerate(m['topics'])}; m['concepts'].sort(key=lambda c: order[c['taughtIn']])
-    open(p, 'w').write(json.dumps(m, ensure_ascii=False, indent=1) + '\n')
+    p = f'docs/{course}-dependency-map.json'
+    with open(f'/tmp/{course}-map.lock', 'w') as lock:   # several authors share one map
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        m = json.load(open(p)); m['concepts'] = [c for c in m['concepts'] if c['taughtIn'] != topic]
+        m['concepts'] += [dict(id=i, term=t, aliases=a, taughtIn=topic, dependsOn=d) for i, t, a, d in rows]
+        order = {t['id']: n for n, t in enumerate(m['topics'])}; m['concepts'].sort(key=lambda c: order[c['taughtIn']])
+        open(p + '.tmp', 'w').write(json.dumps(m, ensure_ascii=False, indent=1) + '\n'); os.replace(p + '.tmp', p)
+def written(course, *topics):
+    """Problems the content check does not show: right answers that are the longest, and absolute words in wrong options."""
+    import re
+    for t in topics:
+        for i in json.load(open(f'{course}/data/questions/{t}.json'))['items']:
+            if i['type'] not in ('single', 'multi'): continue
+            o = [re.sub('<[^>]+>', '', x) for x in i['options']]; k = i['correct'] if isinstance(i['correct'], list) else [i['correct']]
+            if i['type'] == 'single' and len(o[k[0]]) == max(map(len, o)): print(i['id'], 'right option is the longest')
+            for n, x in enumerate(o):
+                if n not in k and re.search(r'\b(always|never|only|all|none|every|must|cannot)\b', x, re.I): print(i['id'], 'absolute word in a wrong option:', x)
+def png(course, *figs):
+    """Figures side by side at phone width, to look at: /tmp/<first figure>.png"""
+    import cairosvg, io
+    from PIL import Image
+    im = [Image.open(io.BytesIO(cairosvg.svg2png(url=f'{course}/figures/{f}.svg', output_width=440))).convert('RGB') for f in figs]
+    c = Image.new('RGB', (450 * len(im), max(i.height for i in im)), '#999'); [c.paste(i, (450 * n, 0)) for n, i in enumerate(im)]
+    c.save(f'/tmp/{figs[0]}.png'); print(f'/tmp/{figs[0]}.png')

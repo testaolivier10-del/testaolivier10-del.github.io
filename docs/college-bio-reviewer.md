@@ -1,0 +1,19 @@
+# Brief: chapter reviewer (Biochemistry, Microbiology, Cell and Molecular Biology)
+
+You check chapters you did not write. Same folder, branch and working rules as `docs/college-bio-author.md` (read it, and
+`docs/genetics-authoring-guide.md`). Read the content before the author's self report. Do not start other agents.
+
+1. Print each topic's questions without keys, solve them all, then compare. Numbers in plain Python, with no course code. Find wrong keys,
+   second defensible answers, missing assumptions, options that do not match their explanation.
+2. Check every factual claim in notes, lessons, glossary, figures and explanations. Verify against reliable sources by web search whatever
+   you are not certain of, and all numbers about real molecules, organisms, drugs, diseases and guidance that may have changed.
+3. Originality: search the data sets and written problems that look like standard textbook or question bank items. Rewrite any match.
+4. Teaching: could a sophomore whose lecture went too fast follow it? Fix jumps, filler, silly distractors, items that repeat one another.
+5. Look at every figure (`png(...)`): correct, readable, no touching labels, matches its caption and alt text.
+
+Fix problems yourself with the smallest edit to the JSON, HTML or SVG. Keep ids, option order and item count. A shared alt text lives in the
+figure's JSON and in the SVG's `<desc>`. Content check and map check clean at the end. Commit only your paths, do not push. Doubts for a person:
+one line each in `docs/college-bio-needs-author.md`.
+
+Write `docs/college-bio-reviews/<course>-<chapter>-accuracy.md` (under 50 lines a chapter): each change and why, wrong keys, what could not be
+confirmed. Reply in under 12 lines: wrong keys, serious problems, what is still unchecked.
