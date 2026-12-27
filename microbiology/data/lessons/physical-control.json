@@ -1,0 +1,72 @@
+{
+ "topic": "physical-control",
+ "hook": "The coldest spot in an autoclave decides whether the load is sterile. A gauge that reads 15 psi can hide a pocket of air that is 10 degrees too cool, and endospores there will live.",
+ "prereq": [
+  {
+   "q": "A treatment lasts 8 minutes and D is 2 minutes. How many log reductions is that?",
+   "options": [
+    "4",
+    "16",
+    "6"
+   ],
+   "correct": 0,
+   "why": "Divide the time by the D value.",
+   "review": "heat-killing-kinetics"
+  },
+  {
+   "q": "Which has to be destroyed for something to count as sterile, but not as disinfected?",
+   "options": [
+    "Endospores",
+    "Growing cells",
+    "Enveloped viruses"
+   ],
+   "correct": 0,
+   "why": "Endospores are the hardest common target.",
+   "review": "sterilization-disinfection"
+  }
+ ],
+ "figure": {
+  "figure": "autoclave-steam-and-air",
+  "caption": "Same pressure, different gas, different temperature."
+ },
+ "chain": [
+  {
+   "cause": "Water is heated in a closed chamber",
+   "effect": "pressure rises, and steam gets hotter than 100 °C"
+  },
+  {
+   "cause": "Steam touches a cooler object",
+   "effect": "it condenses, gives up its heat, and wets the surface"
+  },
+  {
+   "cause": "Hot water loosens the bonds in proteins",
+   "effect": "enzymes unfold, and even endospores die"
+  },
+  {
+   "cause": "Air is trapped, or a lid is tight",
+   "effect": "steam stays out, that spot stays cooler or dry, and endospores survive"
+  }
+ ],
+ "ideas": [
+  "<b>Autoclave</b>: steam under pressure, usually 121 °C or 132 °C. Dry heat needs about 160 to 170 °C for one to two hours.",
+  "<b>Pasteurization</b> removes pathogens and slows spoilage. It does not sterilize.",
+  "<b>Filters</b> remove microbes without heat. Pores of 0.22 µm stop bacteria and let small viruses through.",
+  "<b>Ultraviolet light</b> joins thymines and works on open surfaces only. <b>Gamma rays</b> pass through packages and break DNA.",
+  "Cold, drying, salt and sugar mostly stop growth."
+ ],
+ "misconception": {
+  "wrong": "If the oven or autoclave shows the right temperature, everything inside is sterile.",
+  "right": "The gauge describes one place. A load is sterile when steam at the right temperature has reached every surface for long enough. Test strips with endospores check that."
+ },
+ "check": [
+  "mbi-physical-control-1",
+  "mbi-physical-control-2",
+  "mbi-physical-control-4",
+  "mbi-physical-control-5",
+  "mbi-physical-control-6",
+  "mbi-physical-control-8",
+  "mbi-physical-control-13",
+  "mbi-physical-control-16"
+ ],
+ "summary": "Moist heat kills by unfolding proteins, and pressure lets steam get hot enough to destroy endospores. Pasteurization uses milder heat to make food safe. Filters remove microbes from liquids and air that cannot be heated. Ultraviolet light damages DNA on exposed surfaces, and gamma rays do it right through a package. Pick the method that reaches every microbe and spares the item."
+}
