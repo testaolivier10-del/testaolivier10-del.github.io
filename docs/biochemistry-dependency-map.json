@@ -2835,6 +2835,58 @@
    ]
   },
   {
+   "id": "progress-curve",
+   "term": "progress curve",
+   "aliases": [
+    "progress curves"
+   ],
+   "taughtIn": "initial-rates",
+   "dependsOn": []
+  },
+  {
+   "id": "initial-rate",
+   "term": "initial rate",
+   "aliases": [
+    "initial rates",
+    "initial velocity"
+   ],
+   "taughtIn": "initial-rates",
+   "dependsOn": [
+    "progress-curve"
+   ]
+  },
+  {
+   "id": "linear-range",
+   "term": "linear range",
+   "aliases": [],
+   "taughtIn": "initial-rates",
+   "dependsOn": [
+    "initial-rate"
+   ]
+  },
+  {
+   "id": "steady-state",
+   "term": "steady state",
+   "aliases": [
+    "steady-state"
+   ],
+   "taughtIn": "initial-rates",
+   "dependsOn": [
+    "es-complex"
+   ]
+  },
+  {
+   "id": "pre-steady-state",
+   "term": "pre-steady state",
+   "aliases": [
+    "pre-steady-state"
+   ],
+   "taughtIn": "initial-rates",
+   "dependsOn": [
+    "steady-state"
+   ]
+  },
+  {
    "id": "monosaccharide",
    "term": "monosaccharide",
    "aliases": [
@@ -3137,6 +3189,96 @@
    "taughtIn": "polysaccharides",
    "dependsOn": [
     "polysaccharide"
+   ]
+  },
+  {
+   "id": "glycoconjugate",
+   "term": "glycoconjugate",
+   "aliases": [
+    "glycoconjugates"
+   ],
+   "taughtIn": "glycoconjugates",
+   "dependsOn": [
+    "glycosidic-bond"
+   ]
+  },
+  {
+   "id": "glycan",
+   "term": "glycan",
+   "aliases": [
+    "glycans",
+    "oligosaccharide",
+    "oligosaccharides"
+   ],
+   "taughtIn": "glycoconjugates",
+   "dependsOn": [
+    "glycosidic-bond"
+   ]
+  },
+  {
+   "id": "glycoprotein",
+   "term": "glycoprotein",
+   "aliases": [
+    "glycoproteins"
+   ],
+   "taughtIn": "glycoconjugates",
+   "dependsOn": [
+    "glycan"
+   ]
+  },
+  {
+   "id": "n-linked",
+   "term": "N-linked glycan",
+   "aliases": [
+    "N-linked"
+   ],
+   "taughtIn": "glycoconjugates",
+   "dependsOn": [
+    "glycoprotein"
+   ]
+  },
+  {
+   "id": "o-linked",
+   "term": "O-linked glycan",
+   "aliases": [
+    "O-linked"
+   ],
+   "taughtIn": "glycoconjugates",
+   "dependsOn": [
+    "glycoprotein"
+   ]
+  },
+  {
+   "id": "glycosaminoglycan",
+   "term": "glycosaminoglycan",
+   "aliases": [
+    "glycosaminoglycans"
+   ],
+   "taughtIn": "glycoconjugates",
+   "dependsOn": [
+    "polysaccharide"
+   ]
+  },
+  {
+   "id": "proteoglycan",
+   "term": "proteoglycan",
+   "aliases": [
+    "proteoglycans"
+   ],
+   "taughtIn": "glycoconjugates",
+   "dependsOn": [
+    "glycosaminoglycan"
+   ]
+  },
+  {
+   "id": "lectin",
+   "term": "lectin",
+   "aliases": [
+    "lectins"
+   ],
+   "taughtIn": "glycoconjugates",
+   "dependsOn": [
+    "glycan"
    ]
   },
   {
