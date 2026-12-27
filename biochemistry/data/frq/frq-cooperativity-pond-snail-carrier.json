@@ -1,0 +1,267 @@
+{
+ "id": "frq-cooperativity-pond-snail-carrier",
+ "type": "problem",
+ "points": 9,
+ "title": "An oxygen carrier from a pond snail",
+ "units": [
+  "ligand-binding"
+ ],
+ "topics": [
+  "cooperativity",
+  "bohr-effect-bpg",
+  "myoglobin-hemoglobin"
+ ],
+ "practices": [
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Oxygen binding at one pH",
+  "invented": true,
+  "text": "A pond snail has an oxygen carrier with many sites in its blood. Its binding follows the Hill equation. The oxygen pressure is 45 mmHg at the gills and 10 mmHg in the foot muscle.",
+  "table": {
+   "caption": "Saturation at pH 7.8 (invented data for practice)",
+   "cols": [
+    "<i>p</i>O<sub>2</sub> (mmHg)",
+    "Saturation (%)"
+   ],
+   "rows": [
+    [
+     "5",
+     "10"
+    ],
+    [
+     "10",
+     "31"
+    ],
+    [
+     "15",
+     "50"
+    ],
+    [
+     "45",
+     "90"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Find the <i>P</i><sub>50</sub> and the Hill coefficient.",
+   "rubric": [
+    {
+     "point": "<i>P</i><sub>50</sub> is 15 mmHg, where half of the sites are full.",
+     "accept": [
+      "15"
+     ]
+    },
+    {
+     "point": "10% to 90% takes a factor of 45/5 = 9, so n = log 81 / log 9 = 2.0.",
+     "accept": [
+      "slope of a Hill plot between two points, 2.0"
+     ]
+    }
+   ],
+   "sample": "Half of the sites are full at 15 mmHg. Going from 10% to 90% takes $\\frac{45}{5} = 9$ times more oxygen, so $n = \\frac{\\log 81}{\\log 9} = 2.0$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "log10",
+        "args": [
+         81
+        ]
+       },
+       {
+        "fn": "log10",
+        "args": [
+         9
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.05,
+     "mistakes": [
+      {
+       "value": 9,
+       "why": "That is the factor in pressure. Divide log 81 by its log."
+      },
+      {
+       "value": 1,
+       "why": "With n = 1 it would take 81 times more oxygen."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "What percent of its sites does the carrier empty between gills and muscle? Compare this with a protein that has the same <i>P</i><sub>50</sub> and independent sites.",
+   "rubric": [
+    {
+     "point": "90 − 31 = 59%.",
+     "accept": [
+      "59 percentage points"
+     ]
+    },
+    {
+     "point": "Independent sites: 45/60 − 10/25 = 75 − 40 = 35%.",
+     "accept": [
+      "35%"
+     ]
+    },
+    {
+     "point": "The cooperative carrier loads more and unloads more, because its curve is steeper around 15 mmHg.",
+     "accept": [
+      "steeper curve in the working range"
+     ]
+    }
+   ],
+   "sample": "The carrier empties 90 − 31 = 59%. With independent sites, it would go from $\\frac{45}{60} = 75\\%$ to $\\frac{10}{25} = 40\\%$, which is 35%. The cooperative curve is steeper, so it fills better at the gills and empties better in the muscle.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       100,
+       {
+        "fn": "sub",
+        "args": [
+         {
+          "fn": "bound",
+          "args": [
+           45,
+           15
+          ]
+         },
+         {
+          "fn": "bound",
+          "args": [
+           10,
+           15
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 1,
+     "mistakes": [
+      {
+       "value": 59,
+       "why": "That is the cooperative carrier. For independent sites use p/(p + P50)."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "When the snail is active, the blood in the muscle falls to pH 7.5 and the <i>P</i><sub>50</sub> there rises to 20 mmHg. The gills stay at pH 7.8. Find the new saturation in the muscle at 10 mmHg, and the percent delivered.",
+   "rubric": [
+    {
+     "point": "10²/(10² + 20²) = 0.20, or 20%.",
+     "accept": [
+      "100/500"
+     ]
+    },
+    {
+     "point": "90 − 20 = 70% delivered.",
+     "accept": [
+      "70 percentage points"
+     ]
+    }
+   ],
+   "sample": "In the muscle $\\frac{10^2}{10^2 + 20^2} = \\frac{100}{500} = 20\\%$. The carrier now delivers 90 − 20 = 70%, up from 59%.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       100,
+       {
+        "fn": "hill",
+        "args": [
+         10,
+         20,
+         2
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 1,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         100,
+         {
+          "fn": "bound",
+          "args": [
+           10,
+           20
+          ]
+         }
+        ]
+       },
+       "why": "That leaves out the Hill coefficient of 2."
+      },
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         100,
+         {
+          "fn": "hill",
+          "args": [
+           10,
+           15,
+           2
+          ]
+         }
+        ]
+       },
+       "why": "That uses the half point at pH 7.8. In the active muscle it is 20 mmHg."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Name this effect of pH, and explain it with two shapes of the protein.",
+   "rubric": [
+    {
+     "point": "The Bohr effect.",
+     "accept": [
+      "Bohr"
+     ]
+    },
+    {
+     "point": "Protons bind better to the low-affinity shape (T), so more acid shifts the balance toward it and oxygen is released.",
+     "accept": [
+      "added protons favor T, which binds oxygen weakly"
+     ]
+    }
+   ],
+   "sample": "This is the Bohr effect. The low-affinity shape, T, holds protons more tightly than the high-affinity shape, R. More protons shift the balance toward T, and T lets go of oxygen."
+  }
+ ]
+}
