@@ -1,0 +1,710 @@
+{
+ "stimuli": {
+  "barriers-s1": {
+   "kind": "quantitative",
+   "title": "Four surfaces",
+   "text": "Four body surfaces are sampled from healthy volunteers. Bacteria are counted per square centimeter or per mL.",
+   "invented": true,
+   "table": {
+    "caption": "Four surfaces of a healthy person (invented data for practice)",
+    "cols": [
+     "Surface",
+     "pH",
+     "Microbes found",
+     "Main physical defense"
+    ],
+    "rows": [
+     [
+      "Forearm skin",
+      "5.0",
+      "1 × 10<sup>3</sup> per cm²",
+      "Dry, dead outer layer that flakes off"
+     ],
+     [
+      "Stomach contents",
+      "2.0",
+      "1 × 10<sup>2</sup> per mL",
+      "Acid"
+     ],
+     [
+      "Large intestine",
+      "7.0",
+      "1 × 10<sup>11</sup> per mL",
+      "Flow and a crowd of residents"
+     ],
+     [
+      "Bladder urine",
+      "6.0",
+      "Under 10 per mL",
+      "Flushing"
+     ]
+    ]
+   }
+  },
+  "barriers-s2": {
+   "kind": "quantitative",
+   "title": "Smoke and clearance",
+   "text": "In an invented study, a marker is placed in the windpipe and its movement up the airway is timed.",
+   "invented": true,
+   "table": {
+    "caption": "Clearance and infections (invented data for practice)",
+    "cols": [
+     "Group",
+     "Clearance speed (mm/min)",
+     "Airway infections per person per year"
+    ],
+    "rows": [
+     [
+      "Non-smokers",
+      "12.0",
+      "0.6"
+     ],
+     [
+      "Light smokers",
+      "7.0",
+      "1.1"
+     ],
+     [
+      "Heavy smokers",
+      "3.0",
+      "2.4"
+     ],
+     [
+      "Former smokers, 1 year",
+      "10.0",
+      "0.8"
+     ]
+    ]
+   }
+  },
+  "barriers-s3": {
+   "kind": "quantitative",
+   "title": "Testing fluids on a bacterium",
+   "text": "Equal numbers of a test bacterium are added to four invented fluids and counted after 2 hours. The starting count is 1.0 × 10<sup>6</sup> cells per mL.",
+   "invented": true,
+   "table": {
+    "caption": "Survival after 2 hours (invented data for practice)",
+    "cols": [
+     "Fluid",
+     "Cells per mL after 2 h"
+    ],
+    "rows": [
+     [
+      "Salt solution (control)",
+      "9.0 × 10<sup>5</sup>"
+     ],
+     [
+      "Tear fluid",
+      "4.0 × 10<sup>3</sup>"
+     ],
+     [
+      "Tear fluid with added free iron",
+      "9.0 × 10<sup>4</sup>"
+     ],
+     [
+      "Tear fluid heated to destroy its proteins",
+      "7.0 × 10<sup>5</sup>"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-barriers-1",
+   "unit": "innate-immunity",
+   "topic": "barriers",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes a defense part of innate immunity?",
+   "options": [
+    "It gets stronger each time the same kind of microbe comes back",
+    "It acts against bacteria but leaves viruses and fungi alone",
+    "It is built after a vaccine is given",
+    "It is present from birth and works the same way on any microbe"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Innate defenses hold the line in the hours and days before the learned defenses are ready.",
+    "options": [
+     "That describes memory, which the innate defenses do not have.",
+     "Innate defenses meet viruses and fungi as well.",
+     "A vaccine works on the defenses that are learned, not the ones you are born with.",
+     "Right: fast, general and unchanged by a second meeting."
+    ]
+   }
+  },
+  {
+   "id": "mbi-barriers-2",
+   "unit": "innate-immunity",
+   "topic": "barriers",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times higher is the hydrogen ion concentration in the stomach than on forearm skin?",
+   "stimulus": "barriers-s1",
+   "why": {
+    "correct": "From pH 5 to pH 2 is three pH units, and each unit is a factor of 10, so the concentration is 1,000 times higher."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "hFromPh",
+       "args": [
+        2
+       ]
+      },
+      {
+       "fn": "hFromPh",
+       "args": [
+        5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That is the difference in pH units. Each unit multiplies the concentration by 10."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-barriers-3",
+   "unit": "innate-immunity",
+   "topic": "barriers",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 1,
+   "q": "Which surface relies least on killing microbes and most on simply not letting them settle?",
+   "stimulus": "barriers-s1",
+   "options": [
+    "Large intestine",
+    "Stomach contents",
+    "Forearm skin",
+    "Bladder urine"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Washing away is a defense that costs the body nothing in damage.",
+    "options": [
+     "It is home to an enormous resident population.",
+     "Acid is a killing defense.",
+     "The outer layer is dry and acidic, which is unwelcoming as well as physical.",
+     "Right: urine is flushed out regularly, so few microbes have time to multiply."
+    ]
+   }
+  },
+  {
+   "id": "mbi-barriers-4",
+   "unit": "innate-immunity",
+   "topic": "barriers",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A patient has a tube in the bladder for several days. Why does the risk of infection there rise?",
+   "stimulus": "barriers-s1",
+   "options": [
+    "A tube gives microbes a surface and a path past the flushing",
+    "Urine becomes much more acidic with a tube in place",
+    "The bladder stops making antimicrobial peptides while a tube is in place",
+    "The large intestine loses its resident bacteria"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Urinary infections during care are among the most common infections picked up in hospitals.",
+    "options": [
+     "Right: both the physical barrier and the flushing are bypassed at once.",
+     "A tube does not change the acidity in that way.",
+     "Nothing here points to the lining giving up its chemical defense.",
+     "A bladder tube does not empty the intestine."
+    ]
+   }
+  },
+  {
+   "id": "mbi-barriers-5",
+   "unit": "innate-immunity",
+   "topic": "barriers",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A drug that strongly lowers stomach acid is taken for months. What does the table suggest could follow?",
+   "stimulus": "barriers-s1",
+   "options": [
+    "The skin would hold more bacteria",
+    "More swallowed bacteria would reach the intestine alive",
+    "Urine would hold more bacteria at once",
+    "The population of the large intestine would be lost"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Studies have linked long-term acid-lowering drugs to a higher risk of some gut infections.",
+    "options": [
+     "The drug does not act on skin.",
+     "Right: at pH 2 few survive, and that defense is weakened.",
+     "Flushing, not stomach acid, protects the bladder.",
+     "Its residents would stay, and more newcomers would reach it alive."
+    ]
+   }
+  },
+  {
+   "id": "mbi-barriers-6",
+   "unit": "innate-immunity",
+   "topic": "barriers",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How does the mucociliary escalator protect the lungs?",
+   "options": [
+    "It kills microbes with acid in the airway lining",
+    "It coats microbes so thickly that they stop dividing",
+    "Cilia sweep the mucus sheet up toward the throat",
+    "It pushes air outward faster than microbes can travel inward"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Each airway cell carries about 200 cilia, beating 10 to 20 times a second.",
+    "options": [
+     "The airways do not use acid for this.",
+     "Mucus traps microbes rather than stopping them from dividing.",
+     "Right: what is swept up is swallowed or coughed out.",
+     "Breathing out does not clear particles that have already landed."
+    ]
+   }
+  },
+  {
+   "id": "mbi-barriers-7",
+   "unit": "innate-immunity",
+   "topic": "barriers",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How long does the marker take to travel 180 mm in a non-smoker, in minutes?",
+   "stimulus": "barriers-s2",
+   "why": {
+    "correct": "$\\frac{180}{12} = 15$ minutes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      180,
+      12
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        180,
+        12
+       ]
+      },
+      "why": "Divide the distance by the speed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-barriers-8",
+   "unit": "innate-immunity",
+   "topic": "barriers",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many more minutes does the same journey take in a heavy smoker than in a non-smoker?",
+   "stimulus": "barriers-s2",
+   "why": {
+    "correct": "$\\frac{180}{3} = 60$ minutes against 15 minutes, so 45 minutes longer."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        180,
+        3
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        180,
+        12
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        180,
+        3
+       ]
+      },
+      "why": "That is the heavy smoker’s time. The question asks for the difference."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-barriers-9",
+   "unit": "innate-immunity",
+   "topic": "barriers",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Write the setup for how many times more airway infections heavy smokers have than non-smokers. Then give the number.",
+   "stimulus": "barriers-s2",
+   "why": {
+    "correct": "$\\frac{2.4}{0.6} = 4$ times as many."
+   },
+   "setup": {
+    "answer": "2.4 / 0.6",
+    "mistakes": [
+     {
+      "expr": "2.4 - 0.6",
+      "why": "That is the difference. The question asks how many times."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       2.4,
+       0.6
+      ]
+     },
+     "prob": false,
+     "tol": 0.05
+    }
+   }
+  },
+  {
+   "id": "mbi-barriers-10",
+   "unit": "innate-immunity",
+   "topic": "barriers",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the last row add to the study?",
+   "stimulus": "barriers-s2",
+   "options": [
+    "Clearance seems to recover when smoking stops",
+    "It shows that smoking leaves no lasting effect",
+    "It shows that clearance speed does not affect infections",
+    "It proves that smoking is the cause of the airway infections"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Watch the two columns together: as speed falls, infections rise.",
+    "options": [
+     "Right: a year after stopping, speed is near the non-smoker level and infections are too.",
+     "One year of data cannot settle what happens over decades.",
+     "The two columns move together across all four rows.",
+     "It supports that, and an observational study is not an experiment."
+    ]
+   }
+  },
+  {
+   "id": "mbi-barriers-11",
+   "unit": "innate-immunity",
+   "topic": "barriers",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Tears, saliva and mucus all contain lactoferrin. How does it help?",
+   "options": [
+    "It punches holes in microbial membranes",
+    "It binds iron, leaving little free for microbes",
+    "It lowers the pH of the surface",
+    "It washes microbes off the surface"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Breast milk is rich in it, which is one of the ways milk protects a newborn.",
+    "options": [
+     "That is the job of antimicrobial peptides.",
+     "Right: it is the same idea as the body’s other ways of hiding iron.",
+     "Lactoferrin does not act by acidifying.",
+     "Fluid flow does that, and lactoferrin travels in the fluid."
+    ]
+   }
+  },
+  {
+   "id": "mbi-barriers-12",
+   "unit": "innate-immunity",
+   "topic": "barriers",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the starting cells are left in tear fluid after 2 hours?",
+   "stimulus": "barriers-s3",
+   "why": {
+    "correct": "$\\frac{4.0 \\times 10^3}{1.0 \\times 10^6} = 0.4\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      4000.0,
+      1000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        4000.0,
+        900000.0
+       ]
+      },
+      "why": "Compare with the starting count of 1.0 × 10<sup>6</sup>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-barriers-13",
+   "unit": "innate-immunity",
+   "topic": "barriers",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many times more cells survive in tear fluid when free iron is added?",
+   "stimulus": "barriers-s3",
+   "why": {
+    "correct": "$\\frac{9.0 \\times 10^4}{4.0 \\times 10^3} = 22.5$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      90000.0,
+      4000.0
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        700000.0,
+        4000.0
+       ]
+      },
+      "why": "That compares the heated fluid with the untreated one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-barriers-14",
+   "unit": "innate-immunity",
+   "topic": "barriers",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the iron row and the heated row show together?",
+   "stimulus": "barriers-s3",
+   "options": [
+    "Tear fluid works mainly by washing cells away",
+    "Tear fluid kills cells by being acidic",
+    "Two defenses are at work, one of them about iron",
+    "The bacterium is unable to grow in a liquid"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Adding back what a defense takes away is the way to show what that defense does.",
+    "options": [
+     "Washing is not possible in a tube, and the counts still fall.",
+     "Nothing here changes the pH.",
+     "Right: adding iron undoes part of the effect, and heating proteins undoes most of it.",
+     "It survives well in the salt solution."
+    ]
+   }
+  },
+  {
+   "id": "mbi-barriers-15",
+   "unit": "innate-immunity",
+   "topic": "barriers",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Heating leaves 7.0 × 10<sup>5</sup> cells, while the salt control leaves 9.0 × 10<sup>5</sup>. What is the best reading of that small gap?",
+   "stimulus": "barriers-s3",
+   "options": [
+    "Something that survives heating does part of the work",
+    "Heating made the fluid poisonous",
+    "The experiment failed, because those two counts should match",
+    "The heating left the defenses in tears untouched"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Salts, pH and small molecules are not destroyed when proteins are.",
+    "options": [
+     "Right: most of the killing is protein, and a small part is not.",
+     "The count after heating is close to the control, not below it.",
+     "Counts in biology rarely match exactly, and a small gap can be informative.",
+     "If so, the heated fluid would kill as well as the untreated fluid."
+    ]
+   }
+  },
+  {
+   "id": "mbi-barriers-16",
+   "unit": "innate-immunity",
+   "topic": "barriers",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of these are innate barriers rather than learned defenses? Select all that apply.",
+   "options": [
+    "Dead, dry cells flaking off the skin surface",
+    "Lysozyme in tears breaking bonds in bacterial cell walls",
+    "Protection after a measles vaccine",
+    "Protection in someone who had chickenpox as a child",
+    "Defensins made by cells of the gut lining",
+    "A test that finds defense proteins in a blood sample"
+   ],
+   "correct": [
+    0,
+    1,
+    4
+   ],
+   "why": {
+    "correct": "Innate means present from birth, fast and general.",
+    "options": [
+     "Right: a physical barrier present from birth.",
+     "Right: an enzyme that acts on the walls it meets.",
+     "That is learned, and it is specific to measles.",
+     "That protection was learned during the illness.",
+     "Right: short proteins that damage microbial membranes.",
+     "A laboratory test measures a defense rather than being one."
+    ]
+   }
+  },
+  {
+   "id": "mbi-barriers-17",
+   "unit": "innate-immunity",
+   "topic": "barriers",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A burn destroys a large area of skin. Which defense is lost first, and what follows?",
+   "options": [
+    "Stomach acid is lost, so swallowed microbes survive",
+    "The skin barrier is gone, so microbes reach tissue directly",
+    "The mucociliary escalator stops, so the lungs fill with mucus",
+    "The resident bacteria of the large intestine are lost"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A large burn removes the body’s largest barrier at a stroke.",
+    "options": [
+     "A burn on the skin does not change stomach acid.",
+     "Right: this is why burns are treated with such care.",
+     "That lining is in the airways, not the skin.",
+     "A skin burn does not empty the intestine."
+    ]
+   }
+  },
+  {
+   "id": "mbi-barriers-18",
+   "unit": "innate-immunity",
+   "topic": "barriers",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the skin surface being acidic help?",
+   "options": [
+    "Many microbes grow poorly below pH 5",
+    "Acid washes microbes off the surface",
+    "Acid keeps the skin cells from flaking off the surface",
+    "Acid feeds the resident skin bacteria"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Skin pH readings in healthy adults mostly fall between about 4.5 and 5.5.",
+    "options": [
+     "Right: the acid comes from sebum breakdown and from sweat.",
+     "Washing is a separate defense.",
+     "Flaking carries microbes away, so stopping it would not help.",
+     "Residents tolerate the acidity rather than feeding on it."
+    ]
+   }
+  },
+  {
+   "id": "mbi-barriers-19",
+   "unit": "innate-immunity",
+   "topic": "barriers",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A person takes a drug that lowers stomach acid and uses a soap that strips skin oils. Which defenses are weakened? Select all that apply.",
+   "options": [
+    "The chemical defense of the stomach",
+    "The flushing of the bladder",
+    "The acidic film on the skin",
+    "The mucociliary escalator"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Match each change to the surface it acts on.",
+    "options": [
+     "Right: fewer swallowed microbes are killed.",
+     "Neither change affects urine flow.",
+     "Right: the oils that make it are washed away.",
+     "Neither change acts on the airway lining."
+    ]
+   }
+  }
+ ]
+}

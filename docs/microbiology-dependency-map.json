@@ -2357,6 +2357,74 @@
    ]
   },
   {
+   "id": "bacteriophage",
+   "term": "bacteriophage",
+   "aliases": [
+    "bacteriophages",
+    "phage",
+    "phages"
+   ],
+   "taughtIn": "bacteriophage-cycles",
+   "dependsOn": []
+  },
+  {
+   "id": "lytic-cycle",
+   "term": "lytic cycle",
+   "aliases": [
+    "lytic"
+   ],
+   "taughtIn": "bacteriophage-cycles",
+   "dependsOn": [
+    "bacteriophage"
+   ]
+  },
+  {
+   "id": "burst-size",
+   "term": "burst size",
+   "aliases": [],
+   "taughtIn": "bacteriophage-cycles",
+   "dependsOn": [
+    "lytic-cycle"
+   ]
+  },
+  {
+   "id": "temperate-phage",
+   "term": "temperate phage",
+   "aliases": [
+    "temperate phages",
+    "temperate"
+   ],
+   "taughtIn": "bacteriophage-cycles",
+   "dependsOn": [
+    "bacteriophage"
+   ]
+  },
+  {
+   "id": "lysogenic-cycle",
+   "term": "lysogenic cycle",
+   "aliases": [
+    "lysogeny",
+    "lysogenic"
+   ],
+   "taughtIn": "bacteriophage-cycles",
+   "dependsOn": [
+    "temperate-phage"
+   ]
+  },
+  {
+   "id": "prophage",
+   "term": "prophage",
+   "aliases": [
+    "prophages",
+    "lysogen",
+    "lysogens"
+   ],
+   "taughtIn": "bacteriophage-cycles",
+   "dependsOn": [
+    "lysogenic-cycle"
+   ]
+  },
+  {
    "id": "phototroph",
    "term": "phototroph",
    "aliases": [
