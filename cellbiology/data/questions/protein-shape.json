@@ -1,0 +1,733 @@
+{
+ "stimuli": {
+  "protein-shape-s1": {
+   "kind": "quantitative",
+   "title": "Can it find its shape again?",
+   "text": "Enzyme L has three disulfide bonds, made from six cysteines. Urea unfolds proteins. A reducing agent opens disulfide bonds, and air lets them form again.",
+   "invented": true,
+   "table": {
+    "caption": "Activity of enzyme L (invented data for practice)",
+    "cols": [
+     "Treatment",
+     "Activity (%)"
+    ],
+    "rows": [
+     [
+      "None",
+      "100"
+     ],
+     [
+      "Urea and reducing agent",
+      "1"
+     ],
+     [
+      "Then both removed slowly",
+      "94"
+     ],
+     [
+      "Instead: reducing agent removed first, with urea still there; then urea removed",
+      "7"
+     ],
+     [
+      "That sample, with a trace of reducing agent for a day",
+      "91"
+     ]
+    ]
+   }
+  },
+  "protein-shape-s2": {
+   "kind": "quantitative",
+   "title": "Swapping one amino acid",
+   "text": "A protein is changed at one position at a time. Heat stability is the temperature at which half of it is unfolded.",
+   "invented": true,
+   "table": {
+    "caption": "Effects of single changes (invented data for practice)",
+    "cols": [
+     "Change",
+     "Where",
+     "Half unfolded at (°C)",
+     "Activity (%)"
+    ],
+    "rows": [
+     [
+      "None",
+      "",
+      "62",
+      "100"
+     ],
+     [
+      "Leucine to aspartate",
+      "Core",
+      "41",
+      "8"
+     ],
+     [
+      "Leucine to isoleucine",
+      "Core",
+      "59",
+      "96"
+     ],
+     [
+      "Lysine to arginine",
+      "Surface",
+      "62",
+      "99"
+     ],
+     [
+      "Serine to alanine",
+      "Active site",
+      "62",
+      "2"
+     ]
+    ]
+   }
+  },
+  "protein-shape-s3": {
+   "kind": "quantitative",
+   "title": "Measuring helices and strands",
+   "text": "Average geometry of the two common shapes.",
+   "source": "Standard values, rounded",
+   "table": {
+    "caption": "Helix and strand",
+    "cols": [
+     "Shape",
+     "Rise for each amino acid (nm)",
+     "Amino acids in one turn"
+    ],
+    "rows": [
+     [
+      "α-helix",
+      "0.15",
+      "3.6"
+     ],
+     [
+      "β-strand",
+      "0.34",
+      "Not wound"
+     ]
+    ]
+   }
+  },
+  "protein-shape-s4": {
+   "kind": "quantitative",
+   "title": "Cutting a protein in two",
+   "text": "A protein of 540 amino acids binds DNA and splits ATP. An enzyme that cuts proteins gives two stable pieces, because it can reach only the loose stretch between them.",
+   "invented": true,
+   "table": {
+    "caption": "What each piece can do (invented data for practice)",
+    "cols": [
+     "Sample",
+     "Binds DNA",
+     "Splits ATP"
+    ],
+    "rows": [
+     [
+      "Whole protein",
+      "Yes",
+      "Yes"
+     ],
+     [
+      "Piece 1 to 210",
+      "Yes",
+      "No"
+     ],
+     [
+      "Piece 250 to 540",
+      "No",
+      "Yes"
+     ],
+     [
+      "Piece 1 to 140",
+      "No",
+      "No"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-protein-shape-1",
+   "unit": "molecules-of-cells",
+   "topic": "protein-shape",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What holds an α-helix in shape?",
+   "options": [
+    "Disulfide bonds between neighboring turns",
+    "Contacts between oily side chains along the inside of the helix",
+    "Hydrogen bonds between groups of the backbone",
+    "Peptide bonds between one turn and the next"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Every amino acid has the same backbone, so many different sequences can form a helix.",
+    "options": [
+     "Few proteins have them, and helices do not depend on them.",
+     "The side chains point outward. There is no room for them inside.",
+     "Right: each C=O bonds with the N–H four amino acids further on.",
+     "Peptide bonds link neighbors along the chain. They are there with or without a helix."
+    ]
+   }
+  },
+  {
+   "id": "cel-protein-shape-2",
+   "unit": "molecules-of-cells",
+   "topic": "protein-shape",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the third line (94%) show?",
+   "stimulus": "protein-shape-s1",
+   "options": [
+    "The sequence holds the information for the shape",
+    "Urea does not really unfold the enzyme",
+    "The cell has to help each protein to fold",
+    "The peptide bonds formed again when urea was removed"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A classic experiment of this kind, on ribonuclease, brought Christian Anfinsen a share of the 1972 Nobel Prize in Chemistry.",
+    "options": [
+     "Right: with nothing but the chain in the tube, the enzyme folded again and works.",
+     "The activity fell to 1% in urea, so it did.",
+     "No cell was there, and the enzyme still folded.",
+     "They were never broken. Urea and a reducing agent leave them alone."
+    ]
+   }
+  },
+  {
+   "id": "cel-protein-shape-3",
+   "unit": "molecules-of-cells",
+   "topic": "protein-shape",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In how many different ways can six cysteines form three pairs?",
+   "stimulus": "protein-shape-s1",
+   "why": {
+    "correct": "The first cysteine has 5 possible partners. The next free one has 3, and the last two have to pair: $5 \\times 3 \\times 1 = 15$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      5,
+      3,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        6,
+        5
+       ]
+      },
+      "why": "That counts ordered picks of one pair. Pair them off one after another: 5, then 3, then 1."
+     },
+     {
+      "value": 3,
+      "why": "That is the number of bonds, not the number of ways to make them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-protein-shape-4",
+   "unit": "molecules-of-cells",
+   "topic": "protein-shape",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why did the fourth line give only about 7%?",
+   "stimulus": "protein-shape-s1",
+   "options": [
+    "Urea had destroyed the side chains",
+    "Disulfide bonds formed at random while the chain was unfolded",
+    "The cysteines stayed open, with no bonds between them",
+    "The enzyme needs urea to work"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Fold first and the right cysteines lie next to each other. Bond first and the pairs are a lottery.",
+    "options": [
+     "The last line shows recovery to 91%, so nothing was destroyed.",
+     "Right: about 1 in 15 molecules gets the right pairs by chance, and that is 7%.",
+     "With the reducing agent gone, air closes them. They closed in the wrong pairs.",
+     "It works best without any."
+    ]
+   }
+  },
+  {
+   "id": "cel-protein-shape-5",
+   "unit": "molecules-of-cells",
+   "topic": "protein-shape",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does a trace of reducing agent rescue the sample?",
+   "stimulus": "protein-shape-s1",
+   "options": [
+    "It adds the missing cysteines",
+    "It supplies the chain with energy, much in the way that ATP does",
+    "It unfolds the enzyme for good",
+    "It opens wrong pairs so that they can form again"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The correct set of pairs fits the folded shape, so it wins in the end.",
+    "options": [
+     "All six are still there.",
+     "The right shape is the more stable one. The chain needs only a chance to get there.",
+     "Then the activity would drop, not rise.",
+     "Right: bonds open and close until the molecule reaches its most stable shape."
+    ]
+   }
+  },
+  {
+   "id": "cel-protein-shape-6",
+   "unit": "molecules-of-cells",
+   "topic": "protein-shape",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does changing leucine to aspartate do so much harm?",
+   "stimulus": "protein-shape-s2",
+   "options": [
+    "Aspartate is much larger than leucine and does not fit",
+    "Aspartate breaks the peptide bond next to it",
+    "Leucine takes part in the reaction that the enzyme carries out",
+    "It puts a charge into the oily core"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Match the side chain with its surroundings: oily inside, charged outside.",
+    "options": [
+     "It is of middling size, close to leucine.",
+     "The chain stays whole. It is the shape that suffers.",
+     "Then activity would fall with no loss of stability, as in the last row.",
+     "Right: the core is held together by the hydrophobic effect, and a charge belongs in water."
+    ]
+   }
+  },
+  {
+   "id": "cel-protein-shape-7",
+   "unit": "molecules-of-cells",
+   "topic": "protein-shape",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is different about the change of serine to alanine?",
+   "stimulus": "protein-shape-s2",
+   "options": [
+    "It unfolds the protein, so the activity is lost",
+    "It leaves the shape intact and takes away a group that does the work",
+    "It has no effect on the protein, since the two amino acids are similar in size",
+    "It makes the protein more stable at the price of speed"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Use two measurements. Stability tells you about the fold, and activity about the job.",
+    "options": [
+     "The stability is still 62 °C.",
+     "Right: full stability with 2% activity points to the reaction itself.",
+     "Activity fell to 2%.",
+     "The stability did not change."
+    ]
+   }
+  },
+  {
+   "id": "cel-protein-shape-8",
+   "unit": "molecules-of-cells",
+   "topic": "protein-shape",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which change in the core would you expect to do the least harm?",
+   "stimulus": "protein-shape-s2",
+   "options": [
+    "Valine to isoleucine",
+    "Valine to lysine",
+    "Valine to glutamate",
+    "Valine to tryptophan, the largest one"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Look at both chemistry and size. In the table, leucine to isoleucine cost only 3 °C.",
+    "options": [
+     "Right: both are oily and close in size.",
+     "A positive charge would end up in the oily core.",
+     "A negative charge would end up in the oily core.",
+     "It is oily, but far too large for the space valine leaves."
+    ]
+   }
+  },
+  {
+   "id": "cel-protein-shape-9",
+   "unit": "molecules-of-cells",
+   "topic": "protein-shape",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How long is an α-helix of 36 amino acids, in nm?",
+   "stimulus": "protein-shape-s3",
+   "why": {
+    "correct": "$36 \\times 0.15 = 5.4$ nm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      36,
+      0.15
+     ]
+    },
+    "prob": false,
+    "unit": "nm",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        36,
+        0.34
+       ]
+      },
+      "why": "That is the length of a strand of 36."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        36,
+        3.6
+       ]
+      },
+      "why": "That is the number of turns."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-protein-shape-10",
+   "unit": "molecules-of-cells",
+   "topic": "protein-shape",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The oily middle of a membrane is about 3.0 nm thick. How many amino acids does an α-helix need to reach across it?",
+   "stimulus": "protein-shape-s3",
+   "why": {
+    "correct": "$\\frac{3.0}{0.15} = 20$ amino acids."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3,
+      0.15
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3,
+        0.34
+       ]
+      },
+      "why": "That is for a strand, which is stretched out more."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-protein-shape-11",
+   "unit": "molecules-of-cells",
+   "topic": "protein-shape",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A helix lies on the surface of a protein, with one side facing the core. Which pattern would you expect (O = oily, P = polar)?",
+   "stimulus": "protein-shape-s3",
+   "options": [
+    "O O O O O O O P P P P P P P",
+    "O P O P O P O P O P O P O P",
+    "O P P O O P P O P P O O P P",
+    "P P P P P P P P P P P P P P"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One turn takes 3.6 amino acids, so positions 1, 4, 5, 8, 11 and 12 line up on one face.",
+    "options": [
+     "One half of the length would be oily, not one side.",
+     "That gives one oily face in a strand, where every second side chain points the same way.",
+     "Right: an oily one every 3 or 4 positions lands on the same side of the helix.",
+     "Then no side would like the core."
+    ]
+   }
+  },
+  {
+   "id": "cel-protein-shape-12",
+   "unit": "molecules-of-cells",
+   "topic": "protein-shape",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the first three lines suggest?",
+   "stimulus": "protein-shape-s4",
+   "options": [
+    "The protein is made of two subunits, which came apart",
+    "The protein has two domains, each with its own job",
+    "Cutting gives a protein new functions",
+    "DNA binding needs ATP to be split"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A domain folds by itself, so it often works by itself too.",
+    "options": [
+     "It was one chain, which had to be cut.",
+     "Right: each piece keeps its shape and one of the functions.",
+     "Neither piece can do anything that the whole could not.",
+     "Piece 1 to 210 binds DNA and does not split ATP."
+    ]
+   }
+  },
+  {
+   "id": "cel-protein-shape-13",
+   "unit": "molecules-of-cells",
+   "topic": "protein-shape",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does piece 1 to 140 fail to bind DNA?",
+   "stimulus": "protein-shape-s4",
+   "options": [
+    "It is too light and too short to hold on to a molecule as large as DNA",
+    "It lacks the ATP-splitting part",
+    "DNA binds to amino acids 250 to 540",
+    "It lacks part of the domain, so it cannot fold properly"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Cut between domains and both live on. Cut through one and it usually falls apart.",
+    "options": [
+     "Weight does not decide this. Many short proteins bind DNA.",
+     "So does piece 1 to 210, and that one binds.",
+     "That piece does not bind DNA.",
+     "Right: a domain folds as a unit, and 70 of its amino acids are missing."
+    ]
+   }
+  },
+  {
+   "id": "cel-protein-shape-14",
+   "unit": "molecules-of-cells",
+   "topic": "protein-shape",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What could you do with these domains in the lab?",
+   "stimulus": "protein-shape-s4",
+   "options": [
+    "Join the DNA-binding one to GFP to make DNA in cells visible",
+    "Turn the ATP-splitting one into DNA",
+    "Boil both to keep them active for longer",
+    "Read the sequence of a piece of DNA from the shape of the first one"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Evolution does the same: the same domains turn up in many proteins in new combinations.",
+    "options": [
+     "Right: domains often keep working when they are moved to another protein.",
+     "A protein cannot be turned into DNA.",
+     "Heat denatures most proteins.",
+     "The shape of a protein does not contain the DNA that is bound to it."
+    ]
+   }
+  },
+  {
+   "id": "cel-protein-shape-15",
+   "unit": "molecules-of-cells",
+   "topic": "protein-shape",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A complex weighs 240 kDa. It has two copies of a 75 kDa chain, and the rest is made of 45 kDa chains. How many 45 kDa chains are there?",
+   "why": {
+    "correct": "$240 - 2 \\times 75 = 90$ kDa, and $\\frac{90}{45} = 2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        240,
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          75
+         ]
+        }
+       ]
+      },
+      45
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          240,
+          75
+         ]
+        },
+        45
+       ]
+      },
+      "why": "There are two copies of the 75 kDa chain, so subtract 150."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-protein-shape-16",
+   "unit": "molecules-of-cells",
+   "topic": "protein-shape",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "An egg white turns solid when you boil it. Which statements are right? Select all that apply.",
+   "options": [
+    "Its proteins have been cut into amino acids",
+    "Its proteins have lost their shape and stick to each other",
+    "Its proteins would work again after cooling",
+    "Its proteins have lost their sequence"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "In a test tube with little protein, some chains fold again. In a crowded egg they stick together first.",
+    "options": [
+     "Not right: peptide bonds survive boiling water for a short time.",
+     "Right: oily parts that were inside come out and find each other.",
+     "Not right: the chains are tangled, and most cannot find their way back.",
+     "Not right: the order of amino acids is the same as before."
+    ]
+   }
+  },
+  {
+   "id": "cel-protein-shape-17",
+   "unit": "molecules-of-cells",
+   "topic": "protein-shape",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Place three side chains in a protein that floats in the cytosol. Complete the statement.",
+   "why": {
+    "correct": "Where a protein lives decides whether disulfide bonds last."
+   },
+   "specific": {
+    "frame": "Leucine is most often found ___. Lysine is most often found ___. Two cysteines in this protein are most likely ___.",
+    "slots": {
+     "a": {
+      "label": "Leucine",
+      "options": [
+       "in the core",
+       "on the surface"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Leucine is oily, and the surface faces water."
+      }
+     },
+     "b": {
+      "label": "Lysine",
+      "options": [
+       "on the surface",
+       "in the core"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Lysine carries a charge, which water welcomes and the core does not."
+      }
+     },
+     "c": {
+      "label": "Cysteines",
+      "options": [
+       "not bonded to each other",
+       "joined by a disulfide bond"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The cytosol keeps cysteines reduced. Disulfide bonds are common in proteins outside the cell."
+      }
+     }
+    },
+    "model": "Leucine is most often found in the core. Lysine is most often found on the surface. Two cysteines in this protein are most likely not bonded to each other."
+   }
+  },
+  {
+   "id": "cel-protein-shape-18",
+   "unit": "molecules-of-cells",
+   "topic": "protein-shape",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two proteins share only 20% of their amino acids and have nearly the same shape. What is the best explanation?",
+   "options": [
+    "Shape does not depend on the sequence",
+    "One of the two sequences was read wrongly, since proteins with one shape have to share one sequence",
+    "Many different sequences can give the same fold, if the pattern of oily and polar is kept",
+    "They were made by the same ribosome"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The key positions of the core matter most. Much of the surface is free to change.",
+    "options": [
+     "It does. Swapping one amino acid in a core can unfold a protein.",
+     "Many such pairs are known, from careful work.",
+     "Right: the proteins may well share an ancestor, and the shape changes more slowly than the sequence.",
+     "A ribosome builds whatever its message says."
+    ]
+   }
+  }
+ ]
+}
