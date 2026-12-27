@@ -2,14 +2,13 @@
  "id": "frq-citric-acid-cycle-accounting-three-labels",
  "type": "problem",
  "points": 10,
- "title": "One pyruvate, three labels",
+ "title": "One α-ketoglutarate, three patterns",
  "units": [
   "citric-acid-cycle"
  ],
  "topics": [
   "citric-acid-cycle-accounting",
-  "citric-acid-cycle-steps",
-  "pyruvate-dehydrogenase"
+  "citric-acid-cycle-steps"
  ],
  "practices": [
   "3",
@@ -20,37 +19,37 @@
   "kind": "quantitative",
   "title": "Three batches of mitochondria",
   "invented": true,
-  "text": "Mitochondria get a small pulse of pyruvate labeled with <sup>14</sup>C at one carbon, followed by plenty of pyruvate without label. Carbon 1 is the carboxylate, carbon 2 the C=O carbon and carbon 3 the CH<sub>3</sub>. The <sup>14</sup>C released as CO<sub>2</sub> is measured after each turn of the cycle. Assume that no intermediate leaves the cycle.",
+  "text": "Mitochondria get a small pulse of α-ketoglutarate with <sup>14</sup>C at one carbon, followed by plenty of pyruvate without label. Number α-ketoglutarate from the carboxylate beside its C=O (carbon 1) to the far carboxylate (carbon 5). The <sup>14</sup>C released as CO<sub>2</sub> is measured while the pulse becomes oxaloacetate, and then after each full turn. Assume that no intermediate leaves the cycle and that none is added after the pulse.",
   "table": {
    "caption": "<sup>14</sup>C released as CO<sub>2</sub>, % of the label given (invented data for practice)",
    "cols": [
-    "Labeled carbon",
-    "Before the cycle",
-    "Turn 1",
-    "Turn 2",
-    "Turn 3"
+    "Batch",
+    "On the way to oxaloacetate",
+    "Full turn 1",
+    "Full turn 2",
+    "Full turn 3"
    ],
    "rows": [
     [
-     "X",
-     "0",
+     "P",
      "0",
      "100",
-     "0"
-    ],
-    [
-     "Y",
-     "100",
-     "0",
      "0",
      "0"
     ],
     [
-     "Z",
+     "Q",
+     "100",
      "0",
      "0",
+     "0"
+    ],
+    [
+     "R",
      "0",
-     "50"
+     "0",
+     "50",
+     "25"
     ]
    ]
   }
@@ -59,62 +58,63 @@
   {
    "label": "a",
    "points": 2,
-   "prompt": "Match X, Y and Z to carbons 1, 2 and 3 of pyruvate. Explain how you know Y.",
+   "prompt": "One batch fits a single carbon of α-ketoglutarate, and each of the other two fits two carbons. Match all five carbons to P, Q and R, and explain how you know Q.",
    "rubric": [
     {
-     "point": "Y is carbon 1, because the pyruvate dehydrogenase complex releases the carboxylate as CO<sub>2</sub>.",
+     "point": "Q is carbon 1, because step 4 releases the carboxylate beside the C=O as CO<sub>2</sub>.",
      "accept": [
-      "\"C1 is lost as pyruvate becomes acetyl-CoA\""
+      "\"C1 is lost as α-ketoglutarate becomes succinyl-CoA\""
      ]
     },
     {
-     "point": "X is carbon 2 and Z is carbon 3.",
+     "point": "P fits carbons 2 and 5, and R fits carbons 3 and 4.",
      "accept": [
-      "X is the C=O carbon of the acetyl group and Z its CH<sub>3</sub> carbon"
+      "P: the carbons that become the carboxylates of succinate. R: its two CH<sub>2</sub> carbons"
      ]
     }
    ],
-   "sample": "Y is carbon 1: all of it leaves before the cycle, in the step from pyruvate to acetyl-CoA. X is carbon 2, which becomes the C=O carbon of the acetyl group and leaves in turn 2. Z is carbon 3, the CH<sub>3</sub> carbon."
+   "sample": "Q is carbon 1: all of it leaves in step 4, before oxaloacetate forms. Carbons 2 and 5 become the two carboxylates of succinate, so they leave together in the next turn: P. Carbons 3 and 4 become the CH<sub>2</sub> groups of succinate and leave later, by halves: R."
   },
   {
    "label": "b",
    "points": 2,
-   "prompt": "Two CO<sub>2</sub> leave in turn 1, but no label from X or Z does. Explain why.",
+   "prompt": "Carbon 2 is a C=O carbon and carbon 5 is a carboxylate. Explain why they still give the same pattern.",
    "rubric": [
     {
-     "point": "The two CO<sub>2</sub> of a turn come from oxaloacetate carbons that were already in the cycle.",
+     "point": "When carbon 1 leaves in step 4, carbon 2 becomes the thioester carbon of succinyl-CoA and then a carboxylate of succinate.",
      "accept": [
-      "\"they are the two carboxylates of oxaloacetate\""
+      "\"carbon 2 is oxidized to a carboxylate\""
      ]
     },
     {
-     "point": "Aconitase acts on the arm of citrate that came from oxaloacetate, so the acetyl arm is not cut.",
+     "point": "Succinate is symmetric, so both labels are spread over the two carboxylates of oxaloacetate, and both of those leave in the next turn.",
      "accept": [
-      "the enzyme can tell the two arms of citrate apart (citrate is prochiral)"
+      "the two ends of succinate cannot be told apart"
      ]
     }
    ],
-   "sample": "Aconitase moves the –OH onto the arm that came from oxaloacetate. The cuts in steps 3 and 4 therefore remove the two carboxylates of oxaloacetate, and both acetyl carbons stay in."
+   "sample": "Step 4 removes carbon 1 and oxidizes carbon 2, which is joined to CoA and then becomes a carboxylate of succinate. Carbon 5 is the other carboxylate. The two ends of succinate are alike, so either label ends up half in carbon 1 and half in carbon 4 of oxaloacetate. Steps 3 and 4 of the next turn remove both."
   },
   {
    "label": "c",
    "points": 2,
-   "prompt": "What percent of the label from Z is still in the cycle after turn 5?",
+   "prompt": "What percent of the label from R is still in the cycle after full turn 5?",
    "rubric": [
     {
-     "point": "Half of the remaining label leaves in each turn from turn 3 on.",
+     "point": "Half of the remaining label leaves in each turn from full turn 2 on.",
      "accept": [
-      "shows 50%, then 25%, then 12.5%"
+      "shows 50%, 25%, 12.5%, then 6.25%"
      ]
     },
     {
-     "point": "12.5% is left.",
+     "point": "6.25% is left.",
      "accept": [
-      "1/8"
+      "1/16",
+      "about 6%"
      ]
     }
    ],
-   "sample": "After turn 2 all of it is left. After turn 3: 50%. After turn 4: 25%. After turn 5: 12.5%.",
+   "sample": "After full turn 1 all of it is left. After turn 2: 50%. After turn 3: 25%. After turn 4: 12.5%. After turn 5: 6.25%.",
    "check": {
     "type": "numeric",
     "numeric": {
@@ -126,7 +126,7 @@
         "fn": "pow",
         "args": [
          0.5,
-         3
+         4
         ]
        }
       ]
@@ -134,11 +134,27 @@
      "prob": false,
      "unit": "%",
      "askUnit": false,
-     "tol": 0.3,
+     "tol": 0.2,
      "mistakes": [
       {
-       "value": 25,
+       "value": 12.5,
        "why": "That is what is left after turn 4. Take half once more."
+      },
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         100,
+         {
+          "fn": "pow",
+          "args": [
+           0.5,
+           5
+          ]
+         }
+        ]
+       },
+       "why": "Halving starts in full turn 2. The first full turn releases none of this label."
       }
      ]
     }
@@ -147,49 +163,42 @@
   {
    "label": "d",
    "points": 2,
-   "prompt": "How many ATP does one pyruvate give when it is oxidized completely? Show the count, with 2.5 ATP for NADH and 1.5 for FADH<sub>2</sub>.",
+   "prompt": "One α-ketoglutarate becomes one oxaloacetate. How many electrons go onto carriers, and how many O<sub>2</sub> take them up at the end of the respiratory chain?",
    "rubric": [
     {
-     "point": "4 NADH, 1 FADH<sub>2</sub> and 1 GTP.",
+     "point": "2 NADH and 1 FADH<sub>2</sub> carry 6 electrons.",
      "accept": [
-      "1 NADH before the cycle and 3 in it"
+      "3 carriers with 2 electrons each"
      ]
     },
     {
-     "point": "10 + 1.5 + 1 = 12.5 ATP.",
+     "point": "6/4 = 1.5 O<sub>2</sub>.",
      "accept": [
-      "12.5"
+      "1.5"
      ]
     }
    ],
-   "sample": "One NADH from the pyruvate dehydrogenase complex and three from the cycle make 4 × 2.5 = 10. Add 1.5 for FADH<sub>2</sub> and 1 for GTP: 12.5 ATP.",
+   "sample": "Steps 4 and 8 make NADH and step 6 makes FADH<sub>2</sub>. That is 3 carriers with 2 electrons each: 6 electrons. Each O<sub>2</sub> takes 4, so 6/4 = 1.5 O<sub>2</sub>.",
    "check": {
     "type": "numeric",
     "numeric": {
      "from": {
-      "fn": "add",
+      "fn": "div",
       "args": [
-       {
-        "fn": "mul",
-        "args": [
-         4,
-         2.5
-        ]
-       },
-       1.5,
-       1
+       6,
+       4
       ]
      },
      "prob": false,
-     "tol": 0.05,
+     "tol": 0.03,
      "mistakes": [
       {
-       "value": 10,
-       "why": "That is for acetyl-CoA. Pyruvate gives one more NADH before the cycle."
+       "value": 3,
+       "why": "That divides by 2. One O2 takes four electrons."
       },
       {
-       "value": 15,
-       "why": "That uses the older values of 3 and 2."
+       "value": 2,
+       "why": "That is for a full turn, with 8 electrons. This path skips the NADH of step 3."
       }
      ]
     }
@@ -198,22 +207,22 @@
   {
    "label": "e",
    "points": 2,
-   "prompt": "A new batch gets malonate, which blocks succinate dehydrogenase, together with some oxaloacetate and pyruvate labeled as in X. Which molecule collects the label, and at what kind of position?",
+   "prompt": "A new batch gets malonate, which blocks succinate dehydrogenase, and α-ketoglutarate labeled at carbon 5. How much label leaves as CO<sub>2</sub>, and which molecule holds the rest, at what kind of position?",
    "rubric": [
     {
-     "point": "Succinate builds up and holds the label.",
+     "point": "None leaves, because step 4 releases carbon 1 and not carbon 5.",
      "accept": [
-      "\"succinate, because the next enzyme is blocked\""
+      "0%"
      ]
     },
     {
-     "point": "The label is in a carboxylate carbon of succinate.",
+     "point": "Succinate builds up and holds the label in a carboxylate.",
      "accept": [
-      "the carboxylate that came from the acetyl group"
+      "\"succinate, at one of its ends\""
      ]
     }
    ],
-   "sample": "The acetyl group joins oxaloacetate and goes as far as succinate, which cannot be oxidized. The C=O carbon of the acetyl group is now one of the two carboxylates of succinate, so the label sits there and none leaves as CO<sub>2</sub>."
+   "sample": "α-Ketoglutarate goes as far as succinate, which cannot be oxidized. The only CO<sub>2</sub> on this path is carbon 1, so no label leaves. Carbon 5 is now a carboxylate of succinate."
   }
  ]
 }

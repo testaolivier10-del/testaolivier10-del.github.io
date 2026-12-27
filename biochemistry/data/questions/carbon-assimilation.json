@@ -37,31 +37,41 @@
   },
   "carbon-assimilation-s2": {
    "kind": "quantitative",
-   "title": "Turning off light or CO<sub>2</sub>",
-   "text": "Algae in steady light get plenty of CO<sub>2</sub>. Then one thing is changed, and two molecules are measured 20 seconds later.",
+   "title": "One inhibitor at a time",
+   "text": "Fluid from the stroma runs the Calvin cycle in a tube, with plenty of ATP, NADPH and CO<sub>2</sub>. Three inhibitors are tested, and each one blocks a single enzyme. Ribulose 5-phosphate is the last molecule before RuBP.",
    "invented": true,
    "table": {
-    "caption": "Levels after the change (% of the starting level) (invented data for practice)",
+    "caption": "Levels after one minute, % of the level with no inhibitor (invented data for practice)",
     "cols": [
-     "Change",
+     "Inhibitor",
      "3-Phosphoglycerate",
+     "Ribulose 5-phosphate",
      "RuBP"
     ],
     "rows": [
      [
       "None",
       "100",
+      "100",
       "100"
      ],
      [
-      "Light off",
-      "210",
-      "25"
+      "K",
+      "25",
+      "70",
+      "260"
      ],
      [
-      "CO<sub>2</sub> cut to almost none",
-      "30",
-      "240"
+      "L",
+      "230",
+      "35",
+      "30"
+     ],
+     [
+      "M",
+      "40",
+      "310",
+      "15"
      ]
     ]
    }
@@ -225,22 +235,22 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "Why does 3-phosphoglycerate rise when the light goes off?",
+   "q": "Why does 3-phosphoglycerate rise with inhibitor L?",
    "stimulus": "carbon-assimilation-s2",
    "options": [
-    "Rubisco works faster in the dark",
+    "Rubisco works faster when RuBP is low",
     "It is still made, but it is no longer reduced",
-    "Sugar is broken back down to it within seconds",
-    "CO<sub>2</sub> builds up in the dark and turns into it"
+    "Triose phosphates turn back into it",
+    "CO<sub>2</sub> turns into it without RuBP"
    ],
    "correct": 1,
    "why": {
-    "correct": "The step that uses it needs products of the light reactions. The step that makes it does not.",
+    "correct": "Look for the pile. The step that uses 3-phosphoglycerate is blocked, and the step that makes it goes on for a while.",
     "options": [
-     "It does not. It slows as RuBP runs out.",
-     "Right: rubisco uses up the RuBP that is left, while the reduction step has run out of ATP and NADPH.",
-     "That is much too slow to double the level in 20 seconds.",
-     "CO<sub>2</sub> needs RuBP to become 3-phosphoglycerate."
+     "With less of its substrate, rubisco slows down.",
+     "Right: rubisco uses up the RuBP that is left, and nothing turns the product into triose phosphate.",
+     "With the reduction step blocked, no new triose phosphate forms that could turn back.",
+     "Rubisco needs both. CO<sub>2</sub> has to be joined to RuBP."
     ]
    }
   },
@@ -252,22 +262,22 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "Which conclusion follows from the third row?",
+   "q": "Which step does inhibitor K block?",
    "stimulus": "carbon-assimilation-s2",
    "options": [
-    "CO<sub>2</sub> is needed to make ATP",
-    "RuBP is made from CO<sub>2</sub> in one step",
-    "CO<sub>2</sub> joins RuBP to give 3-phosphoglycerate",
-    "3-Phosphoglycerate is made from RuBP and light"
+    "The reduction of 3-phosphoglycerate",
+    "The rearranging of triose phosphates",
+    "The joining of CO<sub>2</sub> to RuBP",
+    "The making of RuBP from ribulose 5-phosphate"
    ],
    "correct": 2,
    "why": {
-    "correct": "Substrate up and product down: the step between them lacks its other substrate.",
+    "correct": "Substrate up and product down: the block lies between them.",
     "options": [
-     "ATP supply is not measured here, and RuBP, which needs ATP, goes up.",
-     "Then RuBP would fall without CO<sub>2</sub>.",
-     "Right: without CO<sub>2</sub>, the partner piles up and the product falls.",
-     "Light is on in this row, and still the level falls."
+     "Then 3-phosphoglycerate would pile up, as it does with L.",
+     "Then RuBP would run low, because it is built from those pieces.",
+     "Right: RuBP piles up at 260, and its product, 3-phosphoglycerate, falls to 25.",
+     "Then ribulose 5-phosphate would pile up, as it does with M."
     ]
    }
   },
@@ -279,22 +289,22 @@
    "practice": "6",
    "level": "analyze",
    "diff": 3,
-   "q": "What would you expect 20 seconds after light and CO<sub>2</sub> are both cut?",
+   "q": "Inhibitor M stops one use of a molecule that the light reactions supply. Which use?",
    "stimulus": "carbon-assimilation-s2",
    "options": [
-    "Both levels fall to almost nothing",
-    "Both levels rise about twofold",
-    "RuBP rises to 240 again",
-    "Neither level changes much"
+    "NADPH for the reduction of 3-phosphoglycerate",
+    "ATP for the reduction of 3-phosphoglycerate",
+    "NADPH for the last step that makes RuBP",
+    "ATP for the last step that makes RuBP"
    ],
    "correct": 3,
    "why": {
-    "correct": "Cut the way in and the way out, and the level stays.",
+    "correct": "Find the block first, then ask what that step uses.",
     "options": [
-     "3-Phosphoglycerate is neither made nor used, so it does not vanish.",
-     "Neither one is made any longer.",
-     "Making RuBP needs ATP from the light reactions.",
-     "Right: the steps that make and use each molecule have all stopped."
+     "That block would raise 3-phosphoglycerate. It fell to 40.",
+     "That stage uses ATP too, but a block there would raise 3-phosphoglycerate.",
+     "The place is right, but no electrons are needed there. A phosphate group is added.",
+     "Right: ribulose 5-phosphate piles up and RuBP is almost gone. The step between them takes a phosphate from ATP."
     ]
    }
   },
@@ -334,7 +344,7 @@
      },
      {
       "value": 76,
-      "why": "Take off the CO2 released by the salvage pathway."
+      "why": "Take off the CO2 released by the salvage route."
      }
     ]
    }

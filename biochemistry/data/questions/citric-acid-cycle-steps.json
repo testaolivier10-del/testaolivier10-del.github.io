@@ -357,63 +357,37 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "At equilibrium, step 8 has [oxaloacetate][NADH] / [malate][NAD<sup>+</sup>] = 6.2 × 10<sup>−6</sup>. Malate is 0.40 mM and [NADH]/[NAD<sup>+</sup>] is 0.10. What is the highest oxaloacetate concentration the step can reach, in µM?",
+   "q": "In a slice of heart, [isocitrate]/[citrate] is 0.040. What is the actual Δ<i>G</i> of step 2 at 25 °C, in kJ/mol? (<i>RT</i> is 2.48 kJ/mol.)",
    "stimulus": "citric-acid-cycle-steps-s2",
    "why": {
-    "correct": "$[OAA] = \\frac{6.2 \\times 10^{-6} \\times 0.40}{0.10} = 2.5 \\times 10^{-5}$ mM, which is 0.025 µM."
+    "correct": "$\\Delta G = 6.3 + 2.48 \\times \\ln 0.040 = 6.3 - 8.0 = -1.7$ kJ/mol. Step 3 keeps isocitrate low, so step 2 can run forward."
    },
    "numeric": {
     "from": {
-     "fn": "mul",
+     "fn": "dG",
      "args": [
-      1000,
-      {
-       "fn": "div",
-       "args": [
-        {
-         "fn": "mul",
-         "args": [
-          6.2e-06,
-          0.4
-         ]
-        },
-        0.1
-       ]
-      }
+      6.3,
+      0.04
      ]
     },
     "prob": false,
-    "unit": "µM",
+    "unit": "kJ/mol",
     "askUnit": false,
-    "rel": 0.03,
+    "tol": 0.1,
     "mistakes": [
      {
       "from": {
-       "fn": "mul",
+       "fn": "dG",
        "args": [
-        1000,
-        6.2e-06,
-        0.4,
-        0.1
+        6.3,
+        25
        ]
       },
-      "why": "The NADH ratio is on the wrong side. Divide by [NADH]/[NAD+] when you solve for oxaloacetate."
+      "why": "The ratio is upside down. Isocitrate is the product of step 2, so it goes on top."
      },
      {
-      "from": {
-       "fn": "mul",
-       "args": [
-        1000,
-        {
-         "fn": "div",
-         "args": [
-          6.2e-06,
-          0.1
-         ]
-        }
-       ]
-      },
-      "why": "That is the ratio of oxaloacetate to malate, in thousandths. Multiply by the 0.40 mM of malate."
+      "value": 6.3,
+      "why": "That is the standard value. Add RT ln Q for the real ratio."
      }
     ]
    }

@@ -19,3 +19,4 @@
 - Biochemistry, `sugar-rings`: open-chain glucose is given as "under 0.1%". Wikipedia prints both 0.02% and 0.25%; compare with the assigned textbook.
 - Biochemistry 4.1, `protein-chromatography-s1`: a table of four proteins with mass and pI is the same form as Berg 8e, Chapter 3, problem 20 (other numbers, other questions). Keep or redesign?
 - Biochemistry 3.2: our allowed-angle map opens 32% to alanine; published hard-ball values are about 20 to 30%. The page says so. Keep our map, or redraw it with stricter limits?
+- Biochemistry, light-reactions: the course uses 14/3 protons per ATP (14 c subunits), so 2.6 ATP per O<sub>2</sub>; a measurement on the spinach enzyme gives 4.0 (Steigmiller 2008), which would give 3. Keep the structural count?

@@ -80,7 +80,7 @@
       "0"
      ],
      [
-      "6.0",
+      "5.5",
       "0"
      ],
      [
@@ -558,7 +558,7 @@
    "why": {
     "correct": "No light and no electron transport: a proton difference is enough.",
     "options": [
-     "The control rows at pH 5 and 6 had the same history and made none.",
+     "The control rows at pH 5.0 and 5.5 had the same history and made none.",
      "Both sides are at one temperature, and heat cannot be used then.",
      "Right: ATP grows with the difference and vanishes when protons can leak.",
      "There is no electron flow in the dark here."
@@ -573,19 +573,19 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "No ATP forms at pH 6.0, although protons do flow out. What is the best explanation?",
+   "q": "No ATP forms at pH 5.5, although protons do flow out. What is the best explanation?",
    "stimulus": "proton-motive-force-s3",
    "options": [
     "The force is too small to pay for ATP",
-    "The enzyme is destroyed at pH 6.0",
-    "The sacs have no ADP at pH 6.0",
+    "The enzyme is destroyed at pH 5.5",
+    "The sacs have no ADP at pH 5.5",
     "The protons flow in the wrong direction"
    ],
    "correct": 0,
    "why": {
     "correct": "There is a threshold: protons used per ATP times energy per proton must be more than the cost of ATP.",
     "options": [
-     "Right: 2 units give 11 kJ/mol for each proton, and the few protons used per ATP do not add up to enough.",
+     "Right: 1.5 units give about 9 kJ/mol for each proton, and the few protons used per ATP do not add up to enough.",
      "The more extreme jump from pH 4 to 8 leaves it working.",
      "ADP and phosphate are in each of the buffers.",
      "They flow out in each row, from pH 4.0 to a higher pH."
@@ -633,42 +633,46 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "A small mitochondrion has a matrix volume of 1.0 × 10<sup>−15</sup> L at pH 7.8. About how many free protons are in it? (1 mol is 6.0 × 10<sup>23</sup>.)",
+   "q": "The matrix of a small mitochondrion has a volume of 2.0 × 10<sup>−15</sup> L and holds about 30 free protons. What is its pH? (1 mol is 6.0 × 10<sup>23</sup>.)",
    "why": {
-    "correct": "10<sup>−7.8</sup> = 1.6 × 10<sup>−8</sup> M. Times 10<sup>−15</sup> L is 1.6 × 10<sup>−23</sup> mol, which is about 10 protons."
+    "correct": "30/(6.0 × 10<sup>23</sup>) = 5.0 × 10<sup>−23</sup> mol. In 2.0 × 10<sup>−15</sup> L that is 2.5 × 10<sup>−8</sup> M, so the pH is 7.6. So few free protons are enough to set the pH of a tiny space."
    },
    "numeric": {
     "from": {
-     "fn": "mul",
+     "fn": "ph",
      "args": [
-      1e-15,
       {
-       "fn": "hFromPh",
+       "fn": "div",
        "args": [
-        7.8
+        30,
+        {
+         "fn": "mul",
+         "args": [
+          6e+23,
+          2e-15
+         ]
+        }
        ]
-      },
-      6e+23
+      }
      ]
     },
     "prob": false,
-    "tol": 1,
+    "tol": 0.05,
     "mistakes": [
      {
       "from": {
-       "fn": "mul",
+       "fn": "ph",
        "args": [
-        1e-15,
         {
-         "fn": "hFromPh",
+         "fn": "div",
          "args": [
-          7.0
+          30,
+          6e+23
          ]
-        },
-        6e+23
+        }
        ]
       },
-      "why": "That is for pH 7.0. Use 7.8."
+      "why": "That takes the log of the moles. Divide the moles by the volume first, to get mol per liter."
      }
     ]
    }
