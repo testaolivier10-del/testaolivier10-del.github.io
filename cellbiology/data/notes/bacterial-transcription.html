@@ -1,0 +1,56 @@
+<p>In the 1960s, workers purified RNA polymerase from <i>E. coli</i> and got a puzzle. Some batches copied virus DNA well. Others, just as pure and just as active on broken DNA, hardly touched it. The poor batches had lost one small protein along the way. Adding it back restored the activity. That protein, <b>sigma</b>, turned out to be the part that knows where genes begin.</p>
+
+<h2>One enzyme, two jobs</h2>
+<p>Bacterial <b>RNA polymerase</b> has a <b>core enzyme</b> of five subunits that can join RNA nucleotides. The core is a good copier with a poor sense of place. With a <b>sigma factor</b> on board it becomes the <b>holoenzyme</b>, which can find a start site.</p>
+<p>What sigma looks for is the <b>promoter</b>. Bases are numbered from the first one copied, called +1, and those before it get minus numbers. For the main sigma of <i>E. coli</i>, two boxes matter most:</p>
+<ul>
+<li>the <b>−35 box</b>, best match TTGACA</li>
+<li>the <b>−10 box</b>, best match TATAAT, where the DNA begins to open</li>
+</ul>
+<p>The boxes sit best 17 base pairs apart. Few real promoters match perfectly. The closer the match, the more often transcription starts. Cells also carry other sigma factors that read other boxes, so swapping sigma switches on a whole group of genes at once, for example when the cell gets too hot.</p>
+<figure id="fig-start" data-fig="bacterial-transcription-start"><figcaption>From closed DNA to a moving enzyme. Sigma usually leaves early in the journey, though it can sometimes ride along for a while.</figcaption></figure>
+
+<h2>Opening, starting, moving</h2>
+<p>The holoenzyme first sits on closed DNA. Then about 12 to 14 base pairs around the −10 box come apart, forming the <b>transcription bubble</b>. No separate helicase is needed, and no primer: the enzyme can join the first two nucleotides by itself.</p>
+<p>The start is hard work. The enzyme often makes RNAs of a few nucleotides, drops them and tries again. Once the RNA is about ten nucleotides long, the enzyme breaks free of the promoter. Sigma lets go, and the core moves on at roughly 30 to 90 nucleotides per second at 37 °C, depending on how fast the cells are growing.</p>
+
+<h2>Which strand is which?</h2>
+<p>The enzyme reads the template strand from 3′ to 5′ and builds RNA from 5′ to 3′. The other strand is the <b>coding strand</b>. It is not read, but it carries the same sequence as the RNA, with T in place of U.</p>
+<div class="worked">
+<p><b>Worked problem: find the RNA.</b> A gene starts at +1 of this DNA, and the promoter lies to the left. Top strand: 5′-GATCCGA-3′. What is the RNA?</p>
+<p><b>1. Direction.</b> The promoter is on the left, so the enzyme moves to the right.</p>
+<p><b>2. Which strand is the template?</b> RNA grows 5′ to 3′, to the right. The template must run the other way, 3′ to 5′ from left to right. That is the bottom strand.</p>
+<p><b>3. So the top strand is the coding strand.</b> Copy it and change T to U: 5′-GAUCCGA-3′.</p>
+<p><b>4. Check.</b> The bottom strand is 3′-CTAGGCT-5′. Pair each base: G, A, U, C, C, G, A. It fits.</p>
+</div>
+<p>If the promoter lay on the right, facing left, the top strand would be the template. The promoter decides, not the way we draw the DNA.</p>
+
+<h2>Finding the step that a drug blocks</h2>
+<p>Rifampicin sits inside bacterial RNA polymerase, in the path of the new RNA. A chain of two or three nucleotides bumps into it and gets no further. A chain that is already longer has filled the space, so the drug can no longer get in.</p>
+<div class="worked">
+<p><b>Worked problem: read a time-of-addition test.</b> An unknown drug D is added to RNA polymerase at different times. Added before the nucleotides, it leaves 0 RNA. Added 20 seconds after them, it leaves RNAs that stop at about 900 nucleotides. Without the drug they reach 3,000. What does D block?</p>
+<p><b>1. Say what each idea predicts.</b> A drug that blocks starting would let the running chains reach 3,000. A drug that blocks elongation would freeze them where they are.</p>
+<p><b>2. Compare.</b> The chains stopped at about 900, so D blocks elongation.</p>
+<p><b>3. Check the number.</b> $\frac{900}{20} = 45$ nucleotides per second, a normal speed. The chains ran until the drug arrived.</p>
+<p><b>4. Name the control you still need.</b> A tube that gets the liquid the drug was dissolved in, but no drug, 20 seconds after the start. It should reach 3,000.</p>
+</div>
+
+<h2>Two ways to stop</h2>
+<table class="compare">
+<thead><tr><th></th><th>Hairpin terminator</th><th>Rho-dependent terminator</th></tr></thead>
+<tbody>
+<tr><th>Signal</th><td>A hairpin rich in G and C, then a run of U in the RNA</td><td>A stretch of RNA rich in C and free of ribosomes, where rho loads</td></tr>
+<tr><th>Extra protein</th><td>Not needed</td><td>Rho</td></tr>
+<tr><th>Energy from ATP</th><td>Not needed</td><td>Needed: rho moves along the RNA</td></tr>
+<tr><th>What happens</th><td>The hairpin disturbs the enzyme, and weak U–A pairs let go</td><td>Rho reaches the paused enzyme and pulls the RNA out</td></tr>
+</tbody>
+</table>
+<p>Both signals work in the RNA, after they have been copied. Bacteria have no nucleus, so ribosomes begin to translate an mRNA while its far end is still being made. That is why rho needs a bare stretch of RNA: ribosomes would be in its way.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Calling the coding strand the template.</b> The template is the one that is read.</li>
+<li><b>Thinking that a promoter is copied into RNA.</b> Transcription starts after it, at +1.</li>
+<li><b>Mixing up a terminator with the end of the protein.</b> A terminator ends the RNA. The signal that ends a protein comes earlier.</li>
+<li><b>Testing sigma on broken DNA.</b> Breaks let the core start anywhere and hide what sigma does.</li>
+</ul>

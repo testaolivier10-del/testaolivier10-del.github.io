@@ -1,0 +1,758 @@
+{
+ "stimuli": {
+  "bacterial-transcription-s1": {
+   "kind": "quantitative",
+   "title": "What does sigma add?",
+   "text": "RNA made in 10 minutes was measured in five tubes. All five hold the four RNA nucleotides, and one of them is radioactive.",
+   "invented": true,
+   "table": {
+    "caption": "RNA made in five tubes (invented data for practice)",
+    "cols": [
+     "Tube",
+     "Protein",
+     "DNA",
+     "RNA made (pmol)"
+    ],
+    "rows": [
+     [
+      "1",
+      "Core enzyme",
+      "Whole circle with one promoter",
+      "4"
+     ],
+     [
+      "2",
+      "Core enzyme + sigma",
+      "Whole circle with one promoter",
+      "120"
+     ],
+     [
+      "3",
+      "Sigma",
+      "Whole circle with one promoter",
+      "0"
+     ],
+     [
+      "4",
+      "Core enzyme + sigma",
+      "Same circle, promoter cut out",
+      "5"
+     ],
+     [
+      "5",
+      "Core enzyme",
+      "Same circle with many single-strand breaks",
+      "96"
+     ]
+    ]
+   }
+  },
+  "bacterial-transcription-s2": {
+   "kind": "quantitative",
+   "title": "Tuning a promoter",
+   "text": "A gene for a glowing protein is placed behind a promoter, and the light from living bacteria is measured. The best match for sigma is TTGACA at −35 and TATAAT at −10, with 17 base pairs between them.",
+   "invented": true,
+   "table": {
+    "caption": "Six versions of one promoter (invented data for practice)",
+    "cols": [
+     "Version",
+     "−35 box",
+     "−10 box",
+     "Space (bp)",
+     "Light (% of start)"
+    ],
+    "rows": [
+     [
+      "Start",
+      "TTGCCA",
+      "TACAAT",
+      "17",
+      "100"
+     ],
+     [
+      "V1",
+      "TTGACA",
+      "TACAAT",
+      "17",
+      "410"
+     ],
+     [
+      "V2",
+      "TTGCCA",
+      "TATAAT",
+      "17",
+      "620"
+     ],
+     [
+      "V3",
+      "TTGCCA",
+      "TACGAT",
+      "17",
+      "4"
+     ],
+     [
+      "V4",
+      "TTGCCA",
+      "TACAAT",
+      "21",
+      "6"
+     ],
+     [
+      "V5",
+      "TTGCCA",
+      "TACAAT",
+      "17, two bases changed inside the space",
+      "98"
+     ]
+    ]
+   }
+  },
+  "bacterial-transcription-s3": {
+   "kind": "quantitative",
+   "title": "A drug and a moving enzyme",
+   "text": "Rifampicin, a drug used against tuberculosis, is tested with purified RNA polymerase. Enzyme and DNA are mixed first, and transcription starts when nucleotides are added. Each DNA has one promoter.",
+   "invented": true,
+   "table": {
+    "caption": "Rifampicin and RNA polymerase (invented data for practice)",
+    "cols": [
+     "Enzyme",
+     "Rifampicin",
+     "Full RNAs finished per DNA in 10 min"
+    ],
+    "rows": [
+     [
+      "Usual",
+      "None",
+      "10"
+     ],
+     [
+      "Usual",
+      "Before the nucleotides",
+      "0"
+     ],
+     [
+      "Usual",
+      "1 minute after the nucleotides",
+      "1"
+     ],
+     [
+      "Changed in one amino acid",
+      "Before the nucleotides",
+      "10"
+     ]
+    ]
+   }
+  },
+  "bacterial-transcription-s4": {
+   "kind": "quantitative",
+   "title": "Where does the RNA end?",
+   "text": "A piece of DNA is copied by holoenzyme, and the RNA is measured on a gel that separates RNA by length. Rho factor is added in different ways.",
+   "invented": true,
+   "table": {
+    "caption": "RNA length with and without rho (invented data for practice)",
+    "cols": [
+     "Added to the tube",
+     "RNA length (nucleotides)"
+    ],
+    "rows": [
+     [
+      "Nothing",
+      "1,800"
+     ],
+     [
+      "Rho and ATP, from the start",
+      "1,100"
+     ],
+     [
+      "Rho and an ATP look-alike that cannot be split",
+      "1,800"
+     ],
+     [
+      "Rho and ATP, after all RNA has been released",
+      "1,800"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-bacterial-transcription-1",
+   "unit": "transcription-rna",
+   "topic": "bacterial-transcription",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times more RNA does the core enzyme make on the whole circle when sigma is added?",
+   "stimulus": "bacterial-transcription-s1",
+   "why": {
+    "correct": "$\\frac{120}{4} = 30$ times. The two tubes differ in sigma and nothing else."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      120,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        120,
+        4
+       ]
+      },
+      "why": "That is the difference in pmol. \"How many times\" asks for a ratio: divide."
+     },
+     {
+      "value": 24,
+      "why": "You divided by the 5 pmol made without a promoter. The tube without sigma made 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-bacterial-transcription-2",
+   "unit": "transcription-rna",
+   "topic": "bacterial-transcription",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which comparison shows that sigma works through the promoter?",
+   "stimulus": "bacterial-transcription-s1",
+   "options": [
+    "Tube 2 with tube 3, which has no core enzyme",
+    "Tube 2 with tube 4, which has no promoter",
+    "Tube 1 with tube 5, which has broken DNA",
+    "Tube 1 with tube 3, which has just sigma"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "To test what one part does, find two tubes that differ in that part alone.",
+    "options": [
+     "This shows that sigma cannot make RNA by itself. The promoter is the same in both.",
+     "Right: the proteins are the same, and only the promoter is missing. The gain from sigma disappears.",
+     "Neither tube has sigma, so they cannot show how sigma works.",
+     "Both have the promoter. They show which protein makes the RNA."
+    ]
+   }
+  },
+  {
+   "id": "cel-bacterial-transcription-3",
+   "unit": "transcription-rna",
+   "topic": "bacterial-transcription",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Core enzyme without sigma makes a lot of RNA in tube 5. What is the best explanation?",
+   "stimulus": "bacterial-transcription-s1",
+   "options": [
+    "The breaks create new promoters that sigma can recognize",
+    "The breaks turn core enzyme into holoenzyme",
+    "Core can start at a break, where strands open easily",
+    "Broken DNA contributes its own pieces as RNA"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Early workers were misled by this: broken DNA hid the need for sigma. Whole DNA is the fair test.",
+    "options": [
+     "A break changes the backbone, not the order of the bases.",
+     "Holoenzyme needs sigma, and there is none in this tube.",
+     "Right: core can make RNA but cannot find and open a promoter. A break gives it an opening, at a random place.",
+     "The radioactive label is in the RNA nucleotides, so what is counted is newly made RNA."
+    ]
+   }
+  },
+  {
+   "id": "cel-bacterial-transcription-4",
+   "unit": "transcription-rna",
+   "topic": "bacterial-transcription",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What would you expect if the RNA from tube 5 were compared with the RNA from tube 2?",
+   "stimulus": "bacterial-transcription-s1",
+   "options": [
+    "Both would start at the promoter",
+    "Tube 5 RNA would lack U",
+    "Tube 2 RNA would match both strands equally",
+    "Tube 5 RNA would match both strands, from many starts"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A promoter fixes the starting point and the direction. Without it, both are left to chance.",
+    "options": [
+     "Core without sigma does not recognize the promoter.",
+     "The enzyme uses the same four nucleotides in both tubes.",
+     "Starting at one promoter means one direction and one strand.",
+     "Right: breaks lie on both strands and all around the circle, so starts are scattered."
+    ]
+   }
+  },
+  {
+   "id": "cel-bacterial-transcription-5",
+   "unit": "transcription-rna",
+   "topic": "bacterial-transcription",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What do versions V1, V2 and V3 show together?",
+   "stimulus": "bacterial-transcription-s2",
+   "options": [
+    "A closer match to the best sequence gives a stronger promoter",
+    "Any change in the two boxes weakens the promoter",
+    "The −35 box matters and the −10 box does not",
+    "Changes in the boxes alter the glowing protein itself"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Promoters differ in strength because they differ in how well sigma holds them.",
+    "options": [
+     "Right: V1 and V2 each fix one mismatch and the light rises. V3 adds a mismatch and the light nearly vanishes.",
+     "Two of the three changes made it stronger.",
+     "V2 and V3 change the −10 box, and both have large effects.",
+     "The boxes lie before the start of the gene, so the protein is the same in all versions."
+    ]
+   }
+  },
+  {
+   "id": "cel-bacterial-transcription-6",
+   "unit": "transcription-rna",
+   "topic": "bacterial-transcription",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is version V5 for?",
+   "stimulus": "bacterial-transcription-s2",
+   "options": [
+    "It tests a third box that sigma reads as well",
+    "It shows how much light a cell gives with no promoter",
+    "It repeats the start version, to measure random error between tests",
+    "It shows that the sequence of the space matters little"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "V5 is the control for V4. Together they separate the length of the space from its sequence.",
+    "options": [
+     "If sigma read those bases, the light would have changed.",
+     "V5 still has both boxes and full activity.",
+     "It is not a repeat: two bases differ.",
+     "Right: changing bases there does almost nothing, so V4 fails because of the distance."
+    ]
+   }
+  },
+  {
+   "id": "cel-bacterial-transcription-7",
+   "unit": "transcription-rna",
+   "topic": "bacterial-transcription",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "DNA makes one full turn in about 10.5 base pairs. By how many degrees do the 4 extra base pairs in V4 rotate the −35 box around the helix, relative to the −10 box?",
+   "stimulus": "bacterial-transcription-s2",
+   "why": {
+    "correct": "$\\frac{4}{10.5} \\times 360 = 137$ degrees. The −35 box now faces nearly the wrong side of the helix, as well as being farther away."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      360,
+      {
+       "fn": "div",
+       "args": [
+        4,
+        10.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "degrees",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        360,
+        {
+         "fn": "div",
+         "args": [
+          21,
+          10.5
+         ]
+        }
+       ]
+      },
+      "why": "That is for the whole 21 base pairs. Use the 4 extra ones."
+     },
+     {
+      "value": 38,
+      "why": "That is the percent of a turn. Multiply the fraction by 360 degrees."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-bacterial-transcription-8",
+   "unit": "transcription-rna",
+   "topic": "bacterial-transcription",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does V4 fail although both boxes have the same sequence as in the start version?",
+   "stimulus": "bacterial-transcription-s2",
+   "options": [
+    "The extra bases stop RNA polymerase in the middle of the gene",
+    "One sigma has to touch both boxes at the same time",
+    "The gene is now too long to be copied",
+    "The −10 box can no longer melt because it has more G and C"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Sequence and spacing both count when one protein has to grip two sites.",
+    "options": [
+     "They lie before the start point, so no elongating enzyme meets them.",
+     "Right: sigma has a fixed shape, so the boxes must sit at the right distance and on the right side of the helix.",
+     "Four base pairs before the start add nothing to the RNA.",
+     "The −10 box is unchanged."
+    ]
+   }
+  },
+  {
+   "id": "cel-bacterial-transcription-9",
+   "unit": "transcription-rna",
+   "topic": "bacterial-transcription",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which step does rifampicin block?",
+   "stimulus": "bacterial-transcription-s3",
+   "options": [
+    "Getting a new RNA past its first few nucleotides",
+    "Adding nucleotides to a long RNA",
+    "Letting go of the finished RNA",
+    "Making the four RNA nucleotides"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Adding a drug before and after a step begins is a standard way to find which step it blocks.",
+    "options": [
+     "Right: chains that were already long are finished, but no new ones get under way.",
+     "Then the chain begun in the first minute would not have been finished.",
+     "Then the first RNA would not have been counted as finished either.",
+     "The nucleotides are supplied in the tube."
+    ]
+   }
+  },
+  {
+   "id": "cel-bacterial-transcription-10",
+   "unit": "transcription-rna",
+   "topic": "bacterial-transcription",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the last row add to the experiment?",
+   "stimulus": "bacterial-transcription-s3",
+   "options": [
+    "It shows that the drug is too weak to work",
+    "It shows that most enzymes in the cell are able to resist this drug",
+    "It shows that the drug acts on RNA polymerase itself",
+    "It shows that a mutation can speed up the making of RNA"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A resistant mutant is strong evidence for a drug's target.",
+    "options": [
+     "The same dose stops the usual enzyme completely.",
+     "A single purified enzyme was tested.",
+     "Right: one change in this enzyme removes the effect, so the drug is not simply spoiling the DNA or the nucleotides.",
+     "The changed enzyme makes 10 RNAs, the same as the usual one."
+    ]
+   }
+  },
+  {
+   "id": "cel-bacterial-transcription-11",
+   "unit": "transcription-rna",
+   "topic": "bacterial-transcription",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Suppose a new RNA begins at each promoter every 60 seconds and takes 40 seconds to finish. The drug is added 150 seconds after the first RNA began. How many full RNAs per DNA are finished in the end?",
+   "stimulus": "bacterial-transcription-s3",
+   "why": {
+    "correct": "RNAs begin at 0, 60 and 120 seconds. The drug at 150 seconds blocks the next start at 180, but the third RNA is already long and is finished at 160 seconds. The total is 3."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      2,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "The third RNA had already begun at 120 seconds. The drug does not stop long chains."
+     },
+     {
+      "value": 4,
+      "why": "The fourth would begin at 180 seconds, after the drug was added."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-bacterial-transcription-12",
+   "unit": "transcription-rna",
+   "topic": "bacterial-transcription",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which row rules out the idea that rho simply cuts finished RNA?",
+   "stimulus": "bacterial-transcription-s4",
+   "options": [
+    "The row with nothing added",
+    "The row with rho and ATP from the start",
+    "The row with the ATP look-alike",
+    "The row with rho added after release"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Changing the order of addition separates \"stops early\" from \"cuts later\".",
+    "options": [
+     "It shows the full length, but rho is not there to cut.",
+     "Cutting or stopping would both give a shorter RNA here.",
+     "It shows a need for energy. A cutting enzyme could need energy too.",
+     "Right: rho and ATP meet the full RNA and leave it whole, so rho must act while the RNA is being made."
+    ]
+   }
+  },
+  {
+   "id": "cel-bacterial-transcription-13",
+   "unit": "transcription-rna",
+   "topic": "bacterial-transcription",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the look-alike of ATP show?",
+   "stimulus": "bacterial-transcription-s4",
+   "options": [
+    "That RNA polymerase stops when ATP runs out",
+    "That rho has to split ATP to end transcription",
+    "That rho is built into the new RNA",
+    "That ATP by itself shortens the RNA"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Look-alikes that bind but cannot be split are a common test for \"does this step use the energy?\"",
+    "options": [
+     "Full RNAs of 1,800 nucleotides were made in this tube.",
+     "Right: rho burns ATP to move along the RNA. With a look-alike that it cannot split, it does nothing.",
+     "The table says nothing of the kind, and rho is a protein.",
+     "ATP is one of the four building blocks in all the tubes, and it does not shorten RNA alone."
+    ]
+   }
+  },
+  {
+   "id": "cel-bacterial-transcription-14",
+   "unit": "transcription-rna",
+   "topic": "bacterial-transcription",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The gene has a mutation that removes the rho site at 1,100. What length do you expect with rho and ATP from the start?",
+   "stimulus": "bacterial-transcription-s4",
+   "options": [
+    "1,800 nucleotides",
+    "1,100 nucleotides",
+    "700 nucleotides",
+    "No RNA of any length"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Losing a stop signal gives a longer RNA, not a missing one.",
+    "options": [
+     "Right: without its loading site rho cannot catch the polymerase there, so copying goes on to the end.",
+     "That stop depends on the site that was removed.",
+     "That is the stretch between the two ends. RNA still begins at the promoter.",
+     "The promoter is intact, so transcription starts as before."
+    ]
+   }
+  },
+  {
+   "id": "cel-bacterial-transcription-15",
+   "unit": "transcription-rna",
+   "topic": "bacterial-transcription",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A template strand reads 3′-TACGGAT-5′. Complete the statement.",
+   "why": {
+    "correct": "The RNA looks like the coding strand with U in place of T."
+   },
+   "specific": {
+    "frame": "The RNA is ___. RNA polymerase reads the template in the ___ direction. The coding strand is ___.",
+    "slots": {
+     "a": {
+      "label": "RNA",
+      "options": [
+       "5′-AUGCCUA-3′",
+       "5′-TACGGAT-3′",
+       "5′-AUCCGUA-3′"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That copies the template letter by letter. Pair the bases instead: T with A, A with U.",
+       "2": "That is the right sequence written backward. The RNA begins opposite the 3′ end of the template."
+      }
+     },
+     "b": {
+      "label": "Direction",
+      "options": [
+       "3′ to 5′",
+       "5′ to 3′"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the direction in which the RNA grows. The two strands run opposite ways."
+      }
+     },
+     "c": {
+      "label": "Coding strand",
+      "options": [
+       "5′-ATGCCTA-3′",
+       "5′-AUGCCUA-3′",
+       "3′-TACGGAT-5′"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "DNA has T, not U.",
+       "2": "That is the template strand itself."
+      }
+     }
+    },
+    "model": "The RNA is 5′-AUGCCUA-3′. RNA polymerase reads the template 3′ to 5′. The coding strand is 5′-ATGCCTA-3′."
+   }
+  },
+  {
+   "id": "cel-bacterial-transcription-16",
+   "unit": "transcription-rna",
+   "topic": "bacterial-transcription",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "RNA polymerase moves at 50 nucleotides per second. How many seconds does it need for a gene of 2,400 base pairs?",
+   "why": {
+    "correct": "$\\frac{2400}{50} = 48$ seconds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      2400,
+      50
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        800,
+        50
+       ]
+      },
+      "why": "You divided the length by 3 first. RNA polymerase copies every base, not every third one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-bacterial-transcription-17",
+   "unit": "transcription-rna",
+   "topic": "bacterial-transcription",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about RNA polymerase in bacteria are right? Select all that apply.",
+   "options": [
+    "It needs a primer to begin a chain",
+    "It opens the DNA without a separate helicase",
+    "It proofreads as well as DNA polymerase does",
+    "It copies both strands of a gene in one pass"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "An RNA copy is used for minutes and then destroyed, so an error costs less than an error in DNA.",
+    "options": [
+     "Not right: that is DNA polymerase. RNA polymerase can join the first two nucleotides itself.",
+     "Right: the enzyme melts about 12 to 14 base pairs and carries the bubble along.",
+     "Not right: it makes about one error in 10<sup>4</sup> to 10<sup>5</sup> nucleotides, far more than replication.",
+     "Not right: one strand is the template at any one gene."
+    ]
+   }
+  },
+  {
+   "id": "cel-bacterial-transcription-18",
+   "unit": "transcription-rna",
+   "topic": "bacterial-transcription",
+   "type": "single",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "Many bacterial genes end with an inverted repeat rich in G and C, followed by a run of A in the template. How does this stop transcription?",
+   "options": [
+    "It is a binding site for sigma, which removes the enzyme",
+    "It codes for a protein that cuts the RNA",
+    "The RNA folds into a hairpin, and weak U–A pairs let go",
+    "It is a gap in the DNA where the enzyme falls off"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This kind of terminator needs no rho. The signal works after it has been copied into RNA.",
+    "options": [
+     "Sigma works at the promoter, at the start.",
+     "Nothing is translated from it. The RNA itself does the work.",
+     "Right: the hairpin disturbs the enzyme while only weak pairs hold the RNA to the DNA.",
+     "The DNA is whole. The signal is read as RNA."
+    ]
+   }
+  }
+ ]
+}
