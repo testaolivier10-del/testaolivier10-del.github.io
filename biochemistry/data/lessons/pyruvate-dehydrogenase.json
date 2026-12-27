@@ -1,0 +1,71 @@
+{
+ "topic": "pyruvate-dehydrogenase",
+ "hook": "Your cells push most of the carbon from glucose through one giant machine. In the bacterium <i>E. coli</i> it is bigger than a ribosome. It cuts one carbon off pyruvate, and in animals that cut can never be undone.",
+ "prereq": [
+  {
+   "q": "Glycolysis turns one glucose into what?",
+   "options": [
+    "Two pyruvates",
+    "One pyruvate and three CO<sub>2</sub>",
+    "Six CO<sub>2</sub>"
+   ],
+   "correct": 0,
+   "why": "No carbon is lost in glycolysis: six carbons become two times three.",
+   "review": "glycolysis-payoff"
+  },
+  {
+   "q": "What does TPP, made from the vitamin thiamine, help enzymes do?",
+   "options": [
+    "Cut the bond next to a C=O carbon",
+    "Add phosphate to a sugar",
+    "Move electrons to oxygen"
+   ],
+   "correct": 0,
+   "why": "TPP bonds to the C=O carbon and holds the electrons left behind.",
+   "review": "enzyme-vitamins"
+  }
+ ],
+ "figure": {
+  "figure": "pyruvate-dehydrogenase-arm",
+  "caption": "The end of the arm visits E1, E2 and E3 in turn. The intermediates never leave the complex."
+ },
+ "chain": [
+  {
+   "cause": "E1 removes CO<sub>2</sub> from pyruvate",
+   "effect": "two carbons are left, held by TPP"
+  },
+  {
+   "cause": "The two carbons move to lipoamide and are oxidized",
+   "effect": "the arm now carries an acetyl group"
+  },
+  {
+   "cause": "E2 moves the acetyl group to CoA",
+   "effect": "acetyl-CoA leaves, and the arm is left reduced"
+  },
+  {
+   "cause": "E3 takes the electrons through FAD to NAD<sup>+</sup>",
+   "effect": "the arm is reset, and NADH leaves"
+  }
+ ],
+ "ideas": [
+  "<b>Overall:</b> pyruvate + CoA + NAD<sup>+</sup> → acetyl-CoA + CO<sub>2</sub> + NADH.",
+  "<b>Five coenzymes:</b> TPP, lipoamide and FAD stay bound. CoA and NAD<sup>+</sup> come and go.",
+  "<b>Carbons:</b> glucose C3 and C4 leave as CO<sub>2</sub>. C2 and C5 become the C=O of acetyl. C1 and C6 become its CH<sub>3</sub>.",
+  "<b>One way:</b> Δ<i>G</i>°′ is −33.4 kJ/mol. Animals cannot turn acetyl-CoA back into pyruvate."
+ ],
+ "misconception": {
+  "wrong": "The CO<sub>2</sub> comes from the acetyl group.",
+  "right": "It comes from the carboxylate of pyruvate. The acetyl group is what is left, and both of its carbons go on."
+ },
+ "check": [
+  "bch-pyruvate-dehydrogenase-1",
+  "bch-pyruvate-dehydrogenase-2",
+  "bch-pyruvate-dehydrogenase-3",
+  "bch-pyruvate-dehydrogenase-6",
+  "bch-pyruvate-dehydrogenase-7",
+  "bch-pyruvate-dehydrogenase-10",
+  "bch-pyruvate-dehydrogenase-11",
+  "bch-pyruvate-dehydrogenase-17"
+ ],
+ "summary": "The pyruvate dehydrogenase complex links glycolysis to the citric acid cycle. E1 removes CO<sub>2</sub>, E2 makes acetyl-CoA, and E3 resets the lipoamide and makes NADH. The arm keeps the intermediates inside, and the large drop in free energy makes the step irreversible."
+}
