@@ -529,6 +529,28 @@
      "Both graphs have the same shape, so they have the same length."
     ]
    }
+  },
+  {
+   "id": "cbc-arc-length-17",
+   "type": "numeric",
+   "unit": "unit-8",
+   "topic": "arc-length",
+   "practice": "1.E",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Find the exact length of $y = \\frac{x^3}{6} + \\frac{1}{2x}$ from $x = 1$ to $x = 2$.",
+   "numeric": {
+    "answer": "17/12",
+    "mistakes": [
+     {
+      "value": "11/12",
+      "why": "That is $y(2) - y(1)$, the change in height. The length integrates $\\sqrt{1 + (y')^2}$."
+     }
+    ]
+   },
+   "why": {
+    "correct": "$y' = \\frac{x^2}{2} - \\frac{1}{2x^2}$, and $1 + (y')^2 = \\left(\\frac{x^2}{2} + \\frac{1}{2x^2}\\right)^2$. So $L = \\int_1^2 \\left(\\frac{x^2}{2} + \\frac{1}{2x^2}\\right)dx = \\left(\\frac{x^3}{6} - \\frac{1}{2x}\\right)\\Big|_1^2 = \\frac{13}{12} + \\frac{1}{3} = \\frac{17}{12}$."
+   }
   }
  ]
 }

@@ -572,6 +572,45 @@
      "Energy does not become matter in living things."
     ]
    }
+  },
+  {
+   "id": "env-energy-flow-17",
+   "type": "numeric",
+   "unit": "unit-1",
+   "topic": "energy-flow",
+   "practice": "6.C",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A field has 60,000 kcal of producers. Efficiency is 10% from producers to insects, but only 5% from insects to birds. How many kcal reach the birds?",
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        60000,
+        0.1
+       ]
+      },
+      0.05
+     ]
+    },
+    "unit": "kcal",
+    "mistakes": [
+     {
+      "value": 600,
+      "why": "That uses 10% for both steps. The second step is 5%."
+     },
+     {
+      "value": 9000,
+      "why": "That adds the percents. Each transfer multiplies: 0.10, then 0.05."
+     }
+    ]
+   },
+   "why": {
+    "correct": "60,000 × 0.10 = 6,000 kcal in insects; 6,000 × 0.05 = 300 kcal in birds."
+   }
   }
  ]
 }

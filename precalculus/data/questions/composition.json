@@ -642,6 +642,32 @@
    "why": {
     "correct": "$f(g(x)) = 3x + 4$ and $g(f(x)) = 3(x + 4) = 3x + 12$. The difference is $3x + 4 - 3x - 12 = -8$."
    }
+  },
+  {
+   "id": "pcalc-composition-19",
+   "type": "single",
+   "unit": "unit-2",
+   "topic": "composition",
+   "practice": "2.A",
+   "level": "analyze",
+   "diff": 3,
+   "q": "$f(x) = \\sqrt{x - 1}$ and $g(x) = \\frac{6}{x}$. What is the domain of $f(g(x))$?",
+   "options": [
+    "$x \\ge 6$",
+    "$x \\le 6$, $x \\ne 0$",
+    "$x \\ge 1$",
+    "$0 < x \\le 6$"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "$f(g(x)) = \\sqrt{\\frac{6}{x} - 1}$ needs $\\frac{6}{x} \\ge 1$. That fails for negative $x$, and for positive $x$ it means $x \\le 6$.",
+    "options": [
+     "For $x > 6$, $\\frac{6}{x} < 1$, so $\\frac{6}{x} - 1$ is negative.",
+     "Negative $x$ makes $\\frac{6}{x}$ negative, and the square root is then undefined.",
+     "This is the domain of $f$ alone. Its input here is $g(x)$, not $x$.",
+     "Correct: $\\frac{6}{x} \\ge 1$ needs a positive $x$ of at most 6."
+    ]
+   }
   }
  ]
 }

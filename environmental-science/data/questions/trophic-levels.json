@@ -491,6 +491,45 @@
      "A hawk is a carnivore, a consumer near the top."
     ]
    }
+  },
+  {
+   "id": "env-trophic-levels-17",
+   "type": "numeric",
+   "unit": "unit-1",
+   "topic": "trophic-levels",
+   "practice": "1.B",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A person needs 800,000 kcal a year. If 10% of the energy passes to the next level, how many more kcal of grain must be grown if the person eats only grain-fed beef instead of only grain?",
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        800000,
+        0.1
+       ]
+      },
+      800000
+     ]
+    },
+    "unit": "kcal",
+    "mistakes": [
+     {
+      "value": 8000000,
+      "why": "That is all the grain needed for beef. Subtract the 800,000 kcal needed anyway."
+     },
+     {
+      "value": 720000,
+      "why": "Eating one level higher needs 10 times the grain, not 90% of it."
+     }
+    ]
+   },
+   "why": {
+    "correct": "Beef: 800,000 ÷ 0.10 = 8,000,000 kcal of grain. Grain directly: 800,000 kcal. The extra is 7,200,000 kcal."
+   }
   }
  ]
 }

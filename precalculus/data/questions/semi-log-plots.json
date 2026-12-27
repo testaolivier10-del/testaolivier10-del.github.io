@@ -516,6 +516,32 @@
      "If $Q$ starts much higher, it can stay above $P$ for a while."
     ]
    }
+  },
+  {
+   "id": "pcalc-semi-log-plots-18",
+   "type": "numeric",
+   "unit": "unit-2",
+   "topic": "semi-log-plots",
+   "practice": "1.C",
+   "level": "analyze",
+   "diff": 3,
+   "q": "On a semi-log plot of $\\log_{10} y$ against $x$, the data lie on a line through $(0, 1)$ and $(2, 3)$. What is $y$ when $x = 4$?",
+   "numeric": {
+    "answer": 100000,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "5 is $\\log_{10} y$. Raise 10 to that power to get $y$."
+     },
+     {
+      "value": 10000,
+      "why": "Add the intercept: $\\log_{10} y = 4 + 1$."
+     }
+    ]
+   },
+   "why": {
+    "correct": "The slope is 1 and the intercept is 1, so $\\log_{10} y = x + 1$. At $x = 4$, $\\log_{10} y = 5$ and $y = 10^5 = 100{,}000$."
+   }
   }
  ]
 }

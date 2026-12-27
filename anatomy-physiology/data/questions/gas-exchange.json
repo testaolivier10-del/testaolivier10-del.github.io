@@ -572,5 +572,37 @@
         "Even healthy lungs are uneven; this is part of why arterial PO2 sits a little below alveolar PO2."
       ]
     }
+  },
+  {
+    "id": "anp-gas-exchange-22",
+    "type": "predict",
+    "level": "analyze",
+    "diff": 3,
+    "core": [
+      "gradients",
+      "homeostasis"
+    ],
+    "predictLevel": 3,
+    "q": "A blood clot blocks the artery to one part of a lung, but air still reaches it. Predict how each quantity changes in the alveoli of that part.",
+    "variables": [
+      {
+        "name": "Partial pressure of oxygen",
+        "answer": "up",
+        "why": "No blood arrives to take oxygen away, so it stays near the level of moist inhaled air."
+      },
+      {
+        "name": "Partial pressure of carbon dioxide",
+        "answer": "down",
+        "why": "No blood arrives to deliver carbon dioxide."
+      },
+      {
+        "name": "Amount of oxygen entering the blood there",
+        "answer": "down",
+        "why": "Gas can only pass into blood that is flowing by."
+      }
+    ],
+    "why": {
+      "correct": "Gas exchange needs both air and blood flow. Alveoli with air but no blood become dead space: their gas looks like inhaled air and does no work."
+    }
   }
 ]

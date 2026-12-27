@@ -550,6 +550,33 @@
     "They did equally well, since both scored above the mean"
    ],
    "correct": 1
+  },
+  {
+   "id": "stat-normal-distribution-17",
+   "type": "numeric",
+   "unit": "unit-2",
+   "topic": "normal-distribution",
+   "practice": "3.C",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Battery lives are approximately normal with a standard deviation of 5 hours. 97.5% of batteries last longer than 30 hours. Using the empirical rule, what is the mean life, in hours?",
+   "numeric": {
+    "answer": 40,
+    "kind": "stat",
+    "mistakes": [
+     {
+      "value": 35,
+      "why": "One standard deviation below the mean leaves about 16% below, not 2.5%."
+     },
+     {
+      "value": 20,
+      "why": "Most batteries last longer than 30 hours, so the mean is above 30, not below it."
+     }
+    ]
+   },
+   "why": {
+    "correct": "If 97.5% are above 30, then 2.5% are below it. The empirical rule puts 2.5% more than 2 standard deviations below the mean, so the mean is $30 + 2(5) = 40$ hours."
+   }
   }
  ]
 }

@@ -539,6 +539,35 @@
      "A smaller mass shortens the period."
     ]
    }
+  },
+  {
+   "id": "phys-shm-period-17",
+   "type": "numeric",
+   "unit": "unit-7",
+   "topic": "shm-period",
+   "practice": "2.A",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A 0.50 kg block on a spring oscillates with a period of 1.0 s. How many kilograms must be added so that the period becomes 2.0 s?",
+   "numeric": {
+    "answer": 1.5,
+    "tol": 0.05,
+    "unit": "kg",
+    "sigfigs": 2,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "Value: that is the new total mass. Subtract the 0.50 kg already there."
+     },
+     {
+      "value": 0.5,
+      "why": "Value: doubling the mass multiplies the period by only about 1.4."
+     }
+    ]
+   },
+   "why": {
+    "correct": "The period grows with the square root of the mass, so doubling it takes 4 times the mass: 2.0 kg. Add 2.0 − 0.50 = 1.5 kg."
+   }
   }
  ]
 }

@@ -507,6 +507,32 @@
      "That is pages per dollar. Cost per page puts the cost on top."
     ]
    }
+  },
+  {
+   "id": "pcalc-model-construction-17",
+   "type": "numeric",
+   "unit": "unit-1",
+   "topic": "model-construction",
+   "practice": "1.C",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The time to empty a pool is inversely proportional to the number of equal pumps. Six pumps take 10 hours. All six run for 4 hours, and then two break. How many more hours do the remaining pumps need?",
+   "numeric": {
+    "answer": 9,
+    "mistakes": [
+     {
+      "value": 15,
+      "why": "That is the time for four pumps to do the whole job. The first 24 pump-hours are already done."
+     },
+     {
+      "value": 6,
+      "why": "That is the time left if all six pumps kept running."
+     }
+    ]
+   },
+   "why": {
+    "correct": "The job takes $6 \\cdot 10 = 60$ pump-hours. After 4 hours, $24$ are done and $36$ remain. Four pumps need $\\frac{36}{4} = 9$ hours."
+   }
   }
  ]
 }

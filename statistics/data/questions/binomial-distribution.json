@@ -553,6 +553,33 @@
     "The coin is fair, since the result is possible for a fair coin"
    ],
    "correct": 2
+  },
+  {
+   "id": "stat-binomial-distribution-18",
+   "type": "numeric",
+   "unit": "unit-2",
+   "topic": "binomial-distribution",
+   "practice": "3.C",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A quiz has 5 true or false questions. A student guesses on every one. What is the probability of getting at least 4 right? Give your answer to four decimal places.",
+   "numeric": {
+    "answer": 0.1875,
+    "kind": "prob",
+    "mistakes": [
+     {
+      "value": 0.15625,
+      "why": "That is exactly 4 right. At least 4 includes 5 right as well."
+     },
+     {
+      "value": 0.96875,
+      "why": "That is at most 4 right. Add the chances of 4 and 5."
+     }
+    ]
+   },
+   "why": {
+    "correct": "$X$ is binomial with $n = 5$, $p = 0.5$. $P(X \\ge 4) = P(4) + P(5) = 5(0.5)^5 + (0.5)^5 = \\frac{6}{32} = 0.1875$."
+   }
   }
  ]
 }

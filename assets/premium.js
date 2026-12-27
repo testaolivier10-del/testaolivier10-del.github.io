@@ -85,7 +85,7 @@
         'Your progress, XP, streak and weak topics',
       ],
       premium: [
-        'The full 2,093-question bank, unlimited', // count:nremt
+        'The full 2,113-question bank, unlimited', // count:nremt
         'Unlimited timed and adaptive exams',
         'Unlimited missed-question review and spaced repetition',
         'Readiness score and domain breakdowns',
@@ -122,7 +122,7 @@
       ],
       premium: [
         'Every interactive lesson and mechanism walkthrough',
-        'The full 3,675-question bank, unlimited practice and review', // count:ochem
+        'The full 3,698-question bank, unlimited practice and review', // count:ochem
         'Unlimited exams',
         'Mastery dashboard and gap detection',
         'All nine interactive tools',
@@ -156,7 +156,7 @@
       ],
       premium: [
         'Every interactive lesson',
-        'The full 3,321-question bank, unlimited practice and review', // count:anp
+        'The full 3,336-question bank, unlimited practice and review', // count:anp
         'Unlimited exams',
         'All the interactive tools, including the lab practical',
         'Detailed dashboard analytics',

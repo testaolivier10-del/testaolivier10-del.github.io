@@ -945,6 +945,63 @@
     "Add (observed − expected)² / expected over the three classes",
     "Compare the sum with 3.841, the critical value for 1 degree of freedom"
    ]
+  },
+  {
+   "id": "gen-hardy-weinberg-genetics-22",
+   "type": "numeric",
+   "unit": "population-quantitative",
+   "topic": "hardy-weinberg-genetics",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A recessive condition affects 1 in 2,500 people in a population at Hardy-Weinberg equilibrium. An unaffected woman with no family history has a child with a man who has the condition. What is the approximate probability that the child is affected? Give three decimal places.",
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            0.98
+           ]
+          },
+          0.02
+         ]
+        },
+        {
+         "fn": "sub",
+         "args": [
+          1,
+          0.0004
+         ]
+        }
+       ]
+      },
+      0.5
+     ]
+    },
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "value": 0.0392,
+      "why": "That is the chance that she is a carrier. She passes on the allele only half the time."
+     },
+     {
+      "value": 0.0004,
+      "why": "That is the population's risk. This father is affected, so the risk is much higher."
+     }
+    ]
+   },
+   "why": {
+    "correct": "$q = \\sqrt{\\frac{1}{2500}} = 0.02$. She is a carrier with probability $\\frac{2pq}{1 - q^2} \\approx 0.0392$. A carrier passes on the allele half the time, and he always does: $0.0392 \\times \\frac{1}{2} \\approx 0.020$."
+   }
   }
  ]
 }

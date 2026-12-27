@@ -556,6 +556,35 @@
    "why": {
     "correct": "With no net force, mv is constant. As the puck approaches, r falls while sin θ rises, and their product r sin θ stays equal to the fixed distance d, so L = mvd about P stays the same."
    }
+  },
+  {
+   "id": "phys-angular-momentum-17",
+   "type": "numeric",
+   "unit": "unit-6",
+   "topic": "angular-momentum",
+   "practice": "2.B",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A 2.0 kg ball moves in a straight line at 3.0 m/s. The line passes 0.50 m from point P at its closest. What is the ball's angular momentum about P when it is 5.0 m from P, in kg·m²/s?",
+   "numeric": {
+    "answer": 3.0,
+    "tol": 0.05,
+    "unit": "kg·m²/s",
+    "sigfigs": 2,
+    "mistakes": [
+     {
+      "value": 30,
+      "why": "Value: that uses the 5.0 m distance. Only the perpendicular distance to the line, 0.50 m, counts."
+     },
+     {
+      "value": 6,
+      "why": "Value: that is the linear momentum. Multiply by the perpendicular distance of 0.50 m."
+     }
+    ]
+   },
+   "why": {
+    "correct": "L = mv × (perpendicular distance from P to the line of motion) = 2.0 kg × 3.0 m/s × 0.50 m = 3.0 kg·m²/s. It stays the same all along the line."
+   }
   }
  ]
 }

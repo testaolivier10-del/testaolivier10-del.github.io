@@ -540,6 +540,32 @@
    "why": {
     "correct": "At $t = 0$: $\\frac{dV}{dt} = 20 - 2\\sqrt{25} = 10$ liters per minute, so $V(0.5) \\approx 25 + 10(0.5) = 30$ liters."
    }
+  },
+  {
+   "id": "cbc-eulers-method-17",
+   "type": "numeric",
+   "unit": "unit-7",
+   "topic": "eulers-method",
+   "practice": "1.E",
+   "level": "analyze",
+   "diff": 3,
+   "q": "$\\frac{dy}{dx} = x + y$ with $y(0) = 1$. Use Euler's method with two steps of size 0.5 to approximate $y(1)$.",
+   "numeric": {
+    "answer": 2.5,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "The slope changes. At $(0.5, 1.5)$ it is 2, not 1."
+     },
+     {
+      "value": 2.25,
+      "why": "The second slope uses the new $x$ as well: $0.5 + 1.5 = 2$, not 1.5."
+     }
+    ]
+   },
+   "why": {
+    "correct": "Step 1: slope $0 + 1 = 1$, so $y(0.5) \\approx 1.5$. Step 2: slope $0.5 + 1.5 = 2$, so $y(1) \\approx 1.5 + 0.5 \\cdot 2 = 2.5$."
+   }
   }
  ]
 }

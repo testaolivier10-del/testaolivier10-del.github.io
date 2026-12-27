@@ -441,6 +441,32 @@
      "This charges 40 dollars per hour and 65 dollars once, the reverse of the description."
     ]
    }
+  },
+  {
+   "id": "pcalc-alg-lines-17",
+   "type": "numeric",
+   "unit": "skills-algebra",
+   "topic": "alg-lines",
+   "practice": "1.A",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Line $L$ passes through $(2, 7)$ and is perpendicular to $y = \\frac{1}{3}x + 4$. Where does $L$ cross the $x$-axis? Give the $x$-value.",
+   "numeric": {
+    "answer": "13/3",
+    "mistakes": [
+     {
+      "value": 13,
+      "why": "That is the $y$-intercept. Set $y = 0$ and solve for $x$."
+     },
+     {
+      "value": -19,
+      "why": "That uses the slope $\\frac{1}{3}$ of a parallel line. A perpendicular line has slope $-3$."
+     }
+    ]
+   },
+   "why": {
+    "correct": "The slope of $L$ is $-3$: $y - 7 = -3(x - 2)$, so $y = -3x + 13$. Setting $y = 0$ gives $x = \\frac{13}{3}$."
+   }
   }
  ]
 }

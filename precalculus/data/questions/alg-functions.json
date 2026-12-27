@@ -491,6 +491,32 @@
      "The numerator is $0$ at $x = 4$ and the denominator there is $5$."
     ]
    }
+  },
+  {
+   "id": "pcalc-alg-functions-17",
+   "type": "numeric",
+   "unit": "skills-algebra",
+   "topic": "alg-functions",
+   "practice": "2.A",
+   "level": "analyze",
+   "diff": 3,
+   "q": "$f(x) = 3x - 5$ and $f(g(x)) = 6x + 1$ for all $x$. Find $g(4)$.",
+   "numeric": {
+    "answer": 10,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "That is $f(g(4))$. Undo $f$: solve $3g(4) - 5 = 25$."
+     },
+     {
+      "value": 70,
+      "why": "That is $f(25)$. You need the input that gives 25, not the output from 25."
+     }
+    ]
+   },
+   "why": {
+    "correct": "$f(g(4)) = 6(4) + 1 = 25$. So $3g(4) - 5 = 25$ and $g(4) = 10$."
+   }
   }
  ]
 }

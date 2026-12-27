@@ -562,6 +562,51 @@
      "That is about timing the sale, not about services the price ignores."
     ]
    }
+  },
+  {
+   "id": "env-ecosystem-services-17",
+   "type": "numeric",
+   "unit": "unit-2",
+   "topic": "ecosystem-services",
+   "practice": "6.C",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A city can restore a wetland for 8 million dollars that filters water for 20 years, or build a plant for 30 million dollars that costs 1.5 million dollars a year to run. How many dollars does the wetland save over 20 years? (Ignore other costs.)",
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        30000000,
+        {
+         "fn": "mul",
+         "args": [
+          1500000,
+          20
+         ]
+        }
+       ]
+      },
+      8000000
+     ]
+    },
+    "unit": "dollars",
+    "mistakes": [
+     {
+      "value": 22000000,
+      "why": "That leaves out the plant's running costs: 1.5 million × 20 = 30 million dollars more."
+     },
+     {
+      "value": 60000000,
+      "why": "60 million dollars is the plant's total cost. Subtract the 8 million dollars for the wetland."
+     }
+    ]
+   },
+   "why": {
+    "correct": "Plant: 30 + 1.5 × 20 = 60 million dollars. Wetland: 8 million dollars. The saving is 52 million dollars, or 52,000,000, a measure of the wetland's regulating service."
+   }
   }
  ]
 }

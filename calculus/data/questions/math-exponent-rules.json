@@ -424,6 +424,43 @@
      "$x^{5 - 2} \\cdot x^{-3} = x^{3 - 3} = x^0 = 1$ for every $x \\ne 0$."
     ]
    }
+  },
+  {
+   "id": "calc-math-exponent-rules-17",
+   "type": "expr",
+   "unit": "skills-math",
+   "topic": "math-exponent-rules",
+   "practice": "1.E",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Write $\\frac{(x^3)^2 \\cdot \\sqrt{x}}{x^4 \\cdot x^{-1}}$ as a single power of $x$, for $x > 0$.",
+   "expr": {
+    "answer": "x^(7/2)",
+    "vars": [
+     "x"
+    ],
+    "domain": [
+     0.5,
+     4
+    ],
+    "mistakes": [
+     {
+      "expr": "x^(3/2)",
+      "why": "The bottom is $x^{4 + (-1)} = x^3$, not $x^5$."
+     },
+     {
+      "expr": "x^(5/2)",
+      "why": "$(x^3)^2 = x^6$: multiply the exponents, do not add them."
+     },
+     {
+      "expr": "x^4",
+      "why": "$\\sqrt{x} = x^{1/2}$, not $x^1$."
+     }
+    ]
+   },
+   "why": {
+    "correct": "Top: $x^6 \\cdot x^{1/2} = x^{13/2}$. Bottom: $x^{4 - 1} = x^3$. So the quotient is $x^{13/2 - 3} = x^{7/2}$."
+   }
   }
  ]
 }

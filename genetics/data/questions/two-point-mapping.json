@@ -768,6 +768,69 @@
      "Right: zero recombinants in 40 fits any short distance."
     ]
    }
+  },
+  {
+   "id": "gen-two-point-mapping-21",
+   "type": "numeric",
+   "unit": "linkage-mapping",
+   "topic": "two-point-mapping",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a testcross with two linked genes, the offspring are 410 and 390 of the parental types and 95 and 105 of the recombinant types. How many map units separate the genes?",
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          95,
+          105
+         ]
+        },
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "add",
+           "args": [
+            {
+             "fn": "add",
+             "args": [
+              410,
+              390
+             ]
+            },
+            95
+           ]
+          },
+          105
+         ]
+        }
+       ]
+      },
+      100
+     ]
+    },
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "That divides by the parental types. Divide by all the offspring."
+     },
+     {
+      "value": 80,
+      "why": "That is the percent of parental types. Map distance counts recombinants."
+     }
+    ]
+   },
+   "why": {
+    "correct": "Recombinants: $95 + 105 = 200$. Total: $1000$. $\\frac{200}{1000} \\times 100 = 20$ map units."
+   }
   }
  ]
 }

@@ -520,6 +520,45 @@
      "That is $7.5 \\times 10^{-2}$: one place too few."
     ]
    }
+  },
+  {
+   "id": "env-math-sci-notation-17",
+   "type": "numeric",
+   "unit": "skills-math",
+   "topic": "math-sci-notation",
+   "practice": "6.C",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A country of 3.2 × 10⁸ people throws away 2 kg of trash per person each day. How many kilograms is that in one year of 365 days?",
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        320000000,
+        2
+       ]
+      },
+      365
+     ]
+    },
+    "unit": "kg",
+    "mistakes": [
+     {
+      "value": 640000000,
+      "why": "That is one day's trash. Multiply by 365 days for the year."
+     },
+     {
+      "value": 116800000000,
+      "why": "Include the 2 kg that each person throws away."
+     }
+    ]
+   },
+   "why": {
+    "correct": "(3.2 × 10⁸)(2)(365) = 2,336 × 10⁸ = 2.336 × 10¹¹ kg."
+   }
   }
  ]
 }

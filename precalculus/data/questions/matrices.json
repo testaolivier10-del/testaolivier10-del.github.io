@@ -476,6 +476,32 @@
    "why": {
     "correct": "First make sure the product exists, then pair a row with a column, multiply pairwise and add."
    }
+  },
+  {
+   "id": "pcalc-matrices-17",
+   "type": "single",
+   "unit": "unit-4",
+   "topic": "matrices",
+   "practice": "1.A",
+   "level": "analyze",
+   "diff": 3,
+   "q": "$A$ is a $2 \\times 3$ matrix, $B$ is $3 \\times 2$ and $C$ is $2 \\times 2$. Which expression is defined?",
+   "options": [
+    "$BA + C$",
+    "$A + B$",
+    "$AC$",
+    "$AB + C$"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A product needs the inner dimensions to match, and the outer ones give its size: $(2 \\times 3)(3 \\times 2) = 2 \\times 2$. A sum needs matching sizes.",
+    "options": [
+     "$BA$ is $3 \\times 3$, which cannot be added to a $2 \\times 2$ matrix.",
+     "Addition needs equal dimensions, and $2 \\times 3$ is not $3 \\times 2$.",
+     "$A$ has 3 columns but $C$ has 2 rows, so the product is undefined.",
+     "Correct: $AB$ is $2 \\times 2$, the same size as $C$."
+    ]
+   }
   }
  ]
 }
