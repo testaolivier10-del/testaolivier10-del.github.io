@@ -1,0 +1,231 @@
+{
+ "id": "frq-actual-free-energy-loading-a-sugar",
+ "type": "problem",
+ "points": 10,
+ "title": "Loading a sugar in a bacterium",
+ "units": [
+  "bioenergetics"
+ ],
+ "topics": [
+  "free-energy",
+  "actual-free-energy",
+  "atp-coupling",
+  "metabolic-control"
+ ],
+ "practices": [
+  "1",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A sugar gets its phosphate",
+  "invented": true,
+  "text": "A bacterium takes in a rare sugar, L, and turns it into its phosphate, L-P. For L + P<sub>i</sub> → L-P, Δ<i>G</i>°′ = +16.0 kJ/mol. For ATP + H<sub>2</sub>O → ADP + P<sub>i</sub>, Δ<i>G</i>°′ = −30.5 kJ/mol. The cell is at 37 °C, where <i>RT</i> = 2.58 kJ/mol. Use the standard values at this temperature.",
+  "table": {
+   "caption": "Concentrations in the cell (invented data for practice)",
+   "cols": [
+    "Compound",
+    "Concentration (mM)"
+   ],
+   "rows": [
+    [
+     "L",
+     "0.50"
+    ],
+    [
+     "L-P",
+     "2.0"
+    ],
+    [
+     "P<sub>i</sub>",
+     "4.0"
+    ],
+    [
+     "ATP/ADP (ratio)",
+     "100"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "Suppose the cell used P<sub>i</sub> and no ATP. What is the highest L-P it could reach at equilibrium with the L and P<sub>i</sub> in the table? Give the answer in nM.",
+   "rubric": [
+    {
+     "point": "<i>K</i>′<sub>eq</sub> = e<sup>−16.0/2.58</sup> = 2.0 × 10<sup>−3</sup> per M.",
+     "accept": [
+      "0.0020"
+     ]
+    },
+    {
+     "point": "Uses M: L-P = <i>K</i>′<sub>eq</sub> × [L][P<sub>i</sub>].",
+     "accept": [
+      "5.0 × 10−4 M times 4.0 × 10−3 M"
+     ]
+    },
+    {
+     "point": "About 4 nM.",
+     "accept": [
+      "4.0 × 10−9 M"
+     ]
+    }
+   ],
+   "sample": "$K'_{eq} = e^{-16.0/2.58} = 2.0 \\times 10^{-3}$ per M. Then $[LP] = (2.0 \\times 10^{-3})(5.0 \\times 10^{-4})(4.0 \\times 10^{-3}) = 4.0 \\times 10^{-9}$ M, or 4 nM. The cell has 2.0 mM, so it cannot use this reaction.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       1000000000.0,
+       {
+        "fn": "keq",
+        "args": [
+         16,
+         310.15
+        ]
+       },
+       0.0005,
+       0.004
+      ]
+     },
+     "prob": false,
+     "unit": "nM",
+     "askUnit": false,
+     "tol": 0.15,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         1000000000.0,
+         {
+          "fn": "keq",
+          "args": [
+           -16,
+           310.15
+          ]
+         },
+         0.0005,
+         0.004
+        ]
+       },
+       "why": "The standard value is positive, so the constant is below 1."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "The real enzyme moves the phosphate from ATP to L. Write this reaction and find its Δ<i>G</i>°′.",
+   "rubric": [
+    {
+     "point": "L + ATP → L-P + ADP.",
+     "accept": [
+      "the same reaction in words"
+     ]
+    },
+    {
+     "point": "+16.0 − 30.5 = −14.5 kJ/mol.",
+     "accept": [
+      "−14.5"
+     ]
+    }
+   ],
+   "sample": "L + ATP → L-P + ADP. $\\Delta G^{\\circ\\prime} = 16.0 - 30.5 = -14.5$ kJ/mol."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Find the actual Δ<i>G</i> of the coupled reaction in this cell.",
+   "rubric": [
+    {
+     "point": "<i>Q</i> = (2.0/0.50) × (1/100) = 0.040.",
+     "accept": [
+      "4 divided by 100"
+     ]
+    },
+    {
+     "point": "Δ<i>G</i> = −14.5 + 2.58 ln(0.040) = −22.8 kJ/mol.",
+     "accept": [
+      "about −23"
+     ]
+    }
+   ],
+   "sample": "$Q = \\frac{2.0}{0.50} \\times \\frac{1}{100} = 0.040$. $\\Delta G = -14.5 + 2.58 \\ln(0.040) = -14.5 - 8.3 = -22.8$ kJ/mol.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "dG",
+      "args": [
+       -14.5,
+       0.04,
+       310.15
+      ]
+     },
+     "prob": false,
+     "unit": "kJ/mol",
+     "askUnit": false,
+     "tol": 0.3,
+     "mistakes": [
+      {
+       "value": -14.5,
+       "why": "That is the standard value. Add RT ln Q."
+      },
+      {
+       "from": {
+        "fn": "dG",
+        "args": [
+         -14.5,
+         400,
+         310.15
+        ]
+       },
+       "why": "ADP is a product, so ATP/ADP of 100 divides Q by 100."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Is this step a good candidate for control of the path that uses L? Explain, and describe one experiment that would test it.",
+   "rubric": [
+    {
+     "point": "Yes: it is far from equilibrium, so it runs one way, and the amount of active enzyme can set the flow.",
+     "accept": [
+      "strongly negative actual ΔG"
+     ]
+    },
+    {
+     "point": "Experiment: change the amount or activity of the enzyme and measure the flux.",
+     "accept": [
+      "overexpress the enzyme and see whether flux rises"
+     ]
+    }
+   ],
+   "sample": "It is a good candidate. Δ<i>G</i> is −22.8 kJ/mol, so the step is far from equilibrium and its enzyme can limit the flow. To test it, make cells with twice as much of the enzyme and measure the flux. If the flux rises clearly, the step has control."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "A classmate says: \"ATP makes Δ<i>G</i>°′ of L + P<sub>i</sub> → L-P negative.\" Correct the statement.",
+   "rubric": [
+    {
+     "point": "That Δ<i>G</i>°′ is a constant and stays +16.0. ATP takes part in a different reaction that shares the phosphate.",
+     "accept": [
+      "the coupled reaction is a different reaction"
+     ]
+    }
+   ],
+   "sample": "Δ<i>G</i>°′ of L + P<sub>i</sub> → L-P stays +16.0 kJ/mol. The enzyme runs another reaction, L + ATP → L-P + ADP, whose Δ<i>G</i>°′ is −14.5 kJ/mol."
+  }
+ ]
+}

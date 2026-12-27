@@ -1,0 +1,663 @@
+{
+ "stimuli": {
+  "metabolic-control-s1": {
+   "kind": "quantitative",
+   "title": "Four enzymes, one path",
+   "text": "A path A → B → C → D → P has four enzymes. In four separate experiments, cells make twice as much of one enzyme.",
+   "invented": true,
+   "table": {
+    "caption": "Which enzyme sets the flow? (invented data for practice)",
+    "cols": [
+     "Enzyme",
+     "Actual Δ<i>G</i> in the cell (kJ/mol)",
+     "Flux with twice as much enzyme (% of before)"
+    ],
+    "rows": [
+     [
+      "1 (A → B)",
+      "−1.2",
+      "102"
+     ],
+     [
+      "2 (B → C)",
+      "−24",
+      "180"
+     ],
+     [
+      "3 (C → D)",
+      "−0.6",
+      "100"
+     ],
+     [
+      "4 (D → P)",
+      "−15",
+      "112"
+     ]
+    ]
+   }
+  },
+  "metabolic-control-s2": {
+   "kind": "quantitative",
+   "title": "A small fall in ATP",
+   "text": "An enzyme keeps 2 ADP ⇌ ATP + AMP at equilibrium. For this cell, take the equilibrium constant as 1.0. The total of the three is 5.0 mM.",
+   "invented": true,
+   "table": {
+    "caption": "Adenine nucleotides (calculated for practice) (invented data for practice)",
+    "cols": [
+     "State",
+     "ATP (mM)",
+     "ADP (mM)",
+     "AMP (mM)"
+    ],
+    "rows": [
+     [
+      "Rest",
+      "4.80",
+      "0.192",
+      "0.0077"
+     ],
+     [
+      "After hard work",
+      "4.00",
+      "0.828",
+      "0.171"
+     ]
+    ]
+   }
+  },
+  "metabolic-control-s3": {
+   "kind": "quantitative",
+   "title": "Two enzymes that work against each other",
+   "text": "One enzyme turns F into G. Another, by a different reaction, turns G back into F. Each round trip costs one ATP. A signal acts on both enzymes at once.",
+   "invented": true,
+   "table": {
+    "caption": "A pair of opposite reactions (invented data for practice)",
+    "cols": [
+     "State",
+     "F → G (units per min)",
+     "G → F (units per min)"
+    ],
+    "rows": [
+     [
+      "At rest",
+      "105",
+      "100"
+     ],
+     [
+      "With the signal",
+      "126",
+      "80"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-metabolic-control-1",
+   "unit": "bioenergetics",
+   "topic": "metabolic-control",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which step of a path do cells most often control?",
+   "options": [
+    "The step that has the most enzyme present",
+    "The last step, just before the end product",
+    "An early step far from equilibrium",
+    "A step that is close to its equilibrium"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The first step that leads only to this product is called the committed step.",
+    "options": [
+     "Such a step is usually near equilibrium, with activity to spare.",
+     "Stopping there would let all the intermediates pile up.",
+     "Right: it sets the flow, and stopping it early wastes nothing.",
+     "It simply follows the concentrations on both sides."
+    ]
+   }
+  },
+  {
+   "id": "bch-metabolic-control-2",
+   "unit": "bioenergetics",
+   "topic": "metabolic-control",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which enzyme has the most control over the flux?",
+   "stimulus": "metabolic-control-s1",
+   "options": [
+    "Enzyme 2",
+    "Enzyme 1",
+    "Enzyme 3",
+    "Enzyme 4"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Measure control by changing one enzyme and watching the flow. A strongly negative Δ<i>G</i> only suggests where to look.",
+    "options": [
+     "Right: twice the enzyme gives 80% more flow.",
+     "Twice as much changes the flow by just 2%.",
+     "Its reaction is near equilibrium, and more enzyme does nothing.",
+     "It has some control, 12%, but far less than enzyme 2."
+    ]
+   }
+  },
+  {
+   "id": "bch-metabolic-control-3",
+   "unit": "bioenergetics",
+   "topic": "metabolic-control",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Enzyme 4 is also far from equilibrium. Why does more of it change so little?",
+   "stimulus": "metabolic-control-s1",
+   "options": [
+    "Its reaction runs in reverse as often as it runs forward",
+    "Its equilibrium constant falls when more enzyme is made",
+    "Its reaction is already at equilibrium in these cells",
+    "Enzyme 2 delivers D too slowly to use the extra enzyme"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Being far from equilibrium makes control possible. It does not prove that the enzyme sets the flow.",
+    "options": [
+     "At −15 kJ/mol, the reverse hardly happens.",
+     "An enzyme does not change the constant.",
+     "That would be a Δ<i>G</i> of zero.",
+     "Right: the flow is held back earlier in the path."
+    ]
+   }
+  },
+  {
+   "id": "bch-metabolic-control-4",
+   "unit": "bioenergetics",
+   "topic": "metabolic-control",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A drug blocks half of enzyme 2. What do you expect soon after?",
+   "stimulus": "metabolic-control-s1",
+   "options": [
+    "B falls, and C and D rise",
+    "B rises, and C and D fall",
+    "B, C and D rise together",
+    "B, C and D fall together"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is how people find the site of action of a drug: look for where \"higher\" changes to \"lower\".",
+    "options": [
+     "That is what a more active enzyme 2 would do.",
+     "Right: material piles up before the block and runs out behind it.",
+     "Less material passes the block, so the levels behind it fall.",
+     "B is still being made from A and is used more slowly."
+    ]
+   }
+  },
+  {
+   "id": "bch-metabolic-control-5",
+   "unit": "bioenergetics",
+   "topic": "metabolic-control",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor does AMP rise?",
+   "stimulus": "metabolic-control-s2",
+   "why": {
+    "correct": "$\\frac{0.171}{0.0077} = 22$ times. ATP falls by only 17%, and ADP rises 4.3 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.171,
+      0.0077
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.828,
+        0.192
+       ]
+      },
+      "why": "That is the change in ADP."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-metabolic-control-6",
+   "unit": "bioenergetics",
+   "topic": "metabolic-control",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the energy charge after hard work? It is ([ATP] + ½[ADP]) divided by the total.",
+   "stimulus": "metabolic-control-s2",
+   "why": {
+    "correct": "$\\frac{4.00 + 0.414}{5.0} = 0.88$. At rest it is 0.98."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        4,
+        {
+         "fn": "mul",
+         "args": [
+          0.5,
+          0.828
+         ]
+        }
+       ]
+      },
+      5
+     ]
+    },
+    "prob": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        4,
+        5
+       ]
+      },
+      "why": "ADP counts for half, because it holds one phosphoanhydride bond and ATP holds two."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          4,
+          0.828
+         ]
+        },
+        5
+       ]
+      },
+      "why": "ADP counts for half only."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-metabolic-control-7",
+   "unit": "bioenergetics",
+   "topic": "metabolic-control",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is AMP a better alarm than ATP?",
+   "stimulus": "metabolic-control-s2",
+   "options": [
+    "It is present at a higher concentration than ATP is",
+    "It changes many times when ATP changes a little",
+    "It gives more free energy to the enzymes that it binds to",
+    "It falls quickly as soon as ATP begins to be used up"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "ATP is large and steady. AMP is tiny, so making a little of it is a big change.",
+    "options": [
+     "It is far lower, and that is why it can rise so many times.",
+     "Right: a signal is easier to detect when it changes by a large factor.",
+     "AMP acts by binding at a site away from the active site.",
+     "It rises when ATP is used up."
+    ]
+   }
+  },
+  {
+   "id": "bch-metabolic-control-8",
+   "unit": "bioenergetics",
+   "topic": "metabolic-control",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "AMP switches on a kinase that acts on many enzymes. Which response would help this cell?",
+   "stimulus": "metabolic-control-s2",
+   "options": [
+    "Less uptake of fuel, and more building of fat and protein",
+    "More breakdown of fuel, and more building of protein",
+    "Less breakdown of fuel, and less building of fat",
+    "More fuel taken up and burned, less fat built"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This kinase turns on paths that make ATP and turns off paths that use it.",
+    "options": [
+     "Building uses ATP, which is already short.",
+     "The first part helps, but the second spends the ATP that is gained.",
+     "The second part helps, but the cell also needs new ATP.",
+     "Right: make more ATP and spend less."
+    ]
+   }
+  },
+  {
+   "id": "bch-metabolic-control-9",
+   "unit": "bioenergetics",
+   "topic": "metabolic-control",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor does the signal raise the net flow from F to G?",
+   "stimulus": "metabolic-control-s3",
+   "why": {
+    "correct": "Net flow is the difference: $105 - 100 = 5$ at rest and $126 - 80 = 46$ with the signal. $\\frac{46}{5} = 9.2$ times, from changes of only 20% in each enzyme."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        126,
+        80
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        105,
+        100
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 1.2,
+      "why": "That is the change in one enzyme. The net flow is the difference between the two."
+     },
+     {
+      "value": 46,
+      "why": "That is the net flow with the signal. Divide by the 5 at rest."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-metabolic-control-10",
+   "unit": "bioenergetics",
+   "topic": "metabolic-control",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many units of ATP per minute does the cycle cost at rest?",
+   "stimulus": "metabolic-control-s3",
+   "why": {
+    "correct": "Each unit that goes back and forth costs one ATP. At rest 100 units per min make the full round trip."
+   },
+   "numeric": {
+    "from": {
+     "fn": "min",
+     "args": [
+      105,
+      100
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "That is the net flow. The cost comes from the material that goes around."
+     },
+     {
+      "value": 205,
+      "why": "A round trip needs both reactions, so count it once."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-metabolic-control-11",
+   "unit": "bioenergetics",
+   "topic": "metabolic-control",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Suppose that the reverse enzyme did not exist, and the signal raised the forward enzyme by 20% from 5 units per min. What would the net flow be?",
+   "stimulus": "metabolic-control-s3",
+   "options": [
+    "6 units per min",
+    "46 units per min",
+    "26 units per min",
+    "1 unit per min"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The cycle buys sensitivity and pays for it with ATP.",
+    "options": [
+     "Right: with one enzyme, a 20% change in activity is a 20% change in flow.",
+     "That needs both enzymes and a large flow in each direction.",
+     "The 20% is taken of 5, not of 105.",
+     "That is the size of the increase. Add it to the 5."
+    ]
+   }
+  },
+  {
+   "id": "bch-metabolic-control-12",
+   "unit": "bioenergetics",
+   "topic": "metabolic-control",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Compound M is turned into N, and N then goes to either X or Y. X slows one enzyme by binding to it. Which one should it be, so that Y can still be made?",
+   "options": [
+    "The enzyme that turns M into N",
+    "The first enzyme on the branch from N to Y",
+    "The first enzyme of the branch to X",
+    "The last enzyme of both branches"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The committed step for X is the first one after the branch point.",
+    "options": [
+     "That would cut the supply of Y as well.",
+     "That would send more N to X, although X is already plentiful.",
+     "Right: only the X branch slows down.",
+     "Intermediates would pile up, and Y would stop too."
+    ]
+   }
+  },
+  {
+   "id": "bch-metabolic-control-13",
+   "unit": "bioenergetics",
+   "topic": "metabolic-control",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which change takes effect fastest?",
+   "options": [
+    "A hormone leads to phosphorylation of an enzyme",
+    "A cell makes more mRNA for an enzyme",
+    "An allosteric effector binds an enzyme",
+    "A cell slows the breakdown of an enzyme"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Fast controls answer to the moment. Slow ones prepare the cell for a new way of living.",
+    "options": [
+     "That takes seconds to minutes.",
+     "New protein appears after many minutes to hours.",
+     "Right: binding takes well under a second.",
+     "The amount then climbs over hours or days."
+    ]
+   }
+  },
+  {
+   "id": "bch-metabolic-control-14",
+   "unit": "bioenergetics",
+   "topic": "metabolic-control",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Fat is broken down in the mitochondria and built in the cytosol. What does that separation make possible?",
+   "options": [
+    "The two paths can be controlled separately",
+    "Both paths can use the same enzymes",
+    "Neither path needs any ATP or carriers",
+    "The two paths can share one equilibrium"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Membranes are a form of control: what crosses them, and when, decides which path runs.",
+    "options": [
+     "Right: each place has its own pool of intermediates and carriers.",
+     "They use different enzymes in the two places.",
+     "Building fat needs both.",
+     "Each path is kept away from equilibrium."
+    ]
+   }
+  },
+  {
+   "id": "bch-metabolic-control-15",
+   "unit": "bioenergetics",
+   "topic": "metabolic-control",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these would raise the flux through a path whose first enzyme sets the flow? Select all that apply.",
+   "options": [
+    "A signal that lowers the <i>K</i><sub>m</sub> of the first enzyme when its substrate is below <i>K</i><sub>m</sub>",
+    "Twice as much of an enzyme whose reaction is near equilibrium",
+    "Quick removal of the end product that inhibits the first enzyme",
+    "A higher level of the end product"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Look for what changes the activity of the enzyme that sets the flow.",
+    "options": [
+     "Right: the enzyme then binds more substrate and works faster.",
+     "Not right: it already has activity to spare.",
+     "Right: less feedback means more flow.",
+     "Not right: it slows the first enzyme."
+    ]
+   }
+  },
+  {
+   "id": "bch-metabolic-control-16",
+   "unit": "bioenergetics",
+   "topic": "metabolic-control",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cell holds 3.0 mM ATP, 1.0 mM ADP and 0.50 mM AMP. Write the setup for its energy charge. Then give the number.",
+   "why": {
+    "correct": "$\\frac{3.0 + 0.50}{4.5} = 0.78$. That is below the range of healthy cells, about 0.8 to 0.95."
+   },
+   "setup": {
+    "answer": "(3.0 + 0.5 * 1.0) / (3.0 + 1.0 + 0.50)",
+    "mistakes": [
+     {
+      "expr": "(3.0 + 1.0) / (3.0 + 1.0 + 0.50)",
+      "why": "ADP counts for half, because it holds one phosphoanhydride bond and ATP holds two."
+     },
+     {
+      "expr": "(3.0 + 0.5 * 1.0) / (3.0 + 1.0)",
+      "why": "The total includes AMP."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "add",
+        "args": [
+         3,
+         0.5
+        ]
+       },
+       4.5
+      ]
+     },
+     "prob": false,
+     "tol": 0.006
+    }
+   }
+  },
+  {
+   "id": "bch-metabolic-control-17",
+   "unit": "bioenergetics",
+   "topic": "metabolic-control",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "An enzyme has <i>K</i><sub>m</sub> = 2.0 mM, and its substrate is at 0.50 mM. An activator lowers <i>K</i><sub>m</sub> to 0.50 mM and leaves <i>V</i><sub>max</sub> alone. By what factor does the rate rise?",
+   "why": {
+    "correct": "Before: $\\frac{0.50}{2.0 + 0.50} = 0.20$ of the top rate. After: $\\frac{0.50}{0.50 + 0.50} = 0.50$. That is 2.5 times faster."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mm",
+       "args": [
+        1,
+        0.5,
+        0.5
+       ]
+      },
+      {
+       "fn": "mm",
+       "args": [
+        1,
+        2,
+        0.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "The Michaelis constant changes 4 times, but the substrate adds to it below the line."
+     }
+    ]
+   }
+  }
+ ]
+}

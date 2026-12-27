@@ -1,0 +1,204 @@
+{
+ "id": "frq-biological-redox-against-the-table",
+ "type": "problem",
+ "points": 8,
+ "title": "Running against the table",
+ "units": [
+  "bioenergetics"
+ ],
+ "topics": [
+  "biological-redox",
+  "actual-free-energy"
+ ],
+ "practices": [
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "An oxidation in a soil microbe",
+  "invented": true,
+  "text": "A soil microbe oxidizes a compound, DH<sub>2</sub>, to D with an enzyme that uses NAD<sup>+</sup>: DH<sub>2</sub> + NAD<sup>+</sup> → D + NADH + H<sup>+</sup>. The reaction moves two electrons. All values are for 25 °C and pH 7, where <i>RT</i>/2<i>F</i> = 0.0128 V and <i>F</i> = 96.5 kJ per V per mol.",
+  "table": {
+   "caption": "Potentials and ratios (invented data for practice)",
+   "cols": [
+    "Couple",
+    "<i>E</i>°′ (V)",
+    "Oxidized/reduced in the cell"
+   ],
+   "rows": [
+    [
+     "D / DH<sub>2</sub>",
+     "−0.280",
+     "0.010"
+    ],
+    [
+     "NAD<sup>+</sup> / NADH",
+     "−0.320",
+     "10"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Find Δ<i>G</i>°′ for the reaction as written. Which way does it run in the standard state?",
+   "rubric": [
+    {
+     "point": "Δ<i>E</i>°′ = −0.320 − (−0.280) = −0.040 V.",
+     "accept": [
+      "acceptor minus donor"
+     ]
+    },
+    {
+     "point": "Δ<i>G</i>°′ = −(2)(96.5)(−0.040) = +7.7 kJ/mol, so it runs in reverse.",
+     "accept": [
+      "+7.7, toward DH2 and NAD+"
+     ]
+    }
+   ],
+   "sample": "NAD<sup>+</sup> is the acceptor: $\\Delta E^{\\circ\\prime} = -0.320 - (-0.280) = -0.040$ V. $\\Delta G^{\\circ\\prime} = -(2)(96.5)(-0.040) = +7.7$ kJ/mol. In the standard state it runs in reverse.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "redoxDG",
+      "args": [
+       2,
+       -0.04
+      ]
+     },
+     "prob": false,
+     "unit": "kJ/mol",
+     "askUnit": false,
+     "tol": 0.15,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "redoxDG",
+        "args": [
+         2,
+         0.04
+        ]
+       },
+       "why": "NAD+ takes the electrons, so its value comes first in the subtraction."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Find the actual potential of each couple in the cell.",
+   "rubric": [
+    {
+     "point": "D / DH<sub>2</sub>: −0.280 + 0.0128 ln(0.010) = −0.339 V.",
+     "accept": [
+      "−0.34 V"
+     ]
+    },
+    {
+     "point": "NAD<sup>+</sup> / NADH: −0.320 + 0.0128 ln(10) = −0.290 V.",
+     "accept": [
+      "−0.29 V"
+     ]
+    }
+   ],
+   "sample": "For D/DH<sub>2</sub>: $-0.280 + 0.0128 \\ln(0.010) = -0.280 - 0.059 = -0.339$ V. For NAD<sup>+</sup>/NADH: $-0.320 + 0.0128 \\ln(10) = -0.320 + 0.029 = -0.291$ V."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Find the actual Δ<i>G</i> and give the direction in the cell.",
+   "rubric": [
+    {
+     "point": "Δ<i>E</i> = −0.291 − (−0.339) = +0.048 V.",
+     "accept": [
+      "about +0.05 V"
+     ]
+    },
+    {
+     "point": "Δ<i>G</i> = −(2)(96.5)(0.048) = about −9.4 kJ/mol, forward.",
+     "accept": [
+      "between −9 and −10 kJ/mol"
+     ]
+    }
+   ],
+   "sample": "$\\Delta E = -0.291 - (-0.339) = +0.048$ V, and $\\Delta G = -(2)(96.5)(0.048) = -9.3$ kJ/mol. The reaction runs forward in the cell.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "redoxDG",
+      "args": [
+       2,
+       {
+        "fn": "sub",
+        "args": [
+         {
+          "fn": "nernst",
+          "args": [
+           -0.32,
+           2,
+           10,
+           1
+          ]
+         },
+         {
+          "fn": "nernst",
+          "args": [
+           -0.28,
+           2,
+           0.01,
+           1
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "kJ/mol",
+     "askUnit": false,
+     "tol": 0.5,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "redoxDG",
+        "args": [
+         2,
+         -0.04
+        ]
+       },
+       "why": "That is the standard value. Use the actual potentials."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The microbe is moved to a place where it cannot pass on the electrons of NADH, and NAD<sup>+</sup>/NADH falls to 0.10. Predict what happens to the reaction, and explain.",
+   "rubric": [
+    {
+     "point": "The potential of NAD<sup>+</sup>/NADH falls to about −0.35 V, below that of D/DH<sub>2</sub>.",
+     "accept": [
+      "−0.320 − 0.029 = −0.349 V"
+     ]
+    },
+    {
+     "point": "Δ<i>G</i> turns positive (about +2 kJ/mol), so DH<sub>2</sub> is no longer oxidized.",
+     "accept": [
+      "the net reaction stops or reverses"
+     ]
+    }
+   ],
+   "sample": "The potential of NAD<sup>+</sup>/NADH becomes $-0.320 + 0.0128 \\ln(0.10) = -0.349$ V. That is below −0.339 V, so Δ<i>G</i> is about +2 kJ/mol and the net reaction turns around. The microbe has to keep NAD<sup>+</sup> available to go on using DH<sub>2</sub>."
+  }
+ ]
+}
