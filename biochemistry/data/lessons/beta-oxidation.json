@@ -1,0 +1,72 @@
+{
+ "topic": "beta-oxidation",
+ "hook": "Before spring, a hibernating ground squirrel has lived for months on fat alone, with no food at all. Each fat chain is taken apart by the same four reactions, two carbons at a time. Learn one cycle and you can count the ATP from a chain of any even length.",
+ "prereq": [
+  {
+   "q": "What does it cost to join a fatty acid to CoA?",
+   "options": [
+    "2 ATP equivalents",
+    "1 ATP equivalent",
+    "Nothing, because it makes ATP"
+   ],
+   "correct": 0,
+   "why": "ATP goes to AMP, so two high-energy bonds are used.",
+   "review": "fat-mobilization"
+  },
+  {
+   "q": "How much ATP comes from one acetyl-CoA in the citric acid cycle?",
+   "options": [
+    "About 10",
+    "About 2",
+    "About 32"
+   ],
+   "correct": 0,
+   "why": "3 NADH (7.5), 1 FADH2 (1.5) and 1 GTP make 10.",
+   "review": "citric-acid-cycle-accounting"
+  }
+ ],
+ "figure": {
+  "figure": "beta-oxidation-cycle",
+  "caption": "Watch the red β carbon. It goes from CH<sub>2</sub> to CH=, then to CH–OH, then to C=O."
+ },
+ "chain": [
+  {
+   "cause": "Acyl-CoA dehydrogenase makes a double bond",
+   "effect": "two electrons go to FAD"
+  },
+  {
+   "cause": "Water is added, then the OH is oxidized",
+   "effect": "two electrons go to NAD<sup>+</sup>, and carbon 3 is now a C=O"
+  },
+  {
+   "cause": "Thiolase cuts next to it with a new CoA",
+   "effect": "one acetyl-CoA leaves, and the chain is two carbons shorter"
+  },
+  {
+   "cause": "The cycle repeats until two acetyl-CoA are left",
+   "effect": "NADH, FADH<sub>2</sub> and acetyl-CoA all lead to ATP"
+  }
+ ],
+ "ideas": [
+  "<b>Four steps:</b> oxidize (FAD), hydrate, oxidize (NAD<sup>+</sup>), cut.",
+  "A chain of <i>n</i> carbons gives <b><i>n</i>/2 acetyl-CoA</b> in <b><i>n</i>/2 − 1 cycles</b>.",
+  "Each cycle gives 1.5 + 2.5 = <b>4 ATP</b>. Each acetyl-CoA gives <b>10</b>.",
+  "Take away <b>2</b> for activation, once for each fatty acid.",
+  "<b>Tracing:</b> odd carbons become the C=O of acetyl-CoA. Even carbons become the CH<sub>3</sub>."
+ ],
+ "misconception": {
+  "wrong": "A 16-carbon chain needs 8 cycles.",
+  "right": "It needs 7. The last cycle cuts a 4-carbon chain into two acetyl-CoA, so there is always one cycle fewer than there are pieces."
+ },
+ "check": [
+  "bch-beta-oxidation-1",
+  "bch-beta-oxidation-2",
+  "bch-beta-oxidation-5",
+  "bch-beta-oxidation-6",
+  "bch-beta-oxidation-7",
+  "bch-beta-oxidation-8",
+  "bch-beta-oxidation-13",
+  "bch-beta-oxidation-15"
+ ],
+ "summary": "Beta oxidation shortens fatty acyl-CoA by two carbons in each cycle of four reactions: oxidize, hydrate, oxidize, cut. Each cycle gives an acetyl-CoA, an FADH<sub>2</sub> and an NADH. Palmitate needs 7 cycles, gives 8 acetyl-CoA, and has a net yield of 106 ATP once the 2 for activation are taken away."
+}

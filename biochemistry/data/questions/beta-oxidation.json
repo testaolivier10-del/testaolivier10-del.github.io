@@ -1,0 +1,732 @@
+{
+ "stimuli": {
+  "beta-oxidation-s1": {
+   "kind": "quantitative",
+   "title": "Three saturated fatty acids",
+   "text": "Each one is burned completely to CO<sub>2</sub> and water. Use 2.5 ATP for each NADH, 1.5 for each FADH<sub>2</sub> and 10 for each acetyl-CoA in the citric acid cycle. Activation costs 2 ATP equivalents.",
+   "source": "Standard structures of the three fatty acids",
+   "table": {
+    "caption": "Chain lengths",
+    "cols": [
+     "Fatty acid",
+     "Carbons"
+    ],
+    "rows": [
+     [
+      "Laurate",
+      "12"
+     ],
+     [
+      "Stearate",
+      "18"
+     ],
+     [
+      "Arachidate",
+      "20"
+     ]
+    ]
+   }
+  },
+  "beta-oxidation-s2": {
+   "kind": "quantitative",
+   "title": "Tracing a labeled carbon",
+   "text": "Decanoate has 10 carbons, and carbon 1 is the carboxyl carbon. Four batches carry <sup>14</sup>C at one carbon each. Matrix enzymes turn them into acetyl-CoA, which is then collected. In acetyl-CoA, carbon 1 is the C=O and carbon 2 is the CH<sub>3</sub>.",
+   "invented": true,
+   "table": {
+    "caption": "Where the label starts (invented data for practice)",
+    "cols": [
+     "Batch",
+     "Labeled carbon of decanoate"
+    ],
+    "rows": [
+     [
+      "W",
+      "2"
+     ],
+     [
+      "X",
+      "3"
+     ],
+     [
+      "Y",
+      "9"
+     ],
+     [
+      "Z",
+      "10"
+     ]
+    ]
+   }
+  },
+  "beta-oxidation-s3": {
+   "kind": "quantitative",
+   "title": "Blood after a night without food",
+   "text": "When a chain cannot be shortened further, it is moved to carnitine and leaks into the blood. The length of the acylcarnitine shows where breakdown stops.",
+   "invented": true,
+   "table": {
+    "caption": "Blood of three people in the morning (invented data for practice)",
+    "cols": [
+     "Person",
+     "Glucose (mM)",
+     "8-carbon acylcarnitine (µM)",
+     "14- to 16-carbon acylcarnitine (µM)"
+    ],
+    "rows": [
+     [
+      "Unaffected",
+      "4.4",
+      "0.1",
+      "0.2"
+     ],
+     [
+      "Person R",
+      "2.2",
+      "6.4",
+      "0.2"
+     ],
+     [
+      "Person S",
+      "2.3",
+      "0.1",
+      "4.9"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-beta-oxidation-1",
+   "unit": "lipid-metabolism",
+   "topic": "beta-oxidation",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many cycles of beta oxidation does stearate need?",
+   "stimulus": "beta-oxidation-s1",
+   "why": {
+    "correct": "18 carbons make 9 two-carbon pieces. The last cut makes two pieces at once, so 8 cycles are enough."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        18,
+        2
+       ]
+      },
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "That is the number of acetyl-CoA. The last cycle gives two of them, so one fewer cycle is needed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-beta-oxidation-2",
+   "unit": "lipid-metabolism",
+   "topic": "beta-oxidation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the net yield of ATP from one laurate?",
+   "stimulus": "beta-oxidation-s1",
+   "why": {
+    "correct": "5 cycles give 5 FADH<sub>2</sub> (7.5 ATP) and 5 NADH (12.5 ATP). 6 acetyl-CoA give 60 ATP. $7.5 + 12.5 + 60 - 2 = 78$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            {
+             "fn": "div",
+             "args": [
+              12,
+              2
+             ]
+            },
+            1
+           ]
+          },
+          4
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            12,
+            2
+           ]
+          },
+          10
+         ]
+        }
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "ATP",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 80,
+      "why": "That leaves out activation, which costs 2 ATP equivalents."
+     },
+     {
+      "value": 79,
+      "why": "Activation turns ATP into AMP. Take away 2, not 1."
+     },
+     {
+      "value": 82,
+      "why": "That uses 6 cycles. A 12-carbon chain needs 5."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-beta-oxidation-3",
+   "unit": "lipid-metabolism",
+   "topic": "beta-oxidation",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the net ATP from one arachidate: cycles, then acetyl-CoA, then activation. Each cycle gives 4 ATP from its NADH and FADH<sub>2</sub>. Then give the number.",
+   "stimulus": "beta-oxidation-s1",
+   "why": {
+    "correct": "20 carbons need 9 cycles and give 10 acetyl-CoA. $9 \\times 4 + 10 \\times 10 - 2 = 134$."
+   },
+   "setup": {
+    "answer": "9 * 4 + 10 * 10 - 2",
+    "mistakes": [
+     {
+      "expr": "10 * 4 + 10 * 10 - 2",
+      "why": "The number of cycles is one less than the number of acetyl-CoA, so 9 cycles."
+     },
+     {
+      "expr": "9 * 4 + 10 * 10",
+      "why": "Activation is missing. Take away 2 ATP equivalents."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "add",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           {
+            "fn": "sub",
+            "args": [
+             {
+              "fn": "div",
+              "args": [
+               20,
+               2
+              ]
+             },
+             1
+            ]
+           },
+           4
+          ]
+         },
+         {
+          "fn": "mul",
+          "args": [
+           {
+            "fn": "div",
+            "args": [
+             20,
+             2
+            ]
+           },
+           10
+          ]
+         }
+        ]
+       },
+       2
+      ]
+     },
+     "prob": false,
+     "tol": 0.2
+    }
+   }
+  },
+  {
+   "id": "bch-beta-oxidation-4",
+   "unit": "lipid-metabolism",
+   "topic": "beta-oxidation",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does the ATP yield for each carbon change from laurate to arachidate?",
+   "stimulus": "beta-oxidation-s1",
+   "options": [
+    "It rises a little, because activation is paid only once",
+    "It stays the same, because each carbon ends up as CO<sub>2</sub>",
+    "It falls a little, because longer chains need more cycles",
+    "It nearly doubles, because the chain is nearly twice as long"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Divide each total by the number of carbons.",
+    "options": [
+     "Right: 78/12 is 6.5 and 134/20 is 6.7. Longer chains also have more cycles for each carbon.",
+     "The end product is the same, but activation is paid once whatever the length.",
+     "Cycles give ATP. They do not cost any.",
+     "The total does that. The question is about the yield for each carbon."
+    ]
+   }
+  },
+  {
+   "id": "bch-beta-oxidation-5",
+   "unit": "lipid-metabolism",
+   "topic": "beta-oxidation",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which batches give acetyl-CoA with the label in its C=O carbon? Select all that apply.",
+   "stimulus": "beta-oxidation-s2",
+   "options": [
+    "Batch W",
+    "Batch X",
+    "Batch Y",
+    "Batch Z"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "The pieces are carbons 1 and 2, then 3 and 4, and so on. Odd carbons become C=O and even carbons become CH<sub>3</sub>.",
+    "options": [
+     "Not right: carbon 2 leaves in the first piece as its CH<sub>3</sub>.",
+     "Right: carbon 3 becomes carbon 1 of the second piece.",
+     "Right: carbon 9 is carbon 1 of the last piece.",
+     "Not right: carbon 10 is the CH<sub>3</sub> end of the chain and stays a CH<sub>3</sub>."
+    ]
+   }
+  },
+  {
+   "id": "bch-beta-oxidation-6",
+   "unit": "lipid-metabolism",
+   "topic": "beta-oxidation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The reaction is stopped after exactly one cycle. Which batch has its label in free acetyl-CoA?",
+   "stimulus": "beta-oxidation-s2",
+   "options": [
+    "Batch W",
+    "Batch X",
+    "Batch Y",
+    "Batch Z"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The chain is shortened from the CoA end, carbons 1 and 2 first.",
+    "options": [
+     "Right: the first cycle frees carbons 1 and 2.",
+     "Carbon 3 is now the carboxyl carbon of the 8-carbon chain that is left.",
+     "Carbon 9 is still near the far end of the chain.",
+     "Carbon 10 leaves last, not first."
+    ]
+   }
+  },
+  {
+   "id": "bch-beta-oxidation-7",
+   "unit": "lipid-metabolism",
+   "topic": "beta-oxidation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Batch X is broken down completely. What percent of the acetyl-CoA molecules carry a label, if each decanoate had one?",
+   "stimulus": "beta-oxidation-s2",
+   "why": {
+    "correct": "10 carbons give 5 acetyl-CoA, and one of them holds carbon 3. $\\frac{1}{5} = 20\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        1,
+        5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "One carbon in ten is labeled, but the question counts acetyl-CoA molecules. There are 5."
+     },
+     {
+      "value": 25,
+      "why": "There are 4 cycles but 5 acetyl-CoA."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-beta-oxidation-8",
+   "unit": "lipid-metabolism",
+   "topic": "beta-oxidation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which enzyme does person R most likely lack?",
+   "stimulus": "beta-oxidation-s3",
+   "options": [
+    "CPT1, which moves chains to carnitine",
+    "The dehydrogenase for very long chains",
+    "The dehydrogenase for medium chains",
+    "Lipoprotein lipase in blood vessels"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Different acyl-CoA dehydrogenases handle different lengths. The pile-up shows which one is missing.",
+    "options": [
+     "Then no acylcarnitine would form from long chains, and the 8-carbon type would be low.",
+     "Then chains would stop at 14 to 16 carbons.",
+     "Right: long chains are shortened until about 8 carbons, then breakdown stops.",
+     "That enzyme works on fat in the blood, before any acylcarnitine forms."
+    ]
+   }
+  },
+  {
+   "id": "bch-beta-oxidation-9",
+   "unit": "lipid-metabolism",
+   "topic": "beta-oxidation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the data of person S show?",
+   "stimulus": "beta-oxidation-s3",
+   "options": [
+    "Breakdown stops after about four cycles",
+    "Breakdown stops near the first cycle",
+    "Fatty acids do not leave the fat cells",
+    "Carnitine is missing from the cells"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Palmitate has 16 carbons. A pile-up at 14 to 16 means hardly any shortening.",
+    "options": [
+     "That is the pattern of person R, with 8 carbons left.",
+     "Right: chains of 14 to 16 carbons have lost two carbons at most.",
+     "Then there would be little acylcarnitine of any length.",
+     "Without carnitine, acylcarnitine could not form."
+    ]
+   }
+  },
+  {
+   "id": "bch-beta-oxidation-10",
+   "unit": "lipid-metabolism",
+   "topic": "beta-oxidation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In person R, palmitoyl-CoA is shortened to the 8-carbon stage and stops. What is the net ATP from one palmitate, with the acetyl-CoA burned in the citric acid cycle?",
+   "stimulus": "beta-oxidation-s3",
+   "why": {
+    "correct": "From 16 to 8 carbons takes 4 cycles. They give $4 \\times 4 = 16$ ATP and 4 acetyl-CoA, worth 40. $16 + 40 - 2 = 54$, about half of the usual 106."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          4,
+          4
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          4,
+          10
+         ]
+        }
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "ATP",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            4,
+            4
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            5,
+            10
+           ]
+          }
+         ]
+        },
+        2
+       ]
+      },
+      "why": "The chain is not finished, so the fourth cycle gives one acetyl-CoA and leaves an 8-carbon chain. Count 4 acetyl-CoA."
+     },
+     {
+      "value": 56,
+      "why": "Take away 2 for activation."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-beta-oxidation-11",
+   "unit": "lipid-metabolism",
+   "topic": "beta-oxidation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why is blood glucose low in both people?",
+   "stimulus": "beta-oxidation-s3",
+   "options": [
+    "Their livers turn glucose into fatty acids during the night",
+    "Their red blood cells burn fatty acids in place of glucose",
+    "Glucose is lost through carnitine in the urine",
+    "Tissues burn more glucose, and the liver has less ATP to make it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Fat burning spares glucose in muscle and powers gluconeogenesis in the liver. Without it both sides fail.",
+    "options": [
+     "The liver makes fatty acids after meals, not during a fast.",
+     "Red blood cells have no mitochondria and use glucose.",
+     "Carnitine carries acyl groups, not glucose.",
+     "Right: gluconeogenesis runs on ATP and acetyl-CoA from fat."
+    ]
+   }
+  },
+  {
+   "id": "bch-beta-oxidation-12",
+   "unit": "lipid-metabolism",
+   "topic": "beta-oxidation",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Put the reactions of one cycle in order.",
+   "options": [
+    "Remove two hydrogens, with FAD as the acceptor",
+    "Add water across the double bond",
+    "Oxidize the OH to a C=O, with NAD<sup>+</sup> as the acceptor",
+    "Cut the bond with a new CoA"
+   ],
+   "why": {
+    "correct": "Oxidize, hydrate, oxidize, cut. The first three steps prepare carbon 3 so that the bond next to it can be cut."
+   }
+  },
+  {
+   "id": "bch-beta-oxidation-13",
+   "unit": "lipid-metabolism",
+   "topic": "beta-oxidation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why is the pathway called <i>beta</i> oxidation?",
+   "options": [
+    "It is the second of two ways to oxidize fat",
+    "Carbon 3, the β carbon, is oxidized",
+    "The chain folds into a β sheet on the enzyme",
+    "It uses the β phosphate of an ATP"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Count from the carbon next to the C=O: α is carbon 2, β is carbon 3.",
+    "options": [
+     "The name does not count pathways.",
+     "Right: carbon 2 is α and carbon 3 is β.",
+     "β sheets are a protein structure.",
+     "The name comes from the fatty acid, not from ATP."
+    ]
+   }
+  },
+  {
+   "id": "bch-beta-oxidation-14",
+   "unit": "lipid-metabolism",
+   "topic": "beta-oxidation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Burning palmitate completely uses 23 O<sub>2</sub> and gives 106 ATP. How much ATP is made for each O<sub>2</sub>?",
+   "why": {
+    "correct": "$\\frac{106}{23} = 4.6$. Glucose gives about $\\frac{32}{6} = 5.3$. That is one reason why muscle short of O<sub>2</sub> does better on glucose."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      106,
+      23
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        106,
+        16
+       ]
+      },
+      "why": "16 is the number of carbons. Divide by the 23 O2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-beta-oxidation-15",
+   "unit": "lipid-metabolism",
+   "topic": "beta-oxidation",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A poison stops the electron transport chain. What happens to beta oxidation?",
+   "options": [
+    "It speeds up to make up for the lost ATP",
+    "It goes on as before, because it needs no O<sub>2</sub> itself",
+    "It stops, because NAD<sup>+</sup> and FAD run out",
+    "It runs backward and builds long fatty acids"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Fat has no pathway like fermentation. Without the chain, it cannot be used.",
+    "options": [
+     "It cannot speed up without electron acceptors.",
+     "O<sub>2</sub> is not a substrate, but it is needed to remake NAD<sup>+</sup> and FAD.",
+     "Right: NADH and FADH<sub>2</sub> can no longer unload their electrons.",
+     "Cells build fatty acids with a different set of enzymes."
+    ]
+   }
+  },
+  {
+   "id": "bch-beta-oxidation-16",
+   "unit": "lipid-metabolism",
+   "topic": "beta-oxidation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which three reactions of the citric acid cycle follow the same pattern as steps 1 to 3 here?",
+   "options": [
+    "Succinate to fumarate to malate to oxaloacetate",
+    "Citrate to isocitrate to α-ketoglutarate to succinyl-CoA",
+    "Oxaloacetate to citrate to isocitrate to α-ketoglutarate",
+    "Pyruvate to acetyl-CoA to citrate to isocitrate"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Oxidize with FAD, add water, oxidize with NAD<sup>+</sup>. Cells use the same chemistry in both places.",
+    "options": [
+     "Right: FAD makes a double bond, water adds, and NAD<sup>+</sup> oxidizes the OH.",
+     "These steps move an OH and remove two CO<sub>2</sub>.",
+     "These steps join acetyl-CoA and then lose a CO<sub>2</sub>.",
+     "This starts outside the cycle and has no double bond made with FAD."
+    ]
+   }
+  },
+  {
+   "id": "bch-beta-oxidation-17",
+   "unit": "lipid-metabolism",
+   "topic": "beta-oxidation",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A drug blocks thiolase in the matrix. Which compound builds up first?",
+   "options": [
+    "Trans-enoyl-CoA",
+    "Acetyl-CoA",
+    "Fatty acyl-CoA, with no change in the others",
+    "β-Ketoacyl-CoA"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Look for the substrate of the blocked enzyme.",
+    "options": [
+     "The hydratase still removes this one.",
+     "This is a product of thiolase, so less of it forms.",
+     "It may build up later, as the block backs up through the earlier steps.",
+     "Right: it is the substrate of thiolase."
+    ]
+   }
+  }
+ ]
+}
