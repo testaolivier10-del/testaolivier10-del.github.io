@@ -1,0 +1,167 @@
+{
+ "id": "frq-vesicle-traffic-receptor-no-return",
+ "type": "problem",
+ "points": 8,
+ "title": "A receptor that does not come back",
+ "units": [
+  "vesicle-traffic"
+ ],
+ "topics": [
+  "endocytosis-lysosomes",
+  "vesicle-coats"
+ ],
+ "practices": [
+  "5",
+  "6",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A receptor that does not come back",
+  "invented": true,
+  "text": "A receptor on kidney cells takes up a small carrier protein. In a changed form of the receptor, one histidine is replaced. Both forms bind the carrier equally well at pH 7.4. Receptors on the surface are counted before and after one hour at 37 °C, with or without the carrier in the medium.",
+  "table": {
+   "caption": "Receptors on the surface (invented data for practice)",
+   "cols": [
+    "Receptor",
+    "Carrier in the medium",
+    "Start",
+    "After 1 hour"
+   ],
+   "rows": [
+    [
+     "Unchanged",
+     "Yes",
+     "100",
+     "95"
+    ],
+    [
+     "Unchanged",
+     "No",
+     "100",
+     "97"
+    ],
+    [
+     "Changed",
+     "Yes",
+     "100",
+     "20"
+    ],
+    [
+     "Changed",
+     "No",
+     "100",
+     "94"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "What do the two rows without the carrier show? Why are they needed?",
+   "rubric": [
+    {
+     "point": "Without the carrier, both forms stay at the surface at about the same level.",
+     "accept": [
+      "the change alone does not make the receptor unstable"
+     ]
+    },
+    {
+     "point": "So the loss of the changed form depends on having the carrier bound.",
+     "accept": [
+      "they rule out that the changed receptor is lost by itself"
+     ]
+    }
+   ],
+   "sample": "Without the carrier both forms stay near 95. The change by itself does not remove the receptor from the surface. The loss to 20 happens only when the carrier is there to bind."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Histidine picks up a proton near pH 6. Use this to explain what goes wrong with the changed receptor.",
+   "rubric": [
+    {
+     "point": "In the early endosome, near pH 6.3, the unchanged receptor gains a proton and lets go of the carrier, so it can return.",
+     "accept": [
+      "acid makes the normal receptor release its cargo"
+     ]
+    },
+    {
+     "point": "Without the histidine the receptor keeps the carrier, is sent on with it and is broken down in the lysosome.",
+     "accept": [
+      "it does not release its cargo and does not recycle"
+     ]
+    }
+   ],
+   "sample": "The endosome is mildly acidic. There the histidine of the unchanged receptor picks up a proton, the receptor lets go and goes back to the surface. The changed receptor cannot feel the acid. It keeps the carrier, travels on to the lysosome and is digested."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "A cell has 30,000 receptors. A trip takes 12 minutes, and each receptor brings in one carrier on each trip. How many carriers does a cell take up in one hour if all receptors recycle? How many if each receptor makes only one trip?",
+   "rubric": [
+    {
+     "point": "60/12 = 5 trips, so 30,000 × 5 = 150,000 carriers.",
+     "accept": [
+      "150,000"
+     ]
+    },
+    {
+     "point": "With one trip each, 30,000 carriers, five times fewer.",
+     "accept": [
+      "30,000"
+     ]
+    }
+   ],
+   "sample": "In one hour there are $\\frac{60}{12} = 5$ trips. Recycling receptors bring in 30,000 × 5 = 150,000 carriers. Receptors that make one trip bring in 30,000.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       30000,
+       {
+        "fn": "div",
+        "args": [
+         60,
+         12
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.01,
+     "mistakes": [
+      {
+       "value": 360000,
+       "why": "That multiplies by the 12 minutes of a trip. Divide 60 by 12 to count the trips."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Cells with the unchanged receptor now get bafilomycin. Predict what happens to the uptake of the carrier over several hours, and explain.",
+   "rubric": [
+    {
+     "point": "Uptake falls after the first round.",
+     "accept": [
+      "it slows down"
+     ]
+    },
+    {
+     "point": "The endosomes are no longer acidic, so receptors do not let go of the carrier, and no empty receptors return to the surface.",
+     "accept": [
+      "the pH signal for release is missing"
+     ]
+    }
+   ],
+   "sample": "The first round goes on as usual, because coated pits do not need acid. Then uptake falls. With the proton pump blocked, the endosomes stay near neutral, the receptors keep the carrier, and few empty ones are left at the surface."
+  }
+ ]
+}

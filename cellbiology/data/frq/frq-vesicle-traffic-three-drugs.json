@@ -1,0 +1,183 @@
+{
+ "id": "frq-vesicle-traffic-three-drugs",
+ "type": "problem",
+ "points": 9,
+ "title": "Three drugs that stop secretion",
+ "units": [
+  "vesicle-traffic"
+ ],
+ "topics": [
+  "golgi",
+  "secretion",
+  "vesicle-fusion"
+ ],
+ "practices": [
+  "5",
+  "6",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Three drugs that stop secretion",
+  "invented": true,
+  "text": "Liver cells make a protein with N-linked sugars and secrete it. The cells get a short pulse of labeled amino acids together with one of three drugs. After 60 minutes the labeled protein is tested with Endo H, the medium is collected and the cells are looked at with an electron microscope.",
+  "table": {
+   "caption": "Secretion after 60 minutes (invented data for practice)",
+   "cols": [
+    "Drug",
+    "Resistant to Endo H (%)",
+    "Outside the cell (%)",
+    "Seen in the cell"
+   ],
+   "rows": [
+    [
+     "None",
+     "93",
+     "75",
+     "Nothing unusual"
+    ],
+    [
+     "Drug 1",
+     "2",
+     "1",
+     "Swollen ER, normal Golgi stacks"
+    ],
+    [
+     "Drug 2",
+     "92",
+     "3",
+     "Many small vesicles just under the plasma membrane"
+    ],
+    [
+     "Drug 3",
+     "68",
+     "2",
+     "Swollen ER, no Golgi stacks"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Explain what it means when the protein is resistant to Endo H, and say what the first row shows about its journey.",
+   "rubric": [
+    {
+     "point": "Resistant means that enzymes in the middle of the Golgi have changed its N-linked sugars.",
+     "accept": [
+      "the protein has met the enzymes of the medial Golgi"
+     ]
+    },
+    {
+     "point": "With no drug, nearly all of the protein (93%) has met those enzymes within 60 minutes, and most (75%) has been secreted.",
+     "accept": [
+      "most of it has passed through the Golgi and left the cell"
+     ]
+    }
+   ],
+   "sample": "Endo H cuts N-linked sugars only in their early form. Enzymes in the middle of the Golgi change that form, so a resistant protein has met them. With no drug, 93% has done so in 60 minutes and 75% is already outside."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "At which step does Drug 1 act, and at which step does Drug 2 act? Support each answer with two pieces of data.",
+   "rubric": [
+    {
+     "point": "Drug 1 stops the protein from leaving the ER: only 2% is resistant and the ER is swollen.",
+     "accept": [
+      "exit from the ER, with the Endo H result and the picture"
+     ]
+    },
+    {
+     "point": "Drug 2 stops fusion with the plasma membrane: 92% is resistant, and vesicles wait under the membrane.",
+     "accept": [
+      "the last step, with the Endo H result and the picture"
+     ]
+    }
+   ],
+   "sample": "Drug 1 blocks the way out of the ER, because only 2% is resistant and the ER is swollen. Drug 2 blocks fusion with the plasma membrane, because 92% has passed the Golgi enzymes and vesicles pile up just under the membrane."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "A student says: \"With Drug 3 the protein reaches the Golgi, because 68% is resistant.\" Explain why this may be wrong, and describe one experiment that would settle it.",
+   "rubric": [
+    {
+     "point": "There are no Golgi stacks. The Golgi enzymes may have moved into the ER and changed the sugars there.",
+     "accept": [
+      "the enzymes came to the protein, as with brefeldin A"
+     ]
+    },
+    {
+     "point": "Find out where the Golgi enzymes or the labeled protein are, for example by tagging a Golgi enzyme and an ER protein with two colors and comparing their places with and without the drug.",
+     "accept": [
+      "any test of location that compares treated with untreated cells"
+     ]
+    }
+   ],
+   "sample": "Resistance shows only that the protein has met Golgi enzymes. With Drug 3 the stacks are gone and the ER is swollen, so the enzymes may have flowed back into the ER. I would tag a Golgi enzyme green and an ER protein red. If the two overlap after Drug 3 and do not overlap without it, the enzymes have moved."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Drug 1 and Drug 2 are given together. Predict the Endo H result and what the microscope shows, and explain.",
+   "rubric": [
+    {
+     "point": "About 2% resistant, with a swollen ER and no pile of vesicles.",
+     "accept": [
+      "the same result as with Drug 1 alone"
+     ]
+    },
+    {
+     "point": "Cargo stops at the first blocked step, so nothing reaches the step that Drug 2 blocks.",
+     "accept": [
+      "the ER step comes earlier on the path"
+     ]
+    }
+   ],
+   "sample": "It should look like Drug 1 alone: about 2% resistant and a swollen ER, without vesicles under the membrane. The cargo is stopped at the ER and never reaches the later step."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "By what percent does Drug 2 lower secretion, compared with no drug?",
+   "rubric": [
+    {
+     "point": "(75 − 3)/75 = 96%.",
+     "accept": [
+      "96%"
+     ]
+    }
+   ],
+   "sample": "Secretion falls from 75 to 3, a loss of 72. $\\frac{72}{75} = 96\\%$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         75,
+         3
+        ]
+       },
+       75
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.7,
+     "mistakes": [
+      {
+       "value": 72,
+       "why": "That is the drop in percentage points. Divide it by the 75% that is secreted without a drug."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}
