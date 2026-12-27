@@ -1,7 +1,6 @@
 # College biology courses: open points for a person
 - Biochemistry, kcat-efficiency: the four-enzyme kcat table names Fersht (1999) as its source. The values match a published course table, but nobody has opened the book (p. 166) to confirm them there.
 - Microbiology 10.3 `human-microbiome`: the notes say two donor-stool products were approved (2022, 2023). The first changed hands or may have since October 2025; check that both are still sold before launch.
-- Cell biology, `telomeres-telomerase`: "85 to 90% of cancers use telomerase" (older reviews) and a 2017 survey (TERT found in 73%, neither route in 22%) differ. The page gives the first figure; keep it?
 - Cell biology 13.4 and 14.2: the new passages on muscle and on calcium have no questions yet. Add 2 or 3 to each bank?
 - Microbiology, biochemical-tests: Proteus mirabilis Voges-Proskauer and citrate are given as "varies"; the tables the reviewer opened print negative and positive. No key depends on it.
 - Biochemistry, hormonal-control: glucokinase half point is 8.0 mM in the course; the two reviews opened give about 6 and 7 mM. Keep the round textbook value or change it?
@@ -10,8 +9,6 @@
 - Microbiology, `urinary-reproductive-infections`: CDC still listed ceftriaxone alone on 2026-12-27; check for new gonorrhea guidance on gepotidacin and zoliflodacin before launch.
 - Microbiology, `digestive-infections`: CDC's clinical page on Shiga toxin E. coli did not open for the reviewer; confirm the row and the antibiotic advice there.
 - Biochemistry, atp-coupling: PPi hydrolysis is −19.2 kJ/mol in the course. It goes with −45.6 for ATP to AMP (the pair used by one common textbook), but no page that opened prints it; other tables pair −32.2 with −32.6. Compare it with the assigned textbook.
-- Cell and Molecular Biology, `chaperones-quality` set 3: an invented row says cycloheximide blocks heat tolerance in mouse cells. Published results differ between cell types; keep or drop?
-- Cell biology 1.5: lysosome density varies by source (1.21 to 1.23 g/mL in untreated rat liver, 1.15 to 1.20 in human liver, 1.12 in one textbook figure and after Triton WR-1339). We show 1.21 and say rat liver; confirm that is the value to teach.
 - Biochemistry, `nucleotide-metabolism`: building one IMP is counted as 6 ATP equivalents (animals). Each step was checked in part, but no source with the total was opened; confirm in a textbook (item 14 depends on the number, which it states).
 - Biochemistry, peptide-charge notes: "about one in five" histone residues being lysine or arginine is from memory; confirm it against the UniProt sequences.
 - Cell biology, `extracellular-matrix`: collagen half unwound near 40 °C with OH groups and 25 °C without is the usual pair of values, but no page the reviewer opened prints it; confirm in a textbook.

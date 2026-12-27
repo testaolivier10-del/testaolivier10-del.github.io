@@ -131,7 +131,7 @@
   "cell-types-s4": {
    "kind": "quantitative",
    "title": "Counting membranes",
-   "text": "A small molecule moves from one place in a plant cell to another. To cross an organelle with two membranes, it crosses both. Water-filled channels are ignored here.",
+   "text": "A small molecule moves from one place to another in the cells of a leaf. To cross an organelle with two membranes, it crosses both. Water-filled channels, and those that join neighboring cells, are ignored here.",
    "source": "Standard cell structure",
    "table": {
     "caption": "How many membranes surround each place",
@@ -484,16 +484,18 @@
    "practice": "3",
    "level": "apply",
    "diff": 2,
-   "q": "Sugar moves from the inner fluid of a chloroplast into the inner space of a mitochondrion in the same cell. How many membranes does it cross?",
+   "q": "A weed killer sits inside the ER of one leaf cell. It gets out and ends up in the inner fluid of a chloroplast in the cell next door. How many membranes does it cross?",
    "stimulus": "cell-types-s4",
    "why": {
-    "correct": "Two on the way out of the chloroplast, then two on the way into the mitochondrion: 4. The cytosol lies between them."
+    "correct": "One for the ER, one to leave the first cell, one to enter the second and two for the chloroplast: 5."
    },
    "numeric": {
     "from": {
      "fn": "add",
      "args": [
-      2,
+      1,
+      1,
+      1,
       2
      ]
     },
@@ -501,12 +503,12 @@
     "tol": 0,
     "mistakes": [
      {
-      "value": 2,
-      "why": "That is one organelle. It leaves one and enters another."
+      "value": 3,
+      "why": "That counts the ER and the chloroplast. The outer membranes of the two cells are missing."
      },
      {
-      "value": 5,
-      "why": "That would start inside the flat sacs. The inner fluid is outside those sacs."
+      "value": 4,
+      "why": "It leaves one cell and enters another, so the outer membrane counts twice."
      }
     ]
    }

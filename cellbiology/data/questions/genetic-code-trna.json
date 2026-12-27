@@ -122,11 +122,11 @@
     "rows": [
      [
       "Mutant without the second pocket",
-      "1 in 180"
+      "1 in 240"
      ],
      [
       "Usual",
-      "1 in 3,600"
+      "1 in 6,000"
      ]
     ]
    }
@@ -426,7 +426,7 @@
    "q": "Of the wrong tRNAs made in the first pocket, what percent does the second pocket correct?",
    "stimulus": "genetic-code-trna-s4",
    "why": {
-    "correct": "Mistakes drop from 1 in 180 to 1 in 3,600, which is $\\frac{180}{3600} = 5\\%$ of the first value. So 95% are corrected."
+    "correct": "Mistakes drop from 1 in 240 to 1 in 6,000, which is $\\frac{240}{6000} = 4\\%$ of the first value. So 96% are corrected."
    },
    "numeric": {
     "from": {
@@ -440,8 +440,8 @@
         {
          "fn": "div",
          "args": [
-          180,
-          3600
+          240,
+          6000
          ]
         }
        ]
@@ -456,14 +456,14 @@
       "from": {
        "fn": "pct",
        "args": [
-        180,
-        3600
+        240,
+        6000
        ]
       },
       "why": "That is the share that slips through. The question asks for the share that is corrected."
      },
      {
-      "value": 20,
+      "value": 25,
       "why": "That is how many times fewer mistakes there are, not a percent."
      }
     ]
@@ -477,10 +477,10 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "A protein has 30 isoleucines. With the mutant enzyme, what percent of the protein molecules have no valine in place of an isoleucine? Treat 1 in 180 as the chance at each position.",
+   "q": "A protein has 30 isoleucines. With the mutant enzyme, what percent of the protein molecules have no valine in place of an isoleucine? Treat 1 in 240 as the chance at each position.",
    "stimulus": "genetic-code-trna-s4",
    "why": {
-    "correct": "Each position is right with a chance of $\\frac{179}{180}$. All 30 are right with $\\left(\\frac{179}{180}\\right)^{30} = 0.846$, or 85%."
+    "correct": "Each position is right with a chance of $\\frac{239}{240}$. All 30 are right with $\\left(\\frac{239}{240}\\right)^{30} = 0.882$, or 88%."
    },
    "numeric": {
     "from": {
@@ -498,7 +498,7 @@
            "fn": "div",
            "args": [
             1,
-            180
+            240
            ]
           }
          ]
@@ -520,8 +520,8 @@
         {
          "fn": "div",
          "args": [
-          179,
-          180
+          239,
+          240
          ]
         }
        ]
