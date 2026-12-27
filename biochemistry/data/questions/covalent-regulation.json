@@ -1,0 +1,691 @@
+{
+ "stimuli": {
+  "covalent-regulation-s1": {
+   "kind": "quantitative",
+   "title": "A switch on one serine",
+   "text": "An enzyme was treated in different ways. The table gives the phosphate on each enzyme molecule and the activity.",
+   "invented": true,
+   "table": {
+    "caption": "Phosphate and activity (invented data for practice)",
+    "cols": [
+     "Sample",
+     "Phosphate per enzyme",
+     "Activity (%)"
+    ],
+    "rows": [
+     [
+      "Fresh from the cell",
+      "0.95",
+      "98"
+     ],
+     [
+      "After a phosphatase",
+      "0.05",
+      "12"
+     ],
+     [
+      "Then a kinase and ATP",
+      "0.95",
+      "98"
+     ],
+     [
+      "Ser 88 → Ala, with kinase and ATP",
+      "0",
+      "8"
+     ],
+     [
+      "Ser 88 → Glu, no kinase",
+      "0",
+      "80"
+     ]
+    ]
+   }
+  },
+  "covalent-regulation-s2": {
+   "kind": "quantitative",
+   "title": "Two enzymes that never rest",
+   "text": "In a cell, a kinase adds phosphate to a target protein and a phosphatase takes it off, both at the same time. The rate constants give the share of the available protein changed each minute. There is 1.0 μM of target protein.",
+   "invented": true,
+   "table": {
+    "caption": "Rate constants (invented data for practice)",
+    "cols": [
+     "Condition",
+     "Kinase (min<sup>−1</sup>)",
+     "Phosphatase (min<sup>−1</sup>)"
+    ],
+    "rows": [
+     [
+      "Rest",
+      "0.10",
+      "0.90"
+     ],
+     [
+      "After a signal",
+      "0.90",
+      "0.10"
+     ]
+    ]
+   }
+  },
+  "covalent-regulation-s3": {
+   "kind": "quantitative",
+   "title": "Waking up trypsin",
+   "text": "Trypsinogen is the inactive form of trypsin. Enteropeptidase, from the wall of the small intestine, cuts trypsinogen and makes trypsin. Trypsin can also cut trypsinogen. The table gives trypsin activity.",
+   "invented": true,
+   "table": {
+    "caption": "Trypsin activity (% of the full value) (invented data for practice)",
+    "cols": [
+     "Time (min)",
+     "Trypsinogen alone",
+     "With a trace of enteropeptidase",
+     "With enteropeptidase and a trypsin inhibitor"
+    ],
+    "rows": [
+     [
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "10",
+      "0",
+      "8",
+      "0"
+     ],
+     [
+      "20",
+      "0",
+      "45",
+      "1"
+     ],
+     [
+      "30",
+      "1",
+      "96",
+      "1"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-covalent-regulation-1",
+   "unit": "enzyme-kinetics",
+   "topic": "covalent-regulation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Where does the phosphate group come from when a protein kinase acts?",
+   "options": [
+    "ATP",
+    "Free phosphate in the cell",
+    "DNA",
+    "The protein itself"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Protein kinases are transferases. They nearly all use ATP.",
+    "options": [
+     "Right: the last phosphate of ATP is moved, and ADP is left.",
+     "Free phosphate is what a phosphatase releases.",
+     "DNA is not a phosphate donor for proteins.",
+     "The protein receives the phosphate."
+    ]
+   }
+  },
+  {
+   "id": "bch-covalent-regulation-2",
+   "unit": "enzyme-kinetics",
+   "topic": "covalent-regulation",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does the phosphate do to this enzyme?",
+   "stimulus": "covalent-regulation-s1",
+   "options": [
+    "It destroys the enzyme",
+    "It has no effect on the activity",
+    "It switches the enzyme off",
+    "It switches the enzyme on"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In other enzymes phosphate does the reverse. You have to look at the data each time.",
+    "options": [
+     "The fresh enzyme carries it and works well.",
+     "Activity falls from 98 to 12% when it is removed.",
+     "That would give high activity after the phosphatase.",
+     "Right: phosphate on, activity high; phosphate off, activity low."
+    ]
+   }
+  },
+  {
+   "id": "bch-covalent-regulation-3",
+   "unit": "enzyme-kinetics",
+   "topic": "covalent-regulation",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Assume that each molecule is either on or off. What activity do you expect with 0.50 phosphate per enzyme, in percent?",
+   "stimulus": "covalent-regulation-s1",
+   "why": {
+    "correct": "From 0.05 to 0.95 phosphate the activity rises by 86, which is 95.6 for each whole phosphate. At 0.50: 12 + 0.45 × 95.6 = 55%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      12,
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          86,
+          0.9
+         ]
+        },
+        0.45
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1.2,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "The enzyme without phosphate still has some activity. Draw the line between the two measured points."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-covalent-regulation-4",
+   "unit": "enzyme-kinetics",
+   "topic": "covalent-regulation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the Glu mutant work without any phosphate?",
+   "stimulus": "covalent-regulation-s1",
+   "options": [
+    "Glu is phosphorylated by the enzyme itself",
+    "The negative charge of Glu imitates the phosphate",
+    "Glu is a better nucleophile than Ser in the active site",
+    "Glu brings in a phosphate group from ATP"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The imitation is imperfect, which fits 80% instead of 98%.",
+    "options": [
+     "The table shows no phosphate on this mutant.",
+     "Right: it sits in the same place with a similar, though smaller, charge.",
+     "Nothing says that Ser 88 takes part in the reaction. It is the switch.",
+     "That is the job of a kinase, and none was added."
+    ]
+   }
+  },
+  {
+   "id": "bch-covalent-regulation-5",
+   "unit": "enzyme-kinetics",
+   "topic": "covalent-regulation",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cell makes the Ala mutant in place of the usual enzyme. What happens when a signal turns on the kinase?",
+   "stimulus": "covalent-regulation-s1",
+   "options": [
+    "The mutant becomes more active than the usual enzyme",
+    "The mutant is destroyed by the kinase",
+    "The mutant stays mostly off",
+    "The mutant picks up phosphate on Ala"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Changing Ser to Ala removes the switch. Changing it to Glu can jam it in the on position.",
+    "options": [
+     "There is no OH group to receive the phosphate.",
+     "A kinase adds phosphate. It does not break proteins down.",
+     "Right: Ala has no OH, so the switch is stuck in the off position.",
+     "Ala has a CH<sub>3</sub> group, which kinases cannot use."
+    ]
+   }
+  },
+  {
+   "id": "bch-covalent-regulation-6",
+   "unit": "enzyme-kinetics",
+   "topic": "covalent-regulation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the target carries phosphate at rest, once the level is steady?",
+   "stimulus": "covalent-regulation-s2",
+   "why": {
+    "correct": "At the steady level, adding equals removing: 0.10 × (without) = 0.90 × (with). The share with phosphate is $\\frac{0.10}{0.10 + 0.90} = 10\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      0.1,
+      {
+       "fn": "add",
+       "args": [
+        0.1,
+        0.9
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 90,
+      "why": "That is the share without phosphate. The phosphatase is the faster one at rest."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        0.1,
+        0.9
+       ]
+      },
+      "why": "That is the ratio of with to without. Divide by the total to get the share."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-covalent-regulation-7",
+   "unit": "enzyme-kinetics",
+   "topic": "covalent-regulation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "And after the signal?",
+   "stimulus": "covalent-regulation-s2",
+   "why": {
+    "correct": "$\\frac{0.90}{0.90 + 0.10} = 90\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      0.9,
+      {
+       "fn": "add",
+       "args": [
+        0.1,
+        0.9
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "That is the level at rest. The kinase is now the faster one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-covalent-regulation-8",
+   "unit": "enzyme-kinetics",
+   "topic": "covalent-regulation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How much ATP does this one switch use after the signal, in μM per minute, once the level is steady?",
+   "stimulus": "covalent-regulation-s2",
+   "why": {
+    "correct": "The kinase works on the protein without phosphate, 0.10 μM: 0.90 × 0.10 = 0.090 μM/min. Each phosphate costs one ATP."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.9,
+      {
+       "fn": "mul",
+       "args": [
+        0.1,
+        1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "μM/min",
+    "askUnit": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "value": 0.9,
+      "why": "Just 0.10 μM of the protein is free to be phosphorylated at that point."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-covalent-regulation-9",
+   "unit": "enzyme-kinetics",
+   "topic": "covalent-regulation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A toxin blocks the phosphatase in a resting cell. What happens to the target protein?",
+   "stimulus": "covalent-regulation-s2",
+   "options": [
+    "It slowly fills up with phosphate, even with no signal",
+    "It loses its phosphate",
+    "It stays at 10%, since the kinase has not changed",
+    "It is cut into smaller pieces"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Several natural toxins work this way. The off switch matters as much as the on switch.",
+    "options": [
+     "Right: the kinase is slow at rest but not off, and nothing removes the phosphate.",
+     "The enzyme that removes phosphate is the one that is blocked.",
+     "The steady level depends on both enzymes.",
+     "A phosphatase inhibitor has no effect on peptide bonds."
+    ]
+   }
+  },
+  {
+   "id": "bch-covalent-regulation-10",
+   "unit": "enzyme-kinetics",
+   "topic": "covalent-regulation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the middle column speed up between 10 and 20 minutes?",
+   "stimulus": "covalent-regulation-s3",
+   "options": [
+    "More enteropeptidase is made in the tube",
+    "The new trypsin helps to cut the remaining trypsinogen",
+    "Trypsinogen binds substrate better as time passes",
+    "The trypsin inhibitor wears off"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A small start becomes a large response when the product drives its own making.",
+    "options": [
+     "The tube holds no cells, so no new protein is made.",
+     "Right: each active molecule can activate more. This is autocatalysis.",
+     "It is the number of active molecules that changes.",
+     "There is no inhibitor in that tube."
+    ]
+   }
+  },
+  {
+   "id": "bch-covalent-regulation-11",
+   "unit": "enzyme-kinetics",
+   "topic": "covalent-regulation",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The pancreas makes trypsinogen together with a little of a trypsin inhibitor. What would you expect if both were missing and the pancreas made active trypsin?",
+   "stimulus": "covalent-regulation-s3",
+   "options": [
+    "Better digestion with no other effect",
+    "No change, since trypsin needs enteropeptidase to work",
+    "Lower activity of the other digestive proteases",
+    "Damage to the pancreas, which would digest itself"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Zymogens let a cell make a dangerous enzyme safely.",
+    "options": [
+     "Active trypsin would start before it reached the intestine.",
+     "Enteropeptidase is needed to activate trypsinogen. Trypsin works without it.",
+     "Trypsin switches the others on, so they would be active too early.",
+     "Right: that happens in acute pancreatitis."
+    ]
+   }
+  },
+  {
+   "id": "bch-covalent-regulation-12",
+   "unit": "enzyme-kinetics",
+   "topic": "covalent-regulation",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A rare condition leaves a baby without working enteropeptidase. Which food is hardest to digest?",
+   "stimulus": "covalent-regulation-s3",
+   "options": [
+    "Bread and rice",
+    "Olive oil",
+    "Egg white",
+    "Table sugar"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Enteropeptidase starts the chain: it activates trypsin, and trypsin activates the rest.",
+    "options": [
+     "Their carbohydrate is cut by amylase, which is not made as a zymogen.",
+     "Oil is digested mainly by lipase.",
+     "Right: it is mostly protein, and without trypsin the other pancreatic proteases also stay as zymogens.",
+     "An enzyme on the intestinal wall splits it."
+    ]
+   }
+  },
+  {
+   "id": "bch-covalent-regulation-13",
+   "unit": "enzyme-kinetics",
+   "topic": "covalent-regulation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "One active kinase molecule phosphorylates 20 target enzymes per second for 30 s. Each target enzyme then makes 100 molecules of product per second. How many product molecules form per second at the end of the 30 s, thanks to one kinase? (Ignore the phosphatase.)",
+   "why": {
+    "correct": "$20 \\times 30 = 600$ active enzymes. $600 \\times 100 = 60000$ molecules per second."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      20,
+      {
+       "fn": "mul",
+       "args": [
+        30,
+        100
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "molecules/s",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 600,
+      "why": "That is the number of active enzymes. Multiply by what each one makes."
+     },
+     {
+      "value": 2000,
+      "why": "That covers the targets switched on in one second. The kinase worked for 30 s."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-covalent-regulation-14",
+   "unit": "enzyme-kinetics",
+   "topic": "covalent-regulation",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The last p<i>K</i><sub>a</sub> of a phosphate group on serine is about 6.0. The first proton is fully gone near neutral pH. Write the setup for the average number of negative charges on the group at pH 7.4. Then give the number.",
+   "why": {
+    "correct": "One charge from the first proton, plus the share that has lost the second: $1 + \\frac{1}{1 + 10^{-1.4}} = 1.96$."
+   },
+   "setup": {
+    "answer": "1 + 1/(1 + 10^(6.0 - 7.4))",
+    "mistakes": [
+     {
+      "expr": "1 + 1/(1 + 10^(7.4 - 6.0))",
+      "why": "That adds the share that still holds the second proton. The pH is above the pKa, so most have lost it."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       1,
+       {
+        "fn": "fractionBase",
+        "args": [
+         7.4,
+         6.0
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.01
+    }
+   }
+  },
+  {
+   "id": "bch-covalent-regulation-15",
+   "unit": "enzyme-kinetics",
+   "topic": "covalent-regulation",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put the steps of chymotrypsinogen activation in order.",
+   "options": [
+    "Chymotrypsinogen is made with an incomplete active site",
+    "Trypsin cuts the bond after Arg 15",
+    "Ile 16 becomes a new N-terminus with a positive charge",
+    "The new end pairs with Asp 194 inside the protein",
+    "The oxyanion hole and pocket take shape, and catalysis starts"
+   ],
+   "why": {
+    "correct": "One cut frees one new end, and one new ionic interaction finishes the active site. The catalytic triad was nearly in place all along."
+   }
+  },
+  {
+   "id": "bch-covalent-regulation-16",
+   "unit": "enzyme-kinetics",
+   "topic": "covalent-regulation",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Compare the two kinds of covalent control.",
+   "why": {
+    "correct": "Switch or fuse: one can be reset and the other burns once."
+   },
+   "specific": {
+    "frame": "Phosphorylation is ___, because a ___ takes the phosphate off. Cutting a zymogen is ___, so the cell stops the enzyme later with an inhibitor or by breaking it down.",
+    "slots": {
+     "a": {
+      "label": "Phosphorylation",
+      "options": [
+       "reversible",
+       "irreversible",
+       "used once in the life of a protein"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The phosphate can be removed, and the protein is as before.",
+       "2": "The same site can go on and off many times."
+      }
+     },
+     "b": {
+      "label": "Off switch",
+      "options": [
+       "phosphatase",
+       "second kinase",
+       "protease"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Kinases add phosphate.",
+       "2": "A protease cuts peptide bonds."
+      }
+     },
+     "c": {
+      "label": "Zymogen",
+      "options": [
+       "irreversible",
+       "reversible",
+       "undone by a phosphatase"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "No enzyme in the cell joins the cut chain again.",
+       "2": "A phosphatase removes phosphate, not cuts."
+      }
+     }
+    },
+    "model": "Phosphorylation is reversible, because a phosphatase takes the phosphate off. Cutting a zymogen is irreversible."
+   }
+  },
+  {
+   "id": "bch-covalent-regulation-17",
+   "unit": "enzyme-kinetics",
+   "topic": "covalent-regulation",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How can one phosphate group change what an enzyme does? Select all that apply.",
+   "options": [
+    "Its negative charge can pull a loop into a new place",
+    "It adds a new amino acid to the chain",
+    "It can block the way into the active site",
+    "It can make a site where another protein binds",
+    "It breaks the peptide bond next to it",
+    "It turns the enzyme into a zymogen"
+   ],
+   "correct": [
+    0,
+    2,
+    3
+   ],
+   "why": {
+    "correct": "Two negative charges in a new place can shift the balance between two shapes.",
+    "options": [
+     "Right: it can pair with Arg or Lys nearby.",
+     "Not right: it changes a side chain that is already there.",
+     "Right: a bulky charged group can get in the way.",
+     "Right: some proteins recognize the phosphorylated side chain.",
+     "Not right: the chain stays whole.",
+     "Not right: a zymogen waits to be cut."
+    ]
+   }
+  }
+ ]
+}
