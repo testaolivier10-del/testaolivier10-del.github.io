@@ -1,0 +1,72 @@
+{
+ "topic": "cell-migration",
+ "hook": "Cut your finger and white blood cells are on the scene within hours. They leave the blood, squeeze between other cells and crawl toward the wound. They have no legs and no wheels. They have actin.",
+ "prereq": [
+  {
+   "q": "Which end of an actin filament grows fastest?",
+   "options": [
+    "The plus end",
+    "The minus end",
+    "Both grow at the same speed"
+   ],
+   "correct": 0,
+   "why": "At the front of a crawling cell, the plus ends face the membrane.",
+   "review": "actin-dynamics"
+  },
+  {
+   "q": "What does myosin II do with actin filaments?",
+   "options": [
+    "It pulls them past each other",
+    "It cuts them into subunits",
+    "It copies them"
+   ],
+   "correct": 0,
+   "why": "That pull brings the body of the cell forward.",
+   "review": "motor-proteins"
+  }
+ ],
+ "figure": {
+  "figure": "cell-migration-cycle",
+  "caption": "Teal blocks mark the places where the cell grips the surface."
+ },
+ "chain": [
+  {
+   "cause": "A signal switches on Rac at one side",
+   "effect": "the Arp2/3 complex starts many branches there"
+  },
+  {
+   "cause": "Plus ends grow against the membrane",
+   "effect": "a thin sheet moves forward"
+  },
+  {
+   "cause": "Integrins grip the surface and connect to actin",
+   "effect": "growth pushes the front ahead, and the network does not slip back"
+  },
+  {
+   "cause": "Rho turns on myosin II",
+   "effect": "the body is pulled forward and the rear lets go"
+  }
+ ],
+ "ideas": [
+  "Four steps: push, grip, pull, let go.",
+  "<b>Rac</b>: sheets. <b>Cdc42</b>: fingers. <b>Rho</b>: contracting bundles.",
+  "Growth at the front = speed of the front + speed of actin sliding back.",
+  "A gap in a cell sheet can close by crawling or by division. Test both.",
+  "Chemotaxis needs a gradient. The same amount on all sides only makes cells move more."
+ ],
+ "misconception": {
+  "wrong": "Myosin pushes the front of the cell outward.",
+  "right": "Growing actin pushes the front. Myosin II pulls from behind the front and frees the rear."
+ },
+ "check": [
+  "cel-cell-migration-1",
+  "cel-cell-migration-2",
+  "cel-cell-migration-3",
+  "cel-cell-migration-6",
+  "cel-cell-migration-8",
+  "cel-cell-migration-10",
+  "cel-cell-migration-13",
+  "cel-cell-migration-17"
+ ],
+ "summary": "A crawling cell pushes a sheet forward with growing actin, grips the surface through integrins, pulls its body up with myosin II and lets go at the rear. Rac, Cdc42 and Rho choose what is built and where. To show that a signal guides cells, compare a gradient with the same signal on all sides."
+}

@@ -1,0 +1,712 @@
+{
+ "stimuli": {
+  "cell-migration-s1": {
+   "kind": "quantitative",
+   "title": "Three switches",
+   "text": "Resting fibroblasts are injected with a protein, or given serum. An hour later their actin is stained. \"Active\" means a form that is stuck in the GTP state.",
+   "invented": true,
+   "table": {
+    "caption": "Actin structures after one hour (invented data for practice)",
+    "cols": [
+     "Treatment",
+     "Ruffled sheets at the edge (% of cells)",
+     "Thin spikes (%)",
+     "Thick bundles (%)"
+    ],
+    "rows": [
+     [
+      "Buffer injected",
+      "4",
+      "3",
+      "6"
+     ],
+     [
+      "Active Rac",
+      "88",
+      "9",
+      "11"
+     ],
+     [
+      "Active Cdc42",
+      "16",
+      "81",
+      "8"
+     ],
+     [
+      "Active Rho",
+      "5",
+      "4",
+      "90"
+     ],
+     [
+      "Serum",
+      "71",
+      "15",
+      "76"
+     ],
+     [
+      "Serum + Rho blocker",
+      "70",
+      "16",
+      "7"
+     ]
+    ]
+   }
+  },
+  "cell-migration-s2": {
+   "kind": "quantitative",
+   "title": "Marks on moving actin",
+   "text": "A spot of actin at the front of a cell is made to glow. Speeds are measured relative to the glass. Plus means forward and minus means backward.",
+   "invented": true,
+   "table": {
+    "caption": "Front and actin, relative to the glass (invented data for practice)",
+    "cols": [
+     "Coating on the glass",
+     "Front of the cell (µm/min)",
+     "Glowing actin (µm/min)"
+    ],
+    "rows": [
+     [
+      "None: the cell cannot grip",
+      "0",
+      "−8.0"
+     ],
+     [
+      "A little of a sticky protein",
+      "+3.0",
+      "−5.0"
+     ],
+     [
+      "More of the sticky protein",
+      "+6.5",
+      "−1.5"
+     ]
+    ]
+   }
+  },
+  "cell-migration-s3": {
+   "kind": "quantitative",
+   "title": "Closing a scratch",
+   "text": "A sheet of cells is scratched to leave a gap. CK-666 blocks the Arp2/3 complex. CK-689 is a close chemical relative that does not. A fourth dish gets a drug that stops cells from dividing.",
+   "invented": true,
+   "table": {
+    "caption": "Width of the gap (invented data for practice)",
+    "cols": [
+     "Added",
+     "Gap at 0 h (µm)",
+     "Gap at 12 h (µm)"
+    ],
+    "rows": [
+     [
+      "DMSO",
+      "400",
+      "160"
+     ],
+     [
+      "CK-666",
+      "400",
+      "310"
+     ],
+     [
+      "CK-689",
+      "400",
+      "166"
+     ],
+     [
+      "Division blocker",
+      "400",
+      "172"
+     ]
+    ]
+   }
+  },
+  "cell-migration-s4": {
+   "kind": "quantitative",
+   "title": "Which way, or just how fast?",
+   "text": "White blood cells sit above a filter with small pores. A substance is placed below the filter, above it with the cells, in both places, or in neither. After an hour the cells that got through are counted.",
+   "invented": true,
+   "table": {
+    "caption": "Cells through the filter (invented data for practice)",
+    "cols": [
+     "Above",
+     "Below",
+     "Cells that got through"
+    ],
+    "rows": [
+     [
+      "none",
+      "none",
+      "12"
+     ],
+     [
+      "none",
+      "yes",
+      "88"
+     ],
+     [
+      "yes",
+      "yes",
+      "34"
+     ],
+     [
+      "yes",
+      "none",
+      "13"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-cell-migration-1",
+   "unit": "cytoskeleton",
+   "topic": "cell-migration",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What pushes the front of a crawling cell forward?",
+   "options": [
+    "Myosin II pulling the front membrane outward",
+    "Actin filaments growing against the membrane",
+    "Kinesin walking out to the edge of the cell",
+    "Water streaming in through the front of the cell"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Growth itself does the pushing. No motor is needed for this step.",
+    "options": [
+     "Myosin II pulls inward, and it works mostly in the middle and at the rear.",
+     "Right: many plus ends face the membrane and add subunits there.",
+     "Kinesin brings supplies, but it does not push the membrane.",
+     "Water can help in some cells, but the usual engine is growing actin."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-migration-2",
+   "unit": "cytoskeleton",
+   "topic": "cell-migration",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which switch makes cells build broad sheets like a lamellipodium?",
+   "stimulus": "cell-migration-s1",
+   "options": [
+    "Rac",
+    "Cdc42",
+    "Rho",
+    "Serum"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Rac for sheets, Cdc42 for fingers, Rho for contracting bundles.",
+    "options": [
+     "Right: 88% of the cells get ruffled sheets, against 4% with buffer.",
+     "Its main effect is thin spikes, at 81%.",
+     "Its main effect is thick bundles, at 90%.",
+     "Serum is a mixture of signals from outside. It is not one of the switches."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-migration-3",
+   "unit": "cytoskeleton",
+   "topic": "cell-migration",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the row \"Serum + Rho blocker\" show?",
+   "stimulus": "cell-migration-s1",
+   "options": [
+    "Serum acts through Rho for both sheets and bundles",
+    "The Rho blocker is harmful and stops the cell from changing its actin",
+    "Serum has no effect on cells unless Rho is blocked",
+    "Serum needs Rho to make bundles, and it makes sheets in another way"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The structure that did not change is a control inside the same cell.",
+    "options": [
+     "The sheets stay at 70%, so they do not need Rho.",
+     "The sheets appear as usual, so the cells are well.",
+     "Serum alone gives 71% and 76%.",
+     "Right: the bundles drop from 76% to 7%, and the sheets do not change."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-migration-4",
+   "unit": "cytoskeleton",
+   "topic": "cell-migration",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Cells get latrunculin first, which holds back actin subunits, and then active Rac. What would you expect?",
+   "stimulus": "cell-migration-s1",
+   "options": [
+    "Ruffled sheets as before, because active Rac stays switched on",
+    "More thick bundles, because the actin has to go somewhere",
+    "Few structures of any kind, because new filaments cannot form",
+    "Thin spikes in place of sheets, because spikes use less actin"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This test puts Rac upstream of actin assembly.",
+    "options": [
+     "Rac gives the order. Without usable actin the order cannot be carried out.",
+     "Bundles also need new filaments.",
+     "Right: Rac acts through actin assembly.",
+     "Spikes are actin filaments too."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-migration-5",
+   "unit": "cytoskeleton",
+   "topic": "cell-migration",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Subtract the background. In how many percent of cells does active Rac itself cause sheets?",
+   "stimulus": "cell-migration-s1",
+   "why": {
+    "correct": "4% have sheets after an injection of buffer alone, so $88 - 4 = 84$ percentage points come from Rac."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      88,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 88,
+      "why": "Some cells ruffle after any injection. Take away the 4% seen with buffer."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-migration-6",
+   "unit": "cytoskeleton",
+   "topic": "cell-migration",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How fast does actin grow at the front of the cell on the third surface, in µm per minute?",
+   "stimulus": "cell-migration-s2",
+   "why": {
+    "correct": "The front moves away from the mark at $6.5 - (-1.5) = 8.0$ µm per minute. New actin has to fill that gap."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      6.5,
+      -1.5
+     ]
+    },
+    "prob": false,
+    "unit": "µm/min",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 6.5,
+      "why": "The glowing actin moves back at the same time, and that gap is filled as well."
+     },
+     {
+      "value": 5,
+      "why": "The minus sign means backward, so the two speeds add up."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-migration-7",
+   "unit": "cytoskeleton",
+   "topic": "cell-migration",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Growth is the same on all three surfaces. What does better grip change?",
+   "stimulus": "cell-migration-s2",
+   "options": [
+    "It makes actin subunits longer, so each one adds more",
+    "It holds the actin in place, so growth pushes the front ahead",
+    "It switches off the growth of actin at the back of the front sheet",
+    "It makes the membrane softer, so it takes less force to push"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Grip turns growth into travel. The link from actin through integrins to the surface is often compared to a clutch.",
+    "options": [
+     "A subunit adds 2.7 nm on any surface.",
+     "Right: without grip the network slides back as fast as it grows, like a car wheel on ice.",
+     "Growth at the edge is 8.0 µm per minute in each row.",
+     "Then the actin would still slide back at the same speed."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-migration-8",
+   "unit": "cytoskeleton",
+   "topic": "cell-migration",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "One subunit makes a filament 2.7 nm longer. How many subunits per second does a filament add if it grows at 8.0 µm per minute?",
+   "stimulus": "cell-migration-s2",
+   "why": {
+    "correct": "8.0 µm per minute is $\\frac{8000}{60} = 133$ nm per second, and $\\frac{133}{2.7} = 49$ subunits."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        8000,
+        60
+       ]
+      },
+      2.7
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        8000,
+        2.7
+       ]
+      },
+      "why": "That is per minute. Divide by 60."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-migration-9",
+   "unit": "cytoskeleton",
+   "topic": "cell-migration",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How fast does each edge move in the DMSO dish, in µm per hour?",
+   "stimulus": "cell-migration-s3",
+   "why": {
+    "correct": "The gap closes by 240 µm from both sides, so each edge moves 120 µm in 12 hours: 10 µm per hour."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          400,
+          160
+         ]
+        },
+        2
+       ]
+      },
+      12
+     ]
+    },
+    "prob": false,
+    "unit": "µm/h",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That is how fast the gap closes. Two edges share the work."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-migration-10",
+   "unit": "cytoskeleton",
+   "topic": "cell-migration",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is CK-689 a better control for CK-666 than DMSO alone?",
+   "stimulus": "cell-migration-s3",
+   "options": [
+    "It is almost the same molecule without the effect on the target",
+    "It blocks a different actin protein, so two targets are tested at once",
+    "It makes the cells move faster, which makes the effect of the drug easier to see",
+    "It dissolves the drug better, so more of it gets into the cells"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "DMSO controls for the solvent. An inactive relative controls for the molecule.",
+    "options": [
+     "Right: if the drug worked by some general effect of such molecules, CK-689 would work as well.",
+     "It is used because it does not block the Arp2/3 complex.",
+     "It gives 166 µm, close to DMSO.",
+     "It is added to its own dish. It does not dissolve anything."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-migration-11",
+   "unit": "cytoskeleton",
+   "topic": "cell-migration",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the division blocker rule out?",
+   "stimulus": "cell-migration-s3",
+   "options": [
+    "That the cells need actin to close the gap",
+    "That the scratch killed the cells along the edge",
+    "That the gap closes mostly because new cells fill it",
+    "That the cells move in the same direction as each other"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A gap can close in two ways: cells crawl in, or cells multiply. You need to tell them apart.",
+    "options": [
+     "CK-666 speaks to that question.",
+     "The dish does not count dead cells.",
+     "Right: without division the gap closes almost as well, so cells moved in.",
+     "The dish shows how far the edges got, not how each cell moved."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-migration-12",
+   "unit": "cytoskeleton",
+   "topic": "cell-migration",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does the row with the substance on both sides show?",
+   "stimulus": "cell-migration-s4",
+   "options": [
+    "The substance draws cells toward it, whatever the arrangement",
+    "The substance also makes cells move more, without giving a direction",
+    "The substance harms cells when they are surrounded by it",
+    "The filter lets the substance through too fast for the test to work"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Moving more and moving toward something are different things. This row separates them.",
+    "options": [
+     "With the same amount on both sides there is no direction to follow.",
+     "Right: 34 against 12, although there is no difference across the filter.",
+     "More cells get through than without it.",
+     "Then the rows with one side filled would look alike."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-migration-13",
+   "unit": "cytoskeleton",
+   "topic": "cell-migration",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which comparison is the best evidence for chemotaxis?",
+   "stimulus": "cell-migration-s4",
+   "options": [
+    "88 with the substance below against 12 without it",
+    "34 with it on both sides against 12 without it",
+    "13 with it above against 12 without it",
+    "88 with it below against 34 with it on both sides"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Keep the substance and remove the gradient. What is lost is the part that depends on direction.",
+    "options": [
+     "Part of this rise comes from faster movement in general.",
+     "That shows faster movement, with no direction.",
+     "That shows almost no change.",
+     "Right: both have the substance below. The difference is that one has a gradient."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-migration-14",
+   "unit": "cytoskeleton",
+   "topic": "cell-migration",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times more cells get through with a gradient than with the same substance on both sides?",
+   "stimulus": "cell-migration-s4",
+   "why": {
+    "correct": "$\\frac{88}{34} = 2.6$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      88,
+      34
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        88,
+        12
+       ]
+      },
+      "why": "That compares with no substance. Compare with the row that has it on both sides."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-migration-15",
+   "unit": "cytoskeleton",
+   "topic": "cell-migration",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the crawling cycle.",
+   "why": {
+    "correct": "Push, grip, pull, let go."
+   },
+   "specific": {
+    "frame": "At the front, actin ___ and pushes the membrane out. The new part grips the surface through ___. Myosin II ___, and the attachments at the rear let go.",
+    "slots": {
+     "a": {
+      "label": "At the front",
+      "options": [
+       "grows",
+       "is taken apart"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Filaments are taken apart farther back, which frees subunits for the front."
+      }
+     },
+     "b": {
+      "label": "Grip",
+      "options": [
+       "integrins",
+       "microtubules"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Microtubules lie inside the cell. The grip has to cross the membrane."
+      }
+     },
+     "c": {
+      "label": "Myosin II",
+      "options": [
+       "pulls the body forward",
+       "pushes the front out"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Growing actin does the pushing."
+      }
+     }
+    },
+    "model": "At the front, actin grows and pushes the membrane out. The new part grips the surface through integrins. Myosin II pulls the body forward, and the attachments at the rear let go."
+   }
+  },
+  {
+   "id": "cel-cell-migration-16",
+   "unit": "cytoskeleton",
+   "topic": "cell-migration",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A white blood cell wanders along a path 120 µm long and ends up 90 µm closer to the source of a signal. Write the setup for the share of its path that brought it closer. Then give the number.",
+   "why": {
+    "correct": "$\\frac{90}{120} = 0.75$. A cell that heads straight for the source gets 1, and a cell that wanders at random gets about 0 on average."
+   },
+   "setup": {
+    "answer": "90 / 120",
+    "mistakes": [
+     {
+      "expr": "120 / 90",
+      "why": "That is upside down. The share cannot be more than 1."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       90,
+       120
+      ]
+     },
+     "prob": false,
+     "tol": 0.01
+    }
+   }
+  },
+  {
+   "id": "cel-cell-migration-17",
+   "unit": "cytoskeleton",
+   "topic": "cell-migration",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Cells crawl fastest on a surface of medium stickiness. Which statements help to explain this? Select all that apply.",
+   "options": [
+    "With too little grip, the actin network slides backward",
+    "With too little grip, the rear of the cell is held in place",
+    "With too much grip, the rear cannot let go",
+    "With too much grip, actin subunits are longer"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "A crawling cell has to hold on at the front and let go at the back.",
+    "options": [
+     "Right: growth goes into sliding and the cell stays where it is.",
+     "Not right: a loose grip lets go of the rear easily.",
+     "Right: the cell is stretched and stays in place.",
+     "Not right: the size of a subunit does not depend on the surface."
+    ]
+   }
+  }
+ ]
+}
