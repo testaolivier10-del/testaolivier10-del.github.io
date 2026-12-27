@@ -1,0 +1,721 @@
+{
+ "stimuli": {
+  "citric-acid-cycle-steps-s1": {
+   "kind": "quantitative",
+   "title": "Three blocked cycles",
+   "text": "Slices of heart muscle use pyruvate. Each batch gets one inhibitor. Levels are given relative to slices with no inhibitor.",
+   "invented": true,
+   "table": {
+    "caption": "Levels after 15 minutes (invented data for practice)",
+    "cols": [
+     "Inhibitor",
+     "Citrate",
+     "Isocitrate",
+     "α-Ketoglutarate",
+     "Succinate"
+    ],
+    "rows": [
+     [
+      "None",
+      "1.0",
+      "1.0",
+      "1.0",
+      "1.0"
+     ],
+     [
+      "I",
+      "9.2",
+      "0.2",
+      "0.3",
+      "0.2"
+     ],
+     [
+      "II",
+      "1.8",
+      "1.6",
+      "7.5",
+      "0.3"
+     ],
+     [
+      "III",
+      "1.2",
+      "1.1",
+      "1.4",
+      "14"
+     ]
+    ]
+   }
+  },
+  "citric-acid-cycle-steps-s2": {
+   "kind": "quantitative",
+   "title": "Uphill and downhill",
+   "text": "Standard free energy changes for the eight steps at pH 7 and 25 °C.",
+   "source": "Published standard values, rounded. Books differ by several kJ/mol for some steps.",
+   "table": {
+    "caption": "Standard free energy changes",
+    "cols": [
+     "Step",
+     "Enzyme",
+     "Δ<i>G</i>°′ (kJ/mol)"
+    ],
+    "rows": [
+     [
+      "1",
+      "Citrate synthase",
+      "−31.4"
+     ],
+     [
+      "2",
+      "Aconitase",
+      "+6.3"
+     ],
+     [
+      "3",
+      "Isocitrate dehydrogenase",
+      "−8.4"
+     ],
+     [
+      "4",
+      "α-Ketoglutarate dehydrogenase complex",
+      "−30.1"
+     ],
+     [
+      "5",
+      "Succinyl-CoA synthetase",
+      "−3.3"
+     ],
+     [
+      "6",
+      "Succinate dehydrogenase",
+      "about 0"
+     ],
+     [
+      "7",
+      "Fumarase",
+      "−3.8"
+     ],
+     [
+      "8",
+      "Malate dehydrogenase",
+      "+29.7"
+     ]
+    ]
+   }
+  },
+  "citric-acid-cycle-steps-s3": {
+   "kind": "quantitative",
+   "title": "Name that intermediate",
+   "text": "Five intermediates of the cycle are described by their parts only.",
+   "source": "Structures of the cycle intermediates (standard chemistry)",
+   "table": {
+    "caption": "Five molecules, described by their parts",
+    "cols": [
+     "Code",
+     "Carbons",
+     "Carboxylates",
+     "What else it has"
+    ],
+    "rows": [
+     [
+      "V",
+      "6",
+      "3",
+      "–OH on a carbon with no hydrogen"
+     ],
+     [
+      "W",
+      "6",
+      "3",
+      "–OH on a carbon with one hydrogen"
+     ],
+     [
+      "X",
+      "5",
+      "2",
+      "C=O"
+     ],
+     [
+      "Y",
+      "4",
+      "2",
+      "Two CH<sub>2</sub> groups"
+     ],
+     [
+      "Z",
+      "4",
+      "2",
+      "C=C, with its carboxylates on opposite sides"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-citric-acid-cycle-steps-1",
+   "unit": "citric-acid-cycle",
+   "topic": "citric-acid-cycle-steps",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which step of the cycle makes GTP or ATP directly?",
+   "options": [
+    "Citrate to isocitrate",
+    "Isocitrate to α-ketoglutarate",
+    "Succinyl-CoA to succinate",
+    "Succinate to fumarate"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It is the one substrate-level phosphorylation of the cycle.",
+    "options": [
+     "This step only moves an –OH group.",
+     "This step makes NADH and CO<sub>2</sub>.",
+     "Right: breaking the thioester bond pays for the new phosphate bond.",
+     "This step puts electrons on FAD."
+    ]
+   }
+  },
+  {
+   "id": "bch-citric-acid-cycle-steps-2",
+   "unit": "citric-acid-cycle",
+   "topic": "citric-acid-cycle-steps",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which enzyme does inhibitor I block?",
+   "stimulus": "citric-acid-cycle-steps-s1",
+   "options": [
+    "Citrate synthase",
+    "Aconitase",
+    "Isocitrate dehydrogenase",
+    "Succinate dehydrogenase"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A block raises what comes just before it and lowers what comes after it.",
+    "options": [
+     "Then citrate would fall, because it could not be made.",
+     "Right: its substrate piles up, and everything after it falls.",
+     "Then isocitrate, its substrate, would pile up. It fell to 0.2.",
+     "Then succinate would pile up. It fell to 0.2."
+    ]
+   }
+  },
+  {
+   "id": "bch-citric-acid-cycle-steps-3",
+   "unit": "citric-acid-cycle",
+   "topic": "citric-acid-cycle-steps",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Inhibitor III is malonate, which looks like succinate but has one CH<sub>2</sub> fewer. How does it work?",
+   "stimulus": "citric-acid-cycle-steps-s1",
+   "options": [
+    "It is turned into citrate and slows step 1",
+    "It takes the electrons that FADH<sub>2</sub> would pass on to its next carrier",
+    "It breaks the thioester bond of succinyl-CoA",
+    "It fits the active site of succinate dehydrogenase"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It has two carboxylates like succinate, but no CH<sub>2</sub>–CH<sub>2</sub> to take hydrogens from.",
+    "options": [
+     "Citrate is hardly changed at 1.2.",
+     "Malonate is not an electron carrier.",
+     "Then more succinate would be made, but the cycle would go on past it.",
+     "Right: it binds like the substrate but cannot be oxidized, so it is a competitive inhibitor."
+    ]
+   }
+  },
+  {
+   "id": "bch-citric-acid-cycle-steps-4",
+   "unit": "citric-acid-cycle",
+   "topic": "citric-acid-cycle-steps",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Slices blocked with malonate get 5.0 µmol of fumarate and plenty of pyruvate. How many µmol of succinate can build up from the fumarate?",
+   "stimulus": "citric-acid-cycle-steps-s1",
+   "why": {
+    "correct": "Fumarate goes forward: malate, oxaloacetate, then citrate with one acetyl-CoA, and on to succinate. Each fumarate gives one succinate: 5.0 µmol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      5,
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "µmol",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "One turn uses one oxaloacetate and gives one succinate. The two acetyl carbons do not make an extra one."
+     },
+     {
+      "value": 0,
+      "why": "The block is only at succinate dehydrogenase. Fumarate enters after it and can go the long way round."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-citric-acid-cycle-steps-5",
+   "unit": "citric-acid-cycle",
+   "topic": "citric-acid-cycle-steps",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many µmol of CO<sub>2</sub> are released as that 5.0 µmol of fumarate becomes succinate? Count the CO<sub>2</sub> from pyruvate too.",
+   "stimulus": "citric-acid-cycle-steps-s1",
+   "why": {
+    "correct": "For each fumarate, one pyruvate gives 1 CO<sub>2</sub> on its way to acetyl-CoA, and steps 3 and 4 give 2 more: 5.0 × 3 = 15 µmol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      5,
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "µmol",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "That leaves out the CO2 released when pyruvate becomes acetyl-CoA."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-citric-acid-cycle-steps-6",
+   "unit": "citric-acid-cycle",
+   "topic": "citric-acid-cycle-steps",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is Δ<i>G</i>°′ for one full turn, in kJ/mol?",
+   "stimulus": "citric-acid-cycle-steps-s2",
+   "why": {
+    "correct": "Add all eight: the total is −41.0 kJ/mol, so the whole cycle runs downhill."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      -31.4,
+      6.3,
+      -8.4,
+      -30.1,
+      -3.3,
+      0,
+      -3.8,
+      29.7
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        -31.4,
+        -8.4,
+        -30.1,
+        -3.3,
+        -3.8
+       ]
+      },
+      "why": "That adds only the negative values. Steps 2 and 8 count as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-citric-acid-cycle-steps-7",
+   "unit": "citric-acid-cycle",
+   "topic": "citric-acid-cycle-steps",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At equilibrium, step 8 has [oxaloacetate][NADH] / [malate][NAD<sup>+</sup>] = 6.2 × 10<sup>−6</sup>. Malate is 0.40 mM and [NADH]/[NAD<sup>+</sup>] is 0.10. What is the highest oxaloacetate concentration the step can reach, in µM?",
+   "stimulus": "citric-acid-cycle-steps-s2",
+   "why": {
+    "correct": "$[OAA] = \\frac{6.2 \\times 10^{-6} \\times 0.40}{0.10} = 2.5 \\times 10^{-5}$ mM, which is 0.025 µM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          6.2e-06,
+          0.4
+         ]
+        },
+        0.1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "µM",
+    "askUnit": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000,
+        6.2e-06,
+        0.4,
+        0.1
+       ]
+      },
+      "why": "The NADH ratio is on the wrong side. Divide by [NADH]/[NAD+] when you solve for oxaloacetate."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000,
+        {
+         "fn": "div",
+         "args": [
+          6.2e-06,
+          0.1
+         ]
+        }
+       ]
+      },
+      "why": "That is the ratio of oxaloacetate to malate, in thousandths. Multiply by the 0.40 mM of malate."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-citric-acid-cycle-steps-8",
+   "unit": "citric-acid-cycle",
+   "topic": "citric-acid-cycle-steps",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Step 8 is steeply uphill under standard conditions. How can it run forward in a cell?",
+   "stimulus": "citric-acid-cycle-steps-s2",
+   "options": [
+    "Step 1 uses up oxaloacetate and keeps it very low",
+    "The enzyme lowers Δ<i>G</i>°′ for the reaction",
+    "ATP is split in the active site to pay for the step",
+    "It runs when NADH is much higher than NAD<sup>+</sup>"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Pull from the next step: citrate synthase is strongly downhill and drains the product.",
+    "options": [
+     "Right: a very small product concentration makes the actual Δ<i>G</i> negative.",
+     "Enzymes change rates. They leave Δ<i>G</i>°′ as it is.",
+     "No ATP is used by malate dehydrogenase.",
+     "More NADH, a product, would push it backward."
+    ]
+   }
+  },
+  {
+   "id": "bch-citric-acid-cycle-steps-9",
+   "unit": "citric-acid-cycle",
+   "topic": "citric-acid-cycle-steps",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why must V be turned into W before the cycle can oxidize it?",
+   "stimulus": "citric-acid-cycle-steps-s3",
+   "options": [
+    "V has too many carbons for a dehydrogenase",
+    "V has no carboxylate group next to its –OH carbon",
+    "The –OH carbon of V has no hydrogen",
+    "V is chiral and W is not"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Citrate is a tertiary alcohol. Isocitrate is a secondary one, and it can be oxidized.",
+    "options": [
+     "V and W both have six.",
+     "It has one: the central carbon of citrate carries both an –OH and a carboxylate.",
+     "Right: an alcohol becomes C=O by losing the hydrogen on its carbon. Citrate has none there.",
+     "It is the other way around. Isocitrate is chiral."
+    ]
+   }
+  },
+  {
+   "id": "bch-citric-acid-cycle-steps-10",
+   "unit": "citric-acid-cycle",
+   "topic": "citric-acid-cycle-steps",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which enzyme uses X, and what does it release?",
+   "stimulus": "citric-acid-cycle-steps-s3",
+   "options": [
+    "Isocitrate dehydrogenase, which releases CO<sub>2</sub> and NADH",
+    "α-Ketoglutarate dehydrogenase, giving CO<sub>2</sub> and NADH",
+    "Succinyl-CoA synthetase, which releases CoA and GTP",
+    "Malate dehydrogenase, which releases NADH"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Five carbons means one CO<sub>2</sub> has left and the second is next.",
+    "options": [
+     "That enzyme makes X, which is α-ketoglutarate.",
+     "Right: X is α-ketoglutarate, with five carbons and a C=O.",
+     "Its substrate is succinyl-CoA, which has four carbons besides CoA.",
+     "Its substrate has four carbons and an –OH."
+    ]
+   }
+  },
+  {
+   "id": "bch-citric-acid-cycle-steps-11",
+   "unit": "citric-acid-cycle",
+   "topic": "citric-acid-cycle-steps",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Y is oxidized to Z with FAD, while the other oxidations use NAD<sup>+</sup>. Why FAD here?",
+   "stimulus": "citric-acid-cycle-steps-s3",
+   "options": [
+    "NAD<sup>+</sup> is missing from the mitochondrial matrix, where this step happens",
+    "The reaction releases CO<sub>2</sub>, which needs FAD",
+    "FAD can carry two electrons and NAD<sup>+</sup> just one",
+    "Making a C=C releases too little energy for NAD<sup>+</sup>"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Turning an alcohol into C=O gives enough energy for NAD<sup>+</sup>. Turning CH<sub>2</sub>–CH<sub>2</sub> into C=C does not.",
+    "options": [
+     "The matrix has its own NAD<sup>+</sup>, and three steps of the cycle use it.",
+     "No carbon is lost in this step.",
+     "Both carry two electrons.",
+     "Right: bound FAD has a higher reduction potential, so it accepts these electrons."
+    ]
+   }
+  },
+  {
+   "id": "bch-citric-acid-cycle-steps-12",
+   "unit": "citric-acid-cycle",
+   "topic": "citric-acid-cycle-steps",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put these intermediates in the order the cycle makes them, starting from the first one after acetyl-CoA enters.",
+   "options": [
+    "Citrate",
+    "Isocitrate",
+    "α-Ketoglutarate",
+    "Succinyl-CoA",
+    "Fumarate",
+    "Malate"
+   ],
+   "why": {
+    "correct": "6, 6, 5, 4, 4, 4 carbons. Succinate comes between succinyl-CoA and fumarate, and oxaloacetate comes after malate."
+   }
+  },
+  {
+   "id": "bch-citric-acid-cycle-steps-13",
+   "unit": "citric-acid-cycle",
+   "topic": "citric-acid-cycle-steps",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which enzymes of the cycle make NADH? Select all that apply.",
+   "options": [
+    "Isocitrate dehydrogenase",
+    "Succinate dehydrogenase",
+    "α-Ketoglutarate dehydrogenase",
+    "Aconitase",
+    "Malate dehydrogenase",
+    "Fumarase"
+   ],
+   "correct": [
+    0,
+    2,
+    4
+   ],
+   "why": {
+    "correct": "Three NADH per turn: steps 3, 4 and 8.",
+    "options": [
+     "Right: step 3.",
+     "Not right: step 6 puts its electrons on FAD.",
+     "Right: step 4.",
+     "Not right: moving an –OH group is not an oxidation overall.",
+     "Right: step 8.",
+     "Not right: step 7 adds water."
+    ]
+   }
+  },
+  {
+   "id": "bch-citric-acid-cycle-steps-14",
+   "unit": "citric-acid-cycle",
+   "topic": "citric-acid-cycle-steps",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Citrate has two identical –CH<sub>2</sub>COO<sup>−</sup> arms. Aconitase still acts on just one of them, the one from oxaloacetate. How?",
+   "options": [
+    "The enzyme holds citrate in one orientation",
+    "The two arms have different numbers of carbons",
+    "The acetyl arm still has CoA attached to it",
+    "The acetyl arm leaves as CO<sub>2</sub> before aconitase acts"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Citrate is prochiral. An active site is chiral, so it can tell the two arms apart.",
+    "options": [
+     "Right: once three different groups are held in place, the two arms sit in different spots.",
+     "They are the same. That is why citrate is not chiral.",
+     "CoA left in step 1.",
+     "The first CO<sub>2</sub> leaves in step 3, and it does not come from the acetyl arm."
+    ]
+   }
+  },
+  {
+   "id": "bch-citric-acid-cycle-steps-15",
+   "unit": "citric-acid-cycle",
+   "topic": "citric-acid-cycle-steps",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A severe lack of thiamine slows the pyruvate dehydrogenase complex. Which step of the cycle slows as well?",
+   "options": [
+    "Step 1, citrate synthase",
+    "Step 4, α-ketoglutarate dehydrogenase",
+    "Step 6, succinate dehydrogenase",
+    "Step 7, fumarase"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Both complexes cut CO<sub>2</sub> off next to a C=O and pass the rest to CoA.",
+    "options": [
+     "It uses no TPP. It may slow because acetyl-CoA is short, but its own machinery is fine.",
+     "Right: it is built in the same way and uses the same five coenzymes, TPP among them.",
+     "It uses FAD, which comes from riboflavin.",
+     "It adds water and needs no coenzyme from thiamine."
+    ]
+   }
+  },
+  {
+   "id": "bch-citric-acid-cycle-steps-16",
+   "unit": "citric-acid-cycle",
+   "topic": "citric-acid-cycle-steps",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What drives step 1, the joining of acetyl-CoA to oxaloacetate?",
+   "options": [
+    "Splitting of ATP",
+    "Oxidation by NAD<sup>+</sup>",
+    "Loss of CO<sub>2</sub>",
+    "Breaking the thioester bond"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The energy kept in the thioester since pyruvate dehydrogenase is spent here.",
+    "options": [
+     "The word \"synthase\" is used here because no ATP is needed.",
+     "No electrons leave in this step.",
+     "No carbon is lost. The product has 2 + 4 = 6 carbons.",
+     "Right: its hydrolysis is strongly downhill, which makes the whole step irreversible."
+    ]
+   }
+  },
+  {
+   "id": "bch-citric-acid-cycle-steps-17",
+   "unit": "citric-acid-cycle",
+   "topic": "citric-acid-cycle-steps",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Steps 6, 7 and 8 turn succinate back into oxaloacetate. Complete the statement.",
+   "why": {
+    "correct": "Oxidize, add water, oxidize. The same three moves return when fatty acids are broken down."
+   },
+   "specific": {
+    "frame": "First ___ takes electrons and a C=C forms. Then ___ is added across it. Last, ___ takes electrons from the –OH carbon.",
+    "slots": {
+     "a": {
+      "label": "First step",
+      "options": [
+       "FAD",
+       "NAD<sup>+</sup>",
+       "CoA"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Making a C=C does not release enough energy to reduce NAD+.",
+       "2": "CoA carries acyl groups, not electrons."
+      }
+     },
+     "b": {
+      "label": "Second step",
+      "options": [
+       "water",
+       "phosphate",
+       "CO<sub>2</sub>"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Fumarase adds the parts of water: an H and an OH.",
+       "2": "Then the product would have five carbons."
+      }
+     },
+     "c": {
+      "label": "Third step",
+      "options": [
+       "NAD<sup>+</sup>",
+       "FAD",
+       "GTP"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "FAD was used in the first of the three steps.",
+       "2": "GTP is a product of step 5 and does not take electrons."
+      }
+     }
+    },
+    "model": "First FAD takes electrons and a C=C forms. Then water is added across it. Last, NAD+ takes electrons from the –OH carbon."
+   }
+  }
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "topic": "citric-acid-cycle-steps",
+ "hook": "In 1937 Hans Krebs offered a paper on this cycle to a famous journal, and it was turned down for lack of space. Sixteen years later the same work earned him a Nobel Prize. The idea was odd: a pathway whose last product is its own starting material.",
+ "prereq": [
+  {
+   "q": "What enters the cycle from the pyruvate dehydrogenase complex?",
+   "options": [
+    "Acetyl-CoA, with two carbons to pass on",
+    "Pyruvate, with three carbons",
+    "CO<sub>2</sub>, with one carbon"
+   ],
+   "correct": 0,
+   "why": "The acetyl group is joined to CoA by a thioester bond.",
+   "review": "pyruvate-dehydrogenase"
+  },
+  {
+   "q": "What does it mean when a molecule loses electrons to NAD<sup>+</sup>?",
+   "options": [
+    "It is oxidized",
+    "It is reduced",
+    "It is hydrolyzed"
+   ],
+   "correct": 0,
+   "why": "NAD<sup>+</sup> takes two electrons and one H<sup>+</sup> and becomes NADH.",
+   "review": "biological-redox"
+  }
+ ],
+ "figure": {
+  "figure": "citric-acid-cycle-steps-circle",
+  "caption": "Two carbons come in at the top, and two leave as CO<sub>2</sub> at steps 3 and 4."
+ },
+ "chain": [
+  {
+   "cause": "Acetyl-CoA joins oxaloacetate",
+   "effect": "2 + 4 carbons make citrate, with 6"
+  },
+  {
+   "cause": "The –OH is moved to a carbon that has a hydrogen",
+   "effect": "the molecule can now be oxidized"
+  },
+  {
+   "cause": "Two oxidations each release CO<sub>2</sub>",
+   "effect": "6 carbons become 5, then 4, and 2 NADH form"
+  },
+  {
+   "cause": "The thioester of succinyl-CoA is broken",
+   "effect": "GTP is made"
+  },
+  {
+   "cause": "Oxidize, add water, oxidize",
+   "effect": "FADH<sub>2</sub> and NADH form, and oxaloacetate is back"
+  }
+ ],
+ "ideas": [
+  "<b>Carbons:</b> 4 + 2 = 6, 6, 5, 4, 4, 4, 4, and back to 4.",
+  "<b>NADH:</b> steps 3, 4 and 8. <b>FADH<sub>2</sub>:</b> step 6. <b>GTP or ATP:</b> step 5. <b>CO<sub>2</sub>:</b> steps 3 and 4.",
+  "<b>One-way steps in cells:</b> 1, 3 and 4.",
+  "<b>Step 8 is uphill</b> on paper. Step 1 pulls it by keeping oxaloacetate very low."
+ ],
+ "misconception": {
+  "wrong": "Oxaloacetate is used up as the cycle runs.",
+  "right": "It is made again in step 8. One molecule can take part in turn after turn."
+ },
+ "check": [
+  "bch-citric-acid-cycle-steps-1",
+  "bch-citric-acid-cycle-steps-2",
+  "bch-citric-acid-cycle-steps-3",
+  "bch-citric-acid-cycle-steps-8",
+  "bch-citric-acid-cycle-steps-10",
+  "bch-citric-acid-cycle-steps-12",
+  "bch-citric-acid-cycle-steps-14",
+  "bch-citric-acid-cycle-steps-17"
+ ],
+ "summary": "Citrate synthase joins two carbons to oxaloacetate. Two oxidations release two CO<sub>2</sub>, the thioester of succinyl-CoA pays for a GTP, and three last steps rebuild oxaloacetate. Each turn gives 3 NADH, 1 FADH<sub>2</sub> and 1 GTP or ATP."
+}

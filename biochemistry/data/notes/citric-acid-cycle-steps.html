@@ -1,0 +1,52 @@
+<p>Most pathways are roads: they start at one molecule and end at another. This one is a roundabout. Two carbons drive on, two carbons drive off, and the roundabout is still there for the next car. The <b>citric acid cycle</b> is also called the Krebs cycle or the TCA cycle, and in animals and plants it runs in the mitochondrial matrix.</p>
+
+<h2>The plan behind eight steps</h2>
+<p>The goal is to take electrons from an acetyl group and hand them to NAD<sup>+</sup> and FAD. An acetyl group is hard to oxidize on its own. So the cell joins it to a carrier, oxidizes the larger molecule, and then rebuilds the carrier.</p>
+<figure id="fig-cycle" data-fig="citric-acid-cycle-steps-circle"><figcaption>The eight steps, with every carbon drawn. Yellow carbons came in with this acetyl group. The two CO<sub>2</sub> of this turn come from the gray ones.</figcaption></figure>
+<table class="compare">
+<thead><tr><th>Step</th><th>Enzyme</th><th>What happens</th><th>What you get</th></tr></thead>
+<tbody>
+<tr><th>1</th><td>Citrate synthase</td><td>Acetyl-CoA + oxaloacetate → citrate</td><td>CoA</td></tr>
+<tr><th>2</th><td>Aconitase</td><td>Citrate → isocitrate</td><td></td></tr>
+<tr><th>3</th><td>Isocitrate dehydrogenase</td><td>Isocitrate → α-ketoglutarate</td><td>CO<sub>2</sub>, NADH</td></tr>
+<tr><th>4</th><td>α-Ketoglutarate dehydrogenase complex</td><td>α-Ketoglutarate → succinyl-CoA</td><td>CO<sub>2</sub>, NADH</td></tr>
+<tr><th>5</th><td>Succinyl-CoA synthetase</td><td>Succinyl-CoA → succinate</td><td>GTP or ATP, CoA</td></tr>
+<tr><th>6</th><td>Succinate dehydrogenase</td><td>Succinate → fumarate</td><td>FADH<sub>2</sub></td></tr>
+<tr><th>7</th><td>Fumarase</td><td>Fumarate + H<sub>2</sub>O → malate</td><td></td></tr>
+<tr><th>8</th><td>Malate dehydrogenase</td><td>Malate → oxaloacetate</td><td>NADH</td></tr>
+</tbody>
+</table>
+
+<h2>Steps 1 to 4: from six carbons to four</h2>
+<p><b>Step 1.</b> The CH<sub>3</sub> carbon of acetyl-CoA attacks the C=O of oxaloacetate. The thioester bond is then broken by water, and this makes the step strongly downhill.</p>
+<p><b>Step 2.</b> Citrate has an –OH, but the carbon that holds it has no hydrogen, so it cannot become a C=O. Aconitase takes water off and puts it back the other way around. Now the –OH sits on a carbon with a hydrogen.</p>
+<p>Citrate has two arms that look the same, and aconitase works on only one: the arm that came from oxaloacetate. A molecule like this is called <b>prochiral</b>. It is not chiral, but an active site holds it in one orientation and can tell its matching groups apart.</p>
+<p><b>Step 3.</b> The –OH is oxidized to C=O, and a carboxylate beside it leaves as CO<sub>2</sub>.</p>
+<p><b>Step 4.</b> This is the same chemistry as in the pyruvate dehydrogenase complex. The enzyme has the same three-part design and the same five coenzymes. CO<sub>2</sub> leaves, NADH forms, and the rest is saved as a thioester.</p>
+
+<h2>Steps 5 to 8: cash in and rebuild</h2>
+<p><b>Step 5</b> spends that thioester to make GTP from GDP and phosphate. Animals also have a form of the enzyme that makes ATP. The two are worth the same, because GTP + ADP ⇌ GDP + ATP is close to equilibrium.</p>
+<p><b>Steps 6 to 8</b> turn two CH<sub>2</sub> groups into a CH<sub>2</sub> and a C=O in three moves: oxidize to C=C, add water, oxidize the –OH to C=O. The first oxidation releases too little energy for NAD<sup>+</sup>, so FAD takes the electrons. Succinate dehydrogenase sits in the inner membrane and passes them straight on to the next pathway.</p>
+<div class="worked">
+<p><b>Worked problem: find the block.</b> Cells given a poison show 11 times more α-ketoglutarate and half as much succinate. Pyruvate is up as well. What is blocked?</p>
+<p><b>1. Look for the pile.</b> α-Ketoglutarate piles up, so the enzyme that uses it, in step 4, is slow.</p>
+<p><b>2. Check what follows.</b> Succinate is low, which fits.</p>
+<p><b>3. Explain the pyruvate.</b> The pyruvate dehydrogenase complex is slow too. The two complexes share their coenzymes, so a poison that grips lipoamide, such as arsenite, stops both.</p>
+</div>
+
+<h2>How an uphill step runs forward</h2>
+<p>Step 8 has a Δ<i>G</i>°′ of about +30 kJ/mol. It runs because step 1 uses oxaloacetate as fast as it appears.</p>
+<div class="worked">
+<p><b>Worked problem: how low must oxaloacetate be?</b> Suppose [NADH]/[NAD<sup>+</sup>] = 0.050 at 25 °C. At what ratio of oxaloacetate to malate is step 8 at equilibrium?</p>
+<p><b>1. Find the constant.</b> $\ln K = \frac{-29.7}{2.48} = -12.0$, so $K = 6.3 \times 10^{-6}$.</p>
+<p><b>2. Write it out.</b> $K = \frac{[OAA]}{[malate]} \times 0.050$.</p>
+<p><b>3. Solve.</b> $\frac{[OAA]}{[malate]} = \frac{6.3 \times 10^{-6}}{0.050} = 1.3 \times 10^{-4}$.</p>
+<p>Oxaloacetate has to stay below about 1/8000 of the malate. So matrix oxaloacetate is scarce, and its supply can limit the cycle.</p>
+</div>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Thinking the cycle uses O<sub>2</sub>.</b> No step does. But it stops without O<sub>2</sub>, because NADH and FADH<sub>2</sub> then have nowhere to unload.</li>
+<li><b>Giving FADH<sub>2</sub> to the wrong step.</b> Only succinate to fumarate makes it.</li>
+<li><b>Saying that the acetyl carbons leave as CO<sub>2</sub> in the same turn.</b> They do not. The next topic follows them.</li>
+</ul>
