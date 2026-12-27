@@ -1,0 +1,671 @@
+{
+ "stimuli": {
+  "antibiotic-resistance-s1": {
+   "kind": "quantitative",
+   "title": "How does each strain resist?",
+   "text": "A lab measures MICs for four strains of one gram-negative species. It repeats the test with a beta-lactamase inhibitor or with a chemical that blocks efflux pumps.",
+   "invented": true,
+   "table": {
+    "caption": "MIC (mg/L) (invented data for practice)",
+    "cols": [
+     "Strain",
+     "Ampicillin",
+     "Ampicillin with beta-lactamase inhibitor",
+     "Tetracycline",
+     "Tetracycline with pump blocker"
+    ],
+    "rows": [
+     [
+      "Ordinary",
+      "4",
+      "4",
+      "1",
+      "1"
+     ],
+     [
+      "1",
+      "256",
+      "4",
+      "1",
+      "1"
+     ],
+     [
+      "2",
+      "16",
+      "16",
+      "32",
+      "1"
+     ],
+     [
+      "3",
+      "128",
+      "128",
+      "1",
+      "1"
+     ]
+    ]
+   }
+  },
+  "antibiotic-resistance-s2": {
+   "kind": "quantitative",
+   "title": "Who is left after treatment?",
+   "text": "A lab model starts with 1.0 × 10<sup>9</sup> bacteria. One in 100 million is already resistant to the drug that is added on day 0.",
+   "invented": true,
+   "table": {
+    "caption": "Two kinds of cells (invented data for practice)",
+    "cols": [
+     "Day",
+     "Sensitive cells",
+     "Resistant cells"
+    ],
+    "rows": [
+     [
+      "0",
+      "1.0 × 10<sup>9</sup>",
+      "?"
+     ],
+     [
+      "1",
+      "1.0 × 10<sup>6</sup>",
+      "3.2 × 10<sup>2</sup>"
+     ],
+     [
+      "2",
+      "1.0 × 10<sup>3</sup>",
+      "1.0 × 10<sup>4</sup>"
+     ],
+     [
+      "3",
+      "1",
+      "3.3 × 10<sup>5</sup>"
+     ]
+    ]
+   }
+  },
+  "antibiotic-resistance-s3": {
+   "kind": "quantitative",
+   "title": "Passed from cell to cell",
+   "text": "Donor cells of <i>Escherichia coli</i> carry a resistance gene on a small extra circle of DNA. They are mixed with sensitive <i>Klebsiella pneumoniae</i>. Then 1.0 × 10<sup>8</sup> <i>Klebsiella</i> cells are spread on agar with the drug.",
+   "invented": true,
+   "table": {
+    "caption": "Resistant colonies (invented data for practice)",
+    "cols": [
+     "Mixture",
+     "Resistant <i>Klebsiella</i> colonies"
+    ],
+    "rows": [
+     [
+      "<i>Klebsiella</i> alone",
+      "0"
+     ],
+     [
+      "Mixed with living donors",
+      "2,000"
+     ],
+     [
+      "Mixed with donors, a 0.22 µm membrane between them",
+      "0"
+     ],
+     [
+      "Mixed with donors killed by heat",
+      "0"
+     ]
+    ]
+   }
+  },
+  "antibiotic-resistance-s4": {
+   "kind": "quantitative",
+   "title": "Using less of a drug",
+   "text": "A hospital cuts back on one group of antibiotics. It follows how much is used and what share of <i>Klebsiella</i> samples is resistant to it.",
+   "invented": true,
+   "table": {
+    "caption": "Drug use and resistance (invented data for practice)",
+    "cols": [
+     "Year",
+     "Use (doses per 1,000 patient days)",
+     "Samples tested",
+     "Resistant samples"
+    ],
+    "rows": [
+     [
+      "1",
+      "120",
+      "400",
+      "120"
+     ],
+     [
+      "2",
+      "80",
+      "420",
+      "105"
+     ],
+     [
+      "3",
+      "50",
+      "400",
+      "72"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-antibiotic-resistance-1",
+   "unit": "antimicrobial-drugs",
+   "topic": "antibiotic-resistance",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which of these becomes resistant when an antibiotic stops working for an infection?",
+   "options": [
+    "The person who took the drug",
+    "The drug",
+    "The bacteria",
+    "The immune system"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "So resistant bacteria can infect someone who has never taken the drug.",
+    "options": [
+     "The body does not change its response to an antibiotic. The microbes do.",
+     "The drug is the same molecule as before.",
+     "Right: resistant bacteria survive, multiply and can spread to other people.",
+     "It fights the infection either way. It does not become resistant to a drug."
+    ]
+   }
+  },
+  {
+   "id": "mbi-antibiotic-resistance-2",
+   "unit": "antimicrobial-drugs",
+   "topic": "antibiotic-resistance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times higher is the MIC of ampicillin for strain 1 than for the ordinary strain?",
+   "stimulus": "antibiotic-resistance-s1",
+   "why": {
+    "correct": "256 / 4 = 64 times, which is 6 steps of a twofold series."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      256,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 252,
+      "why": "That is the difference. The question asks how many times higher."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-antibiotic-resistance-3",
+   "unit": "antimicrobial-drugs",
+   "topic": "antibiotic-resistance",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does strain 1 use against ampicillin?",
+   "stimulus": "antibiotic-resistance-s1",
+   "options": [
+    "An enzyme that destroys it",
+    "A pump that throws it out",
+    "A changed transpeptidase",
+    "A ribosome with a new shape"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "If blocking one thing brings the drug back completely, that thing was the cause.",
+    "options": [
+     "Right: with the enzyme blocked, the MIC falls back to 4, the value of the ordinary strain.",
+     "Its tetracycline MIC is ordinary, and the inhibitor of the enzyme would not stop a pump.",
+     "Then blocking beta-lactamase would not help.",
+     "Ampicillin does not act on ribosomes."
+    ]
+   }
+  },
+  {
+   "id": "mbi-antibiotic-resistance-4",
+   "unit": "antimicrobial-drugs",
+   "topic": "antibiotic-resistance",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What points to an efflux pump in strain 2?",
+   "stimulus": "antibiotic-resistance-s1",
+   "options": [
+    "Its ampicillin MIC is the highest one that the lab measured",
+    "Its tetracycline MIC is lower than that of strain 1",
+    "The beta-lactamase inhibitor lowered its MIC",
+    "Two unrelated drugs do worse, and the pump blocker helps"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "One change that weakens several drug groups at once is a clue to a pump or to a loss of porins.",
+    "options": [
+     "Strain 1 has the highest one, and the cause there is an enzyme.",
+     "It is 32 times higher.",
+     "That column shows no change for strain 2.",
+     "Right: one pump can push out several kinds of drugs."
+    ]
+   }
+  },
+  {
+   "id": "mbi-antibiotic-resistance-5",
+   "unit": "antimicrobial-drugs",
+   "topic": "antibiotic-resistance",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Neither helper brings ampicillin back for strain 3, and tetracycline works as usual. Which explanation fits best?",
+   "stimulus": "antibiotic-resistance-s1",
+   "options": [
+    "It has lost its ribosomes",
+    "Its transpeptidase has changed shape and no longer binds the drug",
+    "It has a pump that carries many drugs",
+    "It makes a lot of beta-lactamase, more than an ordinary strain does"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Rule out the enzyme and the pump, and the target itself is the next suspect.",
+    "options": [
+     "A cell without ribosomes could not live.",
+     "Right: a changed target affects one drug group and cannot be fixed by blocking an enzyme or a pump.",
+     "Then tetracycline would be affected, or the pump might show with other drugs. Nothing here points to it.",
+     "The inhibitor would then have lowered the MIC."
+    ]
+   }
+  },
+  {
+   "id": "mbi-antibiotic-resistance-6",
+   "unit": "antimicrobial-drugs",
+   "topic": "antibiotic-resistance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many resistant cells are there on day 0?",
+   "stimulus": "antibiotic-resistance-s2",
+   "why": {
+    "correct": "One in 10<sup>8</sup> of 10<sup>9</sup> cells is 10 cells."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1000000000.0,
+      100000000.0
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 0.1,
+      "why": "That is upside down. Divide the number of cells by 100 million."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-antibiotic-resistance-7",
+   "unit": "antimicrobial-drugs",
+   "topic": "antibiotic-resistance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many doublings do the resistant cells go through each day? (Use day 0 and day 1.)",
+   "stimulus": "antibiotic-resistance-s2",
+   "why": {
+    "correct": "320 / 10 = 32, which is 5 doublings."
+   },
+   "numeric": {
+    "from": {
+     "fn": "generations",
+     "args": [
+      10,
+      320
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 32,
+      "why": "That is the fold increase. Count how many times you double 1 to reach 32."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-antibiotic-resistance-8",
+   "unit": "antimicrobial-drugs",
+   "topic": "antibiotic-resistance",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What did the drug do to the resistant cells?",
+   "stimulus": "antibiotic-resistance-s2",
+   "options": [
+    "It made them resistant by changing their DNA",
+    "It removed the cells they had been competing with",
+    "It taught them to divide faster",
+    "It killed most of them on day 1"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Drugs do not cause the change in the DNA that makes a cell resistant. They decide who survives.",
+    "options": [
+     "They were there on day 0, before the drug had any effect.",
+     "Right: the drug cleared away the sensitive cells, and the resistant ones grew on.",
+     "They doubled at the same rate on each of the three days.",
+     "Their number went up from 10 to 320."
+    ]
+   }
+  },
+  {
+   "id": "mbi-antibiotic-resistance-9",
+   "unit": "antimicrobial-drugs",
+   "topic": "antibiotic-resistance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What fraction of the <i>Klebsiella</i> cells became resistant in the mix with living donors? You may type it as 3e-4.",
+   "stimulus": "antibiotic-resistance-s3",
+   "why": {
+    "correct": "2,000 / 10<sup>8</sup> = 2.0 × 10<sup>−5</sup>, or 1 in 50,000."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      2000,
+      100000000.0
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        100000000.0,
+        2000
+       ]
+      },
+      "why": "That is one cell in how many. The fraction is the other way around."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-antibiotic-resistance-10",
+   "unit": "antimicrobial-drugs",
+   "topic": "antibiotic-resistance",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the row with the membrane show?",
+   "stimulus": "antibiotic-resistance-s3",
+   "options": [
+    "The gene stays inside the donor cells for good",
+    "The membrane killed the donor cells",
+    "The cells have to touch for the gene to pass",
+    "The gene is found in both species from the start"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A gene that moves by contact can reach another species in one step.",
+    "options": [
+     "The first mix shows that the gene does get across.",
+     "A membrane filter holds cells back without harming them.",
+     "Right: free DNA and dissolved molecules could pass the membrane, but the cells could not.",
+     "<i>Klebsiella</i> alone gave no resistant colonies."
+    ]
+   }
+  },
+  {
+   "id": "mbi-antibiotic-resistance-11",
+   "unit": "antimicrobial-drugs",
+   "topic": "antibiotic-resistance",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The extra circle of DNA also carries genes for resistance to two other drugs. What follows?",
+   "stimulus": "antibiotic-resistance-s3",
+   "options": [
+    "One contact can make a cell resistant to three drugs",
+    "The three genes cancel each other out",
+    "The cell needs three separate contacts, one for each gene",
+    "<i>Klebsiella</i> would turn into <i>E. coli</i>"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is how strains that resist many drugs can appear so quickly.",
+    "options": [
+     "Right: the genes travel together, and using one of the drugs then favors resistance to them all.",
+     "They act on different drugs and do not get in each other's way.",
+     "The genes sit on one piece of DNA, so they move as one.",
+     "A few extra genes do not change the species."
+    ]
+   }
+  },
+  {
+   "id": "mbi-antibiotic-resistance-12",
+   "unit": "antimicrobial-drugs",
+   "topic": "antibiotic-resistance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percentage of the samples was resistant in year 3?",
+   "stimulus": "antibiotic-resistance-s4",
+   "why": {
+    "correct": "72 / 400 = 0.18, or 18%. In year 1 it was 30%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      72,
+      400
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 72,
+      "why": "That is the number of samples. Divide it by the 400 tested."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-antibiotic-resistance-13",
+   "unit": "antimicrobial-drugs",
+   "topic": "antibiotic-resistance",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The hospital wants to say that using less of the drug lowered resistance. What would strengthen that claim most?",
+   "stimulus": "antibiotic-resistance-s4",
+   "options": [
+    "A larger drop in the number of doses given in year 4",
+    "Testing the samples twice",
+    "Showing the data as a line graph",
+    "A similar hospital that did not cut back and saw no drop"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Two things that change together may both follow from a third.",
+    "options": [
+     "That would continue the trend, but other changes could still explain it.",
+     "That makes the percentages more precise. It does not deal with other causes.",
+     "A graph does not add evidence.",
+     "Right: it would make other explanations, such as better hand washing in the region, less likely."
+    ]
+   }
+  },
+  {
+   "id": "mbi-antibiotic-resistance-14",
+   "unit": "antimicrobial-drugs",
+   "topic": "antibiotic-resistance",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why can resistance become rarer when a drug is used less?",
+   "stimulus": "antibiotic-resistance-s4",
+   "options": [
+    "Resistant bacteria forget how to resist when they are not challenged",
+    "Carrying resistance can slow growth, so other strains catch up",
+    "The drug gets stronger when it is rested",
+    "Patients build up a store of the drug"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The cost is sometimes small, and then resistance fades slowly or hardly at all.",
+    "options": [
+     "A gene is not a memory. Single cells may lose it, but that is not the main point.",
+     "Right: where the drug is absent, making a pump or an extra enzyme is a cost with no benefit.",
+     "The molecule stays the same.",
+     "Drugs leave the body within hours or days."
+    ]
+   }
+  },
+  {
+   "id": "mbi-antibiotic-resistance-15",
+   "unit": "antimicrobial-drugs",
+   "topic": "antibiotic-resistance",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Match each case to its way of resisting.",
+   "why": {
+    "correct": "Ask what happens to the drug: is it broken, kept out, thrown out, or unable to bind?"
+   },
+   "specific": {
+    "frame": "A strain that breaks the ring of penicillin has ___. MRSA has ___. A strain that loses its main porin has ___.",
+    "slots": {
+     "a": {
+      "label": "Broken ring",
+      "options": [
+       "an enzyme that destroys the drug",
+       "a changed target",
+       "a pump"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The target is as before. The drug is broken before it gets there.",
+       "2": "A pump moves the drug out in one piece."
+      }
+     },
+     "b": {
+      "label": "MRSA",
+      "options": [
+       "a target that the drug does not fit",
+       "no cell wall",
+       "a thicker outer membrane"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It has a wall, built with the help of an extra enzyme.",
+       "2": "<i>S. aureus</i> is gram-positive and has no outer membrane."
+      }
+     },
+     "c": {
+      "label": "Porin loss",
+      "options": [
+       "a way to keep the drug out",
+       "an enzyme that destroys the drug",
+       "a changed ribosome"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Nothing is destroyed. Less gets in.",
+       "2": "A porin sits in the outer membrane."
+      }
+     }
+    },
+    "model": "The first strain destroys the drug, MRSA has a target that the drug does not fit, and porin loss keeps the drug out."
+   }
+  },
+  {
+   "id": "mbi-antibiotic-resistance-16",
+   "unit": "antimicrobial-drugs",
+   "topic": "antibiotic-resistance",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A few cells survive a high dose of a drug. They are grown in fresh broth and tested again. The MIC is the same as before the treatment. Which statement fits? Select all that apply.",
+   "options": [
+    "The cells picked up a resistance gene",
+    "The cells were persisters, resting while the drug was there",
+    "The drug raised the MIC of the whole culture for good",
+    "The survivors had a changed target"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Persisters help to explain why some infections, above all in biofilms, come back after treatment.",
+    "options": [
+     "Not right: then the MIC would be higher.",
+     "Right: they survived without any change that they could pass on.",
+     "Not right: the MIC did not change.",
+     "Not right: a changed target would show up as a higher MIC."
+    ]
+   }
+  },
+  {
+   "id": "mbi-antibiotic-resistance-17",
+   "unit": "antimicrobial-drugs",
+   "topic": "antibiotic-resistance",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these gives resistant bacteria an advantage without helping the patient?",
+   "options": [
+    "Finding out which microbe causes an infection",
+    "Vaccinating people against bacterial pneumonia",
+    "Taking an antibiotic for a cold",
+    "Washing hands between patients"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Each use of an antibiotic favors resistance a little. The aim is to spend that cost where it brings a benefit.",
+    "options": [
+     "That helps to choose a drug that fits, or none.",
+     "Fewer infections mean fewer antibiotics.",
+     "Right: it does nothing to the virus, and it favors resistant bacteria in the gut and on the skin.",
+     "That stops resistant and sensitive bacteria alike from spreading."
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "topic": "antibiotic-resistance",
+ "hook": "Penicillin became widely available in the 1940s. Within a few years many hospital strains of <i>Staphylococcus aureus</i> could destroy it. The drug had not changed. The bacteria had.",
+ "prereq": [
+  {
+   "q": "A strain has an MIC of 1 mg/L, and a year later a strain has 64. What changed?",
+   "options": [
+    "It takes 64 times more drug to stop growth",
+    "The drug kills 64 times faster",
+    "The zone around the disk is 64 times wider"
+   ],
+   "correct": 0,
+   "why": "A higher MIC means that more drug is needed.",
+   "review": "susceptibility-testing"
+  },
+  {
+   "q": "What do beta-lactams bind to?",
+   "options": [
+    "Penicillin-binding proteins",
+    "Ribosomes",
+    "LPS"
+   ],
+   "correct": 0,
+   "why": "They block the enzymes that link the wall.",
+   "review": "cell-wall-antibiotics"
+  }
+ ],
+ "figure": {
+  "figure": "resistant-cells-take-over",
+  "caption": "Follow the red cells. Were they made by the drug?"
+ },
+ "chain": [
+  {
+   "cause": "A few cells carry a change that helps them survive a drug",
+   "effect": "before treatment nobody notices them"
+  },
+  {
+   "cause": "The drug kills the sensitive cells",
+   "effect": "the resistant ones have the food and space to themselves"
+  },
+  {
+   "cause": "Resistant cells divide and share genes with other cells",
+   "effect": "resistance spreads within a species and across species"
+  },
+  {
+   "cause": "The drug is used more often",
+   "effect": "resistant strains have the advantage more of the time"
+  }
+ ],
+ "ideas": [
+  "Four ways: <b>destroy</b> the drug, <b>pump</b> it out, <b>change the target</b>, or <b>keep it out</b>.",
+  "The change comes first, by chance or with genes from another cell. The drug then favors those that have it.",
+  "<b>Beta-lactamase</b> breaks the ring. Clavulanic acid blocks the enzyme. <b>MRSA</b> has an extra PBP instead.",
+  "Resting <b>persister cells</b> survive without resistance genes.",
+  "Using antibiotics when they help, and not otherwise, slows resistance."
+ ],
+ "misconception": {
+  "wrong": "If you take antibiotics often, your body becomes resistant to them.",
+  "right": "Bacteria become resistant, not people. The resistant bacteria can then spread to others."
+ },
+ "check": [
+  "mbi-antibiotic-resistance-1",
+  "mbi-antibiotic-resistance-2",
+  "mbi-antibiotic-resistance-3",
+  "mbi-antibiotic-resistance-4",
+  "mbi-antibiotic-resistance-6",
+  "mbi-antibiotic-resistance-7",
+  "mbi-antibiotic-resistance-8",
+  "mbi-antibiotic-resistance-17"
+ ],
+ "summary": "Bacteria resist drugs by destroying them, pumping them out, changing the target or keeping them out. Resistance starts as a chance change in the DNA or arrives with genes from another cell. A drug does not create it, but it removes the competition. Persisters survive by resting and stay sensitive. Fewer needless antibiotics and fewer infections both slow the spread."
+}
