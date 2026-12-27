@@ -1,0 +1,224 @@
+{
+ "id": "frq-cell-cycle-unknown-compound",
+ "type": "problem",
+ "points": 10,
+ "title": "Where does compound Z stop the cycle?",
+ "units": [
+  "cell-division-death"
+ ],
+ "topics": [
+  "cell-cycle-overview",
+  "cyclins-cdks",
+  "cell-cycle-checkpoints"
+ ],
+ "practices": [
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "An unknown compound",
+  "invented": true,
+  "text": "Compound Z is added to human cells that divide every 24 hours. After 24 hours the cells are measured. A second line is the same except that it has no working p53.",
+  "table": {
+   "caption": "Cells after 24 hours (invented data for practice)",
+   "cols": [
+    "Cells",
+    "Compound Z",
+    "2C DNA (%)",
+    "Between (%)",
+    "4C DNA (%)",
+    "Mitotic index (%)",
+    "p21 (relative)"
+   ],
+   "rows": [
+    [
+     "With p53",
+     "No",
+     "54",
+     "30",
+     "16",
+     "4",
+     "1"
+    ],
+    [
+     "With p53",
+     "Yes",
+     "71",
+     "3",
+     "26",
+     "1",
+     "12"
+    ],
+    [
+     "No p53",
+     "No",
+     "52",
+     "32",
+     "16",
+     "4",
+     "0.3"
+    ],
+    [
+     "No p53",
+     "Yes",
+     "24",
+     "9",
+     "67",
+     "2",
+     "0.3"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "For the untreated cells with p53, estimate the length of S phase and of G2 in hours. State one assumption.",
+   "rubric": [
+    {
+     "point": "S: 0.30 × 24 = 7.2 h.",
+     "accept": [
+      "7.2 h"
+     ]
+    },
+    {
+     "point": "G2: (16 − 4)% × 24 = 2.9 h, after taking away the cells in mitosis.",
+     "accept": [
+      "0.12 × 24 = 2.9 h"
+     ]
+    },
+    {
+     "point": "Assumption: all cells are cycling, or cells are spread evenly around the cycle.",
+     "accept": [
+      "none are in G0"
+     ]
+    }
+   ],
+   "sample": "S is $0.30 \\times 24 = 7.2$ h. The 4C cells include the 4% in mitosis, so G2 is $0.12 \\times 24 = 2.9$ h. This assumes that all cells are cycling and are spread evenly around the cycle.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "sub",
+          "args": [
+           16,
+           4
+          ]
+         },
+         100
+        ]
+       },
+       24
+      ]
+     },
+     "prob": false,
+     "tol": 0.05,
+     "unit": "h",
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           16,
+           100
+          ]
+         },
+         24
+        ]
+       },
+       "why": "That is all of the 4C cells. Take away the 4% that are in mitosis first."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "A classmate says compound Z works like nocodazole and keeps cells in mitosis. Use the data for both lines to argue against this.",
+   "rubric": [
+    {
+     "point": "The mitotic index falls with compound Z in both lines (4 to 1, and 4 to 2).",
+     "accept": [
+      "fewer cells are in mitosis, not more"
+     ]
+    },
+    {
+     "point": "So the extra 4C cells are in G2, not in mitosis.",
+     "accept": [
+      "the cells stop before mitosis"
+     ]
+    }
+   ],
+   "sample": "Nocodazole would raise the mitotic index. Here it falls, from 4% to 1% and from 4% to 2%. The cells with 4C DNA are therefore waiting in G2."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Propose what compound Z does to cells, and explain how the p21 column supports it.",
+   "rubric": [
+    {
+     "point": "It damages DNA (or sets off the DNA damage response).",
+     "accept": [
+      "it breaks DNA"
+     ]
+    },
+    {
+     "point": "p21 rises 12 times when p53 is present and does not rise without p53, as expected if damage builds up p53, which turns on the p21 gene.",
+     "accept": [
+      "p53 turns on p21 after damage"
+     ]
+    }
+   ],
+   "sample": "Compound Z probably damages DNA. Damage lets p53 build up, and p53 turns on the gene for p21. That is why p21 rises 12 times with p53 and stays at 0.3 without it."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Explain why 71% of the treated cells with p53 are at 2C, but only 24% of those without p53.",
+   "rubric": [
+    {
+     "point": "With p53, p21 blocks CDKs, Rb keeps holding E2F, and cells wait in G1.",
+     "accept": [
+      "p21 stops cells from entering S"
+     ]
+    },
+    {
+     "point": "Without p53 cells pass from G1 into S and then stop in G2, which has another route: the blocking phosphate stays on CDK1.",
+     "accept": [
+      "the G2 response does not need p53 at first"
+     ]
+    }
+   ],
+   "sample": "With p53, p21 blocks the CDKs that would inactivate Rb, so cells wait in G1 with 2C DNA. Without p53 they enter S with damaged DNA and are caught in G2, where the damage signal keeps the blocking phosphate on CDK1."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "Name one control or extra measurement that would test your idea in part c.",
+   "rubric": [
+    {
+     "point": "A direct test: for example, measure DNA breaks, or test whether cells without ATM still raise p53 with compound Z.",
+     "accept": [
+      "treat cells with radiation as a positive control and compare",
+      "block ATM"
+     ]
+    }
+   ],
+   "sample": "Block ATM and add compound Z. If the compound acts by breaking DNA, p53 and p21 should rise much less."
+  }
+ ]
+}

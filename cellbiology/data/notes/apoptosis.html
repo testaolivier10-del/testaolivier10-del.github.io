@@ -1,0 +1,51 @@
+<p>A worm called <i>C. elegans</i> is made in exactly the same way every time. It builds 1,090 body cells, and 131 of them die, always the same ones, within about an hour of being told to. In the 1980s Robert Horvitz and his students looked for worms in which those cells lived. The genes they found turned out to run in you as well.</p>
+
+<h2>Orderly death</h2>
+<p><b>Apoptosis</b> is a program that a cell runs on itself. It shrinks. Its chromatin packs up and its DNA is cut between nucleosomes. The membrane bulges and pinches off closed pieces. Neighbors or macrophages eat them, often within hours. In <b>necrosis</b> a badly injured cell swells and bursts, and what spills out causes inflammation.</p>
+<figure id="fig-two" data-fig="apoptosis-two-deaths"><figcaption>The membrane makes the difference. Closed pieces can be eaten. Spilled contents cause trouble. There are other programmed ways to die as well, some of which do burst the cell.</figcaption></figure>
+
+<h2>The killers: caspases</h2>
+<p><b>Caspases</b> are proteases that cut after an aspartate. A cell carries them all the time in an inactive form. A few starters, such as caspase-8 and caspase-9, are switched on when they are brought together. They cut and activate the killers, such as caspase-3. Those cut hundreds of proteins: lamins, so the nucleus falls apart; an inhibitor of a DNA-cutting enzyme; and a scramblase, which this switches on, so phosphatidylserine reaches the outer leaflet and says "eat me".</p>
+
+<h2>Order from mutants</h2>
+<p>Lose <i>ced-3</i> or <i>ced-4</i>, and no cells die. Lose <i>ced-9</i>, and too many die. Lose <i>ced-9</i> and <i>ced-3</i> together, and none die.</p>
+<div class="worked">
+<p><b>Worked problem: read the double mutant.</b> Which gene acts later, <i>ced-9</i> or <i>ced-3</i>?</p>
+<p><b>1. Opposite effects.</b> Loss of <i>ced-9</i> gives extra deaths, so its job is to protect. Loss of <i>ced-3</i> gives none, so its job is to kill.</p>
+<p><b>2. Which one wins?</b> The double mutant has no deaths. It looks like the loss of <i>ced-3</i>.</p>
+<p><b>3. Reason.</b> In a pathway where one gene holds back the other, the later gene decides the outcome. The order is <i>ced-9</i>, then <i>ced-3</i>.</p>
+<p><b>4. Human relatives.</b> CED-9 is like Bcl-2, CED-4 is like Apaf-1, and CED-3 is a caspase.</p>
+</div>
+
+<h2>The mitochondrial pathway</h2>
+<p>DNA damage, stress or a loss of survival signals shifts the balance in the <b>Bcl-2 family</b>. Bcl-2 and its close relatives keep the outer mitochondrial membrane closed. <b>BAX</b> and <b>BAK</b> open it. A third group of small proteins senses trouble and tips the balance by blocking Bcl-2 or by switching on BAX and BAK.</p>
+<p>In 1996 Xiaodong Wang's group mixed cell extracts to find what switches on caspase-3. One of the factors was an old acquaintance: cytochrome c. Outside the mitochondrion it binds <b>Apaf-1</b>. Seven pairs form a wheel, the <b>apoptosome</b>, which switches on caspase-9.</p>
+<figure id="fig-mito" data-fig="apoptosis-mitochondria"><figcaption>The worm pathway has the same logic, with one difference: worms do not seem to need cytochrome c.</figcaption></figure>
+
+<h2>The death receptor pathway</h2>
+<p>A killer T cell can order another cell to die. Its Fas ligand binds the <b>death receptor</b> Fas. Proteins gather on the inner side of the receptor and switch on caspase-8, which can cut caspase-3 directly. Bcl-2 then has nothing to guard. In some cell types the signal is weak, and it takes a detour through the mitochondria to make it stronger.</p>
+<table class="compare">
+<thead><tr><th></th><th>Mitochondrial</th><th>Death receptor</th></tr></thead>
+<tbody>
+<tr><th>Starts with</th><td>Damage, stress, no survival signal</td><td>A ligand from another cell</td></tr>
+<tr><th>First caspase</th><td>Caspase-9</td><td>Caspase-8</td></tr>
+<tr><th>Blocked by Bcl-2?</th><td>Yes</td><td>Often not</td></tr>
+<tr><th>Ends with</th><td>Caspase-3</td><td>Caspase-3</td></tr>
+</tbody>
+</table>
+
+<h2>How do you see it?</h2>
+<div class="worked">
+<p><b>Worked problem: apoptosis or necrosis?</b> A toxin is tested. At 3 hours 40% of cells bind annexin V and keep PI out, and 6% take both stains. With a caspase inhibitor the numbers are 7% and 5%. Untreated cells give 4% and 4%. What kind of death is it?</p>
+<p><b>1. Subtract the background.</b> Annexin V alone: $40 - 4 = 36\%$. Both: $6 - 4 = 2\%$.</p>
+<p><b>2. Read the pattern.</b> Phosphatidylserine is outside while the membrane still holds. That is early apoptosis.</p>
+<p><b>3. Use the inhibitor.</b> Annexin V alone falls from 36% to $7 - 4 = 3\%$. So $\frac{33}{36} = 92\%$ of the effect needs caspases.</p>
+<p><b>4. Conclude.</b> Apoptosis. Had the cells burst first, PI would have come in early and the inhibitor would have changed little.</p>
+</div>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Calling Bcl-2 a killer.</b> It protects. BAX and BAK open the membrane.</li>
+<li><b>Deciding from one late time point.</b> Late apoptotic cells in a dish take up PI too.</li>
+<li><b>Thinking that cytochrome c is always dangerous.</b> Where it is matters more than what it is.</li>
+</ul>

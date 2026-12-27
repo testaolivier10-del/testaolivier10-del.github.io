@@ -1,0 +1,154 @@
+{
+ "id": "frq-extra-chromosome-which-division",
+ "type": "problem",
+ "points": 8,
+ "title": "An extra chromosome: which division failed?",
+ "units": [
+  "cell-division-death"
+ ],
+ "topics": [
+  "meiosis-machinery",
+  "mitotic-spindle"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Reading a marker next to the centromere",
+  "invented": true,
+  "text": "In a species with 8 pairs of chromosomes, a short DNA sequence right beside the centromere of chromosome 5 comes in several lengths. Crossovers almost never separate it from the centromere. A mother has lengths 1 and 2. A father has lengths 3 and 4. Three embryos have three copies of chromosome 5.",
+  "table": {
+   "caption": "Lengths found in each embryo (invented data for practice)",
+   "cols": [
+    "Embryo",
+    "Lengths found"
+   ],
+   "rows": [
+    [
+     "P",
+     "1, 2, 3"
+    ],
+    [
+     "Q",
+     "2, 2, 4"
+    ],
+    [
+     "R",
+     "1, 3, 4"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "How many chromosomes and how many DNA molecules does a cell of the mother hold in metaphase of division I?",
+   "rubric": [
+    {
+     "point": "16 chromosomes.",
+     "accept": [
+      "8 pairs"
+     ]
+    },
+    {
+     "point": "32 DNA molecules, because each chromosome has two sister chromatids.",
+     "accept": [
+      "32"
+     ]
+    }
+   ],
+   "sample": "It holds 16 chromosomes, as 8 bivalents. Each has two sister chromatids, so there are 32 DNA molecules.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       8,
+       2,
+       2
+      ]
+     },
+     "prob": false,
+     "tol": 0.1,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         8,
+         2
+        ]
+       },
+       "why": "That is the number of chromosomes. Each one holds two DNA molecules after S phase."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "For each embryo, say which parent gave two copies of chromosome 5 and in which division the error happened.",
+   "rubric": [
+    {
+     "point": "P: the mother, division I, because both of her homologs (1 and 2) are present.",
+     "accept": [
+      "mother, homologs did not separate"
+     ]
+    },
+    {
+     "point": "Q: the mother, division II, because the same centromere is present twice.",
+     "accept": [
+      "mother, sisters did not separate"
+     ]
+    },
+    {
+     "point": "R: the father, division I, because both 3 and 4 are present.",
+     "accept": [
+      "father, homologs did not separate"
+     ]
+    }
+   ],
+   "sample": "P has both of the mother's lengths, so her homologs did not separate in division I. Q has length 2 twice, so sister chromatids did not separate in the mother's division II. R has both of the father's lengths, so his division I failed."
+  },
+  {
+   "label": "c",
+   "points": 1,
+   "prompt": "Why does the marker have to lie close to the centromere for this to work?",
+   "rubric": [
+    {
+     "point": "A crossover between marker and centromere would swap the marker between homologs, so sister chromatids could carry different lengths and an error in division II could look like one in division I.",
+     "accept": [
+      "crossing over would separate the marker from the centromere"
+     ]
+    }
+   ],
+   "sample": "Far from the centromere, a crossover can put different lengths on two sister chromatids. Then an error in division II could show two different lengths and be mistaken for an error in division I."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A study finds that the chromosomes in embryos like P often had no crossover. Explain how the lack of a crossover could cause the error, naming the structure involved.",
+   "rubric": [
+    {
+     "point": "Without a crossover there is no chiasma, so nothing holds the two homologs together once the synaptonemal complex opens.",
+     "accept": [
+      "no chiasma to join the bivalent"
+     ]
+    },
+    {
+     "point": "The homologs are not held under tension from opposite poles and go to the poles at random, so both may go to the same one.",
+     "accept": [
+      "they segregate at random"
+     ]
+    }
+   ],
+   "sample": "A crossover, with cohesin beyond it, forms the chiasma that joins the homologs. Without it they are not held together, cannot be pulled against each other from two poles, and move at random. Half the time both go to the same pole."
+  }
+ ]
+}

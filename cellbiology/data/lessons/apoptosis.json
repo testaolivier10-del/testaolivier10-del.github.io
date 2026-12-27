@@ -1,0 +1,72 @@
+{
+ "topic": "apoptosis",
+ "hook": "While you read this sentence, several million of your cells die on purpose. You feel nothing. Each one packs itself up, and its neighbors eat the pieces.",
+ "prereq": [
+  {
+   "q": "Where does cytochrome c work in a healthy cell?",
+   "options": [
+    "Between the two mitochondrial membranes",
+    "In the nucleus",
+    "On the cell surface"
+   ],
+   "correct": 0,
+   "why": "It carries electrons there. It stays inside as long as the outer membrane is closed.",
+   "review": "electron-transport-cell"
+  },
+  {
+   "q": "What does p53 do when DNA damage is severe?",
+   "options": [
+    "It turns on genes, some of which can lead the cell to die",
+    "It cuts the DNA into pieces",
+    "It rebuilds the cell membrane"
+   ],
+   "correct": 0,
+   "why": "This topic shows what happens after those genes are on.",
+   "review": "cell-cycle-checkpoints"
+  }
+ ],
+ "figure": {
+  "figure": "apoptosis-mitochondria",
+  "caption": "Cytochrome c is harmless inside. In the cytosol it is a death signal."
+ },
+ "chain": [
+  {
+   "cause": "Damage or lost survival signals tip the Bcl-2 family",
+   "effect": "BAX and BAK open the outer mitochondrial membrane"
+  },
+  {
+   "cause": "Cytochrome c reaches the cytosol",
+   "effect": "it joins Apaf-1 and builds the apoptosome"
+  },
+  {
+   "cause": "The apoptosome switches on caspase-9",
+   "effect": "caspase-9 cuts and activates caspase-3"
+  },
+  {
+   "cause": "Caspase-3 cuts hundreds of proteins",
+   "effect": "the cell shrinks, shows phosphatidylserine and is eaten"
+  }
+ ],
+ "ideas": [
+  "<b>Mitochondrial pathway:</b> BAX and BAK, cytochrome c, Apaf-1, caspase-9, caspase-3.",
+  "<b>Death receptor pathway:</b> Fas, caspase-8, caspase-3.",
+  "Bcl-2 guards the first road and often not the second.",
+  "Worm order: <i>ced-9</i> holds back <i>ced-4</i>, which switches on <i>ced-3</i>.",
+  "Annexin V alone: early apoptosis. With PI: the membrane is open."
+ ],
+ "misconception": {
+  "wrong": "A cell in apoptosis is a cell that has been damaged and falls apart.",
+  "right": "It is taking itself apart with its own enzymes, and healthy cells do it when they are no longer needed."
+ },
+ "check": [
+  "cel-apoptosis-1",
+  "cel-apoptosis-2",
+  "cel-apoptosis-3",
+  "cel-apoptosis-4",
+  "cel-apoptosis-6",
+  "cel-apoptosis-7",
+  "cel-apoptosis-10",
+  "cel-apoptosis-14"
+ ],
+ "summary": "Apoptosis is a cell taking itself apart with caspases. In one pathway the Bcl-2 family lets cytochrome c out of mitochondria and the apoptosome switches caspases on. In the other, death receptors do it from the surface. Worm mutants, cell stains and mixtures in a tube put the steps in order."
+}
