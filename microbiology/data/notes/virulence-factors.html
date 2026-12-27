@@ -1,0 +1,55 @@
+<p>Not all pathogens are equally dangerous, and the difference is not a mystery. <b>Virulence</b> is how much damage a microbe does, and it comes from a list of molecules and structures you can name, test and in some cases block. This topic is about that list and about how we know a molecule belongs on it.</p>
+
+<h2>Measuring virulence</h2>
+<p>To compare two strains you need a number. The usual one is the <b>infectious dose</b>, often written ID<sub>50</sub>: the number of cells that infects half of those exposed. A low ID<sub>50</sub> means a more virulent strain, because fewer cells are enough.</p>
+<p>Species differ enormously. <i>Shigella</i> can cause disease from as few as tens to hundreds of swallowed cells, because it survives stomach acid well and invades the lining of the intestine. Many other gut bacteria need millions. Comparing numbers across studies takes care, since the route, the host and the strain all matter.</p>
+<figure id="fig-id50" data-fig="virulence-factors-id50"><figcaption>Each curve shows the percent of animals infected at each dose. Losing one adhesin shifts the whole curve to the right.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: how much did the mutant lose?</b> A wild-type strain has an ID<sub>50</sub> of 8 × 10<sup>2</sup> cells. A mutant missing one surface protein has an ID<sub>50</sub> of 2 × 10<sup>7</sup>. How much less virulent is the mutant, and by how many powers of ten?</p>
+<p><b>1. Ratio:</b> $\frac{2 \times 10^7}{8 \times 10^2} = 2.5 \times 10^4$. It takes 25,000 times as many cells.</p>
+<p><b>2. Powers of ten:</b> $\log(2.5 \times 10^4) = 4.4$.</p>
+<p><b>3. Say it plainly:</b> the mutant is far less virulent, and the protein is a strong candidate for a virulence factor.</p>
+<p><b>4. Check the direction:</b> a higher ID<sub>50</sub> means less virulence. It takes more cells to do the same job.</p>
+</div>
+
+<h2>The jobs these molecules do</h2>
+<p>A microbe that is going to cause disease has to get in, hold on, find food, avoid the defenses and do damage. A <b>virulence factor</b> is anything it makes that helps with one of those jobs.</p>
+<table class="compare">
+<thead><tr><th>Job</th><th>Example factor</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><th>Hold on</th><td>Adhesin on a pilus or on the wall</td><td>Binds a matching molecule on one kind of host cell</td></tr>
+<tr><th>Get food</th><td>Siderophore</td><td>Grabs iron that host proteins hold bound</td></tr>
+<tr><th>Hide</th><td>Capsule, or coagulase that walls the cells in a clot</td><td>Keeps the cells that engulf microbes from getting a grip</td></tr>
+<tr><th>Spread</th><td>Enzymes that loosen the material between host cells</td><td>Opens a path away from the first spot</td></tr>
+<tr><th>Reach inside</th><td>Secretion system</td><td>Pushes bacterial proteins straight into a host cell</td></tr>
+</tbody>
+</table>
+<figure id="fig-toolkit" data-fig="virulence-factors-toolkit"><figcaption>Several factors at once on one cell. Few microbes rely on only one.</figcaption></figure>
+
+<h2>Adhesins decide where a microbe can live</h2>
+<p>An <b>adhesin</b> is a surface molecule that fits a particular molecule on a host surface, often a sugar. The fit explains a fact that otherwise looks odd: most pathogens cause disease in one part of the body. A strain whose adhesin matches a sugar on bladder cells sticks there and is washed out of the mouth.</p>
+<p>Because attachment comes first, it is a good place to interfere. In the laboratory, adding the free sugar that the adhesin binds soaks up the adhesins and attachment collapses. Vaccines that raise defenses against an adhesin work on the same idea: stop the first step and the rest never happens.</p>
+
+<h2>Iron, the nutrient the host hides</h2>
+<p>Your body holds almost no free iron. It is bound in hemoglobin inside red cells and to carrier and storage proteins elsewhere. That is a defense: a microbe that cannot find iron cannot grow. Many bacteria and fungi answer with <b>siderophores</b>, small molecules they release that bind iron more tightly than the host proteins do and are then taken back into the cell.</p>
+<div class="worked">
+<p><b>Worked problem: reading an iron experiment.</b> In serum, a wild-type strain reaches 2.0 × 10<sup>8</sup> cells per mL in 8 hours. A mutant that makes no siderophore reaches 4.0 × 10<sup>6</sup>. With free iron added, the mutant reaches 1.8 × 10<sup>8</sup>. What do the three numbers together show?</p>
+<p><b>1. Compare the first two:</b> $\frac{2.0 \times 10^8}{4.0 \times 10^6} = 50$. The mutant does 50 times worse.</p>
+<p><b>2. Look at the third:</b> adding iron brings it back to nearly the wild-type level.</p>
+<p><b>3. Conclude:</b> what the mutant lacked was iron, not some other ability. The siderophore is how the wild type gets it.</p>
+<p><b>4. Note the control it still needs:</b> added iron should not by itself change the wild type much, or the comparison is harder to read.</p>
+</div>
+
+<h2>How we know a molecule is a virulence factor</h2>
+<p>Finding a protein on the surface is not enough. The accepted test has three steps. Remove the gene, and the microbe should do less damage, usually shown as a higher ID<sub>50</sub>. Put the gene back, and the damage should return. Check that the mutant still grows normally in broth, so that you are not simply looking at a sick cell. A mutant that cannot grow at all tells you nothing about virulence.</p>
+
+<h2>Why this matters</h2>
+<p>Antibiotics kill or stop microbes, and that pushes hard for resistance. Blocking a virulence factor is a different plan: the microbe lives but cannot hold on, hide or do damage. Drugs that block adhesion or iron uptake are being studied for this reason. Several vaccines already work this way, by raising defenses against a capsule or an adhesin rather than against the whole cell.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Reading a high ID<sub>50</sub> as high virulence.</b> It is the other way round: more cells needed means less virulence.</li>
+<li><b>Calling every surface protein a virulence factor.</b> Most are there for ordinary life.</li>
+<li><b>Skipping the repaired strain.</b> Without it, a second, unnoticed mutation could explain the result.</li>
+<li><b>Forgetting the host.</b> The same strain can colonize one person and cause severe disease in another.</li>
+</ul>

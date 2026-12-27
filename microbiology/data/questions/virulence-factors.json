@@ -1,0 +1,754 @@
+{
+ "stimuli": {
+  "virulence-factors-s1": {
+   "kind": "quantitative",
+   "title": "Four mutants of one bacterium",
+   "text": "An invented gut bacterium is fed to groups of mice. Each mutant lacks one gene. The ID<sub>50</sub> is the dose that infects half the animals.",
+   "invented": true,
+   "table": {
+    "caption": "ID<sub>50</sub> of five strains (invented data for practice)",
+    "cols": [
+     "Strain",
+     "Gene removed",
+     "ID<sub>50</sub> (cells)",
+     "Sticks to gut lining"
+    ],
+    "rows": [
+     [
+      "Wild type",
+      "none",
+      "1 × 10<sup>3</sup>",
+      "Yes"
+     ],
+     [
+      "A",
+      "adhesin",
+      "5 × 10<sup>7</sup>",
+      "No"
+     ],
+     [
+      "B",
+      "siderophore",
+      "4 × 10<sup>4</sup>",
+      "Yes"
+     ],
+     [
+      "C",
+      "a cell wall enzyme for growth",
+      "2 × 10<sup>3</sup>",
+      "Yes"
+     ],
+     [
+      "A repaired",
+      "adhesin put back",
+      "2 × 10<sup>3</sup>",
+      "Yes"
+     ]
+    ]
+   }
+  },
+  "virulence-factors-s2": {
+   "kind": "quantitative",
+   "title": "Iron and growth in serum",
+   "text": "An invented strain is grown in human serum, which holds iron bound to proteins. Growth is measured after 8 hours.",
+   "invented": true,
+   "table": {
+    "caption": "Growth in serum after 8 hours (invented data for practice)",
+    "cols": [
+     "Culture",
+     "Siderophore made",
+     "Added free iron",
+     "Cells per mL at 8 h"
+    ],
+    "rows": [
+     [
+      "1",
+      "Yes",
+      "No",
+      "2.4 × 10<sup>8</sup>"
+     ],
+     [
+      "2",
+      "No",
+      "No",
+      "3.0 × 10<sup>6</sup>"
+     ],
+     [
+      "3",
+      "No",
+      "Yes",
+      "1.9 × 10<sup>8</sup>"
+     ],
+     [
+      "4",
+      "Yes",
+      "Yes",
+      "2.6 × 10<sup>8</sup>"
+     ]
+    ]
+   }
+  },
+  "virulence-factors-s3": {
+   "kind": "quantitative",
+   "title": "Sticking to cells in a dish",
+   "text": "Human cells are grown in a dish. Bacteria are added, the dish is washed, and the bacteria still attached are counted. Some wells also hold a sugar that looks like the one on the host cell surface.",
+   "invented": true,
+   "table": {
+    "caption": "Attachment in four wells (invented data for practice)",
+    "cols": [
+     "Well",
+     "Bacteria added",
+     "Free sugar added",
+     "Bacteria still attached"
+    ],
+    "rows": [
+     [
+      "1",
+      "1 × 10<sup>6</sup>",
+      "No",
+      "2.0 × 10<sup>5</sup>"
+     ],
+     [
+      "2",
+      "1 × 10<sup>6</sup>",
+      "Yes",
+      "8.0 × 10<sup>3</sup>"
+     ],
+     [
+      "3",
+      "1 × 10<sup>6</sup>",
+      "No, cells heated first",
+      "1.4 × 10<sup>5</sup>"
+     ],
+     [
+      "4",
+      "1 × 10<sup>6</sup>",
+      "No, adhesin mutant",
+      "5.0 × 10<sup>3</sup>"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-virulence-factors-1",
+   "unit": "infection-epidemiology",
+   "topic": "virulence-factors",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes something a virulence factor?",
+   "options": [
+    "It is a structure of the envelope that gram-negative bacteria build and gram-positive ones do not",
+    "It is any molecule the microbe needs to stay alive",
+    "It helps the microbe enter, hold on or hide, so it adds to the damage",
+    "It is a human molecule the microbe copies"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The usual proof is a mutant: break the gene, and the microbe becomes less harmful.",
+    "options": [
+     "Both kinds of bacteria have virulence factors, and so do fungi and viruses.",
+     "A ribosome is needed for life, but it does not help the microbe cause damage.",
+     "Right: that is the test. Take it away and the microbe does less harm.",
+     "Some microbes do copy host molecules, but that is one trick among many."
+    ]
+   }
+  },
+  {
+   "id": "mbi-virulence-factors-2",
+   "unit": "infection-epidemiology",
+   "topic": "virulence-factors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times larger is the ID<sub>50</sub> of strain A than of the wild type? You may type it as 5e4.",
+   "stimulus": "virulence-factors-s1",
+   "why": {
+    "correct": "$\\frac{5 \\times 10^7}{1 \\times 10^3} = 5 \\times 10^4$, a 50,000-fold rise."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      50000000.0,
+      1000.0
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        40000.0,
+        1000.0
+       ]
+      },
+      "why": "That is strain B. Strain A is the one that lost its adhesin."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-virulence-factors-3",
+   "unit": "infection-epidemiology",
+   "topic": "virulence-factors",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for how many orders of magnitude (powers of ten) the ID<sub>50</sub> rises from the wild type to strain A. Then give the number.",
+   "stimulus": "virulence-factors-s1",
+   "why": {
+    "correct": "$\\log(5 \\times 10^4) = 4.7$, so the dose rises by almost five powers of ten."
+   },
+   "setup": {
+    "answer": "log(5e7 / 1e3)",
+    "mistakes": [
+     {
+      "expr": "log(5e7) ",
+      "why": "That is the log of the dose itself, not of the change."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "log10",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         50000000.0,
+         1000.0
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.05
+    }
+   }
+  },
+  {
+   "id": "mbi-virulence-factors-4",
+   "unit": "infection-epidemiology",
+   "topic": "virulence-factors",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which strain shows that the gene removed in it is not a virulence factor?",
+   "stimulus": "virulence-factors-s1",
+   "options": [
+    "Strain A",
+    "Strain B",
+    "The repaired strain",
+    "Strain C"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A gene a cell needs for ordinary growth is not a virulence factor by itself.",
+    "options": [
+     "Its ID<sub>50</sub> rose 50,000 times, so the gene matters a great deal.",
+     "Its ID<sub>50</sub> rose 40 times, which is a real loss.",
+     "Repairing the gene brought the dose back down, which supports the opposite.",
+     "Right: its ID<sub>50</sub> is within twofold of the wild type, so losing that gene hardly changes the damage."
+    ]
+   }
+  },
+  {
+   "id": "mbi-virulence-factors-5",
+   "unit": "infection-epidemiology",
+   "topic": "virulence-factors",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does putting the adhesin gene back matter for the conclusion?",
+   "stimulus": "virulence-factors-s1",
+   "options": [
+    "It shows that the lost gene, not some other change, caused the rise",
+    "It proves that the adhesin is an enzyme that breaks down the gut lining",
+    "It shows that the mice were healthy",
+    "It measures how fast the strain grows in broth"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Break it, lose the harm; put it back, get the harm again. That pair is the strongest evidence.",
+    "options": [
+     "Right: a mutant can pick up a second change. Repairing the gene and seeing the harm return rules that out.",
+     "The experiment says nothing about what the protein does chemically.",
+     "Mouse health would show in the wild-type result, not in the repair.",
+     "Growth in broth was not measured here."
+    ]
+   }
+  },
+  {
+   "id": "mbi-virulence-factors-6",
+   "unit": "infection-epidemiology",
+   "topic": "virulence-factors",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The last column suggests which step strain A fails at?",
+   "stimulus": "virulence-factors-s1",
+   "options": [
+    "Finding iron inside the host",
+    "Holding on to the gut lining",
+    "Building a cell wall",
+    "Surviving the acid of the stomach"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "An adhesin matches a particular molecule on a particular tissue. That is why many microbes infect only one part of the body.",
+    "options": [
+     "That is what the siderophore does, and strain A still has it.",
+     "Right: it cannot stick, so it is washed out before it can multiply.",
+     "Strain C is the one with the wall enzyme removed.",
+     "Nothing here was measured in the stomach."
+    ]
+   }
+  },
+  {
+   "id": "mbi-virulence-factors-7",
+   "unit": "infection-epidemiology",
+   "topic": "virulence-factors",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the human body hold almost no free iron, and what do many bacteria do about it?",
+   "options": [
+    "Iron is poisonous to human cells, and bacteria avoid it too",
+    "Iron is rare in food, and bacteria make their own",
+    "Host proteins hold iron tightly, and bacteria send out siderophores that grab it",
+    "Human cells pump iron out of the blood into the gut, and bacteria follow it there"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Keeping nutrients away from microbes is a defense in itself. It is sometimes called nutritional immunity.",
+    "options": [
+     "Human cells use iron constantly. They just keep it bound.",
+     "Iron is common in food. The body binds what it takes in.",
+     "Right: iron is kept bound, so microbes send out molecules with a stronger grip.",
+     "Iron is carried in the blood, bound to proteins, and is not pumped into the gut."
+    ]
+   }
+  },
+  {
+   "id": "mbi-virulence-factors-8",
+   "unit": "infection-epidemiology",
+   "topic": "virulence-factors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times more cells are in culture 1 than in culture 2 after 8 hours?",
+   "stimulus": "virulence-factors-s2",
+   "why": {
+    "correct": "$\\frac{2.4 \\times 10^8}{3.0 \\times 10^6} = 80$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      240000000.0,
+      3000000.0
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        240000000.0,
+        190000000.0
+       ]
+      },
+      "why": "That compares culture 1 with culture 3. The question asks about culture 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-virulence-factors-9",
+   "unit": "infection-epidemiology",
+   "topic": "virulence-factors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "All four cultures started at 3.0 × 10<sup>4</sup> cells per mL. What was the generation time of culture 2, in minutes?",
+   "stimulus": "virulence-factors-s2",
+   "why": {
+    "correct": "The count rose 100 times. $n = \\frac{\\log 100}{\\log 2} = 6.64$ doublings in 480 minutes, so 72 minutes each."
+   },
+   "numeric": {
+    "from": {
+     "fn": "generationTime",
+     "args": [
+      480,
+      30000.0,
+      3000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        480,
+        100
+       ]
+      },
+      "why": "You divided by the fold increase. Divide by the number of doublings."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-virulence-factors-10",
+   "unit": "infection-epidemiology",
+   "topic": "virulence-factors",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does culture 3 add to the comparison of cultures 1 and 2?",
+   "stimulus": "virulence-factors-s2",
+   "options": [
+    "It shows that the siderophore is needed for the cells to divide",
+    "It shows that iron, not the siderophore itself, was the limit",
+    "It shows that serum is poisonous to the mutant",
+    "It shows that the added iron harms the wild type"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Adding back what a mutant cannot get is the way to show what the lost molecule was for.",
+    "options": [
+     "Culture 3 has no siderophore and still grows well.",
+     "Right: give the mutant free iron and it grows like the wild type, so what it missed was iron.",
+     "With iron added, the mutant grows well in the same serum.",
+     "Culture 4 grows as well as culture 1."
+    ]
+   }
+  },
+  {
+   "id": "mbi-virulence-factors-11",
+   "unit": "infection-epidemiology",
+   "topic": "virulence-factors",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A drug blocks this strain from using its siderophore. In serum with no added iron, what should happen to growth?",
+   "stimulus": "virulence-factors-s2",
+   "options": [
+    "It rises above culture 1",
+    "It matches culture 4",
+    "It stops within minutes, as it would in a flask that has run out of food",
+    "It drops toward the level of culture 2"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Cutting off a microbe’s iron supply is one idea being tried for new drugs.",
+    "options": [
+     "Blocking a nutrient route does not speed growth up.",
+     "Culture 4 had free iron added. The drug does not add iron.",
+     "Even with no siderophore, culture 2 grew 100 times in 8 hours.",
+     "Right: with the siderophore useless, the strain is in the same position as the mutant."
+    ]
+   }
+  },
+  {
+   "id": "mbi-virulence-factors-12",
+   "unit": "infection-epidemiology",
+   "topic": "virulence-factors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the bacteria added to well 1 were still attached after washing?",
+   "stimulus": "virulence-factors-s3",
+   "why": {
+    "correct": "$\\frac{2.0 \\times 10^5}{1 \\times 10^6} = 20\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      200000.0,
+      1000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        200000.0,
+        8000.0
+       ]
+      },
+      "why": "Divide the attached cells by the cells added, not by another well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-virulence-factors-13",
+   "unit": "infection-epidemiology",
+   "topic": "virulence-factors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "By what percent did the free sugar reduce attachment compared with well 1?",
+   "stimulus": "virulence-factors-s3",
+   "why": {
+    "correct": "$\\frac{2.0 \\times 10^5 - 8.0 \\times 10^3}{2.0 \\times 10^5} = 96\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        200000.0,
+        8000.0
+       ]
+      },
+      200000.0
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        8000.0,
+        200000.0
+       ]
+      },
+      "why": "That is the fraction still attached. The question asks about the drop."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-virulence-factors-14",
+   "unit": "infection-epidemiology",
+   "topic": "virulence-factors",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the free sugar lower attachment so much?",
+   "stimulus": "virulence-factors-s3",
+   "options": [
+    "It washes the bacteria out of the well",
+    "It kills the bacteria in the well before they can reach the host cells",
+    "It fills the adhesins before they reach the host cells",
+    "It makes the host cells divide faster"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Blocking an adhesin with a look-alike sugar is one idea for preventing infection without killing bacteria.",
+    "options": [
+     "The wash is the same in every well.",
+     "Nothing here shows killing, and the mutant shows that sticking needs the adhesin.",
+     "Right: the adhesin binds the loose sugar instead of the matching sugar on the cell.",
+     "More host cells would give more places to stick, not fewer."
+    ]
+   }
+  },
+  {
+   "id": "mbi-virulence-factors-15",
+   "unit": "infection-epidemiology",
+   "topic": "virulence-factors",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Well 3 used host cells that had been heated. What does its result suggest?",
+   "stimulus": "virulence-factors-s3",
+   "options": [
+    "The surface molecule the bacteria bind survives heating fairly well",
+    "Living host cells pull the bacteria in",
+    "Heat destroys the bacterial adhesin",
+    "Attachment needs host cells that are alive and still dividing"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Attachment is a chemical fit. It does not need the host cell to be alive.",
+    "options": [
+     "Right: attachment fell only from 2.0 × 10<sup>5</sup> to 1.4 × 10<sup>5</sup>, so most binding sites still worked.",
+     "Heated cells are not alive, and attachment stayed high.",
+     "The bacteria were not heated.",
+     "Dividing was not measured, and attachment to the heated cells stayed high."
+    ]
+   }
+  },
+  {
+   "id": "mbi-virulence-factors-16",
+   "unit": "infection-epidemiology",
+   "topic": "virulence-factors",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "<i>Staphylococcus aureus</i> makes coagulase, which makes blood clot around the bacteria. How does that help the bacteria?",
+   "options": [
+    "The clot feeds them with iron from the blood",
+    "The clot screens them from the cells that would engulf them",
+    "The clot carries them around the body to reach new tissues",
+    "The clot raises the body temperature"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Laboratories still use the coagulase test to tell <i>S. aureus</i> from the milder staphylococci of the skin.",
+    "options": [
+     "Clotting does not release iron for them, and the iron in blood stays bound.",
+     "Right: a wall of fibrin keeps the defending cells at a distance.",
+     "A clot does the opposite: it holds things in place.",
+     "Clotting does not change body temperature."
+    ]
+   }
+  },
+  {
+   "id": "mbi-virulence-factors-17",
+   "unit": "infection-epidemiology",
+   "topic": "virulence-factors",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Some gram-negative bacteria build a secretion system that works like a needle on the cell surface. What does that let them do that a released protein could not?",
+   "options": [
+    "Deliver their proteins straight into a host cell",
+    "Make proteins without using ribosomes",
+    "Survive without a cell wall",
+    "Copy the host cell’s DNA"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Once inside, these proteins can rearrange the host cell so that the bacterium is taken in or stays safe.",
+    "options": [
+     "Right: the proteins go directly inside, where they can change how the host cell behaves.",
+     "Every protein is made on ribosomes.",
+     "The needle is built through the wall and envelope.",
+     "The system moves proteins, not DNA copies of the host."
+    ]
+   }
+  },
+  {
+   "id": "mbi-virulence-factors-18",
+   "unit": "infection-epidemiology",
+   "topic": "virulence-factors",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A new bacterium is studied. Which findings would count as evidence for a virulence factor? Select all that apply.",
+   "options": [
+    "A mutant missing one protein needs a 1,000-fold higher dose to cause disease",
+    "The protein is found in harmless relatives of this bacterium as well",
+    "Putting the gene back in the mutant restores the disease",
+    "The protein is one of the most common proteins in the cell"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The pair to look for is loss of harm when the gene goes, and return of harm when it comes back.",
+    "options": [
+     "Right: losing it costs the microbe much of its harm.",
+     "A protein shared with harmless species points away from a special role in damage.",
+     "Right: the harm returns with the gene, which ties the two together.",
+     "How much there is says nothing about what it does."
+    ]
+   }
+  },
+  {
+   "id": "mbi-virulence-factors-19",
+   "unit": "infection-epidemiology",
+   "topic": "virulence-factors",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement about infectious dose is best supported by what is known?",
+   "options": [
+    "Bacterial species need roughly the same number of cells to cause disease",
+    "Species differ widely, from a few cells to many millions",
+    "The dose is set by the size of the cell",
+    "A low dose means the illness lasts longer"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "How many cells it takes depends on how well the species survives the journey and the defenses.",
+    "options": [
+     "Doses differ by many powers of ten between species.",
+     "Right: <i>Shigella</i> can cause disease from as few as tens to hundreds of cells, while many others need millions.",
+     "Size does not predict it. Two species of similar size can differ a thousandfold.",
+     "Dose and length of illness are separate questions."
+    ]
+   }
+  },
+  {
+   "id": "mbi-virulence-factors-20",
+   "unit": "infection-epidemiology",
+   "topic": "virulence-factors",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of these are ways a virulence factor can help a microbe? Select all that apply.",
+   "options": [
+    "Sticking it to one kind of tissue",
+    "Getting iron that the host keeps bound",
+    "Making the host’s cells divide faster so there is more room",
+    "Copying its DNA before it divides",
+    "Hiding it from the cells that would engulf it",
+    "Raising the temperature of the tissue around it"
+   ],
+   "correct": [
+    0,
+    1,
+    4
+   ],
+   "why": {
+    "correct": "Enter, attach, feed, hide, damage: the factors sort into those jobs.",
+    "options": [
+     "Right: that is what an adhesin does.",
+     "Right: that is what a siderophore does.",
+     "Growing host tissue is not a general way microbes gain ground.",
+     "Every cell does this, harmless ones included, so it is ordinary life rather than a virulence factor.",
+     "Right: a capsule or a clot around the cell does this.",
+     "Bacteria do not heat the tissue themselves. A fever comes from the body’s own reaction."
+    ]
+   }
+  }
+ ]
+}
