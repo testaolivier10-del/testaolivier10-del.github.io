@@ -1,0 +1,713 @@
+{
+ "stimuli": {
+  "promoter-analysis-s1": {
+   "kind": "quantitative",
+   "title": "Trimming a promoter from the far end",
+   "text": "Researchers joined the DNA before a kidney gene to luciferase. They then made shorter and shorter versions, all ending at the same start site (+1), and put each into kidney cells. The numbers were corrected for how much DNA got in.",
+   "invented": true,
+   "table": {
+    "caption": "Luciferase activity of a deletion series (invented data for practice)",
+    "cols": [
+     "Piece used",
+     "Light (full piece = 100)"
+    ],
+    "rows": [
+     [
+      "−900 to +30",
+      "100"
+     ],
+     [
+      "−600 to +30",
+      "101"
+     ],
+     [
+      "−420 to +30",
+      "240"
+     ],
+     [
+      "−250 to +30",
+      "238"
+     ],
+     [
+      "−120 to +30",
+      "30"
+     ],
+     [
+      "−40 to +30",
+      "4"
+     ],
+     [
+      "No promoter",
+      "1"
+     ]
+    ]
+   }
+  },
+  "promoter-analysis-s2": {
+   "kind": "quantitative",
+   "title": "Two readings from each dish",
+   "text": "Every dish received a test DNA that makes firefly luciferase. It also received the same amount of a control DNA that makes a different luciferase, from a sea pansy, at a steady level. The second reading shows how much DNA got into the cells.",
+   "invented": true,
+   "table": {
+    "caption": "Raw readings from four dishes (invented data for practice)",
+    "cols": [
+     "Test DNA",
+     "Firefly light",
+     "Control light"
+    ],
+    "rows": [
+     [
+      "Whole promoter",
+      "42,000",
+      "2,100"
+     ],
+     [
+      "Piece 1 removed",
+      "21,000",
+      "1,050"
+     ],
+     [
+      "Site 2 changed",
+      "8,400",
+      "2,100"
+     ],
+     [
+      "No promoter",
+      "420",
+      "2,100"
+     ]
+    ]
+   }
+  },
+  "promoter-analysis-s3": {
+   "kind": "quantitative",
+   "title": "Does a protein hold this DNA?",
+   "text": "A short labeled DNA piece from the promoter was mixed with proteins from cell nuclei and run through a gel, which lets small things move faster. Labeled DNA shows up as a dark band.",
+   "invented": true,
+   "table": {
+    "caption": "A gel shift with five lanes (invented data for practice)",
+    "cols": [
+     "Lane",
+     "Added to the labeled DNA",
+     "Band seen"
+    ],
+    "rows": [
+     [
+      "1",
+      "Nothing",
+      "Low (fast)"
+     ],
+     [
+      "2",
+      "Nuclear proteins",
+      "High (slow)"
+     ],
+     [
+      "3",
+      "Nuclear proteins and much unlabeled DNA with a changed site",
+      "High"
+     ],
+     [
+      "4",
+      "Nuclear proteins and much unlabeled copy of the same DNA",
+      "Low"
+     ],
+     [
+      "5",
+      "Nuclear proteins and an antibody against factor W",
+      "Higher still"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-promoter-analysis-1",
+   "unit": "controlling-genes",
+   "topic": "promoter-analysis",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a reporter gene report?",
+   "options": [
+    "How stable the DNA of the cell is",
+    "Which proteins are made in the cell",
+    "How active the attached control DNA is",
+    "Whether the coding sequence of the gene has a mutation"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "You keep the switch and swap the lamp for one that is easy to see.",
+    "options": [
+     "The reporter tells you about transcription, not about damage to DNA.",
+     "It gives one number, for one piece of control DNA.",
+     "Right: more transcription from that DNA gives more product to measure.",
+     "The coding sequence of the gene you study has been replaced by the reporter."
+    ]
+   }
+  },
+  {
+   "id": "cel-promoter-analysis-2",
+   "unit": "controlling-genes",
+   "topic": "promoter-analysis",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Where is a sequence that raises transcription in these cells?",
+   "stimulus": "promoter-analysis-s1",
+   "options": [
+    "Between −900 and −600",
+    "Between −250 and −120",
+    "Between −420 and −250",
+    "Between −600 and −420"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare neighbors. The stretch that differs between them caused the change.",
+    "options": [
+     "Removing this stretch changes nothing, 100 against 101.",
+     "Right: losing it drops the light from 238 to 30.",
+     "Removing it leaves the light the same, 240 against 238.",
+     "Removing this one raised the light. It must hold something that lowers transcription."
+    ]
+   }
+  },
+  {
+   "id": "cel-promoter-analysis-3",
+   "unit": "controlling-genes",
+   "topic": "promoter-analysis",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Going from −600 to −420 makes the light jump from 101 to 240. What is the best explanation?",
+   "stimulus": "promoter-analysis-s1",
+   "options": [
+    "The shorter piece has a new activating site",
+    "Shorter pieces enter cells more easily",
+    "The start site moved closer to the gene",
+    "A site that lowers transcription was removed"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Losing a part tells you its job by the direction of the change, just as with the operon mutants.",
+    "options": [
+     "Cutting DNA away does not add a site.",
+     "The numbers are already corrected for how much DNA got in.",
+     "All pieces end at the same place, so the start site has not moved.",
+     "Right: take away a brake, and the output rises."
+    ]
+   }
+  },
+  {
+   "id": "cel-promoter-analysis-4",
+   "unit": "controlling-genes",
+   "topic": "promoter-analysis",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor does the light fall when the stretch from −120 to −40 is removed? First take away the background, which is the reading with no promoter.",
+   "stimulus": "promoter-analysis-s1",
+   "why": {
+    "correct": "$\\frac{30 - 1}{4 - 1} = \\frac{29}{3} = 9.7$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        30,
+        1
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        4,
+        1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        30,
+        4
+       ]
+      },
+      "why": "The background of 1 is still in both numbers. At low readings it matters."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-promoter-analysis-5",
+   "unit": "controlling-genes",
+   "topic": "promoter-analysis",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The stretch from −600 to −250 could be removed with little harm to the gene. Is that conclusion sound?",
+   "stimulus": "promoter-analysis-s1",
+   "options": [
+    "No, because these are kidney cells in a dish",
+    "No, because the stretch raises transcription in these cells",
+    "Yes, because the light went up without it",
+    "Yes, because the start site stayed in place"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A reporter test answers for the cells and conditions you used.",
+    "options": [
+     "Right: a site can matter in another tissue or under a signal that was not tested.",
+     "Removing it raised the light, so in these cells it lowers transcription.",
+     "More light is not the same as normal control. The brake may matter in the body.",
+     "That shows the test was fair. It says nothing about other tissues."
+    ]
+   }
+  },
+  {
+   "id": "cel-promoter-analysis-6",
+   "unit": "controlling-genes",
+   "topic": "promoter-analysis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the corrected activity (firefly light divided by control light) of the whole promoter?",
+   "stimulus": "promoter-analysis-s2",
+   "why": {
+    "correct": "$\\frac{42000}{2100} = 20$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      42000,
+      2100
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2100,
+        42000
+       ]
+      },
+      "why": "That is upside down. The test reading goes on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-promoter-analysis-7",
+   "unit": "controlling-genes",
+   "topic": "promoter-analysis",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does removing piece 1 do to the promoter?",
+   "stimulus": "promoter-analysis-s2",
+   "options": [
+    "It halves its activity",
+    "It has no clear effect",
+    "It doubles its activity",
+    "It stops the control DNA from working"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Without the second reading, you would have reported an effect that is not there.",
+    "options": [
+     "The raw reading halves, and so does the control. Less DNA got into this dish.",
+     "Right: 21,000 divided by 1,050 is 20, the same as the whole promoter.",
+     "Neither reading supports a rise.",
+     "The control fell because fewer cells took up DNA. Piece 1 is not in the control."
+    ]
+   }
+  },
+  {
+   "id": "cel-promoter-analysis-8",
+   "unit": "controlling-genes",
+   "topic": "promoter-analysis",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Write the setup for the activity of the changed site 2 as a percent of the whole promoter, using all four readings. Then give the number.",
+   "stimulus": "promoter-analysis-s2",
+   "why": {
+    "correct": "The corrected values are 4 and 20: $100 \\times \\frac{4}{20} = 20\\%$."
+   },
+   "setup": {
+    "answer": "100 * (8400 / 2100) / (42000 / 2100)",
+    "mistakes": [
+     {
+      "expr": "(8400 / 2100) / (42000 / 2100)",
+      "why": "That is the fraction. Multiply by 100 for a percent."
+     },
+     {
+      "expr": "100 * (42000 / 2100) / (8400 / 2100)",
+      "why": "Upside down: the whole promoter is the reference, so it goes at the bottom."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       100,
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           8400,
+           2100
+          ]
+         },
+         {
+          "fn": "div",
+          "args": [
+           42000,
+           2100
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.3
+    }
+   }
+  },
+  {
+   "id": "cel-promoter-analysis-9",
+   "unit": "controlling-genes",
+   "topic": "promoter-analysis",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the dish with no promoter tell you?",
+   "stimulus": "promoter-analysis-s2",
+   "options": [
+    "How many cells took up DNA",
+    "How strong the control DNA is in kidney cells",
+    "That firefly luciferase is broken",
+    "How much light appears without any control DNA of the gene"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Every measurement needs a zero. This row is the zero.",
+    "options": [
+     "The control light does that.",
+     "The control light is similar in most dishes, whatever the test DNA is.",
+     "It works well in the other dishes.",
+     "Right: 420 is the background of the test. A real effect has to stand clear of it."
+    ]
+   }
+  },
+  {
+   "id": "cel-promoter-analysis-10",
+   "unit": "controlling-genes",
+   "topic": "promoter-analysis",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is the band higher in lane 2 than in lane 1?",
+   "stimulus": "promoter-analysis-s3",
+   "options": [
+    "A protein on the DNA slows it down",
+    "The nuclear proteins made the DNA piece longer",
+    "The nuclear proteins cut the DNA into pieces",
+    "More DNA was loaded in lane 2"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The shift in the name is this: from the fast place to the slow place.",
+    "options": [
+     "Right: DNA with a protein attached is larger, so it lags behind.",
+     "Nothing in the tube copies or extends the DNA.",
+     "Smaller pieces would run faster and sit lower.",
+     "More DNA makes a darker band, not a higher one."
+    ]
+   }
+  },
+  {
+   "id": "cel-promoter-analysis-11",
+   "unit": "controlling-genes",
+   "topic": "promoter-analysis",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Lanes 3 and 4 both have a large amount of unlabeled DNA. What do they show together?",
+   "stimulus": "promoter-analysis-s3",
+   "options": [
+    "Unlabeled DNA destroys the protein",
+    "The protein holds any DNA of this length",
+    "The protein recognizes the site",
+    "The label stops the protein from binding"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is competition. The changed DNA is the control that turns \"it binds DNA\" into \"it binds this sequence\".",
+    "options": [
+     "Then lane 3 would lose its high band too.",
+     "In that case the changed DNA in lane 3 would also pull it away.",
+     "Right: DNA with the site takes the protein away from the labeled piece. DNA with a changed site does not.",
+     "The labeled piece is bound in lanes 2 and 3."
+    ]
+   }
+  },
+  {
+   "id": "cel-promoter-analysis-12",
+   "unit": "controlling-genes",
+   "topic": "promoter-analysis",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does lane 5 add?",
+   "stimulus": "promoter-analysis-s3",
+   "options": [
+    "It shows that factor W raises transcription",
+    "It identifies the protein as factor W",
+    "It shows how tightly the protein binds",
+    "It shows that the site is used inside living cells"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Lanes 2 to 4 show that some protein reads the site. Lane 5 gives it a name.",
+    "options": [
+     "A gel shift tests binding in a tube. It says nothing about output.",
+     "Right: the antibody holds factor W, which makes the complex even larger and slower.",
+     "For that you would try many protein amounts.",
+     "The proteins were taken out of the cells first."
+    ]
+   }
+  },
+  {
+   "id": "cel-promoter-analysis-13",
+   "unit": "controlling-genes",
+   "topic": "promoter-analysis",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a DNase footprinting test, the gap in the pattern runs from position −95 to position −78, counting both ends. How many base pairs does the protein cover?",
+   "why": {
+    "correct": "$95 - 78 + 1 = 18$ bp. Both end positions are covered, so add 1."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        95,
+        78
+       ]
+      },
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "bp",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 17,
+      "why": "That counts the steps between the ends. Both ends are included, so there is one more."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-promoter-analysis-14",
+   "unit": "controlling-genes",
+   "topic": "promoter-analysis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a gel shift, half of the labeled DNA is shifted at 20 nM of protein. What percent is shifted at 60 nM? Assume simple one-site binding and far more protein than DNA.",
+   "why": {
+    "correct": "Half shifted at 20 nM means that the dissociation constant is 20 nM. $\\frac{60}{60 + 20} = 75\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "bound",
+       "args": [
+        60,
+        20
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 150,
+      "why": "Three times the protein does not give three times the binding. No more than 100% can be shifted."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          20,
+          80
+         ]
+        }
+       ]
+      },
+      "why": "That is the share still free."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-promoter-analysis-15",
+   "unit": "controlling-genes",
+   "topic": "promoter-analysis",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A change in site 2 lowers reporter activity in cells to 20%. In a tube, factor W holds the normal site 2 and not the changed one. Which further result would support the claim that W works through this site in cells? Select all that apply.",
+   "options": [
+    "Cells without W give low activity with the normal promoter",
+    "Factor W holds its site in a test tube once more",
+    "The control DNA gives steady light in each dish",
+    "Removing W makes no further difference when the site is already changed"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Binding in a tube shows what can happen. Tests in cells show what does.",
+    "options": [
+     "Right: taking the protein away should act like taking its site away.",
+     "Not right: that repeats what you know. It adds nothing about cells.",
+     "Not right: that shows the test is fair. It does not involve W.",
+     "Right: if W acts through the site, then with no site there is nothing left to lose."
+    ]
+   }
+  },
+  {
+   "id": "cel-promoter-analysis-16",
+   "unit": "controlling-genes",
+   "topic": "promoter-analysis",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which question can DNase footprinting answer better than a gel shift? Select all that apply.",
+   "options": [
+    "Does any protein bind this piece of DNA?",
+    "How much transcription does this promoter give?",
+    "Which bases does the protein cover?",
+    "Which protein in the mixture is binding?"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "A gel shift says yes or no for a whole piece. A footprint gives an address.",
+    "options": [
+     "Not right: a gel shift answers this well, and more simply.",
+     "Not right: neither method measures output. A reporter does.",
+     "Right: the gap shows the exact stretch that was shielded.",
+     "Not right: that takes an antibody or a pure protein."
+    ]
+   }
+  },
+  {
+   "id": "cel-promoter-analysis-17",
+   "unit": "controlling-genes",
+   "topic": "promoter-analysis",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A promoter has two copies of the same activating site. Changing the first copy leaves activity at 95%. Changing the second leaves 96%. Changing both leaves 10%. What does this show?",
+   "options": [
+    "Neither copy matters",
+    "The two copies do different jobs",
+    "Either copy is enough",
+    "The second change repaired the first"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A part that has a backup looks useless when you remove it alone.",
+    "options": [
+     "Losing both costs 90% of the activity, so they do matter.",
+     "If each had its own job, losing one would show.",
+     "Right: one can stand in for the other, so a single change hides the effect.",
+     "Activity fell to 10%, so nothing was repaired."
+    ]
+   }
+  },
+  {
+   "id": "cel-promoter-analysis-18",
+   "unit": "controlling-genes",
+   "topic": "promoter-analysis",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do researchers follow a deletion series with small changes of single sites?",
+   "options": [
+    "A deletion also moves everything beyond it",
+    "A deletion stops luciferase from making light",
+    "A changed site is easier for cells to take up",
+    "A changed site gives a stronger signal"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Deletions narrow the search. Single changes name the site.",
+    "options": [
+     "Right: a deletion takes out many sites and shifts the spacing. A changed site leaves the rest in place.",
+     "The enzyme is the same in all the test DNAs.",
+     "Uptake depends mostly on the amount and size of the DNA, and the control corrects for it.",
+     "It often gives a smaller change. The gain is precision."
+    ]
+   }
+  }
+ ]
+}

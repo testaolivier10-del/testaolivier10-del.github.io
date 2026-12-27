@@ -1,0 +1,72 @@
+{
+ "topic": "promoter-analysis",
+ "hook": "Put the switch of a kidney gene in front of a firefly gene, and kidney cells glow. Cut the switch shorter bit by bit, and at some point the light goes out. You have just found a part that matters.",
+ "prereq": [
+  {
+   "q": "What is the job of an activation domain?",
+   "options": [
+    "To recruit proteins that raise transcription",
+    "To recognize a DNA sequence",
+    "To cut the DNA"
+   ],
+   "correct": 0,
+   "why": "The DNA-binding domain finds the site. The activation domain does the work.",
+   "review": "transcription-factors"
+  },
+  {
+   "q": "Losing a regulator makes a gene more active. What was the regulator doing?",
+   "options": [
+    "Lowering transcription",
+    "Raising transcription",
+    "Nothing at all"
+   ],
+   "correct": 0,
+   "why": "The direction of the change tells you the job.",
+   "review": "bacterial-operons"
+  }
+ ],
+ "figure": {
+  "figure": "promoter-analysis-series",
+  "caption": "Compare each piece with its neighbor. The part that differs explains the jump."
+ },
+ "chain": [
+  {
+   "cause": "Join the control DNA to a reporter gene",
+   "effect": "light shows how active the control DNA is"
+  },
+  {
+   "cause": "Remove more and more of it",
+   "effect": "a jump between neighbors marks a stretch that matters"
+  },
+  {
+   "cause": "Change single sites in that stretch",
+   "effect": "the loss points to one short sequence"
+  },
+  {
+   "cause": "Mix that DNA with nuclear proteins",
+   "effect": "a gel shift shows whether a protein holds it"
+  }
+ ],
+ "ideas": [
+  "A <b>reporter gene</b> such as <b>luciferase</b> turns promoter activity into a number.",
+  "Divide by a second, steady reporter. It corrects for how much DNA got into the cells.",
+  "<b>Deletion series:</b> compare neighbors. Less output: a site that raises was lost. More output: a site that lowers was lost.",
+  "<b>Gel shift:</b> bound DNA runs slower. Unlabeled DNA with and without the site shows if the binding is specific.",
+  "<b>DNase footprinting:</b> shows which bases are covered."
+ ],
+ "misconception": {
+  "wrong": "If a protein binds a site in a tube, it controls the gene in cells.",
+  "right": "Binding in a tube shows that it can. You also need tests in cells: change the site, remove the protein, and see if both have the same effect."
+ },
+ "check": [
+  "cel-promoter-analysis-2",
+  "cel-promoter-analysis-3",
+  "cel-promoter-analysis-4",
+  "cel-promoter-analysis-6",
+  "cel-promoter-analysis-7",
+  "cel-promoter-analysis-10",
+  "cel-promoter-analysis-11",
+  "cel-promoter-analysis-12"
+ ],
+ "summary": "To find out what a promoter needs, join it to a reporter and take parts away. Correct each reading with a second reporter and compare neighbors. Then use a gel shift to see whether a protein holds the site, and footprinting to see which bases it covers. Cell tests and tube tests answer different questions, so you need both."
+}
