@@ -38,31 +38,36 @@
   },
   "skin-eye-infections-s2": {
    "kind": "quantitative",
-   "title": "Measles in one school",
-   "text": "A case of measles comes into a school of 500 students. All of them are followed for two months.",
+   "title": "One person with measles, four contacts",
+   "text": "A person gets the measles rash on May 20. People with measles are contagious from 4 days before the rash to 4 days after it. The rash usually comes about 14 days after a person breathed in the virus. The health department lists the contacts.",
    "invented": true,
    "table": {
-    "caption": "Measles by vaccine status (invented data for practice)",
+    "caption": "Contacts (invented data for practice)",
     "cols": [
-     "Vaccine doses before the outbreak",
-     "Students",
-     "Students who got measles"
+     "Contact",
+     "Last time in the same room",
+     "Vaccine doses"
     ],
     "rows": [
      [
-      "2 doses",
-      "400",
-      "4"
+      "Coach",
+      "May 14",
+      "0"
      ],
      [
-      "1 dose",
-      "50",
-      "4"
+      "Cousin",
+      "May 17",
+      "0"
      ],
      [
-      "0 doses",
-      "50",
-      "40"
+      "Bus driver",
+      "May 19",
+      "2"
+     ],
+     [
+      "Neighbor",
+      "May 26",
+      "0"
      ]
     ]
    }
@@ -221,43 +226,29 @@
    "practice": "4",
    "level": "apply",
    "diff": 1,
-   "q": "What percentage of the unvaccinated students got measles?",
+   "q": "On which day of May did the person become contagious?",
    "stimulus": "skin-eye-infections-s2",
    "why": {
-    "correct": "$\\frac{40}{50} = 0.80$, or 80%."
+    "correct": "Four days before May 20 is May 16. The person probably thought it was a cold: fever, cough and red eyes come before the rash."
    },
    "numeric": {
     "from": {
-     "fn": "pct",
+     "fn": "sub",
      "args": [
-      40,
-      50
+      20,
+      4
      ]
     },
     "prob": false,
-    "unit": "%",
-    "askUnit": false,
-    "tol": 0.5,
+    "tol": 0.1,
     "mistakes": [
      {
-      "from": {
-       "fn": "pct",
-       "args": [
-        40,
-        48
-       ]
-      },
-      "why": "You divided by all cases. The question is about the 50 students without a dose."
+      "value": 20,
+      "why": "That is the day of the rash. Spread starts 4 days earlier."
      },
      {
-      "from": {
-       "fn": "pct",
-       "args": [
-        40,
-        500
-       ]
-      },
-      "why": "You divided by the whole school. Use the 50 students in that row."
+      "value": 24,
+      "why": "That is the last contagious day. The question asks for the first."
      }
     ]
    }
@@ -266,66 +257,26 @@
    "id": "mbi-skin-eye-infections-6",
    "unit": "infectious-diseases",
    "topic": "skin-eye-infections",
-   "type": "numeric",
-   "practice": "4",
+   "type": "single",
+   "practice": "5",
    "level": "apply",
    "diff": 2,
-   "q": "How effective were 2 doses in this outbreak? Compare the risk with 2 doses to the risk with 0 doses, and give the percentage by which the risk fell.",
+   "q": "Who has the highest risk of getting measles?",
    "stimulus": "skin-eye-infections-s2",
+   "options": [
+    "The coach",
+    "The cousin",
+    "The bus driver",
+    "The neighbor"
+   ],
+   "correct": 1,
    "why": {
-    "correct": "The risk is 1% with 2 doses and 80% with none. $1 - \\frac{0.01}{0.80} = 0.9875$, so the risk fell by about 98.8%."
-   },
-   "numeric": {
-    "from": {
-     "fn": "mul",
-     "args": [
-      100,
-      {
-       "fn": "sub",
-       "args": [
-        1,
-        {
-         "fn": "div",
-         "args": [
-          {
-           "fn": "div",
-           "args": [
-            4,
-            400
-           ]
-          },
-          {
-           "fn": "div",
-           "args": [
-            40,
-            50
-           ]
-          }
-         ]
-        }
-       ]
-      }
-     ]
-    },
-    "prob": false,
-    "unit": "%",
-    "askUnit": false,
-    "tol": 0.4,
-    "mistakes": [
-     {
-      "from": {
-       "fn": "pct",
-       "args": [
-        36,
-        40
-       ]
-      },
-      "why": "You compared case counts, 4 and 40. The groups have different sizes, so compare the risks, 1% and 80%."
-     },
-     {
-      "value": 79,
-      "why": "You subtracted 80 − 1. Divide that difference by 80 to see what share of the risk is gone."
-     }
+    "correct": "Two questions decide it: was the person contagious on that day, and is the contact immune? Up to 9 in 10 contacts who are not immune get measles.",
+    "options": [
+     "May 14 is before the contagious period began.",
+     "Right: May 17 lies inside May 16 to May 24, and the cousin has no vaccine doses.",
+     "The date fits, but 2 doses protect about 97% of people.",
+     "May 26 is after the contagious period."
     ]
    }
   },
@@ -333,26 +284,36 @@
    "id": "mbi-skin-eye-infections-7",
    "unit": "infectious-diseases",
    "topic": "skin-eye-infections",
-   "type": "single",
-   "practice": "5",
-   "level": "analyze",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
    "diff": 2,
-   "q": "A parent says, \"Eight of the 48 cases were vaccinated, so the vaccine does little.\" What is wrong with that?",
+   "q": "If the cousin was infected on May 17, on which day of May would the rash be expected?",
    "stimulus": "skin-eye-infections-s2",
-   "options": [
-    "Vaccinated students do not get measles, so the count is wrong",
-    "Most students were vaccinated, so compare risks, not case counts",
-    "The outbreak was too short to compare the groups",
-    "The 1-dose students should be counted as unvaccinated"
-   ],
-   "correct": 1,
    "why": {
-    "correct": "When nearly everyone is vaccinated, a few vaccinated cases are expected. The risk in each group tells the story.",
-    "options": [
-     "A small share of vaccinated people can still get measles.",
-     "Right: 8 cases among 450 students is under 2%. 40 cases among 50 is 80%.",
-     "Two months covers several rounds of spread, since symptoms take 1 to 2 weeks.",
-     "One dose protects most people. Moving them would not fix the comparison."
+    "correct": "$17 + 14 = 31$, so about May 31. The cousin could spread the virus from about May 27, before anyone sees a rash."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      17,
+      14
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        20,
+        14
+       ]
+      },
+      "why": "You counted from the first person's rash. Count from the day the cousin was infected."
+     }
     ]
    }
   },
@@ -360,43 +321,26 @@
    "id": "mbi-skin-eye-infections-8",
    "unit": "infectious-diseases",
    "topic": "skin-eye-infections",
-   "type": "numeric",
-   "practice": "4",
-   "level": "apply",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
    "diff": 2,
-   "q": "Take 15 as the number of people that one person with measles infects when nobody is immune. What percentage of a population must be immune to stop the spread?",
+   "q": "On May 18 the person sat in a waiting room and left at 10:00. A visitor who has never had measles or a vaccine came in at 11:00 and found the room empty. Was the visitor at risk?",
    "stimulus": "skin-eye-infections-s2",
+   "options": [
+    "No, because the two of them did not meet",
+    "No, because the rash had not appeared yet",
+    "Yes, because the virus can stay in the air for up to 2 hours",
+    "Yes, because measles spreads mainly by doorknobs and chairs"
+   ],
+   "correct": 2,
    "why": {
-    "correct": "$1 - \\frac{1}{15} = 0.933$, so about 93%."
-   },
-   "numeric": {
-    "from": {
-     "fn": "mul",
-     "args": [
-      100,
-      {
-       "fn": "herd",
-       "args": [
-        15
-       ]
-      }
-     ]
-    },
-    "prob": false,
-    "unit": "%",
-    "askUnit": false,
-    "tol": 0.6,
-    "mistakes": [
-     {
-      "from": {
-       "fn": "pct",
-       "args": [
-        1,
-        15
-       ]
-      },
-      "why": "That is 1/15, the share that may stay susceptible. Subtract it from 1."
-     }
+    "correct": "A vaccine dose within 3 days of the contact, or antibodies within 6 days, can still protect a contact who is not immune.",
+    "options": [
+     "They do not have to meet. The virus was in the air of the room.",
+     "People are contagious for days before the rash.",
+     "Right: measles spreads through the air, so an empty room can still hold it.",
+     "Air is the main route. Touch matters far less."
     ]
    }
   },
