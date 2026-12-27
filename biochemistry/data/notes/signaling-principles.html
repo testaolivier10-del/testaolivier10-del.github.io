@@ -1,0 +1,66 @@
+<p>A frightened person's blood holds only a few nanomolar of epinephrine. Within seconds the liver starts to release glucose by the gram. The hormone never enters the liver cell. This chapter follows what happens in between, a process called <b>signal transduction</b>: turning a signal outside the cell into a change inside it.</p>
+
+<h2>The same five steps each time</h2>
+<ol>
+<li><b>A signal binds a receptor.</b> The fit follows the rules you know from binding: a <i>K</i><sub>d</sub>, and a fraction of sites that are full.</li>
+<li><b>The receptor changes shape.</b> The part inside the cell can now do something new.</li>
+<li><b>The message is passed on.</b> Often an enzyme makes a <b>second messenger</b>, a small molecule or ion that spreads through the cell. The hormone itself was the first messenger.</li>
+<li><b>Target proteins change.</b> Kinases often do this, by adding phosphate groups. Several kinases that switch each other on in turn form a <b>signaling cascade</b>.</li>
+<li><b>The signal ends.</b> The hormone leaves, the messenger is broken down, and phosphatases remove the phosphates.</li>
+</ol>
+<p>Peptides, epinephrine and other polar signals need a receptor in the membrane, because they do not cross a bilayer on their own. Steroids such as cortisol are nonpolar. They cross, and meet a receptor inside the cell that often acts directly on genes. That response takes longer, since new protein has to be made.</p>
+
+<h2>Amplification: where the numbers grow</h2>
+<p>An active enzyme does not act once. It works until it is switched off, and each molecule it makes can go on to act too. This growth is <b>signal amplification</b>.</p>
+<figure id="fig-cascade" data-fig="signaling-principles-cascade"><figcaption>One hormone molecule leads to a crowd of product molecules. Notice the third row: when several messengers are needed for one kinase, the number goes down.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: how far does one hormone molecule go?</b> One receptor switches on 8 switch proteins. Each one turns on an enzyme that makes 60 messengers. Two messengers turn on one kinase, and each kinase phosphorylates 25 targets. How many targets are phosphorylated?</p>
+<p><b>1. Sort the steps.</b> "Each one makes or acts on many" means multiply. "It takes several for one" means divide.</p>
+<p><b>2. Messengers.</b> $8 \times 60 = 480$.</p>
+<p><b>3. Kinases.</b> $\frac{480}{2} = 240$.</p>
+<p><b>4. Targets.</b> $240 \times 25 = 6000$.</p>
+<p><b>5. Check.</b> The steps multiply, so if any one of them doubles, the total doubles, as long as no later step has run out of target.</p>
+</div>
+
+<h2>Dose and response: Kd is not EC50</h2>
+<p>An <b>agonist</b> binds a receptor and switches it on. Plot the response against the dose, and the dose that gives half of the largest response is the <b>EC50</b>. It is easy to confuse with the <i>K</i><sub>d</sub>, which is the dose that fills half of the receptors.</p>
+<figure id="fig-ec50" data-fig="signaling-principles-ec50"><figcaption>Both curves were drawn from the binding equation, one with 40 nM and one with 4 nM. At 4 nM of hormone, 9% of the receptor is occupied and the response is already half of its largest.</figcaption></figure>
+<p>When amplification is strong, a later step reaches its limit while most receptors are still empty. So the EC50 is lower than the <i>K</i><sub>d</sub>. The unused ones are called spare receptors. They are not a waste: they let the cell respond to a very low dose, even though the hormone binds loosely enough to leave again quickly.</p>
+
+<h2>Antagonists</h2>
+<p>An <b>antagonist</b> binds a receptor but does not switch it on. Many drugs work this way. Read its type from the curves, as you did for enzyme inhibitors:</p>
+<table class="compare">
+<thead><tr><th></th><th>Competitive antagonist</th><th>Antagonist that does not compete, or does not let go</th></tr></thead>
+<tbody>
+<tr><th>Where it binds</th><td>The agonist's site, reversibly</td><td>Another site, or the same site for good</td></tr>
+<tr><th>EC50</th><td>Rises by 1 + [antagonist]/<i>K</i><sub>d</sub></td><td>Often about the same</td></tr>
+<tr><th>Largest response</th><td>The same</td><td>Lower, unless there are many spare receptors</td></tr>
+<tr><th>Can more agonist overcome it?</th><td>Yes</td><td>No</td></tr>
+</tbody>
+</table>
+<div class="worked">
+<p><b>Worked problem: how tightly does the antagonist bind?</b> An agonist has an EC50 of 3 nM. With 50 nM of a competitive antagonist it is 18 nM. Find the antagonist's <i>K</i><sub>d</sub>.</p>
+<p><b>1. Find the shift.</b> $\frac{18}{3} = 6$ times.</p>
+<p><b>2. Use the factor.</b> $6 = 1 + \frac{50}{K_d}$, so $\frac{50}{K_d} = 5$.</p>
+<p><b>3. Solve.</b> $K_d = 10$ nM.</p>
+<p><b>4. Check.</b> The antagonist was used at five times its <i>K</i><sub>d</sub>, so a clear shift makes sense.</p>
+</div>
+
+<h2>Same signal, different answers</h2>
+<p>Epinephrine makes the heart beat harder and makes the liver release glucose. Both cells can use the same receptor and the same messenger. What differs is the set of proteins waiting to be acted on. So specificity has three sources:</p>
+<ul>
+<li><b>The receptor:</b> a cell without it does not notice the signal.</li>
+<li><b>The targets:</b> the same kinase meets different proteins in different cells.</li>
+<li><b>The place:</b> scaffold proteins hold the members of one pathway together, so the signal reaches its own target quickly and others hardly at all.</li>
+</ul>
+
+<h2>Fading while the signal is still there</h2>
+<p>If the agonist stays, most cells respond less and less. This is <b>receptor desensitization</b>. Receptors may be changed so that they no longer pass on the signal, or pulled into the cell in small vesicles. After a rest, many return. It lets a cell notice a <i>change</i> in a signal instead of its steady level.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Sending the hormone into the cell.</b> For a membrane receptor, only the information crosses.</li>
+<li><b>Calling each step amplification.</b> Binding is not. Four messengers that bind one kinase make the number smaller.</li>
+<li><b>Reading <i>K</i><sub>d</sub> from a response curve.</b> A response curve gives the EC50.</li>
+<li><b>Forgetting the off switch.</b> A signal that does not end is as harmful as one that does not start.</li>
+</ul>

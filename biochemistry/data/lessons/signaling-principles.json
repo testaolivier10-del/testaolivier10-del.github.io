@@ -1,0 +1,76 @@
+{
+ "topic": "signaling-principles",
+ "hook": "A frightened person's blood holds only a few nanomolar of epinephrine. Within seconds the liver is releasing glucose by the gram. Something between the hormone and the glucose turns a whisper into a shout.",
+ "prereq": [
+  {
+   "q": "A receptor has a <i>K</i><sub>d</sub> of 40 nM for a hormone. How much of the receptor is occupied at 40 nM?",
+   "options": [
+    "Half",
+    "Nearly all of it",
+    "About a tenth"
+   ],
+   "correct": 0,
+   "why": "At [L] = <i>K</i><sub>d</sub>, half the sites are full.",
+   "review": "binding-equilibria"
+  },
+  {
+   "q": "What does a kinase do to its target?",
+   "options": [
+    "It moves a phosphate from ATP to the target",
+    "It takes a phosphate off the target",
+    "It cuts the target in two"
+   ],
+   "correct": 0,
+   "why": "Phosphorylation can switch a protein on or off. A phosphatase undoes it.",
+   "review": "covalent-regulation"
+  }
+ ],
+ "figure": {
+  "figure": "signaling-principles-cascade",
+  "caption": "One hormone molecule stays outside. Inside, most steps multiply the number of molecules."
+ },
+ "chain": [
+  {
+   "cause": "A signal binds its receptor",
+   "effect": "the receptor changes shape on the inner side of the membrane"
+  },
+  {
+   "cause": "The receptor switches on proteins inside",
+   "effect": "some of them are enzymes that make a second messenger"
+  },
+  {
+   "cause": "Each active enzyme acts many times",
+   "effect": "the signal is amplified"
+  },
+  {
+   "cause": "Kinases change the target proteins",
+   "effect": "the cell does something new"
+  },
+  {
+   "cause": "Off steps undo each on step",
+   "effect": "the cell is ready for the next signal"
+  }
+ ],
+ "ideas": [
+  "A receptor passes on information. For most polar signals, the signal itself stays outside.",
+  "<b>Amplification</b> comes from enzymes, which act again and again. Binding steps do not amplify.",
+  "<b><i>K</i><sub>d</sub></b> is where half the receptor is occupied. <b>EC50</b> is where the response is half of its largest. With strong amplification, EC50 can be far below <i>K</i><sub>d</sub>.",
+  "An agonist switches the receptor on. A competitive antagonist raises the EC50 and can be overcome with more agonist.",
+  "<b>Specificity</b> comes from which receptors and targets a cell has, not from the messenger alone."
+ ],
+ "misconception": {
+  "wrong": "To get the largest response, a hormone has to fill nearly all of its receptors.",
+  "right": "Not when the signal is amplified. A later step can reach its limit while most receptors are still empty."
+ },
+ "check": [
+  "bch-signaling-principles-1",
+  "bch-signaling-principles-2",
+  "bch-signaling-principles-3",
+  "bch-signaling-principles-6",
+  "bch-signaling-principles-7",
+  "bch-signaling-principles-9",
+  "bch-signaling-principles-16",
+  "bch-signaling-principles-18"
+ ],
+ "summary": "A receptor turns a signal outside the cell into a change inside it. Enzymes along the way multiply the signal, so a small number of occupied receptors can give a large response. The target proteins of the cell decide what that response is, and an off step for each on step brings it to an end."
+}

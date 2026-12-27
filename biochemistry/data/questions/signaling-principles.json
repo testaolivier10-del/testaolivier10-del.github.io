@@ -1,0 +1,783 @@
+{
+ "stimuli": {
+  "signaling-principles-s1": {
+   "kind": "quantitative",
+   "title": "Counting a cascade",
+   "text": "One receptor is switched on for a few seconds by one hormone molecule. The table gives what each step does during that time.",
+   "invented": true,
+   "table": {
+    "caption": "One receptor, step by step (invented data for practice)",
+    "cols": [
+     "Step",
+     "What happens"
+    ],
+    "rows": [
+     [
+      "1",
+      "The receptor switches on 15 copies of a switch protein"
+     ],
+     [
+      "2",
+      "Each switch protein turns on one enzyme, which makes 100 messenger molecules"
+     ],
+     [
+      "3",
+      "It takes 4 messenger molecules to turn on one kinase"
+     ],
+     [
+      "4",
+      "Each kinase phosphorylates 40 copies of a target enzyme"
+     ],
+     [
+      "5",
+      "Each target enzyme makes 500 molecules of product"
+     ]
+    ]
+   }
+  },
+  "signaling-principles-s2": {
+   "kind": "quantitative",
+   "title": "Binding is not the same as response",
+   "text": "A cell line has a receptor for a peptide hormone. In one experiment you measure how much of the receptor is occupied. In another you measure the cell's response.",
+   "invented": true,
+   "table": {
+    "caption": "Occupancy and response (invented data for practice)",
+    "cols": [
+     "Hormone (nM)",
+     "Receptor occupied (%)",
+     "Response (% of the largest)"
+    ],
+    "rows": [
+     [
+      "1",
+      "2.4",
+      "20"
+     ],
+     [
+      "4",
+      "9.1",
+      "50"
+     ],
+     [
+      "10",
+      "20",
+      "71"
+     ],
+     [
+      "40",
+      "50",
+      "91"
+     ],
+     [
+      "400",
+      "91",
+      "99"
+     ]
+    ]
+   }
+  },
+  "signaling-principles-s3": {
+   "kind": "quantitative",
+   "title": "Two drugs against one receptor",
+   "text": "Cells respond to a natural agonist. You repeat the dose series with 30 nM of drug P, and again with drug Q. Neither drug causes a response alone.",
+   "invented": true,
+   "table": {
+    "caption": "Response as a percent of the largest without a drug (invented data for practice)",
+    "cols": [
+     "Agonist (nM)",
+     "No drug (%)",
+     "With drug P (%)",
+     "With drug Q (%)"
+    ],
+    "rows": [
+     [
+      "1",
+      "17",
+      "3",
+      "8"
+     ],
+     [
+      "5",
+      "50",
+      "13",
+      "25"
+     ],
+     [
+      "35",
+      "88",
+      "50",
+      "44"
+     ],
+     [
+      "200",
+      "98",
+      "85",
+      "49"
+     ],
+     [
+      "5000",
+      "100",
+      "99",
+      "50"
+     ]
+    ]
+   }
+  },
+  "signaling-principles-s4": {
+   "kind": "quantitative",
+   "title": "The signal stays, the response fades",
+   "text": "Cells are given an agonist at time zero and it stays in the medium for 30 minutes. It is then washed away. An hour later it is added again.",
+   "invented": true,
+   "table": {
+    "caption": "A response over time (invented data for practice)",
+    "cols": [
+     "Time",
+     "Response (%)",
+     "Receptors on the surface (%)"
+    ],
+    "rows": [
+     [
+      "2 min",
+      "100",
+      "98"
+     ],
+     [
+      "10 min",
+      "45",
+      "60"
+     ],
+     [
+      "30 min",
+      "20",
+      "35"
+     ],
+     [
+      "After washing, 1 h rest and new agonist",
+      "95",
+      "97"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-signaling-principles-1",
+   "unit": "signal-transduction",
+   "topic": "signaling-principles",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes a molecule a second messenger?",
+   "options": [
+    "It is the second hormone to reach the cell, after the first has bound to its own receptor",
+    "It is any protein that a kinase has phosphorylated in response to a hormone outside",
+    "Its concentration inside the cell changes when a receptor is active, and it passes the signal on",
+    "It crosses the membrane from outside, bound to the receptor that the hormone switched on"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The first messenger is outside the cell. The second messenger is a small molecule or ion inside it.",
+    "options": [
+     "The hormone outside is the first messenger. \"Second\" refers to the next carrier, inside the cell.",
+     "A phosphorylated protein also carries the signal, but second messengers are small molecules or ions.",
+     "Right: small, quickly made or released, and quickly removed.",
+     "The receptor passes on information, not the hormone or a carrier molecule."
+    ]
+   }
+  },
+  {
+   "id": "bch-signaling-principles-2",
+   "unit": "signal-transduction",
+   "topic": "signaling-principles",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many kinases does this one receptor turn on?",
+   "stimulus": "signaling-principles-s1",
+   "why": {
+    "correct": "15 switch proteins give 15 enzymes, and each makes 100 messengers: $15 \\times 100 = 1500$. Four are used for each kinase: $\\frac{1500}{4} = 375$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        15,
+        100
+       ]
+      },
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        15,
+        100,
+        4
+       ]
+      },
+      "why": "It takes 4 messengers for one kinase, so divide by 4 instead of multiplying."
+     },
+     {
+      "value": 1500,
+      "why": "That is the number of messenger molecules. Four of them are needed for each kinase."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-signaling-principles-3",
+   "unit": "signal-transduction",
+   "topic": "signaling-principles",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the number of product molecules made because of one hormone molecule. Then give the number.",
+   "stimulus": "signaling-principles-s1",
+   "why": {
+    "correct": "$\\frac{15 \\times 100}{4} \\times 40 \\times 500 = 7.5 \\times 10^6$. One molecule outside leads to more than seven million inside."
+   },
+   "setup": {
+    "answer": "15 * 100 / 4 * 40 * 500",
+    "mistakes": [
+     {
+      "expr": "15 + 100 / 4 + 40 + 500",
+      "why": "The steps multiply. Each molecule in one step acts on many in the next."
+     },
+     {
+      "expr": "15 * 100 * 4 * 40 * 500",
+      "why": "The 4 divides: four messengers together turn on one kinase."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           15,
+           100
+          ]
+         },
+         4
+        ]
+       },
+       40,
+       500
+      ]
+     },
+     "prob": false,
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "bch-signaling-principles-4",
+   "unit": "signal-transduction",
+   "topic": "signaling-principles",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which step makes the number of active molecules go down?",
+   "stimulus": "signaling-principles-s1",
+   "options": [
+    "Step 3, where messengers turn on kinases",
+    "Step 1, where the receptor acts on switch proteins",
+    "Step 4, where kinases act on target enzymes",
+    "Step 2, where the enzyme makes messengers"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Steps in which an enzyme acts again and again amplify. Steps in which molecules bind together do not.",
+    "options": [
+     "Right: four messengers are used for one kinase, so 1500 becomes 375.",
+     "One receptor gives 15, so the number goes up.",
+     "Each kinase acts on 40, so the number goes up.",
+     "Turning on the enzyme is one to one, but each enzyme then makes 100 messengers."
+    ]
+   }
+  },
+  {
+   "id": "bch-signaling-principles-5",
+   "unit": "signal-transduction",
+   "topic": "signaling-principles",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A mutation doubles the time that each switch protein stays on, so its enzyme makes twice as many messengers. Nothing else changes and no step is saturated. What happens to the amount of product?",
+   "stimulus": "signaling-principles-s1",
+   "options": [
+    "It rises 32 times",
+    "It rises by 100 molecules",
+    "It stays the same",
+    "It doubles"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In a chain of steps that multiply, a change in one step passes straight through to the end.",
+    "options": [
+     "That would need every one of the five steps to double.",
+     "The extra messengers are multiplied by the steps that follow.",
+     "More messengers turn on more kinases, unless a later step is saturated.",
+     "Right: the steps multiply, so a factor of 2 in one step is a factor of 2 in the total."
+    ]
+   }
+  },
+  {
+   "id": "bch-signaling-principles-6",
+   "unit": "signal-transduction",
+   "topic": "signaling-principles",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What are the <i>K</i><sub>d</sub> and the EC50 in this cell line?",
+   "stimulus": "signaling-principles-s2",
+   "options": [
+    "<i>K</i><sub>d</sub> 4 nM and EC50 40 nM",
+    "<i>K</i><sub>d</sub> 40 nM and EC50 4 nM",
+    "<i>K</i><sub>d</sub> 40 nM and EC50 40 nM",
+    "<i>K</i><sub>d</sub> 400 nM and EC50 10 nM"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "<i>K</i><sub>d</sub> is where binding is half complete. EC50 is where the response is half complete.",
+    "options": [
+     "These are swapped. <i>K</i><sub>d</sub> is read from binding and EC50 from response.",
+     "Right: half the receptor is occupied at 40 nM, and half the response appears at 4 nM.",
+     "At 40 nM the response is already 91%.",
+     "At 400 nM, 91% of the receptor is occupied, far past half."
+    ]
+   }
+  },
+  {
+   "id": "bch-signaling-principles-7",
+   "unit": "signal-transduction",
+   "topic": "signaling-principles",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the EC50 so much lower than the <i>K</i><sub>d</sub>?",
+   "stimulus": "signaling-principles-s2",
+   "options": [
+    "The hormone binds the receptor more tightly in cells that are able to respond",
+    "A few active receptors are enough, because later steps amplify the signal",
+    "The response is measured before the binding has had time to reach equilibrium",
+    "Half of the receptors do not work, so more of the hormone is left for the others"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "When amplification is large, a later step reaches its limit while most receptors are still empty. The extra ones are often called spare receptors.",
+    "options": [
+     "Both curves are from the same cell line, and binding was measured directly.",
+     "Right: only 9% of the receptor needs to be occupied for half the response.",
+     "That would make the response look weaker at a given dose, not stronger.",
+     "Fewer working receptors would push the EC50 up."
+    ]
+   }
+  },
+  {
+   "id": "bch-signaling-principles-8",
+   "unit": "signal-transduction",
+   "topic": "signaling-principles",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "You destroy half of the receptors with a drug that binds them for good. Assume that the response depends only on the number of occupied receptors. What hormone concentration now gives a 50% response, in nM?",
+   "stimulus": "signaling-principles-s2",
+   "why": {
+    "correct": "Before, 50% response needed $\\frac{4}{44} = 9.1\\%$ of the receptors. With half as many left, the same number is 18.2% of those that remain. $\\frac{L}{L + 40} = 0.182$ gives $L = 8.9$ nM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        40,
+        {
+         "fn": "div",
+         "args": [
+          2,
+          11
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        9,
+        11
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "nM",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "Doubling the dose does not quite double the occupancy, because binding is starting to level off. Solve L/(L + 40) = 0.182."
+     },
+     {
+      "value": 4,
+      "why": "That gives 9.1% of the receptors left, which is only half as many occupied receptors as before."
+     },
+     {
+      "value": 40,
+      "why": "That would occupy half of the remaining receptors, far more than needed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-signaling-principles-9",
+   "unit": "signal-transduction",
+   "topic": "signaling-principles",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does drug P do?",
+   "stimulus": "signaling-principles-s3",
+   "options": [
+    "It destroys part of the receptors for good",
+    "It acts as a second agonist at the receptor",
+    "It blocks a later step inside the cell",
+    "It competes with the agonist for the same site"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A competitive antagonist shifts the curve to the right without lowering the top, just as a competitive inhibitor raises <i>K</i><sub>m</sub> without lowering <i>V</i><sub>max</sub>.",
+    "options": [
+     "Then the full response would not come back at high agonist unless there were many spare receptors.",
+     "Alone it gives no response, and it lowers the response to the agonist.",
+     "More agonist outside could not undo a full block of a later step.",
+     "Right: enough agonist overcomes it, so the largest response returns while the EC50 rises."
+    ]
+   }
+  },
+  {
+   "id": "bch-signaling-principles-10",
+   "unit": "signal-transduction",
+   "topic": "signaling-principles",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The EC50 is 5 nM alone and 35 nM with 30 nM of drug P. What is the <i>K</i><sub>d</sub> of drug P for the receptor, in nM?",
+   "stimulus": "signaling-principles-s3",
+   "why": {
+    "correct": "A competitive antagonist raises the EC50 by the factor $1 + \\frac{[P]}{K_d}$. Here $\\frac{35}{5} = 7$, so $\\frac{30}{K_d} = 6$ and the value is 5 nM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      30,
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          35,
+          5
+         ]
+        },
+        1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "nM",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        30,
+        7
+       ]
+      },
+      "why": "Take away 1 first: 7 = 1 + 30/Kd, so 30/Kd is 6."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        30,
+        6
+       ]
+      },
+      "why": "The concentration is divided by 6, not multiplied."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-signaling-principles-11",
+   "unit": "signal-transduction",
+   "topic": "signaling-principles",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which conclusion about drug Q fits the data?",
+   "stimulus": "signaling-principles-s3",
+   "options": [
+    "More agonist does not overcome it",
+    "It raises the EC50 sevenfold",
+    "It is a weaker copy of drug P",
+    "It helps the agonist to bind"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A lower top with the same EC50 means that some receptors are out of use whatever the dose. The drug binds elsewhere or does not let go.",
+    "options": [
+     "Right: the response levels off at 50% and the EC50 stays near 5 nM.",
+     "That is drug P. With drug Q, half of its own top, 25%, is reached at 5 nM.",
+     "A weaker competitor would shift the curve less but still reach 100%.",
+     "The response is lower at each dose, not higher."
+    ]
+   }
+  },
+  {
+   "id": "bch-signaling-principles-12",
+   "unit": "signal-transduction",
+   "topic": "signaling-principles",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the first 30 minutes show?",
+   "stimulus": "signaling-principles-s4",
+   "options": [
+    "A competitive antagonist",
+    "Loss of the agonist",
+    "Receptor desensitization",
+    "Death of most of the cells"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Desensitization is a falling response to a constant signal.",
+    "options": [
+     "Nothing was added to compete with the agonist.",
+     "The agonist stayed in the medium for the full 30 minutes.",
+     "Right: the agonist is still there, but the response falls.",
+     "The full response comes back after a rest, so the cells are alive."
+    ]
+   }
+  },
+  {
+   "id": "bch-signaling-principles-13",
+   "unit": "signal-transduction",
+   "topic": "signaling-principles",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Assume that the response is proportional to the number of working receptors on the surface. At 10 min, what percent of the receptors still on the surface are working?",
+   "stimulus": "signaling-principles-s4",
+   "why": {
+    "correct": "Working receptors are 45% of the starting number and 60% are on the surface: $\\frac{45}{60} = 75\\%$. The other quarter are at the surface but switched off."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        45,
+        60
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "value": 45,
+      "why": "That is the share of the starting number. The question asks about those still on the surface."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        45,
+        0.6
+       ]
+      },
+      "why": "Divide by the share on the surface instead of multiplying."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-signaling-principles-14",
+   "unit": "signal-transduction",
+   "topic": "signaling-principles",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the last row suggest about where the missing receptors went?",
+   "stimulus": "signaling-principles-s4",
+   "options": [
+    "Most were broken down and replaced",
+    "Most were bound to agonist and hidden",
+    "Most were taken inside and later returned",
+    "Most had been lost into the medium"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Receptors can be pulled into the cell in small vesicles. Some are broken down, and many go back to the surface.",
+    "options": [
+     "Making so many new receptors in an hour is unlikely, though some is possible.",
+     "The agonist was washed away, and the table counts receptors on the surface.",
+     "Right: 97% are back within an hour of the wash.",
+     "Receptors lost into the medium could not come back after the wash."
+    ]
+   }
+  },
+  {
+   "id": "bch-signaling-principles-15",
+   "unit": "signal-transduction",
+   "topic": "signaling-principles",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Epinephrine makes heart cells beat harder and liver cells release glucose. How can one signal do both?",
+   "options": [
+    "The two cell types hold different target proteins",
+    "Epinephrine is changed into two different hormones",
+    "The two cell types see different amounts of it",
+    "The liver lacks a receptor and reacts to the heart"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "What a signal does depends on the cell that receives it: which receptors it has, and which targets lie behind them.",
+    "options": [
+     "Right: the receptor and messenger can be the same, but the proteins they act on differ.",
+     "The same molecule reaches both tissues.",
+     "The dose changes the size of a response, not its kind.",
+     "Liver cells have receptors for epinephrine."
+    ]
+   }
+  },
+  {
+   "id": "bch-signaling-principles-16",
+   "unit": "signal-transduction",
+   "topic": "signaling-principles",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Cortisol is a steroid and hardly charged. Its receptor is in the cytosol, not at the surface. Why does that work?",
+   "options": [
+    "Cortisol is carried in by a second messenger",
+    "Cortisol makes a hole in the plasma membrane",
+    "Cortisol is small and strongly charged, like an ion",
+    "Cortisol is nonpolar enough to cross the membrane"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Polar signals such as peptides need a receptor in the membrane. Nonpolar signals can use one inside, and that receptor often switches genes on or off.",
+    "options": [
+     "Second messengers work inside the cell. They do not carry hormones in.",
+     "Nothing of the kind is needed, because a small nonpolar molecule crosses by itself.",
+     "A charged molecule would be stopped by the bilayer.",
+     "Right: it diffuses through the bilayer and meets its receptor inside."
+    ]
+   }
+  },
+  {
+   "id": "bch-signaling-principles-17",
+   "unit": "signal-transduction",
+   "topic": "signaling-principles",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these help to turn a signal off? Select all that apply.",
+   "options": [
+    "A phosphatase removes phosphate groups from the target proteins",
+    "A kinase phosphorylates the next kinase in the chain",
+    "An enzyme breaks down the second messenger",
+    "A target enzyme goes through many catalytic cycles"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "A signal is useful only if it can end. Each \"on\" step has an \"off\" step: hormone leaves, messenger is destroyed, phosphate is removed.",
+    "options": [
+     "Right: that undoes the work of the kinase.",
+     "Not right: that passes the signal on.",
+     "Right: when the messenger is gone, its targets switch off.",
+     "Not right: that is amplification."
+    ]
+   }
+  },
+  {
+   "id": "bch-signaling-principles-18",
+   "unit": "signal-transduction",
+   "topic": "signaling-principles",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two kinases in one pathway are held side by side by a third protein that is not an enzyme. That protein is then lost. What do you expect? Select all that apply.",
+   "options": [
+    "The first kinase meets the second less often, so the signal weakens",
+    "The two kinases lose the ability to bind ATP",
+    "The hormone outside binds its receptor more tightly",
+    "The kinases become second messengers"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Proteins that hold the members of a pathway together are called scaffolds. They make a signal faster and keep it from reaching the wrong target.",
+    "options": [
+     "Right: the protein kept them close, which raised their local concentration.",
+     "Not right: their own active sites are unchanged.",
+     "Not right: the lost protein works inside and does not touch the hormone site.",
+     "Not right: they are still proteins."
+    ]
+   }
+  }
+ ]
+}
