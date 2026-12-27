@@ -1,0 +1,735 @@
+{
+ "stimuli": {
+  "human-microbiome-s1": {
+   "kind": "quantitative",
+   "title": "A trial of donor microbes",
+   "text": "Some people have repeated infections of the colon with <i>Clostridioides difficile</i>, which often start after antibiotics. In a trial published in 2013, patients were placed by chance in one of three groups. A patient counted as cured if the diarrhea was gone without relapse after 10 weeks.",
+   "source": "van Nood and colleagues, 2013, New England Journal of Medicine 368: 407 to 415",
+   "table": {
+    "caption": "Results after the first treatment",
+    "cols": [
+     "Group",
+     "Patients",
+     "Cured"
+    ],
+    "rows": [
+     [
+      "Donor microbes (after 4 days of vancomycin and a bowel rinse)",
+      "16",
+      "13"
+     ],
+     [
+      "Vancomycin for 14 days",
+      "13",
+      "4"
+     ],
+     [
+      "Vancomycin for 14 days and a bowel rinse",
+      "13",
+      "3"
+     ]
+    ]
+   }
+  },
+  "human-microbiome-s2": {
+   "kind": "quantitative",
+   "title": "Shares and numbers",
+   "text": "Stool from one person is tested before and at the end of a course of antibiotics. Sequencing gives the shares. A separate count gives the total.",
+   "invented": true,
+   "table": {
+    "caption": "Shares of three groups (invented data for practice)",
+    "cols": [
+     "Group of bacteria",
+     "Before (%)",
+     "After (%)"
+    ],
+    "rows": [
+     [
+      "Group J",
+      "55",
+      "15"
+     ],
+     [
+      "Group K",
+      "44",
+      "40"
+     ],
+     [
+      "Group L",
+      "1",
+      "45"
+     ],
+     [
+      "<b>Total cells per gram</b>",
+      "1 × 10<sup>11</sup>",
+      "1 × 10<sup>9</sup>"
+     ]
+    ]
+   }
+  },
+  "human-microbiome-s3": {
+   "kind": "quantitative",
+   "title": "Four kinds each",
+   "text": "Two stool samples have the same four kinds of bacteria. The Simpson index is 1 minus the sum of the squared shares. It is the chance that two cells picked at random belong to different kinds.",
+   "invented": true,
+   "table": {
+    "caption": "Shares of four kinds (invented data for practice)",
+    "cols": [
+     "Kind",
+     "Sample 1",
+     "Sample 2"
+    ],
+    "rows": [
+     [
+      "Kind 1",
+      "0.25",
+      "0.85"
+     ],
+     [
+      "Kind 2",
+      "0.25",
+      "0.05"
+     ],
+     [
+      "Kind 3",
+      "0.25",
+      "0.05"
+     ],
+     [
+      "Kind 4",
+      "0.25",
+      "0.05"
+     ]
+    ]
+   }
+  },
+  "human-microbiome-s4": {
+   "kind": "quantitative",
+   "title": "Mice with and without microbes",
+   "text": "Four groups of mice get food with or without fiber. Then the short-chain fatty acids in the colon are measured.",
+   "invented": true,
+   "table": {
+    "caption": "Acids in the colon (invented data for practice)",
+    "cols": [
+     "Mice",
+     "Food",
+     "Short-chain fatty acids (mM)"
+    ],
+    "rows": [
+     [
+      "Usual microbes",
+      "with fiber",
+      "90"
+     ],
+     [
+      "Usual microbes",
+      "without fiber",
+      "30"
+     ],
+     [
+      "Germ-free",
+      "with fiber",
+      "1"
+     ],
+     [
+      "Germ-free",
+      "without fiber",
+      "1"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-human-microbiome-1",
+   "unit": "microbial-ecology",
+   "topic": "human-microbiome",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Where do most of the bacteria of the human body live?",
+   "options": [
+    "On the skin",
+    "In the stomach",
+    "In the mouth",
+    "In the colon"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Food, warmth, no oxygen and slow flow make the colon the most crowded place in the body.",
+    "options": [
+     "The skin has far fewer, roughly a thousandth as many.",
+     "Strong acid keeps numbers low there.",
+     "Dental plaque is dense, but there is little of it.",
+     "Right: about 100 billion in each gram of its contents."
+    ]
+   }
+  },
+  {
+   "id": "mbi-human-microbiome-2",
+   "unit": "microbial-ecology",
+   "topic": "human-microbiome",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the patients who received donor microbes were cured by the first treatment?",
+   "stimulus": "human-microbiome-s1",
+   "why": {
+    "correct": "$\\frac{13}{16} \\times 100 = 81\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      13,
+      16
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        3,
+        16
+       ]
+      },
+      "why": "That is the share who were not cured."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-human-microbiome-3",
+   "unit": "microbial-ecology",
+   "topic": "human-microbiome",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many percentage points is this better than vancomycin alone?",
+   "stimulus": "human-microbiome-s1",
+   "why": {
+    "correct": "$81.3 - 30.8 = 50.5$ percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pct",
+       "args": [
+        13,
+        16
+       ]
+      },
+      {
+       "fn": "pct",
+       "args": [
+        4,
+        13
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.8,
+    "unit": "percentage points",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "pct",
+         "args": [
+          13,
+          16
+         ]
+        },
+        {
+         "fn": "pct",
+         "args": [
+          4,
+          13
+         ]
+        }
+       ]
+      },
+      "why": "That is how many times better it is. The question asks for the difference."
+     },
+     {
+      "value": 9,
+      "why": "The groups differ in size. Turn the counts into percents first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-human-microbiome-4",
+   "unit": "microbial-ecology",
+   "topic": "human-microbiome",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the third group show?",
+   "stimulus": "human-microbiome-s1",
+   "options": [
+    "The bowel rinse is needed to keep the donor microbes alive",
+    "The bowel rinse alone does not explain the cures",
+    "The bowel rinse made the infection much worse than before",
+    "The bowel rinse works as well as donor microbes do"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The first group got two things at once. The third group separates them.",
+    "options": [
+     "This group received no donor microbes.",
+     "Right: with a rinse but no donor microbes, 3 of 13 were cured.",
+     "3 of 13 and 4 of 13 are too close to say that.",
+     "23% is far from 81%."
+    ]
+   }
+  },
+  {
+   "id": "mbi-human-microbiome-5",
+   "unit": "microbial-ecology",
+   "topic": "human-microbiome",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why can an antibiotic that kills <i>C. difficile</i> be followed by a relapse?",
+   "stimulus": "human-microbiome-s1",
+   "options": [
+    "The antibiotic turns into food for <i>C. difficile</i>",
+    "The antibiotic makes the colon wall thinner",
+    "Its spores survive, and its rivals have been killed too",
+    "Its cells learn to live without a colon"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Endospores resist the drug. A rich community is what normally holds them back.",
+    "options": [
+     "That is not how it works.",
+     "Nothing here points to that.",
+     "Right: the spores grow out into a gut with free food and little competition.",
+     "Cells do not learn, and they still need the gut."
+    ]
+   }
+  },
+  {
+   "id": "mbi-human-microbiome-6",
+   "unit": "microbial-ecology",
+   "topic": "human-microbiome",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many cells of group L are there per gram before the antibiotic? You may type it as 3e8.",
+   "stimulus": "human-microbiome-s2",
+   "why": {
+    "correct": "1% of 10<sup>11</sup> is 10<sup>9</sup> cells per gram."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.01,
+      100000000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "cells/g",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 100000000000.0,
+      "why": "That is the total. Take 1% of it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-human-microbiome-7",
+   "unit": "microbial-ecology",
+   "topic": "human-microbiome",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many cells of group L are there per gram afterward?",
+   "stimulus": "human-microbiome-s2",
+   "why": {
+    "correct": "45% of 10<sup>9</sup> is 4.5 × 10<sup>8</sup> cells per gram."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.45,
+      1000000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "cells/g",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.45,
+        100000000000.0
+       ]
+      },
+      "why": "You used the total from before. Afterward it is 10<sup>9</sup>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-human-microbiome-8",
+   "unit": "microbial-ecology",
+   "topic": "human-microbiome",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A headline says \"Antibiotic makes group L grow 45 times\". What is right?",
+   "stimulus": "human-microbiome-s2",
+   "options": [
+    "Its share rose 45 times, but its number fell by about half",
+    "Its number rose 45 times, while its share stayed just the same",
+    "Its share and its number both rose about 45 times",
+    "Its share fell by half, and its number rose 45 times"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A share can rise because others fall. Without a total, sequencing data cannot tell the two apart.",
+    "options": [
+     "Right: from 1 × 10<sup>9</sup> to 4.5 × 10<sup>8</sup>. The other groups fell far more.",
+     "The share is what rose, from 1% to 45%.",
+     "The total fell 100 times, which more than cancels the larger share.",
+     "The share rose."
+    ]
+   }
+  },
+  {
+   "id": "mbi-human-microbiome-9",
+   "unit": "microbial-ecology",
+   "topic": "human-microbiome",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the Simpson index of sample 2. Write the setup, then give the number.",
+   "stimulus": "human-microbiome-s3",
+   "why": {
+    "correct": "$1 - (0.7225 + 0.0075) = 0.27$."
+   },
+   "setup": {
+    "answer": "1 - (0.85^2 + 3 * 0.05^2)",
+    "mistakes": [
+     {
+      "expr": "0.85^2 + 3 * 0.05^2",
+      "why": "That is the chance that both cells are of the same kind. Subtract it from 1."
+     },
+     {
+      "expr": "1 - (0.85 + 3 * 0.05)^2",
+      "why": "Square each share first, and then add."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       1,
+       {
+        "fn": "add",
+        "args": [
+         {
+          "fn": "pow",
+          "args": [
+           0.85,
+           2
+          ]
+         },
+         {
+          "fn": "mul",
+          "args": [
+           3,
+           {
+            "fn": "pow",
+            "args": [
+             0.05,
+             2
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.006
+    }
+   }
+  },
+  {
+   "id": "mbi-human-microbiome-10",
+   "unit": "microbial-ecology",
+   "topic": "human-microbiome",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the Simpson index of sample 1?",
+   "stimulus": "human-microbiome-s3",
+   "why": {
+    "correct": "$1 - 4 \\times 0.0625 = 0.75$, the highest value that four kinds can give."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1,
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        {
+         "fn": "pow",
+         "args": [
+          0.25,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "value": 0.25,
+      "why": "That is the sum of the squares. Subtract it from 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-human-microbiome-11",
+   "unit": "microbial-ecology",
+   "topic": "human-microbiome",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Both samples hold four kinds. Why do their index values differ?",
+   "stimulus": "human-microbiome-s3",
+   "options": [
+    "Sample 1 has more cells than sample 2",
+    "Sample 2 has a kind that sample 1 lacks",
+    "Sample 2 is ruled by a single kind",
+    "Sample 1 was sequenced more deeply"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Diversity has two parts: how many kinds, and how evenly they are spread.",
+    "options": [
+     "The table gives shares, not cell numbers.",
+     "The kinds are the same.",
+     "Right: two random cells are usually both of kind 1.",
+     "Nothing is said about depth."
+    ]
+   }
+  },
+  {
+   "id": "mbi-human-microbiome-12",
+   "unit": "microbial-ecology",
+   "topic": "human-microbiome",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Who makes these acids?",
+   "stimulus": "human-microbiome-s4",
+   "options": [
+    "The cells of the mouse, from any food",
+    "The microbes, mostly from fiber",
+    "The fiber itself, as it dissolves",
+    "The microbes, from the wall of the colon"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Two things are needed, so each has to be taken away in turn to see it.",
+    "options": [
+     "Germ-free mice have the same cells and make almost none.",
+     "Right: both the microbes and the fiber must be there for a high value.",
+     "Germ-free mice with fiber have 1 mM.",
+     "Some come from mucus, but fiber triples the amount."
+    ]
+   }
+  },
+  {
+   "id": "mbi-human-microbiome-13",
+   "unit": "microbial-ecology",
+   "topic": "human-microbiome",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Germ-free mice on food with fiber are given the usual microbes. What value do you expect after some weeks?",
+   "stimulus": "human-microbiome-s4",
+   "options": [
+    "About 1 mM, because the mice were born without microbes",
+    "About 30 mM, because half of the microbes will die",
+    "About 45 mM, halfway between the two kinds of mice",
+    "About 90 mM, as in mice with their usual microbes"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Putting the missing part back is the best test that it was the cause.",
+    "options": [
+     "Being born without them does not keep them out for good.",
+     "30 is the value without fiber. These mice get fiber.",
+     "There is no reason for a halfway point once the microbes have settled.",
+     "Right: they now have both the microbes and the fiber."
+    ]
+   }
+  },
+  {
+   "id": "mbi-human-microbiome-14",
+   "unit": "microbial-ecology",
+   "topic": "human-microbiome",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Germ-free mice get gut microbes from a person with a disease and develop one sign of it. What is the most careful conclusion?",
+   "stimulus": "human-microbiome-s4",
+   "options": [
+    "The microbes can contribute to this sign in mice",
+    "The microbes are the cause of the disease in people",
+    "The microbes have no role, because mice are not people",
+    "The microbes were changed by the disease and do no harm"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Many links between microbes and disease are still at this stage.",
+    "options": [
+     "Right: it shows a cause in this model. People differ in genes, food and microbes.",
+     "One sign in mice is not the disease in people.",
+     "The result is evidence that they can matter.",
+     "They did have an effect in the mice."
+    ]
+   }
+  },
+  {
+   "id": "mbi-human-microbiome-15",
+   "unit": "microbial-ecology",
+   "topic": "human-microbiome",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A widely used estimate gives a typical adult 38 trillion bacteria and 30 trillion human cells. How many bacteria is that per human cell?",
+   "why": {
+    "correct": "$\\frac{38}{30} = 1.3$. The old claim of ten to one was a rough guess that nobody had checked."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      38,
+      30
+     ]
+    },
+    "prob": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        30,
+        38
+       ]
+      },
+      "why": "That is upside down. Put the bacteria on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-human-microbiome-16",
+   "unit": "microbial-ecology",
+   "topic": "human-microbiome",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A study finds that people with a certain illness have fewer kinds of gut bacteria. Which explanations fit this finding? Select all that apply.",
+   "options": [
+    "The change in bacteria helps to cause the illness",
+    "The illness, or drugs taken for it, changed the bacteria",
+    "Healthy people have no bacteria of the kinds that matter",
+    "The illness is spread from person to person by these bacteria"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "A link has a direction, and a single snapshot does not show it.",
+    "options": [
+     "Right: this is possible, but the study alone cannot show it.",
+     "Right: this fits just as well.",
+     "Not right: the healthy group had more kinds.",
+     "Not right: fewer kinds of bacteria are no sign of spread."
+    ]
+   }
+  },
+  {
+   "id": "mbi-human-microbiome-17",
+   "unit": "microbial-ecology",
+   "topic": "human-microbiome",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement about probiotics is supported by good evidence? Select all that apply.",
+   "options": [
+    "They settle in the gut for good after a few days",
+    "They work the same way whatever strain is in the bottle",
+    "Some strains help in some conditions, and many claims are untested",
+    "They are safe for each patient, however ill"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "\"Does it work?\" needs three more words: which strain, for what, in whom.",
+    "options": [
+     "Not right: in most people they are gone soon after the last dose.",
+     "Not right: effects belong to certain strains and certain uses.",
+     "Right: that is what large reviews conclude.",
+     "Not right: rare infections occur in people who are very ill and in very early babies."
+    ]
+   }
+  }
+ ]
+}
