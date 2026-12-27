@@ -1,0 +1,53 @@
+<p>A liver cell divides and gives two liver cells. Neither one turns into skin, although both have the genes for skin. Something besides the sequence is being passed on. The cell remembers which genes to use.</p>
+
+<h2>What counts as epigenetic</h2>
+<p>A state is <b>epigenetic</b> if it is inherited when cells divide and the DNA sequence has not changed. A gene that comes on after a meal and goes off again is not epigenetic. A gene that stays silent through 50 divisions, long after the reason is gone, is.</p>
+<p>So the test for memory has two parts: take the signal away, and let the cells divide.</p>
+
+<h2>A mark that copies itself</h2>
+<p>The clearest case is <b>DNA methylation</b>. In mammals, enzymes add a methyl group to cytosines that are followed by guanine. The site is written CpG, and it reads the same on both strands. Methylation at a promoter usually goes with silence. It keeps some transcription factors off, and it attracts proteins that close the chromatin.</p>
+<p>Replication creates a problem. Each new double strand has one old strand with marks and one new strand without. An enzyme called DNMT1 looks for exactly these half-marked sites and completes them. This is <b>maintenance methylation</b>.</p>
+<figure id="fig-copy" data-fig="epigenetic-memory-copy"><figcaption>After replication every site is half marked. The old strand shows where to add the new marks.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: what if the copying is blocked?</b> At one promoter 80% of the CpG sites are methylated. A drug blocks maintenance methylation while the cells divide 3 times. What is left?</p>
+<p><b>1. One division.</b> Old strands keep their marks, and new strands get none. The share halves: 40%.</p>
+<p><b>2. Three divisions.</b> $80 \times \left(\frac{1}{2}\right)^3 = 10\%$.</p>
+<p><b>3. After the drug is gone.</b> The level stays near 10%. DNMT1 copies marks, and most are no longer there to copy.</p>
+</div>
+<p>Drugs of this kind (azacitidine and decitabine) are used to treat some blood cancers.</p>
+<p>Setting a <i>new</i> mark takes other enzymes, which are active mainly in the early embryo and in the cells that make eggs and sperm. Marks on histones can be copied as well. Old histones are shared between the two new DNA molecules, and enzyme complexes read a mark on an old histone and put the same mark on its new neighbors.</p>
+
+<h2>CpG islands</h2>
+<p>A methylated C can lose its amino group and turn into T. Over millions of years most CpG sites have been lost that way, and the human genome has about a fifth of the number you would expect. The exceptions are the <b>CpG islands</b>, stretches of about 1,000 bp where the sites are still dense. They lie at most human promoters, and they usually carry no methyl groups. That is why they survived.</p>
+
+<h2>One X is enough</h2>
+<p>Female mammals have two X chromosomes and males have one. Females silence one X in each cell, which is called <b>X inactivation</b>. It happens early in the embryo. In mice and humans each cell of the embryo itself picks at random. A long noncoding RNA, Xist, then coats the chosen X, and silencing marks follow. A few genes escape and stay on.</p>
+<figure id="fig-x" data-fig="epigenetic-memory-x"><figcaption>A female body is a mosaic: patches of cells that use one X or the other.</figcaption></figure>
+<p>From then on, the choice is copied at each division. Calico cats show it in their fur. One X carries an allele for orange, and the other does not.</p>
+
+<h2>Marks that remember a parent</h2>
+<p>For about a hundred human genes, the copy from one parent is silent. This is <b>genomic imprinting</b>. The mark is set in the egg or in the sperm, and the cells of the child copy it for life. When the child makes its own eggs or sperm, the old marks are wiped and new ones are set to match its own sex.</p>
+<div class="worked">
+<p><b>Worked problem: follow an imprinted gene.</b> For a certain mouse gene, the copy from the <i>father</i> is silent. A mutation destroys the gene. A female has one good and one broken copy, and her mate has two good copies. What share of the young lack the working protein?</p>
+<p><b>1. Which copy counts?</b> The one from the mother, since the father's is silent.</p>
+<p><b>2. What does she pass on?</b> Half of her eggs carry the broken copy.</p>
+<p><b>3. Answer.</b> $\frac{1}{2}$ of the young lack the protein, though each has a good copy from the father.</p>
+<p><b>4. Swap the parents.</b> If the father carries the mutation, none are affected. His copy is silent anyway.</p>
+</div>
+<table class="compare">
+<thead><tr><th></th><th>X inactivation</th><th>Imprinting</th></tr></thead>
+<tbody>
+<tr><th>What is silenced</th><td>Most of one X chromosome</td><td>Single genes or small groups</td></tr>
+<tr><th>How the copy is chosen</th><td>At random in each cell of the embryo</td><td>By the parent it came from</td></tr>
+<tr><th>When</th><td>In the early embryo</td><td>In the egg or the sperm</td></tr>
+<tr><th>Result in the body</th><td>A mosaic of two kinds of cells</td><td>The same copy silent in the cells that keep the imprint</td></tr>
+</tbody>
+</table>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Calling every change in gene activity epigenetic.</b> Without memory through division, it is ordinary control.</li>
+<li><b>Thinking that a drug that blocks DNMT1 strips off methyl groups.</b> It lets them thin out as DNA is copied.</li>
+<li><b>Mixing up imprinting and dominance.</b> With imprinting, what matters is who the allele came from. The same allele can show or stay hidden.</li>
+<li><b>Expecting epigenetic marks to pass easily from parent to child.</b> In mammals most are wiped after fertilization and in the cells that make eggs and sperm. Imprints escape the first wipe.</li>
+</ul>

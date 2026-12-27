@@ -1,0 +1,675 @@
+{
+ "stimuli": {
+  "epigenetic-memory-s1": {
+   "kind": "quantitative",
+   "title": "Blocking the copying of methyl groups",
+   "text": "In a line of dividing cells, the promoter of gene S carries many methyl groups, and the gene is silent. At time 0, researchers added a drug that blocks maintenance methylation. They removed it after the third division.",
+   "invented": true,
+   "table": {
+    "caption": "Promoter of gene S during and after the drug (mRNA in relative units) (invented data for practice)",
+    "cols": [
+     "Cell divisions",
+     "CpG sites with methyl groups at the promoter (%)",
+     "mRNA of gene S"
+    ],
+    "rows": [
+     [
+      "0",
+      "96",
+      "1"
+     ],
+     [
+      "1",
+      "48",
+      "2"
+     ],
+     [
+      "2",
+      "24",
+      "15"
+     ],
+     [
+      "3 (drug removed)",
+      "12",
+      "60"
+     ],
+     [
+      "13",
+      "11",
+      "58"
+     ]
+    ]
+   }
+  },
+  "epigenetic-memory-s2": {
+   "kind": "quantitative",
+   "title": "Red or green",
+   "text": "Female mice carry a gene for a red protein on one X chromosome and a gene for a green protein on the other. Researchers took single skin cells, let each grow into a clone (all the descendants of one cell), and looked at the color.",
+   "invented": true,
+   "table": {
+    "caption": "Number of cells or clones with each color (invented data for practice)",
+    "cols": [
+     "What was examined",
+     "Red",
+     "Green",
+     "Both colors"
+    ],
+    "rows": [
+     [
+      "Single skin cells",
+      "47",
+      "43",
+      "0"
+     ],
+     [
+      "Clones, each from one red cell",
+      "40",
+      "0",
+      "0"
+     ],
+     [
+      "Clones, each from one green cell",
+      "0",
+      "38",
+      "0"
+     ],
+     [
+      "Single cells of the very early embryo",
+      "0",
+      "0",
+      "25"
+     ]
+    ]
+   }
+  },
+  "epigenetic-memory-s3": {
+   "kind": "quantitative",
+   "title": "Which parent did it come from?",
+   "text": "In mice, a growth gene has a deletion that destroys it. Researchers made young that carry one deleted copy and one normal copy. The table shows what happened when the deleted copy came from the mother or from the father.",
+   "invented": true,
+   "table": {
+    "caption": "Young with one deleted copy (percent of normal) (invented data for practice)",
+    "cols": [
+     "Deleted copy came from",
+     "mRNA of the gene",
+     "Body mass"
+    ],
+    "rows": [
+     [
+      "Neither (both normal)",
+      "100",
+      "100"
+     ],
+     [
+      "Mother",
+      "99",
+      "100"
+     ],
+     [
+      "Father",
+      "1",
+      "62"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-epigenetic-memory-1",
+   "unit": "controlling-genes",
+   "topic": "epigenetic-memory",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which change is epigenetic?",
+   "options": [
+    "A codon in a gene turns into a stop codon",
+    "A cell takes up a plasmid with a new gene",
+    "A gene goes on for an hour after a meal, then off",
+    "A silent gene stays silent in all the daughter cells"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Look for two things: the state is inherited by daughter cells, and the sequence has not changed.",
+    "options": [
+     "That changes the sequence, so it is a mutation.",
+     "New DNA was added. The set of genes is different.",
+     "No memory is involved. The change ends with the signal.",
+     "Right: the state is passed on at division, and the bases are the same."
+    ]
+   }
+  },
+  {
+   "id": "cel-epigenetic-memory-2",
+   "unit": "controlling-genes",
+   "topic": "epigenetic-memory",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the methylation halve with each division?",
+   "stimulus": "epigenetic-memory-s1",
+   "options": [
+    "The drug removes half of the methyl groups each time",
+    "Old strands keep theirs, and new strands get none",
+    "Half of the cells die at each division",
+    "Half of the CpG sites are lost from the DNA"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It is dilution. This is the reason why cells need an enzyme that copies the pattern.",
+    "options": [
+     "The drug blocks an enzyme that adds them. It does not strip them off.",
+     "Right: replication makes one new strand for each old one, so the share is cut in half.",
+     "The table gives the share of sites in the cells that are there.",
+     "The sequence is unchanged. The sites are still there, without methyl groups."
+    ]
+   }
+  },
+  {
+   "id": "cel-epigenetic-memory-3",
+   "unit": "controlling-genes",
+   "topic": "epigenetic-memory",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the sites would carry methyl groups after a fourth division with the drug still there?",
+   "stimulus": "epigenetic-memory-s1",
+   "why": {
+    "correct": "$96 \\times \\left(\\frac{1}{2}\\right)^4 = 6\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      96,
+      {
+       "fn": "pow",
+       "args": [
+        0.5,
+        4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "Halving never reaches zero. Old strands still carry their methyl groups."
+     },
+     {
+      "value": 11,
+      "why": "That is the value when the drug was taken away. Here it stays."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-epigenetic-memory-4",
+   "unit": "controlling-genes",
+   "topic": "epigenetic-memory",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The drug was gone for ten divisions, yet the methyl groups did not return. Why not?",
+   "stimulus": "epigenetic-memory-s1",
+   "options": [
+    "The enzyme copies marks and does not add new ones",
+    "The drug stays active in the cells for good",
+    "Gene S has lost its CpG sites",
+    "The cells stopped making DNA"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The new state is remembered as faithfully as the old one. That is what makes it epigenetic.",
+    "options": [
+     "Right: with no methyl group on the old strand, there is nothing to copy.",
+     "It was removed, and ten divisions would thin out any that remained.",
+     "The sequence is the same. The sites are there without methyl groups.",
+     "They divided ten times, so they copied their DNA ten times."
+    ]
+   }
+  },
+  {
+   "id": "cel-epigenetic-memory-5",
+   "unit": "controlling-genes",
+   "topic": "epigenetic-memory",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The same drug is given for the same number of days to cells that do not divide. What do you expect at gene S?",
+   "stimulus": "epigenetic-memory-s1",
+   "options": [
+    "The methylation falls to 12%, as in the dividing cells",
+    "The methylation rises above 96%",
+    "The methylation stays near 96%",
+    "The gene is deleted from the genome"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A cell that does not divide does not need to copy the pattern, so blocking the copying does little.",
+    "options": [
+     "The fall comes from copying the DNA. These cells do not copy it.",
+     "The drug blocks an enzyme that adds methyl groups.",
+     "Right: with no replication there are no new strands, so nothing is diluted.",
+     "The drug changes marks, not the sequence."
+    ]
+   }
+  },
+  {
+   "id": "cel-epigenetic-memory-6",
+   "unit": "controlling-genes",
+   "topic": "epigenetic-memory",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the clones show?",
+   "stimulus": "epigenetic-memory-s2",
+   "options": [
+    "The choice is made again at each division",
+    "Red cells have lost the green gene",
+    "The choice is passed on when a cell divides",
+    "Red cells grow faster than green cells"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One cell, many descendants, one color. That is memory through cell division.",
+    "options": [
+     "Then a clone from a red cell would contain green cells.",
+     "Nothing here tests that. The gene is still there on the silent X.",
+     "Right: all 78 clones kept the color of the cell they came from.",
+     "About equal numbers of clones grew from each color."
+    ]
+   }
+  },
+  {
+   "id": "cel-epigenetic-memory-7",
+   "unit": "controlling-genes",
+   "topic": "epigenetic-memory",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The early embryo cells show both colors. What does this tell you?",
+   "stimulus": "epigenetic-memory-s2",
+   "options": [
+    "Both X chromosomes are active at first",
+    "Early cells have twice as many X chromosomes",
+    "The two colors mix when cells touch",
+    "The red and green genes sit on the same X"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "First both are on. Then each cell picks one to silence, and its descendants keep that choice.",
+    "options": [
+     "Right: the silencing comes later, when the embryo has more cells.",
+     "They have two, as later cells do.",
+     "Single cells were examined, one at a time.",
+     "They sit on different ones. That is how the skin cells can differ."
+    ]
+   }
+  },
+  {
+   "id": "cel-epigenetic-memory-8",
+   "unit": "controlling-genes",
+   "topic": "epigenetic-memory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the single skin cells use the X chromosome with the red gene?",
+   "stimulus": "epigenetic-memory-s2",
+   "why": {
+    "correct": "$\\frac{47}{47 + 43} = 52\\%$, close to the half that a random choice gives."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      47,
+      {
+       "fn": "add",
+       "args": [
+        47,
+        43
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 47,
+      "why": "That is a count. There are 90 cells in all, so divide by 90."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-epigenetic-memory-9",
+   "unit": "controlling-genes",
+   "topic": "epigenetic-memory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose that a small organ grows from just 4 cells of the embryo, after each has made its choice at random. What is the chance that the whole organ has one color?",
+   "stimulus": "epigenetic-memory-s2",
+   "why": {
+    "correct": "All red has a chance of $\\left(\\frac{1}{2}\\right)^4 = \\frac{1}{16}$, and all green has the same. Together $\\frac{2}{16} = \\frac{1}{8} = 0.125$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "pow",
+       "args": [
+        0.5,
+        4
+       ]
+      }
+     ]
+    },
+    "prob": true,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        0.5,
+        4
+       ]
+      },
+      "why": "That is the chance of all red. All green counts too, so double it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-epigenetic-memory-10",
+   "unit": "controlling-genes",
+   "topic": "epigenetic-memory",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The young in the lower two rows have the same genes. What explains the difference?",
+   "stimulus": "epigenetic-memory-s3",
+   "options": [
+    "The father passes on two copies of the gene",
+    "The copy from the mother is silent",
+    "The copy from the father is silent",
+    "The deletion spreads to the other copy"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is imprinting. The mark comes from the parent, not from the sequence.",
+    "options": [
+     "Each parent gives one copy.",
+     "Right: when the father's copy is deleted, no working copy is left on.",
+     "Then losing it would make no difference, and those young would be of normal size.",
+     "Then it would do the same whichever parent it came from."
+    ]
+   }
+  },
+  {
+   "id": "cel-epigenetic-memory-11",
+   "unit": "controlling-genes",
+   "topic": "epigenetic-memory",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A small female, who got the deletion from her father, mates with a normal male. What size are her young that inherit the deletion?",
+   "stimulus": "epigenetic-memory-s3",
+   "options": [
+    "Small, because they have the deletion",
+    "Small, because she is small",
+    "Half of these young are small and half are of normal size",
+    "Normal, because the father's copy works"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The marks are erased and rewritten in the cells that make eggs and sperm. The next generation starts with the marks of its own parents.",
+    "options": [
+     "The deletion now comes from the mother, and her copy is silent in any case.",
+     "Her size does not decide which copy her young use.",
+     "All of those with the deletion get it from her, so they are alike.",
+     "Right: her marks were wiped in her egg cells and set again as female marks."
+    ]
+   }
+  },
+  {
+   "id": "cel-epigenetic-memory-12",
+   "unit": "controlling-genes",
+   "topic": "epigenetic-memory",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A male of normal size got the deletion from his mother. He mates with a normal female. What percent of their young do you expect to be small?",
+   "stimulus": "epigenetic-memory-s3",
+   "why": {
+    "correct": "Half of his sperm carry the deletion. In the young it is the father's copy that counts, so that half is small: 50%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      0.5
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "He is of normal size because his own deletion came from his mother. In his young it comes from the father."
+     },
+     {
+      "value": 100,
+      "why": "Half of his sperm carry his normal copy."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-epigenetic-memory-13",
+   "unit": "controlling-genes",
+   "topic": "epigenetic-memory",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Methylated cytosines often mutate to T, so CG has become rare. In human DNA about 21% of the bases are C and 21% are G. The genome has 3.1 × 10<sup>9</sup> positions and about 28 million CG sites. Write the setup for the number of CG sites found as a percent of the number expected by chance. Then give the number.",
+   "why": {
+    "correct": "Chance would give $0.21 \\times 0.21 \\times 3.1 \\times 10^9 = 1.37 \\times 10^8$ sites. $\\frac{2.8 \\times 10^7}{1.37 \\times 10^8} = 20\\%$."
+   },
+   "setup": {
+    "answer": "100 * 28e6 / (0.21 * 0.21 * 3.1e9)",
+    "mistakes": [
+     {
+      "expr": "100 * 28e6 / (0.21 * 3.1e9)",
+      "why": "That counts the C bases. A CG site also needs a G next to it, so multiply by 0.21 again."
+     },
+     {
+      "expr": "100 * 28e6 / ((0.21 + 0.21) * 3.1e9)",
+      "why": "The two must happen together, one after the other, so multiply instead of adding."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       100,
+       {
+        "fn": "div",
+        "args": [
+         28000000.0,
+         {
+          "fn": "mul",
+          "args": [
+           0.21,
+           0.21,
+           3100000000.0
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.6
+    }
+   }
+  },
+  {
+   "id": "cel-epigenetic-memory-14",
+   "unit": "controlling-genes",
+   "topic": "epigenetic-memory",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A chemical called bisulfite turns plain C into a base that is read as T, and it leaves methylated C alone. At one site, 34 of 40 DNA copies still read as C after the treatment. What percent of the copies are methylated there?",
+   "why": {
+    "correct": "A C that survives was protected by its methyl group: $\\frac{34}{40} = 85\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      34,
+      40
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 15,
+      "why": "That is the share read as T, which had no methyl group."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-epigenetic-memory-15",
+   "unit": "controlling-genes",
+   "topic": "epigenetic-memory",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does maintenance methylation need in order to copy a methyl mark? Select all that apply.",
+   "options": [
+    "A CG on the old strand that has a methyl group",
+    "An RNA that matches the gene",
+    "A CG on the new strand across from it",
+    "A transcription factor that is specific to the gene"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "CG across from CG: that symmetry is what makes the mark easy to copy.",
+    "options": [
+     "Right: this is the pattern to copy.",
+     "Not right: the enzyme reads the DNA, half methylated after replication.",
+     "Right: the sequence CG reads the same on both strands, so each site has a partner.",
+     "Not right: the same enzyme does this all over the genome."
+    ]
+   }
+  },
+  {
+   "id": "cel-epigenetic-memory-16",
+   "unit": "controlling-genes",
+   "topic": "epigenetic-memory",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statement about CpG islands in human cells is right? Select all that apply.",
+   "options": [
+    "They are found in few promoters",
+    "They are usually methylated in most cell types",
+    "When one is heavily methylated, its gene is usually silent",
+    "They mark the ends of genes, where transcription stops"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "The rest of the genome is the other way around: few CG sites, and most of them methylated.",
+    "options": [
+     "Not right: most human promoters have one.",
+     "Not right: most of them carry no methyl groups, even when the gene is quiet.",
+     "Right: this is the case on the inactive X, for example.",
+     "Not right: they lie mostly at the start."
+    ]
+   }
+  },
+  {
+   "id": "cel-epigenetic-memory-17",
+   "unit": "controlling-genes",
+   "topic": "epigenetic-memory",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Some marks on histones can also be copied. Complete the statement.",
+   "why": {
+    "correct": "Read the mark, then write it next door. The methylation of DNA is copied by the same logic."
+   },
+   "specific": {
+    "frame": "After replication, old histones are shared between the ___. An enzyme complex binds a mark on an old histone and ___.",
+    "slots": {
+     "a": {
+      "label": "Where the old ones go",
+      "options": [
+       "two new DNA molecules",
+       "two strands of one DNA molecule"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Histones hold double-stranded DNA. After replication there are two double strands."
+      }
+     },
+     "b": {
+      "label": "What the complex does",
+      "options": [
+       "adds the same mark to new histones nearby",
+       "removes the mark from it",
+       "changes the sequence of the DNA under it"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Then the mark would be lost at the next division.",
+       "2": "Marks on histones leave the sequence alone."
+      }
+     }
+    },
+    "model": "After replication, old histones are shared between the two new DNA molecules. An enzyme complex binds a mark on an old histone and adds the same mark to new histones nearby."
+   }
+  }
+ ]
+}

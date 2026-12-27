@@ -1,0 +1,197 @@
+{
+ "id": "frq-promoter-analysis-drought-switch",
+ "type": "problem",
+ "points": 9,
+ "title": "A promoter that answers to drought",
+ "units": [
+  "controlling-genes"
+ ],
+ "topics": [
+  "promoter-analysis",
+  "transcription-factors"
+ ],
+ "practices": [
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A drought gene",
+  "invented": true,
+  "text": "A gene in a grass makes much more mRNA when the soil is dry. Researchers joined pieces of the DNA before the gene to luciferase and put them into leaf cells, together with a second reporter used to correct each reading. All pieces end at +20. Site D1 lies at −380. In a second experiment they mixed a short labeled DNA with site D1 with nuclear proteins from leaves and ran a gel. Proteins from watered leaves gave one low (fast) band. Proteins from dry leaves gave a high (slow) band. This high band was lost when much unlabeled D1 DNA was added, and it stayed when much unlabeled DNA with a changed D1 site was added.",
+  "table": {
+   "caption": "Corrected light in leaf cells (invented data for practice)",
+   "cols": [
+    "DNA in front of luciferase",
+    "Watered",
+    "Dry"
+   ],
+   "rows": [
+    [
+     "From −800",
+     "4",
+     "120"
+    ],
+    [
+     "From −500",
+     "4",
+     "118"
+    ],
+    [
+     "From −300",
+     "4",
+     "36"
+    ],
+    [
+     "From −100",
+     "4",
+     "5"
+    ],
+    [
+     "From −800, with site D1 changed",
+     "4",
+     "37"
+    ],
+    [
+     "No promoter",
+     "1",
+     "1"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Dryness raises the activity of the −800 piece. Subtract the background and calculate by what factor. Then do the same for the −300 piece.",
+   "rubric": [
+    {
+     "point": "−800 piece: (120 − 1)/(4 − 1) = 40 times (39.7).",
+     "accept": [
+      "39.7",
+      "about 40"
+     ]
+    },
+    {
+     "point": "−300 piece: (36 − 1)/(4 − 1) = 12 times (11.7).",
+     "accept": [
+      "11.7",
+      "about 12"
+     ]
+    }
+   ],
+   "sample": "The background is 1, the reading with no promoter. For the −800 piece, $\\frac{120 - 1}{4 - 1} = 40$ times. For the −300 piece, $\\frac{36 - 1}{4 - 1} = 12$ times.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         120,
+         1
+        ]
+       },
+       {
+        "fn": "sub",
+        "args": [
+         4,
+         1
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.5,
+     "mistakes": [
+      {
+       "value": 30,
+       "why": "The background of 1 is still in both readings. Subtract it first."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Name the two stretches of DNA that the response to dryness needs. Support each with a comparison of two pieces.",
+   "rubric": [
+    {
+     "point": "−500 to −300: without it the dry reading falls from 118 to 36.",
+     "accept": [
+      "compares the −500 and −300 pieces"
+     ]
+    },
+    {
+     "point": "−300 to −100: without it the dry reading falls from 36 to 5.",
+     "accept": [
+      "compares the −300 and −100 pieces"
+     ]
+    }
+   ],
+   "sample": "The first is −500 to −300. The −500 and −300 pieces differ in just this stretch, and the dry reading falls from 118 to 36. The second is −300 to −100, because losing it takes the reading from 36 to 5, close to the watered level."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "What do the two tests with unlabeled DNA show about the protein from dry leaves?",
+   "rubric": [
+    {
+     "point": "Unlabeled D1 DNA takes the protein away from the labeled DNA, so the same protein can hold both.",
+     "accept": [
+      "D1 DNA competes for the protein"
+     ]
+    },
+    {
+     "point": "DNA with a changed site does not, so the protein recognizes the sequence of D1.",
+     "accept": [
+      "the binding is specific to the site"
+     ]
+    }
+   ],
+   "sample": "Unlabeled D1 DNA removes the high band because it competes for the same protein. DNA with a changed site does not compete, so the protein is holding this sequence and not just any DNA."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The protein in watered leaves does not hold D1. Give two different explanations, both consistent with the data.",
+   "rubric": [
+    {
+     "point": "The protein is made only, or in larger amounts, when the leaf is dry.",
+     "accept": [
+      "it is missing in watered leaves"
+     ]
+    },
+    {
+     "point": "The protein is present in watered leaves but in a form that cannot bind, for example without a phosphate group, or it is outside the nucleus.",
+     "accept": [
+      "needs an activating change",
+      "kept in the cytoplasm",
+      "held by another protein"
+     ]
+    }
+   ],
+   "sample": "One possibility is that watered leaves lack the protein, because its gene is switched on by dryness. Another is that the protein is there but cannot bind D1 yet. It might need a phosphate group, or it might be kept outside the nucleus."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "A classmate says that the DNA from −800 to −500 does nothing in the plant. Explain why the data do not prove this.",
+   "rubric": [
+    {
+     "point": "It was tested only in leaf cells and under two conditions; it could matter in another tissue, at another stage or for another signal.",
+     "accept": [
+      "other cell types were not tested",
+      "other signals were not tested"
+     ]
+    }
+   ],
+   "sample": "The table shows that this stretch is not needed in leaf cells, watered or dry. It could still matter in roots, in seeds or in the cold, and none of these was tested."
+  }
+ ]
+}
