@@ -43,43 +43,46 @@
   },
   "dna-damage-repair-s2": {
    "kind": "quantitative",
-   "title": "Fusing cells from four people",
-   "text": "Cells from four people with xeroderma pigmentosum repair UV damage poorly. The disorder is recessive. Cells from two people can be fused, so that they share one cytoplasm. Repair after UV light was then measured, as a percent of cells from people without the disorder.",
+   "title": "Giving one gene back",
+   "text": "Cells from four people with xeroderma pigmentosum repair UV damage poorly. The disorder is recessive, and each person has one repair gene broken. Good copies of three repair genes were added to the cells of each person, one gene at a time. Repair after ultraviolet light was measured, as a percent of cells from people without the disorder.",
    "invented": true,
    "table": {
-    "caption": "Repair in fused cells (invented data for practice)",
+    "caption": "Repair (%) after adding a gene (invented data for practice)",
     "cols": [
-     "Fused cells",
-     "Repair (%)"
+     "Cells from",
+     "No gene added",
+     "Gene 1 added",
+     "Gene 2 added",
+     "Gene 3 added"
     ],
     "rows": [
      [
-      "P with P",
-      "5"
+      "P",
+      "5",
+      "6",
+      "88",
+      "4"
      ],
      [
-      "P with Q",
-      "87"
-     ],
-     [
-      "P with R",
+      "Q",
+      "4",
+      "91",
+      "5",
       "6"
      ],
      [
-      "P with S",
-      "91"
-     ],
-     [
-      "Q with R",
-      "85"
-     ],
-     [
-      "Q with S",
+      "R",
+      "7",
+      "6",
+      "85",
       "7"
      ],
      [
-      "R with S",
-      "89"
+      "S",
+      "6",
+      "5",
+      "7",
+      "5"
      ]
     ]
    }
@@ -251,22 +254,22 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "Why do cells of P and Q repair well once they are fused?",
+   "q": "What do the results for S suggest?",
    "stimulus": "dna-damage-repair-s2",
    "options": [
-    "Each brings the working protein that the other lacks",
-    "The two broken genes recombine into a working one",
-    "Fused cells have twice as many copies of the same broken gene",
-    "Fusion itself turns on DNA repair"
+    "S has the same gene broken as P does",
+    "The cells of S repair UV damage well",
+    "S has a different gene broken",
+    "S has a dominant form of the disorder"
    ],
-   "correct": 0,
+   "correct": 2,
    "why": {
-    "correct": "If two recessive defects make up for each other, they are in different genes.",
+    "correct": "If a good copy of a gene does not help, look for the fault in another gene.",
     "options": [
-     "Right: so their broken genes are different ones.",
-     "That is rare, and repair would not reach 87% in a few hours.",
-     "P with P has that too, and it repairs 5%.",
-     "Then P with P would repair well."
+     "Then gene 2 would have rescued the cells of S as well.",
+     "They reach 5 to 7% of the usual repair, whatever is added.",
+     "Right: one that was not tried, since none of the three makes up for what is missing.",
+     "The disorder is recessive, so a good copy of the right gene should help."
     ]
    }
   },
@@ -277,16 +280,17 @@
    "type": "numeric",
    "practice": "5",
    "level": "analyze",
-   "diff": 3,
+   "diff": 2,
    "q": "How many different genes are broken in these four people, at the least?",
    "stimulus": "dna-damage-repair-s2",
    "why": {
-    "correct": "P and R fail to help each other, so they share a broken gene. The same goes for Q and S. The two pairs help each other: two genes."
+    "correct": "Gene 2 rescues P and R, so they share one. Gene 1 rescues Q. S needs a gene that was not tried. That makes three."
    },
    "numeric": {
     "from": {
      "fn": "add",
      "args": [
+      1,
       1,
       1
      ]
@@ -296,11 +300,11 @@
     "mistakes": [
      {
       "value": 4,
-      "why": "People who do not help each other have the same gene broken. Group them first."
+      "why": "Two of the people are rescued by the same gene."
      },
      {
-      "value": 3,
-      "why": "Check each pair: P with R and Q with S both fail."
+      "value": 2,
+      "why": "S is rescued by neither gene 1 nor gene 2, so count one more."
      }
     ]
    }
@@ -313,22 +317,22 @@
    "practice": "6",
    "level": "apply",
    "diff": 2,
-   "q": "Cells of a fifth person repair 90% when fused with P and 88% when fused with Q. What follows?",
+   "q": "Cells of P and cells of R are fused, so that they share one cytoplasm. How well should the fused cells repair UV damage?",
    "stimulus": "dna-damage-repair-s2",
    "options": [
-    "This person has the same broken gene as P",
-    "This person has a third gene broken",
-    "This person has no broken repair gene",
-    "This person has both of the genes broken"
+    "About as badly as before, near 6%",
+    "Almost as well as usual cells, near 90%",
+    "About half as well as usual cells, near 50%",
+    "Better with each division after the fusion"
    ],
-   "correct": 1,
+   "correct": 0,
    "why": {
-    "correct": "Seven such groups with poor excision repair have been found in this way, each with its own gene.",
+    "correct": "Fusing helps if the two cells have different genes broken. P with Q would repair well.",
     "options": [
-     "Then the fused cells would repair about 6%.",
-     "Right: neither the gene of P nor that of Q is the one at fault.",
-     "They have the disorder, so some gene is broken.",
-     "Then fusion with P or with Q would not help."
+     "Right: both lack the same working protein, so neither can supply it.",
+     "That would need each to bring what the other lacks.",
+     "No working copy of gene 2 is present in either.",
+     "Dividing does not mend a broken gene."
     ]
    }
   },
@@ -340,22 +344,22 @@
    "practice": "5",
    "level": "apply",
    "diff": 2,
-   "q": "What is the job of the row \"P with P\"?",
+   "q": "P improves with gene 2. Which values show that this is not just an effect of adding DNA to the cells?",
    "stimulus": "dna-damage-repair-s2",
    "options": [
-    "To show how much two different people have in common",
-    "To show the repair in cells of people without the disorder",
-    "To show that P has more than one broken gene",
-    "To show that fusing cells does not restore repair by itself"
+    "The 88% reached by P with gene 2",
+    "The 5% of P with no gene added",
+    "The 91% reached by Q with gene 1",
+    "The 6% and 4% of P with the other two genes"
    ],
    "correct": 3,
    "why": {
-    "correct": "It is the control for the act of fusing.",
+    "correct": "The best control has gone through the same steps and lacks just the one thing being tested.",
     "options": [
-     "It has cells of a single person.",
-     "That is the 100% that all values are compared with.",
-     "One row cannot show how many genes are broken.",
-     "Right: same treatment, no new gene."
+     "That is the improvement to be explained.",
+     "No DNA was added there, so it does not speak to the question.",
+     "That shows a rescue in the cells of another person.",
+     "Right: the same handling with other DNA does nothing."
     ]
    }
   },
