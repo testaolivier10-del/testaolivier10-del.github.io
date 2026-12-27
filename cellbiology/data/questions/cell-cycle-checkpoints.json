@@ -1,0 +1,744 @@
+{
+ "stimuli": {
+  "cell-cycle-checkpoints-s1": {
+   "kind": "quantitative",
+   "title": "Taking growth factors away",
+   "text": "Human cells that divided at time 0 have their growth factors removed at different times. A day later the researchers count how many went on to divide again.",
+   "invented": true,
+   "table": {
+    "caption": "Commitment to divide (invented data for practice)",
+    "cols": [
+     "Growth factors removed at (h)",
+     "Cells that divided again (%)"
+    ],
+    "rows": [
+     [
+      "1",
+      "3"
+     ],
+     [
+      "2",
+      "6"
+     ],
+     [
+      "3",
+      "24"
+     ],
+     [
+      "4",
+      "71"
+     ],
+     [
+      "5",
+      "93"
+     ],
+     [
+      "6",
+      "97"
+     ]
+    ]
+   }
+  },
+  "cell-cycle-checkpoints-s2": {
+   "kind": "quantitative",
+   "title": "Yeast that do not wait",
+   "text": "Budding yeast are given a dose of X-rays that breaks chromosomes. The <i>rad9</i> mutant lacks one protein. Some dishes are then held in G2 for 4 hours with a drug that takes microtubules apart, and the drug is washed out.",
+   "invented": true,
+   "table": {
+    "caption": "Survival (modeled on work from 1988) (invented data for practice)",
+    "cols": [
+     "Strain",
+     "X-rays",
+     "Held in G2 for 4 h",
+     "Cells that form colonies (%)"
+    ],
+    "rows": [
+     [
+      "Normal",
+      "No",
+      "No",
+      "98"
+     ],
+     [
+      "Normal",
+      "Yes",
+      "No",
+      "64"
+     ],
+     [
+      "<i>rad9</i>",
+      "No",
+      "Yes",
+      "96"
+     ],
+     [
+      "<i>rad9</i>",
+      "Yes",
+      "No",
+      "8"
+     ],
+     [
+      "<i>rad9</i>",
+      "Yes",
+      "Yes",
+      "46"
+     ]
+    ]
+   }
+  },
+  "cell-cycle-checkpoints-s3": {
+   "kind": "quantitative",
+   "title": "Human cells after radiation",
+   "text": "Three human cell lines, alike except for one gene, are irradiated. A day later the cells are given EdU for 30 minutes.",
+   "invented": true,
+   "table": {
+    "caption": "The G1 response (invented data for practice)",
+    "cols": [
+     "Cell line",
+     "Radiation",
+     "p53 protein (relative)",
+     "p21 protein (relative)",
+     "Cells in S (%)"
+    ],
+    "rows": [
+     [
+      "Normal",
+      "No",
+      "1",
+      "1",
+      "34"
+     ],
+     [
+      "Normal",
+      "Yes",
+      "11",
+      "14",
+      "4"
+     ],
+     [
+      "No p53",
+      "No",
+      "0",
+      "0.4",
+      "36"
+     ],
+     [
+      "No p53",
+      "Yes",
+      "0",
+      "0.4",
+      "30"
+     ],
+     [
+      "No p21",
+      "No",
+      "1",
+      "0",
+      "35"
+     ],
+     [
+      "No p21",
+      "Yes",
+      "11",
+      "0",
+      "25"
+     ]
+    ]
+   }
+  },
+  "cell-cycle-checkpoints-s4": {
+   "kind": "quantitative",
+   "title": "A drug that takes microtubules apart",
+   "text": "Nocodazole keeps microtubules from forming, so chromosomes cannot attach. One cell line lacks Mad2, a protein of the spindle assembly checkpoint. The normal line keeps a mitotic index of 4% without the drug.",
+   "invented": true,
+   "table": {
+    "caption": "Waiting for attachment (invented data for practice)",
+    "cols": [
+     "Cell line",
+     "Nocodazole for 12 h",
+     "Mitotic index (%)",
+     "Cells later found with a wrong chromosome number (%)"
+    ],
+    "rows": [
+     [
+      "Normal",
+      "No",
+      "4",
+      "2"
+     ],
+     [
+      "Normal",
+      "Yes",
+      "62",
+      "5"
+     ],
+     [
+      "No Mad2",
+      "No",
+      "3",
+      "38"
+     ],
+     [
+      "No Mad2",
+      "Yes",
+      "6",
+      "91"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-cell-cycle-checkpoints-1",
+   "unit": "cell-division-death",
+   "topic": "cell-cycle-checkpoints",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a checkpoint do?",
+   "options": [
+    "It repairs damaged DNA between two phases of the cycle",
+    "It measures how long each phase has lasted and ends it",
+    "It holds the cycle until a condition is met",
+    "It destroys cells that divide more than a set number of times"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A checkpoint has three parts: a sensor, a signal and a target in the cell cycle machinery.",
+    "options": [
+     "Repair enzymes do that. The checkpoint gives them time.",
+     "Checkpoints respond to a condition, not to a clock.",
+     "Right: it senses a problem and keeps the next step from starting.",
+     "That is not how a checkpoint works. Limits on the number of divisions come from telomeres."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-cycle-checkpoints-2",
+   "unit": "cell-division-death",
+   "topic": "cell-cycle-checkpoints",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Where is the restriction point for most of these cells?",
+   "stimulus": "cell-cycle-checkpoints-s1",
+   "options": [
+    "At about 1 hour",
+    "Between 3 and 4 hours",
+    "Between 5 and 6 hours",
+    "There is no such point, because the cells differ"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Before the point, a cell without growth factors stops. After it, the cell finishes the cycle.",
+    "options": [
+     "Of the cells deprived at 1 hour, 97% did not divide.",
+     "Right: the share that no longer needs growth factors goes from 24% to 71% there.",
+     "By 5 hours most cells had already passed it.",
+     "Cells differ a little, which is why the change is spread over 2 to 3 hours. Most still pass in one window."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-cycle-checkpoints-3",
+   "unit": "cell-division-death",
+   "topic": "cell-cycle-checkpoints",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the cells passed the restriction point between 3 and 4 hours?",
+   "stimulus": "cell-cycle-checkpoints-s1",
+   "why": {
+    "correct": "71% had passed by 4 h and 24% by 3 h, so $71 - 24 = 47\\%$ passed in that hour."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      71,
+      24
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 71,
+      "why": "That counts all the cells that had passed by 4 hours, including those that passed before 3 hours."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-cycle-checkpoints-4",
+   "unit": "cell-division-death",
+   "topic": "cell-cycle-checkpoints",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A drug that blocks CDK4 and CDK6 is added at 2 hours instead. Growth factors stay. What do you predict?",
+   "stimulus": "cell-cycle-checkpoints-s1",
+   "options": [
+    "Most cells stop, because Rb still holds E2F",
+    "Most cells divide, because growth factors are present",
+    "Most cells stop in mitosis, with their chromosomes attached",
+    "Most cells divide twice, because the drug frees E2F"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The drug and the missing growth factor cut the same pathway at two places.",
+    "options": [
+     "Right: passing the point depends on Rb being phosphorylated, and that has not happened yet.",
+     "Growth factors act through CDK4 and CDK6 here, and those are blocked.",
+     "CDK4 and CDK6 act in G1, long before mitosis.",
+     "The drug keeps Rb from being phosphorylated, so E2F stays held."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-cycle-checkpoints-5",
+   "unit": "cell-division-death",
+   "topic": "cell-cycle-checkpoints",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What do the last two rows show about the <i>rad9</i> mutant?",
+   "stimulus": "cell-cycle-checkpoints-s2",
+   "options": [
+    "It repairs DNA better than normal cells do",
+    "It lacks the enzymes that mend broken DNA",
+    "It is killed by the drug and not by the X-rays",
+    "It can repair DNA if something else makes it wait"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The mutant is not missing repair. It is missing the pause.",
+    "options": [
+     "Even with the hold, fewer of its cells survive than normal ones.",
+     "Then extra time would not help, and it raises survival almost six times.",
+     "The drug without X-rays left 96% alive.",
+     "Right: a delay from outside replaces the delay it fails to make."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-cycle-checkpoints-6",
+   "unit": "cell-division-death",
+   "topic": "cell-cycle-checkpoints",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what factor did the 4-hour hold raise survival of irradiated <i>rad9</i> cells?",
+   "stimulus": "cell-cycle-checkpoints-s2",
+   "why": {
+    "correct": "$\\frac{46}{8} = 5.8$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      46,
+      8
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 38,
+      "why": "That is the rise in percentage points. \"By what factor\" asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-cycle-checkpoints-7",
+   "unit": "cell-division-death",
+   "topic": "cell-cycle-checkpoints",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is the row with the drug and no X-rays needed?",
+   "stimulus": "cell-cycle-checkpoints-s2",
+   "options": [
+    "To show that X-rays break DNA in both of the strains",
+    "To show that the drug itself does little harm",
+    "To show that <i>rad9</i> cells divide without <i>rad9</i> protein",
+    "To show how many cells were in G2 at the start"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "When two treatments are combined, test each one alone as well.",
+    "options": [
+     "No X-rays are used in that row.",
+     "Right: without it, deaths in the last row could be blamed on either treatment.",
+     "They do, but the question here is what the drug contributes.",
+     "Colony counts do not say where cells were in the cycle."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-cycle-checkpoints-8",
+   "unit": "cell-division-death",
+   "topic": "cell-cycle-checkpoints",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Without X-rays, <i>rad9</i> cells grow almost as well as normal cells. What does that suggest?",
+   "stimulus": "cell-cycle-checkpoints-s2",
+   "options": [
+    "Yeast cells use the protein in place of a cyclin",
+    "The mutation has no effect on the cells",
+    "The pause matters mainly when there is damage",
+    "The mutant has a second copy of the gene as a spare"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is how you tell a checkpoint from a step in the cycle itself. Losing a needed step stops every cell.",
+    "options": [
+     "Then the mutant could not cycle at all.",
+     "It has a large effect once the DNA is broken: 8% against 64%.",
+     "Right: a checkpoint can be missing without much effect until something goes wrong.",
+     "Then it would also survive X-rays as normal cells do."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-cycle-checkpoints-9",
+   "unit": "cell-division-death",
+   "topic": "cell-cycle-checkpoints",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent does radiation lower the share of cells in S in the normal line?",
+   "stimulus": "cell-cycle-checkpoints-s3",
+   "why": {
+    "correct": "$\\frac{34 - 4}{34} = 88\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          34,
+          4
+         ]
+        },
+        34
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 30,
+      "why": "That is the drop in percentage points. Divide it by the starting value, 34."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        4,
+        34
+       ]
+      },
+      "why": "That is the share that remains. The question asks for the drop."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-cycle-checkpoints-10",
+   "unit": "cell-division-death",
+   "topic": "cell-cycle-checkpoints",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which order of action fits the protein columns?",
+   "stimulus": "cell-cycle-checkpoints-s3",
+   "options": [
+    "p53 acts before p21",
+    "p21 acts before p53",
+    "They act separately, and neither one depends on the other",
+    "Each one needs the other to rise"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Remove one and look at the other. What still rises must come earlier.",
+    "options": [
+     "Right: without p53, p21 does not rise. Without p21, p53 rises as usual.",
+     "Then losing p21 would keep p53 from rising, and it rises 11-fold.",
+     "The rise in p21 depends on p53.",
+     "p53 rises just as much in the line that has no p21."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-cycle-checkpoints-11",
+   "unit": "cell-division-death",
+   "topic": "cell-cycle-checkpoints",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "After radiation, the line with no p21 has 25% of cells in S, between the other two lines. What does this suggest?",
+   "stimulus": "cell-cycle-checkpoints-s3",
+   "options": [
+    "p21 plays no part in stopping cells in G1",
+    "p21 speeds up DNA copying in healthy cells",
+    "p53 also works through something besides p21",
+    "p53 fails to build up when p21 is missing from the cell"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One target explains most of the effect and leaves some over. p53 turns on many genes.",
+    "options": [
+     "Without it the stop is much weaker: 25% against 4%.",
+     "Without radiation the three lines look alike.",
+     "Right: with p21 gone, part of the effect of p53 remains.",
+     "The table shows p53 at 11 in that line."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-cycle-checkpoints-12",
+   "unit": "cell-division-death",
+   "topic": "cell-cycle-checkpoints",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the mitotic index of normal cells climb to 62%?",
+   "stimulus": "cell-cycle-checkpoints-s4",
+   "options": [
+    "The drug makes the cells divide faster than before",
+    "Cells enter mitosis and wait there",
+    "The drug kills the cells that are in interphase",
+    "Chromosomes attach too early and hold the cells back"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A high mitotic index has two possible causes: more cells arriving, or cells not leaving.",
+    "options": [
+     "More cells in mitosis can mean slower passage through it, and that is so here.",
+     "Right: no chromosome can attach, so the checkpoint keeps the APC/C off.",
+     "Then the count of cells would drop. The wait in mitosis explains the result by itself.",
+     "Without microtubules nothing can attach."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-cycle-checkpoints-13",
+   "unit": "cell-division-death",
+   "topic": "cell-cycle-checkpoints",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Cells without Mad2 make many errors even without the drug. What does that say about ordinary mitosis?",
+   "stimulus": "cell-cycle-checkpoints-s4",
+   "options": [
+    "Mad2 is one of the parts of microtubules",
+    "Chromosomes in normal cells attach at the same instant",
+    "The checkpoint starts to work once a drug is added",
+    "Some chromosomes attach late, and cells usually wait"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The checkpoint is used in each division, not just in emergencies.",
+    "options": [
+     "Then normal attachment would fail, but these cells do divide.",
+     "If they did, there would be nothing to wait for and no errors without Mad2.",
+     "The errors without the drug show that it is needed then too.",
+     "Right: without the wait, cells divide before the last ones are attached."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-cycle-checkpoints-14",
+   "unit": "cell-division-death",
+   "topic": "cell-cycle-checkpoints",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How does an active spindle checkpoint keep the cell from leaving mitosis?",
+   "stimulus": "cell-cycle-checkpoints-s4",
+   "options": [
+    "It blocks the APC/C, so cyclin B is not destroyed",
+    "It destroys cyclin B, so CDK1 switches off early",
+    "It raises p21, which blocks CDK4 and CDK6 in G1",
+    "It removes the blocking phosphate from CDK1 a second time"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Mitosis ends when the APC/C acts. Holding the APC/C is the simplest way to wait.",
+    "options": [
+     "Right: CDK1 keeps its cyclin and stays active.",
+     "That would push the cell out of mitosis.",
+     "That is the response to DNA damage in G1.",
+     "That step belongs to entry into mitosis."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-cycle-checkpoints-15",
+   "unit": "cell-division-death",
+   "topic": "cell-cycle-checkpoints",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Trace the G1 response to a broken chromosome.",
+   "why": {
+    "correct": "In a healthy cell a ubiquitin ligase, MDM2, keeps p53 low."
+   },
+   "specific": {
+    "frame": "The break switches on the kinase ATM, which phosphorylates ___. That protein builds up because it is no longer ___. It turns on the gene for ___, which blocks cyclin-CDK pairs.",
+    "slots": {
+     "a": {
+      "label": "Target",
+      "options": [
+       "p53",
+       "Rb"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Rb is phosphorylated by CDKs in G1. That lets the cell go on."
+      }
+     },
+     "b": {
+      "label": "Why it builds up",
+      "options": [
+       "destroyed so quickly",
+       "copied from DNA"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A transcription step is not the main reason. The protein is made all the time and normally destroyed."
+      }
+     },
+     "c": {
+      "label": "Gene",
+      "options": [
+       "p21",
+       "cyclin E",
+       "Cdc25"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would push the cell into S.",
+       "2": "That would switch CDKs on."
+      }
+     }
+    },
+    "model": "The break switches on ATM, which phosphorylates p53. That protein builds up because it is no longer destroyed so quickly. It turns on the gene for p21, which blocks cyclin-CDK pairs."
+   }
+  },
+  {
+   "id": "cel-cell-cycle-checkpoints-16",
+   "unit": "cell-division-death",
+   "topic": "cell-cycle-checkpoints",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A cell has two broken copies of the gene for p53. Which predictions are sound? Select all that apply.",
+   "options": [
+    "It will stop in G1 for good after radiation",
+    "It will no longer make a spindle checkpoint",
+    "It will stop using cyclins to drive its cycle",
+    "It will copy damaged DNA more often"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Losing a checkpoint protein leaves the cycle running and takes away one of its waits.",
+    "options": [
+     "Not right: this is the stop that it has lost.",
+     "Not right: that checkpoint uses other proteins.",
+     "Not right: the machinery of the cycle is still there.",
+     "Right: without the wait in G1, breaks and lesions reach S phase."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-cycle-checkpoints-17",
+   "unit": "cell-division-death",
+   "topic": "cell-cycle-checkpoints",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A cell makes p53 at a steady rate, so its steady level is proportional to its half-life. The half-life is 20 minutes in healthy cells and 150 minutes after DNA damage. By what factor does the steady level rise if nothing else changes?",
+   "why": {
+    "correct": "The same amount is made, but each molecule lasts longer: $\\frac{150}{20} = 7.5$ times. No extra mRNA is needed."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      150,
+      20
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 130,
+      "why": "That is the difference in minutes. The level goes with the ratio of the half-lives."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-cycle-checkpoints-18",
+   "unit": "cell-division-death",
+   "topic": "cell-cycle-checkpoints",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Caffeine blocks ATM and ATR. Irradiated cells treated with it enter mitosis without a delay, and more of them die. Unirradiated cells treated with it do well. What is the best reading?",
+   "options": [
+    "Caffeine breaks chromosomes in the way that X-rays do",
+    "Caffeine removes the pause that gives repair its time",
+    "Caffeine makes the APC/C destroy cyclin B early in G2",
+    "Caffeine kills cells by blocking the repair enzymes"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A drug and a mutation that hit the same control should look alike.",
+    "options": [
+     "Then unirradiated cells would suffer from it too.",
+     "Right: it does with a chemical what the <i>rad9</i> mutation does with a gene.",
+     "That would keep cells out of mitosis, and they enter it.",
+     "The cells are seen to enter mitosis early, which points to the lost pause."
+    ]
+   }
+  }
+ ]
+}
