@@ -1,0 +1,699 @@
+{
+ "stimuli": {
+  "amino-acid-structure-s1": {
+   "kind": "quantitative",
+   "title": "The two groups that every amino acid shares",
+   "text": "Alanine has a side chain that never gains or loses a proton in water, so only two groups matter.",
+   "source": "Typical values for free amino acids at 25 °C, rounded",
+   "table": {
+    "caption": "Acid groups of a free amino acid",
+    "cols": [
+     "Group on alanine",
+     "p<i>K</i><sub>a</sub> used in this course"
+    ],
+    "rows": [
+     [
+      "Carboxyl group",
+      "2.2"
+     ],
+     [
+      "Amino group",
+      "9.5"
+     ]
+    ]
+   }
+  },
+  "amino-acid-structure-s2": {
+   "kind": "quantitative",
+   "title": "Four molecules, four groups each",
+   "text": "For each molecule, the table lists what is attached to the carbon next to the carboxylate.",
+   "source": "Known structures: serine, glycine, 2-aminoisobutyrate and β-alanine",
+   "table": {
+    "caption": "Groups on one carbon",
+    "cols": [
+     "Molecule",
+     "Groups on that carbon"
+    ],
+    "rows": [
+     [
+      "J",
+      "COO<sup>−</sup>, NH<sub>3</sub><sup>+</sup>, H, CH<sub>2</sub>OH"
+     ],
+     [
+      "K",
+      "COO<sup>−</sup>, NH<sub>3</sub><sup>+</sup>, H, H"
+     ],
+     [
+      "L",
+      "COO<sup>−</sup>, NH<sub>3</sub><sup>+</sup>, CH<sub>3</sub>, CH<sub>3</sub>"
+     ],
+     [
+      "M",
+      "COO<sup>−</sup>, CH<sub>2</sub>NH<sub>3</sub><sup>+</sup>, H, H"
+     ]
+    ]
+   }
+  },
+  "amino-acid-structure-s3": {
+   "kind": "quantitative",
+   "title": "Mixtures of the two mirror images",
+   "text": "Polarized light turns one way in a solution of L-serine and by the same amount the other way in D-serine. In a mixture the two effects cancel in proportion. Each flask holds 1.00 mmol of serine in total. The rotation is given as a percent of the value for pure L-serine.",
+   "invented": true,
+   "table": {
+    "caption": "Rotation of polarized light (invented data for practice)",
+    "cols": [
+     "Flask",
+     "Rotation (% of pure L)"
+    ],
+    "rows": [
+     [
+      "1",
+      "100"
+     ],
+     [
+      "2",
+      "40"
+     ],
+     [
+      "3",
+      "0"
+     ],
+     [
+      "4",
+      "−60"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-amino-acid-structure-1",
+   "unit": "amino-acids-peptides",
+   "topic": "amino-acid-structure",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which four things are attached to the α-carbon of most amino acids?",
+   "options": [
+    "An amino group, a carboxyl group, a phosphate and a side chain",
+    "An amino group, a carboxyl group, a hydrogen and a side chain",
+    "An amino group, a hydroxyl group, a hydrogen and a side chain",
+    "Two amino groups, a carboxyl group and a hydrogen"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Same amino group, same carboxyl group, same hydrogen. The side chain makes the difference.",
+    "options": [
+     "Phosphate is not part of a plain amino acid. The fourth partner is a hydrogen.",
+     "Right: three of the four are the same in nearly every amino acid.",
+     "The acid group is a carboxyl, not a plain hydroxyl.",
+     "There is one amino group on this carbon. A second one, as in lysine, sits in the side chain."
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-structure-2",
+   "unit": "amino-acids-peptides",
+   "topic": "amino-acid-structure",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does alanine look like in water at pH 7?",
+   "stimulus": "amino-acid-structure-s1",
+   "options": [
+    "NH<sub>2</sub> and COOH, with no charges",
+    "NH<sub>2</sub> and COO<sup>−</sup>",
+    "NH<sub>3</sub><sup>+</sup> and COO<sup>−</sup>",
+    "NH<sub>3</sub><sup>+</sup> and COOH"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Compare the pH with each p<i>K</i><sub>a</sub> in turn. One proton is off, the other is still on.",
+    "options": [
+     "This is how it is often drawn on paper. In water both groups change: the acid is a proton giver and the amine a proton taker.",
+     "The amino group has a p<i>K</i><sub>a</sub> of 9.5. At pH 7 it still holds its proton.",
+     "Right: pH 7 is far above 2.2 and well below 9.5.",
+     "That is the form in strong acid, below pH 2.2."
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-structure-3",
+   "unit": "amino-acids-peptides",
+   "topic": "amino-acid-structure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the amino groups have lost their extra proton at pH 7.5?",
+   "stimulus": "amino-acid-structure-s1",
+   "why": {
+    "correct": "The pH is 2 units below the p<i>K</i><sub>a</sub>, so NH<sub>3</sub><sup>+</sup> outnumbers NH<sub>2</sub> by 100 to 1: $\\frac{1}{101} = 1\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "fractionBase",
+       "args": [
+        7.5,
+        9.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "fractionAcid",
+         "args": [
+          7.5,
+          9.5
+         ]
+        }
+       ]
+      },
+      "why": "That is the share that still holds the proton."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-structure-4",
+   "unit": "amino-acids-peptides",
+   "topic": "amino-acid-structure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the stomach at pH 2.0, what percent of the carboxyl groups are charged?",
+   "stimulus": "amino-acid-structure-s1",
+   "why": {
+    "correct": "$\\frac{[COO^-]}{[COOH]} = 10^{2.0 - 2.2} = 0.63$, so the charged share is $\\frac{0.63}{1.63} = 39\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "fractionBase",
+       "args": [
+        2.0,
+        2.2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "value": 63,
+      "why": "0.63 is the ratio of charged to uncharged. The share is 0.63 out of 1.63."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "fractionAcid",
+         "args": [
+          2.0,
+          2.2
+         ]
+        }
+       ]
+      },
+      "why": "That is the uncharged share, COOH. The charged form is COO−."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-structure-5",
+   "unit": "amino-acids-peptides",
+   "topic": "amino-acid-structure",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Crystals of alanine melt near 300 °C, while lactic acid, which has an –OH in place of the –NH<sub>2</sub>, melts well below 60 °C. Which reason fits best?",
+   "stimulus": "amino-acid-structure-s1",
+   "options": [
+    "Alanine is a much heavier molecule than lactic acid",
+    "Alanine has stronger covalent bonds inside each molecule",
+    "Alanine has a long oily side chain that packs tightly with its neighbors",
+    "Alanine molecules are zwitterions, held by ionic interactions"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Full charges make a solid of small molecules behave like a salt.",
+    "options": [
+     "The two have almost the same mass, 89 and 90.",
+     "Melting separates molecules from one another. It does not break the bonds within them.",
+     "Its side chain is one CH<sub>3</sub>, and lactic acid has the same one.",
+     "Right: NH<sub>3</sub><sup>+</sup> of one attracts COO<sup>−</sup> of the next, much as in a salt."
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-structure-6",
+   "unit": "amino-acids-peptides",
+   "topic": "amino-acid-structure",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these molecules can exist as two mirror-image forms?",
+   "stimulus": "amino-acid-structure-s2",
+   "options": [
+    "J",
+    "K",
+    "L",
+    "M"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Look for four different groups. Any repeat, and the mirror image can be turned to match.",
+    "options": [
+     "Right: its carbon carries four different groups.",
+     "Two of the four groups are hydrogen, so the mirror image is the same molecule.",
+     "Two of the four groups are CH<sub>3</sub>, so the mirror image is the same molecule.",
+     "Two of the four groups are hydrogen."
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-structure-7",
+   "unit": "amino-acids-peptides",
+   "topic": "amino-acid-structure",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which molecule is not an α-amino acid?",
+   "stimulus": "amino-acid-structure-s2",
+   "options": [
+    "J",
+    "K",
+    "L",
+    "M"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The name α tells you where the amino group sits: on the carbon right beside the carboxyl group.",
+    "options": [
+     "Its amino group is on the carbon next to the carboxylate.",
+     "Two hydrogens are allowed. This is glycine.",
+     "The amino group is in the right place, although proteins do not normally contain this one.",
+     "Right: the nitrogen is one carbon further away, so this is a β-amino acid."
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-structure-8",
+   "unit": "amino-acids-peptides",
+   "topic": "amino-acid-structure",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You swap one hydrogen of K for deuterium, a heavier form of hydrogen. What happens to that carbon?",
+   "stimulus": "amino-acid-structure-s2",
+   "options": [
+    "It stays achiral, because deuterium is still a form of hydrogen",
+    "It becomes chiral, because it now has four different groups",
+    "It becomes chiral, because deuterium carries a charge",
+    "It loses its shape and becomes flat"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Four different groups make a chiral center. Even two forms of hydrogen are enough.",
+    "options": [
+     "For this rule, H and D count as different groups.",
+     "Right: COO<sup>−</sup>, NH<sub>3</sub><sup>+</sup>, H and D. Chemists use this to follow which hydrogen an enzyme takes.",
+     "Charge has nothing to do with it. Four different groups are what counts.",
+     "The carbon still has four single bonds, so it keeps its tetrahedral shape."
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-structure-9",
+   "unit": "amino-acids-peptides",
+   "topic": "amino-acid-structure",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What percent of the serine in flask 2 is the L form?",
+   "stimulus": "amino-acid-structure-s3",
+   "why": {
+    "correct": "Let the L share be <i>x</i>. Then $x - (1 - x) = 0.40$, so $x = 0.70$: 70% L and 30% D."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          1,
+          0.4
+         ]
+        },
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 40,
+      "why": "40% is the L share minus the D share. The two shares must also add to 100%."
+     },
+     {
+      "value": 30,
+      "why": "That is the share of the D form."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-structure-10",
+   "unit": "amino-acids-peptides",
+   "topic": "amino-acid-structure",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is in flask 3?",
+   "stimulus": "amino-acid-structure-s3",
+   "options": [
+    "No serine at all, because the light is not turned",
+    "Serine that has lost its chiral center in the flask",
+    "Equal amounts of the L form and the D form",
+    "Pure D-serine, which does not turn light"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Zero rotation can mean an even mixture of the two mirror images.",
+    "options": [
+     "Every flask holds 1.00 mmol of serine.",
+     "A mixture can cancel the rotation without any change to the molecules.",
+     "Right: the two rotations are equal and opposite.",
+     "Pure D-serine would read −100."
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-structure-11",
+   "unit": "amino-acids-peptides",
+   "topic": "amino-acid-structure",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An enzyme destroys L-serine and leaves D-serine alone. How many mmol of serine remain in flask 4 when the enzyme is done?",
+   "stimulus": "amino-acid-structure-s3",
+   "why": {
+    "correct": "L minus D is −0.60 and the two add to 1.00, so D is 0.80 mmol and L is 0.20 mmol. The 0.80 mmol of D stays."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        1,
+        0.6
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "mmol",
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0.2,
+      "why": "That is the L form, which the enzyme destroys."
+     },
+     {
+      "value": 0.6,
+      "why": "0.60 is the difference between D and L, not the amount of D."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-structure-12",
+   "unit": "amino-acids-peptides",
+   "topic": "amino-acid-structure",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why can the enzyme tell the two forms apart, although they have the same groups and the same bonds?",
+   "stimulus": "amino-acid-structure-s3",
+   "options": [
+    "Its own binding site is chiral, so only one form fits it well",
+    "The D form is heavier, so it moves into the pocket more slowly",
+    "The D form has no charges at the pH of the cell",
+    "The D form has its amino group on a different carbon of the chain"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Proteins are built from L-amino acids, so their pockets are handed too.",
+    "options": [
+     "Right: the groups of the wrong form point to the wrong places, as with a hand in the wrong glove.",
+     "Mirror images have exactly the same mass.",
+     "Both forms are zwitterions with the same p<i>K</i><sub>a</sub> values.",
+     "In both forms the amino group is on the α-carbon. Only the arrangement in space differs."
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-structure-13",
+   "unit": "amino-acids-peptides",
+   "topic": "amino-acid-structure",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Isoleucine has two chiral centers: the α-carbon and one carbon in its side chain. How many different stereoisomers can be built?",
+   "why": {
+    "correct": "Each center can be built in 2 ways, and the choices are independent: 2 × 2 = 4. Proteins use one of the four."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      2,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "Two is right for one chiral center. Here there are two, so multiply 2 by 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-structure-14",
+   "unit": "amino-acids-peptides",
+   "topic": "amino-acid-structure",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A free amino acid has an amino group with p<i>K</i><sub>a</sub> 9.5. Write the setup for the ratio of NH<sub>2</sub> to NH<sub>3</sub><sup>+</sup> at pH 8.9. Then give the number.",
+   "why": {
+    "correct": "$10^{pH - pK_a} = 10^{8.9 - 9.5} = 10^{-0.6} = 0.25$. There are four NH<sub>3</sub><sup>+</sup> for each NH<sub>2</sub>."
+   },
+   "setup": {
+    "answer": "10^(8.9 - 9.5)",
+    "mistakes": [
+     {
+      "expr": "10^(9.5 - 8.9)",
+      "why": "Upside down. The pH is below the pKa, so the form without the proton must be the smaller one."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "ratio",
+      "args": [
+       8.9,
+       9.5
+      ]
+     },
+     "prob": false,
+     "rel": 0.03
+    }
+   }
+  },
+  {
+   "id": "bch-amino-acid-structure-15",
+   "unit": "amino-acids-peptides",
+   "topic": "amino-acid-structure",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Finish this description of an amino acid in a protein.",
+   "why": {
+    "correct": "Glycine has a second hydrogen as its side chain, so two of its four groups are equal."
+   },
+   "specific": {
+    "frame": "The amino acid has the ___ arrangement. Its mirror image would have ___ mass. The one amino acid without a mirror image is ___.",
+    "slots": {
+     "a": {
+      "label": "Arrangement",
+      "options": [
+       "L",
+       "D"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "D-amino acids occur in some bacteria and small molecules, but ribosomes build with the L form."
+      }
+     },
+     "b": {
+      "label": "Mass",
+      "options": [
+       "the same",
+       "a smaller",
+       "a larger"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Mirror images have the same atoms and the same bonds, so the same mass.",
+       "2": "Mirror images have the same atoms and the same bonds, so the same mass."
+      }
+     },
+     "c": {
+      "label": "No mirror image",
+      "options": [
+       "glycine",
+       "alanine",
+       "proline"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Alanine has CH<sub>3</sub> as its side chain, so its α-carbon has four different groups.",
+       "2": "Its side chain loops back to the nitrogen, but the α-carbon still has four different groups."
+      }
+     }
+    },
+    "model": "The amino acid has the L arrangement. Its mirror image would have the same mass. The one amino acid without a mirror image is glycine."
+   }
+  },
+  {
+   "id": "bch-amino-acid-structure-16",
+   "unit": "amino-acids-peptides",
+   "topic": "amino-acid-structure",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A label on a bottle says that the amino acid inside is L and that it turns polarized light to the left. A student says the first fact explains the second. What is wrong with that?",
+   "options": [
+    "L-amino acids turn light to the right, so the label is wrong",
+    "D-amino acids turn polarized light and L-amino acids do not",
+    "Light is turned by the charges on the molecule and not by its arrangement",
+    "L names the arrangement in space, not the direction the light turns"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "L and D come from a comparison of shape. The direction of rotation has to be measured.",
+    "options": [
+     "Some do and some do not. The label can be correct.",
+     "Both forms do, by equal amounts in opposite directions.",
+     "A solution of an achiral ion does not turn the light. The arrangement matters.",
+     "Right: some L-amino acids turn light to the left and others to the right."
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-structure-17",
+   "unit": "amino-acids-peptides",
+   "topic": "amino-acid-structure",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about a free amino acid are right? Select all that apply.",
+   "options": [
+    "Near pH 7 it has no charged groups, because its charges cancel",
+    "Its carboxyl group is a stronger acid than acetic acid",
+    "Its L form and its D form have different p<i>K</i><sub>a</sub> values in water",
+    "Raising the pH from 7 to 12 adds a proton to its amino group"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Zero overall charge and no charges are not the same.",
+    "options": [
+     "Not right: it has two charged groups. They add up to zero, which is a different thing.",
+     "Right: 2.2 against 4.76. The nearby NH<sub>3</sub><sup>+</sup> pulls electrons away and steadies the COO<sup>−</sup>.",
+     "Not right: water is not chiral, so mirror images behave the same in it.",
+     "Not right: raising the pH takes protons off."
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-structure-18",
+   "unit": "amino-acids-peptides",
+   "topic": "amino-acid-structure",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the carboxyl group of a free amino acid lose its proton more easily than the one in acetic acid?",
+   "options": [
+    "The amino acid has more carbon atoms",
+    "The nearby NH<sub>3</sub><sup>+</sup> makes the COO<sup>−</sup> form more stable",
+    "The side chain takes the proton from the carboxyl group",
+    "The amino acid is chiral and acetic acid is not"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A p<i>K</i><sub>a</sub> depends on what sits nearby. You will use this idea again for side chains inside proteins.",
+    "options": [
+     "Longer plain acids, such as propionic acid, have p<i>K</i><sub>a</sub> values close to that of acetic acid.",
+     "Right: a positive group beside it draws electrons away and attracts the negative charge.",
+     "The effect appears in glycine too, whose side chain is just a hydrogen.",
+     "Glycine is not chiral, and its carboxyl group has a low p<i>K</i><sub>a</sub> as well."
+    ]
+   }
+  }
+ ]
+}
