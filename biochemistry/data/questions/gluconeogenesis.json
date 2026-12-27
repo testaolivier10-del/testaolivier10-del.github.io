@@ -1,0 +1,733 @@
+{
+ "stimuli": {
+  "gluconeogenesis-s1": {
+   "kind": "quantitative",
+   "title": "Labeled fuels in liver cells",
+   "text": "Liver cells make glucose from pyruvate or lactate. Each dish holds one labeled carbon. Assume that oxaloacetate goes straight to PEP.",
+   "invented": true,
+   "table": {
+    "caption": "Label in each dish (invented data for practice)",
+    "cols": [
+     "Dish",
+     "Labeled carbon"
+    ],
+    "rows": [
+     [
+      "1",
+      "CH<sub>3</sub> of pyruvate"
+     ],
+     [
+      "2",
+      "C=O of pyruvate"
+     ],
+     [
+      "3",
+      "COO<sup>−</sup> of lactate"
+     ],
+     [
+      "4",
+      "CO<sub>2</sub> (as HCO<sub>3</sub><sup>−</sup>) with plain pyruvate"
+     ]
+    ]
+   }
+  },
+  "gluconeogenesis-s2": {
+   "kind": "quantitative",
+   "title": "Enzymes in four tissues",
+   "text": "Enzyme activity was measured in extracts, in µmol per minute per gram of tissue.",
+   "invented": true,
+   "table": {
+    "caption": "Activity (invented data for practice)",
+    "cols": [
+     "Tissue",
+     "Pyruvate carboxylase",
+     "PEPCK",
+     "Fructose 1,6-bisphosphatase",
+     "Glucose 6-phosphatase"
+    ],
+    "rows": [
+     [
+      "P",
+      "7.0",
+      "6.5",
+      "14",
+      "17"
+     ],
+     [
+      "Q",
+      "6.0",
+      "7.5",
+      "13",
+      "18"
+     ],
+     [
+      "R",
+      "0.2",
+      "0.1",
+      "2.0",
+      "0"
+     ],
+     [
+      "S",
+      "0.9",
+      "0.2",
+      "0.1",
+      "0"
+     ]
+    ]
+   }
+  },
+  "gluconeogenesis-s3": {
+   "kind": "quantitative",
+   "title": "Two enzymes that face each other",
+   "text": "PFK-1 uses ATP to put a phosphate on C1 (Δ<i>G</i>′° = −14.2 kJ/mol). Fructose 1,6-bisphosphatase takes it off with water (Δ<i>G</i>′° = −16.3 kJ/mol). The table gives levels in a liver cell at 37 °C (310 K).",
+   "invented": true,
+   "table": {
+    "caption": "Levels in the cell (invented data for practice)",
+    "cols": [
+     "Compound",
+     "Concentration (mM)"
+    ],
+    "rows": [
+     [
+      "Fructose 1,6-bisphosphate",
+      "0.015"
+     ],
+     [
+      "Fructose 6-phosphate",
+      "0.020"
+     ],
+     [
+      "Phosphate",
+      "4.0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-gluconeogenesis-1",
+   "unit": "glucose-metabolism",
+   "topic": "gluconeogenesis",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which three enzymes of glycolysis does gluconeogenesis have to go around?",
+   "options": [
+    "Hexokinase, PFK-1 and pyruvate kinase",
+    "Aldolase, enolase and phosphoglycerate kinase",
+    "GAPDH, PFK-1 and aldolase",
+    "Hexokinase, triose phosphate isomerase and GAPDH"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A step with a large negative Δ<i>G</i> cannot simply be run backward. It needs a different reaction.",
+    "options": [
+     "Right: these three run far from equilibrium in cells.",
+     "These run near equilibrium and are used in both directions.",
+     "GAPDH and aldolase are shared by both pathways.",
+     "Only hexokinase in this list has to be replaced."
+    ]
+   }
+  },
+  {
+   "id": "bch-gluconeogenesis-2",
+   "unit": "glucose-metabolism",
+   "topic": "gluconeogenesis",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which carbons of glucose are labeled in dish 1?",
+   "stimulus": "gluconeogenesis-s1",
+   "options": [
+    "C3 and C4",
+    "C2 and C5",
+    "C1 and C6",
+    "C1 and C2"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Glycolysis turned C1 and C6 into the methyl group. The way back gives the same pairs.",
+    "options": [
+     "Those come from the carboxylate of pyruvate.",
+     "Those come from the C=O carbon of pyruvate.",
+     "Right: it is the glycolysis trace run in reverse.",
+     "One label for each pyruvate falls at the same place in both halves, not side by side."
+    ]
+   }
+  },
+  {
+   "id": "bch-gluconeogenesis-3",
+   "unit": "glucose-metabolism",
+   "topic": "gluconeogenesis",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In dish 4 the glucose has no label, although CO<sub>2</sub> was needed to make it. Why?",
+   "stimulus": "gluconeogenesis-s1",
+   "options": [
+    "CO<sub>2</sub> gives up its oxygen to pyruvate and keeps the carbon",
+    "The carbon that pyruvate carboxylase adds is the one PEPCK removes",
+    "Pyruvate carboxylase uses CO<sub>2</sub> as an activator, not a substrate",
+    "Glucose 6-phosphatase takes the labeled carbon off at the end"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The added carboxylate is a temporary handle. Its loss helps drive the formation of PEP.",
+    "options": [
+     "The whole CO<sub>2</sub> joins pyruvate and makes a four carbon acid.",
+     "Right: it joins for one step and leaves in the next.",
+     "It is a substrate. It becomes part of oxaloacetate.",
+     "That enzyme removes phosphate, not carbon."
+    ]
+   }
+  },
+  {
+   "id": "bch-gluconeogenesis-4",
+   "unit": "glucose-metabolism",
+   "topic": "gluconeogenesis",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In dish 3, every lactate is labeled. How many labeled carbons does each new glucose hold?",
+   "stimulus": "gluconeogenesis-s1",
+   "why": {
+    "correct": "Two lactate make one glucose, and each brings one label: 2 labeled carbons, at C3 and C4."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "Only one of the three carbons of lactate is labeled."
+     },
+     {
+      "value": 1,
+      "why": "It takes two lactate to make one glucose."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-gluconeogenesis-5",
+   "unit": "glucose-metabolism",
+   "topic": "gluconeogenesis",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which tissues could release glucose into the blood?",
+   "stimulus": "gluconeogenesis-s2",
+   "options": [
+    "Tissue P alone",
+    "Tissues P, Q and R",
+    "Tissues R and S",
+    "Tissues P and Q"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In people these are the liver and the cortex of the kidney.",
+    "options": [
+     "Q has all four enzymes at similar levels.",
+     "R has no glucose 6-phosphatase, so its sugar phosphates stay inside.",
+     "Neither of them has glucose 6-phosphatase.",
+     "Right: only they can take the last phosphate off."
+    ]
+   }
+  },
+  {
+   "id": "bch-gluconeogenesis-6",
+   "unit": "glucose-metabolism",
+   "topic": "gluconeogenesis",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Tissue R turns some lactate into fructose 1,6-bisphosphate and then fructose 6-phosphate. What can it do with the result?",
+   "stimulus": "gluconeogenesis-s2",
+   "options": [
+    "Store it as glycogen or burn it, but not export it",
+    "Send it out as glucose 6-phosphate through a transporter",
+    "Turn it into free glucose with hexokinase running backward",
+    "Release it as free fructose into the blood"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Muscle is like this. It looks after itself and does not feed the blood with glucose.",
+    "options": [
+     "Right: without glucose 6-phosphatase the phosphate stays on and keeps the sugar in.",
+     "Glucose transporters do not carry sugar phosphates.",
+     "That would need a very high ratio of ADP to ATP.",
+     "No step here makes free fructose."
+    ]
+   }
+  },
+  {
+   "id": "bch-gluconeogenesis-7",
+   "unit": "glucose-metabolism",
+   "topic": "gluconeogenesis",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "PEPCK works on two substrate molecules for each glucose. If it were the only limit in tissue P, how many µmol of glucose could one gram make each minute?",
+   "stimulus": "gluconeogenesis-s2",
+   "why": {
+    "correct": "Two PEP are needed for each glucose: $\\frac{6.5}{2} = 3.25$ µmol each minute."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      6.5,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "µmol/min",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 6.5,
+      "why": "That is the PEP made. Each glucose needs two."
+     },
+     {
+      "value": 13,
+      "why": "Divide by 2. Do not multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-gluconeogenesis-8",
+   "unit": "glucose-metabolism",
+   "topic": "gluconeogenesis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the actual Δ<i>G</i> of the phosphatase reaction in this cell?",
+   "stimulus": "gluconeogenesis-s3",
+   "why": {
+    "correct": "$Q = \\frac{(2.0 \\times 10^{-5})(4.0 \\times 10^{-3})}{1.5 \\times 10^{-5}} = 5.3 \\times 10^{-3}$. $\\Delta G = -16.3 + (2.58)\\ln(5.3 \\times 10^{-3}) = -29.8$ kJ/mol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "dG",
+     "args": [
+      -16.3,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2e-05,
+          0.004
+         ]
+        },
+        1.5e-05
+       ]
+      },
+      310
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "dG",
+       "args": [
+        -16.3,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.02,
+            4
+           ]
+          },
+          0.015
+         ]
+        },
+        310
+       ]
+      },
+      "why": "That leaves the numbers in mM. <i>Q</i> has one extra concentration on top, so use M."
+     },
+     {
+      "value": -16.3,
+      "why": "That is the standard value. Add the term for real concentrations."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-gluconeogenesis-9",
+   "unit": "glucose-metabolism",
+   "topic": "gluconeogenesis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "If both enzymes act on the same molecule, one after the other, what is the total Δ<i>G</i>′°?",
+   "stimulus": "gluconeogenesis-s3",
+   "why": {
+    "correct": "$-14.2 - 16.3 = -30.5$ kJ/mol. That is the value for splitting ATP, which is all that has happened."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      -14.2,
+      -16.3
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": -2.1,
+      "why": "The second reaction is not the first one in reverse. Add the two values."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-gluconeogenesis-10",
+   "unit": "glucose-metabolism",
+   "topic": "gluconeogenesis",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the phosphatase step not make ATP, although it undoes a step that used one?",
+   "stimulus": "gluconeogenesis-s3",
+   "options": [
+    "It does make ATP, but another enzyme uses it at once",
+    "Fructose 1,6-bisphosphate holds no energy in its phosphates",
+    "Its phosphate gives less energy than making ATP needs",
+    "The liver has too little ADP to accept a phosphate"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Splitting with water lets the step run in the direction of glucose. That is the price of a one way path.",
+    "options": [
+     "No ATP forms. Water takes the phosphate.",
+     "It can still release free energy. The amount is too small to make ATP.",
+     "Right: −16.3 against the +30.5 kJ/mol that making ATP costs.",
+     "The limit is energy, not the amount of ADP."
+    ]
+   }
+  },
+  {
+   "id": "bch-gluconeogenesis-11",
+   "unit": "glucose-metabolism",
+   "topic": "gluconeogenesis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many high-energy phosphates (ATP and GTP together) does it take to make one glucose from two pyruvate?",
+   "why": {
+    "correct": "Two ATP at pyruvate carboxylase, two GTP at PEPCK, two ATP at phosphoglycerate kinase: 6."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      2,
+      2,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "Phosphoglycerate kinase runs backward here and uses two more."
+     },
+     {
+      "value": 3,
+      "why": "Double it: one glucose needs two pyruvate."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-gluconeogenesis-12",
+   "unit": "glucose-metabolism",
+   "topic": "gluconeogenesis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Glycerol joins as DHAP. Glycerol kinase uses one ATP, and then a dehydrogenase makes one NADH. How many ATP does it take to make one glucose from glycerol?",
+   "why": {
+    "correct": "Two glycerol are needed, with one ATP each: 2. Glycerol joins above the steps that cost the most."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "That is the cost from pyruvate. Glycerol skips pyruvate carboxylase, PEPCK and phosphoglycerate kinase."
+     },
+     {
+      "value": 1,
+      "why": "One glucose needs two glycerol."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-gluconeogenesis-13",
+   "unit": "glucose-metabolism",
+   "topic": "gluconeogenesis",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Muscle makes 40 lactate from glucose, and the liver turns them all back into glucose. Write the setup for the net high-energy phosphates lost by the body. Then give the number.",
+   "why": {
+    "correct": "40 lactate is 20 glucose. The liver spends 6 for each and muscle gained 2: $120 - 40 = 80$."
+   },
+   "setup": {
+    "answer": "40 / 2 * 6 - 40 / 2 * 2",
+    "mistakes": [
+     {
+      "expr": "40 * 6 - 40 * 2",
+      "why": "Two lactate make one glucose, so halve the 40 first."
+     },
+     {
+      "expr": "40 / 2 * 6 + 40 / 2 * 2",
+      "why": "Muscle gained its 2 ATP, so they are taken away from the cost."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           40,
+           2
+          ]
+         },
+         6
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           40,
+           2
+          ]
+         },
+         2
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.5
+    }
+   }
+  },
+  {
+   "id": "bch-gluconeogenesis-14",
+   "unit": "glucose-metabolism",
+   "topic": "gluconeogenesis",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Breaking down alcohol fills the liver cytosol with NADH. Someone who drinks a lot without eating can get very low blood glucose. How does the NADH help cause this?",
+   "options": [
+    "NADH turns off glucose 6-phosphatase in the liver",
+    "High NADH pushes pyruvate toward lactate",
+    "NADH uses up the ATP that gluconeogenesis needs",
+    "High NADH makes the red blood cells use up much more glucose"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Lactate, glycerol and some amino acids all need NAD<sup>+</sup> on their way in. With food, the gut still supplies glucose, so the effect shows after a fast.",
+    "options": [
+     "That enzyme does not respond to NADH.",
+     "Right: lactate dehydrogenase runs toward lactate, so little pyruvate is left to carboxylate.",
+     "NADH does not consume ATP.",
+     "The effect is in the liver, on the supply."
+    ]
+   }
+  },
+  {
+   "id": "bch-gluconeogenesis-15",
+   "unit": "glucose-metabolism",
+   "topic": "gluconeogenesis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Pyruvate kinase has a Δ<i>G</i>′° of −31.4 kJ/mol. In a cell with 10 times more ATP than ADP, how high could the ratio of PEP to pyruvate get by running this enzyme backward at 25 °C? Answer in units of 10<sup>−5</sup>.",
+   "why": {
+    "correct": "$K_{eq} = e^{31.4/2.479} = 3.2 \\times 10^5$. $\\frac{[PEP]}{[pyruvate]} = \\frac{10}{3.2 \\times 10^5} = 3.2 \\times 10^{-5}$. Far too little PEP to build glucose from."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        10,
+        {
+         "fn": "keq",
+         "args": [
+          -31.4
+         ]
+        }
+       ]
+      },
+      100000.0
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          0.1,
+          {
+           "fn": "keq",
+           "args": [
+            -31.4
+           ]
+          }
+         ]
+        },
+        100000.0
+       ]
+      },
+      "why": "More ATP pushes the reaction backward, so multiply by 10."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-gluconeogenesis-16",
+   "unit": "glucose-metabolism",
+   "topic": "gluconeogenesis",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A liver cell turns lactate into glucose. Put these molecules in the order in which they are made.",
+   "options": [
+    "Pyruvate",
+    "Oxaloacetate",
+    "PEP",
+    "Fructose 1,6-bisphosphate",
+    "Fructose 6-phosphate",
+    "Glucose 6-phosphate"
+   ],
+   "why": {
+    "correct": "Lactate dehydrogenase, pyruvate carboxylase, PEPCK, the shared steps, fructose 1,6-bisphosphatase and the isomerase act in that order. Glucose 6-phosphatase comes last."
+   }
+  },
+  {
+   "id": "bch-gluconeogenesis-17",
+   "unit": "glucose-metabolism",
+   "topic": "gluconeogenesis",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A child is born without working fructose 1,6-bisphosphatase in the liver. Blood glucose is falling after a fast. Which of these, given by mouth, could the liver still turn into glucose?",
+   "options": [
+    "Glycerol",
+    "Lactate",
+    "Galactose",
+    "Amino acids from protein"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ask where each fuel joins. Only those above the block can still reach glucose.",
+    "options": [
+     "It joins as DHAP, below the missing enzyme.",
+     "It joins as pyruvate, far below the missing enzyme.",
+     "Right: it joins as glucose 6-phosphate, above the missing enzyme.",
+     "They join as pyruvate or oxaloacetate, below the missing enzyme."
+    ]
+   }
+  },
+  {
+   "id": "bch-gluconeogenesis-18",
+   "unit": "glucose-metabolism",
+   "topic": "gluconeogenesis",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about gluconeogenesis are right? Select all that apply.",
+   "options": [
+    "It is glycolysis with the ten steps run backward",
+    "It uses NADH at the GAPDH step",
+    "Muscle uses it to feed glucose to the blood",
+    "Part of it takes place in mitochondria"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Seven steps are shared. Four new enzymes replace three old ones.",
+    "options": [
+     "Not right: three of the steps are replaced.",
+     "Right: two for each glucose, the reverse of glycolysis.",
+     "Not right: muscle has no glucose 6-phosphatase.",
+     "Right: pyruvate carboxylase is there, so pyruvate has to go in first."
+    ]
+   }
+  }
+ ]
+}
