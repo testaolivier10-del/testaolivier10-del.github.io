@@ -1,0 +1,801 @@
+{
+ "stimuli": {
+  "heat-killing-kinetics-s1": {
+   "kind": "quantitative",
+   "title": "Heating a broth culture",
+   "text": "A lab holds a culture at 60 °C, takes samples, and counts the living cells.",
+   "invented": true,
+   "table": {
+    "caption": "Survivors at 60 °C (invented data for practice)",
+    "cols": [
+     "Time at 60 °C (min)",
+     "CFU per mL"
+    ],
+    "rows": [
+     [
+      "0",
+      "3.0 × 10<sup>6</sup>"
+     ],
+     [
+      "2",
+      "3.0 × 10<sup>5</sup>"
+     ],
+     [
+      "4",
+      "3.0 × 10<sup>4</sup>"
+     ],
+     [
+      "6",
+      "3.0 × 10<sup>3</sup>"
+     ]
+    ]
+   }
+  },
+  "heat-killing-kinetics-s2": {
+   "kind": "quantitative",
+   "title": "Two batches of the same soup",
+   "text": "Two kettles of soup are heated at 65 °C, where the bacterium of concern has a D value of 1.5 minutes. The kitchen wants the average to end at 1 CFU per mL or lower.",
+   "invented": true,
+   "table": {
+    "caption": "Bacteria before heating (invented data for practice)",
+    "cols": [
+     "Batch",
+     "CFU per mL before heating"
+    ],
+    "rows": [
+     [
+      "Made from washed vegetables",
+      "1.0 × 10<sup>3</sup>"
+     ],
+     [
+      "Made from unwashed vegetables",
+      "1.0 × 10<sup>7</sup>"
+     ]
+    ]
+   }
+  },
+  "heat-killing-kinetics-s3": {
+   "kind": "quantitative",
+   "title": "The same bacterium at three temperatures",
+   "text": "A lab measures D values for one bacterium in milk.",
+   "invented": true,
+   "table": {
+    "caption": "D values in milk (invented data for practice)",
+    "cols": [
+     "Temperature (°C)",
+     "D value (min)"
+    ],
+    "rows": [
+     [
+      "60",
+      "8.0"
+     ],
+     [
+      "66",
+      "0.80"
+     ],
+     [
+      "72",
+      "0.080"
+     ]
+    ]
+   }
+  },
+  "heat-killing-kinetics-s4": {
+   "kind": "quantitative",
+   "title": "Canning green beans",
+   "text": "Endospores of <i>Clostridium botulinum</i> can survive boiling and later grow in a sealed can of low-acid food. Canners aim for 12 log reductions of them.",
+   "source": "Rounded values widely used in the canning industry (D at 121 °C 0.21 min, z 10 °C)",
+   "table": {
+    "caption": "Rounded values used in canning",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "D value at 121 °C",
+      "0.21 min"
+     ],
+     [
+      "z value",
+      "10 °C"
+     ],
+     [
+      "Goal",
+      "12 log reductions"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-heat-killing-kinetics-1",
+   "unit": "controlling-microbes",
+   "topic": "heat-killing-kinetics",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a D value of 3 minutes at 65 °C mean?",
+   "options": [
+    "The culture is sterile after 3 minutes at 65 °C",
+    "Half of the living cells die within 3 minutes at 65 °C",
+    "Nine of every ten living cells die in 3 minutes at 65 °C",
+    "Killing begins after a delay of 3 minutes at 65 °C"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A D value always comes with a temperature and a species. Change either one and it changes.",
+    "options": [
+     "A tenth of them are still alive then. Another 3 minutes leaves a tenth of those.",
+     "That would be a halving time. A D value is about a tenfold drop.",
+     "Right: one tenth is left after each 3 minutes.",
+     "Killing goes on from the start. The D value is a rate, not a delay."
+    ]
+   }
+  },
+  {
+   "id": "mbi-heat-killing-kinetics-2",
+   "unit": "controlling-microbes",
+   "topic": "heat-killing-kinetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the D value at 60 °C, in minutes?",
+   "stimulus": "heat-killing-kinetics-s1",
+   "why": {
+    "correct": "The count fell 1,000 times in 6 minutes. That is 3 tenfold drops, so each takes 2 minutes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "dValue",
+     "args": [
+      6,
+      3000000.0,
+      3000.0
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "In 6 minutes the count fell 1,000 times, not 10 times."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-heat-killing-kinetics-3",
+   "unit": "controlling-microbes",
+   "topic": "heat-killing-kinetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "If the pattern continues, how many CFU per mL are left after 10 minutes?",
+   "stimulus": "heat-killing-kinetics-s1",
+   "why": {
+    "correct": "Ten minutes is 5 D values: $3.0 \\times 10^6 \\times 10^{-5} = 30$ CFU per mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "survivors",
+     "args": [
+      3000000.0,
+      10,
+      2
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 300,
+      "why": "That is 4 tenfold drops, which take 8 minutes. Ten minutes is 5 of them."
+     },
+     {
+      "value": 0,
+      "why": "Each D value leaves a tenth, so the number gets small. It does not reach zero on a schedule."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-heat-killing-kinetics-4",
+   "unit": "controlling-microbes",
+   "topic": "heat-killing-kinetics",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does the number of cells killed from 0 to 2 minutes compare with the number killed from 4 to 6 minutes?",
+   "stimulus": "heat-killing-kinetics-s1",
+   "options": [
+    "The two numbers are the same, because the D value is constant",
+    "Ten times as many died in the earlier stretch",
+    "More died from 4 to 6 minutes, because the heat builds up",
+    "A hundred times as many died in the earlier stretch"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Heat kills a constant fraction, not a constant number. The more cells there are, the more die each minute.",
+    "options": [
+     "The fraction killed is the same. The number is not.",
+     "Two D values passed between those stretches, so the ratio is 100.",
+     "The temperature was held at 60 °C, and fewer cells were left to kill.",
+     "Right: 2.7 × 10<sup>6</sup> per mL against 2.7 × 10<sup>4</sup>."
+    ]
+   }
+  },
+  {
+   "id": "mbi-heat-killing-kinetics-5",
+   "unit": "controlling-microbes",
+   "topic": "heat-killing-kinetics",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which graph of these data is a straight line?",
+   "stimulus": "heat-killing-kinetics-s1",
+   "options": [
+    "The log of the CFU against time",
+    "The CFU against time",
+    "The CFU against the log of time",
+    "The CFU killed so far against time"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It is the mirror image of steady growth, where the log of the number rises in a straight line.",
+    "options": [
+     "Right: each 2 minutes takes away one unit of the log, which is the same step every time.",
+     "That line drops steeply and then flattens, because each step is a tenth of the one before.",
+     "The log belongs on the count, which falls by a constant factor.",
+     "That total rises fast and then hardly at all."
+    ]
+   }
+  },
+  {
+   "id": "mbi-heat-killing-kinetics-6",
+   "unit": "controlling-microbes",
+   "topic": "heat-killing-kinetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many log reductions does the unwashed batch need to reach 1 CFU per mL?",
+   "stimulus": "heat-killing-kinetics-s2",
+   "why": {
+    "correct": "From 10<sup>7</sup> to 10<sup>0</sup> is 7 tenfold drops."
+   },
+   "numeric": {
+    "from": {
+     "fn": "log10",
+     "args": [
+      10000000.0
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "Six drops leave 10 CFU per mL. One more brings it to 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-heat-killing-kinetics-7",
+   "unit": "controlling-microbes",
+   "topic": "heat-killing-kinetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many minutes at 65 °C does the unwashed batch need?",
+   "stimulus": "heat-killing-kinetics-s2",
+   "why": {
+    "correct": "7 log reductions × 1.5 minutes = 10.5 minutes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1.5,
+      {
+       "fn": "log10",
+       "args": [
+        10000000.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1.5,
+        3
+       ]
+      },
+      "why": "That is the time for the washed batch, which needs only 3 log reductions."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        7,
+        1.5
+       ]
+      },
+      "why": "Each log reduction takes 1.5 minutes, so multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-heat-killing-kinetics-8",
+   "unit": "controlling-microbes",
+   "topic": "heat-killing-kinetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The cook heats both batches for just 4.5 minutes. How many CFU per mL are left in the unwashed batch? You may type it as 2e5.",
+   "stimulus": "heat-killing-kinetics-s2",
+   "why": {
+    "correct": "4.5 minutes is 3 D values: $10^7 \\times 10^{-3} = 10^4$ CFU per mL. The washed batch is down to 1."
+   },
+   "numeric": {
+    "from": {
+     "fn": "survivors",
+     "args": [
+      10000000.0,
+      4.5,
+      1.5
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "That is the washed batch. This one began with 10,000 times as many."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-heat-killing-kinetics-9",
+   "unit": "controlling-microbes",
+   "topic": "heat-killing-kinetics",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does washing the vegetables change?",
+   "stimulus": "heat-killing-kinetics-s2",
+   "options": [
+    "The D value of the bacterium at 65 °C",
+    "The number of cells the heat has to deal with",
+    "The number of log reductions made in each minute",
+    "The temperature at which the cells begin to die"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Heating time depends on two things: how fast the cells die, and how many you start with.",
+    "options": [
+     "The D value depends on the species, the food and the temperature. Washing changes none of them.",
+     "Right: 4 log reductions happen before the soup is even heated, which saves 6 minutes.",
+     "That is set by the D value, which is the same in both kettles.",
+     "Washing removes cells. It does not make the ones that stay more sensitive."
+    ]
+   }
+  },
+  {
+   "id": "mbi-heat-killing-kinetics-10",
+   "unit": "controlling-microbes",
+   "topic": "heat-killing-kinetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the z value of this bacterium, in °C?",
+   "stimulus": "heat-killing-kinetics-s3",
+   "why": {
+    "correct": "The D value falls 10 times for each 6 °C: from 8.0 to 0.80, and from 0.80 to 0.080."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        72,
+        60
+       ]
+      },
+      {
+       "fn": "log10",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          8,
+          0.08
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "Over 12 °C the D value falls 100 times. The z value is for a 10 times change."
+     },
+     {
+      "value": 7.2,
+      "why": "Do not subtract the D values. Ask how many degrees make the D value 10 times shorter."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-heat-killing-kinetics-11",
+   "unit": "controlling-microbes",
+   "topic": "heat-killing-kinetics",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the time that gives 5 log reductions at 66 °C, in minutes. Then give the number.",
+   "stimulus": "heat-killing-kinetics-s3",
+   "why": {
+    "correct": "Each log reduction takes one D value: 5 × 0.80 = 4.0 minutes."
+   },
+   "setup": {
+    "answer": "5 * 0.80",
+    "mistakes": [
+     {
+      "expr": "5 * 8.0",
+      "why": "That is the D value at 60 °C. The question is about 66 °C."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       5,
+       0.8
+      ]
+     },
+     "prob": false,
+     "unit": "min",
+     "askUnit": false,
+     "tol": 0.03
+    }
+   }
+  },
+  {
+   "id": "mbi-heat-killing-kinetics-12",
+   "unit": "controlling-microbes",
+   "topic": "heat-killing-kinetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Estimate the D value at 63 °C, in minutes.",
+   "stimulus": "heat-killing-kinetics-s3",
+   "why": {
+    "correct": "63 °C is 3 °C above 60, which is half of a z value. $8.0 \\times 10^{-3/6} = \\frac{8.0}{3.16} = 2.5$ minutes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      8,
+      {
+       "fn": "pow",
+       "args": [
+        10,
+        {
+         "fn": "div",
+         "args": [
+          -3,
+          6
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 4.4,
+      "why": "You took the middle of 8.0 and 0.80. The D value changes by a factor, not by equal steps."
+     },
+     {
+      "value": 4,
+      "why": "Half a z value divides by the square root of 10, about 3.2. It does not divide by 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-heat-killing-kinetics-13",
+   "unit": "controlling-microbes",
+   "topic": "heat-killing-kinetics",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A dairy moves from 66 °C to 72 °C and wants the same number of log reductions. How should the holding time change?",
+   "stimulus": "heat-killing-kinetics-s3",
+   "options": [
+    "It should stay the same, because the bacterium is the same",
+    "It can be cut in half",
+    "It can be cut to a tenth",
+    "It should be made 10 times longer"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A small rise in temperature saves a lot of time. That is why milk is now mostly heated hotter and for seconds.",
+    "options": [
+     "The D value dropped, so the old time would now kill far more than needed and cook the milk.",
+     "The rise is one full z value. That is a factor of 10, not 2.",
+     "Right: 6 °C is one z value, so each log reduction takes a tenth of the time.",
+     "Hotter milk kills faster, so less time is needed."
+    ]
+   }
+  },
+  {
+   "id": "mbi-heat-killing-kinetics-14",
+   "unit": "controlling-microbes",
+   "topic": "heat-killing-kinetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many minutes at 121 °C, all the way to the center of the can, give 12 log reductions?",
+   "stimulus": "heat-killing-kinetics-s4",
+   "why": {
+    "correct": "12 × 0.21 = 2.52 minutes. Real processes add a margin."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      12,
+      0.21
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 0.21,
+      "why": "That gives one log reduction. The goal is 12."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-heat-killing-kinetics-15",
+   "unit": "controlling-microbes",
+   "topic": "heat-killing-kinetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A pressure canner reaches just 111 °C. How many minutes are needed there for the same goal?",
+   "stimulus": "heat-killing-kinetics-s4",
+   "why": {
+    "correct": "111 °C is one z value lower, so the D value is 10 times longer, 2.1 minutes. Then 12 × 2.1 = 25.2 minutes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      12,
+      {
+       "fn": "mul",
+       "args": [
+        0.21,
+        {
+         "fn": "pow",
+         "args": [
+          10,
+          {
+           "fn": "div",
+           "args": [
+            10,
+            10
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 2.52,
+      "why": "That is the time at 121 °C. The endospores die 10 times more slowly at 111 °C."
+     },
+     {
+      "value": 0.252,
+      "why": "Cooler means slower killing, so the time goes up."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-heat-killing-kinetics-16",
+   "unit": "controlling-microbes",
+   "topic": "heat-killing-kinetics",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose a can starts with 1,000 endospores. What does a 12 log reduction mean for it?",
+   "stimulus": "heat-killing-kinetics-s4",
+   "options": [
+    "It holds 1,000 − 12 = 988 endospores at the end",
+    "It is certain to hold zero endospores",
+    "It holds about one billion dead endospores",
+    "About 1 can in a billion like it would hold a survivor"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Once the expected number drops below 1, read it as a chance.",
+    "options": [
+     "A log reduction divides by 10. It does not subtract.",
+     "The chance of a survivor is tiny, but the method gives a chance, not a guarantee.",
+     "It started with 1,000, so no more than 1,000 can die.",
+     "Right: 10<sup>3</sup> × 10<sup>−12</sup> is 10<sup>−9</sup> survivors per can on average."
+    ]
+   }
+  },
+  {
+   "id": "mbi-heat-killing-kinetics-17",
+   "unit": "controlling-microbes",
+   "topic": "heat-killing-kinetics",
+   "type": "specific",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A treatment lowers a count from 5.0 × 10<sup>7</sup> to 5.0 × 10<sup>3</sup> CFU per gram in 12 minutes. Complete the statement.",
+   "why": {
+    "correct": "The number of log reductions is also the number of nines in the percentage."
+   },
+   "specific": {
+    "frame": "This is ___ log reductions, so ___ of the cells are dead and the D value is ___.",
+    "slots": {
+     "a": {
+      "label": "Log reductions",
+      "options": [
+       "4",
+       "5",
+       "10,000"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "From 10<sup>7</sup> to 10<sup>3</sup> is 7 − 3 steps of ten.",
+       "2": "That is the factor. Its log is the number of log reductions."
+      }
+     },
+     "b": {
+      "label": "Killed",
+      "options": [
+       "99.99%",
+       "99.9%",
+       "40%"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is 3 log reductions.",
+       "2": "Count nines: each log reduction adds one."
+      }
+     },
+     "c": {
+      "label": "D value",
+      "options": [
+       "3 minutes",
+       "12 minutes",
+       "48 minutes"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "12 minutes gave 4 tenfold drops.",
+       "2": "Divide the time by the number of drops."
+      }
+     }
+    },
+    "model": "This is 4 log reductions, so 99.99% of the cells are dead and the D value is 3 minutes."
+   }
+  },
+  {
+   "id": "mbi-heat-killing-kinetics-18",
+   "unit": "controlling-microbes",
+   "topic": "heat-killing-kinetics",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The same bacterium at the same temperature shows a longer D value in peanut butter than in broth. Which reasons fit? Select all that apply.",
+   "options": [
+    "There is little water in peanut butter, and dry proteins resist heat better",
+    "There are more bacteria per gram in the peanut butter",
+    "Fat and particles around the cells protect them",
+    "The heat was applied for a longer time to the peanut butter"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "A D value measured in broth can be badly wrong for a dry or fatty food.",
+    "options": [
+     "Right: water helps heat to unfold proteins.",
+     "Not right: the starting number changes the total time, not the time for a tenfold drop.",
+     "Right: the food itself changes how fast cells die, so D values are measured in the food.",
+     "Not right: the D value is a rate. It does not depend on how long the experiment ran."
+    ]
+   }
+  },
+  {
+   "id": "mbi-heat-killing-kinetics-19",
+   "unit": "controlling-microbes",
+   "topic": "heat-killing-kinetics",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A death curve is straight for 6 log reductions and then flattens, with about 10 CFU per mL lasting much longer than expected. What is a reasonable explanation?",
+   "options": [
+    "A few cells are more resistant, or are shielded inside clumps",
+    "The living cells have started to divide at the killing temperature",
+    "The D value was measured in the wrong unit",
+    "Dead cells are being counted as colonies"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The straight line is a good model, not a law. Safety margins exist because of tails like this.",
+    "options": [
+     "Right: once the ordinary cells are gone, the tougher few set the slope.",
+     "At a temperature that kills nearly all of them, growth is very unlikely.",
+     "A unit changes the numbers on the axis. It does not bend the line.",
+     "A dead cell cannot form a colony."
+    ]
+   }
+  }
+ ]
+}

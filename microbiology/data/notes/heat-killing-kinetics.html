@@ -1,0 +1,58 @@
+<p>Put a flask with a million bacteria in a 60 °C water bath and count the living cells every few minutes. They don't all die at once. After 4 minutes 100,000 are left. After 8 minutes, 10,000. After 12 minutes, 1,000. Each 4 minutes takes away nine of every ten cells that were still alive.</p>
+
+<h2>A constant fraction dies</h2>
+<p>Heat works by chance. In any one minute each cell has a certain chance of losing a protein or a membrane it can't do without. So the same <i>fraction</i> dies in each equal stretch of time, and the <i>number</i> that dies keeps shrinking.</p>
+<figure id="fig-dots" data-fig="d-value-tenfold-steps"><figcaption>Each step is one D value. The first kills 900 cells and the third kills 9.</figcaption></figure>
+<p>The time for one tenfold drop is the <b>D value</b>, or decimal reduction time. A tenfold drop is also called one <b>log reduction</b>, because the log of the number falls by 1. Counting logs is the same as counting nines:</p>
+<table class="compare">
+<thead><tr><th>Log reductions</th><th>Killed</th><th>Left of 1,000,000 cells</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>90%</td><td>100,000</td></tr>
+<tr><td>2</td><td>99%</td><td>10,000</td></tr>
+<tr><td>3</td><td>99.9%</td><td>1,000</td></tr>
+<tr><td>6</td><td>99.9999%</td><td>1</td></tr>
+</tbody>
+</table>
+
+<h2>Two formulas</h2>
+<p>$$D = \frac{t}{\log(N_0 / N)} \qquad N = N_0 \times 10^{-t/D}$$</p>
+<p>Here <i>N</i><sub>0</sub> is the number of living cells at the start, <i>N</i> is the number left, and <i>t</i> is the time. The first formula says: time divided by the number of tenfold drops.</p>
+<div class="worked">
+<p><b>Worked problem: finding D.</b> At 58 °C a count falls from 8.0 × 10<sup>5</sup> to 2.0 × 10<sup>3</sup> CFU per mL in 13 minutes. What is the D value?</p>
+<p><b>1. How many times fewer?</b> $\frac{8.0 \times 10^5}{2.0 \times 10^3} = 400$.</p>
+<p><b>2. How many tenfold drops?</b> log 400 = 2.60. That makes sense, since 400 lies between 100 and 1,000.</p>
+<p><b>3. Divide the time:</b> 13 / 2.60 = 5.0 minutes at 58 °C.</p>
+</div>
+
+<h2>The starting number matters</h2>
+<div class="worked">
+<p><b>Worked problem: how long to heat.</b> A 500 mL bottle of juice holds 2,000 CFU per mL. At the process temperature D is 0.5 minutes. How long should it be heated so that just 1 bottle in 1,000 has a survivor?</p>
+<p><b>1. Cells in the whole bottle:</b> 500 × 2,000 = 1,000,000, or 10<sup>6</sup>.</p>
+<p><b>2. Target:</b> 1 survivor in 1,000 bottles is 10<sup>−3</sup> per bottle.</p>
+<p><b>3. Log reductions:</b> from 10<sup>6</sup> down to 10<sup>−3</sup> is 9.</p>
+<p><b>4. Time:</b> 9 × 0.5 = 4.5 minutes.</p>
+<p>A number below 1 can't mean part of a cell. Read it as a chance.</p>
+</div>
+<p>If the juice had started 100 times cleaner, 7 log reductions would have done the job. This is why washing comes before heating, and why a large, dirty load takes longer than a small, clean one.</p>
+
+<h2>What temperature does to D</h2>
+<p>A few degrees make a big difference. Plot survivors on a log scale to get a <b>death curve</b>, and compare two temperatures.</p>
+<figure id="fig-curves" data-fig="death-curve-two-temperatures"><figcaption>The dashed step marks one D value at 60 °C: 4 minutes across and one power of ten down.</figcaption></figure>
+<p>The <b>z value</b> is the rise in temperature that makes D 10 times shorter. For many bacteria and endospores it is somewhere around 5 to 10 °C. If D is 2 minutes at 60 °C and z is 7 °C, then D is 0.2 minutes at 67 °C and 20 minutes at 53 °C.</p>
+<p>To keep the two apart, look at the units. D is a time at one temperature. z is a number of degrees.</p>
+
+<h2>Canned food: the 12D process</h2>
+<p><i>Clostridium botulinum</i> makes a dangerous toxin, and its endospores survive boiling. In a sealed can of low-acid food, such as beans or meat, they could germinate and grow without oxygen. Canners therefore heat the coldest point of the can long enough for 12 log reductions of these endospores. With D of about 0.21 minutes at 121 °C, that is 12 × 0.21, or about 2.5 minutes. This is called a <b>12D process</b>.</p>
+<p>Foods with a pH of 4.6 or lower, such as most fruit, do not need it. <i>C. botulinum</i> doesn't grow in them, so milder heat is enough.</p>
+
+<h2>When the line is not straight</h2>
+<p>Real curves can start with a flat shoulder, while cells take damage or clumps break up. They can also end with a tail, when a few tough or shielded cells hang on. The food matters too. Cells in dry or fatty food are harder to kill, so D values have to be measured in the food itself.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Treating D as the time that kills everything.</b> It leaves a tenth.</li>
+<li><b>Subtracting.</b> Each D divides by 10.</li>
+<li><b>Mixing up D and z.</b> Minutes against degrees.</li>
+<li><b>Averaging D values between two temperatures.</b> D changes by factors, so work with powers of ten.</li>
+<li><b>Forgetting the volume.</b> A count per mL is not a count per bottle.</li>
+</ul>

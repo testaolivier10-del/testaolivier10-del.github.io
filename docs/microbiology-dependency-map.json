@@ -1140,7 +1140,9 @@
    "sugar",
    "blood",
    "microscope",
-   "population"
+   "population",
+   "yeast",
+   "mold"
   ]
  },
  "concepts": [
@@ -2259,6 +2261,65 @@
    ],
    "taughtIn": "bacterial-respiration",
    "dependsOn": []
+  },
+  {
+   "id": "fermentation",
+   "term": "fermentation",
+   "aliases": [],
+   "taughtIn": "microbial-fermentation",
+   "dependsOn": []
+  },
+  {
+   "id": "substrate-level-phosphorylation",
+   "term": "substrate-level phosphorylation",
+   "aliases": [],
+   "taughtIn": "microbial-fermentation",
+   "dependsOn": []
+  },
+  {
+   "id": "lactic-acid-fermentation",
+   "term": "lactic acid fermentation",
+   "aliases": [
+    "homolactic",
+    "heterolactic"
+   ],
+   "taughtIn": "microbial-fermentation",
+   "dependsOn": [
+    "fermentation"
+   ]
+  },
+  {
+   "id": "ethanol-fermentation",
+   "term": "ethanol fermentation",
+   "aliases": [
+    "alcoholic fermentation"
+   ],
+   "taughtIn": "microbial-fermentation",
+   "dependsOn": [
+    "fermentation"
+   ]
+  },
+  {
+   "id": "mixed-acid-fermentation",
+   "term": "mixed acid fermentation",
+   "aliases": [
+    "mixed-acid"
+   ],
+   "taughtIn": "microbial-fermentation",
+   "dependsOn": [
+    "fermentation"
+   ]
+  },
+  {
+   "id": "butanediol-fermentation",
+   "term": "butanediol fermentation",
+   "aliases": [
+    "acetoin"
+   ],
+   "taughtIn": "microbial-fermentation",
+   "dependsOn": [
+    "fermentation"
+   ]
   },
   {
    "id": "binary-fission",
@@ -3723,6 +3784,52 @@
    "dependsOn": [
     "conjunctivitis"
    ]
+  },
+  {
+   "id": "pharyngitis",
+   "term": "pharyngitis",
+   "aliases": [
+    "strep throat"
+   ],
+   "taughtIn": "respiratory-infections",
+   "dependsOn": []
+  },
+  {
+   "id": "latent-tuberculosis-infection",
+   "term": "latent tuberculosis infection",
+   "aliases": [
+    "inactive TB",
+    "latent TB"
+   ],
+   "taughtIn": "respiratory-infections",
+   "dependsOn": []
+  },
+  {
+   "id": "granuloma",
+   "term": "granuloma",
+   "aliases": [
+    "granulomas"
+   ],
+   "taughtIn": "respiratory-infections",
+   "dependsOn": []
+  },
+  {
+   "id": "interferon-gamma-release-assay",
+   "term": "interferon-gamma release assay",
+   "aliases": [
+    "IGRA"
+   ],
+   "taughtIn": "respiratory-infections",
+   "dependsOn": [
+    "latent-tuberculosis-infection"
+   ]
+  },
+  {
+   "id": "paroxysmal-stage",
+   "term": "paroxysmal stage",
+   "aliases": [],
+   "taughtIn": "respiratory-infections",
+   "dependsOn": []
   }
  ],
  "circularDependencies": []
