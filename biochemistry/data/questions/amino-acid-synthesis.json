@@ -1,0 +1,667 @@
+{
+ "stimuli": {
+  "amino-acid-synthesis-s1": {
+   "kind": "quantitative",
+   "title": "A root nodule at work",
+   "text": "Bacteria in the roots of a clover plant fix nitrogen. For each N<sub>2</sub>, nitrogenase uses 8 electrons and 16 ATP. Two of the electrons go to protons and make H<sub>2</sub>.",
+   "invented": true,
+   "table": {
+    "caption": "One nodule sample (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "N<sub>2</sub> fixed",
+      "3.0 µmol per hour"
+     ],
+     [
+      "Electrons for each N<sub>2</sub>",
+      "8"
+     ],
+     [
+      "ATP for each N<sub>2</sub>",
+      "16"
+     ],
+     [
+      "NH<sub>3</sub> from each N<sub>2</sub>",
+      "2"
+     ]
+    ]
+   }
+  },
+  "amino-acid-synthesis-s2": {
+   "kind": "quantitative",
+   "title": "Turning off a shared first step",
+   "text": "A bacterium makes phenylalanine, tyrosine and tryptophan along paths that share their first step. It has three forms of the enzyme for that step. The total activity is measured with each end product.",
+   "invented": true,
+   "table": {
+    "caption": "Activity in a cell extract (invented data for practice)",
+    "cols": [
+     "Added",
+     "Total activity of the first step (%)"
+    ],
+    "rows": [
+     [
+      "Nothing",
+      "100"
+     ],
+     [
+      "Phenylalanine",
+      "45"
+     ],
+     [
+      "Tyrosine",
+      "70"
+     ],
+     [
+      "Tryptophan",
+      "90"
+     ],
+     [
+      "All three",
+      "5"
+     ]
+    ]
+   }
+  },
+  "amino-acid-synthesis-s3": {
+   "kind": "quantitative",
+   "title": "High homocysteine, three causes",
+   "text": "Blood is taken from four adults. Methylmalonic acid rises when the mutase that uses vitamin B<sub>12</sub> cannot work.",
+   "invented": true,
+   "table": {
+    "caption": "Blood tests (invented data for practice)",
+    "cols": [
+     "Person",
+     "Homocysteine (µM)",
+     "Methylmalonic acid (µM)",
+     "Methionine (µM)"
+    ],
+    "rows": [
+     [
+      "Healthy",
+      "9",
+      "0.2",
+      "28"
+     ],
+     [
+      "P",
+      "48",
+      "0.2",
+      "17"
+     ],
+     [
+      "Q",
+      "52",
+      "3.1",
+      "16"
+     ],
+     [
+      "R",
+      "160",
+      "0.2",
+      "90"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-amino-acid-synthesis-1",
+   "unit": "nitrogen-metabolism",
+   "topic": "amino-acid-synthesis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much ATP does the sample use in an hour, in µmol?",
+   "stimulus": "amino-acid-synthesis-s1",
+   "why": {
+    "correct": "$3.0 \\times 16 = 48$ µmol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3.0,
+      16
+     ]
+    },
+    "prob": false,
+    "unit": "µmol",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 24,
+      "why": "That is 8 for each N2, the number of electrons. ATP is 16 for each N2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-synthesis-2",
+   "unit": "nitrogen-metabolism",
+   "topic": "amino-acid-synthesis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the electrons is spent on H<sub>2</sub> and not on NH<sub>3</sub>?",
+   "stimulus": "amino-acid-synthesis-s1",
+   "why": {
+    "correct": "2 of every 8 electrons: 25%. The other 6 turn one N<sub>2</sub> into two NH<sub>3</sub>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        2,
+        8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          2,
+          6
+         ]
+        }
+       ]
+      },
+      "why": "Divide by all 8 electrons, not by the 6 that go to nitrogen."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-synthesis-3",
+   "unit": "nitrogen-metabolism",
+   "topic": "amino-acid-synthesis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How much ATP is spent for each NH<sub>3</sub>?",
+   "stimulus": "amino-acid-synthesis-s1",
+   "why": {
+    "correct": "16 ATP give 2 NH<sub>3</sub>, so 8 for each. The electrons cost fuel as well."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      16,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "ATP",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 16,
+      "why": "That is for one N2, which gives two NH3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-synthesis-4",
+   "unit": "nitrogen-metabolism",
+   "topic": "amino-acid-synthesis",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The nodule is pink because it is full of a plant protein much like myoglobin. What is its job?",
+   "stimulus": "amino-acid-synthesis-s1",
+   "options": [
+    "It carries N<sub>2</sub> from the air into the root",
+    "It gives electrons to nitrogenase",
+    "It holds O<sub>2</sub> so that very little is free",
+    "It stores the ammonia until the plant needs it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The protein is called leghemoglobin. It delivers O<sub>2</sub> to respiration while keeping the free level very low.",
+    "options": [
+     "N<sub>2</sub> diffuses in by itself.",
+     "Other proteins do that. This one binds O<sub>2</sub>.",
+     "Right: O<sub>2</sub> destroys nitrogenase, but the bacteria need some to make ATP.",
+     "Ammonia is joined to glutamate at once."
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-synthesis-5",
+   "unit": "nitrogen-metabolism",
+   "topic": "amino-acid-synthesis",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "If each form is fully blocked by one end product, what percent of the total activity belongs to the form that tyrosine controls?",
+   "stimulus": "amino-acid-synthesis-s2",
+   "why": {
+    "correct": "Tyrosine takes the activity from 100% to 70%, so its form accounts for 30%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      100,
+      70
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 70,
+      "why": "That is the activity that is left when tyrosine is added."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-synthesis-6",
+   "unit": "nitrogen-metabolism",
+   "topic": "amino-acid-synthesis",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the numbers say about how the three forms act together?",
+   "stimulus": "amino-acid-synthesis-s2",
+   "options": [
+    "Their losses add up: 55, 30 and 10 make 95",
+    "One end product is enough to block the three forms",
+    "The three end products cancel each other out",
+    "The third end product turns the first two forms back on"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "If the forms are independent, their losses add.",
+    "options": [
+     "Right: each end product blocks its own form and leaves the others alone.",
+     "Each one alone leaves 45% or more.",
+     "Together they leave only 5%.",
+     "Activity with all three is the lowest in the table."
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-synthesis-7",
+   "unit": "nitrogen-metabolism",
+   "topic": "amino-acid-synthesis",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 3,
+   "q": "A mutant has a form of the phenylalanine-controlled enzyme that no longer binds phenylalanine. It is grown with plenty of all three amino acids. What happens?",
+   "stimulus": "amino-acid-synthesis-s2",
+   "options": [
+    "It stops making the three amino acids in this family",
+    "It makes too little phenylalanine to grow",
+    "It behaves just like the unchanged bacterium does",
+    "It keeps feeding the shared path"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Changes like this are used in industry to make bacteria release an amino acid.",
+    "options": [
+     "The mutant form is still active, because nothing turns it off.",
+     "It is given phenylalanine, and it can also make it.",
+     "The unchanged one shuts off about 95% of the first step.",
+     "Right: about 55% of the first step stays on although it is not needed."
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-synthesis-8",
+   "unit": "nitrogen-metabolism",
+   "topic": "amino-acid-synthesis",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does person Q most likely lack?",
+   "stimulus": "amino-acid-synthesis-s3",
+   "options": [
+    "Folate",
+    "Vitamin B<sub>12</sub>",
+    "Vitamin B<sub>6</sub>",
+    "Methionine"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Vitamin B<sub>12</sub> serves methionine synthase and methylmalonyl-CoA mutase. Folate serves only the first.",
+    "options": [
+     "Folate is not needed by the mutase, so methylmalonic acid would be normal.",
+     "Right: two enzymes use it. Both of their substrates are high.",
+     "That would slow the path to cysteine, and methylmalonic acid would be normal.",
+     "Low methionine is a result here. It does not raise methylmalonic acid."
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-synthesis-9",
+   "unit": "nitrogen-metabolism",
+   "topic": "amino-acid-synthesis",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Person R has high homocysteine and also high methionine. Where is the block?",
+   "stimulus": "amino-acid-synthesis-s3",
+   "options": [
+    "Between homocysteine and methionine",
+    "Between methionine and S-adenosylmethionine",
+    "Between homocysteine and cysteine",
+    "Between serine and glycine"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This path uses vitamin B<sub>6</sub>. Some people with this condition improve with large doses of it.",
+    "options": [
+     "Then methionine would be low, as in P and Q.",
+     "Then homocysteine would be low.",
+     "Right: homocysteine cannot leave by that path, so more of it is turned back into methionine.",
+     "That would lower one-carbon units and methionine."
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-synthesis-10",
+   "unit": "nitrogen-metabolism",
+   "topic": "amino-acid-synthesis",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Person Q is treated with folate alone. The anemia gets better. Why is this risky?",
+   "stimulus": "amino-acid-synthesis-s3",
+   "options": [
+    "Nerve damage can go on without a warning sign",
+    "Folate destroys the last of the B<sub>12</sub> in the liver",
+    "Folate makes methylmalonic acid rise to a toxic level",
+    "The anemia comes back as soon as folate is stopped"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Doctors check B<sub>12</sub> before they give high doses of folate.",
+    "options": [
+     "Right: folate gets around the block in making DNA, but not the lack of B<sub>12</sub> in the nervous system.",
+     "Folate does not break B<sub>12</sub> down.",
+     "That level depends on B<sub>12</sub>, not on folate.",
+     "The main worry is damage that goes on while folate is being taken."
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-synthesis-11",
+   "unit": "nitrogen-metabolism",
+   "topic": "amino-acid-synthesis",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Follow one CH<sub>3</sub> group. Put the steps in order.",
+   "options": [
+    "Serine gives a carbon to tetrahydrofolate",
+    "The carbon is reduced to a CH<sub>3</sub> group on folate",
+    "Methionine synthase passes the CH<sub>3</sub> to homocysteine",
+    "Methionine takes adenosine from ATP",
+    "S-adenosylmethionine gives the CH<sub>3</sub> to its target"
+   ],
+   "why": {
+    "correct": "Folate loads the carbon, B<sub>12</sub> helps to hand it over, and S-adenosylmethionine delivers it."
+   }
+  },
+  {
+   "id": "bch-amino-acid-synthesis-12",
+   "unit": "nitrogen-metabolism",
+   "topic": "amino-acid-synthesis",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which of these amino acids can a healthy adult make?",
+   "options": [
+    "Lysine",
+    "Tryptophan",
+    "Valine",
+    "Alanine"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Those that we can make are mostly a few steps from glycolysis or the citric acid cycle.",
+    "options": [
+     "Lysine is essential.",
+     "Tryptophan is essential.",
+     "All three branched amino acids are essential.",
+     "Right: one transamination of pyruvate makes it."
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-synthesis-13",
+   "unit": "nitrogen-metabolism",
+   "topic": "amino-acid-synthesis",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which amino acids are made from 3-phosphoglycerate? Select all that apply.",
+   "options": [
+    "Serine",
+    "Aspartate",
+    "Glycine",
+    "Proline"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Serine comes first. Glycine and the carbon skeleton of cysteine come from serine.",
+    "options": [
+     "Right: it is oxidized, given an amino group, and freed of its phosphate.",
+     "Not right: it comes from oxaloacetate.",
+     "Right: serine gives a carbon to folate and becomes glycine.",
+     "Not right: it comes from glutamate."
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-synthesis-14",
+   "unit": "nitrogen-metabolism",
+   "topic": "amino-acid-synthesis",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A weed killer blocks an enzyme that plants and bacteria need to make the rings of phenylalanine, tyrosine and tryptophan. Why do animals not have this target?",
+   "options": [
+    "Animals break the weed killer down at once",
+    "Animals get these rings from food",
+    "Animals have a stronger form of the same enzyme",
+    "Animals use folate to make the rings in place of it"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is how glyphosate works. Whether it has other effects on health is studied separately.",
+    "options": [
+     "The point is that the enzyme is missing, not that the compound is broken down.",
+     "Right: they have no such pathway, so there is no enzyme to block.",
+     "Animals have no form of it.",
+     "Folate carries single carbons and does not build these rings."
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-synthesis-15",
+   "unit": "nitrogen-metabolism",
+   "topic": "amino-acid-synthesis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "An adult needs about 30 mg of lysine per kg each day. Bread protein holds about 27 mg of lysine per g. How many g of bread protein would cover the lysine of a 72 kg adult?",
+   "why": {
+    "correct": "$30 \\times 72 = 2160$ mg of lysine a day. $\\frac{2160}{27} = 80$ g of protein. Beans hold more than twice as much lysine for each gram, so a mix needs less."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        30,
+        72
+       ]
+      },
+      27
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        30,
+        27
+       ]
+      },
+      "why": "That is for 1 kg of body mass. Multiply by 72."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-synthesis-16",
+   "unit": "nitrogen-metabolism",
+   "topic": "amino-acid-synthesis",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An experiment gives cells <sup>15</sup>N ammonium. Which two compounds should carry the label first?",
+   "options": [
+    "Lysine and leucine, both essential",
+    "Urea and uric acid, both waste",
+    "Glutamate and glutamine",
+    "Serine and glycine"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Glutamate gives amino groups by transamination. Glutamine gives its side-chain nitrogen to many other reactions.",
+    "options": [
+     "Animal cells do not make these.",
+     "These are end products, and most cells do not make urea.",
+     "Right: nearly all ammonium enters through these two.",
+     "They receive nitrogen later, from glutamate."
+    ]
+   }
+  },
+  {
+   "id": "bch-amino-acid-synthesis-17",
+   "unit": "nitrogen-metabolism",
+   "topic": "amino-acid-synthesis",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Count each pair of electrons as 2.5 ATP. Write the setup for the full price of fixing one N<sub>2</sub>, in ATP equivalents: ATP first, then electrons. Then give the number.",
+   "why": {
+    "correct": "8 electrons are 4 pairs: $16 + 4 \\times 2.5 = 26$."
+   },
+   "setup": {
+    "answer": "16 + 8 / 2 * 2.5",
+    "mistakes": [
+     {
+      "expr": "16 + 8 * 2.5",
+      "why": "Electrons are counted in pairs, as in NADH. 8 electrons make 4 pairs."
+     },
+     {
+      "expr": "16 + 6 / 2 * 2.5",
+      "why": "Count all 8 electrons, with the 2 that go to hydrogen gas."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       16,
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           8,
+           2
+          ]
+         },
+         2.5
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.2
+    }
+   }
+  },
+  {
+   "id": "bch-amino-acid-synthesis-18",
+   "unit": "nitrogen-metabolism",
+   "topic": "amino-acid-synthesis",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a person who lacks vitamin B<sub>12</sub>, which form of folate builds up in cells?",
+   "options": [
+    "The CH<sub>3</sub> form",
+    "The CH<sub>2</sub> form",
+    "The form with no carbon",
+    "The form taken in food"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is the methyl trap. Folate is there, but in a form that the cell cannot use.",
+    "options": [
+     "Right: methionine synthase is the only enzyme that takes this CH<sub>3</sub> off, and it needs B<sub>12</sub>.",
+     "This form can still be reduced further, so it does not collect.",
+     "This form becomes scarce, since folate is not set free.",
+     "Food folate is changed as it is absorbed and used."
+    ]
+   }
+  }
+ ]
+}
