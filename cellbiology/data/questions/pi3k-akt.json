@@ -1,0 +1,655 @@
+{
+ "stimuli": {
+  "pi3k-akt-s1": {
+   "kind": "quantitative",
+   "title": "A glowing landing gear",
+   "text": "A PH domain that binds PIP<sub>3</sub> is joined to GFP. In living cells, the brightness at the membrane is divided by the brightness in the cytosol.",
+   "invented": true,
+   "table": {
+    "caption": "Where the PH domain sits (invented data for practice)",
+    "cols": [
+     "Cells",
+     "Membrane / cytosol"
+    ],
+    "rows": [
+     [
+      "No insulin",
+      "1.0"
+     ],
+     [
+      "Insulin",
+      "3.2"
+     ],
+     [
+      "Insulin + PI3K blocker",
+      "1.1"
+     ],
+     [
+      "Insulin, PH domain with one changed amino acid",
+      "1.0"
+     ],
+     [
+      "No PTEN, no insulin",
+      "2.9"
+     ],
+     [
+      "No PTEN, no insulin, + PI3K blocker",
+      "1.2"
+     ]
+    ]
+   }
+  },
+  "pi3k-akt-s2": {
+   "kind": "quantitative",
+   "title": "Two readings of one path",
+   "text": "Akt with phosphates (P-Akt) shows that the upper part of the path is on. S6 kinase with phosphates (P-S6K) shows that mTORC1 is on. Values are percent of the insulin lane.",
+   "invented": true,
+   "table": {
+    "caption": "Two blots (invented data for practice)",
+    "cols": [
+     "Cells",
+     "P-Akt",
+     "P-S6K"
+    ],
+    "rows": [
+     [
+      "No insulin",
+      "5",
+      "8"
+     ],
+     [
+      "Insulin",
+      "100",
+      "100"
+     ],
+     [
+      "Insulin + PI3K blocker",
+      "6",
+      "10"
+     ],
+     [
+      "Insulin + rapamycin",
+      "112",
+      "3"
+     ],
+     [
+      "Insulin, no amino acids",
+      "97",
+      "12"
+     ],
+     [
+      "No TSC complex, no insulin",
+      "4",
+      "96"
+     ],
+     [
+      "No TSC complex, no insulin, + PI3K blocker",
+      "5",
+      "93"
+     ]
+    ]
+   }
+  },
+  "pi3k-akt-s3": {
+   "kind": "quantitative",
+   "title": "Sugar gates",
+   "text": "Fat cells hold about 400,000 copies of the glucose transporter GLUT4, most of them on vesicles inside. An antibody that binds outside the cell counts those at the surface.",
+   "invented": true,
+   "table": {
+    "caption": "GLUT4 and glucose uptake (invented data for practice)",
+    "cols": [
+     "Cells",
+     "GLUT4 at the surface (%)",
+     "Glucose uptake (units)"
+    ],
+    "rows": [
+     [
+      "No insulin",
+      "5",
+      "10"
+     ],
+     [
+      "Insulin",
+      "45",
+      "90"
+     ],
+     [
+      "Insulin + Akt blocker",
+      "8",
+      "16"
+     ],
+     [
+      "Akt that is always on, no insulin",
+      "40",
+      "80"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-pi3k-akt-1",
+   "unit": "cell-signaling",
+   "topic": "pi3k-akt",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does PI3K do?",
+   "options": [
+    "It adds phosphates to tyrosines on the insulin receptor",
+    "It cuts PIP<sub>2</sub> in two pieces and releases IP<sub>3</sub>",
+    "It takes a phosphate off PIP<sub>3</sub> and gives PIP<sub>2</sub>",
+    "It adds a phosphate to PIP<sub>2</sub> and gives PIP<sub>3</sub>"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "IP<sub>3</sub> is a small molecule that floats away. PIP<sub>3</sub> is a lipid that stays in the membrane. Do not mix them up.",
+    "options": [
+     "The receptor does that itself. It is a tyrosine kinase.",
+     "Phospholipase C does that.",
+     "That is the job of PTEN.",
+     "Right: it is a kinase that works on a lipid."
+    ]
+   }
+  },
+  {
+   "id": "cel-pi3k-akt-2",
+   "unit": "cell-signaling",
+   "topic": "pi3k-akt",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does a rise from 1.0 to 3.2 tell you?",
+   "stimulus": "pi3k-akt-s1",
+   "options": [
+    "More PH domains sit at the membrane, because PIP<sub>3</sub> is there",
+    "More PH domains are made, because insulin turns on their gene",
+    "More GFP glows, because insulin changes its color",
+    "More insulin sits at the membrane, because its receptor is there"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A ratio of two places in the same cell does not depend on how much probe the cell made.",
+    "options": [
+     "Right: the probe follows its lipid.",
+     "More probe would brighten the cytosol as well, and the ratio would stay near 1.",
+     "A change in GFP itself would affect membrane and cytosol alike.",
+     "Insulin carries no GFP in this test."
+    ]
+   }
+  },
+  {
+   "id": "cel-pi3k-akt-3",
+   "unit": "cell-signaling",
+   "topic": "pi3k-akt",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the changed PH domain for?",
+   "stimulus": "pi3k-akt-s1",
+   "options": [
+    "It shows that insulin really reached the cells that carry the probe",
+    "It shows how bright the cells are without GFP",
+    "It shows that the move depends on binding the lipid",
+    "It shows that PI3K is needed for the move"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One changed amino acid removes one ability and leaves the rest of the probe as it was.",
+    "options": [
+     "That needs a probe that can respond, and this one cannot.",
+     "The changed probe carries GFP as well.",
+     "Right: the same protein, unable to hold PIP<sub>3</sub>, stays in the cytosol.",
+     "The row with the PI3K blocker shows that."
+    ]
+   }
+  },
+  {
+   "id": "cel-pi3k-akt-4",
+   "unit": "cell-signaling",
+   "topic": "pi3k-akt",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why is the membrane bright in cells without PTEN, even with no insulin?",
+   "stimulus": "pi3k-akt-s1",
+   "options": [
+    "PI3K has become many times faster than it is in cells with normal PTEN",
+    "PI3K works slowly at rest, and nothing removes what it makes",
+    "PTEN normally makes PIP<sub>2</sub> out of nothing",
+    "The PH domain binds PTEN when PIP<sub>3</sub> is missing"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The level of anything depends on the tap and on the drain. Here the drain is closed.",
+    "options": [
+     "Nothing in the table says so, and losing the brake is enough to explain it.",
+     "Right: the last row shows that the PIP<sub>3</sub> still comes from PI3K.",
+     "PTEN makes PIP<sub>2</sub> from PIP<sub>3</sub>.",
+     "There is no PTEN in these cells."
+    ]
+   }
+  },
+  {
+   "id": "cel-pi3k-akt-5",
+   "unit": "cell-signaling",
+   "topic": "pi3k-akt",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cell has extra copies of the PTEN gene and makes much more PTEN. What do you expect after insulin?",
+   "stimulus": "pi3k-akt-s1",
+   "options": [
+    "A ratio above 3.2, because more PTEN makes more PIP<sub>3</sub>",
+    "A ratio of 3.2 as before, because PTEN works while there is no insulin",
+    "A ratio of 1.0 at first, and then a slow rise above 3.2",
+    "A ratio between 1.0 and 3.2, because PIP<sub>3</sub> is removed faster"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "More drain, same tap: a lower level.",
+    "options": [
+     "PTEN removes PIP<sub>3</sub>.",
+     "PTEN works in both cases. Insulin just makes PI3K win.",
+     "More brake would not lead to a higher level.",
+     "Right: PI3K makes as much as before, and less of it stays."
+    ]
+   }
+  },
+  {
+   "id": "cel-pi3k-akt-6",
+   "unit": "cell-signaling",
+   "topic": "pi3k-akt",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Where in the path does rapamycin act?",
+   "stimulus": "pi3k-akt-s2",
+   "options": [
+    "Above Akt, since P-S6K is lost",
+    "Below Akt, since P-Akt stays and P-S6K is lost",
+    "On Akt, since both readings are lost",
+    "Below S6 kinase, since the P-Akt reading is not lowered"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The first reading that goes dark tells you where the block sits: just above it.",
+    "options": [
+     "Then P-Akt would fall too, and it stays high.",
+     "Right: the upper reading is fine and the lower one is gone.",
+     "P-Akt is 112%.",
+     "Then P-S6K would still be high."
+    ]
+   }
+  },
+  {
+   "id": "cel-pi3k-akt-7",
+   "unit": "cell-signaling",
+   "topic": "pi3k-akt",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the row \"insulin, no amino acids\" show about mTORC1?",
+   "stimulus": "pi3k-akt-s2",
+   "options": [
+    "It needs amino acids, and insulin is not important",
+    "It needs insulin, and amino acids are not important",
+    "It needs both insulin and amino acids to be active",
+    "It needs either insulin or amino acids to be active"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "That makes sense for a switch that starts growth: permission <i>and</i> building material.",
+    "options": [
+     "The first row shows that insulin matters: without it, P-S6K is 8%.",
+     "With insulin and no amino acids, P-S6K is only 12%.",
+     "Right: leaving out either one gives a low reading.",
+     "Then insulin alone would be enough."
+    ]
+   }
+  },
+  {
+   "id": "cel-pi3k-akt-8",
+   "unit": "cell-signaling",
+   "topic": "pi3k-akt",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Cells without the TSC complex have active mTORC1 with no insulin, even when PI3K is blocked. What does this say about the normal job of the TSC complex?",
+   "stimulus": "pi3k-akt-s2",
+   "options": [
+    "It holds mTORC1 back, and it acts below PI3K",
+    "It turns mTORC1 on, and it does so somewhere below PI3K",
+    "It holds PI3K back, and it acts above Akt",
+    "It turns Akt on, and it acts above mTORC1"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "If losing a protein switches something on, the protein was a brake.",
+    "options": [
+     "Right: remove it, and mTORC1 no longer waits for the signal from above.",
+     "Then removing it would lower P-S6K.",
+     "Then P-Akt would be high without it, and it is 4%.",
+     "P-Akt is as low as in normal cells without insulin."
+    ]
+   }
+  },
+  {
+   "id": "cel-pi3k-akt-9",
+   "unit": "cell-signaling",
+   "topic": "pi3k-akt",
+   "type": "specific",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Use the table to complete the chain.",
+   "stimulus": "pi3k-akt-s2",
+   "why": {
+    "correct": "Stopping a brake is a common way to say \"go\"."
+   },
+   "specific": {
+    "frame": "Insulin turns on PI3K, and PI3K leads to active ___. This kinase switches ___ the TSC complex. The TSC complex can then no longer hold back ___.",
+    "slots": {
+     "a": {
+      "label": "Next kinase",
+      "options": [
+       "Akt",
+       "S6 kinase"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the last reading in the table. It comes after mTORC1."
+      }
+     },
+     "b": {
+      "label": "Switches",
+      "options": [
+       "off",
+       "on"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Then insulin would strengthen the brake on mTORC1."
+      }
+     },
+     "c": {
+      "label": "Now free",
+      "options": [
+       "mTORC1",
+       "PI3K"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "PI3K lies at the start of the chain."
+      }
+     }
+    },
+    "model": "Insulin turns on PI3K, and PI3K leads to active Akt. This kinase switches off the TSC complex. The TSC complex can then no longer hold back mTORC1."
+   }
+  },
+  {
+   "id": "cel-pi3k-akt-10",
+   "unit": "cell-signaling",
+   "topic": "pi3k-akt",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person has a tumor whose cells have lost the TSC complex. Which drug is more likely to lower P-S6K in these cells?",
+   "stimulus": "pi3k-akt-s2",
+   "options": [
+    "A PI3K blocker, because it stops the path at its start",
+    "An insulin receptor blocker, because insulin starts the path",
+    "Either one, because both drugs lie on the same path",
+    "Rapamycin, because it acts below the fault"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Drugs of this type are in fact used for growths in people with tuberous sclerosis, who are born with a faulty TSC gene.",
+    "options": [
+     "The last row shows 93% with the blocker.",
+     "mTORC1 is active here with no insulin at all.",
+     "Where on the path matters: above or below the fault.",
+     "Right: the block has to come after the missing brake."
+    ]
+   }
+  },
+  {
+   "id": "cel-pi3k-akt-11",
+   "unit": "cell-signaling",
+   "topic": "pi3k-akt",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many copies of GLUT4 does insulin add to the surface of a cell?",
+   "stimulus": "pi3k-akt-s3",
+   "why": {
+    "correct": "The share rises from 5% to 45%, by 40 points: $400000 \\times 0.40 = 160{,}000$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      400000,
+      {
+       "fn": "sub",
+       "args": [
+        0.45,
+        0.05
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.01,
+    "mistakes": [
+     {
+      "value": 180000,
+      "why": "That is the number at the surface after insulin. Take away the 20,000 that were there before."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-pi3k-akt-12",
+   "unit": "cell-signaling",
+   "topic": "pi3k-akt",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Does insulin also make each transporter work faster?",
+   "stimulus": "pi3k-akt-s3",
+   "options": [
+    "Yes, since uptake rises ninefold with insulin",
+    "No, since uptake and surface GLUT4 rise by the same factor",
+    "Yes, since Akt adds phosphates to GLUT4 and speeds up each copy",
+    "No, since uptake stays the same with insulin"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Divide uptake by the number of gates. If the result stays the same, the gates did not change.",
+    "options": [
+     "The number at the surface also rises ninefold.",
+     "Right: 2 units for each percent at the surface, with or without insulin.",
+     "The table has no data on phosphates.",
+     "Uptake goes from 10 to 90 units."
+    ]
+   }
+  },
+  {
+   "id": "cel-pi3k-akt-13",
+   "unit": "cell-signaling",
+   "topic": "pi3k-akt",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the last row add to the row above it?",
+   "stimulus": "pi3k-akt-s3",
+   "options": [
+    "That insulin is needed for Akt to have an effect",
+    "That the Akt blocker also blocks the glucose transporter at the cell surface",
+    "That active Akt is enough, while the blocker shows that it is needed",
+    "That GLUT4 is made faster when Akt is on"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Take it away to test \"needed\". Switch it on alone to test \"enough\".",
+    "options": [
+     "Here Akt works without insulin.",
+     "A changed Akt does not test the blocker.",
+     "Right: \"needed\" and \"enough\" are two claims, and each has its own test.",
+     "The count is of GLUT4 at the surface, as a share of the total."
+    ]
+   }
+  },
+  {
+   "id": "cel-pi3k-akt-14",
+   "unit": "cell-signaling",
+   "topic": "pi3k-akt",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Growing cells given rapamycin end up with a diameter of 13.5 µm in place of 15.0 µm. By what percent is their volume smaller?",
+   "why": {
+    "correct": "Volume goes with the cube of the diameter: $\\left(\\frac{13.5}{15.0}\\right)^3 = 0.90^3 = 0.73$, so the volume is 27% smaller."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "pow",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            13.5,
+            15
+           ]
+          },
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "That is the change in diameter. Cube the ratio to get volume."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-pi3k-akt-15",
+   "unit": "cell-signaling",
+   "topic": "pi3k-akt",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "PI3K makes 900 PIP<sub>3</sub> molecules per second in a patch of membrane, and PTEN removes 15% of those present each second. Write the setup for the steady number. Then give the number.",
+   "why": {
+    "correct": "At the steady level, made equals removed: $900 = 0.15 \\times N$, so $N = 6000$."
+   },
+   "setup": {
+    "answer": "900 / 0.15",
+    "mistakes": [
+     {
+      "expr": "900 * 0.15 * 1",
+      "why": "Set \"made\" equal to \"removed\" and solve for the number that is present."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       900,
+       0.15
+      ]
+     },
+     "prob": false,
+     "rel": 0.01
+    }
+   }
+  },
+  {
+   "id": "cel-pi3k-akt-16",
+   "unit": "cell-signaling",
+   "topic": "pi3k-akt",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why do cells often survive poorly when the PI3K path is blocked, even with plenty of food around them?",
+   "options": [
+    "Akt normally holds back proteins that lead to cell death",
+    "Akt normally makes most of the ATP that the cell needs to live",
+    "PI3K normally pumps sodium ions out of the cell",
+    "PI3K normally keeps the membrane from leaking"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Growth factors say three things at once: grow, divide and stay alive.",
+    "options": [
+     "Right: survival is a signal too, and without it many cells take themselves apart.",
+     "Akt uses ATP to add phosphates. It does not make it.",
+     "A separate pump does that.",
+     "PIP<sub>3</sub> is a rare signal lipid. The membrane holds without it."
+    ]
+   }
+  },
+  {
+   "id": "cel-pi3k-akt-17",
+   "unit": "cell-signaling",
+   "topic": "pi3k-akt",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which changes would raise P-Akt in cells without insulin? Select all that apply.",
+   "options": [
+    "A PI3K that is stuck in its active form",
+    "An Akt that has lost its PH domain",
+    "The loss of PTEN",
+    "The loss of the TSC complex"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Changes above Akt raise P-Akt. Changes below it do not.",
+    "options": [
+     "Right: PIP<sub>3</sub> is made without a signal.",
+     "Not right: it could not land at the membrane, where it is turned on.",
+     "Right: PIP<sub>3</sub> builds up.",
+     "Not right: that turns on mTORC1, further down. The table shows P-Akt at 4%."
+    ]
+   }
+  }
+ ]
+}

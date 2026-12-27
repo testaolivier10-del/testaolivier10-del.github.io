@@ -1,0 +1,57 @@
+<p>After a meal, insulin tells your muscle and fat cells to take in sugar, build protein and stop breaking themselves down. All of that runs through one lipid that makes up a tiny part of the cell membrane and exists for minutes.</p>
+
+<h2>A mark on the membrane</h2>
+<p>An active insulin or growth factor receptor attracts <b>PI3K</b>, a kinase that works on a lipid. It adds a phosphate to PIP<sub>2</sub>, a lipid of the inner leaflet, and makes <b>PIP<sub>3</sub></b>. The new lipid stays in the membrane and serves as a landing site for proteins with a <b>PH domain</b>.</p>
+<p><b>PTEN</b> takes the phosphate off again. So the amount of PIP<sub>3</sub> depends on two enzymes, one that writes and one that erases.</p>
+<figure id="fig-membrane" data-fig="pi3k-akt-membrane"><figcaption>Akt is in the cytosol all the time. Landing at the membrane brings it together with the kinases that turn it on.</figcaption></figure>
+<p>How do you see something so short-lived? Join a PH domain to GFP. In resting cells the glow is spread out. After insulin it moves to the edge within a minute or so. A PH domain that cannot bind the lipid is the control. If that one moved as well, the glow would not be a measure of PIP<sub>3</sub>.</p>
+
+<h2>Akt and its orders</h2>
+<p><b>Akt</b> needs two phosphates to be fully active, and both are added at the membrane by other kinases. Then it acts on many proteins:</p>
+<ul>
+<li><b>Sugar.</b> Vesicles that carry the glucose transporter GLUT4 fuse with the membrane in muscle and fat cells.</li>
+<li><b>Growth.</b> The <b>TSC complex</b> is switched off, and that frees mTORC1.</li>
+<li><b>Survival.</b> Proteins that lead to cell death are held back.</li>
+</ul>
+<div class="worked">
+<p><b>Worked problem: count the gates.</b> A muscle cell has 300,000 GLUT4. Without insulin 4% are at the surface, and the cell takes up 12 units of glucose. With insulin 30% are at the surface, and it takes up 90 units. How many copies move? Does each copy work faster?</p>
+<p><b>1. Before:</b> $300000 \times 0.04 = 12000$ copies.</p>
+<p><b>2. After:</b> $300000 \times 0.30 = 90000$ copies, so 78,000 have moved.</p>
+<p><b>3. Uptake per copy:</b> $\frac{12}{12000} = 0.0010$ before and $\frac{90}{90000} = 0.0010$ after.</p>
+<p><b>4. Conclude.</b> The number of gates explains the whole change. No single gate got faster.</p>
+</div>
+
+<h2>mTORC1: grow, if you can afford it</h2>
+<p><b>mTORC1</b> is a kinase complex. When it is active, ribosomes work faster, more lipid is made, and autophagy is turned down. Growing without material would be fatal, so mTORC1 asks two questions. Is there a growth signal? Are there amino acids?</p>
+<figure id="fig-mtorc1" data-fig="pi3k-akt-mtorc1"><figcaption>Amino acids bring mTORC1 to the surface of the lysosome, where it can be turned on. The growth signal takes away its brake.</figcaption></figure>
+<p>The left arm of the figure has two blocks in a row. Akt blocks the TSC complex, and the TSC complex blocks mTORC1. Two blocks in a row add up to "on". (Between TSC and mTORC1 sits a small GTP switch called Rheb. The TSC complex is its GAP.)</p>
+<p><b>Rapamycin</b> blocks mTORC1. Doctors use it and close relatives to keep the immune system from attacking a new kidney, and against some tumors.</p>
+
+<h2>Reading two blots at once</h2>
+<table class="compare">
+<thead><tr><th>P-Akt</th><th>P-S6K (read-out of mTORC1)</th><th>Where to look</th></tr></thead>
+<tbody>
+<tr><th>Low</th><td>Low</td><td>At or above Akt: signal, receptor, PI3K, too much PTEN</td></tr>
+<tr><th>High</th><td>Low</td><td>Between the two: rapamycin, or no amino acids</td></tr>
+<tr><th>Low</th><td>High</td><td>A lost brake below Akt, such as the TSC complex</td></tr>
+<tr><th>High</th><td>High</td><td>The whole path is on: insulin, or no PTEN</td></tr>
+</tbody>
+</table>
+<div class="worked">
+<p><b>Worked problem: diagnose a cell line.</b> A tumor cell line, kept without growth factor, has high P-Akt and high P-S6K. A PI3K blocker lowers both. The PI3K gene is normal. What is a likely fault, and how would you test it?</p>
+<p><b>1. Read the blots.</b> High and high without a signal: the fault is at or above Akt.</p>
+<p><b>2. Use the drug.</b> The blocker works, so the fault is not below PI3K. PIP<sub>3</sub> from PI3K is still needed.</p>
+<p><b>3. Name candidates.</b> A lost brake, PTEN, fits. So does a receptor that is always on.</p>
+<p><b>4. Test.</b> Blot for PTEN. If it is missing, put a normal PTEN gene back. P-Akt should fall. As a control, add a PTEN that cannot remove phosphates. It should change nothing.</p>
+</div>
+
+<h2>When the balance is lost</h2>
+<p>Changes that raise this signal are among the most common in cancer: PI3K stuck on, or PTEN lost. Too little signal is a problem as well. In type 2 diabetes, muscle and fat cells answer weakly to insulin, and fewer sugar gates reach the surface.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Mixing up PIP<sub>2</sub>, PIP<sub>3</sub> and IP<sub>3</sub>.</b> The first two are lipids in the membrane. The third floats in the cytosol.</li>
+<li><b>Thinking that PTEN works on proteins here.</b> In this path its target is a lipid.</li>
+<li><b>Losing count of the blocks.</b> One block means off. Two in a row mean on.</li>
+<li><b>Expecting rapamycin to lower P-Akt at once.</b> It acts below Akt. P-Akt often goes up a little, because active mTORC1 normally sends a "less" message back up the path.</li>
+</ul>
