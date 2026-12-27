@@ -1,0 +1,723 @@
+{
+ "stimuli": {
+  "prions-viroids-s1": {
+   "kind": "quantitative",
+   "title": "What survives treatment",
+   "text": "A laboratory treats two samples the same way: one carrying a prion and one carrying bacterial spores. Each result is the share of the starting infectivity that is still there afterward.",
+   "invented": true,
+   "table": {
+    "caption": "Share of infectivity left after treatment (invented data for practice)",
+    "cols": [
+     "Treatment",
+     "Prion infectivity left",
+     "Spore survival"
+    ],
+    "rows": [
+     [
+      "Steam at 121 °C for 15 minutes",
+      "about 1 in 10",
+      "about 1 in 1,000,000"
+     ],
+     [
+      "Steam at 134 °C for 18 minutes",
+      "about 1 in 10,000",
+      "none detected"
+     ],
+     [
+      "Strong sodium hydroxide, 1 hour",
+      "about 1 in 100,000",
+      "none detected"
+     ],
+     [
+      "Common cleaning chemicals",
+      "about 1 in 1",
+      "about 1 in 100"
+     ]
+    ]
+   }
+  },
+  "prions-viroids-s2": {
+   "kind": "quantitative",
+   "title": "Surveillance in one country",
+   "text": "A national program counts confirmed cases of a prion disease of people each year in a population of 60 million.",
+   "invented": true,
+   "table": {
+    "caption": "Confirmed cases by year (invented data for practice)",
+    "cols": [
+     "Year",
+     "Confirmed cases",
+     "Average age at diagnosis"
+    ],
+    "rows": [
+     [
+      "1",
+      "78",
+      "66"
+     ],
+     [
+      "2",
+      "84",
+      "65"
+     ],
+     [
+      "3",
+      "71",
+      "67"
+     ],
+     [
+      "4",
+      "90",
+      "64"
+     ]
+    ]
+   }
+  },
+  "prions-viroids-s3": {
+   "kind": "quantitative",
+   "title": "A nursery with a viroid problem",
+   "text": "A nursery finds a viroid in its stock. The viroid spreads on cutting tools and hands. Four benches are run with different routines for one season, 200 plants on each.",
+   "invented": true,
+   "table": {
+    "caption": "Infected plants after one season (invented data for practice)",
+    "cols": [
+     "Bench",
+     "Routine",
+     "Plants infected by the end"
+    ],
+    "rows": [
+     [
+      "1",
+      "no change to the routine",
+      "152"
+     ],
+     [
+      "2",
+      "tools dipped in bleach between plants",
+      "18"
+     ],
+     [
+      "3",
+      "new gloves between plants, tools unchanged",
+      "96"
+     ],
+     [
+      "4",
+      "bleach for tools and new gloves",
+      "6"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-prions-viroids-1",
+   "unit": "viruses",
+   "topic": "prions-viroids",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percentage does the 134 °C treatment reduce prion infectivity?",
+   "stimulus": "prions-viroids-s1",
+   "why": {
+    "correct": "One part in 10,000 is left, so $\\left(1 - \\frac{1}{10{,}000}\\right) \\times 100 = 99.99\\%$ is gone."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        0.0001
+       ]
+      },
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        0.0001,
+        1
+       ]
+      },
+      "why": "That is the share that is left. The question asks for the reduction."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-prions-viroids-2",
+   "unit": "viruses",
+   "topic": "prions-viroids",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many powers of ten does the sodium hydroxide treatment take off the prion infectivity?",
+   "stimulus": "prions-viroids-s1",
+   "why": {
+    "correct": "One part in 100,000 is left, and $\\log_{10} 100{,}000 = 5$, so the fall is five powers of ten."
+   },
+   "numeric": {
+    "from": {
+     "fn": "log10",
+     "args": [
+      100000
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 100000,
+      "why": "That is the factor itself. The question asks how many powers of ten that factor is."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-prions-viroids-3",
+   "unit": "viruses",
+   "topic": "prions-viroids",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The 121 °C steam treatment clears spores a million times over and leaves most of the prion infectivity behind. What does that comparison show?",
+   "stimulus": "prions-viroids-s1",
+   "options": [
+    "A treatment proven on one agent may be weak on another",
+    "The spores in this experiment were unusually fragile",
+    "The prion sample was far more concentrated at the start than the spore sample",
+    "Heat treatments work better on proteins than on living cells"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Surgical instruments used on a suspected prion case are handled under their own rules for exactly this reason.",
+    "options": [
+     "Right: the usual steam cycle was designed against cells and spores, and a prion is neither.",
+     "A million-fold fall is what a standard steam cycle is expected to do to spores.",
+     "The results are shares of each sample, so the starting amounts cancel out.",
+     "This result points the other way for a prion."
+    ]
+   }
+  },
+  {
+   "id": "mbi-prions-viroids-4",
+   "unit": "viruses",
+   "topic": "prions-viroids",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which treatment would you recommend for instruments used on a patient with a suspected prion disease?",
+   "stimulus": "prions-viroids-s1",
+   "options": [
+    "Common cleaning chemicals, since they handle most agents",
+    "Steam at 121 °C for 15 minutes, the usual cycle",
+    "Sodium hydroxide, then steam at 134 °C for 18 minutes",
+    "A long soak in water at 100 °C"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Health agencies recommend exactly this combination, and single-use instruments where it can be avoided altogether.",
+    "options": [
+     "They leave prion infectivity essentially untouched.",
+     "That cycle leaves about a tenth of the infectivity behind.",
+     "Right: the two together take off far more than either does alone.",
+     "Boiling is gentler than the 121 °C steam that already failed here."
+    ]
+   }
+  },
+  {
+   "id": "mbi-prions-viroids-5",
+   "unit": "viruses",
+   "topic": "prions-viroids",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the rate in year 4, in cases per million people?",
+   "stimulus": "prions-viroids-s2",
+   "why": {
+    "correct": "$\\frac{90}{60{,}000{,}000} \\times 1{,}000{,}000 = 1.5$ cases per million people."
+   },
+   "numeric": {
+    "from": {
+     "fn": "rate",
+     "args": [
+      90,
+      60000000.0,
+      1000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "cases/million",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 90,
+      "why": "That is the number of cases. A rate compares it with the size of the population."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-prions-viroids-6",
+   "unit": "viruses",
+   "topic": "prions-viroids",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the mean number of cases a year over the four years?",
+   "stimulus": "prions-viroids-s2",
+   "why": {
+    "correct": "$\\frac{78 + 84 + 71 + 90}{4} = 80.75$ cases a year."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mean",
+     "args": [
+      78,
+      84,
+      71,
+      90
+     ]
+    },
+    "prob": false,
+    "unit": "cases",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          78,
+          90
+         ]
+        },
+        2
+       ]
+      },
+      "why": "That averages the lowest and highest years. Add all four and divide by four."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-prions-viroids-7",
+   "unit": "viruses",
+   "topic": "prions-viroids",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A newspaper reports that cases jumped 27% from year 3 to year 4 and asks whether an outbreak is starting. What is the measured answer?",
+   "stimulus": "prions-viroids-s2",
+   "options": [
+    "Yes, a rise of that size in one year is strong evidence of an outbreak",
+    "The counts swing around 80 each year, so year 4 is ordinary",
+    "The question needs the ages of the patients before anyone can answer it",
+    "Yes, because the average age fell by three years at the same time"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Small counts bounce. Compare a year with the spread of the earlier years before calling it a change.",
+    "options": [
+     "With counts this small, a swing of this size is ordinary year-to-year variation.",
+     "Right: 71 and 90 are both close to the four-year mean, and nothing here departs from it.",
+     "Age is useful for other questions, but the rate is what an outbreak would change.",
+     "A change of three years in a mean of four small groups says little on its own."
+    ]
+   }
+  },
+  {
+   "id": "mbi-prions-viroids-8",
+   "unit": "viruses",
+   "topic": "prions-viroids",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would make these surveillance figures genuinely worrying?",
+   "stimulus": "prions-viroids-s2",
+   "options": [
+    "A single year with 90 cases instead of 78",
+    "An average age of 64 rather than 66",
+    "A rise in the number of people tested for the disease",
+    "A run of rising years with younger patients"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "One number is never a trend, and a change in who is affected often matters more than the count.",
+    "options": [
+     "That falls inside the ordinary swing of these counts.",
+     "A two-year shift in a mean of this size is not a signal.",
+     "More testing can raise counts without any change in the disease itself.",
+     "Right: a trend plus a change in who is affected is what pointed to the cattle-linked cases in the 1990s."
+    ]
+   }
+  },
+  {
+   "id": "mbi-prions-viroids-9",
+   "unit": "viruses",
+   "topic": "prions-viroids",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percentage of the plants on bench 1 became infected?",
+   "stimulus": "prions-viroids-s3",
+   "why": {
+    "correct": "$\\frac{152}{200} \\times 100 = 76\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      152,
+      200
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 152,
+      "why": "That is the number of plants. The question asks for a percentage of the 200."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-prions-viroids-10",
+   "unit": "viruses",
+   "topic": "prions-viroids",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Write the setup for the percentage by which treating the tools alone, bench 2, cut the number of infected plants compared with bench 1. Then give the number.",
+   "stimulus": "prions-viroids-s3",
+   "why": {
+    "correct": "$\\frac{152 - 18}{152} \\times 100 = 88.2\\%$ fewer plants were infected."
+   },
+   "setup": {
+    "answer": "(152 - 18) / 152 * 100",
+    "mistakes": [
+     {
+      "expr": "18 / 152 * 100",
+      "why": "That is the share still infected. The question asks for the reduction."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         152,
+         18
+        ]
+       },
+       152
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.2
+    }
+   }
+  },
+  {
+   "id": "mbi-prions-viroids-11",
+   "unit": "viruses",
+   "topic": "prions-viroids",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do benches 2 and 3 together tell the nursery about how the viroid is moving?",
+   "stimulus": "prions-viroids-s3",
+   "options": [
+    "Tools carry most of it, and hands carry some",
+    "Hands carry most of it, and tools carry little",
+    "Tools and hands matter little, since plants were infected on each of the four benches",
+    "The viroid spreads through the air between benches"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "When each measure is tested on its own and then together, you learn both how much each route carries and whether they add up.",
+    "options": [
+     "Right: treating tools cut infections far more than changing gloves did, and each helped.",
+     "Changing gloves alone left 96 plants infected, against 18 when tools were treated.",
+     "Infections fell from 152 to 6 when both were handled, which is a large effect.",
+     "Nothing in the design tests the air, and the two routines changed the result a great deal."
+    ]
+   }
+  },
+  {
+   "id": "mbi-prions-viroids-12",
+   "unit": "viruses",
+   "topic": "prions-viroids",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Bench 4 still had 6 infected plants. What is the most useful conclusion?",
+   "stimulus": "prions-viroids-s3",
+   "options": [
+    "The bleach was too weak and should be doubled",
+    "Six plants is within the error of the count and can be ignored",
+    "Some plants arrived already infected, or another route is left",
+    "The viroid became resistant to bleach on that bench"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A routine that cuts a problem by 96% and stops there usually has one route left that nobody has looked at.",
+    "options": [
+     "Nothing here measures the strength of the bleach.",
+     "The plants were counted, so the figure is not an estimate with error around it.",
+     "Right: infected cuttings coming in would show exactly this pattern.",
+     "A small RNA circle has no way to acquire resistance to bleach in one season."
+    ]
+   }
+  },
+  {
+   "id": "mbi-prions-viroids-13",
+   "unit": "viruses",
+   "topic": "prions-viroids",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a prion made of?",
+   "options": [
+    "A short circle of RNA with no protein around it",
+    "DNA inside a protein shell",
+    "RNA and protein together, as in a virus particle",
+    "Protein only, no nucleic acid"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It is the one infectious agent that carries no genome of any kind.",
+    "options": [
+     "That describes a viroid.",
+     "That is the make-up of many viruses.",
+     "A prion has no nucleic acid at all.",
+     "Right: the agent is a protein in the wrong shape."
+    ]
+   }
+  },
+  {
+   "id": "mbi-prions-viroids-14",
+   "unit": "viruses",
+   "topic": "prions-viroids",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How can an agent with no genome spread inside a body?",
+   "options": [
+    "It copies its own gene using host enzymes",
+    "It makes normal copies take its own misfolded shape",
+    "It is carried from cell to cell inside a virus particle",
+    "It takes a copy of the host gene with it as it moves"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The information is in the shape. That is why no nucleic acid is needed.",
+    "options": [
+     "It has no gene to copy.",
+     "Right: the host keeps making the normal protein, and contact with the wrong shape converts it.",
+     "No virus is involved.",
+     "It carries nothing with it."
+    ]
+   }
+  },
+  {
+   "id": "mbi-prions-viroids-15",
+   "unit": "viruses",
+   "topic": "prions-viroids",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is there no test that finds a prion by looking for its genetic material?",
+   "options": [
+    "Its genetic material is too short to amplify",
+    "Its genetic material sits deep inside nerve cells, beyond the reach of a sample",
+    "It has none; tests look for the misfolded protein",
+    "Its genetic material matches the host sequence, so a test reads them as the same"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Tests for these diseases look for the misfolded protein, or for the damage it leaves in tissue.",
+    "options": [
+     "There is nothing to amplify.",
+     "Samples of brain tissue are taken, and still nothing of the kind is found.",
+     "Right: the target of a test has to be the protein shape.",
+     "There is no nucleic acid in the agent to compare."
+    ]
+   }
+  },
+  {
+   "id": "mbi-prions-viroids-16",
+   "unit": "viruses",
+   "topic": "prions-viroids",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about prion diseases follow from what this topic covers? Select all that apply.",
+   "options": [
+    "Years can pass between exposure and the first signs of illness",
+    "They respond to the same treatments as viral infections of the brain",
+    "They occur in several mammals, including sheep, cattle and deer",
+    "They spread readily from person to person in daily contact"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Slow onset, no treatment and no genome to attack are the three facts that shape everything about these diseases.",
+    "options": [
+     "Right: the misfolded protein builds up slowly before any damage shows.",
+     "Nothing aimed at a genome has anything to act on here.",
+     "Right: the same kind of disease is known in each of those species.",
+     "Ordinary contact does not pass them; the known routes are quite narrow."
+    ]
+   }
+  },
+  {
+   "id": "mbi-prions-viroids-17",
+   "unit": "viruses",
+   "topic": "prions-viroids",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A viroid is a few hundred nucleotides of RNA with no genes for proteins. How can it do any harm to a plant?",
+   "options": [
+    "The RNA itself interferes with the plant's control of its genes",
+    "It codes a protein that breaks down plant tissue",
+    "It builds a shell from plant protein and spreads as particles",
+    "It carries a bacterium into the plant with it"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A viroid is the smallest known infectious agent, and it works by what its RNA does rather than by what it codes.",
+    "options": [
+     "Right: the molecule acts directly, without any protein of its own.",
+     "It codes no protein at all.",
+     "A viroid has no shell.",
+     "Nothing else travels with it."
+    ]
+   }
+  },
+  {
+   "id": "mbi-prions-viroids-18",
+   "unit": "viruses",
+   "topic": "prions-viroids",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Three agents are compared. Complete the comparison.",
+   "why": {
+    "correct": "Work down in size: genome plus shell, genome alone, protein alone."
+   },
+   "specific": {
+    "frame": "A virus is ___ . A viroid is ___ . A prion is ___ .",
+    "slots": {
+     "a": {
+      "label": "Virus",
+      "options": [
+       "a genome inside a protein shell",
+       "protein with no genome",
+       "a bare circle of RNA"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is a prion.",
+       "2": "That is a viroid."
+      }
+     },
+     "b": {
+      "label": "Viroid",
+      "options": [
+       "a short circle of RNA with no shell",
+       "a genome inside a protein shell",
+       "a misfolded protein"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is a virus.",
+       "2": "That is a prion."
+      }
+     },
+     "c": {
+      "label": "Prion",
+      "options": [
+       "a misfolded protein with no nucleic acid",
+       "RNA and protein together",
+       "a bacterium without a wall"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A prion has no nucleic acid.",
+       "2": "Prions are not cells of any kind."
+      }
+     }
+    },
+    "model": "A virus is a genome inside a protein shell, a viroid is a short circle of RNA with no shell, and a prion is a misfolded protein with no nucleic acid."
+   }
+  },
+  {
+   "id": "mbi-prions-viroids-19",
+   "unit": "viruses",
+   "topic": "prions-viroids",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why do some agents like these get the name subviral?",
+   "options": [
+    "They are found inside virus particles rather than on their own",
+    "They are simpler than a virus, with a part missing",
+    "They infect viruses rather than cells",
+    "They measure smaller than a virus under an electron microscope"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A virus is already a stripped-down thing. These agents are stripped down further still.",
+    "options": [
+     "They are found on their own, not inside virus particles.",
+     "Right: a viroid has no shell and a prion has no genome.",
+     "Neither one infects a virus.",
+     "The name is about what they are made of, not about a measurement."
+    ]
+   }
+  }
+ ]
+}
