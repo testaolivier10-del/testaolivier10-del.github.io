@@ -1,0 +1,630 @@
+{
+ "stimuli": {
+  "innate-cells-phagocytosis-s1": {
+   "kind": "quantitative",
+   "title": "A blood count",
+   "text": "A patient’s white blood cell count is 8,000 cells per µL. The differential count gives the percent of each type.",
+   "invented": true,
+   "table": {
+    "caption": "Differential white cell count (invented data for practice)",
+    "cols": [
+     "Cell type",
+     "Percent"
+    ],
+    "rows": [
+     [
+      "Neutrophils",
+      "62"
+     ],
+     [
+      "Cells of the learned defenses",
+      "28"
+     ],
+     [
+      "Monocytes",
+      "7"
+     ],
+     [
+      "Others",
+      "3"
+     ]
+    ]
+   }
+  },
+  "innate-cells-phagocytosis-s2": {
+   "kind": "quantitative",
+   "title": "A phagocytosis assay",
+   "text": "Human eating cells are mixed with bacteria for 30 minutes. Two scores are recorded: the percent of cells that have taken in at least one bacterium, and the percent of swallowed bacteria killed after a further hour.",
+   "invented": true,
+   "table": {
+    "caption": "Eating and killing under four conditions (invented data for practice)",
+    "cols": [
+     "Condition",
+     "Cells that ate (%)",
+     "Bacteria killed (%)"
+    ],
+    "rows": [
+     [
+      "Normal cells",
+      "78",
+      "92"
+     ],
+     [
+      "Cells with the fusion step blocked",
+      "76",
+      "18"
+     ],
+     [
+      "Bacteria with a thick capsule",
+      "12",
+      "90"
+     ],
+     [
+      "Cells kept at 4 °C",
+      "4",
+      "not measured"
+     ]
+    ]
+   }
+  },
+  "innate-cells-phagocytosis-s3": {
+   "kind": "quantitative",
+   "title": "Testing a receptor",
+   "text": "Mouse cells are given four materials. The amount of signal released by the cells is scored from 0 to 10. One group of cells lacks the receptor for LPS.",
+   "invented": true,
+   "table": {
+    "caption": "Signal from the cells (invented data for practice)",
+    "cols": [
+     "Material added",
+     "Normal cells",
+     "Cells lacking the LPS receptor"
+    ],
+    "rows": [
+     [
+      "Purified LPS",
+      "9",
+      "1"
+     ],
+     [
+      "Flagellin",
+      "8",
+      "8"
+     ],
+     [
+      "Nothing (control)",
+      "0",
+      "0"
+     ],
+     [
+      "Whole gram-negative bacteria",
+      "10",
+      "6"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-innate-cells-phagocytosis-1",
+   "unit": "innate-immunity",
+   "topic": "innate-cells-phagocytosis",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which cell usually arrives first in large numbers at a new bacterial infection?",
+   "options": [
+    "The dendritic cell",
+    "The neutrophil",
+    "The natural killer cell",
+    "The mast cell"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Pus is largely neutrophils that have done their work and died.",
+    "options": [
+     "It takes material to the learned defenses, and it does not arrive in such numbers.",
+     "Right: it is the most common white blood cell and the first wave of the response.",
+     "It deals mainly with the body’s own cells that look wrong.",
+     "It is already in the tissue and sets off the local reaction rather than arriving."
+    ]
+   }
+  },
+  {
+   "id": "mbi-innate-cells-phagocytosis-2",
+   "unit": "innate-immunity",
+   "topic": "innate-cells-phagocytosis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many neutrophils are there per µL?",
+   "stimulus": "innate-cells-phagocytosis-s1",
+   "why": {
+    "correct": "$8{,}000 \\times 0.62 = 4{,}960$ per µL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      8000,
+      0.62
+     ]
+    },
+    "prob": false,
+    "unit": "per µL",
+    "askUnit": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "value": 62,
+      "why": "That is the percent. Multiply it by the total count."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-innate-cells-phagocytosis-3",
+   "unit": "innate-immunity",
+   "topic": "innate-cells-phagocytosis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A week later the total count is 2,000 per µL and neutrophils are 15%. What is the neutrophil count per µL now?",
+   "stimulus": "innate-cells-phagocytosis-s1",
+   "why": {
+    "correct": "$2{,}000 \\times 0.15 = 300$ per µL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2000,
+      0.15
+     ]
+    },
+    "prob": false,
+    "unit": "per µL",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2000,
+        0.62
+       ]
+      },
+      "why": "Use the new percent, 15%, not the old one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-innate-cells-phagocytosis-4",
+   "unit": "innate-immunity",
+   "topic": "innate-cells-phagocytosis",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Below about 500 neutrophils per µL the risk of serious bacterial infection rises sharply. What does the second count mean for this patient?",
+   "stimulus": "innate-cells-phagocytosis-s1",
+   "options": [
+    "They are at high risk and need care against infection",
+    "They are safe, because the percent is what matters",
+    "They are at risk from viruses but not from bacteria",
+    "They have an infection already, shown by the low count"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Chemotherapy often lowers this count, which is why fever in such patients is treated as an emergency.",
+    "options": [
+     "Right: 300 per µL is well below that level.",
+     "A percent of a small total can still be a very small number.",
+     "Neutrophils are a main defense against bacteria, so bacterial risk rises.",
+     "A low count is a risk, not proof of an infection."
+    ]
+   }
+  },
+  {
+   "id": "mbi-innate-cells-phagocytosis-5",
+   "unit": "innate-immunity",
+   "topic": "innate-cells-phagocytosis",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Write the setup for how many times lower the neutrophil count is in the second sample than in the first. Then give the number.",
+   "stimulus": "innate-cells-phagocytosis-s1",
+   "why": {
+    "correct": "$\\frac{4960}{300} = 16.5$ times lower."
+   },
+   "setup": {
+    "answer": "(8000 * 0.62) / (2000 * 0.15)",
+    "mistakes": [
+     {
+      "expr": "(2000 * 0.15) / (8000 * 0.62)",
+      "why": "That is upside down: it gives the second count as a fraction of the first."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         8000,
+         0.62
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         2000,
+         0.15
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.1
+    }
+   }
+  },
+  {
+   "id": "mbi-innate-cells-phagocytosis-6",
+   "unit": "innate-immunity",
+   "topic": "innate-cells-phagocytosis",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is a phagolysosome?",
+   "options": [
+    "A receptor that recognizes the features shared by many microbes",
+    "A sac of enzymes waiting in the cell before anything is eaten",
+    "The pocket of membrane that first wraps around a microbe",
+    "The sac where the swallowed microbe meets the enzymes"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Keeping the enzymes in a sealed sac protects the eating cell’s own contents.",
+    "options": [
+     "That describes a pattern recognition receptor instead.",
+     "That is the lysosome on its own.",
+     "That is the phagosome, before fusion.",
+     "Right: the two sacs fuse, and the microbe is attacked inside."
+    ]
+   }
+  },
+  {
+   "id": "mbi-innate-cells-phagocytosis-7",
+   "unit": "innate-immunity",
+   "topic": "innate-cells-phagocytosis",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which row separates eating from killing?",
+   "stimulus": "innate-cells-phagocytosis-s2",
+   "options": [
+    "Normal cells",
+    "Cells with the fusion step blocked",
+    "Bacteria with a thick capsule",
+    "Cells kept at 4 °C"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Swallowing and killing are two separate jobs, and a microbe can defeat either.",
+    "options": [
+     "Both scores are high, so they are not separated.",
+     "Right: they still eat, and the killing collapses.",
+     "Here it is the eating that fails.",
+     "Eating almost stops, so killing cannot be judged."
+    ]
+   }
+  },
+  {
+   "id": "mbi-innate-cells-phagocytosis-8",
+   "unit": "innate-immunity",
+   "topic": "innate-cells-phagocytosis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many times lower is the killing score when the fusion step is blocked?",
+   "stimulus": "innate-cells-phagocytosis-s2",
+   "why": {
+    "correct": "$\\frac{92}{18} = 5.1$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      92,
+      18
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        92,
+        18
+       ]
+      },
+      "why": "That is the difference in percentage points, not how many times."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-innate-cells-phagocytosis-9",
+   "unit": "innate-immunity",
+   "topic": "innate-cells-phagocytosis",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the capsule row show a low eating score but a high killing score?",
+   "stimulus": "innate-cells-phagocytosis-s2",
+   "options": [
+    "Capsules destroy the killing enzymes once inside",
+    "Capsules let bacteria grow faster than the cells can eat them",
+    "A capsule makes a bacterium hard to grip",
+    "The assay gives no killing score for capsuled bacteria"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is why vaccines against capsuled bacteria aim at the capsule itself.",
+    "options": [
+     "The killing score shows the enzymes working normally.",
+     "Growth in 30 minutes does not explain a drop from 78% to 12%.",
+     "Right: the capsule acts at the attachment step, not later.",
+     "The table reports 90% for them."
+    ]
+   }
+  },
+  {
+   "id": "mbi-innate-cells-phagocytosis-10",
+   "unit": "innate-immunity",
+   "topic": "innate-cells-phagocytosis",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does the 4 °C row contribute?",
+   "stimulus": "innate-cells-phagocytosis-s2",
+   "options": [
+    "It shows that eating needs an active cell",
+    "It shows that bacteria die in the cold",
+    "It shows that the assay works at any temperature",
+    "It shows that killing happens outside the cell"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A cold control is the usual way to separate active uptake from simple sticking.",
+    "options": [
+     "Right: cold slows the membrane, so almost nothing is taken in.",
+     "Nothing here says the bacteria were harmed.",
+     "It shows the opposite.",
+     "The killing column is not reported for this row."
+    ]
+   }
+  },
+  {
+   "id": "mbi-innate-cells-phagocytosis-11",
+   "unit": "innate-immunity",
+   "topic": "innate-cells-phagocytosis",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does a pattern recognition receptor recognize?",
+   "options": [
+    "One species of bacterium and no other",
+    "A feature shared by many microbes",
+    "Any protein that is not from the body",
+    "The shape of a damaged host cell and nothing else"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "There are a few dozen of these receptors, against millions of microbial species.",
+    "options": [
+     "That level of detail belongs to the learned defenses.",
+     "Right: LPS and flagellin are examples, and a few receptors cover a huge range.",
+     "Many foreign proteins are not microbial at all.",
+     "Some do sense damage, and their main job is sensing microbial features."
+    ]
+   }
+  },
+  {
+   "id": "mbi-innate-cells-phagocytosis-12",
+   "unit": "innate-immunity",
+   "topic": "innate-cells-phagocytosis",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 1,
+   "q": "What do the first two rows show?",
+   "stimulus": "innate-cells-phagocytosis-s3",
+   "options": [
+    "The receptor for LPS also recognizes flagellin",
+    "Cells lacking the receptor have lost the ability to signal",
+    "Each material has its own receptor",
+    "Flagellin is not sensed by these cells"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A set of receptors, each for a different microbial feature, covers most microbes between them.",
+    "options": [
+     "Cells without it still respond fully to flagellin.",
+     "They score 8 with flagellin.",
+     "Right: losing one removes the response to one material.",
+     "Both groups score 8 with it."
+    ]
+   }
+  },
+  {
+   "id": "mbi-innate-cells-phagocytosis-13",
+   "unit": "innate-immunity",
+   "topic": "innate-cells-phagocytosis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent does the signal from whole gram-negative bacteria fall in the cells lacking the LPS receptor?",
+   "stimulus": "innate-cells-phagocytosis-s3",
+   "why": {
+    "correct": "$\\frac{10 - 6}{10} = 40\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        10,
+        6
+       ]
+      },
+      10
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        6,
+        10
+       ]
+      },
+      "why": "That is the share remaining. The question asks about the fall."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-innate-cells-phagocytosis-14",
+   "unit": "innate-immunity",
+   "topic": "innate-cells-phagocytosis",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does the signal from whole bacteria fall only partly?",
+   "stimulus": "innate-cells-phagocytosis-s3",
+   "options": [
+    "The bacteria were present in too small a number",
+    "LPS is not part of a gram-negative cell",
+    "The cells lacking the receptor grow more slowly",
+    "A whole bacterium carries several features at once"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Several receptors sensing one microbe make the system hard to slip past.",
+    "options": [
+     "Both groups met the same bacteria.",
+     "It makes up much of the outer membrane.",
+     "Growth is not what is measured here.",
+     "Right: with LPS unseen, flagellin and others still raise a signal."
+    ]
+   }
+  },
+  {
+   "id": "mbi-innate-cells-phagocytosis-15",
+   "unit": "innate-immunity",
+   "topic": "innate-cells-phagocytosis",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A virus-infected body cell stops showing the surface markers that healthy cells display. Which cell is most likely to kill it?",
+   "options": [
+    "The neutrophil",
+    "The mast cell",
+    "The natural killer cell",
+    "The dendritic cell"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Some viruses hide by removing those markers, and that very change makes the cell a target.",
+    "options": [
+     "It deals mainly with microbes outside cells.",
+     "It releases granules to start the local reaction.",
+     "Right: it kills body cells that look wrong.",
+     "Its main job is carrying material to the learned defenses."
+    ]
+   }
+  },
+  {
+   "id": "mbi-innate-cells-phagocytosis-16",
+   "unit": "innate-immunity",
+   "topic": "innate-cells-phagocytosis",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about macrophages and neutrophils are right? Select all that apply.",
+   "options": [
+    "Neutrophils are short-lived and arrive in large numbers",
+    "Macrophages are found in the blood and nowhere else",
+    "Macrophages clear debris as well as microbes",
+    "Neutrophils present material to the learned defenses as their main job"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Both eat microbes. Their lifespan, their place and their extra jobs differ.",
+    "options": [
+     "Right: that first wave is what fills pus.",
+     "They sit in tissues throughout the body.",
+     "Right: clearing dead cells is part of the repair that follows.",
+     "Dendritic cells are the ones specialized for that."
+    ]
+   }
+  },
+  {
+   "id": "mbi-innate-cells-phagocytosis-17",
+   "unit": "innate-immunity",
+   "topic": "innate-cells-phagocytosis",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A person inherits a fault that stops the killing chemistry inside their eating cells, although the cells still swallow bacteria normally. What would you expect?",
+   "options": [
+    "No change, since swallowing removes the bacteria",
+    "Repeated infections, with bacteria surviving inside the cells",
+    "Infections with viruses but not with bacteria",
+    "A rise in the neutrophil count that prevents infection"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Inherited faults of this kind are rare, and they show how much the killing step matters.",
+    "options": [
+     "Swallowed bacteria that are not killed can survive inside the cell.",
+     "Right: the microbes are taken in and not destroyed.",
+     "The fault is in the handling of swallowed microbes, mostly bacteria and fungi.",
+     "More cells with the same fault do not solve the problem."
+    ]
+   }
+  }
+ ]
+}
