@@ -1,0 +1,739 @@
+{
+ "stimuli": {
+  "model-organisms-s1": {
+   "kind": "quantitative",
+   "title": "Filling a dish",
+   "text": "Cells of a human line are put into dishes at time zero and counted.",
+   "invented": true,
+   "table": {
+    "caption": "Cells in a dish (invented data for practice)",
+    "cols": [
+     "Time (h)",
+     "Cells in the dish (× 10<sup>5</sup>)"
+    ],
+    "rows": [
+     [
+      "0",
+      "2.0"
+     ],
+     [
+      "24",
+      "2.0"
+     ],
+     [
+      "44",
+      "4.0"
+     ],
+     [
+      "64",
+      "8.0"
+     ],
+     [
+      "84",
+      "16"
+     ],
+     [
+      "108",
+      "22"
+     ],
+     [
+      "132",
+      "23"
+     ]
+    ]
+   }
+  },
+  "model-organisms-s2": {
+   "kind": "quantitative",
+   "title": "Two cultures of human cells",
+   "text": "Two cultures are split each time they fill the dish. The table adds up all the doublings so far. A chromosome count was made in week 10.",
+   "invented": true,
+   "table": {
+    "caption": "Total doublings (invented data for practice)",
+    "cols": [
+     "Week",
+     "Culture R",
+     "Culture S"
+    ],
+    "rows": [
+     [
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "10",
+      "28",
+      "26"
+     ],
+     [
+      "20",
+      "44",
+      "53"
+     ],
+     [
+      "30",
+      "49",
+      "79"
+     ],
+     [
+      "40",
+      "49",
+      "105"
+     ],
+     [
+      "Chromosomes in week 10",
+      "46",
+      "76 to 80"
+     ]
+    ]
+   }
+  },
+  "model-organisms-s3": {
+   "kind": "quantitative",
+   "title": "Which organism?",
+   "text": "Rounded values under good lab conditions.",
+   "source": "Commonly published values, rounded",
+   "table": {
+    "caption": "Six model organisms",
+    "cols": [
+     "Organism",
+     "Time from one generation to the next",
+     "A strong point"
+    ],
+    "rows": [
+     [
+      "Budding yeast",
+      "90 min",
+      "Single cells; millions on one plate"
+     ],
+     [
+      "The worm <i>C. elegans</i>",
+      "3 to 4 days",
+      "Clear body; the same 959 body cells in each adult hermaphrodite"
+     ],
+     [
+      "Fruit fly",
+      "10 days",
+      "A century of genetic tools"
+     ],
+     [
+      "Zebrafish",
+      "3 months",
+      "Clear embryos that grow outside the mother"
+     ],
+     [
+      "Mouse",
+      "3 months",
+      "A mammal; organs much like ours"
+     ],
+     [
+      "The plant <i>Arabidopsis</i>",
+      "6 weeks",
+      "Small plant with a small genome"
+     ]
+    ]
+   }
+  },
+  "model-organisms-s4": {
+   "kind": "quantitative",
+   "title": "A human gene in yeast",
+   "text": "A yeast mutant called <i>stp9</i> grows at 25 °C and stops dividing at 37 °C. Ordinary yeast grows at both. The lab gives the mutant different genes on a small circle of DNA (a plasmid).",
+   "invented": true,
+   "table": {
+    "caption": "Growth of the mutant (invented data for practice)",
+    "cols": [
+     "Gene added",
+     "Growth at 25 °C",
+     "Growth at 37 °C"
+    ],
+    "rows": [
+     [
+      "None (empty plasmid)",
+      "Yes",
+      "No"
+     ],
+     [
+      "Yeast <i>STP9</i>",
+      "Yes",
+      "Yes"
+     ],
+     [
+      "Its human ortholog",
+      "Yes",
+      "Yes"
+     ],
+     [
+      "Human gene for hemoglobin",
+      "Yes",
+      "No"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-model-organisms-1",
+   "unit": "cells-and-methods",
+   "topic": "model-organisms",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How does a cell line differ from a primary culture?",
+   "options": [
+    "A cell line grows in a dish, and a primary culture grows in an animal",
+    "A cell line comes from animals, and a primary culture from plants",
+    "A cell line holds several kinds of cells from one tissue",
+    "A cell line can go on dividing without a limit"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Dividing without a limit is convenient, and it comes from changes that make the cells less like those in the body.",
+    "options": [
+     "Both grow in a dish. A primary culture comes straight from a tissue.",
+     "Both words are used for cells of many species.",
+     "A fresh primary culture is more likely to be a mixture.",
+     "Right: primary cells stop after a number of divisions."
+    ]
+   }
+  },
+  {
+   "id": "cel-model-organisms-2",
+   "unit": "cells-and-methods",
+   "topic": "model-organisms",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the doubling time between 24 h and 84 h, in hours?",
+   "stimulus": "model-organisms-s1",
+   "why": {
+    "correct": "From 2.0 to 16 is 8 times, which is 3 doublings. $\\frac{60}{3} = 20$ h."
+   },
+   "numeric": {
+    "from": {
+     "fn": "generationTime",
+     "args": [
+      60,
+      2,
+      16
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        60,
+        8
+       ]
+      },
+      "why": "Eight times more cells is 3 doublings, not 8."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        84,
+        3
+       ]
+      },
+      "why": "The cells did not grow during the first 24 h, so start the clock at 24 h."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-model-organisms-3",
+   "unit": "cells-and-methods",
+   "topic": "model-organisms",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the curve flatten after 84 h?",
+   "stimulus": "model-organisms-s1",
+   "options": [
+    "The cells have reached the limit of divisions of a human cell",
+    "The dish is nearly covered and food is running low",
+    "The cells have become too small to count",
+    "The cells need 24 h to recover from being moved"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare the two flat parts. The first is recovery. The last is lack of room and food.",
+    "options": [
+     "This is a line, so it has no such limit. In a new dish it would grow again.",
+     "Right: the cells are close to confluent.",
+     "Crowding can shrink cells a little, but they are still easy to count.",
+     "That explains the flat start, not the flat end."
+    ]
+   }
+  },
+  {
+   "id": "cel-model-organisms-4",
+   "unit": "cells-and-methods",
+   "topic": "model-organisms",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At 24 × 10<sup>5</sup> cells the dish is full. You move one eighth of the cells to a new dish. After the cells have recovered, how many hours of steady growth fill it again?",
+   "stimulus": "model-organisms-s1",
+   "why": {
+    "correct": "One eighth to full is $2 \\times 2 \\times 2 = 8$ times, or 3 doublings: $3 \\times 20 = 60$ h."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "generations",
+       "args": [
+        1,
+        8
+       ]
+      },
+      20
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        8,
+        20
+       ]
+      },
+      "why": "Eight times is 3 doublings, not 8."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-model-organisms-5",
+   "unit": "cells-and-methods",
+   "topic": "model-organisms",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "You want to test a drug on cells that are dividing steadily. When do you add it?",
+   "stimulus": "model-organisms-s1",
+   "options": [
+    "At 0 h, as soon as the cells are in the dish",
+    "At 108 h, when there are plenty of cells in the dish to work with",
+    "At about 44 h, in the middle of steady growth",
+    "At 132 h, when the number is stable"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Pick the stretch where the number doubles in equal times.",
+    "options": [
+     "They are not dividing yet. A drug may look weak or strong for the wrong reason.",
+     "Growth has almost stopped by then.",
+     "Right: the cells double every 20 h here, before and after.",
+     "A stable number means that they are hardly dividing."
+    ]
+   }
+  },
+  {
+   "id": "cel-model-organisms-6",
+   "unit": "cells-and-methods",
+   "topic": "model-organisms",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which culture is made of primary cells?",
+   "stimulus": "model-organisms-s2",
+   "options": [
+    "R, because it stops after about 50 doublings and has 46 chromosomes",
+    "R, because it grew faster at first",
+    "S, because it keeps dividing",
+    "S, because it has far more chromosomes than an ordinary cell of the human body"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Two clues agree: a limit on divisions and an ordinary set of chromosomes.",
+    "options": [
+     "Right: both are typical of cells fresh from a person.",
+     "The first 10 weeks look almost the same. The end is what tells them apart.",
+     "Dividing without an end is the mark of a line.",
+     "Extra chromosomes are common in lines, above all in those from tumors."
+    ]
+   }
+  },
+  {
+   "id": "cel-model-organisms-7",
+   "unit": "cells-and-methods",
+   "topic": "model-organisms",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A lab froze some of culture R in week 10 and thaws it a year later. About how many doublings should it have left?",
+   "stimulus": "model-organisms-s2",
+   "options": [
+    "Zero, because a whole year has gone by",
+    "About 49, the full number",
+    "About 21",
+    "No limit, because freezing turns them into a line"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The limit counts divisions. That is why labs freeze early samples of primary cells.",
+    "options": [
+     "In liquid nitrogen the clock stops. What counts is divisions, not time.",
+     "The cells had already used 28 before they were frozen.",
+     "Right: 49 minus the 28 already used.",
+     "Freezing stores cells. It does not remove the limit."
+    ]
+   }
+  },
+  {
+   "id": "cel-model-organisms-8",
+   "unit": "cells-and-methods",
+   "topic": "model-organisms",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You study how healthy skin cells respond to sunlight. What is the best argument for using R rather than S?",
+   "stimulus": "model-organisms-s2",
+   "options": [
+    "R will last through many years of experiments",
+    "R has the chromosomes and controls of cells in skin",
+    "R can be grown without any food",
+    "R gives the same result whichever person it came from"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A line is easy to use and repeat. Primary cells are closer to the body. Many labs test in a line first and confirm in primary cells.",
+    "options": [
+     "It runs out after about 50 doublings. That is its weak point.",
+     "Right: S has changes that may alter just the response you want to study.",
+     "Both need food, warmth and clean conditions.",
+     "Primary cells differ from one donor to the next."
+    ]
+   }
+  },
+  {
+   "id": "cel-model-organisms-9",
+   "unit": "cells-and-methods",
+   "topic": "model-organisms",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "You want to film the heart of a vertebrate as it forms, in the living animal. Which organism fits best?",
+   "stimulus": "model-organisms-s3",
+   "options": [
+    "Mouse",
+    "Fruit fly",
+    "<i>C. elegans</i>",
+    "Zebrafish"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "List the needs first (vertebrate, heart, visible while alive) and cross out what fails.",
+    "options": [
+     "It is a vertebrate, but the embryo grows hidden inside the mother.",
+     "It has a simple heart tube, but it is not a vertebrate.",
+     "It is clear, but it has no heart and is not a vertebrate.",
+     "Right: a vertebrate with clear embryos that grow in water."
+    ]
+   }
+  },
+  {
+   "id": "cel-model-organisms-10",
+   "unit": "cells-and-methods",
+   "topic": "model-organisms",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many generations of fruit flies fit into the time of one mouse generation? Take 3 months as 90 days.",
+   "stimulus": "model-organisms-s3",
+   "why": {
+    "correct": "$\\frac{90}{10} = 9$ generations."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      90,
+      10
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 30,
+      "why": "Divide by the 10 days of a fly generation."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-model-organisms-11",
+   "unit": "cells-and-methods",
+   "topic": "model-organisms",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "You want to find as many genes as possible that a cell needs to divide in two. Which is the best place to start?",
+   "stimulus": "model-organisms-s3",
+   "options": [
+    "Yeast, because you can check a huge number of mutants quickly",
+    "Mouse, because its cells are closest to ours",
+    "Zebrafish, because its embryos are clear",
+    "<i>Arabidopsis</i>, because it divides without cytoplasm"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Start simple when the process is shared by all cells. Then ask whether the same genes do the job in us.",
+    "options": [
+     "Right: dividing is much the same in all eukaryotes, and yeast is fast and cheap.",
+     "Checking thousands of mutant mouse families would take years.",
+     "Clear embryos help, but far fewer can be checked.",
+     "No cell lives without cytoplasm."
+    ]
+   }
+  },
+  {
+   "id": "cel-model-organisms-12",
+   "unit": "cells-and-methods",
+   "topic": "model-organisms",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A drug slows memory loss in worms. What is the soundest next step?",
+   "stimulus": "model-organisms-s3",
+   "options": [
+    "Give it to patients, since worms and humans share many genes",
+    "Drop it, since worms are too simple to teach us about nerves",
+    "Ask whether the drug hits the same target in mammals, then test it in mice",
+    "Repeat the whole experiment in yeast, which grows faster and is cheaper to keep"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A model gives you a good question for the next species. It does not give you the answer.",
+    "options": [
+     "A result in one species is a hint. Safety and effect have to be shown step by step.",
+     "Much of what we know about nerve cells was found in worms, flies and squid.",
+     "Right: a shared target makes the result more likely to carry over, and the mouse tests it.",
+     "Yeast has no nerve cells, so it cannot show memory."
+    ]
+   }
+  },
+  {
+   "id": "cel-model-organisms-13",
+   "unit": "cells-and-methods",
+   "topic": "model-organisms",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the human ortholog result show?",
+   "stimulus": "model-organisms-s4",
+   "options": [
+    "Human and yeast cells divide at the same speed",
+    "The human protein can do the job of the yeast one",
+    "The human gene repaired the mutation in the yeast DNA",
+    "Adding a gene of whatever kind on a plasmid lets the mutant grow at 37 °C"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "When a human gene can stand in for a yeast gene, the process is probably shared by both.",
+    "options": [
+     "The table shows whether the yeast grows, not how fast.",
+     "Right: it takes over at 37 °C, after a billion years of separate evolution.",
+     "The gene sits on a plasmid. The mutant gene is still there.",
+     "The hemoglobin gene did not."
+    ]
+   }
+  },
+  {
+   "id": "cel-model-organisms-14",
+   "unit": "cells-and-methods",
+   "topic": "model-organisms",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the use of the empty plasmid and the hemoglobin gene?",
+   "stimulus": "model-organisms-s4",
+   "options": [
+    "They make the mutant grow faster at 25 °C",
+    "They show that yeast cells are able to make human hemoglobin",
+    "They keep the plasmid from being lost",
+    "They rule out that the plasmid or just any gene helps"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Change one thing at a time. The controls have the plasmid and lack the right gene.",
+    "options": [
+     "They have no effect at 25 °C.",
+     "Nothing in the table measures hemoglobin.",
+     "They are separate samples, not helpers.",
+     "Right: these are the negative controls."
+    ]
+   }
+  },
+  {
+   "id": "cel-model-organisms-15",
+   "unit": "cells-and-methods",
+   "topic": "model-organisms",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The lab moves the mutant with the empty plasmid from 37 °C back to 25 °C after 2 hours, and it divides again. Why is this kind of mutant so useful?",
+   "stimulus": "model-organisms-s4",
+   "options": [
+    "A gene that cells need can be switched off and on",
+    "The mutant is stronger than ordinary yeast at both temperatures",
+    "Heat makes mutations in the gene each time",
+    "It shows that yeast needs heat to divide"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The mutant protein folds and works when cool and fails when warm. The gene itself does not change.",
+    "options": [
+     "Right: cells without the gene would die, so there would be nothing to grow and study.",
+     "At 37 °C it is weaker. At 25 °C it only keeps up.",
+     "The mutation is there all along. Heat changes how the protein behaves.",
+     "Ordinary yeast divides at both temperatures."
+    ]
+   }
+  },
+  {
+   "id": "cel-model-organisms-16",
+   "unit": "cells-and-methods",
+   "topic": "model-organisms",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A tube holds 1.6 × 10<sup>6</sup> cells in each mL. You want to put 4.0 × 10<sup>5</sup> cells into a dish. Write the setup for the volume in mL. Then give it.",
+   "why": {
+    "correct": "$\\frac{4.0 \\times 10^5}{1.6 \\times 10^6} = 0.25$ mL."
+   },
+   "setup": {
+    "answer": "4.0*10^5 / (1.6*10^6)",
+    "mistakes": [
+     {
+      "expr": "1.6*10^6 / (4.0*10^5)",
+      "why": "Upside down: divide the cells you want by the cells in each mL."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       400000.0,
+       1600000.0
+      ]
+     },
+     "prob": false,
+     "unit": "mL",
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "cel-model-organisms-17",
+   "unit": "cells-and-methods",
+   "topic": "model-organisms",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A published result came from a \"breast cancer line\" that turned out to be HeLa cells. Which statements are right? Select all that apply.",
+   "options": [
+    "The numbers in the paper were made up",
+    "The result says little about breast cancer",
+    "A DNA profile of the cells would have shown the mix-up",
+    "HeLa cells are weak and are easily lost from a mixture"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Mix-ups like this have been common for decades. Checking the identity of cells is now a routine step.",
+    "options": [
+     "Not right: the measurements may be sound. They describe another kind of cell.",
+     "Right: HeLa cells came from a cancer of the cervix.",
+     "Right: labs compare a set of DNA markers with a reference before they publish.",
+     "Not right: they grow so fast that a few stray cells can take over a dish."
+    ]
+   }
+  },
+  {
+   "id": "cel-model-organisms-18",
+   "unit": "cells-and-methods",
+   "topic": "model-organisms",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Sort out what a screen does. Complete the statement.",
+   "why": {
+    "correct": "The strength of a screen is that you do not have to guess the genes beforehand."
+   },
+   "specific": {
+    "frame": "In a genetic screen you start with ___, look for ___, and end with ___.",
+    "slots": {
+     "a": {
+      "label": "Start",
+      "options": [
+       "many random mutants",
+       "one gene that you already know"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Starting from a known gene is the reverse approach."
+      }
+     },
+     "b": {
+      "label": "Look for",
+      "options": [
+       "a chosen fault",
+       "the longest DNA"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The length of DNA says nothing about the process."
+      }
+     },
+     "c": {
+      "label": "End",
+      "options": [
+       "genes that the process needs",
+       "a cure for a disease"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A screen gives you genes. What they are good for comes later."
+      }
+     }
+    },
+    "model": "In a genetic screen you start with many random mutants, look for a chosen fault, and end with genes that the process needs."
+   }
+  }
+ ]
+}
