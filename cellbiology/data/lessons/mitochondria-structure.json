@@ -1,0 +1,72 @@
+{
+ "topic": "mitochondria-structure",
+ "hook": "Heart muscle cells beat about 100,000 times a day, and mitochondria fill around a third of their volume. Look inside one of those mitochondria and you see mostly one thing: membrane, folded again and again.",
+ "prereq": [
+  {
+   "q": "A matrix protein is made in the cytosol. How does it reach the matrix?",
+   "options": [
+    "It is threaded through TOM and TIM23",
+    "It rides in a COPII vesicle",
+    "It passes through a nuclear pore"
+   ],
+   "correct": 0,
+   "why": "Mitochondria are not on the vesicle routes. Proteins are threaded across the membranes.",
+   "review": "mitochondrial-import"
+  },
+  {
+   "q": "A closed membrane holds a gradient of ions. What happens if many open pores are put into it?",
+   "options": [
+    "The gradient runs down",
+    "The gradient gets steeper",
+    "Nothing changes"
+   ],
+   "correct": 0,
+   "why": "Ions flow down their gradient as soon as they have a way across.",
+   "review": "pumps-gradients"
+  }
+ ],
+ "figure": {
+  "figure": "mitochondria-structure-cutaway",
+  "caption": "Two membranes make two spaces. The inner membrane is folded into cristae."
+ },
+ "chain": [
+  {
+   "cause": "Porins make the outer membrane a sieve",
+   "effect": "small molecules reach the intermembrane space"
+  },
+  {
+   "cause": "The inner membrane is tight",
+   "effect": "ions can differ between its two sides"
+  },
+  {
+   "cause": "The inner membrane folds into cristae",
+   "effect": "more of the proteins that use oxygen fit in"
+  },
+  {
+   "cause": "The matrix holds the enzymes of the citric acid cycle",
+   "effect": "electrons from food are loaded onto NADH close to the inner membrane"
+  }
+ ],
+ "ideas": [
+  "<b>Outer membrane:</b> porins, open to molecules of up to about 5 kDa.",
+  "<b>Inner membrane:</b> tight, folded, rich in protein and cardiolipin.",
+  "<b>Matrix:</b> citric acid cycle, DNA, ribosomes.",
+  "Digitonin opens the outer membrane first. That gives mitoplasts and lets you place a protein.",
+  "More cristae usually go with more oxygen use."
+ ],
+ "misconception": {
+  "wrong": "Both membranes of a mitochondrion are tight barriers.",
+  "right": "Only the inner one is. The outer membrane is full of porins, so the space between the membranes is much like the cytosol for small molecules and ions."
+ },
+ "check": [
+  "cel-mitochondria-structure-1",
+  "cel-mitochondria-structure-2",
+  "cel-mitochondria-structure-3",
+  "cel-mitochondria-structure-5",
+  "cel-mitochondria-structure-6",
+  "cel-mitochondria-structure-8",
+  "cel-mitochondria-structure-9",
+  "cel-mitochondria-structure-12"
+ ],
+ "summary": "A mitochondrion has a leaky outer membrane and a tight, folded inner one. That makes two spaces, the intermembrane space and the matrix. Careful opening with digitonin shows which protein is where. The folds, called cristae, hold the machinery that uses oxygen."
+}

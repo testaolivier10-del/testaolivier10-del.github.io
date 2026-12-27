@@ -1,0 +1,658 @@
+{
+ "stimuli": {
+  "mitochondria-structure-s1": {
+   "kind": "quantitative",
+   "title": "Opening a mitochondrion in steps",
+   "text": "Clean mitochondria are treated with more and more digitonin and then spun down. The table shows how much of each protein has come out into the liquid. Protein Y is new.",
+   "invented": true,
+   "table": {
+    "caption": "Protein released (invented data for practice)",
+    "cols": [
+     "Digitonin (mg/mL)",
+     "Adenylate kinase (between the membranes)",
+     "Citrate synthase (matrix)",
+     "Protein Y"
+    ],
+    "rows": [
+     [
+      "0",
+      "2%",
+      "1%",
+      "2%"
+     ],
+     [
+      "0.2",
+      "86%",
+      "3%",
+      "4%"
+     ],
+     [
+      "0.6",
+      "95%",
+      "9%",
+      "11%"
+     ],
+     [
+      "2.0",
+      "97%",
+      "91%",
+      "89%"
+     ]
+    ]
+   }
+  },
+  "mitochondria-structure-s2": {
+   "kind": "quantitative",
+   "title": "How much can get in?",
+   "text": "Mitochondria are packed with a labeled test molecule. The volume that each molecule can reach is measured in µL for each mg of mitochondria. Water reaches the whole mitochondrion. The fluid around the mitochondria has already been subtracted.",
+   "invented": true,
+   "table": {
+    "caption": "Space open to each molecule (invented data for practice)",
+    "cols": [
+     "Molecule",
+     "Mass (Da)",
+     "Volume reached (µL/mg)"
+    ],
+    "rows": [
+     [
+      "Water",
+      "18",
+      "1.7"
+     ],
+     [
+      "Sucrose",
+      "342",
+      "0.7"
+     ],
+     [
+      "Sugar chain",
+      "3,000",
+      "0.7"
+     ],
+     [
+      "Small protein",
+      "14,000",
+      "0.05"
+     ]
+    ]
+   }
+  },
+  "mitochondria-structure-s3": {
+   "kind": "quantitative",
+   "title": "Folds and oxygen",
+   "text": "Mitochondria from three sources are compared. \"Inner area\" is the area of the inner membrane for each µm<sup>3</sup> of mitochondrion. \"Outer area\" is the same for the outer membrane. The third line lacks a protein that holds the necks of the folds.",
+   "invented": true,
+   "table": {
+    "caption": "Membrane area and oxygen use (invented data for practice)",
+    "cols": [
+     "Source",
+     "Inner area (µm<sup>2</sup>/µm<sup>3</sup>)",
+     "Outer area (µm<sup>2</sup>/µm<sup>3</sup>)",
+     "Highest oxygen use (relative)"
+    ],
+    "rows": [
+     [
+      "Liver cells",
+      "28",
+      "8",
+      "100"
+     ],
+     [
+      "Heart muscle cells",
+      "62",
+      "8",
+      "235"
+     ],
+     [
+      "Liver cells without the neck protein",
+      "25",
+      "8",
+      "58"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-mitochondria-structure-1",
+   "unit": "energy-organelles",
+   "topic": "mitochondria-structure",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Where is protein Y?",
+   "stimulus": "mitochondria-structure-s1",
+   "options": [
+    "Between the two membranes",
+    "In the matrix",
+    "On the outside of the outer membrane",
+    "In the cytosol that stuck to the sample"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare the unknown with markers whose place you know. Proteins from one space come out together.",
+    "options": [
+     "Then it would come out at 0.2 mg/mL, as adenylate kinase does.",
+     "Right: it is released at the same doses as citrate synthase.",
+     "Then a low dose, or even none, would be enough to wash it off.",
+     "Leftover cytosol would be in the liquid without any digitonin."
+    ]
+   }
+  },
+  {
+   "id": "cel-mitochondria-structure-2",
+   "unit": "energy-organelles",
+   "topic": "mitochondria-structure",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is left in the pellet after 0.2 mg/mL digitonin?",
+   "stimulus": "mitochondria-structure-s1",
+   "options": [
+    "Whole mitochondria with both membranes closed",
+    "Pieces of both membranes and no soluble protein",
+    "Mitoplasts, with the matrix still sealed in",
+    "Free matrix proteins with no membrane around them"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The outer membrane has more cholesterol, so digitonin opens it first.",
+    "options": [
+     "Adenylate kinase came out, so the outer membrane is open.",
+     "97% of the citrate synthase is still inside.",
+     "Right: the outer membrane is open and the inner one is closed.",
+     "Free proteins would stay in the liquid and not be spun down."
+    ]
+   }
+  },
+  {
+   "id": "cel-mitochondria-structure-3",
+   "unit": "energy-organelles",
+   "topic": "mitochondria-structure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At 0.2 mg/mL, how many times more adenylate kinase than citrate synthase has the digitonin itself released? Take away the release without digitonin.",
+   "stimulus": "mitochondria-structure-s1",
+   "why": {
+    "correct": "86 − 2 = 84 and 3 − 1 = 2. $\\frac{84}{2} = 42$ times. The dose separates the two spaces well."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        86,
+        2
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        3,
+        1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        86,
+        3
+       ]
+      },
+      "why": "Take away what comes out without digitonin first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-mitochondria-structure-4",
+   "unit": "energy-organelles",
+   "topic": "mitochondria-structure",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At 0.2 mg/mL a protease is added and later stopped. Protein Y stays whole. At 2.0 mg/mL the protease destroys it. What does this add?",
+   "stimulus": "mitochondria-structure-s1",
+   "options": [
+    "It shows that a closed inner membrane protects Y",
+    "It shows that Y resists proteases of this kind",
+    "It shows that Y sits in the outer membrane",
+    "It shows that digitonin protects Y from the protease"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Release and protection are two separate tests. When both point to the matrix, the case is strong.",
+    "options": [
+     "Right: the protease reaches Y only once the inner membrane is open.",
+     "It is destroyed at 2.0 mg/mL, so it can be cut.",
+     "That membrane is already open at 0.2 mg/mL, and Y would be reached.",
+     "More digitonin led to less protection."
+    ]
+   }
+  },
+  {
+   "id": "cel-mitochondria-structure-5",
+   "unit": "energy-organelles",
+   "topic": "mitochondria-structure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the volume of the matrix, in µL for each mg of mitochondria?",
+   "stimulus": "mitochondria-structure-s2",
+   "why": {
+    "correct": "Sucrose passes the outer membrane but not the inner one, so it fills only the space between them, 0.7. The rest, 1.7 − 0.7 = 1.0, is the matrix."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1.7,
+      0.7
+     ]
+    },
+    "prob": false,
+    "unit": "µL/mg",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 0.7,
+      "why": "That is the space between the membranes. Sucrose does not cross the inner membrane."
+     },
+     {
+      "value": 1.7,
+      "why": "That is the whole mitochondrion, as measured with water."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-mitochondria-structure-6",
+   "unit": "energy-organelles",
+   "topic": "mitochondria-structure",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the 14,000 Da protein reach almost no space?",
+   "stimulus": "mitochondria-structure-s2",
+   "options": [
+    "It is pumped back out of the matrix",
+    "It sticks to the inner membrane",
+    "It is broken down by the citric acid cycle",
+    "It is too large for the porins"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The outer membrane is a sieve. Small molecules pass and folded proteins do not.",
+    "options": [
+     "There is no sign that it ever reached the matrix.",
+     "It would have to pass the outer membrane first.",
+     "That cycle works on small carbon compounds and not on proteins.",
+     "Right: porins let through molecules of up to about 5,000 Da."
+    ]
+   }
+  },
+  {
+   "id": "cel-mitochondria-structure-7",
+   "unit": "energy-organelles",
+   "topic": "mitochondria-structure",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What do these data suggest about the pH and the ions in the space between the membranes?",
+   "stimulus": "mitochondria-structure-s2",
+   "options": [
+    "They match the matrix, because the inner membrane leaks",
+    "They are close to those of the cytosol, because small molecules pass the porins",
+    "They are hard to compare, because the space is too dry to hold ions",
+    "They match the inside of a lysosome, because both have pumps"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Of the two mitochondrial membranes, only the inner one can hold a steep gradient of ions.",
+    "options": [
+     "Sucrose does not cross the inner membrane, and ions cross it even less.",
+     "Right: a molecule of 3,000 Da gets through, so ions pass easily.",
+     "Sucrose dissolved in water reaches 0.7 µL/mg there.",
+     "A lysosome is sealed. The outer mitochondrial membrane is open to protons."
+    ]
+   }
+  },
+  {
+   "id": "cel-mitochondria-structure-8",
+   "unit": "energy-organelles",
+   "topic": "mitochondria-structure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In heart muscle cells, how many times larger is the inner membrane than the outer one?",
+   "stimulus": "mitochondria-structure-s3",
+   "why": {
+    "correct": "$\\frac{62}{8} = 7.8$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      62,
+      8
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 54,
+      "why": "That is the difference in area. \"How many times\" asks for a ratio."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        28,
+        8
+       ]
+      },
+      "why": "That is the value for liver cells."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-mitochondria-structure-9",
+   "unit": "energy-organelles",
+   "topic": "mitochondria-structure",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Liver and heart: what best explains the difference in oxygen use?",
+   "stimulus": "mitochondria-structure-s3",
+   "options": [
+    "Heart mitochondria have more inner membrane for the proteins that use oxygen",
+    "Heart mitochondria have a larger outer membrane, so more oxygen gets in",
+    "Heart mitochondria take up extra oxygen in order to keep the matrix close to neutral",
+    "Heart mitochondria need fewer folds, because the heart beats day and night"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The proteins that use oxygen sit in the inner membrane, so more folds mean more of them.",
+    "options": [
+     "Right: 2.2 times the area goes with 2.35 times the oxygen use.",
+     "The outer area is the same, and oxygen crosses membranes easily.",
+     "Oxygen takes up electrons. It is not used to set the pH.",
+     "They have more folds, not fewer."
+    ]
+   }
+  },
+  {
+   "id": "cel-mitochondria-structure-10",
+   "unit": "energy-organelles",
+   "topic": "mitochondria-structure",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does the third line add?",
+   "stimulus": "mitochondria-structure-s3",
+   "options": [
+    "Area alone sets oxygen use, since both of them fell",
+    "The outer membrane sets the oxygen use",
+    "The shape of the folds matters, and not just their area",
+    "Liver cells turn into heart cells without the protein"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Folds with narrow necks may keep parts of the machinery close together. When the shape is lost, the machinery works less well.",
+    "options": [
+     "Area fell by about 11% and oxygen use by 42%.",
+     "The outer area is the same in all three.",
+     "Right: most of the area is still there, yet oxygen use drops by 42%.",
+     "Nothing here shows a change of cell type."
+    ]
+   }
+  },
+  {
+   "id": "cel-mitochondria-structure-11",
+   "unit": "energy-organelles",
+   "topic": "mitochondria-structure",
+   "type": "specific",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Match each job to its place.",
+   "why": {
+    "correct": "Two membranes make two spaces, and each of the four places has its own work."
+   },
+   "specific": {
+    "frame": "The citric acid cycle runs in the ___. The proteins that pass electrons to oxygen sit in the ___. Porins are found in the ___.",
+    "slots": {
+     "a": {
+      "label": "Cycle",
+      "options": [
+       "matrix",
+       "intermembrane space"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The enzymes of the cycle are inside the inner membrane."
+      }
+     },
+     "b": {
+      "label": "Electron proteins",
+      "options": [
+       "inner membrane",
+       "outer membrane",
+       "matrix"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The outer membrane is leaky. These proteins need a sealed one.",
+       "2": "They are membrane proteins."
+      }
+     },
+     "c": {
+      "label": "Porins",
+      "options": [
+       "outer membrane",
+       "inner membrane"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A wide pore there would let all ions leak across."
+      }
+     }
+    },
+    "model": "The citric acid cycle runs in the matrix. The proteins that pass electrons to oxygen sit in the inner membrane. Porins are found in the outer membrane."
+   }
+  },
+  {
+   "id": "cel-mitochondria-structure-12",
+   "unit": "energy-organelles",
+   "topic": "mitochondria-structure",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A poison makes the inner membrane as leaky as the outer one. What fails first?",
+   "options": [
+    "The import of oxygen into the matrix",
+    "The making of DNA in the nucleus",
+    "The passage of sugar through the porins",
+    "The gradient of ions across it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A tight inner membrane is what lets a mitochondrion store energy as a gradient.",
+    "options": [
+     "Oxygen crosses by itself and still would.",
+     "That does not depend directly on the inner membrane.",
+     "Porins are in the outer membrane and are not changed.",
+     "Right: with holes in it, a membrane cannot keep two sides different."
+    ]
+   }
+  },
+  {
+   "id": "cel-mitochondria-structure-13",
+   "unit": "energy-organelles",
+   "topic": "mitochondria-structure",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cell biologist finds a membrane fraction rich in cardiolipin. What is the best guess about its origin?",
+   "options": [
+    "Plasma membrane",
+    "Inner mitochondrial membrane",
+    "ER membrane",
+    "Lysosomal membrane"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Cardiolipin works as a marker lipid, much as a marker enzyme does. Bacterial membranes also contain it, which fits the origin of mitochondria.",
+    "options": [
+     "That membrane has hardly any cardiolipin.",
+     "Right: nearly all cardiolipin of an animal cell is there.",
+     "Many lipids are made there, but cardiolipin is made and kept in mitochondria.",
+     "Lysosomes carry other unusual lipids."
+    ]
+   }
+  },
+  {
+   "id": "cel-mitochondria-structure-14",
+   "unit": "energy-organelles",
+   "topic": "mitochondria-structure",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which molecules can cross the inner mitochondrial membrane without a transport protein? Select all that apply.",
+   "options": [
+    "Oxygen",
+    "ATP",
+    "Protons",
+    "NADH"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "The inner membrane is one of the tightest in the cell. Dozens of different carriers sit in it.",
+    "options": [
+     "Right: it is small and has no charge.",
+     "Not right: it carries several charges and needs a carrier.",
+     "Not right: charged particles cross only through proteins.",
+     "Not right: it is large and charged. Cells pass on its electrons by other routes."
+    ]
+   }
+  },
+  {
+   "id": "cel-mitochondria-structure-15",
+   "unit": "energy-organelles",
+   "topic": "mitochondria-structure",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A mitochondrion shaped like a rod has a smooth outer surface of 6.0 µm<sup>2</sup>. Its inner membrane has 5.0 times that area, and 80% of the inner membrane is in folds. Write the setup for the area in folds, in µm<sup>2</sup>. Then give the number.",
+   "why": {
+    "correct": "The inner membrane is 6.0 × 5.0 = 30 µm<sup>2</sup>. 80% of it is 24 µm<sup>2</sup>."
+   },
+   "setup": {
+    "answer": "6 * 5 * 0.8",
+    "mistakes": [
+     {
+      "expr": "6 * 0.8",
+      "why": "That leaves out that the inner membrane is 5.0 times larger."
+     },
+     {
+      "expr": "6 * 5 / 0.8",
+      "why": "Dividing by 0.8 makes the part larger than the whole."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       6,
+       5,
+       0.8
+      ]
+     },
+     "prob": false,
+     "tol": 0.2
+    }
+   }
+  },
+  {
+   "id": "cel-mitochondria-structure-16",
+   "unit": "energy-organelles",
+   "topic": "mitochondria-structure",
+   "type": "single",
+   "practice": "3",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the citric acid cycle mainly give to the next stage?",
+   "options": [
+    "Oxygen for the inner membrane",
+    "Most of the ATP that the cell uses",
+    "High-energy electrons on NADH and FADH<sub>2</sub>",
+    "New acetyl-CoA to start the cycle again"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Carbon leaves as carbon dioxide. The energy leaves with the electrons.",
+    "options": [
+     "Oxygen comes from the blood. The cycle does not make it.",
+     "The cycle itself makes very little ATP.",
+     "Right: these carriers take the electrons to the inner membrane.",
+     "Acetyl-CoA goes into the cycle and is used up there."
+    ]
+   }
+  },
+  {
+   "id": "cel-mitochondria-structure-17",
+   "unit": "energy-organelles",
+   "topic": "mitochondria-structure",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Mature human red blood cells have no mitochondria. What follows for them?",
+   "options": [
+    "They make their ATP from sugar in the cytosol",
+    "They burn part of the oxygen that they carry",
+    "They take up finished ATP from the blood plasma",
+    "They make their ATP with porins in the membrane"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A cell without mitochondria can live on a small, steady need for ATP.",
+    "options": [
+     "Right: splitting sugar in the cytosol gives a little ATP and needs no oxygen.",
+     "Using oxygen for ATP takes place in mitochondria, so these cells leave their load alone.",
+     "ATP is charged and does not cross the plasma membrane by itself.",
+     "Porins are holes in the outer mitochondrial membrane. They make no ATP."
+    ]
+   }
+  }
+ ]
+}
