@@ -14,6 +14,7 @@
 .ob-ion{padding:0 13px;}
 .ob-ion:hover{background:#F2F5F7;} .ob-ion[aria-pressed="true"]{background:#22323F;border-color:#22323F;color:#fff;}
 .ob-b:focus-visible,.ob-ion:focus-visible{outline:3px solid #0B1B33;outline-offset:2px;box-shadow:0 0 0 2px #fff;}
+:root[data-theme="dark"] .ob-ion[aria-pressed="true"]{border-color:#F0CD9A;}
 /* each knob in its ion's color, on a picture that keeps light knobs in both themes */
 .ob-scene .tk2-drag{--white:#fff;--card:#fff;} .ob-scene .is-l{--cink:#11694D;} .ob-scene .is-m{--cink:#A8430C;} .ob-scene .is-b{--cink:#8A5A08;}
 :root[data-theme="dark"] .ob-scene .tk2-dot{background:#fff;} :root[data-theme="dark"] .ob-scene .tk2-groove::before{background:repeating-linear-gradient(90deg,rgba(255,255,255,.62) 0 6px,transparent 6px 10px);}
@@ -60,7 +61,7 @@
 .ob-ref p{margin:0 0 10px;} .ob-ref h3{margin:16px 0 8px;}
 @media (min-width:1000px){ .ls-root .ob-scene{min-height:430px;} }
 @media (max-width:640px){
-  .ob-why{min-height:84px;}
+  .ob-why{min-height:99px;}
   .ob-scene{border-radius:14px;min-height:0;} .ob-bar{left:5px;gap:5px;} .ob-ions{gap:4px;} .ob-ion{min-width:44px;padding:0 4px;font-size:15px;} .ob-b{padding:0 12px;font-size:14px;}
 }
 @media (max-width:379px){ .ob-scene .ob-ion{padding:0 7px;font-size:13px;} .ob-scene .ob-ions{gap:3px;} .ob-scene .ob-bar{gap:4px;} .ls-root .ob-why .tk2-cz{font-size:12.5px;padding-left:6px;padding-right:6px;} .ls-root .ob-why .tk2-cause{gap:4px;} }

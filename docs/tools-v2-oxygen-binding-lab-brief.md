@@ -1,8 +1,8 @@
 # Tools v2: Biochemistry Oxygen Binding Lab (brief and build notes)
 
 Status file for `biochemistry/tools/oxygen-binding-lab.html` (Chapter 5, topic myoglobin-hemoglobin, Premium like Genetics' later
-tools). Standard: `docs/tools-v2-standard.md`. Pattern: `docs/tools-v2-membrane-potential-lab-brief.md`. Built 2026-12-27; waiting
-for the independent review.
+tools). Standard: `docs/tools-v2-standard.md`. Pattern: `docs/tools-v2-membrane-potential-lab-brief.md`. Built and
+reviewed 2026-12-27: PASS (see Review).
 
 ## The one main idea
 **Cooperativity lets hemoglobin load in the lungs and unload in tissue; acid, CO₂ and BPG shift the curve.**
@@ -49,10 +49,21 @@ picture). Whatever would give the answer away is a "?" until it is answered; the
 
 ## Open
 - Not put side by side with the Water pollution flagship (its page is Premium and stayed locked in the preview).
-- On a phone the first cue covers a few red cells, the line under the picture takes up to four rows, and at 320 px the T and R key is
-  left out in tab 1. On a phone on its side the picture is taller than the screen.
+- On a phone the first cue still covers about three red cells until the first drag, and at 320 px the T and R key is left out in tab 1. On a phone on its side the picture is taller than the screen.
 - In Test yourself on a desktop a thin band stays empty under the graph, for the full screen button.
 - Fetal hemoglobin appears only in problems. No cover drawn yet for `assets/covers/tools/biochemistry/`. No real phone, screen reader or students.
+
+## Review (2026-12-27, independent): PASS
+- **BPG curve:** the shape is still our own, but both ends and the middle hold up. Duhm 1971 (doi 10.1007/BF00586998, read through a
+  summary of its page) has about 15 mmHg in red cells emptied of BPG. Scaled to 26 at 5 mM, our curve runs between Samaja's 1981
+  nomogram and Dash 2016 at 2.5 mM (20.5, ours 22.4, 24.1) and at 8 mM (30.5, ours 28.9, 28.0). Below about 1.5 mM those two fits do
+  not hold. People born without BPG measure about 17 to 22 mmHg (PMC10092417), so 15 is the low end.
+- **Notes:** 26 mmHg, 5 mM, 2.8, 0.48 and 21 to 32 mmHg from pH 7.6 to 7.2 agree. The notes' 12 mmHg is with CO₂ and chloride out too; "?" says so.
+- **Fixed:** the solution of "sites stopped helping each other" said the muscle empties it less, but above 26 mmHg it empties more; "?"
+  cited stored blood for 15 mmHg (that is about 19); mountain BPG is 8 mM, not 9; "?" says why myoglobin is drawn four to a cell;
+  shorter phone cues; the cause line takes three rows at most at 390 px in the states tried; the chosen carrier has a visible edge in dark.
+- **Tried:** both knobs of each tab to their ends, all carriers, all six problem types wrong then right at 390 and 1440, keys, reset,
+  reduced motion, "?", the tour, dark at 390, 768 and 1440, 320 px. No page errors, no sideways scroll.
 
 ## Files
 `biochemistry/assets/tools/oxygen-binding-lab.js`, `.css`, `math/oxygen-binding-lab.js` (`BchMath.oxygenBindingLab`),

@@ -67,8 +67,8 @@
       if(!a && !b && !c && !e) return [{ t: 'usual acid and BPG', role: 'off' }, { t: 'half full at 26 mmHg', role: 'hb' }, end];
       if(a || b) L.push({ t: (a ? 'more' : 'less') + ' CO₂ and acid', role: 'h' });
       if(c || e) L.push({ t: (c ? 'more' : st.bpg ? 'less' : 'no') + ' BPG', role: 'b', join: L.length ? '+' : undefined });
-      var hold = p50(st, 't'); L.push(hold > 26.4 ? { t: 'the T state is favored', role: 'T' } : hold < 25.6 ? { t: 'the R state is favored', role: 'R' } : { t: 'the two cancel out', role: 'off' });
-      L.push({ t: 'half full at ' + mm(hold) + ' mmHg in the muscle', role: 'm' }); L.push(end); return L;
+      var hold = p50(st, 't'); L.push(hold > 26.4 ? { t: 'T state favored', role: 'T' } : hold < 25.6 ? { t: 'R state favored', role: 'R' } : { t: 'the two cancel out', role: 'off' });
+      L.push({ t: 'half full at ' + mm(hold) + ' mmHg', role: 'm' }); L.push(end); return L;
     }
     if(st.k === 'mb') return [{ t: 'myoglobin is half full at 2.8 mmHg', role: 'mb' }, { t: st.pt > 10 ? st.pt + ' mmHg still keeps it full' : 'only ' + st.pt + ' mmHg makes it let go', role: 'm' }, end];
     if(st.k === 'one') return [{ t: 'each site works alone', role: 'one' }, { t: 'only ' + l + '% fill in the lungs', role: 'l' }, { t: t + '% stay full in the muscle', role: 'm' }, end];
@@ -162,14 +162,14 @@
     { id: 'acid', f: function(b){ b.ph = 7.2; }, t: function(){ return 'The muscle works hard, and its pH falls to 7.2.'; }, why: function(a, b){ return 'Acid favors the T state, so the half point in the muscle rises to ' + half(b) + '. Back in the lungs the pH is 7.4 again, and hemoglobin fills as before.'; } },
     { id: 'acid2', f: function(b){ b.ph = 7.1; }, t: function(){ return 'More CO<sub>2</sub> from the muscle makes its pH fall to 7.1.'; }, why: function(a, b){ return 'CO<sub>2</sub> makes acid, and acid favors the T state. The half point in the muscle rises to ' + half(b) + '.'; } },
     { id: 'base', f: function(b){ b.ph = 7.6; }, t: function(){ return 'The pH in the muscle rises to 7.6.'; }, why: function(a, b){ return 'With fewer protons the R state is favored. The half point in the muscle falls to ' + half(b) + ', so hemoglobin holds on.'; } },
-    { id: 'bpgUp', f: function(b){ b.bpg = 9; }, t: function(){ return 'After weeks on a mountain, back at sea level, the BPG in the red cells is 9 mM and not 5.'; }, why: function(a, b){ return 'BPG holds the T state together, so the half point rises to ' + half(b) + '. In the lungs the curve is nearly flat, so little is lost there.'; } },
+    { id: 'bpgUp', f: function(b){ b.bpg = 8; }, t: function(){ return 'After weeks on a mountain, back at sea level, the BPG in the red cells is 8 mM and not 5.'; }, why: function(a, b){ return 'BPG holds the T state together, so the half point rises to ' + half(b) + '. In the lungs the curve is nearly flat, so little is lost there.'; } },
     { id: 'stored', f: function(b){ b.bpg = 0.5; }, t: function(){ return 'The blood was stored for weeks, and its BPG has fallen from 5 to 0.5 mM.'; }, why: function(a, b){ return 'Without BPG to hold the T state, the half point falls to ' + half(b) + '. Hemoglobin fills well and lets go of little.'; } },
     { id: 'work', f: function(b){ b.pt = 15; }, t: function(a){ return 'The oxygen pressure in the muscle falls from ' + a.pt + ' to 15 mmHg.'; }, why: function(){ return 'The curve is steep at these pressures. As oxygen leaves, the sites that are left let go more easily.'; } },
     { id: 'pureO2', f: function(b){ b.pl = 120; }, t: function(a){ return 'The oxygen pressure in the lungs rises from ' + a.pl + ' to 120 mmHg.'; }, why: function(a){ return 'At ' + a.pl + ' mmHg hemoglobin is already almost full, so there is hardly any room for more.'; } },
     { id: 'hill', f: function(b){ b.pl = 80; }, t: function(a){ return 'The oxygen pressure in the lungs falls from ' + a.pl + ' to 80 mmHg.'; }, why: function(){ return 'The top of the curve is nearly flat. Hemoglobin still fills almost as well at 80 mmHg.'; } },
     { id: 'thin', f: function(b){ b.pl = 50; }, t: function(a){ return 'On a very high mountain the oxygen pressure in the lungs falls from ' + a.pl + ' to 50 mmHg.'; }, why: function(){ return 'At 50 mmHg the curve is no longer flat, so hemoglobin leaves the lungs less full. The muscle empties it to the same level as before.'; } },
     { id: 'myo', f: function(b){ b.k = 'mb'; }, t: function(){ return 'Suppose the blood carried myoglobin in place of hemoglobin.'; }, why: function(){ return 'Myoglobin is half full at 2.8 mmHg. The muscle has far more than that, so myoglobin keeps nearly all of its oxygen.'; } },
-    { id: 'alone', f: function(b){ b.k = 'one'; }, t: function(){ return 'Suppose the four sites stopped helping each other, with the half point still at 26 mmHg.'; }, why: function(){ return 'Without cooperativity the curve is a plain hyperbola. It fills less in the lungs and empties less in the muscle.'; } }
+    { id: 'alone', f: function(b){ b.k = 'one'; }, t: function(){ return 'Suppose the four sites stopped helping each other, with the half point still at 26 mmHg.'; }, why: function(){ return 'Without cooperativity the curve is a plain hyperbola. It fills much less in the lungs, so there is less to unload in the muscle.'; } }
   ];
 
   function generate(r, type){ return GEN[type || r.pick(TYPES).value](r); }
