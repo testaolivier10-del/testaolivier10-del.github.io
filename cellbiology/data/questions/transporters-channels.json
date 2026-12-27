@@ -1,0 +1,636 @@
+{
+ "stimuli": {
+  "transporters-channels-s1": {
+   "kind": "quantitative",
+   "title": "Sugar uptake into cells",
+   "text": "Red blood cells are put into solutions of glucose, and the first uptake is measured before much has built up inside. Liposomes with no protein are tested in the same way. The units are the same for both.",
+   "invented": true,
+   "table": {
+    "caption": "First uptake of glucose (invented data for practice)",
+    "cols": [
+     "Glucose outside (mM)",
+     "Uptake by cells",
+     "Uptake by liposomes"
+    ],
+    "rows": [
+     [
+      "1",
+      "25",
+      "0.01"
+     ],
+     [
+      "3",
+      "50",
+      "0.03"
+     ],
+     [
+      "9",
+      "75",
+      "0.09"
+     ],
+     [
+      "27",
+      "90",
+      "0.27"
+     ],
+     [
+      "81",
+      "96",
+      "0.81"
+     ]
+    ]
+   }
+  },
+  "transporters-channels-s2": {
+   "kind": "quantitative",
+   "title": "Three proteins in pure bilayers",
+   "text": "Each protein is placed alone in a flat bilayer between two baths, and the number of ions crossing each second is counted for one molecule. Bath 1 holds ten times more of each salt than bath 2. The voltage is held at zero.",
+   "invented": true,
+   "table": {
+    "caption": "Ions crossing from bath 1 to bath 2 (invented data for practice)",
+    "cols": [
+     "Protein",
+     "K<sup>+</sup> per second",
+     "Na<sup>+</sup> per second",
+     "K<sup>+</sup> per second after adding ATP"
+    ],
+    "rows": [
+     [
+      "E",
+      "5 × 10<sup>7</sup>",
+      "4 × 10<sup>3</sup>",
+      "5 × 10<sup>7</sup>"
+     ],
+     [
+      "F",
+      "3 × 10<sup>2</sup>",
+      "under 1",
+      "3 × 10<sup>2</sup>"
+     ],
+     [
+      "G",
+      "4 × 10<sup>7</sup>",
+      "4 × 10<sup>7</sup>",
+      "4 × 10<sup>7</sup>"
+     ]
+    ]
+   }
+  },
+  "transporters-channels-s3": {
+   "kind": "quantitative",
+   "title": "Water and swelling eggs",
+   "text": "Frog eggs take up water slowly. RNA for a test protein is injected into some eggs, and two days later the eggs are moved to very dilute water. The time until each egg bursts is recorded.",
+   "invented": true,
+   "table": {
+    "caption": "Time for eggs to burst (invented data for practice)",
+    "cols": [
+     "Injected with",
+     "Time to burst (min)"
+    ],
+    "rows": [
+     [
+      "Water",
+      "over 60"
+     ],
+     [
+      "RNA for protein H",
+      "4"
+     ],
+     [
+      "RNA for protein H, then mercury added",
+      "55"
+     ],
+     [
+      "RNA for a K<sup>+</sup> channel",
+      "over 60"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-transporters-channels-1",
+   "unit": "membranes",
+   "topic": "transporters-channels",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which feature of the data shows that the cells use a transporter?",
+   "stimulus": "transporters-channels-s1",
+   "options": [
+    "Uptake by the cells is larger than zero at 1 mM",
+    "Uptake by the liposomes doubles when glucose doubles",
+    "Uptake by the cells levels off as glucose rises",
+    "Uptake by the cells is measured in the same units as the liposomes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Leveling off means that something can be filled up.",
+    "options": [
+     "The liposomes also take up a little. Being above zero does not show a protein.",
+     "That is plain diffusion, with no protein.",
+     "Right: once every binding site is busy, more glucose cannot speed it up.",
+     "Shared units allow a comparison. They say nothing about the way across."
+    ]
+   }
+  },
+  {
+   "id": "cel-transporters-channels-2",
+   "unit": "membranes",
+   "topic": "transporters-channels",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The cells behave as if their maximum uptake is 100. At what glucose concentration, in mM, is uptake half of that?",
+   "stimulus": "transporters-channels-s1",
+   "why": {
+    "correct": "Half of 100 is 50, and the table shows 50 at 3 mM. This is the <i>K</i><sub>M</sub> of the transporter."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3,
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "mM",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "That is the uptake at the halfway point. The question asks for the glucose that gives it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-transporters-channels-3",
+   "unit": "membranes",
+   "topic": "transporters-channels",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "With a maximum of 100 and a <i>K</i><sub>M</sub> of 3 mM, what uptake do you expect at 6 mM glucose?",
+   "stimulus": "transporters-channels-s1",
+   "why": {
+    "correct": "$\\frac{100 \\times 6}{3 + 6} = 67$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mm",
+     "args": [
+      100,
+      3,
+      6
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 100,
+      "why": "Doubling from 3 to 6 mM would double uptake only if nothing filled up."
+     },
+     {
+      "value": 62.5,
+      "why": "That is halfway between the values at 3 and 9 mM. The curve bends, so read it from the equation."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-transporters-channels-4",
+   "unit": "membranes",
+   "topic": "transporters-channels",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would uptake by the liposomes be at 243 mM?",
+   "stimulus": "transporters-channels-s1",
+   "why": {
+    "correct": "It rises in proportion: 0.01 for each mM, so $0.01 \\times 243 = 2.4$. The cells would still be near 99."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.01,
+      243
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 0.81,
+      "why": "That treats the liposomes as if they level off. Simple diffusion has nothing to fill up."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-transporters-channels-5",
+   "unit": "membranes",
+   "topic": "transporters-channels",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A mirror-image form of glucose (L-glucose) enters the liposomes just as fast as D-glucose, and enters the cells about 1,000 times more slowly. What does this show?",
+   "stimulus": "transporters-channels-s1",
+   "options": [
+    "L-glucose is too large to pass through a membrane",
+    "The route into the cells depends on the shape of the sugar",
+    "L-glucose destroys the protein that carries sugar",
+    "The cells use ATP to push L-glucose out"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Telling mirror images apart is a mark of a protein.",
+    "options": [
+     "The two forms have the same size, and the liposomes treat them alike.",
+     "Right: a binding site can tell mirror images apart, and a bilayer cannot.",
+     "Slow entry does not show damage. D-glucose would have to slow down as well.",
+     "Nothing here tests ATP, and poor binding explains the result."
+    ]
+   }
+  },
+  {
+   "id": "cel-transporters-channels-6",
+   "unit": "membranes",
+   "topic": "transporters-channels",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which description fits protein F?",
+   "stimulus": "transporters-channels-s2",
+   "options": [
+    "A transporter that is selective for K<sup>+</sup>",
+    "A channel that is selective for K<sup>+</sup>",
+    "A pump that is driven by ATP",
+    "A channel that lets any small ion through"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Speed separates channels from transporters. A comparison of ions gives the selectivity.",
+    "options": [
+     "Right: a few hundred each second fits a protein that changes shape for each ion.",
+     "Channels pass millions each second. F is about 100,000 times slower than E.",
+     "ATP changes nothing here, and the ions move down their gradient.",
+     "F hardly moves Na<sup>+</sup> at all."
+    ]
+   }
+  },
+  {
+   "id": "cel-transporters-channels-7",
+   "unit": "membranes",
+   "topic": "transporters-channels",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times does protein E prefer K<sup>+</sup> to Na<sup>+</sup>? Give the answer in thousands.",
+   "stimulus": "transporters-channels-s2",
+   "why": {
+    "correct": "$\\frac{5 \\times 10^7}{4 \\times 10^3} = 12{,}500$, or 12.5 thousand."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        50000000.0,
+        4000.0
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 0.08,
+      "why": "That is upside down: Na+ over K+."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-transporters-channels-8",
+   "unit": "membranes",
+   "topic": "transporters-channels",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Na<sup>+</sup> is smaller than K<sup>+</sup>. How can the pore of protein E pass K<sup>+</sup> and hold back Na<sup>+</sup>?",
+   "stimulus": "transporters-channels-s2",
+   "options": [
+    "Na<sup>+</sup> is pushed away because its charge is negative",
+    "Na<sup>+</sup> is too wide to enter the pore once it has lost its water",
+    "K<sup>+</sup> is carried through by ATP, and Na<sup>+</sup> is not",
+    "K<sup>+</sup> without its water fits the oxygens of the filter, and Na<sup>+</sup> is too small to touch them all"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "To enter the filter, an ion must drop its water. The protein has to replace those contacts, and it does so for K<sup>+</sup>.",
+    "options": [
+     "Both ions have a charge of +1.",
+     "Without its water, Na<sup>+</sup> is the smaller of the two.",
+     "ATP makes no difference in the table.",
+     "Right: Na<sup>+</sup> would lose its water and get too little back, so it stays outside."
+    ]
+   }
+  },
+  {
+   "id": "cel-transporters-channels-9",
+   "unit": "membranes",
+   "topic": "transporters-channels",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Both baths are now filled with the same K<sup>+</sup> concentration, still with no voltage. What does protein E do?",
+   "stimulus": "transporters-channels-s2",
+   "options": [
+    "It moves K<sup>+</sup> from bath 1 to bath 2 as before",
+    "It passes K<sup>+</sup> both ways equally, with no net flow",
+    "It closes, because channels need a gradient to stay open",
+    "It pumps K<sup>+</sup> back into bath 1 until the baths differ again"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A channel sets how easily ions cross. The gradient and the voltage set which way.",
+    "options": [
+     "With no gradient and no voltage there is nothing to push a net flow.",
+     "Right: an open channel does not choose a direction.",
+     "A gradient moves the ions. It does not hold the gate open.",
+     "That would need energy, and a channel has no way to spend any."
+    ]
+   }
+  },
+  {
+   "id": "cel-transporters-channels-10",
+   "unit": "membranes",
+   "topic": "transporters-channels",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the best conclusion about protein H?",
+   "stimulus": "transporters-channels-s3",
+   "options": [
+    "It weakens the eggs so that they burst under any conditions",
+    "It pumps water into the egg with ATP",
+    "It is a water channel",
+    "It is a K<sup>+</sup> channel that also passes water"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The two controls rule out damage by the needle and an effect of making any foreign channel.",
+    "options": [
+     "Mercury protects them, so the bursting depends on the protein working.",
+     "Water flows in by itself from the dilute bath. No pump is needed.",
+     "Right: eggs that make it take up water at least 15 times faster.",
+     "The known K<sup>+</sup> channel in the last row does not speed up swelling."
+    ]
+   }
+  },
+  {
+   "id": "cel-transporters-channels-11",
+   "unit": "membranes",
+   "topic": "transporters-channels",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the row with the K<sup>+</sup> channel add?",
+   "stimulus": "transporters-channels-s3",
+   "options": [
+    "It shows that making just any foreign membrane protein does not cause swelling",
+    "It shows that K<sup>+</sup> is needed for water to enter",
+    "It shows that mercury blocks K<sup>+</sup> channels",
+    "It shows that the eggs were dead at the start"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Water-injected eggs control for the needle. This row controls for the load of making a channel.",
+    "options": [
+     "Right: the effect belongs to protein H.",
+     "Eggs without the channel hold K<sup>+</sup> as well. This row does not test for it.",
+     "Mercury was not added in that row.",
+     "Dead eggs could not make protein from RNA."
+    ]
+   }
+  },
+  {
+   "id": "cel-transporters-channels-12",
+   "unit": "membranes",
+   "topic": "transporters-channels",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Protein H lets billions of water molecules through each second and yet keeps protons out. Why does this matter to a cell?",
+   "stimulus": "transporters-channels-s3",
+   "options": [
+    "Protons would turn the water in the cell into ice",
+    "Protons are larger than water and would block the pore",
+    "Protons would use up the ATP that moves the water",
+    "A leak of protons would destroy the pH difference that cells store across membranes"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Two asparagines in the pore turn the middle water molecule around and break the chain of hydrogen bonds that protons would hop along.",
+    "options": [
+     "Protons do not freeze water.",
+     "A proton is far smaller. It moves by hopping along lined-up water.",
+     "Water moves without ATP.",
+     "Right: cells use that difference as a store of energy."
+    ]
+   }
+  },
+  {
+   "id": "cel-transporters-channels-13",
+   "unit": "membranes",
+   "topic": "transporters-channels",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which of these crosses a pure lipid bilayer fastest?",
+   "options": [
+    "Oxygen gas",
+    "Glucose",
+    "Na<sup>+</sup>",
+    "A protein of 50,000 daltons"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Small and nonpolar is fast. Charged is slowest of all.",
+    "options": [
+     "Right: it is small and has no charge, so it dissolves in the tails.",
+     "It is polar and fairly large, so it crosses very slowly.",
+     "An ion holds on to water tightly and hardly ever enters the oily middle.",
+     "It is far too large and polar."
+    ]
+   }
+  },
+  {
+   "id": "cel-transporters-channels-14",
+   "unit": "membranes",
+   "topic": "transporters-channels",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about passive transport are right? Select all that apply.",
+   "options": [
+    "It needs a small amount of ATP to start",
+    "It can happen through a protein",
+    "It can build a tenfold gradient from equal concentrations",
+    "It stops as soon as the first molecules arrive on the other side"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "\"Passive\" describes the energy. It does not say whether a protein is involved.",
+    "options": [
+     "No ATP is needed at any point. The gradient does the work.",
+     "Right: channels and many transporters are passive.",
+     "Building a gradient takes energy. That is active transport.",
+     "Net movement goes on until the gradient is gone."
+    ]
+   }
+  },
+  {
+   "id": "cel-transporters-channels-15",
+   "unit": "membranes",
+   "topic": "transporters-channels",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A channel passes 2.0 × 10<sup>7</sup> ions each second while it is open. It opens for 3.0 milliseconds. Write the setup for the number of ions that cross. Then give the number, in thousands.",
+   "why": {
+    "correct": "$2.0 \\times 10^7 \\times 0.0030 = 60{,}000$, or 60 thousand ions in one short opening."
+   },
+   "setup": {
+    "answer": "2.0 * 10^7 * 0.003 / 1000",
+    "mistakes": [
+     {
+      "expr": "2.0 * 10^7 * 3 / 1000",
+      "why": "3.0 milliseconds is 0.0030 seconds. The rate is for each second."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         20000000.0,
+         0.003
+        ]
+       },
+       1000
+      ]
+     },
+     "prob": false,
+     "tol": 1
+    }
+   }
+  },
+  {
+   "id": "cel-transporters-channels-16",
+   "unit": "membranes",
+   "topic": "transporters-channels",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the comparison of a channel and a transporter.",
+   "why": {
+    "correct": "One change of shape for each load limits a transporter to about 100 to 10,000 cycles a second, and some are slower."
+   },
+   "specific": {
+    "frame": "A ___ binds its cargo and changes shape each time. A ___ stays open while many ions stream through, so it is ___.",
+    "slots": {
+     "a": {
+      "label": "First protein",
+      "options": [
+       "transporter",
+       "channel"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A channel does not change shape for each ion."
+      }
+     },
+     "b": {
+      "label": "Second protein",
+      "options": [
+       "channel",
+       "transporter"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A transporter is never open to both sides at once."
+      }
+     },
+     "c": {
+      "label": "Speed",
+      "options": [
+       "faster",
+       "slower"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Streaming through an open pore beats one change of shape for each load."
+      }
+     }
+    },
+    "model": "A transporter binds its cargo and changes shape each time. A channel stays open while many ions stream through, so it is faster."
+   }
+  },
+  {
+   "id": "cel-transporters-channels-17",
+   "unit": "membranes",
+   "topic": "transporters-channels",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put the steps of a passive glucose transporter in order. It has just bound glucose from outside. What comes next?",
+   "options": [
+    "A pore opens right through the protein, and glucose falls in",
+    "The protein changes shape, so the site faces the cytosol",
+    "ATP binds and pushes the glucose through",
+    "The protein flips over in the membrane with the glucose"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Then glucose leaves, and the empty protein turns back to face outside. Each step can run either way, so the gradient decides the direction.",
+    "options": [
+     "A pore open to both sides would let other things leak.",
+     "Right: the outer side closes and the inner side opens.",
+     "This transporter spends no ATP. Shape changes happen by themselves.",
+     "Flipping a whole protein would drag polar parts through the oily middle."
+    ]
+   }
+  }
+ ]
+}
