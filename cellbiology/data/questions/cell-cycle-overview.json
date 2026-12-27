@@ -1,0 +1,745 @@
+{
+ "stimuli": {
+  "cell-cycle-overview-s1": {
+   "kind": "quantitative",
+   "title": "One flask, two measurements",
+   "text": "Cells in a steadily growing culture divide every 20 hours. One sample is fixed and looked at under a microscope: 40 of 1,000 cells are in mitosis. A second sample is stained with a DNA dye and measured one cell at a time. The amount of DNA in a G1 cell is called 2C.",
+   "invented": true,
+   "table": {
+    "caption": "DNA content of the second sample (invented data for practice)",
+    "cols": [
+     "DNA in the cell",
+     "Cells (% of the sample)"
+    ],
+    "rows": [
+     [
+      "2C",
+      "50"
+     ],
+     [
+      "Between 2C and 4C",
+      "32"
+     ],
+     [
+      "4C",
+      "18"
+     ]
+    ]
+   }
+  },
+  "cell-cycle-overview-s2": {
+   "kind": "quantitative",
+   "title": "Which cells are copying DNA?",
+   "text": "Cells are given EdU for 30 minutes, fixed and stained. EdU is built into new DNA. One dish gets everything except the EdU.",
+   "invented": true,
+   "table": {
+    "caption": "Cells labeled in 30 minutes (invented data for practice)",
+    "cols": [
+     "Dish",
+     "Cells that glow (%)"
+    ],
+    "rows": [
+     [
+      "Growing, no EdU",
+      "0.5"
+     ],
+     [
+      "Growing, EdU",
+      "34.0"
+     ],
+     [
+      "No growth factors for 2 days, EdU",
+      "2.5"
+     ],
+     [
+      "Growth factors back for 18 hours, EdU",
+      "44.5"
+     ]
+    ]
+   }
+  },
+  "cell-cycle-overview-s3": {
+   "kind": "quantitative",
+   "title": "A pulse of label, followed through time",
+   "text": "A culture gets a labeled DNA building block for 20 minutes. The label is then washed away, and samples are fixed over the next day. In each sample the researchers look only at cells in mitosis and ask what percent carry the label.",
+   "invented": true,
+   "table": {
+    "caption": "Labeled mitoses (invented data for practice)",
+    "cols": [
+     "Hours after the pulse",
+     "Mitotic cells with label (%)"
+    ],
+    "rows": [
+     [
+      "1",
+      "0"
+     ],
+     [
+      "3",
+      "8"
+     ],
+     [
+      "4",
+      "50"
+     ],
+     [
+      "5",
+      "93"
+     ],
+     [
+      "8",
+      "98"
+     ],
+     [
+      "10",
+      "91"
+     ],
+     [
+      "11",
+      "50"
+     ],
+     [
+      "12",
+      "9"
+     ],
+     [
+      "16",
+      "1"
+     ],
+     [
+      "21",
+      "10"
+     ],
+     [
+      "22",
+      "50"
+     ]
+    ]
+   }
+  },
+  "cell-cycle-overview-s4": {
+   "kind": "quantitative",
+   "title": "Joining two cells",
+   "text": "A treatment that joins cell membranes puts two nuclei in one shared cytoplasm. The researchers watch whether a nucleus starts to copy its DNA within 3 hours.",
+   "invented": true,
+   "table": {
+    "caption": "Cell joining (modeled on work from 1970) (invented data for practice)",
+    "cols": [
+     "Nucleus watched",
+     "Joined with",
+     "Nuclei that start copying DNA (%)"
+    ],
+    "rows": [
+     [
+      "G1",
+      "another G1 cell",
+      "6"
+     ],
+     [
+      "G1",
+      "a cell in S",
+      "84"
+     ],
+     [
+      "G2",
+      "another G2 cell",
+      "1"
+     ],
+     [
+      "G2",
+      "a cell in S",
+      "2"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-cell-cycle-overview-1",
+   "unit": "cell-division-death",
+   "topic": "cell-cycle-overview",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A cell has just finished S phase. What is true of its DNA?",
+   "options": [
+    "It has the same amount as the cell had in G1",
+    "It has twice the amount that it had in G1",
+    "It has four times the amount that it had in G1",
+    "It has half the amount that it had in G1"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "DNA is copied once in S phase and shared out in mitosis. Between those two events the cell holds a double amount.",
+    "options": [
+     "S phase copies all of the DNA, so the amount doubles.",
+     "Right: each chromosome has been copied once, and the copies are still held together.",
+     "One round of copying gives twice as much. The names 2C and 4C differ by a factor of 2.",
+     "The amount is halved when a cell divides, not when it copies its DNA."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-cycle-overview-2",
+   "unit": "cell-division-death",
+   "topic": "cell-cycle-overview",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the mitotic index of this culture, in percent?",
+   "stimulus": "cell-cycle-overview-s1",
+   "why": {
+    "correct": "$\\frac{40}{1000} = 4.0\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      40,
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 18,
+      "why": "That is every cell with 4C DNA. It takes in G2 as well as mitosis."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-cycle-overview-3",
+   "unit": "cell-division-death",
+   "topic": "cell-cycle-overview",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the cells are in G2?",
+   "stimulus": "cell-cycle-overview-s1",
+   "why": {
+    "correct": "Cells in G2 and cells in mitosis both hold 4C DNA. Take away the 4% in mitosis: $18 - 4 = 14\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      18,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 18,
+      "why": "The 4C group holds the cells in mitosis too. Take those away."
+     },
+     {
+      "value": 22,
+      "why": "You added the cells in mitosis. They are already inside the 4C group."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-cycle-overview-4",
+   "unit": "cell-division-death",
+   "topic": "cell-cycle-overview",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Estimate the length of S phase, in hours, from the share of cells in it.",
+   "stimulus": "cell-cycle-overview-s1",
+   "why": {
+    "correct": "If a phase takes a third of the cycle, about a third of the cells are found in it. $0.32 \\times 20 = 6.4$ h."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        32,
+        100
+       ]
+      },
+      20
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 32,
+      "why": "That is the percent of cells in S. Take that share of the 20-hour cycle."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          50,
+          100
+         ]
+        },
+        20
+       ]
+      },
+      "why": "That uses the 2C cells, which are in G1. Cells in S lie between 2C and 4C."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-cycle-overview-5",
+   "unit": "cell-division-death",
+   "topic": "cell-cycle-overview",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Each division makes two newborn cells, so a growing culture always holds more cells near the start of the cycle than near its end. How does this affect an estimate of the length of mitosis from the mitotic index alone?",
+   "stimulus": "cell-cycle-overview-s1",
+   "options": [
+    "The estimate comes out too short",
+    "The estimate comes out too long",
+    "The estimate is right, because every cell goes through mitosis",
+    "The estimate is off in a direction that changes from day to day"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "For mitosis at the very end of the cycle, share × cycle time gives 0.8 h here. A correction for the extra young cells gives about 1.1 h.",
+    "options": [
+     "Right: cells at the end of the cycle are underrepresented, so their share of the sample is smaller than their share of the time.",
+     "That would need extra cells at the end of the cycle. The extra cells are the newborn ones.",
+     "Each cell does pass through, but at any one moment there are more young cells than old ones.",
+     "The skew has one direction in a steadily growing culture: toward young cells."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-cycle-overview-6",
+   "unit": "cell-division-death",
+   "topic": "cell-cycle-overview",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does the dish without EdU tell the researchers?",
+   "stimulus": "cell-cycle-overview-s2",
+   "options": [
+    "How many cells died while they were being fixed",
+    "How many cells are resting outside the cycle",
+    "How many cells glow without having taken up EdU",
+    "How many cells were in mitosis during the 30 minutes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A control for background gets every step except the one being tested.",
+    "options": [
+     "Nothing here counts dead cells.",
+     "Those cells do not glow, and neither do cells in G1 or G2.",
+     "Right: this is the background from the stain, and it is subtracted from the other dishes.",
+     "Mitosis is not measured in this experiment."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-cycle-overview-7",
+   "unit": "cell-division-death",
+   "topic": "cell-cycle-overview",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "After subtracting the background, what percent of growing cells took up EdU?",
+   "stimulus": "cell-cycle-overview-s2",
+   "why": {
+    "correct": "$34.0 - 0.5 = 33.5\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      34,
+      0.5
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 34.5,
+      "why": "Background is subtracted. You added it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-cycle-overview-8",
+   "unit": "cell-division-death",
+   "topic": "cell-cycle-overview",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What DNA content would you expect in most of the cells kept without growth factors for 2 days?",
+   "stimulus": "cell-cycle-overview-s2",
+   "options": [
+    "4C, because the cells stop just before mitosis",
+    "Between 2C and 4C, because copying stops halfway",
+    "An even spread, because the cells stop wherever they are",
+    "2C, because the cells leave the cycle from G1"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Low EdU says \"not in S phase\". It takes a DNA measurement to say where the cells are waiting.",
+    "options": [
+     "Without growth factors most cells stop after division, before they copy DNA.",
+     "Few of these cells took up EdU, and cells that have begun S usually finish it.",
+     "Cells past G1 usually finish their cycle and then stop at the same place.",
+     "Right: most finish the cycle they are in, then stop in G1 or enter G0."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-cycle-overview-9",
+   "unit": "cell-division-death",
+   "topic": "cell-cycle-overview",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A classmate says the cells without growth factors were dead. Which row argues against this most directly?",
+   "stimulus": "cell-cycle-overview-s2",
+   "options": [
+    "The growing cells that got no EdU",
+    "The cells that got growth factors back",
+    "The growing cells that got EdU",
+    "The starved cells themselves, at 2.5%"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "G0 can be reversible. Removing the treatment and seeing recovery is a strong control.",
+    "options": [
+     "That row measures the background of the stain.",
+     "Right: 44.5% were copying DNA 18 hours later, so most had been resting and could return.",
+     "That row says nothing about cells that were starved.",
+     "A low value fits both resting and dead cells, so it cannot tell them apart."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-cycle-overview-10",
+   "unit": "cell-division-death",
+   "topic": "cell-cycle-overview",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does no mitotic cell carry the label in the first hour?",
+   "stimulus": "cell-cycle-overview-s3",
+   "options": [
+    "The label takes several hours to enter the cells",
+    "Cells in mitosis break the labeled DNA down",
+    "Cells that were in S when labeled still have to pass through G2",
+    "The cells stopped dividing when the label was added"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Only cells in S take up the label. The delay before they reach mitosis is about the length of G2.",
+    "options": [
+     "Cells in S take it up within minutes, or a 20-minute pulse would not work.",
+     "The label stays in the DNA, as the 98% at 8 hours shows.",
+     "Right: the first labeled mitoses are cells that were at the very end of S during the pulse.",
+     "There are mitotic cells in the sample. They were already past S."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-cycle-overview-11",
+   "unit": "cell-division-death",
+   "topic": "cell-cycle-overview",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Estimate the length of S phase, in hours, from the times at which 50% of mitoses are labeled.",
+   "stimulus": "cell-cycle-overview-s3",
+   "why": {
+    "correct": "The front of the labeled wave (end of S) reaches mitosis at 4 h and the back of it (start of S) at 11 h. $11 - 4 = 7$ h."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      11,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 11,
+      "why": "That is when the back of the wave passes. Subtract the time when its front passed."
+     },
+     {
+      "value": 4,
+      "why": "That is about the length of G2, the delay before the first labeled cells arrive."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-cycle-overview-12",
+   "unit": "cell-division-death",
+   "topic": "cell-cycle-overview",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Estimate the length of the whole cycle, in hours.",
+   "stimulus": "cell-cycle-overview-s3",
+   "why": {
+    "correct": "The same labeled cells return for a second mitosis one full cycle later. The wave rises through 50% at 4 h and again at 22 h: $22 - 4 = 18$ h."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      22,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 22,
+      "why": "That is counted from the pulse. Count from one rise to the next."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        22,
+        11
+       ]
+      },
+      "why": "You went from a fall to a rise. Compare the same point of the two waves."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-cycle-overview-13",
+   "unit": "cell-division-death",
+   "topic": "cell-cycle-overview",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The researchers repeat the experiment but forget to wash the label away. What will the table look like after 12 hours?",
+   "stimulus": "cell-cycle-overview-s3",
+   "options": [
+    "It stays near 100%",
+    "It falls to 0% at 11 hours, as before",
+    "It stays at 0% throughout",
+    "It rises above its first peak and then falls twice as fast"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The pulse is what makes a wave. Washing the label away sets the back edge of that wave.",
+    "options": [
+     "Right: cells that enter S later are labeled too, so each cell that reaches mitosis carries label.",
+     "The fall came from cells that entered S after the label was gone.",
+     "The first labeled cells still arrive about 4 hours after the start.",
+     "A percent cannot pass 100, and with the label still there nothing makes it fall."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-cycle-overview-14",
+   "unit": "cell-division-death",
+   "topic": "cell-cycle-overview",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the pair of G1 rows show?",
+   "stimulus": "cell-cycle-overview-s4",
+   "options": [
+    "Joining cells is enough to start DNA copying",
+    "The cytoplasm of a cell in S can start copying in a G1 nucleus",
+    "G1 nuclei copy their DNA faster than S nuclei do",
+    "A nucleus in S stops copying after it is joined with a G1 cell"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Something in the cytoplasm of S cells moves between nuclei and carries the signal.",
+    "options": [
+     "G1 cells joined with G1 cells are the control for joining, and only 6% start.",
+     "Right: joining is the same in both rows. What differs is the state of the partner.",
+     "The table does not measure speed, and the S nuclei are not shown.",
+     "The table shows what the G1 nucleus does."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-cycle-overview-15",
+   "unit": "cell-division-death",
+   "topic": "cell-cycle-overview",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the last row add?",
+   "stimulus": "cell-cycle-overview-s4",
+   "options": [
+    "G2 cells have no cytoplasm that could be shared",
+    "The signal from S cells runs out before it can reach G2",
+    "G2 nuclei need longer than 3 hours to receive the signal",
+    "A nucleus that has already copied its DNA does not answer the signal"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This fits what you know about origins: they are licensed again only after mitosis.",
+    "options": [
+     "They were joined, so the cytoplasm is shared.",
+     "The same kind of partner starts copying in G1 nuclei.",
+     "Nothing in the data suggests a delay, and G1 nuclei answer the same signal in time.",
+     "Right: the signal is there, but a G2 nucleus is not ready to copy again."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-cycle-overview-16",
+   "unit": "cell-division-death",
+   "topic": "cell-cycle-overview",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A nucleus from a G0 cell shares cytoplasm with a cell in S, and it starts to copy its DNA. What is the most careful conclusion?",
+   "stimulus": "cell-cycle-overview-s4",
+   "options": [
+    "G0 cells were in S phase before they were joined",
+    "Cells in G0 have lost some of the genes for copying DNA",
+    "The G0 nucleus can still be copied when the right signals are supplied",
+    "G0 and G1 are the same state under two different names"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Say what the result shows, and stop there.",
+    "options": [
+     "G0 cells hold 2C DNA and are not copying it.",
+     "The nucleus did copy its DNA, so the genes were not lost.",
+     "Right: that is what was seen. It does not show that the cell would divide by itself.",
+     "Both can answer the signal, but resting cells also differ in size, activity and gene expression."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-cycle-overview-17",
+   "unit": "cell-division-death",
+   "topic": "cell-cycle-overview",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about interphase are right? Select all that apply.",
+   "options": [
+    "The cell rests and does little until mitosis starts",
+    "It takes up most of the cycle in a typical growing human cell",
+    "Its chromosomes are packed as tightly as in mitosis",
+    "It ends when the DNA has been copied"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Interphase is G1, S and G2 together.",
+    "options": [
+     "Not right: it grows, makes proteins and copies its DNA.",
+     "Right: often about 23 of 24 hours.",
+     "Not right: the DNA is much more open, so genes can be read and copied.",
+     "Not right: G2 still follows S."
+    ]
+   }
+  },
+  {
+   "id": "cel-cell-cycle-overview-18",
+   "unit": "cell-division-death",
+   "topic": "cell-cycle-overview",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "A human skin cell has 46 chromosomes. Follow one through a cycle.",
+   "why": {
+    "correct": "Copying doubles the DNA. Dividing halves it."
+   },
+   "specific": {
+    "frame": "In G1 it has 46 DNA molecules. In G2 it has ___ DNA molecules, and its DNA content is ___. After division each daughter cell has ___ DNA molecules.",
+    "slots": {
+     "a": {
+      "label": "DNA molecules in G2",
+      "options": [
+       "92",
+       "46",
+       "184"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Each chromosome has been copied, so there are two DNA molecules for each.",
+       "2": "One round of copying doubles the number. It does not multiply it by four."
+      }
+     },
+     "b": {
+      "label": "DNA content",
+      "options": [
+       "4C",
+       "2C"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the content in G1, before copying."
+      }
+     },
+     "c": {
+      "label": "After division",
+      "options": [
+       "46",
+       "23"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the number in an egg or sperm. Mitosis keeps the number the same."
+      }
+     }
+    },
+    "model": "In G2 it has 92 DNA molecules, and its DNA content is 4C. After division each daughter cell has 46 DNA molecules."
+   }
+  }
+ ]
+}

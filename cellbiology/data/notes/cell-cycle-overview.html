@@ -1,0 +1,62 @@
+<p>Fix a dish of growing human cells and look down the microscope. In perhaps 3 or 4 of every 100 you see chromosomes. The others show a plain round nucleus. For a long time that was called the resting stage. It is anything but.</p>
+
+<h2>Four phases, one order</h2>
+<p>A dividing cell has to do two things with its DNA: copy it once, and share the copies out. Each has its own phase, with a gap before it.</p>
+<ul>
+<li><b>G1.</b> The cell grows and does its normal work. Its DNA content is called 2C.</li>
+<li><b>S.</b> It copies all of its DNA (S is for synthesis). DNA content rises from 2C to 4C.</li>
+<li><b>G2.</b> It keeps growing, checks the copies and gets ready to divide.</li>
+<li><b>M.</b> Mitosis separates the copies, and the cell splits in two. Each daughter is back at 2C.</li>
+</ul>
+<p>G1 and G2 are the <b>gap phases</b>. G1, S and G2 together are <b>interphase</b>.</p>
+<figure id="fig-ring" data-fig="cell-cycle-overview-ring"><figcaption>Typical times for a cultured human cell that divides once a day. G1 varies the most between cell types. Early embryos of many animals nearly skip both gaps and divide every half hour or so.</figcaption></figure>
+<p>A cell that is not going to divide leaves the cycle from G1 and enters <b>G0</b>. Liver cells sit there for months and return if part of the liver is lost. Most nerve cells never return.</p>
+
+<h2>Method 1: count what you can see</h2>
+<p>The share of cells in mitosis is the <b>mitotic index</b>. If cells are spread evenly around the cycle, a phase that takes a tenth of the time holds about a tenth of the cells:</p>
+<p>$$\text{length of phase} \approx \frac{\text{cells in phase}}{\text{all cells}} \times \text{cycle time}$$</p>
+<p>The sign is ≈ for a reason. Each division makes two newborn cells, so a growing culture holds up to twice as many cells at the start of the cycle as at the end. The simple estimate makes G1 look a little long and mitosis a little short.</p>
+
+<h2>Method 2: measure DNA in every cell</h2>
+<p>In <b>flow cytometry</b>, cells are stained with a dye that glows when it binds DNA, then sent one by one past a laser. Twice the DNA gives twice the light. A growing culture gives two peaks with a plateau between them.</p>
+<figure id="fig-hist" data-fig="cell-cycle-overview-histogram"><figcaption>The method sees DNA and nothing else. It cannot tell G1 from G0, or G2 from mitosis.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: from shares to hours.</b> Cells divide every 30 hours. Flow cytometry gives 60% at 2C, 25% between, and 15% at 4C. The mitotic index is 3%. Estimate the length of each phase.</p>
+<p><b>1. Split the 4C peak.</b> It holds G2 and M, so G2 is 15 − 3 = 12%.</p>
+<p><b>2. Multiply each share by 30 hours.</b> G1: 18 h. S: 7.5 h. G2: 3.6 h. M: 0.9 h.</p>
+<p><b>3. Check the total.</b> 18 + 7.5 + 3.6 + 0.9 = 30 h.</p>
+<p><b>4. Say what you assumed.</b> All cells are cycling, with none in G0, and they are spread evenly.</p>
+</div>
+
+<h2>Method 3: a pulse of label</h2>
+<p><b>EdU</b> is built into DNA in place of thymidine and can be stained later. Give it for 30 minutes and the cells that glow are the ones that were in S. A dish that gets no EdU shows how much glow comes from the stain alone.</p>
+<p>Better still, give the label briefly, wash it away and follow the marked cells. At first no cell in mitosis carries label, because marked cells still have to cross G2. Then a wave of labeled mitoses arrives and passes. One cycle later it comes around again.</p>
+<div class="worked">
+<p><b>Worked problem: reading the wave.</b> After a short pulse, the share of labeled mitoses rises through 50% at 3 h, falls through 50% at 9 h, and rises through 50% again at 17 h. Find the length of S and of the cycle.</p>
+<p><b>1. Who arrives first?</b> Cells that were at the end of S during the pulse. They needed only G2, so G2 is about 3 h.</p>
+<p><b>2. Who arrives last?</b> Cells that were just starting S. They come one S phase later: 9 − 3 = 6 h.</p>
+<p><b>3. When does the wave return?</b> One full cycle after it first came: 17 − 3 = 14 h.</p>
+<p>This method times moving cells, so it does not depend on how the cells are spread around the cycle.</p>
+</div>
+
+<h2>What starts S phase?</h2>
+<p>In 1970 Potu Rao and Robert Johnson joined cells in different phases so that two nuclei shared one cytoplasm. A G1 nucleus next to an S nucleus began to copy its DNA early. A G2 nucleus next to an S nucleus did not copy again. Two G1 cells joined together, the control, behaved like G1 cells.</p>
+<p>So the cytoplasm of an S cell holds a signal that can start copying, and a nucleus that has already copied its DNA does not respond to it. The next topic is about the proteins that carry such signals.</p>
+
+<h2>Compare the measurements</h2>
+<table class="compare">
+<thead><tr><th>Method</th><th>Shows</th><th>Cannot tell apart</th></tr></thead>
+<tbody>
+<tr><th>Mitotic index</th><td>Share of cells in M</td><td>G1, S and G2</td></tr>
+<tr><th>DNA content</th><td>2C, between, 4C</td><td>G0 from G1; G2 from M</td></tr>
+<tr><th>EdU pulse</th><td>Cells in S at that moment</td><td>G1, G2, M and G0</td></tr>
+</tbody>
+</table>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Counting chromosomes when the question asks for DNA.</b> A human cell in G2 has 46 chromosomes and 92 DNA molecules.</li>
+<li><b>Calling the 4C peak "mitosis".</b> Most of those cells are in G2.</li>
+<li><b>Reading "no EdU" as "G0" or "dead".</b> G1 and G2 cells do not take it up either.</li>
+<li><b>A high mitotic index is not proof of fast growth.</b> Cells that are stuck in mitosis raise it too.</li>
+</ul>
