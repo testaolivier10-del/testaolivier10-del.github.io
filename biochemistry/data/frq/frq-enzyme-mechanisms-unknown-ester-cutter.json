@@ -1,0 +1,279 @@
+{
+ "id": "frq-enzyme-mechanisms-unknown-ester-cutter",
+ "type": "problem",
+ "points": 9,
+ "title": "How does an unknown enzyme cut an ester?",
+ "units": [
+  "enzyme-mechanisms"
+ ],
+ "topics": [
+  "transition-state",
+  "catalytic-strategies",
+  "serine-proteases"
+ ],
+ "practices": [
+  "2",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Clues to a mechanism",
+  "invented": true,
+  "text": "A new enzyme cuts an ester into a yellow alcohol and an acid. Its speed depends on two side chains that act independently: group 1 (p<i>K</i><sub>a</sub> 5.2) must have lost its proton, and group 2 (p<i>K</i><sub>a</sub> 8.4) must still hold its proton. In a separate test at the best pH, 8.0 μM of enzyme protein was mixed with plenty of ester. A mutant with one Cys changed to Ala binds the ester normally but is 10<sup>5</sup> times slower. All tests were at 25 °C, where RT is 2.48 kJ/mol.",
+  "table": {
+   "caption": "Yellow alcohol over time (invented data for practice)",
+   "cols": [
+    "Time (s)",
+    "Alcohol (μM)"
+   ],
+   "rows": [
+    [
+     "10",
+     "9.8"
+    ],
+    [
+     "20",
+     "12.8"
+    ],
+    [
+     "30",
+     "15.8"
+    ],
+    [
+     "50",
+     "21.8"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "At what pH is the enzyme fastest? Explain why the speed falls on each side of that pH.",
+   "rubric": [
+    {
+     "point": "The best pH is 6.8, halfway between the two p<i>K</i><sub>a</sub> values.",
+     "accept": [
+      "6.7 to 6.9"
+     ]
+    },
+    {
+     "point": "Below it, group 1 still holds its proton. Above it, group 2 has lost its proton.",
+     "accept": [
+      "any statement that names the wrong form on both sides"
+     ]
+    }
+   ],
+   "sample": "$\\frac{5.2 + 8.4}{2} = 6.8$. At lower pH more of group 1 still holds the proton it must lose. At higher pH more of group 2 has lost the proton it must keep.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mean",
+      "args": [
+       5.2,
+       8.4
+      ]
+     },
+     "prob": false,
+     "tol": 0.1,
+     "mistakes": []
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "What percent of the enzyme is in the working form at pH 6.2?",
+   "rubric": [
+    {
+     "point": "Group 1: 10/11 = 0.909 has lost its proton.",
+     "accept": [
+      "91%"
+     ]
+    },
+    {
+     "point": "Multiplies by the share of group 2 with its proton, 0.994, to get 90%.",
+     "accept": [
+      "89 to 91%"
+     ]
+    }
+   ],
+   "sample": "Group 1 is one unit above its p<i>K</i><sub>a</sub>: $\\frac{10}{11} = 0.909$. Group 2 is 2.2 units below its p<i>K</i><sub>a</sub>: $\\frac{1}{1 + 10^{-2.2}} = 0.994$. The groups are independent, so multiply: 0.909 × 0.994 = 0.90, or 90%.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       100,
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "fractionBase",
+          "args": [
+           6.2,
+           5.2
+          ]
+         },
+         {
+          "fn": "fractionAcid",
+          "args": [
+           6.2,
+           8.4
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 1.2,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         100,
+         {
+          "fn": "fractionAcid",
+          "args": [
+           6.2,
+           5.2
+          ]
+         }
+        ]
+       },
+       "why": "That is the share of group 1 that still holds its proton. The working form has lost it."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Use the time course to find what percent of the enzyme protein has a working active site.",
+   "rubric": [
+    {
+     "point": "The steady rate is 0.30 μM/s, and running the line back to time 0 gives 6.8 μM.",
+     "accept": [
+      "a graph with an intercept near 6.8"
+     ]
+    },
+    {
+     "point": "6.8/8.0 = 85%.",
+     "accept": [
+      "84 to 86%"
+     ]
+    }
+   ],
+   "sample": "Slope: $\\frac{21.8 - 9.8}{50 - 10} = 0.30$ μM/s. At time 0 the line is at 9.8 − 0.30 × 10 = 6.8 μM. One alcohol leaves each working site at once, so $\\frac{6.8}{8.0} = 85\\%$ of the protein works.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         9.8,
+         {
+          "fn": "mul",
+          "args": [
+           0.3,
+           10
+          ]
+         }
+        ]
+       },
+       8
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 1.2,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "pct",
+        "args": [
+         9.8,
+         8
+        ]
+       },
+       "why": "That uses the reading at 10 s, which includes later rounds. Run the line back to time 0."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "What do the burst and the Cys mutant together suggest about the mechanism? Describe one experiment that would test it.",
+   "rubric": [
+    {
+     "point": "Covalent catalysis: the Cys attacks the ester, the alcohol leaves quickly, and the acid half stays bonded until a slow second step.",
+     "accept": [
+      "\"a covalent intermediate on the Cys that breaks down slowly\""
+     ]
+    },
+    {
+     "point": "A fitting test, such as stopping the reaction early and finding the acid half bonded to the normal enzyme but not to the mutant.",
+     "accept": [
+      "showing that the acid has no burst; showing that the mutant has no burst"
+     ]
+    }
+   ],
+   "sample": "One alcohol per site comes off quickly and then the enzyme slows down, so something is stuck in the site. The Cys is the likely nucleophile. The acid half stays bonded to it until water frees it, and that step is slow. To test it, stop the reaction after a second or two and weigh the enzyme by mass spectrometry. The normal enzyme should be heavier by the acid half, and the mutant should not."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "By how much does the Cys lower the activation energy, in kJ/mol?",
+   "rubric": [
+    {
+     "point": "RT ln(10<sup>5</sup>) = 2.48 × 11.5 = 29 kJ/mol.",
+     "accept": [
+      "28 to 29 kJ/mol, or 5 × 5.7"
+     ]
+    }
+   ],
+   "sample": "$2.48 \\times \\ln(10^5) = 2.48 \\times 11.5 = 29$ kJ/mol.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       -1,
+       {
+        "fn": "dG0",
+        "args": [
+         {
+          "fn": "pow",
+          "args": [
+           10,
+           5
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "kJ/mol",
+     "askUnit": false,
+     "tol": 0.6,
+     "mistakes": []
+    }
+   }
+  }
+ ]
+}
