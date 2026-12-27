@@ -1,0 +1,181 @@
+{
+ "id": "frq-why-few-cells-form-metastases",
+ "type": "problem",
+ "points": 8,
+ "title": "Counting the cells that get through",
+ "units": [
+  "cells-in-tissues"
+ ],
+ "topics": [
+  "cancer-cell-biology",
+  "cell-junctions",
+  "stem-cells"
+ ],
+ "practices": [
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Marked cells in the liver",
+  "invented": true,
+  "text": "Cancer cells that carry a glowing marker are put into a vein that leads to the liver of a mouse. Livers are examined at four times. A second group gets cells of the same line in which the gene for E-cadherin has been switched back on.",
+  "table": {
+   "caption": "Cells and growths found in the liver (invented data for practice)",
+   "cols": [
+    "Time",
+    "Original line: single cells",
+    "Original line: growths over 50 cells",
+    "E-cadherin line: single cells",
+    "E-cadherin line: growths over 50 cells"
+   ],
+   "rows": [
+    [
+     "1 hour",
+     "40,000",
+     "0",
+     "39,000",
+     "0"
+    ],
+    [
+     "3 days",
+     "900",
+     "0",
+     "850",
+     "0"
+    ],
+    [
+     "28 days",
+     "210",
+     "17",
+     "160",
+     "2"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "What percent of the cells present at 1 hour became growths over 50 cells by 28 days in the original line? Show the calculation.",
+   "rubric": [
+    {
+     "point": "17 / 40,000.",
+     "accept": [
+      "uses the count at 1 hour as the starting number"
+     ]
+    },
+    {
+     "point": "0.043%.",
+     "accept": [
+      "0.04%",
+      "4.3 x 10^-2 %"
+     ]
+    }
+   ],
+   "sample": "$\\frac{17}{40{,}000} = 4.3 \\times 10^{-4}$, which is 0.043%.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       100,
+       {
+        "fn": "div",
+        "args": [
+         17,
+         40000
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.002,
+     "unit": "%",
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         100,
+         {
+          "fn": "div",
+          "args": [
+           17,
+           210
+          ]
+         }
+        ]
+       },
+       "why": "That uses the single cells left at 28 days. The question starts from the cells at 1 hour."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Using the three times for the original line, say which part of the journey removes the most cells, and give the numbers.",
+   "rubric": [
+    {
+     "point": "Between 1 hour and 3 days: 40,000 falls to 900, a loss of about 98%.",
+     "accept": [
+      "most cells are lost in the first days"
+     ]
+    },
+    {
+     "point": "From 3 days to 28 days the fall is much smaller (900 to 210), and 17 growths form.",
+     "accept": [
+      "the later loss is smaller"
+     ]
+    }
+   ],
+   "sample": "Most cells disappear early: 40,000 at 1 hour and 900 at 3 days, so about 98% are gone in the first three days. From 3 days to 28 days the number falls only from 900 to 210, and 17 of the survivors form growths."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Explain how putting E-cadherin back could lower the number of growths, and say which step it most likely affects.",
+   "rubric": [
+    {
+     "point": "E-cadherin makes the cells hold each other, which works against the loose, migrating state of an EMT.",
+     "accept": [
+      "cells stick together again"
+     ]
+    },
+    {
+     "point": "With similar numbers at 1 hour and 3 days, the step that differs is growth after arrival.",
+     "accept": [
+      "the last step, growth in the new tissue"
+     ]
+    }
+   ],
+   "sample": "E-cadherin makes the cells hold each other again, which works against the loose state they need in order to spread. The counts at 1 hour and 3 days are almost the same in both groups, so arrival and early survival are not what changed. The difference appears in growths at 28 days, so the affected step is growing into a new tumor."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A classmate says this experiment shows that E-cadherin blocks metastasis. Give one reason to be careful, and name one control or extra measurement that would strengthen the claim.",
+   "rubric": [
+    {
+     "point": "The cells were injected, so invasion and entry into a vessel were skipped; this is not the whole process.",
+     "accept": [
+      "the experiment starts partway through"
+     ]
+    },
+    {
+     "point": "A control or extra step: for example, grow both lines as tumors in mice and see whether spread differs, or check that the two lines grow at the same rate in a dish.",
+     "accept": [
+      "compare growth rate in culture",
+      "start from a tumor instead of an injection"
+     ]
+    }
+   ],
+   "sample": "Injected cells skip invasion and entry into a vessel, so the experiment covers only the later steps. It would also be worth checking that the E-cadherin line is not simply slower growing: measure the growth rate of both lines in a dish, and compare spread from real tumors in mice."
+  }
+ ]
+}
