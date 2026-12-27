@@ -1,0 +1,72 @@
+{
+ "topic": "bohr-effect-bpg",
+ "hook": "A sprinting muscle turns warm and acidic. Hemoglobin reads those changes as it passes and drops off extra oxygen just where it is needed, with no nerve or hormone involved.",
+ "prereq": [
+  {
+   "q": "What does the T state do with oxygen?",
+   "options": [
+    "Binds it weakly",
+    "Binds it tightly",
+    "Turns it into water"
+   ],
+   "correct": 0,
+   "why": "So anything that favors T helps to release oxygen.",
+   "review": "myoglobin-hemoglobin"
+  },
+  {
+   "q": "What does allosteric mean?",
+   "options": [
+    "Binding at one site changes another site",
+    "A site that binds two ligands at once",
+    "A protein with a single chain"
+   ],
+   "correct": 0,
+   "why": "Protons and BPG bind far from the heme and still change it.",
+   "review": "cooperativity"
+  }
+ ],
+ "figure": {
+  "figure": "bohr-effect-bpg-ph",
+  "caption": "At the same oxygen pressure, more acid means fewer full sites."
+ },
+ "chain": [
+  {
+   "cause": "A working muscle makes CO<sub>2</sub> and acid",
+   "effect": "carbonic anhydrase turns CO<sub>2</sub> into bicarbonate and more protons"
+  },
+  {
+   "cause": "Protons bind to hemoglobin",
+   "effect": "new salt bridges hold the T state"
+  },
+  {
+   "cause": "T binds oxygen weakly",
+   "effect": "extra oxygen is released in the muscle"
+  },
+  {
+   "cause": "In the lungs oxygen is plentiful",
+   "effect": "R is favored, protons leave, and CO<sub>2</sub> is breathed out"
+  }
+ ],
+ "ideas": [
+  "<b>Bohr effect:</b> lower pH, higher <i>P</i><sub>50</sub>, more oxygen released.",
+  "<b>CO<sub>2</sub></b> works in two ways: it makes protons, and it binds to amino ends as a carbamate. Both favor T.",
+  "<b>BPG:</b> one in the central gap of each T tetramer. Without it, <i>P</i><sub>50</sub> would be near 12 mmHg.",
+  "<b>Fetal hemoglobin</b> binds BPG weakly, so it takes oxygen from the mother's blood.",
+  "Protons, CO<sub>2</sub> and BPG all favor T. Oxygen favors R."
+ ],
+ "misconception": {
+  "wrong": "BPG blocks the site where oxygen binds.",
+  "right": "BPG sits in the central gap between the β chains, far from the hemes. It lowers oxygen affinity by holding the T state."
+ },
+ "check": [
+  "bch-bohr-effect-bpg-1",
+  "bch-bohr-effect-bpg-2",
+  "bch-bohr-effect-bpg-4",
+  "bch-bohr-effect-bpg-7",
+  "bch-bohr-effect-bpg-9",
+  "bch-bohr-effect-bpg-11",
+  "bch-bohr-effect-bpg-13",
+  "bch-bohr-effect-bpg-16"
+ ],
+ "summary": "Hemoglobin adjusts to its surroundings. Protons and carbon dioxide favor the T state where tissues work hard. BPG sets the overall affinity and can be tuned over days. Fetal hemoglobin ignores much of the BPG and so binds oxygen more tightly."
+}

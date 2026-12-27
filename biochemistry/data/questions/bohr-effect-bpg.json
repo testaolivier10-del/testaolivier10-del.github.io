@@ -1,0 +1,808 @@
+{
+ "stimuli": {
+  "bohr-effect-bpg-s1": {
+   "kind": "quantitative",
+   "title": "Hemoglobin at three pH values",
+   "text": "The <i>P</i><sub>50</sub> of hemoglobin was found at three pH values. The Hill coefficient was 2.8 each time.",
+   "invented": true,
+   "table": {
+    "caption": "pH and oxygen binding (invented data for practice)",
+    "cols": [
+     "pH",
+     "<i>P</i><sub>50</sub> (mmHg)"
+    ],
+    "rows": [
+     [
+      "7.6",
+      "20.8"
+     ],
+     [
+      "7.4",
+      "26.0"
+     ],
+     [
+      "7.2",
+      "32.4"
+     ]
+    ]
+   }
+  },
+  "bohr-effect-bpg-s2": {
+   "kind": "quantitative",
+   "title": "Moving to a high altitude",
+   "text": "Over days at high altitude, red cells make more BPG. Model values: the oxygen pressure is 60 mmHg in the lungs at altitude and 25 mmHg in the tissue, and the Hill coefficient is 2.8. pH is kept the same to keep things simple.",
+   "invented": true,
+   "table": {
+    "caption": "BPG and oxygen binding at altitude (invented data for practice)",
+    "cols": [
+     "Time",
+     "BPG in red cells (mM)",
+     "<i>P</i><sub>50</sub> (mmHg)"
+    ],
+    "rows": [
+     [
+      "First day",
+      "5",
+      "26"
+     ],
+     [
+      "After a week",
+      "7",
+      "30"
+     ]
+    ]
+   }
+  },
+  "bohr-effect-bpg-s3": {
+   "kind": "quantitative",
+   "title": "Mother and fetus",
+   "text": "Adult hemoglobin (HbA) and fetal hemoglobin (HbF) were tested with no BPG and with the amount found in red cells. The oxygen pressure in the placenta is about 30 mmHg.",
+   "invented": true,
+   "table": {
+    "caption": "BPG and two hemoglobins (invented data for practice)",
+    "cols": [
+     "Hemoglobin",
+     "<i>P</i><sub>50</sub> without BPG (mmHg)",
+     "<i>P</i><sub>50</sub> with BPG (mmHg)"
+    ],
+    "rows": [
+     [
+      "HbA",
+      "12",
+      "26"
+     ],
+     [
+      "HbF",
+      "14",
+      "20"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-bohr-effect-bpg-1",
+   "unit": "ligand-binding",
+   "topic": "bohr-effect-bpg",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the sites is full at pH 7.4 and 20 mmHg?",
+   "stimulus": "bohr-effect-bpg-s1",
+   "why": {
+    "correct": "$\\left(\\frac{20}{26}\\right)^{2.8} = 0.48$, and $\\frac{0.48}{1.48} = 0.32$, or 32%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "hill",
+       "args": [
+        20,
+        26,
+        2.8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "bound",
+         "args": [
+          20,
+          26
+         ]
+        }
+       ]
+      },
+      "why": "That leaves out the Hill coefficient of 2.8."
+     },
+     {
+      "value": 48,
+      "why": "That is the ratio of full to empty sites. The share is 0.48 out of 1.48."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-bohr-effect-bpg-2",
+   "unit": "ligand-binding",
+   "topic": "bohr-effect-bpg",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent is full at the same 20 mmHg when the pH is 7.2, as in hard-working muscle?",
+   "stimulus": "bohr-effect-bpg-s1",
+   "why": {
+    "correct": "$\\left(\\frac{20}{32.4}\\right)^{2.8} = 0.26$, and $\\frac{0.26}{1.26} = 0.21$, or 21%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "hill",
+       "args": [
+        20,
+        32.4,
+        2.8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "hill",
+         "args": [
+          20,
+          26,
+          2.8
+         ]
+        }
+       ]
+      },
+      "why": "That is the value at pH 7.4. Use the half point for pH 7.2."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "hill",
+         "args": [
+          32.4,
+          20,
+          2.8
+         ]
+        }
+       ]
+      },
+      "why": "The ratio is upside down. The oxygen pressure goes on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-bohr-effect-bpg-3",
+   "unit": "ligand-binding",
+   "topic": "bohr-effect-bpg",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the lower pH do for the muscle?",
+   "stimulus": "bohr-effect-bpg-s1",
+   "options": [
+    "It lowers the oxygen pressure in the muscle further",
+    "It frees about 12 more of every 100 oxygens",
+    "It makes hemoglobin load more oxygen in the muscle",
+    "It has no effect until the pH falls below 7.0"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A muscle that works hard makes acid and CO<sub>2</sub>. Both tell hemoglobin to let go right there.",
+    "options": [
+     "The table compares the two at the same pressure.",
+     "Right: saturation falls from 32% to 21% at the same oxygen pressure.",
+     "A higher <i>P</i><sub>50</sub> means that it holds less.",
+     "The <i>P</i><sub>50</sub> changes in each step of the table."
+    ]
+   }
+  },
+  {
+   "id": "bch-bohr-effect-bpg-4",
+   "unit": "ligand-binding",
+   "topic": "bohr-effect-bpg",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A key histidine at the end of the β chain has a higher p<i>K</i><sub>a</sub> in the T state than in the R state. Why does that produce the Bohr effect?",
+   "stimulus": "bohr-effect-bpg-s1",
+   "options": [
+    "The histidine binds oxygen better when it holds a proton",
+    "The histidine takes the iron away from the heme",
+    "Protons bind to the oxygen and make it leave",
+    "T binds protons more readily, so added protons favor T"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "If a shape binds protons better, protons favor that shape. T also happens to hold oxygen weakly.",
+    "options": [
+     "It is far from the heme and does not touch the oxygen.",
+     "The iron stays in the heme in both shapes.",
+     "Oxygen is not where the protons bind.",
+     "Right: in T the charged histidine sits next to an aspartate, a salt bridge that raises its p<i>K</i><sub>a</sub>."
+    ]
+   }
+  },
+  {
+   "id": "bch-bohr-effect-bpg-5",
+   "unit": "ligand-binding",
+   "topic": "bohr-effect-bpg",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of its sites does hemoglobin empty between lungs and tissue on the first day?",
+   "stimulus": "bohr-effect-bpg-s2",
+   "why": {
+    "correct": "In the lungs $\\left(\\frac{60}{26}\\right)^{2.8} = 10.4$, so 91%. In the tissue $\\left(\\frac{25}{26}\\right)^{2.8} = 0.90$, so 47%. The difference is 44%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "hill",
+         "args": [
+          60,
+          26,
+          2.8
+         ]
+        },
+        {
+         "fn": "hill",
+         "args": [
+          25,
+          26,
+          2.8
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "hill",
+         "args": [
+          25,
+          26,
+          2.8
+         ]
+        }
+       ]
+      },
+      "why": "That is what stays bound in the tissue. Subtract it from the value in the lungs."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-bohr-effect-bpg-6",
+   "unit": "ligand-binding",
+   "topic": "bohr-effect-bpg",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent does it empty after a week, at the higher BPG?",
+   "stimulus": "bohr-effect-bpg-s2",
+   "why": {
+    "correct": "In the lungs $2^{2.8} = 7.0$, so 87%. In the tissue $\\left(\\frac{25}{30}\\right)^{2.8} = 0.60$, so 38%. The difference is 50%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "hill",
+         "args": [
+          60,
+          30,
+          2.8
+         ]
+        },
+        {
+         "fn": "hill",
+         "args": [
+          25,
+          30,
+          2.8
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.9,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "sub",
+         "args": [
+          {
+           "fn": "hill",
+           "args": [
+            60,
+            26,
+            2.8
+           ]
+          },
+          {
+           "fn": "hill",
+           "args": [
+            25,
+            26,
+            2.8
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is the first day. Use the half point after a week, 30 mmHg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-bohr-effect-bpg-7",
+   "unit": "ligand-binding",
+   "topic": "bohr-effect-bpg",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Loading in the lungs fell from 91% to 87%. Why is the change still useful?",
+   "stimulus": "bohr-effect-bpg-s2",
+   "options": [
+    "Unloading improves by more than loading falls",
+    "The lungs take up more oxygen than before",
+    "More BPG makes each molecule carry a fifth oxygen",
+    "The tissue needs less oxygen at altitude"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The curve is flatter at the lung end than at the tissue end, so a shift to the right costs little there.",
+    "options": [
+     "Right: the tissue value drops by 10 points and the lung value by 4.",
+     "They load a little less, 87% in place of 91%.",
+     "There are still four hemes.",
+     "The need is much the same. The supply is what has changed."
+    ]
+   }
+  },
+  {
+   "id": "bch-bohr-effect-bpg-8",
+   "unit": "ligand-binding",
+   "topic": "bohr-effect-bpg",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What would happen at a much lower lung pressure, say 35 mmHg, near the top of the highest mountains?",
+   "stimulus": "bohr-effect-bpg-s2",
+   "options": [
+    "A shift to the right would help even more",
+    "BPG would no longer bind to hemoglobin",
+    "A shift to the right would hurt loading badly",
+    "The <i>P</i><sub>50</sub> would stop mattering in the lungs"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The best <i>P</i><sub>50</sub> depends on both ends of the trip. Climbers at extreme altitude breathe so hard that their blood pH rises, which shifts the curve to the left again.",
+    "options": [
+     "Loading would now sit on the steep part of the curve, so a shift costs a lot.",
+     "It would still bind to the T state.",
+     "Right: at 35 mmHg a <i>P</i><sub>50</sub> of 30 gives 61% full, against 70% with 26.",
+     "It matters most where the curve is steep."
+    ]
+   }
+  },
+  {
+   "id": "bch-bohr-effect-bpg-9",
+   "unit": "ligand-binding",
+   "topic": "bohr-effect-bpg",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What gives fetal hemoglobin its higher oxygen affinity in red cells?",
+   "stimulus": "bohr-effect-bpg-s3",
+   "options": [
+    "Its hemes bind oxygen more tightly by themselves",
+    "It responds less to BPG",
+    "It has more hemes in each molecule",
+    "Fetal red cells have no BPG"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Look for the condition in which the difference appears. Here it is the BPG column.",
+    "options": [
+     "Without BPG its <i>P</i><sub>50</sub> is slightly higher than that of adult hemoglobin.",
+     "Right: BPG raises its <i>P</i><sub>50</sub> from 14 to 20, and that of HbA from 12 to 26.",
+     "Both have four chains and four hemes.",
+     "They do have it, and the last column was measured with it."
+    ]
+   }
+  },
+  {
+   "id": "bch-bohr-effect-bpg-10",
+   "unit": "ligand-binding",
+   "topic": "bohr-effect-bpg",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of HbF sites is full at 30 mmHg with BPG? Use a Hill coefficient of 2.8.",
+   "stimulus": "bohr-effect-bpg-s3",
+   "why": {
+    "correct": "$\\left(\\frac{30}{20}\\right)^{2.8} = 3.1$, and $\\frac{3.1}{4.1} = 0.76$. HbA is 60% full at the same pressure, so oxygen passes from mother to fetus."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "hill",
+       "args": [
+        30,
+        20,
+        2.8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "hill",
+         "args": [
+          30,
+          26,
+          2.8
+         ]
+        }
+       ]
+      },
+      "why": "That is HbA. Use the half point of HbF with BPG, 20 mmHg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-bohr-effect-bpg-11",
+   "unit": "ligand-binding",
+   "topic": "bohr-effect-bpg",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In the γ chain a serine takes the place of a histidine that points into the central gap of HbA. Why does this weaken the binding of BPG?",
+   "stimulus": "bohr-effect-bpg-s3",
+   "options": [
+    "Serine is too large and blocks the gap",
+    "Serine carries a negative charge that repels BPG",
+    "Serine pulls the iron out of the heme",
+    "Serine gives no positive charge to hold BPG"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "BPG is held by a ring of positive groups: lysines, histidines and the amino ends of the β chains.",
+    "options": [
+     "Serine is smaller than histidine.",
+     "Serine has no charge at pH 7.",
+     "The gap lies far from the hemes.",
+     "Right: BPG is very negative, and there are two γ chains, so two contacts are lost."
+    ]
+   }
+  },
+  {
+   "id": "bch-bohr-effect-bpg-12",
+   "unit": "ligand-binding",
+   "topic": "bohr-effect-bpg",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "In what form does most carbon dioxide travel in blood?",
+   "options": [
+    "Bound to the iron of heme",
+    "As bubbles of gas",
+    "As bicarbonate, HCO<sub>3</sub><sup>−</sup>",
+    "Bound to the amino ends of hemoglobin"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Smaller shares travel dissolved as CO<sub>2</sub> and as carbamates on hemoglobin.",
+    "options": [
+     "CO<sub>2</sub> does not bind to the heme iron.",
+     "Gas bubbles in blood are dangerous and are not how it travels.",
+     "Right: carbonic anhydrase in red cells makes it, and much of it moves out into the plasma.",
+     "That is a real but smaller share."
+    ]
+   }
+  },
+  {
+   "id": "bch-bohr-effect-bpg-13",
+   "unit": "ligand-binding",
+   "topic": "bohr-effect-bpg",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about active tissue.",
+   "why": {
+    "correct": "In the lungs each step runs backward: oxygen binds, protons come off, and carbon dioxide is breathed out."
+   },
+   "specific": {
+    "frame": "Carbon dioxide enters red cells, and carbonic anhydrase turns it into bicarbonate and a ___. That favors the ___ state, so oxygen is ___.",
+    "slots": {
+     "a": {
+      "label": "Second product",
+      "options": [
+       "proton",
+       "hydroxide ion"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Carbonic acid gives off a proton as it turns into bicarbonate."
+      }
+     },
+     "b": {
+      "label": "State",
+      "options": [
+       "T",
+       "R"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Protons form salt bridges that hold the tense shape."
+      }
+     },
+     "c": {
+      "label": "Oxygen is",
+      "options": [
+       "released",
+       "taken up"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The tense shape binds oxygen weakly."
+      }
+     }
+    },
+    "model": "Carbon dioxide enters red cells, and carbonic anhydrase turns it into bicarbonate and a proton. That favors the T state, so oxygen is released."
+   }
+  },
+  {
+   "id": "bch-bohr-effect-bpg-14",
+   "unit": "ligand-binding",
+   "topic": "bohr-effect-bpg",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Blood has 24 mM bicarbonate and a CO<sub>2</sub> pressure of 60 mmHg. What is its pH? Use p<i>K</i><sub>a</sub> 6.1 and 0.030 mM of dissolved CO<sub>2</sub> for each mmHg.",
+   "why": {
+    "correct": "Dissolved CO<sub>2</sub> is 0.030 × 60 = 1.8 mM. $pH = 6.1 + \\log\\frac{24}{1.8} = 7.22$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "bicarbonatePh",
+     "args": [
+      24,
+      60
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "bicarbonatePh",
+       "args": [
+        24,
+        40
+       ]
+      },
+      "why": "That is the pH at 40 mmHg. Here the pressure is 60."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        6.1,
+        {
+         "fn": "log10",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            24,
+            1.8
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "The ratio is upside down. Bicarbonate, the base, goes on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-bohr-effect-bpg-15",
+   "unit": "ligand-binding",
+   "topic": "bohr-effect-bpg",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Blood passing through a resting tissue picks up a good deal of CO<sub>2</sub>, yet its pH falls only by about 0.03 to 0.05. What takes up most of the new protons?",
+   "options": [
+    "The iron of the heme, which turns into Fe<sup>3+</sup>",
+    "The oxygen, which leaves the cell as water",
+    "Hemoglobin, as it lets go of oxygen and turns to T",
+    "The bicarbonate, which turns back into CO<sub>2</sub> in the tissue"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Release of oxygen and uptake of protons go together. That is the Bohr effect seen from the other side.",
+    "options": [
+     "Protons do not bind to the iron, and it stays Fe<sup>2+</sup>.",
+     "The oxygen leaves as O<sub>2</sub>.",
+     "Right: T holds protons better than R, so hemoglobin is ready to take them just as they appear.",
+     "That reaction runs in the lungs. In the tissue it goes the other way."
+    ]
+   }
+  },
+  {
+   "id": "bch-bohr-effect-bpg-16",
+   "unit": "ligand-binding",
+   "topic": "bohr-effect-bpg",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person with an anxiety attack breathes very fast and blows off CO<sub>2</sub>. What happens to the oxygen curve at first?",
+   "options": [
+    "It shifts right, because there is more oxygen in the blood",
+    "It shifts right, because the blood turns acidic",
+    "It stays put, because BPG has not changed yet",
+    "It shifts left, because the pH of the blood rises"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Follow the chain: less CO<sub>2</sub>, fewer protons, more R, a lower <i>P</i><sub>50</sub>.",
+    "options": [
+     "Hemoglobin was already nearly full. The change in CO<sub>2</sub> is what counts.",
+     "Losing CO<sub>2</sub> makes the blood less acidic.",
+     "BPG is slow to change, but protons and CO<sub>2</sub> act at once.",
+     "Right: less CO<sub>2</sub> means fewer protons, which favors R."
+    ]
+   }
+  },
+  {
+   "id": "bch-bohr-effect-bpg-17",
+   "unit": "ligand-binding",
+   "topic": "bohr-effect-bpg",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which changes shift the oxygen curve of hemoglobin to the right? Select all that apply.",
+   "options": [
+    "A rise in pH from 7.4 to 7.6",
+    "A rise in temperature during exercise",
+    "More BPG in the red cells",
+    "Carbon monoxide on some of the hemes"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Right means a higher <i>P</i><sub>50</sub> and easier release. Working muscle is warm, acidic and rich in CO<sub>2</sub>, and each of these shifts it to the right.",
+    "options": [
+     "Not right: fewer protons favor R, which shifts it to the left.",
+     "Right: oxygen binding gives off heat, so warmth favors release.",
+     "Right: BPG holds the T state.",
+     "Not right: CO holds the R state and shifts the curve to the left."
+    ]
+   }
+  },
+  {
+   "id": "bch-bohr-effect-bpg-18",
+   "unit": "ligand-binding",
+   "topic": "bohr-effect-bpg",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Red cells lose most of their BPG during weeks of storage. What is true of such blood just after a transfusion?",
+   "options": [
+    "It loads oxygen well but gives up less of it in the tissues",
+    "It takes up very little oxygen in the lungs",
+    "It releases its oxygen before it reaches the tissues",
+    "It works like fresh blood, since BPG is not a part of hemoglobin"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The cells make BPG again within a day or two in the body.",
+    "options": [
+     "Right: without BPG the <i>P</i><sub>50</sub> is low, so the cells hold on to their oxygen.",
+     "Low BPG makes loading easier, not harder.",
+     "That would need a high <i>P</i><sub>50</sub>.",
+     "BPG is not part of the chains, but it changes how they behave."
+    ]
+   }
+  }
+ ]
+}
