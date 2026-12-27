@@ -1,0 +1,76 @@
+{
+ "topic": "fed-fasted-states",
+ "hook": "You wake up after ten hours without food, and your blood glucose is almost what it was at dinner. Nobody fed you in the night. Your liver did.",
+ "prereq": [
+  {
+   "q": "Which organ lacks glucose 6-phosphatase and keeps its glycogen for itself?",
+   "options": [
+    "Muscle",
+    "Liver",
+    "Kidney"
+   ],
+   "correct": 0,
+   "why": "Only liver and kidney release free glucose in quantity.",
+   "review": "tissue-metabolism"
+  },
+  {
+   "q": "What does malonyl-CoA do to the burning of fat?",
+   "options": [
+    "It blocks the carnitine shuttle",
+    "It speeds up lipolysis",
+    "It activates thiolase"
+   ],
+   "correct": 0,
+   "why": "It is high when the cell is making fat.",
+   "review": "fatty-acid-regulation"
+  }
+ ],
+ "figure": {
+  "figure": "fed-fasted-states-liver",
+  "caption": "The same organ, with its arrows reversed."
+ },
+ "chain": [
+  {
+   "cause": "A meal brings in glucose, and insulin rises",
+   "effect": "the liver stores glycogen and makes fat"
+  },
+  {
+   "cause": "Insulin falls and glucagon rises",
+   "effect": "the liver breaks down glycogen and starts to make glucose"
+  },
+  {
+   "cause": "Low insulin lets adipose tissue release fatty acids",
+   "effect": "muscle burns fat and saves glucose"
+  },
+  {
+   "cause": "Fatty acids flood the liver for days",
+   "effect": "ketone bodies rise, and the brain burns them"
+  },
+  {
+   "cause": "The brain needs less glucose",
+   "effect": "less protein is broken down"
+  }
+ ],
+ "ideas": [
+  "<b>Fed:</b> insulin high. Burn glucose and store the rest as glycogen and fat.",
+  "<b>After a night:</b> glucagon up. Liver glycogen and gluconeogenesis supply glucose, and muscle burns fat.",
+  "<b>After days:</b> glycogen is gone. Ketone bodies climb and feed the brain.",
+  "<b>Why ketone bodies matter:</b> they are made from fat, and they save protein, because less glucose has to be made.",
+  "Fatty acids with an even number of carbons do not become glucose in humans. Glycerol does."
+ ],
+ "misconception": {
+  "wrong": "In a long fast the body turns its fat into glucose for the brain.",
+  "right": "Only the glycerol part can become glucose. The fatty acids reach the brain in another form: the liver turns them into ketone bodies."
+ },
+ "check": [
+  "bch-fed-fasted-states-1",
+  "bch-fed-fasted-states-2",
+  "bch-fed-fasted-states-3",
+  "bch-fed-fasted-states-4",
+  "bch-fed-fasted-states-6",
+  "bch-fed-fasted-states-7",
+  "bch-fed-fasted-states-8",
+  "bch-fed-fasted-states-12"
+ ],
+ "summary": "After a meal insulin rules, and the body burns and stores glucose. Hours later the liver begins to give glucose back, first from glycogen and then by making it. Fatty acids feed muscle and liver. Over days the liver turns more of them into ketone bodies, the brain switches to these, and the breakdown of protein slows down."
+}

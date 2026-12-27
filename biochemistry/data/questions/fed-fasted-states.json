@@ -1,0 +1,798 @@
+{
+ "stimuli": {
+  "fed-fasted-states-s1": {
+   "kind": "quantitative",
+   "title": "Where the glucose comes from",
+   "text": "You follow labeled glucose in a volunteer after one large meal. The table shows how many grams enter the blood each hour from each source.",
+   "invented": true,
+   "table": {
+    "caption": "Sources of blood glucose (g per hour) (invented data for practice)",
+    "cols": [
+     "Hours after the meal",
+     "From the meal",
+     "From liver glycogen",
+     "From gluconeogenesis"
+    ],
+    "rows": [
+     [
+      "2",
+      "14.0",
+      "0",
+      "1.0"
+     ],
+     [
+      "8",
+      "1.0",
+      "5.0",
+      "3.0"
+     ],
+     [
+      "16",
+      "0",
+      "4.0",
+      "4.5"
+     ],
+     [
+      "40",
+      "0",
+      "0.3",
+      "6.7"
+     ]
+    ]
+   }
+  },
+  "fed-fasted-states-s2": {
+   "kind": "quantitative",
+   "title": "What the brain burns after weeks without food",
+   "text": "In the 1960s three patients with obesity fasted for 38 to 41 days in a hospital, under medical care. Doctors compared blood entering and leaving the brain. The table gives the mean amounts taken up and oxidized.",
+   "source": "Differences from Owen and others (1967), J Clin Invest 46:1589, rounded; the O<sub>2</sub> values follow from the formulas",
+   "table": {
+    "caption": "Fuel use by the brain in a very long fast",
+    "cols": [
+     "Fuel",
+     "Taken up and oxidized (mM)",
+     "O<sub>2</sub> needed per molecule"
+    ],
+    "rows": [
+     [
+      "Glucose",
+      "0.145",
+      "6"
+     ],
+     [
+      "β-hydroxybutyrate",
+      "0.34",
+      "4.5"
+     ],
+     [
+      "Acetoacetate",
+      "0.06",
+      "4"
+     ]
+    ]
+   }
+  },
+  "fed-fasted-states-s3": {
+   "kind": "quantitative",
+   "title": "Protein use over a long fast",
+   "text": "Nitrogen lost in the urine shows how much protein is broken down for good: 1 g of nitrogen comes from about 6.25 g of protein. These values are modeled on studies of fasting volunteers.",
+   "invented": true,
+   "table": {
+    "caption": "Nitrogen loss in a long fast (invented data for practice)",
+    "cols": [
+     "Time into the fast",
+     "Nitrogen in urine (g per day)"
+    ],
+    "rows": [
+     [
+      "Day 2",
+      "12"
+     ],
+     [
+      "Day 14",
+      "6.0"
+     ],
+     [
+      "Week 6",
+      "3.7"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-fed-fasted-states-1",
+   "unit": "metabolic-integration",
+   "topic": "fed-fasted-states",
+   "type": "single",
+   "practice": "3",
+   "level": "recall",
+   "diff": 1,
+   "q": "In which order do the main sources of blood glucose take over after a meal?",
+   "options": [
+    "The meal, then gluconeogenesis, then liver glycogen",
+    "Liver glycogen, then the meal, then muscle glycogen",
+    "The meal, liver glycogen, gluconeogenesis",
+    "The meal, then muscle glycogen, then fatty acids"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The sources overlap. Gluconeogenesis is already running while glycogen is still there.",
+    "options": [
+     "Gluconeogenesis rises more slowly and outlasts the glycogen.",
+     "Muscle does not release glucose, and the meal comes first.",
+     "Right: the meal lasts hours, liver glycogen about a day, and gluconeogenesis goes on.",
+     "Muscle glycogen serves the muscle, and fatty acids do not become glucose."
+    ]
+   }
+  },
+  {
+   "id": "bch-fed-fasted-states-2",
+   "unit": "metabolic-integration",
+   "topic": "fed-fasted-states",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the glucose comes from gluconeogenesis at 16 hours?",
+   "stimulus": "fed-fasted-states-s1",
+   "why": {
+    "correct": "$\\frac{4.5}{4.0 + 4.5} = 53\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        4.5,
+        {
+         "fn": "add",
+         "args": [
+          4,
+          4.5
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 4.5,
+      "why": "That is in grams per hour. Divide by the total."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          4.5,
+          4
+         ]
+        }
+       ]
+      },
+      "why": "Divide by the total of both sources, not by the other source."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-fed-fasted-states-3",
+   "unit": "metabolic-integration",
+   "topic": "fed-fasted-states",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Between 8 and 16 hours the liver releases on average 4.5 g per hour from its glycogen. If it had 85 g at 8 hours, how much is left at 16 hours, in grams?",
+   "stimulus": "fed-fasted-states-s1",
+   "why": {
+    "correct": "$85 - 4.5 \\times 8 = 85 - 36 = 49$ g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      85,
+      {
+       "fn": "mul",
+       "args": [
+        4.5,
+        8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 36,
+      "why": "That is what was used. Subtract it from 85."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-fed-fasted-states-4",
+   "unit": "metabolic-integration",
+   "topic": "fed-fasted-states",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Another person lacks glucose 6-phosphatase. What do you expect at 8 hours after the meal?",
+   "stimulus": "fed-fasted-states-s1",
+   "options": [
+    "Very low blood glucose, because both sources fail",
+    "Slightly low blood glucose, because glycogen still works",
+    "Normal blood glucose, because gluconeogenesis takes over",
+    "High blood glucose, because the liver takes up less of it"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The two paths share their last step. This is von Gierke disease.",
+    "options": [
+     "Right: glycogen breakdown and gluconeogenesis both end with this enzyme.",
+     "Glycogen gives glucose 6-phosphate, which stays in the cell without this enzyme.",
+     "Its last step is the same one.",
+     "At 8 hours the blood depends on what the liver releases."
+    ]
+   }
+  },
+  {
+   "id": "bch-fed-fasted-states-5",
+   "unit": "metabolic-integration",
+   "topic": "fed-fasted-states",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Total glucose entering the blood falls from 15.0 to 7.0 g per hour. How can the volunteer manage with less at 40 hours?",
+   "stimulus": "fed-fasted-states-s1",
+   "options": [
+    "Red blood cells switch to fatty acids and need no glucose",
+    "Fatty acids are turned into glucose inside the muscle cells",
+    "The brain stops working on fuel and needs no more energy",
+    "Muscle and other tissues now burn fatty acids"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The body saves glucose for the cells that depend on it.",
+    "options": [
+     "They have no mitochondria and go on using glucose.",
+     "Acetyl-CoA does not give a net gain of glucose in humans.",
+     "The brain needs about as much energy as before.",
+     "Right: low insulin releases fatty acids and keeps glucose out of resting muscle."
+    ]
+   }
+  },
+  {
+   "id": "bch-fed-fasted-states-6",
+   "unit": "metabolic-integration",
+   "topic": "fed-fasted-states",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much O<sub>2</sub> does the brain use to burn the β-hydroxybutyrate from one liter of blood, in mmol?",
+   "stimulus": "fed-fasted-states-s2",
+   "why": {
+    "correct": "$0.34 \\times 4.5 = 1.53$ mmol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.34,
+      4.5
+     ]
+    },
+    "prob": false,
+    "unit": "mmol",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.34,
+        4.5
+       ]
+      },
+      "why": "Each molecule needs 4.5 O2, so multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-fed-fasted-states-7",
+   "unit": "metabolic-integration",
+   "topic": "fed-fasted-states",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What percent of the oxygen goes to the two ketone bodies together?",
+   "stimulus": "fed-fasted-states-s2",
+   "why": {
+    "correct": "Glucose: $0.145 \\times 6 = 0.87$. Ketone bodies: $1.53 + 0.24 = 1.77$. $\\frac{1.77}{2.64} = 67\\%$. Two thirds of the brain's energy no longer comes from glucose."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.34,
+            4.5
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            0.06,
+            4
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.145,
+            6
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            0.34,
+            4.5
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            0.06,
+            4
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          0.4,
+          0.545
+         ]
+        }
+       ]
+      },
+      "why": "That compares numbers of molecules. Weigh each by the oxygen it needs."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-fed-fasted-states-8",
+   "unit": "metabolic-integration",
+   "topic": "fed-fasted-states",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does this change do for the rest of the body?",
+   "stimulus": "fed-fasted-states-s2",
+   "options": [
+    "More protein has to be broken down to make ketone bodies",
+    "Less protein has to be broken down to make glucose",
+    "Less fat has to be broken down, since the brain burns glucose",
+    "More glycogen can be stored in the liver during the fast"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Fat supplies the ketone bodies. That saves amino acids, which would otherwise be the source of new glucose.",
+    "options": [
+     "Ketone bodies come mostly from fatty acids.",
+     "Right: with a smaller need for glucose, muscle is spared.",
+     "The brain now burns fuel that comes from fat.",
+     "Liver glycogen is low through a fast."
+    ]
+   }
+  },
+  {
+   "id": "bch-fed-fasted-states-9",
+   "unit": "metabolic-integration",
+   "topic": "fed-fasted-states",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many grams of protein are lost on day 2?",
+   "stimulus": "fed-fasted-states-s3",
+   "why": {
+    "correct": "$12 \\times 6.25 = 75$ g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      12,
+      6.25
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        12,
+        6.25
+       ]
+      },
+      "why": "Each gram of nitrogen stands for 6.25 g of protein, so multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-fed-fasted-states-10",
+   "unit": "metabolic-integration",
+   "topic": "fed-fasted-states",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "About 0.6 g of glucose can be made from each gram of protein. How much glucose can come from protein in one day of week 6, in grams?",
+   "stimulus": "fed-fasted-states-s3",
+   "why": {
+    "correct": "$3.7 \\times 6.25 = 23$ g of protein, and $23 \\times 0.6 = 14$ g of glucose."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3.7,
+      6.25,
+      0.6
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        12,
+        6.25,
+        0.6
+       ]
+      },
+      "why": "That is day 2. Week 6 has 3.7 g of nitrogen."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        3.7,
+        6.25
+       ]
+      },
+      "why": "That is the protein. Multiply by 0.6 for glucose."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-fed-fasted-states-11",
+   "unit": "metabolic-integration",
+   "topic": "fed-fasted-states",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "From what else can the liver and kidneys make new glucose in week 6?",
+   "stimulus": "fed-fasted-states-s3",
+   "options": [
+    "Fatty acids with an even number of carbons",
+    "Glycerol from fat, and lactate from red blood cells",
+    "Acetoacetate that the liver takes back from the blood",
+    "Glycogen from resting muscle, sent through the blood"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Each triacylglycerol gives three fatty acids and one glycerol. Only the glycerol can become glucose.",
+    "options": [
+     "Their carbon enters the cycle as acetyl-CoA, and two carbons leave as CO<sub>2</sub>.",
+     "Right: glycerol is a net gain, and lactate returns carbon that was glucose before.",
+     "The liver lacks the enzyme to use ketone bodies.",
+     "Muscle has no glucose 6-phosphatase."
+    ]
+   }
+  },
+  {
+   "id": "bch-fed-fasted-states-12",
+   "unit": "metabolic-integration",
+   "topic": "fed-fasted-states",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "It is one hour after a meal rich in starch. Which set of liver enzymes is active?",
+   "options": [
+    "Glycogen phosphorylase, PEP carboxykinase and the carnitine shuttle",
+    "Glucokinase, glycogen phosphorylase and PEP carboxykinase",
+    "Glycogen synthase, PEP carboxykinase and the carnitine shuttle",
+    "Glucokinase, glycogen synthase and acetyl-CoA carboxylase"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Insulin leads to dephosphorylation. That switches on the enzymes that store.",
+    "options": [
+     "These run in a fast.",
+     "The last two release glucose, which makes no sense when it is pouring in.",
+     "Making glycogen fits, but new glucose and fat burning do not.",
+     "Right: take up glucose, store it, and turn the rest into fat."
+    ]
+   }
+  },
+  {
+   "id": "bch-fed-fasted-states-13",
+   "unit": "metabolic-integration",
+   "topic": "fed-fasted-states",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the statement about the liver after a night without food.",
+   "why": {
+    "correct": "Burning fat and making glucose go together in the liver: fat supplies the ATP and the signal."
+   },
+   "specific": {
+    "frame": "Malonyl-CoA is ___, so fatty acids ___ the mitochondria. The acetyl-CoA they give ___ pyruvate carboxylase.",
+    "slots": {
+     "a": {
+      "label": "Level",
+      "options": [
+       "low",
+       "high"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Acetyl-CoA carboxylase is switched off in a fast, so little malonyl-CoA is made."
+      }
+     },
+     "b": {
+      "label": "Fatty acids",
+      "options": [
+       "enter",
+       "stay out of"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Malonyl-CoA is what blocks the carnitine shuttle, and it is low."
+      }
+     },
+     "c": {
+      "label": "Effect",
+      "options": [
+       "activates",
+       "inhibits"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Acetyl-CoA switches this enzyme on and slows pyruvate dehydrogenase."
+      }
+     }
+    },
+    "model": "Malonyl-CoA is low, so fatty acids enter the mitochondria. The acetyl-CoA they give activates pyruvate carboxylase."
+   }
+  },
+  {
+   "id": "bch-fed-fasted-states-14",
+   "unit": "metabolic-integration",
+   "topic": "fed-fasted-states",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are true of a person after a night of sleep, before breakfast? Select all that apply.",
+   "options": [
+    "Insulin is at its highest level of the day",
+    "Resting muscle burns mostly fatty acids",
+    "The brain burns mostly ketone bodies",
+    "Muscle glycogen supplies most of the blood glucose"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "One night is long enough to switch muscle to fat, but not long enough to change the fuel of the brain.",
+    "options": [
+     "Not right: it is highest after meals.",
+     "Right: low insulin releases them from adipose tissue.",
+     "Not right: their level is still low. That takes days.",
+     "Not right: liver glycogen and gluconeogenesis do."
+    ]
+   }
+  },
+  {
+   "id": "bch-fed-fasted-states-15",
+   "unit": "metabolic-integration",
+   "topic": "fed-fasted-states",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person burns 180 g of fat in a day. Take 860 g/mol for a triacylglycerol. How many grams of glucose (180 g/mol) can be made from the glycerol?",
+   "why": {
+    "correct": "$\\frac{180}{860} = 0.209$ mol of glycerol. Two glycerols make one glucose: 0.105 mol, or 19 g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          180,
+          860
+         ]
+        },
+        2
+       ]
+      },
+      180
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          180,
+          860
+         ]
+        },
+        180
+       ]
+      },
+      "why": "Glycerol has 3 carbons and glucose has 6, so two glycerols make one glucose."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-fed-fasted-states-16",
+   "unit": "metabolic-integration",
+   "topic": "fed-fasted-states",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a fast, muscle phosphorylates its pyruvate dehydrogenase complex, which switches it off. What does that achieve?",
+   "options": [
+    "Pyruvate is not burned and can go back to the liver",
+    "Fatty acids can be turned into pyruvate inside the muscle",
+    "Glucose can leave the muscle cell after glycolysis stops",
+    "Muscle can make its ATP without the use of any oxygen"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This complex is the point of no return: past it, carbon from glucose cannot become glucose again.",
+    "options": [
+     "Right: as lactate or alanine it can become glucose again.",
+     "The complex runs one way, so acetyl-CoA does not become pyruvate.",
+     "Muscle lacks glucose 6-phosphatase.",
+     "It burns fatty acids, which takes oxygen."
+    ]
+   }
+  },
+  {
+   "id": "bch-fed-fasted-states-17",
+   "unit": "metabolic-integration",
+   "topic": "fed-fasted-states",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a hibernating bear, 32 kg of fat covers all the energy it needs. The bear uses 14 MJ per day, and fat gives 37 MJ per kg. How many days does the fat last?",
+   "why": {
+    "correct": "$32 \\times 37 = 1184$ MJ, and $\\frac{1184}{14} = 85$ days."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        32,
+        37
+       ]
+      },
+      14
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "askUnit": false,
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          32,
+          17
+         ]
+        },
+        14
+       ]
+      },
+      "why": "That uses the value for carbohydrate. Fat gives 37 MJ per kg."
+     }
+    ]
+   }
+  }
+ ]
+}
