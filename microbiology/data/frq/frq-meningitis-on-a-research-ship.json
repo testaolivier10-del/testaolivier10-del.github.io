@@ -1,0 +1,166 @@
+{
+ "id": "frq-meningitis-on-a-research-ship",
+ "type": "problem",
+ "points": 8,
+ "title": "A stiff neck at sea",
+ "units": [
+  "infectious-diseases"
+ ],
+ "topics": [
+  "nervous-system-infections",
+  "diagnosing-infections"
+ ],
+ "practices": [
+  "3",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "One sailor, one sample",
+  "invented": true,
+  "text": "A 22-year-old sailor on a research ship is flown to a hospital with fever, a severe headache, a stiff neck and small dark spots on the legs. The sailor shares a small cabin with one other person. The table shows the cerebrospinal fluid (CSF).",
+  "table": {
+   "caption": "Cerebrospinal fluid and blood (invented data for practice)",
+   "cols": [
+    "Measurement",
+    "Result"
+   ],
+   "rows": [
+    [
+     "Look of the fluid",
+     "Cloudy"
+    ],
+    [
+     "White blood cells",
+     "3,600 per µL, 94% neutrophils"
+    ],
+    [
+     "Glucose in the fluid",
+     "21 mg/dL"
+    ],
+    [
+     "Glucose in the blood",
+     "105 mg/dL"
+    ],
+    [
+     "Gram stain",
+     "Gram-negative cocci in pairs"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Calculate the ratio of glucose in the fluid to glucose in the blood, and say what it suggests.",
+   "rubric": [
+    {
+     "point": "The ratio is 21/105 = 0.20.",
+     "accept": [
+      "20%",
+      "one fifth"
+     ]
+    },
+    {
+     "point": "It is far below the healthy level of more than 0.5, which points to bacteria (or fungi or tuberculosis) and away from a typical viral cause.",
+     "accept": [
+      "low glucose suggests bacterial meningitis"
+     ]
+    }
+   ],
+   "sample": "$\\frac{21}{105} = 0.20$. Healthy fluid has more than half the glucose of blood, so this is very low. That points to a bacterial infection and away from a typical viral one.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       21,
+       105
+      ]
+     },
+     "prob": false,
+     "tol": 0.005,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         105,
+         21
+        ]
+       },
+       "why": "That is upside down. Put the glucose of the fluid on top."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Name the most likely microbe, and give one piece of evidence from the stain and one from the sailor's story or signs.",
+   "rubric": [
+    {
+     "point": "<i>Neisseria meningitidis</i> (meningococcus), because the stain shows gram-negative cocci in pairs.",
+     "accept": [
+      "meningococcus with the stain as evidence"
+     ]
+    },
+    {
+     "point": "Supporting evidence from the story: a young adult, living close to others, or the dark spots on the skin.",
+     "accept": [
+      "shared cabin",
+      "rash that does not fade"
+     ]
+    }
+   ],
+   "sample": "<i>Neisseria meningitidis</i>. The stain shows gram-negative cocci in pairs. The sailor's age, the shared cabin and the dark spots on the legs all fit."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "The doctors take blood for culture and give antibiotics within the hour, before the laboratory has named the microbe. Explain why they take the sample first, and why they do not wait for the result.",
+   "rubric": [
+    {
+     "point": "A sample taken before the drug still holds living bacteria that can be grown, named and tested against drugs.",
+     "accept": [
+      "antibiotics could make the culture negative"
+     ]
+    },
+    {
+     "point": "This infection can kill within hours, and a culture takes a day or more.",
+     "accept": [
+      "delay raises the risk of death",
+      "empiric treatment"
+     ]
+    }
+   ],
+   "sample": "Antibiotics can stop the bacteria from growing in the culture, so the sample is taken first. But bacterial meningitis can kill within hours and a culture takes at least a day, so treatment is aimed at the most likely microbes at once and narrowed later."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The cabin mate has no signs. The health department offers the cabin mate an antibiotic now as well as a vaccine. Explain what the antibiotic does that the vaccine cannot, and why a person who once passed the sailor on deck is not offered the antibiotic.",
+   "rubric": [
+    {
+     "point": "The antibiotic clears the bacterium from the nose and throat at once, while a vaccine needs a week or more to raise antibodies.",
+     "accept": [
+      "works immediately",
+      "the vaccine is too slow for this exposure"
+     ]
+    },
+    {
+     "point": "The bacterium spreads by close or long contact with saliva or droplets, and passing on deck is not such contact.",
+     "accept": [
+      "needs close contact",
+      "low risk"
+     ]
+    }
+   ],
+   "sample": "The cabin mate may already carry the bacterium in the throat. The antibiotic clears it within a day or so, but the vaccine needs a week or more before antibodies protect. Spread takes close or long contact with saliva or droplets, so the person who passed on deck has very little risk."
+  }
+ ]
+}
