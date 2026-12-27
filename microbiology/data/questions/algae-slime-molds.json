@@ -353,14 +353,14 @@
    "q": "How many of the six readings in the table are below the 3.0 mg/L level at which these fish are in trouble?",
    "stimulus": "algae-slime-molds-s2",
    "why": {
-    "correct": "The 5 a.m. readings on day 2 (3.1) and day 1 (4.2) are above it. Only the day 3 readings at 1.4 mg/L fall below, so one of the six does, plus none of the afternoon ones: 1 reading. Counting the day 3 morning figure alone gives 1."
+    "correct": "Check each of the six figures against 3.0 mg/L. The afternoon readings (14.0, 13.4, 6.0) are all well above it, and of the morning ones only day 3, at 1.4 mg/L, is below. That is 1 reading."
    },
    "numeric": {
     "from": {
      "fn": "add",
      "args": [
       1,
-      1
+      0
      ]
     },
     "prob": false,
@@ -369,8 +369,8 @@
     "tol": 0.1,
     "mistakes": [
      {
-      "value": 3,
-      "why": "Check each figure against 3.0 mg/L. The 3.1 reading is above it, not below."
+      "value": 2,
+      "why": "The 3.1 mg/L reading on day 2 is above 3.0, not below it. Only the day 3 morning reading falls under the line."
      }
     ]
    }
