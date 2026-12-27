@@ -1,0 +1,698 @@
+{
+ "stimuli": {
+  "transamination-s1": {
+   "kind": "quantitative",
+   "title": "Nitrogen in, nitrogen out",
+   "text": "Protein is about 16% nitrogen, so divide grams of protein by 6.25. For nitrogen lost, add 4 g a day to the urea nitrogen in urine, to cover all other losses.",
+   "invented": true,
+   "table": {
+    "caption": "Three adults over one day (invented data for practice)",
+    "cols": [
+     "Person",
+     "Protein eaten (g/day)",
+     "Urea nitrogen in urine (g/day)"
+    ],
+    "rows": [
+     [
+      "L",
+      "110",
+      "11.6"
+     ],
+     [
+      "M",
+      "40",
+      "14.4"
+     ],
+     [
+      "N",
+      "75",
+      "8.0"
+     ]
+    ]
+   }
+  },
+  "transamination-s2": {
+   "kind": "quantitative",
+   "title": "Following a labeled nitrogen",
+   "text": "Alanine with <sup>15</sup>N in its amino group is mixed with α-ketoglutarate and enzymes. After an hour, the compounds that carry <sup>15</sup>N are identified.",
+   "invented": true,
+   "table": {
+    "caption": "Where the label goes (invented data for practice)",
+    "cols": [
+     "Tube",
+     "Added to alanine and α-ketoglutarate",
+     "Compounds with <sup>15</sup>N"
+    ],
+    "rows": [
+     [
+      "1",
+      "Alanine aminotransferase",
+      "alanine, glutamate"
+     ],
+     [
+      "2",
+      "As tube 1, plus aspartate aminotransferase and oxaloacetate",
+      "alanine, glutamate, aspartate"
+     ],
+     [
+      "3",
+      "As tube 1, plus glutamate dehydrogenase and NAD<sup>+</sup>",
+      "alanine, glutamate, ammonium"
+     ],
+     [
+      "4",
+      "Glutamate dehydrogenase and NAD<sup>+</sup> alone",
+      "alanine"
+     ]
+    ]
+   }
+  },
+  "transamination-s3": {
+   "kind": "quantitative",
+   "title": "What a leg muscle sends out",
+   "text": "Blood is sampled going into and out of a resting leg after a night without food. A plus sign means that the muscle releases the compound.",
+   "invented": true,
+   "table": {
+    "caption": "Difference between blood out and blood in (invented data for practice)",
+    "cols": [
+     "Compound",
+     "Nitrogen atoms",
+     "Change across the leg (µM)"
+    ],
+    "rows": [
+     [
+      "Alanine",
+      "1",
+      "+72"
+     ],
+     [
+      "Glutamine",
+      "2",
+      "+65"
+     ],
+     [
+      "Ammonium",
+      "1",
+      "+4"
+     ],
+     [
+      "Glucose",
+      "0",
+      "−210"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-transamination-1",
+   "unit": "nitrogen-metabolism",
+   "topic": "transamination",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the nitrogen balance of person L, in g/day?",
+   "stimulus": "transamination-s1",
+   "why": {
+    "correct": "In: $\\frac{110}{6.25} = 17.6$ g. Out: $11.6 + 4 = 15.6$ g. $17.6 - 15.6 = +2.0$ g/day."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        110,
+        6.25
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        11.6,
+        4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g/day",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          110,
+          6.25
+         ]
+        },
+        11.6
+       ]
+      },
+      "why": "Add the 4 g for losses other than urea in urine."
+     },
+     {
+      "value": 98.4,
+      "why": "Turn protein into nitrogen first: divide by 6.25."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-transamination-2",
+   "unit": "nitrogen-metabolism",
+   "topic": "transamination",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How much body protein does person M lose in a day, in g?",
+   "stimulus": "transamination-s1",
+   "why": {
+    "correct": "In: $\\frac{40}{6.25} = 6.4$ g. Out: 18.4 g. The balance is −12.0 g of nitrogen. $12.0 \\times 6.25 = 75$ g of protein."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          14.4,
+          4
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          40,
+          6.25
+         ]
+        }
+       ]
+      },
+      6.25
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "That is nitrogen. Multiply by 6.25 to turn it into protein."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        18.4,
+        6.25
+       ]
+      },
+      "why": "Take away the nitrogen that was eaten before you turn it into protein."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-transamination-3",
+   "unit": "nitrogen-metabolism",
+   "topic": "transamination",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which description fits the three people best?",
+   "stimulus": "transamination-s1",
+   "options": [
+    "L is starving, M is pregnant, N is an adult with steady weight",
+    "L is building muscle, M is severely ill, N is an adult with steady weight",
+    "L has steady weight, M is building muscle, N is starving",
+    "L is severely ill, M has steady weight, N is building muscle"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Above zero means that new protein is kept. Below zero means that body protein is being used up.",
+    "options": [
+     "L gains nitrogen, and M loses a lot of it.",
+     "Right: the balances are +2, −12 and 0.",
+     "M loses 12 g of nitrogen a day, so M is not building.",
+     "N is exactly in balance."
+    ]
+   }
+  },
+  {
+   "id": "bch-transamination-4",
+   "unit": "nitrogen-metabolism",
+   "topic": "transamination",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What forms in tube 1 along with the labeled glutamate?",
+   "stimulus": "transamination-s2",
+   "options": [
+    "Oxaloacetate",
+    "Ammonium",
+    "Pyruvate",
+    "Lactate"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Alanine and pyruvate are a pair. They differ by an amino group in place of a C=O.",
+    "options": [
+     "That would come from aspartate.",
+     "No enzyme in tube 1 frees the amino group.",
+     "Right: it is what remains of alanine when the amino group has moved.",
+     "That would need NADH and lactate dehydrogenase."
+    ]
+   }
+  },
+  {
+   "id": "bch-transamination-5",
+   "unit": "nitrogen-metabolism",
+   "topic": "transamination",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does tube 4 contain no labeled ammonium?",
+   "stimulus": "transamination-s2",
+   "options": [
+    "The dehydrogenase works on glutamate, not on alanine",
+    "The dehydrogenase needs vitamin B<sub>12</sub> to work",
+    "Alanine holds its amino group more tightly than glutamate",
+    "Ammonium forms but is turned into urea at once"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Glutamate is the funnel. Most amino groups go through it before they are set free.",
+    "options": [
+     "Right: the nitrogen has to pass to glutamate first, and tube 4 has no enzyme for that.",
+     "It uses NAD<sup>+</sup> or NADP<sup>+</sup>.",
+     "The bond is the same kind. What matters is which enzyme is there.",
+     "No enzymes for making urea are in the tube."
+    ]
+   }
+  },
+  {
+   "id": "bch-transamination-6",
+   "unit": "nitrogen-metabolism",
+   "topic": "transamination",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Tube 1 starts with 10.0 mM alanine and 10.0 mM α-ketoglutarate and is left until nothing changes. The equilibrium constant is 1.0. How much glutamate is there, in mM?",
+   "stimulus": "transamination-s2",
+   "why": {
+    "correct": "Let <i>x</i> be the glutamate. $\\frac{x \\cdot x}{(10 - x)(10 - x)} = 1$, so $x = 10 - x$ and $x = 5.0$ mM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      10,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "mM",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "The reaction does not run to the end. With an equilibrium constant of 1, half is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-transamination-7",
+   "unit": "nitrogen-metabolism",
+   "topic": "transamination",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Tube 1 is repeated with an enzyme that has lost its pyridoxal phosphate. What happens?",
+   "stimulus": "transamination-s2",
+   "options": [
+    "The label moves to pyruvate",
+    "The label moves to glutamate, but more slowly than before",
+    "The label is released as ammonium",
+    "The label stays in alanine"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Pyridoxal phosphate is the carrier. Without it the swap cannot begin.",
+    "options": [
+     "Pyruvate has no amino group to carry it.",
+     "Without the cofactor nothing can hold the amino group on the way.",
+     "Even the complete enzyme does not free ammonium.",
+     "Right: the cofactor picks up the amino group from one compound and gives it to the other."
+    ]
+   }
+  },
+  {
+   "id": "bch-transamination-8",
+   "unit": "nitrogen-metabolism",
+   "topic": "transamination",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much nitrogen leaves the muscle in alanine and glutamine together, in µM of nitrogen atoms?",
+   "stimulus": "transamination-s3",
+   "why": {
+    "correct": "$72 \\times 1 + 65 \\times 2 = 202$ µM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      72,
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        65
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "µM",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 137,
+      "why": "Each glutamine carries 2 nitrogen atoms. Count it twice."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-transamination-9",
+   "unit": "nitrogen-metabolism",
+   "topic": "transamination",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Muscle breaks down many amino acids. Why is so little ammonium released?",
+   "stimulus": "transamination-s3",
+   "options": [
+    "Muscle turns ammonium into urea",
+    "Muscle puts the nitrogen on pyruvate and glutamate",
+    "Muscle stores ammonium in glycogen",
+    "Muscle breathes ammonium out through the blood"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ammonium is toxic, above all to the brain. It travels as part of an amino acid.",
+    "options": [
+     "Muscle does not have all the enzymes for urea. The liver does.",
+     "Right: this makes alanine and glutamine, which are safe to carry.",
+     "Glycogen holds no nitrogen.",
+     "Almost no nitrogen leaves the body in breath."
+    ]
+   }
+  },
+  {
+   "id": "bch-transamination-10",
+   "unit": "nitrogen-metabolism",
+   "topic": "transamination",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In which way does the liver use the alanine it takes up?",
+   "stimulus": "transamination-s3",
+   "options": [
+    "It burns the alanine to make ketone bodies for the leg",
+    "It sends the alanine to the kidney without changing it",
+    "Its nitrogen goes to urea, and its carbon to glucose",
+    "Its nitrogen goes to glucose, and its carbon to urea"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is the glucose-alanine cycle. It moves nitrogen out of muscle without losing carbon.",
+    "options": [
+     "Pyruvate is used for glucose in a fast, not for ketone bodies.",
+     "The liver takes much of it up and uses it.",
+     "Right: the glucose can go back to the muscle.",
+     "Glucose has no nitrogen. The two are the other way round."
+    ]
+   }
+  },
+  {
+   "id": "bch-transamination-11",
+   "unit": "nitrogen-metabolism",
+   "topic": "transamination",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Ammonium has a p<i>K</i><sub>a</sub> of 9.25. What percent is in the form NH<sub>3</sub> in blood at pH 7.40?",
+   "why": {
+    "correct": "The ratio of NH<sub>3</sub> to NH<sub>4</sub><sup>+</sup> is $10^{7.40 - 9.25} = 0.014$. The share is $\\frac{0.014}{1.014} = 1.4\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "fractionBase",
+       "args": [
+        7.4,
+        9.25
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "fractionAcid",
+         "args": [
+          7.4,
+          9.25
+         ]
+        }
+       ]
+      },
+      "why": "That is the share of the charged form, NH4+."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-transamination-12",
+   "unit": "nitrogen-metabolism",
+   "topic": "transamination",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A person with high ammonium in the blood breathes too fast, and blood pH rises from 7.4 to 7.7. Why can this make brain symptoms worse?",
+   "options": [
+    "More NH<sub>3</sub> forms, and NH<sub>3</sub> crosses membranes easily",
+    "More NH<sub>4</sub><sup>+</sup> forms, and NH<sub>4</sub><sup>+</sup> crosses membranes easily",
+    "At a higher pH, aminotransferases release ammonium",
+    "A higher pH turns urea back into ammonium in the blood"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The uncharged form gets into cells. A small rise in pH changes its share a lot.",
+    "options": [
+     "Right: 0.3 units doubles the share of the uncharged form.",
+     "A higher pH means less of the charged form, and charged forms cross poorly.",
+     "These enzymes move amino groups and do not free them.",
+     "Urea is stable in blood."
+    ]
+   }
+  },
+  {
+   "id": "bch-transamination-13",
+   "unit": "nitrogen-metabolism",
+   "topic": "transamination",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which cofactor do all aminotransferases use?",
+   "options": [
+    "Biotin",
+    "NAD<sup>+</sup>",
+    "Thiamine pyrophosphate",
+    "Pyridoxal phosphate"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Reactions at the α-carbon of amino acids very often use pyridoxal phosphate.",
+    "options": [
+     "That carries CO<sub>2</sub>.",
+     "No electrons are passed to a carrier in this reaction.",
+     "That is used in removing CO<sub>2</sub> from α-keto acids.",
+     "Right: it is made from vitamin B<sub>6</sub>."
+    ]
+   }
+  },
+  {
+   "id": "bch-transamination-14",
+   "unit": "nitrogen-metabolism",
+   "topic": "transamination",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Why do doctors measure alanine aminotransferase in blood?",
+   "options": [
+    "It shows how much protein a person has eaten",
+    "It breaks down toxic compounds in blood plasma",
+    "It leaks out when liver cells are damaged",
+    "It rises when vitamin B<sub>6</sub> is plentiful"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "An enzyme that belongs inside a cell is a sign of damage when it is found outside.",
+    "options": [
+     "The enzyme level does not follow meals.",
+     "It does its work inside cells.",
+     "Right: it is common in liver cells and rare in healthy plasma.",
+     "A high level points to cell damage, not to a good supply of vitamins."
+    ]
+   }
+  },
+  {
+   "id": "bch-transamination-15",
+   "unit": "nitrogen-metabolism",
+   "topic": "transamination",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Glutamate dehydrogenase is turned on by ADP and turned off by GTP. Which statements fit? Select all that apply.",
+   "options": [
+    "It works fastest when the cell has plenty of energy",
+    "It works faster when energy is low, which feeds the citric acid cycle",
+    "It is the step that uses pyridoxal phosphate",
+    "It moves an amino group to another keto acid"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Amino acids are used as fuel when energy is needed. The control follows that logic.",
+    "options": [
+     "Not right: GTP is a sign of plenty, and it turns the enzyme off.",
+     "Right: it gives α-ketoglutarate and NADH.",
+     "Not right: it uses NAD<sup>+</sup> or NADP<sup>+</sup>.",
+     "Not right: it sets the amino group free as ammonium."
+    ]
+   }
+  },
+  {
+   "id": "bch-transamination-16",
+   "unit": "nitrogen-metabolism",
+   "topic": "transamination",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Follow a nitrogen atom from alanine in muscle to ammonium in the liver matrix. Put the steps in order.",
+   "options": [
+    "Alanine leaves the muscle and travels in blood",
+    "A liver aminotransferase passes the amino group to α-ketoglutarate",
+    "Glutamate enters the matrix",
+    "Glutamate dehydrogenase frees ammonium"
+   ],
+   "why": {
+    "correct": "Carry it, collect it on glutamate, then set it free only inside the mitochondrion where urea synthesis begins."
+   }
+  },
+  {
+   "id": "bch-transamination-17",
+   "unit": "nitrogen-metabolism",
+   "topic": "transamination",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A liver takes up 0.30 mmol of glutamine and 0.20 mmol of alanine each minute and frees all of their nitrogen. How much ammonium must it deal with, in mmol/min?",
+   "why": {
+    "correct": "Glutamine gives 2 and alanine gives 1: $2 \\times 0.30 + 0.20 = 0.80$ mmol/min."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        0.3
+       ]
+      },
+      0.2
+     ]
+    },
+    "prob": false,
+    "unit": "mmol/min",
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0.5,
+      "why": "Each glutamine gives two ammonium: one from its side chain and one from its amino group."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-transamination-18",
+   "unit": "nitrogen-metabolism",
+   "topic": "transamination",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a person whose blood is too acidic, the kidneys take up more glutamine and cut it. How does this help?",
+   "options": [
+    "The glutamate that is left neutralizes the acid in the urine",
+    "Ammonium leaves in the urine and takes a proton with it",
+    "Glutamine is a strong base and binds protons in the blood",
+    "Cutting glutamine uses up lactic acid in the kidney cell"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The carbon skeleton also gives new bicarbonate. Both effects bring blood pH back up.",
+    "options": [
+     "The glutamate stays in the kidney cell and is used there.",
+     "Right: NH<sub>3</sub> picks up a proton in the urine and is trapped there as NH<sub>4</sub><sup>+</sup>.",
+     "The side chain of glutamine has no charge and is not a useful base.",
+     "Glutaminase uses water, not lactic acid."
+    ]
+   }
+  }
+ ]
+}
