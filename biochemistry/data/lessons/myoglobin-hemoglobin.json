@@ -1,0 +1,72 @@
+{
+ "topic": "myoglobin-hemoglobin",
+ "hook": "Blood holds more than sixty times as much oxygen as the same volume of water could at the pressure in your lungs. An iron ion in a flat red ring makes the difference.",
+ "prereq": [
+  {
+   "q": "What does <i>K</i><sub>d</sub> tell you about a ligand?",
+   "options": [
+    "The free concentration that fills half of the sites",
+    "The number of sites on the protein",
+    "The speed at which it binds"
+   ],
+   "correct": 0,
+   "why": "For a gas we use the pressure that fills half of the sites instead.",
+   "review": "binding-equilibria"
+  },
+  {
+   "q": "What is quaternary structure?",
+   "options": [
+    "How several chains fit together",
+    "The order of amino acids",
+    "The turns of one helix"
+   ],
+   "correct": 0,
+   "why": "Hemoglobin has two α and two β chains.",
+   "review": "quaternary-structure"
+  }
+ ],
+ "figure": {
+  "figure": "myoglobin-hemoglobin-curves",
+  "caption": "Both proteins fill in the lungs. In tissues only hemoglobin lets go."
+ },
+ "chain": [
+  {
+   "cause": "Oxygen binds to the Fe<sup>2+</sup> of one heme",
+   "effect": "the iron moves about 0.4 Å into the plane of the ring"
+  },
+  {
+   "cause": "The iron pulls its histidine",
+   "effect": "the helix that carries it shifts"
+  },
+  {
+   "cause": "The shift reaches the edge of the subunit",
+   "effect": "contacts between the αβ pairs change"
+  },
+  {
+   "cause": "The tetramer tips from T to R",
+   "effect": "the other hemes bind oxygen more tightly"
+  }
+ ],
+ "ideas": [
+  "<b>Heme iron as Fe<sup>2+</sup></b> binds oxygen. As Fe<sup>3+</sup> it does not.",
+  "<b>Myoglobin:</b> one heme, <i>P</i><sub>50</sub> about 3 mmHg, stores oxygen in muscle.",
+  "<b>Hemoglobin:</b> four hemes, <i>P</i><sub>50</sub> about 26 mmHg, S-shaped curve, carries oxygen.",
+  "<b>T state:</b> favored without oxygen, binds it weakly. <b>R state:</b> favored with oxygen, binds it tightly.",
+  "Oxygen delivered = saturation in the lungs − saturation in the tissue."
+ ],
+ "misconception": {
+  "wrong": "The protein that binds oxygen most tightly is the best carrier.",
+  "right": "A carrier has to let go. Myoglobin binds more tightly than hemoglobin and would deliver almost nothing at tissue pressures."
+ },
+ "check": [
+  "bch-myoglobin-hemoglobin-1",
+  "bch-myoglobin-hemoglobin-2",
+  "bch-myoglobin-hemoglobin-4",
+  "bch-myoglobin-hemoglobin-5",
+  "bch-myoglobin-hemoglobin-7",
+  "bch-myoglobin-hemoglobin-9",
+  "bch-myoglobin-hemoglobin-11",
+  "bch-myoglobin-hemoglobin-13"
+ ],
+ "summary": "Heme iron holds oxygen in both proteins. Myoglobin has one site and a simple curve, so it stores. Hemoglobin has four sites and two shapes. It fills in the lungs, where R is favored, and empties in tissues, where T is favored."
+}

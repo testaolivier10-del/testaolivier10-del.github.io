@@ -1,0 +1,686 @@
+{
+ "stimuli": {
+  "myoglobin-hemoglobin-s1": {
+   "kind": "quantitative",
+   "title": "Two proteins, four oxygen pressures",
+   "text": "Computed saturation for myoglobin (one chain, one heme) and for hemoglobin in blood (four chains, four hemes). The oxygen pressure is about 100 mmHg in the lungs, near 40 in the veins of a person at rest, and can fall to 20 or below in working muscle.",
+   "source": "Computed from typical published values: P50 2.8 mmHg for myoglobin, 26 mmHg for hemoglobin",
+   "table": {
+    "caption": "Oxygen saturation",
+    "cols": [
+     "<i>p</i>O<sub>2</sub> (mmHg)",
+     "Myoglobin (% full)",
+     "Hemoglobin (% full)"
+    ],
+    "rows": [
+     [
+      "5",
+      "64",
+      "1"
+     ],
+     [
+      "20",
+      "88",
+      "32"
+     ],
+     [
+      "40",
+      "93",
+      "77"
+     ],
+     [
+      "100",
+      "97",
+      "98"
+     ]
+    ]
+   }
+  },
+  "myoglobin-hemoglobin-s2": {
+   "kind": "quantitative",
+   "title": "The pocket around the heme",
+   "text": "Two forms of a myoglobin were tested: the natural one and a variant with leucine in place of the distal histidine. A smaller <i>K</i><sub>d</sub> means tighter binding.",
+   "invented": true,
+   "table": {
+    "caption": "Binding of two gases (invented data for practice)",
+    "cols": [
+     "Protein",
+     "<i>K</i><sub>d</sub> for O<sub>2</sub> (µM)",
+     "<i>K</i><sub>d</sub> for CO (µM)"
+    ],
+    "rows": [
+     [
+      "Natural",
+      "0.80",
+      "0.030"
+     ],
+     [
+      "His → Leu",
+      "40",
+      "0.0010"
+     ]
+    ]
+   }
+  },
+  "myoglobin-hemoglobin-s3": {
+   "kind": "quantitative",
+   "title": "What moves when oxygen binds",
+   "text": "Crystal structures of hemoglobin with and without oxygen show these differences.",
+   "source": "Rounded values from published crystal structures of human hemoglobin",
+   "table": {
+    "caption": "Two shapes of hemoglobin",
+    "cols": [
+     "Feature",
+     "Without oxygen (T)",
+     "With oxygen (R)"
+    ],
+    "rows": [
+     [
+      "Iron relative to the heme plane",
+      "about 0.4 Å out",
+      "close to the plane"
+     ],
+     [
+      "Turn of one αβ pair against the other",
+      "0° (reference)",
+      "about 15°"
+     ],
+     [
+      "Salt bridges at the chain ends",
+      "present",
+      "broken"
+     ],
+     [
+      "Gap between the two β chains",
+      "wide",
+      "narrow"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-myoglobin-hemoglobin-1",
+   "unit": "ligand-binding",
+   "topic": "myoglobin-hemoglobin",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of its oxygen sites does hemoglobin empty between the lungs and muscle at 20 mmHg?",
+   "stimulus": "myoglobin-hemoglobin-s1",
+   "why": {
+    "correct": "98 − 32 = 66 percentage points. About two thirds of the load is delivered."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      98,
+      32
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 32,
+      "why": "That is what is still bound in the muscle. The delivered part is the difference."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        98,
+        77
+       ]
+      },
+      "why": "That is the delivery at rest, at 40 mmHg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-myoglobin-hemoglobin-2",
+   "unit": "ligand-binding",
+   "topic": "myoglobin-hemoglobin",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent would be delivered if blood carried myoglobin instead?",
+   "stimulus": "myoglobin-hemoglobin-s1",
+   "why": {
+    "correct": "97 − 88 = 9 percentage points. Myoglobin holds on to nearly all of its oxygen at 20 mmHg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      97,
+      88
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 88,
+      "why": "That is what stays bound. The delivered part is 97 − 88."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-myoglobin-hemoglobin-3",
+   "unit": "ligand-binding",
+   "topic": "myoglobin-hemoglobin",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Use the first row to work out the oxygen pressure at which myoglobin is half full.",
+   "stimulus": "myoglobin-hemoglobin-s1",
+   "why": {
+    "correct": "Myoglobin has one site, so $\\theta = \\frac{p}{p + P_{50}}$. At 5 mmHg the ratio of empty to full is $\\frac{36}{64}$, so $P_{50} = 5 \\times \\frac{36}{64} = 2.8$ mmHg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      5,
+      {
+       "fn": "div",
+       "args": [
+        0.36,
+        0.64
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg",
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        5,
+        {
+         "fn": "div",
+         "args": [
+          0.64,
+          0.36
+         ]
+        }
+       ]
+      },
+      "why": "That turns the ratio over. At 5 mmHg more than half is full, so the half point lies below 5."
+     },
+     {
+      "value": 2.5,
+      "why": "Half of the pressure is not the half point. Use the ratio of empty to full sites."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-myoglobin-hemoglobin-4",
+   "unit": "ligand-binding",
+   "topic": "myoglobin-hemoglobin",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does it help muscle that myoglobin binds oxygen so tightly?",
+   "stimulus": "myoglobin-hemoglobin-s1",
+   "options": [
+    "It holds a reserve for when oxygen runs very low",
+    "It carries oxygen from the lungs to the muscle",
+    "It keeps oxygen from ever reaching the mitochondria",
+    "It changes oxygen into carbon dioxide"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Tight binding is good for storage. Transport needs a protein that lets go at the pressure found in tissues.",
+    "options": [
+     "Right: at 20 mmHg hemoglobin lets go and myoglobin is still 88% full. It empties near 3 mmHg.",
+     "Myoglobin stays inside muscle cells. Hemoglobin does the carrying.",
+     "It releases oxygen as the pressure in the cell drops, which feeds them.",
+     "It only binds and releases oxygen."
+    ]
+   }
+  },
+  {
+   "id": "bch-myoglobin-hemoglobin-5",
+   "unit": "ligand-binding",
+   "topic": "myoglobin-hemoglobin",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times more tightly does the natural protein bind CO than oxygen?",
+   "stimulus": "myoglobin-hemoglobin-s2",
+   "why": {
+    "correct": "$\\frac{0.80}{0.030} = 27$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.8,
+      0.03
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        40,
+        0.001
+       ]
+      },
+      "why": "That is the variant. Use the row for the natural protein."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.8,
+        0.03
+       ]
+      },
+      "why": "Compare two constants by dividing, not multiplying."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-myoglobin-hemoglobin-6",
+   "unit": "ligand-binding",
+   "topic": "myoglobin-hemoglobin",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times more tightly does the His → Leu variant bind CO than oxygen?",
+   "stimulus": "myoglobin-hemoglobin-s2",
+   "why": {
+    "correct": "$\\frac{40}{0.0010} = 40{,}000$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      40,
+      0.001
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 500,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.8,
+        0.03
+       ]
+      },
+      "why": "That is the natural protein. Use the row for the variant."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-myoglobin-hemoglobin-7",
+   "unit": "ligand-binding",
+   "topic": "myoglobin-hemoglobin",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does the distal histidine do, judging from these data?",
+   "stimulus": "myoglobin-hemoglobin-s2",
+   "options": [
+    "It bonds to the iron and holds the heme in place",
+    "It binds CO and carries it away",
+    "It favors oxygen over CO in the pocket",
+    "It pulls both gases in equally well"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Bound oxygen carries a partial negative charge and takes a hydrogen bond from the histidine. CO is nearly nonpolar and gains little from it.",
+    "options": [
+     "That is the proximal histidine, on the other side of the heme.",
+     "CO binds the variant better than the natural protein.",
+     "Right: without it, oxygen binds 50 times more weakly and CO 30 times more tightly.",
+     "The two change in opposite directions when it is removed."
+    ]
+   }
+  },
+  {
+   "id": "bch-myoglobin-hemoglobin-8",
+   "unit": "ligand-binding",
+   "topic": "myoglobin-hemoglobin",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The iron of some molecules has been oxidized from Fe<sup>2+</sup> to Fe<sup>3+</sup>. What happens to them?",
+   "stimulus": "myoglobin-hemoglobin-s2",
+   "options": [
+    "They bind oxygen more tightly",
+    "They bind oxygen as before but turn blue",
+    "They lose the heme at once and fall apart",
+    "They no longer carry oxygen"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "One job of the pocket is to protect the iron from being oxidized.",
+    "options": [
+     "Fe<sup>3+</sup> does not bind oxygen in a useful way.",
+     "The color does change, to brown, and oxygen no longer binds.",
+     "The heme stays in the pocket, though it may be held less well.",
+     "Right: O<sub>2</sub> binds to Fe<sup>2+</sup>. With Fe<sup>3+</sup>, water takes its place."
+    ]
+   }
+  },
+  {
+   "id": "bch-myoglobin-hemoglobin-9",
+   "unit": "ligand-binding",
+   "topic": "myoglobin-hemoglobin",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the first link between oxygen on one heme and the shape of the whole protein?",
+   "stimulus": "myoglobin-hemoglobin-s3",
+   "options": [
+    "The salt bridges at the chain ends break by themselves",
+    "The iron moves and pulls its histidine along",
+    "The oxygen travels from one heme to the next",
+    "The αβ pairs come apart and join again in a new order"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A move of less than half an ångström at the iron is passed along a helix to the edge of the subunit.",
+    "options": [
+     "They break as a result of the movement, not at its start.",
+     "Right: the histidine sits on a helix, so the helix shifts, and that reaches the contact with the next pair.",
+     "Each heme binds its own oxygen.",
+     "The pairs turn against each other and stay together."
+    ]
+   }
+  },
+  {
+   "id": "bch-myoglobin-hemoglobin-10",
+   "unit": "ligand-binding",
+   "topic": "myoglobin-hemoglobin",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does oxygen on some subunits make it easier for the others to bind oxygen?",
+   "stimulus": "myoglobin-hemoglobin-s3",
+   "options": [
+    "The first oxygen adds iron to the other subunits",
+    "The bound oxygen raises the oxygen pressure near the others",
+    "The other subunits lose their distal histidines",
+    "The tetramer tends to switch to its tight-binding shape"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The subunits do not touch each other through their hemes. They communicate by changing shape together.",
+    "options": [
+     "Each subunit already has its own heme iron.",
+     "The pressure is set by the surroundings.",
+     "No side chain is lost.",
+     "Right: the T contacts are broken, and the R shape favors oxygen at each remaining site."
+    ]
+   }
+  },
+  {
+   "id": "bch-myoglobin-hemoglobin-11",
+   "unit": "ligand-binding",
+   "topic": "myoglobin-hemoglobin",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A variant cannot form the salt bridges at the chain ends. What do you expect?",
+   "stimulus": "myoglobin-hemoglobin-s3",
+   "options": [
+    "Its curve shifts to the left, with a lower <i>P</i><sub>50</sub>",
+    "Its curve shifts to the right, with a higher <i>P</i><sub>50</sub>",
+    "It stops binding oxygen, because the heme is gone",
+    "It behaves just like the usual protein in tissues"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ask which shape the contact holds. Take the contact away and the other shape gains.",
+    "options": [
+     "Right: the salt bridges hold the T state. Without them R is favored, so oxygen binds more tightly.",
+     "That would happen if the T state were made more stable.",
+     "The salt bridges are far from the heme pocket.",
+     "It would release less oxygen there."
+    ]
+   }
+  },
+  {
+   "id": "bch-myoglobin-hemoglobin-12",
+   "unit": "ligand-binding",
+   "topic": "myoglobin-hemoglobin",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Crystals grown from hemoglobin without oxygen crack when they are put in air. Why?",
+   "stimulus": "myoglobin-hemoglobin-s3",
+   "options": [
+    "Oxygen dissolves the salt in the crystal",
+    "Oxygen breaks the peptide bonds",
+    "The molecules change shape",
+    "The hemes fall out of the protein"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This old observation was one of the first signs that hemoglobin changes its shape.",
+    "options": [
+     "The salt is not affected by oxygen in this way.",
+     "Binding is reversible and leaves the chains whole.",
+     "Right: T turns into R, and the packing between molecules is disturbed.",
+     "They stay, and they bind the oxygen."
+    ]
+   }
+  },
+  {
+   "id": "bch-myoglobin-hemoglobin-13",
+   "unit": "ligand-binding",
+   "topic": "myoglobin-hemoglobin",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Where exactly does oxygen bind in hemoglobin?",
+   "options": [
+    "To the proximal histidine",
+    "To the Fe<sup>2+</sup> at the center of the heme",
+    "To the sulfur of a cysteine",
+    "To the peptide bonds of the chain"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "No amino acid side chain binds oxygen well, so these proteins borrow an iron.",
+    "options": [
+     "That histidine is on the other side of the heme and holds the iron.",
+     "Right: the iron has six places. The ring takes four, a histidine one and oxygen the last.",
+     "The binding site is a metal ion, not a side chain.",
+     "Oxygen has no special attraction for these."
+    ]
+   }
+  },
+  {
+   "id": "bch-myoglobin-hemoglobin-14",
+   "unit": "ligand-binding",
+   "topic": "myoglobin-hemoglobin",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Blood holds 142 g of hemoglobin in each liter. The mass of one tetramer is 64,500 g/mol, and it has four sites. Write the setup for the oxygen that full hemoglobin holds, in mmol for each liter. Then give the number.",
+   "why": {
+    "correct": "$\\frac{142}{64{,}500} \\times 4 \\times 1000 = 8.8$ mmol. Blood plasma alone would hold only about 0.13 mmol at the same pressure."
+   },
+   "setup": {
+    "answer": "142 / 64500 * 4 * 1000",
+    "mistakes": [
+     {
+      "expr": "142 / 64500 * 1000",
+      "why": "That counts one oxygen for each tetramer. There are four hemes."
+     },
+     {
+      "expr": "64500 / 142 * 4 * 1000",
+      "why": "Upside down. Moles are grams divided by grams per mole."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         142,
+         64500
+        ]
+       },
+       4,
+       1000
+      ]
+     },
+     "prob": false,
+     "tol": 0.15
+    }
+   }
+  },
+  {
+   "id": "bch-myoglobin-hemoglobin-15",
+   "unit": "ligand-binding",
+   "topic": "myoglobin-hemoglobin",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about the two shapes.",
+   "why": {
+    "correct": "Low affinity in tissues and high affinity in the lungs: that is what a carrier needs."
+   },
+   "specific": {
+    "frame": "Hemoglobin without oxygen is mostly in the ___ state, which binds oxygen ___. In the lungs it switches to the ___ state.",
+    "slots": {
+     "a": {
+      "label": "Without oxygen",
+      "options": [
+       "T",
+       "R"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "R is the shape that oxygen favors."
+      }
+     },
+     "b": {
+      "label": "Binds oxygen",
+      "options": [
+       "weakly",
+       "tightly"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Tight binding belongs to the relaxed shape."
+      }
+     },
+     "c": {
+      "label": "In the lungs",
+      "options": [
+       "R",
+       "T"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "High oxygen pushes the protein into its relaxed shape."
+      }
+     }
+    },
+    "model": "Hemoglobin without oxygen is mostly in the T state, which binds oxygen weakly. In the lungs it switches to the R state."
+   }
+  },
+  {
+   "id": "bch-myoglobin-hemoglobin-16",
+   "unit": "ligand-binding",
+   "topic": "myoglobin-hemoglobin",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "CO binds to two of the four hemes in many of a person's hemoglobin molecules. Which effects follow? Select all that apply.",
+   "options": [
+    "Fewer sites are left for oxygen",
+    "The two free hemes release oxygen more easily",
+    "The iron at the free hemes turns into Fe<sup>3+</sup>",
+    "Less oxygen is released in the tissues"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "CO does double damage. Losing half of the sites to CO is much worse than losing half of the red cells.",
+    "options": [
+     "Right: CO holds on more than 200 times more tightly than oxygen.",
+     "Not right: CO holds the tetramer in the R state, so they hold oxygen more tightly.",
+     "Not right: CO binds to iron and does not oxidize it.",
+     "Right: the curve shifts to the left as well as losing height."
+    ]
+   }
+  },
+  {
+   "id": "bch-myoglobin-hemoglobin-17",
+   "unit": "ligand-binding",
+   "topic": "myoglobin-hemoglobin",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Protein 1 has a <i>P</i><sub>50</sub> of 8 mmHg and protein 2 has 30 mmHg. Both have simple one-site curves. Which statement is right?",
+   "options": [
+    "Protein 2 binds oxygen more tightly",
+    "Protein 1 is half full at 30 mmHg",
+    "Oxygen moves from protein 2 to protein 1 at 15 mmHg",
+    "The two hold the same share of oxygen at 15 mmHg"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "<i>P</i><sub>50</sub> plays the same part for a gas that <i>K</i><sub>d</sub> plays for a dissolved ligand.",
+    "options": [
+     "A higher <i>P</i><sub>50</sub> means that more oxygen is needed to fill half of the sites.",
+     "It is half full at 8 mmHg. At 30 it is 79% full.",
+     "Right: at 15 mmHg protein 1 is 65% full and protein 2 is 33% full, so protein 1 takes up what the other gives off.",
+     "The fractions are 65% and 33%."
+    ]
+   }
+  }
+ ]
+}
