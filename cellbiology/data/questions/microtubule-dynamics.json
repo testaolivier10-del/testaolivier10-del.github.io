@@ -1,0 +1,738 @@
+{
+ "stimuli": {
+  "microtubule-dynamics-s1": {
+   "kind": "quantitative",
+   "title": "Five and a half minutes of one microtubule",
+   "text": "A plus end is followed under the microscope in a tube with purified tubulin and GTP. Between the listed times its speed is steady.",
+   "invented": true,
+   "table": {
+    "caption": "Length of one microtubule (invented data for practice)",
+    "cols": [
+     "Time (min)",
+     "Length (µm)"
+    ],
+    "rows": [
+     [
+      "0",
+      "4.0"
+     ],
+     [
+      "3.0",
+      "10.0"
+     ],
+     [
+      "3.5",
+      "4.0"
+     ],
+     [
+      "5.5",
+      "8.0"
+     ]
+    ]
+   }
+  },
+  "microtubule-dynamics-s2": {
+   "kind": "quantitative",
+   "title": "A form of GTP that is hardly split",
+   "text": "Microtubules are grown with GTP, or with GMPCPP, a look-alike of GTP that tubulin splits extremely slowly. Then the free tubulin is suddenly diluted so that growth is impossible.",
+   "invented": true,
+   "table": {
+    "caption": "Two nucleotides compared (invented data for practice)",
+    "cols": [
+     "Measurement",
+     "With GTP",
+     "With GMPCPP"
+    ],
+    "rows": [
+     [
+      "Growth speed (µm per min)",
+      "1.5",
+      "1.6"
+     ],
+     [
+      "Catastrophes in 60 min of growth",
+      "15",
+      "0"
+     ],
+     [
+      "Shrinking speed after dilution (µm per min)",
+      "16",
+      "under 0.1"
+     ]
+    ]
+   }
+  },
+  "microtubule-dynamics-s3": {
+   "kind": "quantitative",
+   "title": "Where do they start?",
+   "text": "Nocodazole takes microtubules apart. Cells are treated with it, and then it is washed out. One minute later, microtubules are stained. In some cells a laser was fired first.",
+   "invented": true,
+   "table": {
+    "caption": "Regrowth after one minute (invented data for practice)",
+    "cols": [
+     "Cells",
+     "Microtubules per cell",
+     "Starting at the centrosome (%)"
+    ],
+    "rows": [
+     [
+      "Drug not washed out",
+      "0",
+      "none seen"
+     ],
+     [
+      "Washed out",
+      "61",
+      "95"
+     ],
+     [
+      "Washed out, laser on the centrosome",
+      "13",
+      "no centrosome left"
+     ],
+     [
+      "Washed out, laser beside the centrosome",
+      "59",
+      "94"
+     ]
+    ]
+   }
+  },
+  "microtubule-dynamics-s4": {
+   "kind": "quantitative",
+   "title": "Sorting new compounds",
+   "text": "Each tube holds 20 µM tubulin with GTP at 37 °C. Compounds are dissolved in DMSO. After an hour, microtubules are spun into the pellet.",
+   "invented": true,
+   "table": {
+    "caption": "Pelleting assay (invented data for practice)",
+    "cols": [
+     "Added",
+     "Tubulin in the pellet (%)"
+    ],
+    "rows": [
+     [
+      "DMSO alone",
+      "50"
+     ],
+     [
+      "Paclitaxel",
+      "90"
+     ],
+     [
+      "Nocodazole",
+      "8"
+     ],
+     [
+      "Compound H",
+      "87"
+     ],
+     [
+      "Compound N",
+      "49"
+     ],
+     [
+      "Compound Q",
+      "10"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-microtubule-dynamics-1",
+   "unit": "cytoskeleton",
+   "topic": "microtubule-dynamics",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a microtubule look like?",
+   "options": [
+    "A solid rod built from two twisted rows of round subunits",
+    "A flat ribbon that rolls up when the cell divides",
+    "A hollow tube with a wall of tubulin rows side by side",
+    "A rope of long thin proteins wound around each other"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A tube is much stiffer than a rope of the same mass. That is why microtubules can serve as long straight tracks.",
+    "options": [
+     "Two twisted rows describe an actin filament.",
+     "The wall is a closed tube the whole time.",
+     "Right: usually 13 rows, forming a tube about 25 nm wide.",
+     "Tubulin is a compact pair of subunits. It is not long and thin."
+    ]
+   }
+  },
+  {
+   "id": "cel-microtubule-dynamics-2",
+   "unit": "cytoskeleton",
+   "topic": "microtubule-dynamics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How fast did it grow in the first 3 minutes, in µm per minute?",
+   "stimulus": "microtubule-dynamics-s1",
+   "why": {
+    "correct": "It gained 10.0 − 4.0 = 6.0 µm in 3.0 minutes: 2.0 µm per minute."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        10,
+        4
+       ]
+      },
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "µm/min",
+    "askUnit": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        10,
+        3
+       ]
+      },
+      "why": "Use the change in length, 6.0 µm, and leave out the length it started with."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-microtubule-dynamics-3",
+   "unit": "cytoskeleton",
+   "topic": "microtubule-dynamics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A microtubule has about 1,625 tubulin pairs in each µm. How many pairs per second joined during that first growth?",
+   "stimulus": "microtubule-dynamics-s1",
+   "why": {
+    "correct": "$2.0 \\times 1625 = 3250$ pairs per minute, and $\\frac{3250}{60} = 54$ pairs per second."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        1625
+       ]
+      },
+      60
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 3250,
+      "why": "That is per minute. Divide by 60 for seconds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-microtubule-dynamics-4",
+   "unit": "cytoskeleton",
+   "topic": "microtubule-dynamics",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What happened at 3.0 minutes and at 3.5 minutes?",
+   "stimulus": "microtubule-dynamics-s1",
+   "options": [
+    "A rescue, then a catastrophe",
+    "A catastrophe, then a rescue",
+    "Two catastrophes, one after the other",
+    "Nucleation, then a catastrophe"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Read the slope on each side of the moment. The slope changes sign at a catastrophe and again at a rescue.",
+    "options": [
+     "A rescue is a switch from shrinking to growing. At 3.0 minutes the opposite happened.",
+     "Right: it switched from growing to shrinking, then back to growing.",
+     "At 3.5 minutes the end began to grow again.",
+     "Nucleation starts a new microtubule. This one was there from the start."
+    ]
+   }
+  },
+  {
+   "id": "cel-microtubule-dynamics-5",
+   "unit": "cytoskeleton",
+   "topic": "microtubule-dynamics",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Write the setup for how many times faster it shrank than it grew at first. Then give the number.",
+   "stimulus": "microtubule-dynamics-s1",
+   "why": {
+    "correct": "Shrinking: 6.0 µm in 0.5 minutes, or 12 µm per minute. Growing: 2.0 µm per minute. The ratio is 6."
+   },
+   "setup": {
+    "answer": "((10.0 - 4.0) / 0.5) / ((10.0 - 4.0) / 3.0)",
+    "mistakes": [
+     {
+      "expr": "((10.0 - 4.0) / 3.0) / ((10.0 - 4.0) / 0.5)",
+      "why": "That is upside down: it says how many times slower it shrank."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         6,
+         0.5
+        ]
+       },
+       {
+        "fn": "div",
+        "args": [
+         6,
+         3
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.06
+    }
+   }
+  },
+  {
+   "id": "cel-microtubule-dynamics-6",
+   "unit": "cytoskeleton",
+   "topic": "microtubule-dynamics",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the first two rows show together?",
+   "stimulus": "microtubule-dynamics-s2",
+   "options": [
+    "Splitting GTP is needed for catastrophes, and growth can do without it",
+    "Splitting GTP is needed for growth, and catastrophes can do without it",
+    "GMPCPP gives tubulin more energy, so growth goes on without a pause",
+    "GMPCPP keeps tubulin from joining, so there is nothing to lose"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "GTP helps tubulin join. Splitting it later is what makes the finished wall ready to fall apart.",
+    "options": [
+     "Right: growth is as fast with GMPCPP, and catastrophes are gone.",
+     "Growth hardly differs between the two columns.",
+     "The growth speeds are nearly the same, so nothing suggests extra energy.",
+     "The microtubules grew at 1.6 µm per minute, so tubulin joined."
+    ]
+   }
+  },
+  {
+   "id": "cel-microtubule-dynamics-7",
+   "unit": "cytoskeleton",
+   "topic": "microtubule-dynamics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "With GTP, how long does a microtubule grow on average before a catastrophe, in minutes?",
+   "stimulus": "microtubule-dynamics-s2",
+   "why": {
+    "correct": "60 minutes of growth held 15 catastrophes: $\\frac{60}{15} = 4$ minutes of growth for each."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      60,
+      15
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        15,
+        60
+       ]
+      },
+      "why": "That is the number of catastrophes per minute. Turn it upside down."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-microtubule-dynamics-8",
+   "unit": "cytoskeleton",
+   "topic": "microtubule-dynamics",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A laser cuts a growing GTP microtubule in the middle. What do you expect at the new plus end?",
+   "stimulus": "microtubule-dynamics-s2",
+   "options": [
+    "It keeps growing, because the tubulin around it has not changed",
+    "It stays as it is, because a cut end can neither gain nor lose",
+    "It grows faster than before, because the cut leaves it short",
+    "It shrinks at once, because the cut exposes tubulin with GDP"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The cut removes the cap without touching anything else. That makes it a neat test of the cap idea.",
+    "options": [
+     "Tubulin with GTP is there, but the end now lacks its stable layer.",
+     "A cut end is an open end, and subunits can leave it.",
+     "Growth speed depends on free tubulin. It does not depend on length.",
+     "Right: the GTP cap is at the old tip, and the middle of the wall holds GDP."
+    ]
+   }
+  },
+  {
+   "id": "cel-microtubule-dynamics-9",
+   "unit": "cytoskeleton",
+   "topic": "microtubule-dynamics",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the row \"laser beside the centrosome\" for?",
+   "stimulus": "microtubule-dynamics-s3",
+   "options": [
+    "It shows how many microtubules the drug leaves behind",
+    "It shows that microtubules grow back when the drug is gone",
+    "It shows that laser damage as such does not cause the loss",
+    "It shows that the centrosome is found next to the nucleus"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Damage experiments need a \"same damage, wrong place\" control.",
+    "options": [
+     "The first row shows that.",
+     "The second row already shows that.",
+     "Right: the same dose of light, in a different place, has no effect.",
+     "The row is about the effect of light, not about the place of anything."
+    ]
+   }
+  },
+  {
+   "id": "cel-microtubule-dynamics-10",
+   "unit": "cytoskeleton",
+   "topic": "microtubule-dynamics",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the best conclusion from the table?",
+   "stimulus": "microtubule-dynamics-s3",
+   "options": [
+    "Microtubules can start at the centrosome and nowhere else",
+    "The centrosome starts most microtubules, and some start elsewhere",
+    "The centrosome holds microtubules together after they form elsewhere",
+    "The centrosome is the place where the drug acts on the cell"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Say what the numbers allow: a large drop, but not to zero.",
+    "options": [
+     "13 microtubules per cell appeared without a centrosome.",
+     "Right: removing it cuts the number from about 60 to 13, not to zero.",
+     "95% of the new ones start there within a minute.",
+     "The drug binds tubulin. The table does not test where it acts."
+    ]
+   }
+  },
+  {
+   "id": "cel-microtubule-dynamics-11",
+   "unit": "cytoskeleton",
+   "topic": "microtubule-dynamics",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent did destroying the centrosome lower regrowth, compared with the laser control?",
+   "stimulus": "microtubule-dynamics-s3",
+   "why": {
+    "correct": "Compare with the cells hit beside the centrosome: $\\frac{59 - 13}{59} = 78\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          59,
+          13
+         ]
+        },
+        59
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          13,
+          59
+         ]
+        }
+       ]
+      },
+      "why": "That is the share that remained. The drop is the rest."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-microtubule-dynamics-12",
+   "unit": "cytoskeleton",
+   "topic": "microtubule-dynamics",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which compound most likely acts like paclitaxel?",
+   "stimulus": "microtubule-dynamics-s4",
+   "options": [
+    "Compound H",
+    "Compound N",
+    "Compound Q",
+    "Compounds H and Q both"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Paclitaxel (Taxol) stabilizes microtubules, so more tubulin ends up in the pellet.",
+    "options": [
+     "Right: 87% in the pellet, far above DMSO and close to paclitaxel.",
+     "49% is the same as DMSO alone, so it has no visible effect here.",
+     "10% is close to nocodazole, which takes microtubules apart.",
+     "They move the result in opposite directions."
+    ]
+   }
+  },
+  {
+   "id": "cel-microtubule-dynamics-13",
+   "unit": "cytoskeleton",
+   "topic": "microtubule-dynamics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much tubulin stays free in the tube with compound Q, in µM?",
+   "stimulus": "microtubule-dynamics-s4",
+   "why": {
+    "correct": "10% is in the pellet, so 90% is free: $20 \\times 0.90 = 18$ µM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      20,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        0.1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "µM",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is the tubulin in microtubules. The question asks for the free part."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-microtubule-dynamics-14",
+   "unit": "cytoskeleton",
+   "topic": "microtubule-dynamics",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the tube with DMSO alone matter?",
+   "stimulus": "microtubule-dynamics-s4",
+   "options": [
+    "It shows the highest value the assay can reach",
+    "It shows that DMSO is what makes tubulin assemble",
+    "It proves that the spin was hard enough to pellet free tubulin",
+    "It gives the value to compare each compound with"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A compound has an effect only if it moves the result away from its solvent.",
+    "options": [
+     "Paclitaxel gives the highest value here.",
+     "That would need a tube with neither DMSO nor compound.",
+     "Free tubulin should stay in the liquid.",
+     "Right: each compound came with DMSO, so its effect is the difference from DMSO alone."
+    ]
+   }
+  },
+  {
+   "id": "cel-microtubule-dynamics-15",
+   "unit": "cytoskeleton",
+   "topic": "microtubule-dynamics",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the account of a catastrophe.",
+   "why": {
+    "correct": "GDP tubulin would like to bend. The neighbors in the wall hold it straight until the end opens up."
+   },
+   "specific": {
+    "frame": "Tubulin joins the end while it holds ___. After joining, it splits this to ___. If growth slows, the ___ is lost, and the rows of the wall ___.",
+    "slots": {
+     "a": {
+      "label": "Joins with",
+      "options": [
+       "GTP",
+       "GDP"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Tubulin with GDP joins poorly. It is what the older wall holds."
+      }
+     },
+     "b": {
+      "label": "Becomes",
+      "options": [
+       "GDP",
+       "ADP"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Tubulin uses GTP, so the product is GDP. Actin is the one that makes ADP."
+      }
+     },
+     "c": {
+      "label": "Lost",
+      "options": [
+       "GTP cap",
+       "centrosome"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The centrosome sits at the other end and stays where it is."
+      }
+     },
+     "d": {
+      "label": "Rows",
+      "options": [
+       "curl outward and fall apart",
+       "fuse into a solid rod"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Shrinking ends show rows peeling away from each other."
+      }
+     }
+    },
+    "model": "Tubulin joins the end while it holds GTP. After joining, it splits this to GDP. If growth slows, the GTP cap is lost, and the rows of the wall curl outward and fall apart."
+   }
+  },
+  {
+   "id": "cel-microtubule-dynamics-16",
+   "unit": "cytoskeleton",
+   "topic": "microtubule-dynamics",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Paclitaxel makes microtubules more stable, and vinblastine takes them apart. Both stop cells from dividing. Why?",
+   "options": [
+    "Both drugs block the making of new tubulin",
+    "Dividing cells need microtubules that can both grow and shrink",
+    "Both drugs damage DNA, and cells with damaged DNA stop dividing",
+    "Both drugs turn microtubules into actin filaments"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "What matters is the change, not the amount. That idea is behind several cancer drugs.",
+    "options": [
+     "They act on the tubulin that is already there.",
+     "Right: moving chromosomes takes microtubules that keep changing length. Freezing them is as bad as removing them.",
+     "They bind tubulin. DNA is not their target.",
+     "The two are built from different proteins."
+    ]
+   }
+  },
+  {
+   "id": "cel-microtubule-dynamics-17",
+   "unit": "cytoskeleton",
+   "topic": "microtubule-dynamics",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about actin filaments and microtubules are both true and shared by the two? Select all that apply.",
+   "options": [
+    "Both are hollow tubes",
+    "Both have a fast end and a slow end",
+    "Both split a nucleotide after a subunit joins",
+    "Both start mostly at the centrosome in animal cells"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "The same plan twice: a directed polymer plus a nucleotide that acts as a timer.",
+    "options": [
+     "Not right: the microtubule is hollow, and the actin filament is not.",
+     "Right: their subunits all point one way.",
+     "Right: actin splits ATP and tubulin splits GTP.",
+     "Not right: that is where microtubules start. Actin filaments start mostly near the cell membrane."
+    ]
+   }
+  }
+ ]
+}

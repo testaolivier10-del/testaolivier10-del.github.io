@@ -1,0 +1,72 @@
+{
+ "topic": "microtubule-dynamics",
+ "hook": "The bark of the Pacific yew gave us paclitaxel, a drug used against several cancers. It does not break anything. It holds microtubules together too well, and a cell whose microtubules cannot change is a cell that cannot divide.",
+ "prereq": [
+  {
+   "q": "What sets the point where an actin end neither grows nor shrinks?",
+   "options": [
+    "The concentration of free subunits",
+    "The length of the filament",
+    "The age of the cell"
+   ],
+   "correct": 0,
+   "why": "At the critical concentration, joining and leaving balance. Tubulin follows the same rule.",
+   "review": "actin-dynamics"
+  },
+  {
+   "q": "What does a GTP-binding protein become when it splits its GTP?",
+   "options": [
+    "The same protein, now holding GDP",
+    "A different protein",
+    "A protein without any nucleotide"
+   ],
+   "correct": 0,
+   "why": "Splitting GTP changes the shape of the protein. In tubulin that changes how well it fits in the wall.",
+   "review": "protein-regulation"
+  }
+ ],
+ "figure": {
+  "figure": "microtubule-dynamics-cap",
+  "caption": "Yellow marks tubulin that still holds GTP."
+ },
+ "chain": [
+  {
+   "cause": "Tubulin with GTP joins the plus end",
+   "effect": "the end grows and carries a GTP cap"
+  },
+  {
+   "cause": "Tubulin in the wall splits its GTP",
+   "effect": "the older wall holds GDP and is under strain"
+  },
+  {
+   "cause": "Splitting catches up with growth",
+   "effect": "the cap is lost"
+  },
+  {
+   "cause": "The rows curl outward",
+   "effect": "the end shrinks fast until it is rescued or gone"
+  }
+ ],
+ "ideas": [
+  "A microtubule: 13 rows, 25 nm wide, about 1,625 tubulin pairs per µm.",
+  "<b>Dynamic instability:</b> one end switches between slow growth and fast shrinking.",
+  "<b>Catastrophe</b> = growth to shrinking. <b>Rescue</b> = shrinking to growth.",
+  "Most microtubules in animal cells start at the centrosome, minus ends in and plus ends out.",
+  "Paclitaxel stabilizes. Nocodazole, colchicine and vinblastine take apart."
+ ],
+ "misconception": {
+  "wrong": "In a tube at steady state, each microtubule has a steady length.",
+  "right": "The total stays the same, but single microtubules keep growing and shrinking. Some disappear while others get longer."
+ },
+ "check": [
+  "cel-microtubule-dynamics-1",
+  "cel-microtubule-dynamics-2",
+  "cel-microtubule-dynamics-4",
+  "cel-microtubule-dynamics-6",
+  "cel-microtubule-dynamics-8",
+  "cel-microtubule-dynamics-9",
+  "cel-microtubule-dynamics-12",
+  "cel-microtubule-dynamics-16"
+ ],
+ "summary": "Microtubules are hollow tubes of tubulin. A growing end wears a cap of GTP-tubulin. When the cap is lost, the end falls apart quickly, and it may be rescued. This restless growth lets microtubules search the cell, and drugs that stop it in either direction stop cells from dividing."
+}
