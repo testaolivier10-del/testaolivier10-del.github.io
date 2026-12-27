@@ -334,7 +334,7 @@
       stroke: function(){
         bg('room');
         if(!needFig('femaleold.flilac.held')) return;
-        var s = St.stroke, wide = G.wide, k = Math.min((G.H - 20) / 640, (wide ? G.W * 0.55 : G.W) / 520), cx = wide ? G.W * 0.3 : G.W / 2, cy = 10 + 300 * k;
+        var s = St.stroke, wide = G.wide, k = Math.min((G.H - 20) / 640, (wide ? G.W * 0.55 : G.W * 0.84) / 520), cx = wide ? G.W * 0.3 : G.W * 0.41, cy = (wide ? 10 : 52) + 300 * k;
         // the whole woman, arms held out or one drifting, her smile even or drooping on her left side
         var F = figAt('femaleold.flilac.' + (s.arm ? 'drift' : 'held'), cx, cy, 240, 300, k, {});
         Fg = F;
@@ -342,7 +342,7 @@
         gFig.innerHTML = F2.svg;
         var fig = gFig.querySelector('.rc2-pt'); fig.setAttribute('data-eyes', 'closed'); fig.classList.add('is-nomouth');
         var h = [];
-        h.push(bubble(F.P(M.hx + 60, M.mouthY - 30), s.speech ? 'Yuh cahn tee… ol… dah…' : 'You can’t teach an old dog new tricks.', 'is-pt', 'start'));
+        h.push(bubble(wide ? F.P(M.hx + 60, M.mouthY - 30) : [G.W, G.fs * 1.7], s.speech ? 'Yuh cahn tee… ol… dah…' : 'You can’t teach an old dog new tricks.', 'is-pt', 'start'));
         var n = s.face + s.arm + s.speech, tx = G.W - 16, ty = wide ? 40 : G.H * 0.72;
         h.push(totalBlock(tx, ty, 'end', wide ? 40 : 30, [[n + ' of 3'], ['abnormal', 'rc2-tot-k'], [n === 1 ? 'One abnormal: about 70%' : n ? 'More than one: higher still' : 'All three normal', 'rc2-tot-b rc2-b-' + (n ? 'bad' : 'good'), G.fs * 0.95]]));
         gOv.innerHTML = h.join('');

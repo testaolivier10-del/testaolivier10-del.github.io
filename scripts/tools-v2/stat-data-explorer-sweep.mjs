@@ -241,7 +241,7 @@ const LAYOUT = (phone) => {
   }
   // labels clear of the people, the knob, the posts (but a sign's own) and the outlier dots
   const obs = [];
-  document.querySelectorAll('.dx2-people .dx2-p').forEach(g => { if (!vis(g) || g.style.opacity !== '') return; ['.dx2-body', '.dx2-head'].forEach(s => obs.push({ r: g.querySelector(s).getBoundingClientRect(), c: 'person' })); });
+  document.querySelectorAll('.dx2-people .dx2-p').forEach(g => { if (!vis(g) || g.style.opacity !== '') return; obs.push({ r: g.querySelector('.dx2-real').getBoundingClientRect(), c: 'person' }); });
   const kd = document.querySelector('.dx2 .tk2-handle .tk2-dot'); if (kd && vis(kd)) obs.push({ r: kd.getBoundingClientRect(), c: 'knob' });
   const bd = document.querySelector('.dx2-binknob .tk2-dot'); if (bd && vis(bd)) obs.push({ r: bd.getBoundingClientRect(), c: 'bin knob' });
   document.querySelectorAll('.dx2-post').forEach(e => { if (vis(e)) obs.push({ r: e.getBoundingClientRect(), c: 'post' }); });
@@ -295,7 +295,7 @@ if (ONE) {
       await still(page); await page.waitForTimeout(40);
       const lay = await X(LAYOUT, w < 600); lay.forEach(f => ok(false, `${tag} ${n}: ${f}`)); ok(!lay.length, '');
       const ag = await X(AGREE); ag.forEach(f => ok(false, `${tag} ${n}: ${f}`)); ok(!ag.length, '');
-      { const pw = await X(() => { const b = [...document.querySelectorAll('.dx2-people .dx2-p .dx2-body')].map(e => e.getBoundingClientRect().width).sort((a, c) => a - c); return b[b.length >> 1] / 0.88; }); ok(pw >= 14.5, `${tag} ${n}: people drawn ${pw.toFixed(1)} px wide (under 15)`); }
+      { const pw = await X(() => { const b = [...document.querySelectorAll('.dx2-people .dx2-p .dx2-real')].map(e => e.getBoundingClientRect().width).sort((a, c) => a - c); return b[b.length >> 1] / 0.88; }); ok(pw >= 14.5, `${tag} ${n}: people drawn ${pw.toFixed(1)} px wide (under 15)`); }
       await shot(n);
     };
     const th = await X(() => document.documentElement.getAttribute('data-theme') === 'dark');

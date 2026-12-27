@@ -24,7 +24,7 @@ def walk(p,stride=24,lean=4,arms=1):
     return Q
 def push(p):
     Q=walk(p,26,60,0)
-    for s in 'LR': arm(Q,s,(.06,-.8,.85),(-.02,-.06,1),4); Q[f'wrist.{s}']=[((1,0,0),-70)]
+    for s in 'LR': arm(Q,s,(.06,-1.1,.42),(-.02,-.78,1),4); Q[f'wrist.{s}']=[((1,0,0),-104)]
     return Q
 def pull(p):
     Q=walk((1-p)%1,18,-26,0)
@@ -59,7 +59,10 @@ def sitw(k=0):
     Q=B.sit(None); 
     if k: arm(Q,'R',(.2,-.8,.6),(-.1,.15,1),18)
     return Q
+def raised():
+    Q=B.hang(False); arm(Q,'R',(.75,.35,.25),(.12,1,.1),6); return Q
 ACT={
+ 'hear':dict(who='adult',fit='cB2',f=[(B.hang(False),0),(raised(),0)],h=760),
  'bmi':dict(who='adult',fit='cB',f=[(B.hang(False),0)]*5,wt=[{'min':1},{'min':.45,'average':.55},{'average':1},{'average':.45,'max':.55},{'max':1}],h=420),
  'push':dict(who='adult',fit='cP',f=[(push(i/8),90) for i in range(8)],h=230), 'pull':dict(who='adult',fit='cP',f=[(pull(i/8),-90) for i in range(8)],h=230),
  'spin':dict(who='skater',fit='cT',f=[(spin(r/4),y) for r in range(5) for y in range(0,360,45)],h=190,cols=8), 'board':dict(who='adult2',fit='cC',f=[(board(),18)],h=300),
@@ -67,6 +70,7 @@ ACT={
  'point':dict(who='female2',fit='cG',f=[(point(),12)],h=300), 'think':dict(who='adult3',fit='cE',f=[(think(),8)],h=300), 'cheer':dict(who='female',fit='cF',f=[(cheer(),0)],h=300),
  'talk':dict(who='adult2',fit='cC',f=[(talk(0),20),(talk(1),20)],h=300), 'sit-a':dict(who='female',fit='cF',f=[(sitw(),40)],h=260), 'sit-b':dict(who='adult3',fit='cE',f=[(sitw(1),-40)],h=260), 'sit-c':dict(who='child',fit='cK',f=[(sitw(),30)],h=220),
 }
+FIT['cB2']=dict(c=[B.suit('male_casualsuit04',(58,120,190)),B.sh('shoes05')])
 FIT['cS']=dict(c=[B.suit('female_sportsuit01',(150,54,120)),B.sh('shoes02')])
 WHO['skater']={**WHO['female'],'hair':'ponytail01'}
 FIT['cT']=dict(c=[B.suit('male_casualsuit02',(150,54,120),(40,44,58)),B.sh('shoes03')])

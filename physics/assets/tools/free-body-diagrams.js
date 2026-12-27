@@ -373,7 +373,7 @@
     function workerArt(){ return '<g class="fb2-real"></g>'; }
     // a rendered worker (assets/course/people/act-push.webp, act-pull.webp): feet on the floor, hands on the crate or the
     // rope; his step follows how far he has walked
-    var WORKER = { push: PUSHINFO, pull: PULLINFO };
+    var WORKER = { push: [198, 230, 8, 8, 0.948, 1.1258], pull: [115, 230, 8, 8, 0.0383, 0.96] };
     function paintWorker(el, hx, hy, u, walk, mode){
       var I = WORKER[mode], f = Math.floor((((walk / (Math.PI * 2)) % 1) + 1) % 1 * 8) % 8, h = 1.76 / I[5] * u, key = [f, n1(hx), n1(G.gy), n1(h), mode].join();
       if(el.getAttribute('data-k') === key) return; el.setAttribute('data-k', key);

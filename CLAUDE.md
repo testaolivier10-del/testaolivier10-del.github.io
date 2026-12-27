@@ -264,6 +264,11 @@ the concept; no blocks or bare charts), what is done (Country A drawn as a count
 
 `docs/econ-art.md`: the shared drawn town (`assets/course/econ-art.js`) used by the economics tools and five others.
 
+## The look of the tools (2026-12-27)
+
+`docs/scene-fx.md` is the status file: the owner's ask (better visuals and motion, same tools), `assets/course/scene-fx.js`,
+the rendered people and animals (`scripts/people/README.md`, `scripts/scene-art/`) and which tools are redrawn.
+
 ## Database backups
 
 `docs/backups.md` is the status file: the nightly copy the Worker makes itself (`worker/src/backup.js`, its own

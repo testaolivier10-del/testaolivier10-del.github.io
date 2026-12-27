@@ -237,7 +237,7 @@
         h.push('<path class="mn2-sheet" d="M96 560C160 540 320 540 384 560L392 1196C320 1214 160 1214 88 1196Z"/><path class="mn2-fold" d="M150 640C190 700 170 860 200 1000M330 620C300 760 320 900 290 1120M240 600C246 720 230 860 244 1180"/>');
       }
       // the face: the picture's own is open and calm; closed eyes, a grimace, and talking are pictures that fade over it
-      h.push('<g class="mn2-face"><g class="mn2-f is-closed">' + FIGS[t.set].face('mn2-', F, [['closed', 'mn2-fc']]) + '</g><g class="mn2-f is-grim">' + FIGS[t.set].face('mn2-', F, [['grim', 'mn2-fg']]) + '</g></g>');
+      h.push('<g class="mn2-face"><g class="mn2-f is-open"></g><g class="mn2-f is-closed">' + FIGS[t.set].face('mn2-', F, [['closed', 'mn2-fc']]) + '</g><g class="mn2-f is-grim">' + FIGS[t.set].face('mn2-', F, [['grim', 'mn2-fg']]) + '</g></g>');
       h.push(marksSvg(t));
       // the EMT's gloved hand pinching the trapezius ridge (thumb in front, fingers round the back), the arm reaching
       // in from the EMT at his left side

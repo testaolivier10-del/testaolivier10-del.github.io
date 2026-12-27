@@ -626,30 +626,14 @@
     function hy(cm){ return 400 - cm * 1.82; }            // the height rule: floor at y 400
     function kgX(kg){ return 196 + (kg - 40) / 110 * 236; }
     function cat(b){ return b < 18.5 ? 'Underweight' : b < 25 ? 'Healthy weight' : b < 30 ? 'Overweight' : 'Obesity'; }
-    /* A person drawn to the height on the rule; the body's width follows the BMI (mass grows with height × width²). */
-    function person(cm, kg){
-      var top = hy(cm), H = 400 - top, cx = 300, w = Math.sqrt((kg / ((cm / 100) * (cm / 100))) / 22);
-      var hr = H * 0.058, hy0 = top + hr * 1.15, ny = top + hr * 2.25, shy = ny + H * 0.03, wy = top + H * 0.5, cr = top + H * 0.53, ky = top + H * 0.75, an = 400 - H * 0.04;
-      var sh = H * 0.13 * (0.75 + 0.25 * w), wa = H * 0.085 * w, hip = H * 0.095 * Math.max(0.9, w), leg = H * 0.05 * (0.6 + 0.4 * w), arm = H * 0.032 * (0.7 + 0.3 * w);
-      var shirt = 'M' + f1(cx - sh) + ',' + f1(shy + 6) + 'Q' + f1(cx - sh * 0.6) + ',' + f1(shy - 4) + ' ' + f1(cx) + ',' + f1(shy - 2) + 'Q' + f1(cx + sh * 0.6) + ',' + f1(shy - 4) + ' ' + f1(cx + sh) + ',' + f1(shy + 6) +
-        'C' + f1(cx + sh * 0.98) + ',' + f1(shy + H * 0.12) + ' ' + f1(cx + wa * 1.08) + ',' + f1(wy - H * 0.1) + ' ' + f1(cx + Math.max(wa, hip * 0.98)) + ',' + f1(wy + H * 0.02) +
-        'H' + f1(cx - Math.max(wa, hip * 0.98)) + 'C' + f1(cx - wa * 1.08) + ',' + f1(wy - H * 0.1) + ' ' + f1(cx - sh * 0.98) + ',' + f1(shy + H * 0.12) + ' ' + f1(cx - sh) + ',' + f1(shy + 6) + 'Z';
-      var hw = Math.max(wa, hip * 0.98);
-      var legs = 'M' + f1(cx - hw) + ',' + f1(wy) + 'H' + f1(cx + hw) + 'C' + f1(cx + hip * 1.02) + ',' + f1(cr) + ' ' + f1(cx + leg * 1.25) + ',' + f1(ky) + ' ' + f1(cx + leg * 1.05) + ',' + f1(an) +
-        'H' + f1(cx + 4) + 'L' + f1(cx + 3) + ',' + f1(cr + 4) + 'H' + f1(cx - 3) + 'L' + f1(cx - 4) + ',' + f1(an) + 'H' + f1(cx - leg * 1.05) + 'C' + f1(cx - leg * 1.25) + ',' + f1(ky) + ' ' + f1(cx - hip * 1.02) + ',' + f1(cr) + ' ' + f1(cx - hw) + ',' + f1(wy) + 'Z';
-      var hand = H * 0.032, ay = wy + H * 0.04;
-      function armP(sg){
-        var x0 = cx + sg * sh * 0.92, x1 = cx + sg * (sh + arm * 1.4), xh = cx + sg * (Math.max(sh, hw) + arm * 0.9);
-        return 'M' + f1(x0) + ',' + f1(shy + 4) + 'C' + f1(x1) + ',' + f1(shy + 8) + ' ' + f1(xh + sg * arm * 0.6) + ',' + f1(shy + H * 0.15) + ' ' + f1(xh + sg * arm * 0.5) + ',' + f1(ay) +
-          'L' + f1(xh - sg * arm * 0.5) + ',' + f1(ay) + 'C' + f1(xh - sg * arm * 0.7) + ',' + f1(shy + H * 0.16) + ' ' + f1(x0 - sg * arm * 0.2) + ',' + f1(shy + H * 0.08) + ' ' + f1(x0 - sg * arm * 0.4) + ',' + f1(shy + 16) + 'Z' +
-          circ(xh, ay + hand * 0.8, hand);
-      }
-      var shoes = 'M' + f1(cx - leg * 1.15 - 6) + ',400' + 'q0,' + f1(-H * 0.035) + ' ' + f1(leg * 1.1 + 4) + ',' + f1(-H * 0.035) + 'h2v' + f1(H * 0.035) + 'Z' +
-        'M' + f1(cx + leg * 1.15 + 6) + ',400' + 'q0,' + f1(-H * 0.035) + ' ' + f1(-leg * 1.1 - 4) + ',' + f1(-H * 0.035) + 'h-2v' + f1(H * 0.035) + 'Z';
-      var hair = 'M' + f1(cx - hr * 1.02) + ',' + f1(hy0) + 'C' + f1(cx - hr * 1.1) + ',' + f1(top - hr * 0.15) + ' ' + f1(cx + hr * 1.1) + ',' + f1(top - hr * 0.15) + ' ' + f1(cx + hr * 1.02) + ',' + f1(hy0) +
-        'C' + f1(cx + hr * 0.7) + ',' + f1(top + hr * 0.5) + ' ' + f1(cx - hr * 0.7) + ',' + f1(top + hr * 0.5) + ' ' + f1(cx - hr * 1.02) + ',' + f1(hy0) + 'Z';
-      return { body: shirt, legs: legs, arms: armP(-1) + armP(1), head: 'M' + f1(cx - hr) + ',' + f1(hy0) + 'a' + f1(hr) + ',' + f1(hr * 1.15) + ' 0 1,0 ' + f1(2 * hr) + ',0a' + f1(hr) + ',' + f1(hr * 1.15) + ' 0 1,0 ' + f1(-2 * hr) + ',0',
-        hair: hair, shoes: shoes, neck: 'M' + f1(cx - hr * 0.45) + ',' + f1(top + hr * 1.9) + 'h' + f1(hr * 0.9) + 'v' + f1(shy - top - hr * 1.6) + 'h' + f1(-hr * 0.9) + 'Z', top: top };
+    /* The man on the scale: one rendered figure at five weights (assets/course/people/act-bmi.webp, scripts/people/acts.py), drawn to the
+       height on the rule. The frame nearest the BMI is stretched a little to its exact width (mass grows with height × width²). */
+    var MAN = [156, 420, 0.9937, 0.9116, 0.5], MBMI = [15.5, 19, 23.5, 30, 38], MCUT = [17, 21.2, 26.6, 34];
+    function manAt(R, cm, kg){
+      var b = kg / ((cm / 100) * (cm / 100)), i = 0; while(i < 4 && b > MCUT[i]) i++;
+      var top = hy(cm), h = (400 - top) / MAN[3], w = h * MAN[0] / MAN[1] * clamp(Math.sqrt(b / MBMI[i]), 0.93, 1.09);
+      sa(R.man, 'viewBox', i * MAN[0] + ' 0 ' + MAN[0] + ' ' + MAN[1]); sa(R.man, 'x', f1(300 - w * MAN[4])); sa(R.man, 'y', f1(400 - h * MAN[2]));
+      sa(R.man, 'width', f1(w)); sa(R.man, 'height', f1(h)); return top;
     }
     function gauge(E){ var B = E.B; return E.L.id === 'wide' ? { cx: B.x + B.w / 2, cy: B.y + 200, r: 140 } : { cx: B.x + 150, cy: B.y + 160, r: 100 }; }
     // the dial runs from BMI 13 to 45; the knobs keep the BMI on it (review fix, 2026-12-23)
@@ -692,14 +676,13 @@
           bottlesArt(geo, 'is-blood');
       },
       fx: function(E){
-        return '<path class="cx-skin" data-r="arms"/><path class="cx-pants" data-r="legs"/><path class="cx-shoe" data-r="shoes"/><path class="cx-shirt" data-r="bod"/><path class="cx-skin" data-r="neck"/><path class="cx-skin" data-r="head"/><path class="cx-hair" data-r="hair"/><path class="cx-headbar" data-r="hbar"/>' +
+        return '<svg data-r="man" class="cx-man" preserveAspectRatio="none" aria-hidden="true"><image href="../../assets/course/people/act-bmi.webp" width="' + MAN[0] * 5 + '" height="' + MAN[1] + '"/></svg><path class="cx-headbar" data-r="hbar"/>' +
           '<path class="cx-needle" data-r="ndl"/><circle class="cx-pin" data-r="pin" r="8"/><path class="cx-fill is-blood" data-r="bv"/>' +
           labSvg('lB', 'is-bmi') + labSvg('lCat', 'is-bmi') + labSvg('lBV', 'is-bv') + labSvg('lLb', 'is-kg');
       },
       draw: function(E, R, v, d, t, mask){
-        var cm = mask.H ? 175 : d.cm, kg = mask.KG ? 70 : d.kg, pp = person(cm, kg);
-        sa(R.bod, 'd', pp.body); sa(R.arms, 'd', pp.arms); sa(R.head, 'd', pp.head); sa(R.neck, 'd', pp.neck); sa(R.legs, 'd', pp.legs); sa(R.shoes, 'd', pp.shoes); sa(R.hair, 'd', pp.hair);
-        sa(R.hbar, 'd', 'M100,' + f1(pp.top) + 'H' + 300);
+        var cm = mask.H ? 175 : d.cm, kg = mask.KG ? 70 : d.kg, top = manAt(R, cm, kg);
+        sa(R.hbar, 'd', 'M100,' + f1(top) + 'H' + 300);
         var g = gauge(E), hideB = mask.BMI || mask.KG, a = gAng(hideB ? BLO : d.bmi);
         sa(R.ndl, 'd', hideB ? 'M0,0' : 'M' + f1(g.cx) + ',' + f1(g.cy) + 'L' + f1(g.cx + (g.r - 16) * Math.cos(a)) + ',' + f1(g.cy - (g.r - 16) * Math.sin(a)));
         sa(R.pin, 'cx', f1(g.cx)); sa(R.pin, 'cy', f1(g.cy));
