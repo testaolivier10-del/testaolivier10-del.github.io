@@ -18,22 +18,22 @@
      [
       "P, 19, lives in a dormitory",
       "Cloudy",
-      "2,400, mostly neutrophils",
-      "18 / 95",
+      "5,200, mostly neutrophils",
+      "21 / 105",
       "Gram-negative cocci in pairs"
      ],
      [
       "Q, 8",
       "Clear",
-      "140, mostly lymphocytes",
-      "60 / 90",
+      "210, mostly lymphocytes",
+      "64 / 92",
       "Enterovirus RNA"
      ],
      [
-      "S, 41, has untreated HIV",
+      "S, 41, takes drugs that hold back T cells after a kidney transplant",
       "Clear",
-      "90, mostly lymphocytes",
-      "26 / 88",
+      "60, mostly lymphocytes",
+      "31 / 96",
       "Negative stain: round cells with a wide halo"
      ],
      [
@@ -125,14 +125,14 @@
    "q": "What is the ratio of glucose in the fluid to glucose in the blood for P?",
    "stimulus": "nervous-system-infections-s1",
    "why": {
-    "correct": "$\\frac{18}{95} = 0.19$. A healthy ratio is above 0.5, so glucose is very low."
+    "correct": "$\\frac{21}{105} = 0.20$. A healthy ratio is above 0.5, so glucose is very low."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
-      18,
-      95
+      21,
+      105
      ]
     },
     "prob": false,
@@ -142,8 +142,8 @@
       "from": {
        "fn": "div",
        "args": [
-        95,
-        18
+        105,
+        21
        ]
       },
       "why": "That is upside down. Put the fluid on top."
@@ -200,8 +200,8 @@
     "options": [
      "Neutrophils and a low glucose would be expected.",
      "Glucose is usually low, and enterovirus RNA was found.",
-     "140 white blood cells is far above 5.",
-     "Right: lymphocytes, a normal glucose ratio of 0.67, and viral RNA."
+     "210 white blood cells is far above 5.",
+     "Right: lymphocytes, a normal glucose ratio of 0.70, and viral RNA."
     ]
    }
   },
@@ -223,7 +223,7 @@
    ],
    "correct": 0,
    "why": {
-    "correct": "This fungus from soil and bird droppings rarely harms people with strong T cells. Treatment uses antifungals such as amphotericin B with flucytosine, then fluconazole, and treatment of HIV.",
+    "correct": "This fungus from soil and bird droppings rarely harms people with strong T cells. Treatment uses antifungals such as amphotericin B with flucytosine, then fluconazole.",
     "options": [
      "Right: the capsule keeps the dark background away, so a clear ring shows.",
      "White blood cells have no capsule and show no halo in a negative stain.",
@@ -513,7 +513,7 @@
    ],
    "correct": 0,
    "why": {
-    "correct": "In late 2026, wild poliovirus was still spreading in Afghanistan and Pakistan.",
+    "correct": "Wild poliovirus still spreads in Afghanistan and Pakistan (WHO). Pakistan had counted 12 cases in 2026 by December 22, after 31 in 2025 (GPEI).",
     "options": [
      "Right: the virus grows in the gut, so sewage shows it before a case of paralysis does.",
      "Viruses multiply inside living cells.",
@@ -587,7 +587,7 @@
    "practice": "1",
    "level": "apply",
    "diff": 2,
-   "q": "Why are pregnant women tested for group B <i>Streptococcus</i> near the end of pregnancy?",
+   "q": "Why are pregnant women tested for group B <i>Streptococcus</i> in week 36 or 37 of pregnancy?",
    "options": [
     "It causes lasting harm to the mother's spine",
     "It has to be removed before labor may begin",
