@@ -2,8 +2,8 @@
 
 <h2>A guide and a pair of scissors</h2>
 <p>Bacteria keep short pieces of viral DNA in their genomes as a record of past attacks. They copy these into small RNAs, and a protein uses each RNA to find and cut the matching viral DNA. That is <b>CRISPR</b>.</p>
-<p>In the lab you supply the record yourself. A <b>guide RNA</b> of about 20 nucleotides pairs with one strand of the target, and the protein Cas9 cuts both strands a few base pairs away. Cas9 first needs a short sequence called the <b>PAM</b> right next to the target. For the common Cas9, from <i>Streptococcus pyogenes</i>, the PAM is NGG, where N is any base.</p>
-<figure id="fig-cut" data-fig="crispr-knockouts-cut"><figcaption>Cas9 reads nothing itself. The guide RNA chooses the place, and the PAM has to be there.</figcaption></figure>
+<p>In the lab you supply the record yourself. About 20 nucleotides of a <b>guide RNA</b> pair with one strand of the target, and the protein Cas9 cuts both strands a few base pairs away. Cas9 first needs a short sequence called the <b>PAM</b> right next to the target. For the common Cas9, from <i>Streptococcus pyogenes</i>, the PAM is NGG, where N is any base.</p>
+<figure id="fig-cut" data-fig="crispr-knockouts-cut"><figcaption>The guide RNA chooses the place. Cas9 itself reads just the PAM, which has to be there.</figcaption></figure>
 <p>The cut is not the end. A broken chromosome is dangerous, so the cell joins the two ends back together at once. That quick repair is not exact and often loses or gains a few bases. Inside a coding region, any change that is not a multiple of three shifts the reading frame. A stop codon soon follows, and no working protein is made: a <b>gene knockout</b>.</p>
 <p>If you also supply a piece of DNA that matches both sides of the cut, the cell may use it as a template and copy your sequence in. That is how a single base can be changed on purpose.</p>
 
@@ -47,7 +47,7 @@
 
 <h2>Slips to watch for</h2>
 <ul>
-<li><b>Thinking Cas9 recognizes the gene.</b> The guide RNA does. Cas9 is the same protein every time.</li>
+<li><b>Thinking Cas9 recognizes the gene.</b> The guide RNA does. Cas9 is the same protein every time, and it reads just the PAM.</li>
 <li><b>Forgetting the PAM.</b> A perfect guide with no PAM beside it does nothing.</li>
 <li><b>Calling a knockdown a knockout.</b> With 15% of the protein left, a weak result may mean no effect, or not enough was removed.</li>
 <li><b>Stopping at the first line.</b> One cell line with one guide is a hypothesis, not a result.</li>

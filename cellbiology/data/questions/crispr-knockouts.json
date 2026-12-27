@@ -3,7 +3,7 @@
   "crispr-knockouts-s1": {
    "kind": "quantitative",
    "title": "Designing a cut",
-   "text": "Part of a gene is shown with its PAM sites underlined in the text below. The common Cas9 needs the sequence NGG right after the 20 nucleotides that the guide pairs with, and it cuts about 3 bp from the PAM.",
+   "text": "Five guides were made for one gene, each 20 nucleotides long. The common Cas9 needs the sequence NGG right after the 20 nucleotides of the target, and it cuts about 3 bp from this PAM. Each guide was tested in cells.",
    "invented": true,
    "table": {
     "caption": "Five guides tested on the same gene (invented data for practice)",
@@ -144,7 +144,7 @@
     "correct": "Change the guide, and the same Cas9 goes somewhere else.",
     "options": [
      "Antibodies hold proteins, and they are not used here.",
-     "In this system the protein does not read the sequence.",
+     "Cas9 itself reads just the short PAM. The guide RNA picks out the target.",
      "Right: about 20 of its nucleotides pair with one strand.",
      "Methyl marks are not what Cas9 reads."
     ]
@@ -170,7 +170,7 @@
    "why": {
     "correct": "No PAM, no cut, however well the guide pairs.",
     "options": [
-     "All five guides pair with 20 nucleotides.",
+     "All five guides are 20 nucleotides long, and just g5 has mismatches.",
      "Right: TGA has no GG, so Cas9 does not stay.",
      "A guide may pair with either strand, as long as a PAM follows.",
      "That describes g5."
@@ -629,7 +629,7 @@
    "diff": 3,
    "q": "In a mouse, a gene is needed before birth, so the usual knockout dies. How can you still find out what the gene does in the adult liver? Select all that apply.",
    "options": [
-    "Give the adult mouse an siRNA against the gene once",
+    "Give an siRNA to adult mice of the usual knockout line",
     "Use a conditional knockout, switched on in the liver of an adult",
     "Knock out the gene at the one-cell stage",
     "Study a cell line instead and report it as a result in liver"
@@ -640,7 +640,7 @@
    "why": {
     "correct": "Conditional knockouts separate \"needed to build\" from \"needed to run\".",
     "options": [
-     "Not right: one dose fades and never reaches every cell.",
+     "Not right: mice of this line die before birth, so there are no adults to treat.",
      "Right: the mouse grows up normally, and the gene is lost only there and then.",
      "Not right: that is the knockout that dies.",
      "Not right: a cell line is a different system, and the claim would be about the mouse."

@@ -15,23 +15,23 @@
     "rows": [
      [
       "g1",
-      "2.0",
-      "4,000"
+      "1.5",
+      "4,800"
      ],
      [
       "g2",
-      "4.0",
-      "4,000"
+      "3.0",
+      "4,800"
      ],
      [
       "g3",
-      "1.0",
-      "1,000"
+      "2.5",
+      "2,000"
      ],
      [
       "g4",
-      "0.5",
-      "3,000"
+      "0.8",
+      "1,920"
      ]
     ]
    }
@@ -92,10 +92,10 @@
   "expression-profiling-s3": {
    "kind": "quantitative",
    "title": "Single cells from the pancreas",
-   "text": "Cells of a pancreas were separated, and single-cell RNA-seq was done on 630 of them. A computer sorted them into three clusters. The insulin gene is active in β cells and the glucagon gene in α cells.",
+   "text": "Cells of a pancreas were separated, and single-cell RNA-seq was done on 630 of them. A computer sorted them into three clusters. The counts were scaled so that each cell has the same total. The insulin gene is active in β cells and the glucagon gene in α cells.",
    "invented": true,
    "table": {
-    "caption": "Average counts in three clusters (invented data for practice)",
+    "caption": "Average scaled counts in three clusters (invented data for practice)",
     "cols": [
      "Cluster",
      "Cells",
@@ -174,7 +174,7 @@
     "options": [
      "A longer mRNA gives more pieces, so equal reads do not mean equal numbers.",
      "Right: g2 is twice as long, so each of its molecules gives twice as many pieces.",
-     "Its length gives it more reads from each molecule. It needs fewer molecules to reach 4,000.",
+     "Its length gives it more reads from each molecule. It needs fewer molecules to reach 4,800.",
      "The count is about RNA. The protein plays no part in it."
     ]
    }
@@ -190,14 +190,14 @@
    "q": "What is the value for g3 in reads per kb?",
    "stimulus": "expression-profiling-s1",
    "why": {
-    "correct": "$\\frac{1000}{1.0} = 1,000$ reads per kb, the same as g2 with $\\frac{4000}{4.0} = 1,000$."
+    "correct": "$\\frac{2000}{2.5} = 800$ reads per kb, half of the value for g2, $\\frac{4800}{3.0} = 1,600$."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
-      1000,
-      1.0
+      2000,
+      2.5
      ]
     },
     "prob": false,
@@ -207,8 +207,8 @@
       "from": {
        "fn": "div",
        "args": [
-        1000,
-        12000
+        2000,
+        13520
        ]
       },
       "why": "That is its share of all reads. Divide by the length of the gene."
@@ -227,17 +227,17 @@
    "q": "Write the setup for the TPM of g1: its reads per kb, divided by the sum of the reads per kb of all four genes, times one million. Then give the number.",
    "stimulus": "expression-profiling-s1",
    "why": {
-    "correct": "The four values are 2,000, 1,000, 1,000 and 6,000, which add up to 10,000. $\\frac{2000}{10000} \\times 10^6 = 200,000$."
+    "correct": "The four values are 3,200, 1,600, 800 and 2,400, which add up to 8,000. $\\frac{3200}{8000} \\times 10^6 = 400,000$."
    },
    "setup": {
-    "answer": "1e6 * (4000/2.0) / (4000/2.0 + 4000/4.0 + 1000/1.0 + 3000/0.5)",
+    "answer": "1e6 * (4800/1.5) / (4800/1.5 + 4800/3.0 + 2000/2.5 + 1920/0.8)",
     "mistakes": [
      {
-      "expr": "1e6 * 4000 / (4000 + 4000 + 1000 + 3000)",
+      "expr": "1e6 * 4800 / (4800 + 4800 + 2000 + 1920)",
       "why": "That skips the lengths. Divide each count by its length before you add."
      },
      {
-      "expr": "1e6 * (4000/2.0) / (4000 + 4000 + 1000 + 3000)",
+      "expr": "1e6 * (4800/1.5) / (4800 + 4800 + 2000 + 1920)",
       "why": "The bottom needs reads per kb as well, not plain reads."
      }
     ],
@@ -252,8 +252,8 @@
          {
           "fn": "div",
           "args": [
-           4000,
-           2
+           4800,
+           1.5
           ]
          },
          {
@@ -262,29 +262,29 @@
            {
             "fn": "div",
             "args": [
-             4000,
-             2
+             4800,
+             1.5
             ]
            },
            {
             "fn": "div",
             "args": [
-             4000,
-             4
+             4800,
+             3
             ]
            },
            {
             "fn": "div",
             "args": [
-             1000,
-             1
+             2000,
+             2.5
             ]
            },
            {
             "fn": "div",
             "args": [
-             3000,
-             0.5
+             1920,
+             0.8
             ]
            }
           ]
@@ -320,7 +320,7 @@
     "options": [
      "TPM is a share of the total. The total has grown.",
      "The amount of g1 mRNA is the same, and its share is smaller.",
-     "Right: the sum of the reads per kb goes from 10,000 to 16,000, so g1 drops to 125,000.",
+     "Right: the sum of the reads per kb goes from 8,000 to 10,400, so g1 drops from 400,000 to about 308,000.",
      "There are still plenty of reads for g1."
     ]
    }
@@ -502,10 +502,10 @@
    ],
    "correct": 1,
    "why": {
-    "correct": "Pairs of cells caught together are common in this method. They also tend to have more RNA in total than single cells.",
+    "correct": "Pairs of cells caught together are a known problem of this method. Before scaling, they also tend to have more RNA in total than single cells.",
     "options": [
      "This would not give half of each count.",
-     "Right: a drop with one β cell and one α cell looks like a single cell with both mRNAs.",
+     "Right: a drop with one β cell and one α cell looks like one cell. Its RNA is half from each, so after scaling it shows about half of each count.",
      "A mutation would not add glucagon mRNA.",
      "The counts match the two known cell types too well."
     ]
@@ -519,7 +519,7 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "If all 630 cells had been ground up together, what average count of insulin mRNA per cell would you have found?",
+   "q": "If all 630 cells had been ground up together, what average count of insulin mRNA per cell would you have found? Assume that each cell holds the same amount of RNA.",
    "stimulus": "expression-profiling-s3",
    "why": {
     "correct": "$\\frac{420 \\times 950 + 180 \\times 4 + 30 \\times 480}{630} = \\frac{414120}{630} = 657$."

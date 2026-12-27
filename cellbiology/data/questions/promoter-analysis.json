@@ -46,14 +46,14 @@
   "promoter-analysis-s2": {
    "kind": "quantitative",
    "title": "Two readings from each dish",
-   "text": "Every dish received a test DNA that makes firefly luciferase. It also received the same amount of a control DNA that makes a different luciferase, from a sea pansy, at a steady level. The second reading shows how much DNA got into the cells.",
+   "text": "Every dish received a test DNA that makes firefly luciferase. It also received the same amount of a reference DNA that makes a different luciferase, from a sea pansy, at a steady level. The second reading shows how much DNA got into the cells.",
    "invented": true,
    "table": {
     "caption": "Raw readings from four dishes (invented data for practice)",
     "cols": [
      "Test DNA",
      "Firefly light",
-     "Control light"
+     "Reference light"
     ],
     "rows": [
      [
@@ -331,16 +331,16 @@
     "It halves its activity",
     "It has no clear effect",
     "It doubles its activity",
-    "It stops the control DNA from working"
+    "It stops the reference DNA from working"
    ],
    "correct": 1,
    "why": {
     "correct": "Without the second reading, you would have reported an effect that is not there.",
     "options": [
-     "The raw reading halves, and so does the control. Less DNA got into this dish.",
+     "The raw reading halves, and so does the reference light. Less DNA got into this dish.",
      "Right: 21,000 divided by 1,050 is 20, the same as the whole promoter.",
      "Neither reading supports a rise.",
-     "The control fell because fewer cells took up DNA. Piece 1 is not in the control."
+     "The reference light fell because less DNA got in. Piece 1 is not part of the reference DNA."
     ]
    }
   },
@@ -414,16 +414,16 @@
    "stimulus": "promoter-analysis-s2",
    "options": [
     "How many cells took up DNA",
-    "How strong the control DNA is in kidney cells",
+    "How strong the reference DNA is in kidney cells",
     "That firefly luciferase is broken",
-    "How much light appears without any control DNA of the gene"
+    "How much light appears when the gene's own DNA is left out"
    ],
    "correct": 3,
    "why": {
     "correct": "Every measurement needs a zero. This row is the zero.",
     "options": [
-     "The control light does that.",
-     "The control light is similar in most dishes, whatever the test DNA is.",
+     "The reference light does that.",
+     "The reference light is similar in most dishes, whatever the test DNA is.",
      "It works well in the other dishes.",
      "Right: 420 is the background of the test. A real effect has to stand clear of it."
     ]
@@ -612,7 +612,7 @@
    "options": [
     "Cells without W give low activity with the normal promoter",
     "Factor W holds its site in a test tube once more",
-    "The control DNA gives steady light in each dish",
+    "The reference DNA gives steady light in each dish",
     "Removing W makes no further difference when the site is already changed"
    ],
    "correct": [
@@ -704,7 +704,7 @@
     "options": [
      "Right: a deletion takes out many sites and shifts the spacing. A changed site leaves the rest in place.",
      "The enzyme is the same in all the test DNAs.",
-     "Uptake depends mostly on the amount and size of the DNA, and the control corrects for it.",
+     "Uptake depends mostly on the amount and size of the DNA, and the reference reading corrects for it.",
      "It often gives a smaller change. The gain is precision."
     ]
    }
