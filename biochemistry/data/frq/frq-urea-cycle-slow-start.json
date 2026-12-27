@@ -1,0 +1,177 @@
+{
+ "id": "frq-urea-cycle-slow-start",
+ "type": "problem",
+ "points": 8,
+ "title": "A baby who is hard to wake",
+ "units": [
+  "nitrogen-metabolism"
+ ],
+ "topics": [
+  "urea-cycle",
+  "transamination"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Tests on day 3",
+  "invented": true,
+  "text": "A baby boy fed well for a day, then became sleepy and stopped feeding. The family has lost two baby boys on the mother's side. Orotic acid is made from carbamoyl phosphate that leaks out of the matrix.",
+  "table": {
+   "caption": "Blood and urine (invented data for practice)",
+   "cols": [
+    "Test",
+    "Baby",
+    "Usual"
+   ],
+   "rows": [
+    [
+     "Ammonium (µM)",
+     "820",
+     "below 80"
+    ],
+    [
+     "Glutamine (µM)",
+     "1900",
+     "400 to 800"
+    ],
+    [
+     "Citrulline (µM)",
+     "2",
+     "10 to 40"
+    ],
+    [
+     "Arginine (µM)",
+     "18",
+     "20 to 120"
+    ],
+    [
+     "Orotic acid in urine",
+     "very high",
+     "low"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "Name the enzyme that is most likely missing. Support your answer with two results from the table.",
+   "rubric": [
+    {
+     "point": "Ornithine transcarbamylase (OTC).",
+     "accept": [
+      "OTC"
+     ]
+    },
+    {
+     "point": "Citrulline, its product, is very low.",
+     "accept": [
+      "2 µM citrulline"
+     ]
+    },
+    {
+     "point": "Orotic acid is high, so carbamoyl phosphate is made but not used.",
+     "accept": [
+      "this rules out carbamoyl phosphate synthetase I"
+     ]
+    }
+   ],
+   "sample": "Ornithine transcarbamylase is missing. Its product, citrulline, is very low. Orotic acid is high, which shows that carbamoyl phosphate is being made but is not used."
+  },
+  {
+   "label": "b",
+   "points": 1,
+   "prompt": "Explain why glutamine is high.",
+   "rubric": [
+    {
+     "point": "Glutamine synthetase joins the extra ammonium to glutamate to make glutamine.",
+     "accept": [
+      "glutamine takes up ammonium"
+     ]
+    }
+   ],
+   "sample": "Tissues take up the extra ammonium by joining it to glutamate. This makes glutamine, which carries it in a safer form."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "The doctors give 12 mmol of phenylacetate and 15 mmol of benzoate. How many mmol of nitrogen can these remove if all of each drug is used? Show your work.",
+   "rubric": [
+    {
+     "point": "Phenylacetate removes 2 nitrogen atoms (with glutamine) and benzoate removes 1 (with glycine).",
+     "accept": [
+      "2 and 1"
+     ]
+    },
+    {
+     "point": "12 × 2 + 15 × 1 = 39 mmol.",
+     "accept": [
+      "39 mmol"
+     ]
+    }
+   ],
+   "sample": "Phenylacetate leaves with glutamine, which has 2 nitrogen atoms. Benzoate leaves with glycine, which has 1. That makes 12 × 2 + 15 × 1 = 39 mmol of nitrogen.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "add",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         12,
+         2
+        ]
+       },
+       15
+      ]
+     },
+     "prob": false,
+     "unit": "mmol",
+     "tol": 0.4,
+     "mistakes": [
+      {
+       "value": 27,
+       "why": "Phenylacetate joins to glutamine, which has 2 nitrogen atoms."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 1,
+   "prompt": "The baby is also given glucose through a vein. Explain how glucose helps to lower ammonium.",
+   "rubric": [
+    {
+     "point": "With enough glucose, the body breaks down less of its own protein, so fewer amino groups are released.",
+     "accept": [
+      "insulin rises and protein breakdown falls"
+     ]
+    }
+   ],
+   "sample": "Glucose gives fuel and raises insulin. The body then breaks down less of its own protein, so less nitrogen is set free as ammonium."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "The baby's mother feels well, but her test shows slightly raised orotic acid after a meal rich in protein. Explain why she is affected so much less.",
+   "rubric": [
+    {
+     "point": "The gene is on the X chromosome, and she has one working copy, so part of her liver cells make the enzyme.",
+     "accept": [
+      "she is a carrier with some OTC activity"
+     ]
+    }
+   ],
+   "sample": "The OTC gene is on the X chromosome. She has one faulty and one working copy, so many of her liver cells still make the enzyme. That is enough on most days, and a large protein meal shows the limit."
+  }
+ ]
+}

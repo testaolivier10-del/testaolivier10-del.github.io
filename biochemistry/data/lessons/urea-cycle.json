@@ -1,0 +1,72 @@
+{
+ "topic": "urea-cycle",
+ "hook": "A shark keeps so much urea in its blood that it does not lose water to the salty sea. For us urea is waste, but it solves the same problem that every animal has: ammonium is toxic, and it must become something harmless.",
+ "prereq": [
+  {
+   "q": "What happens to most amino groups before they are set free in the liver?",
+   "options": [
+    "They are passed to α-ketoglutarate, which makes glutamate",
+    "They are joined to CoA",
+    "They are burned to nitrogen gas"
+   ],
+   "correct": 0,
+   "why": "Glutamate then gives ammonium or passes its nitrogen to aspartate.",
+   "review": "transamination"
+  },
+  {
+   "q": "An ATP goes to AMP and PPi, and the PPi is broken down. How many ATP equivalents is that?",
+   "options": [
+    "Two",
+    "One",
+    "Three"
+   ],
+   "correct": 0,
+   "why": "Two high-energy bonds are used.",
+   "review": "atp-coupling"
+  }
+ ],
+ "figure": {
+  "figure": "urea-cycle-map",
+  "caption": "The red nitrogen came from ammonium and the blue one from aspartate."
+ },
+ "chain": [
+  {
+   "cause": "Ammonium and bicarbonate make carbamoyl phosphate",
+   "effect": "2 ATP are used in the matrix"
+  },
+  {
+   "cause": "Ornithine takes it and becomes citrulline",
+   "effect": "citrulline moves to the cytosol"
+  },
+  {
+   "cause": "Aspartate adds the second nitrogen",
+   "effect": "fumarate leaves, and arginine remains"
+  },
+  {
+   "cause": "Arginase cuts off urea",
+   "effect": "ornithine is back for the next turn"
+  }
+ ],
+ "ideas": [
+  "<b>Two nitrogens:</b> one from ammonium, one from aspartate. The carbon comes from bicarbonate.",
+  "<b>Two places:</b> the first two steps in the matrix, the last three in the cytosol.",
+  "<b>Cost:</b> 3 ATP molecules, or 4 ATP equivalents.",
+  "<b>Control:</b> N-acetylglutamate turns on carbamoyl phosphate synthetase I.",
+  "<b>Finding a block:</b> look for what is high, and for the next compound that is missing."
+ ],
+ "misconception": {
+  "wrong": "Both nitrogen atoms of urea enter as ammonium.",
+  "right": "Only one does. The other rides in on aspartate, which got it from glutamate by transamination."
+ },
+ "check": [
+  "bch-urea-cycle-1",
+  "bch-urea-cycle-2",
+  "bch-urea-cycle-4",
+  "bch-urea-cycle-5",
+  "bch-urea-cycle-6",
+  "bch-urea-cycle-11",
+  "bch-urea-cycle-12",
+  "bch-urea-cycle-14"
+ ],
+ "summary": "The urea cycle turns ammonium, the nitrogen of aspartate and bicarbonate into urea, which is harmless and leaves in urine. It costs 4 ATP equivalents. It starts in the liver matrix and ends in the cytosol. When an enzyme is missing, ammonium rises, and the pattern of the other compounds shows which one it is."
+}
