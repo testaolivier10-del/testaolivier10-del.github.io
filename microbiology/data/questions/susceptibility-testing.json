@@ -1,0 +1,713 @@
+{
+ "stimuli": {
+  "susceptibility-testing-s1": {
+   "kind": "quantitative",
+   "title": "A row of tubes",
+   "text": "Each tube of broth gets 5.0 × 10<sup>5</sup> CFU per mL. After a night at 35 °C the lab looks for cloudiness, and then plates samples from the clear tubes on agar without the drug.",
+   "invented": true,
+   "table": {
+    "caption": "Broth dilution test (invented data for practice)",
+    "cols": [
+     "Drug (mg/L)",
+     "Broth",
+     "CFU per mL on drug-free agar"
+    ],
+    "rows": [
+     [
+      "0",
+      "Cloudy",
+      "Not plated"
+     ],
+     [
+      "0.5",
+      "Cloudy",
+      "Not plated"
+     ],
+     [
+      "1",
+      "Cloudy",
+      "Not plated"
+     ],
+     [
+      "2",
+      "Clear",
+      "2.0 × 10<sup>5</sup>"
+     ],
+     [
+      "4",
+      "Clear",
+      "3.0 × 10<sup>4</sup>"
+     ],
+     [
+      "8",
+      "Clear",
+      "4.0 × 10<sup>2</sup>"
+     ],
+     [
+      "16",
+      "Clear",
+      "0"
+     ]
+    ]
+   }
+  },
+  "susceptibility-testing-s2": {
+   "kind": "quantitative",
+   "title": "Disks on a plate",
+   "text": "A lab spreads one strain over a plate and lays down four paper disks, each 6 mm wide. The next day it measures the clear zones and looks up the breakpoints for each drug.",
+   "invented": true,
+   "table": {
+    "caption": "Zones and breakpoints (invented data for practice)",
+    "cols": [
+     "Drug",
+     "Zone (mm)",
+     "Susceptible if at least",
+     "Resistant if at most"
+    ],
+    "rows": [
+     [
+      "E",
+      "20",
+      "18",
+      "14"
+     ],
+     [
+      "F",
+      "23",
+      "26",
+      "22"
+     ],
+     [
+      "G",
+      "15",
+      "15",
+      "11"
+     ],
+     [
+      "H",
+      "6",
+      "17",
+      "13"
+     ]
+    ]
+   }
+  },
+  "susceptibility-testing-s3": {
+   "kind": "quantitative",
+   "title": "Making the dilutions",
+   "text": "A technician fills the first well with 64 mg/L of a drug. Each of the next wells gets half the concentration of the one before. Every well then holds 0.1 mL.",
+   "invented": true,
+   "table": {
+    "caption": "A twofold dilution series (invented data for practice)",
+    "cols": [
+     "Well",
+     "Drug (mg/L)"
+    ],
+    "rows": [
+     [
+      "1",
+      "64"
+     ],
+     [
+      "2",
+      "32"
+     ],
+     [
+      "3",
+      "16"
+     ],
+     [
+      "4",
+      "?"
+     ]
+    ]
+   }
+  },
+  "susceptibility-testing-s4": {
+   "kind": "quantitative",
+   "title": "A flask that acts like a bloodstream",
+   "text": "In a lab model, a drug starts at 16 mg/L and is washed out so that half is gone every 2 hours. Two strains are kept in the model.",
+   "invented": true,
+   "table": {
+    "caption": "Two strains and one drug (invented data for practice)",
+    "cols": [
+     "Strain",
+     "MIC (mg/L)"
+    ],
+    "rows": [
+     [
+      "1",
+      "1"
+     ],
+     [
+      "2",
+      "8"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-susceptibility-testing-1",
+   "unit": "antimicrobial-drugs",
+   "topic": "susceptibility-testing",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the MIC of a drug for a strain of bacteria?",
+   "options": [
+    "The lowest concentration that prevents visible growth",
+    "The lowest concentration that kills 99.9% of the cells",
+    "The highest concentration that a patient can take safely",
+    "The concentration on the paper disk in a plate test"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A low MIC means that little drug is needed. It belongs to one drug and one strain.",
+    "options": [
+     "Right: the strain stays unseen in the broth, although some cells may still be alive.",
+     "That is the MBC.",
+     "The MIC is measured in a lab with bacteria alone. It says nothing about safety.",
+     "The disk holds a fixed amount of drug, chosen for the test."
+    ]
+   }
+  },
+  {
+   "id": "mbi-susceptibility-testing-2",
+   "unit": "antimicrobial-drugs",
+   "topic": "susceptibility-testing",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the MIC, in mg/L?",
+   "stimulus": "susceptibility-testing-s1",
+   "why": {
+    "correct": "2 mg/L is the lowest concentration with clear broth."
+   },
+   "numeric": {
+    "from": {
+     "fn": "min",
+     "args": [
+      2,
+      4,
+      8,
+      16
+     ]
+    },
+    "prob": false,
+    "unit": "mg/L",
+    "askUnit": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "The broth with 1 mg/L is cloudy, so the bacteria grew."
+     },
+     {
+      "value": 16,
+      "why": "That is the highest one tested. Look for the lowest clear tube."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-susceptibility-testing-3",
+   "unit": "antimicrobial-drugs",
+   "topic": "susceptibility-testing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A 99.9% kill leaves 0.1% of the starting cells. How many CFU per mL is that here?",
+   "stimulus": "susceptibility-testing-s1",
+   "why": {
+    "correct": "0.001 × 5.0 × 10<sup>5</sup> = 500 CFU per mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      500000.0,
+      0.001
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 5000,
+      "why": "That is 1%, a 99% kill."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-susceptibility-testing-4",
+   "unit": "antimicrobial-drugs",
+   "topic": "susceptibility-testing",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the MBC, in mg/L?",
+   "stimulus": "susceptibility-testing-s1",
+   "why": {
+    "correct": "At 8 mg/L there are 400 CFU per mL left, which is below the cutoff of 500. At 4 mg/L there are 30,000."
+   },
+   "numeric": {
+    "from": {
+     "fn": "min",
+     "args": [
+      8,
+      16
+     ]
+    },
+    "prob": false,
+    "unit": "mg/L",
+    "askUnit": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is the MIC. At 2 mg/L 40% of the cells are still alive."
+     },
+     {
+      "value": 16,
+      "why": "That tube has no survivors, but 8 mg/L already kills 99.9%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-susceptibility-testing-5",
+   "unit": "antimicrobial-drugs",
+   "topic": "susceptibility-testing",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the clear tubes with 2 and 4 mg/L teach?",
+   "stimulus": "susceptibility-testing-s1",
+   "options": [
+    "Clear broth means that the cells are dead",
+    "The drug stopped working overnight",
+    "Bacteria can be alive in broth that looks clear",
+    "The bacteria moved from the broth into the glass"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The MIC tells you about growth. To learn about killing, you have to count.",
+    "options": [
+     "Plating shows 200,000 and 30,000 living cells per mL.",
+     "Then the tubes would have turned cloudy.",
+     "Right: it takes roughly 10 million cells per mL before broth looks cloudy.",
+     "The plates found them in the broth."
+    ]
+   }
+  },
+  {
+   "id": "mbi-susceptibility-testing-6",
+   "unit": "antimicrobial-drugs",
+   "topic": "susceptibility-testing",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "For which drugs is the strain susceptible? Select all that apply.",
+   "stimulus": "susceptibility-testing-s2",
+   "options": [
+    "Drug E",
+    "Drug F",
+    "Drug G",
+    "Drug H"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Each zone is compared with the cutoffs of its own drug.",
+    "options": [
+     "Right: 20 mm is above its cutoff of 18 mm.",
+     "Not right: 23 mm lies between 22 and 26, so the result is intermediate.",
+     "Right: 15 mm meets its cutoff of 15 mm.",
+     "Not right: there is no zone at all beyond the disk."
+    ]
+   }
+  },
+  {
+   "id": "mbi-susceptibility-testing-7",
+   "unit": "antimicrobial-drugs",
+   "topic": "susceptibility-testing",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Drug F has the largest zone and still does not count as susceptible. Why?",
+   "stimulus": "susceptibility-testing-s2",
+   "options": [
+    "Its zone was measured in the wrong unit",
+    "Each drug spreads through agar in its own way",
+    "Large zones are a sign of resistance",
+    "Drug F killed the bacteria too fast to measure"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "You cannot rank drugs by zone size. That is the most common mistake with this test.",
+    "options": [
+     "All zones are in millimeters.",
+     "Right: size, charge and the amount on the disk differ, so a 23 mm zone can mean different things.",
+     "A larger zone means more effect for the same drug. The comparison between drugs is what fails.",
+     "Speed is not part of this test."
+    ]
+   }
+  },
+  {
+   "id": "mbi-susceptibility-testing-8",
+   "unit": "antimicrobial-drugs",
+   "topic": "susceptibility-testing",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How far, in mm, does the clear area reach beyond the edge of the disk with drug E?",
+   "stimulus": "susceptibility-testing-s2",
+   "why": {
+    "correct": "The zone is measured across, disk included: (20 − 6) / 2 = 7 mm on each side."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        20,
+        6
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 14,
+      "why": "That counts both sides. Divide by 2."
+     },
+     {
+      "value": 10,
+      "why": "That is from the center of the disk. Take off the 3 mm of disk."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-susceptibility-testing-9",
+   "unit": "antimicrobial-drugs",
+   "topic": "susceptibility-testing",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A zone of 6 mm was written down for drug H. What does this mean?",
+   "stimulus": "susceptibility-testing-s2",
+   "options": [
+    "The drug worked over a distance of 6 mm",
+    "The strain grew everywhere except in a ring 6 mm wide",
+    "The disk fell off the plate",
+    "The strain grew right up to the disk"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "By custom, \"no zone\" is written as the width of the disk.",
+    "options": [
+     "The disk itself is 6 mm wide.",
+     "There was no ring at all.",
+     "Then there would be nothing to measure.",
+     "Right: 6 mm is just the disk, so no clear area was seen."
+    ]
+   }
+  },
+  {
+   "id": "mbi-susceptibility-testing-10",
+   "unit": "antimicrobial-drugs",
+   "topic": "susceptibility-testing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the concentration in well 7, in mg/L?",
+   "stimulus": "susceptibility-testing-s3",
+   "why": {
+    "correct": "From well 1 to well 7 there are 6 halvings: 64 / 2<sup>6</sup> = 1 mg/L."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      64,
+      {
+       "fn": "pow",
+       "args": [
+        2,
+        6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mg/L",
+    "askUnit": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0.5,
+      "why": "That is 7 halvings. Well 1 has not been halved yet."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-susceptibility-testing-11",
+   "unit": "antimicrobial-drugs",
+   "topic": "susceptibility-testing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Next, 0.1 mL of broth with bacteria is added to each well. What is the drug concentration in well 3 now, in mg/L?",
+   "stimulus": "susceptibility-testing-s3",
+   "why": {
+    "correct": "The volume doubles from 0.1 to 0.2 mL, so the concentration is halved: 8 mg/L."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      16,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "mg/L",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 16,
+      "why": "That was before the bacteria were added. They bring their own volume."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-susceptibility-testing-12",
+   "unit": "antimicrobial-drugs",
+   "topic": "susceptibility-testing",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The same strain is tested on three days. The MIC comes out as 4, 2 and 4 mg/L. What is the best reading?",
+   "stimulus": "susceptibility-testing-s3",
+   "options": [
+    "The results agree, because one step is the precision of the test",
+    "The strain became more sensitive on day 2 and changed back",
+    "The results are useless, because an MIC has to be exact",
+    "The average, 3.33 mg/L, is the exact MIC"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A real change shows up as a jump of several wells, such as from 2 to 32.",
+    "options": [
+     "Right: the true value lies somewhere between two wells, so a shift of one step is expected.",
+     "A single step up or down does not show a change in the strain.",
+     "They all point to the same small range.",
+     "No well held that amount, and the steps are factors of two."
+    ]
+   }
+  },
+  {
+   "id": "mbi-susceptibility-testing-13",
+   "unit": "antimicrobial-drugs",
+   "topic": "susceptibility-testing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "For how many hours does the drug stay at or above the MIC of strain 1?",
+   "stimulus": "susceptibility-testing-s4",
+   "why": {
+    "correct": "16 → 8 → 4 → 2 → 1 is 4 halvings, at 2 hours each: 8 hours."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "generations",
+       "args": [
+        1,
+        16
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "That is the number of halvings. Each takes 2 hours."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-susceptibility-testing-14",
+   "unit": "antimicrobial-drugs",
+   "topic": "susceptibility-testing",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does strain 2 compare?",
+   "stimulus": "susceptibility-testing-s4",
+   "options": [
+    "It is covered for the same time, because the drug is the same",
+    "It is covered twice as long",
+    "It is covered for 2 hours",
+    "It is not covered at any time"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "An MIC means little until you compare it with the level a drug can reach.",
+    "options": [
+     "The higher the MIC, the sooner the level drops below it.",
+     "A higher MIC makes the covered time shorter.",
+     "Right: one halving takes the drug from 16 to 8 mg/L.",
+     "The drug starts at 16 mg/L, above its MIC of 8."
+    ]
+   }
+  },
+  {
+   "id": "mbi-susceptibility-testing-15",
+   "unit": "antimicrobial-drugs",
+   "topic": "susceptibility-testing",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose all strains with an MIC up to 2 mg/L are cleared in this model, and strains above 4 mg/L are not. What would an expert group use this for?",
+   "stimulus": "susceptibility-testing-s4",
+   "options": [
+    "To choose the amount of agar in a plate",
+    "To set breakpoints for the drug",
+    "To rank this drug against other drugs",
+    "To prove that the drug is safe"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Breakpoints are reviewed as new data come in, so a report is read with the current table.",
+    "options": [
+     "Agar depth is part of the method and does not depend on this.",
+     "Right: cutoffs combine MICs with drug levels in the body and results in patients.",
+     "A breakpoint belongs to one drug. It does not compare drugs.",
+     "The model holds bacteria and drug. It has no human tissue."
+    ]
+   }
+  },
+  {
+   "id": "mbi-susceptibility-testing-16",
+   "unit": "antimicrobial-drugs",
+   "topic": "susceptibility-testing",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A gradient strip on a plate gives an egg-shaped clear zone. The edge of the zone crosses the strip at the mark 0.5. What does it say?",
+   "options": [
+    "The zone is 0.5 mm wide",
+    "The strain is susceptible to the drug",
+    "Half of the bacteria were killed",
+    "The MIC is 0.5 mg/L"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The strip combines the easy setup of a disk with a number like that of the tube test.",
+    "options": [
+     "The marks on the strip are concentrations, not lengths.",
+     "That needs the breakpoint for this drug.",
+     "The test looks at growth, not at how many cells died.",
+     "Right: below that mark the drug was too weak to stop growth."
+    ]
+   }
+  },
+  {
+   "id": "mbi-susceptibility-testing-17",
+   "unit": "antimicrobial-drugs",
+   "topic": "susceptibility-testing",
+   "type": "specific",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "For a strain, the MIC of a drug is 4 mg/L and the MBC is 64 mg/L. Complete the statement. (By a common rule, a drug is called bactericidal for a strain when the MBC is no more than 4 times the MIC.)",
+   "why": {
+    "correct": "Between the MIC and the MBC, cells are held back but not killed."
+   },
+   "specific": {
+    "frame": "The MBC is ___ times the MIC, so for this strain the drug is ___. In a tube with 8 mg/L you would expect ___.",
+    "slots": {
+     "a": {
+      "label": "Ratio",
+      "options": [
+       "16",
+       "60",
+       "0.06"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the difference. Divide 64 by 4.",
+       "2": "That is upside down."
+      }
+     },
+     "b": {
+      "label": "Type",
+      "options": [
+       "bacteriostatic",
+       "bactericidal"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That needs a ratio of 4 or less."
+      }
+     },
+     "c": {
+      "label": "8 mg/L",
+      "options": [
+       "clear broth with living cells in it",
+       "cloudy broth",
+       "clear broth with no living cells"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "8 mg/L is above the MIC, so growth is stopped.",
+       "2": "A 99.9% kill needs 64 mg/L."
+      }
+     }
+    },
+    "model": "The MBC is 16 times the MIC, so the drug is bacteriostatic for this strain. A tube with 8 mg/L is clear and still holds living cells."
+   }
+  }
+ ]
+}

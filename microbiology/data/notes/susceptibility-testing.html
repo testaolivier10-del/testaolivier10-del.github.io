@@ -1,0 +1,50 @@
+<p>A hospital lab has grown a bacterium from a patient's urine. The doctor's next question is a practical one: which drugs stop <i>this</i> strain? Knowing the species isn't enough, because strains of one species can differ a lot. So the lab tests the strain itself.</p>
+
+<h2>The tube test: MIC</h2>
+<p>Take a row of tubes or tiny wells. Fill the first with a high concentration of drug, and halve it from each one to the next: 64, 32, 16, 8 and so on. This is a <b>twofold dilution series</b>. Add the same number of bacteria to each and wait overnight.</p>
+<p>Where the drug is strong enough the broth stays clear, and where it is too weak the broth turns cloudy. The lowest concentration with no visible growth is the <b>minimum inhibitory concentration</b>, or <b>MIC</b>. A tube without drug has to turn cloudy. If it doesn't, the bacteria were dead to begin with, and the test means nothing.</p>
+<figure id="fig-tubes" data-fig="mic-mbc-tubes-plates"><figcaption>The tubes show where growth stops. The plates show where cells die.</figcaption></figure>
+
+<h2>Stopped or dead: MBC</h2>
+<p>Clear broth may still hold thousands of living cells. To find out, plate a sample from each clear tube on agar without the drug. The lowest concentration that has killed at least 99.9% of the starting cells is the <b>minimum bactericidal concentration</b>, or <b>MBC</b>.</p>
+<div class="worked">
+<p><b>Worked problem: MIC, MBC and type of drug.</b> Tubes start with 2.0 × 10<sup>5</sup> CFU per mL. Growth is visible at 0.25 and 0.5 mg/L. The clear tubes give these counts: 1 mg/L, 9 × 10<sup>4</sup>. 2 mg/L, 1.5 × 10<sup>2</sup>. 4 mg/L, 0.</p>
+<p><b>1. MIC:</b> the lowest clear tube is 1 mg/L.</p>
+<p><b>2. Cutoff for the MBC:</b> 0.1% of 2.0 × 10<sup>5</sup> is 200 CFU per mL.</p>
+<p><b>3. MBC:</b> 150 is below 200, so the MBC is 2 mg/L.</p>
+<p><b>4. Ratio:</b> MBC / MIC = 2. By a common rule, a ratio of 4 or less means the drug is bactericidal for this strain.</p>
+</div>
+
+<h2>The plate test: disk diffusion</h2>
+<p>Spread the strain evenly over a plate and lay down paper disks, each soaked with one drug. This is <b>disk diffusion</b>, also called the Kirby-Bauer test. The drug moves out into the agar and gets weaker with distance. Near the disk the bacteria can't grow. Farther out they can. The clear circle is the <b>zone of inhibition</b>, and you measure it all the way across.</p>
+<figure id="fig-plate" data-fig="disk-diffusion-plate"><figcaption>The largest zone belongs to drug F, and yet the strain is not susceptible to it.</figcaption></figure>
+<p>For one drug, a larger zone means a lower MIC. Between drugs, the comparison breaks down. A small molecule travels farther in agar than a large one, and disks carry different amounts. The depth of the agar, the number of bacteria and the time also change the zone, so labs use a fixed method.</p>
+
+<h2>Breakpoints turn numbers into words</h2>
+<p>Is an MIC of 4 mg/L good or bad? It depends on whether the drug can reach more than that where the infection is. Expert groups, such as CLSI in the United States and EUCAST in Europe, look at MICs, drug levels in the body and results in patients. Then they set <b>breakpoints</b>.</p>
+<table class="compare">
+<thead><tr><th>Report</th><th>What it means</th></tr></thead>
+<tbody>
+<tr><th>Susceptible</th><td>The usual amount of drug is likely to work.</td></tr>
+<tr><th>Intermediate</th><td>It may work where the drug collects, such as in urine, or with more of it. It is also a buffer against small errors in the test. EUCAST uses its "I" for "susceptible, increased exposure".</td></tr>
+<tr><th>Resistant</th><td>The usual amount is unlikely to work.</td></tr>
+</tbody>
+</table>
+<div class="worked">
+<p><b>Worked problem: reading a report.</b> For a strain, drug J has a zone of 19 mm (susceptible at 21 or more, resistant at 17 or less). Drug L has a zone of 16 mm (susceptible at 15 or more, resistant at 12 or less). What does the lab report?</p>
+<p><b>1. Drug J:</b> 19 lies between 17 and 21, so intermediate.</p>
+<p><b>2. Drug L:</b> 16 is above 15, so susceptible.</p>
+<p><b>3. Check the trap:</b> J has the larger zone and the weaker result. The cutoffs decide.</p>
+</div>
+<p>There is also a mix of both tests. A <b>gradient strip</b> carries a drug that gets stronger along its length. The clear zone looks like an egg, and you read the MIC where its edge meets the strip.</p>
+
+<h2>What the test leaves out</h2>
+<p>A dish has no immune system, no kidneys and no abscess. A drug that wins on the plate may not reach the brain, or may not suit the patient. A biofilm on an implant can survive levels far above the MIC. The result is one piece of a decision that a doctor makes.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Ranking drugs by zone size.</b> Use each drug's own breakpoints.</li>
+<li><b>Reading the MIC from the last cloudy tube.</b> It is the first clear one.</li>
+<li><b>Taking clear for dead.</b> The MBC needs plates.</li>
+<li><b>Making too much of one step.</b> An MIC of 2 one day and 4 the next is the same result.</li>
+</ul>
