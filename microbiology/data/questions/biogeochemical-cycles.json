@@ -1,0 +1,704 @@
+{
+ "stimuli": {
+  "biogeochemical-cycles-s1": {
+   "kind": "quantitative",
+   "title": "Where new usable nitrogen comes from",
+   "text": "The table shows estimates of how much nitrogen gas is turned into usable forms on Earth each year, for about the year 2010. One Tg is a million metric tons.",
+   "source": "Fowler and colleagues, 2013, Philosophical Transactions of the Royal Society B 368: 20130164",
+   "table": {
+    "caption": "Nitrogen fixed each year",
+    "cols": [
+     "Source",
+     "Nitrogen (Tg per year)"
+    ],
+    "rows": [
+     [
+      "Microbes in natural land areas",
+      "58"
+     ],
+     [
+      "Microbes with farm crops",
+      "60"
+     ],
+     [
+      "Microbes in the ocean",
+      "140"
+     ],
+     [
+      "Lightning",
+      "5"
+     ],
+     [
+      "Fertilizer factories",
+      "120"
+     ],
+     [
+      "Burning of fuels",
+      "30"
+     ]
+    ]
+   }
+  },
+  "biogeochemical-cycles-s2": {
+   "kind": "quantitative",
+   "title": "Following nitrogen in a flask",
+   "text": "Moist soil with added ammonium is stirred with air for 16 days. Then the air is shut out and sugar is added. Values are in mg of nitrogen per liter.",
+   "invented": true,
+   "table": {
+    "caption": "Forms of nitrogen (invented data for practice)",
+    "cols": [
+     "Day",
+     "Ammonium",
+     "Nitrite",
+     "Nitrate",
+     "Gas bubbles"
+    ],
+    "rows": [
+     [
+      "0",
+      "50",
+      "0",
+      "0",
+      "no"
+     ],
+     [
+      "4",
+      "30",
+      "17",
+      "3",
+      "no"
+     ],
+     [
+      "8",
+      "6",
+      "20",
+      "24",
+      "no"
+     ],
+     [
+      "12",
+      "0",
+      "4",
+      "46",
+      "no"
+     ],
+     [
+      "16",
+      "0",
+      "0",
+      "50",
+      "no"
+     ],
+     [
+      "24",
+      "0",
+      "0",
+      "2",
+      "yes"
+     ]
+    ]
+   }
+  },
+  "biogeochemical-cycles-s3": {
+   "kind": "quantitative",
+   "title": "Methane in a lake",
+   "text": "A deep lake is sampled in summer. Mud at the bottom has no oxygen. The numbers show what is dissolved in the water.",
+   "invented": true,
+   "table": {
+    "caption": "Gases in the water (invented data for practice)",
+    "cols": [
+     "Depth (m)",
+     "Oxygen (µM)",
+     "Methane (µM)"
+    ],
+    "rows": [
+     [
+      "0",
+      "280",
+      "0.1"
+     ],
+     [
+      "5",
+      "250",
+      "0.2"
+     ],
+     [
+      "9",
+      "60",
+      "2"
+     ],
+     [
+      "10",
+      "3",
+      "40"
+     ],
+     [
+      "12",
+      "0",
+      "160"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-biogeochemical-cycles-1",
+   "unit": "microbial-ecology",
+   "topic": "biogeochemical-cycles",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Plants are surrounded by nitrogen gas. Why can they still run short of nitrogen?",
+   "options": [
+    "The gas is too thin in the air to be useful",
+    "The gas is taken up by their leaves too slowly",
+    "They have no enzyme that breaks its triple bond",
+    "They lose nitrogen gas through their leaves at night"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Bacteria and archaea with nitrogenase open this store for everybody else.",
+    "options": [
+     "It makes up 78% of the air.",
+     "They do not use the gas at all, however much gets in.",
+     "Right: they depend on ammonium and nitrate in the soil.",
+     "Plants do not make nitrogen gas."
+    ]
+   }
+  },
+  {
+   "id": "mbi-biogeochemical-cycles-2",
+   "unit": "microbial-ecology",
+   "topic": "biogeochemical-cycles",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much nitrogen do microbes fix each year in total, in Tg?",
+   "stimulus": "biogeochemical-cycles-s1",
+   "why": {
+    "correct": "58 + 60 + 140 = 258 Tg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      58,
+      60,
+      140
+     ]
+    },
+    "prob": false,
+    "unit": "Tg",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 118,
+      "why": "You left out the ocean. Its 140 Tg is the largest single number."
+     },
+     {
+      "value": 263,
+      "why": "Lightning is not a microbe. Leave out its 5 Tg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-biogeochemical-cycles-3",
+   "unit": "microbial-ecology",
+   "topic": "biogeochemical-cycles",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of all the nitrogen in the table is fixed by microbes?",
+   "stimulus": "biogeochemical-cycles-s1",
+   "why": {
+    "correct": "$\\frac{258}{413} \\times 100 = 62\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        58,
+        60,
+        140
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        58,
+        60,
+        140,
+        5,
+        120,
+        30
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          58,
+          60,
+          140
+         ]
+        },
+        {
+         "fn": "add",
+         "args": [
+          5,
+          120,
+          30
+         ]
+        }
+       ]
+      },
+      "why": "You divided by the other sources. Divide by the total of all six."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        140,
+        413
+       ]
+      },
+      "why": "That is the ocean alone. Add the microbes on land."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-biogeochemical-cycles-4",
+   "unit": "microbial-ecology",
+   "topic": "biogeochemical-cycles",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "People cause three of the six sources: farm crops, factories and fuel. What does the table show about them?",
+   "stimulus": "biogeochemical-cycles-s1",
+   "options": [
+    "Together they add less than lightning and the ocean",
+    "Together they add about as much as nature does",
+    "Together they add about ten times as much as nature",
+    "Together they add less than microbes on natural land"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "People have about doubled the flow of usable nitrogen. The extra feeds billions, and part of it leaks into rivers and air.",
+    "options": [
+     "They add 210 Tg. Lightning and the ocean add 145.",
+     "Right: 60 + 120 + 30 = 210, against 58 + 140 + 5 = 203.",
+     "210 against 203 is a ratio of about 1.",
+     "Those add 58 Tg."
+    ]
+   }
+  },
+  {
+   "id": "mbi-biogeochemical-cycles-5",
+   "unit": "microbial-ecology",
+   "topic": "biogeochemical-cycles",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Suppose all denitrification and anammox stopped. What would happen over a long time?",
+   "stimulus": "biogeochemical-cycles-s1",
+   "options": [
+    "Fixation would stop as well, for lack of nitrogen gas",
+    "Plants would run out of nitrate within a few years",
+    "Nitrogen gas in the air would rise faster than before",
+    "Usable nitrogen would pile up in soil and water"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A cycle stays in balance because the way in and the way out match.",
+    "options": [
+     "The air holds a store that would last for millions of years.",
+     "Nitrate would be lost more slowly, not faster.",
+     "These processes make nitrogen gas. Without them, less returns to the air.",
+     "Right: fixation keeps adding, and the main way back to the air is closed."
+    ]
+   }
+  },
+  {
+   "id": "mbi-biogeochemical-cycles-6",
+   "unit": "microbial-ecology",
+   "topic": "biogeochemical-cycles",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which process runs from day 0 to day 16?",
+   "stimulus": "biogeochemical-cycles-s2",
+   "options": [
+    "Nitrification",
+    "Denitrification",
+    "Nitrogen fixation",
+    "Ammonification"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The total stays at 50 in each row up to day 16. Nitrogen changes form and none is lost.",
+    "options": [
+     "Right: ammonium turns to nitrite and then to nitrate, with air.",
+     "That uses up nitrate. Here nitrate rises.",
+     "That would raise the total. It stays at 50.",
+     "That would raise ammonium, which falls."
+    ]
+   }
+  },
+  {
+   "id": "mbi-biogeochemical-cycles-7",
+   "unit": "microbial-ecology",
+   "topic": "biogeochemical-cycles",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does nitrite rise first and fall later?",
+   "stimulus": "biogeochemical-cycles-s2",
+   "options": [
+    "Nitrite is made after the nitrate has been used up",
+    "Nitrite escapes as a gas during the second week",
+    "Nitrite is a step between ammonium and nitrate",
+    "Nitrite is stored in the cells and released again"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A substance that rises and then falls is usually in the middle of a chain.",
+    "options": [
+     "Nitrate is still rising while nitrite falls.",
+     "No bubbles are seen, and the total stays at 50.",
+     "Right: it is made in the first step and used up in the second.",
+     "The numbers fit a two-step path without any storage."
+    ]
+   }
+  },
+  {
+   "id": "mbi-biogeochemical-cycles-8",
+   "unit": "microbial-ecology",
+   "topic": "biogeochemical-cycles",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "Turning 14 g of ammonium nitrogen into nitrate takes 64 g of oxygen. How many mg of oxygen does each liter of this flask use by day 16? Write the setup, then give the number.",
+   "stimulus": "biogeochemical-cycles-s2",
+   "why": {
+    "correct": "$50 \\times \\frac{64}{14} = 229$ mg of oxygen per liter. Cold water holds only about 10 mg, so the flask must be stirred with air."
+   },
+   "setup": {
+    "answer": "50 * 64 / 14",
+    "mistakes": [
+     {
+      "expr": "50 * 14 / 64",
+      "why": "That is upside down. Each gram of nitrogen needs more than 4 g of oxygen."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       50,
+       {
+        "fn": "div",
+        "args": [
+         64,
+         14
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "mg",
+     "askUnit": false,
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "mbi-biogeochemical-cycles-9",
+   "unit": "microbial-ecology",
+   "topic": "biogeochemical-cycles",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "From day 16 to day 24, 48 mg of nitrogen per liter disappears. Where did it go?",
+   "stimulus": "biogeochemical-cycles-s2",
+   "options": [
+    "Into the air as ammonia, because the flask was stirred",
+    "Into the air as nitrogen gas, made from nitrate",
+    "Into nitrite, which the test does not measure",
+    "Into the sugar, which binds the nitrate"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Bubbles, no oxygen, food for the cells and falling nitrate: denitrification.",
+    "options": [
+     "Ammonium was already 0 at day 12.",
+     "Right: without oxygen, microbes breathe nitrate and give off gas.",
+     "The test measures nitrite, and it is 0.",
+     "Sugar feeds the microbes. It does not bind nitrate."
+    ]
+   }
+  },
+  {
+   "id": "mbi-biogeochemical-cycles-10",
+   "unit": "microbial-ecology",
+   "topic": "biogeochemical-cycles",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The air is shut out again in a second flask at day 16, but no sugar is added. What do you expect?",
+   "stimulus": "biogeochemical-cycles-s2",
+   "options": [
+    "Nitrate falls just as fast, since the air is gone",
+    "Nitrate turns back into ammonium and nitrite in equal parts",
+    "Nitrate rises further, because nitrification goes on",
+    "Nitrate falls slowly, because electrons are in short supply"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is how treatment plants remove nitrate: no air, and enough food for the cells.",
+    "options": [
+     "Lack of oxygen is one need. The cells also need something to take electrons from.",
+     "Nothing in the setup favors such a split.",
+     "That process needs oxygen, and no ammonium is left.",
+     "Right: denitrifiers burn organic food and use nitrate in place of oxygen."
+    ]
+   }
+  },
+  {
+   "id": "mbi-biogeochemical-cycles-11",
+   "unit": "microbial-ecology",
+   "topic": "biogeochemical-cycles",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Where do most of the methane-eating bacteria probably live?",
+   "stimulus": "biogeochemical-cycles-s3",
+   "options": [
+    "At 0 to 5 meters, where oxygen is plentiful",
+    "At 12 meters, where methane is plentiful",
+    "At 9 to 10 meters, where the two gases meet",
+    "In equal numbers from top to bottom"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A layer where two supplies meet is a good place to look for the microbes that need both.",
+    "options": [
+     "There is almost no methane left to eat.",
+     "There is no oxygen, which the common kinds need.",
+     "Right: methane drops from 40 to 2 µM here, and oxygen falls as well.",
+     "Their two needs overlap in one thin layer."
+    ]
+   }
+  },
+  {
+   "id": "mbi-biogeochemical-cycles-12",
+   "unit": "microbial-ecology",
+   "topic": "biogeochemical-cycles",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The mud releases 20 mmol of methane per square meter a day. The lake surface releases 1.6. What percent is used up on the way?",
+   "stimulus": "biogeochemical-cycles-s3",
+   "why": {
+    "correct": "$\\frac{20 - 1.6}{20} \\times 100 = 92\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        20,
+        1.6
+       ]
+      },
+      20
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "That is the percent that escapes. The question asks for the percent used up."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-biogeochemical-cycles-13",
+   "unit": "microbial-ecology",
+   "topic": "biogeochemical-cycles",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In fall the lake mixes, and all its water gets oxygen. What happens to the methane stored near the bottom?",
+   "stimulus": "biogeochemical-cycles-s3",
+   "options": [
+    "Part escapes to the air, and microbes use the rest",
+    "It turns into nitrogen gas in the mixed water",
+    "It is taken up by algae for photosynthesis",
+    "It sinks into the mud and stays there for good"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The filter works best when gases move slowly.",
+    "options": [
+     "Right: mixing carries some up quickly, before the bacteria can catch it.",
+     "Methane contains carbon and hydrogen, not nitrogen.",
+     "Algae use carbon dioxide.",
+     "Mixing moves water and its gases up as well as down."
+    ]
+   }
+  },
+  {
+   "id": "mbi-biogeochemical-cycles-14",
+   "unit": "microbial-ecology",
+   "topic": "biogeochemical-cycles",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Nitrogenase uses at least 16 ATP for each molecule of N<sub>2</sub>. How many ATP is that for each ammonia molecule made?",
+   "why": {
+    "correct": "One N<sub>2</sub> gives two NH<sub>3</sub>, so $\\frac{16}{2} = 8$ ATP."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      16,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "ATP",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 16,
+      "why": "That is for N<sub>2</sub>. It holds two nitrogen atoms."
+     },
+     {
+      "value": 32,
+      "why": "You multiplied. Two molecules of ammonia share the 16 ATP."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-biogeochemical-cycles-15",
+   "unit": "microbial-ecology",
+   "topic": "biogeochemical-cycles",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Some cyanobacteria fix nitrogen in special thick-walled cells that do not make oxygen. Why?",
+   "options": [
+    "The thick wall keeps nitrogen gas out of the cell",
+    "Oxygen would destroy the enzyme that fixes nitrogen",
+    "Oxygen would turn the ammonia into nitrogen gas",
+    "The special cells need no energy for the work"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Every nitrogen fixer must solve this problem: a costly process that needs energy and an enzyme that oxygen ruins.",
+    "options": [
+     "The gas must get in to be used.",
+     "Right: photosynthesis in the neighboring cells gives off oxygen, so the work is split.",
+     "Oxygen does not do that. The danger is to the enzyme.",
+     "They need a lot, and they get sugar from their neighbors."
+    ]
+   }
+  },
+  {
+   "id": "mbi-biogeochemical-cycles-16",
+   "unit": "microbial-ecology",
+   "topic": "biogeochemical-cycles",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which steps of the nitrogen cycle need a place without oxygen? Select all that apply.",
+   "options": [
+    "Nitrate to nitrogen gas",
+    "Ammonium to nitrite",
+    "Nitrite to nitrate",
+    "Ammonium and nitrite to nitrogen gas"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Both ways back to nitrogen gas run without oxygen. Wet, airless soil loses nitrogen.",
+    "options": [
+     "Right: most microbes use nitrate for respiration when oxygen is gone.",
+     "Not right: the usual microbes for this step need oxygen.",
+     "Not right: this step uses oxygen too.",
+     "Right: this is anammox, done by bacteria that live without oxygen."
+    ]
+   }
+  },
+  {
+   "id": "mbi-biogeochemical-cycles-17",
+   "unit": "microbial-ecology",
+   "topic": "biogeochemical-cycles",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A farmer spreads ammonium on warm, well-aired soil. Then it rains for a week and the soil is flooded. What is likely? Select all that apply.",
+   "options": [
+    "The ammonium stays as it is, because it was not taken up",
+    "Much of the nitrogen washes out or leaves as gas",
+    "The flood raises nitrogen fixation enough to replace the loss",
+    "The soil gains ammonium from the nitrogen in the rain"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Air first and flood second is the worst order for a farmer. It is the same order that a treatment plant uses on purpose.",
+    "options": [
+     "Not right: in warm soil with air, nitrifiers change much of it in days to weeks.",
+     "Right: nitrate is not held by soil particles, and flooded soil lets denitrifiers work.",
+     "Not right: fixation is slow and costly, and added fertilizer usually lowers it.",
+     "Not right: rain brings a little, far less than a flood takes away."
+    ]
+   }
+  }
+ ]
+}

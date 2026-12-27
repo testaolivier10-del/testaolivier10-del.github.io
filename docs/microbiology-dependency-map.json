@@ -2209,6 +2209,59 @@
    ]
   },
   {
+   "id": "alga",
+   "term": "alga",
+   "aliases": [
+    "algae",
+    "algal"
+   ],
+   "taughtIn": "algae-slime-molds",
+   "dependsOn": []
+  },
+  {
+   "id": "phytoplankton",
+   "term": "phytoplankton",
+   "aliases": [],
+   "taughtIn": "algae-slime-molds",
+   "dependsOn": [
+    "alga"
+   ]
+  },
+  {
+   "id": "algal-bloom",
+   "term": "algal bloom",
+   "aliases": [
+    "bloom",
+    "blooms"
+   ],
+   "taughtIn": "algae-slime-molds",
+   "dependsOn": [
+    "phytoplankton"
+   ]
+  },
+  {
+   "id": "algal-toxin",
+   "term": "algal toxin",
+   "aliases": [
+    "algal toxins"
+   ],
+   "taughtIn": "algae-slime-molds",
+   "dependsOn": [
+    "algal-bloom"
+   ]
+  },
+  {
+   "id": "slime-mold",
+   "term": "slime mold",
+   "aliases": [
+    "slime molds"
+   ],
+   "taughtIn": "algae-slime-molds",
+   "dependsOn": [
+    "alga"
+   ]
+  },
+  {
    "id": "phototroph",
    "term": "phototroph",
    "aliases": [
@@ -3716,6 +3769,91 @@
    ],
    "taughtIn": "biogeochemical-cycles",
    "dependsOn": []
+  },
+  {
+   "id": "symbiosis",
+   "term": "symbiosis",
+   "aliases": [
+    "symbiotic",
+    "symbioses"
+   ],
+   "taughtIn": "symbiosis",
+   "dependsOn": []
+  },
+  {
+   "id": "mutualism",
+   "term": "mutualism",
+   "aliases": [
+    "mutualistic"
+   ],
+   "taughtIn": "symbiosis",
+   "dependsOn": [
+    "symbiosis"
+   ]
+  },
+  {
+   "id": "commensalism",
+   "term": "commensalism",
+   "aliases": [
+    "commensal"
+   ],
+   "taughtIn": "symbiosis",
+   "dependsOn": [
+    "symbiosis"
+   ]
+  },
+  {
+   "id": "parasitism",
+   "term": "parasitism",
+   "aliases": [],
+   "taughtIn": "symbiosis",
+   "dependsOn": [
+    "symbiosis"
+   ]
+  },
+  {
+   "id": "root-nodule",
+   "term": "root nodule",
+   "aliases": [
+    "nodule"
+   ],
+   "taughtIn": "symbiosis",
+   "dependsOn": [
+    "mutualism",
+    "nitrogen-fixation"
+   ]
+  },
+  {
+   "id": "mycorrhiza",
+   "term": "mycorrhiza",
+   "aliases": [
+    "mycorrhizae",
+    "mycorrhizal"
+   ],
+   "taughtIn": "symbiosis",
+   "dependsOn": [
+    "mutualism"
+   ]
+  },
+  {
+   "id": "lichen",
+   "term": "lichen",
+   "aliases": [],
+   "taughtIn": "symbiosis",
+   "dependsOn": [
+    "mutualism"
+   ]
+  },
+  {
+   "id": "endosymbiont",
+   "term": "endosymbiont",
+   "aliases": [
+    "endosymbiosis"
+   ],
+   "taughtIn": "symbiosis",
+   "dependsOn": [
+    "symbiosis"
+   ]
   },
   {
    "id": "colonization",
