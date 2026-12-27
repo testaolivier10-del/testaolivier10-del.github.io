@@ -10,3 +10,5 @@
 - Microbiology, `urinary-reproductive-infections`: CDC still listed ceftriaxone alone on 2026-12-27; check for new gonorrhea guidance on gepotidacin and zoliflodacin before launch.
 - Microbiology, `digestive-infections`: CDC's clinical page on Shiga toxin E. coli did not open for the reviewer; confirm the row and the antibiotic advice there.
 - Biochemistry, atp-coupling: PPi hydrolysis is −19.2 kJ/mol in the course. It goes with −45.6 for ATP to AMP (the pair used by one common textbook), but no page that opened prints it; other tables pair −32.2 with −32.6. Compare it with the assigned textbook.
+- Cell and Molecular Biology, `chaperones-quality` set 3: an invented row says cycloheximide blocks heat tolerance in mouse cells. Published results differ between cell types; keep or drop?
+- Cell biology 1.5: lysosome density varies by source (1.21 to 1.23 g/mL in untreated rat liver, 1.15 to 1.20 in human liver, 1.12 in one textbook figure and after Triton WR-1339). We show 1.21 and say rat liver; confirm that is the value to teach.
