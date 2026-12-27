@@ -42,7 +42,8 @@ import { questionText, rubricText } from './frq-text.js';
 import { calibrationText } from './frq-calibration.js';
 import { classCovers } from './class-premium.js';
 
-export const FRQ_COURSES = ['apbio', 'apchem', 'apphys', 'apcalc', 'apstat', 'apenv', 'apmacro', 'apmicro', 'aphug'];
+export const FRQ_COURSES = ['apbio', 'apchem', 'apphys', 'apcalc', 'apstat', 'apenv', 'apmacro', 'apmicro', 'aphug',
+  'appsych', 'apprecalc', 'apcalcbc'];
 // A hidden fair-use guard, not a visible limit (owner 2026-12-09: Premium gets the grader without a limit it can feel).
 export const DAILY_CAP = 50;
 // Courses whose accuracy eval has passed; the rest grade for the owner only until theirs does.
@@ -136,6 +137,29 @@ const COURSE_CONVENTIONS = {
 - When the rubric asks for a real place or example, a vague answer ("some countries", "a city") does not earn it; a named place does. Accept any real example the rubric's wording allows, not only the ones listed.
 - Scale words: global, regional (a group of countries), national, local. Data for provinces, states or counties are at the local (subnational) scale; accept "subnational" for it.
 - Keep commonly confused ideas apart: carrying capacity versus population density, site versus situation, GMOs versus the Green Revolution's bred seeds, relocation versus expansion diffusion, devolution versus supranationalism.`,
+  appsych: `COURSE CONVENTIONS: AP® Psychology.
+- The sources are part of the question. Check every number, group and finding the student cites against them; a wrong or reversed result does not earn an evidence point.
+- An operational definition says how THIS study measured or manipulated the variable (the scale, count or time). A dictionary definition does not earn it.
+- An evidence point needs a specific result from a source the student names or clearly identifies. A method or participant detail is not a result.
+- An "explain" point that asks for a psychology concept needs the concept named or clearly described AND linked to the evidence. A term on the question's restricted list does not count as the concept, though the student may use the word. When the rubric asks for a different concept or a different source from an earlier part, repeating the earlier one does not earn the point.
+- Statistical significance means a difference is unlikely to be due to chance. It does not mean "large", "important" or "proved".
+- Generalizing depends on who took part and how they were selected. Sample size alone, or random assignment, does not earn a generalizing point.
+- Keep commonly confused ideas apart: random assignment versus random sampling, correlation versus cause, negative reinforcement versus punishment, a hypothesis versus a result.`,
+  apprecalc: `COURSE CONVENTIONS: AP® Precalculus.
+- Math may be typed plainly: x^2, sqrt(x), log_2(x), ln x, pi/6, <=, "as x -> -inf". Treat equivalent forms as equal, and any correct phase shift or period form the rubric's note allows.
+- Decimal answers are correct to three decimal places (rounded or truncated) unless the rubric says otherwise. An exact value is required where the question asks for one.
+- When a rubric point asks for work, a setup, or a reason, the answer alone does not earn it. When it asks for every solution, a missing or an extra solution loses it, and an extraneous solution kept as an answer is an extra solution.
+- End behavior needs correct limit notation, in symbols or typed plainly, with the right direction for x and for the output.
+- Keep a function's own behavior (increasing or decreasing) apart from its rate of change (increasing or decreasing), which is about concavity. A reason must be about the one the point asks for.
+- When a rubric point asks for units or for context, the answer must have them.`,
+  apcalcbc: `COURSE CONVENTIONS: AP® Calculus BC.
+- Math may be typed plainly: f'(x), x^2, sqrt(x), integral from a to b, sum from n=1 to infinity, e^(-x^2), <x, y> for a vector. Treat equivalent and unsimplified forms as equal.
+- A convergence argument needs the test used and its conditions as the rubric lists them. "The terms approach 0" never shows that a series converges.
+- An improper integral needs a limit; arithmetic with infinity as a number does not earn the point.
+- A Taylor polynomial stops at its degree: added "+ ..." or extra terms lose a point that says so. An error bound must be stated as a bound (a maximum derivative value with a reason for Lagrange; alternating signs with sizes decreasing to 0 for an alternating series).
+- An overestimate or underestimate needs the concavity reason (the sign of the second derivative), not only whether the function increases.
+- Speed and distance come from sqrt((dx/dt)^2 + (dy/dt)^2). Adding components, or using displacement for distance, is wrong. Position needs the initial value.
+- Calculator answers are correct to three decimal places (rounded or truncated) unless the rubric says otherwise. When a rubric point asks for units, they are required.`,
 };
 
 export function systemBlocks(course) {
@@ -250,6 +274,10 @@ export function quoteFound(quote, answer) {
 /* Model output -> a checked grade, or null when it is not a usable answer
    (wrong shape, wrong parts, wrong number of points). Earned points whose
    quote is not in the student's answer are taken away here. */
+/* "a", "(a)" and "Part B(i)" style labels compare without brackets on BOTH sides:
+   stripping only the model's made every "B(i)" part invalid. */
+function plainLabel(x) { return String(x || '').replace(/^\s*part\b/i, '').replace(/[()\s]/g, '').toLowerCase(); }
+
 export function validateGrade(raw, f, answers) {
   let obj = raw;
   if (typeof raw === 'string') {
@@ -267,7 +295,7 @@ export function validateGrade(raw, f, answers) {
     const want = f.parts[i];
     const have = obj.parts[i];
     if (!have || typeof have !== 'object' || !Array.isArray(have.points)) return null;
-    if (String(have.label || '').trim().replace(/[()]/g, '').toLowerCase() !== String(want.label).toLowerCase()) return null;
+    if (plainLabel(have.label) !== plainLabel(want.label)) return null;
     if (have.points.length !== want.rubric.length) return null;
     const answer = answers[want.label] || '';
     const points = [];

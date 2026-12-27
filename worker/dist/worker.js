@@ -2358,12 +2358,28 @@ function htmlText(html) {
   return h.split('\n').map((l) => l.replace(/[ \t]+/g, ' ').trim()).filter(Boolean).join('\n');
 }
 
-/* The question, laid out the way the grader's prompt quotes it. */
-function questionText(f, maxStimulus = 7000) {
+/* The question, laid out the way the grader's prompt quotes it. Everything the
+   student reads before the parts must be here, and courses keep it in
+   different fields: `scenario` (AP® Macro, Micro), `readings` (AP® Human
+   Geography, Psychology: studies, maps, tables), `intro` (AP® Precalculus) and
+   `stimulus` (the rest). `restricted` is Psychology's list of terms an EBQ
+   answer may not use as its concept. A question with only a stimulus gives the
+   same text as before those fields were read, so its cached grades stand. */
+function questionText(f, maxStimulus = 7000, maxReadings = 14000) {
   const stim = htmlText(f.stimulus && f.stimulus.html).slice(0, maxStimulus);
   const lines = [`Question: ${htmlText(f.title)} (${f.points} points)`];
+  if (f.intro) lines.push(`Directions: ${htmlText(f.intro)}`);
+  if (f.scenario) lines.push('Scenario:', htmlText(f.scenario));
+  if (Array.isArray(f.readings) && f.readings.length) {
+    const each = Math.floor(maxReadings / f.readings.length);
+    for (const r of f.readings) lines.push(`Source shown to the student: ${htmlText(r.title)}`, htmlText(r.html).slice(0, each));
+  }
+  if (Array.isArray(f.restricted) && f.restricted.length) {
+    lines.push(`Restricted terms (naming one of these does not count as applying a psychology concept): ${f.restricted.map(htmlText).join('; ')}`);
+  }
   if (f.stimulus && f.stimulus.title) lines.push(`Stimulus title: ${htmlText(f.stimulus.title)}`);
-  lines.push('Stimulus:', stim, '');
+  if (f.stimulus || !(f.intro || f.scenario || f.readings)) lines.push('Stimulus:', stim);
+  lines.push('');
   for (const p of f.parts) {
     lines.push(`Part (${p.label}), ${p.points} point${p.points === 1 ? '' : 's'}: ${htmlText(p.prompt)}`);
   }
@@ -2620,6 +2636,98 @@ const CALIBRATION = {
                  G: [{ quote: '', reason: 'States a degree but gives no reason about regional differences, and the degree contradicts the point.', earned: false }] } },
     ],
   },
+  appsych: {
+    id: 'frq-sleep-ebq',
+    question: 'Does losing sleep harm learning? Source 1: 48 students studied 40 word pairs at night, then were randomly assigned to sleep or to stay awake all night; three days later the sleep group recalled 31 pairs and the sleep-deprived group 24. Restricted terms include sleep, sleep deprivation and random assignment.',
+    parts: [
+      { label: 'B(i)', prompt: 'Support your claim using at least one piece of specific and relevant evidence from one of the sources.',
+        rubric: ['Gives an accurate result (not a method or participant detail) from one source that supports the claim, and cites the source'] },
+      { label: 'B(ii)', prompt: 'Explain how the evidence from B(i) supports your claim using a psychological perspective, theory, concept or research finding learned in AP® Psychology.',
+        rubric: ['Explains how the evidence supports the claim (the sleep-deprived group learned less, so missing sleep harmed learning)',
+                 'Applies a relevant psychology concept other than a restricted term, linked to the evidence (for example, consolidation theory)'] },
+    ],
+    answers: [
+      { kind: 'full credit',
+        text: { 'B(i)': 'In Source 1, students who stayed awake all night recalled 24 of 40 pairs, but students who slept recalled 31.',
+                'B(ii)': 'The group that missed a night kept fewer pairs, so losing sleep hurt their learning. Sleep helps consolidate new memories, and the awake group lost that night of consolidation.' },
+        grade: { 'B(i)': [{ quote: 'In Source 1, students who stayed awake all night recalled 24 of 40 pairs, but students who slept recalled 31', reason: 'An accurate result with its source named.', earned: true }],
+                 'B(ii)': [{ quote: 'The group that missed a night kept fewer pairs, so losing sleep hurt their learning', reason: 'Links the result to the claim.', earned: true },
+                           { quote: 'Sleep helps consolidate new memories, and the awake group lost that night of consolidation', reason: 'Applies memory consolidation to the evidence.', earned: true }] } },
+      { kind: 'partial',
+        text: { 'B(i)': 'Source 1 found the sleep group remembered 31 pairs and the awake group remembered 24.',
+                'B(ii)': 'The students who stayed up remembered less, which shows that missing sleep makes learning worse. This is because of sleep deprivation.' },
+        grade: { 'B(i)': [{ quote: 'Source 1 found the sleep group remembered 31 pairs and the awake group remembered 24', reason: 'An accurate result with its source named.', earned: true }],
+                 'B(ii)': [{ quote: 'The students who stayed up remembered less, which shows that missing sleep makes learning worse', reason: 'Links the result to the claim.', earned: true },
+                           { quote: '', reason: 'The only concept named is sleep deprivation, which is a restricted term.', earned: false }] } },
+      { kind: 'no credit',
+        text: { 'B(i)': 'In Source 1, 48 students studied 40 pairs of words.', 'B(ii)': 'Sleep is important for everyone.' },
+        grade: { 'B(i)': [{ quote: '', reason: 'These are participant and method details, not a result.', earned: false }],
+                 'B(ii)': [{ quote: '', reason: 'Does not connect any evidence to the claim.', earned: false },
+                           { quote: '', reason: 'Names no psychology concept.', earned: false }] } },
+    ],
+  },
+  apprecalc: {
+    id: 'frq-q2-exponential-depreciation',
+    question: 'A used car is worth $24,000 one year after it was bought new and $14,500 four years after. Its value is modeled by C(t) = ab^t.',
+    parts: [
+      { label: 'B(i)', prompt: 'Find the average rate of change of C over the interval 1 ≤ t ≤ 4. Express your answer using correct units.',
+        rubric: ['-3166.667 dollars per year, with the difference quotient and units'] },
+      { label: 'C', prompt: 'Is the secant line estimate of C(3) an overestimate or an underestimate? Give a reason for your answer, using the concavity of the graph of C on the interval 1 ≤ t ≤ 4.',
+        rubric: ['Overestimate', 'A reason from concavity on [1, 4]: C is concave up there, so the graph lies below the secant line'] },
+    ],
+    answers: [
+      { kind: 'full credit',
+        text: { 'B(i)': '(14500 - 24000)/(4 - 1) = -3166.667 dollars per year',
+                C: 'Overestimate. C is concave up on [1, 4], so its graph is below the secant line there.' },
+        grade: { 'B(i)': [{ quote: '(14500 - 24000)/(4 - 1) = -3166.667 dollars per year', reason: 'Difference quotient, value and units.', earned: true }],
+                 C: [{ quote: 'Overestimate', reason: 'Correct claim.', earned: true },
+                     { quote: 'C is concave up on [1, 4], so its graph is below the secant line there', reason: 'The concavity reason the point asks for.', earned: true }] } },
+      { kind: 'partial',
+        text: { 'B(i)': '(14500 - 24000)/3 = -3166.667', C: 'It is an overestimate because the value of the car is decreasing.' },
+        grade: { 'B(i)': [{ quote: '', reason: 'The value is right but the units, dollars per year, are missing.', earned: false }],
+                 C: [{ quote: 'It is an overestimate', reason: 'Correct claim.', earned: true },
+                     { quote: '', reason: 'Decreasing is not a concavity reason; it does not place the graph below the secant line.', earned: false }] } },
+      { kind: 'no credit',
+        text: { 'B(i)': '14500 - 24000 = -9500 dollars', C: 'Underestimate, because the car keeps losing value.' },
+        grade: { 'B(i)': [{ quote: '', reason: 'A total change, not divided by the 3 years.', earned: false }],
+                 C: [{ quote: '', reason: 'The estimate is too large, not too small.', earned: false },
+                     { quote: '', reason: 'Gives no reason from concavity.', earned: false }] } },
+    ],
+  },
+  apcalcbc: {
+    id: 'frq-u10-geometric-tests',
+    question: 'Series (b) is the sum from n = 1 to infinity of n^2/(3n^2 + 1). Series (d) is the sum from n = 1 to infinity of sqrt(n)/n^k, where k is a positive constant.',
+    parts: [
+      { label: 'b', prompt: 'Show that the series in part (b) diverges.',
+        rubric: ['Limit of the terms: lim n→∞ of n^2/(3n^2 + 1) = 1/3',
+                 'Conclusion: 1/3 ≠ 0, so the series diverges by the nth term test. Not earned for "the terms diverge" or "the series converges to 1/3"'] },
+      { label: 'd', prompt: 'Find all values of k for which the series in part (d) converges. Justify your answer.',
+        rubric: ['Rewrite as a p-series: sqrt(n)/n^k = 1/n^(k - 1/2), so p = k - 1/2',
+                 'Answer k > 3/2, because a p-series converges exactly when p > 1. Not earned for k ≥ 3/2'] },
+    ],
+    answers: [
+      { kind: 'full credit',
+        text: { b: 'lim n->inf n^2/(3n^2+1) = 1/3. Since 1/3 is not 0, the series diverges by the nth term test.',
+                d: 'sqrt(n)/n^k = 1/n^(k - 1/2), a p-series with p = k - 1/2. It converges when k - 1/2 > 1, so k > 3/2.' },
+        grade: { b: [{ quote: 'lim n->inf n^2/(3n^2+1) = 1/3', reason: 'Correct limit of the terms.', earned: true },
+                     { quote: 'Since 1/3 is not 0, the series diverges by the nth term test', reason: 'Correct conclusion with its test.', earned: true }],
+                 d: [{ quote: 'sqrt(n)/n^k = 1/n^(k - 1/2), a p-series with p = k - 1/2', reason: 'Correct rewrite as a p-series.', earned: true },
+                     { quote: 'It converges when k - 1/2 > 1, so k > 3/2', reason: 'Correct values with the p-series condition.', earned: true }] } },
+      { kind: 'partial',
+        text: { b: 'The limit of n^2/(3n^2+1) is 1/3, so the series converges to 1/3.',
+                d: 'This is a p-series with p = k - 1/2, so it converges for k >= 3/2.' },
+        grade: { b: [{ quote: 'The limit of n^2/(3n^2+1) is 1/3', reason: 'Correct limit of the terms.', earned: true },
+                     { quote: '', reason: 'A nonzero limit of the terms means the series diverges; 1/3 is not its sum.', earned: false }],
+                 d: [{ quote: 'This is a p-series with p = k - 1/2', reason: 'Correct value of p.', earned: true },
+                     { quote: '', reason: 'Includes k = 3/2, where the series is harmonic and diverges.', earned: false }] } },
+      { kind: 'no credit',
+        text: { b: 'It diverges because the terms get bigger forever.', d: 'k > 0, because the terms go to 0.' },
+        grade: { b: [{ quote: '', reason: 'No limit is found, and the terms approach 1/3 rather than growing without bound.', earned: false },
+                     { quote: '', reason: 'The conclusion does not use a nonzero limit or the nth term test.', earned: false }],
+                 d: [{ quote: '', reason: 'Does not write the series as a p-series.', earned: false },
+                     { quote: '', reason: 'Terms approaching 0 does not show convergence, and the values are wrong.', earned: false }] } },
+    ],
+  },
 };
 
 function calibrationText(course) {
@@ -2685,7 +2793,8 @@ function calibrationText(course) {
 
 
 
-const FRQ_COURSES = ['apbio', 'apchem', 'apphys', 'apcalc', 'apstat', 'apenv', 'apmacro', 'apmicro', 'aphug'];
+const FRQ_COURSES = ['apbio', 'apchem', 'apphys', 'apcalc', 'apstat', 'apenv', 'apmacro', 'apmicro', 'aphug',
+  'appsych', 'apprecalc', 'apcalcbc'];
 // A hidden fair-use guard, not a visible limit (owner 2026-12-09: Premium gets the grader without a limit it can feel).
 const DAILY_CAP = 50;
 // Courses whose accuracy eval has passed; the rest grade for the owner only until theirs does.
@@ -2779,6 +2888,29 @@ const COURSE_CONVENTIONS = {
 - When the rubric asks for a real place or example, a vague answer ("some countries", "a city") does not earn it; a named place does. Accept any real example the rubric's wording allows, not only the ones listed.
 - Scale words: global, regional (a group of countries), national, local. Data for provinces, states or counties are at the local (subnational) scale; accept "subnational" for it.
 - Keep commonly confused ideas apart: carrying capacity versus population density, site versus situation, GMOs versus the Green Revolution's bred seeds, relocation versus expansion diffusion, devolution versus supranationalism.`,
+  appsych: `COURSE CONVENTIONS: AP® Psychology.
+- The sources are part of the question. Check every number, group and finding the student cites against them; a wrong or reversed result does not earn an evidence point.
+- An operational definition says how THIS study measured or manipulated the variable (the scale, count or time). A dictionary definition does not earn it.
+- An evidence point needs a specific result from a source the student names or clearly identifies. A method or participant detail is not a result.
+- An "explain" point that asks for a psychology concept needs the concept named or clearly described AND linked to the evidence. A term on the question's restricted list does not count as the concept, though the student may use the word. When the rubric asks for a different concept or a different source from an earlier part, repeating the earlier one does not earn the point.
+- Statistical significance means a difference is unlikely to be due to chance. It does not mean "large", "important" or "proved".
+- Generalizing depends on who took part and how they were selected. Sample size alone, or random assignment, does not earn a generalizing point.
+- Keep commonly confused ideas apart: random assignment versus random sampling, correlation versus cause, negative reinforcement versus punishment, a hypothesis versus a result.`,
+  apprecalc: `COURSE CONVENTIONS: AP® Precalculus.
+- Math may be typed plainly: x^2, sqrt(x), log_2(x), ln x, pi/6, <=, "as x -> -inf". Treat equivalent forms as equal, and any correct phase shift or period form the rubric's note allows.
+- Decimal answers are correct to three decimal places (rounded or truncated) unless the rubric says otherwise. An exact value is required where the question asks for one.
+- When a rubric point asks for work, a setup, or a reason, the answer alone does not earn it. When it asks for every solution, a missing or an extra solution loses it, and an extraneous solution kept as an answer is an extra solution.
+- End behavior needs correct limit notation, in symbols or typed plainly, with the right direction for x and for the output.
+- Keep a function's own behavior (increasing or decreasing) apart from its rate of change (increasing or decreasing), which is about concavity. A reason must be about the one the point asks for.
+- When a rubric point asks for units or for context, the answer must have them.`,
+  apcalcbc: `COURSE CONVENTIONS: AP® Calculus BC.
+- Math may be typed plainly: f'(x), x^2, sqrt(x), integral from a to b, sum from n=1 to infinity, e^(-x^2), <x, y> for a vector. Treat equivalent and unsimplified forms as equal.
+- A convergence argument needs the test used and its conditions as the rubric lists them. "The terms approach 0" never shows that a series converges.
+- An improper integral needs a limit; arithmetic with infinity as a number does not earn the point.
+- A Taylor polynomial stops at its degree: added "+ ..." or extra terms lose a point that says so. An error bound must be stated as a bound (a maximum derivative value with a reason for Lagrange; alternating signs with sizes decreasing to 0 for an alternating series).
+- An overestimate or underestimate needs the concavity reason (the sign of the second derivative), not only whether the function increases.
+- Speed and distance come from sqrt((dx/dt)^2 + (dy/dt)^2). Adding components, or using displacement for distance, is wrong. Position needs the initial value.
+- Calculator answers are correct to three decimal places (rounded or truncated) unless the rubric says otherwise. When a rubric point asks for units, they are required.`,
 };
 
 function systemBlocks(course) {
@@ -2893,6 +3025,10 @@ function quoteFound(quote, answer) {
 /* Model output -> a checked grade, or null when it is not a usable answer
    (wrong shape, wrong parts, wrong number of points). Earned points whose
    quote is not in the student's answer are taken away here. */
+/* "a", "(a)" and "Part B(i)" style labels compare without brackets on BOTH sides:
+   stripping only the model's made every "B(i)" part invalid. */
+function plainLabel(x) { return String(x || '').replace(/^\s*part\b/i, '').replace(/[()\s]/g, '').toLowerCase(); }
+
 function validateGrade(raw, f, answers) {
   let obj = raw;
   if (typeof raw === 'string') {
@@ -2910,7 +3046,7 @@ function validateGrade(raw, f, answers) {
     const want = f.parts[i];
     const have = obj.parts[i];
     if (!have || typeof have !== 'object' || !Array.isArray(have.points)) return null;
-    if (String(have.label || '').trim().replace(/[()]/g, '').toLowerCase() !== String(want.label).toLowerCase()) return null;
+    if (plainLabel(have.label) !== plainLabel(want.label)) return null;
     if (have.points.length !== want.rubric.length) return null;
     const answer = answers[want.label] || '';
     const points = [];
