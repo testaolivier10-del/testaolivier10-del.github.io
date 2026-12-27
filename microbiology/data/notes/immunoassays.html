@@ -1,0 +1,57 @@
+<p>You feel ill, swab your nose, and drop the liquid on a strip. A faint second line appears. What you are looking at is a row of antibodies, printed on paper, that have caught a viral protein. The body's most exact tool has been turned into a test.</p>
+
+<h2>One idea behind all the tests</h2>
+<p>An antibody binds one epitope and ignores nearly everything else. If you have the antibody, you can find the antigen. If you have the antigen, you can find the antibody. A test built on this is an <b>immunoassay</b>.</p>
+<p>The two questions are different. Finding the antigen says that the microbe is there now. Finding the antibody says that the immune system has met it, now or in the past, or through a vaccine.</p>
+<p>Many tests use a <b>monoclonal antibody</b>. A single B cell clone is kept growing in the lab, and all of its antibodies are identical. That keeps each batch the same.</p>
+
+<h2>ELISA: color where something stuck</h2>
+<p>In an <b>ELISA</b>, one partner is fixed to the bottom of a plastic well. The sample goes in, and the matching partner sticks. Everything else is washed away. Then an antibody joined to an enzyme is added and washed again. Last comes a colorless substance that the enzyme turns into a colored one.</p>
+<figure id="fig-elisa" data-fig="immunoassays-two-elisas"><figcaption>Left: an indirect ELISA finds antibody. Right: a sandwich ELISA finds antigen.</figcaption></figure>
+<p>Every wash matters. Color should mean "bound", and loose enzyme would color every well. That is why each plate carries a negative control, which should stay pale, and a positive control, which should turn dark.</p>
+
+<h2>Other formats</h2>
+<table class="compare">
+<thead><tr><th>Test</th><th>What you see</th><th>Used for</th></tr></thead>
+<tbody>
+<tr><th>Lateral flow test</th><td>A colored line on paper in minutes</td><td>COVID-19, influenza and pregnancy tests</td></tr>
+<tr><th>Agglutination</th><td>Cells or beads clump</td><td>Blood types, some bacteria</td></tr>
+<tr><th>Fluorescent antibody</th><td>Glowing microbes under a microscope</td><td>Rabies in animal brain tissue</td></tr>
+<tr><th>Western blot</th><td>Bands: proteins are first sorted by size</td><td>Research, and as a second step for a few infections</td></tr>
+</tbody>
+</table>
+<p>A <b>lateral flow test</b> has two lines. The control line shows that the liquid has run properly. The test line shows the target. Without a control line the result does not count, whatever the test line does.</p>
+
+<h2>Titer: how much antibody?</h2>
+<p>Dilute a serum by two, again and again, and test each step. The <b>antibody titer</b> is the last dilution that is still positive.</p>
+<div class="worked">
+<p><b>Worked problem: old or new?</b> A patient's serum is positive up to 1 in 40 on day 2 of an illness and up to 1 in 640 on day 20. What does this show?</p>
+<p><b>1. Fold rise:</b> $\frac{640}{40} = 16$ times.</p>
+<p><b>2. In steps:</b> 40, 80, 160, 320, 640 is four doublings.</p>
+<p><b>3. Read it.</b> Labs usually ask for a rise of at least 4 times, or two steps, because one step can be an accident of pipetting. Sixteen times is clear: the infection is recent.</p>
+</div>
+<p>A single titer is harder to read, since antibody can last for years. IgM helps. It comes first and usually fades, so it hints at a recent infection.</p>
+
+<h2>How good is the test?</h2>
+<p><b>Diagnostic sensitivity</b> is the share of people with the infection who test positive. <b>Diagnostic specificity</b> is the share of people without it who test negative. Both belong to the test. The question a patient asks is another one: "My test is positive. Am I infected?" The answer is the <b>positive predictive value</b>, the share of positive results that are right.</p>
+<div class="worked">
+<p><b>Worked problem: build the table.</b> A test has a sensitivity of 90% and a specificity of 95%. It is used on 2,000 people, and 5% of them are infected. What share of the positive results is right?</p>
+<p><b>1. Split the group.</b> 5% of 2,000 is 100 infected, and 1,900 are not.</p>
+<p><b>2. True positives.</b> $0.90 \times 100 = 90$.</p>
+<p><b>3. False positives.</b> 5% of the 1,900: $0.05 \times 1900 = 95$.</p>
+<p><b>4. Share that is right.</b> $\frac{90}{90 + 95} = 49\%$.</p>
+<p>A good test, and still half of the positive results are wrong. The people without the infection are so many that a small error among them adds up.</p>
+</div>
+<figure id="fig-ppv" data-fig="immunoassays-false-positives"><figcaption>One percent infected. Count the red dots and the orange squares.</figcaption></figure>
+<p>This is why screening is done in steps. For HIV, labs in the United States start with a very sensitive test that looks for antibodies and for a viral protein. A positive result is checked with a second test that tells HIV-1 from HIV-2 antibodies, and if the two disagree, a test for viral RNA decides. The Western blot, once the standard second step, is no longer recommended for this (CDC, since 2014).</p>
+
+<h2>The window period</h2>
+<p>Antibodies need one to several weeks to appear. A person tested too early can be infected and still test negative. That gap is the window period. Tests for antigen or RNA make it shorter, because the microbe is there before the antibodies are.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Dividing by the wrong total.</b> Sensitivity: divide by all the infected. Specificity: divide by all who are not.</li>
+<li><b>Taking the first negative dilution as the titer.</b> Take the last positive one.</li>
+<li><b>"Antibody positive means ill now."</b> It means that the body has met the antigen.</li>
+<li><b>Trusting a strip without its control line.</b></li>
+</ul>

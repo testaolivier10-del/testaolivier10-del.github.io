@@ -1,0 +1,679 @@
+{
+ "stimuli": {
+  "immunoassays-s1": {
+   "kind": "quantitative",
+   "title": "Reading a plate",
+   "text": "A lab tests three patients for antibodies against a virus. Viral protein is fixed to the wells. Serum is added and washed off. Then comes an antibody against human IgG with an enzyme joined to it, another wash, and the substance that turns yellow. A sample is positive if its reading is above the cutoff, which here is the reading of the negative control plus 0.20.",
+   "invented": true,
+   "table": {
+    "caption": "Color in each well (invented data for practice)",
+    "cols": [
+     "Well",
+     "Reading"
+    ],
+    "rows": [
+     [
+      "Negative control serum",
+      "0.10"
+     ],
+     [
+      "Positive control serum",
+      "1.80"
+     ],
+     [
+      "Patient W",
+      "1.45"
+     ],
+     [
+      "Patient X",
+      "0.14"
+     ],
+     [
+      "Patient Y",
+      "0.42"
+     ]
+    ]
+   }
+  },
+  "immunoassays-s2": {
+   "kind": "quantitative",
+   "title": "Two samples, three weeks apart",
+   "text": "Serum is diluted in steps of two, and each dilution is mixed with killed bacteria. A plus sign means that the bacteria clump. Each patient gave a sample on day 3 of a fever and another on day 24.",
+   "invented": true,
+   "table": {
+    "caption": "Clumping of bacteria (invented data for practice)",
+    "cols": [
+     "Serum",
+     "1 in 20",
+     "1 in 40",
+     "1 in 80",
+     "1 in 160",
+     "1 in 320",
+     "1 in 640"
+    ],
+    "rows": [
+     [
+      "Patient M, day 3",
+      "+",
+      "−",
+      "−",
+      "−",
+      "−",
+      "−"
+     ],
+     [
+      "Patient M, day 24",
+      "+",
+      "+",
+      "+",
+      "+",
+      "+",
+      "−"
+     ],
+     [
+      "Patient N, day 3",
+      "+",
+      "+",
+      "+",
+      "+",
+      "−",
+      "−"
+     ],
+     [
+      "Patient N, day 24",
+      "+",
+      "+",
+      "+",
+      "+",
+      "−",
+      "−"
+     ]
+    ]
+   }
+  },
+  "immunoassays-s3": {
+   "kind": "quantitative",
+   "title": "How good is the quick test?",
+   "text": "A quick test for a virus is tried on 500 people. A reliable lab method shows who is really infected.",
+   "invented": true,
+   "table": {
+    "caption": "Quick test against the lab method (invented data for practice)",
+    "cols": [
+     "",
+     "Infected",
+     "Not infected"
+    ],
+    "rows": [
+     [
+      "Quick test positive",
+      "80",
+      "8"
+     ],
+     [
+      "Quick test negative",
+      "20",
+      "392"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-immunoassays-1",
+   "unit": "adaptive-immunity",
+   "topic": "immunoassays",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What gives the signal in an ELISA?",
+   "options": [
+    "An enzyme that turns a colorless substance into a colored one",
+    "The antigen, which is brightly colored in most viruses",
+    "Red blood cells that clump together",
+    "DNA from the microbe that is copied over and over again"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "One enzyme makes many colored molecules, so even a little target gives a clear signal.",
+    "options": [
+     "Right: the enzyme is joined to an antibody, so color shows where that antibody stayed.",
+     "Most antigens have no color.",
+     "That is an agglutination test.",
+     "That is PCR, which looks for genes and not for proteins."
+    ]
+   }
+  },
+  {
+   "id": "mbi-immunoassays-2",
+   "unit": "adaptive-immunity",
+   "topic": "immunoassays",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the cutoff?",
+   "stimulus": "immunoassays-s1",
+   "why": {
+    "correct": "$0.10 + 0.20 = 0.30$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      0.1,
+      0.2
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "value": 0.2,
+      "why": "Add the reading of the negative control, 0.10."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-immunoassays-3",
+   "unit": "adaptive-immunity",
+   "topic": "immunoassays",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which patients have antibodies against the virus, according to this plate?",
+   "stimulus": "immunoassays-s1",
+   "options": [
+    "Patient W alone",
+    "Patients W, X and Y",
+    "Patients W and Y",
+    "Patient X alone"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Read each well against the cutoff, not against the positive control.",
+    "options": [
+     "Patient Y reads 0.42, which is also above the cutoff of 0.30.",
+     "Patient X reads 0.14, which is below 0.30.",
+     "Right: 1.45 and 0.42 are above 0.30, and 0.14 is not.",
+     "X has the lowest reading of the three."
+    ]
+   }
+  },
+  {
+   "id": "mbi-immunoassays-4",
+   "unit": "adaptive-immunity",
+   "topic": "immunoassays",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A technician forgets the wash after adding the enzyme-linked antibody. What will the plate look like?",
+   "stimulus": "immunoassays-s1",
+   "options": [
+    "No color anywhere",
+    "Color in every well, even the negative control",
+    "Color in the positive control and nowhere else",
+    "Normal results, because washing is for looks"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "After a wash, what stays is what was bound.",
+    "options": [
+     "The enzyme is there, so color will form.",
+     "Right: loose enzyme stays in all the wells and makes color without any target.",
+     "The leftover enzyme does not care which serum was in the well.",
+     "Washing is what makes the color mean something."
+    ]
+   }
+  },
+  {
+   "id": "mbi-immunoassays-5",
+   "unit": "adaptive-immunity",
+   "topic": "immunoassays",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which result would tell the technician that this plate cannot be trusted?",
+   "stimulus": "immunoassays-s1",
+   "options": [
+    "Patient X reads lower than patient Y",
+    "The positive control reads higher than the patients",
+    "Patient W reads almost as high as the positive control",
+    "The negative control reads 1.60"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Controls come first. If they fail, the other wells mean nothing.",
+    "options": [
+     "Patients differ. That is what the test is for.",
+     "A strong positive control is fine.",
+     "That is a strong positive result.",
+     "Right: a serum without the antibody should give almost no color, so something went wrong."
+    ]
+   }
+  },
+  {
+   "id": "mbi-immunoassays-6",
+   "unit": "adaptive-immunity",
+   "topic": "immunoassays",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is patient M's antibody titer on day 24? Give the number after \"1 in\".",
+   "stimulus": "immunoassays-s2",
+   "why": {
+    "correct": "The last dilution that still clumps is 1 in 320."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      20,
+      {
+       "fn": "pow",
+       "args": [
+        2,
+        4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 640,
+      "why": "At 1 in 640 there is no clumping. Take the last dilution that is positive."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-immunoassays-7",
+   "unit": "adaptive-immunity",
+   "topic": "immunoassays",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor did patient M's titer rise?",
+   "stimulus": "immunoassays-s2",
+   "why": {
+    "correct": "From 1 in 20 to 1 in 320: $\\frac{320}{20} = 16$ times, or four doublings."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fold",
+     "args": [
+      320,
+      20
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "That is the number of doubling steps. Four doublings multiply by 16."
+     },
+     {
+      "value": 300,
+      "why": "That is a difference. Divide the two."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-immunoassays-8",
+   "unit": "adaptive-immunity",
+   "topic": "immunoassays",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Whose fever is more likely to come from these bacteria?",
+   "stimulus": "immunoassays-s2",
+   "options": [
+    "Patient M, whose titer rose",
+    "Patient N, whose titer was higher at first",
+    "Both, because both have antibody",
+    "Neither, because titers say nothing about timing"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Take two samples and look for the change.",
+    "options": [
+     "Right: a rise of 4 times or more between two samples points to a current or recent infection.",
+     "A steady titer of 160 can be left over from an infection long ago.",
+     "Having antibody shows a meeting at some time. The change shows when.",
+     "A single one says little. A pair says a lot."
+    ]
+   }
+  },
+  {
+   "id": "mbi-immunoassays-9",
+   "unit": "adaptive-immunity",
+   "topic": "immunoassays",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Patient M's doctor has just the sample from day 3 and wants to know whether the infection is recent. Which extra test on that sample helps most?",
+   "stimulus": "immunoassays-s2",
+   "options": [
+    "Total IgG against many microbes",
+    "IgM against these bacteria",
+    "IgE against pollen",
+    "The number of red blood cells"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "IgM suggests recent. IgG alone suggests past. A few people keep IgM for a long time, so labs confirm.",
+    "options": [
+     "That would not single out these bacteria.",
+     "Right: IgM comes first in a new infection and fades within weeks to months.",
+     "That belongs to allergy.",
+     "It does not tell which microbe is present."
+    ]
+   }
+  },
+  {
+   "id": "mbi-immunoassays-10",
+   "unit": "adaptive-immunity",
+   "topic": "immunoassays",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the diagnostic sensitivity of the quick test, in percent?",
+   "stimulus": "immunoassays-s3",
+   "why": {
+    "correct": "Of 100 infected people, 80 tested positive: 80%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      80,
+      {
+       "fn": "add",
+       "args": [
+        80,
+        20
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        80,
+        88
+       ]
+      },
+      "why": "You divided by all the positive results. Sensitivity looks at the infected people, 80 + 20."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-immunoassays-11",
+   "unit": "adaptive-immunity",
+   "topic": "immunoassays",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is its diagnostic specificity, in percent?",
+   "stimulus": "immunoassays-s3",
+   "why": {
+    "correct": "Of 400 people who were not infected, 392 tested negative: 98%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      392,
+      {
+       "fn": "add",
+       "args": [
+        8,
+        392
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is the share of false positives. Specificity is the rest."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        392,
+        412
+       ]
+      },
+      "why": "You divided by all the negative results. Specificity looks at the people who are not infected, 8 + 392."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-immunoassays-12",
+   "unit": "adaptive-immunity",
+   "topic": "immunoassays",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The same test is used in a town where 1% of people are infected. Of 10,000 people tested, 100 are infected and 9,900 are not. Write the setup for the fraction of positive results that are right. Then give the number as a decimal.",
+   "stimulus": "immunoassays-s3",
+   "why": {
+    "correct": "True positives: 80. False positives: 2% of 9,900 = 198. So $\\frac{80}{80 + 198} = 0.29$. More than two thirds of the positive results are wrong."
+   },
+   "setup": {
+    "answer": "(0.80 * 100) / (0.80 * 100 + 0.02 * 9900)",
+    "mistakes": [
+     {
+      "expr": "(0.80 * 100) / (0.80 * 100 + 0.98 * 9900)",
+      "why": "You used the specificity. The false positives are the other 2% of the people who are not infected."
+     },
+     {
+      "expr": "(0.80 * 100) / (0.80 * 100 + 0.02 * 100)",
+      "why": "The 2% applies to the 9,900 people who are not infected."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         0.8,
+         100
+        ]
+       },
+       {
+        "fn": "add",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           0.8,
+           100
+          ]
+         },
+         {
+          "fn": "mul",
+          "args": [
+           0.02,
+           9900
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.006
+    }
+   }
+  },
+  {
+   "id": "mbi-immunoassays-13",
+   "unit": "adaptive-immunity",
+   "topic": "immunoassays",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The test did not change. Why are so many positive results wrong in the town?",
+   "stimulus": "immunoassays-s3",
+   "options": [
+    "The test loses sensitivity when more people take it",
+    "The virus in the town is a different strain",
+    "So few are infected that small errors among the rest win",
+    "The quick test also finds infections from many weeks ago"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A positive result means more where the infection is common. Where it is rare, confirm it with a second method.",
+    "options": [
+     "Sensitivity is still 80%.",
+     "Nothing says so, and the numbers follow without it.",
+     "Right: 2% of a huge group is more than 80% of a tiny one.",
+     "Then there would be more positives, but the numbers here do not need that."
+    ]
+   }
+  },
+  {
+   "id": "mbi-immunoassays-14",
+   "unit": "adaptive-immunity",
+   "topic": "immunoassays",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "To find a viral protein, a test uses two antibodies: one fixed to the plate and one with an enzyme. Why must they usually bind different epitopes?",
+   "options": [
+    "Two antibodies of the same clone would bind to each other and be lost",
+    "The enzyme works on one epitope and not on the other",
+    "The plate holds two kinds of protein",
+    "The first covers its epitope, so the second needs a free one"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is why it is called a sandwich ELISA.",
+    "options": [
+     "Identical antibodies ignore each other.",
+     "The enzyme acts on the color substance.",
+     "The plate holds one kind of antibody.",
+     "Right: the protein is held between the two, like the filling of a sandwich."
+    ]
+   }
+  },
+  {
+   "id": "mbi-immunoassays-15",
+   "unit": "adaptive-immunity",
+   "topic": "immunoassays",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person was exposed to HIV 5 days ago. A test for antibodies is negative. What does this show?",
+   "options": [
+    "The person was not infected",
+    "Nothing yet, because antibodies take weeks to appear",
+    "The person is immune to HIV",
+    "The test has a low specificity"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The gap between infection and the first positive test is the window period. Tests that also look for viral protein or RNA shorten it.",
+    "options": [
+     "It is too early to tell.",
+     "Right: a test cannot find what the body has not made. The person should be tested again later.",
+     "A missing antibody does not mean immunity.",
+     "Specificity is about people who are not infected and test positive."
+    ]
+   }
+  },
+  {
+   "id": "mbi-immunoassays-16",
+   "unit": "adaptive-immunity",
+   "topic": "immunoassays",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these questions could an immunoassay answer? Select all that apply.",
+   "options": [
+    "Is there influenza protein in this swab?",
+    "Which resistance gene does this bacterium carry?",
+    "What is the generation time of this strain?",
+    "Has this person made antibodies against hepatitis B virus?"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "An immunoassay finds an antigen or an antibody. It does not read genes.",
+    "options": [
+     "Right: a fixed antibody can catch the protein.",
+     "Not right: that is a question about DNA.",
+     "Not right: that takes counts over time.",
+     "Right: a fixed viral protein can catch the antibodies."
+    ]
+   }
+  },
+  {
+   "id": "mbi-immunoassays-17",
+   "unit": "adaptive-immunity",
+   "topic": "immunoassays",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why are monoclonal antibodies so useful in tests? Select all that apply.",
+   "options": [
+    "They bind many epitopes of many proteins",
+    "They are made by the patient during the test",
+    "They come from one clone, so each batch binds the same epitope",
+    "They work without any wash steps in an ELISA"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "One clone, one target, and a supply that does not run out.",
+    "options": [
+     "Not right: each binds one epitope.",
+     "Not right: they are made in the lab beforehand.",
+     "Right: that keeps the test the same from year to year.",
+     "Not right: loose antibody still has to be removed."
+    ]
+   }
+  }
+ ]
+}

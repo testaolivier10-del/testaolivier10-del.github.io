@@ -1,0 +1,71 @@
+{
+ "topic": "immunoassays",
+ "hook": "A line on a paper strip can tell you in 15 minutes whether a virus is in your nose. The strip works because an antibody that binds one shape can be fixed to paper and used as a hook.",
+ "prereq": [
+  {
+   "q": "What decides which antigen an antibody binds?",
+   "options": [
+    "Its variable region",
+    "Its constant region",
+    "The number of units it has"
+   ],
+   "correct": 0,
+   "why": "That exact fit is what every test in this topic relies on.",
+   "review": "antibodies"
+  },
+  {
+   "q": "Which class of antibody appears first in a new infection?",
+   "options": [
+    "IgM",
+    "IgG",
+    "IgE"
+   ],
+   "correct": 0,
+   "why": "So finding IgM is a hint that an infection is recent.",
+   "review": "immune-memory"
+  }
+ ],
+ "figure": {
+  "figure": "immunoassays-two-elisas",
+  "caption": "Fix one partner to the plate, and catch the other."
+ },
+ "chain": [
+  {
+   "cause": "One partner is fixed to a surface",
+   "effect": "the matching antigen or antibody in the sample sticks to it"
+  },
+  {
+   "cause": "A wash removes what did not stick",
+   "effect": "whatever is left was bound"
+  },
+  {
+   "cause": "An antibody with an enzyme binds, and the extra is washed away",
+   "effect": "color forms where the target is"
+  },
+  {
+   "cause": "The reading is compared with controls",
+   "effect": "the sample is called positive or negative"
+  }
+ ],
+ "ideas": [
+  "To find antibody, fix the antigen. To find antigen, fix an antibody.",
+  "A titer is the last dilution that is still positive. A rise of 4 times or more points to a recent infection.",
+  "Sensitivity looks at people with the infection. Specificity looks at people without it.",
+  "A positive result is less trustworthy where the infection is rare, so confirm it with another method."
+ ],
+ "misconception": {
+  "wrong": "A test with 98% specificity gives a right answer in 98% of its positive results.",
+  "right": "Specificity is about people without the infection. How many positives are right also depends on how common the infection is, and it can be under 30%."
+ },
+ "check": [
+  "mbi-immunoassays-1",
+  "mbi-immunoassays-2",
+  "mbi-immunoassays-3",
+  "mbi-immunoassays-6",
+  "mbi-immunoassays-7",
+  "mbi-immunoassays-11",
+  "mbi-immunoassays-12",
+  "mbi-immunoassays-15"
+ ],
+ "summary": "Immunoassays use the fit between antibody and antigen. In an ELISA one partner is fixed to a plate, and an enzyme makes color where the other has stuck. Titers measure the amount of antibody, and a rise shows a recent infection. Sensitivity and specificity describe the test. How far to trust a positive result also depends on how common the infection is."
+}
