@@ -1,0 +1,713 @@
+{
+ "stimuli": {
+  "bacterial-respiration-s1": {
+   "kind": "quantitative",
+   "title": "One bacterium, four acceptors",
+   "text": "A soil bacterium gets lactate as food and one possible electron acceptor. NADH carries the electrons to the chain. The potential of NAD<sup>+</sup>/NADH is −0.32 V.",
+   "invented": true,
+   "table": {
+    "caption": "Growth on lactate (standard potentials at pH 7; growth values (invented data for practice)",
+    "cols": [
+     "Acceptor added",
+     "Reduction potential (V)",
+     "Dry cells formed (mg per mmol lactate)"
+    ],
+    "rows": [
+     [
+      "Oxygen",
+      "+0.82",
+      "21"
+     ],
+     [
+      "Nitrate",
+      "+0.42",
+      "14"
+     ],
+     [
+      "Fumarate",
+      "+0.03",
+      "6"
+     ],
+     [
+      "None",
+      "none",
+      "0"
+     ]
+    ]
+   }
+  },
+  "bacterial-respiration-s2": {
+   "kind": "quantitative",
+   "title": "Counting protons",
+   "text": "A different bacterium is studied with oxygen and with nitrate. Its ATP synthase makes 1 ATP for every 4 protons that come back in.",
+   "invented": true,
+   "table": {
+    "caption": "Protons moved by the chain (invented data for practice)",
+    "cols": [
+     "Acceptor",
+     "Protons moved out per NADH"
+    ],
+    "rows": [
+     [
+      "Oxygen",
+      "10"
+     ],
+     [
+      "Nitrate",
+      "6"
+     ]
+    ]
+   }
+  },
+  "bacterial-respiration-s3": {
+   "kind": "quantitative",
+   "title": "Mud in a closed bottle",
+   "text": "Lake mud full of dead leaves is sealed in a bottle with lake water. The water is tested for 20 days. All values are in µmol per liter.",
+   "invented": true,
+   "table": {
+    "caption": "Dissolved substances over time (invented data for practice)",
+    "cols": [
+     "Day",
+     "Oxygen",
+     "Nitrate",
+     "Sulfate",
+     "Methane"
+    ],
+    "rows": [
+     [
+      "0",
+      "240",
+      "300",
+      "600",
+      "0"
+     ],
+     [
+      "2",
+      "0",
+      "300",
+      "600",
+      "0"
+     ],
+     [
+      "6",
+      "0",
+      "0",
+      "600",
+      "0"
+     ],
+     [
+      "12",
+      "0",
+      "0",
+      "180",
+      "0"
+     ],
+     [
+      "20",
+      "0",
+      "0",
+      "0",
+      "150"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-bacterial-respiration-1",
+   "unit": "microbial-metabolism",
+   "topic": "bacterial-respiration",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes respiration anaerobic?",
+   "options": [
+    "The cells make no ATP from it",
+    "The last electron acceptor is not oxygen",
+    "It has no electron transport chain",
+    "It takes place outside of the cell membrane"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Respiration means an electron transport chain with an acceptor at its end. The acceptor decides whether it is aerobic or anaerobic.",
+    "options": [
+     "Anaerobic respiration does make ATP, usually less than with oxygen.",
+     "Right: nitrate, sulfate and fumarate are examples. The chain itself still runs.",
+     "It has one. That is what makes it respiration.",
+     "The chain sits in the cell membrane, as in aerobic respiration."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-respiration-2",
+   "unit": "microbial-metabolism",
+   "topic": "bacterial-respiration",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many volts do electrons fall from NADH to nitrate?",
+   "stimulus": "bacterial-respiration-s1",
+   "why": {
+    "correct": "Subtract the starting potential from the final one: 0.42 − (−0.32) = 0.74 V."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      0.42,
+      -0.32
+     ]
+    },
+    "prob": false,
+    "unit": "V",
+    "askUnit": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.1,
+      "why": "You added −0.32 to 0.42. Subtracting a negative number adds it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-respiration-3",
+   "unit": "microbial-metabolism",
+   "topic": "bacterial-respiration",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two electrons go from one NADH to oxygen. Write the setup for the standard free energy change in kJ/mol, using $\\Delta G = -nF \\Delta E$ and F = 96.5 kJ per volt per mole. Then give the number.",
+   "stimulus": "bacterial-respiration-s1",
+   "why": {
+    "correct": "$\\Delta E = 0.82 - (-0.32) = 1.14$ V, so $\\Delta G = -2 \\times 96.5 \\times 1.14 = -220$ kJ/mol."
+   },
+   "setup": {
+    "answer": "-2 * 96.5 * (0.82 + 0.32)",
+    "mistakes": [
+     {
+      "expr": "-2 * 96.5 * (0.82 - 0.32)",
+      "why": "The potential of NADH is −0.32 V. Subtracting a negative number adds it, so the difference is 1.14 V."
+     },
+     {
+      "expr": "-1 * 96.5 * (0.82 + 0.32)",
+      "why": "NADH gives two electrons, so n is 2."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "redoxDG",
+      "args": [
+       2,
+       1.14
+      ]
+     },
+     "prob": false,
+     "tol": 1
+    }
+   }
+  },
+  {
+   "id": "mbi-bacterial-respiration-4",
+   "unit": "microbial-metabolism",
+   "topic": "bacterial-respiration",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the bacterium form fewer cells with fumarate than with oxygen?",
+   "stimulus": "bacterial-respiration-s1",
+   "options": [
+    "Fumarate enters the cell and blocks its growth",
+    "Fumarate gives the cells fewer electrons to use",
+    "Electrons fall a smaller distance to fumarate",
+    "Lactate is broken down when oxygen is there, but not without it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A smaller drop in potential means less energy per electron, less ATP and fewer cells.",
+    "options": [
+     "The cells grow with fumarate. They grow less.",
+     "The electrons come from lactate. Fumarate takes them.",
+     "Right: 0.35 V in place of 1.14 V, so less energy is released for making ATP.",
+     "It is broken down here. Growth with nitrate and fumarate shows it."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-respiration-5",
+   "unit": "microbial-metabolism",
+   "topic": "bacterial-respiration",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the tube with no acceptor show?",
+   "stimulus": "bacterial-respiration-s1",
+   "options": [
+    "Growth on lactate needs an acceptor",
+    "Lactate is poisonous when it is given alone",
+    "The cells in this tube made ATP but did not divide",
+    "Oxygen had probably leaked into that tube"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "An electron acceptor is as necessary as food. Without it the electron carriers stay full.",
+    "options": [
+     "Right: with nowhere to put its electrons, the chain stops and NAD<sup>+</sup> runs out.",
+     "The same lactate feeds the cells in the other three tubes.",
+     "Nothing in the table shows ATP. Without an acceptor the chain cannot run.",
+     "Oxygen would have allowed growth, and there was none."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-respiration-6",
+   "unit": "microbial-metabolism",
+   "topic": "bacterial-respiration",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Sulfate has a potential of about −0.22 V. If this bacterium could use it, about how much growth would you expect?",
+   "stimulus": "bacterial-respiration-s1",
+   "options": [
+    "More than with oxygen, because sulfate holds four oxygen atoms",
+    "About as much as with nitrate",
+    "Between fumarate and nitrate",
+    "Less than with fumarate"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The drop is −0.22 − (−0.32) = 0.10 V, smaller than for fumarate. Real sulfate users do grow slowly.",
+    "options": [
+     "What counts is the pull on electrons, not the number of oxygen atoms.",
+     "Nitrate sits at +0.42 V, far from −0.22 V.",
+     "That would need a potential between +0.03 and +0.42 V.",
+     "Right: electrons would fall only 0.10 V."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-respiration-7",
+   "unit": "microbial-metabolism",
+   "topic": "bacterial-respiration",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many ATP can be made for each NADH when nitrate is the acceptor?",
+   "stimulus": "bacterial-respiration-s2",
+   "why": {
+    "correct": "$\\frac{6}{4} = 1.5$ ATP. Halves are fine, because this is an average over many NADH."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      6,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        10,
+        4
+       ]
+      },
+      "why": "That is the value with oxygen. The nitrate row says 6 protons."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        4,
+        6
+       ]
+      },
+      "why": "Upside down: divide the protons moved out by the protons needed for one ATP."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-respiration-8",
+   "unit": "microbial-metabolism",
+   "topic": "bacterial-respiration",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many NADH must be used with nitrate to make as much ATP as 6 NADH give with oxygen?",
+   "stimulus": "bacterial-respiration-s2",
+   "why": {
+    "correct": "With oxygen, 6 × 10 = 60 protons move out. With nitrate each NADH moves 6, so $\\frac{60}{6} = 10$ NADH are needed."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        6,
+        10
+       ]
+      },
+      6
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          6,
+          6
+         ]
+        },
+        10
+       ]
+      },
+      "why": "You swapped the two acceptors. Nitrate moves fewer protons, so more NADH are needed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-respiration-9",
+   "unit": "microbial-metabolism",
+   "topic": "bacterial-respiration",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A chemical makes the cell membrane leaky to protons. Oxygen use goes on. What happens to ATP made by ATP synthase?",
+   "stimulus": "bacterial-respiration-s2",
+   "options": [
+    "It rises, because protons come back into the cell much faster",
+    "It falls, because protons come back without passing the enzyme",
+    "It stays the same, because the chain is still running",
+    "It stops, because the electrons have no acceptor left"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The proton gradient links the chain to ATP. Break the link and electrons flow without making ATP.",
+    "options": [
+     "They come back through the leak and miss the enzyme, so their energy is lost as heat.",
+     "Right: the chain still runs, but the gradient that drives ATP synthase is gone.",
+     "The chain does not make ATP itself. It builds the gradient that does.",
+     "Oxygen is still being used, so the electrons do have an acceptor."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-respiration-10",
+   "unit": "microbial-metabolism",
+   "topic": "bacterial-respiration",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The same leak also stops the cells from swimming. Why?",
+   "stimulus": "bacterial-respiration-s2",
+   "options": [
+    "Flagella are built from ATP synthase",
+    "Swimming cells need nitrate",
+    "The leak lets the flagella fall off",
+    "Protons flowing in turn the motor of a flagellum"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The proton gradient is a power supply with several users: ATP synthase, flagella and many transport proteins.",
+    "options": [
+     "They are separate machines, though both let protons through.",
+     "The acceptor is not the point. The gradient is lost with either one.",
+     "The flagella are still there. Their motors have stopped.",
+     "Right: in most bacteria the motor runs on the same gradient, without ATP."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-respiration-11",
+   "unit": "microbial-metabolism",
+   "topic": "bacterial-respiration",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "In what order did the microbes use the acceptors?",
+   "stimulus": "bacterial-respiration-s3",
+   "options": [
+    "Oxygen, nitrate, sulfate, then CO<sub>2</sub>",
+    "Sulfate, nitrate, oxygen, then CO<sub>2</sub>",
+    "Nitrate, oxygen, sulfate, then CO<sub>2</sub>",
+    "They used the four together, starting on day 0"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The order follows the reduction potentials, from the strongest pull to the weakest.",
+    "options": [
+     "Right: each one starts to fall when the one before it is gone. Methane, made from CO<sub>2</sub>, comes last.",
+     "Sulfate had not changed by day 6, and oxygen was gone by day 2.",
+     "Nitrate had not changed by day 2, when oxygen was already gone.",
+     "The table shows them falling one after another."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-respiration-12",
+   "unit": "microbial-metabolism",
+   "topic": "bacterial-respiration",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Each nitrate takes up 5 electrons as it is turned into nitrogen gas. How many µmol of electrons per liter did nitrate take up?",
+   "stimulus": "bacterial-respiration-s3",
+   "why": {
+    "correct": "$300 \\times 5 = 1500$ µmol of electrons per liter."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      300,
+      5
+     ]
+    },
+    "prob": false,
+    "unit": "µmol/L",
+    "askUnit": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "value": 300,
+      "why": "That is the nitrate itself. Each one takes 5 electrons."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-respiration-13",
+   "unit": "microbial-metabolism",
+   "topic": "bacterial-respiration",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What was the average rate of nitrate use between day 2 and day 6, in µmol per liter per day?",
+   "stimulus": "bacterial-respiration-s3",
+   "why": {
+    "correct": "$\\frac{300 - 0}{6 - 2} = 75$ µmol per liter per day."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      300,
+      {
+       "fn": "sub",
+       "args": [
+        6,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "µmol/L/day",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        300,
+        6
+       ]
+      },
+      "why": "Nitrate did not fall until day 2. Divide by the 4 days in which it fell."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-respiration-14",
+   "unit": "microbial-metabolism",
+   "topic": "bacterial-respiration",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose more nitrate is added on day 8. What would you expect for sulfate in the next days?",
+   "stimulus": "bacterial-respiration-s3",
+   "options": [
+    "It falls faster, because the mud holds more food",
+    "It rises, because nitrate turns into sulfate",
+    "Its use slows until the nitrate is gone",
+    "Nothing changes, because sulfate users ignore nitrate"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Whoever gets more energy from the food can take it first. That is why acceptors are used in order.",
+    "options": [
+     "Nitrate takes electrons. It is not food for these cells.",
+     "Nitrate holds nitrogen and sulfate holds sulfur. One cannot become the other.",
+     "Right: nitrate users get more energy from the same food and take most of it.",
+     "They compete for the same food, so nitrate users affect them."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-respiration-15",
+   "unit": "microbial-metabolism",
+   "topic": "bacterial-respiration",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the path of the electrons in an aerobic bacterium.",
+   "why": {
+    "correct": "Two electrons, two protons and half an O<sub>2</sub> make one water."
+   },
+   "specific": {
+    "frame": "Electrons from food reach the chain on ___. As they pass along the cell membrane, ___ are moved out. At the end, oxygen becomes ___.",
+    "slots": {
+     "a": {
+      "label": "Carrier",
+      "options": [
+       "NADH",
+       "ATP",
+       "glucose"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "ATP carries energy in its phosphates. It does not carry these electrons.",
+       "2": "Glucose is the food. NADH brings its electrons to the chain."
+      }
+     },
+     "b": {
+      "label": "What is moved",
+      "options": [
+       "protons",
+       "oxygen molecules"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Oxygen diffuses in by itself and waits at the end of the chain."
+      }
+     },
+     "c": {
+      "label": "Product",
+      "options": [
+       "water",
+       "carbon dioxide"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "CO<sub>2</sub> comes from the carbon of the food, in earlier steps."
+      }
+     }
+    },
+    "model": "Electrons from food reach the chain on NADH. As they pass along the cell membrane, protons are moved out. At the end, oxygen becomes water."
+   }
+  },
+  {
+   "id": "mbi-bacterial-respiration-16",
+   "unit": "microbial-metabolism",
+   "topic": "bacterial-respiration",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are true of respiration in both <i>E. coli</i> and your own cells? Select all that apply.",
+   "options": [
+    "Electrons pass along a chain in a membrane",
+    "The chain sits in mitochondria",
+    "Nitrate can replace oxygen at the end",
+    "A proton gradient drives ATP synthase"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "The principle is shared. The place and the choice of acceptors differ.",
+    "options": [
+     "Right: the cell membrane in <i>E. coli</i>, the inner mitochondrial membrane in you.",
+     "Not right: bacteria have none.",
+     "Not right: <i>E. coli</i> can do this, and your mitochondria cannot.",
+     "Right: the same principle and a closely related enzyme."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-respiration-17",
+   "unit": "microbial-metabolism",
+   "topic": "bacterial-respiration",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A bacterium turns nitrate into nitrite and grows on it with no oxygen. When oxygen is let in, nitrate use stops. What is the best explanation?",
+   "options": [
+    "Oxygen changes the nitrate into nitrogen gas",
+    "The cells switch to the acceptor that gives more energy",
+    "The cells die as soon as they meet oxygen",
+    "Nitrate works as an acceptor in the dark but not in light"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Oxygen gives the most energy per electron, so cells that can use it usually prefer it.",
+    "options": [
+     "Oxygen does not do that. The cells have stopped using the nitrate.",
+     "Right: many bacteria make the enzymes for nitrate only when oxygen is missing.",
+     "Some bacteria do, but this one could also use oxygen, and the question gives no sign of death.",
+     "Light has nothing to do with this chain."
+    ]
+   }
+  },
+  {
+   "id": "mbi-bacterial-respiration-18",
+   "unit": "microbial-metabolism",
+   "topic": "bacterial-respiration",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Black, foul-smelling mud holds bacteria that use sulfate as their acceptor. Where does the smell come from?",
+   "options": [
+    "Hydrogen sulfide, made when sulfate takes up electrons",
+    "Methane, made when sulfate takes up electrons",
+    "Nitrogen gas, made from the bacteria themselves",
+    "Carbon dioxide, made when the mud dries"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The product names the acceptor: sulfate becomes hydrogen sulfide.",
+    "options": [
+     "Right: it smells of rotten eggs, and with iron it forms black iron sulfide.",
+     "Methane holds carbon, not sulfur, and it has no smell.",
+     "Nitrogen gas has no smell. It comes from nitrate.",
+     "CO<sub>2</sub> has no smell at these amounts."
+    ]
+   }
+  }
+ ]
+}

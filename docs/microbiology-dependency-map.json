@@ -2493,6 +2493,81 @@
    ]
   },
   {
+   "id": "spontaneous-mutation",
+   "term": "spontaneous mutation",
+   "aliases": [],
+   "taughtIn": "bacterial-mutation",
+   "dependsOn": []
+  },
+  {
+   "id": "mutation-rate",
+   "term": "mutation rate",
+   "aliases": [],
+   "taughtIn": "bacterial-mutation",
+   "dependsOn": [
+    "spontaneous-mutation"
+   ]
+  },
+  {
+   "id": "mutant-frequency",
+   "term": "mutant frequency",
+   "aliases": [],
+   "taughtIn": "bacterial-mutation",
+   "dependsOn": [
+    "mutation-rate"
+   ]
+  },
+  {
+   "id": "auxotroph",
+   "term": "auxotroph",
+   "aliases": [
+    "auxotrophic"
+   ],
+   "taughtIn": "bacterial-mutation",
+   "dependsOn": [
+    "spontaneous-mutation"
+   ]
+  },
+  {
+   "id": "replica-plating",
+   "term": "replica plating",
+   "aliases": [
+    "replica plate"
+   ],
+   "taughtIn": "bacterial-mutation",
+   "dependsOn": []
+  },
+  {
+   "id": "fluctuation-test",
+   "term": "fluctuation test",
+   "aliases": [],
+   "taughtIn": "bacterial-mutation",
+   "dependsOn": [
+    "spontaneous-mutation"
+   ]
+  },
+  {
+   "id": "mutagen",
+   "term": "mutagen",
+   "aliases": [
+    "mutagenic"
+   ],
+   "taughtIn": "bacterial-mutation",
+   "dependsOn": [
+    "spontaneous-mutation"
+   ]
+  },
+  {
+   "id": "ames-test",
+   "term": "Ames test",
+   "aliases": [],
+   "taughtIn": "bacterial-mutation",
+   "dependsOn": [
+    "mutagen",
+    "auxotroph"
+   ]
+  },
+  {
    "id": "colonization",
    "term": "colonization",
    "aliases": [

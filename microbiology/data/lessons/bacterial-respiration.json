@@ -1,0 +1,71 @@
+{
+ "topic": "bacterial-respiration",
+ "hook": "Bottle some lake mud and seal it. The microbes inside breathe the oxygen, then the nitrate, then the sulfate, and at last they make methane. They never stopped respiring. They only changed what they breathe.",
+ "prereq": [
+  {
+   "q": "A microbe takes its energy from sugar. What does that make it?",
+   "options": [
+    "A chemotroph",
+    "A phototroph",
+    "An autotroph"
+   ],
+   "correct": 0,
+   "why": "Energy from chemicals means chemotroph. This topic shows how the energy is taken out.",
+   "review": "metabolic-diversity"
+  },
+  {
+   "q": "What lies between the outer membrane and the cell membrane of a gram-negative cell?",
+   "options": [
+    "The periplasm",
+    "The nucleoid",
+    "The capsule"
+   ],
+   "correct": 0,
+   "why": "Protons pushed out through the cell membrane arrive in the periplasm.",
+   "review": "bacterial-cell-walls"
+  }
+ ],
+ "figure": {
+  "figure": "bacterial-respiration-chain",
+  "caption": "Follow the electrons from NADH to the acceptor, and the protons out and back in."
+ },
+ "chain": [
+  {
+   "cause": "Food is broken down and gives its electrons to NADH",
+   "effect": "NADH brings them to the cell membrane"
+  },
+  {
+   "cause": "Electrons pass along the chain",
+   "effect": "protons are moved out of the cell"
+  },
+  {
+   "cause": "Protons are more concentrated outside",
+   "effect": "they flow back in through ATP synthase, and ATP is made"
+  },
+  {
+   "cause": "An acceptor takes the electrons at the end",
+   "effect": "NADH becomes NAD<sup>+</sup> again, and the chain can go on"
+  }
+ ],
+ "ideas": [
+  "Respiration has a chain and an acceptor at its end. Aerobic: the acceptor is oxygen. Anaerobic: it is something else.",
+  "The bigger the drop in potential from NADH to the acceptor, the more energy: $\\Delta G = -nF \\Delta E$.",
+  "Oxygen gives the most, then nitrate, then fumarate, and sulfate gives little.",
+  "The proton gradient is the link between the chain and ATP. It also turns flagella and drives transport."
+ ],
+ "misconception": {
+  "wrong": "Anaerobic respiration means living without an electron transport chain.",
+  "right": "It uses a chain and a proton gradient. Only the substance at the end is different."
+ },
+ "check": [
+  "mbi-bacterial-respiration-1",
+  "mbi-bacterial-respiration-2",
+  "mbi-bacterial-respiration-3",
+  "mbi-bacterial-respiration-4",
+  "mbi-bacterial-respiration-6",
+  "mbi-bacterial-respiration-8",
+  "mbi-bacterial-respiration-10",
+  "mbi-bacterial-respiration-15"
+ ],
+ "summary": "In respiration, NADH gives electrons to a chain in the cell membrane. The chain moves protons out, and their return through ATP synthase makes ATP. In aerobic respiration oxygen takes the electrons at the end. In anaerobic respiration nitrate, fumarate, sulfate or another substance does. The larger the drop in reduction potential, the more energy a cell can store, which is why oxygen gives the best growth."
+}
