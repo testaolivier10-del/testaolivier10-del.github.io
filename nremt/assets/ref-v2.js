@@ -338,7 +338,9 @@
         var held = { r: [[150, 300], [178, 312], [186, 318]], l: [[330, 300], [302, s.arm ? 390 : 312], [294, s.arm ? 404 : 318]] };
         var F = figAt('female-front', cx, cy, 240, 300, k, { top: '#4F7FB5', bot: '#3E4F66', hair: ['#9A948E', true], noArms: true, arms: arms(held, '#4F7FB5', true) });
         Fg = F;
-        var M = F.M, droop = s.face ? '<path class="rc2-droop" d="M' + f1(M.hx - 10) + ' ' + f1(M.mouthY - 1) + 'Q' + f1(M.hx + 2) + ' ' + f1(M.mouthY + 3) + ' ' + f1(M.hx + 11) + ' ' + f1(M.mouthY + 8) + '"/>' : '<path class="rc2-smile" d="M' + f1(M.hx - 11) + ' ' + f1(M.mouthY - 2) + 'Q' + f1(M.hx) + ' ' + f1(M.mouthY + 6) + ' ' + f1(M.hx + 11) + ' ' + f1(M.mouthY - 2) + '"/>';
+        var M = F.M, LIP = s.face ? ['M227 118Q234 115 240 118Q247 121 253 130Q246 128 240 125Q233 121 227 118Z', 'M227 118Q234 121 240 125Q246 128 253 130Q246 135 239 131Q231 127 227 118Z'] : ['M225 116Q233 116 238 117Q240 118 242 117Q247 116 255 116Q248 121 240 121Q232 121 225 116Z', 'M225 116Q232 121 240 121Q248 121 255 116Q250 128 240 128.5Q230 128 225 116Z'];
+        // the mouth over a patch of skin, so the picture's own resting lips never show behind a droop
+        var droop = '<ellipse cx="240" cy="122" rx="19" ry="11" fill="#F1C4A4"/><path class="' + (s.face ? 'rc2-droop' : 'rc2-smile') + '" d="' + LIP[0] + '" style="fill:#C06B5E;stroke:#8E4238;stroke-width:.8"/><path d="' + LIP[1] + '" fill="#D58576" stroke="#8E4238" stroke-width=".8"/>' + (s.face ? '<path d="M255 104Q258 114 256 126" fill="none" stroke="#B9785C" stroke-width="1.6" stroke-linecap="round" opacity=".6"/>' : '<path d="M221 110Q218 116 221 121M259 110Q262 116 259 121" fill="none" stroke="#B9785C" stroke-width="1.6" stroke-linecap="round" opacity=".6"/>');
         var F2 = figAt('female-front', cx, cy, 240, 300, k, { top: '#4F7FB5', bot: '#3E4F66', hair: ['#9A948E', true], noArms: true, arms: arms(held, '#4F7FB5', true), over: '<g class="rc2-mouth">' + droop + '</g>' });
         gFig.innerHTML = F2.svg;
         var fig = gFig.querySelector('.rc2-pt'); fig.setAttribute('data-eyes', 'closed'); fig.classList.add('is-nomouth');

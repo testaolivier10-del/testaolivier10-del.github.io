@@ -494,12 +494,6 @@
 
     build:function(P){
       var o = P.over, u = P.uid;
-      // a face, lightly: closed lids, the nose's shadow, lips (the figure is a faceless mannequin)
-      var face = el('g', { opacity:0.8 }, o);
-      el('path', { d:'M216 80 Q224 84 232 80 M248 80 Q256 84 264 80', stroke:'#a8705a', 'stroke-width':1.6, fill:'none', 'stroke-linecap':'round' }, face);
-      el('path', { d:'M240 86 Q236 100 234 106 Q240 110 246 106', stroke:'#c08a70', 'stroke-width':1.6, fill:'none', 'stroke-linecap':'round' }, face);
-      el('ellipse', { cx:240, cy:105, rx:8, ry:3.5, fill:'#b98068', opacity:0.35, filter:'url(#' + u + 'Soft)' }, face);
-      el('path', { d:'M229 123 Q240 119 251 123 Q240 128 229 123 Z', fill:'#c7826e', opacity:0.75 }, face);
       // the chest rising: the upper trunk lit from inside on each breath
       // the chest rising: a soft swell of light over the upper chest, both sides together
       P.rise = el('g', { opacity:0, class:'sp-rise', 'clip-path':'url(#' + u + 'Body)' }, o);
@@ -1732,9 +1726,9 @@
     this.under = el('g', {}, this.world);
     this.skinLayer = el('g', {}, this.world);
     if(!parts){
-      el('path', { d:f.outline, fill:'#1d241f', opacity:0.22, transform:'translate(5 8)', filter:'url(#' + this.uid + 'Soft)' }, this.shadowLayer);
+      el('path', { d:f.outline + (f.ends || ''), fill:'#1d241f', opacity:0.22, transform:'translate(5 8)', filter:'url(#' + this.uid + 'Soft)' }, this.shadowLayer);
       // clipped to the traced outline, so the edge stays smooth when the camera is close
-      this.skinLayer.setAttribute('clip-path', 'url(#' + this.uid + 'Body)');
+      if(!f.ends) this.skinLayer.setAttribute('clip-path', 'url(#' + this.uid + 'Body)');
       el('image', { href:this.url, width:f.w, height:f.h, 'aria-hidden':'true' }, this.skinLayer);
     } else {
       /* A posed body (pose()): each part is the same rendered image, clipped to the part and to the outline, then
@@ -1744,11 +1738,15 @@
         [[self.shadowLayer, true], [self.skinLayer, false]].forEach(function(L){
           var g = el('g', pt.t ? { transform:pt.t } : {}, L[0]);
           var c = pt.clip ? el('g', { 'clip-path':'url(#' + pt.clip + ')' }, g) : g;
-          if(L[1]) el('path', { d:f.outline, fill:'#1d241f', opacity:0.22, transform:'translate(5 8)', filter:'url(#' + uid + 'Soft)' }, c);
-          else el('image', { href:url, width:f.w, height:f.h, 'aria-hidden':'true', 'clip-path':'url(#' + uid + 'Body)' }, c);
+          if(L[1]) el('path', { d:f.outline + (f.ends || ''), fill:'#1d241f', opacity:0.22, transform:'translate(5 8)', filter:'url(#' + uid + 'Soft)' }, c);
+          else el('image', { href:url, width:f.w, height:f.h, 'aria-hidden':'true', 'clip-path':f.ends ? 'none' : 'url(#' + uid + 'Body)' }, c);
         });
       });
     }
+    // his hair and eyes (nose and lips are in the picture): shut when he is unresponsive or collapsed
+    var fg = el('g', { 'aria-hidden':'true' }, this.skinLayer), HD = 'M199 70C196 30 214 5 240 4C267 5 285 30 281 70C276 50 266 38 254 34C244 31 236 31 226 34C214 38 204 50 199 70Z';
+    if(F.eye) fg.innerHTML = '<path d="' + HD + '" fill="#3A2A1E"/>' + F.strands(HD, 240, 5, 42) + '<path d="M213 65Q223 58 233 63M247 63Q257 58 267 65" fill="none" stroke="#4A3022" stroke-width="3" stroke-linecap="round"/>' +
+      (/unresponsive|collapsed/.test(this.def.intro) ? '<path d="M215 77Q224 82 233 77M247 77Q256 82 265 77" fill="none" stroke="#4A2F24" stroke-width="2.2" stroke-linecap="round"/>' : F.eye('sp-', 224, 77, 1) + F.eye('sp-', 256, 77, 1));
     /* What is put on the patient and the marks draw on a second svg over the first, on its own layer: an item
        coming in repaints only that layer, never the body, its image and its filters (performance, tools v2). */
     this.svg2 = document.createElementNS(NS, 'svg');

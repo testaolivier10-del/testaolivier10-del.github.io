@@ -90,8 +90,9 @@
   function face(p, cx, cy, s, o){
     o = o || {};
     var P = function(d){ return tp(d, cx, cy, s, 240, 77); }, X = function(x){ return q(cx + (x - 240) * s); }, Y = function(y){ return q(cy + (y - 77) * s); }, S = function(v){ return q(v * s); };
-    function eye(x){ return '<ellipse class="' + p + 'white" cx="' + X(x) + '" cy="' + Y(77) + '" rx="' + S(7.5) + '" ry="' + S(4.2) + '"/><circle class="' + p + 'iris" cx="' + X(x) + '" cy="' + Y(77) + '" r="' + S(3.4) + '"/><circle class="' + p + 'pupil" cx="' + X(x) + '" cy="' + Y(77) + '" r="' + S(1.5) + '"/>'; }
-    return '<g class="' + p + 'face"><path class="' + p + 'nose" d="' + P(FACE.nose) + '"/><path class="' + p + 'brow" d="' + P(FACE.brow) + '"/>' +
+    var B = window.LevlBodyFigs;
+    function eye(x){ return B && B.eye ? B.eye(p, +X(x), +Y(77), +s) : '<ellipse class="' + p + 'white" cx="' + X(x) + '" cy="' + Y(77) + '" rx="' + S(7.5) + '" ry="' + S(4.2) + '"/><circle class="' + p + 'iris" cx="' + X(x) + '" cy="' + Y(77) + '" r="' + S(3.4) + '"/><circle class="' + p + 'pupil" cx="' + X(x) + '" cy="' + Y(77) + '" r="' + S(1.5) + '"/>'; }
+    return '<g class="' + p + 'face">' + (B && B.drawnFigs && !o.nose ? '' : '<path class="' + p + 'nose" d="' + P(FACE.nose) + '"/>') + '<path class="' + p + 'brow" d="' + P(FACE.brow) + '"/>' +
       '<g class="' + p + 'eo">' + eye(224) + eye(256) + '</g><g class="' + p + 'ec"><path class="' + p + 'lid" d="' + P(FACE.lidC) + '"/></g>' +
       (o.half ? '<g class="' + p + 'eh">' + eye(224) + eye(256) + '<path class="' + p + 'lidh" d="' + P(FACE.lidH) + '"/></g>' : '') +
       '<path class="' + p + 'mouth ' + p + 'mn" d="' + P(FACE.mouthN) + '"/><path class="' + p + 'mo" d="' + P(FACE.mouthO) + '"/>' +

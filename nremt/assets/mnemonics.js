@@ -256,9 +256,10 @@
         h.push('<path class="mn2-sheet" d="M96 560C160 540 320 540 384 560L392 1196C320 1214 160 1214 88 1196Z"/><path class="mn2-fold" d="M150 640C190 700 170 860 200 1000M330 620C300 760 320 900 290 1120M240 600C246 720 230 860 244 1180"/>');
         h.push('<path class="mn2-hairf" d="M197 66C198 30 214 8 240 6C268 8 284 32 283 66C276 46 262 34 240 33C220 34 205 46 197 66Z"/>');
       } else h.push('<path class="mn2-hair" d="M199 70C196 30 214 5 240 4C267 5 285 30 281 70C276 50 266 38 254 34C244 31 236 31 226 34C214 38 204 50 199 70Z"/>');
+      if(window.LevlBodyFigs.strands) h.push(window.LevlBodyFigs.strands(female ? 'M197 66C198 30 214 8 240 6C268 8 284 32 283 66C276 46 262 34 240 33C220 34 205 46 197 66Z' : 'M199 70C196 30 214 5 240 4C267 5 285 30 281 70C276 50 266 38 254 34C244 31 236 31 226 34C214 38 204 50 199 70Z', 240, 5, 42));
       // the face: brows, eyes (open or closed), nose, mouth; each state a group that fades
       h.push('<g class="mn2-face">' +
-        '<path class="mn2-nose" d="' + FACE.nose + '"/>' +
+        (window.LevlBodyFigs.drawnFigs ? '' : '<path class="mn2-nose" d="' + FACE.nose + '"/>') +
         '<g class="mn2-f is-open"><path class="mn2-brow" d="' + FACE.browN + '"/>' + eye(224) + eye(256) + '<path class="mn2-mouth" d="' + FACE.mouthN + '"/></g>' +
         '<g class="mn2-f is-closed"><path class="mn2-brow" d="' + FACE.browN + '"/><path class="mn2-lid" d="' + FACE.lidC + '"/><path class="mn2-mouth" d="' + FACE.mouthN + '"/></g>' +
         '<g class="mn2-f is-grim"><path class="mn2-brow" d="' + FACE.browG + '"/><path class="mn2-lid" d="' + FACE.lidG + '"/><path class="mn2-mouthg" d="' + FACE.mouthG + '"/></g>' +
@@ -276,7 +277,7 @@
       gFig.innerHTML = '<g class="mn2-body" transform="' + G.tf + '">' + h.join('') + '</g>';
     }
     function shoe(x){ return '<path class="mn2-shoe" d="M' + (x - 19) + ' 1150C' + (x - 22) + ' 1180 ' + (x - 14) + ' 1198 ' + x + ' 1198C' + (x + 14) + ' 1198 ' + (x + 22) + ' 1180 ' + (x + 19) + ' 1150C' + (x + 12) + ' 1140 ' + (x - 12) + ' 1140 ' + (x - 19) + ' 1150Z"/><path class="mn2-lace" d="M' + (x - 7) + ' 1156h14M' + (x - 7) + ' 1164h14M' + (x - 7) + ' 1172h14"/>'; }
-    function eye(x){ return '<ellipse class="mn2-white" cx="' + x + '" cy="77" rx="7.5" ry="4.2"/><circle class="mn2-iris" cx="' + x + '" cy="77" r="3.4"/><circle class="mn2-pupil" cx="' + x + '" cy="77" r="1.5"/><path class="mn2-lidu" d="M' + (x - 8) + ' 76Q' + x + ' 71 ' + (x + 8) + ' 76"/>'; }
+    function eye(x){ var B = window.LevlBodyFigs; return B && B.eye ? B.eye('mn2-', x, 77, 1) : '<ellipse class="mn2-white" cx="' + x + '" cy="77" rx="7.5" ry="4.2"/><circle class="mn2-iris" cx="' + x + '" cy="77" r="3.4"/><circle class="mn2-pupil" cx="' + x + '" cy="77" r="1.5"/><path class="mn2-lidu" d="M' + (x - 8) + ' 76Q' + x + ' 71 ' + (x + 8) + ' 76"/>'; }
 
     // what each letter draws on the body (image px); shown by state, each its own group
     function marksSvg(t){

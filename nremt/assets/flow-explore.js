@@ -286,6 +286,7 @@
           '<ellipse class="fx2-fpale" cx="240" cy="80" rx="44" ry="70"/><ellipse class="fx2-fgray" cx="240" cy="80" rx="44" ry="70"/></g>');
         h.push(c.scene === 'garage' ? '<path class="fx2-hair" d="M199 70C196 30 214 5 240 4C267 5 285 30 281 70C276 50 266 38 254 34C244 31 236 31 226 34C214 38 204 50 199 70Z"/>'
           : '<path class="fx2-hair is-gray" d="M200 60C200 40 210 22 222 18C230 30 250 30 258 18C270 22 280 40 280 60C272 46 262 40 240 40C218 40 208 46 200 60Z"/>');
+        if(FIGS.strands && c.scene === 'garage') h.push(FIGS.strands('M199 70C196 30 214 5 240 4C267 5 285 30 281 70C276 50 266 38 254 34C244 31 236 31 226 34C214 38 204 50 199 70Z', 240, 5, 42));
         h.push(PD.face('fx2-', 240, 77, 1));
       }
       // on him: each effect its own group, shown by state (paintFx)

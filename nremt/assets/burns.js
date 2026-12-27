@@ -296,7 +296,7 @@
     var f = d.f;
     svg.setAttribute('viewBox', '0 0 ' + f.w + ' ' + f.h);
     var defs = el('defs', {}, svg);
-    var clip = el('clipPath', { id:'bnClip' + uid }, defs); el('path', { d:f.outline }, clip);
+    var clip = el('clipPath', { id:'bnClip' + uid }, defs); el('path', { d:f.anat && f.anatOutline || f.outline }, clip);
     var hitClip = el('clipPath', { id:'bnHit' + uid }, defs); el('path', { d:f.hitOutline }, hitClip);
     // burned skin: a mottled tint (turbulence) over the figure's own shading
     var flt = el('filter', { id:'bnBurn' + uid, x:'0', y:'0', width:'1', height:'1', 'color-interpolation-filters':'sRGB' }, defs);
@@ -309,7 +309,7 @@
     el('rect', { width:'10', height:'22', class:'bn-half-st' }, pat);
     el('image', { href: d.url, width:f.w, height:f.h, class:'bn-skin', 'aria-hidden':'true', preserveAspectRatio:'none' }, svg);
     var paintLayer = el('g', { 'clip-path':'url(#bnClip' + uid + ')', 'aria-hidden':'true' }, svg);
-    el('path', { d:f.outline, class:'bn-outline', 'aria-hidden':'true' }, svg);
+    el('path', { d:f.anat && f.anatOutline || f.outline, class:'bn-outline', 'aria-hidden':'true' }, svg);
     var hitLayer = el('g', {}, svg);
     var labels = el('g', { 'aria-hidden':'true', class:'bn-labels' }, svg);
     var regs = {};

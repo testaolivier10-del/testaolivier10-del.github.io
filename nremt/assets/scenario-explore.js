@@ -423,7 +423,7 @@
     var knee = legA[1], groin = ln.groinY || lm.pubis[1];
     var legW = legA[2];
     return {
-      hx: hx, hy: hy, r: r, chin: chin, top: top, hcy: hcy, hry: hry, hrx: r * 1.0, kid: kid, cm: cm,
+      ad: !!f.ends && !kid, hx: hx, hy: hy, r: r, chin: chin, top: top, hcy: hcy, hry: hry, hrx: r * 1.0, kid: kid, cm: cm,
       eyeY: hy + (chin - hy) * (kid ? 0.16 : 0.04), eyeDx: r * (kid ? 0.34 : 0.36), noseY: hy + (chin - hy) * 0.4, mouthY: hy + (chin - hy) * 0.64,
       notch: lm.sternalNotch[1], sAngle: lm.sternalAngle[1], xiph: lm.xiphoid[1], umb: lm.umbilicus[1], asis: lm.asisR[1], pubis: lm.pubis[1],
       torsoL: Math.min(lm.midaxR[0], lm.midaxL[0]) - 6, torsoR: Math.max(lm.midaxR[0], lm.midaxL[0]) + 6, legL: Math.min(legA[0], legB[0]) - legW * 1.05, legR: Math.max(legA[0], legB[0]) + legW * 1.05,
@@ -500,9 +500,9 @@
       out += '<path class="scx-hair" d="M' + f1(x + a) + ' ' + f1(cy - b * 0.1) + 'C' + f1(x + a * 1.15) + ' ' + f1(cy + b * 0.5) + ' ' + f1(x + a * 1.25) + ' ' + f1(y1 - M.r * 0.2) + ' ' + f1(x + a * 1.05) + ' ' + f1(y1) +
         'Q' + f1(x + a * 0.85) + ' ' + f1(y1 + M.r * 0.12) + ' ' + f1(x + a * 0.78) + ' ' + f1(cy + b * 0.35) + 'Z" fill="' + col + '"/>';
     }
-    return out + '<path class="scx-hair" d="' + cap + '" fill="' + col + '"/><path d="' + cap + '" fill="url(#scx-light)"/>';
+    return out + '<path class="scx-hair" d="' + cap + '" fill="' + col + '"/><path d="' + cap + '" fill="url(#scx-light)"/>' + (window.LevlBodyFigs.strands ? window.LevlBodyFigs.strands(cap, x, cy - b, a) : '');
   }
-  function face(M){ return PD.face('scx-', M.hx, M.eyeY, M.r / 44.3, { half: true }); }
+  function face(M, posed){ return M.ad && !posed ? PD.face('scx-', 240, 77, 1, { half: true }) : PD.face('scx-', M.hx, M.eyeY, M.r / 44.3, { half: true, nose: posed }); }
   function glove(x, y, rot, cm, cls){ return PD.glove('scx-', f1(x), f1(y), f1(rot), cls || '', (1.45 * cm / 6.9).toFixed(3)); }
 
   /* the care on the patient, each item its own group (shown with is-on). site: the limb with the wound. */
@@ -842,7 +842,7 @@
           '<g class="scx-ec"><path d="M' + E(-1.6, -0.1) + 'Q' + E(0.1, 0.9) + ' ' + E(1.8, -0.1) + '" stroke="#4A3428" stroke-width="' + f1(q * 0.45) + '" fill="none" stroke-linecap="round"/></g>' +
           '<path d="M' + f1(mo2[0] - q * 1.6) + ' ' + f1(mo2[1] + q * 0.2) + 'Q' + f1(mo2[0] - q * 0.4) + ' ' + f1(mo2[1] + q * 0.7) + ' ' + f1(mo2[0] + q * 0.6) + ' ' + f1(mo2[1]) + '" stroke="#9A4A44" stroke-width="' + f1(q * 0.55) + '" fill="none" stroke-linecap="round"/></g>');
       }
-      if(posed){ if(St.view === 'sit') h.push('<g class="scx-q3" transform="translate(' + f1(M.hx) + ' ' + f1(M.eyeY) + ') scale(.8 .84) translate(' + f1(-M.hx) + ' ' + f1(-M.eyeY) + ')">' + face(M) + '</g>'); }
+      if(posed){ if(St.view === 'sit') h.push('<g class="scx-q3" transform="translate(' + f1(M.hx) + ' ' + f1(M.eyeY) + ') scale(.8 .84) translate(' + f1(-M.hx) + ' ' + f1(-M.eyeY) + ')">' + face(M, true) + '</g>'); }
       else if(St.view === 'prone'){
         var hcol = (HAIR[St.id] || ['#2B2B2B'])[0];
         h.push('<ellipse cx="' + f1(M.hx) + '" cy="' + f1(M.hcy) + '" rx="' + f1(M.hrx * 1.04) + '" ry="' + f1(M.hry * 1.02) + '" fill="' + hcol + '"/><ellipse cx="' + f1(M.hx) + '" cy="' + f1(M.hcy) + '" rx="' + f1(M.hrx * 1.04) + '" ry="' + f1(M.hry * 1.02) + '" fill="url(#scx-light)"/>');
