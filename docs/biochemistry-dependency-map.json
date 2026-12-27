@@ -2055,6 +2055,84 @@
    ]
   },
   {
+   "id": "secondary-structure",
+   "term": "secondary structure",
+   "aliases": [
+    "secondary structures"
+   ],
+   "taughtIn": "secondary-structure",
+   "dependsOn": [
+    "peptide-backbone",
+    "hydrogen-bond"
+   ]
+  },
+  {
+   "id": "alpha-helix",
+   "term": "α helix",
+   "aliases": [
+    "α helices",
+    "alpha helix",
+    "alpha helices",
+    "helix",
+    "helices"
+   ],
+   "taughtIn": "secondary-structure",
+   "dependsOn": [
+    "secondary-structure"
+   ]
+  },
+  {
+   "id": "helix-propensity",
+   "term": "helix propensity",
+   "aliases": [],
+   "taughtIn": "secondary-structure",
+   "dependsOn": [
+    "alpha-helix"
+   ]
+  },
+  {
+   "id": "beta-sheet",
+   "term": "β sheet",
+   "aliases": [
+    "β sheets",
+    "beta sheet",
+    "beta sheets",
+    "β strand",
+    "β strands",
+    "beta strand",
+    "beta strands"
+   ],
+   "taughtIn": "secondary-structure",
+   "dependsOn": [
+    "secondary-structure"
+   ]
+  },
+  {
+   "id": "antiparallel",
+   "term": "antiparallel",
+   "aliases": [
+    "antiparallel sheet",
+    "parallel sheet"
+   ],
+   "taughtIn": "secondary-structure",
+   "dependsOn": [
+    "beta-sheet"
+   ]
+  },
+  {
+   "id": "beta-turn",
+   "term": "β turn",
+   "aliases": [
+    "β turns",
+    "beta turn",
+    "beta turns"
+   ],
+   "taughtIn": "secondary-structure",
+   "dependsOn": [
+    "secondary-structure"
+   ]
+  },
+  {
    "id": "crude-extract",
    "term": "crude extract",
    "aliases": [
@@ -4656,6 +4734,64 @@
    "taughtIn": "ketone-bodies",
    "dependsOn": [
     "acetoacetate"
+   ]
+  },
+  {
+   "id": "citrate-shuttle",
+   "term": "citrate shuttle",
+   "aliases": [
+    "ATP-citrate lyase",
+    "citrate lyase"
+   ],
+   "taughtIn": "fatty-acid-synthesis",
+   "dependsOn": []
+  },
+  {
+   "id": "acetyl-coa-carboxylase",
+   "term": "acetyl-CoA carboxylase",
+   "aliases": [],
+   "taughtIn": "fatty-acid-synthesis",
+   "dependsOn": []
+  },
+  {
+   "id": "malonyl-coa",
+   "term": "malonyl-CoA",
+   "aliases": [],
+   "taughtIn": "fatty-acid-synthesis",
+   "dependsOn": [
+    "acetyl-coa-carboxylase"
+   ]
+  },
+  {
+   "id": "fatty-acid-synthase",
+   "term": "fatty acid synthase",
+   "aliases": [],
+   "taughtIn": "fatty-acid-synthesis",
+   "dependsOn": [
+    "malonyl-coa"
+   ]
+  },
+  {
+   "id": "acyl-carrier-protein",
+   "term": "acyl carrier protein",
+   "aliases": [
+    "ACP"
+   ],
+   "taughtIn": "fatty-acid-synthesis",
+   "dependsOn": [
+    "fatty-acid-synthase"
+   ]
+  },
+  {
+   "id": "fatty-acid-desaturase",
+   "term": "fatty acid desaturase",
+   "aliases": [
+    "desaturase",
+    "desaturases"
+   ],
+   "taughtIn": "fatty-acid-synthesis",
+   "dependsOn": [
+    "fatty-acid-synthase"
    ]
   }
  ],

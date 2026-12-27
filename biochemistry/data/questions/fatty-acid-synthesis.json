@@ -1,0 +1,632 @@
+{
+ "stimuli": {
+  "fatty-acid-synthesis-s1": {
+   "kind": "quantitative",
+   "title": "Where does each carbon come from?",
+   "text": "A liver extract makes palmitate in four tubes. Carbon 1 of palmitate is the COO<sup>−</sup> carbon, and carbon 16 is the CH<sub>3</sub> end. In tubes 3 and 4 there is no ATP, so no new malonyl-CoA can form.",
+   "invented": true,
+   "table": {
+    "caption": "Four labeling tests (invented data for practice)",
+    "cols": [
+     "Tube",
+     "Labeled compound",
+     "Unlabeled compound added"
+    ],
+    "rows": [
+     [
+      "1",
+      "<sup>14</sup>C bicarbonate",
+      "acetyl-CoA, ATP, NADPH"
+     ],
+     [
+      "2",
+      "acetyl-CoA, label in the C=O",
+      "bicarbonate, ATP, NADPH"
+     ],
+     [
+      "3",
+      "malonyl-CoA, label in the CH<sub>2</sub>",
+      "acetyl-CoA, NADPH"
+     ],
+     [
+      "4",
+      "acetyl-CoA, label in the CH<sub>3</sub>",
+      "malonyl-CoA, NADPH"
+     ]
+    ]
+   }
+  },
+  "fatty-acid-synthesis-s2": {
+   "kind": "quantitative",
+   "title": "What it costs",
+   "text": "Use these rules for a saturated chain with <i>n</i> carbons. Count each NADPH as 2.5 ATP.",
+   "source": "Standard stoichiometry of fatty acid synthesis",
+   "table": {
+    "caption": "Counting rules",
+    "cols": [
+     "Item",
+     "Number needed"
+    ],
+    "rows": [
+     [
+      "Acetyl-CoA in total",
+      "<i>n</i>/2"
+     ],
+     [
+      "Acetyl-CoA turned into malonyl-CoA (1 ATP each)",
+      "<i>n</i>/2 − 1"
+     ],
+     [
+      "NADPH",
+      "2 for each round"
+     ]
+    ]
+   }
+  },
+  "fatty-acid-synthesis-s3": {
+   "kind": "quantitative",
+   "title": "Four faulty synthases",
+   "text": "In each mutant one active site of fatty acid synthase does not work. The compound held on the acyl carrier protein is measured.",
+   "invented": true,
+   "table": {
+    "caption": "What stays on the arm (invented data for practice)",
+    "cols": [
+     "Mutant",
+     "Compound that builds up"
+    ],
+    "rows": [
+     [
+      "A",
+      "β-ketobutyryl (C=O at carbon 3)"
+     ],
+     [
+      "B",
+      "D-β-hydroxybutyryl (OH at carbon 3)"
+     ],
+     [
+      "C",
+      "trans-butenoyl (double bond at carbon 2)"
+     ],
+     [
+      "D",
+      "palmitoyl (16 carbons, finished)"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-fatty-acid-synthesis-1",
+   "unit": "lipid-metabolism",
+   "topic": "fatty-acid-synthesis",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What label do you expect in the palmitate of tube 1?",
+   "stimulus": "fatty-acid-synthesis-s1",
+   "options": [
+    "A label in carbon 1",
+    "A label in each odd carbon",
+    "No label",
+    "A label in carbons 15 and 16"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "CO<sub>2</sub> is needed, but it is not built in. It goes on and comes off.",
+    "options": [
+     "Carbon 1 comes from the C=O of an acetyl unit.",
+     "These come from the C=O carbons of acetyl-CoA.",
+     "Right: the CO<sub>2</sub> added to make malonyl-CoA is the same carbon that leaves in the next step.",
+     "These come from the first acetyl-CoA."
+    ]
+   }
+  },
+  {
+   "id": "bch-fatty-acid-synthesis-2",
+   "unit": "lipid-metabolism",
+   "topic": "fatty-acid-synthesis",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many carbons of palmitate are labeled in tube 2?",
+   "stimulus": "fatty-acid-synthesis-s1",
+   "why": {
+    "correct": "Every pair of carbons comes from acetyl-CoA, either directly or by way of malonyl-CoA. Each pair has one C=O carbon, so 8 carbons (all the odd ones) are labeled."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      16,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 7,
+      "why": "The first acetyl-CoA is labeled too. Count 7 pairs from malonyl-CoA and 1 from acetyl-CoA."
+     },
+     {
+      "value": 16,
+      "why": "Each acetyl-CoA carries the label in one of its two carbons."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-fatty-acid-synthesis-3",
+   "unit": "lipid-metabolism",
+   "topic": "fatty-acid-synthesis",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many carbons are labeled in tube 3?",
+   "stimulus": "fatty-acid-synthesis-s1",
+   "why": {
+    "correct": "Malonyl-CoA gives carbons 1 to 14, in 7 pairs. The CH<sub>2</sub> of each becomes an even carbon: 2, 4, 6, 8, 10, 12 and 14. That is 7."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        16,
+        2
+       ]
+      },
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "Carbon 16 comes from the first acetyl-CoA, which has no label here."
+     },
+     {
+      "value": 14,
+      "why": "14 carbons come from malonyl-CoA, but one of each pair is labeled."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-fatty-acid-synthesis-4",
+   "unit": "lipid-metabolism",
+   "topic": "fatty-acid-synthesis",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Where is the label in tube 4?",
+   "stimulus": "fatty-acid-synthesis-s1",
+   "options": [
+    "In carbon 1",
+    "In carbon 16",
+    "In carbons 2, 4, 6 and so on",
+    "In carbon 15"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The chain grows at the C=O end. The first acetyl unit is pushed further and further away.",
+    "options": [
+     "Carbon 1 comes from the last malonyl-CoA to be added.",
+     "Right: acetyl-CoA is used once here, as the start of the chain, and its CH<sub>3</sub> stays at the end.",
+     "That would need labeled malonyl-CoA, and without ATP none can be made from this acetyl-CoA.",
+     "Carbon 15 is the C=O carbon of the first acetyl-CoA."
+    ]
+   }
+  },
+  {
+   "id": "bch-fatty-acid-synthesis-5",
+   "unit": "lipid-metabolism",
+   "topic": "fatty-acid-synthesis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many NADPH does it take to make laurate (12 carbons)?",
+   "stimulus": "fatty-acid-synthesis-s2",
+   "why": {
+    "correct": "12 carbons need $\\frac{12}{2} - 1 = 5$ rounds, with 2 NADPH in each: 10."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          12,
+          2
+         ]
+        },
+        1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "6 acetyl units are joined in 5 rounds, since the first one is the starting point."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-fatty-acid-synthesis-6",
+   "unit": "lipid-metabolism",
+   "topic": "fatty-acid-synthesis",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Write the setup for the cost of one palmitate in ATP equivalents, starting from acetyl-CoA in the cytosol: malonyl-CoA first, then NADPH. Then give the number.",
+   "stimulus": "fatty-acid-synthesis-s2",
+   "why": {
+    "correct": "7 rounds need 7 ATP and 14 NADPH. $7 + 14 \\times 2.5 = 42$."
+   },
+   "setup": {
+    "answer": "7 * 1 + 14 * 2.5",
+    "mistakes": [
+     {
+      "expr": "8 * 1 + 16 * 2.5",
+      "why": "That counts 8 rounds. The first acetyl unit needs no round of its own, so there are 7."
+     },
+     {
+      "expr": "7 * 1 + 7 * 2.5",
+      "why": "Each round uses 2 NADPH, one at each reduction."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       7,
+       {
+        "fn": "mul",
+        "args": [
+         14,
+         2.5
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.2
+    }
+   }
+  },
+  {
+   "id": "bch-fatty-acid-synthesis-7",
+   "unit": "lipid-metabolism",
+   "topic": "fatty-acid-synthesis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "All 8 acetyl-CoA for one palmitate leave the matrix as citrate, and each oxaloacetate comes back by way of malic enzyme, which makes 1 NADPH. How many NADPH must come from the pentose phosphate pathway?",
+   "stimulus": "fatty-acid-synthesis-s2",
+   "why": {
+    "correct": "Palmitate needs 14 NADPH. The shuttle gives 8, one for each citrate. $14 - 8 = 6$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      14,
+      8
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 14,
+      "why": "That is the total. Malic enzyme supplies some of it."
+     },
+     {
+      "value": 7,
+      "why": "8 citrate leave the matrix, not 7, because the first acetyl-CoA needs a ride too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-fatty-acid-synthesis-8",
+   "unit": "lipid-metabolism",
+   "topic": "fatty-acid-synthesis",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which activity is missing in mutant B?",
+   "stimulus": "fatty-acid-synthesis-s3",
+   "options": [
+    "The ketoreductase",
+    "The enoyl reductase",
+    "The condensing enzyme",
+    "The dehydratase"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The compound that builds up is the substrate of the missing activity.",
+    "options": [
+     "That enzyme makes the OH compound, so it works here.",
+     "It acts on the double bond, which has not formed yet.",
+     "It works, since a four-carbon chain has been made.",
+     "Right: it should remove water from the OH compound to make the double bond."
+    ]
+   }
+  },
+  {
+   "id": "bch-fatty-acid-synthesis-9",
+   "unit": "lipid-metabolism",
+   "topic": "fatty-acid-synthesis",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A normal synthase is given very little NADPH. Which mutant would it look like most?",
+   "stimulus": "fatty-acid-synthesis-s3",
+   "options": [
+    "Mutant A",
+    "Mutant B",
+    "Mutant C",
+    "Mutant D"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Two steps use NADPH. The chain meets the first one right after condensation.",
+    "options": [
+     "Right: the first reduction needs NADPH, so the chain stops as the C=O compound.",
+     "To get this far, NADPH must already have been used once.",
+     "To get this far, one NADPH has been used. The first shortage shows earlier.",
+     "A finished chain has used 14 NADPH."
+    ]
+   }
+  },
+  {
+   "id": "bch-fatty-acid-synthesis-10",
+   "unit": "lipid-metabolism",
+   "topic": "fatty-acid-synthesis",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Mutant D makes a full chain but stops. Which step fails?",
+   "stimulus": "fatty-acid-synthesis-s3",
+   "options": [
+    "Adding the 16th carbon",
+    "Loading malonyl onto the arm",
+    "Cutting the chain from the arm with water",
+    "Moving palmitate into the matrix"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One synthase can make many chains only if each finished chain is released.",
+    "options": [
+     "The chain has 16 carbons, so it is complete.",
+     "Seven malonyl units were loaded to get this far.",
+     "Right: a thioesterase should free palmitate. Without it the arm stays full.",
+     "Palmitate is still joined to the enzyme in the cytosol."
+    ]
+   }
+  },
+  {
+   "id": "bch-fatty-acid-synthesis-11",
+   "unit": "lipid-metabolism",
+   "topic": "fatty-acid-synthesis",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Put the reactions of one round of synthesis in order.",
+   "options": [
+    "Join the chain to a malonyl unit, which loses CO<sub>2</sub>",
+    "Reduce the C=O to an OH with NADPH",
+    "Remove water to make a double bond",
+    "Reduce the double bond with NADPH"
+   ],
+   "why": {
+    "correct": "Condense, reduce, dehydrate, reduce. These are the steps of beta oxidation in the reverse order, with other enzymes and another carrier."
+   }
+  },
+  {
+   "id": "bch-fatty-acid-synthesis-12",
+   "unit": "lipid-metabolism",
+   "topic": "fatty-acid-synthesis",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which vitamin does acetyl-CoA carboxylase need?",
+   "options": [
+    "Vitamin B<sub>12</sub>",
+    "Biotin",
+    "Thiamine",
+    "Pantothenate"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Carboxylases that use ATP carry CO<sub>2</sub> on biotin.",
+    "options": [
+     "That is used by methylmalonyl-CoA mutase.",
+     "Right: biotin carries the CO<sub>2</sub>, as in other carboxylases that use ATP.",
+     "That is used by pyruvate dehydrogenase, which removes CO<sub>2</sub>.",
+     "That is part of CoA and of the acyl carrier arm, not of the carboxylation step."
+    ]
+   }
+  },
+  {
+   "id": "bch-fatty-acid-synthesis-13",
+   "unit": "lipid-metabolism",
+   "topic": "fatty-acid-synthesis",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Egg white contains avidin, which binds biotin tightly. It is added to an extract. Which mixture can still make palmitate?",
+   "options": [
+    "Acetyl-CoA, ATP, bicarbonate and NADPH",
+    "Citrate, CoA, ATP and NADPH",
+    "Acetyl-CoA and NADH",
+    "Acetyl-CoA, malonyl-CoA and NADPH"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Avidin blocks the step before the synthase. Adding the product of that step gets around it.",
+    "options": [
+     "This mixture needs the biotin enzyme to make malonyl-CoA.",
+     "Citrate gives acetyl-CoA, which still has to be carboxylated.",
+     "There is no malonyl-CoA, and the synthase uses NADPH.",
+     "Right: fatty acid synthase has no biotin, so it works once malonyl-CoA is supplied."
+    ]
+   }
+  },
+  {
+   "id": "bch-fatty-acid-synthesis-14",
+   "unit": "lipid-metabolism",
+   "topic": "fatty-acid-synthesis",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the cell spend ATP to add CO<sub>2</sub> to acetyl-CoA, only to lose the CO<sub>2</sub> at once?",
+   "options": [
+    "Losing CO<sub>2</sub> drives the joining step forward",
+    "The CO<sub>2</sub> stays in the chain as its COO<sup>−</sup> end",
+    "CO<sub>2</sub> has to be removed from the cytosol",
+    "The three-carbon unit makes the chain grow by three"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The energy of ATP is stored in malonyl-CoA and released when CO<sub>2</sub> leaves.",
+    "options": [
+     "Right: joining two acetyl-CoA directly is unfavorable. The ATP spent on malonyl-CoA pays for it.",
+     "The COO<sup>−</sup> end comes from an acetyl unit.",
+     "The amount of free CO<sub>2</sub> does not change in the end.",
+     "The chain grows by two carbons in each round."
+    ]
+   }
+  },
+  {
+   "id": "bch-fatty-acid-synthesis-15",
+   "unit": "lipid-metabolism",
+   "topic": "fatty-acid-synthesis",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements are true of fatty acid synthesis but not of beta oxidation? Select all that apply.",
+   "options": [
+    "It takes place in the cytosol",
+    "It works on two carbons at a time",
+    "It has a hydroxy compound with the OH on carbon 3",
+    "It uses NADPH"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Different place, carrier, electron carrier and enzymes let the cell control the two separately.",
+    "options": [
+     "Right: beta oxidation runs in the matrix.",
+     "Not right: this is true of both.",
+     "Not right: both have one, in the D form here and the L form in beta oxidation.",
+     "Right: beta oxidation passes electrons to NAD<sup>+</sup> and FAD."
+    ]
+   }
+  },
+  {
+   "id": "bch-fatty-acid-synthesis-16",
+   "unit": "lipid-metabolism",
+   "topic": "fatty-acid-synthesis",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why must humans eat linoleate?",
+   "options": [
+    "It is too long for our cells to build",
+    "We cannot put a double bond at carbon 12",
+    "We burn it faster than we can make it",
+    "We make fatty acids without double bonds"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Plants have the desaturases that reach further along the chain.",
+    "options": [
+     "We build chains of 18 carbons and more.",
+     "Right: our desaturases reach carbon 9 at most, and linoleate has one at 9 and one at 12.",
+     "We do not make it at all.",
+     "We make oleate from stearate."
+    ]
+   }
+  },
+  {
+   "id": "bch-fatty-acid-synthesis-17",
+   "unit": "lipid-metabolism",
+   "topic": "fatty-acid-synthesis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In an assay with excess acetyl-CoA and malonyl-CoA, the synthase uses NADPH at 2.8 µmol per minute. How much palmitate does it make, in µmol/min?",
+   "why": {
+    "correct": "Each palmitate takes 7 rounds with 2 NADPH, so 14. $\\frac{2.8}{14} = 0.20$ µmol/min."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      2.8,
+      14
+     ]
+    },
+    "prob": false,
+    "unit": "µmol/min",
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2.8,
+        7
+       ]
+      },
+      "why": "Each round uses 2 NADPH, so one palmitate uses 14, not 7."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2.8,
+        16
+       ]
+      },
+      "why": "The number of carbons is 16, but the first two need no reduction."
+     }
+    ]
+   }
+  }
+ ]
+}

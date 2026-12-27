@@ -1,0 +1,72 @@
+{
+ "topic": "fatty-acid-synthesis",
+ "hook": "Birds that fly across a sea on migration can nearly double their weight in a few weeks before they leave, and much of what they gain is fat made from berries and grain. The liver builds it two carbons at a time, from the sugar that they eat.",
+ "prereq": [
+  {
+   "q": "Which pathway supplies most of the NADPH for building?",
+   "options": [
+    "The pentose phosphate pathway",
+    "Glycolysis",
+    "The electron transport chain"
+   ],
+   "correct": 0,
+   "why": "Its oxidative part makes 2 NADPH for each glucose 6-phosphate.",
+   "review": "pentose-phosphate"
+  },
+  {
+   "q": "Where does pyruvate dehydrogenase make acetyl-CoA?",
+   "options": [
+    "In the mitochondrial matrix",
+    "In the cytosol",
+    "In the endoplasmic reticulum"
+   ],
+   "correct": 0,
+   "why": "Fatty acids are built in the cytosol, so the acetyl units have to be moved.",
+   "review": "pyruvate-dehydrogenase"
+  }
+ ],
+ "figure": {
+  "figure": "fatty-acid-synthesis-arm",
+  "caption": "The chain stays on the arm while the arm visits one active site after another."
+ },
+ "chain": [
+  {
+   "cause": "Citrate leaves the matrix",
+   "effect": "ATP-citrate lyase makes acetyl-CoA in the cytosol"
+  },
+  {
+   "cause": "Acetyl-CoA carboxylase adds CO<sub>2</sub> with ATP",
+   "effect": "malonyl-CoA is ready to give two carbons"
+  },
+  {
+   "cause": "CO<sub>2</sub> leaves as malonyl joins the chain",
+   "effect": "the chain grows by two carbons, and the step is pulled forward"
+  },
+  {
+   "cause": "Two NADPH reduce the new part",
+   "effect": "after 7 rounds palmitate is cut free"
+  }
+ ],
+ "ideas": [
+  "<b>Palmitate needs</b> 8 acetyl-CoA, 7 ATP and 14 NADPH. The citrate shuttle costs 8 ATP more.",
+  "<b>One round:</b> condense, reduce, remove water, reduce.",
+  "The CO<sub>2</sub> that is added comes off again. It is never in the product.",
+  "The chain grows at the C=O end. <b>Carbons 15 and 16 come from the first acetyl-CoA.</b>",
+  "Our desaturases do not reach beyond carbon 9."
+ ],
+ "misconception": {
+  "wrong": "Fatty acid synthesis is beta oxidation run backward.",
+  "right": "The chemistry is similar, but the place, the enzymes, the carrier (ACP, not CoA) and the electron carrier (NADPH) all differ. That lets the cell run one while the other is off."
+ },
+ "check": [
+  "bch-fatty-acid-synthesis-1",
+  "bch-fatty-acid-synthesis-4",
+  "bch-fatty-acid-synthesis-5",
+  "bch-fatty-acid-synthesis-7",
+  "bch-fatty-acid-synthesis-8",
+  "bch-fatty-acid-synthesis-9",
+  "bch-fatty-acid-synthesis-12",
+  "bch-fatty-acid-synthesis-14"
+ ],
+ "summary": "After a meal, acetyl units leave the matrix as citrate. In the cytosol, acetyl-CoA carboxylase makes malonyl-CoA with ATP and biotin. Fatty acid synthase then adds two carbons in each round and reduces them with 2 NADPH, while the chain rides on the acyl carrier protein. Seven rounds give palmitate. Other enzymes make it longer or add double bonds."
+}
