@@ -32,7 +32,7 @@ Shared `<px>-tools.js`, `tool-kit2` and `course/*` stay as they are; if one has 
   `BchCalc` recipes (`pick` for an object result), page keys and records. Copy from the worked examples also: the CSS rule for a phone on its
   side, and `transition: none` on the scene and its SVG (with reduced motion the site shortens every transition, so a new height lags a frame).
   At 1024 the Test yourself stage is only about 550 px wide. The cover goes in `assets/covers/tools/<course>/` with its `index.json`; the home
-  page's tool line is `tools` in `scripts/lib/course-homes.json` (still empty for Biochemistry; left to the lead).
+  page's tool line is `tools` in `scripts/lib/course-homes.json`.
 - Reply in under 12 lines: what works, what is weak, what is not done.
 
 ## Reviewer
