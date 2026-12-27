@@ -1,0 +1,699 @@
+{
+ "stimuli": {
+  "mitotic-spindle-s1": {
+   "kind": "quantitative",
+   "title": "A dark mark on the spindle",
+   "text": "The microtubules of a dividing cell glow. As sister chromatids start to move, a laser bleaches a thin dark band across the microtubules between one pole and the chromosomes. The bleached tubulin stays in place in the microtubule.",
+   "invented": true,
+   "table": {
+    "caption": "Distances (modeled on work from 1987) (invented data for practice)",
+    "cols": [
+     "Time (min)",
+     "Pole to chromosome (µm)",
+     "Pole to dark band (µm)",
+     "Pole to pole (µm)"
+    ],
+    "rows": [
+     [
+      "0",
+      "10.0",
+      "5.0",
+      "22.0"
+     ],
+     [
+      "1",
+      "8.5",
+      "5.0",
+      "22.1"
+     ],
+     [
+      "2",
+      "7.0",
+      "4.9",
+      "22.0"
+     ]
+    ]
+   }
+  },
+  "mitotic-spindle-s2": {
+   "kind": "quantitative",
+   "title": "Destroying the last kinetochore",
+   "text": "In living cells one chromosome is late: one of its kinetochores has no microtubules. A laser can destroy a single kinetochore. Time is measured from the event in the first column to the start of anaphase.",
+   "invented": true,
+   "table": {
+    "caption": "Time to anaphase (modeled on work from 1995) (invented data for practice)",
+    "cols": [
+     "Event at time 0",
+     "Start of anaphase"
+    ],
+    "rows": [
+     [
+      "The last chromosome attaches by itself",
+      "23 min"
+     ],
+     [
+      "The one unattached kinetochore is destroyed",
+      "17 min"
+     ],
+     [
+      "A spot of cytoplasm nearby is hit instead",
+      "Still waiting at 90 min"
+     ],
+     [
+      "No laser, one kinetochore still unattached",
+      "Still waiting at 90 min"
+     ]
+    ]
+   }
+  },
+  "mitotic-spindle-s3": {
+   "kind": "quantitative",
+   "title": "What lets the sisters go?",
+   "text": "Yeast cells are held in metaphase because their APC/C is off. Some of them make a cohesin that a virus protease, TEV, can cut. Cells do not normally have TEV, so the researchers switch on a gene for it.",
+   "invented": true,
+   "table": {
+    "caption": "Sister separation while the APC/C is off (modeled on work from 2000) (invented data for practice)",
+    "cols": [
+     "Cohesin",
+     "TEV made",
+     "Cells with separated sisters (%)"
+    ],
+    "rows": [
+     [
+      "With a TEV site",
+      "No",
+      "4"
+     ],
+     [
+      "With a TEV site",
+      "Yes",
+      "88"
+     ],
+     [
+      "Normal, no TEV site",
+      "Yes",
+      "3"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-mitotic-spindle-1",
+   "unit": "cell-division-death",
+   "topic": "mitotic-spindle",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Where on a chromosome do the microtubules that pull it attach?",
+   "options": [
+    "At the telomeres, on the ends of each arm",
+    "At the kinetochore, on the centromere",
+    "At the origins, where DNA copying began",
+    "At the nucleosomes, along both of the arms"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In anaphase each chromosome looks like a V with the centromere in front.",
+    "options": [
+     "Telomeres protect the ends. The arms trail behind as the chromosome moves.",
+     "Right: each sister chromatid has its own.",
+     "Those matter in S phase. Nothing pulls on them.",
+     "A pull spread along the arms is not what is seen: the centromere leads."
+    ]
+   }
+  },
+  {
+   "id": "cel-mitotic-spindle-2",
+   "unit": "cell-division-death",
+   "topic": "mitotic-spindle",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How fast does the chromosome move toward the pole, in µm per minute?",
+   "stimulus": "mitotic-spindle-s1",
+   "why": {
+    "correct": "It covers $10.0 - 7.0 = 3.0$ µm in 2 minutes: 1.5 µm per minute."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        10,
+        7
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "µm/min",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That is the distance covered in 2 minutes. Divide by the time."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-mitotic-spindle-3",
+   "unit": "cell-division-death",
+   "topic": "mitotic-spindle",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Where do the microtubules lose subunits as the chromosome moves?",
+   "stimulus": "mitotic-spindle-s1",
+   "options": [
+    "At the end that holds the kinetochore",
+    "At the end that sits at the pole",
+    "At the dark band, where the laser hit",
+    "Equally at both of their ends"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A mark on the track tells you whether the track moves or the train does. In some cells there is also loss at the pole, so the mark drifts slowly.",
+    "options": [
+     "Right: the stretch between band and chromosome shrinks, and the stretch between band and pole does not.",
+     "Then the band would have been drawn toward the pole along with the chromosome.",
+     "The band keeps its distance to the pole, and bleaching does not cut the microtubule.",
+     "Then the band would have moved about half as far as the chromosome."
+    ]
+   }
+  },
+  {
+   "id": "cel-mitotic-spindle-4",
+   "unit": "cell-division-death",
+   "topic": "mitotic-spindle",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which kind of movement do these data show?",
+   "stimulus": "mitotic-spindle-s1",
+   "options": [
+    "Anaphase B alone",
+    "Anaphase A followed by anaphase B",
+    "Anaphase A alone",
+    "Lining up in the middle of the cell"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ask two questions: does the chromosome get nearer to its pole, and do the poles get farther apart?",
+    "options": [
+     "In anaphase B the poles move apart. Here they stay 22 µm apart.",
+     "The distance between the poles does not change during these 2 minutes.",
+     "Right: the chromosome nears the pole while the poles stay put.",
+     "That comes before the sisters separate."
+    ]
+   }
+  },
+  {
+   "id": "cel-mitotic-spindle-5",
+   "unit": "cell-division-death",
+   "topic": "mitotic-spindle",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Taxol keeps microtubules from losing subunits. If it is added at 1 minute, what should the chromosome do?",
+   "stimulus": "mitotic-spindle-s1",
+   "options": [
+    "Move faster, because its track is stronger",
+    "Move toward the opposite pole instead",
+    "Keep moving at 1.5 µm per minute",
+    "Slow down or stop"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The microtubule does not need to be reeled in. It falls apart at the end, and the kinetochore keeps its hold.",
+    "options": [
+     "A stable track is one that does not shorten.",
+     "Nothing pulls it that way after the sisters have separated.",
+     "That speed depends on loss of subunits at the kinetochore.",
+     "Right: it moves toward the pole as its microtubules shorten."
+    ]
+   }
+  },
+  {
+   "id": "cel-mitotic-spindle-6",
+   "unit": "cell-division-death",
+   "topic": "mitotic-spindle",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why was a spot of cytoplasm hit in some cells?",
+   "stimulus": "mitotic-spindle-s2",
+   "options": [
+    "To speed up attachment of the late chromosome",
+    "To check that laser damage alone does not start anaphase",
+    "To count how many kinetochores each of the cells has",
+    "To show how long a cell can wait without any chromosomes"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The control gets the same treatment in the wrong place.",
+    "options": [
+     "It did not: those cells were still waiting at 90 minutes.",
+     "Right: these cells got the same light and kept waiting.",
+     "The spot of cytoplasm holds none, and nothing was counted.",
+     "The cells keep all of their chromosomes."
+    ]
+   }
+  },
+  {
+   "id": "cel-mitotic-spindle-7",
+   "unit": "cell-division-death",
+   "topic": "mitotic-spindle",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two ideas: attached kinetochores send \"go\", or unattached kinetochores send \"wait\". Which one do the data support?",
+   "stimulus": "mitotic-spindle-s2",
+   "options": [
+    "\"Go\", because anaphase starts after the last attachment",
+    "\"Go\", because the laser attached the chromosome",
+    "\"Wait\", because the cells hit in the cytoplasm divided",
+    "\"Wait\", because removing the unattached one lets it start"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "If \"go\" were the signal, destroying a kinetochore could not help. Taking away a \"wait\" signal can.",
+    "options": [
+     "That fits both ideas. Look at the row that tells them apart.",
+     "The kinetochore was destroyed. It could not attach.",
+     "Those cells were still waiting.",
+     "Right: no new attachment was made, and the cell went ahead."
+    ]
+   }
+  },
+  {
+   "id": "cel-mitotic-spindle-8",
+   "unit": "cell-division-death",
+   "topic": "mitotic-spindle",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A cell has two unattached kinetochores on two chromosomes. One is destroyed. What do you predict?",
+   "stimulus": "mitotic-spindle-s2",
+   "options": [
+    "The cell keeps waiting for the other one",
+    "The cell starts anaphase after about 17 minutes",
+    "The cell starts anaphase twice as slowly as usual",
+    "The cell goes back into interphase without dividing"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "One late chromosome out of 46 can hold up a human cell.",
+    "options": [
+     "Right: a single unattached kinetochore is enough to hold the cell.",
+     "That is what happens when no unattached kinetochore is left.",
+     "The signal works more like a switch: hold or release.",
+     "Nothing here switches CDK1 off."
+    ]
+   }
+  },
+  {
+   "id": "cel-mitotic-spindle-9",
+   "unit": "cell-division-death",
+   "topic": "mitotic-spindle",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the main conclusion?",
+   "stimulus": "mitotic-spindle-s3",
+   "options": [
+    "TEV is the protease that yeast use to separate sisters",
+    "The APC/C cuts cohesin directly when it is switched on",
+    "Cutting cohesin is enough to separate sisters",
+    "Sisters separate once enough time has passed"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The spindle was already pulling. Cohesin was all that held the sisters.",
+    "options": [
+     "Yeast do not make it. It is a tool brought in by the researchers.",
+     "The APC/C is off here. It marks proteins with ubiquitin and does not cut them.",
+     "Right: nothing else about the cell was changed, and the sisters parted.",
+     "Cells without TEV had the same time, and 4% separated."
+    ]
+   }
+  },
+  {
+   "id": "cel-mitotic-spindle-10",
+   "unit": "cell-division-death",
+   "topic": "mitotic-spindle",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the last row rule out?",
+   "stimulus": "mitotic-spindle-s3",
+   "options": [
+    "That cohesin holds sister chromatids together",
+    "That TEV separates sisters by cutting something else",
+    "That the cells were held in metaphase from the start",
+    "That normal cohesin is cut when the APC/C is on"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A tool can have side effects. Remove its target and see whether the effect remains.",
+    "options": [
+     "The row fits that idea. The sisters stayed together.",
+     "Right: with no TEV site in cohesin, making TEV does nothing.",
+     "The holding is the same in all rows, and is not tested here.",
+     "It is cut then, by separase. This experiment has the APC/C off."
+    ]
+   }
+  },
+  {
+   "id": "cel-mitotic-spindle-11",
+   "unit": "cell-division-death",
+   "topic": "mitotic-spindle",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a normal cell, which chain leads from the APC/C to the cut?",
+   "stimulus": "mitotic-spindle-s3",
+   "options": [
+    "The APC/C marks securin, and that frees separase",
+    "The APC/C marks cohesin, and the proteasome removes it",
+    "The APC/C marks separase, and that frees the securin",
+    "The APC/C cuts securin, which then cuts cohesin"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The APC/C destroys two brakes at once: securin holds the sisters, and cyclin B holds the cell in mitosis.",
+    "options": [
+     "Right: separase then cuts cohesin.",
+     "Cohesin is cut by a protease. It is not the main target of the APC/C.",
+     "Then the protease would be lost and nothing would cut cohesin.",
+     "The APC/C attaches ubiquitin. Securin is a blocker, not a protease."
+    ]
+   }
+  },
+  {
+   "id": "cel-mitotic-spindle-12",
+   "unit": "cell-division-death",
+   "topic": "mitotic-spindle",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many kinetochores does a human cell have in metaphase? It has 46 chromosomes.",
+   "why": {
+    "correct": "Each chromosome is two sister chromatids, and each sister has one kinetochore: $46 \\times 2 = 92$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      46,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 46,
+      "why": "That is one for each chromosome. Each sister needs its own, so that they can go to opposite poles."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-mitotic-spindle-13",
+   "unit": "cell-division-death",
+   "topic": "mitotic-spindle",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose each of the 46 chromosomes has a 0.1% chance of going to the wrong place, independently. What percent of divisions are free of errors?",
+   "why": {
+    "correct": "All 46 have to go right: $0.999^{46} = 0.955$, or 95.5%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "pow",
+       "args": [
+        0.999,
+        46
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 99.9,
+      "why": "That is the chance for one chromosome. All 46 have to go right."
+     },
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        0.999,
+        46
+       ]
+      },
+      "why": "That is the fraction. The question asks for a percent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-mitotic-spindle-14",
+   "unit": "cell-division-death",
+   "topic": "mitotic-spindle",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A drug blocks a kinesin that pushes the two halves of the spindle apart. What will a cell entering mitosis look like?",
+   "options": [
+    "Two poles, with the chromosomes already separated",
+    "Two poles that are farther apart than usual",
+    "One pole, with a ring of chromosomes around it",
+    "No microtubules, with chromosomes scattered in the cell"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Such cells wait in mitosis, because sisters cannot be held from two sides.",
+    "options": [
+     "Sisters separate only after all are attached to two poles.",
+     "The push is what separates the poles.",
+     "Right: the two centrosomes stay together, and chromosomes gather around them.",
+     "The drug blocks a motor. Tubulin still assembles."
+    ]
+   }
+  },
+  {
+   "id": "cel-mitotic-spindle-15",
+   "unit": "cell-division-death",
+   "topic": "mitotic-spindle",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "A microtubule has 13 protofilaments, and in each one a tubulin dimer takes up 8 nm. About how many dimers does it lose each minute if it shortens by 1.5 µm per minute?",
+   "why": {
+    "correct": "1.5 µm is 1500 nm. Each protofilament loses $\\frac{1500}{8} = 187.5$ dimers, and there are 13: about 2,400 a minute."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      13,
+      {
+       "fn": "div",
+       "args": [
+        1500,
+        8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1500,
+        8
+       ]
+      },
+      "why": "That is one protofilament. A microtubule has 13."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        13,
+        1500
+       ]
+      },
+      "why": "You counted one dimer for each nanometer. Each takes up 8 nm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-mitotic-spindle-16",
+   "unit": "cell-division-death",
+   "topic": "mitotic-spindle",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In another cell each chromosome stays 4 µm from its pole while the poles move from 12 µm to 18 µm apart. How many µm farther apart do the two sisters move?",
+   "why": {
+    "correct": "The gap between sisters is the pole distance minus 4 µm on each side. It goes from $12 - 8 = 4$ to $18 - 8 = 10$ µm, so it grows by 6 µm. This is anaphase B alone."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        18,
+        8
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        12,
+        8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "µm",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "That is the gap at the end. Take away the gap at the start, 4 µm."
+     },
+     {
+      "value": 0,
+      "why": "The sisters stay close to their poles, but the poles carry them apart."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-mitotic-spindle-17",
+   "unit": "cell-division-death",
+   "topic": "mitotic-spindle",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Put the main steps of mitosis in order.",
+   "why": {
+    "correct": "Pack, open, attach, line up, separate, rebuild."
+   },
+   "specific": {
+    "frame": "In prophase, ___ helps pack the chromosomes. After the nuclear envelope breaks down, microtubules reach the ___. When all are attached to both poles, the cell is in ___.",
+    "slots": {
+     "a": {
+      "label": "Packing",
+      "options": [
+       "condensin",
+       "separase"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That cuts cohesin later, at the start of anaphase."
+      }
+     },
+     "b": {
+      "label": "What they reach",
+      "options": [
+       "kinetochores",
+       "telomeres",
+       "centrosomes"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Those are the ends of the chromosome. Microtubules do not attach there.",
+       "2": "Microtubules start at the centrosomes. They grow out to reach the chromosomes."
+      }
+     },
+     "c": {
+      "label": "Stage",
+      "options": [
+       "metaphase",
+       "anaphase",
+       "telophase"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "In anaphase the sisters are already moving apart.",
+       "2": "In telophase the chromosomes have arrived and new envelopes form."
+      }
+     }
+    },
+    "model": "In prophase, condensin helps pack the chromosomes. After the nuclear envelope breaks down, microtubules reach the kinetochores. When all are attached to both poles, the cell is in metaphase."
+   }
+  },
+  {
+   "id": "cel-mitotic-spindle-18",
+   "unit": "cell-division-death",
+   "topic": "mitotic-spindle",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about attachment are right? Select all that apply.",
+   "options": [
+    "Sisters attached to opposite poles are pulled both ways",
+    "Both sisters should be attached to the same pole",
+    "Tension across the centromere loosens a correct attachment",
+    "A wrong attachment is weakened so that it can be tried again"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "The cell does not plan attachments. It tries, tests for tension, and keeps what pulls both ways.",
+    "options": [
+     "Right: cohesin holds them, so there is tension.",
+     "Not right: then both copies would go to one daughter cell.",
+     "Not right: tension makes a correct attachment last longer.",
+     "Right: a kinase called Aurora B loosens attachments that have no tension."
+    ]
+   }
+  }
+ ]
+}

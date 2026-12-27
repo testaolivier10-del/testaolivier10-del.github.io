@@ -1,0 +1,57 @@
+<p>Under the microscope a cell in mitosis can look stuck. Forty-five chromosomes are lined up. One wanders near a pole. Minutes pass. Then it is caught, slides to the middle, and about twenty minutes later all of the chromosomes split at once. What was the cell waiting for, and how did it know?</p>
+
+<h2>Building the machine</h2>
+<ul>
+<li><b>Prophase.</b> Condensin packs the chromosomes. Two centrosomes, copied in S phase, move apart.</li>
+<li><b>Prometaphase.</b> CDK1 phosphorylates the lamins, the nuclear envelope breaks down, and microtubules reach the chromosomes.</li>
+<li><b>Metaphase.</b> Each chromosome sits midway, attached to both poles.</li>
+<li><b>Anaphase.</b> Sister chromatids separate and move apart.</li>
+<li><b>Telophase.</b> The chromosomes arrive, loosen, and get new nuclear envelopes.</li>
+</ul>
+<p>The structure that does this is the <b>mitotic spindle</b>. Its microtubules have their minus ends near the poles and their plus ends out in the cell. They keep growing and shrinking, and some of them hit a <b>kinetochore</b>, a stack of proteins on the centromere of each sister.</p>
+<figure id="fig-spindle" data-fig="mitotic-spindle-metaphase"><figcaption>Three jobs for one kind of filament. Those that overlap in the middle keep the poles apart, and those that reach the edge help to place the spindle. In human cells about 15 to 20 microtubules hold each kinetochore.</figcaption></figure>
+
+<h2>Right attachments feel different</h2>
+<p>First contacts are often wrong. Both sisters may be caught from the same pole, for example. Only when they are held from opposite poles do they pull against cohesin, and that creates tension. The kinase Aurora B loosens attachments without tension, so wrong ones come off and are tried again.</p>
+
+<h2>Waiting for the last one</h2>
+<p>Conly Rieder's group asked in 1995 what the cell waits for. In cells with one late chromosome they destroyed its unattached kinetochore with a laser. Anaphase followed about 17 minutes later, although nothing had been attached. So the cell does not count attachments. An unattached kinetochore sends a signal that says wait.</p>
+<div class="worked">
+<p><b>Worked problem: how good does attachment have to be?</b> Each chromosome in a cell with 46 has a 0.5% chance of going wrong. What share of divisions has at least one mistake?</p>
+<p><b>1. Turn it around.</b> The chance that one chromosome goes right is 0.995.</p>
+<p><b>2. All of them.</b> $0.995^{46} = 0.79$.</p>
+<p><b>3. At least one mistake.</b> $1 - 0.79 = 0.21$, or 21%.</p>
+<p>A rate that looks small for one chromosome is a disaster for the cell. That is why waiting pays off.</p>
+</div>
+
+<h2>Cutting the last tie</h2>
+<p>With no "wait" signal left, the APC/C switches on. It marks two proteins. One is cyclin B, and losing it ends mitosis. The other is <b>securin</b>, which has been blocking a protease called <b>separase</b>. Free separase cuts cohesin, and every pair of sisters comes apart at about the same moment.</p>
+<p>Frank Uhlmann, Kim Nasmyth and colleagues showed in 2000 that the cut is all it takes. They built yeast cohesin that a virus protease could cut, and switched that protease on in cells stuck in metaphase. The sisters separated without the APC/C.</p>
+
+<h2>How chromosomes move</h2>
+<p>In <b>anaphase A</b> chromosomes move toward the poles. In <b>anaphase B</b> the poles move apart, as motors slide the overlapping microtubules. Most cells use both.</p>
+<figure id="fig-mark" data-fig="mitotic-spindle-mark"><figcaption>The band keeps its distance from the pole while the chromosome closes in on it. The loss is at the kinetochore end.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: A or B?</b> In the first 3 minutes of anaphase the distance from one chromosome to its pole goes from 9 to 6 µm. The poles go from 20 to 26 µm apart. How far apart do the two sisters end up, if both behave alike?</p>
+<p><b>1. Anaphase A.</b> Each sister moves $9 - 6 = 3$ µm closer to its pole.</p>
+<p><b>2. Anaphase B.</b> The poles move $26 - 20 = 6$ µm apart.</p>
+<p><b>3. Put it together.</b> The gap between the sisters is the pole distance minus both chromosome-to-pole distances: $26 - 6 - 6 = 14$ µm. At the start it was $20 - 9 - 9 = 2$ µm, the distance between their two kinetochores.</p>
+<p><b>4. Shares.</b> The gap grew by 12 µm, 6 from A and 6 from B.</p>
+</div>
+
+<h2>Drugs that act here</h2>
+<table class="compare">
+<thead><tr><th>Drug</th><th>Acts on</th><th>What you see</th></tr></thead>
+<tbody>
+<tr><th>Nocodazole, colchicine</th><td>Keeps tubulin from assembling</td><td>No spindle, cells wait in mitosis</td></tr>
+<tr><th>Taxol (paclitaxel)</th><td>Keeps microtubules from shrinking</td><td>A spindle with little tension, cells wait</td></tr>
+<tr><th>Kinesin-5 blockers</th><td>The motor that pushes poles apart</td><td>One pole with chromosomes around it</td></tr>
+</tbody>
+</table>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Mixing up centromere, kinetochore and centrosome.</b> DNA region, protein structure on it, and pole.</li>
+<li><b>Thinking that the APC/C cuts cohesin.</b> It frees the enzyme that does.</li>
+<li><b>Thinking that pulling separates sisters.</b> The pull is there all through metaphase. The cut is what is new.</li>
+</ul>
