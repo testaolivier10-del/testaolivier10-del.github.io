@@ -1,0 +1,53 @@
+<p>In 1963, G. N. Ramachandran and two colleagues in Madras asked a plain question: if atoms are hard balls, which twists of a protein chain are possible? They worked it out with models and simple calculations. The map they drew still checks every new protein structure today, more than sixty years later.</p>
+
+<h2>A chain of stiff plates</h2>
+<p>You know that the six atoms of a peptide group lie in one plane. So think of the backbone as a row of stiff plates. Neighboring plates are joined at an α-carbon, and there the chain can turn in two ways:</p>
+<ul>
+<li><b>φ (phi)</b> is the twist around the bond from N to the α-carbon.</li>
+<li><b>ψ (psi)</b> is the twist around the bond from the α-carbon to C.</li>
+</ul>
+<figure id="fig-angles" data-fig="ramachandran-angles"><figcaption>One residue has one φ and one ψ. Turning either one swings a whole plate.</figcaption></figure>
+<p>Both are <b>dihedral angles</b>. They run from −180 to +180 degrees, and those two values are the same position. When both are 180, the chain is fully stretched. The third backbone bond, C to N, is the peptide bond, and it stays near 180 (trans).</p>
+<div class="worked">
+<p><b>Worked problem: how many numbers describe a backbone?</b> A chain has 50 residues, and all of its peptide bonds are trans. How many angles do you need?</p>
+<p><b>1. Count two for each residue.</b> 50 × 2 = 100.</p>
+<p><b>2. Take away the ends.</b> The first residue has no peptide group before it, so its φ does not count. The last has none after it, so its ψ does not count.</p>
+<p><b>3. Subtract.</b> 100 − 2 = 98 angles fix the whole path of the backbone.</p>
+</div>
+
+<h2>Most twists are blocked</h2>
+<p>Turn φ and ψ through all values and measure the distances between atoms. For many pairs, an oxygen, a hydrogen or the first carbon of the side chain is pushed into its neighbor. This is a <b>steric clash</b>. Its cost is so high that such shapes hardly exist.</p>
+<p>A <b>Ramachandran plot</b> shows ψ against φ. The pairs without clashes are the allowed regions.</p>
+<figure id="fig-map" data-fig="ramachandran-map"><figcaption>Computed for this course with atoms as hard balls. Real proteins show the same regions with softer edges.</figcaption></figure>
+<table class="compare">
+<thead><tr><th>Shape</th><th>φ</th><th>ψ</th></tr></thead>
+<tbody>
+<tr><th>Right-handed α helix</th><td>about −60</td><td>about −45</td></tr>
+<tr><th>β strand</th><td>about −120</td><td>about +130</td></tr>
+<tr><th>Left-handed turn (αL)</th><td>about +60</td><td>about +45</td></tr>
+</tbody>
+</table>
+<p>You may see slightly different numbers in your textbook, such as −57 and −47 for the ideal helix. Real helices spread over about 10 degrees on each side.</p>
+<p>The helix and the strand have good hydrogen bonds, as you saw in the last topic. Now you see the second half of the story: they are also shapes without clashes. A regular shape forms when every residue takes the same pair of angles and both conditions are met.</p>
+
+<h2>Glycine and proline again</h2>
+<p><b>Glycine</b> has a hydrogen where the others have a carbon. In the hard-ball model, about two-thirds of the map is open to it, twice as much as for alanine. So glycine can go where others cannot, such as the tight corner of a turn. Replacing that glycine with a larger residue can harm the whole protein.</p>
+<p><b>Proline</b> is the opposite. Its ring holds φ near −65. ψ can still turn. Proline also limits the residue before it, whose next plate now carries a bulky ring.</p>
+
+<h2>A test for structures</h2>
+<p>The plot depends only on the sizes of atoms, not on any one experiment. That makes it a fair judge of a new structure. In a careful model, about 98% of residues lie in the best regions, and outliers are rare.</p>
+<div class="worked">
+<p><b>Worked problem: one outlier.</b> In a model of 250 residues, one serine has φ +70 and ψ −60. All of the others are fine. What do you make of it?</p>
+<p><b>1. Find it on the map.</b> φ is positive and ψ is negative. For alanine this area is closed, and serine is about as bulky.</p>
+<p><b>2. Ask whether it could be real.</b> One in 250 is possible. A few proteins do hold a residue in a strained shape, often one that takes part in a reaction.</p>
+<p><b>3. Check the evidence.</b> If the experiment shows that part of the chain clearly, the odd angles may be real. If the data there are poor, the plate was probably built the wrong way round.</p>
+<p><b>4. Say it carefully.</b> The outlier is a reason to look, not a proof of an error.</p>
+</div>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Swapping φ and ψ.</b> They come in the order of the chain: N, φ, α-carbon, ψ, C.</li>
+<li><b>Reading the edges as far apart.</b> +175 and −175 differ by 10 degrees.</li>
+<li><b>Calling any positive φ an error.</b> Check whether the residue is glycine first.</li>
+<li><b>Looking for side chains on the plot.</b> It shows the backbone.</li>
+</ul>

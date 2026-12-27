@@ -1,0 +1,72 @@
+{
+ "topic": "ramachandran",
+ "hook": "Two angles for each residue. That is nearly all you need to write down the whole path of a protein backbone. And for most residues, two-thirds of all angle pairs are ruled out by one simple fact: atoms take up space.",
+ "prereq": [
+  {
+   "q": "Why does the C–N peptide bond not turn freely?",
+   "options": [
+    "It is a partial double bond",
+    "It is held by a hydrogen bond",
+    "The side chain blocks it"
+   ],
+   "correct": 0,
+   "why": "Shared electrons hold six atoms in one plane.",
+   "review": "peptide-bond"
+  },
+  {
+   "q": "Why do two atoms repel when pushed closer than the sum of their radii?",
+   "options": [
+    "Their electron clouds overlap",
+    "Their protons attract",
+    "They lose their charge"
+   ],
+   "correct": 0,
+   "why": "That is the steep side of the van der Waals interaction.",
+   "review": "noncovalent-interactions"
+  }
+ ],
+ "figure": {
+  "figure": "ramachandran-angles",
+  "caption": "Two stiff plates and a hinge that turns in two ways."
+ },
+ "chain": [
+  {
+   "cause": "The peptide group is flat",
+   "effect": "each residue has only two free twists, φ and ψ"
+  },
+  {
+   "cause": "Some twists push atoms into each other",
+   "effect": "those angle pairs are closed"
+  },
+  {
+   "cause": "The open pairs lie in a few areas",
+   "effect": "helices and strands sit in the middle of them"
+  },
+  {
+   "cause": "A model has residues in closed areas",
+   "effect": "something is probably wrong with the model there"
+  }
+ ],
+ "ideas": [
+  "<b>φ:</b> twist around N to α-carbon. <b>ψ:</b> twist around α-carbon to C.",
+  "<b>α helix:</b> about −60 and −45. <b>β strand:</b> about −120 and +130.",
+  "<b>Positive φ</b> is rare, except for glycine.",
+  "<b>Proline</b> is held near φ −65.",
+  "<b>Use:</b> the plot is a check on the quality of a structure."
+ ],
+ "misconception": {
+  "wrong": "The Ramachandran plot shows where residues are in the protein.",
+  "right": "It shows how the backbone is twisted at each residue. Two residues at the same point can be far apart in the protein."
+ },
+ "check": [
+  "bch-ramachandran-1",
+  "bch-ramachandran-2",
+  "bch-ramachandran-3",
+  "bch-ramachandran-4",
+  "bch-ramachandran-5",
+  "bch-ramachandran-14",
+  "bch-ramachandran-15",
+  "bch-ramachandran-16"
+ ],
+ "summary": "The peptide group is flat, so the backbone is described by two angles for each residue, φ and ψ. Clashes between atoms rule out most pairs. The open regions hold the α helix and the β strand. Glycine has more room, and proline has less."
+}

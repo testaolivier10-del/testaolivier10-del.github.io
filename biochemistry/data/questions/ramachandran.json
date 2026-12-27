@@ -1,0 +1,647 @@
+{
+ "stimuli": {
+  "ramachandran-s1": {
+   "kind": "quantitative",
+   "title": "Five residues from a new structure",
+   "text": "A student has worked out the shape of a protein from an experiment. The angles of five residues are listed.",
+   "invented": true,
+   "table": {
+    "caption": "Backbone angles of five residues (invented data for practice)",
+    "cols": [
+     "Residue",
+     "φ (degrees)",
+     "ψ (degrees)"
+    ],
+    "rows": [
+     [
+      "Leu 22",
+      "−63",
+      "−42"
+     ],
+     [
+      "Ala 23",
+      "−60",
+      "−45"
+     ],
+     [
+      "Gly 31",
+      "+85",
+      "+10"
+     ],
+     [
+      "Val 47",
+      "−120",
+      "+130"
+     ],
+     [
+      "Glu 58",
+      "+75",
+      "−70"
+     ]
+    ]
+   }
+  },
+  "ramachandran-s2": {
+   "kind": "quantitative",
+   "title": "Which model would you trust?",
+   "text": "Two groups publish models of the same protein. Each model has 300 residues. A program counts how many residues lie in each part of the Ramachandran plot.",
+   "invented": true,
+   "table": {
+    "caption": "Ramachandran check of two models (invented data for practice)",
+    "cols": [
+     "Model",
+     "In the best regions (%)",
+     "In other allowed regions (%)",
+     "Outside (%)"
+    ],
+    "rows": [
+     [
+      "1",
+      "98",
+      "2",
+      "0"
+     ],
+     [
+      "2",
+      "83",
+      "12",
+      "5"
+     ]
+    ]
+   }
+  },
+  "ramachandran-s3": {
+   "kind": "quantitative",
+   "title": "How much of the map is open?",
+   "text": "A computer turns φ and ψ through all values for one residue between two flat peptide groups. It counts the share of angle pairs that put no two atoms too close. Atoms are treated as hard balls, and the side chain may turn to avoid a clash.",
+   "source": "LevlPrep calculation, 2026, with ideal bond lengths and angles",
+   "table": {
+    "caption": "A hard-ball model of one residue",
+    "cols": [
+     "Residue",
+     "Open share of the map (%)"
+    ],
+    "rows": [
+     [
+      "Glycine",
+      "64"
+     ],
+     [
+      "Alanine",
+      "32"
+     ],
+     [
+      "Valine",
+      "28"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-ramachandran-1",
+   "unit": "protein-structure",
+   "topic": "ramachandran",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does φ describe?",
+   "options": [
+    "The twist around the bond from the α-carbon to C",
+    "The twist around the bond from N to the α-carbon",
+    "The twist around the bond from C to the next N",
+    "The angle between one turn of a helix and the next"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Along the chain: N, φ, α-carbon, ψ, C.",
+    "options": [
+     "That one is ψ.",
+     "Right: φ comes first in the chain, before the α-carbon.",
+     "That is the peptide bond itself. It is held flat.",
+     "φ belongs to a single residue."
+    ]
+   }
+  },
+  {
+   "id": "bch-ramachandran-2",
+   "unit": "protein-structure",
+   "topic": "ramachandran",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which residues are most likely part of an α helix?",
+   "stimulus": "ramachandran-s1",
+   "options": [
+    "Leu 22 and Ala 23",
+    "Ala 23 and Val 47",
+    "Gly 31 and Glu 58",
+    "Val 47 and Glu 58"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "For an α helix, remember about −60 and −45.",
+    "options": [
+     "Right: both are close to φ −60 and ψ −45.",
+     "Val 47 has a ψ of +130, which fits a β strand.",
+     "Both have a positive φ. A right-handed helix has a negative φ.",
+     "Neither pair of angles is near −60 and −45."
+    ]
+   }
+  },
+  {
+   "id": "bch-ramachandran-3",
+   "unit": "protein-structure",
+   "topic": "ramachandran",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "In which shape is Val 47?",
+   "stimulus": "ramachandran-s1",
+   "options": [
+    "An α helix",
+    "A left-handed helix",
+    "A β strand",
+    "A cis peptide bond"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "For a β strand, remember about −120 and +130.",
+    "options": [
+     "A helix has a ψ near −45, not +130.",
+     "That would need a positive φ.",
+     "Right: φ is near −120 and ψ is near +130, so the chain is stretched.",
+     "φ and ψ do not describe the peptide bond itself."
+    ]
+   }
+  },
+  {
+   "id": "bch-ramachandran-4",
+   "unit": "protein-structure",
+   "topic": "ramachandran",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Gly 31 has a positive φ. Should the student worry?",
+   "stimulus": "ramachandran-s1",
+   "options": [
+    "Yes, because residues in real proteins have a negative φ",
+    "Yes, because glycine belongs in helices, where φ is negative",
+    "No, because the sign of φ has no meaning",
+    "No, because glycine has no side chain that could clash there"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Glycine often sits where other residues do not fit, such as in tight turns.",
+    "options": [
+     "A few can, and glycine does so often.",
+     "Glycine is rather rare in the middle of helices.",
+     "The sign tells you which way the chain is twisted. It has a great effect on clashes.",
+     "Right: with only a hydrogen in place of a side chain, much more of the map is open."
+    ]
+   }
+  },
+  {
+   "id": "bch-ramachandran-5",
+   "unit": "protein-structure",
+   "topic": "ramachandran",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Glu 58 lies far from every allowed region. What is the best next step?",
+   "stimulus": "ramachandran-s1",
+   "options": [
+    "Accept it, because the angles come straight from a careful experiment",
+    "Look again at the data and the model around that residue",
+    "Change the sequence so that residue 58 is glycine",
+    "Throw away the whole structure and begin again"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A Ramachandran plot is a check on models. An outlier is a question, not an answer.",
+    "options": [
+     "The angles come from a model fitted to data, and a model can be wrong at one place.",
+     "Right: such a point is most often an error. Now and then it is real, and then it usually has a job.",
+     "The sequence is a fact about the protein. You cannot change it to fit a model.",
+     "One odd residue does not make the rest wrong."
+    ]
+   }
+  },
+  {
+   "id": "bch-ramachandran-6",
+   "unit": "protein-structure",
+   "topic": "ramachandran",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many residues of model 2 lie outside the allowed regions?",
+   "stimulus": "ramachandran-s2",
+   "why": {
+    "correct": "5% of 300 is 15 residues."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      300,
+      0.05
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "That is the percent. Take 5% of the 300 residues."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-ramachandran-7",
+   "unit": "protein-structure",
+   "topic": "ramachandran",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many more residues does model 1 have in the best regions than model 2?",
+   "stimulus": "ramachandran-s2",
+   "why": {
+    "correct": "98% − 83% = 15%, and 15% of 300 is 45 residues."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      300,
+      {
+       "fn": "sub",
+       "args": [
+        0.98,
+        0.83
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 15,
+      "why": "That is the difference in percent. Take 15% of the 300 residues."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-ramachandran-8",
+   "unit": "protein-structure",
+   "topic": "ramachandran",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A critic says that model 2 may still be right, because the protein could be unusual. What is the best reply?",
+   "stimulus": "ramachandran-s2",
+   "options": [
+    "A real protein has 0% of its residues outside the regions, by definition",
+    "The plot does not apply to a protein this small",
+    "Clashes cost the same in all proteins, so 15 is far too many",
+    "Model 1 is right, because its numbers add up to 100%"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The plot tests a model against something known without the experiment: the sizes of atoms.",
+    "options": [
+     "Good structures do have a few, about 1 in 500 or fewer.",
+     "The clashes that shape the plot happen in proteins of any size.",
+     "Right: the limits come from the sizes of atoms, which do not depend on the protein.",
+     "Those of model 2 add up to 100% as well."
+    ]
+   }
+  },
+  {
+   "id": "bch-ramachandran-9",
+   "unit": "protein-structure",
+   "topic": "ramachandran",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as much of the map is open to glycine as to alanine?",
+   "stimulus": "ramachandran-s3",
+   "why": {
+    "correct": "$\\frac{64}{32} = 2.0$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      64,
+      32
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 32,
+      "why": "That is the difference in percentage points. The question asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-ramachandran-10",
+   "unit": "protein-structure",
+   "topic": "ramachandran",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does valine have less room than alanine?",
+   "stimulus": "ramachandran-s3",
+   "options": [
+    "It branches right next to the backbone, so more atoms can clash",
+    "It is oily, so the polar peptide groups on both sides push it away",
+    "It has a ring that is joined to its own nitrogen",
+    "Its N–H group is missing, so one side of the residue is empty"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Bulk close to the backbone closes part of the map.",
+    "options": [
+     "Right: the two CH<sub>3</sub> groups of valine sit close to the neighboring peptide groups.",
+     "Being oily is not the reason. This model counts only the sizes of atoms.",
+     "That is proline.",
+     "Valine has an N–H, like all residues except proline."
+    ]
+   }
+  },
+  {
+   "id": "bch-ramachandran-11",
+   "unit": "protein-structure",
+   "topic": "ramachandran",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Unfolded chains move freely among the open shapes. When a chain folds, each residue is held in one shape. Which residue loses the most freedom?",
+   "stimulus": "ramachandran-s3",
+   "options": [
+    "Valine, because it has the least room to begin with",
+    "Alanine, because it fits so well into the shape of a helix",
+    "Each loses the same amount, because each one ends up in one shape",
+    "Glycine, because it can take the most shapes when free"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The loss is the difference between before and after. A flexible residue has more to lose.",
+    "options": [
+     "Little room to begin with means little to lose.",
+     "Fitting well means that it pays little, compared with others.",
+     "The end is the same. The start is not.",
+     "Right: that is why glycine is costly in a helix."
+    ]
+   }
+  },
+  {
+   "id": "bch-ramachandran-12",
+   "unit": "protein-structure",
+   "topic": "ramachandran",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two residues have ψ values of +168 and −176 degrees. How many degrees apart are they, going the short way around?",
+   "why": {
+    "correct": "From +168 to +180 is 12 degrees, and from −180 to −176 is 4 more. That makes 16 degrees. The angles go around a circle, so the top and bottom of the plot meet."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      360,
+      {
+       "fn": "add",
+       "args": [
+        168,
+        176
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "degrees",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        168,
+        176
+       ]
+      },
+      "why": "That is the long way around. +180 and −180 are the same angle."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-ramachandran-13",
+   "unit": "protein-structure",
+   "topic": "ramachandran",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Suppose each residue in a free chain can take 3 shapes. Write the setup for the number of shapes of a chain of 12 residues. Then give the number.",
+   "why": {
+    "correct": "The choices are independent, so multiply: $3^{12} = 531441$."
+   },
+   "setup": {
+    "answer": "3^12",
+    "mistakes": [
+     {
+      "expr": "3*12",
+      "why": "Each added residue multiplies the number of shapes by 3."
+     },
+     {
+      "expr": "12^3",
+      "why": "Turned around: there are 12 residues with 3 shapes each."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pow",
+      "args": [
+       3,
+       12
+      ]
+     },
+     "prob": false,
+     "rel": 0.005
+    }
+   }
+  },
+  {
+   "id": "bch-ramachandran-14",
+   "unit": "protein-structure",
+   "topic": "ramachandran",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A chemist builds a protein chain entirely from D-amino acids. In a right-handed α helix of L-amino acids, φ is −57 and ψ is −47. What helix do you expect from the D chain?",
+   "options": [
+    "A right-handed helix with φ −57 and ψ −47, as before",
+    "A left-handed helix with φ +57 and ψ +47",
+    "No helix, because D-residues have no way to form hydrogen bonds",
+    "A left-handed helix with φ −57 and ψ +47"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A mirror turns a right-handed screw into a left-handed one.",
+    "options": [
+     "In those positions, the side chains of D-residues would clash.",
+     "Right: the mirror image of a molecule has mirror-image angles, so both signs change.",
+     "The mirror image has the same bonds and the same hydrogen bonds.",
+     "A mirror changes the sign of every twist, so both angles change."
+    ]
+   }
+  },
+  {
+   "id": "bch-ramachandran-15",
+   "unit": "protein-structure",
+   "topic": "ramachandran",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Describe the freedom of the backbone.",
+   "why": {
+    "correct": "The ring of proline ties its nitrogen to its side chain and locks φ near −65."
+   },
+   "specific": {
+    "frame": "For each residue, ___ bonds of the backbone can turn. The C–N bond stays near ___ degrees. The residue with the least freedom in φ is ___.",
+    "slots": {
+     "a": {
+      "label": "Bonds that turn",
+      "options": [
+       "two",
+       "three"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The peptide bond does not turn easily. Only φ and ψ are left."
+      }
+     },
+     "b": {
+      "label": "Peptide bond",
+      "options": [
+       "180",
+       "90"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "At 90 degrees the shared electrons would be cut off, which costs the most energy."
+      }
+     },
+     "c": {
+      "label": "Least freedom",
+      "options": [
+       "proline",
+       "glycine",
+       "alanine"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Glycine has the most freedom of all.",
+       "2": "Alanine can take φ values from about −160 to −50. Proline is held near −65."
+      }
+     }
+    },
+    "model": "For each residue, two bonds of the backbone can turn. The C–N bond stays near 180 degrees. The residue with the least freedom in φ is proline."
+   }
+  },
+  {
+   "id": "bch-ramachandran-16",
+   "unit": "protein-structure",
+   "topic": "ramachandran",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about the Ramachandran plot are right? Select all that apply.",
+   "options": [
+    "Each point stands for one residue",
+    "Residues that are close on the plot are close in the protein",
+    "It shows how the side chains are arranged",
+    "Empty areas stand for shapes in which atoms would clash"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "The plot shows local twist, one residue at a time.",
+    "options": [
+     "Right: a protein of 200 residues gives about 198 points, since the two end residues lack one of the angles.",
+     "Not right: they have similar twists. They can be anywhere in the chain.",
+     "Not right: φ and ψ describe the backbone. Side chains have angles of their own.",
+     "Right: that is what limits the plot."
+    ]
+   }
+  },
+  {
+   "id": "bch-ramachandran-17",
+   "unit": "protein-structure",
+   "topic": "ramachandran",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A single chain of 90 residues has only trans peptide bonds. How many φ and ψ angles describe its backbone? Leave out the φ of the first residue and the ψ of the last.",
+   "why": {
+    "correct": "Two angles for each residue give 180. Two of them belong to the ends and do not count: 178."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        90
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 180,
+      "why": "Take away one angle at each end of the chain."
+     },
+     {
+      "value": 270,
+      "why": "There are three bonds for each residue, but the peptide bond is fixed. Count two."
+     }
+    ]
+   }
+  }
+ ]
+}
