@@ -53,6 +53,8 @@
 @media (max-width:640px){
   .cc-scene{border-radius:14px;min-height:0;} .cc-run{left:5px;top:6px;gap:5px;} .cc-run .cc-b span{display:none;} .cc-run .cc-b{padding:0;} .cc-do{left:auto;right:5px;top:6px;bottom:auto;flex-direction:row;gap:5px;} .cc-do .cc-b{padding:0 10px;font-size:13.5px;} .cc-do .cc-b svg{display:none;} .cc-scene .tk2-tap .tk2-badge{display:none;}
 }
-@media (max-width:374px){ .cc-do .cc-b{font-size:12px;padding:0 5px;} }
+/* a narrow picture on a wide screen (Test yourself on a small laptop): the same places as on a phone */
+.cc-scene.is-nar .cc-run{left:5px;top:6px;gap:5px;} .cc-scene.is-nar .cc-run .cc-b span{display:none;} .cc-scene.is-nar .cc-run .cc-b{padding:0;} .cc-scene.is-nar .cc-do{left:auto;right:5px;top:6px;bottom:auto;flex-direction:row;gap:5px;} .cc-scene.is-nar .cc-do .cc-b svg{display:none;}
+@media (max-width:374px){ .cc-do .cc-b{font-size:12px;padding:0 4px;} .cc-run,.cc-do{gap:3px !important;} }
 @media (max-width:999.98px) and (max-height:540px) and (orientation:landscape){ .ls-root.tk2 .ls-main{display:flex;flex-direction:column;} .ls-root.tk2 .ls-dock{height:auto;} }
 @media (prefers-reduced-motion:no-preference){ .cc-scene.is-fade .cc-cv{animation-duration:.2s;} }

@@ -1,8 +1,8 @@
 # Tools v2: Cell Biology Cell Cycle Lab (brief and build notes)
 
 Status file for `cellbiology/tools/cell-cycle-lab.html` (Chapter 15, topic cell-cycle-checkpoints, Premium). Standard:
-`docs/tools-v2-standard.md`. Pattern: `docs/tools-v2-membrane-potential-lab-brief.md`. Built 2026-12-27; waiting for the
-independent review.
+`docs/tools-v2-standard.md`. Pattern: `docs/tools-v2-membrane-potential-lab-brief.md`. Built and reviewed 2026-12-27:
+PASS (see Review).
 
 ## The one main idea
 **Cyclin builds up until it throws a switch, and checkpoints can hold the switch.**
@@ -36,7 +36,8 @@ does it. Readings are made up around the model. `?seed=4242&type=part` opens one
   activity stays under 8% of the cyclin and jumps when cyclin B reaches 100%.
 - Broken DNA with p53 stops G1. In G1, S and G2 it shuts down Cdc25, with or without p53. A loose chromosome keeps the APC/C off.
 - Without the APC/C: metaphase, sisters joined. With cyclin B that cannot be destroyed: sisters part, chromosomes stay packed.
-  Wolf and others (PMC1500859, read through a summary) found this at low amounts; high amounts give a metaphase-like stop. Said behind "?".
+  Wolf and others (PMC1500859, read through a summary) found this at about the usual amount; at about twice that the parted sisters stay at
+  the middle, and at 3 to 4 times the cells look stopped in metaphase. Said behind "?".
 - Said behind "?": without p53 the G2 stop does not last; cells slip out of a long mitosis; a loose chromosome is strictly prometaphase.
 
 ## Checks run (2026-12-27)
@@ -50,6 +51,18 @@ does it. Readings are made up around the model. `?seed=4242&type=part` opens one
 ## Open
 - At 320 the "DNA whole?" label lies partly on the ring. On a phone on its side the picture is taller than the screen.
 - No cover (`assets/covers/tools/cellbiology/` does not exist yet). No real phone, screen reader program or students.
+
+## Review (2026-12-27, independent): PASS
+Every single broken part alone, with broken DNA and with a loose chromosome was run in the model and compared with the Chapter 15 notes;
+the stops agree. Wolf's paper was checked again; the other phenotypes were checked against the notes and general knowledge, not new papers.
+Driven at 320, 390, 768, 1024, 1180, 1280 and 1440, light and dark. Fixed:
+- "Which part is broken?" with Wee1 lost showed two finished daughters beside a table that said prophase; it now opens in prophase. The age
+  on the picture (23 h) disagreed with the text (39 hours), so it is hidden there; no P is drawn when the table says there is none.
+- "What holds the kinase?" named lone cyclins "CDK1" and gave CDK1 as up to 103% of its highest; both fixed, and cyclin B is named.
+- Test yourself between 1000 and about 1360 px wide squeezed the switch until its labels lay on each other; the layout is new there.
+- "?" said that sisters reach the poles with a moderate amount of stable cyclin B; it is about the usual amount. It now also says that the
+  small cell without Wee1 is what fission yeast shows, and that human cells have three kinds of Cdc25.
+- The words "trips the switch" no longer lie on the curves; the buttons no longer touch at 320.
 
 ## Files
 `cellbiology/assets/tools/cell-cycle-lab.js`, `.css`, `math/cell-cycle-lab.js` (`CelMath.cellCycleLab`),
