@@ -1,0 +1,639 @@
+{
+ "stimuli": {
+  "polysaccharides-s1": {
+   "kind": "quantitative",
+   "title": "Counting ends and branches",
+   "text": "A lab caps every free –OH in three glucose polymers with a methyl group, then cuts all the glycosidic bonds. A glucose with four caps was a nonreducing end. One with three caps was in the middle of a chain. One with two caps was a branch point. The single reducing end of each molecule is too rare to count.",
+   "invented": true,
+   "table": {
+    "caption": "Glucose units found after capping and cutting (invented data for practice)",
+    "cols": [
+     "Polymer",
+     "Four caps (%)",
+     "Three caps (%)",
+     "Two caps (%)"
+    ],
+    "rows": [
+     [
+      "X",
+      "0.1",
+      "99.9",
+      "0"
+     ],
+     [
+      "Y",
+      "4.0",
+      "92.0",
+      "4.0"
+     ],
+     [
+      "Z",
+      "8.3",
+      "83.4",
+      "8.3"
+     ]
+    ]
+   }
+  },
+  "polysaccharides-s2": {
+   "kind": "quantitative",
+   "title": "Storing glucose in a cell",
+   "text": "A liver cell holds 300 mmol of glucose units in each liter of cell water. Compare three ways to store them.",
+   "invented": true,
+   "table": {
+    "caption": "Three ways to store the same glucose (invented data for practice)",
+    "cols": [
+     "Form",
+     "Glucose units in each molecule"
+    ],
+    "rows": [
+     [
+      "Free glucose",
+      "1"
+     ],
+     [
+      "Maltose",
+      "2"
+     ],
+     [
+      "Glycogen",
+      "30,000"
+     ]
+    ]
+   }
+  },
+  "polysaccharides-s3": {
+   "kind": "quantitative",
+   "title": "Many ends, fast release",
+   "text": "An enzyme takes glucose off nonreducing ends, one unit at a time, at 15 units per second for each end. Three polymers have 6000 glucose units each. There is enough enzyme for every end.",
+   "invented": true,
+   "table": {
+    "caption": "Ends in three polymers of the same size (invented data for practice)",
+    "cols": [
+     "Polymer",
+     "Nonreducing ends"
+    ],
+    "rows": [
+     [
+      "Straight",
+      "1"
+     ],
+     [
+      "Few branches",
+      "240"
+     ],
+     [
+      "Many branches",
+      "500"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-polysaccharides-1",
+   "unit": "carbohydrates",
+   "topic": "polysaccharides",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which polymer is most likely glycogen?",
+   "stimulus": "polysaccharides-s1",
+   "options": [
+    "X, because it has the fewest ends",
+    "Y, because it has one branch in 25 units",
+    "Z, because it has one branch in 12 units",
+    "X, because 99.9% of its units have three caps"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Turn the percent of branch points into a spacing: 100 ÷ 8.3 = 12.",
+    "options": [
+     "Glycogen is highly branched, so it has many ends.",
+     "That spacing fits amylopectin.",
+     "Right: glycogen branches about every 8 to 12 glucoses.",
+     "That describes a straight chain."
+    ]
+   }
+  },
+  {
+   "id": "bch-polysaccharides-2",
+   "unit": "carbohydrates",
+   "topic": "polysaccharides",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A molecule of polymer Y has 5000 glucose units. About how many nonreducing ends does it have?",
+   "stimulus": "polysaccharides-s1",
+   "why": {
+    "correct": "4.0% of the units are nonreducing ends: $0.040 \\times 5000 = 200$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      5000,
+      0.04
+     ]
+    },
+    "prob": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "That is the number of reducing ends. Every branch adds another nonreducing end."
+     },
+     {
+      "value": 4600,
+      "why": "That is the number of units in the middle of chains."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-polysaccharides-3",
+   "unit": "carbohydrates",
+   "topic": "polysaccharides",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In polymers Y and Z, why does the percent with four caps match the percent with two caps?",
+   "stimulus": "polysaccharides-s1",
+   "options": [
+    "Each branch point starts one more chain, and each chain has one end",
+    "Each branch point is also counted as a nonreducing end",
+    "Each chain has a branch point at both of its ends",
+    "The caps move from the branch points to the ends"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "New branch, new end. The one extra end is lost in the rounding.",
+    "options": [
+     "Right: a molecule with <i>n</i> branches has <i>n</i> + 1 nonreducing ends.",
+     "A unit is counted once, by its number of caps.",
+     "A chain begins at a branch and ends at a nonreducing end.",
+     "The caps are fixed to the –OH groups they reacted with."
+    ]
+   }
+  },
+  {
+   "id": "bch-polysaccharides-4",
+   "unit": "carbohydrates",
+   "topic": "polysaccharides",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Polymer X could be amylose or cellulose. Which test tells them apart?",
+   "stimulus": "polysaccharides-s1",
+   "options": [
+    "Count the caps again on a larger sample",
+    "Weigh the glucose released by strong acid",
+    "Test the polymer for one reducing end",
+    "Treat it with an enzyme for α1→4 bonds"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The two differ in α or β, and caps do not show that.",
+    "options": [
+     "Both are straight 1→4 chains, so the caps are the same.",
+     "Both are made of glucose alone.",
+     "Each molecule of either has one.",
+     "Right: it cuts amylose and leaves cellulose alone."
+    ]
+   }
+  },
+  {
+   "id": "bch-polysaccharides-5",
+   "unit": "carbohydrates",
+   "topic": "polysaccharides",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What would the concentration of glycogen molecules be, in µM?",
+   "stimulus": "polysaccharides-s2",
+   "why": {
+    "correct": "$\\frac{300}{30000} = 0.010$ mM, which is 10 µM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      {
+       "fn": "div",
+       "args": [
+        300,
+        30000
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "µM",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 0.01,
+      "why": "That is in mM. Multiply by 1000 for µM."
+     },
+     {
+      "value": 300,
+      "why": "That is the glucose units, in mM. Divide by the units in each molecule."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-polysaccharides-6",
+   "unit": "carbohydrates",
+   "topic": "polysaccharides",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cell normally has about 290 mM of dissolved particles. What would happen if it stored all 300 mmol as free glucose?",
+   "stimulus": "polysaccharides-s2",
+   "options": [
+    "It would shrink, because water leaves toward the sugar",
+    "It would swell, because its particles would about double",
+    "Nothing, because glucose carries no charge",
+    "Nothing, because the mass of glucose is the same"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Osmosis counts particles. Joining 30,000 glucoses into one molecule makes them count as one.",
+    "options": [
+     "Water moves toward the side with more dissolved particles, into the cell.",
+     "Right: water would flow in, and the cell could burst.",
+     "Water follows any dissolved particle, charged or not.",
+     "Water responds to the number of particles, not their mass."
+    ]
+   }
+  },
+  {
+   "id": "bch-polysaccharides-7",
+   "unit": "carbohydrates",
+   "topic": "polysaccharides",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A second benefit of storing glucose as a polymer is that glucose keeps flowing into the cell. Why?",
+   "stimulus": "polysaccharides-s2",
+   "options": [
+    "The polymer pulls glucose in by its negative charge",
+    "Free glucose stays low inside, so diffusion favors entry",
+    "The polymer opens channels for glucose in the membrane",
+    "Glucose turns into maltose on its way through the membrane"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Diffusion depends on the free concentration on each side.",
+    "options": [
+     "Glycogen has no net charge to speak of, and neither does glucose.",
+     "Right: glucose locked in a polymer does not count as free glucose.",
+     "Storage and transport are separate jobs.",
+     "It crosses as glucose."
+    ]
+   }
+  },
+  {
+   "id": "bch-polysaccharides-8",
+   "unit": "carbohydrates",
+   "topic": "polysaccharides",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many glucose units come off the polymer with many branches in the first second?",
+   "stimulus": "polysaccharides-s3",
+   "why": {
+    "correct": "$500 \\times 15 = 7500$ per second at the start. That is more than the molecule holds, so it would be used up in under a second if nothing slowed it."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      500,
+      15
+     ]
+    },
+    "prob": false,
+    "tol": 10,
+    "mistakes": [
+     {
+      "value": 15,
+      "why": "That is the rate at one end. All 500 ends are used at once."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        240,
+        15
+       ]
+      },
+      "why": "That is the polymer with few branches."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-polysaccharides-9",
+   "unit": "carbohydrates",
+   "topic": "polysaccharides",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the time, in seconds, to take 5% of the units off the straight polymer. Then give the number.",
+   "stimulus": "polysaccharides-s3",
+   "why": {
+    "correct": "5% of 6000 is 300 units, and one end gives 15 per second: 20 s."
+   },
+   "setup": {
+    "answer": "0.05 * 6000 / 15",
+    "mistakes": [
+     {
+      "expr": "0.05 * 6000 / (15 * 240)",
+      "why": "That uses the ends of the polymer with few branches. The straight one has a single nonreducing end."
+     },
+     {
+      "expr": "0.05 * 6000 * 15",
+      "why": "Divide the units by the rate. Multiplying gives units that are not seconds."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         0.05,
+         6000
+        ]
+       },
+       15
+      ]
+     },
+     "prob": false,
+     "rel": 0.01
+    }
+   }
+  },
+  {
+   "id": "bch-polysaccharides-10",
+   "unit": "carbohydrates",
+   "topic": "polysaccharides",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a real cell, a person has glycogen with very few branches. What do you predict during sudden exercise?",
+   "stimulus": "polysaccharides-s3",
+   "options": [
+    "Glucose is released more slowly than usual",
+    "Glucose is released faster, since long chains are easier to reach",
+    "Release is unchanged, since the number of glucose units is the same",
+    "No glucose is released, since branches are where the enzyme starts"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Animals need glucose fast, and branches give them many ends. Long straight chains also dissolve poorly.",
+    "options": [
+     "Right: fewer ends means fewer places for the enzyme to work.",
+     "The enzyme works at the ends, and there are fewer of them.",
+     "The rate depends on the number of ends, not the total.",
+     "It starts at nonreducing ends, and a straight chain has one."
+    ]
+   }
+  },
+  {
+   "id": "bch-polysaccharides-11",
+   "unit": "carbohydrates",
+   "topic": "polysaccharides",
+   "type": "single",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the difference between the bonds of amylose and cellulose?",
+   "options": [
+    "Amylose has 1→4 bonds and cellulose has 1→6 bonds",
+    "Amylose is made of glucose and cellulose of galactose",
+    "Amylose has β1→4 bonds and cellulose has α1→4 bonds",
+    "Amylose has α1→4 bonds and cellulose has β1→4 bonds"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "One change at the anomeric carbon turns food into fiber.",
+    "options": [
+     "Both have 1→4 bonds in their chains.",
+     "Both are made of glucose.",
+     "That is the reverse.",
+     "Right: the same sugar and the same carbons, with the other anomer."
+    ]
+   }
+  },
+  {
+   "id": "bch-polysaccharides-12",
+   "unit": "carbohydrates",
+   "topic": "polysaccharides",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does a β1→4 chain of glucose run straight while an α1→4 chain curls?",
+   "options": [
+    "β bonds are shorter and stiffer than α bonds",
+    "Each β unit is turned over from the last, so bends cancel",
+    "β chains have more –OH groups to bond with water",
+    "α chains carry charges that pull them into a circle"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Small bends that all point the same way add up to a helix. Bends that alternate give a straight line.",
+    "options": [
+     "The bond lengths are about the same.",
+     "Right: the chain extends like a ribbon. In an α chain each unit bends the same way.",
+     "Each unit has the same number of free –OH groups in both.",
+     "Neither chain carries a charge."
+    ]
+   }
+  },
+  {
+   "id": "bch-polysaccharides-13",
+   "unit": "carbohydrates",
+   "topic": "polysaccharides",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cow lives on grass, but a person cannot. What does the cow have that makes the difference?",
+   "options": [
+    "A stomach acid strong enough to cut cellulose in minutes",
+    "Its own gut cells that absorb whole cellulose chains",
+    "Microbes in its stomach that make enzymes for β1→4 bonds",
+    "An enzyme for α1→4 bonds that also cuts β1→4 bonds"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Most animals make no enzyme of their own that can live off cellulose. For people it is fiber.",
+    "options": [
+     "Stomach acid does not do this in any animal.",
+     "Whole chains are far too large to absorb.",
+     "Right: the microbes break cellulose down, and the cow lives on what they make.",
+     "Enzymes that cut starch do not fit cellulose."
+    ]
+   }
+  },
+  {
+   "id": "bch-polysaccharides-14",
+   "unit": "carbohydrates",
+   "topic": "polysaccharides",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How many reducing ends does one large glycogen molecule have, if nothing is attached to it?",
+   "options": [
+    "One",
+    "One for each branch",
+    "Two",
+    "Zero"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Follow the anomeric carbons. Only the first unit has a free one. In cells, that end is attached to a protein.",
+    "options": [
+     "Right: every other anomeric carbon is in a glycosidic bond.",
+     "Each branch adds a nonreducing end. Its anomeric carbon is in the α1→6 bond.",
+     "The first chain has one reducing end and one nonreducing end.",
+     "The very first glucose still has a free anomeric carbon."
+    ]
+   }
+  },
+  {
+   "id": "bch-polysaccharides-15",
+   "unit": "carbohydrates",
+   "topic": "polysaccharides",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "An amylose helix has about 6 glucose units in each turn and rises 0.80 nm per turn. In cellulose, each unit adds 0.52 nm. How many times longer is a cellulose chain than an amylose helix with the same number of units?",
+   "why": {
+    "correct": "In the helix each unit adds $\\frac{0.80}{6} = 0.133$ nm. $\\frac{0.52}{0.133} = 3.9$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.52,
+      {
+       "fn": "div",
+       "args": [
+        0.8,
+        6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 0.65,
+      "why": "That divides 0.52 by the rise of a whole turn. Find the rise for one unit first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-polysaccharides-16",
+   "unit": "carbohydrates",
+   "topic": "polysaccharides",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Compare the two branched glucose stores. Complete the statement.",
+   "why": {
+    "correct": "Same bonds, different spacing."
+   },
+   "specific": {
+    "frame": "Glycogen and amylopectin both have ___ chains with ___ branches. The one with more frequent branches is ___.",
+    "slots": {
+     "a": {
+      "label": "Chain bonds",
+      "options": [
+       "α1→4",
+       "β1→4"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the bond of cellulose."
+      }
+     },
+     "b": {
+      "label": "Branch bonds",
+      "options": [
+       "α1→6",
+       "α1→4"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That bond makes the chain longer. A branch needs a second bond, at carbon 6."
+      }
+     },
+     "c": {
+      "label": "More branches",
+      "options": [
+       "glycogen",
+       "amylopectin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It has a branch about every 24 to 30 units, against 8 to 12 in glycogen."
+      }
+     }
+    },
+    "model": "Glycogen and amylopectin both have α1→4 chains with α1→6 branches. The one with more frequent branches is glycogen."
+   }
+  },
+  {
+   "id": "bch-polysaccharides-17",
+   "unit": "carbohydrates",
+   "topic": "polysaccharides",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about cellulose are right? Select all that apply.",
+   "options": [
+    "It dissolves in water because it has many –OH groups",
+    "Its chains are held side by side by hydrogen bonds",
+    "Its branches make it hard to digest",
+    "It is the glucose store of plants"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Straight chains pack side by side. That gives strength and keeps water out.",
+    "options": [
+     "Not right: most of them bond to other chains, so water cannot pull the chains apart.",
+     "Right: straight chains pack into strong fibers.",
+     "Not right: it has no branches. The β bonds are what our enzymes do not fit.",
+     "Not right: that is starch. Cellulose is for structure."
+    ]
+   }
+  }
+ ]
+}
