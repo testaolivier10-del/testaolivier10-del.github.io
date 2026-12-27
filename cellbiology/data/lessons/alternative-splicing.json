@@ -1,0 +1,71 @@
+{
+ "topic": "alternative-splicing",
+ "hook": "Two human genes make the same protein and differ in just a few bases. One of those bases weakens a splicing signal, and the second gene then leaves out exon 7 in about 90% of its mRNA. A drug that covers a nearby signal with a short strand can turn that around.",
+ "prereq": [
+  {
+   "q": "What marks the two ends of an intron?",
+   "options": [
+    "GU at the start and AG at the end",
+    "A cap at the start and a tail at the end",
+    "AAUAAA at both ends"
+   ],
+   "correct": 0,
+   "why": "The spliceosome also needs the branch point A.",
+   "review": "rna-splicing"
+  },
+  {
+   "q": "Which small RNA pairs with the start of an intron?",
+   "options": [
+    "U1",
+    "U2",
+    "The poly(A) tail"
+   ],
+   "correct": 0,
+   "why": "A poor match with U1 makes a weak splice site.",
+   "review": "rna-splicing"
+  }
+ ],
+ "figure": {
+  "figure": "alternative-splicing-balance",
+  "caption": "A weak exon is kept or left out depending on which proteins sit nearby."
+ },
+ "chain": [
+  {
+   "cause": "An exon has weak splice sites",
+   "effect": "U1 and U2 hold on poorly without help"
+  },
+  {
+   "cause": "SR proteins bind to splicing enhancers in the exon",
+   "effect": "the exon is seen and kept"
+  },
+  {
+   "cause": "hnRNP proteins bind to splicing silencers",
+   "effect": "the exon is passed over and left out"
+  },
+  {
+   "cause": "Cell types make different amounts of these proteins",
+   "effect": "the same gene gives different mRNAs in different tissues"
+  }
+ ],
+ "ideas": [
+  "PSI = mRNAs with the exon / all mRNAs of the gene × 100.",
+  "Exon length divisible by 3: the rest of the protein stays the same when it is left out. Not divisible: everything after it is read out of step.",
+  "<b>Name by effect:</b> if removing a sequence lowers PSI, the sequence is a splicing enhancer.",
+  "Choices in different places multiply."
+ ],
+ "misconception": {
+  "wrong": "Alternative splicing changes the order of the exons.",
+  "right": "The exons stay in the order in which they lie in the gene. What changes is which of them, or how much of them, is kept."
+ },
+ "check": [
+  "cel-alternative-splicing-1",
+  "cel-alternative-splicing-2",
+  "cel-alternative-splicing-4",
+  "cel-alternative-splicing-5",
+  "cel-alternative-splicing-6",
+  "cel-alternative-splicing-9",
+  "cel-alternative-splicing-10",
+  "cel-alternative-splicing-13"
+ ],
+ "summary": "One gene can give several mRNAs, because exons with weak splice sites can be kept or left out. SR proteins on splicing enhancers help, and hnRNP proteins on splicing silencers hinder. Minigenes show which sequence does what, and PSI puts a number on it. Covering a silencer with an antisense oligonucleotide can bring an exon back."
+}

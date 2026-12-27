@@ -1,0 +1,56 @@
+<p>Nearly everyone carries two genes, <i>SMN1</i> and <i>SMN2</i>, that code for the same protein. If <i>SMN1</i> is lost, <i>SMN2</i> cannot fully replace it, and the nerve cells that control muscles die. The reason is a single base in exon 7 of <i>SMN2</i>. It does not change the protein's code at all. It changes how the RNA is <i>spliced</i>: about 90% of the mRNA lacks exon 7, and the protein made from it is quickly destroyed.</p>
+<p>So a gene does not simply have one mRNA. Which exons go in is a decision, and it can be made differently in different cells.</p>
+
+<h2>The patterns</h2>
+<p>In <b>alternative splicing</b> one pre-mRNA can be joined in more than one way. The results are called <b>isoforms</b>. The most common pattern in humans is the <b>cassette exon</b>, which is either kept or left out.</p>
+<figure id="fig-patterns" data-fig="alternative-splicing-patterns"><figcaption>Black and red lines show two ways of joining the same pre-mRNA. The order of the exons does not change.</figcaption></figure>
+<p>More than 90% of human genes with several exons make more than one mRNA. Many of these forms are rare, and researchers still argue about how many of them do something useful. Some clearly do. A protein can gain or lose a membrane anchor, a binding site or a signal that says where it goes.</p>
+
+<h2>Counting: percent spliced in</h2>
+<p>The <b>percent spliced in</b> (PSI) is the share of a gene's mRNA molecules that contain the exon.</p>
+<p>$$PSI = \frac{\text{mRNAs with the exon}}{\text{all mRNAs of the gene}} \times 100$$</p>
+<div class="worked">
+<p><b>Worked problem: splicing or transcription?</b> In kidney, a gene has 180 mRNAs with exon 8 and 20 without. In skin it has 90 with and 10 without. Is the difference due to splicing?</p>
+<p><b>1. PSI in kidney:</b> $\frac{180}{200} = 90\%$.</p>
+<p><b>2. PSI in skin:</b> $\frac{90}{100} = 90\%$.</p>
+<p><b>3. Compare.</b> PSI is the same, so splicing is the same. The total is half as large in skin, so skin makes less of the mRNA or destroys it faster.</p>
+<p><b>4. Lesson.</b> If you had looked only at mRNAs with exon 8 (180 against 90), you might have blamed splicing.</p>
+</div>
+
+<h2>Who decides?</h2>
+<p>Exons with strong splice sites are kept nearly every time. Exons with weak sites need help, and that leaves room for control. The signals are short sequences in the RNA, in the exon itself or in the introns beside it.</p>
+<table class="compare">
+<thead><tr><th></th><th>Splicing enhancer</th><th>Splicing silencer</th></tr></thead>
+<tbody>
+<tr><th>Often read by</th><td>SR proteins</td><td>hnRNP proteins</td></tr>
+<tr><th>What they do</th><td>Help U1 and U2 to settle at the exon</td><td>Block U1, U2 or the SR proteins</td></tr>
+<tr><th>If the sequence is removed</th><td>PSI falls</td><td>PSI rises</td></tr>
+</tbody>
+</table>
+<figure id="fig-balance" data-fig="alternative-splicing-balance"><figcaption>The balance between helpers and blockers sets the PSI. Cells shift it by making more of one protein or by adding phosphates to it.</figcaption></figure>
+<p>This is a simplified picture. The same protein can help from one side of an exon and hinder from the other, so its position has to be tested.</p>
+
+<h2>Testing a sequence with a minigene</h2>
+<p>A <b>minigene</b> holds the exon, pieces of the introns around it, and two neighboring exons. You change one sequence at a time, put each version into the same kind of cell, and measure PSI.</p>
+<div class="worked">
+<p><b>Worked problem: read a minigene table.</b> The usual minigene gives a PSI of 40%. Without sequence K it is 85%. With K replaced by random bases of the same length it is 83%. With K moved into another minigene, whose exon usually has a PSI of 90%, that exon falls to 50%. What is K?</p>
+<p><b>1. Remove it:</b> PSI rises from 40% to 85%, so K holds the exon back.</p>
+<p><b>2. Is it the length?</b> No. Random bases of the same length do not hold it back.</p>
+<p><b>3. Is it enough by itself?</b> In a new place K still lowers PSI, from 90% to 50%. So K works on its own.</p>
+<p><b>4. Name it:</b> K is a splicing silencer.</p>
+</div>
+<p>Steps 1 and 2 show that K is <i>needed</i> for the effect. Step 3 shows that it is <i>enough</i>. Good experiments ask both questions.</p>
+
+<h2>Turning it into a treatment</h2>
+<p>In <i>SMN2</i>, an hnRNP protein binds a splicing silencer in the intron after exon 7. An <b>antisense oligonucleotide</b> that pairs with this stretch covers it, the hnRNP protein can no longer bind, and exon 7 is kept more often. The drug nusinersen works in this way. It was approved in the United States in December 2016 for people with spinal muscular atrophy. It does not repair a gene. It changes how the RNA of a healthy spare gene is read, so it has to be given again and again.</p>
+
+<h2>Does it still fit in threes?</h2>
+<p>The ribosome reads mRNA three nucleotides at a time. If a cassette exon has a length that divides by three, leaving it out removes some amino acids and keeps the rest in step. If not, everything after the junction is read in the wrong groups.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Dividing by the wrong number.</b> PSI compares with all mRNAs of the gene, not with those that lack the exon.</li>
+<li><b>Thinking that the DNA changes.</b> Every tissue keeps the whole gene.</li>
+<li><b>Adding choices that should be multiplied.</b> Three choices here and four there give twelve mRNAs.</li>
+<li><b>Calling a base change "silent" because the protein code is the same.</b> It can still break a splicing signal.</li>
+</ul>
