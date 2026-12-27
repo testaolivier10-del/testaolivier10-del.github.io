@@ -456,15 +456,15 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "In a liver cell the ratio of NADP<sup>+</sup> to NADPH is 0.010. With <i>E</i>′° = −0.324 V, what is the actual reduction potential at 37 °C (310 K)?",
+   "q": "In a liver cell the ratio of NADP<sup>+</sup> to NADPH is 0.010. With <i>E</i>′° = −0.320 V, what is the actual reduction potential at 37 °C (310 K)?",
    "why": {
-    "correct": "$E = -0.324 + \\frac{RT}{2F}\\ln(0.010) = -0.324 - 0.0615 = -0.386$ V. NADPH gives electrons far more readily than the standard value suggests."
+    "correct": "$E = -0.320 + \\frac{RT}{2F}\\ln(0.010) = -0.320 - 0.0615 = -0.382$ V. NADPH gives electrons far more readily than the standard value suggests."
    },
    "numeric": {
     "from": {
      "fn": "nernst",
      "args": [
-      -0.324,
+      -0.32,
       2,
       0.01,
       1,
@@ -479,7 +479,7 @@
       "from": {
        "fn": "nernst",
        "args": [
-        -0.324,
+        -0.32,
         2,
         1,
         0.01,
@@ -489,7 +489,7 @@
       "why": "The ratio is oxidized over reduced, 0.010, so its log is negative."
      },
      {
-      "value": -0.324,
+      "value": -0.32,
       "why": "That is the value when the two forms are equal."
      }
     ]

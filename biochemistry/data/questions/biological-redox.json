@@ -663,9 +663,9 @@
    "practice": "4",
    "level": "analyze",
    "diff": 2,
-   "q": "Succinate is oxidized to fumarate (<i>E</i>°′ of the couple +0.031 V). What would Δ<i>G</i>°′ be if NAD<sup>+</sup> took the electrons (<i>E</i>°′ = −0.320 V), in kJ/mol?",
+   "q": "Some bacteria that live without O<sub>2</sub> pass electrons from lactate to fumarate. What is Δ<i>G</i>°′ for lactate + fumarate → pyruvate + succinate, in kJ/mol? (<i>E</i>°′ is −0.185 V for pyruvate/lactate and +0.031 V for fumarate/succinate.)",
    "why": {
-    "correct": "$\\Delta E^{\\circ\\prime} = -0.320 - 0.031 = -0.351$ V, so $\\Delta G^{\\circ\\prime} = +67.7$ kJ/mol. That is far too uphill, so the enzyme uses FAD, which holds its electrons more tightly than NAD<sup>+</sup> does."
+    "correct": "$\\Delta E^{\\circ\\prime} = 0.031 - (-0.185) = +0.216$ V, so $\\Delta G^{\\circ\\prime} = -2(96.5)(0.216) = -41.7$ kJ/mol. Fumarate stands in for O<sub>2</sub> here, with a much smaller drop."
    },
    "numeric": {
     "from": {
@@ -675,8 +675,8 @@
       {
        "fn": "sub",
        "args": [
-        -0.32,
-        0.031
+        0.031,
+        -0.185
        ]
       }
      ]
@@ -684,17 +684,27 @@
     "prob": false,
     "unit": "kJ/mol",
     "askUnit": false,
-    "tol": 0.7,
+    "tol": 0.5,
     "mistakes": [
      {
       "from": {
        "fn": "redoxDG",
        "args": [
         2,
-        0.351
+        -0.216
        ]
       },
-      "why": "NAD+ is the acceptor, so its value comes first."
+      "why": "Fumarate is the acceptor, so its value comes first."
+     },
+     {
+      "from": {
+       "fn": "redoxDG",
+       "args": [
+        2,
+        -0.154
+       ]
+      },
+      "why": "Minus a negative number is plus: 0.031 − (−0.185) = +0.216 V."
      }
     ]
    }

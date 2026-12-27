@@ -167,22 +167,22 @@
    "practice": "3",
    "level": "analyze",
    "diff": 3,
-   "q": "In dish 4 the glucose has no label, although CO<sub>2</sub> was needed to make it. Why?",
+   "q": "A drug that blocks PEPCK is added to dish 4. In which molecule does the label collect?",
    "stimulus": "gluconeogenesis-s1",
    "options": [
-    "CO<sub>2</sub> gives up its oxygen to pyruvate and keeps the carbon",
-    "The carbon that pyruvate carboxylase adds is the one PEPCK removes",
-    "Pyruvate carboxylase uses CO<sub>2</sub> as an activator, not a substrate",
-    "Glucose 6-phosphatase takes the labeled carbon off at the end"
+    "In PEP, because PEPCK puts the CO<sub>2</sub> on it",
+    "In oxaloacetate, because the added carbon can no longer leave",
+    "In pyruvate, because its own carboxylate is swapped for the labeled one",
+    "In none, because CO<sub>2</sub> is an activator of pyruvate carboxylase, not a substrate"
    ],
    "correct": 1,
    "why": {
-    "correct": "The added carboxylate is a temporary handle. Its loss helps drive the formation of PEP.",
+    "correct": "The added carboxylate is a temporary handle. Without the drug PEPCK takes the same carbon off again, so the glucose in dish 4 has no label.",
     "options": [
-     "The whole CO<sub>2</sub> joins pyruvate and makes a four carbon acid.",
-     "Right: it joins for one step and leaves in the next.",
-     "It is a substrate. It becomes part of oxaloacetate.",
-     "That enzyme removes phosphate, not carbon."
+     "PEPCK removes CO<sub>2</sub>. It does not add it.",
+     "Right: it joins in one step and leaves in the next, and the next step is blocked.",
+     "The new carbon joins the methyl carbon of pyruvate. The old carboxylate stays where it is.",
+     "It is a substrate. It becomes part of oxaloacetate."
     ]
    }
   },
@@ -603,52 +603,55 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "Pyruvate kinase has a Δ<i>G</i>′° of −31.4 kJ/mol. In a cell with 10 times more ATP than ADP, how high could the ratio of PEP to pyruvate get by running this enzyme backward at 25 °C? Answer in units of 10<sup>−5</sup>.",
+   "q": "In a liver cell that is making glucose, PEP is 0.15 mM, pyruvate is 0.050 mM and [ATP]/[ADP] is 8.0. Pyruvate kinase has a Δ<i>G</i>′° of −31.4 kJ/mol toward pyruvate. What is the actual Δ<i>G</i> of this enzyme run backward, from pyruvate to PEP, at 37 °C (310 K)?",
    "why": {
-    "correct": "$K_{eq} = e^{31.4/2.479} = 3.2 \\times 10^5$. $\\frac{[PEP]}{[pyruvate]} = \\frac{10}{3.2 \\times 10^5} = 3.2 \\times 10^{-5}$. Far too little PEP to build glucose from."
+    "correct": "Backward, $\\Delta G'^{\\circ} = +31.4$ kJ/mol and $Q = \\frac{0.15}{0.050} \\times \\frac{1}{8.0} = 0.375$. $\\Delta G = 31.4 + 2.58 \\ln(0.375) = 31.4 - 2.5 = +28.9$ kJ/mol. The enzyme cannot run this way in the cell, so the liver needs a bypass."
    },
    "numeric": {
     "from": {
-     "fn": "mul",
+     "fn": "dG",
      "args": [
-      {
-       "fn": "div",
-       "args": [
-        10,
-        {
-         "fn": "keq",
-         "args": [
-          -31.4
-         ]
-        }
-       ]
-      },
-      100000.0
+      31.4,
+      0.375,
+      310
      ]
     },
     "prob": false,
-    "tol": 0.1,
+    "unit": "kJ/mol",
+    "askUnit": false,
+    "tol": 0.3,
     "mistakes": [
      {
+      "value": 31.4,
+      "why": "That is the standard value for the reverse direction. Add RT ln Q."
+     },
+     {
       "from": {
-       "fn": "mul",
+       "fn": "dG",
        "args": [
+        31.4,
         {
          "fn": "div",
          "args": [
-          0.1,
-          {
-           "fn": "keq",
-           "args": [
-            -31.4
-           ]
-          }
+          1,
+          0.375
          ]
         },
-        100000.0
+        310
        ]
       },
-      "why": "More ATP pushes the reaction backward, so multiply by 10."
+      "why": "The ratio is upside down. Going backward, PEP and ADP are the products."
+     },
+     {
+      "from": {
+       "fn": "dG",
+       "args": [
+        -31.4,
+        0.375,
+        310
+       ]
+      },
+      "why": "That uses the sign for making pyruvate. Turn it around for the way back."
      }
     ]
    }

@@ -2,8 +2,8 @@
  "stimuli": {
   "fatty-acid-synthesis-s1": {
    "kind": "quantitative",
-   "title": "Where does each carbon come from?",
-   "text": "A liver extract makes palmitate in four tubes. Carbon 1 of palmitate is the COO<sup>−</sup> carbon, and carbon 16 is the CH<sub>3</sub> end. In tubes 3 and 4 there is no ATP, so no new malonyl-CoA can form.",
+   "title": "Where does each atom come from?",
+   "text": "A liver extract holds a changed fatty acid synthase that lets go of its chain after five rounds. With acetyl-CoA as the starter it makes laurate (12 carbons). Carbon 1 is the COO<sup>−</sup> carbon. In tubes 3 and 4 there is no ATP, so no new malonyl-CoA can form. In tube 4 there is no acetyl-CoA, and the synthase starts on propionyl-CoA (3 carbons).",
    "invented": true,
    "table": {
     "caption": "Four labeling tests (invented data for practice)",
@@ -20,17 +20,17 @@
      ],
      [
       "2",
-      "acetyl-CoA, label in the C=O",
+      "acetyl-CoA, <sup>14</sup>C in the C=O",
       "bicarbonate, ATP, NADPH"
      ],
      [
       "3",
-      "malonyl-CoA, label in the CH<sub>2</sub>",
-      "acetyl-CoA, NADPH"
+      "NADPH, <sup>3</sup>H in the hydride it gives",
+      "acetyl-CoA, malonyl-CoA"
      ],
      [
       "4",
-      "acetyl-CoA, label in the CH<sub>3</sub>",
+      "propionyl-CoA, <sup>14</sup>C in the CH<sub>3</sub>",
       "malonyl-CoA, NADPH"
      ]
     ]
@@ -104,13 +104,13 @@
    "practice": "3",
    "level": "analyze",
    "diff": 2,
-   "q": "What label do you expect in the palmitate of tube 1?",
+   "q": "What label do you expect in the laurate of tube 1?",
    "stimulus": "fatty-acid-synthesis-s1",
    "options": [
     "A label in carbon 1",
     "A label in each odd carbon",
     "No label",
-    "A label in carbons 15 and 16"
+    "A label in carbons 11 and 12"
    ],
    "correct": 2,
    "why": {
@@ -131,16 +131,16 @@
    "practice": "3",
    "level": "apply",
    "diff": 2,
-   "q": "How many carbons of palmitate are labeled in tube 2?",
+   "q": "How many carbons of laurate are labeled in tube 2?",
    "stimulus": "fatty-acid-synthesis-s1",
    "why": {
-    "correct": "Every pair of carbons comes from acetyl-CoA, either directly or by way of malonyl-CoA. Each pair has one C=O carbon, so 8 carbons (all the odd ones) are labeled."
+    "correct": "Every pair of carbons comes from acetyl-CoA, either directly or by way of malonyl-CoA. Each pair has one C=O carbon, so 6 carbons (all the odd ones) are labeled."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
-      16,
+      12,
       2
      ]
     },
@@ -148,11 +148,11 @@
     "tol": 0,
     "mistakes": [
      {
-      "value": 7,
-      "why": "The first acetyl-CoA is labeled too. Count 7 pairs from malonyl-CoA and 1 from acetyl-CoA."
+      "value": 5,
+      "why": "The first acetyl-CoA is labeled too. Count 5 pairs from malonyl-CoA and 1 from acetyl-CoA."
      },
      {
-      "value": 16,
+      "value": 12,
       "why": "Each acetyl-CoA carries the label in one of its two carbons."
      }
     ]
@@ -166,35 +166,41 @@
    "practice": "3",
    "level": "analyze",
    "diff": 3,
-   "q": "How many carbons are labeled in tube 3?",
+   "q": "How many <sup>3</sup>H atoms does one laurate hold in tube 3?",
    "stimulus": "fatty-acid-synthesis-s1",
    "why": {
-    "correct": "Malonyl-CoA gives carbons 1 to 14, in 7 pairs. The CH<sub>2</sub> of each becomes an even carbon: 2, 4, 6, 8, 10, 12 and 14. That is 7."
+    "correct": "Each round has two reductions, and each NADPH gives one hydride that stays on the chain. Five rounds give $5 \\times 2 = 10$. The other hydrogens come from water and from the acetyl units."
    },
    "numeric": {
     "from": {
-     "fn": "sub",
+     "fn": "mul",
      "args": [
+      2,
       {
-       "fn": "div",
+       "fn": "sub",
        "args": [
-        16,
-        2
+        {
+         "fn": "div",
+         "args": [
+          12,
+          2
+         ]
+        },
+        1
        ]
-      },
-      1
+      }
      ]
     },
     "prob": false,
     "tol": 0,
     "mistakes": [
      {
-      "value": 8,
-      "why": "Carbon 16 comes from the first acetyl-CoA, which has no label here."
+      "value": 5,
+      "why": "Each round reduces twice: once at the C=O and once at the double bond."
      },
      {
-      "value": 14,
-      "why": "14 carbons come from malonyl-CoA, but one of each pair is labeled."
+      "value": 12,
+      "why": "The first acetyl unit is not reduced. It takes 5 rounds, not 6."
      }
     ]
    }
@@ -207,22 +213,22 @@
    "practice": "3",
    "level": "analyze",
    "diff": 3,
-   "q": "Where is the label in tube 4?",
+   "q": "What does the synthase make in tube 4?",
    "stimulus": "fatty-acid-synthesis-s1",
    "options": [
-    "In carbon 1",
-    "In carbon 16",
-    "In carbons 2, 4, 6 and so on",
-    "In carbon 15"
+    "A chain of 13 carbons with the label in carbon 1",
+    "A chain of 13 carbons with the label in carbon 13",
+    "A chain of 12 carbons with the label in carbon 12",
+    "A chain of 15 carbons with the label in carbon 15"
    ],
    "correct": 1,
    "why": {
-    "correct": "The chain grows at the C=O end. The first acetyl unit is pushed further and further away.",
+    "correct": "Three carbons from the starter and two from each of five malonyl-CoA make 13. The chain grows at the C=O end, so the starter is pushed further and further away.",
     "options": [
      "Carbon 1 comes from the last malonyl-CoA to be added.",
-     "Right: acetyl-CoA is used once here, as the start of the chain, and its CH<sub>3</sub> stays at the end.",
-     "That would need labeled malonyl-CoA, and without ATP none can be made from this acetyl-CoA.",
-     "Carbon 15 is the C=O carbon of the first acetyl-CoA."
+     "Right: the CH<sub>3</sub> of propionyl-CoA stays at the far end.",
+     "That is the chain that starts from acetyl-CoA, with 2 carbons.",
+     "That would take six rounds. This synthase stops after five."
     ]
    }
   },

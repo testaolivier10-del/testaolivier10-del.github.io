@@ -325,50 +325,73 @@
    "practice": "4",
    "level": "apply",
    "diff": 3,
-   "q": "What is the actual Δ<i>G</i> of the splitting step in this cell?",
+   "q": "Keep fructose 1,6-bisphosphate and DHAP as they are. What concentration of GAP, in µM, would put the splitting step at equilibrium?",
    "stimulus": "glycolysis-preparatory-s2",
    "why": {
-    "correct": "$\\Delta G = 23.8 + (0.008314)(310)\\ln(8.75 \\times 10^{-5}) = 23.8 - 24.1 = -0.3$ kJ/mol. The step sits close to equilibrium."
+    "correct": "At equilibrium $Q = K_{eq} = e^{-23.8/2.577} = 9.8 \\times 10^{-5}$ M. So $[GAP] = \\frac{(9.8 \\times 10^{-5})(1.2 \\times 10^{-5})}{1.5 \\times 10^{-4}} = 7.8 \\times 10^{-6}$ M. The cell holds 7.0 µM, just below that, so the step runs forward, but only by a little."
    },
    "numeric": {
     "from": {
-     "fn": "dG",
+     "fn": "mul",
      "args": [
-      23.8,
+      1000000.0,
       {
        "fn": "div",
        "args": [
         {
          "fn": "mul",
          "args": [
-          0.00015,
-          7e-06
+          {
+           "fn": "keq",
+           "args": [
+            23.8,
+            310
+           ]
+          },
+          1.2e-05
          ]
         },
-        1.2e-05
+        0.00015
        ]
-      },
-      310
+      }
      ]
     },
     "prob": false,
-    "unit": "kJ/mol",
+    "unit": "µM",
+    "askUnit": false,
     "tol": 0.2,
     "mistakes": [
      {
-      "value": 23.8,
-      "why": "That is the standard value. Add the term for the real concentrations."
+      "value": 7,
+      "why": "That is the level in the cell now. Use the equilibrium constant to find the level at equilibrium."
      },
      {
       "from": {
-       "fn": "dG",
+       "fn": "mul",
        "args": [
-        23.8,
-        0.0875,
-        310
+        1000000.0,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "keq",
+             "args": [
+              23.8,
+              310
+             ]
+            },
+            0.00015
+           ]
+          },
+          1.2e-05
+         ]
+        }
        ]
       },
-      "why": "That puts <i>Q</i> in mM. The standard state is 1 M, so use 8.75 × 10<sup>−5</sup>."
+      "why": "DHAP is a product and fructose 1,6-bisphosphate is the reactant. Divide by DHAP."
      }
     ]
    }
@@ -394,7 +417,7 @@
     "correct": "A step near equilibrium changes direction with small changes in concentration.",
     "options": [
      "GAP is a product of this step. More product pushes it back.",
-     "Right: doubling <i>Q</i> adds <i>RT</i> ln 2, about 1.8 kJ/mol.",
+     "Right: Δ<i>G</i> is about −0.3 kJ/mol now, and doubling <i>Q</i> adds <i>RT</i> ln 2, about 1.8 kJ/mol.",
      "The direction depends on the actual Δ<i>G</i>, which has gone up.",
      "It was near equilibrium before the change. Now it is on the other side."
     ]

@@ -608,19 +608,19 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "A small bird starts a flight over the sea with 9.0 g of fat. It uses 6.0 kJ per hour, and fat gives 37 kJ per gram. Write the setup for how many hours the fat lasts. Then give the number.",
+   "q": "A small bird starts a flight over the sea with 9.0 g of fat. It uses 6.0 kJ per hour, and fat gives 38 kJ per gram. Write the setup for how many hours the fat lasts. Then give the number.",
    "why": {
-    "correct": "$9.0 \\times 37 = 333$ kJ, and $\\frac{333}{6.0} = 56$ hours."
+    "correct": "$9.0 \\times 38 = 342$ kJ, and $\\frac{342}{6.0} = 57$ hours."
    },
    "setup": {
-    "answer": "9.0 * 37 / 6.0",
+    "answer": "9.0 * 38 / 6.0",
     "mistakes": [
      {
-      "expr": "9.0 * 6.0 / 37",
+      "expr": "9.0 * 6.0 / 38",
       "why": "Grams times kJ per gram gives kJ. Then divide by kJ per hour."
      },
      {
-      "expr": "37 / (9.0 * 6.0)",
+      "expr": "38 / (9.0 * 6.0)",
       "why": "Multiply the fat by its energy per gram."
      }
     ],
@@ -632,7 +632,7 @@
         "fn": "mul",
         "args": [
          9,
-         37
+         38
         ]
        },
        6
@@ -651,9 +651,9 @@
    "practice": "4",
    "level": "analyze",
    "diff": 2,
-   "q": "Suppose that the bird carried the same 333 kJ as glycogen, which gives 17 kJ per gram and holds 3 g of water for each gram. How many grams would it have to carry?",
+   "q": "Suppose that the bird carried the same 342 kJ as glycogen, which gives 17 kJ per gram and holds 3 g of water for each gram. How many grams would it have to carry?",
    "why": {
-    "correct": "$\\frac{333}{17} = 19.6$ g of glycogen, and with its water 4 times as much: 78 g. The 9.0 g of fat does the same job."
+    "correct": "$\\frac{342}{17} = 20.1$ g of glycogen, and with its water 4 times as much: 80 g. The 9.0 g of fat does the same job."
    },
    "numeric": {
     "from": {
@@ -662,7 +662,7 @@
       {
        "fn": "div",
        "args": [
-        333,
+        342,
         17
        ]
       },
@@ -678,7 +678,7 @@
       "from": {
        "fn": "div",
        "args": [
-        333,
+        342,
         17
        ]
       },
@@ -691,7 +691,7 @@
         {
          "fn": "div",
          "args": [
-          333,
+          342,
           17
          ]
         },

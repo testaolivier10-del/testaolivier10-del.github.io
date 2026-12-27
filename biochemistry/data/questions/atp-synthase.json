@@ -567,27 +567,27 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "A person makes and uses about 60 kg of ATP a day but holds only about 0.050 kg at any moment. How many times is each ATP molecule remade per day, on average?",
+   "q": "A person makes and uses about 60 kg of ATP a day but holds only about 0.10 kg at any moment. How many times is each ATP molecule remade per day, on average?",
    "why": {
-    "correct": "60/0.050 = 1200 times."
+    "correct": "60/0.10 = 600 times."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
       60,
-      0.05
+      0.1
      ]
     },
     "prob": false,
-    "tol": 15,
+    "tol": 7,
     "mistakes": [
      {
       "from": {
        "fn": "mul",
        "args": [
         60,
-        0.05
+        0.1
        ]
       },
       "why": "That multiplies the two. Divide the amount made by the amount on hand."
