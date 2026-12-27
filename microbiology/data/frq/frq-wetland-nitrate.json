@@ -1,0 +1,177 @@
+{
+ "id": "frq-wetland-nitrate",
+ "type": "problem",
+ "points": 9,
+ "title": "A wetland that cleans farm water",
+ "units": [
+  "microbial-ecology"
+ ],
+ "topics": [
+  "biogeochemical-cycles",
+  "applied-microbiology"
+ ],
+ "practices": [
+  "1",
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Three small test wetlands",
+  "invented": true,
+  "text": "Water that drains from a farm field carries 20 mg/L of nitrogen as nitrate. It flows slowly through three test basins filled with wet soil. The table shows the water that comes out.",
+  "table": {
+   "caption": "Water leaving the basins (invented data for practice)",
+   "cols": [
+    "Basin",
+    "Oxygen in the soil water (mg/L)",
+    "Nitrate nitrogen (mg/L)",
+    "Ammonium nitrogen (mg/L)"
+   ],
+   "rows": [
+    [
+     "Soil",
+     "0.2",
+     "13",
+     "0"
+    ],
+    [
+     "Soil with chopped straw",
+     "0.0",
+     "3",
+     "0"
+    ],
+    [
+     "Soil with chopped straw, air blown in",
+     "7.5",
+     "18",
+     "0"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "What percent of the nitrate nitrogen does each of the first two basins remove?",
+   "rubric": [
+    {
+     "point": "Soil: (20 − 13) / 20 = 35%.",
+     "accept": [
+      "35%"
+     ]
+    },
+    {
+     "point": "Soil with straw: (20 − 3) / 20 = 85%.",
+     "accept": [
+      "85%"
+     ]
+    }
+   ],
+   "sample": "Soil alone removes $\\frac{20 - 13}{20} = 35\\%$. With straw it is $\\frac{20 - 3}{20} = 85\\%$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         20,
+         3
+        ]
+       },
+       20
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.6,
+     "mistakes": [
+      {
+       "value": 15,
+       "why": "That is the percent that is left in the basin with straw."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Name the process that removes the nitrate, and say where the nitrogen goes.",
+   "rubric": [
+    {
+     "point": "Denitrification.",
+     "accept": [
+      "microbes use nitrate in place of oxygen in respiration"
+     ]
+    },
+    {
+     "point": "It leaves as nitrogen gas, with a little N<sub>2</sub>O.",
+     "accept": [
+      "N2 into the air"
+     ]
+    }
+   ],
+   "sample": "The process is denitrification. Microbes use nitrate in place of oxygen, and the nitrogen leaves as nitrogen gas, with a little N<sub>2</sub>O."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Explain the effect of the straw and the effect of the air.",
+   "rubric": [
+    {
+     "point": "Straw is organic food: it gives the microbes electrons to pass to nitrate.",
+     "accept": [
+      "a carbon and energy source"
+     ]
+    },
+    {
+     "point": "With air, microbes use oxygen instead of nitrate, so most nitrate stays.",
+     "accept": [
+      "oxygen stops denitrification"
+     ]
+    }
+   ],
+   "sample": "Straw feeds the microbes. They take electrons from it and pass them to nitrate. When air is blown in, they use oxygen as the acceptor instead, so nearly all the nitrate stays in the water."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Another farm drains 20 mg/L of nitrogen as <i>ammonium</i>. Would the second basin remove it? Suggest a design that would.",
+   "rubric": [
+    {
+     "point": "Hardly: ammonium must first become nitrate, and nitrification needs oxygen, which this basin lacks.",
+     "accept": [
+      "no nitrification without oxygen"
+     ]
+    },
+    {
+     "point": "Put an aerated basin first and a basin with straw and no oxygen after it.",
+     "accept": [
+      "air first, then no air with food"
+     ]
+    }
+   ],
+   "sample": "Hardly. Nitrifying microbes need oxygen to turn ammonium into nitrate, and this basin has none. A better design has two steps: first a basin with air, where ammonium becomes nitrate, then a basin with straw and no air, where nitrate becomes gas."
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "A student says that plants in the soil, not microbes, took up the nitrate. Describe one control that would test this.",
+   "rubric": [
+    {
+     "point": "Run the same basin with straw but with microbes killed or without plants, and compare; or test for the gas that is given off.",
+     "accept": [
+      "any control that separates plants from microbes"
+     ]
+    }
+   ],
+   "sample": "Run the basin with straw and living soil but without any plants. If nitrate still falls to about 3 mg/L, microbes are doing the work."
+  }
+ ]
+}
