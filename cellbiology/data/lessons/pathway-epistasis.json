@@ -1,0 +1,72 @@
+{
+ "topic": "pathway-epistasis",
+ "hook": "You are handed five mutants and no names: no protein, no antibody, no drug. Can you still draw the pathway? Geneticists did it for years before anyone could sequence a gene. They used one trick: break two things at once.",
+ "prereq": [
+  {
+   "q": "Cells with changed Ras ignore a blocker of the receptor. Where does the receptor act?",
+   "options": [
+    "Before Ras",
+    "After Ras",
+    "In another cell"
+   ],
+   "correct": 0,
+   "why": "Two changes at once told you the order. Double mutants use the same logic.",
+   "review": "rtk-ras-mapk"
+  },
+  {
+   "q": "Loss of Patched turns target genes on without a signal. What kind of part is Patched?",
+   "options": [
+    "A brake",
+    "A signal",
+    "A messenger"
+   ],
+   "correct": 0,
+   "why": "Such a part is called a negative regulator.",
+   "review": "developmental-pathways"
+  }
+ ],
+ "figure": {
+  "figure": "pathway-epistasis-dishes",
+  "caption": "Compare each double mutant with its two single mutants."
+ },
+ "chain": [
+  {
+   "cause": "Break one gene",
+   "effect": "always off means a helper, and always on means a brake"
+  },
+  {
+   "cause": "Pick two genes with opposite effects",
+   "effect": "now you can tell whose effect you see"
+  },
+  {
+   "cause": "Break both",
+   "effect": "the later switch decides what you see"
+  },
+  {
+   "cause": "Compare more pairs",
+   "effect": "the order of the whole path comes out"
+  }
+ ],
+ "ideas": [
+  "Loss gives \"always on\": <b>negative regulator</b>. Loss gives \"always off\": the gene promotes the process.",
+  "Switches: the double mutant looks like the <b>later</b> gene.",
+  "Chain of enzymes: the double mutant looks like the <b>earlier</b> block.",
+  "Two paths: the effects multiply. One path: a second loss adds nothing.",
+  "Use null mutants with opposite effects."
+ ],
+ "misconception": {
+  "wrong": "The epistatic gene is always the one that acts first.",
+  "right": "In a path of switches it is the one that acts later. In a chain of enzymes, judged by what piles up, it is the earlier one. Ask what still gets through."
+ },
+ "check": [
+  "cel-pathway-epistasis-1",
+  "cel-pathway-epistasis-2",
+  "cel-pathway-epistasis-3",
+  "cel-pathway-epistasis-4",
+  "cel-pathway-epistasis-7",
+  "cel-pathway-epistasis-10",
+  "cel-pathway-epistasis-11",
+  "cel-pathway-epistasis-16"
+ ],
+ "summary": "Two mutations in one cell can put genes in order. In a path of switches the double mutant shows the effect of the later gene. In a chain of enzymes it piles up what lies before the first block. If two losses together are worse than either one, the genes work in separate paths."
+}

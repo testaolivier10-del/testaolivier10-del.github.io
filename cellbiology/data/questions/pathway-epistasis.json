@@ -1,0 +1,694 @@
+{
+ "stimuli": {
+  "pathway-epistasis-s1": {
+   "kind": "quantitative",
+   "title": "A fungus that turns orange",
+   "text": "A fungus is white in the dark and orange in the light. Null mutants are made in three genes, and two of the three double mutants.",
+   "invented": true,
+   "table": {
+    "caption": "Color of the colonies (invented data for practice)",
+    "cols": [
+     "Strain",
+     "In the dark",
+     "In the light"
+    ],
+    "rows": [
+     [
+      "Normal",
+      "white",
+      "orange"
+     ],
+     [
+      "No gene 1",
+      "white",
+      "white"
+     ],
+     [
+      "No gene 2",
+      "orange",
+      "orange"
+     ],
+     [
+      "No gene 3",
+      "white",
+      "white"
+     ],
+     [
+      "No gene 1, no gene 2",
+      "orange",
+      "orange"
+     ],
+     [
+      "No gene 2, no gene 3",
+      "white",
+      "white"
+     ]
+    ]
+   }
+  },
+  "pathway-epistasis-s2": {
+   "kind": "quantitative",
+   "title": "Following the pile",
+   "text": "Bacteria make a brown pigment from a colorless start in several steps. A yellow and a pink compound are made on the way. The amounts in the cells are measured.",
+   "invented": true,
+   "table": {
+    "caption": "Amounts of three compounds (relative) (invented data for practice)",
+    "cols": [
+     "Strain",
+     "Yellow",
+     "Pink",
+     "Brown"
+    ],
+    "rows": [
+     [
+      "Normal",
+      "2",
+      "3",
+      "100"
+     ],
+     [
+      "No enzyme K",
+      "85",
+      "0",
+      "0"
+     ],
+     [
+      "No enzyme M",
+      "4",
+      "90",
+      "0"
+     ],
+     [
+      "No enzyme K, no enzyme M",
+      "88",
+      "0",
+      "0"
+     ]
+    ]
+   }
+  },
+  "pathway-epistasis-s3": {
+   "kind": "quantitative",
+   "title": "One path or two?",
+   "text": "Yeast cells are exposed to a harsh salt, and the share that survives is counted. All mutants are null mutants. Without salt all strains grow equally well.",
+   "invented": true,
+   "table": {
+    "caption": "Survival in salt (invented data for practice)",
+    "cols": [
+     "Strain",
+     "Survival (%)"
+    ],
+    "rows": [
+     [
+      "Normal",
+      "80"
+     ],
+     [
+      "No gene <i>R</i>",
+      "40"
+     ],
+     [
+      "No gene <i>S</i>",
+      "42"
+     ],
+     [
+      "No gene <i>T</i>",
+      "32"
+     ],
+     [
+      "No <i>R</i>, no <i>S</i>",
+      "41"
+     ],
+     [
+      "No <i>R</i>, no <i>T</i>",
+      "16"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-pathway-epistasis-1",
+   "unit": "cell-signaling",
+   "topic": "pathway-epistasis",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A mutation in gene 1 makes colonies white. A mutation in gene 2 makes them red. The double mutant is red. Which mutation is epistatic?",
+   "options": [
+    "The mutation in gene 1, because white is hidden",
+    "The mutation in gene 2, because its effect is the one you see",
+    "Both of them, because each changes the color",
+    "Neither of them, because red is the normal color"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Look at the double mutant and ask whose effect shows.",
+    "options": [
+     "The hidden one is not the epistatic one.",
+     "Right: epistatic means that it covers the other.",
+     "Epistasis is about the double mutant. There, one effect wins.",
+     "The question does not call either color normal."
+    ]
+   }
+  },
+  {
+   "id": "cel-pathway-epistasis-2",
+   "unit": "cell-signaling",
+   "topic": "pathway-epistasis",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of the three genes is a negative regulator of the orange color?",
+   "stimulus": "pathway-epistasis-s1",
+   "options": [
+    "Gene 1, because its loss leaves the colonies white",
+    "Gene 3, because its loss leaves the colonies white",
+    "Gene 2, because its loss gives color even in the dark",
+    "Genes 1 and 3 alike, because light has no effect without them"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Loss gives \"always on\": a brake. Loss gives \"always off\": a helper.",
+    "options": [
+     "Without a brake, the color would appear without light.",
+     "Its loss takes the color away, so it helps to make the color.",
+     "Right: take the brake away, and the process runs without its signal.",
+     "Both are needed for the color, so they promote it."
+    ]
+   }
+  },
+  {
+   "id": "cel-pathway-epistasis-3",
+   "unit": "cell-signaling",
+   "topic": "pathway-epistasis",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the order of genes 1 and 2?",
+   "stimulus": "pathway-epistasis-s1",
+   "options": [
+    "Gene 1 acts before gene 2",
+    "Gene 2 acts before gene 1",
+    "They act side by side on the color",
+    "The table is not enough to find the order"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In a path of switches, the double mutant looks like the mutant of the gene that acts later.",
+    "options": [
+     "Right: without gene 2, it makes no difference whether gene 1 is there.",
+     "Then the double mutant would be white, like the loss of gene 1.",
+     "Then the two effects would mix, and neither would hide the other.",
+     "The double mutant without genes 1 and 2 settles it."
+    ]
+   }
+  },
+  {
+   "id": "cel-pathway-epistasis-4",
+   "unit": "cell-signaling",
+   "topic": "pathway-epistasis",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which chain fits the whole table?",
+   "stimulus": "pathway-epistasis-s1",
+   "options": [
+    "Light turns on 1, which turns on 2, which turns on 3",
+    "Light turns on 3, which blocks 2, which blocks 1",
+    "Light blocks 1, which turns on 2, which blocks 3",
+    "Light turns on 1, which blocks 2, which blocks 3"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Test a chain against each row, not just one. One row that does not fit is enough to drop it.",
+    "options": [
+     "Then the loss of gene 2 would give white colonies.",
+     "Then the loss of 2 and 3 together would leave colonies orange.",
+     "Then the loss of gene 1 would not give white colonies in the light.",
+     "Right: light removes the brake, so gene 3 is free to make the color."
+    ]
+   }
+  },
+  {
+   "id": "cel-pathway-epistasis-5",
+   "unit": "cell-signaling",
+   "topic": "pathway-epistasis",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What color do you expect for the strain without genes 1 and 3?",
+   "stimulus": "pathway-epistasis-s1",
+   "options": [
+    "White in the dark and in the light",
+    "Orange in the dark and in the light",
+    "White in the dark and orange in the light",
+    "Orange in the dark and white in the light"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Both single mutants are white. So this double mutant would not tell you their order.",
+    "options": [
+     "Right: gene 3 is needed for the color, and nothing in the table gets around it.",
+     "That needs gene 3 to be there and free.",
+     "That is the normal strain.",
+     "No row of the table points to a reversed response."
+    ]
+   }
+  },
+  {
+   "id": "cel-pathway-epistasis-6",
+   "unit": "cell-signaling",
+   "topic": "pathway-epistasis",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the strain without genes 1 and 3 not help to order these two genes?",
+   "stimulus": "pathway-epistasis-s1",
+   "options": [
+    "Both genes act on the same color, so the test is not allowed",
+    "Null mutants do not work for tests of this kind",
+    "The two single mutants look the same, so none can hide the other",
+    "The two genes lie too close together on the chromosome"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Choose pairs with opposite effects.",
+    "options": [
+     "Genes in one path are just what the test is for.",
+     "Null mutants are the best choice.",
+     "Right: whichever acts later, the result is white.",
+     "The table says nothing about where they lie."
+    ]
+   }
+  },
+  {
+   "id": "cel-pathway-epistasis-7",
+   "unit": "cell-signaling",
+   "topic": "pathway-epistasis",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "In which order are the compounds made?",
+   "stimulus": "pathway-epistasis-s2",
+   "options": [
+    "Pink, then yellow, then brown",
+    "Yellow, then pink, then brown",
+    "Yellow, then brown, then pink",
+    "Brown, then yellow, then pink"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A block makes the compound in front of it pile up, and everything after it is missing.",
+    "options": [
+     "Without enzyme K there is much yellow and no pink, so pink is not made first.",
+     "Right: stopping at yellow leaves no pink, and stopping at pink comes after yellow.",
+     "Without enzyme M there is pink and no brown, so pink comes before brown.",
+     "Brown is missing in both mutants, so it comes last."
+    ]
+   }
+  },
+  {
+   "id": "cel-pathway-epistasis-8",
+   "unit": "cell-signaling",
+   "topic": "pathway-epistasis",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The double mutant looks like the strain without enzyme K. What does that say about K?",
+   "stimulus": "pathway-epistasis-s2",
+   "options": [
+    "It works before enzyme M",
+    "It works after enzyme M",
+    "It is a negative regulator of enzyme M",
+    "It works in another path than enzyme M"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "For a chain of chemical steps the rule turns around: the double mutant looks like the <i>earlier</i> block.",
+    "options": [
+     "Right: with K gone, nothing arrives for M to work on.",
+     "Then pink would pile up in the double mutant.",
+     "Then the loss of K would give more product of M.",
+     "Then both yellow and pink would pile up in the double mutant."
+    ]
+   }
+  },
+  {
+   "id": "cel-pathway-epistasis-9",
+   "unit": "cell-signaling",
+   "topic": "pathway-epistasis",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Pink compound is fed to three mutants, and it enters the cells. Which strains should make brown?",
+   "stimulus": "pathway-epistasis-s2",
+   "options": [
+    "The strain without M",
+    "The strain without both K and M",
+    "Each of the three, because pink comes before brown",
+    "The strain without K"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Feeding a compound helps if it lies after the block.",
+    "options": [
+     "Without M the cell cannot turn pink into the next compound.",
+     "This strain also lacks M.",
+     "The step after pink still needs M.",
+     "Right: pink lies past its block, and the later enzymes are there."
+    ]
+   }
+  },
+  {
+   "id": "cel-pathway-epistasis-10",
+   "unit": "cell-signaling",
+   "topic": "pathway-epistasis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "If genes <i>R</i> and <i>T</i> protect the cell independently, their effects multiply. What survival would you expect without both, in percent?",
+   "stimulus": "pathway-epistasis-s3",
+   "why": {
+    "correct": "Loss of <i>R</i> leaves $\\frac{40}{80} = 0.50$ of survival, and loss of <i>T</i> leaves $\\frac{32}{80} = 0.40$. Together: $80 \\times 0.50 \\times 0.40 = 16\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      80,
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          40,
+          80
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          32,
+          80
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "mul",
+         "args": [
+          0.4,
+          0.32
+         ]
+        }
+       ]
+      },
+      "why": "Compare each mutant with the normal strain, which has 80% and not 100%."
+     },
+     {
+      "value": 36,
+      "why": "Averaging the two gives a value between them. Two losses should do more harm than one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-pathway-epistasis-11",
+   "unit": "cell-signaling",
+   "topic": "pathway-epistasis",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the double mutants say about the three genes?",
+   "stimulus": "pathway-epistasis-s3",
+   "options": [
+    "<i>R</i> and <i>T</i> share a path, and <i>S</i> works in another one",
+    "The three genes work together in the same path",
+    "<i>R</i> and <i>S</i> share a path, and <i>T</i> works in another one",
+    "Each gene works in a path of its own"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Same as one loss: same path. As bad as both effects multiplied: separate paths.",
+    "options": [
+     "Losing <i>T</i> on top of <i>R</i> makes things much worse, so they do not share a path.",
+     "Then the loss of <i>R</i> and <i>T</i> would be no worse than one loss.",
+     "Right: a second loss in a dead path does no more harm, and a loss in another path does.",
+     "Then the loss of <i>R</i> and <i>S</i> would give about 21%."
+    ]
+   }
+  },
+  {
+   "id": "cel-pathway-epistasis-12",
+   "unit": "cell-signaling",
+   "topic": "pathway-epistasis",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What survival do you expect without <i>S</i> and <i>T</i>, in percent?",
+   "stimulus": "pathway-epistasis-s3",
+   "why": {
+    "correct": "<i>S</i> is in the path of <i>R</i>, and <i>T</i> is not, so multiply: $80 \\times \\frac{42}{80} \\times \\frac{32}{80} = 16.8\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      80,
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          42,
+          80
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          32,
+          80
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 32,
+      "why": "That would be true if <i>S</i> and <i>T</i> shared a path."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-pathway-epistasis-13",
+   "unit": "cell-signaling",
+   "topic": "pathway-epistasis",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose the mutant of <i>R</i> were not null and kept some of its function. Why would the result for <i>R</i> and <i>S</i> be hard to read?",
+   "stimulus": "pathway-epistasis-s3",
+   "options": [
+    "The strain would grow more slowly without salt",
+    "A lower survival in the double mutant could then come from one path as well",
+    "A mutant with some function left is hard to cross with another mutant",
+    "The normal strain would no longer survive at 80%"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The test asks what a second loss adds when the path is already dead. So the path has to be dead.",
+    "options": [
+     "The test is about salt, and slow growth can be measured separately.",
+     "Right: the leftover activity in the path could be lost with the second mutation.",
+     "Such mutants can be combined like any others.",
+     "The normal strain does not change."
+    ]
+   }
+  },
+  {
+   "id": "cel-pathway-epistasis-14",
+   "unit": "cell-signaling",
+   "topic": "pathway-epistasis",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Kinase X stuck in its active form makes cells divide without a signal. When protein Y is also removed, the cells stop dividing. What fits best?",
+   "options": [
+    "Y acts before X and turns it on",
+    "Y acts before X and holds it back",
+    "Y acts after X and holds division back",
+    "Y acts after X and is needed for division"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A gain-of-function mutant with a loss further down is the genetic version of \"active Ras plus a MEK blocker\".",
+    "options": [
+     "X is stuck on and does not need anything above it.",
+     "Then removing Y would not stop cells with active X.",
+     "Then removing Y would favor division.",
+     "Right: the signal from X runs through Y."
+    ]
+   }
+  },
+  {
+   "id": "cel-pathway-epistasis-15",
+   "unit": "cell-signaling",
+   "topic": "pathway-epistasis",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "You have null mutants in 6 genes and want each possible double mutant once. Write the setup for the number of strains. Then give the number.",
+   "why": {
+    "correct": "Each of 6 genes pairs with 5 others, and each pair is counted twice: $\\frac{6 \\times 5}{2} = 15$."
+   },
+   "setup": {
+    "answer": "6 * 5 / 2",
+    "mistakes": [
+     {
+      "expr": "6 * 5",
+      "why": "That counts each pair twice, once from each side."
+     },
+     {
+      "expr": "6 * 6 / 2",
+      "why": "A gene does not pair with itself."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         6,
+         5
+        ]
+       },
+       2
+      ]
+     },
+     "prob": false,
+     "tol": 0.2
+    }
+   }
+  },
+  {
+   "id": "cel-pathway-epistasis-16",
+   "unit": "cell-signaling",
+   "topic": "pathway-epistasis",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the rule for a path of on and off switches.",
+   "why": {
+    "correct": "Both rules come from one question: what still gets through?"
+   },
+   "specific": {
+    "frame": "Choose two mutations with ___ effects. Build the double mutant. It looks like the mutant of the gene that acts ___. For chemical steps that make a product, it looks like the ___ block.",
+    "slots": {
+     "a": {
+      "label": "Effects",
+      "options": [
+       "opposite",
+       "equal"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "If both look the same, you cannot tell which one you are seeing."
+      }
+     },
+     "b": {
+      "label": "Switches",
+      "options": [
+       "later",
+       "earlier"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "What happens early no longer matters if a later switch is stuck."
+      }
+     },
+     "c": {
+      "label": "Chemical steps",
+      "options": [
+       "earlier",
+       "later"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The later enzyme gets nothing to work on."
+      }
+     }
+    },
+    "model": "Choose two mutations with opposite effects. Build the double mutant. It looks like the mutant of the gene that acts later. For chemical steps that make a product, it looks like the earlier block."
+   }
+  },
+  {
+   "id": "cel-pathway-epistasis-17",
+   "unit": "cell-signaling",
+   "topic": "pathway-epistasis",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which conditions make an epistasis test easier to trust? Select all that apply.",
+   "options": [
+    "The mutants have lost the function of the gene fully",
+    "The two single mutants have the same effect",
+    "The signal can be switched on and off",
+    "The two genes lie next to each other on a chromosome"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Clean mutants, opposite effects and a signal under your control.",
+    "options": [
+     "Right: leftover activity blurs the result.",
+     "Not right: then the double mutant tells you nothing about order.",
+     "Right: you can see which mutants still listen to it.",
+     "Not right: that makes double mutants harder to get and says nothing about order."
+    ]
+   }
+  }
+ ]
+}

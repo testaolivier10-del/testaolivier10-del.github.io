@@ -1,0 +1,60 @@
+<p>A pathway diagram looks like a photograph of the cell. It is more like the verdict in a court case. Behind each arrow stands an experiment, and many of these experiments need no protein chemistry at all. They need two mutations in one cell and careful logic.</p>
+
+<h2>Step 1: helper or brake?</h2>
+<p>Start with <b>loss-of-function mutations</b>, best of all null mutations, which leave nothing of the gene's work. Watch what happens with and without the signal.</p>
+<table class="compare">
+<thead><tr><th>Loss of the gene</th><th>The process is</th><th>The gene is a</th></tr></thead>
+<tbody>
+<tr><th>Signal makes no difference, process never runs</th><td>Always off</td><td>Helper (positive regulator)</td></tr>
+<tr><th>Signal makes no difference, process runs all the time</th><td>Always on</td><td>Brake (<b>negative regulator</b>)</td></tr>
+</tbody>
+</table>
+<p>A <b>gain-of-function mutation</b> turns this around. A helper that is stuck on gives "always on".</p>
+
+<h2>Step 2: break two things at once</h2>
+<p>Take two genes with <i>opposite</i> effects and build the <b>double mutant</b>. One effect will hide the other. That is <b>epistasis</b>. In a path of on and off switches, the double mutant looks like the mutant of the gene that acts <i>later</i>.</p>
+<p>The reason is simple. If the last light switch in a row is stuck, nobody cares what happens at the first one.</p>
+<figure id="fig-dishes" data-fig="pathway-epistasis-dishes"><figcaption>A made-up fungus that turns orange in the light. Two double mutants are enough to put three genes in order.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: order two genes.</b> Plant cells open a pore when it is humid. Without gene <i>F</i> the pore is always closed. Without gene <i>H</i> it is always open. Without both it is always closed. Draw the path.</p>
+<p><b>1. Name the parts.</b> Loss of <i>F</i> gives closed, so <i>F</i> helps to open. Loss of <i>H</i> gives open, so <i>H</i> is a brake on opening.</p>
+<p><b>2. Look at the double mutant.</b> It is closed, like the loss of <i>F</i>. So <i>F</i> acts later.</p>
+<p><b>3. Add signs.</b> <i>H</i> is a brake, and it acts before <i>F</i>, so <i>H</i> blocks <i>F</i>. Humid air must remove <i>H</i>.</p>
+<p><b>4. Write it:</b> humid air blocks <i>H</i>, <i>H</i> blocks <i>F</i>, and <i>F</i> opens the pore.</p>
+<p><b>5. Check each row.</b> Dry air, normal: <i>H</i> works, <i>F</i> is blocked, closed. No <i>H</i>: <i>F</i> is free, open. No <i>H</i> and no <i>F</i>: nothing opens the pore, closed. All fit.</p>
+</div>
+
+<h2>A chain of enzymes turns the rule around</h2>
+<p>Some paths do not pass on a signal. They build something, step by step. Here you look at what piles up. A missing enzyme leaves its starting material in a heap, and everything after it is missing.</p>
+<figure id="fig-tanks" data-fig="pathway-epistasis-tanks"><figcaption>With both enzymes gone, the material never reaches the second block. So the double mutant looks like the loss of the <i>earlier</i> enzyme.</figcaption></figure>
+<p>The same logic sorted out how proteins move through a cell. Yeast mutants that stop secretion pile up their cargo in the ER, or in the Golgi, or in vesicles. A double mutant piles it up at the earlier place.</p>
+<p>You do not need two rules in your head. Ask one question: with both parts broken, what still gets through?</p>
+
+<h2>One path or two?</h2>
+<p>Sometimes neither effect hides the other, and the double mutant is worse than both. Then the genes may work in separate paths that serve the same end.</p>
+<div class="worked">
+<p><b>Worked problem: do two genes share a path?</b> After heat, 90% of normal cells survive. Without gene <i>P</i> it is 45%, and without gene <i>Q</i> it is 30%. Without both it is 28%. Both are null mutants. One path or two?</p>
+<p><b>1. Predict two separate paths:</b> loss of <i>P</i> leaves $\frac{45}{90} = 0.50$, and loss of <i>Q</i> leaves $\frac{30}{90} = 0.33$. Together: $90 \times 0.50 \times 0.33 = 15\%$.</p>
+<p><b>2. Predict one path:</b> about the same as the worse single mutant, 30%.</p>
+<p><b>3. Compare with the data:</b> 28% is close to 30% and far from 15%. One path fits better.</p>
+<p><b>4. Why does <i>Q</i> matter more?</b> The path may have a side entrance that skips <i>P</i>, so that some of the signal reaches <i>Q</i> without it.</p>
+</div>
+
+<h2>The same logic without genes</h2>
+<p>You have used this method through the whole chapter. Changed Ras with a MEK blocker, cells without PTEN with a PI3K blocker, cells without Patched with a Smoothened blocker: each combines something stuck with something blocked. If the stuck part ignores the block, the block lies above it. If it obeys, the block lies below it.</p>
+
+<h2>Check the ground before you build</h2>
+<ul>
+<li><b>Are the mutants null?</b> If some function is left, a second mutation in the same path can make things worse, and one path looks like two.</li>
+<li><b>Are the effects opposite?</b> Two mutants that look alike cannot be put in order by this test.</li>
+<li><b>Is it really this gene?</b> Put a normal copy back. The normal look should return.</li>
+<li><b>What does order mean?</b> "Acts later" does not mean "is touched by". There may be ten steps between the two genes. Whether two proteins bind each other is a question for co-immunoprecipitation and similar methods.</li>
+</ul>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using the rule for switches on a chain of enzymes.</b> First ask what is being measured: an on or off result, or a pile.</li>
+<li><b>Calling a gene an activator because its mutant is "on".</b> Loss gives on, so the normal job was to hold back.</li>
+<li><b>Stopping at the first chain that fits one row.</b> Test it against all rows.</li>
+<li><b>Adding percentages.</b> For separate paths, multiply the shares that survive.</li>
+</ul>
