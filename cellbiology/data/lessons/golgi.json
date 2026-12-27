@@ -1,0 +1,72 @@
+{
+ "topic": "golgi",
+ "hook": "Freeze a cell, slice it and you see the Golgi as a neat stack of flat sacs. The picture stands still, so for decades nobody could tell whether the sacs themselves stood still. In 2006 two groups filmed single sacs in living yeast, and the sacs changed color.",
+ "prereq": [
+  {
+   "q": "Where is the first block of N-linked sugars added to a protein?",
+   "options": [
+    "In the ER",
+    "In the Golgi",
+    "In the cytosol after release"
+   ],
+   "correct": 0,
+   "why": "It is added as the chain enters the ER. The Golgi then changes it.",
+   "review": "er-translocation"
+  },
+  {
+   "q": "Which coat takes proteins from the Golgi back to the ER?",
+   "options": [
+    "COPI",
+    "COPII",
+    "Clathrin"
+   ],
+   "correct": 0,
+   "why": "COPII goes out from the ER, and COPI brings things back.",
+   "review": "vesicle-coats"
+  }
+ ],
+ "figure": {
+  "figure": "golgi-stack",
+  "caption": "Cargo enters on the cis side, is worked on step by step, and is sorted on the trans side."
+ },
+ "chain": [
+  {
+   "cause": "Cargo arrives from the ER on the cis side",
+   "effect": "escaped ER proteins are sent back in COPI vesicles"
+  },
+  {
+   "cause": "Enzymes work in a fixed order",
+   "effect": "sugars are trimmed first and rebuilt later"
+  },
+  {
+   "cause": "Sacs swap early enzymes for late ones",
+   "effect": "cargo moves forward together with its sac"
+  },
+  {
+   "cause": "Cargo reaches the trans-Golgi network",
+   "effect": "it is sorted for lysosomes, the surface or storage"
+  }
+ ],
+ "ideas": [
+  "<b>Cis</b> faces the ER. <b>Trans</b> is the way out.",
+  "<b>Endo H test:</b> sensitive means not yet past the middle of the Golgi. Resistant means the Golgi enzymes have worked on it.",
+  "<b>Maturation:</b> one sac changes from early to late. <b>Stable sacs:</b> one sac stays the same. To decide, follow one sac.",
+  "Large cargo crosses the stack without leaving its sac.",
+  "The KDEL receptor loads in the slightly acidic Golgi and unloads in the neutral ER."
+ ],
+ "misconception": {
+  "wrong": "A picture of a stack shows that Golgi sacs are fixed in place.",
+  "right": "A still picture cannot show movement. Films of single sacs show that they change from early to late, with their enzymes sent back in vesicles."
+ },
+ "check": [
+  "cel-golgi-1",
+  "cel-golgi-2",
+  "cel-golgi-3",
+  "cel-golgi-5",
+  "cel-golgi-6",
+  "cel-golgi-12",
+  "cel-golgi-13",
+  "cel-golgi-14"
+ ],
+ "summary": "The Golgi is a stack with an entry side and an exit side. Cargo is trimmed, rebuilt and finally sorted. Films of single sacs and the path of very large cargo support maturation, in which a sac moves on with its cargo while its enzymes are recycled backward."
+}
