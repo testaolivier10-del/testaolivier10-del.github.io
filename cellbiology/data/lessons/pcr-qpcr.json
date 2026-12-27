@@ -1,0 +1,72 @@
+{
+ "topic": "pcr-qpcr",
+ "hook": "A single hair root holds far less than a millionth of a gram of DNA. After 30 rounds of heating and cooling, one chosen stretch of it can be copied about a billion times.",
+ "prereq": [
+  {
+   "q": "What does DNA polymerase need before it can add nucleotides?",
+   "options": [
+    "A primer with a free 3′ end",
+    "A promoter",
+    "A ribosome"
+   ],
+   "correct": 0,
+   "why": "In PCR you supply the primers, so you choose where copying starts.",
+   "review": "replication-fork"
+  },
+  {
+   "q": "In which direction is a new DNA strand made?",
+   "options": [
+    "5′ to 3′",
+    "3′ to 5′",
+    "Both directions at once"
+   ],
+   "correct": 0,
+   "why": "That is why the two primers must point toward each other.",
+   "review": "nucleic-acid-structure"
+  }
+ ],
+ "figure": {
+  "figure": "pcr-qpcr-curves",
+  "caption": "Read the cycle where each curve crosses the line, not the height at the end."
+ },
+ "chain": [
+  {
+   "cause": "Heat separates the strands",
+   "effect": "each strand can serve as a template"
+  },
+  {
+   "cause": "Primers pair when the tube cools",
+   "effect": "they mark both ends of the stretch"
+  },
+  {
+   "cause": "Polymerase extends the primers",
+   "effect": "the number of copies doubles"
+  },
+  {
+   "cause": "The signal crosses a line at some cycle",
+   "effect": "an early crossing means more template at the start"
+  }
+ ],
+ "ideas": [
+  "After <i>n</i> perfect cycles: copies = start × 2<sup><i>n</i></sup>.",
+  "The primers set the ends of the <b>amplicon</b>.",
+  "<b>Ct</b> is the cycle where the signal crosses the threshold. One cycle lower means twice as much template.",
+  "Subtract the Ct of a <b>reference gene</b> first, then compare samples: fold = 2<sup>−ΔΔCt</sup>.",
+  "A product in the <b>no-template control</b> means contamination."
+ ],
+ "misconception": {
+  "wrong": "A sample with a Ct of 30 has more template than one with a Ct of 20.",
+  "right": "It has about 1,000 times less. It needed ten more doublings to reach the same line."
+ },
+ "check": [
+  "cel-pcr-qpcr-1",
+  "cel-pcr-qpcr-2",
+  "cel-pcr-qpcr-3",
+  "cel-pcr-qpcr-4",
+  "cel-pcr-qpcr-5",
+  "cel-pcr-qpcr-6",
+  "cel-pcr-qpcr-7",
+  "cel-pcr-qpcr-12"
+ ],
+ "summary": "PCR doubles a chosen stretch of DNA in each cycle, and two primers choose it. In quantitative PCR you watch the product appear: the earlier it crosses the threshold, the more template there was. Correct with a reference gene, and trust nothing until the controls are clean."
+}

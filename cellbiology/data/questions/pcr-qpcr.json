@@ -1,0 +1,696 @@
+{
+ "stimuli": {
+  "pcr-qpcr-s1": {
+   "kind": "quantitative",
+   "title": "Checking the controls",
+   "text": "A test for a plant virus uses PCR. The two primers give a 450 bp product if virus DNA is there. A lab ran these tubes on Monday and again on Tuesday.",
+   "invented": true,
+   "table": {
+    "caption": "Products of the virus test (invented data for practice)",
+    "cols": [
+     "Tube",
+     "What was in it",
+     "Monday",
+     "Tuesday"
+    ],
+    "rows": [
+     [
+      "1",
+      "Leaf with the virus",
+      "450 bp",
+      "450 bp"
+     ],
+     [
+      "2",
+      "Healthy leaf",
+      "Nothing",
+      "450 bp (faint)"
+     ],
+     [
+      "3",
+      "Water in place of DNA",
+      "Nothing",
+      "450 bp (faint)"
+     ],
+     [
+      "4",
+      "Leaf with the virus, one primer left out",
+      "Nothing",
+      "Nothing"
+     ]
+    ]
+   }
+  },
+  "pcr-qpcr-s2": {
+   "kind": "quantitative",
+   "title": "A gene that answers to cold",
+   "text": "Researchers made DNA copies (cDNA) of all the mRNA in fish muscle and measured two genes by quantitative PCR. Assume perfect doubling in each cycle. The reference gene has the same mRNA level in warm and cold fish.",
+   "invented": true,
+   "table": {
+    "caption": "Threshold cycles (invented data for practice)",
+    "cols": [
+     "Sample",
+     "Ct, gene K",
+     "Ct, reference gene"
+    ],
+    "rows": [
+     [
+      "Warm water",
+      "27.0",
+      "18.0"
+     ],
+     [
+      "Cold water",
+      "23.5",
+      "18.5"
+     ],
+     [
+      "Cold water, no reverse transcriptase",
+      "37.0",
+      "36.5"
+     ],
+     [
+      "No template",
+      "None",
+      "None"
+     ]
+    ]
+   }
+  },
+  "pcr-qpcr-s3": {
+   "kind": "quantitative",
+   "title": "A standard curve",
+   "text": "To count virus DNA in a water sample, researchers ran known amounts next to it.",
+   "invented": true,
+   "table": {
+    "caption": "Known amounts and one unknown (invented data for practice)",
+    "cols": [
+     "Copies at the start",
+     "Ct"
+    ],
+    "rows": [
+     [
+      "1,000,000",
+      "15.0"
+     ],
+     [
+      "100,000",
+      "18.5"
+     ],
+     [
+      "10,000",
+      "22.0"
+     ],
+     [
+      "1,000",
+      "25.5"
+     ],
+     [
+      "Water sample",
+      "20.2"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-pcr-qpcr-1",
+   "unit": "molecular-techniques",
+   "topic": "pcr-qpcr",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What decides which stretch of DNA a PCR copies?",
+   "options": [
+    "The DNA polymerase, which knows the gene",
+    "The two primers",
+    "The number of cycles",
+    "The size of the tube with the DNA"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "You must know a little of the sequence at both ends in order to design the primers.",
+    "options": [
+     "The polymerase copies whatever has a primer on it.",
+     "Right: the copied stretch runs from one primer to the other.",
+     "More cycles give more copies of the same stretch.",
+     "That has no effect on where copying starts."
+    ]
+   }
+  },
+  {
+   "id": "cel-pcr-qpcr-2",
+   "unit": "molecular-techniques",
+   "topic": "pcr-qpcr",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the best reading of Tuesday's result for the healthy leaf?",
+   "stimulus": "pcr-qpcr-s1",
+   "options": [
+    "The leaf caught the virus overnight",
+    "The leaf has a little virus that Monday's test missed",
+    "The primers also copy plant DNA",
+    "No conclusion: the solutions are contaminated"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The no-template control must be empty before you read any other tube.",
+    "options": [
+     "Tube 3 has no leaf in it at all, and it gave the same product.",
+     "The same faint product came from water, so it cannot be used as evidence of virus.",
+     "Tube 3 has no plant DNA. Monday's tube 2 had it and gave nothing.",
+     "Right: a product from water means that virus DNA was in something added to all the tubes."
+    ]
+   }
+  },
+  {
+   "id": "cel-pcr-qpcr-3",
+   "unit": "molecular-techniques",
+   "topic": "pcr-qpcr",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does tube 4 give no visible product?",
+   "stimulus": "pcr-qpcr-s1",
+   "options": [
+    "One primer copies just one strand",
+    "The polymerase needs two primers on each strand",
+    "The DNA strands do not separate with one primer",
+    "The virus DNA is used up by the single primer"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "With one primer, 30 cycles give about 30 copies from each template. With two, they give about a billion.",
+    "options": [
+     "Right: the copies grow by a fixed number each cycle and do not double, so there is far too little to see.",
+     "It needs one primer on the strand that it copies.",
+     "Heat separates them. Primers play no part in that.",
+     "The template is copied, not used up."
+    ]
+   }
+  },
+  {
+   "id": "cel-pcr-qpcr-4",
+   "unit": "molecular-techniques",
+   "topic": "pcr-qpcr",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does tube 1 show, apart from the virus in that leaf?",
+   "stimulus": "pcr-qpcr-s1",
+   "options": [
+    "That the solutions are free of stray DNA",
+    "How much virus the leaf contained",
+    "That the reaction works with these primers",
+    "That healthy leaves have no virus"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A \"no\" is worth something only if the same test can also say \"yes\".",
+    "options": [
+     "Tube 3 tests that.",
+     "This test shows yes or no. The end product does not tell the starting amount.",
+     "Right: without a tube that gives a product, an empty tube 2 could mean a failed reaction.",
+     "It says nothing about other leaves."
+    ]
+   }
+  },
+  {
+   "id": "cel-pcr-qpcr-5",
+   "unit": "molecular-techniques",
+   "topic": "pcr-qpcr",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which sample had more mRNA of gene K, before any correction?",
+   "stimulus": "pcr-qpcr-s2",
+   "options": [
+    "Warm water, since its Ct is higher",
+    "Cold water, since its Ct is lower",
+    "Both had the same, since both crossed the line",
+    "It takes a gel to decide"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Low Ct: a head start. High Ct: a late start.",
+    "options": [
+     "A higher Ct means that more cycles were needed, so there was less at the start.",
+     "Right: it crossed the threshold 3.5 cycles earlier.",
+     "Every sample with some template crosses in the end. The cycle is what matters.",
+     "The cycle number already holds the answer."
+    ]
+   }
+  },
+  {
+   "id": "cel-pcr-qpcr-6",
+   "unit": "molecular-techniques",
+   "topic": "pcr-qpcr",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "By what factor did cold water raise the mRNA of gene K, corrected with the reference gene?",
+   "stimulus": "pcr-qpcr-s2",
+   "why": {
+    "correct": "Cold: 23.5 − 18.5 = 5.0. Warm: 27.0 − 18.0 = 9.0. The difference is −4.0, and $2^{4} = 16$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ddCt",
+     "args": [
+      23.5,
+      18.5,
+      27.0,
+      18.0
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        2,
+        3.5
+       ]
+      },
+      "why": "That skips the reference gene. The cold sample held less RNA in total, as its reference Ct shows."
+     },
+     {
+      "value": 4,
+      "why": "That is the difference in cycles. Each cycle is a doubling, so raise 2 to that power."
+     },
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        2,
+        -4
+       ]
+      },
+      "why": "That is the reverse comparison, warm divided by cold."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-pcr-qpcr-7",
+   "unit": "molecular-techniques",
+   "topic": "pcr-qpcr",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the sample without reverse transcriptase test?",
+   "stimulus": "pcr-qpcr-s2",
+   "options": [
+    "Whether the primers fit gene K",
+    "Whether the fish were cold for long enough",
+    "Whether the mRNA was broken down",
+    "Whether leftover genomic DNA adds to the signal"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Here it crosses 13.5 cycles later than the real sample, which is about 10,000 times less. The leftover DNA does not matter.",
+    "options": [
+     "The other samples show that they do.",
+     "That is about the biology, not about this control.",
+     "A tube without the enzyme cannot show the quality of the mRNA.",
+     "Right: without the enzyme no cDNA is made, so any product comes from DNA that was in the RNA sample."
+    ]
+   }
+  },
+  {
+   "id": "cel-pcr-qpcr-8",
+   "unit": "molecular-techniques",
+   "topic": "pcr-qpcr",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Later work shows that cold doubles the mRNA of the reference gene itself. What does this do to the result for gene K?",
+   "stimulus": "pcr-qpcr-s2",
+   "options": [
+    "Nothing, because the reference gene cancels out",
+    "The true rise is smaller than calculated",
+    "The true rise is larger than calculated",
+    "Gene K in fact went down in the cold"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A reference gene has to be tested, not just assumed to be steady.",
+    "options": [
+     "It cancels out when it is steady. Here it moved.",
+     "The correction divided by a number that was too large in the cold sample.",
+     "Right: part of the rise was hidden. The corrected value is 32 times.",
+     "The calculated rise of 16 times gets bigger, not smaller."
+    ]
+   }
+  },
+  {
+   "id": "cel-pcr-qpcr-9",
+   "unit": "molecular-techniques",
+   "topic": "pcr-qpcr",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Between which two amounts does the water sample lie?",
+   "stimulus": "pcr-qpcr-s3",
+   "options": [
+    "10,000 and 100,000",
+    "100,000 and 1,000,000",
+    "1,000 and 10,000",
+    "Below 1,000"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Place the unknown between its neighbors before you calculate.",
+    "options": [
+     "Right: its Ct of 20.2 lies between 22.0 and 18.5.",
+     "That would need a Ct between 18.5 and 15.0.",
+     "That would need a Ct between 25.5 and 22.0.",
+     "That would need a Ct above 25.5."
+    ]
+   }
+  },
+  {
+   "id": "cel-pcr-qpcr-10",
+   "unit": "molecular-techniques",
+   "topic": "pcr-qpcr",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many copies did the water sample hold? Each tenfold step costs 3.5 cycles. You may type it as 3e4.",
+   "stimulus": "pcr-qpcr-s3",
+   "why": {
+    "correct": "The sample is 20.2 − 15.0 = 5.2 cycles later than 10<sup>6</sup> copies. That is $\\frac{5.2}{3.5} = 1.49$ tenfold steps. $10^{6 - 1.49} = 3.3 \\times 10^4$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      10,
+      {
+       "fn": "sub",
+       "args": [
+        6,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            20.2,
+            15.0
+           ]
+          },
+          3.5
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1000000.0,
+        {
+         "fn": "pow",
+         "args": [
+          2,
+          5.2
+         ]
+        }
+       ]
+      },
+      "why": "That assumes perfect doubling. The standards show 3.5 cycles for each tenfold step, not 3.32."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-pcr-qpcr-11",
+   "unit": "molecular-techniques",
+   "topic": "pcr-qpcr",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "With perfect doubling, a tenfold step takes 3.32 cycles. Here it takes 3.5. By what factor does the DNA grow in each cycle?",
+   "stimulus": "pcr-qpcr-s3",
+   "why": {
+    "correct": "After 3.5 cycles the amount has grown 10 times, so each cycle multiplies by $10^{1/3.5} = 1.93$. That is 93% of perfect growth."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      10,
+      {
+       "fn": "div",
+       "args": [
+        1,
+        3.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.015,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        10,
+        3.5
+       ]
+      },
+      "why": "The growth multiplies in each cycle. You need the number that gives 10 when used 3.5 times as a factor."
+     },
+     {
+      "value": 2,
+      "why": "That is perfect doubling, which would take 3.32 cycles for each tenfold step."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-pcr-qpcr-12",
+   "unit": "molecular-techniques",
+   "topic": "pcr-qpcr",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A tube starts with 40 copies of a DNA. How many copies are there after 20 cycles of perfect PCR? You may type it as 4.2e7.",
+   "why": {
+    "correct": "$40 \\times 2^{20} = 40 \\times 1,048,576 = 4.2 \\times 10^7$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pcr",
+     "args": [
+      40,
+      20,
+      1
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        40,
+        20,
+        2
+       ]
+      },
+      "why": "Each cycle doubles what is there, so multiply by 2 twenty times. Do not multiply by 40."
+     },
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        40,
+        20
+       ]
+      },
+      "why": "The 40 copies are the start. The 2 is raised to the number of cycles."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-pcr-qpcr-13",
+   "unit": "molecular-techniques",
+   "topic": "pcr-qpcr",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a real tube each cycle makes 1.9 times as much DNA. Write the setup for how many times more DNA a tube with <i>perfect</i> doubling would hold after 30 cycles. Then give the number.",
+   "why": {
+    "correct": "$\\frac{2^{30}}{1.9^{30}} = \\left(\\frac{2}{1.9}\\right)^{30} = 4.7$ times."
+   },
+   "setup": {
+    "answer": "2^30 / 1.9^30",
+    "mistakes": [
+     {
+      "expr": "(2 - 1.9) * 30",
+      "why": "The difference builds up by multiplying in each cycle, so use powers."
+     },
+     {
+      "expr": "1.9^30 / 2^30",
+      "why": "Upside down: the perfect tube holds more, so it goes on top."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pow",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         2,
+         1.9
+        ]
+       },
+       30
+      ]
+     },
+     "prob": false,
+     "tol": 0.1
+    }
+   }
+  },
+  {
+   "id": "cel-pcr-qpcr-14",
+   "unit": "molecular-techniques",
+   "topic": "pcr-qpcr",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 3,
+   "q": "A stretch to be copied ends on the right with this top strand: 5′ … GGCTTACA 3′. Which primer starts copying from that end?",
+   "options": [
+    "5′ GGCTTACA 3′",
+    "5′ CCGAATGT 3′",
+    "5′ TGTAAGCC 3′",
+    "5′ ACATTCGG 3′"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Take the complement, then read it backward, so that it is written from 5′ to 3′.",
+    "options": [
+     "This has the same sequence as the top strand, so it cannot pair with it.",
+     "These bases pair only if the primer runs the wrong way. Write it from its own 5′ end.",
+     "Right: it pairs with the top strand and points back into the stretch.",
+     "That is the top strand written backward. It does not pair."
+    ]
+   }
+  },
+  {
+   "id": "cel-pcr-qpcr-15",
+   "unit": "molecular-techniques",
+   "topic": "pcr-qpcr",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "One tube starts with 200 copies and another with 20,000. After 45 cycles both show the same amount of product. Why?",
+   "options": [
+    "Ten cycles are enough to make any two tubes equal",
+    "The primers copy small amounts faster",
+    "The first tube was contaminated from the second",
+    "Both ran out of supplies"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "That is why the end point says yes or no, and the threshold cycle says how much.",
+    "options": [
+     "During doubling the ratio of 100 to 1 stays the same.",
+     "Each cycle at most doubles the DNA, whatever the amount.",
+     "That is not needed to explain it. Any PCR levels off.",
+     "Right: primers and nucleotides are used up, and the reaction stops at about the same height."
+    ]
+   }
+  },
+  {
+   "id": "cel-pcr-qpcr-16",
+   "unit": "molecular-techniques",
+   "topic": "pcr-qpcr",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which steps happen in each cycle of a PCR? Select all that apply.",
+   "options": [
+    "Heat separates the two DNA strands",
+    "DNA ligase seals the ends of the new strands",
+    "Helicase opens the double strand ahead of the primers",
+    "The polymerase extends each primer"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Heat, cool, copy. The polymerase comes from a bacterium of hot springs, so it survives the heat.",
+    "options": [
+     "Right: near 95 °C the base pairs come apart.",
+     "Not right: there is no ligase in the tube, and none is needed.",
+     "Not right: heat does this job.",
+     "Right: near 72 °C, after the primers have paired at a lower temperature."
+    ]
+   }
+  },
+  {
+   "id": "cel-pcr-qpcr-17",
+   "unit": "molecular-techniques",
+   "topic": "pcr-qpcr",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A PCR gives the right product and several others of different sizes. What is likely to help? Select all that apply.",
+   "options": [
+    "Run ten more cycles",
+    "Raise the temperature at which the primers pair",
+    "Add more of the DNA to be copied",
+    "Leave out one of the primers"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Primers can sit on places that match them partly. Warmth keeps the best matches.",
+    "options": [
+     "Not right: the wrong products would be copied as well.",
+     "Right: badly matched primers fall off when it is warmer.",
+     "Not right: that also adds places where primers can pair by mistake.",
+     "Not right: then the product would not double."
+    ]
+   }
+  }
+ ]
+}
