@@ -475,35 +475,35 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "Before a cell divides it must bring 3.0 × 10<sup>8</sup> histone proteins into the nucleus in 8.0 hours. It has 4,000 nuclear pores. Write the setup for the number of histones that pass each pore every second. Then give the number.",
+   "q": "A hormone sends 90,000 copies of a gene regulator into the nucleus of a cell. The cell has 3,000 nuclear pores, and each lets in 0.50 copies of this protein every second. Write the setup for the time this takes, in seconds. Then give the number.",
    "why": {
-    "correct": "8.0 h is 28,800 s. $\\frac{3.0 \\times 10^8}{4000 \\times 28{,}800} = 2.6$ histones per pore each second. A pore can handle hundreds of molecules a second, so there is room to spare."
+    "correct": "All pores together let in $3000 \\times 0.50 = 1500$ copies a second. $\\frac{90{,}000}{1500} = 60$ s. In a real cell the last copies take longer, because fewer are left in the cytosol to find a pore."
    },
    "setup": {
-    "answer": "3.0 * 10^8 / (4000 * 8.0 * 3600)",
+    "answer": "90000 / (3000 * 0.50)",
     "mistakes": [
      {
-      "expr": "3.0 * 10^8 / (4000 * 8.0)",
-      "why": "That is the number for each hour. Multiply 8.0 by 3600 to get seconds."
+      "expr": "90000 * 0.50 / 3000",
+      "why": "A faster pore should make the time shorter, so the rate belongs on the bottom."
      }
     ],
     "then": {
      "from": {
       "fn": "div",
       "args": [
-       300000000.0,
+       90000,
        {
         "fn": "mul",
         "args": [
-         4000,
-         8,
-         3600
+         3000,
+         0.5
         ]
        }
       ]
      },
      "prob": false,
-     "tol": 0.1
+     "unit": "s",
+     "tol": 0.5
     }
    }
   },

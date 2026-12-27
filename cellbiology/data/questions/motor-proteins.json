@@ -119,6 +119,47 @@
      ]
     ]
    }
+  },
+  "motor-proteins-s4": {
+   "kind": "quantitative",
+   "title": "What holds muscle back?",
+   "text": "Myosin II from skeletal muscle is fixed to glass. Actin filaments are laid on top, either bare or with tropomyosin and troponin added. All dishes have plenty of ATP. The changed troponin has lost the places where calcium binds.",
+   "invented": true,
+   "table": {
+    "caption": "Speed of actin filaments on myosin (invented data for practice)",
+    "cols": [
+     "Added to the actin",
+     "Calcium",
+     "Speed (µm/s)"
+    ],
+    "rows": [
+     [
+      "Nothing",
+      "low",
+      "5.1"
+     ],
+     [
+      "Nothing",
+      "high",
+      "5.0"
+     ],
+     [
+      "Tropomyosin and troponin",
+      "low",
+      "0"
+     ],
+     [
+      "Tropomyosin and troponin",
+      "high",
+      "5.0"
+     ],
+     [
+      "Tropomyosin and changed troponin",
+      "high",
+      "0"
+     ]
+    ]
+   }
   }
  },
  "items": [
@@ -696,6 +737,114 @@
      "Not right: without ATP it stops. It does not turn around.",
      "Right: that lets it change direction, depending on which motors are active.",
      "Not right: they take steps in one direction, driven by ATP."
+    ]
+   }
+  },
+  {
+   "id": "cel-motor-proteins-18",
+   "unit": "cytoskeleton",
+   "topic": "motor-proteins",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "motor-proteins-s4",
+   "q": "What does calcium do in this experiment?",
+   "options": [
+    "It gives the myosin heads the energy to pull",
+    "It makes the actin filaments shorter",
+    "It helps myosin to grip any actin filament",
+    "It lifts a block that the added proteins put on the actin"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Compare the bare filaments first. They need no calcium, so calcium cannot be part of the motor itself.",
+    "options": [
+     "The energy comes from ATP. Bare actin moves just as fast at low calcium.",
+     "The filaments slide. Nothing in the table shows a change in length.",
+     "Then bare actin would move faster at high calcium, and it does not.",
+     "Right: without the added proteins there is no block, and calcium makes no difference."
+    ]
+   }
+  },
+  {
+   "id": "cel-motor-proteins-19",
+   "unit": "cytoskeleton",
+   "topic": "motor-proteins",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "stimulus": "motor-proteins-s4",
+   "q": "In a muscle, a sarcomere shortens from 2.6 to 2.2 µm. The actin filaments at its two ends slide toward the middle at the same time, each at 5.0 µm/s. How many milliseconds does this take?",
+   "why": {
+    "correct": "The sarcomere loses 0.4 µm, and each end moves in by half of that, 0.2 µm. $\\frac{0.2}{5.0} = 0.040$ s, or 40 ms."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            2.6,
+            2.2
+           ]
+          },
+          2
+         ]
+        },
+        5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "ms",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 80,
+      "why": "That lets one end do all the sliding. Both ends move at once, so each covers half of the 0.4 µm."
+     },
+     {
+      "value": 0.04,
+      "why": "That is the time in seconds. Multiply by 1000 to get milliseconds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-motor-proteins-20",
+   "unit": "cytoskeleton",
+   "topic": "motor-proteins",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "motor-proteins-s4",
+   "q": "Another change in troponin makes it let go of calcium much more slowly than usual. What do you expect in a muscle cell after one short nerve signal?",
+   "options": [
+    "It contracts and then takes longer to relax",
+    "It does not contract, as in the last row of the table",
+    "It relaxes sooner, since less calcium has to be pumped away",
+    "It contracts once calcium comes in from outside the cell"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Relaxing is a step of its own. Calcium has to leave troponin before tropomyosin can slide back.",
+    "options": [
+     "Right: the block stays lifted for as long as calcium sits on troponin.",
+     "That troponin cannot bind calcium at all. This one binds it and keeps it.",
+     "The pumps can clear the cytosol, but troponin still holds its calcium.",
+     "The calcium still comes from the store inside the cell. Troponin does not change that."
     ]
    }
   }

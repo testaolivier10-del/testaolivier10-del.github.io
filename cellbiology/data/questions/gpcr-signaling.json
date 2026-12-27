@@ -134,6 +134,47 @@
      ]
     ]
    }
+  },
+  "gpcr-signaling-s4": {
+   "kind": "quantitative",
+   "title": "A kinase that waits for calcium",
+   "text": "A purified CaM kinase is mixed with ATP and a protein that it can put phosphates on. Free calcium and calmodulin are varied. The changed calmodulin cannot bind calcium.",
+   "invented": true,
+   "table": {
+    "caption": "Activity of a CaM kinase (invented data for practice)",
+    "cols": [
+     "Free calcium (µM)",
+     "Calmodulin added",
+     "Kinase activity (% of highest)"
+    ],
+    "rows": [
+     [
+      "0.1",
+      "yes",
+      "3"
+     ],
+     [
+      "1",
+      "yes",
+      "72"
+     ],
+     [
+      "10",
+      "yes",
+      "100"
+     ],
+     [
+      "10",
+      "no",
+      "2"
+     ],
+     [
+      "10",
+      "yes, changed",
+      "3"
+     ]
+    ]
+   }
   }
  },
  "items": [
@@ -688,6 +729,113 @@
      "Not right: G<sub>s</sub> would be on for a shorter time, so less cyclic AMP is made.",
      "Right: less is destroyed, so more is there.",
      "Not right: calcium belongs to the G<sub>q</sub> path."
+    ]
+   }
+  },
+  {
+   "id": "cel-gpcr-signaling-18",
+   "unit": "cell-signaling",
+   "topic": "gpcr-signaling",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "gpcr-signaling-s4",
+   "q": "Which order of events fits the table?",
+   "options": [
+    "Calcium binds the kinase, which then switches on calmodulin",
+    "Calcium binds calmodulin, which then switches on the kinase",
+    "Calmodulin switches on the kinase, which then binds calcium",
+    "The kinase puts a phosphate on calmodulin, which then binds calcium"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The kinase needs both, and the calmodulin has to be a form that holds calcium. So calcium speaks to the kinase through calmodulin.",
+    "options": [
+     "With 10 µM calcium and no calmodulin the kinase stays silent.",
+     "Right: take away calmodulin, or its hold on calcium, and the activity is gone.",
+     "Then calmodulin would work at 0.1 µM calcium as well.",
+     "Nothing here tests that, and the changed calmodulin shows that binding calcium comes before activity."
+    ]
+   }
+  },
+  {
+   "id": "cel-gpcr-signaling-19",
+   "unit": "cell-signaling",
+   "topic": "gpcr-signaling",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "gpcr-signaling-s4",
+   "q": "In a resting cell, free calcium is about 100 nM. A hormone that acts through G<sub>q</sub> raises it to about 1000 nM. If the kinase behaves as in the tube, what does it do in this cell?",
+   "options": [
+    "It stays silent, since it needs 10 µM to switch on",
+    "It is on at rest, and the hormone turns it off",
+    "It is almost silent at rest and mostly on after the hormone",
+    "It is half on at rest and fully on after the hormone"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Change the units first: 100 nM is 0.1 µM, and 1000 nM is 1 µM. The switch works over the range that the cell really uses.",
+    "options": [
+     "At 1 µM it already reaches 72%.",
+     "The activity rises with calcium. It does not fall.",
+     "Right: 3% at 0.1 µM and 72% at 1 µM.",
+     "At 0.1 µM the table gives 3%, not 50%."
+    ]
+   }
+  },
+  {
+   "id": "cel-gpcr-signaling-20",
+   "unit": "cell-signaling",
+   "topic": "gpcr-signaling",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "stimulus": "gpcr-signaling-s4",
+   "q": "The cytosol of a cell has a volume of 2.0 × 10<sup>−12</sup> L. Free calcium in it rises from 0.10 to 1.0 µM. By how many ions does free calcium rise, in millions? (1 mol is 6.0 × 10<sup>23</sup> ions.)",
+   "why": {
+    "correct": "The rise is $0.90 \\times 10^{-6}$ mol/L. $0.90 \\times 10^{-6} \\times 2.0 \\times 10^{-12} \\times 6.0 \\times 10^{23} = 1.1 \\times 10^{6}$ ions, or 1.1 million. Far more ions than this have to enter, because most are caught by proteins at once."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.9,
+      2,
+      6,
+      0.1
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1,
+        2,
+        6,
+        0.1
+       ]
+      },
+      "why": "That counts all the free calcium at the end. Subtract the 0.10 µM that was there before."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.1,
+        2,
+        6,
+        0.1
+       ]
+      },
+      "why": "That is the calcium at rest. Use the rise, 1.0 − 0.10 µM."
+     }
     ]
    }
   }
