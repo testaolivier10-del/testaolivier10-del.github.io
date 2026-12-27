@@ -1,0 +1,45 @@
+<p>Epidemiology is counting with a purpose. The same number of cases can be ordinary or alarming, and a measure is useful only when you know what it is counted out of, and over what stretch of time.</p>
+
+<h2>Incidence and prevalence</h2>
+<p><b>Incidence</b> is the number of new cases in a population during a period, usually reported per 1,000 or per 100,000 people. <b>Prevalence</b> is the number who have the disease at one moment, old and new cases together.</p>
+<p>A bathtub makes the difference clear. Incidence is the tap: how fast new cases arrive. Prevalence is the water in the tub: how many people have the disease right now. The drain is recovery or death. A short illness fills and empties the tub quickly, so its prevalence stays low even when incidence is high. A long-lasting one builds up a large prevalence from a modest incidence.</p>
+<div class="worked">
+<p><b>Worked problem: both measures in one town.</b> A city of 400,000 reports 1,600 new cases of a disease in a year, and a survey one day in June finds 9,200 people with it. Give the incidence per 100,000 and the prevalence as a percent.</p>
+<p><b>1. Incidence:</b> $\frac{1600}{400{,}000} = 0.004$, and $0.004 \times 100{,}000 = 400$ per 100,000 per year.</p>
+<p><b>2. Prevalence:</b> $\frac{9200}{400{,}000} = 0.023 = 2.3\%$.</p>
+<p><b>3. Read them together:</b> prevalence is far above the yearly incidence, so people stay ill for a long time.</p>
+<p><b>4. Watch the time:</b> an incidence always carries a period. A prevalence is a snapshot.</p>
+</div>
+<p>An <b>attack rate</b> is a special case used in outbreaks: the percent of one defined exposed group who fell ill. It is what you calculate for the guests at a wedding or the children in one classroom.</p>
+
+<h2>Endemic, epidemic, pandemic</h2>
+<p><b>Endemic</b> means present all the time at a fairly steady level in that population. <b>Epidemic</b> means clearly more cases than usual there. <b>Pandemic</b> means an epidemic that has spread across several countries or continents. None of the three says anything about how severe the illness is, and what counts as an epidemic depends on what is usual in that place. Ten cases of measles is an epidemic in a country that has not seen it in years, and nothing unusual where it is endemic.</p>
+
+<h2>The epidemic curve</h2>
+<p>An <b>epidemic curve</b> is a bar chart of cases by the date they fell ill. Its shape is evidence.</p>
+<figure id="fig-curves" data-fig="epidemiology-epidemic-curves"><figcaption>Both outbreaks began with one ill food handler. The shapes point at different routes afterwards.</figcaption></figure>
+<p>A single sharp rise and fall, all within about one incubation period, means one shared exposure: a dish, a water supply, an event. A curve with rolling waves roughly one incubation period apart means each set of cases is infecting the next. A curve that climbs slowly and stays up suggests a source that keeps on contaminating.</p>
+<p>The curve also dates the exposure. Count back from the peak by one typical incubation period and you have an estimate of when it happened, which narrows the list of suspect meals or events.</p>
+
+<h2>R<sub>0</sub> and what it takes to stop a disease</h2>
+<p>The <b>basic reproduction number</b>, R<sub>0</sub>, is the average number of new cases one case causes in a population where nobody is protected. Above 1 the disease can grow; below 1 it fades out. Once some people are protected, what matters is the effective reproduction number, which counts only the contacts that can still be infected.</p>
+<p>That gives a useful formula. To push the effective number below 1, the share of the population that has to be protected is</p>
+<p>$1 - \frac{1}{R_0}$</p>
+<figure id="fig-threshold" data-fig="epidemiology-herd-threshold"><figcaption>The curve rises steeply at first and then flattens near the top. Every extra point of R<sub>0</sub> costs less coverage than the one before.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: two diseases, two targets.</b> Disease A has R<sub>0</sub> = 2 and disease B has R<sub>0</sub> = 10. What coverage does each need, and what does the comparison show?</p>
+<p><b>1. Disease A:</b> $1 - \frac{1}{2} = 0.50$, so 50%.</p>
+<p><b>2. Disease B:</b> $1 - \frac{1}{10} = 0.90$, so 90%.</p>
+<p><b>3. Compare:</b> a fivefold rise in R<sub>0</sub> raises the target from half the population to nine tenths.</p>
+<p><b>4. What it means in practice:</b> for a disease with a high R<sub>0</sub>, a small drop in coverage can let outbreaks return, because the target leaves so little room.</p>
+</div>
+<p>Measles is the usual example. Teaching values put its R<sub>0</sub> at 12 to 18, which gives a target above 90%. A review of published studies found a much wider range than that across different settings, which is a reminder that R<sub>0</sub> describes a disease in a place and time, not a fixed constant. Seasonal influenza is far lower: one review of many studies put its median around 1.3.</p>
+<p>Finally, keep R<sub>0</sub> and severity apart. R<sub>0</sub> measures how easily a disease spreads. How badly it harms the people who catch it is a separate question, and some of the most easily spread diseases are not the deadliest.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Giving an incidence with no period.</b> New cases per what: a week, a year?</li>
+<li><b>Using prevalence to judge whether an outbreak is growing.</b> Incidence shows that.</li>
+<li><b>Writing the threshold as 1/R<sub>0</sub>.</b> That is the share that may stay unprotected.</li>
+<li><b>Treating a published R<sub>0</sub> as a constant.</b> It changes with crowding, contacts and behavior.</li>
+</ul>

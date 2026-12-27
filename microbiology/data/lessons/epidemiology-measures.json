@@ -1,0 +1,71 @@
+{
+ "topic": "epidemiology-measures",
+ "hook": "Two towns report 500 cases of the same disease. In one, that is a quiet year. In the other, it is an emergency. The number by itself says nothing until you know what is usual and how many people live there.",
+ "prereq": [
+  {
+   "q": "What is a reservoir of a pathogen?",
+   "options": [
+    "Where the pathogen lives and multiplies between cases",
+    "The first person infected in an outbreak",
+    "A container of disinfectant"
+   ],
+   "correct": 0,
+   "why": "It can be people, animals or the environment.",
+   "review": "transmission"
+  },
+  {
+   "q": "What does an incubation period mean?",
+   "options": [
+    "The time from exposure to the first symptoms",
+    "The time the illness lasts",
+    "The time a microbe survives on a surface"
+   ],
+   "correct": 0,
+   "why": "It ends with the first symptom, even a mild one.",
+   "review": "stages-of-infection"
+  }
+ ],
+ "figure": {
+  "figure": "epidemiology-epidemic-curves",
+  "caption": "The shape of the curve tells you how the outbreak is spreading."
+ },
+ "chain": [
+  {
+   "cause": "Cases are counted by the day they fell ill",
+   "effect": "the epidemic curve takes shape"
+  },
+  {
+   "cause": "A single sharp peak appears",
+   "effect": "everyone was exposed at about the same moment"
+  },
+  {
+   "cause": "Rolling waves appear instead",
+   "effect": "each group of cases is infecting the next"
+  },
+  {
+   "cause": "The shape points at the route",
+   "effect": "control can be aimed at the right link"
+  }
+ ],
+ "ideas": [
+  "Incidence is new cases over a period; prevalence is everyone with the disease at one moment.",
+  "An attack rate is the percent of one exposed group who fell ill in one outbreak.",
+  "Endemic means steady and always present, epidemic means more than usual, pandemic means spread across countries.",
+  "R<sub>0</sub> is the average number of new cases from one case where nobody is protected. The share that must be protected is 1 − 1/R<sub>0</sub>."
+ ],
+ "misconception": {
+  "wrong": "A disease with a high R<sub>0</sub> must be more deadly than one with a low R<sub>0</sub>.",
+  "right": "R<sub>0</sub> says how easily a disease spreads, not how severe it is. Measles spreads far more easily than most diseases that kill a larger share of those infected."
+ },
+ "check": [
+  "mbi-epidemiology-measures-1",
+  "mbi-epidemiology-measures-2",
+  "mbi-epidemiology-measures-6",
+  "mbi-epidemiology-measures-8",
+  "mbi-epidemiology-measures-13",
+  "mbi-epidemiology-measures-17",
+  "mbi-epidemiology-measures-18",
+  "mbi-epidemiology-measures-21"
+ ],
+ "summary": "Incidence counts new cases and prevalence counts everyone who has the disease now. An attack rate measures one outbreak. Endemic, epidemic and pandemic compare with the usual level and with geography. The shape of an epidemic curve separates a single shared exposure from person-to-person spread, and R<sub>0</sub> sets the share of a population that has to be protected, 1 − 1/R<sub>0</sub>."
+}
