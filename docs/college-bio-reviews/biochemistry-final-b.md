@@ -54,7 +54,16 @@ drugs, DNP sale from 1933 and the 1938 ban, penguin 65 to 75 days on the egg (al
   follows from ATP at -30.5; carbohydrate worsens Tarui disease (eMedicine); renal spill at 8.9 to 10 mM (Wikipedia); ground squirrels 5 to 6 months without
   food (PMC2643978); birds that double their weight (Audubon); SREBP-1c and PPAR alpha (Genes Dev 35:635).
 
+## Second round (2026-12-27 late)
+- `signaling-principles` set 4 (desensitization) and `transamination` set 3 (leg muscle) searched, one query each: no
+  match in data and question. Desensitization results were receptor-trafficking papers; the leg-muscle results were
+  arteriovenous balance studies (JCI, Nutr Res Rev 1991) and an NYU teaching page, none with these four rows. Both
+  left as written.
+- The rewritten `glycogen-synthesis` set 2 was solved cold by a third reader before the keys: items 5 to 8 give 96,
+  180, 6 and "the outer tier gets too crowded", matching the keys. `membrane-structure` 4 recomputed cold as
+  (62 − 30)/62 = 52%, matching. No wrong key.
+
 ## Still unchecked
-- Originality: `signaling-principles` set 4 (desensitization) and `transamination` set 3 (leg muscle) had no search. Most others were judged by result titles, not by opened pages.
+- Originality: most sets other than those named above were judged by result titles, not by opened pages.
 - Berg 8e chapter 15 problems could not be found.
 - No page opened gives one agreed Km for muscle hexokinase; 0.10 mM is a rounded middle value.

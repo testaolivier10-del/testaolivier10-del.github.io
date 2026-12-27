@@ -19,10 +19,16 @@ chamber, tear fluid with iron and heat, interferon pre-treatment. Only method pa
 item matches a setting, its numbers and its question. The surface-survival set (steel, plastic, cardboard, copper)
 uses the four surfaces of the well-known 2020 study with its own numbers, times and questions; left as it is.
 
-**Never searched by anyone (24 of 55 sets):** fungi 1/3; protozoa 2; algae-slime-molds 2/3; helminths 2;
-virus-structure 1/3; bacteriophage-cycles 3; animal-virus-replication 1/3; virus-genome-strategies 1; counting-viruses 3;
-prions-viroids 2; stages-of-infection 3; toxins 2/4; transmission 3; epidemiology-measures 3/4; kochs-postulates 1;
-barriers 1; inflammation-fever 1; complement-interferon 1/2. The notes' worked problems were read, none searched.
+**Second round, 2026-12-27 late: the last 24 sets searched, one each, no match, nothing rewritten.** fungi 1/3;
+protozoa 2; algae-slime-molds 2/3; helminths 2; virus-structure 1/3; bacteriophage-cycles 3;
+animal-virus-replication 1/3; virus-genome-strategies 1; counting-viruses 3; prions-viroids 2; stages-of-infection 3;
+toxins 2/4; transmission 3; epidemiology-measures 3/4; kochs-postulates 1; barriers 1; inflammation-fever 1;
+complement-interferon 1/2. Every result was a textbook section, a protocol or a primary paper, never an item
+with these data and this question. Two shared classics left alone: "how many virus particles fit in a bacterium" is an
+open estimation task on nrich (6140) with no sizes or answer given, where virus-structure set 1 sets its own sizes and
+the box assumption; and the CDC epi-curve training teaches the point-source and propagated shapes that
+`epidemiology-measures` set 2 uses with its own counts. **All 55 sets are now searched**; the notes' worked problems
+were read, none searched.
 
 ## 2. Facts settled, pages opened today
 - CRP half-life 19 h: confirmed (PubMed 8473487 abstract). Notes unchanged.
@@ -47,4 +53,4 @@ lines were already gone when I reached the file.
 - Not confirmed on a page opened here: the pond oxygen swing in `algae-slime-molds` set 2 (invented, no limnology
   source), "about half the oxygen each year" from phytoplankton (hedged in the text), burst sizes of 100 to 200 with a
   20 to 30 minute latent period, the 1-in-10,000 RNA copying error rate, skin pH 4.5 to 5.5.
-- Searching stopped at 34 queries with the shared limit in mind; the 24 sets above are unsearched.
+- Every set is now searched (34 + 25 queries); the notes' own worked problems are not.
