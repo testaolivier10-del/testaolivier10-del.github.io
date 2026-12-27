@@ -1,0 +1,76 @@
+{
+ "topic": "hormonal-control",
+ "hook": "Your blood holds about a teaspoon of sugar, a little more or a little less, day and night. Three hormones and one enzyme with a poor grip on glucose keep it there.",
+ "prereq": [
+  {
+   "q": "What happens to resting muscle as insulin falls after a meal?",
+   "options": [
+    "It burns more fatty acids",
+    "It burns more glucose",
+    "It releases glucose"
+   ],
+   "correct": 0,
+   "why": "Low insulin lets adipose tissue release fatty acids.",
+   "review": "fed-fasted-states"
+  },
+  {
+   "q": "Which second messenger does glucagon raise in the liver?",
+   "options": [
+    "cAMP",
+    "IP<sub>3</sub>",
+    "cGMP"
+   ],
+   "correct": 0,
+   "why": "It then switches on PKA.",
+   "review": "g-protein-coupled-receptors"
+  }
+ ],
+ "figure": {
+  "figure": "hormonal-control-beta-cell",
+  "caption": "Follow the numbers. The cell measures glucose by burning it."
+ },
+ "chain": [
+  {
+   "cause": "Blood glucose rises after a meal",
+   "effect": "beta cells burn more of it and make more ATP"
+  },
+  {
+   "cause": "ATP closes the K<sub>ATP</sub> channel",
+   "effect": "the voltage changes, Ca<sup>2+</sup> enters and insulin is released"
+  },
+  {
+   "cause": "Insulin rises and glucagon falls",
+   "effect": "the liver stores, and muscle and fat take up glucose"
+  },
+  {
+   "cause": "Glucose falls again",
+   "effect": "insulin drops, and glucagon makes the liver release glucose"
+  },
+  {
+   "cause": "Sudden danger or hard work",
+   "effect": "epinephrine releases glycogen and fat at once"
+  }
+ ],
+ "ideas": [
+  "<b>Insulin:</b> phosphates come off key enzymes. Store glycogen, make fat, take up glucose, hold back lipolysis.",
+  "<b>Glucagon:</b> acts on the liver through cAMP and PKA. Break down glycogen, make glucose, burn fat.",
+  "<b>Epinephrine:</b> acts on liver, muscle and adipose tissue at once.",
+  "The liver answers to the <b>ratio</b> of insulin to glucagon, not to one hormone alone.",
+  "<b>Glucokinase</b> can sense glucose because it is far from saturated in the range found in the blood."
+ ],
+ "misconception": {
+  "wrong": "Glucagon makes muscle release glucose.",
+  "right": "Muscle has hardly any glucagon receptors, and it has no glucose 6-phosphatase. Glucagon acts mainly on the liver."
+ },
+ "check": [
+  "bch-hormonal-control-1",
+  "bch-hormonal-control-2",
+  "bch-hormonal-control-3",
+  "bch-hormonal-control-4",
+  "bch-hormonal-control-6",
+  "bch-hormonal-control-7",
+  "bch-hormonal-control-9",
+  "bch-hormonal-control-16"
+ ],
+ "summary": "Beta cells sense glucose by burning it: ATP closes a potassium channel, Ca<sup>2+</sup> enters, and insulin is released. Insulin tells the body to store. Glucagon tells the liver to release glucose, and epinephrine calls up fuel everywhere. The liver follows the ratio of insulin to glucagon, and very little insulin is enough to hold back the release of fat."
+}

@@ -1,0 +1,700 @@
+{
+ "stimuli": {
+  "hormonal-control-s1": {
+   "kind": "quantitative",
+   "title": "How a beta cell senses glucose",
+   "text": "Isolated pancreatic beta cells are kept in 3 or 10 mM glucose with different drugs. Drug C closes the K<sub>ATP</sub> channel. Drug O holds it open. Drug G blocks glucokinase.",
+   "invented": true,
+   "table": {
+    "caption": "Insulin release from beta cells (invented data for practice)",
+    "cols": [
+     "Condition",
+     "Insulin released (% of the largest)"
+    ],
+    "rows": [
+     [
+      "3 mM glucose",
+      "5"
+     ],
+     [
+      "10 mM glucose",
+      "100"
+     ],
+     [
+      "3 mM glucose and drug C",
+      "85"
+     ],
+     [
+      "10 mM glucose and drug O",
+      "8"
+     ],
+     [
+      "10 mM glucose and drug G",
+      "11"
+     ],
+     [
+      "10 mM glucose, no Ca<sup>2+</sup> in the medium",
+      "6"
+     ]
+    ]
+   }
+  },
+  "hormonal-control-s2": {
+   "kind": "quantitative",
+   "title": "A sensor and a workhorse",
+   "text": "Glucokinase in the liver and the beta cell has half its top rate at 8.0 mM glucose, with a Hill coefficient of 1.7. The hexokinase of muscle follows the Michaelis-Menten equation with <i>K</i><sub>m</sub> = 0.10 mM.",
+   "invented": true,
+   "table": {
+    "caption": "Two enzymes that phosphorylate glucose (rounded; the mutant is invented) (invented data for practice)",
+    "cols": [
+     "Enzyme",
+     "Half of the top rate at (mM)",
+     "Hill coefficient"
+    ],
+    "rows": [
+     [
+      "Glucokinase",
+      "8.0",
+      "1.7"
+     ],
+     [
+      "Muscle hexokinase",
+      "0.10",
+      "1.0"
+     ],
+     [
+      "Glucokinase mutant",
+      "5.0",
+      "1.7"
+     ]
+    ]
+   }
+  },
+  "hormonal-control-s3": {
+   "kind": "quantitative",
+   "title": "A glucagon test",
+   "text": "Volunteers get an injection of glucagon at two times. A third volunteer gets epinephrine. Blood glucose is measured before and 30 minutes after.",
+   "invented": true,
+   "table": {
+    "caption": "Blood glucose after a hormone (invented data for practice)",
+    "cols": [
+     "Test",
+     "Before (mM)",
+     "After (mM)"
+    ],
+    "rows": [
+     [
+      "Glucagon, 4 h after a large meal",
+      "5.0",
+      "8.1"
+     ],
+     [
+      "Glucagon, after 40 h without food",
+      "3.9",
+      "4.2"
+     ],
+     [
+      "Epinephrine, 4 h after a large meal",
+      "5.0",
+      "7.4"
+     ]
+    ]
+   }
+  },
+  "hormonal-control-s4": {
+   "kind": "quantitative",
+   "title": "How much insulin does each effect need?",
+   "text": "In volunteers, insulin is held at four levels, and two effects are measured.",
+   "invented": true,
+   "table": {
+    "caption": "Two effects of insulin (invented data for practice)",
+    "cols": [
+     "Insulin (µU/mL)",
+     "Release of fatty acids (% of the level without insulin)",
+     "Glucose uptake by muscle (% of the largest)"
+    ],
+    "rows": [
+     [
+      "5",
+      "75",
+      "8"
+     ],
+     [
+      "15",
+      "50",
+      "20"
+     ],
+     [
+      "60",
+      "20",
+      "50"
+     ],
+     [
+      "200",
+      "7",
+      "77"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-hormonal-control-1",
+   "unit": "metabolic-integration",
+   "topic": "hormonal-control",
+   "type": "single",
+   "practice": "3",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the message of each hormone, in short?",
+   "options": [
+    "Insulin: fasting. Glucagon: fed. Epinephrine: act now",
+    "Insulin: fed. Glucagon: act now. Epinephrine: sleep",
+    "Insulin: fed. Glucagon: fasting. Epinephrine: act",
+    "Insulin: act now. Glucagon: fed. Epinephrine: fasting"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ask what the body needs in each state, and the target enzymes follow.",
+    "options": [
+     "The first two are swapped. Insulin rises after a meal.",
+     "Epinephrine is the hormone of sudden need.",
+     "Right: store, release from the liver, and release everywhere at once.",
+     "Insulin leads to storage, not to action."
+    ]
+   }
+  },
+  {
+   "id": "bch-hormonal-control-2",
+   "unit": "metabolic-integration",
+   "topic": "hormonal-control",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the result with drug C show?",
+   "stimulus": "hormonal-control-s1",
+   "options": [
+    "Closing the channel is enough to start release",
+    "High glucose is needed after the channel closes",
+    "Drug C raises the glucose inside the cells",
+    "The channel has to open for insulin to come out"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Going around the early steps shows which later step is enough. Sulfonylurea drugs work like drug C.",
+    "options": [
+     "Right: insulin comes out although glucose is low.",
+     "Glucose was only 3 mM, and release still reached 85%.",
+     "It acts on the channel, which comes after glucose metabolism.",
+     "That is the state with drug O, and release is only 8%."
+    ]
+   }
+  },
+  {
+   "id": "bch-hormonal-control-3",
+   "unit": "metabolic-integration",
+   "topic": "hormonal-control",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does drug G stop the release in 10 mM glucose?",
+   "stimulus": "hormonal-control-s1",
+   "options": [
+    "Glucose no longer binds the channel, so it stays open",
+    "Glucokinase is the pump that carries insulin outside",
+    "The cell runs out of insulin when glucokinase is blocked",
+    "Little ATP is made, so the channel stays open"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The signal is not glucose itself but the ATP that comes from it.",
+    "options": [
+     "Glucose does not bind this channel. ATP does.",
+     "It phosphorylates glucose. Insulin leaves in vesicles.",
+     "The stored insulin is still there, as drug C could show.",
+     "Right: the cell has to metabolize glucose to notice it."
+    ]
+   }
+  },
+  {
+   "id": "bch-hormonal-control-4",
+   "unit": "metabolic-integration",
+   "topic": "hormonal-control",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "You give drug C and drug G together at 10 mM glucose. What do you expect?",
+   "stimulus": "hormonal-control-s1",
+   "options": [
+    "Low release",
+    "High release",
+    "No binding of drug C",
+    "Opening of the channel"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The later step wins. This is how you find the order in a path.",
+    "options": [
+     "That would be so if drug G acted after the channel.",
+     "Right: drug C closes the channel, which is a later step than the one that drug G blocks.",
+     "Nothing suggests that the two compete.",
+     "Drug C holds it closed."
+    ]
+   }
+  },
+  {
+   "id": "bch-hormonal-control-5",
+   "unit": "metabolic-integration",
+   "topic": "hormonal-control",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which order fits the whole table?",
+   "stimulus": "hormonal-control-s1",
+   "options": [
+    "Channel closes, glucokinase, ATP, insulin released, Ca<sup>2+</sup> enters",
+    "Glucokinase, ATP, channel closes, Ca<sup>2+</sup> enters, insulin released",
+    "Ca<sup>2+</sup> enters, glucokinase, ATP, channel closes, insulin released",
+    "Glucokinase, channel closes, ATP, Ca<sup>2+</sup> enters, insulin released"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "When the potassium channel closes, the voltage across the membrane falls, and voltage-gated Ca<sup>2+</sup> channels open.",
+    "options": [
+     "Release fails without outside Ca<sup>2+</sup>, so its entry comes before release.",
+     "Right: each treatment blocks or starts the path at one of these points.",
+     "Drug C works at low glucose, so the channel comes after glucokinase.",
+     "ATP is what closes the channel."
+    ]
+   }
+  },
+  {
+   "id": "bch-hormonal-control-6",
+   "unit": "metabolic-integration",
+   "topic": "hormonal-control",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor does the rate of glucokinase rise when glucose goes from 4.0 to 10 mM?",
+   "stimulus": "hormonal-control-s2",
+   "why": {
+    "correct": "At 4.0 mM: $\\frac{0.5^{1.7}}{1 + 0.5^{1.7}} = 0.235$. At 10 mM: $\\frac{1.25^{1.7}}{1 + 1.25^{1.7}} = 0.594$. The ratio is 2.5."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "hill",
+       "args": [
+        10,
+        8,
+        1.7
+       ]
+      },
+      {
+       "fn": "hill",
+       "args": [
+        4,
+        8,
+        1.7
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mm",
+         "args": [
+          1,
+          8,
+          10
+         ]
+        },
+        {
+         "fn": "mm",
+         "args": [
+          1,
+          8,
+          4
+         ]
+        }
+       ]
+      },
+      "why": "That leaves out the Hill coefficient of 1.7."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-hormonal-control-7",
+   "unit": "metabolic-integration",
+   "topic": "hormonal-control",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent does the rate of muscle hexokinase rise over the same change?",
+   "stimulus": "hormonal-control-s2",
+   "why": {
+    "correct": "At 4.0 mM it runs at $\\frac{4.0}{4.1} = 97.6\\%$ of its top rate and at 10 mM at $\\frac{10}{10.1} = 99.0\\%$. That is a rise of 1.5%. It is already full, so it cannot sense blood glucose."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mm",
+           "args": [
+            1,
+            0.1,
+            10
+           ]
+          },
+          {
+           "fn": "mm",
+           "args": [
+            1,
+            0.1,
+            4
+           ]
+          }
+         ]
+        },
+        1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "value": 250,
+      "why": "That is close to the change in glucose. The enzyme is already nearly saturated at 4.0 mM."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-hormonal-control-8",
+   "unit": "metabolic-integration",
+   "topic": "hormonal-control",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At what glucose level does the mutant glucokinase work at the same fraction of its top rate as the usual one does at 5.0 mM, in mM?",
+   "stimulus": "hormonal-control-s2",
+   "why": {
+    "correct": "The fraction depends only on glucose divided by the half point: $\\frac{5.0}{8.0} = 0.625$. For the mutant that is $0.625 \\times 5.0 = 3.1$ mM. Beta cells with this enzyme release insulin at a glucose level that is too low."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      5,
+      {
+       "fn": "div",
+       "args": [
+        5,
+        8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mM",
+    "askUnit": false,
+    "tol": 0.07,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        5,
+        {
+         "fn": "div",
+         "args": [
+          8,
+          5
+         ]
+        }
+       ]
+      },
+      "why": "The mutant works at lower glucose, so the level must be below 5.0 mM."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-hormonal-control-9",
+   "unit": "metabolic-integration",
+   "topic": "hormonal-control",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does glucagon do so little after 40 hours without food?",
+   "stimulus": "hormonal-control-s3",
+   "options": [
+    "The liver has lost its receptors for glucagon by then",
+    "Muscle has used up the glycogen that glucagon acts on",
+    "Insulin is high after 40 hours and blocks the effect",
+    "The liver has almost no glycogen left to break down"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A hormone can only release what is there.",
+    "options": [
+     "Glucagon keeps gluconeogenesis going at this time, so it is heard.",
+     "Muscle has hardly any glucagon receptors.",
+     "Insulin is low in a fast.",
+     "Right: the quick rise comes from glycogen."
+    ]
+   }
+  },
+  {
+   "id": "bch-hormonal-control-10",
+   "unit": "metabolic-integration",
+   "topic": "hormonal-control",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Epinephrine also makes muscle break down glycogen. How does that help to raise blood glucose?",
+   "stimulus": "hormonal-control-s3",
+   "options": [
+    "Muscle sends out lactate, which the liver can turn into glucose",
+    "Muscle sends out glucose, which goes straight to the blood",
+    "Muscle sends out glycogen, which the liver breaks down",
+    "Muscle sends out fatty acids, which the liver makes into glucose"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Most of the fast rise comes from liver glycogen. Muscle keeps its own for the work ahead.",
+    "options": [
+     "Right: the help is indirect, by way of the Cori cycle.",
+     "Muscle has no glucose 6-phosphatase.",
+     "Glycogen does not leave cells.",
+     "Fatty acids do not give a net gain of glucose."
+    ]
+   }
+  },
+  {
+   "id": "bch-hormonal-control-11",
+   "unit": "metabolic-integration",
+   "topic": "hormonal-control",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person has a liver that lacks glycogen phosphorylase. What would the first test show?",
+   "stimulus": "hormonal-control-s3",
+   "options": [
+    "The same rise as in the table",
+    "A larger rise, because more glycogen is stored",
+    "A small rise",
+    "A fall, because glucagon now acts like insulin"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The signal arrives and the last tool is missing.",
+    "options": [
+     "The quick rise depends on this enzyme.",
+     "More is stored, but it cannot be released in this way.",
+     "Right: glucagon is heard, but glycogen cannot be opened.",
+     "Glucagon still raises cAMP."
+    ]
+   }
+  },
+  {
+   "id": "bch-hormonal-control-12",
+   "unit": "metabolic-integration",
+   "topic": "hormonal-control",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times more insulin does it take to reach half of the effect on glucose uptake than to cut fatty acid release in half?",
+   "stimulus": "hormonal-control-s4",
+   "why": {
+    "correct": "Half of the largest uptake comes at 60 µU/mL. Fatty acid release is halved at 15 µU/mL. $\\frac{60}{15} = 4$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      60,
+      15
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 45,
+      "why": "That is the difference. The question asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-hormonal-control-13",
+   "unit": "metabolic-integration",
+   "topic": "hormonal-control",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Insulin falls from 60 to 15 µU/mL a few hours after a meal. Which description fits?",
+   "stimulus": "hormonal-control-s4",
+   "options": [
+    "Glucose uptake stays the same, and fatty acids pour out without limit",
+    "Glucose uptake rises, and the release of fatty acids stops",
+    "Glucose uptake drops a lot, and fatty acids are still half held back",
+    "Both effects of insulin are gone, as they are without any insulin"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A little insulin is enough to hold back fat. Much more is needed to open muscle to glucose.",
+    "options": [
+     "Uptake falls from 50% to 20%.",
+     "Less insulin has the opposite effects.",
+     "Right: 50% goes to 20%, while release climbs only to 50%.",
+     "At 15 µU/mL the release of fatty acids is still cut in half."
+    ]
+   }
+  },
+  {
+   "id": "bch-hormonal-control-14",
+   "unit": "metabolic-integration",
+   "topic": "hormonal-control",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A person has a little insulin left, about 10 µU/mL. Another has none. Who is at greater risk of making very large amounts of ketone bodies?",
+   "stimulus": "hormonal-control-s4",
+   "options": [
+    "The person with none",
+    "The person with a little",
+    "Both, to the same degree",
+    "Neither, since both lack enough for glucose uptake"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This difference will explain two forms of diabetes in the next topic.",
+    "options": [
+     "Right: nothing holds back the release of fatty acids, the raw material.",
+     "A low level already holds back a good part of the fatty acids.",
+     "The table shows a clear effect at 5 to 15 µU/mL.",
+     "Ketone bodies depend on fatty acids, not on glucose uptake."
+    ]
+   }
+  },
+  {
+   "id": "bch-hormonal-control-15",
+   "unit": "metabolic-integration",
+   "topic": "hormonal-control",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these happen in the liver when the insulin-to-glucagon ratio falls? Select all that apply.",
+   "options": [
+    "PKA phosphorylates PFK-2, and fructose 2,6-bisphosphate drops",
+    "Glycogen synthase loses its phosphates and becomes active",
+    "Fatty acids enter the mitochondria more easily",
+    "GLUT4 moves to the surface of the liver cell"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Low ratio, high cAMP, many phosphates. That is the liver in release mode.",
+    "options": [
+     "Right: glycolysis slows and gluconeogenesis speeds up.",
+     "Not right: that is what insulin leads to.",
+     "Right: acetyl-CoA carboxylase is phosphorylated, so malonyl-CoA falls.",
+     "Not right: liver uses GLUT2, which does not depend on insulin."
+    ]
+   }
+  },
+  {
+   "id": "bch-hormonal-control-16",
+   "unit": "metabolic-integration",
+   "topic": "hormonal-control",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The same dose of glucose raises insulin more when it is swallowed than when it is put into a vein. Why?",
+   "options": [
+    "Swallowed glucose reaches a higher level in the blood",
+    "Glucose in a vein does not reach the pancreas",
+    "The stomach turns part of the glucose into insulin",
+    "The gut releases incretins such as GLP-1"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "GLP-1 acts through cAMP and works mainly while glucose is high. Several drugs copy it.",
+    "options": [
+     "In such tests the blood levels are matched, and the difference is still there.",
+     "Blood carries it there.",
+     "Insulin is a peptide made in the pancreas.",
+     "Right: they reach the beta cell and strengthen its response."
+    ]
+   }
+  },
+  {
+   "id": "bch-hormonal-control-17",
+   "unit": "metabolic-integration",
+   "topic": "hormonal-control",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statement about leptin is right? Select all that apply.",
+   "options": [
+    "It is made in the stomach and starts hunger before a meal",
+    "It is made by fat cells, and more fat means more leptin",
+    "It makes the liver break down glycogen within seconds",
+    "It enters muscle cells and binds glycogen synthase"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Insulin and glucagon deal with hours. Leptin reports on weeks.",
+    "options": [
+     "Not right: that is ghrelin.",
+     "Right: the brain reads it as the size of the reserve.",
+     "Not right: that is the work of glucagon and epinephrine.",
+     "Not right: it is a peptide and acts through a receptor in the membrane."
+    ]
+   }
+  }
+ ]
+}
