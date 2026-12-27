@@ -1,0 +1,647 @@
+{
+ "stimuli": {
+  "translation-inhibitors-s1": {
+   "kind": "quantitative",
+   "title": "Which ribosomes does it hit?",
+   "text": "Four drugs are tested on three kinds of purified ribosomes. The table gives the dose that cuts protein synthesis by half.",
+   "invented": true,
+   "table": {
+    "caption": "Dose for half the effect (invented data for practice)",
+    "cols": [
+     "Drug",
+     "Bacterial (µM)",
+     "Human cytosol (µM)",
+     "Human mitochondria (µM)"
+    ],
+    "rows": [
+     [
+      "1",
+      "3",
+      "over 1,000",
+      "8"
+     ],
+     [
+      "2",
+      "over 1,000",
+      "0.2",
+      "over 1,000"
+     ],
+     [
+      "3",
+      "4",
+      "3",
+      "5"
+     ],
+     [
+      "4",
+      "1",
+      "300",
+      "60"
+     ]
+    ]
+   }
+  },
+  "translation-inhibitors-s2": {
+   "kind": "quantitative",
+   "title": "Finding the step from the polysomes",
+   "text": "Cells are treated for 10 minutes. Then the share of ribosomes in polysomes and the making of new protein are measured.",
+   "invented": true,
+   "table": {
+    "caption": "Polysomes after treatment (invented data for practice)",
+    "cols": [
+     "Treatment",
+     "Ribosomes in polysomes (%)",
+     "New protein (%)"
+    ],
+    "rows": [
+     [
+      "None",
+      "75",
+      "100"
+     ],
+     [
+      "Drug P",
+      "8",
+      "3"
+     ],
+     [
+      "Drug Q",
+      "83",
+      "2"
+     ],
+     [
+      "Puromycin",
+      "18",
+      "3"
+     ],
+     [
+      "Drug Q for 1 minute, then drug P added as well",
+      "82",
+      "2"
+     ]
+    ]
+   }
+  },
+  "translation-inhibitors-s3": {
+   "kind": "quantitative",
+   "title": "Timing a run-off",
+   "text": "A drug that blocks just the start is added at time 0. At each time point ribosomes are frozen with cycloheximide, and their places on the mRNAs are mapped. The front of the mRNA is found empty of ribosomes up to a certain codon.",
+   "invented": true,
+   "table": {
+    "caption": "Ribosomes running off (invented data for practice)",
+    "cols": [
+     "Time after the drug (s)",
+     "Codons empty of ribosomes"
+    ],
+    "rows": [
+     [
+      "30",
+      "165"
+     ],
+     [
+      "60",
+      "330"
+     ],
+     [
+      "90",
+      "495"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-translation-inhibitors-1",
+   "unit": "translation-proteins",
+   "topic": "translation-inhibitors",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which drug is the best starting point for an antibiotic?",
+   "stimulus": "translation-inhibitors-s1",
+   "options": [
+    "Drug 1, because it hardly touches the human cytosol",
+    "Drug 2, because it works at the lowest dose",
+    "Drug 3, because it stops the three kinds alike",
+    "Drug 4, because bacteria are hit at far lower doses"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A useful antibiotic has a wide gap between the dose for the bacteria and the dose for us.",
+    "options": [
+     "True, but it hits human mitochondria at almost the same dose as bacteria.",
+     "It works on human cytosol and leaves bacteria alone.",
+     "It would harm the patient as much as the bacteria.",
+     "Right: human ribosomes of both kinds need at least 60 times more."
+    ]
+   }
+  },
+  {
+   "id": "cel-translation-inhibitors-2",
+   "unit": "translation-proteins",
+   "topic": "translation-inhibitors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "For drug 4, how many times higher is the dose for human mitochondria than the dose for bacteria?",
+   "stimulus": "translation-inhibitors-s1",
+   "why": {
+    "correct": "$\\frac{60}{1} = 60$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      60,
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 300,
+      "why": "That is for the ribosomes of the human cytosol."
+     },
+     {
+      "value": 5,
+      "why": "That compares the two kinds of human ribosomes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-translation-inhibitors-3",
+   "unit": "translation-proteins",
+   "topic": "translation-inhibitors",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Mitochondrial ribosomes often react to antibiotics more like bacterial ribosomes. What is the best explanation?",
+   "stimulus": "translation-inhibitors-s1",
+   "options": [
+    "Mitochondria come from bacteria that lived inside other cells",
+    "Mitochondria take up bacterial ribosomes from the blood",
+    "Mitochondria hold a higher drug level than the cytosol does",
+    "Mitochondria use the same ribosomes as the cytosol"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It also explains some side effects, above all in cells that divide or work hard.",
+    "options": [
+     "Right: their ribosomes still resemble bacterial ones in the places where these drugs bind.",
+     "The ribosomes of mitochondria are made by the cell itself.",
+     "These ribosomes were purified and given the same doses.",
+     "Then the last two columns would be equal."
+    ]
+   }
+  },
+  {
+   "id": "cel-translation-inhibitors-4",
+   "unit": "translation-proteins",
+   "topic": "translation-inhibitors",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "You want to block translation in the cytosol of cultured human cells and leave their mitochondrial ribosomes working. Which drug do you choose?",
+   "stimulus": "translation-inhibitors-s1",
+   "options": [
+    "Drug 1",
+    "Drug 2",
+    "Drug 3",
+    "Drug 4"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A drug that is useless as a medicine can be a very good tool.",
+    "options": [
+     "It blocks mitochondria and spares the cytosol, the opposite of what you want.",
+     "Right: it blocks the cytosol at 0.2 µM and leaves the other two alone. Cycloheximide behaves like this.",
+     "It blocks both.",
+     "It needs a high dose for the cytosol, and mitochondria are hit first."
+    ]
+   }
+  },
+  {
+   "id": "cel-translation-inhibitors-5",
+   "unit": "translation-proteins",
+   "topic": "translation-inhibitors",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which step does drug P block?",
+   "stimulus": "translation-inhibitors-s2",
+   "options": [
+    "Joining of amino acids during elongation",
+    "Release of the finished chain",
+    "Starting on the mRNA",
+    "Copying of the gene into mRNA"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Protein synthesis is off with both drugs. The polysomes show at which step.",
+    "options": [
+     "Ribosomes would then stay stuck on the mRNA, and polysomes would remain.",
+     "Ribosomes would pile up at the end of each mRNA, and polysomes would remain.",
+     "Right: ribosomes that are under way finish and leave, and no new ones get on. The polysomes run off.",
+     "In 10 minutes most mRNA would still be there, with ribosomes on it."
+    ]
+   }
+  },
+  {
+   "id": "cel-translation-inhibitors-6",
+   "unit": "translation-proteins",
+   "topic": "translation-inhibitors",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Drug Q stops protein synthesis just as well, but the polysomes stay. Why?",
+   "stimulus": "translation-inhibitors-s2",
+   "options": [
+    "It makes new ribosomes get on faster than before",
+    "It breaks up the mRNA between the ribosomes",
+    "It blocks ribosomes before they can start",
+    "It freezes ribosomes where they are on the mRNA"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "No new protein plus full polysomes means that elongation is frozen.",
+    "options": [
+     "New protein would then rise, and it falls to 2%.",
+     "That would destroy the polysomes.",
+     "That empties the mRNA, as drug P does.",
+     "Right: they neither move on nor fall off. Cycloheximide acts like this."
+    ]
+   }
+  },
+  {
+   "id": "cel-translation-inhibitors-7",
+   "unit": "translation-proteins",
+   "topic": "translation-inhibitors",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does the last row add?",
+   "stimulus": "translation-inhibitors-s2",
+   "options": [
+    "Drug P needs moving ribosomes to empty the polysomes",
+    "Drug P cancels the effect of drug Q in the cell",
+    "Drug Q destroys drug P before it can reach the ribosome",
+    "Drug Q and drug P bind to the same place"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Combining two blocks tells you which one acts first and whether the second needs the first step to work.",
+    "options": [
+     "Right: with ribosomes frozen, blocking the start changes nothing. So P does not pull ribosomes off.",
+     "Protein synthesis stays at 2%, so nothing is cancelled.",
+     "Nothing tests this, and there is a simpler reading.",
+     "If P took the place of Q, polysomes would fall."
+    ]
+   }
+  },
+  {
+   "id": "cel-translation-inhibitors-8",
+   "unit": "translation-proteins",
+   "topic": "translation-inhibitors",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does puromycin lower the polysomes while it stops protein synthesis?",
+   "stimulus": "translation-inhibitors-s2",
+   "options": [
+    "It cuts the mRNA between two ribosomes",
+    "It takes the chain off, and the ribosome then lets go",
+    "It blocks the cap so that no ribosome gets on",
+    "It holds the ribosome tightly on the mRNA"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Puromycin ends chains early. It is also used to tag chains that were being made at that moment.",
+    "options": [
+     "It acts on the chain. The mRNA is not cut.",
+     "Right: the ribosome joins the chain to puromycin as if it were a tRNA. The chain leaves, and the ribosome falls off the mRNA.",
+     "It enters the A site of ribosomes that are already at work.",
+     "Then polysomes would stay, as they do with drug Q."
+    ]
+   }
+  },
+  {
+   "id": "cel-translation-inhibitors-9",
+   "unit": "translation-proteins",
+   "topic": "translation-inhibitors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How fast do the ribosomes move, in codons per second?",
+   "stimulus": "translation-inhibitors-s3",
+   "why": {
+    "correct": "From 30 to 90 seconds the empty stretch grows by 330 codons: $\\frac{330}{60} = 5.5$ codons per second."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        495,
+        165
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        90,
+        30
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "codons/s",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 16.5,
+      "why": "That is in nucleotides per second. The table counts codons."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-translation-inhibitors-10",
+   "unit": "translation-proteins",
+   "topic": "translation-inhibitors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An mRNA has 880 codons. After how many seconds has the last ribosome run off?",
+   "stimulus": "translation-inhibitors-s3",
+   "why": {
+    "correct": "The ribosome that started just before the drug has to cross the whole mRNA: $\\frac{880}{5.5} = 160$ seconds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      880,
+      5.5
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "askUnit": false,
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "value": 90,
+      "why": "At 90 seconds the empty stretch reaches codon 495. There are 385 more to go."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-translation-inhibitors-11",
+   "unit": "translation-proteins",
+   "topic": "translation-inhibitors",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why is cycloheximide added at each time point?",
+   "stimulus": "translation-inhibitors-s3",
+   "options": [
+    "To start new ribosomes on the empty mRNA",
+    "To destroy the drug that was added at time 0",
+    "To hold the ribosomes in place while cells are opened",
+    "To clear the mRNA of proteins that hide the codons"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A fast process has to be stopped at once if you want a picture of one moment.",
+    "options": [
+     "It stops ribosomes. It does not start them.",
+     "It acts on ribosomes and not on other drugs.",
+     "Right: without it they would go on moving, and the 30-second sample would look like a later one.",
+     "It binds the ribosome. It does not clean the mRNA."
+    ]
+   }
+  },
+  {
+   "id": "cel-translation-inhibitors-12",
+   "unit": "translation-proteins",
+   "topic": "translation-inhibitors",
+   "type": "specific",
+   "practice": "3",
+   "level": "recall",
+   "diff": 1,
+   "q": "Match each drug with what it does to bacterial ribosomes.",
+   "why": {
+    "correct": "Small subunit: tetracycline and the aminoglycosides. Large subunit: chloramphenicol and the macrolides."
+   },
+   "specific": {
+    "frame": "Tetracycline ___. Chloramphenicol ___. Erythromycin ___.",
+    "slots": {
+     "a": {
+      "label": "Tetracycline",
+      "options": [
+       "keeps loaded tRNA out of the A site",
+       "blocks the joining of amino acids",
+       "fills the exit tunnel"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is chloramphenicol, which sits on the large subunit.",
+       "2": "That is erythromycin and other macrolides."
+      }
+     },
+     "b": {
+      "label": "Chloramphenicol",
+      "options": [
+       "blocks the joining of amino acids",
+       "keeps loaded tRNA out of the A site",
+       "makes ribosomes accept wrong tRNAs"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is tetracycline, on the small subunit.",
+       "2": "That is what the aminoglycosides do."
+      }
+     },
+     "c": {
+      "label": "Erythromycin",
+      "options": [
+       "fills the exit tunnel",
+       "makes ribosomes accept wrong tRNAs"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is what the aminoglycosides do."
+      }
+     }
+    },
+    "model": "Tetracycline keeps loaded tRNA out of the A site. Chloramphenicol blocks the joining of amino acids. Erythromycin fills the exit tunnel."
+   }
+  },
+  {
+   "id": "cel-translation-inhibitors-13",
+   "unit": "translation-proteins",
+   "topic": "translation-inhibitors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "With an aminoglycoside, a bacterial ribosome puts in a wrong amino acid once in 100. What percent of proteins with 250 amino acids have no mistake?",
+   "why": {
+    "correct": "$0.99^{250} = 0.081$, or 8.1%. Without the drug, at 1 in 3,000, it would be 92%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "pow",
+       "args": [
+        0.99,
+        250
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "pow",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            1,
+            {
+             "fn": "div",
+             "args": [
+              1,
+              3000
+             ]
+            }
+           ]
+          },
+          250
+         ]
+        }
+       ]
+      },
+      "why": "That is the value without the drug."
+     },
+     {
+      "value": 99,
+      "why": "That is the chance at one position. All 250 have to be right."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-translation-inhibitors-14",
+   "unit": "translation-proteins",
+   "topic": "translation-inhibitors",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A bacterium that survives erythromycin turns out to have a methyl group on one base of its 23S rRNA. Which statements are supported? Select all that apply.",
+   "options": [
+    "Erythromycin acts by stopping the making of rRNA",
+    "The bacterium now makes its proteins without ribosomes",
+    "The bacterium will also resist each drug of another type",
+    "The place where the drug binds is made at least partly of rRNA"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Resistance can come from changing the target, pumping the drug out or destroying it.",
+    "options": [
+     "Not right: the rRNA is made, and it carries an extra group.",
+     "Not right: it still needs them. They are changed at one spot.",
+     "Not right: drugs that bind elsewhere are not affected by this change.",
+     "Right: a small change in the RNA keeps the drug from binding."
+    ]
+   }
+  },
+  {
+   "id": "cel-translation-inhibitors-15",
+   "unit": "translation-proteins",
+   "topic": "translation-inhibitors",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Some people carry a change in their mitochondrial rRNA that makes it more like the rRNA of bacteria. What follows for treatment with aminoglycosides?",
+   "options": [
+    "They can lose their hearing after doses that others tolerate",
+    "They need much higher doses to be cured of an infection",
+    "They are protected from the side effects of these drugs",
+    "They rarely catch infections with bacteria that resist the drug"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The best-known change is A1555G. A genetic test can find it before treatment.",
+    "options": [
+     "Right: the drug then binds their mitochondrial ribosomes better, and the sensory cells of the ear are very sensitive.",
+     "The change is in their own ribosomes, not in those of the bacteria.",
+     "A better fit for the drug makes side effects more likely.",
+     "Their ribosomes do not decide which bacteria infect them."
+    ]
+   }
+  },
+  {
+   "id": "cel-translation-inhibitors-16",
+   "unit": "translation-proteins",
+   "topic": "translation-inhibitors",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In human cells, radioactive amino acids are added together with cycloheximide. Thirteen kinds of protein still become radioactive. With chloramphenicol added as well, none do. What are the thirteen?",
+   "options": [
+    "Proteins that are made without any ribosome",
+    "Proteins that bacteria in the dish have made",
+    "Proteins that mitochondria make for themselves",
+    "Proteins that were made before the drugs were added"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Two drugs with opposite tastes let you sort proteins by the ribosomes that made them.",
+    "options": [
+     "Then chloramphenicol, a ribosome drug, would not stop them.",
+     "Clean cultures give the same thirteen, and they match genes in mitochondrial DNA.",
+     "Right: their ribosomes ignore cycloheximide and are blocked by chloramphenicol.",
+     "They would not be radioactive, because the label came with the drug."
+    ]
+   }
+  }
+ ]
+}
