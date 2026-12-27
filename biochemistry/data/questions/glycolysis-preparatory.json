@@ -1,0 +1,683 @@
+{
+ "stimuli": {
+  "glycolysis-preparatory-s1": {
+   "kind": "quantitative",
+   "title": "Four tubes, each missing one enzyme",
+   "text": "Each tube starts with 10.0 mM glucose, plenty of ATP and four of the five enzymes of the preparatory phase, at 25 °C and pH 7. After the reactions stop changing, the sugars are measured. F1,6BP is fructose 1,6-bisphosphate, DHAP is dihydroxyacetone phosphate and GAP is glyceraldehyde 3-phosphate.",
+   "invented": true,
+   "table": {
+    "caption": "Sugars at the end (invented data for practice)",
+    "cols": [
+     "Tube",
+     "ATP used (mM)",
+     "What is found (mM)"
+    ],
+    "rows": [
+     [
+      "1",
+      "0",
+      "glucose 10.0"
+     ],
+     [
+      "2",
+      "10",
+      "glucose 6-phosphate 10.0"
+     ],
+     [
+      "3",
+      "10",
+      "glucose 6-phosphate 6.6, fructose 6-phosphate 3.4"
+     ],
+     [
+      "4",
+      "20",
+      "F1,6BP 9.2, DHAP 0.8, GAP 0.8"
+     ]
+    ]
+   }
+  },
+  "glycolysis-preparatory-s2": {
+   "kind": "quantitative",
+   "title": "Aldolase in a resting cell",
+   "text": "These concentrations come from an extract of quickly frozen cells kept at 37 °C (310 K). For the splitting step, Δ<i>G</i>′° is +23.8 kJ/mol. For DHAP turning into GAP it is +7.5 kJ/mol.",
+   "invented": true,
+   "table": {
+    "caption": "Three sugars in the cell (invented data for practice)",
+    "cols": [
+     "Compound",
+     "Concentration (mM)"
+    ],
+    "rows": [
+     [
+      "Fructose 1,6-bisphosphate",
+      "0.012"
+     ],
+     [
+      "DHAP",
+      "0.15"
+     ],
+     [
+      "GAP",
+      "0.0070"
+     ]
+    ]
+   }
+  },
+  "glycolysis-preparatory-s3": {
+   "kind": "quantitative",
+   "title": "Four labeled glucose samples",
+   "text": "Each sample is glucose with radioactive carbon at one position. The samples are given to a purified mixture of the five enzymes and ATP.",
+   "invented": true,
+   "table": {
+    "caption": "Where the label starts (invented data for practice)",
+    "cols": [
+     "Sample",
+     "Labeled carbon of glucose"
+    ],
+    "rows": [
+     [
+      "P",
+      "C1"
+     ],
+     [
+      "Q",
+      "C2"
+     ],
+     [
+      "R",
+      "C3"
+     ],
+     [
+      "S",
+      "C6"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-glycolysis-preparatory-1",
+   "unit": "glucose-metabolism",
+   "topic": "glycolysis-preparatory",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which two steps of the preparatory phase spend an ATP?",
+   "options": [
+    "The steps of hexokinase and aldolase",
+    "The steps of aldolase and triose phosphate isomerase",
+    "The steps of hexokinase and PFK-1",
+    "The steps of PFK-1 and phosphoglucose isomerase"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Enzymes named kinase move a phosphate from ATP. The preparatory phase has two of them.",
+    "options": [
+     "Aldolase splits a sugar. It adds no phosphate and uses no ATP.",
+     "Neither of these moves a phosphate from ATP.",
+     "Right: one phosphate goes on C6 and one on C1.",
+     "The isomerase only turns glucose 6-phosphate into fructose 6-phosphate."
+    ]
+   }
+  },
+  {
+   "id": "bch-glycolysis-preparatory-2",
+   "unit": "glucose-metabolism",
+   "topic": "glycolysis-preparatory",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which enzyme is missing from tube 3?",
+   "stimulus": "glycolysis-preparatory-s1",
+   "options": [
+    "Hexokinase",
+    "PFK-1",
+    "Aldolase",
+    "Phosphoglucose isomerase"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The sugar just before the missing step piles up, along with anything in balance with it.",
+    "options": [
+     "Then no ATP would be used and glucose would stay as it was.",
+     "Right: both hexose phosphates are there, in balance, and nothing goes further.",
+     "Then the second ATP would be used and F1,6BP would pile up.",
+     "Then no fructose 6-phosphate could form at all."
+    ]
+   }
+  },
+  {
+   "id": "bch-glycolysis-preparatory-3",
+   "unit": "glucose-metabolism",
+   "topic": "glycolysis-preparatory",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which enzyme is missing from tube 4, and how can you tell?",
+   "stimulus": "glycolysis-preparatory-s1",
+   "options": [
+    "Aldolase, because most of the F1,6BP has not been split",
+    "PFK-1, because F1,6BP has piled up in the tube",
+    "Hexokinase, because twice as much ATP has been used",
+    "The isomerase of step 5, because DHAP equals GAP"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Aldolase makes the two pieces one to one. The isomerase then shifts most of the GAP to DHAP.",
+    "options": [
+     "Some of it has been split, so aldolase must be there.",
+     "F1,6BP is what PFK-1 makes.",
+     "Using ATP shows that both kinases worked.",
+     "Right: the isomerase would leave far more DHAP than GAP."
+    ]
+   }
+  },
+  {
+   "id": "bch-glycolysis-preparatory-4",
+   "unit": "glucose-metabolism",
+   "topic": "glycolysis-preparatory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Use tube 4 to find the equilibrium constant for the splitting of F1,6BP, in units of 10<sup>−5</sup> M. Give the number that goes in front of 10<sup>−5</sup>.",
+   "stimulus": "glycolysis-preparatory-s1",
+   "why": {
+    "correct": "$K = \\frac{(0.8 \\times 10^{-3})(0.8 \\times 10^{-3})}{9.2 \\times 10^{-3}} = 7.0 \\times 10^{-5}$ M."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.0008,
+        0.0008
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.0092,
+        1e-05
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.8,
+          0.8
+         ]
+        },
+        9.2
+       ]
+      },
+      "why": "That leaves the numbers in mM. Turn each one into M first, because two products stand over one reactant."
+     },
+     {
+      "value": 8696,
+      "why": "That uses one product only. Both DHAP and GAP belong on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-glycolysis-preparatory-5",
+   "unit": "glucose-metabolism",
+   "topic": "glycolysis-preparatory",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Splitting F1,6BP stops at 8% in tube 4. In a cell, almost all of it moves on. What makes the difference?",
+   "stimulus": "glycolysis-preparatory-s1",
+   "options": [
+    "Later steps keep using up GAP, so its level stays very low",
+    "Cells hold a form of aldolase with a larger equilibrium constant",
+    "The cell adds an extra ATP to drive this step forward",
+    "The warmer cell makes the splitting irreversible"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A step with an unfavorable standard free energy can still run forward when its products are kept scarce.",
+    "options": [
+     "Right: with little product around, the same constant allows far more splitting.",
+     "An enzyme changes the speed, never the equilibrium constant.",
+     "No ATP takes part in the aldolase step.",
+     "The step is still reversible. Some cells run it backward."
+    ]
+   }
+  },
+  {
+   "id": "bch-glycolysis-preparatory-6",
+   "unit": "glucose-metabolism",
+   "topic": "glycolysis-preparatory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the mass action ratio, <i>Q</i>, for the splitting step? Answer in units of 10<sup>−5</sup> M.",
+   "stimulus": "glycolysis-preparatory-s2",
+   "why": {
+    "correct": "$Q = \\frac{(1.5 \\times 10^{-4})(7.0 \\times 10^{-6})}{1.2 \\times 10^{-5}} = 8.75 \\times 10^{-5}$ M."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.00015,
+        7e-06
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        1.2e-05,
+        1e-05
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.15,
+          0.007
+         ]
+        },
+        0.012
+       ]
+      },
+      "why": "That uses mM. One mM is left over, so the number is 1000 times too large in M."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-glycolysis-preparatory-7",
+   "unit": "glucose-metabolism",
+   "topic": "glycolysis-preparatory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "What is the actual Δ<i>G</i> of the splitting step in this cell?",
+   "stimulus": "glycolysis-preparatory-s2",
+   "why": {
+    "correct": "$\\Delta G = 23.8 + (0.008314)(310)\\ln(8.75 \\times 10^{-5}) = 23.8 - 24.1 = -0.3$ kJ/mol. The step sits close to equilibrium."
+   },
+   "numeric": {
+    "from": {
+     "fn": "dG",
+     "args": [
+      23.8,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.00015,
+          7e-06
+         ]
+        },
+        1.2e-05
+       ]
+      },
+      310
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 23.8,
+      "why": "That is the standard value. Add the term for the real concentrations."
+     },
+     {
+      "from": {
+       "fn": "dG",
+       "args": [
+        23.8,
+        0.0875,
+        310
+       ]
+      },
+      "why": "That puts <i>Q</i> in mM. The standard state is 1 M, so use 8.75 × 10<sup>−5</sup>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-glycolysis-preparatory-8",
+   "unit": "glucose-metabolism",
+   "topic": "glycolysis-preparatory",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "GAP doubles while the other two stay the same. Which way does the splitting step now tend to run?",
+   "stimulus": "glycolysis-preparatory-s2",
+   "options": [
+    "Forward, because more GAP speeds up the later steps",
+    "Backward, because Δ<i>G</i> rises to about +1.5 kJ/mol",
+    "Forward, because the standard value has not changed",
+    "Neither way, because the enzyme is at equilibrium"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A step near equilibrium changes direction with small changes in concentration.",
+    "options": [
+     "GAP is a product of this step. More product pushes it back.",
+     "Right: doubling <i>Q</i> adds <i>RT</i> ln 2, about 1.8 kJ/mol.",
+     "The direction depends on the actual Δ<i>G</i>, which has gone up.",
+     "It was near equilibrium before the change. Now it is on the other side."
+    ]
+   }
+  },
+  {
+   "id": "bch-glycolysis-preparatory-9",
+   "unit": "glucose-metabolism",
+   "topic": "glycolysis-preparatory",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "In sample R, which carbon of DHAP carries the label just after aldolase acts?",
+   "stimulus": "glycolysis-preparatory-s3",
+   "options": [
+    "The carbon that holds the phosphate",
+    "The carbonyl carbon in the middle",
+    "The CH<sub>2</sub>OH carbon at the other end",
+    "No carbon of DHAP, because C3 goes to GAP"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Aldolase cuts between C3 and C4. DHAP gets C1 to C3, with the phosphate still on C1.",
+    "options": [
+     "That one was C1 of the sugar.",
+     "That one was C2.",
+     "Right: C1, C2 and C3 become DHAP, and C3 is the end that was cut.",
+     "C4, C5 and C6 go to GAP. The cut falls between C3 and C4."
+    ]
+   }
+  },
+  {
+   "id": "bch-glycolysis-preparatory-10",
+   "unit": "glucose-metabolism",
+   "topic": "glycolysis-preparatory",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "After triose phosphate isomerase has acted, which two samples give GAP labeled at the same carbon?",
+   "stimulus": "glycolysis-preparatory-s3",
+   "options": [
+    "Samples P and S",
+    "Samples P and R",
+    "Samples Q and S",
+    "Samples Q and R"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Pair the carbons from the outside in: 1 with 6, 2 with 5, 3 with 4.",
+    "options": [
+     "Right: C1 and C6 both become the carbon of GAP that holds the phosphate.",
+     "C1 ends at the phosphate end and C3 at the aldehyde end.",
+     "C2 becomes the middle carbon and C6 the phosphate end.",
+     "C2 becomes the middle carbon and C3 the aldehyde."
+    ]
+   }
+  },
+  {
+   "id": "bch-glycolysis-preparatory-11",
+   "unit": "glucose-metabolism",
+   "topic": "glycolysis-preparatory",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Every glucose molecule in sample Q carries the label. Once the isomerase has mixed the two pieces, what percent of the GAP molecules carry it?",
+   "stimulus": "glycolysis-preparatory-s3",
+   "why": {
+    "correct": "Each glucose gives two three carbon pieces, and one of the two holds C2. After mixing, 1 in 2 is labeled: 50%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      1,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 100,
+      "why": "Each glucose has one label but gives two pieces, so only half of them can carry it."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        1,
+        6
+       ]
+      },
+      "why": "That counts carbons. The question counts molecules of GAP, and there are two from each glucose."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-glycolysis-preparatory-12",
+   "unit": "glucose-metabolism",
+   "topic": "glycolysis-preparatory",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Put the compounds of the preparatory phase in the order in which they are made from glucose.",
+   "options": [
+    "Glucose 6-phosphate",
+    "Fructose 6-phosphate",
+    "Fructose 1,6-bisphosphate",
+    "DHAP and GAP, one of each",
+    "Two GAP"
+   ],
+   "why": {
+    "correct": "Hexokinase, phosphoglucose isomerase, PFK-1, aldolase and triose phosphate isomerase act in that order."
+   }
+  },
+  {
+   "id": "bch-glycolysis-preparatory-13",
+   "unit": "glucose-metabolism",
+   "topic": "glycolysis-preparatory",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does glucose 6-phosphate have to become fructose 6-phosphate before the sugar is cut?",
+   "options": [
+    "Fructose has fewer carbons, so it is easier to cut in half",
+    "Fructose 6-phosphate holds a second phosphate for the next steps",
+    "Glucose 6-phosphate leaks out of the cell unless it is changed",
+    "With the carbonyl at C2, the cut falls between C3 and C4"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "With the carbonyl at C1, the same chemistry would cut between C2 and C3 and give pieces of two and four carbons.",
+    "options": [
+     "Both sugars have six carbons.",
+     "It has one phosphate, the same as glucose 6-phosphate.",
+     "Its charge keeps it in, just as for fructose 6-phosphate.",
+     "Right: aldolase cuts two bonds away from the carbonyl, which now gives two equal halves."
+    ]
+   }
+  },
+  {
+   "id": "bch-glycolysis-preparatory-14",
+   "unit": "glucose-metabolism",
+   "topic": "glycolysis-preparatory",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What keeps glucose in the cell once hexokinase has acted?",
+   "options": [
+    "It has become too large to fit through the membrane pores",
+    "Its phosphate is charged, and glucose transporters do not carry it",
+    "It is now joined to ATP, which stays in the cytosol",
+    "It is pumped back in by a transporter that uses ATP"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The charge traps the sugar. Turning glucose into something else also keeps more glucose flowing in.",
+    "options": [
+     "One phosphate changes the size a little. The charge matters far more.",
+     "Right: the charged sugar cannot cross the bilayer or use the transporter.",
+     "Only the phosphate is passed on. ADP leaves.",
+     "No pump is needed, because it does not get out."
+    ]
+   }
+  },
+  {
+   "id": "bch-glycolysis-preparatory-15",
+   "unit": "glucose-metabolism",
+   "topic": "glycolysis-preparatory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "For DHAP turning into GAP, Δ<i>G</i>′° is +7.5 kJ/mol. At equilibrium at 25 °C, how many DHAP are there for each GAP?",
+   "why": {
+    "correct": "$K_{eq} = e^{-7.5/2.479} = 0.0485$, which is GAP over DHAP. Turned over, it is about 21 DHAP for each GAP."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      {
+       "fn": "keq",
+       "args": [
+        7.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "keq",
+       "args": [
+        7.5
+       ]
+      },
+      "why": "That is GAP over DHAP. The question asks for the other way around."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-glycolysis-preparatory-16",
+   "unit": "glucose-metabolism",
+   "topic": "glycolysis-preparatory",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cell holds 0.42 mM triose phosphate in all. At equilibrium there are 21 DHAP for each GAP. Write the setup for the GAP concentration in mM. Then give the number.",
+   "why": {
+    "correct": "Of every 22 molecules, 1 is GAP: $\\frac{0.42}{22} = 0.019$ mM."
+   },
+   "setup": {
+    "answer": "0.42 / (1 + 21)",
+    "mistakes": [
+     {
+      "expr": "0.42 / (21 - 1)",
+      "why": "Add the two parts, 1 and 21, to get the whole."
+     },
+     {
+      "expr": "0.42 * 21 / (1 + 21)",
+      "why": "That is the DHAP. GAP is the one part, not the 21."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       0.42,
+       {
+        "fn": "add",
+        "args": [
+         1,
+         21
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.03
+    }
+   }
+  },
+  {
+   "id": "bch-glycolysis-preparatory-17",
+   "unit": "glucose-metabolism",
+   "topic": "glycolysis-preparatory",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about the PFK-1 step are right? Select all that apply.",
+   "options": [
+    "It is the first step of the pathway that uses ATP",
+    "It commits the sugar to glycolysis, because its product has few other uses",
+    "It runs close to equilibrium in cells, so it goes both ways easily",
+    "It moves the phosphate from C6 to C1 of the sugar"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "PFK-1 adds a phosphate at C1. Its large drop in free energy makes it one way in the cell.",
+    "options": [
+     "Not right: hexokinase comes first.",
+     "Right: glucose 6-phosphate can still go to glycogen or other pathways.",
+     "Not right: its actual Δ<i>G</i> is strongly negative, and a different enzyme is needed to undo it.",
+     "Not right: it adds a second phosphate, taken from ATP."
+    ]
+   }
+  }
+ ]
+}

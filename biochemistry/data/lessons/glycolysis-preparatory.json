@@ -1,0 +1,76 @@
+{
+ "topic": "glycolysis-preparatory",
+ "hook": "Before a cell earns a single ATP from glucose, it spends two. For a moment it is poorer than when it started. Those two phosphates keep the sugar inside and make it possible to cut it into two matching halves.",
+ "prereq": [
+  {
+   "q": "What does a kinase do?",
+   "options": [
+    "Moves a phosphate from ATP to another molecule",
+    "Removes a phosphate using water",
+    "Joins two sugars together"
+   ],
+   "correct": 0,
+   "why": "Kinases use ATP as the source of the phosphate.",
+   "review": "atp-coupling"
+  },
+  {
+   "q": "Glucose is an aldose and fructose is a ketose. Where is the carbonyl of fructose?",
+   "options": [
+    "At C2",
+    "At C1",
+    "At C6"
+   ],
+   "correct": 0,
+   "why": "In a ketose the carbonyl is inside the chain, at C2 in fructose.",
+   "review": "monosaccharides"
+  }
+ ],
+ "figure": {
+  "figure": "glycolysis-prep-steps",
+  "caption": "Follow the orange phosphates: each kinase adds one, and each half keeps one."
+ },
+ "chain": [
+  {
+   "cause": "Hexokinase adds a phosphate at C6",
+   "effect": "the charge traps the sugar in the cell"
+  },
+  {
+   "cause": "The isomerase moves the carbonyl to C2",
+   "effect": "the sugar can now be cut in the middle"
+  },
+  {
+   "cause": "PFK-1 adds a phosphate at C1",
+   "effect": "the sugar is committed, and each half will hold a phosphate"
+  },
+  {
+   "cause": "Aldolase cuts between C3 and C4",
+   "effect": "DHAP and GAP form, one of each"
+  },
+  {
+   "cause": "Triose phosphate isomerase turns DHAP into GAP",
+   "effect": "one glucose has given two GAP"
+  }
+ ],
+ "ideas": [
+  "<b>Cost:</b> 2 ATP for each glucose. <b>Yield:</b> 2 GAP. No ATP or NADH is made yet.",
+  "<b>One way in cells:</b> hexokinase and PFK-1. The other three steps run near equilibrium.",
+  "<b>Aldolase cuts between C3 and C4.</b> DHAP is C1 to C3. GAP is C4 to C6, with C4 as the aldehyde.",
+  "<b>After the isomerase:</b> C1 and C6 match, C2 and C5 match, C3 and C4 match.",
+  "A positive standard free energy does not stop aldolase. Low GAP keeps the actual value near or below zero."
+ ],
+ "misconception": {
+  "wrong": "Aldolase makes two identical molecules of GAP.",
+  "right": "It makes one DHAP and one GAP. Triose phosphate isomerase is what turns the DHAP into a second GAP."
+ },
+ "check": [
+  "bch-glycolysis-preparatory-1",
+  "bch-glycolysis-preparatory-2",
+  "bch-glycolysis-preparatory-3",
+  "bch-glycolysis-preparatory-5",
+  "bch-glycolysis-preparatory-9",
+  "bch-glycolysis-preparatory-10",
+  "bch-glycolysis-preparatory-13",
+  "bch-glycolysis-preparatory-15"
+ ],
+ "summary": "Five steps turn one glucose into two GAP and spend two ATP. Hexokinase traps the sugar, an isomerase moves the carbonyl, PFK-1 commits it, aldolase cuts it between C3 and C4, and triose phosphate isomerase makes the halves match."
+}
