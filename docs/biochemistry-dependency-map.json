@@ -1992,6 +1992,69 @@
    ]
   },
   {
+   "id": "primary-structure",
+   "term": "primary structure",
+   "aliases": [
+    "amino acid sequence"
+   ],
+   "taughtIn": "peptide-charge",
+   "dependsOn": [
+    "residue",
+    "peptide-bond"
+   ]
+  },
+  {
+   "id": "kilodalton",
+   "term": "kilodalton",
+   "aliases": [
+    "kDa",
+    "kilodaltons"
+   ],
+   "taughtIn": "peptide-charge",
+   "dependsOn": [
+    "residue"
+   ]
+  },
+  {
+   "id": "homologous-protein",
+   "term": "homologous protein",
+   "aliases": [
+    "homologous proteins",
+    "homologous",
+    "homologs",
+    "homolog"
+   ],
+   "taughtIn": "peptide-charge",
+   "dependsOn": [
+    "primary-structure"
+   ]
+  },
+  {
+   "id": "sequence-identity",
+   "term": "sequence identity",
+   "aliases": [
+    "percent identity"
+   ],
+   "taughtIn": "peptide-charge",
+   "dependsOn": [
+    "primary-structure"
+   ]
+  },
+  {
+   "id": "conserved-residue",
+   "term": "conserved residue",
+   "aliases": [
+    "conserved residues",
+    "conserved position",
+    "conserved positions",
+    "conserved"
+   ],
+   "taughtIn": "peptide-charge",
+   "dependsOn": [
+    "homologous-protein"
+   ]
+  },
+  {
    "id": "crude-extract",
    "term": "crude extract",
    "aliases": [
@@ -2611,6 +2674,86 @@
    ]
   },
   {
+   "id": "nad",
+   "term": "NAD+",
+   "aliases": [
+    "NADH",
+    "NADP+",
+    "NADPH"
+   ],
+   "taughtIn": "enzyme-vitamins",
+   "dependsOn": [
+    "coenzyme"
+   ]
+  },
+  {
+   "id": "fad",
+   "term": "FAD",
+   "aliases": [
+    "FADH2",
+    "FMN"
+   ],
+   "taughtIn": "enzyme-vitamins",
+   "dependsOn": [
+    "coenzyme"
+   ]
+  },
+  {
+   "id": "coenzyme-a",
+   "term": "coenzyme A",
+   "aliases": [
+    "CoA"
+   ],
+   "taughtIn": "enzyme-vitamins",
+   "dependsOn": [
+    "coenzyme"
+   ]
+  },
+  {
+   "id": "tpp",
+   "term": "thiamine pyrophosphate",
+   "aliases": [
+    "TPP"
+   ],
+   "taughtIn": "enzyme-vitamins",
+   "dependsOn": [
+    "coenzyme",
+    "covalent-catalysis"
+   ]
+  },
+  {
+   "id": "plp",
+   "term": "pyridoxal phosphate",
+   "aliases": [
+    "PLP"
+   ],
+   "taughtIn": "enzyme-vitamins",
+   "dependsOn": [
+    "coenzyme",
+    "covalent-catalysis"
+   ]
+  },
+  {
+   "id": "biotin",
+   "term": "biotin",
+   "aliases": [],
+   "taughtIn": "enzyme-vitamins",
+   "dependsOn": [
+    "coenzyme"
+   ]
+  },
+  {
+   "id": "tetrahydrofolate",
+   "term": "tetrahydrofolate",
+   "aliases": [
+    "THF"
+   ],
+   "taughtIn": "enzyme-vitamins",
+   "dependsOn": [
+    "coenzyme"
+   ]
+  },
+  {
    "id": "monosaccharide",
    "term": "monosaccharide",
    "aliases": [
@@ -3222,6 +3365,55 @@
    "taughtIn": "receptor-tyrosine-kinases",
    "dependsOn": [
     "pip3"
+   ]
+  },
+  {
+   "id": "biochemical-standard-state",
+   "term": "biochemical standard state",
+   "aliases": [
+    "standard conditions"
+   ],
+   "taughtIn": "free-energy",
+   "dependsOn": [
+    "ph"
+   ]
+  },
+  {
+   "id": "standard-free-energy-change",
+   "term": "standard free energy change",
+   "aliases": [],
+   "taughtIn": "free-energy",
+   "dependsOn": [
+    "biochemical-standard-state"
+   ]
+  },
+  {
+   "id": "exergonic",
+   "term": "exergonic",
+   "aliases": [],
+   "taughtIn": "free-energy",
+   "dependsOn": [
+    "standard-free-energy-change"
+   ]
+  },
+  {
+   "id": "endergonic",
+   "term": "endergonic",
+   "aliases": [],
+   "taughtIn": "free-energy",
+   "dependsOn": [
+    "standard-free-energy-change"
+   ]
+  },
+  {
+   "id": "free-energy-additivity",
+   "term": "additivity of free energy",
+   "aliases": [
+    "free energies add"
+   ],
+   "taughtIn": "free-energy",
+   "dependsOn": [
+    "standard-free-energy-change"
    ]
   },
   {

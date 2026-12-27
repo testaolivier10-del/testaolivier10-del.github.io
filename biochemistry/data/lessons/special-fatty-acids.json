@@ -1,0 +1,72 @@
+{
+ "topic": "special-fatty-acids",
+ "hook": "Olive oil is mostly oleate, and oleate has a double bond in the wrong place and in the wrong shape for beta oxidation. Other fats end on an odd carbon and leave a three-carbon stub. A few extra enzymes deal with both.",
+ "prereq": [
+  {
+   "q": "Which double bond does the hydratase of beta oxidation need?",
+   "options": [
+    "Trans, between carbons 2 and 3",
+    "Cis, between carbons 3 and 4",
+    "Any double bond in the chain"
+   ],
+   "correct": 0,
+   "why": "Step 1 makes exactly this bond, and step 2 adds water to it.",
+   "review": "beta-oxidation"
+  },
+  {
+   "q": "Why can acetyl-CoA not give a net gain of glucose?",
+   "options": [
+    "Two carbons leave as CO2 for the two that enter",
+    "It cannot enter the citric acid cycle",
+    "It holds no energy"
+   ],
+   "correct": 0,
+   "why": "So the amount of oxaloacetate does not rise.",
+   "review": "gluconeogenesis"
+  }
+ ],
+ "figure": {
+  "figure": "special-fatty-acids-oleate",
+  "caption": "Three normal cycles bring the double bond to carbon 3. The isomerase does the rest."
+ },
+ "chain": [
+  {
+   "cause": "A cis double bond reaches carbon 3",
+   "effect": "the hydratase cannot use it, and the isomerase moves it to carbon 2"
+  },
+  {
+   "cause": "The double bond is already there",
+   "effect": "the FAD step is skipped, and 1.5 ATP is lost"
+  },
+  {
+   "cause": "An odd chain ends in propionyl-CoA",
+   "effect": "a carboxylase and a mutase turn it into succinyl-CoA"
+  },
+  {
+   "cause": "Succinyl-CoA becomes oxaloacetate",
+   "effect": "this small part of the fat can become glucose"
+  }
+ ],
+ "ideas": [
+  "<b>One double bond, odd position:</b> isomerase. One FADH<sub>2</sub> fewer.",
+  "<b>A double bond at an even position:</b> a reductase with NADPH, then the isomerase.",
+  "<b>Odd chain:</b> (<i>n</i> − 3)/2 acetyl-CoA and one propionyl-CoA.",
+  "Propionyl-CoA to succinyl-CoA needs <b>biotin, 1 ATP and vitamin B<sub>12</sub></b>.",
+  "Chains of 22 or more carbons start in <b>peroxisomes</b>."
+ ],
+ "misconception": {
+  "wrong": "Unsaturated fatty acids give fewer acetyl-CoA.",
+  "right": "The number of acetyl-CoA depends on the number of carbons. What changes is the number of electrons: a double bond means one FADH<sub>2</sub> fewer, or one NADPH used."
+ },
+ "check": [
+  "bch-special-fatty-acids-1",
+  "bch-special-fatty-acids-2",
+  "bch-special-fatty-acids-5",
+  "bch-special-fatty-acids-6",
+  "bch-special-fatty-acids-9",
+  "bch-special-fatty-acids-10",
+  "bch-special-fatty-acids-13",
+  "bch-special-fatty-acids-15"
+ ],
+ "summary": "Double bonds and odd chains need a few extra enzymes. The isomerase moves a double bond to where the hydratase can use it, at the cost of one FADH<sub>2</sub>. A double bond at an even position also needs a reductase and NADPH. An odd chain ends in propionyl-CoA, which biotin and vitamin B<sub>12</sub> enzymes turn into succinyl-CoA."
+}
