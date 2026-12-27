@@ -1,0 +1,684 @@
+{
+ "stimuli": {
+  "nucleosomes-s1": {
+   "kind": "quantitative",
+   "title": "Nuclei cut with a nuclease",
+   "text": "Nuclei from rat kidney were treated with a nuclease that cuts bare DNA anywhere. The protein was then removed, and the DNA pieces were sorted by length in a gel. Purified DNA, with no protein on it, was treated the same way.",
+   "invented": true,
+   "table": {
+    "caption": "DNA pieces left after cutting (invented data for practice)",
+    "cols": [
+     "Sample",
+     "Nuclease",
+     "Lengths of the DNA pieces (bp)"
+    ],
+    "rows": [
+     [
+      "Nuclei",
+      "None",
+      "Over 20,000"
+     ],
+     [
+      "Nuclei",
+      "2 min",
+      "188, 376, 564, 752 and longer"
+     ],
+     [
+      "Nuclei",
+      "40 min",
+      "Nearly all 147"
+     ],
+     [
+      "Purified DNA",
+      "2 min",
+      "Every length, in a smear"
+     ]
+    ]
+   }
+  },
+  "nucleosomes-s2": {
+   "kind": "quantitative",
+   "title": "Taking the proteins off with salt",
+   "text": "Chromatin was washed with NaCl. The salt was then lowered again, each sample was looked at in the electron microscope, and the length of DNA that resists a nuclease was measured.",
+   "invented": true,
+   "table": {
+    "caption": "Chromatin after washing with salt (invented data for practice)",
+    "cols": [
+     "NaCl in the wash (M)",
+     "Proteins washed off",
+     "Look in the microscope",
+     "DNA protected in each unit (bp)"
+    ],
+    "rows": [
+     [
+      "0.05",
+      "None",
+      "Beads in a tight zigzag",
+      "167"
+     ],
+     [
+      "0.6",
+      "Histone H1",
+      "Beads on an open string",
+      "147"
+     ],
+     [
+      "2.0",
+      "All the histones",
+      "Bare DNA",
+      "0"
+     ]
+    ]
+   }
+  },
+  "nucleosomes-s3": {
+   "kind": "quantitative",
+   "title": "Removing one protein from living cells",
+   "text": "In one cell line, cohesin carries a tag that lets a drug destroy it within an hour. The control line has cohesin without the tag. Pairs of sites 400,000 bp apart were tested for how often they touch.",
+   "invented": true,
+   "table": {
+    "caption": "Contacts between distant sites (invented data for practice)",
+    "cols": [
+     "Cells",
+     "Drug",
+     "Contacts between sites 400,000 bp apart (% of untreated)",
+     "Nucleosome repeat (bp)"
+    ],
+    "rows": [
+     [
+      "Tagged cohesin",
+      "None",
+      "100",
+      "190"
+     ],
+     [
+      "Tagged cohesin",
+      "1 hour",
+      "9",
+      "190"
+     ],
+     [
+      "Tagged cohesin",
+      "1 hour, then 4 hours without",
+      "91",
+      "190"
+     ],
+     [
+      "Cohesin without the tag",
+      "1 hour",
+      "98",
+      "190"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cel-nucleosomes-1",
+   "unit": "chromosomes-chromatin",
+   "topic": "nucleosomes",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does the purified DNA control show?",
+   "stimulus": "nucleosomes-s1",
+   "options": [
+    "That the nuclease works better on nuclei than on purified DNA",
+    "That purified DNA still holds on to most of its histones",
+    "That the enzyme has no regular spacing of its own",
+    "That the DNA was broken before the experiment had begun"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The enzyme has no favorite spacing of its own. So the ladder must come from proteins that shield the DNA at regular intervals.",
+    "options": [
+     "The purified DNA was cut readily, and all along its length.",
+     "The protein was removed first. That is the point of this sample.",
+     "Right: the same enzyme gives no pattern when the DNA is bare.",
+     "The uncut sample shows long DNA, and the control speaks to the enzyme, not to breakage."
+    ]
+   }
+  },
+  {
+   "id": "cel-nucleosomes-2",
+   "unit": "chromosomes-chromatin",
+   "topic": "nucleosomes",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How long is the linker DNA in this tissue, in bp?",
+   "stimulus": "nucleosomes-s1",
+   "why": {
+    "correct": "The repeat is 188 bp and the core holds 147 bp, so the linker is $188 - 147 = 41$ bp."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      188,
+      147
+     ]
+    },
+    "prob": false,
+    "unit": "bp",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 188,
+      "why": "That is the whole repeat: core plus linker. Take away the 147 bp that stay protected."
+     },
+     {
+      "value": 147,
+      "why": "That is the protected core. The linker is what is left of the repeat."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-nucleosomes-3",
+   "unit": "chromosomes-chromatin",
+   "topic": "nucleosomes",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Where in the gel, in bp, would you look for pieces that hold five nucleosomes after the 2 minute cut?",
+   "stimulus": "nucleosomes-s1",
+   "why": {
+    "correct": "Each step of the ladder adds one repeat: $5 \\times 188 = 940$ bp."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      5,
+      188
+     ]
+    },
+    "prob": false,
+    "unit": "bp",
+    "askUnit": false,
+    "tol": 5,
+    "mistakes": [
+     {
+      "value": 735,
+      "why": "That multiplies the core length. Pieces cut in the linker still carry linker DNA between their nucleosomes."
+     },
+     {
+      "value": 752,
+      "why": "That is four repeats, the longest band listed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-nucleosomes-4",
+   "unit": "chromosomes-chromatin",
+   "topic": "nucleosomes",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "After 40 minutes, about what percent of the DNA is still there as protected pieces? Treat the genome as one repeat after another.",
+   "stimulus": "nucleosomes-s1",
+   "why": {
+    "correct": "Of every 188 bp, the 147 bp on the core survive: $\\frac{147}{188} = 78\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      147,
+      188
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        41,
+        188
+       ]
+      },
+      "why": "That is the share in the linker, which is the part that was digested."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-nucleosomes-5",
+   "unit": "chromosomes-chromatin",
+   "topic": "nucleosomes",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many bp in each unit does histone H1 protect?",
+   "stimulus": "nucleosomes-s2",
+   "why": {
+    "correct": "Protection falls from 167 to 147 bp when H1 is the one protein lost, so H1 covers 20 bp."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      167,
+      147
+     ]
+    },
+    "prob": false,
+    "unit": "bp",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 147,
+      "why": "That is what the eight core histones protect without H1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-nucleosomes-6",
+   "unit": "chromosomes-chromatin",
+   "topic": "nucleosomes",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does 2.0 M NaCl take the histones off the DNA?",
+   "stimulus": "nucleosomes-s2",
+   "options": [
+    "Its ions crowd around the charges and weaken the pull between the two",
+    "It cuts the DNA in the linkers, so that the histones slide off the ends",
+    "It breaks the peptide bonds that hold each histone together",
+    "It pulls apart the base pairs, so no double helix is left to wrap"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Bonds between charges get weaker as salt rises, because dissolved ions screen the charges.",
+    "options": [
+     "Right: histones hold DNA mainly by attraction between positive side chains and negative phosphates.",
+     "Salt does not cut DNA. The nuclease does that.",
+     "Those are covalent bonds. Salt leaves them alone.",
+     "High salt makes the double helix more stable, not less."
+    ]
+   }
+  },
+  {
+   "id": "cel-nucleosomes-7",
+   "unit": "chromosomes-chromatin",
+   "topic": "nucleosomes",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A student concludes: \"H1 is what turns the open string into a zigzag.\" Which added sample would test this best?",
+   "stimulus": "nucleosomes-s2",
+   "options": [
+    "Chromatin washed with 1.0 M NaCl, then photographed",
+    "Chromatin washed with 0.05 M NaCl for twice as long",
+    "Purified DNA mixed with H1 and no other histone protein",
+    "The 0.6 M sample with purified H1 put back"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Take a part away, then put that one part back. If the feature comes back with it, the part is responsible.",
+    "options": [
+     "That could take off more histones too, so it changes two things at once.",
+     "H1 stays on at that salt, so nothing new is tested.",
+     "There would be no beads, so there could be neither string nor zigzag.",
+     "Right: if the zigzag returns, H1 is enough to bring it back."
+    ]
+   }
+  },
+  {
+   "id": "cel-nucleosomes-8",
+   "unit": "chromosomes-chromatin",
+   "topic": "nucleosomes",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Histones from the 2.0 M wash are mixed with DNA in high salt, and the salt is slowly lowered. What do you expect?",
+   "stimulus": "nucleosomes-s2",
+   "options": [
+    "Bare DNA, because histones need a living nucleus to bind",
+    "Beads on the DNA, because the attraction returns as the salt falls",
+    "A solid mass of protein, because histones stay unfolded for good",
+    "Shorter DNA pieces, because the histones cut it as they bind"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The information for building a nucleosome is in the histones and the DNA themselves.",
+    "options": [
+     "They hold the DNA by charge and shape, which work in a tube too.",
+     "Right: nucleosomes are made in the lab in just this way.",
+     "Core histones keep their fold in high salt and assemble as the salt drops.",
+     "Histones are packing proteins. They have no nuclease activity here."
+    ]
+   }
+  },
+  {
+   "id": "cel-nucleosomes-9",
+   "unit": "chromosomes-chromatin",
+   "topic": "nucleosomes",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the point of treating the cells whose cohesin has no tag?",
+   "stimulus": "nucleosomes-s3",
+   "options": [
+    "To show that cohesin comes back once the drug is washed out",
+    "To show that the drug itself does not break the contacts",
+    "To show that the tag has no effect on the nucleosome repeat",
+    "To show how often the sites touch by chance in empty nuclei"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A drug can have side effects. Give it to cells that differ only in lacking the target, and any side effect would show.",
+    "options": [
+     "The third row shows that.",
+     "Right: these cells got the drug and kept their cohesin and their contacts.",
+     "The first row already gives the repeat with the tag in place.",
+     "No row measures chance contacts."
+    ]
+   }
+  },
+  {
+   "id": "cel-nucleosomes-10",
+   "unit": "chromosomes-chromatin",
+   "topic": "nucleosomes",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the data say about cohesin?",
+   "stimulus": "nucleosomes-s3",
+   "options": [
+    "It wraps DNA into nucleosomes, which then fold into loops",
+    "It cuts the DNA between two sites so that they drift apart",
+    "It is needed to bring distant sites together, and not for the beads",
+    "It works once, and the loops then hold without any more of it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Two levels of packing, two sets of proteins. Histones make the beads. Cohesin makes and holds the large loops.",
+    "options": [
+     "The repeat stayed at 190 bp without it.",
+     "Contacts came back within hours, which would not fit cut chromosomes.",
+     "Right: contacts fell to 9% while the nucleosome repeat did not change.",
+     "Contacts were lost within an hour of losing cohesin, so they need it all the time."
+    ]
+   }
+  },
+  {
+   "id": "cel-nucleosomes-11",
+   "unit": "chromosomes-chromatin",
+   "topic": "nucleosomes",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The same method is used to destroy condensin instead, just before cells divide. Complete the prediction.",
+   "stimulus": "nucleosomes-s3",
+   "why": {
+    "correct": "Condensin works above the level of the nucleosome, by looping chromatin as a cell divides."
+   },
+   "specific": {
+    "frame": "The nucleosome repeat should ___. The chromosomes of the dividing cells should be ___.",
+    "slots": {
+     "a": {
+      "label": "Repeat",
+      "options": [
+       "stay the same",
+       "get longer",
+       "disappear"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The repeat is set by the histones, and they are untouched.",
+       "2": "That would need the loss of the core histones."
+      }
+     },
+     "b": {
+      "label": "Chromosomes",
+      "options": [
+       "less compact and badly shaped",
+       "shorter and thicker than usual",
+       "unchanged"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Condensin does the compacting, so losing it works the other way.",
+       "2": "Condensin is a main compactor of dividing chromosomes."
+      }
+     }
+    },
+    "model": "The nucleosome repeat should stay the same. The chromosomes of the dividing cells should be less compact and badly shaped."
+   }
+  },
+  {
+   "id": "cel-nucleosomes-12",
+   "unit": "chromosomes-chromatin",
+   "topic": "nucleosomes",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes up the core of a nucleosome?",
+   "options": [
+    "Four histones, one of each kind",
+    "Two each of H2A, H2B, H3 and H4",
+    "Eight copies of histone H1",
+    "Two each of H1, H2A, H2B and H3"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Eight histones make the core. Histone H1 is added outside it.",
+    "options": [
+     "The core has two of each kind.",
+     "Right: eight histones, with DNA wound around the outside.",
+     "H1 sits outside the core, one to a nucleosome.",
+     "H1 is not part of the core, and H4 is missing from this list."
+    ]
+   }
+  },
+  {
+   "id": "cel-nucleosomes-13",
+   "unit": "chromosomes-chromatin",
+   "topic": "nucleosomes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "About how many nucleosomes package the 6.2 × 10<sup>9</sup> bp of DNA in a human cell, if the repeat is 190 bp? Answer in millions.",
+   "why": {
+    "correct": "$\\frac{6.2 \\times 10^9}{190} = 3.3 \\times 10^7$, or about 33 million."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        6200000000.0,
+        190
+       ]
+      },
+      1000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "million",
+    "askUnit": false,
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          6200000000.0,
+          147
+         ]
+        },
+        1000000.0
+       ]
+      },
+      "why": "That uses the core length. Each nucleosome takes up a whole repeat, linker included."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-nucleosomes-14",
+   "unit": "chromosomes-chromatin",
+   "topic": "nucleosomes",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "One chromosome holds 90 million bp, and each bp adds 0.34 nm. In a dividing cell this chromosome is 4.5 µm (4500 nm) long. Write the setup for how many times shorter it is than its bare DNA. Then give the number.",
+   "why": {
+    "correct": "Bare length: $9.0 \\times 10^7 \\times 0.34 = 3.06 \\times 10^7$ nm, about 3 cm. $\\frac{3.06 \\times 10^7}{4500} = 6800$ times."
+   },
+   "setup": {
+    "answer": "(90000000 * 0.34) / 4500",
+    "mistakes": [
+     {
+      "expr": "4500 / (90000000 * 0.34)",
+      "why": "Upside down: that gives the packed length as a fraction of the bare length."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         90000000.0,
+         0.34
+        ]
+       },
+       4500
+      ]
+     },
+     "prob": false,
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "cel-nucleosomes-15",
+   "unit": "chromosomes-chromatin",
+   "topic": "nucleosomes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "147 bp of DNA (0.34 nm for each bp) wrap around a core that is 11 nm across. How many times longer than 11 nm is that DNA when it is straight?",
+   "why": {
+    "correct": "$147 \\times 0.34 = 50$ nm, and $\\frac{50}{11} = 4.5$ times. The nucleosome is a small first step in packing."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        147,
+        0.34
+       ]
+      },
+      11
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        147,
+        11
+       ]
+      },
+      "why": "Change bp to nm first: each bp adds 0.34 nm, not 1 nm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cel-nucleosomes-16",
+   "unit": "chromosomes-chromatin",
+   "topic": "nucleosomes",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Histone H4 in a pea and in a cow differs at only 2 of about 102 amino acids. What does that suggest?",
+   "options": [
+    "Peas and cows split from each other quite recently",
+    "The gene for H4 is copied without any mistakes in both",
+    "H4 has little to do, so changes in it are not noticed",
+    "Almost any change in H4 harms it, so few changes last"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A sequence that stays the same for a very long time is one in which changes are harmful.",
+    "options": [
+     "They split well over a billion years ago, and most of their proteins differ a lot.",
+     "Copying mistakes happen in every gene. Most changes in this one were lost.",
+     "A protein with little to do would collect changes freely.",
+     "Right: nearly every part of it touches DNA or another histone."
+    ]
+   }
+  },
+  {
+   "id": "cel-nucleosomes-17",
+   "unit": "chromosomes-chromatin",
+   "topic": "nucleosomes",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about packing are supported by experiments? Select all that apply.",
+   "options": [
+    "Losing the core histones leaves bare DNA that a nuclease can cut anywhere",
+    "Chromatin in living human cells is mainly a regular fiber 30 nm wide",
+    "The linker is protected for longer than the DNA on the core",
+    "Histone H1 is one of the eight proteins at the center of the core"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Nucleosomes are on firm ground. How they fold together in living cells is still being worked out.",
+    "options": [
+     "Right: that is what the 2.0 M salt wash shows.",
+     "Such fibers form in some extracts. Pictures of intact human cells show an uneven chain 5 to 24 nm wide.",
+     "The linker is cut first. The core DNA lasts.",
+     "H1 binds outside, where the DNA enters and leaves."
+    ]
+   }
+  }
+ ]
+}
