@@ -40,6 +40,7 @@ See the table at the end; before shots of all 380 screens were taken on 2026-12-
 | Chemistry | the lab wall got its window and rail |
 | Psychology: Social influence, Development, Conditioning, Memory, Sensation, Article studio | the rendered cast with poses and expressions |
 | Human Geography, Borders lab | fields, woods, houses, running river; sea in section with fish, rig and container ship |
+| A&P, Worked-example calculators (Body size) | one rendered man at five weights, fitted to the height and BMI |
 | Statistics, Data explorer | rendered people on the number line |
 
 Not redrawn one by one (they get the shared motion clock only): the calculus, precalculus and other statistics graphs,
