@@ -1,0 +1,72 @@
+{
+ "topic": "dna-sequencing",
+ "hook": "The first human genome took more than ten years and cost close to 3 billion dollars. Today a machine can read one in about a day, for well under a thousand dollars. It does so by reading hundreds of millions of tiny pieces at once.",
+ "prereq": [
+  {
+   "q": "What must a DNA strand have at its end so that polymerase can add the next nucleotide?",
+   "options": [
+    "A 3′ OH",
+    "A 5′ phosphate",
+    "A methyl group"
+   ],
+   "correct": 0,
+   "why": "Take that OH away and the strand can grow no further.",
+   "review": "nucleic-acid-structure"
+  },
+  {
+   "q": "In a gel, which copies of a DNA strand travel farthest?",
+   "options": [
+    "The shortest",
+    "The longest",
+    "Those with the most A"
+   ],
+   "correct": 0,
+   "why": "Sanger sequencing sorts copies that differ by a single base.",
+   "review": "gels-blots"
+  }
+ ],
+ "figure": {
+  "figure": "dna-sequencing-sanger",
+  "caption": "From the shortest copy to the longest, the end bases spell the new strand."
+ },
+ "chain": [
+  {
+   "cause": "A few chain-stopping nucleotides are mixed in",
+   "effect": "some copies end at each position"
+  },
+  {
+   "cause": "The copies are sorted by length",
+   "effect": "the last bases give the sequence"
+  },
+  {
+   "cause": "Millions of pieces are read at the same time",
+   "effect": "each place in a genome is read many times"
+  },
+  {
+   "cause": "Overlapping reads are joined",
+   "effect": "contigs form, until a repeat breaks the path"
+  }
+ ],
+ "ideas": [
+  "<b>Sanger:</b> one stretch at a time, up to about 800 to 1,000 bases, very accurate.",
+  "<b>Short reads:</b> millions at once, about 100 to 300 bases each.",
+  "<b>Long reads:</b> thousands of bases each. They bridge repeats.",
+  "<b>Read depth</b> = number of reads × read length / genome size.",
+  "At one position: about 50% of reads with a second base means two alleles. One odd read means an error."
+ ],
+ "misconception": {
+  "wrong": "If one read differs from the others, the person has a mutation there.",
+  "right": "A single odd read is usually an error. A real difference shows up in about half of the reads, or in all of them."
+ },
+ "check": [
+  "cel-dna-sequencing-2",
+  "cel-dna-sequencing-3",
+  "cel-dna-sequencing-4",
+  "cel-dna-sequencing-5",
+  "cel-dna-sequencing-6",
+  "cel-dna-sequencing-9",
+  "cel-dna-sequencing-12",
+  "cel-dna-sequencing-14"
+ ],
+ "summary": "Sanger sequencing stops copies at each base and sorts them by length. Newer machines watch millions of pieces being copied. Each position is read many times, so errors are outvoted and two alleles show up as half and half. Repeats longer than a read break the assembly, and long reads bridge them."
+}
