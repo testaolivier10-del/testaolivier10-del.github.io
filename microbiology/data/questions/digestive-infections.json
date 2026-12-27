@@ -1,0 +1,650 @@
+{
+ "stimuli": {
+  "digestive-infections-s1": {
+   "kind": "quantitative",
+   "title": "Three outbreaks, one weekend",
+   "text": "A health department gets three calls.",
+   "invented": true,
+   "table": {
+    "caption": "Three outbreaks (invented data for practice)",
+    "cols": [
+     "Outbreak",
+     "Time from meal to illness",
+     "Main signs",
+     "Laboratory result"
+    ],
+    "rows": [
+     [
+      "School picnic",
+      "2 to 4 hours",
+      "Sudden vomiting, no fever",
+      "Cream cake: heat-stable toxin of <i>Staphylococcus aureus</i>"
+     ],
+     [
+      "Cruise ship",
+      "12 to 48 hours",
+      "Vomiting and watery diarrhea; new cases for 9 days",
+      "Stool: norovirus RNA"
+     ],
+     [
+      "County fair",
+      "3 to 4 days",
+      "Bloody diarrhea, severe cramps, little fever",
+      "Stool: colorless colonies on sorbitol MacConkey agar; Shiga toxin gene"
+     ]
+    ]
+   }
+  },
+  "digestive-infections-s2": {
+   "kind": "quantitative",
+   "title": "Replacing what cholera takes",
+   "text": "A woman with cholera weighs 50 kg. She loses 0.70 L of watery stool an hour. The clinic has the oral rehydration solution of the World Health Organization.",
+   "source": "WHO and UNICEF formula for oral rehydration salts; the patient is invented",
+   "table": {
+    "caption": "Replacing what cholera takes",
+    "cols": [
+     "Ingredient",
+     "Amount (mmol per L)"
+    ],
+    "rows": [
+     [
+      "Sodium",
+      "75"
+     ],
+     [
+      "Chloride",
+      "65"
+     ],
+     [
+      "Glucose",
+      "75"
+     ],
+     [
+      "Potassium",
+      "20"
+     ],
+     [
+      "Citrate",
+      "10"
+     ]
+    ]
+   }
+  },
+  "digestive-infections-s3": {
+   "kind": "quantitative",
+   "title": "Reading hepatitis B tests",
+   "text": "Four people have blood tests for hepatitis B. Anti-HBs is antibody to the surface antigen, HBsAg. Anti-HBc is antibody to the inner core protein. The vaccine contains only the surface antigen.",
+   "invented": true,
+   "table": {
+    "caption": "Hepatitis B blood tests (invented data for practice)",
+    "cols": [
+     "Person",
+     "HBsAg",
+     "Anti-HBs",
+     "Anti-HBc"
+    ],
+    "rows": [
+     [
+      "Priya",
+      "−",
+      "+",
+      "−"
+     ],
+     [
+      "Tom",
+      "−",
+      "+",
+      "+"
+     ],
+     [
+      "Ilse",
+      "+",
+      "−",
+      "+"
+     ],
+     [
+      "Omar",
+      "−",
+      "−",
+      "−"
+     ]
+    ]
+   }
+  },
+  "digestive-infections-s4": {
+   "kind": "quantitative",
+   "title": "Common is not the same as deadly",
+   "text": "CDC estimates for illnesses caught from food inside the United States in a year. For <i>Listeria</i>, invasive illness is counted.",
+   "source": "CDC, Burden of Foodborne Illness, estimates published in 2025",
+   "table": {
+    "caption": "Yearly estimates, around 2019",
+    "cols": [
+     "Microbe",
+     "Illnesses",
+     "Hospital stays",
+     "Deaths"
+    ],
+    "rows": [
+     [
+      "Norovirus",
+      "5,540,000",
+      "22,400",
+      "174"
+     ],
+     [
+      "<i>Campylobacter</i>",
+      "1,870,000",
+      "13,000",
+      "197"
+     ],
+     [
+      "<i>Salmonella</i> (not typhoid)",
+      "1,280,000",
+      "12,500",
+      "238"
+     ],
+     [
+      "<i>Listeria</i>",
+      "1,250",
+      "1,070",
+      "172"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-digestive-infections-1",
+   "unit": "infectious-diseases",
+   "topic": "digestive-infections",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which clue shows best that the picnic illness came from a toxin made in the food?",
+   "stimulus": "digestive-infections-s1",
+   "options": [
+    "It began 2 to 4 hours after the meal",
+    "None of the people had a fever",
+    "The main sign was vomiting",
+    "It happened at a picnic"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is a food intoxication. Reheating the cake would not have helped, because this toxin survives heat that kills the bacteria.",
+    "options": [
+     "Right: that is too fast for bacteria to settle and multiply in the gut.",
+     "That fits, but many mild infections bring no fever either.",
+     "Norovirus causes sudden vomiting too.",
+     "Picnics can spread infections as well as toxins."
+    ]
+   }
+  },
+  {
+   "id": "mbi-digestive-infections-2",
+   "unit": "infectious-diseases",
+   "topic": "digestive-infections",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What will work best to stop new cases on the ship?",
+   "stimulus": "digestive-infections-s1",
+   "options": [
+    "Antibiotics for the passengers",
+    "Alcohol gel in each cabin and dining room",
+    "Soap, bleach and distance",
+    "Cooking the food a second time"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A few virus particles are enough to infect, and one person sheds billions.",
+    "options": [
+     "Norovirus is a virus. Antibiotics do nothing to it.",
+     "Alcohol works poorly on norovirus, which has no envelope.",
+     "Right: soap and water carry the virus off, bleach destroys it, and distance cuts contact.",
+     "After the first day the virus spreads from person to person and on surfaces."
+    ]
+   }
+  },
+  {
+   "id": "mbi-digestive-infections-3",
+   "unit": "infectious-diseases",
+   "topic": "digestive-infections",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At the fair, why do doctors avoid antibiotics for the children with bloody diarrhea?",
+   "stimulus": "digestive-infections-s1",
+   "options": [
+    "The strain resists the antibiotics on hand",
+    "The illness is caused by a virus",
+    "Antibiotics are broken down in the stomach",
+    "The drugs may raise the risk of kidney failure"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Care means fluids and close checks of the kidneys and blood.",
+    "options": [
+     "The choice does not depend on resistance.",
+     "The colonies and the toxin gene show a bacterium.",
+     "Many reach the intestine intact.",
+     "Right: antibiotics can make these bacteria release more Shiga toxin, which is linked to hemolytic uremic syndrome."
+    ]
+   }
+  },
+  {
+   "id": "mbi-digestive-infections-4",
+   "unit": "infectious-diseases",
+   "topic": "digestive-infections",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the colorless colonies on sorbitol MacConkey agar mean?",
+   "stimulus": "digestive-infections-s1",
+   "options": [
+    "The bacteria on the agar are dead",
+    "The bacteria leave sorbitol alone",
+    "The bacteria are gram-positive",
+    "The bacteria make no toxin"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Other strains that make Shiga toxin do ferment sorbitol, so the laboratory also tests for the toxin or its gene.",
+    "options": [
+     "Dead cells form no colonies.",
+     "Right: most <i>E. coli</i> ferment sorbitol and turn pink. <i>E. coli</i> O157:H7 usually does not.",
+     "Bile salts and crystal violet in this agar hold gram-positive bacteria back.",
+     "The toxin gene was found. The agar does not test for toxin."
+    ]
+   }
+  },
+  {
+   "id": "mbi-digestive-infections-5",
+   "unit": "infectious-diseases",
+   "topic": "digestive-infections",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Add up the dissolved particles in the solution. What is the total, in mmol per liter?",
+   "stimulus": "digestive-infections-s2",
+   "why": {
+    "correct": "$75 + 65 + 75 + 20 + 10 = 245$ mmol per liter. That is a little below blood, at about 285, so water moves into the body easily."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      75,
+      65,
+      75,
+      20,
+      10
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 170,
+      "why": "You left out the glucose. It is dissolved too, so it counts."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-digestive-infections-6",
+   "unit": "infectious-diseases",
+   "topic": "digestive-infections",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "She arrives after 6 hours. What percentage of her body weight has she lost? One liter weighs 1 kg.",
+   "stimulus": "digestive-infections-s2",
+   "why": {
+    "correct": "$0.70 \\times 6 = 4.2$ L, or 4.2 kg. $\\frac{4.2}{50} = 8.4\\%$, which is a dangerous loss."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.7,
+        6
+       ]
+      },
+      50
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 4.2,
+      "why": "That is the loss in liters. Divide it by her weight, 50 kg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-digestive-infections-7",
+   "unit": "infectious-diseases",
+   "topic": "digestive-infections",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the solution contain glucose and not just salt?",
+   "stimulus": "digestive-infections-s2",
+   "options": [
+    "Glucose stops <i>Vibrio cholerae</i> from growing",
+    "Glucose brings sodium into gut cells",
+    "Glucose binds the toxin in the gut",
+    "Glucose gives the calories she has lost"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Cholera toxin makes gut cells pour out chloride and water. The carrier for glucose and sodium still works, and that is the way back in.",
+    "options": [
+     "The bacteria can use glucose as food.",
+     "Right: one carrier takes both, and water follows. The toxin does not block this carrier.",
+     "It does not stick to the toxin.",
+     "The amount is small. Its job is to bring in sodium and water."
+    ]
+   }
+  },
+  {
+   "id": "mbi-digestive-infections-8",
+   "unit": "infectious-diseases",
+   "topic": "digestive-infections",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "She also gets an antibiotic. What does it add?",
+   "stimulus": "digestive-infections-s2",
+   "options": [
+    "A shorter, milder illness",
+    "It takes the place of the lost fluids",
+    "It destroys toxin already in her cells",
+    "It protects her from cholera for years"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "With prompt fluids, fewer than 1 in 100 people with cholera die.",
+    "options": [
+     "Right: fewer bacteria make less toxin. Fluids still save the life.",
+     "Without fluids she could die in hours, before any drug helps.",
+     "Antibiotics act on bacteria, not on a toxin inside a cell.",
+     "Protection comes from her immune response."
+    ]
+   }
+  },
+  {
+   "id": "mbi-digestive-infections-9",
+   "unit": "infectious-diseases",
+   "topic": "digestive-infections",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Who is protected by a vaccine and was never infected?",
+   "stimulus": "digestive-infections-s3",
+   "options": [
+    "Priya",
+    "Tom",
+    "Ilse",
+    "Omar"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Antibody to the core comes from infection, not from the vaccine.",
+    "options": [
+     "Right: she has antibody to the one protein in the vaccine, and none to the core.",
+     "His anti-HBc shows that he met the whole virus.",
+     "She has the surface antigen, so she is infected now.",
+     "He has no antibody at all."
+    ]
+   }
+  },
+  {
+   "id": "mbi-digestive-infections-10",
+   "unit": "infectious-diseases",
+   "topic": "digestive-infections",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Who can pass hepatitis B on to others?",
+   "stimulus": "digestive-infections-s3",
+   "options": [
+    "Priya",
+    "Tom",
+    "Ilse",
+    "Omar"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "If HBsAg stays for more than 6 months, the infection is called chronic. Antivirals can then hold the virus down.",
+    "options": [
+     "She has antibody and no virus protein.",
+     "He recovered. The surface antigen is gone.",
+     "Right: the surface antigen in her blood means virus is being made now.",
+     "He shows no sign of infection."
+    ]
+   }
+  },
+  {
+   "id": "mbi-digestive-infections-11",
+   "unit": "infectious-diseases",
+   "topic": "digestive-infections",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What would help Omar most?",
+   "stimulus": "digestive-infections-s3",
+   "options": [
+    "An antiviral drug",
+    "An antibiotic",
+    "A second test for HBsAg each week",
+    "The hepatitis B vaccine"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A negative result in all three tests means susceptible.",
+    "options": [
+     "He has no virus to treat.",
+     "Hepatitis B is a virus, and he is not infected.",
+     "He has no sign of infection. Testing does not protect him.",
+     "Right: he has no antibodies, so he could still be infected."
+    ]
+   }
+  },
+  {
+   "id": "mbi-digestive-infections-12",
+   "unit": "infectious-diseases",
+   "topic": "digestive-infections",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percentage of people who became ill with <i>Listeria</i> died?",
+   "stimulus": "digestive-infections-s4",
+   "why": {
+    "correct": "$\\frac{172}{1250} = 0.138$, or 13.8%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      172,
+      1250
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        172,
+        1070
+       ]
+      },
+      "why": "You divided by hospital stays. Use the number of illnesses."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-digestive-infections-13",
+   "unit": "infectious-diseases",
+   "topic": "digestive-infections",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement do the data support?",
+   "stimulus": "digestive-infections-s4",
+   "options": [
+    "<i>Listeria</i> is the most common cause of food poisoning",
+    "Norovirus deaths are many because cases are many",
+    "<i>Salmonella</i> is more often deadly than <i>Listeria</i>",
+    "Each hospital stay for norovirus ends in death"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Always ask \"out of how many?\" The number of deaths and the risk of death answer different questions.",
+    "options": [
+     "It has by far the fewest illnesses in the table.",
+     "Right: about 3 in 100,000 cases end in death, but there are 5.5 million cases.",
+     "It causes more deaths, but out of a thousand times more illnesses.",
+     "There were 22,400 stays and 174 deaths."
+    ]
+   }
+  },
+  {
+   "id": "mbi-digestive-infections-14",
+   "unit": "infectious-diseases",
+   "topic": "digestive-infections",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does <i>Listeria</i> in soft cheese remain a danger in the refrigerator?",
+   "stimulus": "digestive-infections-s4",
+   "options": [
+    "It makes a toxin that needs cold",
+    "It forms endospores in the cold",
+    "It keeps growing at 4 °C",
+    "It is a virus, so cold preserves it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Pregnant people, newborns, older adults and people with weak immunity are at highest risk. Pasteurized milk lowers it.",
+    "options": [
+     "Its harm comes from living bacteria that invade cells.",
+     "<i>Listeria</i> does not make endospores.",
+     "Right: most food bacteria nearly stop in the cold, but this one goes on.",
+     "It is a gram-positive rod."
+    ]
+   }
+  },
+  {
+   "id": "mbi-digestive-infections-15",
+   "unit": "infectious-diseases",
+   "topic": "digestive-infections",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A man had antibiotics for a tooth infection. A week later he has watery diarrhea, and the stool holds toxins A and B. What opened the way?",
+   "options": [
+    "The antibiotic turned gut bacteria into another species",
+    "The dentist's tools carried a virus",
+    "The tooth bacteria moved to the gut",
+    "The antibiotic cleared bacteria that hold <i>C. difficile</i> back"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Treatment is fidaxomicin or vancomycin by mouth. Soap and a bleach-type cleaner matter, because alcohol gel does not kill endospores.",
+    "options": [
+     "Bacteria do not change species in a week.",
+     "The toxins come from a bacterium.",
+     "Mouth bacteria do not make these two toxins.",
+     "Right: with the normal microbiota thinned out, its endospores germinate and the cells multiply."
+    ]
+   }
+  },
+  {
+   "id": "mbi-digestive-infections-16",
+   "unit": "infectious-diseases",
+   "topic": "digestive-infections",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these can protect against hepatitis C? Select all that apply.",
+   "options": [
+    "The hepatitis B vaccine",
+    "Using sterile needles each time",
+    "Boiling drinking water",
+    "A hepatitis C vaccine in childhood"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "There is good news too: 8 to 12 weeks of antiviral tablets cure more than 95% of people with hepatitis C.",
+    "options": [
+     "Not right: it is a different virus.",
+     "Right: the virus spreads mainly in blood.",
+     "Not right: that helps against hepatitis A, which spreads by the fecal-oral route.",
+     "Not right: no vaccine exists."
+    ]
+   }
+  },
+  {
+   "id": "mbi-digestive-infections-17",
+   "unit": "infectious-diseases",
+   "topic": "digestive-infections",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which findings fit an ulcer caused by <i>Helicobacter pylori</i>? Select all that apply.",
+   "options": [
+    "A breath test that detects urease",
+    "Pain that began an hour after a first infection",
+    "Gram-positive cocci in the stomach wall",
+    "Antigen of the bacterium in stool"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "The ammonia from urease shields the bacterium from acid. Treatment combines a drug that lowers acid with several others, now often four drugs with bismuth for 14 days.",
+    "options": [
+     "Right: the bacterium makes much urease, which breaks down urea and gives off carbon dioxide.",
+     "Not right: ulcers take years to form.",
+     "Not right: it is a curved gram-negative rod.",
+     "Right: this shows a present infection."
+    ]
+   }
+  }
+ ]
+}
