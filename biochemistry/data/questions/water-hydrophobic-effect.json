@@ -1,0 +1,702 @@
+{
+ "stimuli": {
+  "water-hydrophobic-effect-s1": {
+   "kind": "quantitative",
+   "title": "Moving oily molecules into water",
+   "text": "A chemist measures what happens when 1 mole of each molecule moves from an oily liquid into water at 298 K. A positive Δ<i>G</i> means that the move is not favored.",
+   "invented": true,
+   "table": {
+    "caption": "Transfer from oil into water (invented data for practice)",
+    "cols": [
+     "Molecule",
+     "Δ<i>H</i> (kJ/mol)",
+     "<i>T</i>Δ<i>S</i> (kJ/mol)"
+    ],
+    "rows": [
+     [
+      "P",
+      "+2",
+      "−15"
+     ],
+     [
+      "Q",
+      "0",
+      "−19"
+     ],
+     [
+      "R",
+      "−3",
+      "−26"
+     ]
+    ]
+   }
+  },
+  "water-hydrophobic-effect-s2": {
+   "kind": "quantitative",
+   "title": "Soap at rising concentration",
+   "text": "A soap has a charged head and a long oily tail. A dye that glows only in oily surroundings is added to soap in water, and the glow is measured.",
+   "invented": true,
+   "table": {
+    "caption": "Glow of the dye (invented data for practice)",
+    "cols": [
+     "Soap (mM)",
+     "Glow (units)"
+    ],
+    "rows": [
+     [
+      "1",
+      "2"
+     ],
+     [
+      "2",
+      "2"
+     ],
+     [
+      "4",
+      "3"
+     ],
+     [
+      "6",
+      "21"
+     ],
+     [
+      "8",
+      "40"
+     ],
+     [
+      "10",
+      "59"
+     ]
+    ]
+   }
+  },
+  "water-hydrophobic-effect-s3": {
+   "kind": "quantitative",
+   "title": "How much water touches the oil?",
+   "text": "Oil droplets are modeled as spheres. The oily surface of a sphere is 4π<i>r</i><sup>2</sup>. When two equal droplets join, the volume is kept, so the new radius is 1.26 times the old one.",
+   "source": "Geometry of spheres",
+   "table": {
+    "caption": "Before and after two droplets join",
+    "cols": [
+     "Arrangement",
+     "Radius of each droplet (nm)",
+     "Total surface (nm<sup>2</sup>)"
+    ],
+    "rows": [
+     [
+      "Two separate droplets",
+      "1.00",
+      "25.1"
+     ],
+     [
+      "One joined droplet",
+      "1.26",
+      "20.0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-water-hydrophobic-effect-1",
+   "unit": "water-ph-buffers",
+   "topic": "water-hydrophobic-effect",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes water a polar molecule?",
+   "options": [
+    "Its two hydrogen atoms carry full positive charges",
+    "Oxygen pulls electrons harder, and the molecule is bent",
+    "Its O–H bonds break and form all the time in liquid water",
+    "Its atoms lie in a straight line with oxygen in the middle"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Polar bonds alone are not enough. The bent shape keeps the two bond dipoles from canceling.",
+    "options": [
+     "The charges are partial. Water is a neutral molecule.",
+     "Right: the oxygen side is partly negative and the hydrogen side partly positive.",
+     "Few water molecules are split at any moment. This is not the source of its polarity.",
+     "In a straight molecule the two pulls would cancel."
+    ]
+   }
+  },
+  {
+   "id": "bch-water-hydrophobic-effect-2",
+   "unit": "water-ph-buffers",
+   "topic": "water-hydrophobic-effect",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is Δ<i>G</i>, in kJ/mol, for moving molecule P into water?",
+   "stimulus": "water-hydrophobic-effect-s1",
+   "why": {
+    "correct": "$\\Delta G = \\Delta H - T\\Delta S = 2 - (-15) = +17$ kJ/mol. The move is not favored."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      2,
+      -15
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": -13,
+      "why": "You added TΔS. Subtract it: taking away a negative number adds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-water-hydrophobic-effect-3",
+   "unit": "water-ph-buffers",
+   "topic": "water-hydrophobic-effect",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For all three molecules, what mainly makes the move into water unfavorable?",
+   "stimulus": "water-hydrophobic-effect-s1",
+   "options": [
+    "A large amount of heat is taken up",
+    "Strong bonds in the molecule are broken",
+    "The entropy of the system goes down",
+    "The oily liquid pulls the molecules back by their charge"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Compare the sizes of the two columns. The entropy term is far larger than the heat term.",
+    "options": [
+     "Δ<i>H</i> is close to zero in every row, and for R heat is even given off.",
+     "The molecules stay whole. Breaking bonds would show up as a large Δ<i>H</i>.",
+     "Right: <i>T</i>Δ<i>S</i> is strongly negative in every row, and it outweighs Δ<i>H</i>.",
+     "These molecules carry no charge."
+    ]
+   }
+  },
+  {
+   "id": "bch-water-hydrophobic-effect-4",
+   "unit": "water-ph-buffers",
+   "topic": "water-hydrophobic-effect",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is Δ<i>S</i>, in J/(mol K), for moving molecule R into water? Remember that 1 kJ is 1000 J.",
+   "stimulus": "water-hydrophobic-effect-s1",
+   "why": {
+    "correct": "$\\Delta S = \\frac{T\\Delta S}{T} = \\frac{-26000}{298} = -87$ J/(mol K)."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      -26000,
+      298
+     ]
+    },
+    "prob": false,
+    "unit": "J/(mol K)",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        26000,
+        298
+       ]
+      },
+      "why": "The size is right. The sign is negative, because entropy goes down."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        -26,
+        298
+       ]
+      },
+      "why": "That is in kJ/(mol K). Multiply by 1000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-water-hydrophobic-effect-5",
+   "unit": "water-ph-buffers",
+   "topic": "water-hydrophobic-effect",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which picture best explains the entropy change in the table?",
+   "stimulus": "water-hydrophobic-effect-s1",
+   "options": [
+    "Water molecules next to the oily surface have fewer ways to arrange themselves",
+    "Oily molecules stretch out and lose their shape in water",
+    "Water molecules split into ions next to the oily surface",
+    "Oily molecules form hydrogen bonds with the water around them"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The change is mostly in the water. Oily surface limits the ways that nearby water can turn and still make hydrogen bonds.",
+    "options": [
+     "Right: they keep hydrogen bonding with each other but must turn away from the surface.",
+     "That would not lower the entropy, and these are small molecules.",
+     "Oily surfaces do not split water.",
+     "They cannot. They have no good donors or acceptors."
+    ]
+   }
+  },
+  {
+   "id": "bch-water-hydrophobic-effect-6",
+   "unit": "water-ph-buffers",
+   "topic": "water-hydrophobic-effect",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the sudden rise in glow above about 4 mM show?",
+   "stimulus": "water-hydrophobic-effect-s2",
+   "options": [
+    "The dye has started to react with the water",
+    "The soap has begun to come out as a solid",
+    "The heads of the soap have lost their charge",
+    "The oily tails have gathered into micelles"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Below a certain concentration, soap molecules float alone. Above it, extra soap goes into micelles.",
+    "options": [
+     "The dye glows in oily surroundings. Reacting with water would not give that.",
+     "A solid would sink or cloud the water. The dye reports oily surroundings within the solution.",
+     "Nothing was added that would remove the charge.",
+     "Right: the dye moves into the oily centers of the micelles and glows."
+    ]
+   }
+  },
+  {
+   "id": "bch-water-hydrophobic-effect-7",
+   "unit": "water-ph-buffers",
+   "topic": "water-hydrophobic-effect",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Between 6 and 10 mM the glow rises along a straight line. Follow that line back to a glow of 2. At about what concentration, in mM, do micelles start to form?",
+   "stimulus": "water-hydrophobic-effect-s2",
+   "why": {
+    "correct": "The slope is $\\frac{59 - 21}{10 - 6} = 9.5$ units per mM. To fall from 21 to 2 takes $\\frac{19}{9.5} = 2$ mM, so the line reaches the baseline at $6 - 2 = 4$ mM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      6,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          21,
+          2
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            59,
+            21
+           ]
+          },
+          4
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mM",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "That is the first point that is clearly high. Micelles start a little earlier, where the line meets the baseline."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-water-hydrophobic-effect-8",
+   "unit": "water-ph-buffers",
+   "topic": "water-hydrophobic-effect",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A second soap has the same head and a longer oily tail. What do you expect?",
+   "stimulus": "water-hydrophobic-effect-s2",
+   "options": [
+    "Its micelles start to form at a higher concentration",
+    "Its micelles start to form at a lower concentration",
+    "It forms no micelles, because the tail is too long",
+    "Its micelles have the tails on the outside"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The more oily surface there is to hide, the stronger the hydrophobic effect.",
+    "options": [
+     "A longer tail leaves more oily surface in water, so gathering is favored sooner, not later.",
+     "Right: hiding a longer tail frees more water, so micelles form with less soap.",
+     "Soaps with long tails form micelles easily.",
+     "That would put the oily part in the water."
+    ]
+   }
+  },
+  {
+   "id": "bch-water-hydrophobic-effect-9",
+   "unit": "water-ph-buffers",
+   "topic": "water-hydrophobic-effect",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent does the total oily surface fall when the two droplets join?",
+   "stimulus": "water-hydrophobic-effect-s3",
+   "why": {
+    "correct": "The surface falls by 25.1 − 20.0 = 5.1 nm². As a share of the start: $\\frac{5.1}{25.1} = 20\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          25.1,
+          20
+         ]
+        },
+        25.1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          20,
+          25.1
+         ]
+        }
+       ]
+      },
+      "why": "That is the share that is left. The question asks how much is lost."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-water-hydrophobic-effect-10",
+   "unit": "water-ph-buffers",
+   "topic": "water-hydrophobic-effect",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does joining raise the entropy of the whole system, even though two droplets have become one?",
+   "stimulus": "water-hydrophobic-effect-s3",
+   "options": [
+    "The oil molecules gain charge when the droplets join",
+    "The oil molecules make strong new bonds with each other",
+    "Water that was held next to the oil is set free",
+    "Two droplets have less freedom to move than one"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Count the water as part of the system. Its gain is larger than the loss from joining two droplets.",
+    "options": [
+     "No charges form in the oil.",
+     "Only weak van der Waals contacts form, and that would be a change in heat.",
+     "Right: less oily surface means fewer restricted water molecules.",
+     "It is the reverse: joining costs some freedom of movement. The gain by the water is larger."
+    ]
+   }
+  },
+  {
+   "id": "bch-water-hydrophobic-effect-11",
+   "unit": "water-ph-buffers",
+   "topic": "water-hydrophobic-effect",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose each nm<sup>2</sup> of oily surface taken out of water is worth about 15 kJ/mol. About how much energy, in kJ/mol, is gained when the two droplets join?",
+   "stimulus": "water-hydrophobic-effect-s3",
+   "why": {
+    "correct": "$15 \\times (25.1 - 20.0) = 77$ kJ/mol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      15,
+      {
+       "fn": "sub",
+       "args": [
+        25.1,
+        20
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "askUnit": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        15,
+        20
+       ]
+      },
+      "why": "That uses the surface that is left. Use the surface that disappears."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-water-hydrophobic-effect-12",
+   "unit": "water-ph-buffers",
+   "topic": "water-hydrophobic-effect",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are amphipathic? Select all that apply.",
+   "options": [
+    "Sodium chloride",
+    "A soap with a charged head and a long oily tail",
+    "A membrane lipid with a phosphate head and two hydrocarbon tails",
+    "Octane, a chain of eight carbons"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Look for one part with charge or hydrogen bonding groups and another part made of carbon and hydrogen.",
+    "options": [
+     "Not amphipathic: it is all ions and mixes with water.",
+     "Right: one end mixes with water and the other does not.",
+     "Right: it has both kinds of part, which is why it forms membranes.",
+     "Not amphipathic: it is oily from end to end."
+    ]
+   }
+  },
+  {
+   "id": "bch-water-hydrophobic-effect-13",
+   "unit": "water-ph-buffers",
+   "topic": "water-hydrophobic-effect",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Someone says that oil molecules gather in water because they attract each other strongly. What is the better explanation?",
+   "options": [
+    "Water gains freedom when less oily surface is exposed",
+    "Oil molecules share electrons once they touch",
+    "Water repels oil with its negative charge",
+    "Oil molecules carry opposite charges that pair up"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Oil molecules do attract each other, but only weakly. They attract water about as well. The difference is what happens to the water.",
+    "options": [
+     "Right: the main push comes from the water, not from a strong pull between oil molecules.",
+     "They stay separate molecules.",
+     "Water is neutral, and oil has no charge for it to repel.",
+     "Oils carry no charges."
+    ]
+   }
+  },
+  {
+   "id": "bch-water-hydrophobic-effect-14",
+   "unit": "water-ph-buffers",
+   "topic": "water-hydrophobic-effect",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A protein folds in water. Complete the statement.",
+   "why": {
+    "correct": "The hydrophobic effect is one of the main forces behind protein folding."
+   },
+   "specific": {
+    "frame": "Oily side chains mostly end up ___, which ___ water molecules. Charged side chains mostly stay ___.",
+    "slots": {
+     "a": {
+      "label": "Oily groups",
+      "options": [
+       "inside the protein",
+       "on the surface"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "On the surface they would touch water, which is what folding avoids."
+      }
+     },
+     "b": {
+      "label": "Water",
+      "options": [
+       "frees",
+       "holds in place"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Water is held next to exposed oily groups. Hiding them lets it go."
+      }
+     },
+     "c": {
+      "label": "Charged groups",
+      "options": [
+       "on the surface",
+       "inside the protein"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Inside they would lose their good contacts with water."
+      }
+     }
+    },
+    "model": "Oily side chains mostly end up inside the protein, which frees water molecules. Charged side chains mostly stay on the surface."
+   }
+  },
+  {
+   "id": "bch-water-hydrophobic-effect-15",
+   "unit": "water-ph-buffers",
+   "topic": "water-hydrophobic-effect",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A liter of water at 25 °C has a mass of about 997 g. The molar mass of water is 18.0 g/mol. What is the concentration of water in pure water, in M?",
+   "why": {
+    "correct": "$\\frac{997}{18.0} = 55.4$ mol in one liter, so 55.4 M. Nothing else in a cell comes close."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      997,
+      18
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "askUnit": false,
+    "rel": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        18,
+        997
+       ]
+      },
+      "why": "Upside down. Divide the grams by the grams per mole."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-water-hydrophobic-effect-16",
+   "unit": "water-ph-buffers",
+   "topic": "water-hydrophobic-effect",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Glucose dissolves easily in water, and hexane does not. The two have the same number of carbons. What is the main reason?",
+   "options": [
+    "Glucose is a much smaller molecule than hexane",
+    "Glucose breaks apart into ions in water",
+    "Hexane has stronger bonds between its atoms",
+    "Glucose has –OH groups that hydrogen bond with water"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Water dissolves what it can hydrogen bond with, or what carries charge.",
+    "options": [
+     "Glucose is heavier: about 180 g/mol against 86.",
+     "Glucose stays whole and uncharged.",
+     "Dissolving does not break those bonds.",
+     "Right: five –OH groups and a ring oxygen, while hexane has only C–H and C–C bonds."
+    ]
+   }
+  },
+  {
+   "id": "bch-water-hydrophobic-effect-17",
+   "unit": "water-ph-buffers",
+   "topic": "water-hydrophobic-effect",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement about the hydrophobic effect is correct? Select all that apply.",
+   "options": [
+    "It is a covalent bond between nonpolar groups",
+    "It works best when water is replaced by an oily solvent",
+    "It hides nonpolar surface from water",
+    "It depends on charges on the nonpolar groups"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "The hydrophobic effect needs water. It is about reducing the oily surface that water has to surround.",
+    "options": [
+     "No electrons are shared.",
+     "Without water there is no push. In an oily solvent, nonpolar groups stay mixed.",
+     "Right: that is its result, in micelles, membranes and folded proteins.",
+     "Nonpolar groups carry no charge."
+    ]
+   }
+  }
+ ]
+}

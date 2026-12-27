@@ -1,0 +1,710 @@
+{
+ "stimuli": {
+  "acids-ph-pka-s1": {
+   "kind": "quantitative",
+   "title": "Four acids",
+   "text": "Each acid gives up one proton in water. A higher <i>K</i><sub>a</sub> means that more of it falls apart.",
+   "source": "Published constants at 25 °C, rounded",
+   "table": {
+    "caption": "Four acids at 25 °C",
+    "cols": [
+     "Acid",
+     "<i>K</i><sub>a</sub> (M)",
+     "p<i>K</i><sub>a</sub>"
+    ],
+    "rows": [
+     [
+      "Formic acid",
+      "1.8 × 10<sup>−4</sup>",
+      "3.75"
+     ],
+     [
+      "Lactic acid",
+      "1.4 × 10<sup>−4</sup>",
+      "3.86"
+     ],
+     [
+      "Acetic acid",
+      "1.7 × 10<sup>−5</sup>",
+      "4.76"
+     ],
+     [
+      "Ammonium",
+      "5.6 × 10<sup>−10</sup>",
+      "9.25"
+     ]
+    ]
+   }
+  },
+  "acids-ph-pka-s2": {
+   "kind": "quantitative",
+   "title": "Two drugs crossing a cell layer",
+   "text": "Only the uncharged form of each drug crosses membranes easily. Drug W is an acid (HA loses a proton to become A<sup>−</sup>). Drug Z is a base that is charged when it holds an extra proton (BH<sup>+</sup>).",
+   "invented": true,
+   "table": {
+    "caption": "Two drugs (invented data for practice)",
+    "cols": [
+     "Drug",
+     "Type",
+     "p<i>K</i><sub>a</sub>"
+    ],
+    "rows": [
+     [
+      "W",
+      "Acid",
+      "3.5"
+     ],
+     [
+      "Z",
+      "Base",
+      "9.0"
+     ]
+    ]
+   }
+  },
+  "acids-ph-pka-s3": {
+   "kind": "quantitative",
+   "title": "An enzyme that needs one group in the right form",
+   "text": "An enzyme works only when one histidine side chain is in the right protonation state. Nothing else about the enzyme changes in this pH range.",
+   "invented": true,
+   "table": {
+    "caption": "Activity at different pH values (invented data for practice)",
+    "cols": [
+     "pH",
+     "Activity (% of the highest)"
+    ],
+    "rows": [
+     [
+      "5.0",
+      "3"
+     ],
+     [
+      "6.0",
+      "24"
+     ],
+     [
+      "6.5",
+      "50"
+     ],
+     [
+      "7.0",
+      "76"
+     ],
+     [
+      "8.0",
+      "97"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-acids-ph-pka-1",
+   "unit": "water-ph-buffers",
+   "topic": "acids-ph-pka",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the difference between a strong acid and a weak acid?",
+   "options": [
+    "A strong acid is kept at a higher concentration than a weak one",
+    "A strong acid has more hydrogen atoms in each molecule",
+    "A strong acid gives up nearly all its protons in water",
+    "A strong acid takes protons from water instead of giving them away"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Strength is about how far the acid falls apart, which <i>K</i><sub>a</sub> measures.",
+    "options": [
+     "Strength and concentration are separate. You can have dilute strong acid and concentrated weak acid.",
+     "HCl has one and is strong. Acetic acid has four and is weak.",
+     "Right: a weak acid gives up only some, and an equilibrium is set up.",
+     "Taking protons is what a base does."
+    ]
+   }
+  },
+  {
+   "id": "bch-acids-ph-pka-2",
+   "unit": "water-ph-buffers",
+   "topic": "acids-ph-pka",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which is the weakest acid in the table?",
+   "stimulus": "acids-ph-pka-s1",
+   "options": [
+    "Formic acid",
+    "Ammonium",
+    "Lactic acid",
+    "Acetic acid"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A higher p<i>K</i><sub>a</sub> means a weaker acid. The minus sign in the log turns the order around.",
+    "options": [
+     "It has the largest <i>K</i><sub>a</sub>, so it is the strongest of the four.",
+     "Right: the smallest <i>K</i><sub>a</sub> and the highest p<i>K</i><sub>a</sub>.",
+     "Its <i>K</i><sub>a</sub> is far above that of the ammonium ion.",
+     "It is weaker than formic acid but still much stronger than ammonium."
+    ]
+   }
+  },
+  {
+   "id": "bch-acids-ph-pka-3",
+   "unit": "water-ph-buffers",
+   "topic": "acids-ph-pka",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the pH of 0.10 M lactic acid?",
+   "stimulus": "acids-ph-pka-s1",
+   "why": {
+    "correct": "Let <i>x</i> be [H<sup>+</sup>]. Then $\\frac{x^2}{0.10 - x} = 1.4 \\times 10^{-4}$, which gives $x = 3.6 \\times 10^{-3}$ M and a pH of 2.44. Leaving out the small <i>x</i> gives 2.43."
+   },
+   "numeric": {
+    "from": {
+     "fn": "weakAcidPh",
+     "args": [
+      0.1,
+      3.86
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "ph",
+       "args": [
+        0.1
+       ]
+      },
+      "why": "That treats lactic acid as a strong acid. Only a few percent of it falls apart."
+     },
+     {
+      "value": 3.86,
+      "why": "That is the pKa. The pH equals it only when half the acid has lost its proton."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-acids-ph-pka-4",
+   "unit": "water-ph-buffers",
+   "topic": "acids-ph-pka",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What percent of the lactic acid has lost its proton in that 0.10 M solution?",
+   "stimulus": "acids-ph-pka-s1",
+   "why": {
+    "correct": "$[H^+] = 3.6 \\times 10^{-3}$ M, and each proton leaves one lactate behind. $\\frac{3.6 \\times 10^{-3}}{0.10} = 3.6\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "hFromPh",
+         "args": [
+          {
+           "fn": "weakAcidPh",
+           "args": [
+            0.1,
+            3.86
+           ]
+          }
+         ]
+        },
+        0.1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "Half is lost only when the pH equals the pKa. Here the pH is well below it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-acids-ph-pka-5",
+   "unit": "water-ph-buffers",
+   "topic": "acids-ph-pka",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A solution at pH 7.0 contains a little of each of the four acids. Which one mostly keeps its proton?",
+   "stimulus": "acids-ph-pka-s1",
+   "options": [
+    "Formic acid",
+    "Lactic acid",
+    "Acetic acid",
+    "Ammonium"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Compare pH with p<i>K</i><sub>a</sub>. pH below p<i>K</i><sub>a</sub>: proton mostly on. pH above p<i>K</i><sub>a</sub>: proton mostly off.",
+    "options": [
+     "Its p<i>K</i><sub>a</sub> is far below 7.0, so nearly all of it has lost its proton.",
+     "At pH 7.0 more than 99.9% of it is lactate.",
+     "Its p<i>K</i><sub>a</sub> is more than 2 units below the pH, so over 99% has lost its proton.",
+     "Right: its p<i>K</i><sub>a</sub> is above the pH, so it stays mostly as NH<sub>4</sub><sup>+</sup>."
+    ]
+   }
+  },
+  {
+   "id": "bch-acids-ph-pka-6",
+   "unit": "water-ph-buffers",
+   "topic": "acids-ph-pka",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In stomach fluid at pH 1.5, what percent of drug W is in the uncharged form?",
+   "stimulus": "acids-ph-pka-s2",
+   "why": {
+    "correct": "The pH is 2 units below the p<i>K</i><sub>a</sub>, so HA outnumbers A<sup>−</sup> by 100 to 1: $\\frac{100}{101} = 99\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "fractionAcid",
+       "args": [
+        1.5,
+        3.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "fractionBase",
+         "args": [
+          1.5,
+          3.5
+         ]
+        }
+       ]
+      },
+      "why": "That is the charged form, A−. For an acid, the uncharged form is the one that holds the proton."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-acids-ph-pka-7",
+   "unit": "water-ph-buffers",
+   "topic": "acids-ph-pka",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In the intestine at pH 6.5, which drug has the larger share in the form that crosses membranes?",
+   "stimulus": "acids-ph-pka-s2",
+   "options": [
+    "Drug Z, with about 0.3%, against 0.1% for drug W",
+    "Drug W, with about 99.9%, against about 0.3% for drug Z",
+    "Drug W, because acids lose their charge at high pH",
+    "Neither, because the shares are equal at pH 6.5"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Find the uncharged form first: HA for the acid, B for the base. Then count the units between pH and p<i>K</i><sub>a</sub>.",
+    "options": [
+     "Right: Z is 2.5 units on the charged side and W is 3 units on the charged side.",
+     "99.9% is the charged share of W at this pH.",
+     "Acids gain a negative charge as they lose their protons.",
+     "The pH is 3.0 units from one p<i>K</i><sub>a</sub> and 2.5 from the other, so the shares differ."
+    ]
+   }
+  },
+  {
+   "id": "bch-acids-ph-pka-8",
+   "unit": "water-ph-buffers",
+   "topic": "acids-ph-pka",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What happens to the uncharged share of drug Z if the pH rises from 6.5 to 7.5?",
+   "stimulus": "acids-ph-pka-s2",
+   "options": [
+    "It falls about tenfold",
+    "It rises about tenfold",
+    "It rises by about 10 percentage points",
+    "It does not change until the pH passes 9.0"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One unit of pH is a factor of 10 in the ratio of the two forms.",
+    "options": [
+     "That would happen to the uncharged share of an acid.",
+     "Right: each unit of pH changes the ratio tenfold, and higher pH favors the form without the extra proton.",
+     "The ratio changes tenfold. The share goes from about 0.3% to about 3%.",
+     "The ratio changes at every pH. At 9.0 the two forms are simply equal."
+    ]
+   }
+  },
+  {
+   "id": "bch-acids-ph-pka-9",
+   "unit": "water-ph-buffers",
+   "topic": "acids-ph-pka",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the p<i>K</i><sub>a</sub> of this histidine in the enzyme?",
+   "stimulus": "acids-ph-pka-s3",
+   "options": [
+    "About 5.0",
+    "About 6.0",
+    "About 6.5",
+    "About 8.0"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The p<i>K</i><sub>a</sub> is the pH where the two forms are equal.",
+    "options": [
+     "At pH 5.0 only 3% of the enzyme works, so the group is far from half and half.",
+     "At pH 6.0 only about a quarter of the enzyme works.",
+     "Right: half of the enzyme molecules are active, so half of the groups are in the needed form.",
+     "At pH 8.0 nearly all of the enzyme works."
+    ]
+   }
+  },
+  {
+   "id": "bch-acids-ph-pka-10",
+   "unit": "water-ph-buffers",
+   "topic": "acids-ph-pka",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which form of the histidine does the enzyme need?",
+   "stimulus": "acids-ph-pka-s3",
+   "options": [
+    "The form without the extra proton",
+    "The form that carries the extra proton",
+    "Both forms of it, in equal amounts",
+    "Either form, because only the pH matters"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Match the direction. As pH rises, protons come off, and activity goes up.",
+    "options": [
+     "Right: activity rises with pH, and so does the share that has lost the proton.",
+     "That form is most common at low pH, where the enzyme hardly works.",
+     "Then activity would peak at pH 6.5 and fall on both sides.",
+     "The pH acts through the histidine. The activity follows one of the two forms."
+    ]
+   }
+  },
+  {
+   "id": "bch-acids-ph-pka-11",
+   "unit": "water-ph-buffers",
+   "topic": "acids-ph-pka",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Predict the activity at pH 5.5, as a percent of the highest.",
+   "stimulus": "acids-ph-pka-s3",
+   "why": {
+    "correct": "The pH is 1 unit below the p<i>K</i><sub>a</sub>, so the ratio is 1 active to 10 inactive: $\\frac{1}{11} = 9\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "fractionBase",
+       "args": [
+        5.5,
+        6.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "The ratio is 1 to 10, so the share is 1 out of 11, which is 9%."
+     },
+     {
+      "value": 13.5,
+      "why": "That is halfway between the values at pH 5.0 and 6.0. The curve is not a straight line."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-acids-ph-pka-12",
+   "unit": "water-ph-buffers",
+   "topic": "acids-ph-pka",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Blood has a pH of about 7.40. What is its proton concentration, in nM? (1 M is 10<sup>9</sup> nM.)",
+   "why": {
+    "correct": "$10^{-7.40} = 4.0 \\times 10^{-8}$ M, which is 40 nM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000000000.0,
+      {
+       "fn": "hFromPh",
+       "args": [
+        7.4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "nM",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 7.4,
+      "why": "That is the pH. Raise 10 to the power of −7.4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-acids-ph-pka-13",
+   "unit": "water-ph-buffers",
+   "topic": "acids-ph-pka",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The fluid in one compartment of a cell is at pH 4.8, and the fluid around it is at pH 7.2. Write the setup for how many times more concentrated protons are inside. Then give the number.",
+   "why": {
+    "correct": "$\\frac{10^{-4.8}}{10^{-7.2}} = 10^{2.4} = 250$ times."
+   },
+   "setup": {
+    "answer": "10^(-4.8) / 10^(-7.2)",
+    "mistakes": [
+     {
+      "expr": "10^(-7.2) / 10^(-4.8)",
+      "why": "Upside down: the lower pH has more protons, so it goes on top."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "ratio",
+      "args": [
+       7.2,
+       4.8
+      ]
+     },
+     "prob": false,
+     "rel": 0.03
+    }
+   }
+  },
+  {
+   "id": "bch-acids-ph-pka-14",
+   "unit": "water-ph-buffers",
+   "topic": "acids-ph-pka",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Compare two acids. Acid 1 has p<i>K</i><sub>a</sub> 3 and acid 2 has p<i>K</i><sub>a</sub> 6. Complete the statement.",
+   "why": {
+    "correct": "Each unit of p<i>K</i><sub>a</sub> is a factor of 10 in <i>K</i><sub>a</sub>."
+   },
+   "specific": {
+    "frame": "Acid 1 is the ___ acid. Its <i>K</i><sub>a</sub> is ___ times that of acid 2. At pH 5, ___ is mostly without its proton.",
+    "slots": {
+     "a": {
+      "label": "Strength",
+      "options": [
+       "stronger",
+       "weaker"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A lower p<i>K</i><sub>a</sub> means a stronger acid."
+      }
+     },
+     "b": {
+      "label": "Times",
+      "options": [
+       "1000",
+       "3",
+       "30"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The p<i>K</i><sub>a</sub> values differ by 3, and each unit is a factor of 10.",
+       "2": "Each unit multiplies by 10, so three units give 10 × 10 × 10."
+      }
+     },
+     "c": {
+      "label": "Without its proton",
+      "options": [
+       "acid 1",
+       "acid 2"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "pH 5 is below its p<i>K</i><sub>a</sub> of 6, so it mostly keeps its proton."
+      }
+     }
+    },
+    "model": "Acid 1 is the stronger acid. Its <i>K</i><sub>a</sub> is 1000 times that of acid 2. At pH 5, acid 1 is mostly without its proton."
+   }
+  },
+  {
+   "id": "bch-acids-ph-pka-15",
+   "unit": "water-ph-buffers",
+   "topic": "acids-ph-pka",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the conjugate base of H<sub>2</sub>PO<sub>4</sub><sup>−</sup>?",
+   "options": [
+    "H<sub>3</sub>PO<sub>4</sub>",
+    "HPO<sub>4</sub><sup>2−</sup>",
+    "PO<sub>4</sub><sup>3−</sup>",
+    "OH<sup>−</sup>"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Take away one H<sup>+</sup>: one less H, and the charge goes down by one.",
+    "options": [
+     "That has one more proton, so it is the conjugate acid.",
+     "Right: one proton fewer and one more negative charge.",
+     "That is two protons away. A conjugate pair differs by one.",
+     "That is the conjugate base of water."
+    ]
+   }
+  },
+  {
+   "id": "bch-acids-ph-pka-16",
+   "unit": "water-ph-buffers",
+   "topic": "acids-ph-pka",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You dilute 0.10 M acetic acid to 0.010 M. The pH goes up, but by less than 1 unit. Why less than 1?",
+   "options": [
+    "The <i>K</i><sub>a</sub> of acetic acid rises as it is diluted",
+    "Diluting adds protons from the pure water",
+    "Acetic acid turns into a strong acid once it has been diluted",
+    "A larger share of the acid falls apart when it is dilute"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "For a weak acid, [H<sup>+</sup>] goes roughly as the square root of the concentration. A tenfold dilution changes it about 3.2 times.",
+    "options": [
+     "<i>K</i><sub>a</sub> is a constant at a given temperature.",
+     "Water adds only about 10<sup>−7</sup> M, far too little to matter here.",
+     "It is still a weak acid. A larger share of it falls apart.",
+     "Right: that partly makes up for the dilution, so the pH rises by only about half a unit."
+    ]
+   }
+  },
+  {
+   "id": "bch-acids-ph-pka-17",
+   "unit": "water-ph-buffers",
+   "topic": "acids-ph-pka",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about pH are right? Select all that apply.",
+   "options": [
+    "A drop of 2 units means 100 times more protons",
+    "A solution at pH 6 has twice the protons of one at pH 3",
+    "A pH below 0 is possible in very concentrated strong acid",
+    "Pure water at 25 °C has no protons, because it is neutral"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "pH is a log scale with no hard ends at 0 and 14.",
+    "options": [
+     "Right: 10 × 10.",
+     "Not right: pH 3 has 1000 times more protons than pH 6.",
+     "Right: more than 1 M of free protons gives a negative log.",
+     "Not right: it has 10<sup>−7</sup> M, matched by the same amount of OH<sup>−</sup>."
+    ]
+   }
+  },
+  {
+   "id": "bch-acids-ph-pka-18",
+   "unit": "water-ph-buffers",
+   "topic": "acids-ph-pka",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A solution has a proton concentration of 2.5 × 10<sup>−4</sup> M. What is its pH?",
+   "why": {
+    "correct": "$pH = -\\log(2.5 \\times 10^{-4}) = 3.60$. A quick check: it must lie between 3 and 4."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ph",
+     "args": [
+      0.00025
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 4.4,
+      "why": "The log of 2.5 is 0.40, and it is subtracted from 4: 4 − 0.40 = 3.60."
+     },
+     {
+      "value": 4,
+      "why": "That leaves out the 2.5."
+     }
+    ]
+   }
+  }
+ ]
+}

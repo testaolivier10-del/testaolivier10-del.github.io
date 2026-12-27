@@ -1,0 +1,53 @@
+<p>A lysosome, the part of a cell that breaks down waste, works at a pH near 4.8. The fluid around it is near 7.2. That difference of 2.4 sounds small and means 250 times more protons. Many of the enzymes inside work well only in the acid, so if one leaks out it does little harm.</p>
+
+<h2>pH counts protons on a log scale</h2>
+<p>The <b>pH</b> is the negative log of the proton concentration in M:</p>
+<p>$$pH = -\log[H^+] \qquad [H^+] = 10^{-pH}$$</p>
+<p>Each unit is a factor of 10, and lower means more protons. In pure water at 25 °C a few molecules split, giving 10<sup>−7</sup> M of H<sup>+</sup> and the same of OH<sup>−</sup>. That is pH 7, called neutral.</p>
+<figure id="fig-scale" data-fig="acids-ph-pka-scale"><figcaption>The scale runs over a huge range. Stomach acid can have more than a hundred thousand times as many protons than blood.</figcaption></figure>
+
+<h2>Weak acids stop partway</h2>
+<p>A strong acid such as HCl gives up nearly every proton in water. A <b>weak acid</b>, HA, gives up only some. What is left after a proton leaves is its <b>conjugate base</b>, A<sup>−</sup>. The two sides settle into an equilibrium, described by the <b>acid dissociation constant</b>:</p>
+<p>$$K_a = \frac{[H^+][A^-]}{[HA]}$$</p>
+<p>A larger <i>K</i><sub>a</sub> means a stronger acid. The values run over many powers of ten, so we take a log here too: <b>p<i>K</i><sub>a</sub></b> = −log <i>K</i><sub>a</sub>. The minus sign turns the order around, so a <i>lower</i> p<i>K</i><sub>a</sub> means a <i>stronger</i> acid.</p>
+<div class="worked">
+<p><b>Worked problem: the pH of a weak acid.</b> What is the pH of 0.20 M acetic acid (<i>K</i><sub>a</sub> 1.7 × 10<sup>−5</sup>)?</p>
+<p><b>1. Set it up.</b> Let <i>x</i> be the protons released. Then [H<sup>+</sup>] and [A<sup>−</sup>] are both <i>x</i>, and [HA] is 0.20 − <i>x</i>.</p>
+<p><b>2. Simplify.</b> Little of the acid falls apart, so 0.20 − <i>x</i> is close to 0.20: $\frac{x^2}{0.20} = 1.7 \times 10^{-5}$.</p>
+<p><b>3. Solve.</b> $x = \sqrt{3.4 \times 10^{-6}} = 1.8 \times 10^{-3}$ M, so the pH is 2.73.</p>
+<p><b>4. Check the shortcut.</b> $\frac{0.0018}{0.20} = 0.9\%$ fell apart. Under about 5%, the shortcut is safe.</p>
+</div>
+
+<h2>pH against pKa: who holds the proton?</h2>
+<p>This is the comparison you will use all through biochemistry. The pH describes the solution. The p<i>K</i><sub>a</sub> describes one group. Together they give its <b>protonation state</b>.</p>
+<table class="compare">
+<thead><tr><th>If the pH is</th><th>The group is mostly</th><th>A carboxylic acid is</th><th>An amine is</th></tr></thead>
+<tbody>
+<tr><th>Well below the p<i>K</i><sub>a</sub></th><td>Protonated</td><td>COOH, no charge</td><td>NH<sub>3</sub><sup>+</sup>, charge +1</td></tr>
+<tr><th>Equal to the p<i>K</i><sub>a</sub></th><td>Half and half</td><td>Half COO<sup>−</sup></td><td>Half NH<sub>3</sub><sup>+</sup></td></tr>
+<tr><th>Well above the p<i>K</i><sub>a</sub></th><td>Deprotonated</td><td>COO<sup>−</sup>, charge −1</td><td>NH<sub>2</sub>, no charge</td></tr>
+</tbody>
+</table>
+<p>Losing a proton always takes away one positive charge. For an acid that means going from 0 to −1. For an amine it means going from +1 to 0. So "deprotonated" does not always mean "charged".</p>
+<div class="worked">
+<p><b>Worked problem: which form, and how much?</b> A side chain is a carboxylic acid with p<i>K</i><sub>a</sub> 4.1. What does it look like at pH 7.1, and what share still holds its proton?</p>
+<p><b>1. Compare.</b> The pH is 3 units above the p<i>K</i><sub>a</sub>, so the proton is mostly off.</p>
+<p><b>2. Turn units into a ratio.</b> Each unit is a factor of 10: 10<sup>3</sup> = 1000 COO<sup>−</sup> for every COOH.</p>
+<p><b>3. Turn the ratio into a share.</b> $\frac{1}{1001} = 0.1\%$ still holds the proton.</p>
+<p><b>4. Say the charge.</b> Very close to −1.</p>
+</div>
+
+<h2>Why one proton matters</h2>
+<ul>
+<li><b>Binding.</b> A COO<sup>−</sup> can hold a positive group. A COOH cannot do so nearly as well.</li>
+<li><b>Catalysis.</b> Many enzymes need one group with its proton and another without it, so they work best in a narrow range of pH.</li>
+<li><b>Crossing membranes.</b> Uncharged forms cross far more easily than charged ones. That is one reason why many drugs are absorbed differently in the stomach and the intestine.</li>
+</ul>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Mixing up strong and concentrated.</b> Strength is <i>K</i><sub>a</sub>. Concentration is how much you put in.</li>
+<li><b>Averaging pH values as if they were concentrations.</b> Go back to [H<sup>+</sup>] first.</li>
+<li><b>Reading a high p<i>K</i><sub>a</sub> as a strong acid.</b> It is the reverse.</li>
+<li><b>Forgetting that a p<i>K</i><sub>a</sub> can shift.</b> A side chain buried in a protein can have a value a few units away from its value in water.</li>
+</ul>

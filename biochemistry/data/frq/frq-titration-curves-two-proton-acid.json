@@ -1,0 +1,157 @@
+{
+ "id": "frq-titration-curves-two-proton-acid",
+ "type": "problem",
+ "points": 8,
+ "title": "Succinic acid, from curve to buffer",
+ "units": [
+  "water-ph-buffers"
+ ],
+ "topics": [
+  "titration-curves",
+  "buffers",
+  "acids-ph-pka"
+ ],
+ "practices": [
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A titration",
+  "invented": true,
+  "text": "A chemist dissolves 5.00 mmol of an acid with two protons in 100 mL of water and adds 1.00 M NaOH. The data are modeled on succinic acid, which has rounded p<i>K</i><sub>a</sub> values of 4.2 and 5.6.",
+  "table": {
+   "caption": "pH during the titration (modeled data for practice)",
+   "cols": [
+    "NaOH added (mL)",
+    "pH"
+   ],
+   "rows": [
+    [
+     "2.5",
+     "4.2"
+    ],
+    [
+     "5.0",
+     "4.9"
+    ],
+    [
+     "7.5",
+     "5.6"
+    ],
+    [
+     "10.0",
+     "9.1"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Give the volume of NaOH at each of the two equivalence points, and explain how you know.",
+   "rubric": [
+    {
+     "point": "5.0 mL and 10.0 mL.",
+     "accept": [
+      "5 and 10 mL"
+     ]
+    },
+    {
+     "point": "Each proton needs 5.00 mmol of NaOH, and 1.00 M NaOH holds 1.00 mmol in each mL.",
+     "accept": [
+      "moles of base equal moles of acid for each proton"
+     ]
+    }
+   ],
+   "sample": "Each of the two protons needs 5.00 mmol of NaOH. The NaOH has 1.00 mmol in each mL, so the first step ends at 5.0 mL and the second at 10.0 mL."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "The curve climbs steeply at 10.0 mL but hardly at all at 5.0 mL. Explain why.",
+   "rubric": [
+    {
+     "point": "The two p<i>K</i><sub>a</sub> values are only 1.4 units apart.",
+     "accept": [
+      "the values are close together"
+     ]
+    },
+    {
+     "point": "At 5.0 mL both pairs still buffer: the second proton starts to come off before the first is all gone.",
+     "accept": [
+      "the buffering regions overlap"
+     ]
+    }
+   ],
+   "sample": "The two p<i>K</i><sub>a</sub> values are only 1.4 units apart, so their buffering regions overlap. At 5.0 mL the second proton is already coming off some molecules, and that takes up base. At 10.0 mL no protons are left to give."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Using only the second step, find the ratio of the −2 form to the −1 form at pH 6.0.",
+   "rubric": [
+    {
+     "point": "Uses 6.0 − 5.6 = 0.4.",
+     "accept": [
+      "pH = pKa + log ratio with the right numbers"
+     ]
+    },
+    {
+     "point": "The ratio is 10<sup>0.4</sup> = 2.5.",
+     "accept": [
+      "2.5 to 1"
+     ]
+    }
+   ],
+   "sample": "$\\log(ratio) = 6.0 - 5.6 = 0.4$, so the ratio is $10^{0.4} = 2.5$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "ratio",
+      "args": [
+       6.0,
+       5.6
+      ]
+     },
+     "prob": false,
+     "rel": 0.03,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "ratio",
+        "args": [
+         5.6,
+         6.0
+        ]
+       },
+       "why": "That is upside down. The pH is above the pKa, so the form without the proton is the larger one."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Would this acid make a good buffer at pH 7.6? Explain, and say what you would look for instead.",
+   "rubric": [
+    {
+     "point": "No: pH 7.6 is 2 units above the nearest p<i>K</i><sub>a</sub>, so only about 1% still holds a proton.",
+     "accept": [
+      "outside the buffering region"
+     ]
+    },
+    {
+     "point": "Choose an acid with a p<i>K</i><sub>a</sub> within about one unit of 7.6, such as HEPES (7.5).",
+     "accept": [
+      "any suitable buffer with its p<i>K</i><sub>a</sub> near 7.6"
+     ]
+    }
+   ],
+   "sample": "No. pH 7.6 is 2 units above the higher p<i>K</i><sub>a</sub>, so about 99% has lost both protons and almost nothing is left to meet added base. Choose a buffer with a p<i>K</i><sub>a</sub> near 7.6, such as HEPES at 7.5."
+  }
+ ]
+}
