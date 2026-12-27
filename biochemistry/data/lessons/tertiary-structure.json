@@ -1,0 +1,72 @@
+{
+ "topic": "tertiary-structure",
+ "hook": "Take a chain of 200 residues, drop it in water, and within a second or less it can be a compact machine with every atom in its place. Most of the work is done by the residues that want to get out of the water.",
+ "prereq": [
+  {
+   "q": "What drives oily molecules together in water?",
+   "options": [
+    "Water does better when less oily surface touches it",
+    "Oily molecules pull on each other strongly",
+    "Oily molecules carry opposite charges"
+   ],
+   "correct": 0,
+   "why": "It is the hydrophobic effect.",
+   "review": "water-hydrophobic-effect"
+  },
+  {
+   "q": "What do an α helix and a β sheet have in common?",
+   "options": [
+    "Backbone hydrogen bonds",
+    "Side chain hydrogen bonds",
+    "Disulfide bonds"
+   ],
+   "correct": 0,
+   "why": "Both give the N–H and C=O groups partners.",
+   "review": "secondary-structure"
+  }
+ ],
+ "figure": {
+  "figure": "tertiary-structure-core",
+  "caption": "Oily beads gather in the middle, and charged ones stay in contact with water."
+ },
+ "chain": [
+  {
+   "cause": "Oily side chains leave the water",
+   "effect": "a hydrophobic core forms"
+  },
+  {
+   "cause": "Backbone in the core needs hydrogen bond partners",
+   "effect": "helices and sheets form there"
+  },
+  {
+   "cause": "Side chains pack like a puzzle",
+   "effect": "one shape fits far better than the others"
+  },
+  {
+   "cause": "Long chains form more than one core",
+   "effect": "each compact unit is a domain"
+  }
+ ],
+ "ideas": [
+  "<b>Inside:</b> mostly oily, tightly packed, almost no water.",
+  "<b>Outside:</b> charged and polar, in contact with water.",
+  "<b>Motif:</b> a small pattern of helices and strands. <b>Domain:</b> a compact unit that folds alone, usually 50 to 250 residues.",
+  "<b>Disordered regions</b> have no fixed shape, too few oily residues for a core, and real jobs.",
+  "<b>Shape outlasts sequence</b> in evolution."
+ ],
+ "misconception": {
+  "wrong": "Every working protein has one fixed shape.",
+  "right": "Most have a well-defined fold, but it moves. About a third of human proteins also have long stretches with no fixed shape at all."
+ },
+ "check": [
+  "bch-tertiary-structure-1",
+  "bch-tertiary-structure-2",
+  "bch-tertiary-structure-3",
+  "bch-tertiary-structure-4",
+  "bch-tertiary-structure-6",
+  "bch-tertiary-structure-7",
+  "bch-tertiary-structure-14",
+  "bch-tertiary-structure-15"
+ ],
+ "summary": "Tertiary structure is the full shape of one chain. The hydrophobic effect gathers oily side chains into a core, and packing, hydrogen bonds and ionic pairs settle the details. Large proteins are built from domains, and some regions stay disordered."
+}

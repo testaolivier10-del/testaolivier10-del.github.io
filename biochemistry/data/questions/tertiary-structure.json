@@ -1,0 +1,713 @@
+{
+ "stimuli": {
+  "tertiary-structure-s1": {
+   "kind": "quantitative",
+   "title": "Where the residues sit",
+   "text": "A protein of 150 residues has been studied in detail. Each residue is counted as buried or on the surface.",
+   "invented": true,
+   "table": {
+    "caption": "Side chains in one protein (invented data for practice)",
+    "cols": [
+     "Kind of side chain",
+     "Buried",
+     "On the surface"
+    ],
+    "rows": [
+     [
+      "Oily",
+      "42",
+      "18"
+     ],
+     [
+      "Polar, no charge",
+      "14",
+      "36"
+     ],
+     [
+      "Charged",
+      "2",
+      "38"
+     ]
+    ]
+   }
+  },
+  "tertiary-structure-s2": {
+   "kind": "quantitative",
+   "title": "Cutting a protein gently",
+   "text": "An enzyme that cuts only loose, exposed chain is added to a 62 kDa protein for one minute. Two pieces remain, and they are purified and tested.",
+   "invented": true,
+   "table": {
+    "caption": "What the pieces can do (invented data for practice)",
+    "cols": [
+     "Sample",
+     "Mass (kDa)",
+     "Binds DNA?",
+     "Breaks down ATP?"
+    ],
+    "rows": [
+     [
+      "Whole protein",
+      "62",
+      "Yes",
+      "Yes"
+     ],
+     [
+      "Piece 1",
+      "38",
+      "No",
+      "Yes"
+     ],
+     [
+      "Piece 2",
+      "22",
+      "Yes",
+      "No"
+     ]
+    ]
+   }
+  },
+  "tertiary-structure-s3": {
+   "kind": "quantitative",
+   "title": "Three stretches of human proteins",
+   "text": "Each stretch is 100 residues long.",
+   "invented": true,
+   "table": {
+    "caption": "What the stretches are made of (invented data for practice)",
+    "cols": [
+     "Stretch",
+     "Oily residues (%)",
+     "Charged residues (%)",
+     "Proline and glycine (%)"
+    ],
+    "rows": [
+     [
+      "A",
+      "41",
+      "20",
+      "9"
+     ],
+     [
+      "B",
+      "14",
+      "44",
+      "21"
+     ],
+     [
+      "C",
+      "38",
+      "24",
+      "11"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "bch-tertiary-structure-1",
+   "unit": "protein-structure",
+   "topic": "tertiary-structure",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the tertiary structure of a protein describe?",
+   "options": [
+    "The order of the residues in the chain",
+    "The helices and sheets, one by one",
+    "The way several separate chains fit together",
+    "The full shape of one chain in space"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Primary is order, secondary is local shape, tertiary is the whole chain.",
+    "options": [
+     "That is the primary structure.",
+     "That is the secondary structure.",
+     "That is the next level up, and not every protein has it.",
+     "Right: helices, sheets, loops and side chains, all in place."
+    ]
+   }
+  },
+  {
+   "id": "bch-tertiary-structure-2",
+   "unit": "protein-structure",
+   "topic": "tertiary-structure",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the buried residues are oily?",
+   "stimulus": "tertiary-structure-s1",
+   "why": {
+    "correct": "There are 42 + 14 + 2 = 58 buried residues, and $\\frac{42}{58} = 72\\%$ are oily."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        42,
+        {
+         "fn": "add",
+         "args": [
+          42,
+          14,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          42,
+          60
+         ]
+        }
+       ]
+      },
+      "why": "That is the percent of the oily residues that are buried. Here the whole is the buried residues."
+     },
+     {
+      "value": 28,
+      "why": "That is 42 out of all 150 residues. Divide by the 58 buried ones."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-tertiary-structure-3",
+   "unit": "protein-structure",
+   "topic": "tertiary-structure",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two charged residues are buried. What would you expect to find around them?",
+   "stimulus": "tertiary-structure-s1",
+   "options": [
+    "Oily side chains around each one, as elsewhere in the core",
+    "A partner, such as an opposite charge or hydrogen bonding groups",
+    "A disulfide bond that joins the two residues",
+    "A turn of the chain that brings in water from outside"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A charge leaves water only if something inside makes up for the loss.",
+    "options": [
+     "A lone charge in oily surroundings costs a lot of energy. This would be rare.",
+     "Right: buried charges are almost always paired, often because they have a job.",
+     "Only cysteines form disulfide bonds, and they are not counted as charged.",
+     "A turn is a backbone shape. It does not explain how a charge is kept stable."
+    ]
+   }
+  },
+  {
+   "id": "bch-tertiary-structure-4",
+   "unit": "protein-structure",
+   "topic": "tertiary-structure",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Eighteen oily residues are on the surface, and 11 of them lie close together in one patch. What is the most likely reason?",
+   "stimulus": "tertiary-structure-s1",
+   "options": [
+    "The protein is folded inside out",
+    "Oily residues like water when there are many of them",
+    "Another molecule binds there and covers the patch",
+    "The patch is where the chain begins and ends"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "An oily patch on the surface asks for a partner.",
+    "options": [
+     "Most of its oily residues, 42 of 60, are buried.",
+     "Many together leave even more oily surface in water.",
+     "Right: oily patches often mark the place where a partner fits.",
+     "The ends are usually charged and in contact with water."
+    ]
+   }
+  },
+  {
+   "id": "bch-tertiary-structure-5",
+   "unit": "protein-structure",
+   "topic": "tertiary-structure",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which single change is likely to do the most harm to this shape?",
+   "stimulus": "tertiary-structure-s1",
+   "options": [
+    "Leucine to aspartate in the core",
+    "Leucine to isoleucine in the core",
+    "Lysine to arginine on the surface",
+    "Serine to aspartate on the surface"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The core is packed tightly and tolerates little. The surface tolerates a lot.",
+    "options": [
+     "Right: a charge with no partner would have to be buried, and contacts with neighbors are lost.",
+     "Both are oily and of equal size. This is mild.",
+     "Both are positive and in contact with water.",
+     "A charge on the surface is in contact with water, so it costs little."
+    ]
+   }
+  },
+  {
+   "id": "bch-tertiary-structure-6",
+   "unit": "protein-structure",
+   "topic": "tertiary-structure",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the best explanation?",
+   "stimulus": "tertiary-structure-s2",
+   "options": [
+    "The enzyme cut the protein at random places",
+    "The protein has one compact unit, and the pieces are damaged halves of it",
+    "The protein has two domains, joined by an exposed link",
+    "The protein is a mixture of two proteins with different jobs"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Domains fold and work on their own. The links between them are often loose.",
+    "options": [
+     "Random cuts would leave many pieces of many sizes.",
+     "Each piece still does a job, so each still has its shape.",
+     "Right: each domain is compact, resists cutting and keeps its own job.",
+     "The whole protein is one chain of 62 kDa that does both."
+    ]
+   }
+  },
+  {
+   "id": "bch-tertiary-structure-7",
+   "unit": "protein-structure",
+   "topic": "tertiary-structure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "About how many residues were lost from the link between the pieces? Use 110 Da for each residue.",
+   "stimulus": "tertiary-structure-s2",
+   "why": {
+    "correct": "62 − 38 − 22 = 2 kDa, and $\\frac{2000}{110} = 18$ residues."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1000,
+        {
+         "fn": "sub",
+         "args": [
+          62,
+          {
+           "fn": "add",
+           "args": [
+            38,
+            22
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      110
+     ]
+    },
+    "prob": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is the lost mass in kDa. Divide 2000 Da by 110 Da."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1000,
+          22
+         ]
+        },
+        110
+       ]
+      },
+      "why": "That is the number of residues in piece 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-tertiary-structure-8",
+   "unit": "protein-structure",
+   "topic": "tertiary-structure",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A chemist joins piece 2 to a protein that glows green. What will the new protein most likely do?",
+   "stimulus": "tertiary-structure-s2",
+   "options": [
+    "Glow, but not bind DNA, because piece 2 needs piece 1",
+    "Glow and bind DNA",
+    "Break down ATP and glow",
+    "Neither, because joining the two will spoil both shapes"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Evolution works this way too: it shuffles domains into new combinations.",
+    "options": [
+     "Piece 2 binds DNA on its own.",
+     "Right: domains usually keep their jobs when they are joined to something else.",
+     "The ATP job belongs to piece 1.",
+     "Each domain folds by itself, so both can keep their shapes."
+    ]
+   }
+  },
+  {
+   "id": "bch-tertiary-structure-9",
+   "unit": "protein-structure",
+   "topic": "tertiary-structure",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which stretch is most likely disordered?",
+   "stimulus": "tertiary-structure-s3",
+   "options": [
+    "A",
+    "B",
+    "C",
+    "A and C equally"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Without enough oily residues there is no core, and without a core there is no fixed shape.",
+    "options": [
+     "It has plenty of oily residues to build a core.",
+     "Right: few oily residues for a core, many charges that repel, and many residues that disturb helices and sheets.",
+     "Its makeup is close to that of a typical folded domain.",
+     "Both have enough oily residues to fold."
+    ]
+   }
+  },
+  {
+   "id": "bch-tertiary-structure-10",
+   "unit": "protein-structure",
+   "topic": "tertiary-structure",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Stretch B takes up a helix when it binds its partner protein. What does a disordered stretch gain from having no fixed shape before?",
+   "stimulus": "tertiary-structure-s3",
+   "options": [
+    "It resists being cut by enzymes, because it has no shape",
+    "It binds each partner more tightly than any folded protein could",
+    "It needs no hydrogen bonds with water",
+    "It can fit more than one partner, and let go of each easily"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Disorder is not a failure. For some jobs a flexible chain is the better tool.",
+    "options": [
+     "Loose chain is the easiest to cut.",
+     "Taking up a shape costs freedom, which usually makes binding weaker.",
+     "Its backbone is in full contact with water.",
+     "Right: this suits proteins that pass on signals."
+    ]
+   }
+  },
+  {
+   "id": "bch-tertiary-structure-11",
+   "unit": "protein-structure",
+   "topic": "tertiary-structure",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many more charged residues does stretch B have than the average of the other two?",
+   "stimulus": "tertiary-structure-s3",
+   "why": {
+    "correct": "Each stretch has 100 residues, so percents are counts. The average of 20 and 24 is 22, and 44 − 22 = 22."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      44,
+      {
+       "fn": "mean",
+       "args": [
+        20,
+        24
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 24,
+      "why": "That compares with stretch A alone. Take the average of the other two first."
+     },
+     {
+      "value": 20,
+      "why": "That compares with stretch C alone. Take the average of the other two first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bch-tertiary-structure-12",
+   "unit": "protein-structure",
+   "topic": "tertiary-structure",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "If a protein were a smooth ball, its radius in nm would be 0.066 times the cube root of its mass in Da. Write the setup for a 40 kDa protein. Then give the radius in nm.",
+   "why": {
+    "correct": "$0.066 \\times 40000^{1/3} = 0.066 \\times 34.2 = 2.3$ nm. Real proteins are a little larger, since they are not smooth balls."
+   },
+   "setup": {
+    "answer": "0.066 * 40000^(1/3)",
+    "mistakes": [
+     {
+      "expr": "0.066 * 40^(1/3)",
+      "why": "The rule needs the mass in Da: 40 kDa is 40000 Da."
+     },
+     {
+      "expr": "0.066 * 40000/3",
+      "why": "The cube root is a power of 1/3. It does not mean dividing by 3."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       0.066,
+       {
+        "fn": "pow",
+        "args": [
+         40000,
+         {
+          "fn": "div",
+          "args": [
+           1,
+           3
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.04
+    }
+   }
+  },
+  {
+   "id": "bch-tertiary-structure-13",
+   "unit": "protein-structure",
+   "topic": "tertiary-structure",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Tell a motif from a domain.",
+   "why": {
+    "correct": "A domain has its own core. A motif usually does not."
+   },
+   "specific": {
+    "frame": "A strand, a helix and a strand in a row make a ___. A compact unit of 150 residues that folds by itself is a ___. Of the two, ___ is usually stable alone.",
+    "slots": {
+     "a": {
+      "label": "Strand, helix, strand",
+      "options": [
+       "motif",
+       "domain"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A few pieces are a pattern, not a unit that folds by itself."
+      }
+     },
+     "b": {
+      "label": "150 residues",
+      "options": [
+       "domain",
+       "motif"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Folding into a compact unit alone is the mark of a domain."
+      }
+     },
+     "c": {
+      "label": "Stable alone",
+      "options": [
+       "the domain",
+       "the motif"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A motif is usually too small to have a core of its own."
+      }
+     }
+    },
+    "model": "A strand, a helix and a strand in a row make a motif. A compact unit of 150 residues that folds by itself is a domain. Of the two, the domain is usually stable alone."
+   }
+  },
+  {
+   "id": "bch-tertiary-structure-14",
+   "unit": "protein-structure",
+   "topic": "tertiary-structure",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A short piece of 30 residues has almost no room for a core, yet it folds well when zinc is present. It has 2 cysteines and 2 histidines. How does zinc help?",
+   "options": [
+    "It is held by all four side chains and ties the chain together",
+    "It removes water from the solution, so that the chain is able to fold",
+    "It joins the two cysteines in a disulfide bond",
+    "It gives the chain more oily residues"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Such small units are called zinc fingers. Many proteins that bind DNA have them.",
+    "options": [
+     "Right: the metal ion does the job that a core does in larger proteins.",
+     "A trace of zinc has no such effect on the water.",
+     "The cysteines hold the zinc through sulfur. They do not bond to each other.",
+     "The sequence does not change."
+    ]
+   }
+  },
+  {
+   "id": "bch-tertiary-structure-15",
+   "unit": "protein-structure",
+   "topic": "tertiary-structure",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these can help hold a tertiary structure? Select all that apply.",
+   "options": [
+    "Close packing of side chains in the core",
+    "Ionic interactions between side chains",
+    "Peptide bonds between side chains",
+    "The attraction of oily side chains for water"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Hydrophobic effect, packing, hydrogen bonds, ionic pairs, disulfide bonds and metal ions can all take part.",
+    "options": [
+     "Right: many van der Waals contacts add up.",
+     "Right: opposite charges on the surface, or paired ones inside.",
+     "Not right: peptide bonds link the backbone. They set the sequence and not the fold.",
+     "Not right: they do better away from water, and that drives them inside."
+    ]
+   }
+  },
+  {
+   "id": "bch-tertiary-structure-16",
+   "unit": "protein-structure",
+   "topic": "tertiary-structure",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two proteins have only 18% sequence identity but nearly the same tertiary structure. Which conclusions are reasonable? Select all that apply.",
+   "options": [
+    "One of the two structures is probably wrong",
+    "The two proteins do the same job for certain",
+    "Different sequences can lead to the same fold",
+    "The sequence has no effect on the shape"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Shape changes more slowly than sequence during evolution.",
+    "options": [
+     "Not right: this is common among distant relatives.",
+     "Not right: similar shapes can have different jobs.",
+     "Right: many residues can change as long as the core stays oily and well packed.",
+     "Not right: the pattern of oily and polar residues still matters, and some positions stay the same."
+    ]
+   }
+  },
+  {
+   "id": "bch-tertiary-structure-17",
+   "unit": "protein-structure",
+   "topic": "tertiary-structure",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Protein Q has 8 times the mass of protein P. Both are compact and round, and equally dense. How many times the radius of P is the radius of Q?",
+   "why": {
+    "correct": "Volume goes with mass, and radius goes with the cube root of the volume: $8^{1/3} = 2$ times. Large proteins are smaller in width than you might guess."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      8,
+      {
+       "fn": "div",
+       "args": [
+        1,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "Eight is the ratio of the masses. Take the cube root for the radius."
+     },
+     {
+      "value": 4,
+      "why": "Four is the ratio of the surface areas, 2 times 2."
+     }
+    ]
+   }
+  }
+ ]
+}
