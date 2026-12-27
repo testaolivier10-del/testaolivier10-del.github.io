@@ -131,6 +131,28 @@ export function panelConfig(key) {
     exam: '50 questions from every chapter, timed at 108 seconds a question',
     frqN: countOf('genetics', 'frq/index.json', d => d),
   };
+  if (key === 'cellbiology') return {
+    course: 'cellbiology', family: 'ap', glob: 'Gen', note: 'Chapters 1 and 2 are unlimited.', dir: 'cellbiology', ex3: true,
+    formats: [...fmt(['q', 'exam', 'cards']), ['frq', 'Written problems']], unitWord: 'Chapters', practice: 'Skill', pace: 108,
+    from: ['new', 'due', 'missed', 'weak', 'studied'], counts: [5, 10, 20, 40, 0],
+    examKinds: [['chapter', 'Chapter test'], ['midterm', 'Midterm'], ['final', 'Cumulative final']],
+    store: { prefs: 'cellbiology_prefs_v1', cards: 'cellbiology_flashcards_v1' },
+    kinds: AP_KINDS, kit: 'assets/pages/frq-kit.js', kitGlob: 'CelFrq', frqName: 'Written problems', frqWord: 'problem',
+    engine: '#app', end: '.cx-end', print: true,
+    exam: '50 questions from every chapter, timed at 108 seconds a question',
+    frqN: countOf('cellbiology', 'frq/index.json', d => d),
+  };
+  if (key === 'microbiology') return {
+    course: 'microbiology', family: 'ap', glob: 'Gen', note: 'Chapters 1 and 2 are unlimited.', dir: 'microbiology', ex3: true,
+    formats: [...fmt(['q', 'exam', 'cards']), ['frq', 'Written problems']], unitWord: 'Chapters', practice: 'Skill', pace: 108,
+    from: ['new', 'due', 'missed', 'weak', 'studied'], counts: [5, 10, 20, 40, 0],
+    examKinds: [['chapter', 'Chapter test'], ['midterm', 'Midterm'], ['final', 'Cumulative final']],
+    store: { prefs: 'microbiology_prefs_v1', cards: 'microbiology_flashcards_v1' },
+    kinds: AP_KINDS, kit: 'assets/pages/frq-kit.js', kitGlob: 'MbiFrq', frqName: 'Written problems', frqWord: 'problem',
+    engine: '#app', end: '.cx-end', print: true,
+    exam: '50 questions from every chapter, timed at 108 seconds a question',
+    frqN: countOf('microbiology', 'frq/index.json', d => d),
+  };
   if (key === 'biochemistry') return {
     course: 'biochemistry', family: 'ap', glob: 'Gen', note: 'Chapters 1 and 2 are unlimited.', dir: 'biochemistry', ex3: true,
     formats: [...fmt(['q', 'exam', 'cards']), ['frq', 'Written problems']], unitWord: 'Chapters', practice: 'Skill', pace: 108,

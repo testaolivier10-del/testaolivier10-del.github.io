@@ -436,6 +436,44 @@ COURSE_URLS['genetics'] = [
   'genetics/assets/gen-nav.js',
   'genetics/assets/glossary.json',
 ];
+COURSE_URLS['cellbiology'] = [
+  // The Cell and Molecular Biology shell: the recipes, the expression parser and the grader every question page loads.
+  'cellbiology/index.html',
+  'cellbiology/learn.html',
+  'cellbiology/search.html',
+  'cellbiology/tools.html',
+  'cellbiology/dashboard.html',
+  'cellbiology/manifest.json',
+  'cellbiology/assets/cel.css',
+  'cellbiology/assets/cel-curriculum.js',
+  'cellbiology/assets/cel-core.js',
+  'cellbiology/assets/cel-math.js',
+  'cellbiology/assets/cel-calc.js',
+  'cellbiology/assets/cel-expr.js',
+  'cellbiology/assets/cel-grade.js',
+  'cellbiology/assets/cel-questions.js',
+  'cellbiology/assets/cel-nav.js',
+  'cellbiology/assets/glossary.json',
+];
+COURSE_URLS['microbiology'] = [
+  // The Microbiology shell: the recipes, the expression parser and the grader every question page loads.
+  'microbiology/index.html',
+  'microbiology/learn.html',
+  'microbiology/search.html',
+  'microbiology/tools.html',
+  'microbiology/dashboard.html',
+  'microbiology/manifest.json',
+  'microbiology/assets/mbi.css',
+  'microbiology/assets/mbi-curriculum.js',
+  'microbiology/assets/mbi-core.js',
+  'microbiology/assets/mbi-math.js',
+  'microbiology/assets/mbi-calc.js',
+  'microbiology/assets/mbi-expr.js',
+  'microbiology/assets/mbi-grade.js',
+  'microbiology/assets/mbi-questions.js',
+  'microbiology/assets/mbi-nav.js',
+  'microbiology/assets/glossary.json',
+];
 COURSE_URLS['biochemistry'] = [
   // The Biochemistry shell: the recipes, the expression parser and the grader every question page loads.
   'biochemistry/index.html',

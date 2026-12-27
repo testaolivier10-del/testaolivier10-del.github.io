@@ -35,6 +35,8 @@
     { key: 'aphug', name: 'AP® Human Geography', path: '/human-geography/' },
     { key: 'genetics', name: 'Genetics', path: '/genetics/' },
     { key: 'biochemistry', name: 'Biochemistry', path: '/biochemistry/' },
+    { key: 'microbiology', name: 'Microbiology', path: '/microbiology/' },
+    { key: 'cellbiology', name: 'Cell and Molecular Biology', path: '/cellbiology/' },
   ];
   // courses:end
   var PREF_KEY = 'levl_prefs_v1';

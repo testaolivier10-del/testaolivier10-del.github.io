@@ -250,6 +250,26 @@
       { min: 20, title: 'Genome Analyst' },
       { min: 30, title: 'Genetics Legend' },
     ],
+    // Provisional (docs/cellbiology-spec.md).
+    cellbiology: [
+      { min: 1, title: 'Cell Spotter' },
+      { min: 3, title: 'Pipette Holder' },
+      { min: 6, title: 'Gel Reader' },
+      { min: 10, title: 'Pathway Tracer' },
+      { min: 15, title: 'Protein Tracker' },
+      { min: 20, title: 'Experiment Designer' },
+      { min: 30, title: 'Cell Biology Legend' },
+    ],
+    // Provisional (docs/microbiology-spec.md).
+    microbiology: [
+      { min: 1, title: 'Slide Smearer' },
+      { min: 3, title: 'Stain Reader' },
+      { min: 6, title: 'Colony Counter' },
+      { min: 10, title: 'Culture Keeper' },
+      { min: 15, title: 'Microbe Hunter' },
+      { min: 20, title: 'Outbreak Tracer' },
+      { min: 30, title: 'Microbiology Legend' },
+    ],
     // Provisional (docs/biochemistry-spec.md).
     biochemistry: [
       { min: 1, title: 'Proton Counter' },
@@ -283,6 +303,8 @@
     { key: 'aphug', rankLabel: 'Human Geography rank' },
     { key: 'genetics', rankLabel: 'Genetics rank' },
     { key: 'biochemistry', rankLabel: 'Biochemistry rank' },
+    { key: 'microbiology', rankLabel: 'Microbiology rank' },
+    { key: 'cellbiology', rankLabel: 'Cell and Molecular Biology rank' },
   ];
   // courses:end
   var COURSE_RANK_LABEL = { hub: 'LevlPrep rank' };

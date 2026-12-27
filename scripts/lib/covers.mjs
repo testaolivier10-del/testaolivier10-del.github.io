@@ -20,6 +20,8 @@ export const COVERS = {
   apmicro: { t1: 'AP®', t2: 'Microeconomics', hand: 'every curve, every area' },
   aphug: { t1: 'AP® Human', t2: 'Geography', hand: 'every model, every scale' },
   genetics: { t1: 'College', t2: 'Genetics', hand: 'work every cross yourself' },
+  cellbiology: { t1: 'College', t2: 'Cell and Molecular Biology', hand: 'every experiment tells a story' },
+  microbiology: { t1: 'College', t2: 'Microbiology', hand: 'meet the unseen majority' },
   biochemistry: { t1: 'College', t2: 'Biochemistry', hand: 'follow every electron' },
 };
 

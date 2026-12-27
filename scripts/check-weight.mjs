@@ -656,6 +656,8 @@ const SHELL_BUDGETS = [
      GenCalc (gen-calc.js) and the expression parser (gen-expr.js). Pedigrees are drawn at build time, so
      gen-pedigree.js is not shell. GEN_SHELL above, measured at Phase 0. */
   ['genetics', GEN_SHELL],
+  ['cellbiology', GEN_SHELL],
+  ['microbiology', GEN_SHELL],
   ['biochemistry', GEN_SHELL],
 ];
 
@@ -1019,16 +1021,28 @@ const BUDGETS = [
   ['human-geography/models.html', 27.5],
   ['human-geography/justify.html', 5],
   ['genetics/index.html', 8.5], // as environmental-science/index.html
+  ['cellbiology/index.html', 8.5], // as environmental-science/index.html
+  ['microbiology/index.html', 8.5], // as environmental-science/index.html
   ['biochemistry/index.html', 8.5], // as environmental-science/index.html
   ['genetics/practice.html', 3.8],
+  ['cellbiology/practice.html', 3.8],
+  ['microbiology/practice.html', 3.8],
   ['biochemistry/practice.html', 3.8],
   ['genetics/exams.html', 3],
+  ['cellbiology/exams.html', 3],
+  ['microbiology/exams.html', 3],
   ['biochemistry/exams.html', 3],
   ['genetics/frq.html', 3],
+  ['cellbiology/frq.html', 3],
+  ['microbiology/frq.html', 3],
   ['biochemistry/frq.html', 3],
   ['genetics/glossary.html', 30],
+  ['cellbiology/glossary.html', 30],
+  ['microbiology/glossary.html', 30],
   ['biochemistry/glossary.html', 30],
   ['genetics/tools.html', 5],
+  ['cellbiology/tools.html', 5],
+  ['microbiology/tools.html', 5],
   ['biochemistry/tools.html', 5],
 
   // The privacy policy: the page that has to load well for somebody who has

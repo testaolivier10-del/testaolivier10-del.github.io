@@ -100,6 +100,10 @@
     blurb: 'A college genetics course, free to start: lessons from scratch, free notes, and crosses, pedigrees and probability worked by hand.' };
   COURSES.biochemistry = { name: 'Biochemistry', home: '/biochemistry/', dash: '/biochemistry/dashboard.html', path: '/assets/path/biochemistry.json',
     blurb: 'A full college biochemistry course, each topic taught from scratch before it is used: buffers, proteins, enzymes, bioenergetics and every major pathway.' };
+  COURSES.microbiology = { name: 'Microbiology', home: '/microbiology/', dash: '/microbiology/dashboard.html', path: '/assets/path/microbiology.json',
+    blurb: 'A full college microbiology course, each topic taught from scratch before it is used: cells, viruses, growth, control, genetics, immunity and disease.' };
+  COURSES.cellbiology = { name: 'Cell and Molecular Biology', home: '/cellbiology/', dash: '/cellbiology/dashboard.html', path: '/assets/path/cellbiology.json',
+    blurb: 'A full college cell and molecular biology course, each topic taught from scratch before it is used, with the experiments behind the ideas.' };
   var PATHS = {};
 
   function esc(s){

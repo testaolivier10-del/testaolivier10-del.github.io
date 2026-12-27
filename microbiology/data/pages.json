@@ -1,0 +1,87 @@
+{
+ "about": "The Microbiology app pages (docs/microbiology-spec.md). Free or Premium is set here and only here. tools[] stays empty until the tools are built.",
+ "apps": [
+  {
+   "slug": "practice",
+   "premium": "question-bank",
+   "section": "practice",
+   "h1": "Practice",
+   "title": "Practice questions",
+   "desc": "Microbiology practice by chapter, topic or skill: lab results, counts, case studies and data sets, with every answer explained and every number checked.",
+   "card": "Drill a chapter, a topic or a skill, with lab results and case studies.",
+   "script": "pages/practice.js",
+   "css": "pages/pages.css"
+  },
+  {
+   "slug": "exams",
+   "premium": "exams",
+   "section": "exams",
+   "h1": "Exams",
+   "title": "Exams",
+   "desc": "Microbiology chapter tests, midterms over the chapters you pick and a 50 question cumulative final, drawn fresh each time and timed.",
+   "card": "Chapter tests, midterms and a cumulative final, new questions each time.",
+   "script": "pages/exams.js",
+   "css": "pages/pages.css"
+  },
+  {
+   "slug": "frq",
+   "premium": "exams",
+   "section": "exams",
+   "h1": "Written problems",
+   "title": "Written problems",
+   "desc": "Microbiology problems in several parts, from plate counts to case studies, each with a point by point rubric, a full answer and a check for your numbers.",
+   "card": "Problems in several parts, scored with a rubric.",
+   "script": "pages/frq.js",
+   "css": [
+    "pages/pages.css",
+    "../../assets/course/reading.css"
+   ]
+  },
+  {
+   "slug": "flashcards",
+   "section": "practice",
+   "h1": "Flashcards",
+   "title": "Flashcards",
+   "desc": "Spaced repetition microbiology flashcards built from the glossary and the topic summaries, by chapter and topic.",
+   "card": "Spaced cards from the glossary and the topic summaries.",
+   "script": "pages/flashcards.js",
+   "css": "pages/pages.css"
+  },
+  {
+   "slug": "tools",
+   "section": "tools",
+   "h1": "Tools",
+   "title": "Tools",
+   "desc": "Interactive microbiology tools, each built around one idea that is hard to picture, with problems to check yourself.",
+   "card": "See the hard ideas move.",
+   "script": "pages/tools.js",
+   "css": [
+    "pages/pages.css",
+    "../../assets/course/reading.css"
+   ]
+  },
+  {
+   "slug": "dashboard",
+   "section": "dashboard",
+   "siteScripts": [
+    "exam-date.js"
+   ],
+   "h1": "Progress",
+   "title": "Progress",
+   "desc": "Your microbiology mastery by chapter, topic and skill, with every miss linked to the lesson that teaches it.",
+   "card": "Mastery by chapter, topic and skill.",
+   "script": "pages/dashboard.js",
+   "css": "pages/pages.css"
+  },
+  {
+   "slug": "search",
+   "section": "",
+   "h1": "Search",
+   "title": "Search the course",
+   "desc": "Search every microbiology lesson, notes page, glossary term and tool in the course.",
+   "script": "pages/search.js",
+   "css": "pages/pages.css"
+  }
+ ],
+ "tools": []
+}

@@ -24,6 +24,8 @@ const COURSES = {
   apmicro: 'AP® Microeconomics',
   aphug: 'AP® Human Geography',
   genetics: 'Genetics',
+  cellbiology: 'Cell and Molecular Biology',
+  microbiology: 'Microbiology',
   biochemistry: 'Biochemistry',
   apcalcbc: 'AP® Calculus BC',
 };

@@ -21,6 +21,32 @@ COURSES = {
          'In a buffer problem, let strong acid or base react in moles first, then use the Henderson-Hasselbalch equation, and check the direction against the pKa.',
          'For a pathway, name the enzyme, the substrate and the product, and say where electrons, carbons and phosphate go. Say which steps are regulated and by what.',
          'Do not give medical, diet or drug advice about a real person; explain the concept and suggest a doctor or pharmacist.']),
+ 'microbiology': dict(name='Microbiology', px='mbi', G='Mbi', order=18, short='Micro', aliases=['microbio', 'mbi'],
+  ink='#2B6A2F', tint='#EAF5E6', dink='#B5E3AE', dtint='rgba(140,210,130,0.12)', bg='#163B22', ac='#B8F06A',
+  hand='meet the unseen majority', h1b='one microbe at a time.', first='What microbes are',
+  ranks=['Slide Smearer', 'Stain Reader', 'Colony Counter', 'Culture Keeper', 'Microbe Hunter', 'Outbreak Tracer', 'Microbiology Legend'],
+  lede='A full college microbiology course, each topic taught from scratch before it is used: cells, viruses, growth, control, genetics, immunity and disease.',
+  covers='the microbial world, bacterial and archaeal cells, eukaryotic microbes, viruses, metabolism, growth, control, antimicrobial drugs, genetics, ecology, epidemiology, immunity, and infections by body system.',
+  drill='Drill a chapter, a topic or a skill, with lab results, counts and case studies. 15 a day are free.',
+  ask=['How do gram-positive and gram-negative walls differ?', 'How do I calculate generation time?', 'What is the difference between selective and differential media?', 'How do bacteria become resistant to antibiotics?'],
+  greet='explain a process or work a count step by step',
+  rules=['Keep bacteria, archaea, fungi, protozoa and viruses apart, and say which one a claim is about. Write genus and species names correctly.',
+         'For a growth or dilution problem, show the exponents and the units step by step.',
+         'Teach disease at the level of a general college course: what the microbe is, how it spreads, how it is recognized, treated and prevented. Never explain how to grow, enhance, stabilize or spread a dangerous agent.',
+         'Do not diagnose or give treatment advice for a real person; suggest a doctor or pharmacist.']),
+ 'cellbiology': dict(name='Cell and Molecular Biology', px='cel', G='Cel', order=19, short='Cell Biology', aliases=['cell-biology', 'molecular-biology', 'cellbio', 'cel'],
+  ink='#1F5B8F', tint='#E6F1FA', dink='#A9D3F5', dtint='rgba(120,180,235,0.12)', bg='#0F2F55', ac='#7FE0E8',
+  hand='every experiment tells a story', h1b='one experiment at a time.', first='Prokaryotic and eukaryotic cells',
+  ranks=['Cell Spotter', 'Pipette Holder', 'Gel Reader', 'Pathway Tracer', 'Protein Tracker', 'Experiment Designer', 'Cell Biology Legend'],
+  lede='A full college cell and molecular biology course, each topic taught from scratch before it is used, with the experiments behind the ideas.',
+  covers='cells and methods, molecules, chromatin, DNA replication, transcription, translation, gene control, molecular techniques, membranes, protein sorting, vesicle traffic, energy organelles, the cytoskeleton, signaling, the cell cycle, and cells in tissues and cancer.',
+  drill='Drill a chapter, a topic or a skill, with gels, graphs and experiments to read. 15 a day are free.',
+  ask=['How does a protein get to the right part of the cell?', 'How do I read a Western blot?', 'What do cyclins and CDKs do?', 'How do I order a signaling pathway from mutants?'],
+  greet='explain a process or an experiment step by step',
+  rules=['When an experiment comes up, say what was changed, what was measured, what the control shows and what the result does and does not prove.',
+         'Keep necessary and sufficient apart, and correlation and cause.',
+         'Keep gene names and protein names apart, and say which compartment and which side of a membrane a step happens on.',
+         'Do not give medical advice about a real person; explain the concept and suggest a doctor.']),
 }
 key = sys.argv[1]; c = COURSES[key]; N, px, G = c['name'], c['px'], c['G']
 edits = collections.OrderedDict()
@@ -115,7 +141,7 @@ for p in ['scripts/lib/r3-reading.mjs', 'scripts/lib/videos.mjs']:
 line_after('scripts/vault/rules.mjs', r"^  genetics: 'genetics'")
 s = load('scripts/lib/practice-panel.mjs')
 block_after('scripts/lib/practice-panel.mjs', "  if (key === 'genetics') return {", "  };\n", swap)
-sub('scripts/build-paths.mjs', "c.key === 'genetics' ? buildGenetics(c)", f"c.key === 'genetics' || c.key === '{key}' ? buildCollege(c)") if 'buildGenetics' in load('scripts/build-paths.mjs') else sub('scripts/build-paths.mjs', "? buildCollege(c)", f"|| c.key === '{key}' ? buildCollege(c)")
+sub('scripts/build-paths.mjs', "c.key === 'genetics' ? buildGenetics(c)", f"c.key === 'genetics' || c.key === '{key}' ? buildCollege(c)") if 'buildGenetics' in load('scripts/build-paths.mjs') else sub('scripts/build-paths.mjs', " ? buildCollege(c)", f" || c.key === '{key}' ? buildCollege(c)")
 s = load('scripts/build-paths.mjs')
 if 'function buildGenetics' in s:
     a = s.index('function buildGenetics(c) {'); b = s.index('\n}\n', a)
@@ -128,9 +154,9 @@ sub('scripts/build-og-images.mjs', "\n];\n// ONLY=", f"\n  {{\n    out: '{key}/a
 line_after('scripts/build-og-tags.mjs', r"if \(file\.startsWith\('genetics/'\)\)")
 for p in ['scripts/build-og-tags.mjs', 'scripts/build-sitemap.mjs', 'scripts/check-console.mjs']:
     sub(p, "!full.endsWith(join('genetics', 'data'))", f"!full.endsWith(join('genetics', 'data')) && !full.endsWith(join('{key}', 'data'))")
-s = load('scripts/check-site.mjs'); edits['scripts/check-site.mjs'] = s.replace("'genetics/data'", f"'genetics/data', '{key}/data'").replace("'human-geography', 'genetics']", f"'human-geography', 'genetics', '{key}']").replace("rel.startsWith('genetics/')", f"rel.startsWith('genetics/') || rel.startsWith('{key}/')")
+s = load('scripts/check-site.mjs'); edits['scripts/check-site.mjs'] = s.replace("'genetics/data'", f"'genetics/data', '{key}/data'").replace("'human-geography', 'genetics'", f"'human-geography', 'genetics', '{key}'").replace("rel.startsWith('genetics/')", f"rel.startsWith('genetics/') || rel.startsWith('{key}/')")
 s = load('scripts/build-sitemap.mjs'); edits['scripts/build-sitemap.mjs'] = re.sub(r'\|genetics(?=[\\)|])', f'|genetics|{key}', s)
-sub('scripts/check-overlap.mjs', "'genetics']", f"'genetics', '{key}']")
+sub('scripts/check-overlap.mjs', "'genetics'", f"'genetics', '{key}'")
 line_after('scripts/check-weight.mjs', r"^  \['genetics', GEN_SHELL\]")
 for f in ['index', 'practice', 'exams', 'frq', 'glossary', 'tools']: line_after('scripts/check-weight.mjs', rf"^  \['genetics/{f}\.html'")
 hold = json.load(open('scripts/sitemap-hold.json'))

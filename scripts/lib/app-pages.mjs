@@ -54,10 +54,16 @@ export const APP_STATE_PAGES = [
   'human-geography/review.html',
   'human-geography/search.html',
   'genetics/dashboard.html',
+  'cellbiology/dashboard.html',
+  'microbiology/dashboard.html',
   'biochemistry/dashboard.html',
   'genetics/review.html',
+  'cellbiology/review.html',
+  'microbiology/review.html',
   'biochemistry/review.html',
   'genetics/search.html',
+  'cellbiology/search.html',
+  'microbiology/search.html',
   'biochemistry/search.html',
   // The guided study path (docs/guided-path.md): one per course, the student's own path.
   'nremt/path.html',
@@ -76,6 +82,8 @@ export const APP_STATE_PAGES = [
   'microeconomics/path.html',
   'human-geography/path.html',
   'genetics/path.html',
+  'cellbiology/path.html',
+  'microbiology/path.html',
   'biochemistry/path.html',
 ];
 

@@ -222,6 +222,20 @@ const CARDS = [
     title: 'College biochemistry, one reaction at a time',
     sub: 'A full college biochemistry course, each topic taught from scratch before it is used: buffers, proteins, enzymes, bioenergetics and every major pathway.',
   },
+  {
+    out: 'microbiology/assets/og-image.png',
+    badge: 'Free notes',
+    brand: 'LevlPrep',
+    title: 'College microbiology, one microbe at a time',
+    sub: 'A full college microbiology course, each topic taught from scratch before it is used: cells, viruses, growth, control, genetics, immunity and disease.',
+  },
+  {
+    out: 'cellbiology/assets/og-image.png',
+    badge: 'Free notes',
+    brand: 'LevlPrep',
+    title: 'College cell and molecular biology, one experiment at a time',
+    sub: 'A full college cell and molecular biology course, each topic taught from scratch before it is used, with the experiments behind the ideas.',
+  },
 ];
 // ONLY=<out path> renders just that card (adding a course need not re-render the others).
 if (process.env.ONLY) CARDS.splice(0, CARDS.length, ...CARDS.filter((c) => c.out === process.env.ONLY));

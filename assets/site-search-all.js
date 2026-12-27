@@ -41,6 +41,8 @@
     { key: 'aphug', searchLabel: 'Human Geography', name: 'AP® Human Geography', dir: 'human-geography', aliases: ['human-geography', 'geography', 'humangeo', 'hug'], status: 'live' },
     { key: 'genetics', searchLabel: 'Genetics', name: 'Genetics', dir: 'genetics', aliases: ['genetic', 'gen'], status: 'live' },
     { key: 'biochemistry', searchLabel: 'Biochemistry', name: 'Biochemistry', dir: 'biochemistry', aliases: ['biochem', 'bch'], status: 'hidden' },
+    { key: 'microbiology', searchLabel: 'Microbiology', name: 'Microbiology', dir: 'microbiology', aliases: ['microbio', 'mbi'], status: 'hidden' },
+    { key: 'cellbiology', searchLabel: 'Cell and Molecular Biology', name: 'Cell and Molecular Biology', dir: 'cellbiology', aliases: ['cell-biology', 'molecular-biology', 'cellbio', 'cel'], status: 'hidden' },
   ];
   // courses:end
   var COURSES = COURSE_LIST.filter(function (c) { return c.status !== 'hidden'; }).map(function (c) {
@@ -1100,6 +1102,96 @@
                 if (/^H[23]$/.test(el.tagName)) { heading = text; hid = el.id || ''; return; }
                 if (text.length < 30) return;
                 out.push({ course: 'genetics', kind: 'Notes', file: href + (hid ? '#' + hid : ''), frag: true,
+                  heading: heading === n.title ? n.title : n.title + ' — ' + heading, text: text });
+              });
+              return out;
+            }).catch(function () { return []; });
+          })).then(function (all) { return [].concat.apply([], all); });
+        });
+      }],
+    ],
+    // Cell and Molecular Biology: the same, from scripts/build-cellbiology.mjs (empty until a chapter is published; the course is hidden).
+    cellbiology: [
+      ['lessons', function () {
+        return loadScript('cellbiology/assets/cel-curriculum.js').then(function () {
+          return apbioStructureChunks(window.CelCurriculum, 'cellbiology', 'cellbiology');
+        });
+      }],
+      ['glossary', function () {
+        return loadScript('cellbiology/assets/cel-math.js').catch(function () {}).then(function () {
+          return getJson('cellbiology/assets/glossary.json');
+        }).then(function (g) {
+          return glossaryChunks('cellbiology', termsFromJson(g), function (x) { return { file: 'glossary.html#t-' + x.id }; });
+        });
+      }],
+      ['notes', function () {
+        return loadScript('cellbiology/assets/cel-math.js').catch(function () {}).then(function () {
+          return getJson('cellbiology/assets/notes-index.json');
+        }).then(function (list) {
+          return Promise.all(list.map(function (n) {
+            var id = String(n.file).replace(/^.*[/]notes[/]/, '').replace(/\.html$/, '');
+            var href = 'cellbiology/notes/' + id + '.html';
+            return getText(href).then(function (html) {
+              var doc = parseHtml(html);
+              var root = doc.querySelector('.cel-prose') || doc.querySelector('main') || doc.body;
+              root.querySelectorAll('.cel-crumb,.cel-onward,.cel-share,.cel-foot').forEach(function (x) { x.remove(); });
+              // Each formula as plain text, not its MathML symbols plus the TeX kept in its annotation.
+              root.querySelectorAll('math').forEach(function (m) { m.replaceWith(doc.createTextNode(mathText(m.outerHTML))); });
+              root.normalize();
+              var out = [];
+              var heading = n.title;
+              var hid = '';
+              root.querySelectorAll('h2,h3,p,li,td,th,dd,figcaption').forEach(function (el) {
+                var text = (el.textContent || '').replace(/\s+/g, ' ').trim().replace(/ ([.,;:])/g, '$1');
+                if (!text) return;
+                if (/^H[23]$/.test(el.tagName)) { heading = text; hid = el.id || ''; return; }
+                if (text.length < 30) return;
+                out.push({ course: 'cellbiology', kind: 'Notes', file: href + (hid ? '#' + hid : ''), frag: true,
+                  heading: heading === n.title ? n.title : n.title + ' — ' + heading, text: text });
+              });
+              return out;
+            }).catch(function () { return []; });
+          })).then(function (all) { return [].concat.apply([], all); });
+        });
+      }],
+    ],
+    // Microbiology: the same, from scripts/build-microbiology.mjs (empty until a chapter is published; the course is hidden).
+    microbiology: [
+      ['lessons', function () {
+        return loadScript('microbiology/assets/mbi-curriculum.js').then(function () {
+          return apbioStructureChunks(window.MbiCurriculum, 'microbiology', 'microbiology');
+        });
+      }],
+      ['glossary', function () {
+        return loadScript('microbiology/assets/mbi-math.js').catch(function () {}).then(function () {
+          return getJson('microbiology/assets/glossary.json');
+        }).then(function (g) {
+          return glossaryChunks('microbiology', termsFromJson(g), function (x) { return { file: 'glossary.html#t-' + x.id }; });
+        });
+      }],
+      ['notes', function () {
+        return loadScript('microbiology/assets/mbi-math.js').catch(function () {}).then(function () {
+          return getJson('microbiology/assets/notes-index.json');
+        }).then(function (list) {
+          return Promise.all(list.map(function (n) {
+            var id = String(n.file).replace(/^.*[/]notes[/]/, '').replace(/\.html$/, '');
+            var href = 'microbiology/notes/' + id + '.html';
+            return getText(href).then(function (html) {
+              var doc = parseHtml(html);
+              var root = doc.querySelector('.mbi-prose') || doc.querySelector('main') || doc.body;
+              root.querySelectorAll('.mbi-crumb,.mbi-onward,.mbi-share,.mbi-foot').forEach(function (x) { x.remove(); });
+              // Each formula as plain text, not its MathML symbols plus the TeX kept in its annotation.
+              root.querySelectorAll('math').forEach(function (m) { m.replaceWith(doc.createTextNode(mathText(m.outerHTML))); });
+              root.normalize();
+              var out = [];
+              var heading = n.title;
+              var hid = '';
+              root.querySelectorAll('h2,h3,p,li,td,th,dd,figcaption').forEach(function (el) {
+                var text = (el.textContent || '').replace(/\s+/g, ' ').trim().replace(/ ([.,;:])/g, '$1');
+                if (!text) return;
+                if (/^H[23]$/.test(el.tagName)) { heading = text; hid = el.id || ''; return; }
+                if (text.length < 30) return;
+                out.push({ course: 'microbiology', kind: 'Notes', file: href + (hid ? '#' + hid : ''), frag: true,
                   heading: heading === n.title ? n.title : n.title + ' — ' + heading, text: text });
               });
               return out;

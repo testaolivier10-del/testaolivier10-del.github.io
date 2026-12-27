@@ -1,0 +1,497 @@
+/* Microbiology course styles, on top of assets/theme.css. Forked from the
+   Environmental Science stylesheet (docs/microbiology-spec.md decision 1): the same visual language
+   tokens (Okabe–Ito based, colorblind-safe, light and dark), page shell,
+   stepped lesson, textbook frame and question styles, renamed mbi-*, plus
+   what this course adds: stimulus panels and sets, numeric answers, charts,
+   unit pages, the printable unit sheet and the course home.
+
+   The course color: slate mauve on every page (body.mbi; docs/microbiology-spec.md decision 5, provisional), the
+   same values as body[data-course="microbiology"] in assets/theme.css and IDENTITY.accent in
+   scripts/lib/microbiology-build.mjs. A greyed violet, the only low-chroma accent of the sixteen, so it sits clear of
+   Organic Chemistry's indigo, Calculus BC's violet and Statistics' plum. Contrast is in the theme.css comment.
+   Then the math layer: formulas (MathML from mbi-math.js), data figures (mbi-plot.js), pedigrees
+   (mbi-pedigree.js), typed setups and numbers. */
+body.mbi{--ctint:#EAF5E6;--cink:#2B6A2F;}
+:root[data-theme="dark"] body.mbi{--ctint:rgba(140,210,130,0.12);--cink:#B5E3AE;}
+
+/* ============================================================ 0. Math */
+/* Formulas: MathML, in a math font where the device has one. Display
+   formulas scroll sideways on a phone rather than overflow the page. */
+math.mbi-m{font-family:"STIX Two Math","Cambria Math","Latin Modern Math","STIXGeneral",math,serif;font-size:1.08em;}
+math.mbi-m[display="block"]{display:block math;margin:.6em 0;overflow-x:auto;overflow-y:hidden;max-width:100%;padding:2px 0;}
+math.mbi-m mtext{font-family:var(--font-body,inherit);}
+.mbi-q-calc{display:inline-block;margin-right:6px;padding:1px 8px;border-radius:999px;background:var(--ctint);color:var(--cink);font:800 12px var(--font-ui);letter-spacing:.02em;vertical-align:2px;}
+/* Plots (mbi-plot.js): Okabe-Ito based series, lighter in dark mode;
+   open points are hollow. Color is never the only cue: curves carry labels. */
+.mbi-plot-wrap{overflow-x:auto;max-width:100%;}
+.mbi-plot{display:block;max-width:100%;height:auto;margin:0 auto;font:600 12px var(--font-ui);}
+.mbi-plot text{fill:var(--ink-2,var(--ink));}
+.mbi-plot .mbi-plot-axlabel,.mbi-plot .mbi-plot-label{font-weight:800;fill:var(--ink);}
+.mbi-plot-grid line{stroke:var(--line);stroke-width:1;}
+.mbi-plot-axis line{stroke:var(--ink);stroke-width:1.3;}
+.mbi-plot-curve{fill:none;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round;}
+.mbi-plot-curve.is-dashed,.mbi-plot-line.is-dashed{stroke-dasharray:6 5;}
+.mbi-plot-line{stroke-width:1.8;}
+.mbi-plot-asym{stroke:var(--ink-3,#777);stroke-width:1.3;stroke-dasharray:4 4;}
+.mbi-plot-field line{stroke:var(--ink-2,#555);stroke-width:1.3;stroke-linecap:round;}
+.mbi-plot-shade{fill:var(--cink);fill-opacity:.16;}
+.mbi-plot-pt{stroke-width:2;}
+.mbi-plot-pt.is-open{fill:var(--white,#fff);}
+/* Data figures: bars, pyramid halves, the legend's swatches. */
+.mbi-plot-bar{fill:currentColor;fill-opacity:.22;stroke-width:1.4;}
+.mbi-plot-bar.is-box{fill-opacity:.12;}
+.mbi-plot-bar.is-shaded{fill-opacity:.6;}
+.mbi-plot-legend text{font:700 12px var(--font-ui);fill:var(--ink);}
+.mbi-plot .mbi-plot-legend .mbi-plot-bar{fill-opacity:.5;}
+.mbi-plot text.mbi-plot-pylabel{font-weight:800;paint-order:stroke;stroke:var(--white,#fff);stroke-width:3px;}
+.mbi-plot .s1{stroke:#574A5E;color:#574A5E;} .mbi-plot .s2{stroke:#0072B2;color:#0072B2;} .mbi-plot .s3{stroke:#009E73;color:#009E73;}
+.mbi-plot .s4{stroke:#D55E00;color:#D55E00;} .mbi-plot .s5{stroke:#7A4F9E;color:#7A4F9E;}
+.mbi-plot .mbi-plot-pt.s1:not(.is-open){fill:#574A5E;} .mbi-plot .mbi-plot-pt.s2:not(.is-open){fill:#0072B2;} .mbi-plot .mbi-plot-pt.s3:not(.is-open){fill:#009E73;}
+.mbi-plot .mbi-plot-pt.s4:not(.is-open){fill:#D55E00;} .mbi-plot .mbi-plot-pt.s5:not(.is-open){fill:#7A4F9E;}
+.mbi-plot text.s1{fill:#574A5E;stroke:none;} .mbi-plot text.s2{fill:#0072B2;stroke:none;} .mbi-plot text.s3{fill:#00805C;stroke:none;}
+:root[data-theme="dark"] .mbi-plot .s1{stroke:#DDCFE4;color:#DDCFE4;} :root[data-theme="dark"] .mbi-plot .s2{stroke:#6BB4E8;color:#6BB4E8;}
+:root[data-theme="dark"] .mbi-plot .s3{stroke:#52CFA6;color:#52CFA6;} :root[data-theme="dark"] .mbi-plot .s4{stroke:#F29A5C;color:#F29A5C;}
+:root[data-theme="dark"] .mbi-plot .s5{stroke:#C3A3E0;color:#C3A3E0;}
+:root[data-theme="dark"] .mbi-plot .mbi-plot-pt.s1:not(.is-open){fill:#DDCFE4;} :root[data-theme="dark"] .mbi-plot .mbi-plot-pt.s2:not(.is-open){fill:#6BB4E8;}
+:root[data-theme="dark"] .mbi-plot text.s1{fill:#DDCFE4;} :root[data-theme="dark"] .mbi-plot text.s2{fill:#6BB4E8;} :root[data-theme="dark"] .mbi-plot text.s3{fill:#52CFA6;}
+/* Series strokes are for paths, lines and points: a label in a series colour keeps a plain glyph. */
+.mbi-plot text.s4,.mbi-plot text.s5,:root[data-theme="dark"] .mbi-plot text.s1,:root[data-theme="dark"] .mbi-plot text.s2,:root[data-theme="dark"] .mbi-plot text.s3,:root[data-theme="dark"] .mbi-plot text.s4,:root[data-theme="dark"] .mbi-plot text.s5{stroke:none;}
+/* A typed expression: the box, its left-hand side and the live preview. */
+.mbi-expr{display:grid;gap:6px;}
+.mbi-expr label{font:800 14px var(--font-ui);}
+.mbi-expr-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.mbi-expr-row input{flex:1 1 220px;min-height:44px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--white);color:var(--ink);font:600 18px var(--font-ui);}
+.mbi-expr-row input:focus-visible{outline:3px solid var(--cink);outline-offset:1px;}
+.mbi-expr-lhs{font-size:18px;white-space:nowrap;}
+.mbi-expr-preview{min-height:2.2em;padding:6px 10px;border-radius:10px;background:var(--ctint);color:var(--ink);overflow-x:auto;}
+.mbi-expr-preview:empty{min-height:0;padding:0;background:none;} /* collapsed, not display:none: it stays a live region */
+.mbi-expr-err{color:var(--bad-text,#A0291E);font:700 14px var(--font-ui);}
+
+
+/* ============================================================ 1. Visual language */
+:root{
+  --mbi-o2:#D55E00;        /* oxygenated blood: vermillion */
+  --mbi-o2-fill:#F6D2BD;
+  --mbi-deo2:#0072B2;      /* deoxygenated blood: blue */
+  --mbi-deo2-fill:#C3DDF0;
+  --mbi-symp:#CC79A7;      /* sympathetic: reddish purple */
+  --mbi-symp-fill:#F1DAE7;
+  --mbi-para:#009E73;      /* parasympathetic: bluish green */
+  --mbi-para-fill:#C4E8DC;
+  --mbi-aff:#E69F00;       /* afferent (toward the control center): orange */
+  --mbi-aff-fill:#F8E3B8;
+  --mbi-eff:#56B4E9;       /* efferent (away from it): sky blue */
+  --mbi-eff-fill:#D2EAF8;
+  --mbi-hi:#8E3B2E;        /* the high side of a gradient */
+  --mbi-hi-fill:#EFD5CF;
+  --mbi-lo:#5B6B8C;        /* the low side */
+  --mbi-lo-fill:#E1E6F0;
+  --mbi-memb:#6B5E3C;      /* membranes */
+  --mbi-shape:#5D6B69;     /* neutral structure */
+  --mbi-shape-fill:#EEF2F1;
+  --mbi-causes:#1F2A28;    /* "causes" arrows */
+  --mbi-flows:#1F2A28;     /* "flows to" arrows */
+  --mbi-mask:#FFF7E6;
+}
+:root[data-theme="dark"]{
+  --mbi-o2:#FF9A5C;  --mbi-o2-fill:rgba(213,94,0,0.28);
+  --mbi-deo2:#6CB8EC; --mbi-deo2-fill:rgba(0,114,178,0.30);
+  --mbi-symp:#E7A5CA; --mbi-symp-fill:rgba(204,121,167,0.26);
+  --mbi-para:#4FD1AA; --mbi-para-fill:rgba(0,158,115,0.26);
+  --mbi-aff:#F3C04F;  --mbi-aff-fill:rgba(230,159,0,0.26);
+  --mbi-eff:#8FD0F5;  --mbi-eff-fill:rgba(86,180,233,0.24);
+  --mbi-hi:#F0A08F;   --mbi-hi-fill:rgba(142,59,46,0.34);
+  --mbi-lo:#AEBBD6;   --mbi-lo-fill:rgba(91,107,140,0.30);
+  --mbi-memb:#D8C58F;
+  --mbi-shape:#B7C4C1; --mbi-shape-fill:rgba(183,196,193,0.10);
+  --mbi-causes:#E6EEEC; --mbi-flows:#E6EEEC;
+  --mbi-mask:#2B3432;
+}
+
+/* SVG vocabulary. Fill classes color a shape; add .line for a stroke only. */
+.mbi-fig svg, svg.mbi-svg{max-width:100%;height:auto;overflow:visible;}
+/* Inline stimulus drawings (particle views) carry a fixed width; they shrink to the column on a phone. */
+.mbi-stim-html svg{max-width:100%;height:auto;}
+.mbi-fig .shape{fill:var(--mbi-shape-fill);stroke:var(--mbi-shape);stroke-width:2;}
+.mbi-fig .o2{fill:var(--mbi-o2-fill);stroke:var(--mbi-o2);stroke-width:2;}
+.mbi-fig .deo2{fill:var(--mbi-deo2-fill);stroke:var(--mbi-deo2);stroke-width:2;}
+.mbi-fig .symp{fill:var(--mbi-symp-fill);stroke:var(--mbi-symp);stroke-width:2;}
+.mbi-fig .para{fill:var(--mbi-para-fill);stroke:var(--mbi-para);stroke-width:2;}
+.mbi-fig .aff{fill:var(--mbi-aff-fill);stroke:var(--mbi-aff);stroke-width:2;}
+.mbi-fig .eff{fill:var(--mbi-eff-fill);stroke:var(--mbi-eff);stroke-width:2;}
+.mbi-fig .hi{fill:var(--mbi-hi-fill);stroke:var(--mbi-hi);stroke-width:2;}
+.mbi-fig .lo{fill:var(--mbi-lo-fill);stroke:var(--mbi-lo);stroke-width:2;}
+.mbi-fig .memb{fill:none;stroke:var(--mbi-memb);stroke-width:3;}
+.mbi-fig .accent{fill:var(--ctint);stroke:var(--cink);stroke-width:2;}
+.mbi-fig .line{fill:none !important;}
+.mbi-fig .o2.line{stroke:var(--mbi-o2);} .mbi-fig .deo2.line{stroke:var(--mbi-deo2);}
+/* The two arrow kinds (spec section 6). "causes": solid, filled head.
+   "flows": dashed, open head. The heads are markers defined once per page by
+   mbi-core.js, so an author only writes class="causes" or class="flows". */
+.mbi-fig .causes{fill:none;stroke:var(--mbi-causes);stroke-width:2.5;marker-end:url(#mbi-head-causes);}
+.mbi-fig .flows{fill:none;stroke:var(--mbi-flows);stroke-width:2.2;stroke-dasharray:7 5;marker-end:url(#mbi-head-flows);}
+.mbi-fig .o2.flows{stroke:var(--mbi-o2);} .mbi-fig .deo2.flows{stroke:var(--mbi-deo2);}
+.mbi-fig .lbl{fill:var(--ink);font:800 16px var(--font-ui);}
+.mbi-fig .lbl-sm{fill:var(--muted);font:700 12px var(--font-ui);}
+.mbi-fig text{fill:var(--ink);font-family:var(--font-ui);}
+#mbi-defs{position:absolute;width:0;height:0;overflow:hidden;}
+
+/* ============================================================ 2. Page shell */
+.mbi-crumb{font:800 12px var(--font-ui);color:var(--muted);margin:18px 0 0;}
+.mbi-crumb a{color:var(--muted);text-decoration:none;}
+.mbi-crumb a:hover{color:var(--ink);text-decoration:underline;}
+.mbi-hero{padding-top:22px;}
+.mbi-hero h1{max-width:24ch;}
+.mbi-tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;}
+.mbi-tag{display:inline-block;padding:4px 11px;border-radius:999px;background:var(--ctint);color:var(--cink);font:800 12px var(--font-ui);text-decoration:none;}
+a.mbi-tag:hover{text-decoration:underline;}
+.mbi-part{margin:0 0 30px;max-width:760px;}
+.mbi-part h2{display:flex;align-items:baseline;gap:10px;font-size:20px;margin:0 0 12px;}
+.mbi-part p,.mbi-prose p,.mbi-prose li{font-weight:600;line-height:1.7;}
+.mbi-hint{color:var(--muted);font-size:14px;}
+.mbi-small{color:var(--muted);font:700 14px var(--font-ui);}
+.mbi-unbuilt{color:var(--muted);}
+.mbi-links{margin:0;padding-left:20px;}
+.mbi-links li{margin:4px 0;}
+.mbi-plain{margin:6px 0 14px;padding-left:20px;}
+.mbi-hook{background:var(--ctint);border-radius:var(--radius, 18px);padding:18px 22px;}
+
+/* The causal chain: numbered cause -> effect steps. */
+.mbi-chain{list-style:none;counter-reset:step;margin:0;padding:0;}
+.mbi-chain li{counter-increment:step;display:grid;grid-template-columns:32px 1fr;column-gap:12px;row-gap:4px;padding:12px 0;border-bottom:1px solid var(--line, rgba(0,0,0,0.08));}
+.mbi-chain li::before{content:counter(step);grid-row:1 / span 3;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--cink);color:var(--paper);font:900 14px var(--font-ui);}
+.mbi-chain .mbi-arrow{color:var(--cink);font-weight:900;}
+.mbi-chain .mbi-cause{font-weight:700;}
+.mbi-ideas{margin:0;padding-left:20px;}.mbi-ideas li{margin:0 0 10px;}
+.mbi-core-tags{display:flex;flex-wrap:wrap;gap:8px;}
+.mbi-core{display:inline-block;padding:6px 13px;border-radius:12px;background:var(--white);box-shadow:var(--lift-sm);font:800 14px var(--font-ui);color:var(--ink);text-decoration:none;}
+.mbi-misconception{border-left:4px solid var(--warn, #C98A1A);padding-left:16px;}
+.mbi-wrong b{color:var(--bad-text, #B3261E);}
+.mbi-right b{color:var(--good-text, #1B7B5B);}
+
+/* Figures and the lesson figure panel. */
+.mbi-figure{margin:18px 0 24px;}
+.mbi-figure figcaption{font:600 14px/1.5 var(--font-ui);color:var(--muted);margin-top:8px;}
+.mbi-credit{display:block;font-size:12px;margin-top:3px;}
+.mbi-figimg{position:relative;display:inline-block;max-width:100%;}
+.mbi-figimg img{display:block;max-width:100%;height:auto;border-radius:10px;background:#fff;}
+/* Trait colors are the content (white flowers, yellow peas), so a figure is never inverted or dimmed: in dark mode it
+   stays in its true colors on a light card. */
+:root[data-theme="dark"] .mbi-figimg img{background:#fff;}
+/* Room around the drawing, except where label masks are placed over it by percent. */
+:root[data-theme="dark"] .mbi-figimg:not(.has-masks) img{padding:10px;box-sizing:border-box;}
+.mbi-mask{position:absolute;border:0;padding:0;margin:0;background:transparent;cursor:default;color:transparent;border-radius:4px;}
+.mbi-mask span{position:absolute;left:-9999px;}
+.mbi-labels-hidden .mbi-mask{background:var(--mbi-mask);outline:2px solid var(--cink);cursor:pointer;}
+.mbi-labels-hidden .mbi-mask:focus-visible{outline:3px solid var(--accent);}
+.mbi-labels-hidden .mbi-mask.revealed{background:transparent;outline:2px dashed var(--good, #1B7B5B);}
+.mbi-toggle-labels{margin-top:4px;}
+
+/* Prose (notes pages). */
+.mbi-prose{max-width:760px;}
+.mbi-prose h2{font-size:26px;margin:34px 0 10px;}
+.mbi-prose h3{font-size:18px;margin:24px 0 8px;}
+.mbi-prose table.compare{width:100%;border-collapse:collapse;margin:18px 0;font:600 14px/1.5 var(--font-ui);display:block;overflow-x:auto;}
+.mbi-prose table.compare th,.mbi-prose table.compare td{padding:9px 11px;border-bottom:1px solid var(--line, rgba(0,0,0,0.1));text-align:left;vertical-align:top;}
+.mbi-prose table.compare thead th{background:var(--ctint);color:var(--cink);}
+.mbi-prose table.compare tbody th{font-weight:800;}
+.mbi-prose .worked{background:var(--white);box-shadow:var(--lift-sm);border-radius:14px;padding:14px 18px;margin:18px 0;}
+.mbi-prose .worked::before{content:'Worked example';display:block;font:900 12px var(--font-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--cink);margin-bottom:6px;}
+.going-further,.mbi-preview,.for-your-exam{border-radius:14px;padding:12px 16px;margin:18px 0;}
+.going-further{background:var(--paper-2, rgba(0,0,0,0.035));}
+.going-further::before{content:'Going further';display:block;font:900 12px var(--font-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
+.mbi-preview{border:2px dashed var(--cink);}
+.mbi-preview::before{content:'Preview';display:block;font:900 12px var(--font-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--cink);margin-bottom:4px;}
+.for-your-exam{background:var(--ctint);}
+.mbi-disclaimer{color:var(--muted);font:600 12px/1.5 var(--font-ui);max-width:760px;}
+.mbi-foot{padding:26px 0 40px;}
+.mbi-gate{margin:0 0 18px;}.mbi-gate .premium-card{margin:0;}.mbi-gate-notes{margin:8px 0 0;font:700 14px/1.5 var(--font-ui);}
+.mbi-accuracy-note{color:var(--muted);font:600 14px/1.5 var(--font-ui);max-width:760px;}
+.mbi-beta{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:var(--cink);color:var(--paper);font:900 12px var(--font-ui);letter-spacing:.08em;text-transform:uppercase;vertical-align:middle;}
+.mbi-q-credit{margin:4px 0 0;color:var(--muted);}
+
+/* ============================================================ Lesson layout (redesign)
+   A rail with the lesson's parts, a coral title card joined to a white card
+   and chip rows under it. Without JS every part shows in one scroll and the
+   rail links jump to them; mbi-lesson.js adds .mbi-stepped (one part a step). */
+.mbi-ls{display:grid;grid-template-columns:250px minmax(0,1fr);gap:0 clamp(24px,4vw,54px);align-items:start;}
+.mbi-ls-rail{position:sticky;top:calc(var(--site-header-h,112px) + 18px);display:flex;flex-direction:column;gap:14px;padding:22px 0 26px;max-height:calc(100vh - var(--site-header-h,112px) - 36px);overflow-y:auto;}
+.mbi-ls-main{min-width:0;}
+.mbi-ls-k{font:900 12px/1.5 var(--font-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0;}
+.mbi-ls-links{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:0;}
+.mbi-ls-links a{display:inline-flex;align-items:center;gap:6px;font:800 14px var(--font-ui);color:var(--ink);text-decoration:none;}
+.mbi-ls-links a:hover,.mbi-ls-chips a:hover{color:var(--cink);}
+.mbi-ls-prog{display:flex;align-items:center;gap:12px;}
+.mbi-ls-prog[hidden]{display:none;}
+.mbi-ls-track{flex:1;height:8px;border-radius:999px;background:var(--track);overflow:hidden;}
+.mbi-ls-fill{width:0;height:100%;background:var(--cink);border-radius:999px;transition:width .25s ease;}
+.mbi-ls-count{font:900 12px var(--font-mono);color:var(--muted);white-space:nowrap;}
+.mbi-ls-steps{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:2px;}
+.mbi-ls-steps a{display:flex;align-items:flex-start;gap:10px;padding:7px 8px;border-radius:9px;font:800 12px/1.35 var(--font-ui);color:var(--muted);text-decoration:none;}
+.mbi-ls-steps a:hover{background:var(--hover-tint);}
+.mbi-ls-steps .n{flex-shrink:0;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--surface2);font:900 12px var(--font-mono);margin-top:-2px;}
+.mbi-ls-steps .done a{color:var(--ink);}
+.mbi-ls-steps .current .n{background:var(--cink);color:var(--paper);}
+.mbi-ls-steps .done:not(.current) .n{background:var(--good-text);color:var(--white);font-size:0;}
+.mbi-ls-steps .done:not(.current) .n::after{content:"\2713";font:900 12px var(--font-ui);}
+.mbi-ls-hint{font:700 14px var(--font-ui);color:var(--muted);margin-left:auto;text-align:right;}
+.mbi-ls-hint:empty{display:none;}
+.mbi-ls-hint + .mbi-ls-go{margin-left:0;}
+.mbi-ls-go:disabled{opacity:.5;cursor:not-allowed;filter:none;}
+.mbi-free-first{margin:16px 0;padding:18px 20px;border-radius:var(--radius-lg);background:var(--white);border:var(--bw,2px) solid var(--line);}
+.mbi-free-first p{margin:0 0 12px;font-weight:700;color:var(--muted);}
+.mbi-ls-steps .current a{background:var(--ctint);color:var(--cink);}
+.mbi-ls-hero{margin-top:16px;padding:clamp(24px,4vw,44px) clamp(24px,4vw,44px) 26px;background:var(--ctint);border-radius:var(--radius-lg) var(--radius-lg) 0 0;}
+.mbi-ls-hero .eyebrow{color:var(--cink);}
+.mbi-ls-hero .mbi-tag{background:var(--white);}
+.mbi-ls-hero h1{margin:0 0 6px;max-width:20ch;}
+.mbi-ls-hero .lede{margin:0 0 14px;max-width:52ch;color:var(--muted);font-weight:700;}
+.mbi-ls-card{background:var(--white);border:var(--bw,2px) solid var(--line);border-radius:var(--radius-lg);margin-top:-2px;padding:clamp(20px,4vw,32px);box-shadow:var(--lift-lg);}
+.mbi-ls [id],.mbi-ls-card{scroll-margin-top:calc(var(--site-header-h,112px) + 12px);}
+/* on a phone the pinned Contents button sits under the header: a step lands below it, not behind it */
+@media (max-width:860px){.mbi-ls [id],.mbi-ls-card{scroll-margin-top:max(calc(env(safe-area-inset-top,0px) + 130px), calc(var(--site-header-h,59px) + 32px));}}
+.mbi-stepped .mbi-ls-card{min-height:360px;display:flex;flex-direction:column;}
+.mbi-ls-card .mbi-part{max-width:72ch;}
+.mbi-ls-card #figure{max-width:none;}
+.mbi-stepped .mbi-step{display:none;flex:1;margin:0;}
+.mbi-stepped .mbi-step.is-on{display:block;}
+.mbi-step .mbi-step-k{font:900 12px var(--font-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--cink);margin:0 0 6px;}
+.mbi-step h2{font:900 clamp(19px,3vw,24px) var(--font-ui);margin:0 0 14px;}
+.mbi-step h2:focus{outline:none;}
+.mbi-step-body > :first-child{margin-top:0;}
+.mbi-step-body > :last-child{margin-bottom:0;}
+.mbi-ls-actions{display:flex;align-items:center;gap:12px;margin-top:26px;}
+.mbi-ls-actions[hidden],.mbi-ls-actions [hidden]{display:none;}
+.mbi-ls-back{font:800 14px var(--font-ui);color:var(--muted);background:none;border:0;padding:10px 6px;cursor:pointer;}
+.mbi-ls-back:hover{color:var(--ink);}
+.mbi-ls-go{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font:900 16px var(--font-ui);color:var(--paper);background:var(--cink);padding:13px 24px;border-radius:var(--radius);border:0;cursor:pointer;text-decoration:none;box-shadow:var(--lift-sm);}
+.mbi-ls-go:hover{filter:brightness(1.07);color:var(--paper);}
+.mbi-ls-related{margin:22px 0 30px;display:flex;flex-direction:column;gap:10px;}
+.mbi-ls-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;}
+.mbi-ls-label{font:900 12px var(--font-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);min-width:74px;}
+.mbi-ls-chips{display:flex;flex-wrap:wrap;gap:6px;flex:1;min-width:0;}
+.mbi-ls-chips a,.mbi-ls-chips .mbi-unbuilt,.mbi-ls-chips summary{display:inline-block;color:var(--ink);background:var(--white);border:var(--bw,2px) solid var(--line);border-radius:var(--radius-sm);padding:6px 11px;font:700 12px var(--font-ui);text-decoration:none;}
+.mbi-ls-chips details{display:contents;}
+.mbi-ls-chips summary{cursor:pointer;color:var(--cink);list-style:none;}
+@media (prefers-reduced-motion:no-preference){.mbi-stepped .mbi-step.is-on{animation:mbi-step-in .25s ease both;}}
+@keyframes mbi-step-in{from{opacity:0;transform:translateY(6px);}}
+@media (max-width:900px){
+  .mbi-ls{display:block;}
+  .mbi-ls-rail{position:static;max-height:none;overflow:visible;padding:14px 0 0;gap:10px;}
+  .mbi-ls-links{flex-direction:row;flex-wrap:wrap;gap:6px 18px;}
+  .mbi-ls-steps{flex-direction:row;flex-wrap:wrap;gap:6px;}
+  .mbi-ls-steps a{padding:5px 9px 5px 5px;background:var(--white);box-shadow:var(--lift-sm);}
+  .mbi-stepped .mbi-ls-steps .t{display:none;}
+  .mbi-stepped .mbi-ls-steps .current .t{display:inline;}
+}
+@media (max-width:560px){.mbi-ls-label{min-width:0;flex-basis:100%;}}
+/* No JavaScript: the lesson reads as one scroll, every part shown, no step
+   controls (the stepped classes are in the markup for the first paint). */
+@media (scripting: none){.mbi-stepped .mbi-step{display:block;margin:0 0 28px;}.mbi-ls-prog,.mbi-ls-actions{display:none;}.mbi-stepped .mbi-ls-steps .t{display:inline;}}
+@media print{.mbi-ls{display:block;}.mbi-ls-rail,.mbi-ls-actions{display:none !important;}.mbi-stepped .mbi-step{display:block;}}
+
+/* Glossary terms in running text: underlined, with a definition on hover,
+   focus or tap (mbi-glossary.js). */
+.gl{text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:help;color:inherit;}
+a.gl{cursor:pointer;}
+
+/* Questions. */
+.mbi-qs{display:grid;gap:14px;}
+.mbi-q{background:var(--white);box-shadow:var(--lift-sm);border-radius:16px;padding:16px 18px;}
+.mbi-q-stem{margin:0 0 10px;font-weight:700;}
+.mbi-q-n{color:var(--cink);font-weight:900;}
+.mbi-opts{margin:0;padding-left:20px;}
+.mbi-opt-btns{display:grid;gap:8px;}
+.mbi-opt{display:block;width:100%;text-align:left;padding:11px 14px;border-radius:12px;border:2px solid var(--line, rgba(0,0,0,0.12));background:var(--paper);color:var(--ink);font:700 16px/1.45 var(--font-ui);cursor:pointer;}
+.mbi-opt:hover:not(:disabled):not([aria-disabled="true"]){border-color:var(--cink);}
+.mbi-opt[aria-disabled="true"]{cursor:default;}
+.mbi-opt[aria-checked="true"]{border-color:var(--cink);background:var(--ctint);}
+.mbi-opt.is-right{border-color:var(--good, #1B7B5B);background:var(--good-tint, rgba(27,123,91,0.1));}
+.mbi-opt.is-wrong{border-color:var(--bad, #B3261E);background:var(--bad-tint, rgba(179,38,30,0.08));}
+.mbi-opt .mbi-opt-why{display:block;font-weight:600;font-size:14px;color:var(--muted);margin-top:4px;}
+.mbi-q-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px;}
+.mbi-q-feedback{margin-top:12px;font-weight:600;line-height:1.6;}
+.mbi-q-feedback .mbi-verdict{font-weight:900;}
+.mbi-q-feedback .ok{color:var(--good-text, #1B7B5B);} .mbi-q-feedback .no{color:var(--bad-text, #B3261E);}
+.mbi-order{list-style:none;margin:0;padding:0;display:grid;gap:8px;}
+.mbi-order li{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:12px;border:2px solid var(--line, rgba(0,0,0,0.12));background:var(--paper);}
+.mbi-order li.pos-ok{border-color:var(--good, #1B7B5B);} .mbi-order li.pos-no{border-color:var(--bad, #B3261E);}
+.mbi-order .mbi-order-text{flex:1;font-weight:700;}
+.mbi-order button{min-width:34px;min-height:34px;border-radius:9px;border:0;background:var(--ctint);color:var(--cink);font:900 16px var(--font-ui);cursor:pointer;}
+.mbi-predict{width:100%;border-collapse:collapse;}
+.mbi-predict th,.mbi-predict td{padding:8px 6px;border-bottom:1px solid var(--line, rgba(0,0,0,0.1));text-align:left;}
+.mbi-predict .mbi-dir{display:flex;gap:6px;flex-wrap:wrap;}
+.mbi-predict .mbi-dir button{padding:6px 12px;border-radius:10px;border:2px solid var(--line, rgba(0,0,0,0.12));background:var(--paper);font:800 14px var(--font-ui);color:var(--ink);cursor:pointer;}
+.mbi-predict .mbi-dir button[aria-pressed="true"]{border-color:var(--cink);background:var(--ctint);}
+.mbi-predict tr.var-ok th{color:var(--good-text, #1B7B5B);} .mbi-predict tr.var-no th{color:var(--bad-text, #B3261E);}
+.mbi-predict .mbi-var-why{font-weight:600;font-size:14px;color:var(--muted);}
+.mbi-q-key summary{cursor:pointer;font-weight:800;color:var(--cink);margin-top:8px;}
+.js .mbi-q-key{display:none;}
+
+/* Mastery text, study cards and filters. */
+.mbi-mastery{font:900 12px var(--font-ui);color:var(--cink);}
+.mbi-cards{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));}
+.mbi-cards li a{display:flex;flex-direction:column;gap:4px;height:100%;padding:15px 17px;border-radius:16px;background:var(--white);box-shadow:var(--lift-sm);text-decoration:none;color:var(--ink);}
+.mbi-cards li a span{color:var(--muted);font:600 14px/1.45 var(--font-ui);}
+.mbi-filter{display:inline-flex;align-items:center;gap:8px;font:800 14px var(--font-ui);margin-top:6px;}
+.mbi-filter input,.mbi-filter select{padding:8px 11px;border-radius:10px;border:2px solid var(--line, rgba(0,0,0,0.12));background:var(--paper);color:var(--ink);font:700 14px var(--font-ui);}
+
+
+/* ============ Unit, notes and Learn pages
+   The textbook layout is shared by every course: assets/course/book.css
+   (.bk-*), loaded by those pages after base.css. Only Chem specifics stay. */
+
+@media (max-width:560px){
+  .mbi-part h2{font-size:20px;}
+}
+@media print{
+  .mbi-toggle-labels,.mbi-q-actions,#site-header,.course-nav{display:none !important;}
+  .js .mbi-q-key{display:block;}
+}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;}
+/* The wrap is the one that scrolls (it takes the keyboard focus), so the table inside it does not. */
+body.mbi .table-wrap table.compare{display:table;overflow:visible;}
+.mbi-cover{position:absolute;background:#fff;border-radius:3px;pointer-events:none;}
+.mbi-fix{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.mbi-pin{position:absolute;background:#fff;border:3px solid var(--accent,#A33B26);border-radius:4px;box-shadow:0 0 0 3px rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;font:800 14px var(--font-ui,system-ui);color:var(--accent,#A33B26);pointer-events:none;}
+.mbi-report-page{margin:18px 0 0;color:var(--muted);font:600 14px/1.5 var(--font-ui);}
+
+/* Learn: the book column keeps the footer below the fold while the chosen
+   chapter's topics load in order (mbi-book.js), so nothing on screen moves. */
+#mbi-book{min-height:100vh;}
+
+/* ============================================================ Course additions */
+/* 44 px touch targets on every control a student answers with. */
+.mbi-opt,.mbi-ls-go,.mbi-ls-back,.bk-btn,.mbi-check,.mbi-dir button,.mbi-order button,.mbi-num input{min-height:44px;}
+.mbi-order button{min-width:44px;}
+.mbi-foot .report-btn,.mbi-report-page .report-btn{min-height:44px;}
+.mbi-disclaimer{color:var(--muted);font:600 12px/1.5 var(--font-ui);max-width:760px;margin:8px 0 0;}
+.mbi-review-note{font:700 14px/1.5 var(--font-ui);color:var(--muted);margin:14px 0 0;}
+.mbi-soon{padding:18px 20px;border-radius:var(--radius-lg,18px);background:var(--white);border:var(--bw,2px) solid var(--line);font-weight:700;}
+.mbi-hero{padding-top:22px;}
+
+/* Answer marks: a word as well as a colour (A&P decision 81). */
+.mbi-mark{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;font:900 12px var(--font-ui);vertical-align:middle;}
+.mbi-mark.ok{background:var(--good-text,#1B7B5B);color:var(--white,#fff);}
+.mbi-mark.no{background:var(--bad-text,#B3261E);color:var(--white,#fff);}
+.mbi-mark.miss{background:var(--amber-text,#8A5A00);color:var(--white,#fff);}
+.mbi-mark.ok::before{content:"\2713  ";}.mbi-mark.no::before{content:"\2715  ";}
+.mbi-dir button[aria-checked="true"]{border-color:var(--cink);background:var(--ctint);}
+.mbi-predict .mbi-dir{display:flex;gap:6px;flex-wrap:wrap;}
+.mbi-predict .mbi-dir button{padding:6px 12px;border-radius:10px;border:2px solid var(--line, rgba(0,0,0,0.12));background:var(--paper);font:800 14px var(--font-ui);color:var(--ink);cursor:pointer;}
+
+/* Stimulus sets: one panel, then its 4-5 questions, held together. */
+.mbi-set{border:var(--bw,2px) solid var(--line);border-radius:18px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;background:var(--paper);}
+.mbi-set>*,.mbi-qs>*{min-width:0;}
+.mbi-qs{grid-template-columns:minmax(0,1fr);}
+.mbi-stim{background:var(--white);border-radius:14px;padding:16px 18px;box-shadow:var(--lift-sm);}
+.mbi-stim-k{font:900 12px var(--font-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--cink);margin:0 0 4px;}
+.mbi-stim h3{font:900 18px var(--font-ui);margin:0 0 8px;}
+.mbi-stim-text p{font-weight:600;line-height:1.6;margin:0 0 10px;}
+table.mbi-data{width:100%;border-collapse:collapse;font:600 14px/1.45 var(--font-ui);}
+table.mbi-data caption{text-align:left;font:800 14px var(--font-ui);color:var(--muted);padding:0 0 6px;}
+table.mbi-data th,table.mbi-data td{padding:8px 10px;border-bottom:1px solid var(--line, rgba(0,0,0,0.1));text-align:left;vertical-align:top;}
+table.mbi-data thead th{background:var(--ctint);color:var(--cink);}
+table.mbi-data td{font-variant-numeric:tabular-nums;}
+
+/* Charts drawn by the generator (scripts/lib/microbiology-build.mjs chartSvg).
+   Series differ by colour AND marker shape, in light and dark. */
+:root{--mbi-s1:#0072B2;--mbi-s2:#D55E00;--mbi-s3:#009E73;--mbi-s4:#CC79A7;--mbi-s5:#5E5E5E;}
+:root[data-theme="dark"]{--mbi-s1:#6CB8EC;--mbi-s2:#FF9A5C;--mbi-s3:#4FD1AA;--mbi-s4:#E7A5CA;--mbi-s5:#C9C9C9;}
+.mbi-chart{margin:4px 0;}
+.mbi-svg{width:100%;max-width:560px;height:auto;display:block;}
+.mbi-svg .axis{stroke:var(--ink);stroke-width:1.5;}
+.mbi-svg .grid{stroke:var(--line, rgba(0,0,0,0.1));stroke-width:1;}
+.mbi-svg .tick{fill:var(--muted);font:700 12px var(--font-ui);}
+.mbi-svg .lbl{fill:var(--ink);font:800 14px var(--font-ui);}
+.mbi-svg .series{fill:none;stroke-width:2.5;}
+.mbi-svg .err{stroke:var(--ink);stroke-width:1.5;fill:none;}
+.mbi-svg .s1{stroke:var(--mbi-s1);} .mbi-svg .s2{stroke:var(--mbi-s2);} .mbi-svg .s3{stroke:var(--mbi-s3);} .mbi-svg .s4{stroke:var(--mbi-s4);} .mbi-svg .s5{stroke:var(--mbi-s5);} .mbi-svg .series.s5{stroke-dasharray:7 4;}
+.mbi-svg .pt.s1,.mbi-svg .bar.s1{fill:var(--mbi-s1);} .mbi-svg .pt.s2,.mbi-svg .bar.s2{fill:var(--mbi-s2);} .mbi-svg .pt.s3,.mbi-svg .bar.s3{fill:var(--mbi-s3);} .mbi-svg .pt.s4,.mbi-svg .bar.s4{fill:var(--mbi-s4);} .mbi-svg .pt.s5,.mbi-svg .bar.s5{fill:var(--mbi-s5);}
+.mbi-legend{display:flex;gap:16px;flex-wrap:wrap;margin:6px 0 0;font:800 14px var(--font-ui);}
+.mbi-legend i{display:inline-block;width:18px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle;}
+.mbi-legend .s1 i{background:var(--mbi-s1);} .mbi-legend .s2 i{background:var(--mbi-s2);} .mbi-legend .s3 i{background:var(--mbi-s3);} .mbi-legend .s4 i{background:var(--mbi-s4);} .mbi-legend .s5 i{background:var(--mbi-s5);}
+.mbi-chart-data summary{cursor:pointer;font:800 14px var(--font-ui);color:var(--cink);margin-top:6px;min-height:32px;}
+
+/* Numeric answers. */
+.mbi-num{display:flex;flex-direction:column;gap:6px;}
+.mbi-num label{font:800 14px var(--font-ui);}
+.mbi-num-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.mbi-num input{width:12ch;padding:8px 12px;border-radius:12px;border:2px solid var(--line, rgba(0,0,0,0.2));background:var(--paper);color:var(--ink);font:800 18px var(--font-mono, monospace);}
+.mbi-num input:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.mbi-num-unit{font:800 16px var(--font-ui);color:var(--muted);}
+.mbi-num-ulabel{font:800 14px var(--font-ui);margin-left:6px;}
+.mbi-num input.mbi-num-u{width:10ch;}
+.mbi-then{margin-top:12px;}
+/* Value, units and significant figures, each with its own mark. */
+.mbi-num-parts{list-style:none;margin:8px 0 4px;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;font:700 14px var(--font-ui);}
+.mbi-num-parts li{display:flex;align-items:center;gap:6px;}
+.mbi-num-notes{margin:6px 0;padding-left:20px;font-size:14px;line-height:1.5;}
+.mbi-num-notes li{margin:2px 0;}
+/* "Make it specific" builders, slot by slot (specific items in mbi-questions.js and the
+   "Make it specific" builder in pages/justify.js): one labelled select per
+   slot, stacked, full width so long wordings stay readable at phone width. */
+.mbi-cl{display:flex;flex-direction:column;gap:12px;margin:6px 0;}
+.mbi-cl-slot{display:flex;flex-direction:column;align-items:flex-start;gap:4px;font:800 14px var(--font-ui);}
+.mbi-cl-slot select{width:100%;max-width:100%;min-height:44px;padding:8px 10px;border-radius:12px;border:2px solid var(--line, rgba(0,0,0,0.2));background:var(--paper);color:var(--ink);font:600 16px var(--font-ui);}
+.mbi-cl-slot select:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.mbi-cl-slot .mbi-mark{margin-left:0;}
+.mbi-cl-write{display:flex;flex-direction:column;gap:6px;margin-bottom:10px;}
+.mbi-cl-write label{font:800 14px var(--font-ui);}
+.mbi-cl-write textarea{width:100%;box-sizing:border-box;padding:8px 10px;border-radius:12px;border:2px solid var(--line, rgba(0,0,0,0.2));background:var(--paper);color:var(--ink);font:500 16px var(--font-ui);}
+
+
+
+/* Glossary page: its styles are inlined in microbiology/glossary.html (build-microbiology.mjs, GLOSSARY_CSS). */
+
+/* The printable unit sheet: one page on screen, compact on paper. */
+.mbi-sheet-head h1{margin:6px 0 10px;}
+.mbi-sheet-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));margin:10px 0 24px;}
+.mbi-sheet-topic{background:var(--white);border-radius:14px;padding:14px 16px;box-shadow:var(--lift-sm);font:600 14px/1.5 var(--font-ui);}
+.mbi-sheet-topic h2{font:900 16px var(--font-ui);margin:0 0 6px;}
+.mbi-sheet-topic h2 span{color:var(--cink);}
+.mbi-sheet-topic ul{margin:6px 0;padding-left:18px;}
+.mbi-sheet-chain{color:var(--muted);}
+.mbi-sheet-terms{margin:6px 0 0;display:grid;gap:4px;}
+.mbi-sheet-terms dt{display:inline;font-weight:900;}
+.mbi-sheet-terms dt::after{content:": ";}
+.mbi-sheet-terms dd{display:inline;margin:0;}
+@media print{
+  body.mbi{background:#fff;color:#000;}
+  .mbi-foot .privacy-link,.mbi-crumb,.mbi-nav-ref .btn-press,.report-btn{display:none !important;}
+  .mbi-sheet-grid{grid-template-columns:1fr 1fr;gap:8px;}
+  .mbi-sheet-topic{box-shadow:none;border:1px solid #999;padding:8px 10px;font-size:10.5pt;break-inside:avoid;}
+  .mbi-sheet-head h1{font-size:16pt;}
+  .mbi-set{border-color:#999;}
+}
+@media (max-width:560px){.mbi-sheet-grid{grid-template-columns:minmax(0,1fr);}.mbi-set{padding:10px;}}
+
+/* Share bar: Share to Google Classroom, Copy link, Print (lessons, notes,
+   unit sheets, FRQs; scripts/build-microbiology.mjs shareBar). Fixed height, so
+   nothing shifts when the copy label changes. */
+.mbi-share{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px;}
+.mbi-share-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--line, rgba(0,0,0,0.12));background:var(--white);color:var(--cink);font:800 14px var(--font-ui);text-decoration:none;cursor:pointer;white-space:nowrap;min-width:7.5em;justify-content:center;}
+.mbi-share-btn:hover{border-color:var(--cink);color:var(--cink);}
+.mbi-share-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+@media print{.mbi-share{display:none !important;}}
+
+/* ============================================================ Pedigrees (assets/tools/mbi-pedigree.js)
+   Filled = affected; shape and fill carry the meaning, never color alone. A wide family scrolls inside its own box
+   on a phone instead of shrinking until the numbers cannot be read. */
+.mbi-ped{margin:10px 0 4px;}
+.mbi-ped-scroll{overflow-x:auto;max-width:100%;padding:6px 0;border-radius:10px;}
+.mbi-ped-scroll:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.mbi-ped-svg{display:block;width:100%;height:auto;margin:0 auto;}
+.mbi-ped-off,.mbi-ped-on,.mbi-ped-line{stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;}
+.mbi-ped-line{fill:none;}
+.mbi-ped-off{fill:var(--white,#fff);}
+.mbi-ped-on,.mbi-ped-mark{fill:var(--cink);}
+.mbi-ped-mark{stroke:var(--ink);stroke-width:2;}
+.mbi-ped-svg text{font:700 12.5px var(--font-ui);fill:var(--ink);}
+.mbi-ped-svg .mbi-ped-mbi{font-weight:900;font-size:15px;fill:var(--cink);}
+.mbi-ped-svg .mbi-ped-label{font-weight:600;font-style:italic;}
+.mbi-ped-key{display:flex;flex-wrap:wrap;gap:2px 16px;list-style:none;margin:6px 0 4px;padding:0;font:600 13.5px var(--font-ui);}
+.mbi-ped-key li{display:inline-flex;align-items:center;gap:5px;margin:0;}
+.mbi-ped-text summary{cursor:pointer;font:700 14px var(--font-ui);color:var(--cink);padding:6px 0;}
+.mbi-ped-text ul{margin:4px 0 6px;padding-left:20px;font-size:14.5px;}
+.mbi-stim-src{margin:6px 0 0;}

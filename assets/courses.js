@@ -171,6 +171,18 @@
       path: '/biochemistry/', dir: 'biochemistry', storagePrefix: 'biochemistry_', rankLabel: 'Biochemistry rank',
       searchLabel: 'Biochemistry', aliases: ['biochem', 'bch'], paid: false, status: 'hidden', order: 17,
     },
+    {
+      // A college course on the Genetics engine (docs/microbiology-spec.md). Hidden, and unpaid until its launch.
+      key: 'microbiology', short: 'Micro', name: 'Microbiology', productName: 'Microbiology',
+      path: '/microbiology/', dir: 'microbiology', storagePrefix: 'microbiology_', rankLabel: 'Microbiology rank',
+      searchLabel: 'Microbiology', aliases: ['microbio', 'mbi'], paid: false, status: 'hidden', order: 18,
+    },
+    {
+      // A college course on the Genetics engine (docs/cellbiology-spec.md). Hidden, and unpaid until its launch.
+      key: 'cellbiology', short: 'Cell Biology', name: 'Cell and Molecular Biology', productName: 'Cell and Molecular Biology',
+      path: '/cellbiology/', dir: 'cellbiology', storagePrefix: 'cellbiology_', rankLabel: 'Cell and Molecular Biology rank',
+      searchLabel: 'Cell and Molecular Biology', aliases: ['cell-biology', 'molecular-biology', 'cellbio', 'cel'], paid: false, status: 'hidden', order: 19,
+    },
   ];
 
   var list = LIST.slice().sort(function (a, b) { return a.order - b.order; });

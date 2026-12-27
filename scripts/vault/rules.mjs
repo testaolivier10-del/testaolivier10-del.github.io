@@ -53,6 +53,8 @@ const AP = {
   'environmental-science': 'apenv', psychology: 'appsych', precalculus: 'apprecalc', macroeconomics: 'apmacro', microeconomics: 'apmicro', 'human-geography': 'aphug',
   // Not an AP® course, but its lesson pages carry the same page data (docs/genetics-architecture.md).
   genetics: 'genetics',
+  cellbiology: 'cellbiology',
+  microbiology: 'microbiology',
   biochemistry: 'biochemistry',
 };
 

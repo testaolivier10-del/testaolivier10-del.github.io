@@ -757,6 +757,8 @@
     { key: 'aphug', path: '/human-geography/' },
     { key: 'genetics', path: '/genetics/' },
     { key: 'biochemistry', path: '/biochemistry/' },
+    { key: 'microbiology', path: '/microbiology/' },
+    { key: 'cellbiology', path: '/cellbiology/' },
   ];
   // courses:end
 

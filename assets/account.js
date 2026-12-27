@@ -1097,6 +1097,8 @@
     { storagePrefix: 'aphug_' },
     { storagePrefix: 'genetics_' },
     { storagePrefix: 'biochemistry_' },
+    { storagePrefix: 'microbiology_' },
+    { storagePrefix: 'cellbiology_' },
   ];
   // courses:end
   var CLEAR_PREFIXES = ['hub_'].concat(COURSE_LIST.map(function(c){ return c.storagePrefix; }), ['levlprep_']);
@@ -2030,6 +2032,8 @@
     { key: 'aphug', path: '/human-geography/' },
     { key: 'genetics', path: '/genetics/' },
     { key: 'biochemistry', path: '/biochemistry/' },
+    { key: 'microbiology', path: '/microbiology/' },
+    { key: 'cellbiology', path: '/cellbiology/' },
   ];
   // courses:end
   function inviteJson(k){ try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch(e){ return null; } }

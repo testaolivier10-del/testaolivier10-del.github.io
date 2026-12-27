@@ -42,6 +42,8 @@
     { key: 'aphug', path: '/human-geography/', productName: 'AP® Human Geography' },
     { key: 'genetics', path: '/genetics/', productName: 'Genetics' },
     { key: 'biochemistry', path: '/biochemistry/', productName: 'Biochemistry' },
+    { key: 'microbiology', path: '/microbiology/', productName: 'Microbiology' },
+    { key: 'cellbiology', path: '/cellbiology/', productName: 'Cell and Molecular Biology' },
   ];
   // courses:end
 

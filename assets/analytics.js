@@ -54,6 +54,8 @@
     { key: 'aphug', dir: 'human-geography' },
     { key: 'genetics', dir: 'genetics' },
     { key: 'biochemistry', dir: 'biochemistry' },
+    { key: 'microbiology', dir: 'microbiology' },
+    { key: 'cellbiology', dir: 'cellbiology' },
   ];
   // courses:end
 
