@@ -1,0 +1,58 @@
+<p>In the 1870s most doctors still argued about whether microbes caused disease at all. The problem was not finding microbes in sick people. Microbes are everywhere, including in healthy people, so finding one proves nothing by itself. What was needed was a way to tell a cause from a bystander, and Robert Koch supplied one.</p>
+
+<h2>The four postulates</h2>
+<p><b>Koch's postulates</b>, in the form taught today, are four conditions for naming a <b>causative agent</b>.</p>
+<ol>
+<li>The microbe is found in every case of the disease and not in healthy hosts.</li>
+<li>It is grown away from everything else, in pure culture.</li>
+<li>That pure culture, given to a healthy host, causes the same disease.</li>
+<li>The same microbe is recovered from the newly ill host.</li>
+</ol>
+<figure id="fig-cycle" data-fig="kochs-postulates-cycle"><figcaption>Each step blocks a different objection. Together they close the loop.</figcaption></figure>
+<p>Notice what each step is for. The first rules out a microbe that has nothing to do with the disease. The second rules out everything else in the sample, including microbes too few to see. The third is the only step that tests cause, and the fourth makes sure the illness came from the microbe you gave rather than from something the host already carried.</p>
+
+<h2>Where the postulates run out</h2>
+<p>They were a triumph, and they do not cover everything.</p>
+<table class="compare">
+<thead><tr><th>Problem</th><th>Example</th><th>What is done instead</th></tr></thead>
+<tbody>
+<tr><th>The microbe will not grow in pure culture</th><td>The bacterium that causes syphilis</td><td>Detection by DNA, by microscopy and by growth in living cells</td></tr>
+<tr><th>Healthy people carry it</th><td>Many bacteria of the nose and throat</td><td>Compare how often carriers and patients become ill, and at what numbers</td></tr>
+<tr><th>Humans cannot be deliberately infected</th><td>Any serious human disease</td><td>Animal models, cells in culture, natural experiments, and in rare cases a self-experiment</td></tr>
+<tr><th>Several microbes act together</th><td>Gum disease</td><td>Study the community rather than one species</td></tr>
+</tbody>
+</table>
+<p>One famous case shows both the difficulty and the way round it. In 1984 the Australian doctor Barry Marshall swallowed a culture of the bacterium now called <i>Helicobacter pylori</i>, developed gastritis, and had the bacterium recovered from his own stomach lining. No animal model had worked, so he became the host himself. He and the pathologist Robin Warren shared the Nobel Prize in Physiology or Medicine in 2005.</p>
+
+<h2>Moving the logic to a gene</h2>
+<p>By the 1980s the question had often changed. Not which microbe causes the disease, but which of its genes causes the damage. In 1988 Stanley Falkow set out <b>molecular Koch's postulates</b>, which keep the same shape: the gene should be present in strains that cause the damage, breaking it should take the damage away, and restoring it should bring the damage back.</p>
+<div class="worked">
+<p><b>Worked problem: does the gene qualify?</b> A wild-type strain kills 9 of 10 mice. A strain with gene <i>vfaA</i> deleted kills 1 of 10. A strain with the gene restored kills 8 of 10. A harmless relative given the gene still kills 0 of 10. What can you say?</p>
+<p><b>1. Deletion:</b> deaths fall from 9/10 to 1/10, so the gene is needed for the damage.</p>
+<p><b>2. Restoration:</b> back to 8/10, so the deletion itself explains the loss, not a second change.</p>
+<p><b>3. The relative:</b> the gene is not enough on its own in a different background.</p>
+<p><b>4. Conclusion:</b> the gene meets the molecular postulates in this strain. Necessary here, and not sufficient elsewhere.</p>
+</div>
+
+<h2>Finding the exposure: case-control studies</h2>
+<p>Laboratory work names the microbe. It does not say which meal, stall or water supply gave it to people. For that, epidemiologists often run a <b>case-control study</b>: start from people with the disease and a comparison group without it, and ask both groups what they were exposed to.</p>
+<p>The result is summarized by an <b>odds ratio</b>. Within each group, the odds of exposure are the number exposed divided by the number not exposed. The odds ratio is the odds among the cases divided by the odds among the controls. A value near 1 means the groups were exposed about equally, so the exposure is not a lead. A value well above 1 makes it a suspect.</p>
+<figure id="fig-cc" data-fig="kochs-postulates-case-control"><figcaption>The same two numbers, drawn as people and worked out below.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: an odds ratio.</b> Of 60 cases, 45 drank water from a particular tank and 15 did not. Of 120 controls, 36 drank from it and 84 did not. What is the odds ratio, and how would you read it?</p>
+<p><b>1. Odds among cases:</b> $\frac{45}{15} = 3.0$.</p>
+<p><b>2. Odds among controls:</b> $\frac{36}{84} = 0.43$.</p>
+<p><b>3. Ratio:</b> $\frac{3.0}{0.43} = 7.0$.</p>
+<p><b>4. Read it:</b> the cases had 7 times the odds of having drunk from that tank. Worth sampling the tank, and still not proof: people who drank from it may differ in other ways.</p>
+</div>
+
+<h2>Putting the two together</h2>
+<p>A modern investigation runs both lines at once. Epidemiology narrows the exposure, the laboratory names the microbe, and the case is strongest when the same microbe turns up in the patients and in the suspected source, and when more exposure goes with more illness.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Treating presence as proof.</b> The first postulate is a filter, not a verdict.</li>
+<li><b>Reading an odds ratio as a count of people.</b> It is a ratio of odds.</li>
+<li><b>Using shares instead of odds.</b> Odds divide the exposed by the unexposed within a group.</li>
+<li><b>Expecting one gene to be enough.</b> Virulence genes usually need the rest of their strain.</li>
+</ul>

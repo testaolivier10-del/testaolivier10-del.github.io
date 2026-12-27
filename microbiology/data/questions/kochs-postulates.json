@@ -1,0 +1,661 @@
+{
+ "stimuli": {
+  "kochs-postulates-s1": {
+   "kind": "quantitative",
+   "title": "A new disease in fish",
+   "text": "An invented disease appears in farmed fish. A laboratory tests four bacteria found in affected fish. Healthy fish are kept in clean tanks for the test.",
+   "invented": true,
+   "table": {
+    "caption": "Four candidate bacteria (invented data for practice)",
+    "cols": [
+     "Bacterium",
+     "Found in every affected fish",
+     "Grown in pure culture",
+     "Healthy fish ill after it is given",
+     "Recovered from those fish"
+    ],
+    "rows": [
+     [
+      "P",
+      "Yes",
+      "Yes",
+      "Yes",
+      "Yes"
+     ],
+     [
+      "Q",
+      "Yes",
+      "Yes",
+      "No",
+      "No"
+     ],
+     [
+      "R",
+      "No",
+      "Yes",
+      "Yes",
+      "Yes"
+     ],
+     [
+      "S",
+      "Yes",
+      "No",
+      "Not tested",
+      "Not tested"
+     ]
+    ]
+   }
+  },
+  "kochs-postulates-s2": {
+   "kind": "quantitative",
+   "title": "Testing a gene in a mouse model",
+   "text": "An invented bacterium carries a gene thought to let it survive inside host cells. Each strain is given to mice at the same dose.",
+   "invented": true,
+   "table": {
+    "caption": "Survival inside cells and illness (invented data for practice)",
+    "cols": [
+     "Strain",
+     "Gene present",
+     "Bacteria surviving inside host cells after 6 h (%)",
+     "Mice ill"
+    ],
+    "rows": [
+     [
+      "Wild type",
+      "Yes",
+      "38",
+      "9 of 10"
+     ],
+     [
+      "Deleted",
+      "No",
+      "2",
+      "1 of 10"
+     ],
+     [
+      "Deleted, gene restored",
+      "Yes",
+      "35",
+      "8 of 10"
+     ],
+     [
+      "Harmless relative",
+      "No",
+      "1",
+      "0 of 10"
+     ]
+    ]
+   }
+  },
+  "kochs-postulates-s3": {
+   "kind": "quantitative",
+   "title": "A case-control study of an outbreak",
+   "text": "Fifty people with a diarrheal illness and 100 healthy people from the same town are asked about a market stall.",
+   "invented": true,
+   "table": {
+    "caption": "Exposure among cases and controls (invented data for practice)",
+    "cols": [
+     "Group",
+     "Visited the stall",
+     "Did not visit"
+    ],
+    "rows": [
+     [
+      "Cases (50)",
+      "40",
+      "10"
+     ],
+     [
+      "Controls (100)",
+      "30",
+      "70"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "mbi-kochs-postulates-1",
+   "unit": "infection-epidemiology",
+   "topic": "kochs-postulates",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which step of Koch’s postulates separates a microbe that causes the disease from one that is just present?",
+   "options": [
+    "Finding the microbe in each patient who has the disease",
+    "Giving the culture to a healthy host and seeing the disease",
+    "Growing the microbe in pure culture",
+    "Staining the microbe to see its shape and arrangement"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The last step, recovering the same microbe again, closes the loop.",
+    "options": [
+     "A microbe can be present in all the patients without causing anything.",
+     "Right: that is the step that tests cause rather than company.",
+     "Growing it shows that it can be isolated, not that it causes harm.",
+     "A stain helps to identify it, and identification is not causation."
+    ]
+   }
+  },
+  {
+   "id": "mbi-kochs-postulates-2",
+   "unit": "infection-epidemiology",
+   "topic": "kochs-postulates",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 1,
+   "q": "Which bacterium meets all four of Koch’s postulates?",
+   "stimulus": "kochs-postulates-s1",
+   "options": [
+    "P",
+    "Q",
+    "R",
+    "S"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A microbe that fails any step is not yet shown to be the cause.",
+    "options": [
+     "Right: it meets all four, and the last column closes the loop.",
+     "It is found in every affected fish, but healthy fish given it stayed well.",
+     "It causes disease, but it is not found in every affected fish.",
+     "It could not be grown in pure culture, so the testing stopped there."
+    ]
+   }
+  },
+  {
+   "id": "mbi-kochs-postulates-3",
+   "unit": "infection-epidemiology",
+   "topic": "kochs-postulates",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the most likely role of bacterium Q?",
+   "stimulus": "kochs-postulates-s1",
+   "options": [
+    "It is the cause, and the test fish happened to be resistant to it",
+    "It is a contaminant from the laboratory",
+    "It lives in these fish, ill or not",
+    "It resists culture, so the table says little about it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Presence in every case is necessary but far from sufficient.",
+    "options": [
+     "The test fish came from the same healthy stock, and bacterium P made them ill.",
+     "It was found in the fish before any laboratory work began.",
+     "Right: presence in the affected fish fits a resident as well as a cause.",
+     "It was grown in pure culture, as the table shows."
+    ]
+   }
+  },
+  {
+   "id": "mbi-kochs-postulates-4",
+   "unit": "infection-epidemiology",
+   "topic": "kochs-postulates",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would best explain the result for bacterium R?",
+   "stimulus": "kochs-postulates-s1",
+   "options": [
+    "It was wrongly identified",
+    "It causes the same signs but is not behind this outbreak",
+    "It causes disease in healthy fish and in no others",
+    "The fish farm water was too cold for it"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Two different microbes can cause illnesses that look alike.",
+    "options": [
+     "Nothing here points to a mistake in naming it.",
+     "Right: a second microbe can produce a similar illness here.",
+     "Fish that are already ill can be infected as well.",
+     "Nothing in the table measures temperature."
+    ]
+   }
+  },
+  {
+   "id": "mbi-kochs-postulates-5",
+   "unit": "infection-epidemiology",
+   "topic": "kochs-postulates",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Bacterium S can now be grown in a new broth. What should be done next?",
+   "stimulus": "kochs-postulates-s1",
+   "options": [
+    "Give the culture to healthy fish and watch",
+    "Declare it the cause, since each affected fish carries it",
+    "Test whether it survives on surfaces",
+    "Compare its DNA with bacterium P"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The postulates are a sequence. Each one answers a different objection.",
+    "options": [
+     "Right: that is the next postulate in order.",
+     "Presence in the cases is the first step, not the last.",
+     "Useful for control, but not a test of cause.",
+     "Interesting, and still not a test of cause."
+    ]
+   }
+  },
+  {
+   "id": "mbi-kochs-postulates-6",
+   "unit": "infection-epidemiology",
+   "topic": "kochs-postulates",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Koch’s postulates cannot be applied in full to every disease. Which reasons are real limits? Select all that apply.",
+   "options": [
+    "Some pathogens cannot be grown in pure culture",
+    "Microscopes are not powerful enough to see bacteria",
+    "Pure cultures were unknown in Koch’s day",
+    "Deliberately infecting a healthy person is not acceptable",
+    "Many people carry a pathogen while feeling well",
+    "Microbes change too fast to be identified"
+   ],
+   "correct": [
+    0,
+    3,
+    4
+   ],
+   "why": {
+    "correct": "The postulates still shape how causation is judged, with other evidence filling the gaps.",
+    "options": [
+     "Right: the bacterium behind syphilis has resisted growth in ordinary laboratory media.",
+     "Light microscopes have shown bacteria since the 1600s.",
+     "Koch’s laboratory did much to develop them.",
+     "Right: the third postulate cannot be tested in people as it was in animals.",
+     "Right: the microbe is then found in well people too, and it does not make each host ill.",
+     "Identification is routine, by shape, growth and DNA."
+    ]
+   }
+  },
+  {
+   "id": "mbi-kochs-postulates-7",
+   "unit": "infection-epidemiology",
+   "topic": "kochs-postulates",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "In 1984 an Australian doctor, Barry Marshall, swallowed a culture of the bacterium now called <i>Helicobacter pylori</i>, became ill with gastritis, and had the bacterium recovered from his own stomach lining. Which postulate was he addressing?",
+   "options": [
+    "That the bacterium turns up in the patients",
+    "That the bacterium can be grown in pure culture",
+    "That the culture causes the disease in a host",
+    "That the bacterium is a new species"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "He and Robin Warren shared a Nobel Prize in 2005 for this work.",
+    "options": [
+     "Earlier work on patient biopsies had already covered that.",
+     "It had already been grown, which is how he had a culture to swallow.",
+     "Right: no animal model worked, so he was the host.",
+     "Naming a species is not one of the postulates."
+    ]
+   }
+  },
+  {
+   "id": "mbi-kochs-postulates-8",
+   "unit": "infection-epidemiology",
+   "topic": "kochs-postulates",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Molecular Koch’s postulates test something different from the original four. What?",
+   "options": [
+    "Whether a microbe can be seen under a microscope",
+    "Whether a disease spreads from person to person",
+    "Whether a drug can cure the disease",
+    "Whether one gene is behind a trait of virulence"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The same logic as the original, moved from the microbe to the gene.",
+    "options": [
+     "Seeing it is not what either version tests.",
+     "That is a question for epidemiology, not for either version.",
+     "Treatment is a separate question.",
+     "Right: break it, lose the trait; restore it, get it back."
+    ]
+   }
+  },
+  {
+   "id": "mbi-kochs-postulates-9",
+   "unit": "infection-epidemiology",
+   "topic": "kochs-postulates",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times better do wild-type bacteria survive inside host cells than the deletion strain?",
+   "stimulus": "kochs-postulates-s2",
+   "why": {
+    "correct": "$\\frac{38}{2} = 19$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      38,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        38,
+        2
+       ]
+      },
+      "why": "That is the difference in percentage points, not how many times better."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-kochs-postulates-10",
+   "unit": "infection-epidemiology",
+   "topic": "kochs-postulates",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of mice given the restored strain fell ill?",
+   "stimulus": "kochs-postulates-s2",
+   "why": {
+    "correct": "$\\frac{8}{10} = 80\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      8,
+      10
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        8,
+        28
+       ]
+      },
+      "why": "Use the 10 mice given that strain."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-kochs-postulates-11",
+   "unit": "infection-epidemiology",
+   "topic": "kochs-postulates",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which row is needed to rule out a second, unnoticed change in the deletion strain?",
+   "stimulus": "kochs-postulates-s2",
+   "options": [
+    "Wild type",
+    "Deleted",
+    "Deleted, gene restored",
+    "Harmless relative"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Restoring the gene is the step that turns a correlation into a cause.",
+    "options": [
+     "It is the starting point for the comparison, not the control for extra changes.",
+     "It is the strain in question.",
+     "Right: the trait returns with the gene, so the deletion explains the loss.",
+     "It shows what a strain that never had the gene does, which is a different point."
+    ]
+   }
+  },
+  {
+   "id": "mbi-kochs-postulates-12",
+   "unit": "infection-epidemiology",
+   "topic": "kochs-postulates",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The harmless relative is given the gene and still survives poorly inside host cells. What does that show?",
+   "stimulus": "kochs-postulates-s2",
+   "options": [
+    "The gene has no role in survival",
+    "The gene needs other parts the relative lacks",
+    "The experiment was done incorrectly",
+    "The relative is in fact the same species"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Virulence is rarely one gene acting alone.",
+    "options": [
+     "The deletion and restoration rows show that it does in the original strain.",
+     "Right: a virulence gene usually works with other genes of its own strain.",
+     "A clear result that does not match a simple expectation is not the same as an error.",
+     "Nothing here supports that."
+    ]
+   }
+  },
+  {
+   "id": "mbi-kochs-postulates-13",
+   "unit": "infection-epidemiology",
+   "topic": "kochs-postulates",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What are the odds of exposure among the cases?",
+   "stimulus": "kochs-postulates-s3",
+   "why": {
+    "correct": "$\\frac{40}{10} = 4$ to 1."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      40,
+      10
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        40,
+        50
+       ]
+      },
+      "why": "That is the share exposed. Odds compare exposed with unexposed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mbi-kochs-postulates-14",
+   "unit": "infection-epidemiology",
+   "topic": "kochs-postulates",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Write the setup for the odds ratio, then give the number.",
+   "stimulus": "kochs-postulates-s3",
+   "why": {
+    "correct": "$\\frac{40/10}{30/70} = \\frac{4}{0.4286} = 9.3$."
+   },
+   "setup": {
+    "answer": "(40/10) / (30/70)",
+    "mistakes": [
+     {
+      "expr": "(40/50) / (30/100)",
+      "why": "Those are shares, not odds. Odds divide the exposed by the unexposed inside each group."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         40,
+         70
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         10,
+         30
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.1
+    }
+   }
+  },
+  {
+   "id": "mbi-kochs-postulates-15",
+   "unit": "infection-epidemiology",
+   "topic": "kochs-postulates",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does an odds ratio of about 9 mean here?",
+   "stimulus": "kochs-postulates-s3",
+   "options": [
+    "The cases had far higher odds of having visited the stall",
+    "Nine out of ten cases visited the stall",
+    "Visiting the stall made the illness nine times more severe than usual",
+    "Nine people were infected at the stall"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "An odds ratio near 1 would mean the cases and the controls visited about equally often.",
+    "options": [
+     "Right: that makes the stall the leading suspect here.",
+     "The table shows 40 of 50, which is 8 in 10.",
+     "The study measured who was exposed, not how severe the illness was.",
+     "The ratio is not a count of people."
+    ]
+   }
+  },
+  {
+   "id": "mbi-kochs-postulates-16",
+   "unit": "infection-epidemiology",
+   "topic": "kochs-postulates",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why was a case-control study used here rather than Koch’s postulates?",
+   "stimulus": "kochs-postulates-s3",
+   "options": [
+    "The postulates are out of date and have been replaced",
+    "A case-control study identifies the microbe",
+    "The question was where people were exposed",
+    "There were too few cases for the postulates"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Laboratory work names the microbe. Epidemiology finds where it came from.",
+    "options": [
+     "They are still the basis for linking a microbe to a disease.",
+     "It identifies an exposure. Finding the microbe is laboratory work.",
+     "Right: the two methods answer different questions, and an outbreak needs both.",
+     "The number of cases is not what decides between the two."
+    ]
+   }
+  },
+  {
+   "id": "mbi-kochs-postulates-17",
+   "unit": "infection-epidemiology",
+   "topic": "kochs-postulates",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which findings would strengthen the case that the stall was the source? Select all that apply.",
+   "options": [
+    "The same microbe is found in samples from the stall and from the patients",
+    "People who visited the stall on only one day fell ill in proportion to how much they ate there",
+    "The stall owner says the stall was clean",
+    "Cases and controls visited the stall about equally often"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "More exposure, more illness, and the same microbe in both places: two strong lines of evidence.",
+    "options": [
+     "Right: the same microbe in both places ties them together.",
+     "Right: more exposure giving more illness supports a causal link.",
+     "A statement is not evidence of what was there.",
+     "That would weaken the case, since it is what you expect with no link."
+    ]
+   }
+  },
+  {
+   "id": "mbi-kochs-postulates-18",
+   "unit": "infection-epidemiology",
+   "topic": "kochs-postulates",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A virus is found in 95% of patients with a new illness and in 40% of healthy people. What does that suggest about applying the first postulate?",
+   "options": [
+    "The virus is ruled out as the cause, since healthy people carry it",
+    "The first postulate is hard to apply here",
+    "The virus is the cause, since 95% is close to the whole group",
+    "The study should be repeated with more healthy people"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Modern work adds other evidence: dose, timing, and whether treatment or a vaccine changes the disease.",
+    "options": [
+     "Many pathogens are carried by healthy people, so carriage does not rule it out.",
+     "Right: the microbe is common in well people, so presence hardly sorts the groups.",
+     "Presence in nearly all the patients is necessary, not sufficient.",
+     "More controls would sharpen the numbers and not change the difficulty."
+    ]
+   }
+  }
+ ]
+}

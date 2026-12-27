@@ -1,0 +1,71 @@
+{
+ "topic": "kochs-postulates",
+ "hook": "A microbe found in every patient may be the cause, or it may be a bystander that likes the same conditions. Telling the two apart took one of the great ideas of modern medicine, and it still takes work today.",
+ "prereq": [
+  {
+   "q": "What is a virulence factor?",
+   "options": [
+    "Something a microbe makes that helps it cause damage",
+    "A drug that kills bacteria",
+    "A test used to identify bacteria"
+   ],
+   "correct": 0,
+   "why": "It helps the microbe enter, hold on, feed, hide or damage.",
+   "review": "virulence-factors"
+  },
+  {
+   "q": "What does an attack rate measure?",
+   "options": [
+    "The percent of an exposed group who fell ill",
+    "The number of microbes needed to infect",
+    "How fast an outbreak spreads between towns"
+   ],
+   "correct": 0,
+   "why": "It is the share of one defined exposed group who became ill.",
+   "review": "epidemiology-measures"
+  }
+ ],
+ "figure": {
+  "figure": "kochs-postulates-cycle",
+  "caption": "Each step answers a different objection, and the loop closes where it began."
+ },
+ "chain": [
+  {
+   "cause": "A microbe is found in every case and in no healthy host",
+   "effect": "it becomes a candidate rather than a bystander"
+  },
+  {
+   "cause": "It is grown away from everything else in pure culture",
+   "effect": "whatever it does next is down to it alone"
+  },
+  {
+   "cause": "A healthy host given that culture falls ill",
+   "effect": "the microbe is shown to cause the disease"
+  },
+  {
+   "cause": "The same microbe is recovered from that host",
+   "effect": "the loop is closed and the case is complete"
+  }
+ ],
+ "ideas": [
+  "Koch’s postulates: found in every case, grown pure, causes disease in a healthy host, recovered again.",
+  "They cannot always be met: some pathogens will not grow, healthy people carry many of them, and people cannot be deliberately infected.",
+  "Molecular Koch’s postulates move the same logic to a gene: remove it and lose the trait, restore it and get the trait back.",
+  "A case-control study finds the exposure behind an outbreak. The odds ratio compares the odds of exposure in cases and controls, and 1 means no link."
+ ],
+ "misconception": {
+  "wrong": "If a microbe is present in every patient, it is the cause of the disease.",
+  "right": "Presence in every patient is only the first postulate. The microbe may simply live where the disease occurs, which is why the culture has to be given to a healthy host."
+ },
+ "check": [
+  "mbi-kochs-postulates-1",
+  "mbi-kochs-postulates-2",
+  "mbi-kochs-postulates-6",
+  "mbi-kochs-postulates-8",
+  "mbi-kochs-postulates-10",
+  "mbi-kochs-postulates-13",
+  "mbi-kochs-postulates-15",
+  "mbi-kochs-postulates-18"
+ ],
+ "summary": "Koch gave four conditions for linking a microbe to a disease, and the third, giving the pure culture to a healthy host, is the one that tests cause. The postulates meet limits with pathogens that will not grow, with carriers and with people, so the logic was extended to genes by the molecular version, and epidemiology adds case-control studies with odds ratios to find where an exposure happened."
+}
