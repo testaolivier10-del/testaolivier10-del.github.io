@@ -1,0 +1,187 @@
+{
+ "id": "frq-immunoassays-three-travelers",
+ "type": "problem",
+ "points": 8,
+ "title": "Three travelers and one virus",
+ "units": [
+  "adaptive-immunity"
+ ],
+ "topics": [
+  "immunoassays",
+  "immune-memory",
+  "antibodies"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "invented": true,
+  "title": "Reading three tests together",
+  "text": "Three travelers are tested for the same virus with three ELISAs. One looks for a viral protein in the blood, and two look for antibodies against the virus. A reading above 0.30 is positive.",
+  "table": {
+   "caption": "ELISA readings (invented data for practice)",
+   "cols": [
+    "Traveler",
+    "Viral protein",
+    "IgM",
+    "IgG"
+   ],
+   "rows": [
+    [
+     "K",
+     "1.90",
+     "0.08",
+     "0.06"
+    ],
+    [
+     "L",
+     "0.07",
+     "1.20",
+     "0.90"
+    ],
+    [
+     "M",
+     "0.06",
+     "0.09",
+     "1.60"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Put the three travelers in order from the most recent infection to the oldest, and explain. Assume that none of them was vaccinated.",
+   "rubric": [
+    {
+     "point": "K, then L, then M.",
+     "accept": [
+      "K most recent, M oldest"
+     ]
+    },
+    {
+     "point": "K has viral protein and no antibody yet, L has IgM and IgG, and M has IgG alone, which is left after an old infection.",
+     "accept": [
+      "protein first, then IgM, then IgG alone"
+     ]
+    }
+   ],
+   "sample": "K was infected most recently: the virus is there, but antibodies have not appeared. L is a few weeks in, with IgM and IgG and no more viral protein. M was infected longest ago, because IgM has faded and IgG remains."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "The test for the viral protein uses two antibodies. Say what each one does, and why they should bind different epitopes.",
+   "rubric": [
+    {
+     "point": "One is fixed to the well and catches the protein. The other carries an enzyme and makes color.",
+     "accept": [
+      "capture antibody and detection antibody"
+     ]
+    },
+    {
+     "point": "The caught protein has the first epitope covered, so the second antibody needs another one that is free.",
+     "accept": [
+      "the protein is held between the two"
+     ]
+    }
+   ],
+   "sample": "The first antibody is fixed to the well and catches the viral protein. The second carries an enzyme and gives the color. The first one covers its epitope, so the second must bind a different, free epitope."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "The protein test has a sensitivity of 95% and a specificity of 90%. It is used on 200 travelers, and 10% of them are infected. What percentage of the positive results is right?",
+   "rubric": [
+    {
+     "point": "19 true positives and 18 false positives.",
+     "accept": [
+      "0.95 × 20 and 0.10 × 180"
+     ]
+    },
+    {
+     "point": "19/37 = 51%.",
+     "accept": [
+      "about half"
+     ]
+    }
+   ],
+   "sample": "Of 200 travelers, 20 are infected and 180 are not. True positives: $0.95 \\times 20 = 19$. False positives: $0.10 \\times 180 = 18$. So $\\frac{19}{19 + 18} = 51\\%$ of the positive results are right.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         0.95,
+         20
+        ]
+       },
+       {
+        "fn": "add",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           0.95,
+           20
+          ]
+         },
+         {
+          "fn": "mul",
+          "args": [
+           0.1,
+           180
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "askUnit": false,
+     "tol": 0.7,
+     "mistakes": [
+      {
+       "value": 95,
+       "why": "That is the sensitivity. It looks at infected people, not at positive results."
+      },
+      {
+       "value": 90,
+       "why": "That is the specificity. It looks at people who are not infected."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Traveler L has a healthy baby who is born eight months later. The baby's blood is positive for IgG and negative for IgM and for viral protein. Was the baby infected? Explain, and say what a test some 12 months later would show if you are right.",
+   "rubric": [
+    {
+     "point": "Probably not: the IgG came from the mother through the placenta, and IgM and viral protein are missing.",
+     "accept": [
+      "passive antibody",
+      "IgM does not cross the placenta, so IgM would point to the baby's own response"
+     ]
+    },
+    {
+     "point": "Later the IgG will be gone, because it breaks down and the baby does not make it.",
+     "accept": [
+      "IgG negative by then"
+     ]
+    }
+   ],
+   "sample": "Probably not. The mother's IgG crosses the placenta, so the baby has it without an infection. IgM does not cross, and its absence, with no viral protein, fits that. After 12 months the mother's antibody will have broken down, and the IgG test should be negative."
+  }
+ ]
+}
