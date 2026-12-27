@@ -1,0 +1,61 @@
+<p>A purification takes days, and at each step you must decide what to keep and what to pour away. You cannot see your enzyme. So you measure two things in each sample: how much protein there is, and how much of <i>your</i> enzyme there is.</p>
+
+<h2>Counting an enzyme by what it does</h2>
+<p>An <b>activity assay</b> gives the sample a starting compound and measures how fast product appears. Twice as much enzyme makes product twice as fast, as long as there is plenty of starting compound and you measure early.</p>
+<p>The amount is given in <b>units of activity</b>. A common definition: one unit makes 1 µmol of product each minute, at a stated temperature and pH. Labs define units in different ways, so read the definition first.</p>
+<p>Many products absorb light. The <b>Beer-Lambert law</b> turns absorbance into concentration:</p>
+<p>$$A = \varepsilon l c \qquad c = \frac{A}{\varepsilon l}$$</p>
+<p>Here ε is the molar absorptivity of the product, and <i>l</i> is the width of the cell, usually 1 cm.</p>
+<figure id="fig-assay" data-fig="purification-tables-assay"><figcaption>The curve bends as the starting compound runs down. The straight part at the start tells you how much enzyme is there.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: from absorbance to units.</b> A product has ε = 9,000 M<sup>−1</sup> cm<sup>−1</sup>. With 50 µL of enzyme in a 2.0 mL reaction, the absorbance in a 1 cm cell rises by 0.18 each minute. How many units are in each mL of the enzyme sample?</p>
+<p><b>1. Concentration each minute.</b> $\frac{0.18}{9000} = 2.0 \times 10^{-5}$ M, or 20 µM.</p>
+<p><b>2. Amount each minute.</b> 20 µmol/L × 0.0020 L = 0.040 µmol. That is 0.040 units in the cell.</p>
+<p><b>3. Scale to 1 mL.</b> The cell got 0.050 mL, so $\frac{0.040}{0.050} = 0.80$ units/mL.</p>
+</div>
+
+<h2>Three numbers for each step</h2>
+<p>Total activity is units/mL times volume. Total protein needs its own test, one that counts every protein in the tube. Two are common. Tryptophan and tyrosine absorb ultraviolet light at 280 nm, so you can read the absorbance there. Or you add a dye that changes color when it binds protein, and compare with known amounts. Neither test cares whether the protein works.</p>
+<p>From the two totals you get:</p>
+<ul>
+<li><b>Specific activity</b> = units / mg of protein. How pure is it?</li>
+<li><b>Yield</b> = total units now / total units at the start. How much did I keep?</li>
+<li><b>Fold purification</b> = specific activity now / specific activity at the start. How far have I come?</li>
+</ul>
+<figure id="fig-lanes" data-fig="purification-tables-lanes"><figcaption>The same purification on a gel. In the crude extract your enzyme is one faint band among many. At the end it is the only one.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: fill in a purification table.</b> A crude extract has 800 mg of protein and 2400 units. After an ion-exchange column there are 60 mg and 1800 units. After size exclusion there are 12 mg and 1500 units.</p>
+<table>
+<thead><tr><th>Step</th><th>Protein (mg)</th><th>Units</th><th>Units/mg</th><th>Yield</th><th>Fold</th></tr></thead>
+<tbody>
+<tr><th>Crude extract</th><td>800</td><td>2400</td><td>3.0</td><td>100%</td><td>1</td></tr>
+<tr><th>Ion exchange</th><td>60</td><td>1800</td><td>30</td><td>75%</td><td>10</td></tr>
+<tr><th>Size exclusion</th><td>12</td><td>1500</td><td>125</td><td>63%</td><td>42</td></tr>
+</tbody>
+</table>
+<p><b>1. Specific activity:</b> divide along each row. $\frac{1500}{12} = 125$.</p>
+<p><b>2. Yield:</b> divide each number of units by 2400. $\frac{1500}{2400} = 63\%$.</p>
+<p><b>3. Fold:</b> divide each specific activity by 3.0. $\frac{125}{3.0} = 42$.</p>
+<p><b>4. Read it.</b> The first column gave 10-fold and the second about 4-fold more. The second lost less enzyme.</p>
+</div>
+
+<h2>What the numbers can tell you</h2>
+<table class="compare">
+<thead><tr><th>You see</th><th>It probably means</th></tr></thead>
+<tbody>
+<tr><th>Units/mg up, yield down a little</th><td>A good step</td></tr>
+<tr><th>Units/mg level after a new kind of step</th><td>The enzyme is close to pure</td></tr>
+<tr><th>Units down, protein unchanged</th><td>The enzyme is losing its shape</td></tr>
+<tr><th>Yield above 100%</th><td>The step removed an inhibitor</td></tr>
+</tbody>
+</table>
+<p>Each step costs some enzyme. If four steps each keep 80%, you end with $0.80^4 = 41\%$. So use few steps, and choose ones that remove a lot.</p>
+<p>How pure is pure enough? It depends on the use. For a structure you want one clean band on a gel. For a quick test of a reaction, a partly purified sample may do.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Mixing concentration with amount.</b> Adding buffer lowers units/mL and leaves total units alone. Use totals in the table.</li>
+<li><b>Working out yield from protein.</b> You want to lose protein. Yield follows the units.</li>
+<li><b>Comparing with the wrong row.</b> Overall yield and fold use the crude extract. The gain of one step uses the row before it.</li>
+<li><b>Averaging specific activities when you pool tubes.</b> Add the units, add the milligrams, then divide.</li>
+</ul>

@@ -1,0 +1,72 @@
+{
+ "topic": "purification-tables",
+ "hook": "You have run four columns in three days. Did it work? Two numbers answer that: how much of your enzyme is left, and how much of everything else is gone.",
+ "prereq": [
+  {
+   "q": "Which method gives the mass of single chains?",
+   "options": [
+    "SDS-PAGE",
+    "Size exclusion",
+    "Isoelectric focusing"
+   ],
+   "correct": 0,
+   "why": "SDS pulls subunits apart, and the gel sorts the chains by mass.",
+   "review": "protein-electrophoresis"
+  },
+  {
+   "q": "Why does an affinity column often give a large gain in one step?",
+   "options": [
+    "Few other proteins bind the partner on the beads",
+    "It destroys the other proteins",
+    "It holds large proteins longer"
+   ],
+   "correct": 0,
+   "why": "Specific binding is rarer than a shared charge or size.",
+   "review": "protein-chromatography"
+  }
+ ],
+ "figure": {
+  "figure": "purification-tables-lanes",
+  "caption": "The other bands fade from step to step. The enzyme becomes a larger share of what is left."
+ },
+ "chain": [
+  {
+   "cause": "Measure the activity and the total protein",
+   "effect": "units count your enzyme, milligrams count all protein"
+  },
+  {
+   "cause": "Divide units by milligrams",
+   "effect": "you get the specific activity"
+  },
+  {
+   "cause": "A step removes other proteins",
+   "effect": "specific activity goes up"
+  },
+  {
+   "cause": "A step also loses some enzyme",
+   "effect": "the yield goes down"
+  }
+ ],
+ "ideas": [
+  "<b>Specific activity</b> = units / mg of total protein.",
+  "<b>Yield</b> = units now / units at the start × 100%.",
+  "<b>Fold purification</b> = specific activity now / specific activity at the start.",
+  "<b>Beer-Lambert:</b> A = εlc, so c = A / (εl).",
+  "Use the straight, early part of the curve to get units."
+ ],
+ "misconception": {
+  "wrong": "A higher specific activity means that you have more enzyme.",
+  "right": "It means that a larger share of the protein is your enzyme. The total amount usually falls at each step."
+ },
+ "check": [
+  "bch-purification-tables-1",
+  "bch-purification-tables-2",
+  "bch-purification-tables-3",
+  "bch-purification-tables-6",
+  "bch-purification-tables-8",
+  "bch-purification-tables-11",
+  "bch-purification-tables-14",
+  "bch-purification-tables-17"
+ ],
+ "summary": "Track two things after each step: units of activity and milligrams of protein. Their ratio, the specific activity, shows how pure the enzyme is. The units compared with the start show how much you kept."
+}

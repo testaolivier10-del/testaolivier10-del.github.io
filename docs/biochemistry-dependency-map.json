@@ -2053,6 +2053,84 @@
    ]
   },
   {
+   "id": "activity-assay",
+   "term": "activity assay",
+   "aliases": [
+    "activity assays"
+   ],
+   "taughtIn": "purification-tables",
+   "dependsOn": []
+  },
+  {
+   "id": "activity-unit",
+   "term": "unit of activity",
+   "aliases": [
+    "units of activity",
+    "enzyme unit",
+    "enzyme units"
+   ],
+   "taughtIn": "purification-tables",
+   "dependsOn": [
+    "activity-assay"
+   ]
+  },
+  {
+   "id": "beer-lambert",
+   "term": "Beer-Lambert law",
+   "aliases": [
+    "Beer-Lambert",
+    "molar absorptivity"
+   ],
+   "taughtIn": "purification-tables",
+   "dependsOn": []
+  },
+  {
+   "id": "specific-activity",
+   "term": "specific activity",
+   "aliases": [
+    "specific activities"
+   ],
+   "taughtIn": "purification-tables",
+   "dependsOn": [
+    "activity-unit"
+   ]
+  },
+  {
+   "id": "fold-purification",
+   "term": "fold purification",
+   "aliases": [
+    "purification fold"
+   ],
+   "taughtIn": "purification-tables",
+   "dependsOn": [
+    "specific-activity"
+   ]
+  },
+  {
+   "id": "purification-yield",
+   "term": "yield",
+   "aliases": [
+    "yields"
+   ],
+   "taughtIn": "purification-tables",
+   "dependsOn": [
+    "activity-unit"
+   ]
+  },
+  {
+   "id": "purification-table",
+   "term": "purification table",
+   "aliases": [
+    "purification tables"
+   ],
+   "taughtIn": "purification-tables",
+   "dependsOn": [
+    "specific-activity",
+    "purification-yield",
+    "fold-purification"
+   ]
+  },
+  {
    "id": "active-site",
    "term": "active site",
    "aliases": [
