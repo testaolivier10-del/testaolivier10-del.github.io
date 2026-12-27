@@ -10,24 +10,23 @@ All four written problems first (`frq-outbreak-at-a-conference`, `frq-new-virus-
 `frq-camp-water-outbreak`, `frq-serum-and-a-patient`), then the 30 sets with a classic design: one-step phage growth,
 plaque assay and MOI, the infectious-genome table, reassortment, retrovirus under treatment, micrograph magnification,
 dimorphic isolates, cyst removal at a water plant, parasitemia, the water-contact survey, lake bloom and toxin, prion
-decontamination, the ID<sub>50</sub> mutant and complementation table, siderophore growth in serum, adhesion
-inhibition by free sugar, antiviral compounds by step, toxin end point and antitoxin dose, the volunteer time course,
-the *C. difficile* ward, hand hygiene, incidence and prevalence, the two epidemic curves, the case-control stall
-table, molecular Koch's postulates in mice, the phagocytosis assay, the LPS-receptor cells, the chemotaxis chamber,
-tear fluid with iron and heat, interferon pre-treatment. Only method pages and primary papers came back; no published
-item matches a setting, its numbers and its question. The surface-survival set (steel, plastic, cardboard, copper)
-uses the four surfaces of the well-known 2020 study with its own numbers and questions; left as it is.
+decontamination, the ID<sub>50</sub> and complementation table, siderophore growth in serum, adhesion inhibition by
+free sugar, antiviral compounds by step, toxin end point and antitoxin dose, the volunteer time course, the
+*C. difficile* ward, hand hygiene, incidence and prevalence, the two epidemic curves, the case-control stall table,
+molecular Koch's postulates in mice, the phagocytosis assay, the LPS-receptor cells, the chemotaxis chamber, tear
+fluid, interferon pre-treatment. Only method pages and primary papers came back; no published item matches a setting,
+its numbers and its question. The surface-survival set uses the four surfaces (steel, plastic, cardboard, copper) of
+the well-known 2020 study with its own numbers and questions; left as it is.
 
 **Second round, 2026-12-27 late: the last 24 sets searched, one each, no match, nothing rewritten** (fungi 1/3;
-protozoa 2; algae-slime-molds 2/3; helminths 2; virus-structure 1/3; bacteriophage-cycles 3;
-animal-virus-replication 1/3; virus-genome-strategies 1; counting-viruses 3; prions-viroids 2; stages-of-infection 3;
-toxins 2/4; transmission 3; epidemiology-measures 3/4; kochs-postulates 1; barriers 1; inflammation-fever 1;
-complement-interferon 1/2). Every result was a textbook section, a protocol or a primary paper, never an item with
-these data and this question. Two shared classics left alone: "how many virus particles fit in a bacterium" is an open
-estimation task on nrich (6140) with no sizes or answer given, where virus-structure set 1 sets its own sizes and the
-box assumption; and CDC's epi-curve training teaches the point-source and propagated shapes that
-`epidemiology-measures` set 2 uses with its own counts. **All 55 sets are now searched**; the notes' worked problems
-were read, none searched.
+protozoa 2; algae-slime-molds 2/3; helminths 2; virus-structure 1/3; bacteriophage-cycles 3; animal-virus-replication
+1/3; virus-genome-strategies 1; counting-viruses 3; prions-viroids 2; stages-of-infection 3; toxins 2/4;
+transmission 3; epidemiology-measures 3/4; kochs-postulates 1; barriers 1; inflammation-fever 1;
+complement-interferon 1/2). Every result was a textbook section, a protocol or a primary paper. Two shared classics
+left alone: "how many virus particles fit in a bacterium" is an open estimation task on nrich (6140) with no sizes or
+answer given, where virus-structure set 1 sets its own sizes and the box assumption; and CDC's epi-curve training
+teaches the point-source and propagated shapes that `epidemiology-measures` set 2 uses with its own counts. **All 55
+sets are now searched**; the notes' worked problems were read, none searched.
 
 ## 2. Facts settled, pages opened today
 - CRP half-life 19 h: confirmed (PubMed 8473487 abstract). Notes unchanged.
