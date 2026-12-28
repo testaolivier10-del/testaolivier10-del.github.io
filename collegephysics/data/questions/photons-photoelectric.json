@@ -1,0 +1,829 @@
+{
+ "stimuli": {
+  "photons-photoelectric-s1": {
+   "kind": "quantitative",
+   "title": "Light on a coated plate",
+   "text": "Light of a known frequency shines on a metal plate in a vacuum tube. A voltage holds the freed electrons back. The table gives the voltage at which the current just stops.",
+   "invented": true,
+   "table": {
+    "caption": "Light on a coated plate (invented data for practice)",
+    "cols": [
+     "Frequency (10<sup>14</sup> Hz)",
+     "Stopping potential (V)"
+    ],
+    "rows": [
+     [
+      "6.00",
+      "0.34"
+     ],
+     [
+      "7.50",
+      "0.96"
+     ],
+     [
+      "9.00",
+      "1.58"
+     ],
+     [
+      "10.50",
+      "2.20"
+     ]
+    ]
+   }
+  },
+  "photons-photoelectric-s2": {
+   "kind": "quantitative",
+   "title": "Three lamps and a zinc plate",
+   "text": "Zinc has a work function of 4.3 eV. Each lamp shines on a clean zinc plate. Use <i>hc</i> = 1240 eV·nm.",
+   "invented": true,
+   "table": {
+    "caption": "Three lamps and a zinc plate (invented data for practice)",
+    "cols": [
+     "Lamp",
+     "Wavelength (nm)",
+     "Power on the plate (W)"
+    ],
+    "rows": [
+     [
+      "Germicidal",
+      "254",
+      "0.050"
+     ],
+     [
+      "Violet laser",
+      "405",
+      "0.50"
+     ],
+     [
+      "Red floodlight",
+      "650",
+      "20"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-photons-photoelectric-1",
+   "unit": "relativity-quantum",
+   "topic": "photons-photoelectric",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a photon?",
+   "options": [
+    "An electron that light has knocked out of a metal",
+    "The smallest portion of light of a given frequency",
+    "A particle of light that slows down as it loses energy",
+    "One complete wave crest of a beam of light"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "<i>E</i> = <i>hf</i> for each photon.",
+    "options": [
+     "That is an electron. The photon is what hits it.",
+     "Right: light of frequency <i>f</i> comes in portions of <i>hf</i>.",
+     "Photons in empty space move at <i>c</i>, whatever their energy.",
+     "A photon is not one crest. It is a portion of energy."
+    ]
+   }
+  },
+  {
+   "id": "cph-photons-photoelectric-2",
+   "unit": "relativity-quantum",
+   "topic": "photons-photoelectric",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the largest kinetic energy of the electrons freed by light of 9.00 × 10<sup>14</sup> Hz, in eV?",
+   "stimulus": "photons-photoelectric-s1",
+   "why": {
+    "correct": "The stopping potential just takes away all the kinetic energy of the fastest electrons: $K_{\\text{max}} = eV_s = 1.58$ eV."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1.58,
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "eV",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1.58,
+        1.6e-19
+       ]
+      },
+      "why": "That is the value in joules. In electron volts it is the same number as the volts."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-photons-photoelectric-3",
+   "unit": "relativity-quantum",
+   "topic": "photons-photoelectric",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What value of Planck’s constant does the table give, in units of 10<sup>−15</sup> eV·s?",
+   "stimulus": "photons-photoelectric-s1",
+   "why": {
+    "correct": "The slope of <i>K</i><sub>max</sub> against <i>f</i> is <i>h</i>: $\\frac{(2.20 - 0.34)\\ \\text{eV}}{(10.50 - 6.00) \\times 10^{14}\\ \\text{Hz}} = \\frac{1.86}{4.50 \\times 10^{14}} = 4.13 \\times 10^{-15}$ eV·s. The accepted value is 4.136 in these units."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          2.2,
+          0.34
+         ]
+        },
+        {
+         "fn": "sub",
+         "args": [
+          1050000000000000.0,
+          600000000000000.0
+         ]
+        }
+       ]
+      },
+      1000000000000000.0
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          2.2,
+          1050000000000000.0
+         ]
+        },
+        1000000000000000.0
+       ]
+      },
+      "why": "The line does not pass through the origin. Use the difference between two rows."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-photons-photoelectric-4",
+   "unit": "relativity-quantum",
+   "topic": "photons-photoelectric",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the work function of the plate, in eV?",
+   "stimulus": "photons-photoelectric-s1",
+   "why": {
+    "correct": "$\\phi = hf - K_{\\text{max}} = (4.13 \\times 10^{-15}\\ \\text{eV·s})(6.00 \\times 10^{14}\\ \\text{Hz}) - 0.34\\ \\text{eV} = 2.48 - 0.34 = 2.14$ eV. Any other row gives the same."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        4.133e-15,
+        600000000000000.0
+       ]
+      },
+      0.34
+     ]
+    },
+    "prob": false,
+    "unit": "eV",
+    "tol": 0.06,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        4.133e-15,
+        600000000000000.0
+       ]
+      },
+      "why": "That is the energy of the photon. Take away the kinetic energy that is left over."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          4.133e-15,
+          600000000000000.0
+         ]
+        },
+        0.34
+       ]
+      },
+      "why": "The photon pays for both: <i>hf</i> = φ + <i>K</i><sub>max</sub>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-photons-photoelectric-5",
+   "unit": "relativity-quantum",
+   "topic": "photons-photoelectric",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The light of 9.00 × 10<sup>14</sup> Hz is made three times as intense. What happens?",
+   "stimulus": "photons-photoelectric-s1",
+   "options": [
+    "The same number of electrons leave, each with three times the energy",
+    "Three times as many electrons leave, and the stopping potential rises to 4.74 V",
+    "Three times as many electrons leave, and the stopping potential stays 1.58 V",
+    "The electrons leave three times as soon, with the same energy"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Intensity sets how many. Frequency sets how much energy each.",
+    "options": [
+     "One electron takes up one photon, and the photons have not changed.",
+     "The energy of each electron depends on the frequency alone.",
+     "Right: more photons, each with the same energy.",
+     "They leave at once in both cases."
+    ]
+   }
+  },
+  {
+   "id": "cph-photons-photoelectric-6",
+   "unit": "relativity-quantum",
+   "topic": "photons-photoelectric",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the energy of one photon from the germicidal lamp, in eV?",
+   "stimulus": "photons-photoelectric-s2",
+   "why": {
+    "correct": "$E = \\frac{hc}{\\lambda} = \\frac{1240\\ \\text{eV·nm}}{254\\ \\text{nm}} = 4.88$ eV."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1240,
+      254
+     ]
+    },
+    "prob": false,
+    "unit": "eV",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1240,
+          254
+         ]
+        },
+        100000.0
+       ]
+      },
+      "why": "Divide <i>hc</i> by the wavelength."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-photons-photoelectric-7",
+   "unit": "relativity-quantum",
+   "topic": "photons-photoelectric",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which lamps free electrons from the zinc?",
+   "stimulus": "photons-photoelectric-s2",
+   "options": [
+    "Just the red floodlight, which has the most power",
+    "Just the germicidal lamp",
+    "The germicidal lamp and the violet laser",
+    "Each of them, after a long enough time"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare the energy of one photon with the work function.",
+    "options": [
+     "A red photon has 1.91 eV. A great many of them are still too weak one by one.",
+     "Right: 4.88 eV is above 4.3 eV. The others give 3.06 eV and 1.91 eV.",
+     "A violet photon has 3.06 eV, below the work function.",
+     "An electron does not save up energy from many photons."
+    ]
+   }
+  },
+  {
+   "id": "cph-photons-photoelectric-8",
+   "unit": "relativity-quantum",
+   "topic": "photons-photoelectric",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many photons does the violet laser deliver each second, in units of 10<sup>18</sup>?",
+   "stimulus": "photons-photoelectric-s2",
+   "why": {
+    "correct": "One photon: $\\frac{1240}{405} = 3.06\\ \\text{eV} = 4.91 \\times 10^{-19}$ J. $\\frac{0.50\\ \\text{J/s}}{4.91 \\times 10^{-19}\\ \\text{J}} = 1.02 \\times 10^{18}$ photons each second."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        0.5,
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            1240,
+            405
+           ]
+          },
+          1.602e-19
+         ]
+        }
+       ]
+      },
+      1e+18
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.5,
+        {
+         "fn": "div",
+         "args": [
+          1240,
+          405
+         ]
+        }
+       ]
+      },
+      "why": "Change the energy of the photon to joules first: 1 eV = 1.60 × 10<sup>−19</sup> J."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-photons-photoelectric-9",
+   "unit": "relativity-quantum",
+   "topic": "photons-photoelectric",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How fast are the fastest electrons that leave the zinc, in units of 10<sup>5</sup> m/s? (electron mass 9.11 × 10<sup>−31</sup> kg)",
+   "stimulus": "photons-photoelectric-s2",
+   "why": {
+    "correct": "$K_{\\text{max}} = 4.88 - 4.30 = 0.58\\ \\text{eV} = 9.3 \\times 10^{-20}$ J. $v = \\sqrt{\\frac{2K}{m}} = \\sqrt{\\frac{2(9.3 \\times 10^{-20}\\ \\text{J})}{9.11 \\times 10^{-31}\\ \\text{kg}}} = 4.5 \\times 10^{5}$ m/s. This is far below <i>c</i>, so ½<i>mv</i>² is fine."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              2,
+              {
+               "fn": "sub",
+               "args": [
+                {
+                 "fn": "div",
+                 "args": [
+                  1240,
+                  254
+                 ]
+                },
+                4.3
+               ]
+              }
+             ]
+            },
+            1.602e-19
+           ]
+          },
+          9.11e-31
+         ]
+        }
+       ]
+      },
+      100000.0
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sqrt",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                2,
+                {
+                 "fn": "div",
+                 "args": [
+                  1240,
+                  254
+                 ]
+                }
+               ]
+              },
+              1.602e-19
+             ]
+            },
+            9.11e-31
+           ]
+          }
+         ]
+        },
+        100000.0
+       ]
+      },
+      "why": "Subtract the work function from the energy of the photon first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-photons-photoelectric-10",
+   "unit": "relativity-quantum",
+   "topic": "photons-photoelectric",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Newborns with jaundice lie under blue light of 460 nm. What is the energy of one of its photons, in eV? Use <i>hc</i> = 1240 eV·nm.",
+   "why": {
+    "correct": "$E = \\frac{1240\\ \\text{eV·nm}}{460\\ \\text{nm}} = 2.70$ eV. That is enough to change the shape of a bilirubin molecule, so that the body can get rid of it."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1240,
+      460
+     ]
+    },
+    "prob": false,
+    "unit": "eV",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        460,
+        1240
+       ]
+      },
+      "why": "Turn the fraction over: a shorter wavelength means more energy."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-photons-photoelectric-11",
+   "unit": "relativity-quantum",
+   "topic": "photons-photoelectric",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "An FM station sends out 50,000 W at 98.5 MHz. Write the setup for the number of photons it sends each second. Use <i>h</i> = 6.63 × 10<sup>−34</sup> J·s. Then give the number.",
+   "why": {
+    "correct": "One photon carries $hf = (6.63 \\times 10^{-34}\\ \\text{J·s})(98.5 \\times 10^{6}\\ \\text{Hz}) = 6.53 \\times 10^{-26}$ J. $\\frac{50{,}000\\ \\text{J/s}}{6.53 \\times 10^{-26}\\ \\text{J}} = 7.66 \\times 10^{29}$ photons a second. With so many tiny portions, radio seems perfectly smooth."
+   },
+   "setup": {
+    "answer": "50000 / (6.63*10^-34 * 98.5*10^6)",
+    "mistakes": [
+     {
+      "expr": "50000 * (6.63*10^-34 * 98.5*10^6)",
+      "why": "Divide the energy sent each second by the energy of one photon."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       50000,
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             6.63,
+             {
+              "fn": "pow",
+              "args": [
+               10,
+               -34
+              ]
+             }
+            ]
+           },
+           98.5
+          ]
+         },
+         {
+          "fn": "pow",
+          "args": [
+           10,
+           6
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "",
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "cph-photons-photoelectric-12",
+   "unit": "relativity-quantum",
+   "topic": "photons-photoelectric",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Copper has a work function of 4.7 eV. What is the longest wavelength that frees electrons from it, in nm? Use <i>hc</i> = 1240 eV·nm.",
+   "why": {
+    "correct": "At the threshold the photon has just 4.7 eV: $\\lambda = \\frac{1240}{4.7} = 264$ nm. That is ultraviolet, so copper in sunlight at the ground does not lose electrons."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1240,
+      4.7
+     ]
+    },
+    "prob": false,
+    "unit": "nm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1240,
+        4.7
+       ]
+      },
+      "why": "Divide <i>hc</i> by the energy."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-photons-photoelectric-13",
+   "unit": "relativity-quantum",
+   "topic": "photons-photoelectric",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "After an hour in the dark a person can see a flash that sends about 100 photons of 507 nm into the eye. How much energy is that, in units of 10<sup>−17</sup> J?",
+   "why": {
+    "correct": "$E = 100\\frac{hc}{\\lambda} = 100\\frac{(6.63 \\times 10^{-34})(3.00 \\times 10^{8})}{507 \\times 10^{-9}} = 3.9 \\times 10^{-17}$ J. The rods of the eye are close to the limit: one rod can respond to one photon."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            100,
+            6.63e-34
+           ]
+          },
+          300000000.0
+         ]
+        },
+        5.07e-07
+       ]
+      },
+      1e+17
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            6.63e-34,
+            300000000.0
+           ]
+          },
+          5.07e-07
+         ]
+        },
+        1e+17
+       ]
+      },
+      "why": "That is one photon. There are 100."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-photons-photoelectric-14",
+   "unit": "relativity-quantum",
+   "topic": "photons-photoelectric",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Very dim violet light frees electrons from cesium at once. Why was this a problem for the picture of light as a smooth wave?",
+   "options": [
+    "A wave would free the electrons sooner than they were seen",
+    "A weak wave would need a long time to give one electron enough energy",
+    "A wave would be stopped by the vacuum in the tube",
+    "A wave would free electrons with violet light but not with ultraviolet"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "With photons, one electron gets the whole portion in one step.",
+    "options": [
+     "The electrons came without delay, not late.",
+     "Right: spread out evenly, the energy would arrive far too slowly.",
+     "Light waves travel through empty space.",
+     "In the wave picture the color should not decide at all."
+    ]
+   }
+  },
+  {
+   "id": "cph-photons-photoelectric-15",
+   "unit": "relativity-quantum",
+   "topic": "photons-photoelectric",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Ultraviolet light and blue light with equal power fall on the same metal, and both free electrons. If each photon frees one electron, which light gives the larger current?",
+   "options": [
+    "The ultraviolet light, because its electrons are faster",
+    "The blue light, because equal power means more of its smaller photons",
+    "Both give the same, because the power is the same",
+    "The ultraviolet light, because it is further above the threshold"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Current counts electrons, and so photons.",
+    "options": [
+     "Speed does not set the count. Fewer photons arrive each second.",
+     "Right: photons per second = power divided by <i>hf</i>.",
+     "Equal power is shared among photons of different size.",
+     "Being above the threshold is enough. Beyond that, the count matters."
+    ]
+   }
+  },
+  {
+   "id": "cph-photons-photoelectric-16",
+   "unit": "relativity-quantum",
+   "topic": "photons-photoelectric",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A metal plate in space is lit by the Sun and loses electrons. What happens to the plate if no current flows back?",
+   "options": [
+    "It becomes negative, because light brings charge to the plate",
+    "It stays neutral, because each photon replaces one electron",
+    "It becomes positive until the electrons can no longer get away",
+    "It becomes positive without limit as long as the Sun shines"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Engineers join the surfaces of a satellite electrically so that no sparks jump between them.",
+    "options": [
+     "Photons carry no charge. The plate loses electrons.",
+     "A photon is absorbed and is gone. It does not replace a charge.",
+     "Right: the charge of the plate acts like a stopping potential.",
+     "Soon the pull of the plate brings even the fastest electrons back."
+    ]
+   }
+  },
+  {
+   "id": "cph-photons-photoelectric-17",
+   "unit": "relativity-quantum",
+   "topic": "photons-photoelectric",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Light of 300 nm frees electrons from a metal. Which changes raise the largest kinetic energy of the electrons? Select all that apply.",
+   "options": [
+    "Light of 250 nm instead",
+    "A metal with a smaller work function",
+    "A lamp twice as bright, with the same color",
+    "A plate with twice the area"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "<i>K</i><sub>max</sub> = <i>hf</i> − φ holds just two things you can change.",
+    "options": [
+     "Right: a shorter wavelength means more energy in each photon.",
+     "Right: less energy is spent on getting out.",
+     "That frees more electrons with the same energies.",
+     "More of the light may be caught, but each photon stays the same."
+    ]
+   }
+  }
+ ]
+}
