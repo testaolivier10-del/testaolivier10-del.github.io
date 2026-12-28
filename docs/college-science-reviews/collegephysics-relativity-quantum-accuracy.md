@@ -22,3 +22,13 @@ All 9 looked at. Light clock, gamma curve, Bertozzi points, momentum arrows and 
 - From memory: work functions, Bertozzi and muon data (the author names sources), half-value layers, satellite clock effects, Millikan's dates.
 - **Originality: not searched.** The shared web search budget ran out before any originality search. Both written problems, all sets, single
   items and worked problems are open, apart from the three searches in the author's report.
+
+## Web originality search (2026-12-28, replaces the "never searched" lines above)
+
+The search tool returned titles and addresses, no page text, and no page was opened. "No match" means that no title showed the same story or numbers.
+Textbook problems named below without "found" are from memory. Rewritten items keep their ids and types; each key was solved again.
+
+- **Searched (5):** both written problems, coated plate, electrons through two slits, FM photons.
+- **Rewritten:** `photons-photoelectric` 11: photons per second from an FM station of 50 kW is a stock problem (found: a textbook one in the same band). Now the photons
+  of a faint satellite signal.
+- **Still unsearched:** other sets (several use real, named experiments), single items, worked problems.

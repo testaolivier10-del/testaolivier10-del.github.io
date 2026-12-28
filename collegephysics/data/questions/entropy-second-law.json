@@ -2,26 +2,27 @@
  "stimuli": {
   "entropy-second-law-s1": {
    "kind": "quantitative",
-   "title": "Heat runs down",
-   "text": "A metal rod joins a large hot block at 500 K to a large cold block at 300 K. In one minute 1200 J flows through the rod.",
+   "title": "A wrapped steam pipe",
+   "text": "A hot pipe in a cellar is wrapped in glass wool. The heat that leaves the pipe passes through the wrapping to its outside, and from there into the air. The temperatures hold steady. In one hour 46.8 kJ takes this way.",
    "invented": true,
    "table": {
-    "caption": "One minute of heat flow (invented data for practice)",
+    "caption": "One hour of heat flow (invented data for practice)",
     "cols": [
-     "Block",
-     "Temperature (K)",
-     "Heat that enters (J)"
+     "Place",
+     "Temperature (K)"
     ],
     "rows": [
      [
-      "Hot",
-      "500",
-      "−1200"
+      "Pipe",
+      "390"
      ],
      [
-      "Cold",
-      "300",
-      "+1200"
+      "Outside of the wrapping",
+      "312"
+     ],
+     [
+      "Air in the cellar",
+      "290"
      ]
     ]
    }
@@ -124,17 +125,17 @@
    "practice": "4",
    "level": "apply",
    "diff": 1,
-   "q": "What is the change in entropy of the hot block, in J/K? Give the sign.",
+   "q": "What is the change in entropy of the pipe in this hour, in J/K, from the heat that leaves it? Give the sign.",
    "stimulus": "entropy-second-law-s1",
    "why": {
-    "correct": "$\\Delta S = \\frac{Q}{T} = \\frac{-1200\\text{ J}}{500\\text{ K}} = -2.40\\text{ J/K}$. Heat leaves, so its entropy falls."
+    "correct": "$\\Delta S = \\frac{Q}{T} = \\frac{-46{,}800\\text{ J}}{390\\text{ K}} = -120\\text{ J/K}$. Heat leaves, so the change is negative."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
-      -1200,
-      500
+      -46800,
+      390
      ]
     },
     "prob": false,
@@ -146,21 +147,21 @@
       "from": {
        "fn": "div",
        "args": [
-        1200,
-        500
+        46800,
+        390
        ]
       },
-      "why": "Heat leaves this block, so Q and ΔS are negative."
+      "why": "Heat leaves the pipe, so Q and ΔS are negative."
      },
      {
       "from": {
        "fn": "div",
        "args": [
-        -1200,
-        300
+        -46800,
+        290
        ]
       },
-      "why": "Use the temperature of the block that loses the heat."
+      "why": "Use the temperature of the place that loses the heat."
      }
     ]
    }
@@ -173,10 +174,10 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "What is the change in the total entropy, in J/K?",
+   "q": "By how much does the total entropy of pipe and cellar air grow in this hour, in J/K?",
    "stimulus": "entropy-second-law-s1",
    "why": {
-    "correct": "Cold block: $\\frac{+1200}{300} = +4.00\\text{ J/K}$. Total: $4.00 - 2.40 = +1.60\\text{ J/K}$. It grew, as it must."
+    "correct": "Air: $\\frac{+46{,}800\\text{ J}}{290\\text{ K}} = +161.4\\text{ J/K}$. Total: $161.4 - 120.0 = +41.4\\text{ J/K}$. The wrapping keeps its temperature, so its own entropy does not change."
    },
    "numeric": {
     "from": {
@@ -185,15 +186,15 @@
       {
        "fn": "div",
        "args": [
-        1200,
-        300
+        46800,
+        290
        ]
       },
       {
        "fn": "div",
        "args": [
-        1200,
-        500
+        46800,
+        390
        ]
       }
      ]
@@ -207,11 +208,11 @@
       "from": {
        "fn": "div",
        "args": [
-        1200,
-        300
+        46800,
+        290
        ]
       },
-      "why": "The hot block loses entropy at the same time. Add both changes."
+      "why": "The pipe loses entropy at the same time. Add both changes."
      },
      {
       "from": {
@@ -220,20 +221,20 @@
         {
          "fn": "div",
          "args": [
-          1200,
-          300
+          46800,
+          290
          ]
         },
         {
          "fn": "div",
          "args": [
-          1200,
-          500
+          46800,
+          390
          ]
         }
        ]
       },
-      "why": "The change of the hot block is negative."
+      "why": "The change of the pipe is negative."
      }
     ]
    }
@@ -246,51 +247,83 @@
    "practice": "6",
    "level": "analyze",
    "diff": 3,
-   "q": "Instead of the rod, an ideal engine carries 1200 J out of the hot block. How much work could it do at most, in J?",
+   "q": "How much of this growth comes from the heat passing through the wrapping, from 390 K to 312 K, in J/K?",
    "stimulus": "entropy-second-law-s1",
    "why": {
-    "correct": "$W = Q_h\\left(1 - \\frac{T_c}{T_h}\\right) = (1200\\text{ J})(0.400) = 480\\text{ J}$. The rod wasted this chance. Notice that $480\\text{ J} = (300\\text{ K})(1.60\\text{ J/K})$: the lost work is $T_c$ times the entropy made."
+    "correct": "At its outside the wrapping passes on $\\frac{46{,}800\\text{ J}}{312\\text{ K}} = 150\\text{ J/K}$. It took in $\\frac{46{,}800\\text{ J}}{390\\text{ K}} = 120\\text{ J/K}$. So $+30.0\\text{ J/K}$ was made on the way. The last step, from 312 K to the air, makes the other 11.4 J/K."
    },
    "numeric": {
     "from": {
-     "fn": "mul",
+     "fn": "sub",
      "args": [
-      1200,
       {
-       "fn": "sub",
+       "fn": "div",
        "args": [
-        1,
-        {
-         "fn": "div",
-         "args": [
-          300,
-          500
-         ]
-        }
+        46800,
+        312
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        46800,
+        390
        ]
       }
      ]
     },
     "prob": false,
-    "unit": "J",
+    "unit": "J/K",
     "rel": 0.02,
     "askUnit": false,
     "mistakes": [
      {
       "from": {
-       "fn": "div",
+       "fn": "sub",
        "args": [
         {
-         "fn": "mul",
+         "fn": "div",
          "args": [
-          1200,
-          300
+          46800,
+          290
          ]
         },
-        500
+        {
+         "fn": "div",
+         "args": [
+          46800,
+          312
+         ]
+        }
        ]
       },
-      "why": "That is the heat that the ideal engine gives to the cold block."
+      "why": "That is the part made between the wrapping and the air."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        46800,
+        312
+       ]
+      },
+      "why": "Subtract the entropy that left the pipe."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        46800,
+        {
+         "fn": "sub",
+         "args": [
+          390,
+          312
+         ]
+        }
+       ]
+      },
+      "why": "ΔS is Q/T at each place. Do not divide by the difference in temperature."
      }
     ]
    }
@@ -303,13 +336,13 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "What would the entropy balance be if the 1200 J flowed from the cold block to the hot one, with nothing else changed?",
+   "q": "What would the entropy balance of the hour be if 46.8 kJ went from the cellar air back into the pipe, with nothing else changed?",
    "stimulus": "entropy-second-law-s1",
    "options": [
-    "+1.60 J/K, the same as before",
+    "+41.4 J/K, the same as before",
     "0, since the energy is conserved",
-    "−1.60 J/K, so it does not happen",
-    "−6.40 J/K, so it does not happen"
+    "−41.4 J/K, so it does not happen",
+    "−281 J/K, so it does not happen"
    ],
    "correct": 2,
    "why": {
@@ -317,8 +350,8 @@
     "options": [
      "Turning the flow around turns both signs around.",
      "Conserved energy does not make the entropy zero.",
-     "Right: −4.00 + 2.40 = −1.60 J/K. The first law would allow it, the second forbids it.",
-     "The hot block would gain 2.40 J/K, so the signs differ."
+     "Right: −161.4 + 120.0 = −41.4 J/K. The first law would allow it, the second forbids it.",
+     "The pipe would gain 120 J/K, so the signs differ."
     ]
    }
   },

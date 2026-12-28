@@ -21,3 +21,13 @@ Independent reviewer. All 85 items solved without keys; every numeric key matche
 - SF11 indices: the author names the Schott sheet; not opened again.
 - Searched: both written problems (rain sensor: patents only; close-up lens: nothing close). The shared search limit then ran out.
   **Never searched:** its 15 sets, the single items, the worked problems.
+
+## Web originality search (2026-12-28, replaces the "never searched" lines above)
+
+The search tool returned titles and addresses, no page text, and no page was opened. "No match" means that no title showed the same story or numbers.
+Textbook problems named below without "found" are from memory. Rewritten items keep their ids and types; each key was solved again.
+
+- **Searched (10, new sets included):** corridor mirror, two sharp images, newt, head mirror, door viewer, three bottles, endoscope, clinic mirror.
+- **Rewritten:** `curved-mirrors` set 2 (6 to 9): found a published convex mirror at a crossing of hospital hallways. Now a school bus, with a
+  new question 7. `thin-lenses` set 3 (9 to 11): found a lamp and screen 1 m apart with two sharp images; ours had the same distance. Now a stick insect in two trials.
+- **Still unsearched:** focal length table, mirror therapy, scanner mirror, cornea, operating camera, stones, SF11, single items, worked problems.

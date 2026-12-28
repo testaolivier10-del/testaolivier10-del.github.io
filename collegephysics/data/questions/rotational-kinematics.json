@@ -9,27 +9,23 @@
   },
   "rotational-kinematics-s2": {
    "kind": "quantitative",
-   "title": "A windmill pitch",
-   "text": "A softball pitcher swings a straight arm around the shoulder. Treat the arm and the ball as one rigid object. It starts from rest and turns through 1.25 revolutions with a constant angular acceleration. At release it turns at 30.0 rad/s.",
+   "title": "A potter's wheel runs down",
+   "text": "A potter's wheel turns at 180 rpm when the motor is switched off. It makes 14.0 more turns and stops. Take the angular acceleration as constant and the direction of turning as positive. Two drops of glaze stuck to the wheel turn with it.",
    "invented": true,
    "table": {
-    "caption": "Points on the arm (invented data for practice)",
+    "caption": "Two drops on the wheel (invented data for practice)",
     "cols": [
-     "Point",
-     "Distance from the shoulder (m)"
+     "Drop",
+     "Distance from the axis (m)"
     ],
     "rows": [
      [
-      "Elbow",
-      "0.30"
+      "Inner drop",
+      "0.050"
      ],
      [
-      "Wrist",
-      "0.56"
-     ],
-     [
-      "Ball",
-      "0.66"
+      "Outer drop",
+      "0.150"
      ]
     ]
    }
@@ -363,39 +359,63 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "What is the angular acceleration of the arm, in rad/s²?",
+   "q": "What is the angular acceleration of the wheel, in rad/s²? Include the sign.",
    "stimulus": "rotational-kinematics-s2",
    "why": {
-    "correct": "Time is not known, so use $\\omega^2 = \\omega_0^2 + 2\\alpha\\,\\Delta\\theta$. The angle is $1.25 \\times 2\\pi = 7.85\\text{ rad}$. $\\alpha = \\frac{(30.0\\text{ rad/s})^2}{2(7.85\\text{ rad})} = 57.3\\text{ rad/s}^2$."
+    "correct": "Time is not known, so use $\\omega^2 = \\omega_0^2 + 2\\alpha\\,\\Delta\\theta$ with $\\omega = 0$. $\\omega_0 = 180 \\times \\frac{2\\pi}{60\\text{ s}} = 18.8\\text{ rad/s}$ and $\\Delta\\theta = 14.0 \\times 2\\pi = 88.0\\text{ rad}$. $\\alpha = \\frac{-(18.8\\text{ rad/s})^2}{2(88.0\\text{ rad})} = -2.02\\text{ rad/s}^2$."
    },
    "numeric": {
     "from": {
-     "fn": "div",
+     "fn": "sub",
      "args": [
+      0,
       {
-       "fn": "pow",
-       "args": [
-        30,
-        2
-       ]
-      },
-      {
-       "fn": "mul",
+       "fn": "div",
        "args": [
         {
-         "fn": "mul",
+         "fn": "pow",
          "args": [
           {
-           "fn": "mul",
+           "fn": "div",
            "args": [
-            2,
-            1.25
+            {
+             "fn": "mul",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                180,
+                2
+               ]
+              },
+              3.141592653589793
+             ]
+            },
+            60
            ]
           },
           2
          ]
         },
-        3.141592653589793
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              14,
+              2
+             ]
+            },
+            3.141592653589793
+           ]
+          }
+         ]
+        }
        ]
       }
      ]
@@ -412,7 +432,25 @@
         {
          "fn": "pow",
          "args": [
-          30,
+          {
+           "fn": "div",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                180,
+                2
+               ]
+              },
+              3.141592653589793
+             ]
+            },
+            60
+           ]
+          },
           2
          ]
         },
@@ -420,35 +458,117 @@
          "fn": "mul",
          "args": [
           2,
-          1.25
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              14,
+              2
+             ]
+            },
+            3.141592653589793
+           ]
+          }
          ]
         }
        ]
       },
-      "why": "The angle has to be in radians: 1.25 revolutions are 7.85 rad."
+      "why": "The wheel slows down while it turns the positive way, so α is negative."
      },
      {
       "from": {
-       "fn": "div",
+       "fn": "sub",
        "args": [
+        0,
         {
-         "fn": "pow",
-         "args": [
-          30,
-          2
-         ]
-        },
-        {
-         "fn": "mul",
+         "fn": "div",
          "args": [
           {
-           "fn": "mul",
+           "fn": "pow",
            "args": [
-            1.25,
+            {
+             "fn": "div",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                {
+                 "fn": "mul",
+                 "args": [
+                  180,
+                  2
+                 ]
+                },
+                3.141592653589793
+               ]
+              },
+              60
+             ]
+            },
             2
            ]
           },
-          3.141592653589793
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            14
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "The angle has to be in radians: 14.0 turns are 88.0 rad."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        0,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "pow",
+           "args": [
+            {
+             "fn": "div",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                {
+                 "fn": "mul",
+                 "args": [
+                  180,
+                  2
+                 ]
+                },
+                3.141592653589793
+               ]
+              },
+              60
+             ]
+            },
+            2
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              14,
+              2
+             ]
+            },
+            3.141592653589793
+           ]
+          }
          ]
         }
        ]
@@ -466,10 +586,77 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "How long does the swing take, in seconds?",
+   "q": "How many turns has the wheel made since the switch-off when it has slowed to 90 rpm?",
    "stimulus": "rotational-kinematics-s2",
    "why": {
-    "correct": "The average angular velocity is $\\frac{0 + 30.0}{2} = 15.0\\text{ rad/s}$. $t = \\frac{\\Delta\\theta}{\\omega_{avg}} = \\frac{7.85\\text{ rad}}{15.0\\text{ rad/s}} = 0.524\\text{ s}$."
+    "correct": "From $\\omega^2 = \\omega_0^2 + 2\\alpha\\,\\Delta\\theta$, the angle goes with the drop in $\\omega^2$. At half the rate, $\\omega^2$ has lost $1 - \\left(\\frac{1}{2}\\right)^2 = \\frac{3}{4}$ of its value. So the wheel has made $\\frac{3}{4}(14.0) = 10.5$ turns. The slower half of the run takes as long, but it holds just 3.5 turns."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      14,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "pow",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            90,
+            180
+           ]
+          },
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "turns",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        14,
+        0.5
+       ]
+      },
+      "why": "Half the rate comes after half the <i>time</i>. The turns go with ω²."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        14,
+        0.25
+       ]
+      },
+      "why": "That is the number of turns still to come."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-rotational-kinematics-8",
+   "unit": "rotation",
+   "topic": "rotational-kinematics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How fast does the outer drop move when the wheel turns at 90 rpm, in m/s?",
+   "stimulus": "rotational-kinematics-s2",
+   "why": {
+    "correct": "$\\omega = 90 \\times \\frac{2\\pi}{60\\text{ s}} = 9.42\\text{ rad/s}$. $v = r\\omega = (0.150\\text{ m})(9.42\\text{ rad/s}) = 1.41\\text{ m/s}$."
    },
    "numeric": {
     "from": {
@@ -484,8 +671,8 @@
           {
            "fn": "mul",
            "args": [
-            2,
-            1.25
+            0.15,
+            90
            ]
           },
           2
@@ -494,11 +681,11 @@
         3.141592653589793
        ]
       },
-      30
+      60
      ]
     },
     "prob": false,
-    "unit": "s",
+    "unit": "m/s",
     "rel": 0.02,
     "askUnit": false,
     "mistakes": [
@@ -512,66 +699,33 @@
           {
            "fn": "mul",
            "args": [
-            1.25,
+            {
+             "fn": "mul",
+             "args": [
+              0.05,
+              90
+             ]
+            },
             2
            ]
           },
           3.141592653589793
          ]
         },
-        30
+        60
        ]
       },
-      "why": "That is the time at the full 30.0 rad/s. The arm started from rest."
-     }
-    ]
-   }
-  },
-  {
-   "id": "cph-rotational-kinematics-8",
-   "unit": "rotation",
-   "topic": "rotational-kinematics",
-   "type": "numeric",
-   "practice": "4",
-   "level": "apply",
-   "diff": 1,
-   "q": "How fast is the ball moving at release, in m/s?",
-   "stimulus": "rotational-kinematics-s2",
-   "why": {
-    "correct": "$v = r\\omega = (0.66\\text{ m})(30.0\\text{ rad/s}) = 19.8\\text{ m/s}$, about 71 km/h."
-   },
-   "numeric": {
-    "from": {
-     "fn": "mul",
-     "args": [
-      0.66,
-      30
-     ]
-    },
-    "prob": false,
-    "unit": "m/s",
-    "rel": 0.02,
-    "askUnit": false,
-    "mistakes": [
+      "why": "That is the speed of the inner drop. The outer one is three times as far from the axis."
+     },
      {
       "from": {
        "fn": "mul",
        "args": [
-        0.56,
-        30
+        0.15,
+        90
        ]
       },
-      "why": "That is the speed of the wrist. The ball is farther out."
-     },
-     {
-      "from": {
-       "fn": "div",
-       "args": [
-        30,
-        0.66
-       ]
-      },
-      "why": "Multiply by the distance. Points farther out move faster."
+      "why": "Change 90 rpm to rad/s first."
      }
     ]
    }
@@ -584,61 +738,60 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "What is the size of the total acceleration of the ball just before release, in m/s²?",
+   "q": "The acceleration of a drop has a part toward the axis and a part along the circle. At what angular velocity are the two parts equally large, in rad/s?",
    "stimulus": "rotational-kinematics-s2",
    "why": {
-    "correct": "Toward the shoulder: $a_c = r\\omega^2 = (0.66\\text{ m})(30.0\\text{ rad/s})^2 = 594\\text{ m/s}^2$. Along the circle: $a_t = r\\alpha = (0.66\\text{ m})(57.3\\text{ rad/s}^2) = 37.8\\text{ m/s}^2$. They are perpendicular: $\\sqrt{594^2 + 37.8^2} = 595\\text{ m/s}^2$. The centripetal part is nearly all of it."
+    "correct": "Toward the axis: $a_c = r\\omega^2$. Along the circle: $a_t = r|\\alpha|$. They are equal when $\\omega^2 = |\\alpha|$, so $\\omega = \\sqrt{2.02} = 1.42\\text{ rad/s}$. The radius cancels, so it happens for both drops at the same moment, just before the wheel stops."
    },
    "numeric": {
     "from": {
-     "fn": "hyp",
+     "fn": "sqrt",
      "args": [
-      {
-       "fn": "mul",
-       "args": [
-        0.66,
-        {
-         "fn": "pow",
-         "args": [
-          30,
-          2
-         ]
-        }
-       ]
-      },
       {
        "fn": "div",
        "args": [
         {
-         "fn": "mul",
+         "fn": "pow",
          "args": [
-          0.66,
           {
-           "fn": "pow",
+           "fn": "div",
            "args": [
-            30,
-            2
+            {
+             "fn": "mul",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                180,
+                2
+               ]
+              },
+              3.141592653589793
+             ]
+            },
+            60
            ]
-          }
+          },
+          2
          ]
         },
         {
          "fn": "mul",
          "args": [
+          2,
           {
            "fn": "mul",
            "args": [
             {
              "fn": "mul",
              "args": [
-              2,
-              1.25
+              14,
+              2
              ]
             },
-            2
+            3.141592653589793
            ]
-          },
-          3.141592653589793
+          }
          ]
         }
        ]
@@ -646,7 +799,7 @@
      ]
     },
     "prob": false,
-    "unit": "m/s²",
+    "unit": "rad/s",
     "rel": 0.02,
     "askUnit": false,
     "mistakes": [
@@ -655,76 +808,10 @@
        "fn": "div",
        "args": [
         {
-         "fn": "mul",
-         "args": [
-          0.66,
-          {
-           "fn": "pow",
-           "args": [
-            30,
-            2
-           ]
-          }
-         ]
-        },
-        {
-         "fn": "mul",
+         "fn": "pow",
          "args": [
           {
-           "fn": "mul",
-           "args": [
-            {
-             "fn": "mul",
-             "args": [
-              2,
-              1.25
-             ]
-            },
-            2
-           ]
-          },
-          3.141592653589793
-         ]
-        }
-       ]
-      },
-      "why": "That is the part along the circle. The part toward the shoulder is far larger."
-     },
-     {
-      "from": {
-       "fn": "add",
-       "args": [
-        {
-         "fn": "mul",
-         "args": [
-          0.66,
-          {
-           "fn": "pow",
-           "args": [
-            30,
-            2
-           ]
-          }
-         ]
-        },
-        {
-         "fn": "div",
-         "args": [
-          {
-           "fn": "mul",
-           "args": [
-            0.66,
-            {
-             "fn": "pow",
-             "args": [
-              30,
-              2
-             ]
-            }
-           ]
-          },
-          {
-           "fn": "mul",
+           "fn": "div",
            "args": [
             {
              "fn": "mul",
@@ -732,10 +819,30 @@
               {
                "fn": "mul",
                "args": [
-                2,
-                1.25
+                180,
+                2
                ]
               },
+              3.141592653589793
+             ]
+            },
+            60
+           ]
+          },
+          2
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              14,
               2
              ]
             },
@@ -746,7 +853,70 @@
         }
        ]
       },
-      "why": "The two parts are at right angles, so combine them with the Pythagorean theorem."
+      "why": "Set $r\\omega^2$ equal to $r|\\alpha|$ and take the square root."
+     },
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            {
+             "fn": "pow",
+             "args": [
+              {
+               "fn": "div",
+               "args": [
+                {
+                 "fn": "mul",
+                 "args": [
+                  {
+                   "fn": "mul",
+                   "args": [
+                    180,
+                    2
+                   ]
+                  },
+                  3.141592653589793
+                 ]
+                },
+                60
+               ]
+              },
+              2
+             ]
+            },
+            {
+             "fn": "mul",
+             "args": [
+              2,
+              {
+               "fn": "mul",
+               "args": [
+                {
+                 "fn": "mul",
+                 "args": [
+                  14,
+                  2
+                 ]
+                },
+                3.141592653589793
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          0.15
+         ]
+        }
+       ]
+      },
+      "why": "The distance from the axis is in both parts, so it cancels."
      }
     ]
    }

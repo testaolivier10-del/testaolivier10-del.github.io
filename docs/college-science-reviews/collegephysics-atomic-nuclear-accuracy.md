@@ -36,3 +36,14 @@ All 14 looked at. Decay chain, level diagram, curve and dose bars are right. No 
 - From memory: 0.147 MeV for Lu-177, 0.19 MeV for I-131, laser levels in neon, decay heat 6%, 2 to 3 mSv a year from medicine, lithotripsy settings.
 - **Originality: not searched.** The shared web search budget ran out first. Both written problems and all sets and worked problems are open,
   apart from the searches in the author's report.
+
+## Web originality search (2026-12-28, replaces the "never searched" lines above)
+
+The search tool returned titles and addresses, no page text, and no page was opened. "No match" means that no title showed the same story or numbers.
+Textbook problems named below without "found" are from memory. Rewritten items keep their ids and types; each key was solved again.
+
+- **Searched (7):** both written problems, uranium fission, neutron collisions, imaginary atom, mixed dust, absorber counts.
+- **Rewritten:** `fission-fusion` 13: found two published versions in which a neutron loses half its energy in each collision; one starts at 2 MeV (memory). Now
+  graphite, 85% kept, energy after 50 hits.
+- **Still unsearched:** dyes, kidney stone laser, reactor, fusion, technetium, isotope counts, cave finds, nebula, nuclei tables, scan doses, PET, radon,
+  smoke detector, single items, worked problems.

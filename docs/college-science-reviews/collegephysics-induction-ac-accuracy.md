@@ -24,3 +24,12 @@ field, loop on the table, bar on rails, implant coil. All right. Phase order (ca
   from memory. The author's sources (EIA, OSHA, PMC) were not opened again.
 - **Originality: no web search was run.** The shared search budget was used up. Still to search: both written problems, then `lenz-law` s2,
   `motional-emf-generators` s1 and s2, `transformers` s1 and s2, `inductors` s1 and s2, `ac-circuits` s1 and s2, `magnetic-flux-faraday` s1 and s2.
+
+## Web originality search (2026-12-28, replaces the "never searched" lines above)
+
+The search tool returned titles and addresses, no page text, and no page was opened. "No match" means that no title showed the same story or numbers.
+Textbook problems named below without "found" are from memory. Rewritten items keep their ids and types; each key was solved again.
+
+- **Searched (7):** both written problems, bar on rails, series circuit, scanner coil, wind farm, falling magnet. Bar on rails and series circuit are standard types;
+  no match in numbers. Nothing changed.
+- **Still unsearched:** hand-cranked generator, transformer with three outputs, switched coil, `magnetic-flux-faraday` sets, body water, single items, worked problems.

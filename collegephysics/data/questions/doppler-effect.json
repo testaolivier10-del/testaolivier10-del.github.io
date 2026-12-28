@@ -797,9 +797,9 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "A bat flies at 8.00 m/s toward a cliff and calls at 50.0 kHz. What frequency does its echo have when the bat hears it, in kHz? Use 343 m/s.",
+   "q": "A car rolls slowly toward the back wall of a garage. Its parking sensor sends out sound of 40.00 kHz and hears the echo at 40.30 kHz. How fast is the car moving, in m/s? Use 343 m/s.",
    "why": {
-    "correct": "Two steps. The cliff receives $f_1 = f\\frac{343}{343 - 8}$, since the source moves toward it. It sends that back, and the bat moves toward the echo: $f_2 = f_1\\frac{343 + 8}{343}$. Together: $50.0\\text{ kHz} \\times \\frac{351}{335} = 52.4\\text{ kHz}$."
+    "correct": "Two steps. The wall receives $f_1 = f\\frac{343}{343 - v}$, since the source moves toward it. It sends that back, and the sensor moves toward the echo: $f_2 = f\\frac{343 + v}{343 - v}$. Solve for $v$: $v = 343\\text{ m/s} \\times \\frac{f_2 - f}{f_2 + f} = 343\\text{ m/s} \\times \\frac{0.30}{80.30} = 1.28\\text{ m/s}$."
    },
    "numeric": {
     "from": {
@@ -808,28 +808,28 @@
       {
        "fn": "mul",
        "args": [
-        50,
+        343,
         {
-         "fn": "add",
+         "fn": "sub",
          "args": [
-          343,
-          8
+          40.3,
+          40
          ]
         }
        ]
       },
       {
-       "fn": "sub",
+       "fn": "add",
        "args": [
-        343,
-        8
+        40.3,
+        40
        ]
       }
      ]
     },
     "prob": false,
-    "unit": "kHz",
-    "rel": 0.006,
+    "unit": "m/s",
+    "rel": 0.03,
     "askUnit": false,
     "mistakes": [
      {
@@ -839,20 +839,20 @@
         {
          "fn": "mul",
          "args": [
-          50,
-          343
+          343,
+          {
+           "fn": "sub",
+           "args": [
+            40.3,
+            40
+           ]
+          }
          ]
         },
-        {
-         "fn": "sub",
-         "args": [
-          343,
-          8
-         ]
-        }
+        40
        ]
       },
-      "why": "That is the frequency that reaches the cliff. The bat also moves toward the echo."
+      "why": "That is the speed for one shift. The sound is shifted twice: on the way to the wall and on the way back."
      },
      {
       "from": {
@@ -861,26 +861,14 @@
         {
          "fn": "mul",
          "args": [
-          50,
-          {
-           "fn": "sub",
-           "args": [
-            343,
-            8
-           ]
-          }
+          343,
+          40
          ]
         },
-        {
-         "fn": "add",
-         "args": [
-          343,
-          8
-         ]
-        }
+        40.3
        ]
       },
-      "why": "Coming together raises the frequency."
+      "why": "That is close to the speed of sound. The shift is small, so the car is slow."
      }
     ]
    }

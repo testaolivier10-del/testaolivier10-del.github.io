@@ -706,54 +706,62 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "A fission neutron starts with 2.0 MeV. Suppose that each collision with a hydrogen nucleus in water takes half of the energy it has left. About how many collisions does it take to bring it down to 0.025 eV?",
+   "q": "Some reactors slow their neutrons with graphite. On average a neutron keeps about 85% of its energy when it hits a carbon nucleus. A fission neutron starts with 2.0 MeV. What energy does this rule leave it after 50 hits, in eV?",
    "why": {
-    "correct": "The energy must fall by a factor of $\\frac{2.0 \\times 10^{6}}{0.025} = 8.0 \\times 10^{7}$. Each hit halves it: $2^n = 8.0 \\times 10^{7}$, so $n = \\frac{\\log(8.0 \\times 10^{7})}{\\log 2} = 26$ collisions."
+    "correct": "Each hit multiplies the energy by 0.85: $E = (2.0 \\times 10^{6}\\ \\text{eV})(0.85)^{50} = (2.0 \\times 10^{6}\\ \\text{eV})(2.96 \\times 10^{-4}) = 590$ eV. That is still far above the 0.025 eV of a slow neutron, which takes about 112 hits. A light nucleus such as hydrogen takes far more energy in each hit."
    },
    "numeric": {
     "from": {
-     "fn": "div",
+     "fn": "mul",
      "args": [
+      2000000,
       {
-       "fn": "log10",
+       "fn": "pow",
        "args": [
-        {
-         "fn": "div",
-         "args": [
-          2000000.0,
-          0.025
-         ]
-        }
-       ]
-      },
-      {
-       "fn": "log10",
-       "args": [
-        2
+        0.85,
+        50
        ]
       }
      ]
     },
     "prob": false,
-    "tol": 1.1,
     "mistakes": [
      {
       "from": {
-       "fn": "div",
+       "fn": "mul",
        "args": [
+        2000000,
         {
-         "fn": "div",
+         "fn": "pow",
          "args": [
-          2000000.0,
-          0.025
+          0.15,
+          50
          ]
-        },
-        2
+        }
        ]
       },
-      "why": "Each hit takes half of what is <i>left</i>. Count halvings with a logarithm."
+      "why": "15% is what the neutron loses. It keeps 85%."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2000000,
+          0.85
+         ]
+        },
+        50
+       ]
+      },
+      "why": "Each hit works on the energy that is left, so use a power."
      }
-    ]
+    ],
+    "unit": "eV",
+    "rel": 0.03,
+    "askUnit": false
    }
   },
   {

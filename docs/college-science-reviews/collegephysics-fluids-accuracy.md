@@ -24,3 +24,14 @@ angles (author's reading of OpenStax), surfactant treatment since the 1980s, pra
 a sinking ship (another model). No match seen for either.
 **Never searched** (shared search limit ran out): lynx, blood column, oil on water, bed pump, U-tube, cuff, underwater weighing, raft, balloons, syringe,
 stream, milk meter, roof, heart valve, cannulas, insect, tubes, air sacs, single items, notes problems.
+
+## Web originality search (2026-12-28, replaces the "never searched" lines above)
+
+The search tool returned titles and addresses, no page text, and no page was opened. "No match" means that no title showed the same story or numbers.
+Textbook problems named below without "found" are from memory. Rewritten items keep their ids and types; each key was solved again.
+
+- **Searched (13, new items included):** underwater weighing, raft, milk meter, blood pressure at high g, insect, oil on water, roof, stream, syringe, bed pump, cannulas.
+- **Rewritten:** `buoyancy` set 2 (7 to 10): found a published balsa raft, also 3 m by 2 m, with the same two questions (depth, then load). Now a glass float
+  that measures density. `buoyancy` 14 (rope that lifts a statue off the seabed) is a known textbook example (memory). Now the air needed in a lifting bag.
+- Density floats are in textbooks too, with other data and questions; kept. The raft figure stays in notes and lesson.
+- **Still unsearched:** lynx, U-tube, cuff, balloons, heart valve, tubes, air sacs, narrowed artery, circulation tables, single items, worked problems.

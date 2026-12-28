@@ -21,3 +21,13 @@ Python and compared; choices were answered by reading first. **Wrong keys: none.
 College Physics 2e were opened and compared by setting and numbers (a paraphrased list, not the page itself). Chapter 17: one match, rewritten (above). The ear canal, vocal tract and gel items use
 standard cases that OpenStax also uses, with other numbers and questions; kept. **Never searched on the web:** everything but the whale and the climbing rope
 (author).
+
+## Web originality search (2026-12-28, replaces the "never searched" lines above)
+
+The search tool returned titles and addresses, no page text, and no page was opened. "No match" means that no title showed the same story or numbers.
+Textbook problems named below without "found" are from memory. Rewritten items keep their ids and types; each key was solved again.
+
+- **Searched (8, new item included):** the whale call, one-string instrument, tuning by ear, two speakers, artery, wood chipper, bat.
+- **Rewritten:** `doppler-effect` 14: a bat that hears its own echo is a stock problem, also with 50.0 kHz (found as titles). Now the speed of a car from the
+  echo of its parking sensor.
+- **Still unsearched:** drone, echo table, bamboo pipes, five materials, workplace, pulses, humming string, rope graphs, swells, single items, worked problems.

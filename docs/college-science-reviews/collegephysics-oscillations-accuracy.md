@@ -20,3 +20,11 @@ Python and compared; choices were answered by reading first. **Wrong keys: none.
 **Originality.** The shared web search limit ran out after six lookups, before any originality search. Instead, the problem lists of the matching chapters of OpenStax
 College Physics 2e were opened and compared by setting and numbers (a paraphrased list, not the page itself). Chapter 16: no match in both data and question. **Never searched on the web:** all sets and single
 items except what the author searched (the seal scale and the canoe paddle).
+
+## Web originality search (2026-12-28, replaces the "never searched" lines above)
+
+The search tool returned titles and addresses, no page text, and no page was opened. "No match" means that no title showed the same story or numbers.
+Textbook problems named below without "found" are from memory. Rewritten items keep their ids and types; each key was solved again.
+
+- **Searched (5):** the platform scale, truck on ridges, playground swing, rope over the lake, dragonfly. No match, nothing changed.
+- **Still unsearched:** feeder, orbit scale, cart, five test runs, buoy, three devices, microscope floor, single items, worked problems.

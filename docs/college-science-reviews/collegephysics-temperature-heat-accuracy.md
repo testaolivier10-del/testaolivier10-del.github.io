@@ -24,3 +24,15 @@ The expansion, heat and conductivity tables were not opened again; the author re
 **Originality.** The shared web search limit ran out after six lookups, before any originality search. Instead, the problem lists of the matching chapters of OpenStax
 College Physics 2e were opened and compared by setting and numbers (a paraphrased list, not the page itself). Kept: alcohol spilling from a full flask (13.17 has the same liquid, but other data and no glass term).
 **Never searched on the web:** everything but the snow shelter (author), and none of the six new problems above.
+
+## Web originality search (2026-12-28, replaces the "never searched" lines above)
+
+The search tool returned titles and addresses, no page text, and no page was opened. "No match" means that no title showed the same story or numbers.
+Textbook problems named below without "found" are from memory. Rewritten items keep their ids and types; each key was solved again.
+
+- **Searched (8, new sets included):** the snow shelter, down jacket, diver's tank, Pyrex flask, unknown metal, iced tea.
+- **Rewritten:** `heat-transfer` set 1 (2 to 5): found a published goose down jacket problem; it asks for the dry, wet and compressed jacket, as ours did (memory).
+  Now bees in a winter hive. `temperature-expansion` set 3 (8 to 10): alcohol over the brim of a glass beaker is an OpenStax problem (found). Now a
+  measuring flask that cools.
+- **Still unsearched:** wall in two layers, radiation set, breathing at altitude, three gases, heating curve, sweat, fever, four materials, footbridge, rods,
+  single items, worked problems.

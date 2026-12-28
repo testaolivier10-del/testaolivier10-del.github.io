@@ -2,31 +2,31 @@
  "stimuli": {
   "heat-transfer-s1": {
    "kind": "quantitative",
-   "title": "A down jacket",
-   "text": "A hiker wears a down jacket. The skin under it is at 33 °C and the air outside at −5 °C. Treat the outside of the jacket as being at the air temperature.",
+   "title": "Bees in winter",
+   "text": "In winter honeybees crowd together in their hive and make heat with their flight muscles. The food for this is honey. Take the wood of the hive as 3.0 °C on the inside and −1.0 °C on the outside.",
    "invented": true,
    "table": {
-    "caption": "The jacket (invented data for practice)",
+    "caption": "The hive (invented data for practice)",
     "cols": [
      "Quantity",
      "Value"
     ],
     "rows": [
      [
-      "Area covered",
-      "1.50 m²"
+      "Area of the wood",
+      "0.60 m²"
      ],
      [
-      "Thickness of the down",
-      "2.00 cm"
+      "Thickness of the wood",
+      "2.50 cm"
      ],
      [
-      "Thermal conductivity of down",
-      "0.025 W/(m·K)"
+      "Thermal conductivity of dry pine",
+      "0.12 W/(m·K)"
      ],
      [
-      "Thermal conductivity of water",
-      "0.60 W/(m·K)"
+      "Energy from 1 kg of honey",
+      "1.27 × 10<sup>7</sup> J"
      ]
     ]
    }
@@ -124,10 +124,10 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "At what rate does heat pass through the jacket, in W?",
+   "q": "At what rate is heat conducted through the wood, in W?",
    "stimulus": "heat-transfer-s1",
    "why": {
-    "correct": "$P = \\frac{kA\\Delta T}{d} = \\frac{(0.025\\text{ W/(m·K)})(1.50\\text{ m}^2)(38\\text{ K})}{0.0200\\text{ m}} = 71.3\\text{ W}$. A resting body makes more than that, so the hiker stays warm."
+    "correct": "$P = \\frac{kA\\Delta T}{d} = \\frac{(0.12\\text{ W/(m·K)})(0.60\\text{ m}^2)(4.0\\text{ K})}{0.0250\\text{ m}} = 11.5\\text{ W}$."
    },
    "numeric": {
     "from": {
@@ -139,14 +139,14 @@
         {
          "fn": "mul",
          "args": [
-          0.025,
-          1.5
+          0.12,
+          0.6
          ]
         },
-        38
+        4
        ]
       },
-      0.02
+      0.025
      ]
     },
     "prob": false,
@@ -164,17 +164,17 @@
           {
            "fn": "mul",
            "args": [
-            0.025,
-            1.5
+            0.12,
+            0.6
            ]
           },
-          28
+          2
          ]
         },
-        0.02
+        0.025
        ]
       },
-      "why": "From −5 to 33 °C is 38 degrees."
+      "why": "From −1.0 to 3.0 °C is 4.0 degrees."
      },
      {
       "from": {
@@ -186,17 +186,17 @@
           {
            "fn": "mul",
            "args": [
-            0.025,
-            1.5
+            0.12,
+            0.6
            ]
           },
-          38
+          4
          ]
         },
-        2.0
+        2.5
        ]
       },
-      "why": "Change the thickness to meters: 2.00 cm is 0.0200 m."
+      "why": "Change the thickness to meters: 2.50 cm is 0.0250 m."
      }
     ]
    }
@@ -209,45 +209,57 @@
    "practice": "6",
    "level": "apply",
    "diff": 2,
-   "q": "A heavy pack presses the down to a quarter of its thickness over the whole area. What is the rate now, in W? Suppose k stays the same.",
+   "q": "How much honey covers this loss for one day, in grams?",
    "stimulus": "heat-transfer-s1",
    "why": {
-    "correct": "The rate goes as $\\frac{1}{d}$, so it is four times as large: $4(71.3\\text{ W}) = 285\\text{ W}$."
+    "correct": "In a day the wood lets through $(11.5\\text{ W})(86{,}400\\text{ s}) = 9.95 \\times 10^5\\text{ J}$. That takes $\\frac{9.95 \\times 10^5\\text{ J}}{1.27 \\times 10^7\\text{ J/kg}} = 0.0784\\text{ kg} = 78\\text{ g}$ of honey."
    },
    "numeric": {
     "from": {
-     "fn": "div",
+     "fn": "mul",
      "args": [
       {
-       "fn": "mul",
+       "fn": "div",
        "args": [
         {
          "fn": "mul",
          "args": [
           {
-           "fn": "mul",
+           "fn": "div",
            "args": [
-            4,
+            {
+             "fn": "mul",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                0.12,
+                0.6
+               ]
+              },
+              4
+             ]
+            },
             0.025
            ]
           },
-          1.5
+          86400
          ]
         },
-        38
+        12700000
        ]
       },
-      0.02
+      1000
      ]
     },
     "prob": false,
-    "unit": "W",
+    "unit": "g",
     "rel": 0.0205,
     "askUnit": false,
     "mistakes": [
      {
       "from": {
-       "fn": "div",
+       "fn": "mul",
        "args": [
         {
          "fn": "div",
@@ -256,22 +268,68 @@
            "fn": "mul",
            "args": [
             {
-             "fn": "mul",
+             "fn": "div",
              "args": [
-              0.025,
-              1.5
+              {
+               "fn": "mul",
+               "args": [
+                {
+                 "fn": "mul",
+                 "args": [
+                  0.12,
+                  0.6
+                 ]
+                },
+                4
+               ]
+              },
+              0.025
              ]
             },
-            38
+            3600
            ]
           },
-          0.02
+          12700000
          ]
         },
-        4
+        1000
        ]
       },
-      "why": "A thinner layer lets more heat through, not less."
+      "why": "That is the honey for one hour."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        12700000,
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                0.12,
+                0.6
+               ]
+              },
+              4
+             ]
+            },
+            0.025
+           ]
+          },
+          86400
+         ]
+        }
+       ]
+      },
+      "why": "Divide the energy needed by the energy in each kilogram."
      }
     ]
    }
@@ -284,21 +342,21 @@
    "practice": "1",
    "level": "analyze",
    "diff": 2,
-   "q": "Down feathers conduct heat about as badly as still air. What is the job of the feathers?",
+   "q": "The outer bees of the crowd press together until the hairs on their bodies interlock. How does this keep the crowd warm?",
    "stimulus": "heat-transfer-s1",
    "options": [
-    "They make heat of their own",
-    "They keep the air from moving",
-    "They push the air out of the jacket",
-    "They reflect the cold back outside"
+    "The hairs make heat of their own",
+    "The hairs keep the air from moving",
+    "The hairs push the air out of the crowd",
+    "The hairs reflect the cold back outside"
    ],
    "correct": 1,
    "why": {
-    "correct": "Good insulation is trapped air: down, wool, foam, double windows.",
+    "correct": "Good insulation is trapped air: hair, wool, foam, double windows.",
     "options": [
-     "Nothing in a feather releases energy. It slows down the loss of yours.",
+     "The heat comes from the flight muscles. Hair releases no energy.",
      "Right: air is a very poor conductor, as long as it cannot carry heat by convection.",
-     "Then the jacket would be flat and cold.",
+     "Then the best insulator would be gone.",
      "Cold is not a substance that can flow in. Heat flows out."
     ]
    }
@@ -311,22 +369,22 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "The down gets soaked, and water fills the space of the air. About how much faster is heat lost?",
+   "q": "Rain soaks the wood, and its thermal conductivity doubles. How thick would the wet wood have to be to hold the loss at the old value, with the same temperatures?",
    "stimulus": "heat-transfer-s1",
    "options": [
-    "About twice as fast",
-    "About 6 times as fast",
-    "Just as fast, since the thickness is the same",
-    "About 24 times as fast"
+    "2.50 cm, since the temperatures are the same",
+    "1.25 cm",
+    "10.0 cm",
+    "5.00 cm"
    ],
    "correct": 3,
    "why": {
-    "correct": "Wet clothing is dangerous in the cold, even before evaporation is counted.",
+    "correct": "In $P = \\frac{kA\\Delta T}{d}$ the rate depends on k/d. If k doubles, d has to double too. A dry roof over the hive is the cheaper way.",
     "options": [
-     "Water conducts far better than that, compared with air.",
-     "Compare the two values of k by division.",
-     "The conductivity has changed.",
-     "Right: 0.60/0.025 = 24, if nothing else changes."
+     "The rate would double: k is twice as large and d has not changed.",
+     "Thinner wood lets even more heat through.",
+     "That is four times the thickness. The loss would be half the old one.",
+     "Right: k and d both double, so k/d is what it was."
     ]
    }
   },

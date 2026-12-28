@@ -52,29 +52,29 @@
   },
   "thin-lenses-s3": {
    "kind": "quantitative",
-   "title": "One lens, two sharp images",
-   "text": "A lamp and a screen stand 100.0 cm apart and do not move. A student slides a converging lens along the line between them and finds a sharp image at two places.",
+   "title": "A stick insect on a card",
+   "text": "A biologist lights up a stick insect on a twig and throws its image onto a white card with a converging lens. The insect is 6.00 cm long and holds still, side on to the lens. Then the lens stays where it is, and the twig is moved closer. The card is moved until the image is sharp again.",
    "invented": true,
    "table": {
-    "caption": "What the student sees (invented data for practice)",
+    "caption": "Two sharp images (invented data for practice)",
     "cols": [
-     "Lens position",
-     "Lamp to lens",
-     "Lens to screen",
-     "Image"
+     "Trial",
+     "Insect to lens",
+     "Lens to card",
+     "Length of the image"
     ],
     "rows": [
      [
       "A",
-      "30.0 cm",
-      "70.0 cm",
-      "large"
+      "26.0 cm",
+      "?",
+      "9.00 cm"
      ],
      [
       "B",
+      "20.8 cm",
       "?",
-      "?",
-      "small"
+      "?"
      ]
     ]
    }
@@ -580,10 +580,10 @@
    "practice": "5",
    "level": "apply",
    "diff": 2,
-   "q": "What is the focal length of the lens, in cm?",
+   "q": "What is the focal length of the lens, in cm? Use trial A.",
    "stimulus": "thin-lenses-s3",
    "why": {
-    "correct": "$\\frac{1}{f} = \\frac{1}{30.0\\ \\text{cm}} + \\frac{1}{70.0\\ \\text{cm}} = 0.04762\\ \\text{cm}^{-1}$, so $f = 21.0\\ \\text{cm}$."
+    "correct": "The image is $\\frac{9.00}{6.00} = 1.50$ times as long as the insect, so $d_i = 1.50(26.0\\ \\text{cm}) = 39.0\\ \\text{cm}$. $\\frac{1}{f} = \\frac{1}{26.0\\ \\text{cm}} + \\frac{1}{39.0\\ \\text{cm}} = 0.0641\\ \\text{cm}^{-1}$, so $f = 15.6\\ \\text{cm}$."
    },
    "numeric": {
     "from": {
@@ -597,14 +597,14 @@
          "fn": "div",
          "args": [
           1,
-          30.0
+          26
          ]
         },
         {
          "fn": "div",
          "args": [
           1,
-          70.0
+          39
          ]
         }
        ]
@@ -618,13 +618,31 @@
     "mistakes": [
      {
       "from": {
-       "fn": "mul",
+       "fn": "div",
        "args": [
-        50.0,
-        1
+        1,
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            1,
+            26
+           ]
+          },
+          {
+           "fn": "div",
+           "args": [
+            1,
+            9
+           ]
+          }
+         ]
+        }
        ]
       },
-      "why": "The focal length is not the average distance. Add the reciprocals."
+      "why": "9.00 cm is the length of the image, not its distance. Find the distance from the magnification."
      },
      {
       "from": {
@@ -634,14 +652,14 @@
          "fn": "div",
          "args": [
           1,
-          30.0
+          26
          ]
         },
         {
          "fn": "div",
          "args": [
           1,
-          70.0
+          39
          ]
         }
        ]
@@ -659,43 +677,79 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "How far from the lamp is the lens at the second place, in cm?",
+   "q": "How far from the lens is the card in trial B, in cm?",
    "stimulus": "thin-lenses-s3",
    "why": {
-    "correct": "The equation does not change if $d_o$ and $d_i$ trade places. So the lens is 70.0 cm from the lamp and 30.0 cm from the screen."
+    "correct": "$\\frac{1}{d_i} = \\frac{1}{15.6\\ \\text{cm}} - \\frac{1}{20.8\\ \\text{cm}} = 0.01603\\ \\text{cm}^{-1}$, so $d_i = 62.4\\ \\text{cm}$. The insect came 5.2 cm closer, and the card had to move back by 23.4 cm."
    },
    "numeric": {
     "from": {
-     "fn": "mul",
+     "fn": "div",
      "args": [
-      70.0,
-      1
+      1,
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1,
+          15.6
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          1,
+          20.8
+         ]
+        }
+       ]
+      }
      ]
     },
     "prob": false,
     "unit": "cm",
-    "rel": 0.02,
+    "rel": 0.03,
     "askUnit": false,
     "mistakes": [
      {
       "from": {
-       "fn": "mul",
+       "fn": "div",
        "args": [
-        50.0,
-        1
+        1,
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            1,
+            15.6
+           ]
+          },
+          {
+           "fn": "div",
+           "args": [
+            1,
+            20.8
+           ]
+          }
+         ]
+        }
        ]
       },
-      "why": "At 50 cm each distance would be 50 cm, and 1/50 + 1/50 = 1/25, not 1/21."
+      "why": "Subtract: 1/<i>d</i><sub>i</sub> = 1/<i>f</i> − 1/<i>d</i><sub>o</sub>."
      },
      {
       "from": {
        "fn": "mul",
        "args": [
-        30.0,
-        1
+        1.5,
+        20.8
        ]
       },
-      "why": "That is the first place, A."
+      "why": "The magnification changes when the insect comes closer."
      }
     ]
    }
@@ -708,45 +762,61 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "How many times larger is the image at place A than the image at place B?",
+   "q": "How long is the image in trial B, in cm? Give the size without a sign.",
    "stimulus": "thin-lenses-s3",
    "why": {
-    "correct": "At A the size of $m$ is $\\frac{70.0}{30.0} = 2.33$. At B it is $\\frac{30.0}{70.0} = 0.429$. The ratio is $\\frac{2.33}{0.429} = 5.44$."
+    "correct": "The size of $m$ is $\\frac{d_i}{d_o} = \\frac{62.4\\ \\text{cm}}{20.8\\ \\text{cm}} = 3.00$. The image is $3.00(6.00\\ \\text{cm}) = 18.0\\ \\text{cm}$ long, upside down and twice as long as in trial A."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
       {
-       "fn": "div",
+       "fn": "mul",
        "args": [
-        70.0,
-        30.0
+        6,
+        62.4
        ]
       },
-      {
-       "fn": "div",
-       "args": [
-        30.0,
-        70.0
-       ]
-      }
+      20.8
      ]
     },
     "prob": false,
-    "unit": "times",
-    "rel": 0.02,
+    "unit": "cm",
+    "rel": 0.03,
     "askUnit": false,
     "mistakes": [
      {
       "from": {
        "fn": "div",
        "args": [
-        70.0,
-        30.0
+        {
+         "fn": "mul",
+         "args": [
+          9,
+          26
+         ]
+        },
+        20.8
        ]
       },
-      "why": "That compares the image at A with the lamp. The question compares the two images."
+      "why": "The image does not grow in step with the distance alone. Use <i>d</i><sub>i</sub>/<i>d</i><sub>o</sub> for trial B."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          6,
+          20.8
+         ]
+        },
+        62.4
+       ]
+      },
+      "why": "That turns the ratio around. The card is farther from the lens than the insect, so the image is larger."
      }
     ]
    }

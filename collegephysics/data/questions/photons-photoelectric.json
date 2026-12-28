@@ -558,23 +558,35 @@
    "practice": "3",
    "level": "apply",
    "diff": 2,
-   "q": "An FM station sends out 50,000 W at 98.5 MHz. Write the setup for the number of photons it sends each second. Use <i>h</i> = 6.63 × 10<sup>−34</sup> J·s. Then give the number.",
+   "q": "A phone finds its place with radio waves from satellites. A signal at 1575 MHz brings the antenna just 1.0 × 10<sup>−16</sup> W. Write the setup for the number of photons that arrive each second. Use <i>h</i> = 6.63 × 10<sup>−34</sup> J·s. Then give the number.",
    "why": {
-    "correct": "One photon carries $hf = (6.63 \\times 10^{-34}\\ \\text{J·s})(98.5 \\times 10^{6}\\ \\text{Hz}) = 6.53 \\times 10^{-26}$ J. $\\frac{50{,}000\\ \\text{J/s}}{6.53 \\times 10^{-26}\\ \\text{J}} = 7.66 \\times 10^{29}$ photons a second. With so many tiny portions, radio seems perfectly smooth."
+    "correct": "One photon carries $hf = (6.63 \\times 10^{-34}\\ \\text{J·s})(1575 \\times 10^{6}\\ \\text{Hz}) = 1.04 \\times 10^{-24}$ J. $\\frac{1.0 \\times 10^{-16}\\ \\text{J/s}}{1.04 \\times 10^{-24}\\ \\text{J}} = 9.6 \\times 10^{7}$ photons a second. Even this faint signal is almost a hundred million photons a second, so it seems smooth."
    },
    "setup": {
-    "answer": "50000 / (6.63*10^-34 * 98.5*10^6)",
+    "answer": "1.0*10^-16 / (6.63*10^-34 * 1575*10^6)",
     "mistakes": [
      {
-      "expr": "50000 * (6.63*10^-34 * 98.5*10^6)",
-      "why": "Divide the energy sent each second by the energy of one photon."
+      "expr": "1.0*10^-16 * (6.63*10^-34 * 1575*10^6)",
+      "why": "Divide the energy that arrives each second by the energy of one photon."
      }
     ],
     "then": {
      "from": {
       "fn": "div",
       "args": [
-       50000,
+       {
+        "fn": "mul",
+        "args": [
+         1.0,
+         {
+          "fn": "pow",
+          "args": [
+           10,
+           -16
+          ]
+         }
+        ]
+       },
        {
         "fn": "mul",
         "args": [
@@ -594,7 +606,7 @@
              }
             ]
            },
-           98.5
+           1575
           ]
          },
          {

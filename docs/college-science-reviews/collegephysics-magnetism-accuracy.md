@@ -20,3 +20,11 @@ solenoid, wire field, bar magnet, falling proton (east), bending magnet, floatin
 - The author's sources (NOAA, PMC10181075, PMC3861366) were not opened again.
 - **Originality: no web search was run.** The shared search budget was used up. Still to search: both written problems, then
   `magnetic-fields` s2, `force-moving-charge` s2, `charged-particle-circles` s1 to s3, `force-on-wire` s1 and s2, `fields-from-currents` s1 and s2.
+
+## Web originality search (2026-12-28, replaces the "never searched" lines above)
+
+The search tool returned titles and addresses, no page text, and no page was opened. "No match" means that no title showed the same story or numbers.
+Textbook problems named below without "found" are from memory. Rewritten items keep their ids and types; each key was solved again.
+
+- **Searched (7):** both written problems, breath test, compass, two parallel wires, magnet on a scale, motor coil. No match in numbers, nothing changed.
+- **Still unsearched:** velocity selector, four tracks, cyclotron set, field near a cable, single items, worked problems.

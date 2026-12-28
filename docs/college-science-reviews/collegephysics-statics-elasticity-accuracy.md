@@ -27,3 +27,11 @@ shielding, stress fractures. Young's moduli rest on the author's reading of Open
 
 **Originality:** 7 searches that ran (bunk 2, hip and cane 4, shoulder 1). The jug follows the common textbook form (OpenStax 9.4) with other numbers.
 **Never searched** (shared search limit ran out): dog on scales, ladder, tilting vehicles, neck, box lift, tendon curve, jump, other single items.
+
+## Web originality search (2026-12-28, replaces the "never searched" lines above)
+
+The search tool returned titles and addresses, no page text, and no page was opened. "No match" means that no title showed the same story or numbers.
+Textbook problems named below without "found" are from memory. Rewritten items keep their ids and types; each key was solved again.
+
+- **Searched (5):** dog on scales, ladder, tilting vehicles, box lift, jump on a stiff leg. Ladder and jump are standard types with their own numbers. Nothing changed.
+- **Still unsearched:** neck, tendon curve, jug, material table, other single items, worked problems.

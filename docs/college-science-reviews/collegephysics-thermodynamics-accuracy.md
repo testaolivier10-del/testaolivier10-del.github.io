@@ -26,3 +26,14 @@ the Carnot figure.
 **Originality.** The shared web search limit ran out after six lookups, before any originality search. Instead, the problem lists of the matching chapters of OpenStax
 College Physics 2e were opened and compared by setting and numbers (a paraphrased list, not the page itself). Chapter 15: no match in both data and question. The three inventions, heat from 500 K to 300 K and four
 molecules in a box are standard forms with their own numbers. **Never searched on the web:** everything but the stove engine and the sea ice engine (author).
+
+## Web originality search (2026-12-28, replaces the "never searched" lines above)
+
+The search tool returned titles and addresses, no page text, and no page was opened. "No match" means that no title showed the same story or numbers.
+Textbook problems named below without "found" are from memory. Rewritten items keep their ids and types; each key was solved again.
+
+- **Searched (7, new set included):** the stove engine, heat through a rod, sea ice engine, three inventions, ice maker, heat pump.
+- **Rewritten:** `entropy-second-law` set 1 (2 to 5): a textbook example sends 1200 J through a rod between two reservoirs, then gives the same 1200 J to an engine
+  (memory; the search did not show it). Now a wrapped steam pipe. The notes figure `entropy-heat-flow` still shows 1200 J, 500 K and 300 K.
+- **Kept:** inventions (standard type, one 1000 J engine found as a title, ours compares three).
+- **Still unsearched:** ice on a table, first law sets, biogas engine, refrigerator, both pV sets, single items, worked problems.

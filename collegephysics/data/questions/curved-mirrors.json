@@ -25,11 +25,11 @@
   },
   "curved-mirrors-s2": {
    "kind": "quantitative",
-   "title": "A mirror over a hospital corridor",
-   "text": "A convex mirror hangs where two corridors meet, so that nobody runs a bed into someone else. Its radius of curvature is 1.10 m. A nurse who is 1.68 m tall stands 4.20 m from it.",
+   "title": "A mirror on a school bus",
+   "text": "A driver cannot see the road right in front of a school bus. So a convex mirror on the front fender shows it. This one has a radius of curvature of 60.0 cm. A child stands in front of the bus, 2.70 m from the mirror.",
    "invented": true,
    "table": {
-    "caption": "The mirror and the nurse (invented data for practice)",
+    "caption": "The mirror and the child (invented data for practice)",
     "cols": [
      "Quantity",
      "Value"
@@ -37,15 +37,11 @@
     "rows": [
      [
       "Radius of curvature",
-      "1.10 m"
+      "60.0 cm"
      ],
      [
-      "Distance of the nurse",
-      "4.20 m"
-     ],
-     [
-      "Height of the nurse",
-      "1.68 m"
+      "Distance of the child",
+      "2.70 m"
      ]
     ]
    }
@@ -423,17 +419,17 @@
    "q": "Write the setup for the image distance. Then give it in m, with its sign.",
    "stimulus": "curved-mirrors-s2",
    "why": {
-    "correct": "The mirror is convex, so $f = -\\frac{1.10\\ \\text{m}}{2} = -0.550\\ \\text{m}$. $\\frac{1}{d_i} = \\frac{1}{-0.550\\ \\text{m}} - \\frac{1}{4.20\\ \\text{m}} = -2.056\\ \\text{m}^{-1}$ and $d_i = -0.486\\ \\text{m}$. The image is virtual, 48.6 cm behind the mirror."
+    "correct": "The mirror is convex, so $f = -\\frac{0.600\\ \\text{m}}{2} = -0.300\\ \\text{m}$. $\\frac{1}{d_i} = \\frac{1}{-0.300\\ \\text{m}} - \\frac{1}{2.70\\ \\text{m}} = -3.704\\ \\text{m}^{-1}$ and $d_i = -0.270\\ \\text{m}$. The image is virtual, 27.0 cm behind the mirror."
    },
    "setup": {
-    "answer": "1/(1/(-0.550 m) - 1/(4.20 m))",
+    "answer": "1/(1/(-0.300 m) - 1/(2.70 m))",
     "mistakes": [
      {
-      "expr": "1/(1/(0.550 m) - 1/(4.20 m))",
+      "expr": "1/(1/(0.300 m) - 1/(2.70 m))",
       "why": "A convex mirror has a negative focal length."
      },
      {
-      "expr": "1/(1/(-1.10 m) - 1/(4.20 m))",
+      "expr": "1/(1/(-0.600 m) - 1/(2.70 m))",
       "why": "The focal length is half the radius of curvature."
      }
     ],
@@ -449,14 +445,14 @@
           "fn": "div",
           "args": [
            1,
-           -0.55
+           -0.3
           ]
          },
          {
           "fn": "div",
           "args": [
            1,
-           4.2
+           2.7
           ]
          }
         ]
@@ -478,45 +474,61 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "How tall is the image of the nurse, in cm?",
+   "q": "The driver can make out a child well if the image is at least one fifth as tall as the child. How far from the mirror may the child stand at most, in m?",
    "stimulus": "curved-mirrors-s2",
    "why": {
-    "correct": "$m = -\\frac{d_i}{d_o} = -\\frac{-0.486\\ \\text{m}}{4.20\\ \\text{m}} = +0.116$. The height is $0.116(168\\ \\text{cm}) = 19.5\\ \\text{cm}$, upright."
+    "correct": "At the limit $m = -\\frac{d_i}{d_o} = \\frac{1}{5}$, so $d_i = -\\frac{d_o}{5}$. Put this into the mirror equation: $\\frac{1}{d_o} - \\frac{5}{d_o} = \\frac{1}{f}$, so $d_o = -4f = -4(-0.300\\ \\text{m}) = 1.20\\ \\text{m}$. Check: $d_i = -0.240\\ \\text{m}$, and $\\frac{0.240}{1.20} = \\frac{1}{5}$."
    },
    "numeric": {
     "from": {
-     "fn": "div",
+     "fn": "mul",
      "args": [
+      0.3,
       {
-       "fn": "mul",
+       "fn": "sub",
        "args": [
-        168,
-        0.4863
+        5,
+        1
        ]
-      },
-      4.2
+      }
      ]
     },
     "prob": false,
-    "unit": "cm",
-    "rel": 0.0262,
+    "unit": "m",
+    "rel": 0.02,
     "askUnit": false,
     "mistakes": [
      {
       "from": {
-       "fn": "div",
+       "fn": "mul",
        "args": [
+        0.3,
         {
-         "fn": "mul",
+         "fn": "add",
          "args": [
-          168,
-          4.2
+          5,
+          1
          ]
-        },
-        0.4863
+        }
        ]
       },
-      "why": "A convex mirror makes things smaller. Use <i>d</i><sub>i</sub>/<i>d</i><sub>o</sub>."
+      "why": "The image distance is negative: 1/<i>d</i><sub>o</sub> − 5/<i>d</i><sub>o</sub>."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.6,
+        {
+         "fn": "sub",
+         "args": [
+          5,
+          1
+         ]
+        }
+       ]
+      },
+      "why": "The focal length is half the radius of curvature."
      }
     ]
    }
@@ -529,10 +541,10 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "The nurse walks up to the mirror. What happens to the image?",
+   "q": "The child walks up to the mirror. What happens to the image?",
    "stimulus": "curved-mirrors-s2",
    "options": [
-    "It turns upside down when the nurse passes the focal length",
+    "It turns upside down when the child passes the focal length",
     "It moves away behind the mirror and shrinks",
     "It stays the same size, as in a flat mirror",
     "It grows and moves toward the glass, still upright"
@@ -556,13 +568,13 @@
    "practice": "1",
    "level": "apply",
    "diff": 2,
-   "q": "Why is a convex mirror chosen for such a corner, and not a flat one?",
+   "q": "Why is a convex mirror chosen for the front of a bus, and not a flat one?",
    "stimulus": "curved-mirrors-s2",
    "options": [
-    "It shows a wider part of the corridors",
+    "It shows a wider part of the road",
     "It shows people at their true size",
     "It makes people look closer than they are",
-    "It throws a real image onto the wall"
+    "It throws a real image onto the windshield"
    ],
    "correct": 0,
    "why": {

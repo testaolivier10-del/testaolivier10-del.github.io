@@ -55,8 +55,8 @@
   },
   "moment-of-inertia-s3": {
    "kind": "visual",
-   "title": "A bucket turns a drum",
-   "text": "A cord is wound on a solid drum with a mass of 8.00 kg and a radius of 0.150 m, which turns freely on its axle. A 3.00 kg bucket hangs from the cord and is let go from rest. The drum is a solid cylinder, so $I = \\frac{1}{2}MR^2$.",
+   "title": "A bucket on a drum with a brake",
+   "text": "A bucket of wet sand, 5.20 kg, hangs from a cord wound on a drum. The drum has a radius of 0.120 m and a moment of inertia of 0.0900 kg·m². It turns on an axle whose brake rubs with a steady torque of 2.40 N·m against the motion. The bucket is let go from rest and sinks. The drawing shows the forces on the bucket. It leaves out the brake.",
    "invented": true,
    "figure": "moment-of-inertia-drum"
   }
@@ -767,18 +767,18 @@
    "q": "Write the setup for the acceleration of the bucket, in m/s². Then give the number.",
    "stimulus": "moment-of-inertia-s3",
    "why": {
-    "correct": "Bucket, down positive: $mg - F_T = ma$. Drum: $F_T R = I\\alpha = \\frac{1}{2}MR^2 \\cdot \\frac{a}{R}$, so $F_T = \\frac{1}{2}Ma$. Add them: $a = \\frac{mg}{m + \\frac{1}{2}M} = \\frac{(3.00\\text{ kg})(9.80\\text{ m/s}^2)}{3.00\\text{ kg} + 4.00\\text{ kg}} = 4.20\\text{ m/s}^2$."
+    "correct": "Bucket, down positive: $mg - F_T = ma$. Drum: $F_T R - \\tau_{brake} = I\\alpha = I\\frac{a}{R}$, so $F_T = \\frac{\\tau_{brake}}{R} + \\frac{I}{R^2}a$. Put this into the first law: $a = \\frac{mg - \\tau_{brake}/R}{m + I/R^2} = \\frac{51.0\\text{ N} - 20.0\\text{ N}}{5.20\\text{ kg} + 6.25\\text{ kg}} = 2.70\\text{ m/s}^2$."
    },
    "setup": {
-    "answer": "3.00*9.80/(3.00 + 0.5*8.00)",
+    "answer": "(5.20*9.80 - 2.40/0.120)/(5.20 + 0.0900/0.120^2)",
     "mistakes": [
      {
-      "expr": "3.00*9.80/(3.00 + 8.00)",
-      "why": "The mass of the drum is spread out from the axis to the rim. It counts as half of 8.00 kg here."
+      "expr": "(5.20*9.80)/(5.20 + 0.0900/0.120^2)",
+      "why": "The brake is missing. Its torque of 2.40 N·m holds back as much as a 20.0 N pull at the rim."
      },
      {
-      "expr": "(3.00*9.80)/3.00",
-      "why": "That is free fall. The bucket also has to turn the drum."
+      "expr": "(5.20*9.80 - 2.40/0.120)/5.20",
+      "why": "The bucket also has to turn the drum. The drum counts as I/R² = 6.25 kg more."
      }
     ],
     "then": {
@@ -786,21 +786,39 @@
       "fn": "div",
       "args": [
        {
-        "fn": "mul",
+        "fn": "sub",
         "args": [
-         3.0,
-         9.8
+         {
+          "fn": "mul",
+          "args": [
+           5.2,
+           9.8
+          ]
+         },
+         {
+          "fn": "div",
+          "args": [
+           2.4,
+           0.12
+          ]
+         }
         ]
        },
        {
         "fn": "add",
         "args": [
-         3.0,
+         5.2,
          {
-          "fn": "mul",
+          "fn": "div",
           "args": [
-           0.5,
-           8.0
+           0.09,
+           {
+            "fn": "pow",
+            "args": [
+             0.12,
+             2
+            ]
+           }
           ]
          }
         ]
@@ -822,23 +840,65 @@
    "practice": "4",
    "level": "analyze",
    "diff": 2,
-   "q": "What is the tension in the cord while the bucket falls, in N?",
+   "q": "What is the tension in the cord while the bucket sinks, in N?",
    "stimulus": "moment-of-inertia-s3",
    "why": {
-    "correct": "The drum: $F_T = \\frac{1}{2}Ma = \\frac{1}{2}(8.00\\text{ kg})(4.20\\text{ m/s}^2) = 16.8\\text{ N}$. The bucket gives the same: $m(g - a) = (3.00\\text{ kg})(5.60\\text{ m/s}^2) = 16.8\\text{ N}$."
+    "correct": "The bucket: $F_T = m(g - a) = (5.20\\text{ kg})(9.80 - 2.70)\\text{ m/s}^2 = 36.9\\text{ N}$. The drum gives the same: $\\frac{2.40\\text{ N·m}}{0.120\\text{ m}} + (6.25\\text{ kg})(2.70\\text{ m/s}^2) = 36.9\\text{ N}$."
    },
    "numeric": {
     "from": {
      "fn": "mul",
      "args": [
+      5.2,
       {
-       "fn": "mul",
+       "fn": "sub",
        "args": [
-        0.5,
-        8.0
+        9.8,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              5.2,
+              9.8
+             ]
+            },
+            {
+             "fn": "div",
+             "args": [
+              2.4,
+              0.12
+             ]
+            }
+           ]
+          },
+          {
+           "fn": "add",
+           "args": [
+            5.2,
+            {
+             "fn": "div",
+             "args": [
+              0.09,
+              {
+               "fn": "pow",
+               "args": [
+                0.12,
+                2
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
        ]
-      },
-      4.2
+      }
      ]
     },
     "prob": false,
@@ -850,7 +910,7 @@
       "from": {
        "fn": "mul",
        "args": [
-        3.0,
+        5.2,
         9.8
        ]
       },
@@ -860,11 +920,21 @@
       "from": {
        "fn": "mul",
        "args": [
-        3.0,
-        4.2
+        5.2,
+        2.704
        ]
       },
       "why": "That is the net force on the bucket: weight minus tension."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        6.25,
+        2.704
+       ]
+      },
+      "why": "That part of the tension speeds up the drum. The cord also has to beat the brake."
      }
     ]
    }
@@ -877,33 +947,67 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "What is the angular acceleration of the drum, in rad/s²?",
+   "q": "What brake torque would let the bucket sink at a steady speed, in N·m?",
    "stimulus": "moment-of-inertia-s3",
    "why": {
-    "correct": "The cord does not slip, so the rim moves with the bucket: $\\alpha = \\frac{a}{R} = \\frac{4.20\\text{ m/s}^2}{0.150\\text{ m}} = 28.0\\text{ rad/s}^2$."
+    "correct": "At a steady speed nothing accelerates, so $F_T = mg = 51.0\\text{ N}$ and the net torque on the drum is zero: $\\tau_{brake} = RF_T = (0.120\\text{ m})(51.0\\text{ N}) = 6.12\\text{ N·m}$. The moment of inertia plays no part."
    },
    "numeric": {
     "from": {
-     "fn": "div",
+     "fn": "mul",
      "args": [
-      4.2,
-      0.15
+      {
+       "fn": "mul",
+       "args": [
+        5.2,
+        9.8
+       ]
+      },
+      0.12
      ]
     },
     "prob": false,
-    "unit": "rad/s²",
+    "unit": "N·m",
     "rel": 0.02,
     "askUnit": false,
     "mistakes": [
      {
       "from": {
-       "fn": "mul",
+       "fn": "sub",
        "args": [
-        4.2,
-        0.15
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            5.2,
+            9.8
+           ]
+          },
+          0.12
+         ]
+        },
+        2.4
        ]
       },
-      "why": "From $a = R\\alpha$ you get α by dividing."
+      "why": "That is how much torque must be added to the 2.40 N·m. The question asks for the whole brake torque."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          5.2,
+          9.8
+         ]
+        },
+        0.12
+       ]
+      },
+      "why": "A torque is a force times a distance. Multiply by the radius."
      }
     ]
    }
@@ -916,22 +1020,22 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "The drum is replaced by a hollow one with the same mass and radius, with nearly all its mass at the rim. What changes?",
+   "q": "The drum is replaced by one with the same radius and a larger moment of inertia. The brake still rubs with 2.40 N·m. What changes as the bucket sinks from rest?",
    "stimulus": "moment-of-inertia-s3",
    "options": [
-    "The bucket falls more slowly and the tension is smaller",
-    "The bucket falls faster and the tension is larger",
-    "The bucket falls as before, since the mass is the same",
-    "The bucket falls more slowly and the tension is larger"
+    "The bucket speeds up more slowly and the tension is smaller",
+    "The bucket speeds up faster and the tension is larger",
+    "Nothing, since the radius and the brake are the same",
+    "The bucket speeds up more slowly and the tension is larger"
    ],
    "correct": 3,
    "why": {
-    "correct": "Now $a = \\frac{mg}{m + M} = 2.67\\text{ m/s}^2$, and the tension is 21.4 N.",
+    "correct": "In $a = \\frac{mg - \\tau_{brake}/R}{m + I/R^2}$ a larger I makes a smaller. Then $F_T = m(g - a)$ is larger.",
     "options": [
-     "A slower fall means a smaller net force on the bucket, so the tension is closer to the weight.",
-     "More mass at the rim makes the drum harder to turn.",
-     "The mass is the same, but it lies farther from the axis.",
-     "Right: with a larger I, the drum needs a larger torque and gets a smaller α."
+     "A smaller acceleration means a smaller net force on the bucket, so the tension is closer to the weight.",
+     "A larger I makes the drum harder to turn.",
+     "The brake and the radius are the same, but the drum now needs more torque to speed up.",
+     "Right: the drum needs more torque for each bit of angular acceleration, so the cord pulls harder."
     ]
    }
   },

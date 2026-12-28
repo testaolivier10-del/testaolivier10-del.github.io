@@ -20,3 +20,11 @@ Independent reviewer. All 51 items solved without keys; every numeric key matche
 ## Not confirmed
 - Hofstetter's rule, Jupiter 0.012°, ground mirrors over 10 m, Hubble 2.4 m: not opened.
 - Searched: both written problems. The shared search limit then ran out. **Never searched:** all 9 sets, the single items, the worked problems.
+
+## Web originality search (2026-12-28, replaces the "never searched" lines above)
+
+The search tool returned titles and addresses, no page text, and no page was opened. "No match" means that no title showed the same story or numbers.
+Textbook problems named below without "found" are from memory. Rewritten items keep their ids and types; each key was solved again.
+
+- **Searched (4):** telephoto pair, runner's eyes, blood microscope, two lenses on a rail. Standard types, no match in numbers. Nothing changed.
+- **Still unsearched:** eye as one lens, reading glasses, three telescopes, mint leaf, width of the view, single items, worked problems.

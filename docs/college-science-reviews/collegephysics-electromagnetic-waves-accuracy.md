@@ -26,3 +26,11 @@ sugar rotation are right.
   (Prahl, JAXA, 21 CFR 1030.10) were not opened again.
 - **Originality: no web search was run.** The shared search budget was used up. Still to search: both written problems, then
   `em-energy-intensity` s1 and s2, `polarization` s1 and s2, `em-spectrum` s2, `em-wave-nature` s1 and s2.
+
+## Web originality search (2026-12-28, replaces the "never searched" lines above)
+
+The search tool returned titles and addresses, no page text, and no page was opened. "No match" means that no title showed the same story or numbers.
+Textbook problems named below without "found" are from memory. Rewritten items keep their ids and types; each key was solved again.
+
+- **Searched (5):** both written problems, sail, three beams, sugar solution. No match in numbers, nothing changed.
+- **Still unsearched:** bare bulb, two filters, `em-spectrum` and `em-wave-nature` sets, other single items, worked problems.

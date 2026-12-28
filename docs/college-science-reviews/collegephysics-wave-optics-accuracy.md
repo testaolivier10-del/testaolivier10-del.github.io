@@ -25,3 +25,11 @@ All 8 figures looked at; grating angles, soap film maxima and labels agree with 
   the gap in its rings (from memory). Mercury lines and cone spacing: the author's sources were not opened again.
 - Searched: both written problems; no match for the membrane. The shared search limit then ran out. **Never searched:** the 12 sets and the new
   problems, except against the OpenStax list.
+
+## Web originality search (2026-12-28, replaces the "never searched" lines above)
+
+The search tool returned titles and addresses, no page text, and no page was opened. "No match" means that no title showed the same story or numbers.
+Textbook problems named below without "found" are from memory. Rewritten items keep their ids and types; each key was solved again.
+
+- **Searched (6):** hair wedge, microwaves, two colors, mercury lamp, silk fiber, blood meter. Wedge and two colors are standard types; no match in numbers.
+- **Still unsearched:** first double slit set, discs, resolution and microscope sets, soap film, lens coating, single items, worked problems.

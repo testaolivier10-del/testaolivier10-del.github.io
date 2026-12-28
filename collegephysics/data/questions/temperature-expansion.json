@@ -60,8 +60,8 @@
   },
   "temperature-expansion-s3": {
    "kind": "quantitative",
-   "title": "A bottle filled to the brim",
-   "text": "A Pyrex flask holds exactly 1.000 L at 20 °C. It is filled to the brim with ethyl alcohol at 20 °C and carried into a hot shed at 45 °C.",
+   "title": "A measuring flask on a hot day",
+   "text": "A Pyrex measuring flask holds 250.0 mL up to a mark on its narrow neck, at 20 °C. In a field lab at 38 °C, flask and ethyl alcohol are both as warm as the air. A student fills the flask exactly to the mark, closes it, and lets it cool to 20 °C.",
    "source": "OpenStax, College Physics (2012), Table 13.2",
    "table": {
     "caption": "Coefficients of volume expansion",
@@ -469,10 +469,10 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "By how much does the volume of the alcohol grow, in mL?",
+   "q": "By how much does the volume of the alcohol shrink as it cools, in mL?",
    "stimulus": "temperature-expansion-s3",
    "why": {
-    "correct": "$\\Delta V = \\beta V_0\\Delta T = (1100 \\times 10^{-6}\\text{ /°C})(1000\\text{ mL})(25\\text{ °C}) = 27.5\\text{ mL}$."
+    "correct": "$\\Delta V = \\beta V_0\\Delta T = (1100 \\times 10^{-6}\\text{ /°C})(250\\text{ mL})(-18\\text{ °C}) = -4.95\\text{ mL}$. It shrinks by almost 5 mL, or 2%."
    },
    "numeric": {
     "from": {
@@ -481,16 +481,16 @@
       {
        "fn": "mul",
        "args": [
-        1000,
+        250,
         0.0011
        ]
       },
-      25
+      18
      ]
     },
     "prob": false,
     "unit": "mL",
-    "rel": 0.0212,
+    "rel": 0.025,
     "askUnit": false,
     "mistakes": [
      {
@@ -500,14 +500,14 @@
         {
          "fn": "mul",
          "args": [
-          1000,
+          250,
           0.0011
          ]
         },
-        45
+        20
        ]
       },
-      "why": "Use the change in temperature, 25 °C."
+      "why": "Use the change in temperature, from 38 to 20 °C."
      },
      {
       "from": {
@@ -520,13 +520,13 @@
            "fn": "mul",
            "args": [
             3,
-            1000
+            250
            ]
           },
           0.0011
          ]
         },
-        25
+        18
        ]
       },
       "why": "β is already the coefficient for a volume."
@@ -542,14 +542,14 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "How much alcohol spills, in mL?",
+   "q": "The neck has an inner cross section of 1.30 cm². How far below the mark does the alcohol end up, in cm?",
    "stimulus": "temperature-expansion-s3",
    "why": {
-    "correct": "The space inside the flask grows too, by $(9 \\times 10^{-6})(1000\\text{ mL})(25) = 0.2\\text{ mL}$. So $27.5 - 0.2 = 27.3\\text{ mL}$ spills."
+    "correct": "The space up to the mark shrinks too, by $(9 \\times 10^{-6})(250\\text{ mL})(18) = 0.04\\text{ mL}$. So $4.95 - 0.04 = 4.91\\text{ mL}$ is missing, and 1 mL is 1 cm³: $\\frac{4.91\\text{ cm}^3}{1.30\\text{ cm}^2} = 3.8\\text{ cm}$. The student has less alcohol than the mark says."
    },
    "numeric": {
     "from": {
-     "fn": "mul",
+     "fn": "div",
      "args": [
       {
        "fn": "mul",
@@ -557,25 +557,31 @@
         {
          "fn": "mul",
          "args": [
-          1000,
           {
-           "fn": "sub",
+           "fn": "mul",
            "args": [
-            1100,
-            9
+            250,
+            {
+             "fn": "sub",
+             "args": [
+              1100,
+              9
+             ]
+            }
            ]
-          }
+          },
+          1e-06
          ]
         },
-        1e-06
+        18
        ]
       },
-      25
+      1.3
      ]
     },
     "prob": false,
-    "unit": "mL",
-    "rel": 0.006,
+    "unit": "cm",
+    "rel": 0.03,
     "askUnit": false,
     "mistakes": [
      {
@@ -588,9 +594,9 @@
           {
            "fn": "mul",
            "args": [
-            1000,
+            250,
             {
-             "fn": "add",
+             "fn": "sub",
              "args": [
               1100,
               9
@@ -601,10 +607,44 @@
           1e-06
          ]
         },
-        25
+        18
        ]
       },
-      "why": "A larger flask holds more, so its growth is subtracted."
+      "why": "That is the missing volume. Divide it by the cross section of the neck."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              250,
+              {
+               "fn": "sub",
+               "args": [
+                1100,
+                9
+               ]
+              }
+             ]
+            },
+            1e-06
+           ]
+          },
+          18
+         ]
+        },
+        1.3
+       ]
+      },
+      "why": "A volume divided by the cross section gives the height."
      }
     ]
    }
@@ -631,7 +671,7 @@
     "options": [
      "Right: a cavity expands as if it were filled with the same glass.",
      "If the wall grew inward, the inner circle of glass would have to get shorter.",
-     "The flask is open. It would grow just the same if it were empty.",
+     "The flask would grow just the same if it were empty.",
      "Air pushes, and equally on all sides."
     ]
    }

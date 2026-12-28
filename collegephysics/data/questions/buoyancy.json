@@ -32,11 +32,35 @@
    }
   },
   "buoyancy-s2": {
-   "kind": "visual",
-   "title": "How many people can a raft carry?",
-   "text": "A raft of pine wood is 3.00 m long, 2.00 m wide and 0.250 m thick. The wood has a density of 520 kg/m³. The raft floats level in a freshwater lake.",
+   "kind": "quantitative",
+   "title": "A glass float that measures density",
+   "text": "A closed glass float has a mass of 45.0 g. Its lower part, a weighted bulb, has a volume of 40.0 cm³. A straight stem 12.0 cm long rises from the bulb, with a cross section of 0.500 cm². Put into a liquid, it floats upright, with the bulb and part of the stem below the surface.",
    "invented": true,
-   "figure": "buoyancy-raft"
+   "table": {
+    "caption": "The float (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Mass of the whole float",
+      "45.0 g"
+     ],
+     [
+      "Volume of the bulb",
+      "40.0 cm³"
+     ],
+     [
+      "Cross section of the stem",
+      "0.500 cm²"
+     ],
+     [
+      "Length of the stem",
+      "12.0 cm"
+     ]
+    ]
+   }
   },
   "buoyancy-s3": {
    "kind": "quantitative",
@@ -422,45 +446,73 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "How deep is the raft in the water when it is empty, in m?",
+   "q": "How many centimeters of the stem are below the surface in pure water, 1.000 g/cm³?",
    "stimulus": "buoyancy-s2",
    "why": {
-    "correct": "It floats, so its weight equals the weight of the displaced water: $\\rho_{wood}V g = \\rho_{water}V_{below}\\,g$. The fraction below is $\\frac{520}{1000} = 0.52$. Depth: $(0.52)(0.250\\text{ m}) = 0.130\\text{ m}$."
+    "correct": "It floats, so it pushes aside its own mass of water, 45.0 g. That is 45.0 cm³. The bulb takes 40.0 cm³ of it, which leaves 5.0 cm³ for the stem: $\\frac{5.0\\text{ cm}^3}{0.500\\text{ cm}^2} = 10.0\\text{ cm}$."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
       {
-       "fn": "mul",
+       "fn": "sub",
        "args": [
-        0.25,
-        520
+        {
+         "fn": "div",
+         "args": [
+          45,
+          1
+         ]
+        },
+        40
        ]
       },
-      1000
+      0.5
      ]
     },
     "prob": false,
-    "unit": "m",
+    "unit": "cm",
     "rel": 0.02,
     "askUnit": false,
     "mistakes": [
      {
       "from": {
-       "fn": "div",
+       "fn": "sub",
        "args": [
+        12,
         {
-         "fn": "mul",
+         "fn": "div",
          "args": [
-          0.25,
-          480
+          {
+           "fn": "sub",
+           "args": [
+            45,
+            40
+           ]
+          },
+          0.5
          ]
-        },
-        1000
+        }
        ]
       },
-      "why": "That is the part above the water."
+      "why": "That is the part of the stem above the surface."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          45,
+          40
+         ]
+        },
+        0.5
+       ]
+      },
+      "why": "A volume divided by the cross section gives the length."
      }
     ]
    }
@@ -473,51 +525,45 @@
    "practice": "3",
    "level": "apply",
    "diff": 2,
-   "q": "Write the setup for the largest mass the raft can carry before water washes over its top, in kg. Then give the number.",
+   "q": "In a salt solution just 4.0 cm of the stem are below the surface. Write the setup for the density of the solution, in g/cm³. Then give the number.",
    "stimulus": "buoyancy-s2",
    "why": {
-    "correct": "At the limit the whole raft is under water: $\\rho_{water}V = \\rho_{wood}V + m$. $m = (1000 - 520)(1.50) = 720\\text{ kg}$."
+    "correct": "The float still pushes aside 45.0 g of liquid, now with a volume of $40.0\\text{ cm}^3 + (4.0\\text{ cm})(0.500\\text{ cm}^2) = 42.0\\text{ cm}^3$. $\\rho = \\frac{45.0\\text{ g}}{42.0\\text{ cm}^3} = 1.07\\text{ g/cm}^3$."
    },
    "setup": {
-    "answer": "(1000 - 520) * 3.00*2.00*0.250",
+    "answer": "45.0/(40.0 + 4.0*0.500)",
     "mistakes": [
      {
-      "expr": "1000 * 3.00*2.00*0.250",
-      "why": "That is the mass of the displaced water. The raft itself uses up 780 kg of it."
+      "expr": "45.0/(40.0 + 4.0)",
+      "why": "A length is not a volume. Multiply the 4.0 cm by the cross section of the stem."
      },
      {
-      "expr": "520 * 3.00*2.00*0.250",
-      "why": "That is the mass of the raft."
+      "expr": "45.0/(40.0 + 12.0*0.500)",
+      "why": "Just the part below the surface counts, not the whole stem."
      }
     ],
     "then": {
      "from": {
-      "fn": "mul",
+      "fn": "div",
       "args": [
+       45,
        {
-        "fn": "mul",
+        "fn": "add",
         "args": [
+         40,
          {
           "fn": "mul",
           "args": [
-           {
-            "fn": "sub",
-            "args": [
-             1000,
-             520
-            ]
-           },
-           3.0
+           4,
+           0.5
           ]
-         },
-         2.0
+         }
         ]
-       },
-       0.25
+       }
       ]
      },
      "prob": false,
-     "unit": "kg",
+     "unit": "g/cm³",
      "rel": 0.02,
      "askUnit": false
     }
@@ -531,69 +577,55 @@
    "practice": "4",
    "level": "analyze",
    "diff": 2,
-   "q": "Six people with a total mass of 420 kg step on. How far does the raft sink further, in cm?",
+   "q": "What is the lowest density of a liquid in which this float still floats, in g/cm³?",
    "stimulus": "buoyancy-s2",
    "why": {
-    "correct": "It has to displace another 420 kg of water: $V = 0.420\\text{ m}^3$. Over an area of 6.00 m² that is $\\frac{0.420\\text{ m}^3}{6.00\\text{ m}^2} = 0.070\\text{ m} = 7.0\\text{ cm}$."
+    "correct": "At the limit the whole stem is under: $V = 40.0\\text{ cm}^3 + (12.0\\text{ cm})(0.500\\text{ cm}^2) = 46.0\\text{ cm}^3$. $\\rho = \\frac{45.0\\text{ g}}{46.0\\text{ cm}^3} = 0.978\\text{ g/cm}^3$. That is the average density of the float. In anything lighter, such as cooking oil, it sinks."
    },
    "numeric": {
     "from": {
-     "fn": "mul",
+     "fn": "div",
      "args": [
+      45,
       {
-       "fn": "div",
+       "fn": "add",
        "args": [
-        420,
+        40,
         {
          "fn": "mul",
          "args": [
-          {
-           "fn": "mul",
-           "args": [
-            1000,
-            3.0
-           ]
-          },
-          2.0
+          12,
+          0.5
          ]
         }
        ]
-      },
-      100
+      }
      ]
     },
     "prob": false,
-    "unit": "cm",
-    "rel": 0.02,
+    "unit": "g/cm³",
+    "rel": 0.01,
     "askUnit": false,
     "mistakes": [
      {
       "from": {
-       "fn": "mul",
+       "fn": "div",
        "args": [
-        {
-         "fn": "div",
-         "args": [
-          420,
-          {
-           "fn": "mul",
-           "args": [
-            {
-             "fn": "mul",
-             "args": [
-              520,
-              3.0
-             ]
-            },
-            2.0
-           ]
-          }
-         ]
-        },
-        100
+        45,
+        40
        ]
       },
-      "why": "The raft displaces water, not wood."
+      "why": "That is the density at which the float rides with its bulb just under and the stem dry. It is the highest one it can measure."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        46,
+        45
+       ]
+      },
+      "why": "Density is mass divided by volume."
      }
     ]
    }
@@ -606,7 +638,7 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "The raft drifts down the river into the sea. What changes while it floats there?",
+   "q": "The float is moved from pure water into the salt solution. What changes once it floats at rest there?",
    "stimulus": "buoyancy-s2",
    "options": [
     "It rides higher, and the buoyant force is larger",
@@ -618,9 +650,9 @@
    "why": {
     "correct": "For anything that floats at rest, the buoyant force equals its weight.",
     "options": [
-     "If the force were larger than the weight, the raft would accelerate upward.",
-     "Denser water holds the same weight with less volume below the surface.",
-     "Right: the force still equals the weight, and denser seawater needs less volume for it.",
+     "If the force were larger than the weight, the float would accelerate upward.",
+     "A denser liquid holds the same weight with less volume below the surface.",
+     "Right: the force still equals the weight, and the denser solution needs less volume for it.",
      "Floating at rest means that the two forces are equal."
     ]
    }
@@ -806,38 +838,38 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "Divers tie a rope to a bronze statue of 90.0 kg on the seabed. What force must the rope give to lift it slowly through the water, in N? Bronze has 8800 kg/m³ and seawater 1025 kg/m³.",
+   "q": "Divers tie a bag to a ship's bell of 64.0 kg on the seabed and fill the bag with air. How many liters of air must it hold so that the bell just begins to rise? The bell is bronze, 8800 kg/m³, and seawater has 1025 kg/m³. Ignore the mass of the bag and the air.",
    "why": {
-    "correct": "$V = \\frac{90.0\\text{ kg}}{8800\\text{ kg/m}^3} = 0.01023\\text{ m}^3$. $F_B = (1025)(0.01023)(9.80) = 103\\text{ N}$. The rope gives $882\\text{ N} - 103\\text{ N} = 779\\text{ N}$. At the surface the pull jumps to 882 N."
+    "correct": "The bell and the air together must push aside 64.0 kg of seawater: $\\frac{64.0\\text{ kg}}{1025\\text{ kg/m}^3} = 0.06244\\text{ m}^3$. The bell itself takes up $\\frac{64.0\\text{ kg}}{8800\\text{ kg/m}^3} = 0.00727\\text{ m}^3$ of this. The air has to fill the rest: $0.0552\\text{ m}^3 = 55.2\\text{ L}$. On the way up the air expands, so divers must be able to let some out."
    },
    "numeric": {
     "from": {
      "fn": "mul",
      "args": [
       {
-       "fn": "mul",
-       "args": [
-        90.0,
-        9.8
-       ]
-      },
-      {
        "fn": "sub",
        "args": [
-        1,
         {
          "fn": "div",
          "args": [
-          1025,
+          64,
+          1025
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          64,
           8800
          ]
         }
        ]
-      }
+      },
+      1000
      ]
     },
     "prob": false,
-    "unit": "N",
+    "unit": "L",
     "rel": 0.02,
     "askUnit": false,
     "mistakes": [
@@ -845,33 +877,61 @@
       "from": {
        "fn": "mul",
        "args": [
-        90.0,
-        9.8
-       ]
-      },
-      "why": "That is the pull in air. In water the buoyant force helps."
-     },
-     {
-      "from": {
-       "fn": "div",
-       "args": [
         {
-         "fn": "mul",
+         "fn": "div",
          "args": [
-          {
-           "fn": "mul",
-           "args": [
-            90.0,
-            9.8
-           ]
-          },
+          64,
           1025
          ]
         },
-        8800
+        1000
        ]
       },
-      "why": "That is the buoyant force. The rope has to give the rest."
+      "why": "The bell pushes water aside too, so the bag can be a little smaller."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            64,
+            1025
+           ]
+          },
+          {
+           "fn": "div",
+           "args": [
+            64,
+            8800
+           ]
+          }
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "The bell helps to push water aside. Subtract its volume."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          64,
+          8800
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "That is the volume of the bell."
      }
     ]
    }
