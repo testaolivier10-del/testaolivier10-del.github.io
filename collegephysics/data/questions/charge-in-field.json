@@ -1,0 +1,972 @@
+{
+ "stimuli": {
+  "charge-in-field-s1": {
+   "kind": "visual",
+   "title": "An electron between plates",
+   "text": "An electron enters midway between two plates at 2.0 × 10<sup>7</sup> m/s, moving parallel to them. The field between the plates is 4.0 × 10<sup>4</sup> N/C, pointing down, and it is zero outside. Ignore gravity. <i>e</i> = 1.60 × 10<sup>−19</sup> C, electron mass 9.11 × 10<sup>−31</sup> kg.",
+   "invented": true,
+   "figure": "charge-in-field-path"
+  },
+  "charge-in-field-s2": {
+   "kind": "quantitative",
+   "title": "Proteins in a gel",
+   "text": "Three proteins start at the same line in a wet gel. The field is 1000 N/C, pointing from the + end to the − end. Each protein quickly reaches a steady speed, at which the drag force <i>bv</i> balances the electric force. <i>e</i> = 1.60 × 10<sup>−19</sup> C.",
+   "invented": true,
+   "table": {
+    "caption": "Proteins in a gel (invented data for practice)",
+    "cols": [
+     "Protein",
+     "Net charge",
+     "Drag constant <i>b</i> (N·s/m)"
+    ],
+    "rows": [
+     [
+      "1",
+      "−8<i>e</i>",
+      "5.0 × 10<sup>−11</sup>"
+     ],
+     [
+      "2",
+      "−4<i>e</i>",
+      "4.0 × 10<sup>−11</sup>"
+     ],
+     [
+      "3",
+      "+6<i>e</i>",
+      "6.0 × 10<sup>−11</sup>"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-charge-in-field-1",
+   "unit": "electric-charge-field",
+   "topic": "charge-in-field",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Where is the electric field uniform?",
+   "options": [
+    "In the space around a single point charge",
+    "At the sharp end of a charged metal rod",
+    "Near the two ends of an electric dipole",
+    "Between two large parallel plates with opposite charge"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Evenly spaced parallel lines mean the same field everywhere.",
+    "options": [
+     "That field spreads out and falls with distance.",
+     "Charge crowds there, so the field changes quickly from place to place.",
+     "Those lines curve, and their spacing changes.",
+     "Right: away from the edges it has one size and one direction."
+    ]
+   }
+  },
+  {
+   "id": "cph-charge-in-field-2",
+   "unit": "electric-charge-field",
+   "topic": "charge-in-field",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the size of the electron’s acceleration between the plates?",
+   "stimulus": "charge-in-field-s1",
+   "why": {
+    "correct": "$a = \\frac{eE}{m} = \\frac{(1.60 \\times 10^{-19}\\ \\text{C})(4.0 \\times 10^4\\ \\text{N/C})}{9.11 \\times 10^{-31}\\ \\text{kg}} = 7.0 \\times 10^{15}$ m/s², upward."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1.6e-19,
+        40000.0
+       ]
+      },
+      9.11e-31
+     ]
+    },
+    "prob": false,
+    "unit": "m/s²",
+    "units": [
+     "m/s^2"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1.6e-19,
+          40000.0
+         ]
+        },
+        1.67e-27
+       ]
+      },
+      "why": "That uses the mass of a proton. The electron is about 1800 times lighter."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-charge-in-field-3",
+   "unit": "electric-charge-field",
+   "topic": "charge-in-field",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How far does it move up while it crosses the plates, in mm?",
+   "stimulus": "charge-in-field-s1",
+   "why": {
+    "correct": "The time comes from the horizontal motion: $t = \\frac{0.040\\ \\text{m}}{2.0 \\times 10^7\\ \\text{m/s}} = 2.0 \\times 10^{-9}$ s. Then $y = \\frac{1}{2}at^2 = \\frac{1}{2}(7.0 \\times 10^{15})(2.0 \\times 10^{-9})^2 = 0.014$ m, or 14 mm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      0.5,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1.6e-19,
+          40000.0
+         ]
+        },
+        9.11e-31
+       ]
+      },
+      {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          0.04,
+          20000000.0
+         ]
+        },
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            1.6e-19,
+            40000.0
+           ]
+          },
+          9.11e-31
+         ]
+        },
+        {
+         "fn": "pow",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            0.04,
+            20000000.0
+           ]
+          },
+          2
+         ]
+        }
+       ]
+      },
+      "why": "The equation is <i>y</i> = ½<i>at</i><sup>2</sup>. The one half is missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-charge-in-field-4",
+   "unit": "electric-charge-field",
+   "topic": "charge-in-field",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At what angle above the horizontal does it leave the plates?",
+   "stimulus": "charge-in-field-s1",
+   "why": {
+    "correct": "$v_y = at = (7.03 \\times 10^{15})(2.0 \\times 10^{-9}) = 1.4 \\times 10^7$ m/s, and $v_x$ is still $2.0 \\times 10^7$ m/s. $\\tan\\theta = \\frac{1.4}{2.0}$, so $\\theta = 35°$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "atan",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              1.6e-19,
+              40000.0
+             ]
+            },
+            9.11e-31
+           ]
+          },
+          {
+           "fn": "div",
+           "args": [
+            0.04,
+            20000000.0
+           ]
+          }
+         ]
+        },
+        20000000.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.6,
+    "unit": "°",
+    "units": [
+     "deg",
+     "degrees"
+    ],
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "atan",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          14.05,
+          40
+         ]
+        }
+       ]
+      },
+      "why": "That uses the shift divided by the length of the plates. The angle comes from the velocity at the end."
+     },
+     {
+      "from": {
+       "fn": "atan",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          20000000.0,
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "div",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                1.6e-19,
+                40000.0
+               ]
+              },
+              9.11e-31
+             ]
+            },
+            {
+             "fn": "div",
+             "args": [
+              0.04,
+              20000000.0
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is measured from the vertical. Put the vertical part on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-charge-in-field-5",
+   "unit": "electric-charge-field",
+   "topic": "charge-in-field",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A proton enters in the same way, at the same speed. How does its path compare?",
+   "stimulus": "charge-in-field-s1",
+   "options": [
+    "It bends down by the same 14 mm",
+    "It bends up by a tiny amount",
+    "It bends down and hits the plate, since a proton is heavier",
+    "It bends down, and only by a tiny amount"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Same force, about 1800 times the mass: about 1/1800 of the shift, in the other direction.",
+    "options": [
+     "The force has the same size. The proton has far more mass, so its acceleration is far smaller.",
+     "A positive charge is pushed along the field, which points down.",
+     "A heavier particle is harder to turn, so it bends less.",
+     "Right: the force is just as large and points along the field, and the mass is about 1800 times larger."
+    ]
+   }
+  },
+  {
+   "id": "cph-charge-in-field-6",
+   "unit": "electric-charge-field",
+   "topic": "charge-in-field",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the steady speed of protein 1, in μm/s?",
+   "stimulus": "charge-in-field-s2",
+   "why": {
+    "correct": "$bv = qE$, so $v = \\frac{qE}{b} = \\frac{8(1.60 \\times 10^{-19}\\ \\text{C})(1000\\ \\text{N/C})}{5.0 \\times 10^{-11}\\ \\text{N·s/m}} = 2.6 \\times 10^{-5}$ m/s, or 26 μm/s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000000.0,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          8,
+          1.6e-19,
+          1000
+         ]
+        },
+        5e-11
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "μm/s",
+    "units": [
+     "um/s"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 3.2,
+      "why": "Protein 1 has 8 elementary charges, not 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-charge-in-field-7",
+   "unit": "electric-charge-field",
+   "topic": "charge-in-field",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which way does protein 3 move, and how does its speed compare with that of protein 2?",
+   "stimulus": "charge-in-field-s2",
+   "options": [
+    "Toward the + end, at the same speed",
+    "Toward the − end, at the same speed",
+    "Toward the − end, 1.5 times as fast",
+    "Toward the + end, 1.5 times as fast"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The speed depends on <i>q</i>/<i>b</i>. The sign of <i>q</i> sets the direction.",
+    "options": [
+     "Protein 3 is positive, so it moves along the field, toward the − end.",
+     "Right: 6/6.0 equals 4/4.0, so the ratios of charge to drag are equal.",
+     "Its charge is 1.5 times as large, and so is its drag constant.",
+     "A positive protein moves with the field. Compare charge divided by drag, too."
+    ]
+   }
+  },
+  {
+   "id": "cph-charge-in-field-8",
+   "unit": "electric-charge-field",
+   "topic": "charge-in-field",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How far apart are proteins 1 and 2 after 10 minutes, in mm?",
+   "stimulus": "charge-in-field-s2",
+   "why": {
+    "correct": "Speeds: 25.6 μm/s for protein 1 and $\\frac{4(1.60 \\times 10^{-19})(1000)}{4.0 \\times 10^{-11}} = 16.0$ μm/s for protein 2. Both go toward the + end, so the gap grows at 9.6 μm/s. $(9.6 \\times 10^{-6}\\ \\text{m/s})(600\\ \\text{s}) = 5.8 \\times 10^{-3}$ m, or 5.8 mm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      600,
+      1000,
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            8,
+            1.6e-19,
+            1000
+           ]
+          },
+          5e-11
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            4,
+            1.6e-19,
+            1000
+           ]
+          },
+          4e-11
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "unit": "mm",
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        600,
+        1000,
+        {
+         "fn": "mul",
+         "args": [
+          4,
+          1.6e-19,
+          1000
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          1,
+          4e-11
+         ]
+        }
+       ]
+      },
+      "why": "That is how far protein 2 went. Subtract it from the distance of protein 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-charge-in-field-9",
+   "unit": "electric-charge-field",
+   "topic": "charge-in-field",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The student doubles the field. What happens to the steady speeds and to the forces on the proteins once the speed is steady?",
+   "stimulus": "charge-in-field-s2",
+   "options": [
+    "Speeds stay the same; each net force doubles",
+    "Speeds double; each net force doubles too",
+    "Speeds keep growing for as long as the field is on",
+    "Speeds double; each net force is still zero"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Steady velocity means zero net force. The electric force and the drag have both doubled.",
+    "options": [
+     "A stronger pull needs a faster speed before drag can balance it.",
+     "At a steady velocity the net force is zero, whatever the field.",
+     "Drag grows with speed and stops the speeding up almost at once.",
+     "Right: at a steady speed the drag has doubled as well and balances the pull."
+    ]
+   }
+  },
+  {
+   "id": "cph-charge-in-field-10",
+   "unit": "electric-charge-field",
+   "topic": "charge-in-field",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A proton starts at rest and is pushed 3.0 cm by a uniform field of 2.5 × 10<sup>4</sup> N/C. Write the setup for its final speed, using work and energy with <i>e</i> = 1.60e−19 and <i>m</i> = 1.67e−27. Then give the number.",
+   "why": {
+    "correct": "The work done by the field becomes kinetic energy: $qEd = \\frac{1}{2}mv^2$. So $v = \\sqrt{\\frac{2(1.60 \\times 10^{-19})(2.5 \\times 10^4)(0.030)}{1.67 \\times 10^{-27}}} = 3.8 \\times 10^5$ m/s."
+   },
+   "setup": {
+    "answer": "sqrt(2 * 1.60e-19 * 2.5e4 * 0.030 / 1.67e-27)",
+    "mistakes": [
+     {
+      "expr": "sqrt(1.60e-19 * 2.5e4 * 0.030 / 1.67e-27)",
+      "why": "Kinetic energy is ½<i>mv</i><sup>2</sup>, so a 2 appears on top when you solve for <i>v</i>."
+     },
+     {
+      "expr": "sqrt(2 * 1.60e-19 * 2.5e4 * 3.0 / 1.67e-27)",
+      "why": "Change 3.0 cm to 0.030 m."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sqrt",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           2,
+           1.6e-19,
+           25000.0,
+           0.03
+          ]
+         },
+         1.67e-27
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "m/s",
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "cph-charge-in-field-11",
+   "unit": "electric-charge-field",
+   "topic": "charge-in-field",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 3,
+   "q": "An electron moves at 3.0 × 10<sup>6</sup> m/s in the same direction as a uniform field of 500 N/C. How far does it go before it stops, in cm? (<i>e</i> = 1.60 × 10<sup>−19</sup> C, <i>m</i> = 9.11 × 10<sup>−31</sup> kg)",
+   "why": {
+    "correct": "The force on the electron is against the field, so it slows down. $a = \\frac{eE}{m} = 8.78 \\times 10^{13}$ m/s². $d = \\frac{v^2}{2a} = \\frac{(3.0 \\times 10^6)^2}{2(8.78 \\times 10^{13})} = 0.051$ m, or 5.1 cm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "pow",
+         "args": [
+          3000000.0,
+          2
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          {
+           "fn": "div",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              1.6e-19,
+              500
+             ]
+            },
+            9.11e-31
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "unit": "cm",
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "pow",
+           "args": [
+            3000000.0,
+            2
+           ]
+          },
+          {
+           "fn": "div",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              1.6e-19,
+              500
+             ]
+            },
+            9.11e-31
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "From <i>v</i><sup>2</sup> = 2<i>ad</i>, divide by 2<i>a</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-charge-in-field-12",
+   "unit": "electric-charge-field",
+   "topic": "charge-in-field",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A proton is in the fair-weather field of the Earth, about 100 N/C. How many times as large as its weight is the electric force on it? (<i>e</i> = 1.60 × 10<sup>−19</sup> C, <i>m</i> = 1.67 × 10<sup>−27</sup> kg, <i>g</i> = 9.80 m/s²)",
+   "why": {
+    "correct": "$\\frac{eE}{mg} = \\frac{(1.60 \\times 10^{-19})(100)}{(1.67 \\times 10^{-27})(9.80)} = 9.8 \\times 10^8$. That is why gravity is left out for ions and electrons."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1.6e-19,
+        100
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        1.67e-27,
+        9.8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "unit": "times",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1.6e-19,
+          100
+         ]
+        },
+        1.67e-27
+       ]
+      },
+      "why": "That is the acceleration in m/s². Divide it by <i>g</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-charge-in-field-13",
+   "unit": "electric-charge-field",
+   "topic": "charge-in-field",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "An electron is shot into a uniform field at right angles to it. What is the shape of its path in the field?",
+   "options": [
+    "Part of a circle",
+    "A parabola",
+    "A straight line at an angle",
+    "A spiral that tightens"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The mathematics is that of a horizontal launch, with <i>qE</i>/<i>m</i> in place of <i>g</i>.",
+    "options": [
+     "A circle needs a force that keeps turning toward a center. This force keeps one direction.",
+     "Right: steady velocity one way and steady acceleration the other way, like a thrown ball.",
+     "A straight path needs zero net force, or a force along the motion.",
+     "The force has a fixed size and direction, so nothing makes the path wind."
+    ]
+   }
+  },
+  {
+   "id": "cph-charge-in-field-14",
+   "unit": "electric-charge-field",
+   "topic": "charge-in-field",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A nitrogen ion (charge +<i>e</i>, mass 4.65 × 10<sup>−26</sup> kg) starts at rest in a uniform field of 5.0 × 10<sup>4</sup> N/C. How long does it take to move 2.0 mm, in μs? (<i>e</i> = 1.60 × 10<sup>−19</sup> C)",
+   "why": {
+    "correct": "$a = \\frac{eE}{m} = \\frac{(1.60 \\times 10^{-19})(5.0 \\times 10^4)}{4.65 \\times 10^{-26}} = 1.72 \\times 10^{11}$ m/s². From $d = \\frac{1}{2}at^2$, $t = \\sqrt{\\frac{2(0.0020)}{1.72 \\times 10^{11}}} = 1.5 \\times 10^{-7}$ s, or 0.15 μs."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000000.0,
+      {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            0.002
+           ]
+          },
+          {
+           "fn": "div",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              1.6e-19,
+              50000.0
+             ]
+            },
+            4.65e-26
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "unit": "μs",
+    "units": [
+     "us"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000000.0,
+        {
+         "fn": "sqrt",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            0.002,
+            {
+             "fn": "div",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                1.6e-19,
+                50000.0
+               ]
+              },
+              4.65e-26
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "From <i>d</i> = ½<i>at</i><sup>2</sup>, the time is √(2<i>d</i>/<i>a</i>). The 2 is missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-charge-in-field-15",
+   "unit": "electric-charge-field",
+   "topic": "charge-in-field",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An electron enters the space between two plates at twice its old speed, with the same field. How does its shift toward the plate change?",
+   "options": [
+    "It becomes a quarter as large",
+    "It becomes half as large",
+    "It stays the same, since the force is the same",
+    "It becomes twice as large"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "<i>y</i> = ½<i>at</i><sup>2</sup> with the same <i>a</i> and half the <i>t</i>.",
+    "options": [
+     "Right: it has half the time, and the shift goes with the time squared.",
+     "The time is halved. The shift goes with <i>t</i><sup>2</sup>.",
+     "The force acts for a shorter time.",
+     "A faster electron spends less time in the field, so it is turned less."
+    ]
+   }
+  },
+  {
+   "id": "cph-charge-in-field-16",
+   "unit": "electric-charge-field",
+   "topic": "charge-in-field",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "An alpha particle has twice the charge of a proton and four times the mass. Both start at rest in the same uniform field and move the same distance. Complete the comparison.",
+   "why": {
+    "correct": "Force goes with charge. Acceleration goes with <i>q</i>/<i>m</i>. Work over a set distance goes with charge."
+   },
+   "specific": {
+    "frame": "The force on the alpha particle is ___ that on the proton. Its acceleration is ___ as large, and it ends with ___ the kinetic energy.",
+    "slots": {
+     "a": {
+      "label": "Force",
+      "options": [
+       "2 times",
+       "4 times",
+       "the same as"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The force is <i>qE</i>. Mass is not in it.",
+       "2": "Its charge is twice as large."
+      }
+     },
+     "b": {
+      "label": "Acceleration",
+      "options": [
+       "half",
+       "twice",
+       "4 times"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Divide the force ratio by the mass ratio: 2/4.",
+       "2": "A larger mass makes the acceleration smaller."
+      }
+     },
+     "c": {
+      "label": "Kinetic energy",
+      "options": [
+       "twice",
+       "half",
+       "the same as"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The work is <i>qEd</i>, and the charge is double.",
+       "2": "The work is <i>qEd</i>, so it depends on the charge."
+      }
+     }
+    },
+    "model": "The force is 2 times as large. The acceleration is half as large, and the alpha particle ends with twice the kinetic energy."
+   }
+  },
+  {
+   "id": "cph-charge-in-field-17",
+   "unit": "electric-charge-field",
+   "topic": "charge-in-field",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A proton moves at a slant between two charged plates, with no gravity or air. Which of these stay the same while it is between them? Select all that apply.",
+   "options": [
+    "The part of its velocity parallel to the plates",
+    "The part of its velocity at right angles to the plates",
+    "Its acceleration",
+    "Its kinetic energy"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Split the motion into two directions, as you did for a thrown ball.",
+    "options": [
+     "Right: there is no force in that direction.",
+     "The field pushes in that direction, so this part changes.",
+     "Right: the field is uniform, so <i>qE</i>/<i>m</i> is constant.",
+     "The field does work on it as it moves toward a plate."
+    ]
+   }
+  }
+ ]
+}
