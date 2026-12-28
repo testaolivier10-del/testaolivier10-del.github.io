@@ -1,0 +1,836 @@
+{
+ "stimuli": {
+  "bottlenecks-founders-s1": {
+   "kind": "quantitative",
+   "title": "Silvereyes, island by island",
+   "text": "The silvereye, a small bird, reached New Zealand from Tasmania on its own in the 1800s and moved on from there. The last step was to Norfolk Island. Clegg and colleagues compared DNA from the islands at six genes with many alleles each.",
+   "source": "Clegg and colleagues 2002, PNAS",
+   "table": {
+    "caption": "Results of the silvereye study",
+    "cols": [
+     "Measure",
+     "Result"
+    ],
+    "rows": [
+     [
+      "Loss of alleles in a single step",
+      "0.1% to 21.5%"
+     ],
+     [
+      "Loss of alleles, Tasmania to Norfolk Island (whole chain)",
+      "about 40%"
+     ],
+     [
+      "Loss of heterozygosity over the whole chain",
+      "5.5%"
+     ],
+     [
+      "Estimated founders of Norfolk Island",
+      "about 24"
+     ],
+     [
+      "Estimated founders of the other three populations",
+      "about 140 to 210 each"
+     ]
+    ]
+   }
+  },
+  "bottlenecks-founders-s2": {
+   "kind": "quantitative",
+   "title": "Five limpets on a new pier",
+   "text": "A concrete pier is settled by 5 limpets from a nearby reef. They produce a population of thousands within a few generations. In the reef population, one gene has five alleles.",
+   "invented": true,
+   "table": {
+    "caption": "Alleles on the reef (invented data for practice)",
+    "cols": [
+     "Allele",
+     "Frequency on the reef"
+    ],
+    "rows": [
+     [
+      "1",
+      "0.50"
+     ],
+     [
+      "2",
+      "0.30"
+     ],
+     [
+      "3",
+      "0.12"
+     ],
+     [
+      "4",
+      "0.06"
+     ],
+     [
+      "5",
+      "0.02"
+     ]
+    ]
+   }
+  },
+  "bottlenecks-founders-s3": {
+   "kind": "quantitative",
+   "title": "Prairie chickens in Illinois",
+   "text": "Millions of greater prairie chickens once lived in Illinois. Farming took nearly all of their grassland. From 1992, birds were brought in from Kansas, Minnesota and Nebraska.",
+   "source": "Westemeier and colleagues 1998, Science; University of Illinois news release",
+   "table": {
+    "caption": "The Illinois flock",
+    "cols": [
+     "Period",
+     "Birds in the study area",
+     "Eggs that hatched"
+    ],
+    "rows": [
+     [
+      "1930s",
+      "far more",
+      "about 93%"
+     ],
+     [
+      "1962",
+      "about 2,000",
+      "not listed here"
+     ],
+     [
+      "About 1990 to 1994",
+      "under 50",
+      "38% at the lowest"
+     ],
+     [
+      "After birds were brought in",
+      "rising",
+      "about 94%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-bottlenecks-founders-1",
+   "unit": "drift-gene-flow",
+   "topic": "bottlenecks-founders",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What do a population bottleneck and a founder effect have in common?",
+   "options": [
+    "A small sample of individuals passes on the gene pool",
+    "A population that was large has crashed to a few",
+    "The fittest individuals are the ones that get through",
+    "New alleles arise because the population is under stress"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Both are episodes of strong drift.",
+    "options": [
+     "Right: survivors in the first case, settlers in the second.",
+     "That describes a bottleneck. In a founder effect the old population can stay large.",
+     "Who gets through can be pure luck. That is what makes it drift.",
+     "Neither process makes alleles."
+    ]
+   }
+  },
+  {
+   "id": "evo-bottlenecks-founders-2",
+   "unit": "drift-gene-flow",
+   "topic": "bottlenecks-founders",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did the birds lose 40% of their alleles but just 5.5% of their heterozygosity?",
+   "stimulus": "bottlenecks-founders-s1",
+   "options": [
+    "Heterozygosity is restored by mating among the founders",
+    "Heterozygotes survived the flights better than others",
+    "New alleles arose on the islands and replaced the old ones",
+    "The lost alleles were mostly rare ones"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The number of alleles drops first. Heterozygosity follows slowly.",
+    "options": [
+     "Random mating does not bring back lost alleles or the heterozygosity they gave.",
+     "Drift explains the pattern without any difference in survival.",
+     "New alleles would raise the number of alleles.",
+     "Right: rare alleles are easily missed by founders, and they add little to heterozygosity."
+    ]
+   }
+  },
+  {
+   "id": "evo-bottlenecks-founders-3",
+   "unit": "drift-gene-flow",
+   "topic": "bottlenecks-founders",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "An allele has a frequency of 0.02 in the source. What is the chance that 24 founders do not carry it?",
+   "stimulus": "bottlenecks-founders-s1",
+   "why": {
+    "correct": "24 birds hold 48 copies. $0.98^{48} = 0.38$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      0.98,
+      48
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        0.98,
+        24
+       ]
+      },
+      "why": "Each bird carries two copies, so use 48."
+     },
+     {
+      "value": 0.02,
+      "why": "That is the frequency in the source. Raise 0.98 to the number of copies."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-bottlenecks-founders-4",
+   "unit": "drift-gene-flow",
+   "topic": "bottlenecks-founders",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What share of the heterozygosity is expected to be left after one generation with 24 breeding founders? Give a percent.",
+   "stimulus": "bottlenecks-founders-s1",
+   "why": {
+    "correct": "$1 - \\frac{1}{48} = 0.979$, so 97.9%. Even a founding by 24 birds costs little heterozygosity if numbers rise fast."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          1,
+          48
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "sub",
+         "args": [
+          1,
+          {
+           "fn": "div",
+           "args": [
+            1,
+            24
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "24 birds carry 48 copies, so use $2N = 48$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-bottlenecks-founders-5",
+   "unit": "drift-gene-flow",
+   "topic": "bottlenecks-founders",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The authors doubt that single founding events cause large jumps in evolution. Which result supports this doubt best?",
+   "stimulus": "bottlenecks-founders-s1",
+   "options": [
+    "Norfolk Island has fewer alleles than Tasmania has",
+    "Single steps cost few alleles",
+    "The islands were settled within the last 200 years",
+    "The birds have six genes that differ between islands"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare the loss in one step with the loss over the chain.",
+    "options": [
+     "That shows a loss over the chain, not over one step.",
+     "Right: founder flocks were large: most steps involved over a hundred birds. The losses added up over several steps.",
+     "The time alone does not tell how strong each event was.",
+     "Six genes were studied. The number says nothing on the size of the steps."
+    ]
+   }
+  },
+  {
+   "id": "evo-bottlenecks-founders-6",
+   "unit": "drift-gene-flow",
+   "topic": "bottlenecks-founders",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the chance that allele 3 is present among the founders?",
+   "stimulus": "bottlenecks-founders-s2",
+   "why": {
+    "correct": "The 5 founders carry 10 copies. $1 - 0.88^{10} = 1 - 0.279 = 0.72$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1,
+      {
+       "fn": "pow",
+       "args": [
+        0.88,
+        10
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        0.88,
+        10
+       ]
+      },
+      "why": "That is the chance that it is missing."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "pow",
+         "args": [
+          0.88,
+          5
+         ]
+        }
+       ]
+      },
+      "why": "Use 10 copies, two for each founder."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-bottlenecks-founders-7",
+   "unit": "drift-gene-flow",
+   "topic": "bottlenecks-founders",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many of the five alleles do you expect to find on the pier, on average? Add the chances that each one gets through.",
+   "stimulus": "bottlenecks-founders-s2",
+   "why": {
+    "correct": "$0.999 + 0.972 + 0.721 + 0.461 + 0.183 = 3.34$ alleles. A third of the alleles is lost at the start."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "pow",
+         "args": [
+          0.5,
+          10
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "pow",
+         "args": [
+          0.7,
+          10
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "pow",
+         "args": [
+          0.88,
+          10
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "pow",
+         "args": [
+          0.94,
+          10
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "pow",
+         "args": [
+          0.98,
+          10
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "The two rarest alleles have less than an even chance."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-bottlenecks-founders-8",
+   "unit": "drift-gene-flow",
+   "topic": "bottlenecks-founders",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the heterozygosity on the reef at this gene?",
+   "stimulus": "bottlenecks-founders-s2",
+   "why": {
+    "correct": "$1 - (0.50^2 + 0.30^2 + 0.12^2 + 0.06^2 + 0.02^2) = 1 - 0.358 = 0.64$. The founders keep $1 - \\frac{1}{10}$ of it on average, 0.58."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1,
+      {
+       "fn": "add",
+       "args": [
+        0.25,
+        0.09,
+        0.0144,
+        0.0036,
+        0.0004
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "value": 0.3584,
+      "why": "That is the sum of the squares. Subtract it from 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-bottlenecks-founders-9",
+   "unit": "drift-gene-flow",
+   "topic": "bottlenecks-founders",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "On the pier, allele 4 has a frequency of 0.20. What is the most likely reason?",
+   "stimulus": "bottlenecks-founders-s2",
+   "options": [
+    "One or two founders happened to carry it",
+    "Allele 4 is favored by selection on concrete",
+    "The allele arose again by mutation on the pier",
+    "Limpets with allele 4 are better at crossing water"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A founding can make a rare allele common in one step.",
+    "options": [
+     "Right: 2 copies among 10 are already 0.20, and fast growth then copied that share.",
+     "Possible, but chance at the founding explains it with no further assumption.",
+     "A mutation starts at a very low frequency.",
+     "Nothing in the data links this gene to travel."
+    ]
+   }
+  },
+  {
+   "id": "evo-bottlenecks-founders-10",
+   "unit": "drift-gene-flow",
+   "topic": "bottlenecks-founders",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which observation is the strongest sign that a loss of genetic variation, and not poor weather or food, lowered the hatching rate?",
+   "stimulus": "bottlenecks-founders-s3",
+   "options": [
+    "It fell while the number of birds was falling",
+    "It was high in the 1930s, when birds were common",
+    "It rose again once new birds were added",
+    "The birds had lost most of their grassland by 1962"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Bringing in new birds works like an experiment, although other care for the birds went on at the same time.",
+    "options": [
+     "A worsening habitat could cause both.",
+     "That fits many explanations.",
+     "Right: the place stayed the same. New alleles came in, and eggs hatched again.",
+     "That explains the fall in numbers, not the failure of eggs."
+    ]
+   }
+  },
+  {
+   "id": "evo-bottlenecks-founders-11",
+   "unit": "drift-gene-flow",
+   "topic": "bottlenecks-founders",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In 1994 there were six resident males left. If 40 females bred with all six, what was the effective size?",
+   "stimulus": "bottlenecks-founders-s3",
+   "why": {
+    "correct": "$\\frac{4 \\times 6 \\times 40}{46} = 20.9$. It was probably lower still, because a few males father most chicks in this species."
+   },
+   "numeric": {
+    "from": {
+     "fn": "effectiveN",
+     "args": [
+      6,
+      40
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 46,
+      "why": "That is the count of breeders."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-bottlenecks-founders-12",
+   "unit": "drift-gene-flow",
+   "topic": "bottlenecks-founders",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How could you show that the Illinois birds had more alleles before the crash?",
+   "stimulus": "bottlenecks-founders-s3",
+   "options": [
+    "Count the alleles in chicks hatched after 1992",
+    "Test DNA from old museum skins from Illinois",
+    "Compare the birds with another species of grouse",
+    "Raise a flock in captivity and wait for new alleles"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Old specimens are a window on the gene pool before the bottleneck.",
+    "options": [
+     "They have alleles from the birds that were brought in.",
+     "Right: the old birds show directly what was there. This was done in 1998, and alleles were found that are now missing.",
+     "Species differ in variation for many reasons.",
+     "Mutation would take far too long and would give different alleles."
+    ]
+   }
+  },
+  {
+   "id": "evo-bottlenecks-founders-13",
+   "unit": "drift-gene-flow",
+   "topic": "bottlenecks-founders",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A lizard spreads along four islands, one after the other. Each founding loses 12% of the alleles that were still there. What percent of the first alleles is left on the fourth island?",
+   "why": {
+    "correct": "Each step keeps 88%. $0.88^4 = 0.60$, so 60% is left."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "pow",
+       "args": [
+        0.88,
+        4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 52,
+      "why": "The losses are shares of what is left, so multiply: $0.88 \\times 0.88 \\times 0.88 \\times 0.88$."
+     },
+     {
+      "value": 88,
+      "why": "That is after the first step."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-bottlenecks-founders-14",
+   "unit": "drift-gene-flow",
+   "topic": "bottlenecks-founders",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Eight wallabies start a colony. One of them is a carrier of a harmful recessive allele. If the frequency does not drift further, what percent of the colony will be affected under random mating?",
+   "why": {
+    "correct": "One copy among 16 is a frequency of $\\frac{1}{16} = 0.0625$. Affected: $0.0625^2 = 0.0039$, or 0.39%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1,
+          16
+         ]
+        },
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 6.25,
+      "why": "That is the frequency of the allele. Affected animals have two copies, so square it."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "pow",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            1,
+            8
+           ]
+          },
+          2
+         ]
+        }
+       ]
+      },
+      "why": "Eight wallabies have 16 copies of the gene."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-bottlenecks-founders-15",
+   "unit": "drift-gene-flow",
+   "topic": "bottlenecks-founders",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "A herd of antelope passes through 6 generations with an effective size of 15. What share of its heterozygosity is left?",
+   "why": {
+    "correct": "$(1 - \\frac{1}{30})^6 = 0.816$. About 82% is left."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          1,
+          30
+         ]
+        }
+       ]
+      },
+      6
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          1,
+          30
+         ]
+        }
+       ]
+      },
+      "why": "That is one generation. Raise it to the power of 6."
+     },
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          1,
+          {
+           "fn": "div",
+           "args": [
+            1,
+            15
+           ]
+          }
+         ]
+        },
+        6
+       ]
+      },
+      "why": "An effective size of 15 means $2N_e = 30$ copies."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-bottlenecks-founders-16",
+   "unit": "drift-gene-flow",
+   "topic": "bottlenecks-founders",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two herds crash to 20 animals. Herd 1 is back at 1,000 after two generations. Herd 2 stays near 20 for thirty generations. What will differ most?",
+   "options": [
+    "The mutation rate, since herd 2 has been under more stress",
+    "The rare alleles, which herd 1 keeps and herd 2 loses",
+    "The direction in which allele frequencies change",
+    "Heterozygosity, which herd 2 goes on losing"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "$0.975^2 = 0.95$, and $0.975^{30} = 0.47$. How long the crash lasts matters as much as how deep it is.",
+    "options": [
+     "Small size does not change how often DNA is miscopied.",
+     "Both lose most rare alleles in the first crash.",
+     "Drift has no direction in either herd.",
+     "Right: herd 1 keeps about 95% of it and herd 2 under half."
+    ]
+   }
+  },
+  {
+   "id": "evo-bottlenecks-founders-17",
+   "unit": "drift-gene-flow",
+   "topic": "bottlenecks-founders",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A plant is found on two mountains. On mountain 2 it seems to have gone through a bottleneck. Which findings would support that? Select all that apply.",
+   "options": [
+    "Fewer alleles per gene than on mountain 1",
+    "A higher mutation rate than on mountain 1",
+    "More rare alleles than on mountain 1",
+    "Low variation at one gene and high variation at the rest"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Drift in a crash hits all genes at once, and alleles go faster than heterozygosity.",
+    "options": [
+     "Right: rare alleles are the first to go.",
+     "A crash does not change the rate of mutation.",
+     "A bottleneck removes rare alleles.",
+     "That points to something at that gene. A crash touches the whole genome."
+    ]
+   }
+  }
+ ]
+}

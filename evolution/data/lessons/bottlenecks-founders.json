@@ -1,0 +1,71 @@
+{
+ "topic": "bottlenecks-founders",
+ "hook": "In 1962 about 2,000 prairie chickens danced on the last grasslands of a part of Illinois. By 1994 there were fewer than 50, and more than half of their eggs did not hatch. The land was now protected. What was still wrong with the birds?",
+ "prereq": [
+  {
+   "q": "Which number governs how fast a population loses variation?",
+   "options": [
+    "its effective size",
+    "its census size",
+    "the number of its genes"
+   ],
+   "correct": 0,
+   "why": "Drift follows the effective size.",
+   "review": "effective-population-size"
+  },
+  {
+   "q": "Why do bad years weigh so much in the effective size?",
+   "options": [
+    "The loss in them is not undone when numbers recover",
+    "They last longer than good years",
+    "Animals mutate more in them"
+   ],
+   "correct": 0,
+   "why": "The harmonic mean is pulled down by small values.",
+   "review": "effective-population-size"
+  }
+ ],
+ "figure": {
+  "figure": "bottlenecks-founders-neck",
+  "caption": "Follow the colors from left to right. Which ones are missing at the end, and which one has become common?"
+ },
+ "chain": [
+  {
+   "cause": "Few individuals survive or settle",
+   "effect": "they carry few copies of each gene"
+  },
+  {
+   "cause": "Rare alleles are often not among them",
+   "effect": "the number of alleles drops at once"
+  },
+  {
+   "cause": "Drift stays strong while numbers are low",
+   "effect": "heterozygosity falls, generation by generation"
+  },
+  {
+   "cause": "Numbers recover",
+   "effect": "the lost alleles do not"
+  }
+ ],
+ "ideas": [
+  "Chance that an allele is missed by $N$ founders: $(1 - p)^{2N}$.",
+  "Alleles are lost fast, heterozygosity slowly. One generation costs just $\\frac{1}{2N}$ of it.",
+  "Depth and length both count: the loss depends on $\\frac{t}{2N_e}$.",
+  "A single founding by many birds changes little. A chain of foundings adds up."
+ ],
+ "misconception": {
+  "wrong": "A species that has grown back to large numbers has recovered.",
+  "right": "Its numbers have. New alleles come only from mutation or from other populations, and that takes far longer."
+ },
+ "check": [
+  "evo-bottlenecks-founders-1",
+  "evo-bottlenecks-founders-2",
+  "evo-bottlenecks-founders-3",
+  "evo-bottlenecks-founders-6",
+  "evo-bottlenecks-founders-7",
+  "evo-bottlenecks-founders-10",
+  "evo-bottlenecks-founders-13",
+  "evo-bottlenecks-founders-14"
+ ],
+ "summary": "A crash or a founding passes the gene pool through a small sample. Rare alleles vanish, a few become common by luck, and heterozygosity drains for as long as numbers stay low. Growth copies what is left. The trace can be read long afterward: few alleles at all genes, and old specimens that show what is missing."
+}

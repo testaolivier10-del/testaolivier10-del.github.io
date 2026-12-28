@@ -1,0 +1,57 @@
+<p>In 1962 about 2,000 greater prairie chickens lived in the last grassland patches of a part of Illinois. By 1994 there were fewer than 50. By then the land was protected and cared for. Yet the birds had a strange problem: in some years fewer than four eggs in ten hatched. In the 1930s it had been more than nine in ten. Something had been lost that good habitat could not give back.</p>
+
+<h2>Two ways through a narrow door</h2>
+<p>A <b>population bottleneck</b> is a sharp fall in numbers. A <b>founder effect</b> happens when a few individuals start a new population. In both, the gene pool passes through a small sample. That is genetic drift in its strongest form.</p>
+<figure id="fig-neck" data-fig="bottlenecks-founders-neck"><figcaption>Invented example. Colors are alleles. The two rarest are gone for good, and orange has moved from second place to first.</figcaption></figure>
+<p>Three things happen, and they differ in speed.</p>
+<ul>
+<li><b>Rare alleles vanish at once.</b> If nobody among the survivors carries an allele, it is gone.</li>
+<li><b>Frequencies jump.</b> One carrier among four founders brings the allele to $\frac{1}{8}$, however rare it was before. This holds for harmful alleles too.</li>
+<li><b>Heterozygosity falls slowly.</b> Each generation costs $\frac{1}{2N_e}$ of it.</li>
+</ul>
+
+<h2>What gets through?</h2>
+<p>An allele with frequency $p$ is missed by $N$ founders with a chance of $(1 - p)^{2N}$.</p>
+<figure id="fig-chance" data-fig="bottlenecks-founders-chance"><figcaption>Computed from 1 − (1 − p) to the power 2N. Fifty founders catch nearly all common alleles and miss many rare ones.</figcaption></figure><div class="worked">
+<p><b>Worked problem: ten tortoises.</b> Ten tortoises are moved to an island. In the source, two alleles have frequencies of 0.30 and 0.03. What is the chance that each one makes the trip? What happens to heterozygosity?</p>
+<p><b>1. Count copies.</b> Ten animals carry 20 copies.</p>
+<p><b>2. Allele at 0.30.</b> $1 - 0.70^{20} = 0.999$. It is nearly certain to come along.</p>
+<p><b>3. Allele at 0.03.</b> $1 - 0.97^{20} = 1 - 0.544 = 0.46$. It is more likely to be left behind.</p>
+<p><b>4. Heterozygosity.</b> On average $1 - \frac{1}{20} = 95\%$ is kept.</p>
+<p><b>5. The lesson.</b> Half of the rare alleles are lost, but just 5% of the heterozygosity. The two measures tell different stories.</p>
+</div>
+
+<h2>How deep and how long?</h2>
+<div class="worked">
+<p><b>Worked problem: two crashes.</b> Herd A falls to an effective size of 10 for one generation. Herd B falls to 100 for ten generations. Which loses more heterozygosity?</p>
+<p><b>1. Herd A.</b> $1 - \frac{1}{20} = 0.95$.</p>
+<p><b>2. Herd B.</b> $(1 - \frac{1}{200})^{10} = 0.951$.</p>
+<p><b>3. Compare.</b> The same. What counts is the number of generations divided by $2N_e$.</p>
+<p><b>4. But look at alleles.</b> The 20 copies in herd A miss far more rare alleles than the 200 copies in herd B.</p>
+</div>
+<p>So fast growth after a crash protects heterozygosity. A population that stays small keeps losing.</p>
+
+<h2>Silvereyes: a chain of foundings</h2>
+<p>The silvereye is a small bird of Australia and its islands. In the 1800s flocks crossed from Tasmania to New Zealand on their own, and from there they reached further islands. Clegg and colleagues (2002) compared the DNA. A single step cost between 0.1% and 21.5% of the alleles. Most founding flocks were large, well over a hundred birds. But the losses added up. At the end of the chain, on Norfolk Island, about 40% of the alleles found in Tasmania were missing. Heterozygosity had fallen by just 5.5%.</p>
+<p>This is <b>serial founding</b>. It leaves a gradient: the further along the chain, the less variation. The last chapter returns to this pattern in our own species.</p>
+
+<h2>Back to Illinois</h2>
+<p>DNA from old museum skins showed that the Illinois birds had once carried alleles that were now missing, while large flocks in Kansas and other states still had them. From 1992, birds from three states were released. Hatching rose again to over 90%. The simplest reading is that harmful recessive alleles had become common during the crash, and that the new birds covered them up. Other help for the birds went on at the same time, so this was not a clean experiment. Numbers have stayed low since, because so little grassland is left.</p>
+
+<h2>Reading a past bottleneck</h2>
+<table class="compare">
+<thead><tr><th>Sign</th><th>Why</th></tr></thead>
+<tbody>
+<tr><th>Few alleles for the amount of heterozygosity</th><td>Rare alleles went first</td></tr>
+<tr><th>Low variation at all genes</th><td>Drift hits the whole genome</td></tr>
+<tr><th>Old specimens hold alleles that are gone today</th><td>They were collected before the crash</td></tr>
+<tr><th>Harmful conditions that are common in one population</th><td>Alleles rose by chance</td></tr>
+</tbody>
+</table><h2>Slips to watch for</h2>
+<ul>
+<li><b>Mixing up alleles and heterozygosity.</b> Say which one you mean. They fall at different speeds.</li>
+<li><b>Using $N$ in the exponent.</b> Each founder brings two copies: $(1 - p)^{2N}$.</li>
+<li><b>Thinking that the survivors were the fittest.</b> In many crashes it is luck who lives.</li>
+<li><b>Expecting variation to return with numbers.</b> Growth makes copies of what is there.</li>
+<li><b>Blaming a bottleneck for low variation at one gene.</b> Look at many genes. If one stands out, look for selection.</li>
+</ul>
