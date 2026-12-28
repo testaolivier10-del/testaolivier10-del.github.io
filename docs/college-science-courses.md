@@ -12,11 +12,14 @@ The status file for all three. A fresh session reads this, `CLAUDE.md`, `docs/co
 - Not asked yet: going live and Premium on sale. The outlines, names, colors and covers are Claude's and he has not seen them.
 
 ## Status
-| Course | Key and folder | Prefix | Chapters, topics | Written | Reviewed | Tools |
-|---|---|---|---|---|---|---|
-| General Chemistry | `generalchemistry` | `gch`, `Gch` | 22, 120 | 0 | 0 | 0 |
-| College Physics | `collegephysics` | `cph`, `Cph` | 26, 127 | 0 | 0 | 0 |
-| Evolution | `evolution` | `evo`, `Evo` | 15, 83 | 0 | 0 | 0 |
+| Course | Key and folder | Prefix | Chapters, topics | Written | Second read | Lookalike search | Tools |
+|---|---|---|---|---|---|---|---|
+| General Chemistry | `generalchemistry` | `gch`, `Gch` | 22, 120 | all | all | chapters 1-9 only | `docs/college-science-tools.md` |
+| College Physics | `collegephysics` | `cph`, `Cph` | 26, 127 | all | all | chapters 1-8, 16-18; written problems of 9-11, 22-24 | same |
+| Evolution | `evolution` | `evo`, `Evo` | 15, 83 | all | all | chapters 1-6 only | same |
+
+**Must be done before launch:** the lookalike search for every chapter not named above. The session's 1,000 web searches ran out on
+2026-12-28. Each `docs/college-science-reviews/*-accuracy.md` lists what was never searched and what to search first.
 
 Branch `claude/college-science-courses`. Forked and registered hidden and unpaid as `docs/college-bio-courses.md` ("How a course is
 started") says. Outlines: `docs/<key>-dependency-map.json`. Briefs: `docs/college-science-author.md`, `docs/college-science-tools.md`.
