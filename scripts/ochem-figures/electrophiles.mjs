@@ -212,7 +212,7 @@ FIGURES.push({
     s += tg(633, 26, 'A LEWIS ACID, BF₃');
     const bb = P(633, 124);
     s += edgeOnEmpty(bb, 'B', 'F', 'F', { len: 54, plus: false });
-    s += sm(660, 62, 'empty p orbital', 'start');
+    s += sm(660, 62, 'empty p', 'start') + sm(660, 78, 'orbital', 'start');
     s += sm(633, 222, 'six electrons on boron;');
     s += sm(633, 240, 'the third F points toward you');
     return s;
@@ -465,9 +465,10 @@ FIGURES.push({
     s += charge(n4.x + 22, n4.y + 20, '+');
     s += atom(c4.x, c4.y, 'C');
     s += sm(420, 496, 'the + sits on nitrogen, not carbon');
-    s += sm(556, 370, 'nitrogen’s lone pair is shared', 'start');
-    s += sm(556, 386, 'with the carbonyl carbon, so', 'start');
-    s += sm(556, 402, 'that carbon is far less δ+', 'start');
+    s += sm(556, 362, 'nitrogen’s lone pair is', 'start');
+    s += sm(556, 378, 'shared with the carbonyl', 'start');
+    s += sm(556, 394, 'carbon, so that carbon is', 'start');
+    s += sm(556, 410, 'far less δ+', 'start');
     return s;
   },
   caption: 'Top: compare the size of the two δ+ labels. Bottom: follow the two arrows from acetamide to its charge-separated resonance structure.',
@@ -603,7 +604,8 @@ FIGURES.push({
     s += enone(390, true);
     s += lbl(465, 206, 'a resonance structure');
     s += sm(574, 104, 'the β carbon carries a +:', 'start');
-    s += sm(574, 120, 'a nucleophile can attack it', 'start');
+    s += sm(574, 120, 'a nucleophile can', 'start');
+    s += sm(574, 136, 'attack it', 'start');
     return s;
   },
   caption: 'Follow the two arrows, then find the β carbon in the structure on the right.',

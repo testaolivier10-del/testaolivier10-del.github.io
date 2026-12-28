@@ -117,12 +117,12 @@ FIGURES.push({
     }
     /* The gap: prediction minus benzene. */
     const yT = base - 85.8 * k, yB = base - 49.8 * k;
-    s += `<line class="fg-dash" x1="${454 - 48}" y1="${r2(yT)}" x2="676" y2="${r2(yT)}"></line>`;
+    s += `<line class="fg-dash" x1="${454 - 48}" y1="${r2(yT)}" x2="662" y2="${r2(yT)}"></line>`;
     const mid = (yT + yB) / 2;
-    s += arrow(P(664, mid), P(664, yT + 1), { size: 6 }) + arrow(P(664, mid), P(664, yB - 1), { size: 6 });
-    s += text(676, mid - 8, '36 kcal/mol', { cls: 'fg-lbl', size: 13, anchor: 'start' });
-    s += sm(676, mid + 10, 'aromatic', 'start');
-    s += sm(676, mid + 25, 'stabilization', 'start');
+    s += arrow(P(651, mid), P(651, yT + 1), { size: 6 }) + arrow(P(651, mid), P(651, yB - 1), { size: 6 });
+    s += text(660, mid - 8, '36 kcal/mol', { cls: 'fg-lbl', size: 13, anchor: 'start' });
+    s += sm(660, mid + 10, 'aromatic', 'start');
+    s += sm(660, mid + 25, 'stabilization', 'start');
     s += sm(390, base + 22, 'cyclohexane: the end point of every hydrogenation here');
     return s;
   },

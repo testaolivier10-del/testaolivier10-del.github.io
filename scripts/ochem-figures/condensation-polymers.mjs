@@ -683,7 +683,7 @@ FIGURES.push({
     };
 
     /* 1. The addition itself. */
-    s += '<g transform="translate(0,-10)">';
+    s += '<g transform="translate(0,-4)">';
     head2(120, 'STEP 1 — THE ALCOHOL ADDS', 'the O lone pair attacks C; the C=N π bond moves onto N');
     s += atom(96, 120, 'R', { r: 15 });
     s += atom(156, 120, 'N', { r: 15 });
@@ -702,7 +702,7 @@ FIGURES.push({
     s += curve(P(188, 110), P(162, 100), { bow: -12 });
     s += arrow(P(440, 120), P(478, 120), { muted: true });
     s += zwitter(500, 120);
-    s += text(612, 180, 'every atom of both molecules, and two charges', { cls: 'fg-sm', size: 10 });
+    s += text(586, 180, 'every atom of both molecules, and two charges', { cls: 'fg-sm', size: 10 });
     s += '</g>';
     s += rule(40, 190, 720, 190);
 

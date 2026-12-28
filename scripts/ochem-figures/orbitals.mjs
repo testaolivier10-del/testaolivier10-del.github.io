@@ -368,8 +368,8 @@ FIGURES.push({
       { y: 86, name: '4s', boxes: 1 },
       { y: 44, name: '3d', boxes: 5 },
     ];
-    s += arrow(P(16, 318), P(16, 24), { size: 6 });
-    s += `<text class="fg-tag" x="10" y="170" text-anchor="middle" transform="rotate(-90 10 170)">energy</text>`;
+    s += arrow(P(22, 318), P(22, 24), { size: 6 });
+    s += `<text class="fg-tag" x="15" y="170" text-anchor="middle" transform="rotate(-90 15 170)">energy</text>`;
     // n = 2 bracket behind its rungs.
     s += bar(54, 200, 98, 66, { kind: 'good', opacity: 0.16, r: 8 });
     for (const r of rungs) {
