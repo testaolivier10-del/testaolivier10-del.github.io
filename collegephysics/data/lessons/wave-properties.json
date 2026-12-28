@@ -1,0 +1,71 @@
+{
+ "topic": "wave-properties",
+ "hook": "When a crowd does the wave, nobody leaves their seat. Yet something runs around the stadium in half a minute. A wave is exactly that: a pattern that travels while the stuff it is made of stays home.",
+ "prereq": [
+  {
+   "q": "An object oscillates 5 times a second. What is its period?",
+   "options": [
+    "0.20 s",
+    "5 s",
+    "0.50 s"
+   ],
+   "correct": 0,
+   "why": "T = 1/f.",
+   "review": "simple-harmonic-motion"
+  },
+  {
+   "q": "A rope is pulled with 200 N at each end. What is its tension?",
+   "options": [
+    "200 N",
+    "400 N",
+    "0 N"
+   ],
+   "correct": 0,
+   "why": "The tension equals the pull at one end.",
+   "review": "tension-connected-objects"
+  }
+ ],
+ "figure": {
+  "figure": "wave-two-kinds",
+  "caption": "Same wavelength, two ways to move."
+ },
+ "chain": [
+  {
+   "cause": "A source shakes one end",
+   "effect": "the next piece of matter is pulled along a moment later"
+  },
+  {
+   "cause": "In one period T",
+   "effect": "the pattern moves ahead by one wavelength"
+  },
+  {
+   "cause": "More tension",
+   "effect": "a stronger pull back and a faster wave"
+  },
+  {
+   "cause": "More mass in each meter",
+   "effect": "more inertia and a slower wave"
+  }
+ ],
+ "ideas": [
+  "<b>Every periodic wave:</b> $v = f\\lambda = \\frac{\\lambda}{T}$.",
+  "<b>On a string:</b> $v = \\sqrt{\\frac{F_T}{\\mu}}$, with µ in kg/m.",
+  "The source sets <i>f</i>. The material sets <i>v</i>. Together they set λ.",
+  "A photo of the wave shows λ. A graph of one point against time shows <i>T</i>."
+ ],
+ "misconception": {
+  "wrong": "Shaking a rope faster makes the waves travel faster.",
+  "right": "It makes them shorter. The speed depends on the tension and the mass per length."
+ },
+ "check": [
+  "cph-wave-properties-1",
+  "cph-wave-properties-2",
+  "cph-wave-properties-3",
+  "cph-wave-properties-4",
+  "cph-wave-properties-6",
+  "cph-wave-properties-8",
+  "cph-wave-properties-13",
+  "cph-wave-properties-16"
+ ],
+ "summary": "A wave carries energy through matter that stays in place. Crests travel at v = fλ. On a string the speed is √(tension / mass per length), whatever the source does. Raise the frequency and the wavelength shrinks to match."
+}
