@@ -1,0 +1,671 @@
+{
+ "stimuli": {
+  "phase-diagrams-s1": {
+   "kind": "visual",
+   "title": "Methane on Titan",
+   "text": "Titan, the largest moon of Saturn, has lakes of liquid methane. At its surface it is about 94 K, and the pressure is about 1.5 atm.",
+   "source": "Triple and critical point of methane from standard tables; curves between them calculated",
+   "figure": "phase-diagrams-methane"
+  },
+  "phase-diagrams-s2": {
+   "kind": "quantitative",
+   "title": "Triple points and critical points",
+   "text": "Five substances. All pressures are in atm.",
+   "source": "Standard tables, rounded",
+   "table": {
+    "caption": "Fixed points of five substances",
+    "cols": [
+     "Substance",
+     "Triple point",
+     "Critical point"
+    ],
+    "rows": [
+     [
+      "Nitrogen",
+      "63.2 K, 0.124 atm",
+      "126.2 K, 33.5 atm"
+     ],
+     [
+      "Carbon dioxide",
+      "216.6 K, 5.10 atm",
+      "304.2 K, 72.8 atm"
+     ],
+     [
+      "Ammonia",
+      "195.4 K, 0.0598 atm",
+      "405.5 K, 111 atm"
+     ],
+     [
+      "Iodine",
+      "386.7 K, 0.119 atm",
+      "819 K, 115 atm"
+     ],
+     [
+      "Water",
+      "273.16 K, 0.00604 atm",
+      "647.1 K, 217.7 atm"
+     ]
+    ]
+   }
+  },
+  "phase-diagrams-s3": {
+   "kind": "visual",
+   "title": "Carbon dioxide, solid to supercritical",
+   "text": "The pressure axis goes up in powers of ten.",
+   "source": "Triple and critical point of carbon dioxide from standard tables; curves between them calculated",
+   "figure": "phase-diagrams-co2"
+  }
+ },
+ "items": [
+  {
+   "id": "gch-phase-diagrams-1",
+   "unit": "liquids-solids",
+   "topic": "phase-diagrams",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which list names the phase at A, B, C and D?",
+   "stimulus": "phase-diagrams-s1",
+   "options": [
+    "Solid, liquid, gas, supercritical fluid",
+    "Liquid, gas, solid, gas",
+    "Solid, gas, liquid, liquid",
+    "Solid, gas, liquid, supercritical fluid"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "High pressure and low temperature favor the dense phases.",
+    "options": [
+     "B lies below the curve between liquid and gas, C above it.",
+     "A lies to the left of the melting line, and C to the right of it.",
+     "D is above both the critical temperature and the critical pressure.",
+     "Right: read the region in which each point lies."
+    ]
+   }
+  },
+  {
+   "id": "gch-phase-diagrams-2",
+   "unit": "liquids-solids",
+   "topic": "phase-diagrams",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Titan is just a few kelvin above the melting point of methane. What would happen to a lake if the surface cooled to 85 K?",
+   "stimulus": "phase-diagrams-s1",
+   "options": [
+    "It would freeze, because 85 K at 1.5 atm lies in the solid region",
+    "It would boil away, because the vapor pressure rises on cooling",
+    "It would stay liquid, because the pressure is above the triple point",
+    "It would become supercritical, because the pressure is above 1 atm"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Move left from 94 K to 85 K at 1.5 atm and you cross the melting line.",
+    "options": [
+     "Right: the melting line stands at about 91 K.",
+     "Vapor pressure falls on cooling.",
+     "That allows a liquid, but only above 91 K.",
+     "That needs more than 190.6 K and 45 atm."
+    ]
+   }
+  },
+  {
+   "id": "gch-phase-diagrams-3",
+   "unit": "liquids-solids",
+   "topic": "phase-diagrams",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A tank holds methane at 220 K. Can you turn it into a liquid by pressing on it at that temperature?",
+   "stimulus": "phase-diagrams-s1",
+   "options": [
+    "No, because methane is nonpolar and has no liquid state",
+    "No, because 220 K is above the critical temperature, 190.6 K",
+    "Yes, because a gas turns into a liquid under enough pressure",
+    "Yes, because the pressure at the critical point is just 45 atm"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Cool it below 190.6 K first. Then pressure can do the job.",
+    "options": [
+     "Titan has lakes of it, and it boils at 112 K at 1 atm.",
+     "Right: it gets denser and denser, but no surface between two phases appears.",
+     "That holds below the critical temperature.",
+     "That pressure is enough at 190.6 K, not above it."
+    ]
+   }
+  },
+  {
+   "id": "gch-phase-diagrams-4",
+   "unit": "liquids-solids",
+   "topic": "phase-diagrams",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which substance cannot be a liquid at 1 atm, at any temperature?",
+   "stimulus": "phase-diagrams-s2",
+   "options": [
+    "Iodine",
+    "Carbon dioxide",
+    "Nitrogen",
+    "Ammonia"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare 1 atm with the pressure of the triple point.",
+    "options": [
+     "Its triple point is at 0.119 atm. At 1 atm it melts at 114 °C.",
+     "Right: its triple point lies above 1 atm, so the liquid needs at least 5.10 atm.",
+     "Its triple point is at 0.124 atm. At 1 atm it is liquid from 63 to 77 K.",
+     "Its triple point is at 0.0598 atm. At 1 atm it is liquid from 195 to 240 K."
+    ]
+   }
+  },
+  {
+   "id": "gch-phase-diagrams-5",
+   "unit": "liquids-solids",
+   "topic": "phase-diagrams",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which substances can be stored as liquids at 298 K if the pressure is high enough?",
+   "stimulus": "phase-diagrams-s2",
+   "options": [
+    "Nitrogen and carbon dioxide, among the gases in the table",
+    "Ammonia and carbon dioxide, among the gases in the table",
+    "Nitrogen and ammonia, among the gases in the table",
+    "Nitrogen alone, since its critical pressure is the lowest"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Tanks of nitrogen at room temperature hold compressed gas. Tanks of ammonia hold liquid.",
+    "options": [
+     "298 K is far above the critical temperature of nitrogen.",
+     "Right: their critical temperatures lie above 298 K.",
+     "298 K is far above the critical temperature of nitrogen.",
+     "The critical temperature decides, and it is 126 K."
+    ]
+   }
+  },
+  {
+   "id": "gch-phase-diagrams-6",
+   "unit": "liquids-solids",
+   "topic": "phase-diagrams",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many kelvin is room temperature (298 K) below the critical temperature of carbon dioxide?",
+   "stimulus": "phase-diagrams-s2",
+   "why": {
+    "correct": "$304.2 - 298 = 6.2\\ \\text{K}$. On a hot day a tank of carbon dioxide can pass the critical temperature."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      304.2,
+      298
+     ]
+    },
+    "prob": false,
+    "unit": "K",
+    "tol": 0.25,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        298,
+        216.6
+       ]
+      },
+      "why": "That compares with the triple point. Use the critical point."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-phase-diagrams-7",
+   "unit": "liquids-solids",
+   "topic": "phase-diagrams",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Dry ice at 1 atm is slowly warmed from 150 K to 300 K. What happens?",
+   "stimulus": "phase-diagrams-s3",
+   "options": [
+    "It turns straight into gas at about 195 K",
+    "It melts at about 217 K and then boils at about 304 K",
+    "It melts at about 195 K and stays liquid up to 300 K",
+    "It stays solid until 217 K and then becomes supercritical"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Draw a horizontal line at 1 atm and see which curves it crosses.",
+    "options": [
+     "Right: the 1 atm line crosses from solid to gas.",
+     "Those are the triple and critical temperatures. They need higher pressures.",
+     "There is no liquid region at 1 atm.",
+     "Supercritical needs more than 304 K and 72.8 atm."
+    ]
+   }
+  },
+  {
+   "id": "gch-phase-diagrams-8",
+   "unit": "liquids-solids",
+   "topic": "phase-diagrams",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Solid carbon dioxide has a vapor pressure of 1.00 atm at 194.7 K and 5.10 atm at 216.6 K. Use the Clausius-Clapeyron equation to find its enthalpy of sublimation in kJ/mol. (<i>R</i> = 8.314 J/(mol·K))",
+   "stimulus": "phase-diagrams-s3",
+   "why": {
+    "correct": "$\\ln 5.10 = 1.629$. $\\frac{1}{194.7} - \\frac{1}{216.6} = 5.193 \\times 10^{-4}\\ \\text{K}^{-1}$. $\\Delta H = \\frac{1.629 \\times 8.314}{5.193 \\times 10^{-4}} = 2.61 \\times 10^4\\ \\text{J/mol} = 26.1\\ \\text{kJ/mol}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "clausiusH",
+     "args": [
+      1,
+      194.7,
+      5.1,
+      216.6
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "rel": 0.03,
+    "units": [
+     "kJ/mole"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "clausiusH",
+         "args": [
+          1,
+          194.7,
+          5.1,
+          216.6
+         ]
+        },
+        2.302585
+       ]
+      },
+      "why": "Use the natural logarithm, ln, not log."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        8.314,
+        {
+         "fn": "ln",
+         "args": [
+          5.1
+         ]
+        }
+       ]
+      },
+      "why": "Divide by the difference of 1/T as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-phase-diagrams-9",
+   "unit": "liquids-solids",
+   "topic": "phase-diagrams",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Between the triple point (216.6 K, 5.10 atm) and 273.2 K (34.4 atm), what is the average enthalpy of vaporization of liquid carbon dioxide, in kJ/mol? (<i>R</i> = 8.314 J/(mol·K))",
+   "stimulus": "phase-diagrams-s3",
+   "why": {
+    "correct": "$\\ln\\frac{34.4}{5.10} = 1.909$. $\\frac{1}{216.6} - \\frac{1}{273.2} = 9.565 \\times 10^{-4}$. $\\Delta H = \\frac{1.909 \\times 8.314}{9.565 \\times 10^{-4}} = 16.6\\ \\text{kJ/mol}$. It is less than for sublimation, because the liquid has already left the lattice."
+   },
+   "numeric": {
+    "from": {
+     "fn": "clausiusH",
+     "args": [
+      5.1,
+      216.6,
+      34.4,
+      273.2
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "rel": 0.03,
+    "units": [
+     "kJ/mole"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "clausiusH",
+       "args": [
+        1,
+        216.6,
+        34.4,
+        273.2
+       ]
+      },
+      "why": "The first pressure is 5.10 atm, not 1 atm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-phase-diagrams-10",
+   "unit": "liquids-solids",
+   "topic": "phase-diagrams",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Coffee makers remove caffeine with carbon dioxide at about 340 K and 250 atm. Why is this state useful?",
+   "stimulus": "phase-diagrams-s3",
+   "options": [
+    "It is a solid that scrapes the caffeine from the surface of the beans",
+    "It is a hot liquid that melts the caffeine and washes it out of the beans",
+    "It flows into the beans like a gas and dissolves caffeine like a liquid",
+    "It is a thin gas that carries the caffeine off, as steam carries a smell"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Above 304 K and 72.8 atm there is one dense phase.",
+    "options": [
+     "At 340 K carbon dioxide is far above its melting line.",
+     "340 K is above the critical temperature, so there is no liquid.",
+     "Right: it is a supercritical fluid, and it leaves as gas once the pressure drops.",
+     "At 250 atm it is hundreds of times as dense as the gas at 1 atm."
+    ]
+   }
+  },
+  {
+   "id": "gch-phase-diagrams-11",
+   "unit": "liquids-solids",
+   "topic": "phase-diagrams",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What exists at the triple point?",
+   "options": [
+    "A fluid that is neither liquid nor gas",
+    "Solid that turns into gas and skips the liquid",
+    "Solid, liquid and gas, side by side",
+    "Liquid that boils at a pressure of 1 atm"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Three curves meet, so three phases meet.",
+    "options": [
+     "That is found beyond the critical point.",
+     "That happens along the curve below the triple point.",
+     "Right: at one temperature and one pressure.",
+     "That is the normal boiling point."
+    ]
+   }
+  },
+  {
+   "id": "gch-phase-diagrams-12",
+   "unit": "liquids-solids",
+   "topic": "phase-diagrams",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The line between ice and liquid water leans to the left as pressure rises. What follows from this? Select all that apply.",
+   "options": [
+    "Water boils at a lower temperature under high pressure",
+    "Pressing hard on ice just below 0 °C can melt it",
+    "Ice is less dense than liquid water",
+    "Ice sinks to the bottom of a lake in winter",
+    "Most other solids also melt under pressure"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Water is one of the few substances with this slope.",
+    "options": [
+     "Not right: that is about the curve between liquid and vapor, which rises.",
+     "Right: moving straight up crosses into the liquid region.",
+     "Right: pressure favors the denser phase, here the liquid.",
+     "Not right: it floats, since it is less dense.",
+     "Not right: for most substances the solid is denser and the line leans to the right."
+    ]
+   }
+  },
+  {
+   "id": "gch-phase-diagrams-13",
+   "unit": "liquids-solids",
+   "topic": "phase-diagrams",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Each atmosphere of pressure lowers the melting point of ice by about 0.0075 °C. A skater presses on the ice with 700 N through a contact area of 3.0 × 10<sup>−4</sup> m². By how many degrees does the melting point fall? (1 atm = 101,325 Pa, 1 Pa = 1 N/m²)",
+   "why": {
+    "correct": "$P = \\frac{700}{3.0 \\times 10^{-4}} = 2.33 \\times 10^6\\ \\text{Pa} = 23.0\\ \\text{atm}$. $23.0 \\times 0.0075 = 0.17\\ °\\text{C}$. So pressure cannot explain skating at −5 °C. A thin mobile layer at the surface of ice and heat from friction matter more."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.0075,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          700,
+          0.0003
+         ]
+        },
+        101325
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "tol": 0.012,
+    "units": [
+     "C"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.0075,
+        {
+         "fn": "div",
+         "args": [
+          700,
+          0.0003
+         ]
+        }
+       ]
+      },
+      "why": "Convert pascals to atmospheres first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-phase-diagrams-14",
+   "unit": "liquids-solids",
+   "topic": "phase-diagrams",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "You keep water at 25 °C and lower the pressure from 1 atm to 0.001 atm. What happens? Select all that apply.",
+   "options": [
+    "The liquid boils when the pressure falls to about 0.03 atm",
+    "The liquid freezes, because low pressure cools everything to 0 °C",
+    "The liquid becomes supercritical below 0.006 atm",
+    "The liquid stays, because it boils at 100 °C"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Go straight down from 25 °C and see which curve you cross.",
+    "options": [
+     "Right: that is its vapor pressure at 25 °C.",
+     "Not right: the temperature is held at 25 °C here.",
+     "Not right: that needs very high pressure and temperature.",
+     "Not right: that holds at 1 atm."
+    ]
+   }
+  },
+  {
+   "id": "gch-phase-diagrams-15",
+   "unit": "liquids-solids",
+   "topic": "phase-diagrams",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A 10.0 L steel tank holds 1.50 kg of carbon dioxide (44.01 g/mol) at 298 K. What pressure, in atm, would the ideal gas law predict if all of it were gas? (<i>R</i> = 0.08206 L·atm/(mol·K))",
+   "why": {
+    "correct": "$n = \\frac{1500}{44.01} = 34.1\\ \\text{mol}$. $P = \\frac{34.1 \\times 0.08206 \\times 298}{10.0} = 83.3\\ \\text{atm}$. The vapor pressure at 298 K is 64 atm, so the gas cannot reach that value. Part of the carbon dioxide is liquid, and the gauge reads 64 atm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "gasP",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1500,
+        44.01
+       ]
+      },
+      298,
+      10
+     ]
+    },
+    "prob": false,
+    "unit": "atm",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "gasP",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1.5,
+          44.01
+         ]
+        },
+        298,
+        10
+       ]
+      },
+      "why": "Convert 1.50 kg to grams before you divide by the molar mass."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-phase-diagrams-16",
+   "unit": "liquids-solids",
+   "topic": "phase-diagrams",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A sealed glass tube holds liquid carbon dioxide with vapor above it, at just the right density, at 290 K. You warm it slowly to 310 K. What do you see?",
+   "options": [
+    "The liquid boils violently until the tube holds just vapor",
+    "The vapor turns into liquid until the tube is full of it",
+    "The surface between liquid and vapor fades and disappears",
+    "The liquid freezes, because the pressure in the tube rises"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One phase is left: a supercritical fluid.",
+    "options": [
+     "In a closed tube the pressure rises along the curve, so there is no boiling at the end.",
+     "Above 304 K there is no liquid.",
+     "Right: at 304 K the two densities become equal.",
+     "At 310 K freezing would take thousands of atmospheres."
+    ]
+   }
+  },
+  {
+   "id": "gch-phase-diagrams-17",
+   "unit": "liquids-solids",
+   "topic": "phase-diagrams",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Freeze-dried food keeps its shape. Explain how the water is removed.",
+   "why": {
+    "correct": "Below 0.006 atm the map of water has just two regions, ice and vapor."
+   },
+   "specific": {
+    "frame": "The food is frozen and the pressure is lowered ___ the triple point of water. When it is warmed a little, the ice ___, so no liquid forms that would ___.",
+    "slots": {
+     "a": {
+      "label": "Pressure",
+      "options": [
+       "below",
+       "above"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Above 0.006 atm the ice would melt on warming."
+      }
+     },
+     "b": {
+      "label": "Change",
+      "options": [
+       "sublimes",
+       "melts"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Below the triple point there is no liquid region."
+      }
+     },
+     "c": {
+      "label": "Result",
+      "options": [
+       "collapse the food",
+       "freeze the food"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The food is already frozen."
+      }
+     }
+    },
+    "model": "The food is frozen and the pressure is lowered below the triple point of water. When it is warmed a little, the ice sublimes, so no liquid forms that would collapse the food."
+   }
+  }
+ ]
+}
