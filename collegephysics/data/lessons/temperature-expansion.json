@@ -1,0 +1,71 @@
+{
+ "topic": "temperature-expansion",
+ "hook": "Listen to a tin roof on a clear evening. It ticks and creaks as it cools. Each sheet is shrinking by a few millimeters, and the nails do not want to let it.",
+ "prereq": [
+  {
+   "q": "A wire has a strain of 0.001. How much longer is a 2.0 m piece?",
+   "options": [
+    "2.0 mm",
+    "0.5 mm",
+    "20 mm"
+   ],
+   "correct": 0,
+   "why": "ΔL = strain × length.",
+   "review": "stress-strain"
+  },
+  {
+   "q": "How many mm³ are in 1 cm³?",
+   "options": [
+    "1000",
+    "10",
+    "100"
+   ],
+   "correct": 0,
+   "why": "10 × 10 × 10.",
+   "review": "physics-units-estimates"
+  }
+ ],
+ "figure": {
+  "figure": "expansion-ring",
+  "caption": "A hole grows just as the material around it does."
+ },
+ "chain": [
+  {
+   "cause": "An object is warmed",
+   "effect": "its atoms jiggle more and sit a little farther apart"
+  },
+  {
+   "cause": "Each length grows by the same factor",
+   "effect": "ΔL = αL₀ΔT, for edges, diameters and holes"
+  },
+  {
+   "cause": "Two metals are bonded together",
+   "effect": "one grows more, and the pair bends"
+  },
+  {
+   "cause": "The object is held so that it cannot grow",
+   "effect": "a large thermal stress builds up"
+  }
+ ],
+ "ideas": [
+  "<b>Kelvin:</b> $T = T_C + 273.15$. A <i>change</i> is the same number in K and in °C.",
+  "<b>Length:</b> $\\Delta L = \\alpha L_0 \\Delta T$. <b>Volume:</b> $\\Delta V = \\beta V_0\\Delta T$, with $\\beta \\approx 3\\alpha$ for a solid.",
+  "Holes and hollow spaces grow like the solid around them.",
+  "<b>Held tight:</b> stress = $Y\\alpha\\Delta T$, whatever the length."
+ ],
+ "misconception": {
+  "wrong": "A hole in a metal plate shrinks when the plate is warmed.",
+  "right": "It grows. Think of the metal around the edge of the hole: this line of atoms gets longer, so the circle gets larger."
+ },
+ "check": [
+  "cph-temperature-expansion-1",
+  "cph-temperature-expansion-2",
+  "cph-temperature-expansion-3",
+  "cph-temperature-expansion-5",
+  "cph-temperature-expansion-6",
+  "cph-temperature-expansion-8",
+  "cph-temperature-expansion-12",
+  "cph-temperature-expansion-14"
+ ],
+ "summary": "Temperature tells which way energy flows between objects in contact. Kelvin counts from absolute zero. Most materials grow when they warm: ΔL = αL₀ΔT for a length and ΔV = βV₀ΔT for a volume. If they cannot grow, large stresses appear."
+}

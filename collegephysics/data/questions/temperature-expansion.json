@@ -1,0 +1,962 @@
+{
+ "stimuli": {
+  "temperature-expansion-s1": {
+   "kind": "quantitative",
+   "title": "A steel footbridge",
+   "text": "A steel footbridge is 64.0 m long at 5 °C. Over the years its temperature ranges from −25 °C to 35 °C. For steel, α = 12 × 10<sup>−6</sup> /°C and Young's modulus is 2.0 × 10<sup>11</sup> N/m².",
+   "invented": true,
+   "table": {
+    "caption": "The footbridge (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Length at 5 °C",
+      "64.0 m"
+     ],
+     [
+      "Coldest day",
+      "−25 °C"
+     ],
+     [
+      "Hottest day",
+      "35 °C"
+     ]
+    ]
+   }
+  },
+  "temperature-expansion-s2": {
+   "kind": "quantitative",
+   "title": "Rods in an oven",
+   "text": "Four rods are each 2.000 m long at 20 °C. They are warmed to 120 °C.",
+   "invented": true,
+   "table": {
+    "caption": "Growth of the rods (invented data for practice)",
+    "cols": [
+     "Rod",
+     "Growth (mm)"
+    ],
+    "rows": [
+     [
+      "P",
+      "5.0"
+     ],
+     [
+      "Q",
+      "3.8"
+     ],
+     [
+      "R",
+      "2.4"
+     ],
+     [
+      "S",
+      "0.18"
+     ]
+    ]
+   }
+  },
+  "temperature-expansion-s3": {
+   "kind": "quantitative",
+   "title": "A bottle filled to the brim",
+   "text": "A Pyrex flask holds exactly 1.000 L at 20 °C. It is filled to the brim with ethyl alcohol at 20 °C and carried into a hot shed at 45 °C.",
+   "source": "OpenStax, College Physics (2012), Table 13.2",
+   "table": {
+    "caption": "Coefficients of volume expansion",
+    "cols": [
+     "Material",
+     "β (10<sup>−6</sup> per °C)"
+    ],
+    "rows": [
+     [
+      "Ethyl alcohol",
+      "1100"
+     ],
+     [
+      "Pyrex glass",
+      "9"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-temperature-expansion-1",
+   "unit": "temperature-heat",
+   "topic": "temperature-expansion",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A cold spoon lies in a cup of hot tea for a long time. What do the spoon and the tea share in the end?",
+   "options": [
+    "The same thermal energy",
+    "The same mass of water",
+    "The same temperature",
+    "The same expansion"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Equal temperature is what stops the flow of energy.",
+    "options": [
+     "The tea holds far more energy, since there is more of it.",
+     "Nothing is exchanged but energy.",
+     "Right: this is thermal equilibrium, and no more energy flows between them.",
+     "Metal and tea expand by different amounts for the same change in temperature."
+    ]
+   }
+  },
+  {
+   "id": "cph-temperature-expansion-2",
+   "unit": "temperature-heat",
+   "topic": "temperature-expansion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how much does its length change between the coldest and the hottest day, in mm?",
+   "stimulus": "temperature-expansion-s1",
+   "why": {
+    "correct": "$\\Delta T = 35 - (-25) = 60\\text{ °C}$. $\\Delta L = \\alpha L_0 \\Delta T = (12 \\times 10^{-6}\\text{ /°C})(64.0\\text{ m})(60\\text{ °C}) = 0.0461\\text{ m} = 46.1\\text{ mm}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1000,
+          1.2e-05
+         ]
+        },
+        64.0
+       ]
+      },
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            1000,
+            1.2e-05
+           ]
+          },
+          64.0
+         ]
+        },
+        10
+       ]
+      },
+      "why": "From −25 to 35 is 60 degrees, not 10."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            1000,
+            3.6e-05
+           ]
+          },
+          64.0
+         ]
+        },
+        60
+       ]
+      },
+      "why": "The factor 3 is for a volume. A length uses α."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-temperature-expansion-3",
+   "unit": "temperature-heat",
+   "topic": "temperature-expansion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A gap is left at one end for the bridge to grow into. How wide must it be at 5 °C, at least, in mm?",
+   "stimulus": "temperature-expansion-s1",
+   "why": {
+    "correct": "From 5 °C to 35 °C the bridge grows by $(12 \\times 10^{-6})(64.0\\text{ m})(30) = 0.0230\\text{ m} = 23.0\\text{ mm}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1000,
+          1.2e-05
+         ]
+        },
+        64.0
+       ]
+      },
+      30
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            1000,
+            1.2e-05
+           ]
+          },
+          64.0
+         ]
+        },
+        60
+       ]
+      },
+      "why": "The gap is needed just for warming above 5 °C. Cooling makes it wider."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-temperature-expansion-4",
+   "unit": "temperature-heat",
+   "topic": "temperature-expansion",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose both ends were held fast at 5 °C with no gap. What stress would build up in the steel at 35 °C, in N/m²? You may type it as 7.0e7.",
+   "stimulus": "temperature-expansion-s1",
+   "why": {
+    "correct": "The strain that is blocked is $\\alpha\\Delta T = 3.6 \\times 10^{-4}$. Stress is Young’s modulus times strain: $(2.0 \\times 10^{11}\\text{ N/m}^2)(3.6 \\times 10^{-4}) = 7.2 \\times 10^7\\text{ N/m}^2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        200000000000.0,
+        1.2e-05
+       ]
+      },
+      30
+     ]
+    },
+    "prob": false,
+    "unit": "N/m²",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            200000000000.0,
+            1.2e-05
+           ]
+          },
+          30
+         ]
+        },
+        64.0
+       ]
+      },
+      "why": "The strain is already the change for each meter. The length cancels."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          200000000000.0,
+          1.2e-05
+         ]
+        },
+        35
+       ]
+      },
+      "why": "Use the change in temperature from the day it was clamped, 30 °C."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-temperature-expansion-5",
+   "unit": "temperature-heat",
+   "topic": "temperature-expansion",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the coefficient of linear expansion of rod Q, in units of 10<sup>−6</sup> per °C?",
+   "stimulus": "temperature-expansion-s2",
+   "why": {
+    "correct": "$\\alpha = \\frac{\\Delta L}{L_0\\Delta T} = \\frac{0.0038\\text{ m}}{(2.000\\text{ m})(100\\text{ °C})} = 19 \\times 10^{-6}\\text{ /°C}$. This fits brass."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1000000.0,
+        0.0038
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        2.0,
+        100
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1000000.0,
+          0.0038
+         ]
+        },
+        100
+       ]
+      },
+      "why": "Divide by the length as well. The coefficient is for each meter."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1000000.0,
+          0.0038
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          2.0,
+          120
+         ]
+        }
+       ]
+      },
+      "why": "The rod warms from 20 to 120 °C, which is 100 degrees."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-temperature-expansion-6",
+   "unit": "temperature-heat",
+   "topic": "temperature-expansion",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Strips of P and R are bonded together, side by side, and warmed. What happens?",
+   "stimulus": "temperature-expansion-s2",
+   "options": [
+    "The strip gets longer but stays straight",
+    "It bends with P on the outside of the curve",
+    "It bends with R on the outside of the curve",
+    "It twists like a screw"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Such a bimetal strip can open a switch when it gets too warm.",
+    "options": [
+     "The two sides want different lengths, so the pair cannot stay straight.",
+     "Right: P grows more, and the outside of a curve is longer.",
+     "R grows less, so it ends up on the shorter, inner side.",
+     "The strain is the same all along the strip, so it forms a smooth curve."
+    ]
+   }
+  },
+  {
+   "id": "cph-temperature-expansion-7",
+   "unit": "temperature-heat",
+   "topic": "temperature-expansion",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A surveyor needs a measuring tape whose length hardly changes with the weather. Which rod has the right material?",
+   "stimulus": "temperature-expansion-s2",
+   "options": [
+    "P",
+    "Q",
+    "R",
+    "S"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A small α means a stable length.",
+    "options": [
+     "It grows 5.0 mm, the most of the four.",
+     "It grows 3.8 mm, about 20 times as much as the best one.",
+     "It grows 2.4 mm, which is still 13 times as much as the best one.",
+     "Right: it grows just 0.18 mm, which fits Invar, an iron and nickel alloy made for this purpose."
+    ]
+   }
+  },
+  {
+   "id": "cph-temperature-expansion-8",
+   "unit": "temperature-heat",
+   "topic": "temperature-expansion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how much does the volume of the alcohol grow, in mL?",
+   "stimulus": "temperature-expansion-s3",
+   "why": {
+    "correct": "$\\Delta V = \\beta V_0\\Delta T = (1100 \\times 10^{-6}\\text{ /°C})(1000\\text{ mL})(25\\text{ °C}) = 27.5\\text{ mL}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1000,
+        0.0011
+       ]
+      },
+      25
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "rel": 0.0212,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1000,
+          0.0011
+         ]
+        },
+        45
+       ]
+      },
+      "why": "Use the change in temperature, 25 °C."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            3,
+            1000
+           ]
+          },
+          0.0011
+         ]
+        },
+        25
+       ]
+      },
+      "why": "β is already the coefficient for a volume."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-temperature-expansion-9",
+   "unit": "temperature-heat",
+   "topic": "temperature-expansion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How much alcohol spills, in mL?",
+   "stimulus": "temperature-expansion-s3",
+   "why": {
+    "correct": "The space inside the flask grows too, by $(9 \\times 10^{-6})(1000\\text{ mL})(25) = 0.2\\text{ mL}$. So $27.5 - 0.2 = 27.3\\text{ mL}$ spills."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1000,
+          {
+           "fn": "sub",
+           "args": [
+            1100,
+            9
+           ]
+          }
+         ]
+        },
+        1e-06
+       ]
+      },
+      25
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "rel": 0.006,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            1000,
+            {
+             "fn": "add",
+             "args": [
+              1100,
+              9
+             ]
+            }
+           ]
+          },
+          1e-06
+         ]
+        },
+        25
+       ]
+      },
+      "why": "A larger flask holds more, so its growth is subtracted."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-temperature-expansion-10",
+   "unit": "temperature-heat",
+   "topic": "temperature-expansion",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the space inside the flask grow when the glass warms?",
+   "stimulus": "temperature-expansion-s3",
+   "options": [
+    "Each length in the glass grows by the same factor, the inside width too",
+    "The glass grows inward and outward, so the space shrinks",
+    "The alcohol pushes the walls outward",
+    "The air above the flask pulls on the glass"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Warming acts like a photo enlargement: holes grow along with everything else.",
+    "options": [
+     "Right: a cavity expands as if it were filled with the same glass.",
+     "If the wall grew inward, the inner circle of glass would have to get shorter.",
+     "The flask is open. It would grow just the same if it were empty.",
+     "Air pushes, and equally on all sides."
+    ]
+   }
+  },
+  {
+   "id": "cph-temperature-expansion-11",
+   "unit": "temperature-heat",
+   "topic": "temperature-expansion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "recall",
+   "diff": 1,
+   "q": "A patient has a body temperature of 38.6 °C. What is that in kelvins?",
+   "why": {
+    "correct": "$T = 38.6 + 273.15 = 311.8\\text{ K}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      38.6,
+      273.15
+     ]
+    },
+    "prob": false,
+    "unit": "K",
+    "tol": 0.5,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        38.6,
+        273.15
+       ]
+      },
+      "why": "Kelvin values are higher than Celsius values. Add 273.15."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          38.6,
+          1.8
+         ]
+        },
+        32
+       ]
+      },
+      "why": "That is in degrees Fahrenheit."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-temperature-expansion-12",
+   "unit": "temperature-heat",
+   "topic": "temperature-expansion",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "The temperature of a lake rises by 6.0 °C in spring. By how much does it rise in kelvins?",
+   "options": [
+    "279.15 K",
+    "6.0 K",
+    "10.8 K",
+    "3.3 K"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The two scales have different zeros but equal steps.",
+    "options": [
+     "Add 273.15 to a temperature, not to a change in temperature.",
+     "Right: a kelvin and a Celsius degree are equally large steps.",
+     "That is the change in Fahrenheit degrees.",
+     "That divides by 1.8, which belongs to the Fahrenheit scale."
+    ]
+   }
+  },
+  {
+   "id": "cph-temperature-expansion-13",
+   "unit": "temperature-heat",
+   "topic": "temperature-expansion",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 3,
+   "q": "A steel ring has an inner diameter of 49.970 mm at 20 °C. It must slip over a shaft of 50.000 mm that stays cool. Write the setup for the temperature the ring needs, with α = 12 × 10<sup>−6</sup> /°C. Then give the number in °C.",
+   "why": {
+    "correct": "The hole must grow by 0.030 mm: $\\Delta T = \\frac{\\Delta L}{\\alpha L_0} = \\frac{0.030\\text{ mm}}{(12 \\times 10^{-6}\\text{ /°C})(49.970\\text{ mm})} = 50\\text{ °C}$. $T = 20 + 50 = 70\\text{ °C}$. In practice you go higher, to have some room."
+   },
+   "setup": {
+    "answer": "20 + (50.000-49.970)/(12e-6*49.970)",
+    "mistakes": [
+     {
+      "expr": "(50.000-49.970)/(12e-6*49.970)",
+      "why": "That is the rise in temperature. Add it to 20 °C."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       20,
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "sub",
+          "args": [
+           50.0,
+           49.97
+          ]
+         },
+         {
+          "fn": "mul",
+          "args": [
+           1.2e-05,
+           49.97
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "°C",
+     "tol": 1.5,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-temperature-expansion-14",
+   "unit": "temperature-heat",
+   "topic": "temperature-expansion",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Water is densest at 4 °C. Which statements follow for a deep lake that cools in a cold winter? Select all that apply.",
+   "options": [
+    "Water that cools from 8 to 4 °C sinks",
+    "Water that cools from 4 to 0 °C stays on top",
+    "The bottom of the lake is the first part to freeze",
+    "Water shrinks steadily from 8 to 0 °C"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "This is why lakes freeze from the top and fish survive below the ice.",
+    "options": [
+     "Right: it gets denser as it cools toward 4 °C.",
+     "Right: below 4 °C, colder water is less dense.",
+     "Not right: the coldest water and the ice are at the top.",
+     "Not right: it shrinks down to 4 °C and then expands."
+    ]
+   }
+  },
+  {
+   "id": "cph-temperature-expansion-15",
+   "unit": "temperature-heat",
+   "topic": "temperature-expansion",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "You hold an old glass thermometer under your tongue. Why do you have to wait before you read it?",
+   "options": [
+    "The liquid needs time to climb against gravity",
+    "It shows its own temperature, which must first reach yours",
+    "Your mouth first has to cool to the temperature of the glass",
+    "The glass has to stop growing before the liquid can start"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A thermometer reports its own temperature, so give it time.",
+    "options": [
+     "The liquid is light, and it follows its own temperature at once.",
+     "Right: it reads correctly after it comes to thermal equilibrium with you.",
+     "Your body is far larger and keeps its temperature. The glass warms up.",
+     "Both grow at the same time. The liquid just grows more."
+    ]
+   }
+  },
+  {
+   "id": "cph-temperature-expansion-16",
+   "unit": "temperature-heat",
+   "topic": "temperature-expansion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A copper power cable is 350 m long on a day at 12 °C. How much longer is it when the current warms it to 62 °C, in cm? For copper, α = 17 × 10<sup>−6</sup> /°C.",
+   "why": {
+    "correct": "$\\Delta L = \\alpha L_0\\Delta T = (17 \\times 10^{-6}\\text{ /°C})(350\\text{ m})(50\\text{ °C}) = 0.298\\text{ m} = 29.8\\text{ cm}$. The cable hangs lower on hot days."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          100,
+          1.7e-05
+         ]
+        },
+        350
+       ]
+      },
+      50
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            100,
+            1.7e-05
+           ]
+          },
+          350
+         ]
+        },
+        62
+       ]
+      },
+      "why": "Use the change in temperature, 62 − 12 = 50 °C."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1.7e-05,
+          350
+         ]
+        },
+        50
+       ]
+      },
+      "why": "That is in meters. Multiply by 100."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-temperature-expansion-17",
+   "unit": "temperature-heat",
+   "topic": "temperature-expansion",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A brass pendulum rod warms by 20 °C. By what percent does the period of the clock grow? For brass, α = 19 × 10<sup>−6</sup> /°C. You may type it as 1.9e-2.",
+   "why": {
+    "correct": "The length grows by $\\alpha\\Delta T = 3.8 \\times 10^{-4}$, or 0.038%. The period goes as $\\sqrt{L}$, so it grows by half of that: 0.019%. The clock loses about 16 s a day."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          100,
+          0.5
+         ]
+        },
+        1.9e-05
+       ]
+      },
+      20
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "rel": 0.03,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          100,
+          1.9e-05
+         ]
+        },
+        20
+       ]
+      },
+      "why": "That is the growth of the length. The period goes as the square root of the length."
+     }
+    ]
+   }
+  }
+ ]
+}
