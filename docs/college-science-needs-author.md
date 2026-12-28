@@ -63,3 +63,6 @@
 
 ## College Physics: magnetism, induction-ac, electromagnetic-waves (review, 2026-12-28)
 - Originality is still open: the shared web search budget ran out before this review. The sets and written problems left to search are listed in the three accuracy reports.
+
+## College Physics: optics, chapters 22 to 24 (review, 2026-12-28)
+- The shared web search limit ran out. The 36 question sets were never searched for matches (OpenStax problem lists were read); see the three accuracy reports.

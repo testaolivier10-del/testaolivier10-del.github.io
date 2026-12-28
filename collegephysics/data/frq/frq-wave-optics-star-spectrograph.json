@@ -19,7 +19,7 @@
   "kind": "quantitative",
   "title": "A small telescope and a grating",
   "invented": true,
-  "text": "A school observatory has a telescope with a round mirror 0.350 m wide. Behind it, light can be sent straight onto a grating with 500 lines per millimeter and then onto a flat camera chip. The chip stands 60.0 mm from the grating, parallel to it. The students look at two close stars and at the light of hydrogen, which has a red line at 656.3 nm and a blue green line at 486.1 nm.",
+  "text": "A school observatory has a telescope with a round mirror 0.350 m wide. Behind it, light can be sent straight onto a grating and then onto a flat camera chip, 60.0 mm from the grating and parallel to it. The label with the number of lines has fallen off the grating. The students look at two close stars and at a nebula, a glowing cloud of gas. The light of the nebula has a strong green line, known to be at 500.7 nm, and a weaker yellow line. Both show up on the chip in the first order.",
   "table": {
    "caption": "A small telescope and a grating (invented data for practice)",
    "cols": [
@@ -32,16 +32,16 @@
      "0.350 m"
     ],
     [
-     "Lines on the grating",
-     "500 per mm"
-    ],
-    [
      "Grating to chip",
      "60.0 mm"
     ],
     [
-     "Hydrogen lines",
-     "656.3 nm and 486.1 nm"
+     "Green line, 500.7 nm",
+     "26.2 mm from the straight direction"
+    ],
+    [
+     "Yellow line",
+     "32.0 mm from the straight direction"
     ]
    ]
   }
@@ -116,62 +116,117 @@
   {
    "label": "b",
    "points": 3,
-   "prompt": "At what angles do the two hydrogen lines leave the grating in the first order?",
+   "prompt": "Use the green line to find how many lines per millimeter the grating has.",
    "rubric": [
     {
-     "point": "$d = \\frac{1}{500}\\ \\text{mm} = 2.00\\ \\text{μm}$.",
+     "point": "Angle from the tangent: $\\theta = \\tan^{-1}\\frac{26.2}{60.0} = 23.6°$.",
      "accept": [
-      "2000 nm"
+      "23.5 to 23.7°"
      ]
     },
     {
-     "point": "Red: $\\sin\\theta = \\frac{656.3}{2000}$, so 19.16°.",
+     "point": "$d = \\frac{\\lambda}{\\sin\\theta} = 1.25\\ \\text{μm}$.",
      "accept": [
-      "19.1 to 19.2°"
+      "1251 nm",
+      "any value from 1.24 to 1.26 μm"
      ]
     },
     {
-     "point": "Blue green: $\\sin\\theta = \\frac{486.1}{2000}$, so 14.07°.",
+     "point": "About 800 lines per millimeter.",
      "accept": [
-      "14.0 to 14.1°"
+      "any value from 790 to 810"
      ]
     }
    ],
-   "sample": "$d = \\frac{1\\ \\text{mm}}{500} = 2.00\\ \\text{μm} = 2000\\ \\text{nm}$. With $\\sin\\theta = \\frac{\\lambda}{d}$: red at $\\sin^{-1}(0.3282) = 19.16°$, blue green at $\\sin^{-1}(0.2431) = 14.07°$.",
+   "sample": "The chip is flat, so the angle comes from the tangent: $\\theta = \\tan^{-1}\\frac{26.2\\ \\text{mm}}{60.0\\ \\text{mm}} = 23.59°$. In the first order $d = \\frac{\\lambda}{\\sin\\theta} = \\frac{500.7\\ \\text{nm}}{0.4002} = 1251\\ \\text{nm} = 1.251 \\times 10^{-3}\\ \\text{mm}$. The grating has $\\frac{1}{1.251 \\times 10^{-3}\\ \\text{mm}} = 799$ lines per millimeter. It was surely sold as 800.",
    "check": {
     "type": "numeric",
     "numeric": {
      "from": {
-      "fn": "asin",
+      "fn": "div",
       "args": [
+       1000000.0,
        {
         "fn": "div",
         "args": [
-         656.3,
-         2000
+         500.7,
+         {
+          "fn": "sin",
+          "args": [
+           {
+            "fn": "atan",
+            "args": [
+             {
+              "fn": "div",
+              "args": [
+               26.2,
+               60.0
+              ]
+             }
+            ]
+           }
+          ]
+         }
         ]
        }
       ]
      },
      "prob": false,
-     "unit": "°",
-     "tol": 0.1,
-     "askUnit": false,
+     "rel": 0.02,
      "mistakes": [
       {
        "from": {
-        "fn": "asin",
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           1000000.0,
+           {
+            "fn": "div",
+            "args": [
+             26.2,
+             60.0
+            ]
+           }
+          ]
+         },
+         500.7
+        ]
+       },
+       "why": "26.2/60.0 is the tangent of the angle. The grating equation needs the sine."
+      },
+      {
+       "from": {
+        "fn": "mul",
         "args": [
          {
           "fn": "div",
           "args": [
-           486.1,
-           2000
+           500.7,
+           {
+            "fn": "sin",
+            "args": [
+             {
+              "fn": "atan",
+              "args": [
+               {
+                "fn": "div",
+                "args": [
+                 26.2,
+                 60.0
+                ]
+               }
+              ]
+             }
+            ]
+           }
           ]
-         }
+         },
+         1
         ]
        },
-       "why": "That is the blue green line. Enter the red one here."
+       "why": "That is the spacing in nanometers. The number of lines per millimeter is 1 over the spacing in millimeters."
       }
      ]
     }
@@ -180,62 +235,62 @@
   {
    "label": "c",
    "points": 2,
-   "prompt": "How far apart are the two lines on the chip?",
+   "prompt": "What is the wavelength of the yellow line? Helium has a yellow line near 588 nm. Could this be it?",
    "rubric": [
     {
-     "point": "$y = L\\tan\\theta$ for each line: 20.84 mm and 15.03 mm.",
+     "point": "$\\theta = \\tan^{-1}\\frac{32.0}{60.0} = 28.1°$, and $\\lambda = d\\sin\\theta$ with the spacing from part b.",
      "accept": [
-      "uses the tangent, not the sine"
+      "uses a spacing of 1250 nm"
      ]
     },
     {
-     "point": "The distance is 5.81 mm.",
+     "point": "About 589 nm, so it fits helium.",
      "accept": [
-      "any value from 5.7 to 5.9 mm"
+      "any value from 586 to 592 nm, with the match stated"
      ]
     }
    ],
-   "sample": "On a flat chip $y = L\\tan\\theta$. Red: $(60.0\\ \\text{mm})\\tan 19.16° = 20.85\\ \\text{mm}$. Blue green: $(60.0\\ \\text{mm})\\tan 14.07° = 15.03\\ \\text{mm}$. They are 5.81 mm apart.",
+   "sample": "$\\theta = \\tan^{-1}\\frac{32.0\\ \\text{mm}}{60.0\\ \\text{mm}} = 28.07°$. $\\lambda = d\\sin\\theta = (1251\\ \\text{nm})(0.4706) = 589\\ \\text{nm}$. A place on the chip is read to 0.1 mm, which is worth more than 1 nm here. Within that error the line fits helium.",
    "check": {
     "type": "numeric",
     "numeric": {
      "from": {
       "fn": "mul",
       "args": [
-       60.0,
        {
-        "fn": "sub",
+        "fn": "div",
         "args": [
+         500.7,
          {
-          "fn": "tan",
+          "fn": "sin",
           "args": [
            {
-            "fn": "asin",
+            "fn": "atan",
             "args": [
              {
               "fn": "div",
               "args": [
-               656.3,
-               2000
+               26.2,
+               60.0
               ]
              }
             ]
            }
           ]
-         },
+         }
+        ]
+       },
+       {
+        "fn": "sin",
+        "args": [
          {
-          "fn": "tan",
+          "fn": "atan",
           "args": [
            {
-            "fn": "asin",
+            "fn": "div",
             "args": [
-             {
-              "fn": "div",
-              "args": [
-               486.1,
-               2000
-              ]
-             }
+             32.0,
+             60.0
             ]
            }
           ]
@@ -245,8 +300,8 @@
       ]
      },
      "prob": false,
-     "unit": "mm",
-     "rel": 0.02,
+     "unit": "nm",
+     "tol": 4,
      "askUnit": false,
      "mistakes": [
       {
@@ -256,20 +311,14 @@
          {
           "fn": "mul",
           "args": [
-           60.0,
-           {
-            "fn": "sub",
-            "args": [
-             656.3,
-             486.1
-            ]
-           }
+           500.7,
+           32.0
           ]
          },
-         2000
+         26.2
         ]
        },
-       "why": "The places on a flat chip go with the tangent of the angle. The sine is good for small angles only."
+       "why": "The wavelength is not in proportion to the distance on a flat chip. It goes with the sine of the angle."
       }
      ]
     }
@@ -287,13 +336,13 @@
      ]
     },
     {
-     "point": "Grating: longer waves leave at larger angles, so the lines spread farther apart, since equal ratios of wavelength give larger differences.",
+     "point": "Grating: it would help, because longer waves leave at larger angles, and two lines that differ by a few nanometers land farther apart.",
      "accept": [
       "the spread on the chip grows with wavelength"
      ]
     }
    ],
-   "sample": "The smallest angle $\\frac{1.22\\lambda}{D}$ grows with the wavelength, so the stars would be harder to separate. For the grating, $\\sin\\theta = \\frac{\\lambda}{d}$: longer waves leave at larger angles, and two lines with the same ratio of wavelengths land farther apart on the chip. The same spreading of waves is a nuisance in one instrument and the working principle of the other."
+   "sample": "The smallest angle $\\frac{1.22\\lambda}{D}$ grows with the wavelength, so the stars would be harder to separate. For the grating, $\\sin\\theta = \\frac{\\lambda}{d}$: longer waves leave at larger angles, where the same difference in wavelength covers more of the chip. The same spreading of waves is a nuisance in one instrument and the working principle of the other."
   }
  ]
 }
