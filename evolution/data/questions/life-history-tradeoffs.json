@@ -1,0 +1,741 @@
+{
+ "stimuli": {
+  "life-history-tradeoffs-s1": {
+   "kind": "quantitative",
+   "title": "Guppies above the waterfall",
+   "text": "In streams of Trinidad, a large fish eats adult guppies. Above some waterfalls it is absent, and a small fish there eats mainly young guppies. Researchers moved guppies from below a waterfall to a stream above it. After 11 years they took fish from both places and raised two generations in the laboratory under the same conditions.",
+   "source": "D. N. Reznick and others, Science, 1997 (Aripo River)",
+   "table": {
+    "caption": "Laboratory-raised guppies, second generation",
+    "cols": [
+     "Trait",
+     "Old site, adults hunted",
+     "New site, adults safer"
+    ],
+    "rows": [
+     [
+      "Age of males at maturity (days)",
+      "48.6",
+      "58.2"
+     ],
+     [
+      "Age of females at first birth (days)",
+      "85.6",
+      "93.5"
+     ],
+     [
+      "Mass of females at first birth (mg)",
+      "162.3",
+      "189.2"
+     ]
+    ]
+   }
+  },
+  "life-history-tradeoffs-s2": {
+   "kind": "quantitative",
+   "title": "Bloom early or wait?",
+   "text": "Two genetic types of a meadow plant differ in when they first bloom. The table gives the share of seedlings alive at each age and the mean number of daughters per living plant.",
+   "invented": true,
+   "table": {
+    "caption": "Survival and young of two types (invented data for practice)",
+    "cols": [
+     "Age (years)",
+     "Early: alive",
+     "Early: daughters",
+     "Late: alive",
+     "Late: daughters"
+    ],
+    "rows": [
+     [
+      "1",
+      "0.50",
+      "3.0",
+      "0.50",
+      "0"
+     ],
+     [
+      "2",
+      "0.20",
+      "3.0",
+      "0.40",
+      "4.0"
+     ],
+     [
+      "3",
+      "0.08",
+      "3.0",
+      "0.28",
+      "4.0"
+     ]
+    ]
+   }
+  },
+  "life-history-tradeoffs-s3": {
+   "kind": "quantitative",
+   "title": "How many eggs?",
+   "text": "Researchers added eggs to nests of a small songbird or took some away. They followed the young and the parents. A parent that lives to the next year has 4.5 more young on average.",
+   "invented": true,
+   "table": {
+    "caption": "Clutch size, young and parents (invented data for practice)",
+    "cols": [
+     "Eggs",
+     "Share that fledge",
+     "Parents alive next year"
+    ],
+    "rows": [
+     [
+      "4",
+      "0.80",
+      "0.50"
+     ],
+     [
+      "6",
+      "0.80",
+      "0.48"
+     ],
+     [
+      "8",
+      "0.65",
+      "0.34"
+     ],
+     [
+      "10",
+      "0.50",
+      "0.22"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-life-history-tradeoffs-1",
+   "unit": "social-life-history",
+   "topic": "life-history-tradeoffs",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent were females of the new site heavier at first birth?",
+   "stimulus": "life-history-tradeoffs-s1",
+   "why": {
+    "correct": "$\\frac{189.2 - 162.3}{162.3} \\times 100 = \\frac{26.9}{162.3} \\times 100 = 16.6\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          189.2,
+          162.3
+         ]
+        },
+        162.3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 26.9,
+      "why": "That is the difference in milligrams. Divide it by the old mass."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            189.2,
+            162.3
+           ]
+          },
+          189.2
+         ]
+        }
+       ]
+      },
+      "why": "Divide by the starting value, 162.3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-life-history-tradeoffs-2",
+   "unit": "social-life-history",
+   "topic": "life-history-tradeoffs",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why were the fish raised for two generations in the laboratory before they were measured?",
+   "stimulus": "life-history-tradeoffs-s1",
+   "options": [
+    "So that the fish from the two sites could interbreed and become more alike",
+    "So that the fish had time to adapt to life in a tank before the test",
+    "So that more fish were available than the streams could provide",
+    "So that differences show inheritance and not the diet of the stream"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Mothers can pass on effects of their own diet, so one generation is not enough.",
+    "options": [
+     "They were kept apart. Interbreeding would erase the difference.",
+     "Adapting to tanks would add an effect that nobody wants.",
+     "Numbers help, but wild fish would have been enough for that.",
+     "Right: with the same conditions for both, and for their mothers, what remains is genetic."
+    ]
+   }
+  },
+  {
+   "id": "evo-life-history-tradeoffs-3",
+   "unit": "social-life-history",
+   "topic": "life-history-tradeoffs",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does late maturity pay when adults are safer?",
+   "stimulus": "life-history-tradeoffs-s1",
+   "options": [
+    "A late fish avoids the small predator, which hunts adult guppies above the waterfall",
+    "A larger fish has more young, and it is likely to live to have them",
+    "A late fish has more years to teach its young",
+    "A late fish saves food for the rest of the population"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "If adults die soon anyway, it is better to breed early.",
+    "options": [
+     "The small predator eats mainly the young.",
+     "Right: waiting to grow is worth it if the wait is not too dangerous.",
+     "Guppies do not care for their young.",
+     "A gain for the others would not make the allele spread."
+    ]
+   }
+  },
+  {
+   "id": "evo-life-history-tradeoffs-4",
+   "unit": "social-life-history",
+   "topic": "life-history-tradeoffs",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Someone releases the large predator above the waterfall. What do you expect over the next decades?",
+   "stimulus": "life-history-tradeoffs-s1",
+   "options": [
+    "Guppies that mature earlier and smaller",
+    "Guppies that mature later and larger",
+    "Guppies that stay as they are, having adapted once",
+    "Guppies that mature at once after birth"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Life histories respond to who dies and when.",
+    "options": [
+     "Right: the change should run backward, if variation is left.",
+     "That is what happened when adults became safer.",
+     "Selection works on the conditions of the time.",
+     "They have to grow to some size to carry young."
+    ]
+   }
+  },
+  {
+   "id": "evo-life-history-tradeoffs-5",
+   "unit": "social-life-history",
+   "topic": "life-history-tradeoffs",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the net reproductive rate of the early type?",
+   "stimulus": "life-history-tradeoffs-s2",
+   "why": {
+    "correct": "$0.50 \\times 3 + 0.20 \\times 3 + 0.08 \\times 3 = 1.50 + 0.60 + 0.24 = 2.34$ daughters per seedling."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.5,
+        3
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.2,
+        3
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.08,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "You added the daughters and left out survival. Most seedlings do not live to have all of them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-life-history-tradeoffs-6",
+   "unit": "social-life-history",
+   "topic": "life-history-tradeoffs",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is it for the late type?",
+   "stimulus": "life-history-tradeoffs-s2",
+   "why": {
+    "correct": "$0 + 0.40 \\times 4 + 0.28 \\times 4 = 1.60 + 1.12 = 2.72$. In a population of constant size the late type spreads."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.4,
+        4
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.28,
+        4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "You added the daughters and left out survival."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-life-history-tradeoffs-7",
+   "unit": "social-life-history",
+   "topic": "life-history-tradeoffs",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Deer now graze the meadow. The chance of living from one age to the next is halved for both types from age 1 on. What is the new rate of the late type?",
+   "stimulus": "life-history-tradeoffs-s2",
+   "why": {
+    "correct": "Alive at 2: $0.40 \\times \\frac{1}{2} = 0.20$. Alive at 3: two steps are halved, so $0.28 \\times \\frac{1}{4} = 0.07$. The rate is $0.80 + 0.28 = 1.08$. The early type gets $1.5 + 0.3 + 0.06 = 1.86$ and now wins."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.2,
+        4
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.07,
+        4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 1.36,
+      "why": "You halved survival to age 3 once. Two steps are affected by then."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-life-history-tradeoffs-8",
+   "unit": "social-life-history",
+   "topic": "life-history-tradeoffs",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would happen if deer ate seedlings under one year of age in place of older plants?",
+   "stimulus": "life-history-tradeoffs-s2",
+   "options": [
+    "The early type wins, since it blooms before the deer come to eat the young plants",
+    "The late type loses more, since it needs more years to grow",
+    "Both rates fall by the same factor, so the late type still wins",
+    "The early type loses more, since it has more seedlings"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It matters at which age the extra deaths fall.",
+    "options": [
+     "Both types have to get through the first year before they bloom.",
+     "Its later years are not affected.",
+     "Right: early deaths hit both types before they differ.",
+     "The rate is counted per seedling."
+    ]
+   }
+  },
+  {
+   "id": "evo-life-history-tradeoffs-9",
+   "unit": "social-life-history",
+   "topic": "life-history-tradeoffs",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many young leave a nest with 8 eggs on average?",
+   "stimulus": "life-history-tradeoffs-s3",
+   "why": {
+    "correct": "$8 \\times 0.65 = 5.2$. The other clutches give 3.2, 4.8 and 5.0, so 8 eggs give the most young this year."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      8,
+      0.65
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "That is the number of eggs. Only 65% of them become fledglings."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-life-history-tradeoffs-10",
+   "unit": "social-life-history",
+   "topic": "life-history-tradeoffs",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "For 6 eggs, add the young of this year and the expected young of later years. What is the total for a parent?",
+   "stimulus": "life-history-tradeoffs-s3",
+   "why": {
+    "correct": "This year: $6 \\times 0.80 = 4.8$. Later: $0.48 \\times 4.5 = 2.16$. Total: 6.96."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        6,
+        0.8
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.48,
+        4.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 4.8,
+      "why": "That is this year alone. The parent may live and breed again."
+     },
+     {
+      "value": 9.3,
+      "why": "Weigh the 4.5 later young by the chance to live, 0.48."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-life-history-tradeoffs-11",
+   "unit": "social-life-history",
+   "topic": "life-history-tradeoffs",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which clutch gives the largest total, and what does it show?",
+   "stimulus": "life-history-tradeoffs-s3",
+   "options": [
+    "8 eggs, since they give the most young this year",
+    "6 eggs, since raising more young costs the parents later ones",
+    "4 eggs, since the parents live longest after them",
+    "10 eggs, since more eggs mean more chances"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is the cost of reproduction.",
+    "options": [
+     "Their total is 6.73, below that of 6 eggs.",
+     "Right: 8 eggs give 5.2 + 1.53 = 6.73, less than 6.96. The best clutch is smaller than the most productive one.",
+     "Their total is 3.2 + 2.25 = 5.45.",
+     "Their total is 5.0 + 0.99 = 5.99."
+    ]
+   }
+  },
+  {
+   "id": "evo-life-history-tradeoffs-12",
+   "unit": "social-life-history",
+   "topic": "life-history-tradeoffs",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Without any change to the nests, parents with large clutches are often the ones that survive best. Why does that not refute the cost?",
+   "stimulus": "life-history-tradeoffs-s3",
+   "options": [
+    "Birds with large clutches live in places without any predators",
+    "Large clutches make birds stronger",
+    "Birds with small clutches were not counted",
+    "Birds in good condition can afford both"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Trade-offs can be hidden by differences in what each animal has to spend.",
+    "options": [
+     "Nothing in the case says so. Place may differ, but not in such a fixed way.",
+     "The experiment shows the opposite when eggs are added.",
+     "Both were counted. The reason lies in how they differ.",
+     "Right: some birds have more to spend. Changing clutches by lot removes this difference."
+    ]
+   }
+  },
+  {
+   "id": "evo-life-history-tradeoffs-13",
+   "unit": "social-life-history",
+   "topic": "life-history-tradeoffs",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A disease now kills many adults in winter, so that a parent with 6 eggs lives to the next year with a chance of 0.10 and one with 8 eggs with 0.07. What is the total for 8 eggs?",
+   "stimulus": "life-history-tradeoffs-s3",
+   "why": {
+    "correct": "$5.2 + 0.07 \\times 4.5 = 5.2 + 0.315 = 5.5$. For 6 eggs it is $4.8 + 0.45 = 5.25$. Now the larger clutch wins, because there is little future to protect."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        8,
+        0.65
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.07,
+        4.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "value": 6.73,
+      "why": "That uses the old chance of 0.34 to live on."
+     },
+     {
+      "value": 5.2,
+      "why": "Add the later young as well: 0.07 × 4.5."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-life-history-tradeoffs-14",
+   "unit": "social-life-history",
+   "topic": "life-history-tradeoffs",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A bamboo grows for decades, flowers once, sets a huge number of seeds and dies. What is this called?",
+   "options": [
+    "Iteroparity",
+    "Parthenogenesis",
+    "Semelparity",
+    "Polygyny"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Pacific salmon are the best known animal example.",
+    "options": [
+     "That is breeding again and again.",
+     "That is reproduction without fertilization.",
+     "Right: one bout of reproduction.",
+     "That is a mating system."
+    ]
+   }
+  },
+  {
+   "id": "evo-life-history-tradeoffs-15",
+   "unit": "social-life-history",
+   "topic": "life-history-tradeoffs",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A fish has 24 g to put into eggs. Eggs of 0.02 g have a chance of 0.004 to become adults, and eggs of 0.06 g have a chance of 0.015. How many more adults does the better egg size give?",
+   "why": {
+    "correct": "Small: $\\frac{24}{0.02} = 1200$ eggs, $\\times 0.004 = 4.8$ adults. Large: $\\frac{24}{0.06} = 400$ eggs, $\\times 0.015 = 6.0$. The difference is 1.2."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          24,
+          0.06
+         ]
+        },
+        0.015
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          24,
+          0.02
+         ]
+        },
+        0.004
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 800,
+      "why": "That is the difference in the number of eggs. Multiply each by its chance."
+     },
+     {
+      "value": 6,
+      "why": "That is the total for the large eggs."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-life-history-tradeoffs-16",
+   "unit": "social-life-history",
+   "topic": "life-history-tradeoffs",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Fishing takes the largest cod from a stock each year for decades. The remaining cod mature at a younger age and a smaller size. Which finding would show that this change has evolved?",
+   "options": [
+    "Young from this stock mature early in tanks beside young of an unfished one",
+    "The stock has fewer old fish than before",
+    "The cod grow faster, since there is more food for each",
+    "The nets have a mesh size that lets small fish escape"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Selection on size is certain here. The response has to be shown.",
+    "options": [
+     "Right: with equal conditions, the difference has to be inherited.",
+     "Removing old fish does that at once, without evolution.",
+     "Then early maturity may be a direct response to food.",
+     "That says why there is selection and not whether there was a response."
+    ]
+   }
+  },
+  {
+   "id": "evo-life-history-tradeoffs-17",
+   "unit": "social-life-history",
+   "topic": "life-history-tradeoffs",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which conditions favor putting all reserves into one big bout of reproduction? Select all that apply.",
+   "options": [
+    "Adults have little chance to live to a second season",
+    "Large efforts are much more successful than medium ones",
+    "Adults live long and the survival of young varies a lot from year to year",
+    "A small effort already gives most of the possible young"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Compare what is gained now with what is given up later.",
+    "options": [
+     "Right: there is nothing to save for.",
+     "Right: for example when a tall flower stalk attracts far more pollinators, or a long migration has to be paid once.",
+     "Not right: then it is safer to spread young over many years.",
+     "Not right: then it pays to do little each year and live on."
+    ]
+   }
+  }
+ ]
+}
