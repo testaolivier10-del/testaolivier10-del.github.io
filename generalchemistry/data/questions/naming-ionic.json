@@ -1,0 +1,620 @@
+{
+ "stimuli": {
+  "naming-ionic-s1": {
+   "kind": "quantitative",
+   "title": "A tray of ions",
+   "text": "You may combine any cation with any anion on the tray.",
+   "source": "Standard ion charges",
+   "table": {
+    "caption": "Ions on the tray",
+    "cols": [
+     "Cations",
+     "Anions"
+    ],
+    "rows": [
+     [
+      "K<sup>+</sup>",
+      "F<sup>−</sup>"
+     ],
+     [
+      "Sr<sup>2+</sup>",
+      "S<sup>2−</sup>"
+     ],
+     [
+      "Al<sup>3+</sup>",
+      "NO<sub>3</sub><sup>−</sup> (nitrate)"
+     ],
+     [
+      "Cr<sup>3+</sup>",
+      "PO<sub>4</sub><sup>3−</sup> (phosphate)"
+     ]
+    ]
+   }
+  },
+  "naming-ionic-s2": {
+   "kind": "quantitative",
+   "title": "Four labels to check",
+   "text": "A new assistant wrote names for four compounds. Some of them are wrong.",
+   "invented": true,
+   "table": {
+    "caption": "Labels in the stockroom (invented data for practice)",
+    "cols": [
+     "Formula",
+     "Name on the label"
+    ],
+    "rows": [
+     [
+      "FeBr<sub>3</sub>",
+      "iron bromide"
+     ],
+     [
+      "CaCl<sub>2</sub>",
+      "calcium dichloride"
+     ],
+     [
+      "Na<sub>2</sub>SO<sub>3</sub>",
+      "sodium sulfate"
+     ],
+     [
+      "Zn(OH)<sub>2</sub>",
+      "zinc hydroxide"
+     ]
+    ]
+   }
+  },
+  "naming-ionic-s3": {
+   "kind": "quantitative",
+   "title": "Heating a blue-green crystal",
+   "text": "Nickel(II) sulfate comes as a hydrate with 6 water molecules for each formula unit. A student heats it until the mass stops falling.",
+   "invented": true,
+   "table": {
+    "caption": "One compound, with and without water (invented data for practice)",
+    "cols": [
+     "Stage",
+     "What is there"
+    ],
+    "rows": [
+     [
+      "Before heating",
+      "Blue-green crystals, NiSO<sub>4</sub>·6H<sub>2</sub>O"
+     ],
+     [
+      "After heating",
+      "Yellow powder, NiSO<sub>4</sub>"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-naming-ionic-1",
+   "unit": "atoms-molecules-ions",
+   "topic": "naming-ionic",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the (II) in copper(II) oxide tell you?",
+   "options": [
+    "There are two copper atoms in the formula",
+    "There are two oxygen atoms in the formula",
+    "Each copper ion has a charge of 2+",
+    "Copper is in group 2 of the table"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Copper can be Cu<sup>+</sup> or Cu<sup>2+</sup>, so the name has to say which.",
+    "options": [
+     "The formula is CuO. Counting atoms is the job of the subscripts.",
+     "The number of oxygen atoms is worked out from the charges.",
+     "Right: the Roman numeral is the charge of the metal ion.",
+     "Copper is in group 11. The numeral has nothing to do with groups."
+    ]
+   }
+  },
+  {
+   "id": "gch-naming-ionic-2",
+   "unit": "atoms-molecules-ions",
+   "topic": "naming-ionic",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the formula of the compound of strontium and nitrate?",
+   "stimulus": "naming-ionic-s1",
+   "options": [
+    "SrNO<sub>3</sub>",
+    "Sr(NO<sub>3</sub>)<sub>2</sub>",
+    "SrNO<sub>32</sub>",
+    "Sr<sub>2</sub>NO<sub>3</sub>"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Use brackets when you need more than one polyatomic ion.",
+    "options": [
+     "The charges are 2+ and 1−, which add to 1+. One nitrate is not enough.",
+     "Right: one 2+ and two 1− add to zero. The brackets keep each nitrate whole.",
+     "Without brackets, the 2 joins the 3 and reads as thirty-two oxygen atoms.",
+     "Two strontium ions bring 4+, against a single 1−."
+    ]
+   }
+  },
+  {
+   "id": "gch-naming-ionic-3",
+   "unit": "atoms-molecules-ions",
+   "topic": "naming-ionic",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many ions, cations and anions together, are in one formula unit of aluminum sulfide?",
+   "stimulus": "naming-ionic-s1",
+   "why": {
+    "correct": "Al<sup>3+</sup> and S<sup>2−</sup> balance at 6+ and 6−: two aluminum ions and three sulfide ions, Al<sub>2</sub>S<sub>3</sub>. That is 5 ions."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      2,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "One of each gives 3+ and 2−, which do not cancel."
+     },
+     {
+      "value": 6,
+      "why": "6 is the charge on each side. Count the ions that make it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-naming-ionic-4",
+   "unit": "atoms-molecules-ions",
+   "topic": "naming-ionic",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which pair gives a formula with just one of each ion?",
+   "stimulus": "naming-ionic-s1",
+   "options": [
+    "K<sup>+</sup> with S<sup>2−</sup>",
+    "Al<sup>3+</sup> with F<sup>−</sup>",
+    "Sr<sup>2+</sup> with PO<sub>4</sub><sup>3−</sup>",
+    "Cr<sup>3+</sup> with PO<sub>4</sub><sup>3−</sup>"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Equal and opposite charges pair up one to one.",
+    "options": [
+     "Two potassium ions are needed: K<sub>2</sub>S.",
+     "Three fluoride ions are needed: AlF<sub>3</sub>.",
+     "Three strontium and two phosphate ions are needed.",
+     "Right: 3+ and 3− cancel one to one, CrPO<sub>4</sub>."
+    ]
+   }
+  },
+  {
+   "id": "gch-naming-ionic-5",
+   "unit": "atoms-molecules-ions",
+   "topic": "naming-ionic",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many oxygen atoms are in one formula unit of strontium phosphate?",
+   "stimulus": "naming-ionic-s1",
+   "why": {
+    "correct": "Sr<sup>2+</sup> and PO<sub>4</sub><sup>3−</sup> balance at 6: Sr<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub>. Two phosphates with 4 oxygen atoms each make 8."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "That is one phosphate ion. The formula unit has two."
+     },
+     {
+      "value": 12,
+      "why": "There are three strontium ions, but two phosphate ions."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-naming-ionic-6",
+   "unit": "atoms-molecules-ions",
+   "topic": "naming-ionic",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the correct name of FeBr<sub>3</sub>?",
+   "stimulus": "naming-ionic-s2",
+   "options": [
+    "Iron(III) bromide",
+    "Iron(I) bromide",
+    "Iron tribromide",
+    "Iron(II) bromide"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Work back from the anion. Its charge is known, and the total must be zero.",
+    "options": [
+     "Right: three Br<sup>−</sup> need one Fe<sup>3+</sup>.",
+     "The numeral is not the number of iron atoms. It is the charge of each.",
+     "Counting prefixes are not used for ionic compounds.",
+     "That is FeBr<sub>2</sub>."
+    ]
+   }
+  },
+  {
+   "id": "gch-naming-ionic-7",
+   "unit": "atoms-molecules-ions",
+   "topic": "naming-ionic",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is wrong with \"calcium dichloride\"?",
+   "stimulus": "naming-ionic-s2",
+   "options": [
+    "It needs a numeral: calcium(II) chloride",
+    "It needs no prefix: the name is calcium chloride",
+    "The metal should come second in the name",
+    "The ending should be -ate: calcium chlorate"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In an ionic compound the charges fix the numbers, so the name leaves them out.",
+    "options": [
+     "Calcium forms only Ca<sup>2+</sup>, so no numeral is used.",
+     "Right: the charges already tell the reader that there are two chloride ions.",
+     "The cation is named first.",
+     "Chlorate is an ion with oxygen, ClO<sub>3</sub><sup>−</sup>."
+    ]
+   }
+  },
+  {
+   "id": "gch-naming-ionic-8",
+   "unit": "atoms-molecules-ions",
+   "topic": "naming-ionic",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which label is fully correct?",
+   "stimulus": "naming-ionic-s2",
+   "options": [
+    "The one for FeBr<sub>3</sub>",
+    "The one for CaCl<sub>2</sub>",
+    "The one for Na<sub>2</sub>SO<sub>3</sub>",
+    "The one for Zn(OH)<sub>2</sub>"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "One letter matters. Sodium sulfite is a preservative that some people react to, and sodium sulfate is harmless to nearly everyone.",
+    "options": [
+     "Iron forms more than one ion, so a numeral is needed.",
+     "It uses a counting prefix.",
+     "SO<sub>3</sub><sup>2−</sup> is sulfite. Sulfate is SO<sub>4</sub><sup>2−</sup>.",
+     "Right: zinc forms just one common ion, so it needs no numeral."
+    ]
+   }
+  },
+  {
+   "id": "gch-naming-ionic-9",
+   "unit": "atoms-molecules-ions",
+   "topic": "naming-ionic",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the full name of the compound before heating?",
+   "stimulus": "naming-ionic-s3",
+   "options": [
+    "Nickel sulfate hexahydride",
+    "Nickel(VI) sulfate hydrate",
+    "Nickel(II) sulfate hexahydrate",
+    "Nickel(II) hexasulfate hydrate"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Name the ionic part first, then the number of waters with a prefix: mono, di, tri, tetra, penta, hexa, hepta.",
+    "options": [
+     "A hydride contains H<sup>−</sup>. Water of crystallization is called hydrate.",
+     "The 6 counts water molecules. It is not a charge.",
+     "Right: hexa- is six, and hydrate is water.",
+     "There is one sulfate. The six belongs to the water."
+    ]
+   }
+  },
+  {
+   "id": "gch-naming-ionic-10",
+   "unit": "atoms-molecules-ions",
+   "topic": "naming-ionic",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many oxygen atoms are in one formula unit of the crystals before heating?",
+   "stimulus": "naming-ionic-s3",
+   "why": {
+    "correct": "Sulfate brings 4 and six water molecules bring 6: $4 + 6 = 10$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      4,
+      6
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 24,
+      "why": "The 6 multiplies the water, not the sulfate. Add 4 and 6."
+     },
+     {
+      "value": 5,
+      "why": "The 6 in front of H₂O counts all six water molecules, each with one oxygen."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-naming-ionic-11",
+   "unit": "atoms-molecules-ions",
+   "topic": "naming-ionic",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Were the blue-green crystals wet?",
+   "stimulus": "naming-ionic-s3",
+   "options": [
+    "Yes, because water came off when they were heated",
+    "No, the water is part of the crystal in a fixed ratio",
+    "Yes, because the powder turned yellow when it dried",
+    "No, the water was made by burning the crystals"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A fixed ratio is the sign of a compound. A damp solid is a mixture.",
+    "options": [
+     "Damp crystals would hold a varying amount of water. Here it is exactly six for each formula unit.",
+     "Right: a dry hydrate feels dry, and its water sits in set places among the ions.",
+     "The color changed because the nickel ions lost the water molecules next to them.",
+     "Nothing burned. The water was in the crystal already."
+    ]
+   }
+  },
+  {
+   "id": "gch-naming-ionic-12",
+   "unit": "atoms-molecules-ions",
+   "topic": "naming-ionic",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a compound with the formula M<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub>, M is a metal. What is the charge of each M ion? Type the number with its sign.",
+   "why": {
+    "correct": "Three sulfate ions bring $3 \\times (-2) = -6$. Two M ions must bring $+6$, so each is $+3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      6,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "That is the total. Two metal ions share it."
+     },
+     {
+      "value": 2,
+      "why": "2 is the number of M ions, not their charge."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-naming-ionic-13",
+   "unit": "atoms-molecules-ions",
+   "topic": "naming-ionic",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Chlorate is ClO<sub>3</sub><sup>−</sup>. What is perchlorate?",
+   "options": [
+    "ClO<sub>4</sub><sup>−</sup>",
+    "ClO<sub>2</sub><sup>−</sup>",
+    "ClO<sup>−</sup>",
+    "Cl<sup>−</sup>"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The family is hypo-ite, -ite, -ate, per-ate, with 1, 2, 3 and 4 oxygen atoms for chlorine. The charge stays at 1−.",
+    "options": [
+     "Right: per- means one oxygen more than the -ate ion, with the same charge.",
+     "One oxygen fewer than -ate is -ite: chlorite.",
+     "Two fewer is hypo- and -ite: hypochlorite, found in bleach.",
+     "With no oxygen it is chloride."
+    ]
+   }
+  },
+  {
+   "id": "gch-naming-ionic-14",
+   "unit": "atoms-molecules-ions",
+   "topic": "naming-ionic",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The bromate ion is BrO<sub>3</sub><sup>−</sup> and the selenate ion is SeO<sub>4</sub><sup>2−</sup>. What is the formula of ammonium selenite?",
+   "options": [
+    "(NH<sub>4</sub>)<sub>2</sub>SeO<sub>4</sub>",
+    "NH<sub>4</sub>SeO<sub>3</sub>",
+    "NH<sub>4</sub>SeO<sub>2</sub>",
+    "(NH<sub>4</sub>)<sub>2</sub>SeO<sub>3</sub>"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Selenium stands below sulfur, so its ions follow sulfate and sulfite.",
+    "options": [
+     "That is ammonium selenate. The -ite ion has one oxygen fewer.",
+     "Ammonium is 1+ and selenite is 2−. One of each does not cancel.",
+     "From -ate to -ite only one oxygen is lost, and the charges do not cancel here.",
+     "Right: selenite is SeO<sub>3</sub><sup>2−</sup>, and it needs two NH<sub>4</sub><sup>+</sup>."
+    ]
+   }
+  },
+  {
+   "id": "gch-naming-ionic-15",
+   "unit": "atoms-molecules-ions",
+   "topic": "naming-ionic",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which names need a Roman numeral? Select all that apply.",
+   "options": [
+    "MgO",
+    "PbO<sub>2</sub>",
+    "CuCl",
+    "K<sub>2</sub>S",
+    "AgBr"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Ask if the metal has more than one common ion.",
+    "options": [
+     "Magnesium forms one ion, Mg<sup>2+</sup>: magnesium oxide.",
+     "Needed: lead forms 2+ and 4+. This is lead(IV) oxide.",
+     "Needed: this is copper(I) chloride.",
+     "Potassium forms one ion, K<sup>+</sup>: potassium sulfide.",
+     "Silver nearly always forms Ag<sup>+</sup>: silver bromide."
+    ]
+   }
+  },
+  {
+   "id": "gch-naming-ionic-16",
+   "unit": "atoms-molecules-ions",
+   "topic": "naming-ionic",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Work out the name of Co<sub>2</sub>O<sub>3</sub>.",
+   "why": {
+    "correct": "Anion first, then total, then share it among the metal ions."
+   },
+   "specific": {
+    "frame": "Three oxide ions bring a total charge of ___. Each cobalt ion is ___. The name is ___.",
+    "slots": {
+     "a": {
+      "label": "Anion total",
+      "options": [
+       "6−",
+       "3−"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Oxide is O<sup>2−</sup>. Three of them bring 6−."
+      }
+     },
+     "b": {
+      "label": "Cobalt",
+      "options": [
+       "Co<sup>3+</sup>",
+       "Co<sup>2+</sup>",
+       "Co<sup>6+</sup>"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Two ions must share 6+, so each has 3+.",
+       "2": "6+ is the total for two ions."
+      }
+     },
+     "c": {
+      "label": "Name",
+      "options": [
+       "cobalt(III) oxide",
+       "dicobalt trioxide",
+       "cobalt(II) oxide"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Counting prefixes are not used with a metal ion and an anion.",
+       "2": "That would be CoO."
+      }
+     }
+    },
+    "model": "Three oxide ions bring a total charge of 6−. Each cobalt ion is Co<sup>3+</sup>. The name is cobalt(III) oxide."
+   }
+  },
+  {
+   "id": "gch-naming-ionic-17",
+   "unit": "atoms-molecules-ions",
+   "topic": "naming-ionic",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Red lead, Pb<sub>3</sub>O<sub>4</sub>, contains Pb<sup>2+</sup> and Pb<sup>4+</sup> ions together. How many of the three lead ions in a formula unit are Pb<sup>4+</sup>?",
+   "why": {
+    "correct": "Four oxide ions bring $4 \\times (-2) = -8$, so the three lead ions bring $+8$. If all three were 2+ they would bring $+6$. Each Pb<sup>4+</sup> adds 2 more, so one is needed: $2 + 2 + 4 = 8$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        8,
+        6
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "Two Pb⁴⁺ and one Pb²⁺ would bring 10+. The oxide ions bring only 8−."
+     }
+    ]
+   }
+  }
+ ]
+}
