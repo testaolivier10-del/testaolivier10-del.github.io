@@ -1737,6 +1737,180 @@
    "substrates"
   ]
  },
- "concepts": [],
+ "concepts": [
+  {
+   "id": "atom",
+   "term": "atom",
+   "aliases": [],
+   "taughtIn": "matter-classification",
+   "dependsOn": []
+  },
+  {
+   "id": "molecule",
+   "term": "molecule",
+   "aliases": [],
+   "taughtIn": "matter-classification",
+   "dependsOn": [
+    "atom"
+   ]
+  },
+  {
+   "id": "pure-substance",
+   "term": "pure substance",
+   "aliases": [],
+   "taughtIn": "matter-classification",
+   "dependsOn": []
+  },
+  {
+   "id": "element",
+   "term": "element",
+   "aliases": [],
+   "taughtIn": "matter-classification",
+   "dependsOn": [
+    "atom",
+    "pure-substance"
+   ]
+  },
+  {
+   "id": "compound",
+   "term": "compound",
+   "aliases": [],
+   "taughtIn": "matter-classification",
+   "dependsOn": [
+    "element"
+   ]
+  },
+  {
+   "id": "mixture",
+   "term": "mixture",
+   "aliases": [
+    "homogeneous mixture",
+    "heterogeneous mixture"
+   ],
+   "taughtIn": "matter-classification",
+   "dependsOn": [
+    "pure-substance"
+   ]
+  },
+  {
+   "id": "physical-change",
+   "term": "physical change",
+   "aliases": [
+    "physical property"
+   ],
+   "taughtIn": "matter-classification",
+   "dependsOn": []
+  },
+  {
+   "id": "chemical-change",
+   "term": "chemical change",
+   "aliases": [
+    "chemical property",
+    "chemical reaction"
+   ],
+   "taughtIn": "matter-classification",
+   "dependsOn": [
+    "pure-substance"
+   ]
+  },
+  {
+   "id": "chemical-equation",
+   "term": "chemical equation",
+   "aliases": [
+    "chemical equations"
+   ],
+   "taughtIn": "balancing-equations",
+   "dependsOn": []
+  },
+  {
+   "id": "reactant",
+   "term": "reactant",
+   "aliases": [
+    "reactants"
+   ],
+   "taughtIn": "balancing-equations",
+   "dependsOn": []
+  },
+  {
+   "id": "coefficient",
+   "term": "coefficient",
+   "aliases": [
+    "coefficients"
+   ],
+   "taughtIn": "balancing-equations",
+   "dependsOn": []
+  },
+  {
+   "id": "balanced-equation",
+   "term": "balanced equation",
+   "aliases": [
+    "balanced equations",
+    "balanced chemical equation"
+   ],
+   "taughtIn": "balancing-equations",
+   "dependsOn": []
+  },
+  {
+   "id": "state-symbol",
+   "term": "state symbol",
+   "aliases": [
+    "state symbols"
+   ],
+   "taughtIn": "balancing-equations",
+   "dependsOn": []
+  },
+  {
+   "id": "system-surroundings",
+   "term": "system and surroundings",
+   "aliases": [
+    "the surroundings"
+   ],
+   "taughtIn": "energy-heat-work",
+   "dependsOn": []
+  },
+  {
+   "id": "internal-energy",
+   "term": "internal energy",
+   "aliases": [],
+   "taughtIn": "energy-heat-work",
+   "dependsOn": [
+    "system-surroundings"
+   ]
+  },
+  {
+   "id": "first-law-thermodynamics",
+   "term": "first law of thermodynamics",
+   "aliases": [
+    "first law"
+   ],
+   "taughtIn": "energy-heat-work",
+   "dependsOn": [
+    "internal-energy"
+   ]
+  },
+  {
+   "id": "pressure-volume-work",
+   "term": "pressure-volume work",
+   "aliases": [
+    "PV work",
+    "expansion work"
+   ],
+   "taughtIn": "energy-heat-work",
+   "dependsOn": [
+    "system-surroundings"
+   ]
+  },
+  {
+   "id": "state-function",
+   "term": "state function",
+   "aliases": [
+    "state functions"
+   ],
+   "taughtIn": "energy-heat-work",
+   "dependsOn": [
+    "internal-energy"
+   ]
+  }
+ ],
  "circularDependencies": []
 }

@@ -1,0 +1,664 @@
+{
+ "stimuli": {
+  "matter-classification-s1": {
+   "kind": "quantitative",
+   "title": "A scoop from a salt flat",
+   "text": "A geologist brings back 25.00 g of dry, gritty white solid from a desert salt flat. The sample is stirred in warm water, and the cloudy liquid is poured through filter paper. The paper and the clear liquid are then dried separately.",
+   "invented": true,
+   "table": {
+    "caption": "What was recovered (invented data for practice)",
+    "cols": [
+     "Portion",
+     "Mass after drying (g)"
+    ],
+    "rows": [
+     [
+      "Solid left on the paper",
+      "4.35"
+     ],
+     [
+      "White crystals left when the liquid dried",
+      "20.50"
+     ]
+    ]
+   }
+  },
+  "matter-classification-s2": {
+   "kind": "quantitative",
+   "title": "Three clear liquids",
+   "text": "Each clear, colorless liquid is boiled gently in an open dish. The temperature is read when boiling starts and again when half of the liquid is gone.",
+   "invented": true,
+   "table": {
+    "caption": "Boiling three liquids (invented data for practice)",
+    "cols": [
+     "Liquid",
+     "Start of boiling (°C)",
+     "Half gone (°C)",
+     "Left in the dry dish"
+    ],
+    "rows": [
+     [
+      "X",
+      "82.3",
+      "82.3",
+      "Nothing"
+     ],
+     [
+      "Y",
+      "100.9",
+      "102.1",
+      "White crust"
+     ],
+     [
+      "Z",
+      "78.6",
+      "85.4",
+      "Nothing"
+     ]
+    ]
+   }
+  },
+  "matter-classification-s3": {
+   "kind": "visual",
+   "title": "A gas through a cold trap",
+   "text": "A gas flows through a tube cooled far below 0 °C. The boxes show a small part of the gas before and after the tube. Each circle is one atom, and touching circles are joined.",
+   "invented": true,
+   "figure": "matter-classification-cold-trap"
+  }
+ },
+ "items": [
+  {
+   "id": "gch-matter-classification-1",
+   "unit": "matter-measurement",
+   "topic": "matter-classification",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes a sample of matter a compound?",
+   "options": [
+    "It is made of two or more substances in any amounts",
+    "It is made of two or more elements joined in a fixed ratio",
+    "It is made of atoms of a single kind, joined together in pairs",
+    "It is made of particles too small to be seen"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Elements are joined in a compound. They are not just mixed.",
+    "options": [
+     "That is a mixture. Its amounts can be changed freely.",
+     "Right: the fixed ratio is what makes a compound one pure substance.",
+     "One kind of atom means an element, even when the atoms are paired.",
+     "That is true of every kind of matter."
+    ]
+   }
+  },
+  {
+   "id": "gch-matter-classification-2",
+   "unit": "matter-measurement",
+   "topic": "matter-classification",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Before any water was added, what kind of matter was the scoop?",
+   "stimulus": "matter-classification-s1",
+   "options": [
+    "An element, because it was one white solid",
+    "A compound, because it held more than one substance",
+    "A homogeneous mixture, because it was dry",
+    "A heterogeneous mixture of at least two solids"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Water pulled out one part and left the other behind. That works only if the parts were separate substances to begin with.",
+    "options": [
+     "Color says little. Two different solids came out of it.",
+     "A compound is one substance. This held at least two that were never joined.",
+     "Being dry does not make it uniform. The word gritty tells you it was not.",
+     "Right: the gritty texture and the two portions both show it."
+    ]
+   }
+  },
+  {
+   "id": "gch-matter-classification-3",
+   "unit": "matter-measurement",
+   "topic": "matter-classification",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the original scoop dissolved and was recovered as crystals?",
+   "stimulus": "matter-classification-s1",
+   "why": {
+    "correct": "$\\frac{20.50\\ \\text{g}}{25.00\\ \\text{g}} \\times 100\\% = 82.0\\%$"
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      20.5,
+      25
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        20.5,
+        24.85
+       ]
+      },
+      "why": "You divided by the mass recovered. The question asks about the original 25.00 g."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        4.35,
+        25
+       ]
+      },
+      "why": "That is the part that stayed on the paper."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-matter-classification-4",
+   "unit": "matter-measurement",
+   "topic": "matter-classification",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The two portions do not add up to 25.00 g. How many grams are missing?",
+   "stimulus": "matter-classification-s1",
+   "why": {
+    "correct": "$25.00 - (4.35 + 20.50) = 0.15$ g. Matter does not vanish, so a little was left behind on the beaker, the funnel or the spoon."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      25,
+      {
+       "fn": "add",
+       "args": [
+        4.35,
+        20.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "askUnit": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        25,
+        20.5
+       ]
+      },
+      "why": "You left out the solid on the paper. Add both portions first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-matter-classification-5",
+   "unit": "matter-measurement",
+   "topic": "matter-classification",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The dried crystals are dissolved in fresh water and dried again. The new crystals look and taste the same as before. What does this show?",
+   "stimulus": "matter-classification-s1",
+   "options": [
+    "Dissolving was a physical change",
+    "The crystals are a single element",
+    "Dissolving made a new substance",
+    "The water became part of the crystals"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Getting the starting substance back by drying is good evidence that it was there the whole time.",
+    "options": [
+     "Right: the same substance came back when the water left.",
+     "Coming back unchanged says nothing about how many elements are inside. Compounds do this too.",
+     "A new substance would not turn back into the old one just because the water left.",
+     "The water evaporated. Nothing suggests that it stayed."
+    ]
+   }
+  },
+  {
+   "id": "gch-matter-classification-6",
+   "unit": "matter-measurement",
+   "topic": "matter-classification",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which liquid behaves like a pure substance?",
+   "stimulus": "matter-classification-s2",
+   "options": [
+    "Liquid X",
+    "Liquid Y",
+    "Liquid Z",
+    "Liquids X and Z"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A pure substance has one fixed set of properties, and its boiling temperature is one of them.",
+    "options": [
+     "Right: one steady boiling temperature and nothing left behind.",
+     "Its temperature climbs and it leaves a crust, so it held at least two substances.",
+     "It leaves nothing, but its boiling temperature climbs by almost 7 degrees.",
+     "An empty dish is not enough. The temperature of Z rises as it boils."
+    ]
+   }
+  },
+  {
+   "id": "gch-matter-classification-7",
+   "unit": "matter-measurement",
+   "topic": "matter-classification",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Liquid Z leaves nothing in the dish, yet its boiling temperature rises. What is the best explanation?",
+   "stimulus": "matter-classification-s2",
+   "options": [
+    "It is a compound that broke apart into its elements",
+    "It is a pure liquid that was heated too strongly",
+    "It is a mixture of two liquids that both boil away",
+    "It holds a dissolved solid, like liquid Y does"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The composition of the liquid changes as it boils, and the boiling temperature changes with it.",
+    "options": [
+     "Gentle boiling rarely does that, and a compound that broke apart would not simply give a rising boiling temperature.",
+     "A pure liquid at a steady pressure keeps the same temperature while it boils, even on a hotter burner.",
+     "Right: the one that boils more easily leaves faster, so what remains is richer in the other.",
+     "A dissolved solid would be left in the dish."
+    ]
+   }
+  },
+  {
+   "id": "gch-matter-classification-8",
+   "unit": "matter-measurement",
+   "topic": "matter-classification",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Before boiling, liquid Y looked perfectly clear. How were its particles arranged?",
+   "stimulus": "matter-classification-s2",
+   "options": [
+    "The solid was in grains too small to see, settled at the bottom",
+    "The particles of the solid were spread evenly among the particles of the liquid",
+    "The particles of the solid had turned into particles of the liquid",
+    "The solid and the liquid had joined in a fixed ratio to form a compound"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Clear does not mean pure. It means that nothing in it is large enough to scatter light.",
+    "options": [
+     "Settled grains would make it uneven, and it would look cloudy when stirred.",
+     "Right: that is a homogeneous mixture, and it is why the liquid looks clear.",
+     "Then no crust could come back when the liquid dried.",
+     "A compound would not split again just from drying, and its boiling temperature would hold steady."
+    ]
+   }
+  },
+  {
+   "id": "gch-matter-classification-9",
+   "unit": "matter-measurement",
+   "topic": "matter-classification",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many molecules made of two or more atoms are in the box before the trap?",
+   "stimulus": "matter-classification-s3",
+   "why": {
+    "correct": "Four pairs of blue atoms and three bent molecules of red and white atoms: 7 molecules. The two single circles are lone atoms."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      4,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "You counted the two lone atoms as well. A molecule has at least two atoms joined."
+     },
+     {
+      "value": 17,
+      "why": "That counts the atoms inside the molecules. Count each joined group once."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-matter-classification-10",
+   "unit": "matter-measurement",
+   "topic": "matter-classification",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the gas after the trap?",
+   "stimulus": "matter-classification-s3",
+   "options": [
+    "A compound of two elements",
+    "A single element",
+    "A mixture of two compounds",
+    "A mixture of two elements"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ask two things of a picture. Are all the particles alike? Does one particle hold more than one kind of atom?",
+    "options": [
+     "The two kinds of atom are not joined to each other in the picture.",
+     "There are two kinds of atom in the box.",
+     "Neither particle left in the box contains two kinds of atom.",
+     "Right: blue pairs are one element, and the lone pink atoms are another."
+    ]
+   }
+  },
+  {
+   "id": "gch-matter-classification-11",
+   "unit": "matter-measurement",
+   "topic": "matter-classification",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What happened to the red and white molecules in the tube?",
+   "stimulus": "matter-classification-s3",
+   "options": [
+    "They split into their elements, which were held back",
+    "They condensed or froze onto the cold wall",
+    "They reacted with the blue molecules to make a new gas",
+    "They were destroyed by the low temperature"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Separating a mixture uses a physical property that differs between its parts. Here it is the temperature at which each one condenses.",
+    "options": [
+     "No red or white atoms appear on their own anywhere, and cooling does not usually split a molecule.",
+     "Right: a change of state removes them from the gas and leaves each molecule whole.",
+     "All four blue pairs came through unchanged.",
+     "Atoms are not destroyed by cooling. The molecules are still in the tube as ice."
+    ]
+   }
+  },
+  {
+   "id": "gch-matter-classification-12",
+   "unit": "matter-measurement",
+   "topic": "matter-classification",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which observation is the strongest evidence of a chemical change?",
+   "options": [
+    "A block of wax softens and spreads out in a warm pan",
+    "A drop of food coloring spreads through a glass of water",
+    "Two clear, cool liquids are mixed, and a yellow solid settles out",
+    "A cold can of soda becomes wet on the outside"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Look for a new substance. A new state or shape is not enough.",
+    "options": [
+     "Melting. It is still wax and hardens again on cooling.",
+     "Mixing. The color spreads out, but no new substance forms.",
+     "Right: a solid with a new color appeared, and neither liquid contained it.",
+     "Water vapor from the air condensed on the can."
+    ]
+   }
+  },
+  {
+   "id": "gch-matter-classification-13",
+   "unit": "matter-measurement",
+   "topic": "matter-classification",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are pure substances? Select all that apply.",
+   "options": [
+    "Brass, a metal made by melting copper and zinc together",
+    "Dry ice, which is solid carbon dioxide",
+    "The helium inside a new party balloon, taken as 100% helium",
+    "Filtered apple juice with no solids in it",
+    "Tap water that looks clear"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Ask whether the amounts of the parts could be changed. If so, it is a mixture.",
+    "options": [
+     "Not pure: it is a homogeneous mixture, and different brasses have different amounts of zinc.",
+     "Pure: one compound, in its solid state.",
+     "Pure: a single element.",
+     "Not pure: clear juice is still water with sugars, acids and more.",
+     "Not pure: it carries dissolved minerals and gases."
+    ]
+   }
+  },
+  {
+   "id": "gch-matter-classification-14",
+   "unit": "matter-measurement",
+   "topic": "matter-classification",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Sodium is a soft metal that reacts violently with water. Chlorine is a poisonous green gas. Sodium chloride is table salt. What does this show about compounds?",
+   "options": [
+    "A compound has its own properties, unlike those of its elements",
+    "A compound has the average of the properties of its elements",
+    "A compound keeps the properties of the more common element",
+    "A compound is a mixture whose parts have become hard to see"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is the sharpest difference between a compound and a mixture of the same elements.",
+    "options": [
+     "Right: joining atoms makes a new substance.",
+     "An average of the two would be neither edible nor a white crystal.",
+     "Salt behaves like neither of them.",
+     "The parts of a mixture keep their own properties. Here they did not."
+    ]
+   }
+  },
+  {
+   "id": "gch-matter-classification-15",
+   "unit": "matter-measurement",
+   "topic": "matter-classification",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A student heats a red powder in a sealed glass tube. A silvery liquid collects on the glass, and a colorless gas is given off. Neither can be broken down further by heat or by any chemical reaction. Complete the statement.",
+   "why": {
+    "correct": "A pure substance that can be split into simpler ones is a compound. One that cannot is an element. (The powder in this classic experiment is mercury oxide.)"
+   },
+   "specific": {
+    "frame": "The red powder is ___. The heating was a ___ change. The silvery liquid is ___.",
+    "slots": {
+     "a": {
+      "label": "Red powder",
+      "options": [
+       "a compound",
+       "an element"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "An element could not give two different simpler substances."
+      }
+     },
+     "b": {
+      "label": "Kind of change",
+      "options": [
+       "chemical",
+       "physical"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "New substances with new properties appeared."
+      }
+     },
+     "c": {
+      "label": "Silvery liquid",
+      "options": [
+       "an element",
+       "a compound",
+       "a mixture"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A compound could be broken down further by some reaction.",
+       "2": "A mixture could be separated into its parts."
+      }
+     }
+    },
+    "model": "The red powder is a compound. The heating was a chemical change. The silvery liquid is an element."
+   }
+  },
+  {
+   "id": "gch-matter-classification-16",
+   "unit": "matter-measurement",
+   "topic": "matter-classification",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A candle burns on a plate. Which of these is a chemical change? Select all that apply.",
+   "options": [
+    "Wax near the flame melts into a pool",
+    "Liquid wax climbs up the wick",
+    "Wax vapor and oxygen turn into carbon dioxide and water",
+    "Drips of wax harden on the plate"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "One everyday event often holds several changes. Judge each step on its own.",
+    "options": [
+     "Physical: solid wax becomes liquid wax.",
+     "Physical: the wax moves, and it is still wax.",
+     "Chemical: the atoms are rearranged into new substances.",
+     "Physical: liquid wax becomes solid wax again."
+    ]
+   }
+  },
+  {
+   "id": "gch-matter-classification-17",
+   "unit": "matter-measurement",
+   "topic": "matter-classification",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A 40.0 g piece of bronze is made of copper and tin only. It contains 35.2 g of copper. A sculptor melts it with 10.0 g of extra tin. What percent of the new bronze is tin?",
+   "why": {
+    "correct": "Tin at first: $40.0 - 35.2 = 4.8$ g. After adding: $4.8 + 10.0 = 14.8$ g in $50.0$ g of metal, so $\\frac{14.8}{50.0} \\times 100\\% = 29.6\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          40,
+          35.2
+         ]
+        },
+        10
+       ]
+      },
+      50
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        10,
+        50
+       ]
+      },
+      "why": "You left out the tin that was already in the bronze, 4.8 g."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        14.8,
+        40
+       ]
+      },
+      "why": "The extra tin also adds to the total mass, which is now 50.0 g."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-matter-classification-18",
+   "unit": "matter-measurement",
+   "topic": "matter-classification",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the bronze problem tell you about bronze?",
+   "options": [
+    "It is an element, because it looks the same throughout",
+    "It is a compound, because it holds two elements",
+    "It is a heterogeneous mixture, because tin was added to it later on",
+    "It is a mixture, because its composition can be changed"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Variable composition is the test that separates mixtures from compounds.",
+    "options": [
+     "It contains two elements, so it cannot be one.",
+     "Two elements are not enough. A compound needs them joined in one fixed ratio.",
+     "Once melted together the metal is uniform.",
+     "Right: 12% tin and 29.6% tin are both bronze. A compound would not allow that."
+    ]
+   }
+  }
+ ]
+}
