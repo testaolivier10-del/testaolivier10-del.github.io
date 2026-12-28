@@ -1,0 +1,733 @@
+{
+ "stimuli": {
+  "reproductive-isolation-s1": {
+   "kind": "quantitative",
+   "title": "Two monkeyflowers",
+   "text": "In California, <i>Mimulus lewisii</i> has pink flowers visited by bees and grows high in the mountains. <i>M. cardinalis</i> has red flowers visited by hummingbirds and grows lower down. Researchers measured each barrier by itself. A strength of 0 means no barrier and 1 a complete one. The values are for <i>M. cardinalis</i> as the mother.",
+   "source": "J. Ramsey, H. D. Bradshaw and D. W. Schemske, Evolution, 2003",
+   "table": {
+    "caption": "Barriers between two monkeyflowers",
+    "cols": [
+     "Barrier, in the order in which it acts",
+     "Strength"
+    ],
+    "rows": [
+     [
+      "Different places",
+      "0.587"
+     ],
+     [
+      "Different pollinators",
+      "0.976"
+     ],
+     [
+      "Own pollen fertilizes better",
+      "0.958"
+     ],
+     [
+      "Hybrid seeds germinate less well",
+      "0.047"
+     ]
+    ]
+   }
+  },
+  "reproductive-isolation-s2": {
+   "kind": "quantitative",
+   "title": "Eggs and sperm in the sea",
+   "text": "Two sea urchins live on the same reef and release eggs and sperm into the water on the same nights. Researchers mixed eggs and sperm in dishes.",
+   "invented": true,
+   "table": {
+    "caption": "Fertilization in dishes (invented data for practice)",
+    "cols": [
+     "Eggs",
+     "Sperm of species 1",
+     "Sperm of species 2"
+    ],
+    "rows": [
+     [
+      "Species 1",
+      "94% fertilized",
+      "3% fertilized"
+     ],
+     [
+      "Species 2",
+      "22% fertilized",
+      "90% fertilized"
+     ]
+    ]
+   }
+  },
+  "reproductive-isolation-s3": {
+   "kind": "quantitative",
+   "title": "Moths after dark",
+   "text": "Two moths live in the same meadow, and females of both give off the same scent to attract males. The table gives the share of matings of each kind in each part of the night.",
+   "invented": true,
+   "table": {
+    "caption": "When two moths mate (invented data for practice)",
+    "cols": [
+     "Hours",
+     "Species 1",
+     "Species 2"
+    ],
+    "rows": [
+     [
+      "20 to 22",
+      "0.70",
+      "0.00"
+     ],
+     [
+      "22 to 24",
+      "0.25",
+      "0.10"
+     ],
+     [
+      "24 to 2",
+      "0.05",
+      "0.60"
+     ],
+     [
+      "2 to 4",
+      "0.00",
+      "0.30"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-reproductive-isolation-1",
+   "unit": "speciation",
+   "topic": "reproductive-isolation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The first barrier stops 0.587 of all possible gene flow. The second acts on what is left. What share of all gene flow does the second barrier stop?",
+   "stimulus": "reproductive-isolation-s1",
+   "why": {
+    "correct": "Left after the first: $1 - 0.587 = 0.413$. The second stops $0.976 \\times 0.413 = 0.403$ of the total."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.976,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        0.587
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "value": 0.976,
+      "why": "That is its strength on what reaches it. Only 0.413 of the flow does."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.976,
+        0.587
+       ]
+      },
+      "why": "You took the part that was already stopped. Use what is left, 1 − 0.587."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-reproductive-isolation-2",
+   "unit": "speciation",
+   "topic": "reproductive-isolation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What share of all gene flow is left after the first two barriers?",
+   "stimulus": "reproductive-isolation-s1",
+   "why": {
+    "correct": "Multiply what each lets through: $0.413 \\times 0.024 = 0.0099$, about 1%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        0.587
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        0.976
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.0002,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1,
+        0.782
+       ]
+      },
+      "why": "You averaged the two strengths. Multiply what each barrier lets through."
+     },
+     {
+      "value": 0.024,
+      "why": "That is what the second one lets through of what reaches it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-reproductive-isolation-3",
+   "unit": "speciation",
+   "topic": "reproductive-isolation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the total isolation after the first three barriers?",
+   "stimulus": "reproductive-isolation-s1",
+   "why": {
+    "correct": "Left over: $0.413 \\times 0.024 \\times 0.042 = 0.00042$. The total isolation is $1 - 0.00042 = 0.9996$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1,
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          1,
+          0.587
+         ]
+        },
+        {
+         "fn": "sub",
+         "args": [
+          1,
+          0.976
+         ]
+        },
+        {
+         "fn": "sub",
+         "args": [
+          1,
+          0.958
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.0002,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          0.587,
+          0.976,
+          0.958
+         ]
+        },
+        3
+       ]
+      },
+      "why": "Strengths are not averaged. Multiply the shares that get through."
+     },
+     {
+      "value": 0.958,
+      "why": "That is the strength of the third barrier by itself."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-reproductive-isolation-4",
+   "unit": "speciation",
+   "topic": "reproductive-isolation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Own pollen is a strong barrier (0.958), yet it adds less than 1% of the total isolation. Why?",
+   "stimulus": "reproductive-isolation-s1",
+   "options": [
+    "Its strength was measured in a greenhouse and not in the wild",
+    "Hardly any gene flow is left by the time it acts",
+    "Pollen is not involved when bees and birds visit flowers",
+    "A strength of 0.958 is lower than that of pollinators"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The order in which barriers act decides how much each one adds.",
+    "options": [
+     "Its strength is high. The point is what remains for it to stop.",
+     "Right: about 1% gets past places and pollinators. A late barrier can stop only what reaches it.",
+     "Pollen is exactly what they carry.",
+     "The strengths are almost the same, and the contributions are not."
+    ]
+   }
+  },
+  {
+   "id": "evo-reproductive-isolation-5",
+   "unit": "speciation",
+   "topic": "reproductive-isolation",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which kind of barrier do the dishes show?",
+   "stimulus": "reproductive-isolation-s2",
+   "options": [
+    "Gametic isolation",
+    "Temporal isolation",
+    "Behavioral isolation",
+    "Hybrid sterility"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In many urchins a protein on the sperm has to fit the coat of the egg.",
+    "options": [
+     "Right: sperm and eggs meet, and most crosses between species fail at that step.",
+     "They spawn on the same nights.",
+     "In a dish, no courtship is involved.",
+     "No hybrid has been formed at this step."
+    ]
+   }
+  },
+  {
+   "id": "evo-reproductive-isolation-6",
+   "unit": "speciation",
+   "topic": "reproductive-isolation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Measure the strength of the barrier as $1 - \\frac{\\text{between species}}{\\text{within species}}$, for eggs of species 2.",
+   "stimulus": "reproductive-isolation-s2",
+   "why": {
+    "correct": "$1 - \\frac{22}{90} = 1 - 0.244 = 0.76$. For eggs of species 1 it is $1 - \\frac{3}{94} = 0.97$. Barriers often differ with the direction of the cross."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1,
+      {
+       "fn": "div",
+       "args": [
+        22,
+        90
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        22,
+        90
+       ]
+      },
+      "why": "That is the share that gets through. Subtract it from 1."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          3,
+          94
+         ]
+        }
+       ]
+      },
+      "why": "That is for the eggs of species 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-reproductive-isolation-7",
+   "unit": "speciation",
+   "topic": "reproductive-isolation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In the sea, eggs meet sperm of both species at once. How should the dishes be changed to copy this?",
+   "stimulus": "reproductive-isolation-s2",
+   "options": [
+    "Add sperm of one kind first, and those of the other kind on the next day",
+    "Use more eggs per dish with sperm of one species at a time",
+    "Add both kinds of sperm together, and find the father of each larva by DNA",
+    "Use sperm of a third species that lives on another reef"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A test without competition can miss a barrier.",
+    "options": [
+     "In the sea both arrive together.",
+     "That still gives the eggs no choice.",
+     "Right: with a choice, own sperm often win even more clearly.",
+     "That does not copy this reef."
+    ]
+   }
+  },
+  {
+   "id": "evo-reproductive-isolation-8",
+   "unit": "speciation",
+   "topic": "reproductive-isolation",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What keeps the two moths apart, as far as the table shows?",
+   "stimulus": "reproductive-isolation-s3",
+   "options": [
+    "The scent that the females give off",
+    "The time of night at which they mate",
+    "The place in which they live",
+    "The fate of their hybrids"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Time can separate species within a single night.",
+    "options": [
+     "It is the same in both.",
+     "Right: this is temporal isolation. Most matings of species 1 are over before species 2 starts.",
+     "They share the meadow.",
+     "The table says nothing about hybrids."
+    ]
+   }
+  },
+  {
+   "id": "evo-reproductive-isolation-9",
+   "unit": "speciation",
+   "topic": "reproductive-isolation",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "The overlap of two schedules is the sum of the smaller share in each part of the night. What is it here?",
+   "stimulus": "reproductive-isolation-s3",
+   "why": {
+    "correct": "The smaller shares are 0, 0.10, 0.05 and 0. The overlap is 0.15."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      0,
+      0.1,
+      0.05,
+      0
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        0.35,
+        0.65
+       ]
+      },
+      "why": "You added both shares in the shared hours. Take the smaller one in each row."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.25,
+        0.1
+       ]
+      },
+      "why": "You multiplied two shares. The overlap adds the smaller one of each row."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-reproductive-isolation-10",
+   "unit": "speciation",
+   "topic": "reproductive-isolation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Street lights make species 1 start two hours later. What is the likely result?",
+   "stimulus": "reproductive-isolation-s3",
+   "options": [
+    "Less overlap, since the two species now avoid the lights",
+    "No change, since the scent of the females is the same",
+    "A new barrier, since the hours of mating have changed",
+    "More overlap, and more matings between the two species"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Barriers that depend on conditions can break down when conditions change.",
+    "options": [
+     "The shift brings species 1 closer to the hours of species 2.",
+     "The same scent is why time matters so much here.",
+     "A barrier has been weakened.",
+     "Right: with the shift, 0.70 of the matings of species 1 fall at 22 to 24 and 0.25 at 24 to 2. The scent does not stop mixed pairs."
+    ]
+   }
+  },
+  {
+   "id": "evo-reproductive-isolation-11",
+   "unit": "speciation",
+   "topic": "reproductive-isolation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which of these is a postzygotic barrier?",
+   "options": [
+    "Males sing a song that females of the other species ignore",
+    "Pollen of one species does not grow on the stigma of the other",
+    "Hybrids grow up healthy and make no working gametes",
+    "One species breeds in ponds and the other in streams"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ask whether a zygote exists when the barrier acts.",
+    "options": [
+     "That acts before mating.",
+     "That acts before a zygote forms.",
+     "Right: a zygote has formed, and the failure comes later.",
+     "That keeps them from meeting."
+    ]
+   }
+  },
+  {
+   "id": "evo-reproductive-isolation-12",
+   "unit": "speciation",
+   "topic": "reproductive-isolation",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two rice lines give healthy, fertile hybrids. When the hybrids are crossed with each other, many of the plants are weak or sterile. What is this?",
+   "options": [
+    "Hybrid breakdown",
+    "Hybrid inviability",
+    "Hybrid sterility",
+    "Gametic isolation"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "New combinations of alleles appear in the second generation.",
+    "options": [
+     "Right: the trouble shows in the second generation, when genes of the two lines are shuffled.",
+     "The first hybrids live and grow well.",
+     "The first hybrids are fertile.",
+     "The gametes work together well enough to give hybrids."
+    ]
+   }
+  },
+  {
+   "id": "evo-reproductive-isolation-13",
+   "unit": "speciation",
+   "topic": "reproductive-isolation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cross within a species of killifish gives 120 young, of which 90% live. A cross with another species gives 120 young, of which 27% live. What is the strength of this barrier, as $1 - \\frac{\\text{hybrid}}{\\text{own}}$?",
+   "why": {
+    "correct": "$1 - \\frac{0.27}{0.90} = 1 - 0.30 = 0.70$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1,
+      {
+       "fn": "div",
+       "args": [
+        0.27,
+        0.9
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.73,
+      "why": "That is the share of hybrids that die. Some young of the same species die too, so divide by 0.90."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-reproductive-isolation-14",
+   "unit": "speciation",
+   "topic": "reproductive-isolation",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two lizards are separated by habitat with a strength of 0.70 and by courtship with a strength of 0.90. Write the setup for the share of gene flow that is left. Then give the number.",
+   "why": {
+    "correct": "Habitat lets 0.30 through and courtship 0.10 of that: $0.30 \\times 0.10 = 0.03$. The total isolation is 0.97."
+   },
+   "setup": {
+    "answer": "(1 - 0.70) * (1 - 0.90)",
+    "mistakes": [
+     {
+      "expr": "1 - 0.70 * 0.90",
+      "why": "You multiplied what is stopped. Multiply what gets through."
+     },
+     {
+      "expr": "(1 - 0.70) + (1 - 0.90)",
+      "why": "The barriers act one after the other, so multiply the shares."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         1,
+         0.7
+        ]
+       },
+       {
+        "fn": "sub",
+        "args": [
+         1,
+         0.9
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.001
+    }
+   }
+  },
+  {
+   "id": "evo-reproductive-isolation-15",
+   "unit": "speciation",
+   "topic": "reproductive-isolation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You suspect that song keeps two grasshoppers apart. Which test isolates the role of song?",
+   "options": [
+    "Offer females live males of both kinds in one cage",
+    "Compare the songs of the two kinds with a computer",
+    "Cross the two kinds and listen to the songs of the hybrids",
+    "Offer females recorded songs of both kinds from two speakers"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Then add a test with silenced males to see what is left without song.",
+    "options": [
+     "The males also differ in scent, size and movement.",
+     "A difference in song does not show that females use it.",
+     "That tells you about inheritance and not about choice.",
+     "Right: song is the one difference between the speakers."
+    ]
+   }
+  },
+  {
+   "id": "evo-reproductive-isolation-16",
+   "unit": "speciation",
+   "topic": "reproductive-isolation",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In Lake Victoria, females of two cichlid fishes choose males by color, blue or red. Hybrids are healthy and fertile. Farms and towns have made parts of the lake cloudy. Which predictions are sound? Select all that apply.",
+   "options": [
+    "In cloudy water, more females mate with males of the other kind",
+    "In cloudy water, the two kinds may merge into one",
+    "In clear water, the hybrids are sterile",
+    "In clear water, males of both kinds become blue"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "A single barrier that depends on the surroundings is fragile.",
+    "options": [
+     "Right: they cannot see the colors well. This is what Ole Seehausen and colleagues reported in 1997.",
+     "Right: no other strong barrier holds them apart.",
+     "Not right: the hybrids are fertile, and water does not change that.",
+     "Not right: color choice in clear water keeps the kinds apart."
+    ]
+   }
+  },
+  {
+   "id": "evo-reproductive-isolation-17",
+   "unit": "speciation",
+   "topic": "reproductive-isolation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Many pairs of closely related species have strong prezygotic barriers and healthy, fertile hybrids in the laboratory. What does this suggest about how they became isolated?",
+   "options": [
+    "Barriers in hybrids came first in these pairs",
+    "Barriers to mating came first in these pairs",
+    "The pairs are not species, since hybrids are fertile",
+    "The pairs will merge as soon as they meet in nature"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "To find what caused a split, look at barriers that exist early.",
+    "options": [
+     "Then hybrids would be weak or sterile now.",
+     "Right: if hybrids still do well, postzygotic barriers have not caused the split.",
+     "What counts is how much they mix in nature.",
+     "Many live side by side and stay apart by choice of mate."
+    ]
+   }
+  }
+ ]
+}
