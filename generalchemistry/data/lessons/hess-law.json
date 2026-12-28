@@ -1,0 +1,71 @@
+{
+ "topic": "hess-law",
+ "hook": "Nobody can burn carbon so carefully that it forms pure carbon monoxide and nothing else. Yet the heat of that reaction is printed in every table. It was found with subtraction.",
+ "prereq": [
+  {
+   "q": "A<sub>2</sub> + B<sub>2</sub> → 2AB has Δ<i>H</i> = +40 kJ. What is Δ<i>H</i> for 2AB → A<sub>2</sub> + B<sub>2</sub>?",
+   "options": [
+    "−40 kJ",
+    "+40 kJ",
+    "+20 kJ"
+   ],
+   "correct": 0,
+   "why": "Reversing an equation changes the sign of Δ<i>H</i>.",
+   "review": "enthalpy-reactions"
+  },
+  {
+   "q": "Which of these is a state function?",
+   "options": [
+    "Enthalpy",
+    "Heat",
+    "Work"
+   ],
+   "correct": 0,
+   "why": "It depends only on the start and end states, so any route between them gives the same change.",
+   "review": "energy-heat-work"
+  }
+ ],
+ "figure": {
+  "figure": "hess-law-routes",
+  "caption": "Carbon can go to carbon dioxide in one step or in two."
+ },
+ "chain": [
+  {
+   "cause": "Enthalpy depends only on the start and the end",
+   "effect": "every route between them has the same total Δ<i>H</i>"
+  },
+  {
+   "cause": "You reverse an equation",
+   "effect": "its Δ<i>H</i> changes sign"
+  },
+  {
+   "cause": "You multiply an equation",
+   "effect": "its Δ<i>H</i> is multiplied by the same number"
+  },
+  {
+   "cause": "The equations add up to the target",
+   "effect": "their Δ<i>H</i> values add up to the answer"
+  }
+ ],
+ "ideas": [
+  "<b>Hess's law:</b> add equations, add their Δ<i>H</i> values.",
+  "Start with a substance that appears in only one known equation. Put it on the right side in the right amount.",
+  "Reverse: flip the sign. Multiply: multiply Δ<i>H</i>. Do both to the whole equation.",
+  "Check that everything not in the target cancels, states included."
+ ],
+ "misconception": {
+  "wrong": "The steps must be the way the reaction really happens.",
+  "right": "The steps are bookkeeping. They need only add up to the target equation."
+ },
+ "check": [
+  "gch-hess-law-1",
+  "gch-hess-law-3",
+  "gch-hess-law-4",
+  "gch-hess-law-9",
+  "gch-hess-law-10",
+  "gch-hess-law-11",
+  "gch-hess-law-13",
+  "gch-hess-law-16"
+ ],
+ "summary": "Enthalpy does not care about the route. Flip and scale the equations you know until they add up to the one you want, do the same to each Δ<i>H</i>, and add."
+}

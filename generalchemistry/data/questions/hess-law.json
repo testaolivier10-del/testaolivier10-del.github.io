@@ -1,0 +1,793 @@
+{
+ "stimuli": {
+  "hess-law-s1": {
+   "kind": "quantitative",
+   "title": "Getting zinc from its ore",
+   "text": "Zinc sulfide ore becomes zinc metal in steps. The first step burns off the sulfur. Carbon monoxide then takes the oxygen away.",
+   "source": "Calculated from standard thermodynamic tables (25 °C)",
+   "table": {
+    "caption": "Three steps",
+    "cols": [
+     "Step",
+     "Thermochemical equation",
+     "Δ<i>H</i> (kJ)"
+    ],
+    "rows": [
+     [
+      "1",
+      "2ZnS(s) + 3O<sub>2</sub>(g) → 2ZnO(s) + 2SO<sub>2</sub>(g)",
+      "−882.6"
+     ],
+     [
+      "2",
+      "ZnO(s) + CO(g) → Zn(s) + CO<sub>2</sub>(g)",
+      "+67.5"
+     ],
+     [
+      "3",
+      "2C(s) + O<sub>2</sub>(g) → 2CO(g)",
+      "−221.0"
+     ]
+    ]
+   }
+  },
+  "hess-law-s2": {
+   "kind": "quantitative",
+   "title": "The road to sulfuric acid",
+   "text": "Most of the world's sulfuric acid is made from sulfur in three steps.",
+   "source": "Calculated from standard thermodynamic tables (25 °C)",
+   "table": {
+    "caption": "Three steps from sulfur to acid",
+    "cols": [
+     "Step",
+     "Thermochemical equation",
+     "Δ<i>H</i> (kJ)"
+    ],
+    "rows": [
+     [
+      "Burn",
+      "S(s) + O<sub>2</sub>(g) → SO<sub>2</sub>(g)",
+      "−296.8"
+     ],
+     [
+      "Oxidize",
+      "2SO<sub>2</sub>(g) + O<sub>2</sub>(g) → 2SO<sub>3</sub>(g)",
+      "−197.8"
+     ],
+     [
+      "Add water",
+      "SO<sub>3</sub>(g) + H<sub>2</sub>O(l) → H<sub>2</sub>SO<sub>4</sub>(l)",
+      "−132.5"
+     ]
+    ]
+   }
+  },
+  "hess-law-s3": {
+   "kind": "visual",
+   "title": "Levels on an enthalpy diagram",
+   "text": "The diagram shows four sets of substances that all contain the same atoms. Each level is measured from the elements.",
+   "invented": true,
+   "figure": "hess-law-levels"
+  }
+ },
+ "items": [
+  {
+   "id": "gch-hess-law-1",
+   "unit": "thermochemistry",
+   "topic": "hess-law",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is Δ<i>H</i>, in kJ, for burning 1 mol of ZnS: ZnS(s) + 3/2O<sub>2</sub>(g) → ZnO(s) + SO<sub>2</sub>(g)?",
+   "stimulus": "hess-law-s1",
+   "why": {
+    "correct": "Step 1 is written for 2 mol of ZnS. Halve the equation and halve its value: $\\frac{-882.6\\ \\text{kJ}}{2} = -441.3\\ \\text{kJ}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      -882.6,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "rel": 0.02,
+    "units": [
+     "kilojoules"
+    ],
+    "mistakes": [
+     {
+      "value": -882.6,
+      "why": "That is for 2 mol of ZnS. The equation in the question has 1 mol."
+     },
+     {
+      "value": 441.3,
+      "why": "The equation was halved, not reversed, so the sign stays negative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-hess-law-2",
+   "unit": "thermochemistry",
+   "topic": "hess-law",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is Δ<i>H</i>, in kJ, for Zn(s) + CO<sub>2</sub>(g) → ZnO(s) + CO(g)?",
+   "stimulus": "hess-law-s1",
+   "why": {
+    "correct": "This is step 2 written backward, so its sign flips: −67.5 kJ."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      -1,
+      67.5
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "rel": 0.02,
+    "units": [
+     "kilojoules"
+    ],
+    "mistakes": [
+     {
+      "value": 67.5,
+      "why": "The equation is reversed, so the sign has to change."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-hess-law-3",
+   "unit": "thermochemistry",
+   "topic": "hess-law",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is Δ<i>H</i>, in kJ, for ZnO(s) + C(s) + 1/2O<sub>2</sub>(g) → Zn(s) + CO<sub>2</sub>(g)?",
+   "stimulus": "hess-law-s1",
+   "why": {
+    "correct": "Add step 2 and half of step 3. The CO made in one is used in the other. $67.5 + \\frac{-221.0}{2} = 67.5 - 110.5 = -43.0\\ \\text{kJ}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      67.5,
+      {
+       "fn": "div",
+       "args": [
+        -221,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "rel": 0.02,
+    "units": [
+     "kilojoules"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        67.5,
+        -221
+       ]
+      },
+      "why": "Step 3 makes 2 mol of CO, but step 2 uses only 1 mol. Halve step 3 first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-hess-law-4",
+   "unit": "thermochemistry",
+   "topic": "hess-law",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Write the setup for Δ<i>H</i> of the whole process, ZnS(s) + 2O<sub>2</sub>(g) + C(s) → Zn(s) + SO<sub>2</sub>(g) + CO<sub>2</sub>(g). Then give the value in kJ.",
+   "stimulus": "hess-law-s1",
+   "why": {
+    "correct": "$\\frac{-882.6}{2} + 67.5 + \\frac{-221.0}{2} = -484.3\\ \\text{kJ}$. ZnO and CO cancel. The oxygen adds up: 3/2 + 1/2 = 2."
+   },
+   "setup": {
+    "answer": "-882.6/2 + 67.5 - 221.0/2",
+    "mistakes": [
+     {
+      "expr": "-882.6 + 67.5 - 221.0",
+      "why": "Match the amounts first. Steps 1 and 3 are written for twice what the target needs."
+     },
+     {
+      "expr": "-882.6/2 - 67.5 - 221.0/2",
+      "why": "Step 2 already runs in the direction the target needs, so its sign stays positive."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       -441.3,
+       67.5,
+       -110.5
+      ]
+     },
+     "prob": false,
+     "unit": "kJ",
+     "rel": 0.02,
+     "units": [
+      "kilojoules"
+     ]
+    }
+   }
+  },
+  {
+   "id": "gch-hess-law-5",
+   "unit": "thermochemistry",
+   "topic": "hess-law",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is Δ<i>H</i>, in kJ, for S(s) + 3/2O<sub>2</sub>(g) → SO<sub>3</sub>(g)?",
+   "stimulus": "hess-law-s2",
+   "why": {
+    "correct": "Burn, then half of oxidize: $-296.8 + \\frac{-197.8}{2} = -395.7\\ \\text{kJ}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      -296.8,
+      {
+       "fn": "div",
+       "args": [
+        -197.8,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "rel": 0.02,
+    "units": [
+     "kilojoules"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        -296.8,
+        -197.8
+       ]
+      },
+      "why": "Halve the oxidize step. The target makes 1 mol of SO<sub>3</sub>, not 2."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        -296.8,
+        98.9
+       ]
+      },
+      "why": "The oxidize step runs forward here, so its value stays negative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-hess-law-6",
+   "unit": "thermochemistry",
+   "topic": "hess-law",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is Δ<i>H</i>, in kJ, for making 1 mol of H<sub>2</sub>SO<sub>4</sub>(l) from sulfur, oxygen and liquid water?",
+   "stimulus": "hess-law-s2",
+   "why": {
+    "correct": "$-296.8 + (-98.9) + (-132.5) = -528.2\\ \\text{kJ}$. SO<sub>2</sub> and SO<sub>3</sub> both cancel."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      -296.8,
+      -98.9,
+      -132.5
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "rel": 0.02,
+    "units": [
+     "kilojoules"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        -296.8,
+        -197.8,
+        -132.5
+       ]
+      },
+      "why": "The oxidize step has to be halved to match 1 mol of SO<sub>3</sub>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-hess-law-7",
+   "unit": "thermochemistry",
+   "topic": "hess-law",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How much heat, in kJ, could a plant recover from the whole process for each 1.00 kg of H<sub>2</sub>SO<sub>4</sub> it makes? Give a positive number. (Molar mass 98.07 g/mol)",
+   "stimulus": "hess-law-s2",
+   "why": {
+    "correct": "$\\frac{1000\\ \\text{g}}{98.07\\ \\text{g/mol}} = 10.2\\ \\text{mol}$. $10.2\\ \\text{mol} \\times 528.2\\ \\text{kJ/mol} = 5.39 \\times 10^3\\ \\text{kJ}$. Acid plants use this heat to make steam and electricity."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "moles",
+       "args": [
+        1000,
+        "H2SO4"
+       ]
+      },
+      528.2
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "rel": 0.02,
+    "units": [
+     "kilojoules"
+    ],
+    "mistakes": [
+     {
+      "value": 528.2,
+      "why": "That is for one mole, which is 98.07 g."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-hess-law-8",
+   "unit": "thermochemistry",
+   "topic": "hess-law",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A catalyst is changed, and the oxidize step now runs by a different route with two extra stages. What happens to Δ<i>H</i> for sulfur to SO<sub>3</sub>?",
+   "stimulus": "hess-law-s2",
+   "options": [
+    "It becomes more negative, because there are more stages that release heat",
+    "It becomes less negative, because each extra stage loses some heat",
+    "It stays the same",
+    "It is unknown until each of the new stages has been measured"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Enthalpy is a state function. That is the whole reason Hess's law works.",
+    "options": [
+     "Some new stages may take in heat. Their total has to match the old value.",
+     "Heat given off is part of Δ<i>H</i>. It is not a loss that changes the sum.",
+     "Right: the start and end are the same, so the sum over any route is the same.",
+     "The route does not matter for a state function, so the old value still holds."
+    ]
+   }
+  },
+  {
+   "id": "gch-hess-law-9",
+   "unit": "thermochemistry",
+   "topic": "hess-law",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is Δ<i>H</i>, in kJ, for CO(g) + 2H<sub>2</sub>(g) → CH<sub>3</sub>OH(l)?",
+   "stimulus": "hess-law-s3",
+   "why": {
+    "correct": "Products minus reactants: $-239.2 - (-110.5) = -128.7\\ \\text{kJ}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      -239.2,
+      -110.5
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "rel": 0.02,
+    "units": [
+     "kilojoules"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        -239.2,
+        -110.5
+       ]
+      },
+      "why": "Subtract the level where you start. You go from −110.5 to −239.2."
+     },
+     {
+      "value": 128.7,
+      "why": "The arrow points down, so Δ<i>H</i> is negative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-hess-law-10",
+   "unit": "thermochemistry",
+   "topic": "hess-law",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is Δ<i>H</i>, in kJ, for burning 1 mol of liquid methanol to CO<sub>2</sub>(g) and H<sub>2</sub>O(l)?",
+   "stimulus": "hess-law-s3",
+   "why": {
+    "correct": "$-965.2 - (-239.2) = -726.0\\ \\text{kJ}$. This is the red arrow."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      -965.2,
+      -239.2
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "rel": 0.02,
+    "units": [
+     "kilojoules"
+    ],
+    "mistakes": [
+     {
+      "value": -965.2,
+      "why": "That starts from the elements. Methanol starts at −239.2 kJ."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-hess-law-11",
+   "unit": "thermochemistry",
+   "topic": "hess-law",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Burning 1 mol of H<sub>2</sub>(g) to H<sub>2</sub>O(l) has Δ<i>H</i> = −285.8 kJ. Use this and the diagram to find Δ<i>H</i>, in kJ, for CO(g) + 1/2O<sub>2</sub>(g) → CO<sub>2</sub>(g).",
+   "stimulus": "hess-law-s3",
+   "why": {
+    "correct": "Going from the CO level to the bottom burns 1 mol of CO and 2 mol of H<sub>2</sub>: $-965.2 - (-110.5) = -854.7\\ \\text{kJ}$. Take away the hydrogen: $-854.7 - 2(-285.8) = -283.1\\ \\text{kJ}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        -965.2,
+        -110.5
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        -285.8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "rel": 0.02,
+    "units": [
+     "kilojoules"
+    ],
+    "mistakes": [
+     {
+      "value": -854.7,
+      "why": "That drop includes burning 2 mol of hydrogen as well. Subtract its share."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        -854.7,
+        -285.8
+       ]
+      },
+      "why": "There are 2 mol of hydrogen at that level, so subtract −285.8 kJ twice."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-hess-law-12",
+   "unit": "thermochemistry",
+   "topic": "hess-law",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why can the Δ<i>H</i> values of steps be added to give Δ<i>H</i> for the whole reaction?",
+   "options": [
+    "Each step takes place at a constant volume",
+    "Heat is a state function in each kind of container",
+    "Most reactions really take place in those steps",
+    "Enthalpy is a state function"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The same idea lets you find a height on a hill by adding up the climbs along any trail.",
+    "options": [
+     "Hess's law does not need constant volume. Δ<i>H</i> values are for constant pressure.",
+     "Heat depends on the path in general. Enthalpy does not.",
+     "The steps can be imaginary. They need only add up to the right equation.",
+     "Right: the total change depends on the start and end, so any set of steps between them gives the same sum."
+    ]
+   }
+  },
+  {
+   "id": "gch-hess-law-13",
+   "unit": "thermochemistry",
+   "topic": "hess-law",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Burning 1 mol of graphite to CO<sub>2</sub>(g) has Δ<i>H</i> = −393.5 kJ. Burning 1 mol of diamond has Δ<i>H</i> = −395.4 kJ. What is Δ<i>H</i>, in kJ, for C(graphite) → C(diamond)?",
+   "why": {
+    "correct": "Burn graphite (−393.5), then run the burning of diamond backward (+395.4): $-393.5 + 395.4 = +1.9\\ \\text{kJ}$. Nobody could measure this directly, because the change is far too slow."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      -393.5,
+      -395.4
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "tol": 0.06,
+    "units": [
+     "kilojoules"
+    ],
+    "mistakes": [
+     {
+      "value": -1.9,
+      "why": "Diamond is a product, so its equation has to be reversed. The result is positive."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        -393.5,
+        -395.4
+       ]
+      },
+      "why": "Reverse one of the two equations so that CO<sub>2</sub> cancels."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-hess-law-14",
+   "unit": "thermochemistry",
+   "topic": "hess-law",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Burning 1 mol of methane to CO<sub>2</sub>(g) and liquid water has Δ<i>H</i> = −890.6 kJ. For H<sub>2</sub>O(l) → H<sub>2</sub>O(g), Δ<i>H</i> = +44.0 kJ. What is Δ<i>H</i>, in kJ, when methane burns to CO<sub>2</sub>(g) and water vapor?",
+   "why": {
+    "correct": "CH<sub>4</sub> + 2O<sub>2</sub> → CO<sub>2</sub> + 2H<sub>2</sub>O makes 2 mol of water: $-890.6 + 2(+44.0) = -802.6\\ \\text{kJ}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      -890.6,
+      88
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "rel": 0.004,
+    "units": [
+     "kilojoules"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        -890.6,
+        44
+       ]
+      },
+      "why": "Two moles of water form, so add 44.0 kJ twice."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        -890.6,
+        88
+       ]
+      },
+      "why": "Turning liquid into vapor takes in heat, so the total becomes less negative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-hess-law-15",
+   "unit": "thermochemistry",
+   "topic": "hess-law",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Given: burning C<sub>2</sub>H<sub>4</sub>(g), Δ<i>H</i> = −1411.1 kJ/mol; burning C<sub>2</sub>H<sub>5</sub>OH(l), Δ<i>H</i> = −1366.9 kJ/mol. Both give CO<sub>2</sub>(g) and H<sub>2</sub>O(l). What is Δ<i>H</i>, in kJ, for C<sub>2</sub>H<sub>4</sub>(g) + H<sub>2</sub>O(l) → C<sub>2</sub>H<sub>5</sub>OH(l)?",
+   "why": {
+    "correct": "Keep the ethene equation and reverse the ethanol one: $-1411.1 + 1366.9 = -44.2\\ \\text{kJ}$. The CO<sub>2</sub>, the O<sub>2</sub> and two of the three H<sub>2</sub>O cancel. That leaves one H<sub>2</sub>O on the left."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      -1411.1,
+      -1366.9
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "rel": 0.02,
+    "units": [
+     "kilojoules"
+    ],
+    "mistakes": [
+     {
+      "value": 44.2,
+      "why": "Ethanol is a product, so its equation is the one to reverse."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        -1411.1,
+        -1366.9
+       ]
+      },
+      "why": "One of the burning reactions has to run backward, or the carbon dioxide does not cancel."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-hess-law-16",
+   "unit": "thermochemistry",
+   "topic": "hess-law",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "You want Δ<i>H</i> for X(s) + Y<sub>2</sub>(g) → XY<sub>2</sub>(s). You know Δ<i>H</i> for 2XY<sub>2</sub>(s) → 2X(s) + 2Y<sub>2</sub>(g). What do you do with the known value? Select all that apply.",
+   "options": [
+    "Leave it as it is",
+    "Change its sign",
+    "Add 2 mol of Y<sub>2</sub> to it",
+    "Square it, because the coefficient is 2",
+    "Divide it by 2"
+   ],
+   "correct": [
+    1,
+    4
+   ],
+   "why": {
+    "correct": "Match direction first, then amounts.",
+    "options": [
+     "Not right: the direction and the amounts both differ from the target.",
+     "Right: the known equation runs backward compared with the target.",
+     "Not right: substances and energies are not added to each other.",
+     "Not right: coefficients multiply Δ<i>H</i>. They never appear as powers here.",
+     "Right: the known equation has twice the amounts of the target."
+    ]
+   }
+  },
+  {
+   "id": "gch-hess-law-17",
+   "unit": "thermochemistry",
+   "topic": "hess-law",
+   "type": "specific",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student adds three equations. NO appears once on the left of the sum and once on the right. Complete the statement.",
+   "why": {
+    "correct": "Treat the sum like an algebra equation: subtract what appears on both sides."
+   },
+   "specific": {
+    "frame": "The NO ___, which means it is ___ the overall equation. If its amounts on the two sides were 2 mol and 1 mol, ___ would remain.",
+    "slots": {
+     "a": {
+      "label": "What happens",
+      "options": [
+       "cancels",
+       "doubles"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It is on opposite sides, so the two amounts subtract."
+      }
+     },
+     "b": {
+      "label": "Place",
+      "options": [
+       "left out of",
+       "a product of"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It is used up in another step, so it does not remain as a product."
+      }
+     },
+     "c": {
+      "label": "What remains",
+      "options": [
+       "1 mol",
+       "3 mol",
+       "none"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Amounts on opposite sides subtract: 2 − 1.",
+       "2": "Only equal amounts disappear completely."
+      }
+     }
+    },
+    "model": "The NO cancels, which means it is left out of the overall equation. If its amounts on the two sides were 2 mol and 1 mol, 1 mol would remain."
+   }
+  }
+ ]
+}
