@@ -1,0 +1,769 @@
+{
+ "stimuli": {
+  "correlated-traits-qtl-s1": {
+   "kind": "quantitative",
+   "title": "One region, two pollinators",
+   "text": "<i>Mimulus lewisii</i> has pink flowers and is visited by bumblebees. <i>Mimulus cardinalis</i> has red flowers and is visited by hummingbirds. Bradshaw and Schemske crossed one small chromosome region that affects color, called <i>YUP</i>, from each species into the other. The rest of the genome stayed almost unchanged.",
+   "source": "Bradshaw and Schemske 2003, Nature",
+   "table": {
+    "caption": "Visits per 1,000 flowers per hour",
+    "cols": [
+     "Plant",
+     "Bumblebee visits",
+     "Hummingbird visits"
+    ],
+    "rows": [
+     [
+      "<i>M. lewisii</i>, pink",
+      "15.4",
+      "0.021"
+     ],
+     [
+      "<i>M. lewisii</i> with the other region, yellow-orange",
+      "2.63",
+      "1.44"
+     ],
+     [
+      "<i>M. cardinalis</i>, red",
+      "0.148",
+      "189"
+     ],
+     [
+      "<i>M. cardinalis</i> with the other region, dark pink",
+      "10.9",
+      "168"
+     ]
+    ]
+   }
+  },
+  "correlated-traits-qtl-s2": {
+   "kind": "quantitative",
+   "title": "Wide flowers or many flowers",
+   "text": "In a toadflax, plants with wider flowers tend to have fewer of them. Additive variances and the additive covariance were estimated from families. The correlated response is $CR_2 = R_1 \\times \\frac{cov_A}{V_{A1}}$.",
+   "invented": true,
+   "table": {
+    "caption": "Estimates for two traits (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "$V_A$ of flower width (mm²)",
+      "2.0"
+     ],
+     [
+      "$V_A$ of flower number",
+      "4.5"
+     ],
+     [
+      "Additive covariance of width and number",
+      "−1.5"
+     ]
+    ]
+   }
+  },
+  "correlated-traits-qtl-s3": {
+   "kind": "quantitative",
+   "title": "Deep roots, region by region",
+   "text": "Two wild tomato species differ in root depth: 36 cm and 60 cm. The hybrid has 48 cm. It was crossed back to the shallow species. In the 400 offspring, plants with one deep-species allele at a marker were compared with plants that had none.",
+   "invented": true,
+   "table": {
+    "caption": "Mean root depth by marker (invented data for practice)",
+    "cols": [
+     "Marker",
+     "No deep allele (cm)",
+     "One deep allele (cm)"
+    ],
+    "rows": [
+     [
+      "Chromosome 2",
+      "42.0",
+      "42.1"
+     ],
+     [
+      "Chromosome 5",
+      "39.1",
+      "45.0"
+     ],
+     [
+      "Chromosome 9",
+      "40.8",
+      "43.2"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-correlated-traits-qtl-1",
+   "unit": "quantitative-traits",
+   "topic": "correlated-traits-qtl",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a quantitative trait locus?",
+   "options": [
+    "A gene that codes for the whole of a quantitative trait",
+    "The number of genes that influence a quantitative trait",
+    "A place in the wild where a trait has a high variance",
+    "A chromosome region whose variation affects a trait"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Finding the region is the start. Finding the variant inside it takes further work.",
+    "options": [
+     "Such traits depend on many genes, and a region is found before a gene.",
+     "Locus means a place, not a count.",
+     "It is a place on a chromosome.",
+     "Right: it is found through markers and may hold many genes."
+    ]
+   }
+  },
+  {
+   "id": "evo-correlated-traits-qtl-2",
+   "unit": "quantitative-traits",
+   "topic": "correlated-traits-qtl",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as often do bumblebees visit <i>M. cardinalis</i> after the swap?",
+   "stimulus": "correlated-traits-qtl-s1",
+   "why": {
+    "correct": "$\\frac{10.9}{0.148} = 74$ times as often."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      10.9,
+      0.148
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        189,
+        168
+       ]
+      },
+      "why": "Those are the hummingbird visits."
+     },
+     {
+      "value": 10.752,
+      "why": "That is the difference. The question asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-correlated-traits-qtl-3",
+   "unit": "quantitative-traits",
+   "topic": "correlated-traits-qtl",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Hummingbirds went on visiting <i>M. cardinalis</i> almost as before. What does this tell you?",
+   "stimulus": "correlated-traits-qtl-s1",
+   "options": [
+    "The region has no influence on hummingbirds in either species",
+    "Hummingbirds are unable to tell dark pink from red",
+    "Other genes also draw hummingbirds",
+    "The swap did not succeed in <i>M. cardinalis</i>"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A region with a large effect is still one of several.",
+    "options": [
+     "In <i>M. lewisii</i> their visits rose 68 times.",
+     "The table does not test that, and the visits fell a little.",
+     "Right: shape, nectar and position of the flower were left as they were.",
+     "The color changed, and so did the visits of bumblebees."
+    ]
+   }
+  },
+  {
+   "id": "evo-correlated-traits-qtl-4",
+   "unit": "quantitative-traits",
+   "topic": "correlated-traits-qtl",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why was the region crossed back into each species for several generations before the test?",
+   "stimulus": "correlated-traits-qtl-s1",
+   "options": [
+    "To make the plants alike apart from that region",
+    "To give the region time to mutate into its new form",
+    "To raise the number of flowers on each of the plants",
+    "To let selection by the pollinators act on the plants"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Each backcross halves what is left of the donor genome elsewhere.",
+    "options": [
+     "Right: then differences in visits can be put down to the region.",
+     "The region came complete from the other species.",
+     "That was not the aim, and it would confuse the test.",
+     "The crosses were made by hand."
+    ]
+   }
+  },
+  {
+   "id": "evo-correlated-traits-qtl-5",
+   "unit": "quantitative-traits",
+   "topic": "correlated-traits-qtl",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The first hybrid has one half of its genome from the donor species. Each cross back to the other species halves that share. What percent is left after four such crosses, on average, away from the swapped region?",
+   "stimulus": "correlated-traits-qtl-s1",
+   "why": {
+    "correct": "$50\\% \\times (\\frac{1}{2})^4 = 3.1\\%$. About 97% of the genome comes from one species."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "pow",
+       "args": [
+        0.5,
+        5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 6.25,
+      "why": "Start from 50% in the hybrid, then halve it four times."
+     },
+     {
+      "value": 12.5,
+      "why": "Halve the share once for each of the four crosses."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-correlated-traits-qtl-6",
+   "unit": "quantitative-traits",
+   "topic": "correlated-traits-qtl",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the genetic correlation, $\\frac{cov_A}{\\sqrt{V_{A1} V_{A2}}}$?",
+   "stimulus": "correlated-traits-qtl-s2",
+   "why": {
+    "correct": "$\\sqrt{2.0 \\times 4.5} = 3.0$. $\\frac{-1.5}{3.0} = -0.50$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      -1.5,
+      {
+       "fn": "sqrt",
+       "args": [
+        9
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0.5,
+      "why": "Keep the minus sign: wide flowers go with few flowers."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        -1.5,
+        9
+       ]
+      },
+      "why": "Take the square root of the product first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-correlated-traits-qtl-7",
+   "unit": "quantitative-traits",
+   "topic": "correlated-traits-qtl",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Bees select for width, and mean width rises by 1.2 mm. What change in the number of flowers do you expect?",
+   "stimulus": "correlated-traits-qtl-s2",
+   "why": {
+    "correct": "$CR = 1.2 \\times \\frac{-1.5}{2.0} = -0.90$. Plants will have about 0.9 flowers fewer on average."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1.2,
+      {
+       "fn": "div",
+       "args": [
+        -1.5,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1.2,
+        {
+         "fn": "div",
+         "args": [
+          -1.5,
+          2
+         ]
+        }
+       ]
+      },
+      "why": "Multiply by the ratio, do not divide."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1.2,
+        {
+         "fn": "div",
+         "args": [
+          -1.5,
+          4.5
+         ]
+        }
+       ]
+      },
+      "why": "Divide the covariance by the variance of the trait that was selected, 2.0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-correlated-traits-qtl-8",
+   "unit": "quantitative-traits",
+   "topic": "correlated-traits-qtl",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose that plants with wide and with many flowers would both set more seed. What will the correlation do to evolution?",
+   "stimulus": "correlated-traits-qtl-s2",
+   "options": [
+    "Speed it up, since the two traits are tied to each other",
+    "Stop it for good, since the traits are tied together",
+    "Leave it as it is, since bees select each trait alone",
+    "Slow it, since a gain in one trait costs the other"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Populations change fastest in the directions in which they vary most.",
+    "options": [
+     "That would hold for a positive correlation.",
+     "The correlation is −0.5 and not −1, so some variation in the favored direction is left.",
+     "Selection acts on traits, but responses travel through shared genes.",
+     "Right: most genetic variation runs along the line from few wide to many narrow flowers."
+    ]
+   }
+  },
+  {
+   "id": "evo-correlated-traits-qtl-9",
+   "unit": "quantitative-traits",
+   "topic": "correlated-traits-qtl",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Near which marker is there good evidence for a region with a large effect on root depth?",
+   "stimulus": "correlated-traits-qtl-s3",
+   "options": [
+    "The one on chromosome 2",
+    "The one on chromosome 5",
+    "The one on chromosome 9",
+    "The three together, since each has a higher mean"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The marker itself does nothing. It travels with the region beside it.",
+    "options": [
+     "0.1 cm is no more than noise.",
+     "Right: a difference of 5.9 cm goes with this marker.",
+     "2.4 cm is something, but less than half of the largest effect.",
+     "A tiny gap such as 0.1 cm is expected by chance."
+    ]
+   }
+  },
+  {
+   "id": "evo-correlated-traits-qtl-10",
+   "unit": "quantitative-traits",
+   "topic": "correlated-traits-qtl",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What percent of the difference between the hybrid and the shallow species do the regions on chromosomes 5 and 9 explain together?",
+   "stimulus": "correlated-traits-qtl-s3",
+   "why": {
+    "correct": "The hybrid is $48 - 36 = 12$ cm deeper. The regions add $5.9 + 2.4 = 8.3$ cm. $\\frac{8.3}{12} = 69\\%$. The rest comes from regions too weak to see here."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          5.9,
+          2.4
+         ]
+        },
+        12
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          8.3,
+          24
+         ]
+        }
+       ]
+      },
+      "why": "Plants in this cross have at most one deep allele per gene, so compare with the hybrid, 12 cm."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          5.9,
+          12
+         ]
+        }
+       ]
+      },
+      "why": "Add the effect of the region on chromosome 9."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-correlated-traits-qtl-11",
+   "unit": "quantitative-traits",
+   "topic": "correlated-traits-qtl",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The study is repeated with 60 plants, and just the region on chromosome 5 is found. Its effect is estimated at 7.5 cm. What is likely?",
+   "stimulus": "correlated-traits-qtl-s3",
+   "options": [
+    "The effect is overestimated, and weaker regions were missed",
+    "The other region has been lost from the species in the meantime",
+    "The first study was wrong about the region on chromosome 9",
+    "The effect has grown, since the plants were raised in a new year"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Small studies find few regions and make them look too large.",
+    "options": [
+     "Right: with few plants, a region passes the test when luck has made it look strong.",
+     "A smaller sample is enough to explain why it was missed.",
+     "The larger study is the more reliable one.",
+     "Conditions may matter, but small samples give such results without that."
+    ]
+   }
+  },
+  {
+   "id": "evo-correlated-traits-qtl-12",
+   "unit": "quantitative-traits",
+   "topic": "correlated-traits-qtl",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Breeders select chickens for fast growth. Leg problems become more common, although nobody selected for them. What is a likely cause?",
+   "options": [
+    "Selection on one trait weakens selection on the others",
+    "Mutations for bad legs arise more often in heavy birds",
+    "Alleles for fast growth also affect the legs",
+    "Chickens have so few genes that traits are forced to share them"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is a correlated response. Pleiotropy is its most common cause.",
+    "options": [
+     "Then leg problems would drift and not rise in all lines.",
+     "The rate of a mutation does not depend on such a need or burden.",
+     "Right: one gene can influence several traits, so selection on one drags the other.",
+     "They have thousands of genes. Sharing is common in all animals."
+    ]
+   }
+  },
+  {
+   "id": "evo-correlated-traits-qtl-13",
+   "unit": "quantitative-traits",
+   "topic": "correlated-traits-qtl",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Alleles at two genes are in linkage disequilibrium, and each gene affects a different trait. The traits are genetically correlated. How does this differ from pleiotropy?",
+   "options": [
+    "It does not affect the response to selection",
+    "Recombination can break the tie over time",
+    "It gives a negative correlation in each case",
+    "It is found in animals and pleiotropy in plants"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ask if the correlation would survive a hundred generations of random mating.",
+    "options": [
+     "It does, as long as the association lasts.",
+     "Right: with pleiotropy one and the same allele does both, so it cannot be broken that way.",
+     "The sign depends on which alleles sit together.",
+     "Both occur in both."
+    ]
+   }
+  },
+  {
+   "id": "evo-correlated-traits-qtl-14",
+   "unit": "quantitative-traits",
+   "topic": "correlated-traits-qtl",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two genes, one for bill depth and one for wing length, are tied by linkage disequilibrium with $D = 0.12$. Their recombination rate is 0.04. What is $D$ after 50 generations of random mating without selection?",
+   "why": {
+    "correct": "$0.12 \\times 0.96^{50} = 0.12 \\times 0.130 = 0.016$. Most of the tie between the traits is gone."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ldDecay",
+     "args": [
+      0.12,
+      0.04,
+      50
+     ]
+    },
+    "prob": false,
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.12,
+        0.96
+       ]
+      },
+      "why": "That is after one generation."
+     },
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        0.96,
+        50
+       ]
+      },
+      "why": "Multiply this share by the starting value, 0.12."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-correlated-traits-qtl-15",
+   "unit": "quantitative-traits",
+   "topic": "correlated-traits-qtl",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Some studies reported that selection had raised the frequency of many \"tall\" alleles in northern Europe. Later work with a more uniform sample found much weaker signs of this (2019). What is the lesson?",
+   "options": [
+    "Height has turned out not to be influenced by genes",
+    "Selection does not act on traits that have many genes",
+    "The larger of two samples gives the wrong answer",
+    "Mixed ancestry in a sample can fake a signal"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Summing many small effects also sums many small errors.",
+    "options": [
+     "The variants are still linked to height. The claim of selection is what became weaker.",
+     "It can. It is hard to detect, because each allele shifts just a little.",
+     "Size was not the problem. Mixed ancestry was.",
+     "Right: a tiny bias at each of thousands of variants adds up when they are all summed."
+    ]
+   }
+  },
+  {
+   "id": "evo-correlated-traits-qtl-16",
+   "unit": "quantitative-traits",
+   "topic": "correlated-traits-qtl",
+   "type": "multi",
+   "practice": "3",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which of these does a genome-wide association study in a wild population need? Select all that apply.",
+   "options": [
+    "Trait values for many individuals",
+    "A cross between two pure lines",
+    "Many typed variants across the genome",
+    "Knowledge of which genes affect the trait"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "It relies on old recombination in the population in place of a planned cross.",
+    "options": [
+     "Right: weak effects show up in large samples.",
+     "That is needed for mapping in a cross, not here.",
+     "Right: at least one has to sit near each gene that matters.",
+     "The study searches the whole genome without a guess."
+    ]
+   }
+  },
+  {
+   "id": "evo-correlated-traits-qtl-17",
+   "unit": "quantitative-traits",
+   "topic": "correlated-traits-qtl",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An allele adds 0.6 mm per copy to bill length, and its frequency is 0.30. The phenotypic variance is 1.8 mm². What percent of it does this gene explain?",
+   "why": {
+    "correct": "$2 \\times 0.30 \\times 0.70 \\times 0.60^2 = 0.151$ mm². $\\frac{0.151}{1.8} = 8.4\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          0.3,
+          0.7,
+          0.36
+         ]
+        },
+        1.8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            0.3,
+            0.7,
+            0.6
+           ]
+          },
+          1.8
+         ]
+        }
+       ]
+      },
+      "why": "The formula has the square of the effect, 0.36."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.3,
+            0.7,
+            0.36
+           ]
+          },
+          1.8
+         ]
+        }
+       ]
+      },
+      "why": "The formula has a 2 in front."
+     }
+    ]
+   }
+  }
+ ]
+}

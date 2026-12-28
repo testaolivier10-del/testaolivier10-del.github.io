@@ -1,0 +1,229 @@
+{
+ "id": "frq-limpets-two-shores",
+ "type": "problem",
+ "points": 9,
+ "title": "Limpets on two shores",
+ "units": [
+  "quantitative-traits"
+ ],
+ "topics": [
+  "heritability",
+  "breeders-equation",
+  "phenotypic-plasticity"
+ ],
+ "practices": [
+  "1",
+  "3",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Limpets on two shores",
+  "invented": true,
+  "text": "On a sheltered shore, limpets have low shells. On an exposed shore they have tall ones. Biologists measured shell height at the same shell width. In a first study, families from the sheltered shore were raised in tanks. In a second, waves killed many limpets of the sheltered shore in one storm. In a third, young from both shores were raised together in still water.",
+  "table": {
+   "caption": "Shell height of limpets (invented data for practice)",
+   "cols": [
+    "Measurement",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Slope of offspring on the average of both parents, in tanks",
+     "0.45"
+    ],
+    [
+     "Sheltered shore, mean height before the storm (mm)",
+     "12.0"
+    ],
+    [
+     "Sheltered shore, mean height of the survivors (mm)",
+     "13.6"
+    ],
+    [
+     "Next generation on the sheltered shore (mm)",
+     "12.3"
+    ],
+    [
+     "Exposed shore, mean height in the wild (mm)",
+     "18.0"
+    ],
+    [
+     "Raised together in still water: from sheltered parents (mm)",
+     "12.0"
+    ],
+    [
+     "Raised together in still water: from exposed parents (mm)",
+     "14.4"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "What does the slope of 0.45 estimate, and why were the families raised in tanks?",
+   "rubric": [
+    {
+     "point": "It estimates the narrow-sense heritability.",
+     "accept": [
+      "additive variance divided by phenotypic variance",
+      "$h^2$"
+     ]
+    },
+    {
+     "point": "Equal conditions keep shared surroundings of relatives from raising the slope.",
+     "accept": [
+      "parents and offspring would share a place on the shore"
+     ]
+    }
+   ],
+   "sample": "It estimates $h^2$ of shell height. In the wild, relatives may live on the same kind of rock, and that would make them alike without any genetic reason. Equal tanks take this away."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Use the storm data to predict the mean height of the next generation.",
+   "rubric": [
+    {
+     "point": "$S = 13.6 - 12.0 = 1.6$ mm.",
+     "accept": [
+      "a differential of 1.6"
+     ]
+    },
+    {
+     "point": "$12.0 + 0.45 \\times 1.6 = 12.7$ mm.",
+     "accept": [
+      "12.72"
+     ]
+    }
+   ],
+   "sample": "$S = 1.6$ mm and $R = 0.45 \\times 1.6 = 0.72$ mm. The predicted mean is $12.0 + 0.72 = 12.7$ mm.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "add",
+      "args": [
+       12,
+       {
+        "fn": "mul",
+        "args": [
+         0.45,
+         1.6
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "mm",
+     "tol": 0.06,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "add",
+        "args": [
+         13.6,
+         {
+          "fn": "mul",
+          "args": [
+           0.45,
+           1.6
+          ]
+         }
+        ]
+       },
+       "why": "Add the response to the mean before the storm."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "The next generation reached just 12.3 mm. Give two possible reasons.",
+   "rubric": [
+    {
+     "point": "One sound reason, such as poorer food or calmer water, which gives lower shells without a genetic change.",
+     "accept": [
+      "a plastic response hides part of the change"
+     ]
+    },
+    {
+     "point": "A second sound reason, such as young that drifted in from other sheltered shores, or a lower heritability on the shore than in tanks.",
+     "accept": [
+      "gene flow",
+      "more environmental variance outdoors",
+      "selection for low shells at another stage"
+     ]
+    }
+   ],
+   "sample": "Conditions may have been worse or calmer, so that all young grew lower shells. Larvae from other sheltered shores may have settled as well, and their parents had not been selected. Heritability may also be lower on the uneven shore than in tanks."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "How much of the 6.0 mm difference between the shores is genetic? Show how you know.",
+   "rubric": [
+    {
+     "point": "Raised together, the two groups differ by $14.4 - 12.0 = 2.4$ mm.",
+     "accept": [
+      "2.4 mm under the same conditions"
+     ]
+    },
+    {
+     "point": "$\\frac{2.4}{6.0} = 40\\%$ is genetic, and the rest is a direct effect of the shore.",
+     "accept": [
+      "40 percent",
+      "60 percent plastic"
+     ]
+    }
+   ],
+   "sample": "In the same still water the groups differ by 2.4 mm, which must be genetic. $\\frac{2.4}{6.0} = 40\\%$. The other 60% is plasticity.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       100,
+       {
+        "fn": "div",
+        "args": [
+         2.4,
+         6
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 1,
+     "mistakes": [
+      {
+       "value": 60,
+       "why": "That is the share that disappears in equal conditions, so it is the plastic one."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "A classmate says: \"Heritability is 0.45, so 45% of the difference between the shores is genetic.\" What is wrong with this?",
+   "rubric": [
+    {
+     "point": "Heritability describes variance within one population under its conditions. It cannot be applied to a difference between populations. That needs a comparison under equal conditions.",
+     "accept": [
+      "within groups is not between groups"
+     ]
+    }
+   ],
+   "sample": "The value 0.45 is a share of the variance among limpets of one shore. It says nothing about why two shores differ. The test in equal water answers that question, and it gives 40%, which is close by coincidence."
+  }
+ ]
+}

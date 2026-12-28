@@ -1,0 +1,71 @@
+{
+ "topic": "correlated-traits-qtl",
+ "hook": "Swap one short stretch of chromosome between two monkeyflowers, and bumblebees suddenly visit a flower that they had ignored, 74 times as often as before. Most traits are not that simple. How do you find the places in a genome that matter, and what else moves when they change?",
+ "prereq": [
+  {
+   "q": "Two markers sit close together on a chromosome. Alleles there are",
+   "options": [
+    "usually passed on together",
+    "always different",
+    "passed on independently"
+   ],
+   "correct": 0,
+   "why": "Recombination between them is rare.",
+   "review": "linkage-disequilibrium"
+  },
+  {
+   "q": "In $R = h^2 S$, what is $R$?",
+   "options": [
+    "the change of the mean between generations",
+    "the difference between parents and all individuals",
+    "the number of survivors"
+   ],
+   "correct": 0,
+   "why": "It is the response to selection.",
+   "review": "breeders-equation"
+  }
+ ],
+ "figure": {
+  "figure": "correlated-traits-qtl-cloud",
+  "caption": "Selection pushes straight to the right. Why does the population not go there?"
+ },
+ "chain": [
+  {
+   "cause": "One gene affects two traits, or two genes travel together",
+   "effect": "the traits are genetically correlated"
+  },
+  {
+   "cause": "One trait is selected",
+   "effect": "the other changes as well"
+  },
+  {
+   "cause": "Markers are compared with trait values",
+   "effect": "a region that matters stands out"
+  },
+  {
+   "cause": "The region is narrowed down or swapped",
+   "effect": "the gene and its effect can be tested"
+  }
+ ],
+ "ideas": [
+  "Correlated response: $R_1 \\times \\frac{cov_A}{V_{A1}}$. Mind the sign.",
+  "Pleiotropy lasts. Disequilibrium fades with recombination.",
+  "In a cross, compare the trait means of the marker classes.",
+  "Small studies miss weak regions and overstate strong ones."
+ ],
+ "misconception": {
+  "wrong": "Once a region is linked to a trait, the gene for it has been found.",
+  "right": "A region may hold hundreds of genes. The marker is a neighbor of the cause, and most traits have many such regions."
+ },
+ "check": [
+  "evo-correlated-traits-qtl-1",
+  "evo-correlated-traits-qtl-2",
+  "evo-correlated-traits-qtl-4",
+  "evo-correlated-traits-qtl-5",
+  "evo-correlated-traits-qtl-6",
+  "evo-correlated-traits-qtl-8",
+  "evo-correlated-traits-qtl-10",
+  "evo-correlated-traits-qtl-12"
+ ],
+ "summary": "Traits share genes, so they evolve together. Selection on one trait drags others along, and a trade-off in the genes can slow adaptation. Crosses and association studies use markers to find the regions behind a trait. Some traits have a few regions with large effects and many have thousands of tiny ones."
+}

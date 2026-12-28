@@ -1,0 +1,55 @@
+<p>Chickens bred for fast growth often have weak legs. No breeder wanted that. Dogs bred for a flat face have trouble breathing. Select one thing, and others come along. To understand why, you have to look at the genes that traits share. And to find those genes, you need to search a genome for places that matter.</p>
+
+<h2>Traits that travel together</h2>
+<p>A gene that affects two or more traits shows <b>pleiotropy</b>. A growth hormone gene changes size, fat and the age at first breeding. Two traits can also be tied because alleles at neighboring genes are in linkage disequilibrium. Either way, the traits have a <b>genetic correlation</b>, which runs from −1 to 1.</p>
+<p>The difference matters over time. Recombination breaks up disequilibrium. It cannot separate two effects of one and the same allele.</p>
+<figure id="fig-cloud" data-fig="correlated-traits-qtl-cloud"><figcaption>Invented plants. Each dot is a family. Selection favors width alone, but the response bends along the cloud.</figcaption></figure>
+<p>If trait 1 responds by $R_1$, trait 2 makes a <b>correlated response</b>:</p>
+<p>$$CR_2 = R_1 \times \frac{cov_A}{V_{A1}}$$</p>
+<p>The fraction is a slope: how much trait 2 changes, genetically, for each unit of trait 1.</p>
+<div class="worked">
+<p><b>Worked problem: eggs in a fish.</b> In a killifish, $V_A$ of egg size is 0.020 mm², and the additive covariance of egg size with egg number is −0.60. Selection raises mean egg size by 0.10 mm. What happens to egg number?</p>
+<p><b>1. Slope.</b> $\frac{-0.60}{0.020} = -30$ eggs per mm.</p>
+<p><b>2. Correlated response.</b> $0.10 \times (-30) = -3$ eggs.</p>
+<p><b>3. Read it.</b> Egg number falls by 3 although nothing selected against many eggs. A trade-off sits in the genes.</p>
+</div>
+<p>Are correlations traps? They slow evolution in some directions, and only a perfect correlation closes a direction completely. When Patrícia Beldade and colleagues (2002) selected two eyespots on the wing of an African butterfly in opposite directions, the spots did change independently, although they form by the same pathway.</p>
+
+<h2>Finding the regions in a cross</h2>
+<p>Take two lines or species that differ in a trait. Cross them, and cross the hybrid back to one parent. Recombination has cut the chromosomes into blocks. Now type markers along the genome and measure the trait. If plants with one allele at a marker are taller on average than plants with the other, something near that marker affects height. That region is a <b>quantitative trait locus</b>, QTL for short.</p>
+<figure id="fig-scan" data-fig="correlated-traits-qtl-scan"><figcaption>Computed for one gene at position 42. Markers farther away show less of its effect.</figcaption></figure><div class="worked">
+<p><b>Worked problem: a marker and a tail.</b> Hybrids of two swordtail fishes were crossed back to the short-tailed species, whose tail is 10 mm. Hybrids have 24 mm. Fish with a long-species allele at marker M average 18.4 mm, and fish without it 15.6 mm. What does the region add, and how much of the difference does it explain?</p>
+<p><b>1. Effect.</b> $18.4 - 15.6 = 2.8$ mm for one allele.</p>
+<p><b>2. Difference to explain.</b> Hybrid minus short parent: $24 - 10 = 14$ mm.</p>
+<p><b>3. Share.</b> $\frac{2.8}{14} = 20\%$.</p>
+<p><b>4. So?</b> There must be other regions, or many small ones.</p>
+</div>
+<p>Two real cases:</p>
+<ul>
+<li><b>Burrows.</b> Oldfield mice dig a long entrance tunnel and an escape tunnel. Deer mice dig a short burrow without one. Weber, Peterson and Hoekstra (2013) crossed them. Three regions each added about 3 cm to the entrance. A separate region made an escape tunnel more likely. A complex behavior had come together from separate parts.</li>
+<li><b>Monkeyflowers.</b> Bradshaw and Schemske (2003) moved one color region between two species. Pollinators changed at once. This is strong evidence, because the region was tested alone in an otherwise unchanged plant.</li>
+</ul>
+
+<h2>Finding them without a cross</h2>
+<p>You cannot cross people or whales at will. A <b>genome-wide association study</b> uses the recombination of the past. It types hundreds of thousands of variants in many individuals and tests each for an association with the trait.</p>
+<table class="compare">
+<thead><tr><th></th><th>Cross</th><th>Association study</th></tr></thead>
+<tbody>
+<tr><th>Material</th><td>Offspring of two lines</td><td>Unrelated individuals of a population</td></tr>
+<tr><th>Recombination</th><td>One or two generations</td><td>Hundreds of generations</td></tr>
+<tr><th>Region found</th><td>Wide, often hundreds of genes</td><td>Narrow, often a few genes</td></tr>
+<tr><th>Main danger</th><td>Misses alleles that the parents did not have</td><td>Mixed ancestry can give false signals</td></tr>
+</tbody>
+</table>
+<p>For traits such as height, thousands of variants with tiny effects turn up. That makes evolution hard to trace. Some studies reported that selection had favored tallness in northern Europe, by adding up small shifts at many variants. In 2019 two teams repeated this with a more uniform sample, and most of the signal went away. Slight differences in ancestry had been mistaken for effects of the variants. Selection on height may have happened, but the evidence is weaker than it looked.</p>
+
+<h2>Few genes or many?</h2>
+<p>Both occur. Color, spines and toxin resistance often depend on one or two regions with large effects. Size and yield depend on very many. Studies also have a bias: strong regions are easy to find, and small samples make them look stronger than they are.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Taking a marker for the cause.</b> It is a neighbor. Narrow the region down, or swap it.</li>
+<li><b>Losing the sign of the covariance.</b> A negative one means that trait 2 falls when trait 1 rises.</li>
+<li><b>Dividing by the wrong variance.</b> Use the additive variance of the trait that was selected.</li>
+<li><b>Expecting a gene for each trait.</b> Most traits share genes, and most genes touch several traits.</li>
+</ul>
