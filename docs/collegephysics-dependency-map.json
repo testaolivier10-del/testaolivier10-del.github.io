@@ -3940,6 +3940,74 @@
    ]
   },
   {
+   "id": "viscosity",
+   "term": "viscosity",
+   "aliases": [
+    "viscosities"
+   ],
+   "taughtIn": "viscosity-poiseuille",
+   "dependsOn": [
+    "fluid-state"
+   ]
+  },
+  {
+   "id": "laminar-flow",
+   "term": "laminar flow",
+   "aliases": [
+    "laminar"
+   ],
+   "taughtIn": "viscosity-poiseuille",
+   "dependsOn": [
+    "viscosity"
+   ]
+  },
+  {
+   "id": "poiseuilles-law",
+   "term": "Poiseuille's law",
+   "aliases": [],
+   "taughtIn": "viscosity-poiseuille",
+   "dependsOn": [
+    "viscosity",
+    "laminar-flow",
+    "volume-flow-rate"
+   ]
+  },
+  {
+   "id": "flow-resistance",
+   "term": "flow resistance",
+   "aliases": [
+    "vascular resistance"
+   ],
+   "taughtIn": "viscosity-poiseuille",
+   "dependsOn": [
+    "poiseuilles-law"
+   ]
+  },
+  {
+   "id": "turbulent-flow",
+   "term": "turbulent flow",
+   "aliases": [
+    "turbulence",
+    "turbulent"
+   ],
+   "taughtIn": "viscosity-poiseuille",
+   "dependsOn": [
+    "laminar-flow"
+   ]
+  },
+  {
+   "id": "reynolds-number",
+   "term": "Reynolds number",
+   "aliases": [
+    "Reynolds numbers"
+   ],
+   "taughtIn": "viscosity-poiseuille",
+   "dependsOn": [
+    "turbulent-flow",
+    "viscosity"
+   ]
+  },
+  {
    "id": "oscillation",
    "term": "oscillation",
    "aliases": [
