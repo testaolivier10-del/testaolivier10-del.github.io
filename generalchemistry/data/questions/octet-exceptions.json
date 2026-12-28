@@ -1,0 +1,657 @@
+{
+ "stimuli": {
+  "octet-exceptions-s1": {
+   "kind": "quantitative",
+   "title": "Compounds of a \"noble\" gas",
+   "text": "For decades xenon was said to form no compounds. Neil Bartlett made the first one in 1962. These three are well known today. All bonds to F are single bonds. In XeO<sub>3</sub> assume single bonds and full octets on O.",
+   "source": "Standard references on noble gas compounds",
+   "table": {
+    "caption": "Three xenon compounds",
+    "cols": [
+     "Compound",
+     "State at 25 °C",
+     "Skeleton"
+    ],
+    "rows": [
+     [
+      "XeF<sub>2</sub>",
+      "colorless crystals",
+      "F–Xe–F"
+     ],
+     [
+      "XeF<sub>4</sub>",
+      "colorless crystals",
+      "four F on Xe"
+     ],
+     [
+      "XeO<sub>3</sub>",
+      "crystals that can explode",
+      "three O on Xe"
+     ]
+    ]
+   }
+  },
+  "octet-exceptions-s2": {
+   "kind": "quantitative",
+   "title": "Magnets and odd numbers",
+   "text": "Four gases (or cooled liquids) were tested for attraction to a strong magnet.",
+   "source": "Standard references; magnetic behavior is well established",
+   "table": {
+    "caption": "Magnetic behavior",
+    "cols": [
+     "Substance",
+     "Pulled into the field?"
+    ],
+    "rows": [
+     [
+      "NO",
+      "yes"
+     ],
+     [
+      "NO<sub>2</sub>",
+      "yes"
+     ],
+     [
+      "N<sub>2</sub>O<sub>4</sub>",
+      "no"
+     ],
+     [
+      "ClO<sub>2</sub>",
+      "yes"
+     ]
+    ]
+   }
+  },
+  "octet-exceptions-s3": {
+   "kind": "quantitative",
+   "title": "Boron looks for electrons",
+   "text": "When boron trifluoride gas meets ammonia gas, a white solid appears: F<sub>3</sub>B–NH<sub>3</sub>. Boron trifluoride also takes up a fluoride ion.",
+   "source": "Standard structure tables, rounded",
+   "table": {
+    "caption": "Boron and fluorine",
+    "cols": [
+     "Particle",
+     "Bonds at boron",
+     "B–F length (pm)"
+    ],
+    "rows": [
+     [
+      "BF<sub>3</sub>",
+      "3",
+      "131"
+     ],
+     [
+      "F<sub>3</sub>B–NH<sub>3</sub>",
+      "4",
+      "138"
+     ],
+     [
+      "BF<sub>4</sub><sup>−</sup>",
+      "4",
+      "140"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-octet-exceptions-1",
+   "unit": "chemical-bonding",
+   "topic": "octet-exceptions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many lone pairs does Xe have in XeF<sub>2</sub>?",
+   "stimulus": "octet-exceptions-s1",
+   "why": {
+    "correct": "$8 + 2(7) = 22$ electrons. Two bonds use 4 and the lone pairs on F use 12. The last 6 go on Xe: 3 lone pairs."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        22,
+        16
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "That is the number of electrons. Two electrons make one pair."
+     },
+     {
+      "value": 2,
+      "why": "Count again: 22 − 4 − 12 = 6 electrons are left for Xe."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-octet-exceptions-2",
+   "unit": "chemical-bonding",
+   "topic": "octet-exceptions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many electrons surround Xe in XeF<sub>4</sub>, counting bonds and lone pairs?",
+   "stimulus": "octet-exceptions-s1",
+   "why": {
+    "correct": "$8 + 4(7) = 36$. Bonds 8, lone pairs on F 24, so 4 are left for Xe. Around Xe: $8 + 4 = 12$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      8,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "Those are the bonding electrons. Xe also has two lone pairs."
+     },
+     {
+      "value": 36,
+      "why": "That is the total for the molecule. Count only those around Xe."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-octet-exceptions-3",
+   "unit": "chemical-bonding",
+   "topic": "octet-exceptions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the formal charge on Xe in XeO<sub>3</sub>, drawn with three single bonds?",
+   "stimulus": "octet-exceptions-s1",
+   "why": {
+    "correct": "$8 + 18 = 26$ electrons. Three bonds use 6, the O atoms hold 18, and one lone pair is left for Xe. Formal charge: $8 - 2 - 3 = +3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        8,
+        2
+       ]
+      },
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "That needs three double bonds, which gives Xe an expanded octet."
+     },
+     {
+      "value": 5,
+      "why": "Subtract the lone pair (2 dots) as well as the three lines."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-octet-exceptions-4",
+   "unit": "chemical-bonding",
+   "topic": "octet-exceptions",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does xenon form fluorides, while neon does not?",
+   "stimulus": "octet-exceptions-s1",
+   "options": [
+    "Xenon has empty places in its outer s and p subshells to fill",
+    "Xenon is large, and its outer electrons are held far less tightly",
+    "Xenon has fewer protons, so its nucleus pulls more weakly",
+    "Xenon is more electronegative, so it takes electrons from fluorine"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Sharing electrons with fluorine is easier for an atom that holds them loosely. Six fluorines also need room.",
+    "options": [
+     "The valence s and p subshells of both atoms are full.",
+     "Right: its first ionization energy is 1170 kJ/mol, against 2081 for neon.",
+     "Xenon has 54 protons. Distance and shielding make the pull weaker.",
+     "Fluorine is the most electronegative element."
+    ]
+   }
+  },
+  {
+   "id": "gch-octet-exceptions-5",
+   "unit": "chemical-bonding",
+   "topic": "octet-exceptions",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many valence electrons does ClO<sub>2</sub> have?",
+   "stimulus": "octet-exceptions-s2",
+   "why": {
+    "correct": "$7 + 2(6) = 19$. An odd number can never be paired up completely."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      7,
+      12
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That is the chlorite ion, ClO<sub>2</sub><sup>−</sup>. The neutral molecule has one fewer."
+     },
+     {
+      "value": 33,
+      "why": "Use valence electrons only: 7 for Cl and 6 for each O."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-octet-exceptions-6",
+   "unit": "chemical-bonding",
+   "topic": "octet-exceptions",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the three substances that are pulled in have in common?",
+   "stimulus": "octet-exceptions-s2",
+   "options": [
+    "Each contains nitrogen, which is attracted by magnets",
+    "Each has an odd number of electrons, so one is unpaired",
+    "Each has a central atom with an expanded octet",
+    "Each is an ion, and a magnet attracts ions strongly"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "An unpaired electron makes a substance paramagnetic.",
+    "options": [
+     "N<sub>2</sub>O<sub>4</sub> contains nitrogen and is not pulled in. ClO<sub>2</sub> has none.",
+     "Right: 11, 17 and 19 valence electrons.",
+     "N is in period 2 and has seven electrons in NO, not more than eight.",
+     "All four are neutral molecules."
+    ]
+   }
+  },
+  {
+   "id": "gch-octet-exceptions-7",
+   "unit": "chemical-bonding",
+   "topic": "octet-exceptions",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Below about 21 °C, much of the brown gas NO<sub>2</sub> turns into colorless N<sub>2</sub>O<sub>4</sub>. What happens to the unpaired electrons?",
+   "stimulus": "octet-exceptions-s2",
+   "options": [
+    "They leave the molecules, which become positive ions",
+    "They move to oxygen, where they stay unpaired",
+    "Two of them pair up as an N–N bond",
+    "They fall into the nitrogen core and are lost"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Each radical brings one electron to the new N–N bond.",
+    "options": [
+     "N<sub>2</sub>O<sub>4</sub> is neutral, with 34 valence electrons.",
+     "The substance is no longer paramagnetic, so none is left unpaired.",
+     "Right: that is why N<sub>2</sub>O<sub>4</sub> is not pulled in.",
+     "The core is already full."
+    ]
+   }
+  },
+  {
+   "id": "gch-octet-exceptions-8",
+   "unit": "chemical-bonding",
+   "topic": "octet-exceptions",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Where does the best Lewis structure of NO put the unpaired electron, and why?",
+   "stimulus": "octet-exceptions-s2",
+   "options": [
+    "On N, because both formal charges are then zero",
+    "On O, because oxygen is the more electronegative atom",
+    "On N, because nitrogen is able to hold more than eight",
+    "On O, because oxygen started with an even number"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Formal charge settles it: N=O with the odd electron on N.",
+    "options": [
+     "Right: N: 5 − 3 − 2 = 0. O: 6 − 4 − 2 = 0.",
+     "That gives N −1 and O +1, with the positive charge on the wrong atom.",
+     "It has seven electrons there, not more than eight.",
+     "The starting count does not decide. Compare formal charges."
+    ]
+   }
+  },
+  {
+   "id": "gch-octet-exceptions-9",
+   "unit": "chemical-bonding",
+   "topic": "octet-exceptions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many electrons surround boron in BF<sub>3</sub>, drawn with single bonds?",
+   "stimulus": "octet-exceptions-s3",
+   "why": {
+    "correct": "Boron brings three electrons and shares each with one F. Three bonds hold 6 electrons."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "Boron has no lone pair here, so it stops at six."
+     },
+     {
+      "value": 3,
+      "why": "Those are the electrons boron brings. Each bond has two."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-octet-exceptions-10",
+   "unit": "chemical-bonding",
+   "topic": "octet-exceptions",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Where do the two electrons of the new B–N bond come from?",
+   "stimulus": "octet-exceptions-s3",
+   "options": [
+    "One from boron and one from nitrogen",
+    "Both from boron, which has a lone pair",
+    "Both from the lone pair of the nitrogen atom",
+    "One from fluorine and one from hydrogen"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One atom can supply both electrons of a bond.",
+    "options": [
+     "Boron has already used its three valence electrons.",
+     "Boron in BF<sub>3</sub> has six electrons, all in bonds.",
+     "Right: boron has no electrons left to give.",
+     "F and H keep the bonds they have."
+    ]
+   }
+  },
+  {
+   "id": "gch-octet-exceptions-11",
+   "unit": "chemical-bonding",
+   "topic": "octet-exceptions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the formal charge on B in F<sub>3</sub>B–NH<sub>3</sub>?",
+   "stimulus": "octet-exceptions-s3",
+   "why": {
+    "correct": "Boron has four lines and no dots: $3 - 0 - 4 = -1$. Nitrogen has $5 - 0 - 4 = +1$, and the sum is zero."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      3,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "That is nitrogen, which gave up its lone pair."
+     },
+     {
+      "value": 0,
+      "why": "Boron now has four bonds, one more than its three valence electrons."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-octet-exceptions-12",
+   "unit": "chemical-bonding",
+   "topic": "octet-exceptions",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The B–F bonds in BF<sub>3</sub> are shorter than in the other two. What does this suggest?",
+   "stimulus": "octet-exceptions-s3",
+   "options": [
+    "B holds on to a hidden lone pair that pulls the F atoms closer",
+    "F has a smaller radius in a gas than it does in a solid or an ion",
+    "B has a full octet in BF<sub>3</sub> and an incomplete one in the others",
+    "F shares a little of its lone pairs with boron in BF<sub>3</sub>"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A drawing with a B=F double bond would give F a positive formal charge, so it is a small contribution. The short bond shows that it is there.",
+    "options": [
+     "All three valence electrons of boron are in bonds.",
+     "The size of an atom does not depend on the state in this way.",
+     "It is the other way around: six in BF<sub>3</sub>, eight in the others.",
+     "Right: the bonds are slightly stronger than single bonds."
+    ]
+   }
+  },
+  {
+   "id": "gch-octet-exceptions-13",
+   "unit": "chemical-bonding",
+   "topic": "octet-exceptions",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "PCl<sub>5</sub> is a common reagent, but nobody has made NCl<sub>5</sub>. What is the best explanation?",
+   "options": [
+    "A nitrogen atom is too electronegative to share with chlorine",
+    "A nitrogen atom has three valence electrons, and P has five",
+    "A nitrogen atom has a larger radius than a phosphorus atom",
+    "A nitrogen atom is too small to hold five chlorine atoms"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Only atoms from period 3 or below are drawn with expanded octets.",
+    "options": [
+     "NCl<sub>3</sub> exists, so N and Cl do share.",
+     "Both are in group 15 and have five.",
+     "P is in period 3 and is larger.",
+     "Right: period 2 atoms never have more than four electron pairs around them."
+    ]
+   }
+  },
+  {
+   "id": "gch-octet-exceptions-14",
+   "unit": "chemical-bonding",
+   "topic": "octet-exceptions",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a neutral molecule XF<sub>5</sub> the central atom has five single bonds and one lone pair. How many valence electrons does a free atom of X have?",
+   "why": {
+    "correct": "X puts one electron into each bond and keeps two: $5 + 2 = 7$. X is a halogen from period 3 or below, as in IF<sub>5</sub>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      5,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "That is the number of electrons around X in the molecule. Half of the bonding electrons come from F."
+     },
+     {
+      "value": 5,
+      "why": "Count the lone pair as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-octet-exceptions-15",
+   "unit": "chemical-bonding",
+   "topic": "octet-exceptions",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which central atoms have more than eight electrons around them, with single bonds to F or Cl? Select all that apply.",
+   "options": [
+    "Sb in SbCl<sub>5</sub>",
+    "I in ICl<sub>4</sub><sup>−</sup>",
+    "Br in BrF<sub>3</sub>",
+    "N in NF<sub>3</sub>",
+    "Be in BeCl<sub>2</sub>",
+    "Al in AlCl<sub>4</sub><sup>−</sup>"
+   ],
+   "correct": [
+    0,
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Count, fill the outer atoms, put the rest on the center.",
+    "options": [
+     "Right: five bonds make 10 electrons.",
+     "Right: 36 electrons: four bonds and two lone pairs, 12 electrons.",
+     "Right: 28 electrons: Br has three bonds and two lone pairs, 10 electrons.",
+     "Not right: three bonds and one lone pair: 8 electrons.",
+     "Not right: two bonds: 4 electrons.",
+     "Not right: four bonds: 8 electrons."
+    ]
+   }
+  },
+  {
+   "id": "gch-octet-exceptions-16",
+   "unit": "chemical-bonding",
+   "topic": "octet-exceptions",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What do chemists agree on about the sulfate ion? Select all that apply.",
+   "options": [
+    "Its four oxygen atoms carry unequal charges in a crystal",
+    "Its sulfur atom has exactly twelve electrons in the outer shell",
+    "Its four S–O bonds have the same length",
+    "Its best drawing is settled, and textbooks show the same one"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "The measured ion is one thing. The two drawings are two simplified ways to write it.",
+    "options": [
+     "Not right: the four are equal, about half a unit or more each.",
+     "Not right: calculations point to far fewer. This is one of two drawings.",
+     "Right: they are about 149 pm each, between a single and a double bond.",
+     "Not right: books differ. Some choose octets, some choose small formal charges."
+    ]
+   }
+  },
+  {
+   "id": "gch-octet-exceptions-17",
+   "unit": "chemical-bonding",
+   "topic": "octet-exceptions",
+   "type": "specific",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Compare the two drawings of sulfate, SO<sub>4</sub><sup>2−</sup>.",
+   "why": {
+    "correct": "One drawing keeps the octet, the other keeps the formal charges small."
+   },
+   "specific": {
+    "frame": "With four single bonds S has a formal charge of ___. With two double and two single bonds it is ___, and S has ___ electrons around it.",
+    "slots": {
+     "a": {
+      "label": "Four single bonds",
+      "options": [
+       "+2",
+       "0"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "6 valence electrons − 4 lines."
+      }
+     },
+     "b": {
+      "label": "Two double bonds",
+      "options": [
+       "0",
+       "+2"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Now S has six lines: 6 − 6."
+      }
+     },
+     "c": {
+      "label": "Electrons",
+      "options": [
+       "12",
+       "8"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Six bonds hold twelve electrons."
+      }
+     }
+    },
+    "model": "With four single bonds S has a formal charge of +2. With two double and two single bonds it is 0, and S has 12 electrons around it."
+   }
+  }
+ ]
+}
