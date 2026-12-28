@@ -1,0 +1,66 @@
+<p>A tendon in the lower leg holds 3600 N without harm. A cotton thread snaps at a few newtons. Does that make tendon a stronger material than cotton? You cannot say yet. The tendon is far thicker, so much more material shares the load. To compare materials, you first have to divide out the size of the piece.</p>
+
+<h2>Stress: force shared by area</h2>
+<p><b>Stress</b> is the force divided by the area of the cross section:</p>
+<p>$$\sigma = \frac{F}{A}$$</p>
+<p>The symbol σ is a small Greek sigma. The unit is N/m², called the <b>pascal</b>, Pa. A pascal is tiny, so materials are rated in megapascals: 1 MPa = 10⁶ Pa, which is one newton on each square millimeter.</p>
+<figure id="fig-kinds" data-fig="stress-strain-kinds"><figcaption>Stretching gives a tensile stress and squeezing a compressive stress. In shear, the forces act along the surfaces.</figcaption></figure>
+
+<p>A pull along the length gives a tensile stress, and a push gives a compressive stress. If the force acts along a surface, so that one layer slides past the next, the same ratio is called <b>shear stress</b>. Scissors, and a bolt that is pulled sideways, work in shear.</p>
+
+<h2>Strain: change shared by length</h2>
+<p>Pull on a long rope and a short one with the same force. The long one stretches farther, simply because there is more of it. <b>Strain</b> divides that out:</p>
+<p>$$\varepsilon = \frac{\Delta L}{L_0}$$</p>
+<p>It has no unit. A strain of 0.02 is 2%.</p>
+
+<h2>Young's modulus: how stiff is the material?</h2>
+<p>For small changes, most solids follow Hooke's law: twice the stress gives twice the strain. The ratio is <b>Young's modulus</b>:</p>
+<p>$$Y = \frac{\sigma}{\varepsilon} \qquad \Rightarrow \qquad \Delta L = \frac{FL_0}{AY}$$</p>
+<p>A large $Y$ means a stiff material. Steel has $210 \times 10^9\text{ N/m}^2$, bone less than a tenth of that, tendon about $1 \times 10^9\text{ N/m}^2$. So a wire is a spring with a spring constant of $\frac{AY}{L_0}$. Thick and short is stiff, and long and thin is soft.</p>
+<div class="worked">
+<p><b>Worked problem: a tuned string.</b> A steel guitar string is 0.65 m long and 0.25 mm thick. It is tightened to 70 N. Find the stress and the stretch.</p>
+<p><b>1. Area.</b> The radius is 0.125 mm: $A = \pi(1.25 \times 10^{-4}\text{ m})^2 = 4.91 \times 10^{-8}\text{ m}^2$.</p>
+<p><b>2. Stress.</b> $\sigma = \frac{70\text{ N}}{4.91 \times 10^{-8}\text{ m}^2} = 1.43 \times 10^9\text{ Pa}$, or 1430 MPa.</p>
+<p><b>3. Strain.</b> $\varepsilon = \frac{\sigma}{Y} = \frac{1.43 \times 10^9}{210 \times 10^9} = 0.0068$.</p>
+<p><b>4. Stretch.</b> $\Delta L = (0.0068)(0.65\text{ m}) = 4.4\text{ mm}$.</p>
+<p><b>5. Make sense of it.</b> Ordinary steel would break at such a stress. Strings are made of a special hard steel, and they still snap now and then.</p>
+</div>
+
+<h2>Reading a stress and strain graph</h2>
+<figure id="fig-tendon" data-fig="stress-strain-tendon"><figcaption>A tendon is soft at first, then stiff, and then it fails.</figcaption></figure>
+<ul>
+<li><b>Slope of the straight part:</b> Young's modulus, the stiffness.</li>
+<li><b>End of the elastic part:</b> the <b>elastic limit</b>. Up to here the material springs back. Beyond it, some of the change stays. That is plastic deformation.</li>
+<li><b>Highest stress:</b> the <b>ultimate strength</b>.</li>
+</ul>
+<p>A tendon starts out flat, since its fibers are wavy and straighten first. Metals start out straight and steep.</p>
+<table class="compare">
+<thead><tr><th>Word</th><th>Question it answers</th><th>On the graph</th></tr></thead>
+<tbody>
+<tr><th>Stiff</th><td>How much stress for a small strain?</td><td>Steep slope</td></tr>
+<tr><th>Strong</th><td>How much stress before it breaks?</td><td>High top</td></tr>
+<tr><th>Brittle</th><td>Does it break with almost no plastic change?</td><td>Ends right after the straight part</td></tr>
+</tbody>
+</table>
+
+<h2>Will it break?</h2>
+<p>Compare the stress with the ultimate strength. The length does not enter. Bone breaks at about 205 MPa when it is squeezed along its length and at about 135 MPa when it is stretched. A bend squeezes one side and stretches the other, so a bent bone cracks first on the stretched side.</p>
+<p>These are values for one steady load on healthy bone. Age and illness lower them. So do loads that come back thousands of times: tiny cracks grow faster than the body can repair them. That is how runners get a stress fracture without any fall.</p>
+<div class="worked">
+<p><b>Worked problem: a torn tendon.</b> A tendon with a cross section of 24 mm² fails at a stress of 75 MPa. It pulls on the heel of a bone lever with a lever arm of 4.0 cm. What load, 16 cm from the joint, would tear it?</p>
+<p><b>1. Largest pull.</b> $F_m = \sigma A = (75\text{ N/mm}^2)(24\text{ mm}^2) = 1800\text{ N}$.</p>
+<p><b>2. Torques about the joint.</b> $F(16\text{ cm}) = (1800\text{ N})(4.0\text{ cm})$.</p>
+<p><b>3. Load.</b> $F = 450\text{ N}$.</p>
+<p><b>4. Make sense of it.</b> The lever turns a strong tendon into a weak point. A load of 450 N is less than the weight of most adults.</p>
+</div>
+
+<h2>Why size matters</h2>
+<p>Double every length of an animal. Its weight grows 8 times, and the cross section of its legs 4 times. The stress in the bones doubles. Large animals cope with thicker legs, held straighter, and with careful movement. An insect scaled up to the size of a horse could not stand.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using the diameter as the radius</b> in the area.</li>
+<li><b>Mixing mm² with m².</b> $1\text{ mm}^2 = 10^{-6}\text{ m}^2$.</li>
+<li><b>Putting a strain of 6% in as 6.</b> It is 0.06.</li>
+<li><b>Thinking that a thicker wire has a larger Young's modulus.</b> The modulus belongs to the material.</li>
+</ul>
