@@ -51,8 +51,8 @@ answer is in; then the bench plays it. `?seed=4242&type=cover` opens one.
   problems of each type solved again another way.
 - About 1,800 drawn states, Explore and Test yourself before and after an answer, at 320 to 1024: no tag touching another or a knob, nothing off the
   picture, no sideways scroll, no console errors. By eye at 390, 768, 1024, 1440 and 1920, light and dark.
-- Frames while dragging: 17 ms at 390, 35 at 1440 on a busy machine without a graphics chip (page code is under a tenth of that). Slowed 4 times, before
-  the last speed up: 84 to 101 ms at 390 and 144 to 163 at 1440, over the standard's limit.
+- Frames while dragging: 17 ms at 390, 35 at 1440 on a busy machine without a graphics chip (page code is under a tenth of that). Slowed 4 times:
+  35 to 46 ms at 390 and 34 to 51 at 1440, slowest frames up to 87, over the standard's limit.
 
 ## Open
 - No real phone, screen reader program or students. The speed needs a look on a real, slow laptop.
