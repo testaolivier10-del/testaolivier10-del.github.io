@@ -1,0 +1,834 @@
+{
+ "stimuli": {
+  "entropy-changes-s1": {
+   "kind": "quantitative",
+   "title": "Burning sulfur",
+   "text": "Sulfur dioxide forms when sulfur burns, and it is then turned into sulfur trioxide to make sulfuric acid.",
+   "source": "Published standard thermodynamic data at 25 °C, rounded",
+   "table": {
+    "caption": "Data for sulfur and its oxides",
+    "cols": [
+     "Substance",
+     "<i>S</i>° (J/(mol K))",
+     "Δ<i>H</i>°<sub>f</sub> (kJ/mol)"
+    ],
+    "rows": [
+     [
+      "S(s)",
+      "32.1",
+      "0"
+     ],
+     [
+      "O<sub>2</sub>(g)",
+      "205.2",
+      "0"
+     ],
+     [
+      "SO<sub>2</sub>(g)",
+      "248.2",
+      "−296.8"
+     ],
+     [
+      "SO<sub>3</sub>(g)",
+      "256.8",
+      "−395.7"
+     ]
+    ]
+   }
+  },
+  "entropy-changes-s2": {
+   "kind": "quantitative",
+   "title": "Three liquids at their boiling points",
+   "text": "At the normal boiling point, a liquid and its vapor are in balance at 1 atm.",
+   "source": "Published values, rounded",
+   "table": {
+    "caption": "Boiling of three liquids",
+    "cols": [
+     "Liquid",
+     "Δ<i>H</i> of vaporization (kJ/mol)",
+     "Boiling point (K)"
+    ],
+    "rows": [
+     [
+      "Benzene, C<sub>6</sub>H<sub>6</sub>",
+      "30.7",
+      "353.2"
+     ],
+     [
+      "Carbon tetrachloride, CCl<sub>4</sub>",
+      "29.8",
+      "349.9"
+     ],
+     [
+      "Water, H<sub>2</sub>O",
+      "40.7",
+      "373.2"
+     ]
+    ]
+   }
+  },
+  "entropy-changes-s3": {
+   "kind": "quantitative",
+   "title": "Reading a table of entropies",
+   "text": "All values are for 1 mol at 25 °C and 1 bar.",
+   "source": "Published standard thermodynamic data at 25 °C, rounded",
+   "table": {
+    "caption": "Seven standard molar entropies",
+    "cols": [
+     "Substance",
+     "<i>S</i>° (J/(mol K))"
+    ],
+    "rows": [
+     [
+      "C(diamond)",
+      "2.4"
+     ],
+     [
+      "C(graphite)",
+      "5.7"
+     ],
+     [
+      "Cu(s)",
+      "33.2"
+     ],
+     [
+      "CH<sub>3</sub>OH(l)",
+      "126.8"
+     ],
+     [
+      "CH<sub>3</sub>OH(g)",
+      "239.9"
+     ],
+     [
+      "CH<sub>4</sub>(g)",
+      "186.3"
+     ],
+     [
+      "C<sub>2</sub>H<sub>6</sub>(g)",
+      "229.2"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-entropy-changes-1",
+   "unit": "free-energy",
+   "topic": "entropy-changes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is Δ<i>S</i>°, in J/K, for S(s) + O<sub>2</sub>(g) → SO<sub>2</sub>(g)?",
+   "stimulus": "entropy-changes-s1",
+   "why": {
+    "correct": "Products minus reactants: $248.2 - (32.1 + 205.2) = +10.9\\ \\text{J/K}$. One mole of gas is used and one is made, so the change is small."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      248.2,
+      {
+       "fn": "add",
+       "args": [
+        32.1,
+        205.2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "J/K",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 248.2,
+      "why": "Elements have entropies above zero. Subtract those of S and O<sub>2</sub>."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        248.2,
+        205.2
+       ]
+      },
+      "why": "You left out the solid sulfur, 32.1 J/K."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-entropy-changes-2",
+   "unit": "free-energy",
+   "topic": "entropy-changes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is Δ<i>S</i>°, in J/K, for 2SO<sub>2</sub>(g) + O<sub>2</sub>(g) → 2SO<sub>3</sub>(g)?",
+   "stimulus": "entropy-changes-s1",
+   "why": {
+    "correct": "$2(256.8) - [2(248.2) + 205.2] = 513.6 - 701.6 = -188.0\\ \\text{J/K}$. Three moles of gas become two."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        256.8
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          248.2
+         ]
+        },
+        205.2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "J/K",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        256.8,
+        {
+         "fn": "add",
+         "args": [
+          248.2,
+          205.2
+         ]
+        }
+       ]
+      },
+      "why": "Multiply each value by its coefficient."
+     },
+     {
+      "value": 188,
+      "why": "Take products minus reactants. The gas count falls, so the sign is negative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-entropy-changes-3",
+   "unit": "free-energy",
+   "topic": "entropy-changes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is Δ<i>S</i><sub>surr</sub>, in J/K, for that second reaction at 298 K? (Δ<i>H</i>° = −197.8 kJ)",
+   "stimulus": "entropy-changes-s1",
+   "why": {
+    "correct": "$\\Delta S_{surr} = \\frac{-\\Delta H}{T} = \\frac{+197{,}800\\ \\text{J}}{298\\ \\text{K}} = +664\\ \\text{J/K}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      197800,
+      298.15
+     ]
+    },
+    "prob": false,
+    "unit": "J/K",
+    "rel": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        197.8,
+        298.15
+       ]
+      },
+      "why": "Change kilojoules to joules: 197.8 kJ is 197,800 J."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        -197800,
+        298.15
+       ]
+      },
+      "why": "The reaction gives off heat, so the surroundings gain entropy."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-entropy-changes-4",
+   "unit": "free-energy",
+   "topic": "entropy-changes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Is the second reaction spontaneous at 298 K under standard conditions?",
+   "stimulus": "entropy-changes-s1",
+   "options": [
+    "Yes, because the surroundings gain more than the system loses",
+    "No, because the entropy of the system falls",
+    "No, because fewer moles of gas are present at the end",
+    "Yes, because Δ<i>S</i> of the system is positive"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Δ<i>S</i><sub>univ</sub> = Δ<i>S</i><sub>sys</sub> + Δ<i>S</i><sub>surr</sub>, and the sign of the sum decides.",
+    "options": [
+     "Right: −188 + 664 = +476 J/K for the universe.",
+     "The system is only half of the account. Add the surroundings.",
+     "That explains the fall in Δ<i>S</i><sub>sys</sub>. It does not decide the total.",
+     "It is −188 J/K. The surroundings make up for it."
+    ]
+   }
+  },
+  {
+   "id": "gch-entropy-changes-5",
+   "unit": "free-energy",
+   "topic": "entropy-changes",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for Δ<i>S</i> of vaporization of benzene in J/(mol K). Then give the value.",
+   "stimulus": "entropy-changes-s2",
+   "why": {
+    "correct": "$\\frac{30{,}700\\ \\text{J/mol}}{353.2\\ \\text{K}} = 86.9\\ \\text{J/(mol K)}$."
+   },
+   "setup": {
+    "answer": "30.7 * 1000 / 353.2",
+    "mistakes": [
+     {
+      "expr": "30.7 * 1000 / (353.2 - 273.15)",
+      "why": "Use kelvin, not degrees Celsius."
+     },
+     {
+      "expr": "30.7 / (353.2 * 1000)",
+      "why": "To go from kJ to J, multiply by 1000."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       30700,
+       353.2
+      ]
+     },
+     "prob": false,
+     "unit": "J/(mol K)",
+     "rel": 0.01,
+     "units": [
+      "J/mol K",
+      "J/molK",
+      "J/K mol",
+      "J/K",
+      "J/(mole K)"
+     ]
+    }
+   }
+  },
+  {
+   "id": "gch-entropy-changes-6",
+   "unit": "free-energy",
+   "topic": "entropy-changes",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Benzene and carbon tetrachloride both come out near 85 J/(mol K), but water gives 109. Why is water different?",
+   "stimulus": "entropy-changes-s2",
+   "options": [
+    "Water has the smallest molecules, so its vapor has less space",
+    "Water boils at a higher temperature, which makes Δ<i>S</i> larger",
+    "Water vapor has more entropy than any other vapor",
+    "Hydrogen bonds hold liquid water in a more ordered state"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Many liquids without hydrogen bonds have values between 85 and 90 J/(mol K).",
+    "options": [
+     "All three vapors take up about the same volume per mole at 1 atm.",
+     "A higher <i>T</i> on the bottom makes the quotient smaller.",
+     "CCl<sub>4</sub> vapor has far more. The low entropy of the liquid is the reason.",
+     "Right: so water gains more freedom than most liquids when it boils."
+    ]
+   }
+  },
+  {
+   "id": "gch-entropy-changes-7",
+   "unit": "free-energy",
+   "topic": "entropy-changes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Bromine follows the usual pattern, with Δ<i>S</i> of vaporization near 88 J/(mol K). It boils at 332 K. Estimate its Δ<i>H</i> of vaporization, in kJ/mol.",
+   "stimulus": "entropy-changes-s2",
+   "why": {
+    "correct": "$\\Delta H = T\\Delta S = 332\\ \\text{K} \\times 88\\ \\text{J/(mol K)} = 29{,}200\\ \\text{J/mol}$, or about 29 kJ/mol. The measured value is 30.0."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        88,
+        332
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "rel": 0.03,
+    "units": [
+     "kJ/mole"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        88,
+        332
+       ]
+      },
+      "why": "That is in joules. Divide by 1000 for kilojoules."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-entropy-changes-8",
+   "unit": "free-energy",
+   "topic": "entropy-changes",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Methane and ethane are both gases. Why is the value for ethane higher?",
+   "stimulus": "entropy-changes-s3",
+   "options": [
+    "Its molecule has more atoms, so energy can be stored in more ways",
+    "Its gas takes up more space at the same pressure",
+    "Its molecules move faster at the same temperature",
+    "Its Δ<i>H</i>°<sub>f</sub> is more negative"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In the same phase, larger and more complex molecules have higher entropies.",
+    "options": [
+     "Right: more bonds can stretch, bend and turn.",
+     "Equal moles of gas have about equal volumes.",
+     "They are heavier and move more slowly.",
+     "Enthalpy does not set the entropy of a substance."
+    ]
+   }
+  },
+  {
+   "id": "gch-entropy-changes-9",
+   "unit": "free-energy",
+   "topic": "entropy-changes",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Diamond has a value of only 2.4. What does this say about diamond?",
+   "stimulus": "entropy-changes-s3",
+   "options": [
+    "It has less energy than graphite",
+    "It is an element, so its entropy is nearly zero by definition",
+    "It is at 0 K in the table",
+    "Its atoms are held in place very firmly"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Hard solids with strong bonds have the lowest entropies.",
+    "options": [
+     "Its enthalpy is higher by 1.9 kJ/mol. Entropy is a different quantity.",
+     "That rule is for Δ<i>H</i>°<sub>f</sub>. Copper is an element too, and it has 33.2.",
+     "All values are for 25 °C.",
+     "Right: stiff bonds leave little room for the atoms to move and share energy."
+    ]
+   }
+  },
+  {
+   "id": "gch-entropy-changes-10",
+   "unit": "free-energy",
+   "topic": "entropy-changes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is Δ<i>S</i>°, in J/K, for C(graphite) + 2H<sub>2</sub>(g) → CH<sub>4</sub>(g)? <i>S</i>° of H<sub>2</sub> is 130.7 J/(mol K).",
+   "stimulus": "entropy-changes-s3",
+   "why": {
+    "correct": "$186.3 - [5.7 + 2(130.7)] = -80.8\\ \\text{J/K}$. Two moles of gas become one."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      186.3,
+      {
+       "fn": "add",
+       "args": [
+        5.7,
+        261.4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "J/K",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        186.3,
+        {
+         "fn": "add",
+         "args": [
+          5.7,
+          130.7
+         ]
+        }
+       ]
+      },
+      "why": "There are 2 mol of H<sub>2</sub>. Double its value."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-entropy-changes-11",
+   "unit": "free-energy",
+   "topic": "entropy-changes",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the third law of thermodynamics give us?",
+   "options": [
+    "A true zero for energy",
+    "A true zero for entropy",
+    "A rule for the speed of reactions",
+    "A reason why heat flows from hot to cold"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "That is why tables list <i>S</i>° itself, but only changes in Δ<i>H</i>.",
+    "options": [
+     "There is no natural zero for energy or enthalpy, so tables list changes.",
+     "Right: a perfect crystal at 0 K has one arrangement, and ln 1 = 0.",
+     "Speed is the subject of kinetics.",
+     "That is the second law."
+    ]
+   }
+  },
+  {
+   "id": "gch-entropy-changes-12",
+   "unit": "free-energy",
+   "topic": "entropy-changes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At −10.0 °C, freezing 1 mol of water has Δ<i>H</i> = −5.62 kJ and Δ<i>S</i><sub>sys</sub> = −20.5 J/K. What is Δ<i>S</i><sub>univ</sub>, in J/K?",
+   "why": {
+    "correct": "$\\Delta S_{surr} = \\frac{5620\\ \\text{J}}{263.15\\ \\text{K}} = +21.4\\ \\text{J/K}$. $\\Delta S_{univ} = -20.5 + 21.4 = +0.9\\ \\text{J/K}$. Water freezes by itself at −10 °C, but only just."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      -20.5,
+      {
+       "fn": "div",
+       "args": [
+        5620,
+        263.15
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "J/K",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        -20.5,
+        {
+         "fn": "div",
+         "args": [
+          5620,
+          298.15
+         ]
+        }
+       ]
+      },
+      "why": "Use the temperature of the surroundings in this problem, 263.15 K."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        -20.5,
+        {
+         "fn": "div",
+         "args": [
+          5620,
+          263.15
+         ]
+        }
+       ]
+      },
+      "why": "Freezing gives off heat, so the surroundings gain entropy. Add 21.4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-entropy-changes-13",
+   "unit": "free-energy",
+   "topic": "entropy-changes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For 4Fe(s) + 3O<sub>2</sub>(g) → 2Fe<sub>2</sub>O<sub>3</sub>(s), Δ<i>S</i>° = −550.0 J/K. <i>S</i>° is 27.3 J/(mol K) for Fe and 205.2 for O<sub>2</sub>. What is <i>S</i>° of Fe<sub>2</sub>O<sub>3</sub>, in J/(mol K)?",
+   "why": {
+    "correct": "$-550.0 = 2S^{\\circ} - [4(27.3) + 3(205.2)] = 2S^{\\circ} - 724.8$. So $S^{\\circ} = \\frac{174.8}{2} = 87.4\\ \\text{J/(mol K)}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        -550,
+        109.2,
+        615.6
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "J/(mol K)",
+    "units": [
+     "J/mol K",
+     "J/K mol",
+     "J/(mole K)"
+    ],
+    "rel": 0.01,
+    "mistakes": [
+     {
+      "value": 174.8,
+      "why": "That is for 2 mol of Fe<sub>2</sub>O<sub>3</sub>. Divide by 2."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          -550,
+          724.8
+         ]
+        },
+        2
+       ]
+      },
+      "why": "Move the reactant sum to the other side with a plus sign."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-entropy-changes-14",
+   "unit": "free-energy",
+   "topic": "entropy-changes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "An endothermic change raises the entropy of a system by 150 J/K. What is the largest Δ<i>H</i>, in kJ, that still lets it run by itself at 350 K?",
+   "why": {
+    "correct": "The surroundings may lose at most 150 J/K: $\\frac{\\Delta H}{T} = 150\\ \\text{J/K}$. $\\Delta H = 150\\ \\text{J/K} \\times 350\\ \\text{K} = 52{,}500\\ \\text{J} = 52.5\\ \\text{kJ}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        150,
+        350
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "rel": 0.01,
+    "units": [
+     "kilojoules"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        150,
+        350
+       ]
+      },
+      "why": "That is in joules. Divide by 1000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-entropy-changes-15",
+   "unit": "free-energy",
+   "topic": "entropy-changes",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which list runs from lowest to highest standard molar entropy?",
+   "options": [
+    "Br<sub>2</sub>(l), NaCl(s), Br<sub>2</sub>(g)",
+    "NaCl(s), Br<sub>2</sub>(g), Br<sub>2</sub>(l)",
+    "Br<sub>2</sub>(g), Br<sub>2</sub>(l), NaCl(s)",
+    "NaCl(s), Br<sub>2</sub>(l), Br<sub>2</sub>(g)"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Sort by phase first. Then look at size and at how firmly the particles are held.",
+    "options": [
+     "The ions of a salt crystal are held far more firmly than molecules in a liquid.",
+     "A gas has far more freedom than its own liquid.",
+     "That runs from highest to lowest.",
+     "Right: 72, 152 and 246 J/(mol K): hard solid, liquid, gas."
+    ]
+   }
+  },
+  {
+   "id": "gch-entropy-changes-16",
+   "unit": "free-energy",
+   "topic": "entropy-changes",
+   "type": "multi",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "An endothermic reaction has a positive Δ<i>S</i><sub>sys</sub>. When it is run at a higher temperature, which statements are right? Treat Δ<i>H</i> and Δ<i>S</i><sub>sys</sub> as constant. Select all that apply.",
+   "options": [
+    "Δ<i>S</i><sub>univ</sub> goes up",
+    "The reaction becomes less likely to be spontaneous",
+    "Δ<i>S</i><sub>surr</sub> is still negative but closer to zero",
+    "Δ<i>S</i><sub>surr</sub> turns positive",
+    "Δ<i>S</i><sub>sys</sub> doubles when the Celsius temperature doubles"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The same heat matters less to surroundings that are already hot.",
+    "options": [
+     "Right: the loss of the surroundings shrinks, and the gain of the system stays.",
+     "Not right: a rising Δ<i>S</i><sub>univ</sub> makes it more likely.",
+     "Right: −Δ<i>H</i>/<i>T</i> gets smaller in size as <i>T</i> grows.",
+     "Not right: the reaction still takes in heat, so the surroundings still lose entropy.",
+     "Not right: it was taken as constant, and Celsius degrees cannot be used in ratios."
+    ]
+   }
+  },
+  {
+   "id": "gch-entropy-changes-17",
+   "unit": "free-energy",
+   "topic": "entropy-changes",
+   "type": "specific",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "You look up data for N<sub>2</sub>(g). Complete the statement.",
+   "why": {
+    "correct": "Elements have a formation enthalpy of zero but not an entropy of zero."
+   },
+   "specific": {
+    "frame": "Its Δ<i>H</i>°<sub>f</sub> is ___. Its <i>S</i>° is ___. Entropy is listed in ___.",
+    "slots": {
+     "a": {
+      "label": "Δ<i>H</i>°<sub>f</sub>",
+      "options": [
+       "zero",
+       "191.6 kJ/mol"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That number is its entropy. The formation enthalpy of an element in its standard state is zero."
+      }
+     },
+     "b": {
+      "label": "<i>S</i>°",
+      "options": [
+       "191.6 J/(mol K)",
+       "zero"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Entropy is zero only for a perfect crystal at 0 K."
+      }
+     },
+     "c": {
+      "label": "Unit",
+      "options": [
+       "joules",
+       "kilojoules"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Enthalpies are in kJ and entropies in J. Change one before you combine them."
+      }
+     }
+    },
+    "model": "Its Δ<i>H</i>°<sub>f</sub> is zero. Its <i>S</i>° is 191.6 J/(mol K). Entropy is listed in joules."
+   }
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+<p>In the last topic you learned to guess whether entropy rises or falls. Guessing gives you a sign. To decide whether a reaction can run, you often need a number, for the system and for the surroundings. Both take only a line or two.</p>
+
+<h2>The third law: a real zero</h2>
+<p>Cool a substance toward 0 K, and its particles move less and less. In a perfect crystal at 0 K, there is only one arrangement left. Then <i>W</i> = 1, and <i>S</i> = <i>k</i> ln 1 = 0. This is the <b>third law of thermodynamics</b>.</p>
+<p>So entropy has a natural starting point. By measuring the heat needed to warm a substance from near 0 K to 25 °C, chemists can find its entropy, not just a change in it.</p>
+<figure id="fig-water" data-fig="entropy-changes-water"><figcaption>Entropy climbs as water warms and jumps at each phase change. Boiling is the big step.</figcaption></figure>
+
+<h2>Standard molar entropies</h2>
+<p>The <b>standard molar entropy</b>, <i>S</i>°, is the entropy of one mole in its standard state, usually at 25 °C. Its unit is J/(mol K). Watch the joules: enthalpies come in kilojoules.</p>
+<table class="compare">
+<thead><tr><th>Pattern</th><th>Lower <i>S</i>°</th><th>Higher <i>S</i>°</th></tr></thead>
+<tbody>
+<tr><th>Phase</th><td>H<sub>2</sub>O(l), 70.0</td><td>H<sub>2</sub>O(g), 188.8</td></tr>
+<tr><th>Size of the molecule</th><td>CH<sub>4</sub>(g), 186.3</td><td>C<sub>2</sub>H<sub>6</sub>(g), 229.2</td></tr>
+<tr><th>Molar mass, similar particles</th><td>Cl<sub>2</sub>(g), 223.1</td><td>Br<sub>2</sub>(g), 245.5</td></tr>
+<tr><th>Hardness of a solid</th><td>diamond, 2.4</td><td>Ag, 42.6</td></tr>
+</tbody>
+</table>
+<p>Look at chlorine. It is an element, and its value is not zero. The rule that elements get zero belongs to enthalpies of formation. It does not hold here.</p>
+<p>For a reaction, take products minus reactants, each times its coefficient:</p>
+<p>$$\Delta S^{\circ} = \sum n S^{\circ}_{products} - \sum n S^{\circ}_{reactants}$$</p>
+<div class="worked">
+<p><b>Worked problem: a reaction from the table.</b> Find Δ<i>S</i>° for 4NH<sub>3</sub>(g) + 5O<sub>2</sub>(g) → 4NO(g) + 6H<sub>2</sub>O(g). <i>S</i>° values in J/(mol K): NH<sub>3</sub> 192.8, O<sub>2</sub> 205.2, NO 210.8, H<sub>2</sub>O(g) 188.8.</p>
+<p><b>1. Products.</b> $4(210.8) + 6(188.8) = 843.2 + 1132.8 = 1976.0\ \text{J/K}$</p>
+<p><b>2. Reactants.</b> $4(192.8) + 5(205.2) = 771.2 + 1026.0 = 1797.2\ \text{J/K}$</p>
+<p><b>3. Subtract.</b> $1976.0 - 1797.2 = +178.8\ \text{J/K}$</p>
+<p><b>4. Check the sign.</b> 9 mol of gas become 10. A rise makes sense.</p>
+</div>
+
+<p>When the moles of gas do not change, Δ<i>S</i>° is usually below about 25 J/K in size, and its sign is hard to guess. The burning of sulfur in the practice problems is a case like that. When gas is made or used up, expect a change of roughly 100 to 200 J/K for each mole of gas. If your answer does not fit this rule of thumb, look for a missing coefficient.</p>
+
+<h2>Phase changes</h2>
+<p>At its boiling point a liquid is in balance with its vapor. The heat flows in at one steady temperature, and then a simple formula holds:</p>
+<p>$$\Delta S = \frac{\Delta H}{T}$$</p>
+<p>For water at 373.15 K: $\frac{40{,}700\ \text{J/mol}}{373.15\ \text{K}} = 109\ \text{J/(mol K)}$. Use it only at the temperature where the two phases are in balance.</p>
+
+<h2>The surroundings</h2>
+<p>The surroundings are huge, so heat from a reaction hardly warms them. At constant temperature and pressure, the heat they gain is −Δ<i>H</i>, and</p>
+<p>$$\Delta S_{surr} = \frac{-\Delta H}{T}$$</p>
+<p>An exothermic reaction raises the entropy of the surroundings. The temperature on the bottom matters too. The same heat makes more difference to cold surroundings than to hot ones, just as a coin means more to someone with an empty purse.</p>
+<div class="worked">
+<p><b>Worked problem: will it run?</b> For N<sub>2</sub>(g) + O<sub>2</sub>(g) → 2NO(g), Δ<i>H</i>° = +180.5 kJ and Δ<i>S</i>° = +24.8 J/K. Is it spontaneous at 298 K under standard conditions?</p>
+<p><b>1. Surroundings.</b> $\frac{-180{,}500\ \text{J}}{298\ \text{K}} = -606\ \text{J/K}$</p>
+<p><b>2. Universe.</b> $24.8 + (-606) = -581\ \text{J/K}$</p>
+<p><b>3. Decide.</b> The sum is negative, so it is not spontaneous. That is good news: the air around you does not turn into nitrogen oxide.</p>
+</div>
+<figure id="fig-account" data-fig="entropy-changes-account"><figcaption>Another case. Here the system loses entropy, but the heat it gives off more than pays for it.</figcaption></figure>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Mixing J and kJ.</b> Change Δ<i>H</i> to joules before you divide by <i>T</i>.</li>
+<li><b>Setting <i>S</i>° of an element to zero.</b> Look it up.</li>
+<li><b>Losing the minus sign in −Δ<i>H</i>/<i>T</i>.</b> Heat that leaves the system enters the surroundings.</li>
+<li><b>Using Celsius.</b> <i>T</i> is always in kelvin.</li>
+<li><b>Using the wrong phase.</b> Liquid water and water vapor differ by 119 J/(mol K).</li>
+</ul>
