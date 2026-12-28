@@ -1,0 +1,689 @@
+{
+ "stimuli": {
+  "arms-races-s1": {
+   "kind": "quantitative",
+   "title": "Snails and flukes across time",
+   "text": "Two lakes each have a snail and a parasitic fluke. Mud layers hold resting eggs of both. Researchers hatched snails from the layer of 2005. They exposed them to flukes from 1995, 2005 and 2015 and counted infections.",
+   "invented": true,
+   "table": {
+    "caption": "Snails of 2005 against flukes of three times (invented data for practice)",
+    "cols": [
+     "Flukes from",
+     "Lake Ard: snails infected (%)",
+     "Lake Bly: snails infected (%)"
+    ],
+    "rows": [
+     [
+      "1995 (the past)",
+      "18",
+      "21"
+     ],
+     [
+      "2005 (same time)",
+      "40",
+      "46"
+     ],
+     [
+      "2015 (the future)",
+      "63",
+      "24"
+     ]
+    ]
+   }
+  },
+  "arms-races-s2": {
+   "kind": "quantitative",
+   "title": "Poisonous newts and the snakes that eat them",
+   "text": "Rough-skinned newts carry tetrodotoxin, which blocks the sodium channels of nerve and muscle. In parts of western North America, garter snakes eat them. Resistant snakes have changed sodium channels. Researchers compared newt toxin and snake resistance at 28 places along about 2,000 km.",
+   "source": "Hanifin, Brodie and Brodie 2008, PLoS Biology 6:e60",
+   "table": {
+    "caption": "Newts and snakes at 28 places",
+    "cols": [
+     "Finding",
+     "Result"
+    ],
+    "rows": [
+     [
+      "Places compared",
+      "28"
+     ],
+     [
+      "Clear mismatch, snakes far ahead",
+      "10"
+     ],
+     [
+      "Nearly mismatched, snakes ahead",
+      "4"
+     ],
+     [
+      "Newts far ahead",
+      "0"
+     ],
+     [
+      "Highest toxin and highest resistance",
+      "the same two regions: around San Francisco Bay and in the Willamette Valley"
+     ]
+    ]
+   }
+  },
+  "arms-races-s3": {
+   "kind": "quantitative",
+   "title": "A brood parasite",
+   "text": "A parasitic bird lays its egg in the nest of a warbler. Some warblers accept any egg. Others throw out an egg that looks odd, but at times they break an egg of their own. The type is heritable.",
+   "invented": true,
+   "table": {
+    "caption": "Chicks per nest for two types of warbler (invented data for practice)",
+    "cols": [
+     "Warbler type",
+     "Chicks raised, nest without a foreign egg",
+     "Chicks raised, nest with a foreign egg"
+    ],
+    "rows": [
+     [
+      "Accepts",
+      "4.0",
+      "0.0"
+     ],
+     [
+      "Rejects",
+      "3.8",
+      "3.6"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-arms-races-1",
+   "unit": "coevolution",
+   "topic": "arms-races",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which lake shows an evolutionary arms race with steady escalation?",
+   "stimulus": "arms-races-s1",
+   "options": [
+    "Lake Bly, where flukes of the same time do best of the three",
+    "Lake Ard, where later flukes infect more and more snails",
+    "Lake Ard, where the snails of 2005 resist flukes of any year",
+    "Lake Bly, where the snails win against flukes in the end"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In an arms race, a partner from the future always looks stronger, since it has met your defense and passed it.",
+    "options": [
+     "A peak at the same time and a fall after it means turnover of types, not a steady rise.",
+     "Right: flukes from the future beat the snails of 2005, and flukes from the past do poorly.",
+     "Flukes from 2015 infect 63% of them.",
+     "The snails here are all from 2005. The table does not follow them forward."
+    ]
+   }
+  },
+  {
+   "id": "evo-arms-races-2",
+   "unit": "coevolution",
+   "topic": "arms-races",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What explains the numbers for Lake Bly?",
+   "stimulus": "arms-races-s1",
+   "options": [
+    "Flukes became weaker between 2005 and 2015",
+    "Snails of 2005 were weak compared with snails of other years",
+    "Flukes and snails stopped affecting each other after 2005",
+    "Flukes adapt to the snail types that are common at the time"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Each side runs to stay in place. This is Red Queen dynamics.",
+    "options": [
+     "They do poorly on snails of 2005. They may do well on snails of 2015.",
+     "The table tests just one year of snails, so it cannot rank years.",
+     "If nothing had changed, flukes of 2015 would infect as many as flukes of 2005.",
+     "Right: flukes from other years had adapted to other snail types, so they do worse on those of 2005."
+    ]
+   }
+  },
+  {
+   "id": "evo-arms-races-3",
+   "unit": "coevolution",
+   "topic": "arms-races",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In Lake Ard, how many times as many snails do flukes of the future infect as flukes of the past?",
+   "stimulus": "arms-races-s1",
+   "why": {
+    "correct": "$\\frac{63}{18} = 3.5$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      63,
+      18
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        63,
+        40
+       ]
+      },
+      "why": "That compares the future with the same time. Use 1995."
+     },
+     {
+      "value": 45,
+      "why": "That is the difference in percentage points. The question asks how many times."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-arms-races-4",
+   "unit": "coevolution",
+   "topic": "arms-races",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In Lake Bly, researchers hatch snails from 2015 and expose them to the same three groups of flukes. Which group should infect the most?",
+   "stimulus": "arms-races-s1",
+   "options": [
+    "The flukes from 2005",
+    "The flukes from 1995",
+    "The flukes from 2015",
+    "The three groups would infect about the same share"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Shift the hosts, and the peak shifts with them.",
+    "options": [
+     "They had adapted to the snail types that were common ten years earlier.",
+     "They come from the most distant time, with the least fitting history.",
+     "Right: in this pattern the parasite does best on the hosts of its own time.",
+     "That would hold if neither side had evolved."
+    ]
+   }
+  },
+  {
+   "id": "evo-arms-races-5",
+   "unit": "coevolution",
+   "topic": "arms-races",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "At what percent of the places were the two species clearly mismatched?",
+   "stimulus": "arms-races-s2",
+   "why": {
+    "correct": "$\\frac{10}{28} = 36\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        10,
+        28
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          14,
+          28
+         ]
+        }
+       ]
+      },
+      "why": "That adds the four near mismatches. The question asks for the clear ones."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-arms-races-6",
+   "unit": "coevolution",
+   "topic": "arms-races",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which finding is what you would expect if the two species had coevolved?",
+   "stimulus": "arms-races-s2",
+   "options": [
+    "Toxin and resistance are highest in the same regions",
+    "The snakes are far ahead at about a third of the places",
+    "The study covered about 2,000 km of the Pacific coast",
+    "The toxin blocks the sodium channels of nerve and muscle"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A match across places is a clue. Then ask about the places that do not match.",
+    "options": [
+     "Right: places where one escalated are places where the other did.",
+     "That is a surprise for a simple matched race. It tells you more about how the race can end.",
+     "That describes the sampling.",
+     "That is how the poison works in any animal, whether or not anything coevolved."
+    ]
+   }
+  },
+  {
+   "id": "evo-arms-races-7",
+   "unit": "coevolution",
+   "topic": "arms-races",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In some places one changed amino acid in the channel makes snakes resist more toxin than any newt carries. What does this suggest about the race?",
+   "stimulus": "arms-races-s2",
+   "options": [
+    "The newts will catch up, since they are under strong selection",
+    "The snakes evolved resistance because they had to eat newts",
+    "Resistance to a toxin takes many small steps over millions of years",
+    "A large step by one side can leave the other behind"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The genetics of the trait shapes the race. One side may leap where the other can just crawl.",
+    "options": [
+     "If no newt has enough toxin to matter, slightly more toxin does not help. Selection for it is weak there.",
+     "Selection sorts mutations. It does not call them up.",
+     "Here a single change had a large effect.",
+     "Right: past that point newt toxin no longer harms those snakes, so more toxin brings no gain and the race stalls."
+    ]
+   }
+  },
+  {
+   "id": "evo-arms-races-8",
+   "unit": "coevolution",
+   "topic": "arms-races",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "If 30% of nests receive a foreign egg, how many chicks does a rejecting warbler raise on average?",
+   "stimulus": "arms-races-s3",
+   "why": {
+    "correct": "$0.70 \\times 3.8 + 0.30 \\times 3.6 = 3.74$. An accepting warbler raises $0.70 \\times 4.0 = 2.8$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.7,
+        3.8
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.3,
+        3.6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "chicks",
+    "askUnit": false,
+    "tol": 0.015,
+    "mistakes": [
+     {
+      "value": 3.7,
+      "why": "That is the plain average of the two columns. Weight them 0.70 and 0.30."
+     },
+     {
+      "value": 2.8,
+      "why": "That is the accepting type."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-arms-races-9",
+   "unit": "coevolution",
+   "topic": "arms-races",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Above what percent of nests with a foreign egg is rejecting the better type?",
+   "stimulus": "arms-races-s3",
+   "why": {
+    "correct": "Let <i>p</i> be the share of nests with a foreign egg. The types are equal when $4.0(1 - p) = 3.8(1 - p) + 3.6p$. So $0.2(1 - p) = 3.6p$ and $p = \\frac{0.2}{3.8} = 5.3\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        0.2,
+        3.8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          0.2,
+          3.6
+         ]
+        }
+       ]
+      },
+      "why": "Close, but the cost of 0.2 is paid just in nests without a foreign egg: 0.2(1 − <i>p</i>) = 3.6<i>p</i>."
+     },
+     {
+      "value": 50,
+      "why": "The stakes are not equal. A foreign egg costs an accepting pair the whole brood."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-arms-races-10",
+   "unit": "coevolution",
+   "topic": "arms-races",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Rejecting spreads through the warblers. What does selection now favor in the parasite?",
+   "stimulus": "arms-races-s3",
+   "options": [
+    "Eggs that look as unlike the warbler's as possible",
+    "Eggs that look like the warbler's own",
+    "Chicks that let the warbler's own chicks live",
+    "Fewer eggs in each season to save energy"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Better forgery favors better inspection, and so on.",
+    "options": [
+     "Those are the easiest to find and throw out.",
+     "Right: they escape rejection. That in turn favors warblers with a sharper eye.",
+     "That may help or not. It does not get an egg past a rejecting host.",
+     "Nothing here suggests that fewer eggs would do better."
+    ]
+   }
+  },
+  {
+   "id": "evo-arms-races-11",
+   "unit": "coevolution",
+   "topic": "arms-races",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does \"Red Queen\" stand for in evolution?",
+   "options": [
+    "Constant change just to keep up with evolving enemies",
+    "Selection on females for larger size and brighter color",
+    "Rule of one dominant species over its community",
+    "A race that one side wins for good"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Leigh Van Valen used the image in 1973. He had noticed that old lineages die out about as often as young ones.",
+    "options": [
+     "Right: in <i>Through the Looking-Glass</i> the Red Queen runs to stay in the same place.",
+     "That would be sexual selection. The name comes from a story.",
+     "Nobody rules in this picture.",
+     "The point is that no lead lasts."
+    ]
+   }
+  },
+  {
+   "id": "evo-arms-races-12",
+   "unit": "coevolution",
+   "topic": "arms-races",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cheetah that loses a chase misses a meal. A gazelle that loses is dead. What does the life-dinner principle predict?",
+   "options": [
+    "Stronger selection for capture in cheetahs than for escape in gazelles",
+    "Equal selection on both, since each chase has one of each",
+    "Stronger selection for escape in gazelles than for capture in cheetahs",
+    "No further change in either, since both are already fast"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It is a rule of thumb. A dangerous prey, such as a poisonous newt, changes the stakes for the predator.",
+    "options": [
+     "A failed chase costs a cheetah much less than a caught gazelle loses.",
+     "What counts is how much fitness each side loses, not how many take part.",
+     "Right: the cost of failure is far higher for the gazelle.",
+     "Heritable differences in speed still affect survival."
+    ]
+   }
+  },
+  {
+   "id": "evo-arms-races-13",
+   "unit": "coevolution",
+   "topic": "arms-races",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What can bring an evolutionary arms race to a halt? Select all that apply.",
+   "options": [
+    "More of the trait costs more than it gains",
+    "One side runs out of heritable variation",
+    "The attacker switches to another victim",
+    "Both sides agree on a truce that saves energy"
+   ],
+   "correct": [
+    0,
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Races stall for many reasons. Endless escalation is rare.",
+    "options": [
+     "Right: armor and poison take energy. Costs rise until they match the benefit.",
+     "Right: without variants there is nothing to select.",
+     "Right: then selection on the first victim relaxes.",
+     "Species do not plan. A cheap defense would lose to a better one."
+    ]
+   }
+  },
+  {
+   "id": "evo-arms-races-14",
+   "unit": "coevolution",
+   "topic": "arms-races",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a pond, one clone of water flea makes up 60% of the population in spring. Parasites that infect it spread. By autumn the clone is at 8% and another clone is common. What kind of selection drives this?",
+   "options": [
+    "Selection for the best clone",
+    "Selection against common types",
+    "Selection for traits of medium size",
+    "No selection, just random change"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Rare today, common tomorrow, infected the day after.",
+    "options": [
+     "The first clone was best in spring and poor in autumn. No clone stays best.",
+     "Right: parasites adapt to the most common host, so being rare is an advantage.",
+     "Nothing here describes a trait with a best middle value.",
+     "A drop from 60% to 8% as its parasite spreads points to selection."
+    ]
+   }
+  },
+  {
+   "id": "evo-arms-races-15",
+   "unit": "coevolution",
+   "topic": "arms-races",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 3,
+   "q": "You want to know whether a wheat rust and a wild grass coevolve by chasing or by escalation. You have frozen rust samples and stored seed from 1990, 2005 and 2020. Which test would tell you?",
+   "options": [
+    "Expose the grass of 2020 to the rust of 2020 in many places",
+    "Compare the DNA of the rust of 1990 with that of 2020",
+    "Count the infected plants in the field in the next summer",
+    "Expose the grass of 2005 to the rust of each of the three years"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Hold one partner at one time and move the other through time.",
+    "options": [
+     "That shows how they match today. It has no time in it.",
+     "That would show change, but not which rust infects which grass.",
+     "One number from one year fits both patterns.",
+     "Right: a peak in 2005 points to chasing, and a rise from past to future points to escalation."
+    ]
+   }
+  },
+  {
+   "id": "evo-arms-races-16",
+   "unit": "coevolution",
+   "topic": "arms-races",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A thick-shelled mussel spends 12% of its energy for offspring on shell. Crabs kill 10% of thick-shelled and 35% of thin-shelled mussels before they breed. What is the fitness of thick-shelled mussels divided by that of thin-shelled ones?",
+   "why": {
+    "correct": "Thick: $0.88 \\times 0.90 = 0.792$. Thin: $1.00 \\times 0.65 = 0.65$. The ratio is $\\frac{0.792}{0.65} = 1.22$, so thick shells spread."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.88,
+        0.9
+       ]
+      },
+      0.65
+     ]
+    },
+    "prob": false,
+    "tol": 0.015,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.9,
+        0.65
+       ]
+      },
+      "why": "That counts survival alone. Multiply 0.90 by the 0.88 that is left for offspring."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.65,
+        0.792
+       ]
+      },
+      "why": "Upside down: thick goes on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-arms-races-17",
+   "unit": "coevolution",
+   "topic": "arms-races",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Newt toxin in a population rises by 4% per generation. Snake resistance rises by 6% per generation. Both start at an index of 100. Write the setup for resistance divided by toxin after 20 generations. Then give the number.",
+   "why": {
+    "correct": "$\\frac{1.06^{20}}{1.04^{20}} = \\frac{3.21}{2.19} = 1.46$. A small difference in the rate adds up."
+   },
+   "setup": {
+    "answer": "1.06^20 / 1.04^20",
+    "mistakes": [
+     {
+      "expr": "(1.06 - 1.04)^20",
+      "why": "Growth multiplies each generation. Work out each species first, then divide."
+     },
+     {
+      "expr": "(6*20)/(4*20)",
+      "why": "That adds the percentages. A rise of 6% per generation compounds."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "pow",
+        "args": [
+         1.06,
+         20
+        ]
+       },
+       {
+        "fn": "pow",
+        "args": [
+         1.04,
+         20
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.02
+    }
+   }
+  }
+ ]
+}
