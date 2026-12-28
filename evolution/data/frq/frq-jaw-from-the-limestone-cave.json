@@ -1,0 +1,241 @@
+{
+ "id": "frq-jaw-from-the-limestone-cave",
+ "type": "problem",
+ "points": 9,
+ "title": "A jaw from a limestone cave",
+ "units": [
+  "human-evolution"
+ ],
+ "topics": [
+  "archaic-admixture",
+  "genus-homo",
+  "human-variation"
+ ],
+ "practices": [
+  "4",
+  "5",
+  "3"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "An ancient jaw",
+  "invented": true,
+  "text": "A human jaw from a cave has 1.2% of its original carbon-14 left. The half-life is 5,730 years. A laboratory reads the genome of its owner, called person J. Pieces of Neanderthal DNA in it are 400,000 bases long on average. After <i>t</i> generations, the mean length of a piece is about $\\frac{1}{r\\,t}$ with <i>r</i> = 10<sup>−8</sup> per base per generation. Take 28 years per generation. The laboratory also counts places where one of two people shares a new base with a Neanderthal.",
+  "table": {
+   "caption": "New bases shared with a Neanderthal (invented data for practice)",
+   "cols": [
+    "Comparison",
+    "First person shares",
+    "Second person shares"
+   ],
+   "rows": [
+    [
+     "Living person X (West Africa) and J",
+     "8,500",
+     "9,350"
+    ],
+    [
+     "Living person Y (East Asia) and J",
+     "8,900",
+     "8,930"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Calculate the age of the jaw in years.",
+   "rubric": [
+    {
+     "point": "About 36,600 years.",
+     "accept": [
+      "5730 × ln(1/0.012)/ln 2"
+     ]
+    },
+    {
+     "point": "The setup uses the share of carbon-14 left and logarithms.",
+     "accept": [
+      "6.4 half-lives"
+     ]
+    }
+   ],
+   "sample": "$t = 5730 \\times \\frac{\\ln(1/0.012)}{\\ln 2} = 5730 \\times 6.38 = 36{,}600$ years.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "age",
+      "args": [
+       1,
+       0.012,
+       5730
+      ]
+     },
+     "prob": false,
+     "unit": "years",
+     "askUnit": false,
+     "tol": 400,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         5730,
+         0.988
+        ]
+       },
+       "why": "Decay is not a straight line. Use ln(1/0.012)/ln 2 for the number of half-lives."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "How many years ago did the ancestors of person J mix with Neanderthals, by the length of the pieces?",
+   "rubric": [
+    {
+     "point": "250 generations, or 7,000 years, before person J.",
+     "accept": [
+      "1/(10⁻⁸ × 400,000)"
+     ]
+    },
+    {
+     "point": "About 43,600 years ago in total.",
+     "accept": [
+      "36,600 + 7,000"
+     ]
+    }
+   ],
+   "sample": "$t = \\frac{1}{10^{-8} \\times 400{,}000} = 250$ generations. $250 \\times 28 = 7{,}000$ years before person J. $36{,}600 + 7{,}000 = 43{,}600$ years ago.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       1,
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "pow",
+          "args": [
+           10,
+           -8
+          ]
+         },
+         400000
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "generations",
+     "askUnit": false,
+     "tol": 3,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         1,
+         {
+          "fn": "mul",
+          "args": [
+           {
+            "fn": "pow",
+            "args": [
+             10,
+             -8
+            ]
+           },
+           400
+          ]
+         }
+        ]
+       },
+       "why": "The length is 400,000 bases, not 400."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "What do the two comparisons in the table show about Neanderthal ancestry?",
+   "rubric": [
+    {
+     "point": "J shares clearly more than X (850 places, or 4.8% of the sum), so J has more Neanderthal ancestry than X.",
+     "accept": [
+      "D = 850/17,850"
+     ]
+    },
+    {
+     "point": "J and Y share about the same number (30 of 17,830), so they have similar shares of Neanderthal ancestry.",
+     "accept": [
+      "D = 0.2%"
+     ]
+    },
+    {
+     "point": "Equal sharing is expected without a difference in ancestry, since old variants are sorted by chance.",
+     "accept": [
+      "incomplete lineage sorting affects both equally"
+     ]
+    }
+   ],
+   "sample": "Without mixing, old variants from shared ancestors are sorted by chance, and both people of a pair would share equally often. J shares 850 places more than X, $\\frac{850}{17{,}850} = 4.8\\%$ of the sum. So J has more Neanderthal ancestry than X. J and Y differ by just 30 places, 0.2% of the sum. Their shares are about the same.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       100,
+       {
+        "fn": "div",
+        "args": [
+         850,
+         17850
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.1,
+     "mistakes": [
+      {
+       "value": 10,
+       "why": "Divide the difference by the sum of both numbers, not by the count of X."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A newspaper writes: \"The jaw proves that this man was half Neanderthal and less human than we are.\" Name two errors.",
+   "rubric": [
+    {
+     "point": "Half is wrong: one Neanderthal parent would give whole chromosomes, not pieces of 400,000 bases. J has about as much as living person Y.",
+     "accept": [
+      "mixing was 250 generations before"
+     ]
+    },
+    {
+     "point": "\"Less human\" is wrong: J was a member of our species with some Neanderthal ancestors, as billions of living people have, and ancestry does not rank people.",
+     "accept": [
+      "billions of living people carry Neanderthal DNA"
+     ]
+    }
+   ],
+   "sample": "First, the mixing took place about 250 generations before J, so J was not half Neanderthal. The share is similar to that of living person Y. Second, billions of people alive have such DNA. It does not make anyone more or less human. Neanderthals were humans too, though not of our species as most experts use the name."
+  }
+ ]
+}

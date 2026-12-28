@@ -1,0 +1,664 @@
+{
+ "stimuli": {
+  "evolutionary-medicine-s1": {
+   "kind": "quantitative",
+   "title": "Alarm bells",
+   "text": "Vomiting is a defense. It costs energy, water and a meal. Suppose that a false alarm costs 200 kcal. Not vomiting when food is poisonous costs the equivalent of 20,000 kcal on average. Vomiting avoids this loss.",
+   "invented": true,
+   "table": {
+    "caption": "Costs in kcal (invented data for practice)",
+    "cols": [
+     "Case",
+     "Vomit",
+     "Do not vomit"
+    ],
+    "rows": [
+     [
+      "Food is poisonous",
+      "200",
+      "20,000"
+     ],
+     [
+      "Food is safe",
+      "200",
+      "0"
+     ]
+    ]
+   }
+  },
+  "evolutionary-medicine-s2": {
+   "kind": "quantitative",
+   "title": "Elephants and cancer",
+   "text": "Each cell division carries a small risk of a harmful mutation. The table compares two species.",
+   "source": "Abegglen and others 2015, JAMA 314:1850; mass and life span rounded",
+   "table": {
+    "caption": "Cancer in two species",
+    "cols": [
+     "",
+     "Human",
+     "African elephant"
+    ],
+    "rows": [
+     [
+      "Adult mass (kg)",
+      "about 70",
+      "about 4,800"
+     ],
+     [
+      "Life span (years)",
+      "about 80",
+      "about 65"
+     ],
+     [
+      "Deaths from cancer (%)",
+      "11 to 25",
+      "about 5"
+     ],
+     [
+      "Copies of the gene <i>TP53</i>",
+      "1",
+      "20 (1 and 19 retrogenes)"
+     ],
+     [
+      "Damaged blood cells that kill themselves (%)",
+      "7.2",
+      "14.6"
+     ]
+    ]
+   }
+  },
+  "evolutionary-medicine-s3": {
+   "kind": "quantitative",
+   "title": "Two ways to treat a tumor",
+   "text": "A tumor holds cells that are sensitive to a drug and a few that resist it. Resistant cells grow more slowly without the drug. In plan 1 the drug is given at full dose all the time. In plan 2 it is stopped once the tumor has shrunk by half and started again when the tumor is back to its old size.",
+   "source": "Zhang and others 2022, eLife 11:e76284; 17 and 16 patients, not assigned at random",
+   "table": {
+    "caption": "Two plans for one kind of advanced prostate cancer, rounded",
+    "cols": [
+     "Plan",
+     "Months until the tumor grows in spite of the drug (median)",
+     "Drug used, compared with full dose"
+    ],
+    "rows": [
+     [
+      "1. All the time",
+      "14",
+      "100%"
+     ],
+     [
+      "2. On and off",
+      "34",
+      "54%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-evolutionary-medicine-1",
+   "unit": "human-evolution",
+   "topic": "evolutionary-medicine",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Above what chance of poison, in percent, is vomiting the cheaper choice?",
+   "stimulus": "evolutionary-medicine-s1",
+   "why": {
+    "correct": "Vomiting costs 200 in any case. Not vomiting costs $20{,}000p$. They are equal at $p = \\frac{200}{20{,}000} = 1\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        200,
+        20000
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "The costs are not equal. Set 200 equal to 20,000<i>p</i>."
+     },
+     {
+      "value": 100,
+      "why": "Divide 200 by 20,000 and turn it into a percent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-evolutionary-medicine-2",
+   "unit": "human-evolution",
+   "topic": "evolutionary-medicine",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A defense goes off each time when the chance of poison is 5%. In 200 such meals, how many of the alarms are false?",
+   "stimulus": "evolutionary-medicine-s1",
+   "why": {
+    "correct": "5% of 200 meals are poisonous, which is 10. The other $200 \\times 0.95 = 190$ alarms are false. And the defense still pays: it costs $200 \\times 200 = 40{,}000$ and saves $10 \\times 20{,}000 = 200{,}000$ kcal."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      200,
+      0.95
+     ]
+    },
+    "prob": false,
+    "unit": "alarms",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "Those are the true alarms."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-evolutionary-medicine-3",
+   "unit": "human-evolution",
+   "topic": "evolutionary-medicine",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does this say about a person who feels sick after a meal that was fine?",
+   "stimulus": "evolutionary-medicine-s1",
+   "options": [
+    "A healthy defense gives many false alarms",
+    "A healthy defense goes off just when there is a real danger",
+    "The defense is broken and has to be repaired",
+    "The defense evolved to make people suffer"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is the smoke detector principle. It also fits fear, pain and coughing.",
+    "options": [
+     "Right: a system set to miss almost nothing will often go off for nothing.",
+     "Such a defense would miss real poison now and then, at a high price.",
+     "One false alarm is expected from a good system.",
+     "Suffering is a side effect of a defense that pays on the whole."
+    ]
+   }
+  },
+  {
+   "id": "evo-evolutionary-medicine-4",
+   "unit": "human-evolution",
+   "topic": "evolutionary-medicine",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Cells are of similar size in both. How many times as many cells does the elephant have?",
+   "stimulus": "evolutionary-medicine-s2",
+   "why": {
+    "correct": "$\\frac{4{,}800}{70} = 69$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      4800,
+      70
+     ]
+    },
+    "prob": false,
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        70,
+        4800
+       ]
+      },
+      "why": "Upside down: the elephant goes on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-evolutionary-medicine-5",
+   "unit": "human-evolution",
+   "topic": "evolutionary-medicine",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is puzzling about the cancer rate?",
+   "stimulus": "evolutionary-medicine-s2",
+   "options": [
+    "With such long lives, humans should get far less cancer",
+    "With so few divisions, elephants should get next to no cancer",
+    "With so many cells, elephants should get far more cancer",
+    "With such large bodies, elephants should hide their cancers"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Selection for large bodies seems to have come with better protection.",
+    "options": [
+     "The life spans are not very different.",
+     "They have far more cells and divisions than humans.",
+     "Right: more cells mean more chances for a harmful mutation. This is Peto's paradox.",
+     "The rate comes from examining animals after death."
+    ]
+   }
+  },
+  {
+   "id": "evo-evolutionary-medicine-6",
+   "unit": "human-evolution",
+   "topic": "evolutionary-medicine",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which finding would best support the idea that extra copies of <i>TP53</i> protect elephants?",
+   "stimulus": "evolutionary-medicine-s2",
+   "options": [
+    "Elephants have more copies of many other genes as well as this one",
+    "Mouse cells given such copies kill themselves more after damage",
+    "Whales, which are larger, have just one copy of the gene",
+    "Elephants in zoos live longer than elephants in the wild"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A difference between two species can have many causes. Add the one you suspect and see.",
+    "options": [
+     "That would weaken the case for <i>TP53</i>.",
+     "Right: this tests the effect of the copies alone.",
+     "That shows that other ways exist. It does not test elephants.",
+     "Life span is not what the idea is about."
+    ]
+   }
+  },
+  {
+   "id": "evo-evolutionary-medicine-7",
+   "unit": "human-evolution",
+   "topic": "evolutionary-medicine",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why might plan 2 hold the tumor back for longer?",
+   "stimulus": "evolutionary-medicine-s3",
+   "options": [
+    "Sensitive cells teach the resistant ones to respond to the drug",
+    "Resistant cells are killed by the drug if it is given less often",
+    "Resistant cells do not arise if the total amount of the drug is small",
+    "Sensitive cells are kept and compete with the resistant ones"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "If you cannot kill the resistant cells, let their rivals do the work.",
+    "options": [
+     "Cells do not teach each other this.",
+     "They resist it at any schedule.",
+     "They are there from the start.",
+     "Right: without the drug the sensitive cells grow faster and hold the space."
+    ]
+   }
+  },
+  {
+   "id": "evo-evolutionary-medicine-8",
+   "unit": "human-evolution",
+   "topic": "evolutionary-medicine",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Under plan 1, what happens to the mix of cells in the tumor?",
+   "stimulus": "evolutionary-medicine-s3",
+   "options": [
+    "Sensitive cells become the great majority",
+    "Each cell becomes a little more resistant",
+    "Resistant cells become the great majority",
+    "The mix stays as it was at the start"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The same logic as in bacteria: a drug sorts what is there.",
+    "options": [
+     "The drug kills them.",
+     "Cells do not adjust one by one. The mix changes.",
+     "Right: the drug removes their competitors.",
+     "Strong selection changes it fast."
+    ]
+   }
+  },
+  {
+   "id": "evo-evolutionary-medicine-9",
+   "unit": "human-evolution",
+   "topic": "evolutionary-medicine",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is this study promising but not proof?",
+   "stimulus": "evolutionary-medicine-s3",
+   "options": [
+    "It had few patients, not assigned at random",
+    "It used less of the drug, so the comparison is unfair",
+    "It looked at tumors, which do not evolve like species do",
+    "It measured time and not the number of cancer cells"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ask how patients got into each group.",
+    "options": [
+     "Right: the two groups may have differed from the start. Larger random trials are under way.",
+     "Using less drug is part of the plan being tested.",
+     "They do evolve: cells vary, inherit and differ in growth.",
+     "Time until the tumor grows is a sensible measure."
+    ]
+   }
+  },
+  {
+   "id": "evo-evolutionary-medicine-10",
+   "unit": "human-evolution",
+   "topic": "evolutionary-medicine",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What question does evolutionary medicine add to the usual ones?",
+   "options": [
+    "Which species had this disease for the first time in history",
+    "Whether patients with this disease should have children",
+    "How to make humans evolve faster toward better health",
+    "Why selection has left the body open to this disease"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It complements the search for mechanisms.",
+    "options": [
+     "That may be of interest, but it is not the core question.",
+     "No. That is not a question for this field, and nobody else should decide it for them.",
+     "The field aims to help patients, not to steer evolution.",
+     "Right: medicine asks how a disease works. Evolution asks why we can get it at all."
+    ]
+   }
+  },
+  {
+   "id": "evo-evolutionary-medicine-11",
+   "unit": "human-evolution",
+   "topic": "evolutionary-medicine",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a trial in Guangzhou, schools added 40 minutes outdoors per day. After three years 30.4% of these children had become nearsighted, compared with 39.5% in other schools. How many children would have to join the program to prevent one case?",
+   "why": {
+    "correct": "The difference is $39.5 - 30.4 = 9.1$ in 100 children. $\\frac{100}{9.1} = 11$ children for each case prevented."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        39.5,
+        30.4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "children",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 9.1,
+      "why": "That is the number prevented per 100 children. Turn it around: 100/9.1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-evolutionary-medicine-12",
+   "unit": "human-evolution",
+   "topic": "evolutionary-medicine",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Nearsightedness has become far more common within two generations in many cities. What is the best evolutionary reading?",
+   "options": [
+    "Alleles for nearsightedness spread through strong selection",
+    "Eyes that develop indoors meet conditions unlike those of the past",
+    "Eyes have become weaker because glasses ended selection",
+    "Alleles for good sight were lost by drift in large cities"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Same genes, new surroundings.",
+    "options": [
+     "Two generations are far too few for such a rise.",
+     "Right: this is a mismatch. The change was too fast for genes. Light and distance changed.",
+     "That would take many generations.",
+     "Drift is weak in large populations."
+    ]
+   }
+  },
+  {
+   "id": "evo-evolutionary-medicine-13",
+   "unit": "human-evolution",
+   "topic": "evolutionary-medicine",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which are reasons why selection has left us open to disease? Select all that apply.",
+   "options": [
+    "Germs evolve faster than we do",
+    "A trait can help early in life and harm late",
+    "Our surroundings have changed faster than our genes",
+    "Selection favors health above all else"
+   ],
+   "correct": [
+    0,
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Add trade-offs, history and chance, and the list is nearly complete.",
+    "options": [
+     "Right: their generations last minutes to days.",
+     "Right: selection is weak at ages when few children are born.",
+     "Right: this is mismatch.",
+     "Not right: it favors traits that leave more offspring, even at a cost to health."
+    ]
+   }
+  },
+  {
+   "id": "evo-evolutionary-medicine-14",
+   "unit": "human-evolution",
+   "topic": "evolutionary-medicine",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Fever slows many germs. In some studies, animals that were kept from having a fever died more often of an infection. Does it follow that you should never treat a fever?",
+   "options": [
+    "No, since a defense can also overshoot, and the cost depends on the case",
+    "No, since fever is an error of the body and has no use",
+    "Yes, since what evolved is sure to be the best for each patient",
+    "Yes, since animals and people are the same in this respect"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Evolution suggests what to test. It does not write the prescription.",
+    "options": [
+     "Right: very high fever, a weak heart or a small child change the balance. Trials with patients decide.",
+     "The studies suggest that it often helps.",
+     "Selection worked on averages, under past conditions and without medicine.",
+     "Results in animals are a reason to test, not a rule for patients."
+    ]
+   }
+  },
+  {
+   "id": "evo-evolutionary-medicine-15",
+   "unit": "human-evolution",
+   "topic": "evolutionary-medicine",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A vaccine gives lasting protection against measles. Against flu you get a new one nearly each year. What explains the difference best?",
+   "options": [
+    "Measles viruses do not mutate, so they cannot change in any way",
+    "Flu vaccines are made with less care than measles vaccines are",
+    "Flu viruses with changed surface proteins escape immunity and spread",
+    "People lose the memory of flu since it is a mild disease"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "An arms race with germs runs at their speed.",
+    "options": [
+     "They mutate too. The changes in their surface proteins do not work out.",
+     "Both are tested. The target of the flu vaccine moves.",
+     "Right: immunity selects for change, and the flu virus can change these proteins and still work. In measles such changes spoil the virus.",
+     "Flu can be severe, and memory of the old strain can last. The strain is what changed."
+    ]
+   }
+  },
+  {
+   "id": "evo-evolutionary-medicine-16",
+   "unit": "human-evolution",
+   "topic": "evolutionary-medicine",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A program tests a new idea in 400 children. Half of them, chosen at random, get it. Of these, 46 fall ill in a year, compared with 74 in the other half. By what percent was the risk lowered?",
+   "why": {
+    "correct": "Each half has 200 children, so compare the counts: $\\frac{74 - 46}{74} = 38\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          74,
+          46
+         ]
+        },
+        74
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 14,
+      "why": "That is the drop in percentage points: 28 of 200. Divide the drop by the risk without the program."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          46,
+          74
+         ]
+        }
+       ]
+      },
+      "why": "That is the risk that is left. Subtract it from 100%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-evolutionary-medicine-17",
+   "unit": "human-evolution",
+   "topic": "evolutionary-medicine",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A tumor has 10<sup>9</sup> cells. One cell in 10<sup>7</sup> resists a drug. After the drug, just the resistant cells are left. They double every 10 days. Write the setup for the days until there are 10<sup>9</sup> cells again. Then give the number.",
+   "why": {
+    "correct": "Resistant cells at the start: $10^9 \\times 10^{-7} = 100$. Doublings: $\\frac{\\ln 10^7}{\\ln 2} = 23.3$. Time: $23.3 \\times 10 = 233$ days."
+   },
+   "setup": {
+    "answer": "10*ln(10^9/100)/ln(2)",
+    "mistakes": [
+     {
+      "expr": "10*10^9/100",
+      "why": "Growth doubles. Count doublings with logarithms."
+     },
+     {
+      "expr": "10*ln(10^9)/ln(2)",
+      "why": "That starts from one cell. There are 100 resistant cells."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         10,
+         {
+          "fn": "ln",
+          "args": [
+           {
+            "fn": "pow",
+            "args": [
+             10,
+             7
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "fn": "ln",
+        "args": [
+         2
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "days",
+     "tol": 3
+    }
+   }
+  }
+ ]
+}

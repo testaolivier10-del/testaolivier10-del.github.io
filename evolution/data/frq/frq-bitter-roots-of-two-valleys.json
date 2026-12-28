@@ -1,0 +1,199 @@
+{
+ "id": "frq-bitter-roots-of-two-valleys",
+ "type": "problem",
+ "points": 9,
+ "title": "Bitter roots of two valleys",
+ "units": [
+  "human-evolution"
+ ],
+ "topics": [
+  "recent-human-evolution",
+  "human-variation",
+  "evolutionary-medicine"
+ ],
+ "practices": [
+  "4",
+  "3",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A food and an enzyme",
+  "invented": true,
+  "text": "People of two highland regions, far apart, eat a root that holds a poison. A liver enzyme breaks the poison down. In both regions many people carry an enhancer variant that raises the amount of the enzyme. The changed base is not the same in the two regions. Ancient DNA from the first region gives the frequency of its variant at two dates. Take 28 years per generation, and use $s = \\frac{\\ln\\frac{p_2}{1-p_2} - \\ln\\frac{p_1}{1-p_1}}{t}$.",
+  "table": {
+   "caption": "A variant at two dates (invented data for practice)",
+   "cols": [
+    "Date (years ago)",
+    "Frequency of the variant, first region",
+    "Frequency in the lowland neighbors"
+   ],
+   "rows": [
+    [
+     "5,040",
+     "0.04",
+     "0.02"
+    ],
+    [
+     "1,120",
+     "0.48",
+     "0.03"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Estimate the selection coefficient in the first region.",
+   "rubric": [
+    {
+     "point": "140 generations lie between the dates.",
+     "accept": [
+      "3,920/28"
+     ]
+    },
+    {
+     "point": "<i>s</i> is about 0.022.",
+     "accept": [
+      "0.0221"
+     ]
+    }
+   ],
+   "sample": "$t = \\frac{5{,}040 - 1{,}120}{28} = 140$ generations. $\\ln\\frac{0.48}{0.52} = -0.080$ and $\\ln\\frac{0.04}{0.96} = -3.178$. $s = \\frac{-0.080 + 3.178}{140} = 0.022$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         {
+          "fn": "ln",
+          "args": [
+           {
+            "fn": "div",
+            "args": [
+             0.48,
+             {
+              "fn": "sub",
+              "args": [
+               1,
+               0.48
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "fn": "ln",
+          "args": [
+           {
+            "fn": "div",
+            "args": [
+             0.04,
+             {
+              "fn": "sub",
+              "args": [
+               1,
+               0.04
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       140
+      ]
+     },
+     "prob": false,
+     "tol": 0.0008,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         0.44,
+         140
+        ]
+       },
+       "why": "That is the change in frequency per generation. Use the logarithms of the odds."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Could newcomers from the lowlands explain the rise in the first region? Use the table.",
+   "rubric": [
+    {
+     "point": "No. The lowland frequency was 0.02 to 0.03, below that of the highlands.",
+     "accept": [
+      "mixing would lower the frequency"
+     ]
+    },
+    {
+     "point": "So mixing would have worked against the rise, and the estimate of <i>s</i> may be too low.",
+     "accept": [
+      "selection had to be stronger"
+     ]
+    }
+   ],
+   "sample": "No. The lowland neighbors had 0.02 to 0.03. Mixing with them would pull the frequency down. The variant rose in spite of any such mixing, so the true strength of selection may be higher than the estimate."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "What does it mean that the changed base differs between the two regions?",
+   "rubric": [
+    {
+     "point": "The variants arose separately, so the similar trait is a case of convergence.",
+     "accept": [
+      "independent mutations"
+     ]
+    },
+    {
+     "point": "Repeated change of the same enhancer where people eat the root supports selection by the food.",
+     "accept": [
+      "parallel evolution"
+     ]
+    }
+   ],
+   "sample": "The two variants come from separate mutations. The people did not inherit the trait from one shared source. That the same enhancer changed in two places where the same food is eaten is evidence that the food was the agent of selection."
+  },
+  {
+   "label": "d",
+   "points": 3,
+   "prompt": "Medicine D is broken down by the same enzyme. A clinic wants to set the dose by whether a patient \"looks highland\". Give two reasons against this and a better plan.",
+   "rubric": [
+    {
+     "point": "Looks are a poor guide: many highland people lack the variant, and some others carry it.",
+     "accept": [
+      "frequency is 0.48, not 1"
+     ]
+    },
+    {
+     "point": "The two regions have different variants, and people of mixed ancestry are common.",
+     "accept": [
+      "ancestry is not a box"
+     ]
+    },
+    {
+     "point": "Better: test each patient for the variants or measure the drug in the blood.",
+     "accept": [
+      "genetic test or drug level"
+     ]
+    }
+   ],
+   "sample": "About half the copies in the highlands lack the variant, so many people there make little of the enzyme. People with other looks can carry it. The looks say nothing about which variant a person has. The clinic should test for the variants or measure how fast the drug leaves the blood."
+  }
+ ]
+}
