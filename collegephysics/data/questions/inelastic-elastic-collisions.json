@@ -1,0 +1,830 @@
+{
+ "stimuli": {
+  "inelastic-elastic-collisions-s1": {
+   "kind": "quantitative",
+   "title": "Three collisions on ice",
+   "text": "In each test, stone A with a mass of 18.0 kg slides at +2.00 m/s into stone B with a mass of 18.0 kg, which is at rest. The stones have different bumpers.",
+   "invented": true,
+   "table": {
+    "caption": "Velocities after the collision (invented data for practice)",
+    "cols": [
+     "Test",
+     "v of A after (m/s)",
+     "v of B after (m/s)"
+    ],
+    "rows": [
+     [
+      "1",
+      "0",
+      "+2.00"
+     ],
+     [
+      "2",
+      "+0.40",
+      "+1.60"
+     ],
+     [
+      "3",
+      "+1.00",
+      "+1.00"
+     ]
+    ]
+   }
+  },
+  "inelastic-elastic-collisions-s2": {
+   "kind": "quantitative",
+   "title": "Slowing a small particle",
+   "text": "A small particle hits a target particle at rest, head on. The collision is elastic. Masses are given in units of the mass of the small particle.",
+   "invented": true,
+   "table": {
+    "caption": "Four targets (invented data for practice)",
+    "cols": [
+     "Target",
+     "Mass of the target"
+    ],
+    "rows": [
+     [
+      "H",
+      "1.0"
+     ],
+     [
+      "D",
+      "2.0"
+     ],
+     [
+      "C",
+      "12"
+     ],
+     [
+      "Pb",
+      "206"
+     ]
+    ]
+   }
+  },
+  "inelastic-elastic-collisions-s3": {
+   "kind": "quantitative",
+   "title": "Pellet into clay",
+   "text": "To find the speed of an air rifle pellet, a technician shoots it into a block of soft clay that hangs from long cords. The pellet sticks. The block swings up, and the highest point is marked.",
+   "invented": true,
+   "table": {
+    "caption": "One shot (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Mass of the pellet",
+      "0.520 g"
+     ],
+     [
+      "Mass of the block",
+      "0.180 kg"
+     ],
+     [
+      "Rise of the block",
+      "1.20 cm"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-inelastic-elastic-collisions-1",
+   "unit": "momentum",
+   "topic": "inelastic-elastic-collisions",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "In every kind of collision between two objects that no outside force disturbs, what is conserved?",
+   "options": [
+    "The momentum of each object",
+    "The total kinetic energy",
+    "The total momentum",
+    "The velocity of each object"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Elastic or not, momentum comes first. Kinetic energy is an extra condition.",
+    "options": [
+     "The objects trade momentum. The total is what stays.",
+     "That holds just for elastic collisions.",
+     "Right: the forces between the objects are equal and opposite.",
+     "The velocities change. That is what a collision does."
+    ]
+   }
+  },
+  {
+   "id": "cph-inelastic-elastic-collisions-2",
+   "unit": "momentum",
+   "topic": "inelastic-elastic-collisions",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which test is a perfectly inelastic collision?",
+   "stimulus": "inelastic-elastic-collisions-s1",
+   "options": [
+    "Test 3",
+    "Test 1",
+    "Both test 1 and test 2",
+    "Test 2"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "\"Perfectly inelastic\" means that the objects share one final velocity.",
+    "options": [
+     "Right: the stones move together afterward.",
+     "A stops, but B takes all of the motion. The kinetic energy is the same as before.",
+     "In those tests the stones do not share one velocity afterward.",
+     "The stones move apart, and some kinetic energy is lost. That is inelastic, but not perfectly."
+    ]
+   }
+  },
+  {
+   "id": "cph-inelastic-elastic-collisions-3",
+   "unit": "momentum",
+   "topic": "inelastic-elastic-collisions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much kinetic energy is lost in test 2, in J?",
+   "stimulus": "inelastic-elastic-collisions-s1",
+   "why": {
+    "correct": "Before: $\\frac{1}{2}(18.0\\text{ kg})(2.00\\text{ m/s})^2 = 36.0\\text{ J}$. After: $\\frac{1}{2}(18.0)(0.40)^2 + \\frac{1}{2}(18.0)(1.60)^2 = 1.44 + 23.0 = 24.5\\text{ J}$. Lost: 11.5 J."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "ke",
+       "args": [
+        18,
+        2
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "ke",
+         "args": [
+          18,
+          0.4
+         ]
+        },
+        {
+         "fn": "ke",
+         "args": [
+          18,
+          1.6
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "J",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "The velocities add up to 2.00 m/s, which shows that momentum is conserved. Kinetic energy has squares."
+     },
+     {
+      "value": 24.48,
+      "why": "That is what is left. Subtract it from 36.0 J."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-inelastic-elastic-collisions-4",
+   "unit": "momentum",
+   "topic": "inelastic-elastic-collisions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What percent of the kinetic energy is lost in test 3?",
+   "stimulus": "inelastic-elastic-collisions-s1",
+   "why": {
+    "correct": "After: $\\frac{1}{2}(36.0\\text{ kg})(1.00\\text{ m/s})^2 = 18.0\\text{ J}$, which is half of 36.0 J. So 50% is lost."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          36,
+          18
+         ]
+        },
+        36
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 75,
+      "why": "You used the mass of one stone. Both stones move at 1.00 m/s."
+     },
+     {
+      "value": 0,
+      "why": "Momentum is conserved. Kinetic energy is not."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-inelastic-elastic-collisions-5",
+   "unit": "momentum",
+   "topic": "inelastic-elastic-collisions",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Could a better bumper make the stones lose all of the kinetic energy?",
+   "stimulus": "inelastic-elastic-collisions-s1",
+   "options": [
+    "No, because kinetic energy is conserved in each collision",
+    "No, because then the total momentum would be zero",
+    "Yes, if the ice were rough enough",
+    "Yes, if the bumper were soft enough"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Two objects can both stop only if their total momentum was zero before.",
+    "options": [
+     "It is conserved in elastic collisions. Test 3 loses half of it.",
+     "Right: the stones start with 36.0 kg·m/s, so something has to keep moving.",
+     "Then an outside force would act, and it is not the bumper that does it.",
+     "Sticking together already loses the most. Momentum forbids more."
+    ]
+   }
+  },
+  {
+   "id": "cph-inelastic-elastic-collisions-6",
+   "unit": "momentum",
+   "topic": "inelastic-elastic-collisions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "After a head-on hit on target D, what is the velocity of the small particle, as a fraction of its starting velocity? Include the sign.",
+   "stimulus": "inelastic-elastic-collisions-s2",
+   "why": {
+    "correct": "$v_1' = \\frac{m_1 - m_2}{m_1 + m_2}v_1 = \\frac{1 - 2}{1 + 2}v_1 = -0.333v_1$. It bounces back at one third of its speed."
+   },
+   "numeric": {
+    "from": {
+     "fn": "elastic",
+     "args": [
+      1,
+      1,
+      2,
+      0,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        3
+       ]
+      },
+      "why": "The target is heavier, so the small particle bounces back."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2,
+        3
+       ]
+      },
+      "why": "That is the velocity of the target."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-inelastic-elastic-collisions-7",
+   "unit": "momentum",
+   "topic": "inelastic-elastic-collisions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What percent of its kinetic energy does the small particle give to target C in a head-on hit?",
+   "stimulus": "inelastic-elastic-collisions-s2",
+   "why": {
+    "correct": "$v_1' = \\frac{1 - 12}{13}v_1 = -0.846v_1$. It keeps $0.846^2 = 0.716$ of its kinetic energy and gives away 28.4%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        48,
+        169
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          121,
+          169
+         ]
+        }
+       ]
+      },
+      "why": "That is the percent it keeps."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          2,
+          13
+         ]
+        }
+       ]
+      },
+      "why": "That compares velocities. Square them for the energy."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-inelastic-elastic-collisions-8",
+   "unit": "momentum",
+   "topic": "inelastic-elastic-collisions",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which target takes the most kinetic energy from the small particle in one head-on hit?",
+   "stimulus": "inelastic-elastic-collisions-s2",
+   "options": [
+    "The four take equal shares in an elastic hit",
+    "Pb, because it is the heaviest",
+    "C, because it is in the middle",
+    "H, because the masses are equal"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Water is full of hydrogen. That is one reason why many nuclear reactors use water to slow their fast particles.",
+    "options": [
+     "The share depends on the mass ratio.",
+     "The small particle bounces off a heavy target with nearly all of its speed.",
+     "C takes 28%. A target of equal mass takes all of it.",
+     "Right: with equal masses the moving particle stops and the target takes everything."
+    ]
+   }
+  },
+  {
+   "id": "cph-inelastic-elastic-collisions-9",
+   "unit": "momentum",
+   "topic": "inelastic-elastic-collisions",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "After the hit on target Pb, what is the small particle doing?",
+   "stimulus": "inelastic-elastic-collisions-s2",
+   "options": [
+    "Moving back at nearly its starting speed",
+    "Moving on together with the target",
+    "Moving on at nearly its starting speed",
+    "Resting against the target"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It is like a ball that bounces off a wall. The wall takes momentum and hardly any energy.",
+    "options": [
+     "Right: (1 − 206)/207 = −0.990.",
+     "Then the collision would not be elastic.",
+     "It cannot pass through. A heavy target throws it back.",
+     "That happens to an elastic hit on a target of equal mass, which then moves off."
+    ]
+   }
+  },
+  {
+   "id": "cph-inelastic-elastic-collisions-10",
+   "unit": "momentum",
+   "topic": "inelastic-elastic-collisions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How fast do the block and pellet move just after the hit, in m/s?",
+   "stimulus": "inelastic-elastic-collisions-s3",
+   "why": {
+    "correct": "After the hit, just gravity does work as they swing up: $\\frac{1}{2}Mv^2 = Mgh$. $v = \\sqrt{2(9.80\\text{ m/s}^2)(0.0120\\text{ m})} = 0.485\\text{ m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        19.6,
+        0.012
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          19.6,
+          1.2
+         ]
+        }
+       ]
+      },
+      "why": "The height must be in meters: 1.20 cm is 0.0120 m."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-inelastic-elastic-collisions-11",
+   "unit": "momentum",
+   "topic": "inelastic-elastic-collisions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How fast was the pellet moving before the hit, in m/s?",
+   "stimulus": "inelastic-elastic-collisions-s3",
+   "why": {
+    "correct": "In the hit, momentum is conserved: $m v = (m + M)V$. $v = \\frac{(0.18052\\text{ kg})(0.485\\text{ m/s})}{5.20 \\times 10^{-4}\\text{ kg}} = 168\\text{ m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.18052,
+        {
+         "fn": "sqrt",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            19.6,
+            0.012
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      0.00052
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            0.18052,
+            9.8,
+            0.012
+           ]
+          },
+          0.00052
+         ]
+        }
+       ]
+      },
+      "why": "That sets the kinetic energy of the pellet equal to mgh. Most of the energy is lost when the pellet digs into the clay."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-inelastic-elastic-collisions-12",
+   "unit": "momentum",
+   "topic": "inelastic-elastic-collisions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What percent of the pellet's kinetic energy is lost in the hit?",
+   "stimulus": "inelastic-elastic-collisions-s3",
+   "why": {
+    "correct": "With a target at rest the share that is left is $\\frac{m}{m + M} = \\frac{0.520\\text{ g}}{180.52\\text{ g}} = 0.29\\%$. So 99.7% becomes thermal energy and bends the clay."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          0.00052,
+          0.18052
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.25,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          0.00052,
+          0.18052
+         ]
+        }
+       ]
+      },
+      "why": "That is the share that is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-inelastic-elastic-collisions-13",
+   "unit": "momentum",
+   "topic": "inelastic-elastic-collisions",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why can the technician not use energy conservation from the flying pellet straight to the highest point?",
+   "stimulus": "inelastic-elastic-collisions-s3",
+   "options": [
+    "Gravity does work during the hit",
+    "Energy is conserved just for objects that are not hanging",
+    "The pellet is too light to have kinetic energy",
+    "The hit is inelastic, so mechanical energy is lost there"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Split the problem in two. Each part has its own conserved quantity.",
+    "options": [
+     "During the short hit the block hardly rises.",
+     "Hanging does not matter. The cords do no work.",
+     "It has about 7 J.",
+     "Right: use momentum for the hit and energy for the swing."
+    ]
+   }
+  },
+  {
+   "id": "cph-inelastic-elastic-collisions-14",
+   "unit": "momentum",
+   "topic": "inelastic-elastic-collisions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A 92.0 kg rugby player runs at +6.00 m/s into a 78.0 kg player who runs at −4.50 m/s. They hold on to each other. What is their velocity just after, in m/s? Include the sign.",
+   "why": {
+    "correct": "$(92.0)(6.00) + (78.0)(-4.50) = (170\\text{ kg})v$. $v = \\frac{552 - 351}{170}\\text{ m/s} = +1.18\\text{ m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        552,
+        351
+       ]
+      },
+      170
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        903,
+        170
+       ]
+      },
+      "why": "The second player moves the other way, so that momentum is negative."
+     },
+     {
+      "value": 0.75,
+      "why": "That is the average of the velocities. The heavier player counts more."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-inelastic-elastic-collisions-15",
+   "unit": "momentum",
+   "topic": "inelastic-elastic-collisions",
+   "type": "setup",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A 0.045 kg golf ball at rest is hit by a 0.200 kg club head at 45.0 m/s. Treat the collision as elastic and head on. Write the setup for the speed of the ball, in m/s. Then give the number.",
+   "why": {
+    "correct": "$v_2' = \\frac{2m_1}{m_1 + m_2}v_1 = \\frac{2(0.200\\text{ kg})}{0.245\\text{ kg}}(45.0\\text{ m/s}) = 73.5\\text{ m/s}$. The ball leaves faster than the club came in."
+   },
+   "setup": {
+    "answer": "2*0.200*45.0 / (0.200 + 0.045)",
+    "mistakes": [
+     {
+      "expr": "0.200*45.0 / (0.200 + 0.045)",
+      "why": "That is the speed if they stuck together. In an elastic hit the ball is twice as fast."
+     },
+     {
+      "expr": "0.200*45.0 / 0.045",
+      "why": "That gives the ball all of the momentum. The club keeps moving forward."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "elastic",
+      "args": [
+       0.2,
+       45,
+       0.045,
+       0,
+       2
+      ]
+     },
+     "prob": false,
+     "unit": "m/s",
+     "rel": 0.02,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-inelastic-elastic-collisions-16",
+   "unit": "momentum",
+   "topic": "inelastic-elastic-collisions",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two lumps of clay with equal masses move toward each other at the same speed. They hit head on and stick. Complete the statement.",
+   "why": {
+    "correct": "Momentum has a direction and can cancel. Kinetic energy cannot cancel, so it has to turn into something else."
+   },
+   "specific": {
+    "frame": "The total momentum before the hit is ___. After the hit the lumps ___. The kinetic energy lost is ___.",
+    "slots": {
+     "a": {
+      "label": "Total momentum",
+      "options": [
+       "zero",
+       "twice that of one lump"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The two momenta point in opposite directions, so they cancel."
+      }
+     },
+     "b": {
+      "label": "After the hit",
+      "options": [
+       "are at rest",
+       "move on together at half the speed"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would need momentum left over. The total is zero."
+      }
+     },
+     "c": {
+      "label": "Kinetic energy lost",
+      "options": [
+       "all of it",
+       "half of it",
+       "none of it"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is for one lump that hits an equal lump at rest.",
+       "2": "They stick, so the collision is perfectly inelastic."
+      }
+     }
+    },
+    "model": "The total momentum before the hit is zero. After the hit the lumps are at rest. The kinetic energy lost is all of it."
+   }
+  },
+  {
+   "id": "cph-inelastic-elastic-collisions-17",
+   "unit": "momentum",
+   "topic": "inelastic-elastic-collisions",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which collisions are close to elastic? Select all that apply.",
+   "options": [
+    "A lump of putty dropped on the floor",
+    "Two hard steel balls that click and fly apart",
+    "A car that crumples against a parked truck",
+    "A tackle in which two players fall together"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Sound, warmth and lasting dents are signs of lost kinetic energy.",
+    "options": [
+     "Not right: it stays where it lands.",
+     "Right: they bend very little and spring back.",
+     "Not right: bending the metal takes most of the kinetic energy.",
+     "Not right: they stick, so it is perfectly inelastic."
+    ]
+   }
+  }
+ ]
+}

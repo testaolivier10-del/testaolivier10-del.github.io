@@ -1,0 +1,72 @@
+{
+ "topic": "inelastic-elastic-collisions",
+ "hook": "Shoot a pellet into a block of clay, and 99.7% of its kinetic energy is gone in a millisecond. The momentum is all still there. That is why investigators, players and physicists start with momentum when things collide, and ask about energy second.",
+ "prereq": [
+  {
+   "q": "A 2 kg object at +3 m/s and a 1 kg object at −4 m/s: what is the total momentum?",
+   "options": [
+    "+2 kg·m/s",
+    "+10 kg·m/s",
+    "−1 kg·m/s"
+   ],
+   "correct": 0,
+   "why": "(2)(3) + (1)(−4) = +2.",
+   "review": "conservation-momentum"
+  },
+  {
+   "q": "What happens to mechanical energy when surfaces rub or bend for good?",
+   "options": [
+    "Some becomes thermal energy",
+    "It is destroyed",
+    "It becomes momentum"
+   ],
+   "correct": 0,
+   "why": "Energy changes form, and the total stays.",
+   "review": "energy-friction"
+  }
+ ],
+ "figure": {
+  "figure": "inelastic-elastic-collisions-three",
+  "caption": "Momentum is 36 kg·m/s in every row. The kinetic energy is not."
+ },
+ "chain": [
+  {
+   "cause": "Two objects collide",
+   "effect": "their total momentum stays the same"
+  },
+  {
+   "cause": "They spring back fully",
+   "effect": "kinetic energy is conserved: elastic"
+  },
+  {
+   "cause": "They bend, warm up or make noise",
+   "effect": "kinetic energy is lost: inelastic"
+  },
+  {
+   "cause": "They stick",
+   "effect": "one final velocity, and the largest loss"
+  }
+ ],
+ "ideas": [
+  "<b>Every collision:</b> total momentum before = total after.",
+  "<b>Stick together:</b> $m_1v_1 + m_2v_2 = (m_1 + m_2)v$.",
+  "<b>Elastic, target at rest:</b> $v_1' = \\frac{m_1 - m_2}{m_1 + m_2}v_1$ and $v_2' = \\frac{2m_1}{m_1 + m_2}v_1$.",
+  "<b>To classify:</b> compare the total kinetic energy before and after.",
+  "<b>Hit, then swing or slide:</b> momentum for the hit, energy for what follows."
+ ],
+ "misconception": {
+  "wrong": "If kinetic energy is lost, momentum must be lost too.",
+  "right": "They are separate. Forces inside the system can turn kinetic energy into thermal energy, but they cannot change the total momentum."
+ },
+ "check": [
+  "cph-inelastic-elastic-collisions-1",
+  "cph-inelastic-elastic-collisions-2",
+  "cph-inelastic-elastic-collisions-3",
+  "cph-inelastic-elastic-collisions-4",
+  "cph-inelastic-elastic-collisions-6",
+  "cph-inelastic-elastic-collisions-8",
+  "cph-inelastic-elastic-collisions-10",
+  "cph-inelastic-elastic-collisions-11"
+ ],
+ "summary": "Momentum is conserved in every collision without an outside push. Kinetic energy is conserved in elastic ones only. Objects that stick lose the most kinetic energy that momentum allows. Handle a hit with momentum, and use energy for the motion before or after it."
+}
