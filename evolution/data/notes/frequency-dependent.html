@@ -1,0 +1,58 @@
+<p>In a French meadow, yellow and purple orchids of one species stand side by side. They offer no nectar. A bumblebee visits a purple flower, finds nothing and tries a different color next. If most plants are purple, bees learn fast to avoid purple, and the few yellow plants get more visits. If most are yellow, it is the other way round. Which color is fitter? The question has no answer until you say how common each one is.</p>
+
+<h2>Fitness that depends on frequency</h2>
+<p>So far, each genotype had one fixed fitness. In <b>frequency-dependent selection</b>, fitness changes with how common the type is. There are two kinds.</p>
+<table class="compare">
+<thead><tr><th></th><th>Negative</th><th>Positive</th></tr></thead>
+<tbody>
+<tr><th>Who gains</th><td>The rare type</td><td>The common type</td></tr>
+<tr><th>Balance point</th><td>Stable</td><td>Unstable</td></tr>
+<tr><th>Variation in one place</th><td>Kept</td><td>Removed</td></tr>
+<tr><th>Typical causes</th><td>Predators, parasites or pollinators that learn or adapt to what is common</td><td>Signals that work better when many share them</td></tr>
+</tbody>
+</table>
+<figure id="fig-cross" data-fig="frequency-dependent-two-crossings"><figcaption>Invented fitness lines. Arrows show the direction of change. Left: they point to the crossing. Right: they point away.</figcaption></figure>
+
+<h2>Finding the balance</h2>
+<p>At the balance, the types have equal fitness. So write fitness as a formula in $f$, set the two equal and solve.</p>
+<div class="worked">
+<p><b>Worked problem: two flower shapes.</b> Let $f$ be the frequency of tubular flowers. Fitness is $1.20 - 0.50f$ for tubular and $0.90 + 0.10f$ for open flowers. Where is the balance, and is it stable?</p>
+<p><b>1. Set equal:</b> $1.20 - 0.50f = 0.90 + 0.10f$.</p>
+<p><b>2. Solve:</b> $0.30 = 0.60f$, so $f = 0.50$.</p>
+<p><b>3. Test one side.</b> At $f = 0.30$, tubular has $1.05$ and open $0.93$. Tubular is fitter, so $f$ rises toward 0.50.</p>
+<p><b>4. Test the other.</b> At $f = 0.70$: 0.85 against 0.97. Now $f$ falls. The balance is stable.</p>
+</div>
+<p>Equal fitness is not the same as equal numbers. The balance can sit at 0.40, 0.69 or anywhere else.</p>
+
+<h2>The orchids, tested</h2>
+<p>Gigord, Macnair and Smithson set up plots of 50 elderflower orchids each, with yellow at 10%, 30%, 50%, 70% or 90%, and let wild bumblebees visit. In both colors, plants did better when their color was rare. By pollen removed, the two were equally successful at 69% yellow. Other measures put the point at 61% and 72%. In 20 wild populations of the region, the average was 69% yellow (2001).</p>
+<p>That is a strong result: an experiment predicted the frequency found in nature. In other parts of Europe the share of yellow is lower, so the balance itself seems to differ from place to place.</p>
+
+<h2>Other cases where rare is good</h2>
+<ul>
+<li><b>Scale-eating cichlids.</b> In Lake Tanganyika, fish with mouths bent to the left or right attack opposite sides of their prey. Michio Hori reported in 1993 that the share of each kind swings around one half over the years. How the bend is inherited, and how much of it is learned, is still discussed.</li>
+<li><b>Parasites.</b> A parasite that adapts to the most common host type gives rare hosts an edge.</li>
+<li><b>Self-incompatibility in plants.</b> In a <b>self-incompatible</b> species, pollen fails on a plant that carries the same <i>S</i> allele. Pollen with a new, rare allele is accepted almost anywhere.</li>
+</ul>
+<div class="worked">
+<p><b>Worked problem: the gain of a new S allele.</b> A cherry population has 8 equally common <i>S</i> alleles, and each plant has two different ones. How much better does pollen with a brand new allele do?</p>
+<p><b>1. Old allele.</b> A random plant carries it with a chance of $\frac{2}{8}$. So the pollen is accepted by $1 - 0.25 = 0.75$ of plants.</p>
+<p><b>2. New allele.</b> Practically no plant carries it, so nearly all accept it: 1.</p>
+<p><b>3. Ratio:</b> $\frac{1}{0.75} = 1.33$, a gain of 33%.</p>
+<p><b>4. As it spreads,</b> more plants block it, and the gain shrinks to zero. This is why such populations keep many alleles.</p>
+</div>
+
+<h2>When common is good</h2>
+<p>Some butterflies are toxic and carry bright warning colors. A bird learns by tasting a few. The more butterflies share a pattern, the fewer each of them loses to lessons. In Peru, Chouteau and colleagues set out paper models. Models with a pattern foreign to the place were attacked about 4.7 times as often as models with the most common local pattern (2016).</p>
+<p>So rare patterns are removed, and a place tends toward one pattern. But the winner depends on what was common at the start. Neighboring valleys can end up with different patterns, each safe at home. Within places variation falls, and between places it stays.</p>
+
+<h2>Compared with heterozygote advantage</h2>
+<p>Both can hold two alleles in a population. With heterozygote advantage, each genotype has a fixed fitness and the heterozygote is best. With negative frequency dependence, no genotype is best for good. It works in haploids too, where there are no heterozygotes. To tell them apart, change the frequencies in an experiment and see whether the fitness of one and the same type changes.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Reading "negative" as harmful.</b> It means that fitness falls as frequency rises.</li>
+<li><b>Assuming a balance at one half.</b> Solve for it.</li>
+<li><b>Calling each crossing stable.</b> Test a point on either side.</li>
+<li><b>Mixing up frequency and density.</b> How crowded a place is can matter too, but that is a different question.</li>
+</ul>

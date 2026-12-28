@@ -1,0 +1,708 @@
+{
+ "stimuli": {
+  "frequency-dependent-s1": {
+   "kind": "quantitative",
+   "title": "Yellow and purple orchids",
+   "text": "The elderflower orchid has yellow and purple plants in the same meadow. It offers no nectar. Bumblebees visit, find nothing and tend to try the other color next. In a 2000 experiment, plots of 50 plants were set up with different shares of yellow, and pollen movement and fruits were measured.",
+   "source": "Gigord, Macnair and Smithson 2001, PNAS",
+   "table": {
+    "caption": "Results of the orchid study",
+    "cols": [
+     "Quantity",
+     "Share of yellow plants"
+    ],
+    "rows": [
+     [
+      "Shares tested",
+      "0.1, 0.3, 0.5, 0.7, 0.9"
+     ],
+     [
+      "Equal success, by pollen removed",
+      "0.69"
+     ],
+     [
+      "Equal success, by pollen received",
+      "0.72"
+     ],
+     [
+      "Equal success, by fruits formed",
+      "0.61"
+     ],
+     [
+      "Average in 20 wild populations nearby",
+      "0.69 ± 0.03"
+     ]
+    ]
+   }
+  },
+  "frequency-dependent-s2": {
+   "kind": "quantitative",
+   "title": "Two shell coils in a snail",
+   "text": "In a snail, a predator learns to handle whichever shell coil it meets more often. Let $f$ be the frequency of left-coiled snails. Fitness was estimated at several values of $f$. Coil is treated as inherited as in haploids.",
+   "invented": true,
+   "table": {
+    "caption": "Fitness of each type (invented data for practice)",
+    "cols": [
+     "Type",
+     "Fitness"
+    ],
+    "rows": [
+     [
+      "Left",
+      "$1.30 - 0.60 f$"
+     ],
+     [
+      "Right",
+      "$0.94 + 0.30 f$"
+     ]
+    ]
+   }
+  },
+  "frequency-dependent-s3": {
+   "kind": "quantitative",
+   "title": "Pollen that needs a stranger",
+   "text": "In a <i>self-incompatible</i> clover, pollen fails on any plant that has the same <i>S</i> allele as the pollen grain. Each plant is heterozygous. Take a large population with $n$ alleles, all equally common. A random plant accepts a given pollen type with a chance of $1 - \\frac{2}{n}$.",
+   "invented": true,
+   "table": {
+    "caption": "Success of an average pollen grain (invented data for practice)",
+    "cols": [
+     "Alleles in the population",
+     "Chance that pollen is accepted"
+    ],
+    "rows": [
+     [
+      "3",
+      "0.33"
+     ],
+     [
+      "5",
+      "0.60"
+     ],
+     [
+      "20",
+      "?"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-frequency-dependent-1",
+   "unit": "selection-models",
+   "topic": "frequency-dependent",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What defines negative frequency-dependent selection?",
+   "options": [
+    "A type has higher fitness when it is rare",
+    "A type has lower fitness when it is rare",
+    "A type has a fitness below 1 at each frequency",
+    "A type becomes rarer in each generation"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "\"Negative\" describes the slope: fitness goes down as frequency goes up.",
+    "options": [
+     "Right: and lower fitness when it is common.",
+     "That is positive frequency dependence.",
+     "\"Negative\" is about the direction of the link with frequency.",
+     "A rare type becomes more common here."
+    ]
+   }
+  },
+  {
+   "id": "evo-frequency-dependent-2",
+   "unit": "selection-models",
+   "topic": "frequency-dependent",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a plot with 10% yellow plants, which color did better?",
+   "stimulus": "frequency-dependent-s1",
+   "options": [
+    "Purple, since bees meet it more often",
+    "Yellow, since it was the rare color",
+    "Neither, since the flowers have no nectar",
+    "Purple, since it was below the equal share"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A bee that has just been fooled by purple is more likely to try yellow.",
+    "options": [
+     "Meeting it more often means that more bees have already learned to avoid it.",
+     "Right: below the share of equal success, yellow gains.",
+     "Bees still visit, and the visits were not equal.",
+     "Purple was at 90%, far above its equal share of about 31%."
+    ]
+   }
+  },
+  {
+   "id": "evo-frequency-dependent-3",
+   "unit": "selection-models",
+   "topic": "frequency-dependent",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the match between 0.69 in the experiment and 0.69 in wild populations important?",
+   "stimulus": "frequency-dependent-s1",
+   "options": [
+    "It shows that the orchids were planted by people",
+    "It proves that no other force acts on flower color",
+    "It suggests that the measured selection sets the wild frequency",
+    "It shows that yellow plants have more genes for success"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A prediction made from small plots was met in populations that nobody had arranged.",
+    "options": [
+     "The populations are wild.",
+     "A match supports the idea. It does not rule out other effects.",
+     "Right: the experiment predicts where selection would hold the colors, and wild populations sit there.",
+     "The success of yellow depends on how common it is."
+    ]
+   }
+  },
+  {
+   "id": "evo-frequency-dependent-4",
+   "unit": "selection-models",
+   "topic": "frequency-dependent",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "By chance, a meadow has a year with 85% yellow plants. What do you expect in the generations after?",
+   "stimulus": "frequency-dependent-s1",
+   "options": [
+    "Yellow keeps rising, since it is the more common color",
+    "Yellow stays at 85%, since neither color has nectar",
+    "Purple disappears, since it has fallen below a half",
+    "Yellow falls back toward 70%"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The equal point pulls from both sides, so it is stable.",
+    "options": [
+     "That would be positive frequency dependence.",
+     "Above the equal share, purple gets more successful visits.",
+     "It is rare, and rare is good here.",
+     "Right: purple, now the rare color, does better."
+    ]
+   }
+  },
+  {
+   "id": "evo-frequency-dependent-5",
+   "unit": "selection-models",
+   "topic": "frequency-dependent",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why did the researchers set up plots with several shares of yellow, and not simply measure success in wild meadows?",
+   "stimulus": "frequency-dependent-s1",
+   "options": [
+    "Wild meadows sit near one share, so they show little change",
+    "Wild plants are seldom visited by bumblebees on cold or rainy days",
+    "Plots give the plants more nectar than meadows would",
+    "Wild meadows have orchids of just one color each"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "If selection holds the wild frequency still, the natural variation is too small to study.",
+    "options": [
+     "Right: to see how success depends on frequency, you have to vary the frequency.",
+     "The plots stood outdoors with wild bees, so the weather was no different.",
+     "The flowers have no nectar anywhere.",
+     "Both colors grow together in these meadows."
+    ]
+   }
+  },
+  {
+   "id": "evo-frequency-dependent-6",
+   "unit": "selection-models",
+   "topic": "frequency-dependent",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the fitness of left-coiled snails when they make up 20% of the population?",
+   "stimulus": "frequency-dependent-s2",
+   "why": {
+    "correct": "$1.30 - 0.60 \\times 0.20 = 1.18$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1.3,
+      {
+       "fn": "mul",
+       "args": [
+        0.6,
+        0.2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        0.94,
+        {
+         "fn": "mul",
+         "args": [
+          0.3,
+          0.2
+         ]
+        }
+       ]
+      },
+      "why": "That is the fitness of the right-coiled type."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-frequency-dependent-7",
+   "unit": "selection-models",
+   "topic": "frequency-dependent",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At what value of $f$ do the two types have the same fitness?",
+   "stimulus": "frequency-dependent-s2",
+   "why": {
+    "correct": "$1.30 - 0.60f = 0.94 + 0.30f$, so $0.36 = 0.90f$ and $f = 0.40$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        1.3,
+        0.94
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        0.6,
+        0.3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.36,
+        0.3
+       ]
+      },
+      "why": "Bring both terms with $f$ to one side: $0.60 + 0.30 = 0.90$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-frequency-dependent-8",
+   "unit": "selection-models",
+   "topic": "frequency-dependent",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "Start at $f = 0.20$. What is $f$ in the next generation?",
+   "stimulus": "frequency-dependent-s2",
+   "why": {
+    "correct": "Left: $0.20 \\times 1.18 = 0.236$. Right: $0.80 \\times 1.00 = 0.80$. $\\frac{0.236}{1.036} = 0.228$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.2,
+        1.18
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.2,
+          1.18
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          0.8,
+          1
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.2,
+        1.18
+       ]
+      },
+      "why": "Divide by the total, 1.036, so that the shares add to 1."
+     },
+     {
+      "value": 0.4,
+      "why": "0.40 is where it is heading, not where it is after one generation."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-frequency-dependent-9",
+   "unit": "selection-models",
+   "topic": "frequency-dependent",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the chance for 20 alleles?",
+   "stimulus": "frequency-dependent-s3",
+   "why": {
+    "correct": "$1 - \\frac{2}{20} = 0.90$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1,
+      {
+       "fn": "div",
+       "args": [
+        2,
+        20
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          1,
+          20
+         ]
+        }
+       ]
+      },
+      "why": "Each plant has two alleles, and either can block the pollen."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-frequency-dependent-10",
+   "unit": "selection-models",
+   "topic": "frequency-dependent",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A new <i>S</i> allele arises in a population with 5 alleles. Its pollen is accepted by almost all plants. How many times as successful is it as pollen with an old allele?",
+   "stimulus": "frequency-dependent-s3",
+   "why": {
+    "correct": "$\\frac{1}{0.60} = 1.67$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      0.6
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        0.4
+       ]
+      },
+      "why": "0.40 is the chance of being rejected. Compare the chances of being accepted."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-frequency-dependent-11",
+   "unit": "selection-models",
+   "topic": "frequency-dependent",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does this predict about <i>S</i> alleles in large wild populations?",
+   "stimulus": "frequency-dependent-s3",
+   "options": [
+    "One allele that has replaced the rest",
+    "Many alleles, all fairly rare",
+    "Two alleles, both at one half",
+    "Alleles that are gained and lost at once"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Rare-type advantage is a strong way of keeping variation.",
+    "options": [
+     "An allele loses its edge as it becomes common.",
+     "Right: each new allele gains while it is rare. Some species have dozens.",
+     "With two alleles, each plant would block both kinds of pollen.",
+     "Rare alleles are favored, so they tend to stay."
+    ]
+   }
+  },
+  {
+   "id": "evo-frequency-dependent-12",
+   "unit": "selection-models",
+   "topic": "frequency-dependent",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In Peru, researchers put out paper models of toxic butterflies in six places. Models with a pattern that was not local were attacked about 4.7 times as often as models with the most common local pattern (Chouteau and colleagues, 2016). What does this show?",
+   "options": [
+    "Rare patterns are favored, since birds have not learned them",
+    "Birds eat butterflies in proportion to how common they are",
+    "Common warning patterns are favored within a place",
+    "Toxic butterflies are attacked as often as harmless ones"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Within a place, this removes variation. Between places it can keep different patterns, because each is common at home.",
+    "options": [
+     "They were attacked more, so they are at a disadvantage.",
+     "The common pattern was attacked least.",
+     "Right: birds have learned to avoid what they meet often. This is positive frequency dependence.",
+     "No harmless butterflies were compared."
+    ]
+   }
+  },
+  {
+   "id": "evo-frequency-dependent-13",
+   "unit": "selection-models",
+   "topic": "frequency-dependent",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which situations would you expect to give an advantage to rare types? Select all that apply.",
+   "options": [
+    "A parasite that adapts to the most common host type",
+    "A warning color that predators have to learn",
+    "A mating call that most mates do not recognize",
+    "A predator that looks for the prey it met last"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Ask who is doing the choosing, and whether being familiar helps or hurts.",
+    "options": [
+     "Right: rare hosts escape it for a time.",
+     "Here common types are safer.",
+     "A rare call finds fewer partners.",
+     "Right: it overlooks prey that it seldom meets."
+    ]
+   }
+  },
+  {
+   "id": "evo-frequency-dependent-14",
+   "unit": "selection-models",
+   "topic": "frequency-dependent",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "With positive frequency dependence, two warning colors have fitness $0.7 + 0.5f$ for red and $1.0 - 0.3f$ for blue, where $f$ is the frequency of red. Above what value of $f$ does red take over?",
+   "why": {
+    "correct": "$0.7 + 0.5f = 1.0 - 0.3f$ gives $0.8f = 0.3$, so $f = 0.375$. Above it red is fitter and rises further. Below it red is lost."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.3,
+      0.8
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.3,
+        0.5
+       ]
+      },
+      "why": "Bring both terms with $f$ together: $0.5 + 0.3 = 0.8$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-frequency-dependent-15",
+   "unit": "selection-models",
+   "topic": "frequency-dependent",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A rare clone of a water plant escapes a parasite. Its fitness is 1.30 at a frequency of 0.10 and 1.02 at 0.50, and it changes in a straight line. The rest of the population has a fitness of 1.00 throughout. At what frequency will the clone settle?",
+   "why": {
+    "correct": "The slope is $\\frac{1.02 - 1.30}{0.50 - 0.10} = -0.70$. From 1.02 it has to fall by 0.02, which takes $\\frac{0.02}{0.70} = 0.029$. So it settles at 0.53."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      0.5,
+      {
+       "fn": "div",
+       "args": [
+        0.02,
+        0.7
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "value": 0.5,
+      "why": "At 0.50 its fitness is still 1.02, so it keeps rising a little."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-frequency-dependent-16",
+   "unit": "selection-models",
+   "topic": "frequency-dependent",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Red and blue have fitness $0.7 + 0.5f$ and $1.0 - 0.3f$, where $f$ is the frequency of red. The type is inherited as in haploids. If $f = 0.50$, what is $f$ in the next generation?",
+   "why": {
+    "correct": "Red has 0.95 and blue 0.85. $\\frac{0.50 \\times 0.95}{0.50 \\times 0.95 + 0.50 \\times 0.85} = \\frac{0.475}{0.90} = 0.528$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.5,
+        0.95
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.5,
+          0.95
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          0.5,
+          0.85
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "value": 0.475,
+      "why": "Divide by the total, 0.90."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-frequency-dependent-17",
+   "unit": "selection-models",
+   "topic": "frequency-dependent",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two forms of a beetle last side by side for decades. How could you test if selection favors whichever is rare?",
+   "options": [
+    "Count the two forms each year in the wild for longer",
+    "Measure the fitness of both forms once, in the wild",
+    "Set up cages with different shares and compare fitness",
+    "Cross the two forms and count the offspring types"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The prediction is about change with frequency, so frequency is the thing to vary.",
+    "options": [
+     "A steady share fits several explanations.",
+     "Near the balance both are equally fit, so one measurement shows little.",
+     "Right: the idea predicts that each form does better in the cages where it is rare.",
+     "That shows how the form is inherited."
+    ]
+   }
+  }
+ ]
+}
