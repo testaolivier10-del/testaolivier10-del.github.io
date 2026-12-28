@@ -1,0 +1,873 @@
+{
+ "stimuli": {
+  "radiation-dose-imaging-s1": {
+   "kind": "quantitative",
+   "title": "How much is a scan?",
+   "text": "The table gives typical effective doses for adults. Natural background radiation gives about 3.1 mSv a year in the United States.",
+   "source": "RadiologyInfo.org (ACR and RSNA), 2026; background from NCRP",
+   "table": {
+    "caption": "How much is a scan?",
+    "cols": [
+     "Exam",
+     "Effective dose (mSv)"
+    ],
+    "rows": [
+     [
+      "Dental X-ray",
+      "0.005"
+     ],
+     [
+      "Chest X-ray",
+      "0.1"
+     ],
+     [
+      "CT of the head",
+      "1.6"
+     ],
+     [
+      "CT of abdomen and pelvis",
+      "7.7"
+     ],
+     [
+      "MRI of the knee",
+      "0"
+     ]
+    ]
+   }
+  },
+  "radiation-dose-imaging-s2": {
+   "kind": "quantitative",
+   "title": "Three kinds of radiation in one accident",
+   "text": "A worker breathed in a mixed radioactive dust. The table gives the absorbed dose in the lungs from each kind of radiation. Alpha particles have the factor 20. Beta and gamma radiation have the factor 1. The lungs have a mass of 1.0 kg.",
+   "invented": true,
+   "table": {
+    "caption": "Three kinds of radiation in one accident (invented data for practice)",
+    "cols": [
+     "Radiation",
+     "Absorbed dose (mGy)"
+    ],
+    "rows": [
+     [
+      "Alpha",
+      "0.40"
+     ],
+     [
+      "Beta",
+      "5.0"
+     ],
+     [
+      "Gamma",
+      "2.0"
+     ]
+    ]
+   }
+  },
+  "radiation-dose-imaging-s3": {
+   "kind": "quantitative",
+   "title": "Two photons in a PET ring",
+   "text": "In a PET scan each annihilation of a positron and an electron sends out two photons in opposite directions. Modern scanners measure when each photon arrives. Use <i>c</i> = 3.00 × 10<sup>8</sup> m/s and <i>hc</i> = 1240 eV·nm.",
+   "invented": true,
+   "table": {
+    "caption": "Two photons in a PET ring (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Energy of each photon",
+      "511 keV"
+     ],
+     [
+      "Width of the ring",
+      "80 cm"
+     ],
+     [
+      "First arrival",
+      "at detector 1"
+     ],
+     [
+      "Second arrival",
+      "at detector 2, 0.40 ns later"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-radiation-dose-imaging-1",
+   "unit": "atomic-nuclear",
+   "topic": "radiation-dose-imaging",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does an absorbed dose of 1 gray mean?",
+   "options": [
+    "1 decay each second in each kilogram of tissue",
+    "1 J of energy left in each kilogram of tissue",
+    "1 J of energy left in the whole body",
+    "1 photon absorbed by each cell of the tissue"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Dose is about energy and mass.",
+    "options": [
+     "Decays per second are becquerels.",
+     "Right: 1 Gy = 1 J/kg.",
+     "Dose is energy <i>per kilogram</i>.",
+     "Dose measures energy and not the number of photons."
+    ]
+   }
+  },
+  {
+   "id": "cph-radiation-dose-imaging-2",
+   "unit": "atomic-nuclear",
+   "topic": "radiation-dose-imaging",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many days of natural background radiation equal one chest X-ray?",
+   "stimulus": "radiation-dose-imaging-s1",
+   "why": {
+    "correct": "$\\frac{0.1\\ \\text{mSv}}{3.1\\ \\text{mSv}}(365\\ \\text{days}) = 12$ days."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        0.1,
+        3.1
+       ]
+      },
+      365
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "rel": 0.05,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3.1,
+        0.1
+       ]
+      },
+      "why": "That is how many chest X-rays equal one year of background radiation."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-radiation-dose-imaging-3",
+   "unit": "atomic-nuclear",
+   "topic": "radiation-dose-imaging",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "In one year a patient has two CT scans of abdomen and pelvis and three chest X-rays. What is the total dose from these exams, in mSv?",
+   "stimulus": "radiation-dose-imaging-s1",
+   "why": {
+    "correct": "$2(7.7) + 3(0.1) = 15.7$ mSv. Nearly all of it comes from the CT scans."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        7.7
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        3,
+        0.1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mSv",
+    "rel": 0.0221,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        7.7,
+        0.1
+       ]
+      },
+      "why": "Count each exam: two scans and three X-rays."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-radiation-dose-imaging-4",
+   "unit": "atomic-nuclear",
+   "topic": "radiation-dose-imaging",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For low doses, safety rules assume that 1 Sv raises the chance of a fatal cancer by about 5%. What percentage does one CT of abdomen and pelvis add by this rule?",
+   "stimulus": "radiation-dose-imaging-s1",
+   "why": {
+    "correct": "$(5\\%\\ \\text{per Sv})(0.0077\\ \\text{Sv}) = 0.039\\%$, about 1 in 2600. The chance to die of cancer without it is about 20%. If the scan finds a burst appendix, the benefit is far larger."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      5,
+      0.0077
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "rel": 0.04,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        5,
+        7.7
+       ]
+      },
+      "why": "Change 7.7 mSv to 0.0077 Sv."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-radiation-dose-imaging-5",
+   "unit": "atomic-nuclear",
+   "topic": "radiation-dose-imaging",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the MRI scan have a dose of zero?",
+   "stimulus": "radiation-dose-imaging-s1",
+   "options": [
+    "Its photons pass through the body without being absorbed",
+    "Its radio photons are far too weak to knock electrons out of molecules",
+    "Its magnetic field holds the electrons in their molecules, so that none can be knocked out",
+    "Its scan takes too little time for a dose to build up"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This dose counts radiation that ionizes.",
+    "options": [
+     "Some are absorbed, and the picture depends on that.",
+     "Right: they have less than a millionth of an electron volt.",
+     "The field does no such thing. The photons are just too weak.",
+     "An MRI takes far longer than a CT scan."
+    ]
+   }
+  },
+  {
+   "id": "cph-radiation-dose-imaging-6",
+   "unit": "atomic-nuclear",
+   "topic": "radiation-dose-imaging",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the equivalent dose to the lungs, in mSv?",
+   "stimulus": "radiation-dose-imaging-s2",
+   "why": {
+    "correct": "$0.40(20) + 5.0(1) + 2.0(1) = 8.0 + 5.0 + 2.0 = 15$ mSv."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.4,
+          20
+         ]
+        },
+        5
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "mSv",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          0.4,
+          5
+         ]
+        },
+        2
+       ]
+      },
+      "why": "Multiply the alpha dose by 20 before you add."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "add",
+           "args": [
+            0.4,
+            5
+           ]
+          },
+          2
+         ]
+        },
+        20
+       ]
+      },
+      "why": "The factor 20 holds for the alpha part alone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-radiation-dose-imaging-7",
+   "unit": "atomic-nuclear",
+   "topic": "radiation-dose-imaging",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much energy did all the radiation leave in the lungs, in mJ?",
+   "stimulus": "radiation-dose-imaging-s2",
+   "why": {
+    "correct": "1 mGy is 1 mJ for each kilogram: $(0.40 + 5.0 + 2.0)\\ \\text{mGy} \\times 1.0\\ \\text{kg} = 7.4$ mJ."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          0.4,
+          5
+         ]
+        },
+        2
+       ]
+      },
+      1.0
+     ]
+    },
+    "prob": false,
+    "unit": "mJ",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.4,
+            20
+           ]
+          },
+          5
+         ]
+        },
+        2
+       ]
+      },
+      "why": "The factor 20 describes harm, not energy. Use the grays."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-radiation-dose-imaging-8",
+   "unit": "atomic-nuclear",
+   "topic": "radiation-dose-imaging",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why do alpha particles get a factor of 20?",
+   "stimulus": "radiation-dose-imaging-s2",
+   "options": [
+    "They reach the deepest parts of the body and leave energy in each organ on the way",
+    "They carry 20 times as much energy as beta particles",
+    "They stay in the body 20 times as long as beta particles",
+    "They leave their energy in a short, dense trail that breaks both strands of DNA"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The same energy does more harm when it is packed closely.",
+    "options": [
+     "They stop within a few hundredths of a millimeter.",
+     "Their energy is a few times larger. The grays count that already.",
+     "A stopped alpha particle is just a helium nucleus and picks up two electrons.",
+     "Right: such damage is hard for a cell to repair."
+    ]
+   }
+  },
+  {
+   "id": "cph-radiation-dose-imaging-9",
+   "unit": "atomic-nuclear",
+   "topic": "radiation-dose-imaging",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the wavelength of these photons, in pm?",
+   "stimulus": "radiation-dose-imaging-s3",
+   "why": {
+    "correct": "$\\lambda = \\frac{1240\\ \\text{eV·nm}}{511{,}000\\ \\text{eV}} = 0.00243$ nm, or 2.43 pm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1240,
+        511000
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "pm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1240,
+        511000
+       ]
+      },
+      "why": "That is in nanometers. 1 nm is 1000 pm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-radiation-dose-imaging-10",
+   "unit": "atomic-nuclear",
+   "topic": "radiation-dose-imaging",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How far from the middle of the line between the detectors did the annihilation happen, in cm?",
+   "stimulus": "radiation-dose-imaging-s3",
+   "why": {
+    "correct": "One path is longer than the other by $c\\Delta t = (3.00 \\times 10^{8})(0.40 \\times 10^{-9}) = 0.12$ m. A shift of <i>x</i> from the middle makes one path longer by <i>x</i> and the other shorter by <i>x</i>, so $2x = 12$ cm and $x = 6.0$ cm, toward detector 1."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          300000000.0,
+          4e-10
+         ]
+        },
+        2
+       ]
+      },
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          300000000.0,
+          4e-10
+         ]
+        },
+        100
+       ]
+      },
+      "why": "That is the difference between the two paths. The shift from the middle is half of it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-radiation-dose-imaging-11",
+   "unit": "atomic-nuclear",
+   "topic": "radiation-dose-imaging",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the scanner count a hit just if two opposite detectors fire at nearly the same moment?",
+   "stimulus": "radiation-dose-imaging-s3",
+   "options": [
+    "Then the two photons add up to one with twice the energy",
+    "Then the patient gets half of the dose",
+    "Then it knows the line on which the annihilation happened",
+    "Then the positron has hit both of the detectors"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One photon alone does not tell where it came from.",
+    "options": [
+     "Each detector sees its own photon of 511 keV.",
+     "The dose depends on the tracer, not on the counting.",
+     "Right: many such lines cross where the tracer is.",
+     "The positron stops within a few millimeters of the place where it was made."
+    ]
+   }
+  },
+  {
+   "id": "cph-radiation-dose-imaging-12",
+   "unit": "atomic-nuclear",
+   "topic": "radiation-dose-imaging",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A dose of 4 Gy to the whole body can kill. By how many thousandths of a degree Celsius does it warm the body? (specific heat of the body 3500 J/(kg·°C))",
+   "why": {
+    "correct": "$\\Delta T = \\frac{4\\ \\text{J/kg}}{3500\\ \\text{J/(kg·°C)}} = 1.1 \\times 10^{-3}$ °C, about one thousandth of a degree. The harm does not come from heat. It comes from broken molecules, above all DNA."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        4,
+        3500
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "rel": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        4,
+        3500
+       ]
+      },
+      "why": "That is in degrees. Multiply by 1000 for thousandths."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-radiation-dose-imaging-13",
+   "unit": "atomic-nuclear",
+   "topic": "radiation-dose-imaging",
+   "type": "setup",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A thyroid of 0.020 kg holds iodine-131 with an activity of 4.0 MBq. Each decay leaves 0.19 MeV in the gland on average. Write the setup for the absorbed dose in the first hour, in mGy. Use 1.60 × 10<sup>−13</sup> J for 1 MeV. Then give the number.",
+   "why": {
+    "correct": "Decays: $(4.0 \\times 10^{6})(3600) = 1.44 \\times 10^{10}$. Energy: $(1.44 \\times 10^{10})(0.19)(1.60 \\times 10^{-13}\\ \\text{J}) = 4.4 \\times 10^{-4}$ J. Dose: $\\frac{4.4 \\times 10^{-4}\\ \\text{J}}{0.020\\ \\text{kg}} = 0.022$ Gy, or 22 mGy."
+   },
+   "setup": {
+    "answer": "4.0*10^6 * 3600 * 0.19 * 1.60*10^-13 / 0.020 * 1000",
+    "mistakes": [
+     {
+      "expr": "4.0*10^6 * 0.19 * 1.60*10^-13 / 0.020 * 1000",
+      "why": "That is the dose in one second. There are 3600 s in an hour."
+     },
+     {
+      "expr": "4.0*10^6 * 3600 * 0.19 * 1.60*10^-13 * 0.020 * 1000",
+      "why": "Dose is energy <i>divided</i> by mass."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             {
+              "fn": "mul",
+              "args": [
+               {
+                "fn": "mul",
+                "args": [
+                 {
+                  "fn": "mul",
+                  "args": [
+                   4.0,
+                   {
+                    "fn": "pow",
+                    "args": [
+                     10,
+                     6
+                    ]
+                   }
+                  ]
+                 },
+                 3600
+                ]
+               },
+               0.19
+              ]
+             },
+             1.6
+            ]
+           },
+           {
+            "fn": "pow",
+            "args": [
+             10,
+             -13
+            ]
+           }
+          ]
+         },
+         0.02
+        ]
+       },
+       1000
+      ]
+     },
+     "prob": false,
+     "unit": "mGy",
+     "rel": 0.03,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-radiation-dose-imaging-14",
+   "unit": "atomic-nuclear",
+   "topic": "radiation-dose-imaging",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Protons absorb radio waves at 42.6 MHz for each tesla. At what frequency does an MRI scanner of 3.0 T work, in MHz?",
+   "why": {
+    "correct": "$(42.6\\ \\text{MHz/T})(3.0\\ \\text{T}) = 128$ MHz, close to the FM radio band."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      42.6,
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "MHz",
+    "rel": 0.0202,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        42.6,
+        3
+       ]
+      },
+      "why": "A stronger field means a higher frequency. Multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-radiation-dose-imaging-15",
+   "unit": "atomic-nuclear",
+   "topic": "radiation-dose-imaging",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A small gamma source gives 0.40 mSv an hour at a distance of 1.0 m. How many hours may someone work at 4.0 m from it before they have received 1.0 mSv?",
+   "why": {
+    "correct": "At four times the distance the intensity is $\\frac{1}{4^2} = \\frac{1}{16}$: $\\frac{0.40}{16} = 0.025$ mSv an hour. $\\frac{1.0}{0.025} = 40$ h."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1.0,
+      {
+       "fn": "div",
+       "args": [
+        0.4,
+        {
+         "fn": "pow",
+         "args": [
+          4,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1.0,
+        {
+         "fn": "div",
+         "args": [
+          0.4,
+          4
+         ]
+        }
+       ]
+      },
+      "why": "The intensity falls with the square of the distance."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1.0,
+        0.4
+       ]
+      },
+      "why": "That holds at 1.0 m. Work out the smaller rate at 4.0 m first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-radiation-dose-imaging-16",
+   "unit": "atomic-nuclear",
+   "topic": "radiation-dose-imaging",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An isotope for a scan should give off gamma rays, have a half-life of some hours and give off no alpha particles. Why no alpha particles?",
+   "options": [
+    "They would make the patient glow in the dark for days",
+    "They would leave the body and blur the picture of the camera",
+    "They would slow down the gamma rays and change their energy",
+    "They would leave a dose and never reach the camera"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Good for a picture: rays that get out. Bad: particles that stay in.",
+    "options": [
+     "People do not glow from the small amounts used in scans.",
+     "They stop within a few hundredths of a millimeter of tissue.",
+     "Gamma rays travel at the speed of light and are not slowed.",
+     "Right: all harm and no picture."
+    ]
+   }
+  },
+  {
+   "id": "cph-radiation-dose-imaging-17",
+   "unit": "atomic-nuclear",
+   "topic": "radiation-dose-imaging",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A nurse has to stand near a small gamma source. Which steps lower the dose? Select all that apply.",
+   "options": [
+    "Standing twice as far away",
+    "Staying half as long",
+    "Wearing a cloth gown and gloves",
+    "Cooling the source"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Time, distance and shielding.",
+    "options": [
+     "Right: the intensity falls to a quarter.",
+     "Right: half the time, half the dose.",
+     "They keep radioactive dust off the skin but do not stop gamma rays.",
+     "Decay does not depend on temperature."
+    ]
+   }
+  }
+ ]
+}

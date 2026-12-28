@@ -1,0 +1,51 @@
+<p>A patient has a pain in the belly, and a doctor orders a CT scan. “How much radiation is that?” the patient asks. To answer we need a unit for it, something to compare it with, and an honest word about the risk.</p>
+
+<h2>Counting the energy: grays</h2>
+<p>Radiation does harm by knocking electrons out of molecules. What counts first is how much energy it leaves in how much tissue. The <b>absorbed dose</b> is</p>
+<p>$$D = \frac{E}{m} \qquad 1\ \text{gray (Gy)} = 1\ \text{J/kg}$$</p>
+<p>A joule per kilogram is nothing as heat. As ionization it is a lot. Within hours, 1 Gy to the whole body makes a person ill, and without treatment about 4 Gy kills half of those exposed. The number of joules is small, but each photon or particle can break a DNA strand.</p>
+
+<h2>Counting the harm: sieverts</h2>
+<p>Alpha particles leave their energy in short, dense tracks, and cells repair such damage badly. So we multiply by a factor for the kind of radiation: 1 for X-rays, gamma rays and electrons, 20 for alpha particles. The result is the <b>equivalent dose</b>, in <b>sieverts</b> (Sv).</p>
+<p>If just a part of the body is hit, a further factor for that part gives the <i>effective dose</i>. It says which dose to the whole body would carry the same risk. The numbers quoted for scans are of this kind.</p>
+<div class="worked">
+<p><b>Worked problem: radon in a home.</b> In one year, alpha particles from radon leave 2.4 mJ in a pair of lungs with a mass of 1.2 kg. Find the absorbed dose and the equivalent dose.</p>
+<p><b>1. Absorbed dose.</b> $D = \frac{2.4 \times 10^{-3}\ \text{J}}{1.2\ \text{kg}} = 2.0 \times 10^{-3}\ \text{Gy} = 2.0\ \text{mGy}$.</p>
+<p><b>2. Equivalent dose.</b> $20(2.0\ \text{mGy}) = 40\ \text{mSv}$ to the lungs.</p>
+<p><b>3. For the whole person.</b> The lungs have a factor of 0.12, so the effective dose is $0.12(40) = 4.8\ \text{mSv}$.</p>
+</div>
+
+<h2>What is normal?</h2>
+<p>Nobody lives at zero. <b>Background radiation</b> comes from radon in the air, from rocks, from space and from potassium-40 in our own bodies. In the United States it adds up to about 3 mSv a year. Medical exams add about as much again on average.</p>
+<figure id="fig-doses" data-fig="radiation-dose-imaging-doses"><figcaption>Doses for adults from RadiologyInfo.org, 2026. They vary from scanner to scanner and from person to person.</figcaption></figure>
+<p>What is the risk? For large doses it is roughly known: of 100 people who each get 1 Sv, about 5 will die of a cancer that they would not have had. For the small doses of single scans the effect is too small to measure directly. To be careful, safety rules assume that the risk shrinks in proportion to the dose. Not all scientists agree that this holds at the lowest doses.</p>
+<p>So the rule in medicine is: no exam without a reason, and then the lowest dose that gives a clear answer. For workers three things help: less time, more distance and a shield.</p>
+
+<h2>Pictures from outside: X-rays and CT</h2>
+<p>An X-ray picture is a shadow. Everything along the path is squeezed into one image. A CT scanner turns the tube around the patient and takes hundreds of such shadows. A computer works out how strongly each little cube of tissue absorbs. That gives slices without overlap, for a dose many times larger.</p>
+
+<h2>Pictures from inside: tracers and PET</h2>
+<p>A <b>radiotracer</b> is a molecule with a radioactive atom. The body treats it like the ordinary molecule. Technetium-99m on a phosphate compound collects where bone is being rebuilt. A camera outside counts the gamma rays and shows the spots.</p>
+<p>In <b>positron emission tomography</b> the tracer gives off positrons. The usual one is a sugar with fluorine-18, and busy cells take up a lot of it.</p>
+<figure id="fig-pet" data-fig="radiation-dose-imaging-pet"><figcaption>The two photons leave at the same moment in opposite directions.</figcaption></figure>
+<p>The positron stops within about a millimeter and meets an electron. Both vanish, and two photons of 511 keV fly apart. If two detectors fire within a few billionths of a second, the source lies on the line between them.</p>
+
+<h2>Pictures without ionization: MRI</h2>
+<p>A proton acts like a tiny magnet. In a strong field it absorbs radio waves of one sharp frequency, 42.6 MHz for each tesla. This is <b>nuclear magnetic resonance</b>. The scanner makes the field a little stronger from one side to the other, so the frequency tells the place. Water and fat give back the signal at different rates, and that makes the contrast.</p>
+<div class="worked">
+<p><b>Worked problem: can a radio photon do harm?</b> A scanner has a field of 1.5 T. Find the energy of its photons in electron volts. (<i>h</i> = 4.14 × 10<sup>−15</sup> eV·s)</p>
+<p><b>1. Frequency.</b> $f = (42.6\ \text{MHz/T})(1.5\ \text{T}) = 63.9\ \text{MHz}$.</p>
+<p><b>2. Energy.</b> $E = hf = (4.14 \times 10^{-15}\ \text{eV·s})(63.9 \times 10^{6}\ \text{Hz}) = 2.6 \times 10^{-7}\ \text{eV}$.</p>
+<p><b>3. Compare.</b> It takes about 10 eV to ionize a molecule. These photons are too weak by a factor of 40 million. The real dangers of MRI are other ones: the magnet pulls on loose steel and can disturb some implants.</p>
+</div>
+
+<h2>Radiation as a cure</h2>
+<p>Dividing cells are the easiest to kill. So radiation can treat cancer: from outside with X-rays or protons, or from inside with isotopes such as iodine-131. Here the dose to the tumor is large, often 60 Gy, split over many days so that healthy tissue can repair itself.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Mixing up the three units.</b> Becquerels count decays, grays count energy per kilogram, sieverts weigh the harm.</li>
+<li><b>Using the factor 20 for energy.</b> It belongs to sieverts.</li>
+<li><b>Mixing mSv and Sv.</b> Risk per sievert needs sieverts.</li>
+<li><b>Thinking that a patient becomes radioactive after an X-ray or a CT.</b> After a tracer, though, a patient gives off radiation for some hours.</li>
+</ul>
