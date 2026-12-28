@@ -1,0 +1,857 @@
+{
+ "stimuli": {
+  "simple-harmonic-motion-s1": {
+   "kind": "quantitative",
+   "title": "The wing of a dragonfly",
+   "text": "High speed video follows a mark on a dragonfly's wing. Treat the up and down motion of the mark as simple harmonic.",
+   "invented": true,
+   "table": {
+    "caption": "Motion of the mark (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Beats in 0.500 s",
+      "20"
+     ],
+     [
+      "Highest point above the middle",
+      "12.0 mm"
+     ],
+     [
+      "Lowest point below the middle",
+      "12.0 mm"
+     ]
+    ]
+   }
+  },
+  "simple-harmonic-motion-s2": {
+   "kind": "visual",
+   "title": "A buoy goes up and down",
+   "text": "The graph shows the height of a buoy above its rest level. Up is positive.",
+   "invented": true,
+   "figure": "shm-buoy"
+  },
+  "simple-harmonic-motion-s3": {
+   "kind": "quantitative",
+   "title": "Three devices on a test bench",
+   "text": "Each device holds a small cart near x = 0. A force meter reads the net force on the cart at three displacements to the right.",
+   "invented": true,
+   "table": {
+    "caption": "Net force on the cart (invented data for practice)",
+    "cols": [
+     "Displacement (cm)",
+     "Device 1: force (N)",
+     "Device 2: force (N)",
+     "Device 3: force (N)"
+    ],
+    "rows": [
+     [
+      "+1.0",
+      "−1.5",
+      "−0.5",
+      "+1.5"
+     ],
+     [
+      "+2.0",
+      "−3.0",
+      "−2.0",
+      "+3.0"
+     ],
+     [
+      "+4.0",
+      "−6.0",
+      "−8.0",
+      "+6.0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-simple-harmonic-motion-1",
+   "unit": "oscillations",
+   "topic": "simple-harmonic-motion",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A block oscillates on a smooth table between two turning points that are 18 cm apart. What is its amplitude?",
+   "options": [
+    "18 cm",
+    "9 cm",
+    "36 cm",
+    "4.5 cm"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Amplitude is the largest distance from equilibrium, half of the full swing.",
+    "options": [
+     "That is the distance from one end to the other. The amplitude is measured from the middle.",
+     "Right: the amplitude runs from the equilibrium position to one turning point.",
+     "That is the whole path of one cycle, out and back.",
+     "The distance between the ends is divided by 2, not by 4."
+    ]
+   }
+  },
+  {
+   "id": "cph-simple-harmonic-motion-2",
+   "unit": "oscillations",
+   "topic": "simple-harmonic-motion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the period of the motion, in ms?",
+   "stimulus": "simple-harmonic-motion-s1",
+   "why": {
+    "correct": "$T = \\frac{0.500\\text{ s}}{20} = 0.0250\\text{ s} = 25.0\\text{ ms}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1000,
+        0.5
+       ]
+      },
+      20
+     ]
+    },
+    "prob": false,
+    "unit": "ms",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        20,
+        0.5
+       ]
+      },
+      "why": "That is the frequency, 40 Hz. The period is the time for one beat."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-simple-harmonic-motion-3",
+   "unit": "oscillations",
+   "topic": "simple-harmonic-motion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the highest speed of the mark, in m/s?",
+   "stimulus": "simple-harmonic-motion-s1",
+   "why": {
+    "correct": "$\\omega = 2\\pi f = 2\\pi(40\\text{ Hz}) = 251\\text{ rad/s}$. $v_{max} = A\\omega = (0.0120\\text{ m})(251\\text{ rad/s}) = 3.02\\text{ m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          3.141592653589793
+         ]
+        },
+        40
+       ]
+      },
+      0.012
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        40,
+        0.012
+       ]
+      },
+      "why": "Multiply the amplitude by the angular frequency, 2πf, not by f."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            3.141592653589793
+           ]
+          },
+          40
+         ]
+        },
+        0.024
+       ]
+      },
+      "why": "The amplitude is 12.0 mm. You used the whole distance from top to bottom."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          4,
+          0.012
+         ]
+        },
+        40
+       ]
+      },
+      "why": "That is the average speed, 4A in one period. The highest speed is larger."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-simple-harmonic-motion-4",
+   "unit": "oscillations",
+   "topic": "simple-harmonic-motion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the largest acceleration of the mark, in m/s²?",
+   "stimulus": "simple-harmonic-motion-s1",
+   "why": {
+    "correct": "$a_{max} = A\\omega^2 = (0.0120\\text{ m})(251\\text{ rad/s})^2 = 758\\text{ m/s}^2$, about 77 times <i>g</i>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            3.141592653589793
+           ]
+          },
+          40
+         ]
+        },
+        2
+       ]
+      },
+      0.012
+     ]
+    },
+    "prob": false,
+    "unit": "m/s²",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            3.141592653589793
+           ]
+          },
+          40
+         ]
+        },
+        0.012
+       ]
+      },
+      "why": "That is the largest speed. The acceleration has one more factor of ω."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "pow",
+         "args": [
+          40,
+          2
+         ]
+        },
+        0.012
+       ]
+      },
+      "why": "Use the angular frequency 2πf, and square all of it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-simple-harmonic-motion-5",
+   "unit": "oscillations",
+   "topic": "simple-harmonic-motion",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The dragonfly doubles its beat frequency and keeps the amplitude. What happens to the largest speed and the largest acceleration of the mark?",
+   "stimulus": "simple-harmonic-motion-s1",
+   "options": [
+    "Both double",
+    "The speed stays the same and the acceleration doubles",
+    "Both become four times as large",
+    "The speed doubles and the acceleration grows fourfold"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "$v_{max} = A\\omega$ and $a_{max} = A\\omega^2$.",
+    "options": [
+     "The speed has one factor of ω and the acceleration has two.",
+     "The mark covers the same distance in half the time, so it must move faster.",
+     "That is right for the acceleration, but the speed has just one factor of ω.",
+     "Right: v goes as Aω and a goes as Aω²."
+    ]
+   }
+  },
+  {
+   "id": "cph-simple-harmonic-motion-6",
+   "unit": "oscillations",
+   "topic": "simple-harmonic-motion",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the frequency of the motion, in Hz?",
+   "stimulus": "simple-harmonic-motion-s2",
+   "why": {
+    "correct": "One cycle, from top to top, takes $T = 5.0\\text{ s}$. $f = \\frac{1}{T} = 0.20\\text{ Hz}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      5
+     ]
+    },
+    "prob": false,
+    "unit": "Hz",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "That is the period in seconds. The frequency is 1 over it."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        2.5
+       ]
+      },
+      "why": "From the top to the bottom is half a cycle."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-simple-harmonic-motion-7",
+   "unit": "oscillations",
+   "topic": "simple-harmonic-motion",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "At which marked point is the velocity of the buoy zero and its acceleration upward?",
+   "stimulus": "simple-harmonic-motion-s2",
+   "options": [
+    "P",
+    "Q",
+    "R",
+    "S"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The acceleration points toward equilibrium. At a turning point the velocity is zero and the acceleration is largest.",
+    "options": [
+     "The velocity is zero at the top, but there the acceleration points down, toward the middle.",
+     "The buoy passes the middle here at its greatest speed.",
+     "Right: it is at rest for an instant at the lowest point, and the net force pushes it back up.",
+     "The buoy moves up at its greatest speed here, and its acceleration is zero."
+    ]
+   }
+  },
+  {
+   "id": "cph-simple-harmonic-motion-8",
+   "unit": "oscillations",
+   "topic": "simple-harmonic-motion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Find the height of the buoy at t = 1.00 s, in m. (An angle of 2π rad is 360°.)",
+   "stimulus": "simple-harmonic-motion-s2",
+   "why": {
+    "correct": "$x = A\\cos\\left(\\frac{2\\pi t}{T}\\right)$. The angle is $\\frac{360° \\times 1.00\\text{ s}}{5.0\\text{ s}} = 72°$, so $x = (0.60\\text{ m})\\cos 72° = 0.185\\text{ m}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.6,
+      {
+       "fn": "cos",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            360,
+            1
+           ]
+          },
+          5
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "rel": 0.03,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.6,
+        {
+         "fn": "sub",
+         "args": [
+          1,
+          {
+           "fn": "div",
+           "args": [
+            1,
+            1.25
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That treats the curve as a straight line from P to Q. It is a cosine."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.6,
+        {
+         "fn": "cos",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              2,
+              3.141592653589793
+             ]
+            },
+            5
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Your calculator was in degrees, but 2π/5 is an angle in radians. It is 72°."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-simple-harmonic-motion-9",
+   "unit": "oscillations",
+   "topic": "simple-harmonic-motion",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Between Q and R, how do the speed and the size of the acceleration of the buoy change?",
+   "stimulus": "simple-harmonic-motion-s2",
+   "options": [
+    "The speed falls and the acceleration grows",
+    "Both fall, until each is zero at R",
+    "Both grow, until each is largest at R",
+    "The speed grows and the acceleration falls"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Far from equilibrium: slow, with a large acceleration. At equilibrium: fast, with none.",
+    "options": [
+     "Right: it moves away from the middle, so the force that slows it gets stronger.",
+     "The speed does reach zero. The force is largest there, so the acceleration is not zero.",
+     "R is a turning point, so the speed is zero there.",
+     "That is what happens on the way from a turning point to the middle."
+    ]
+   }
+  },
+  {
+   "id": "cph-simple-harmonic-motion-10",
+   "unit": "oscillations",
+   "topic": "simple-harmonic-motion",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which device would give simple harmonic motion?",
+   "stimulus": "simple-harmonic-motion-s3",
+   "options": [
+    "Device 1",
+    "Device 2",
+    "Device 3",
+    "Devices 1 and 2"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Simple harmonic motion needs $F = -kx$: opposite to the displacement and proportional to it.",
+    "options": [
+     "Right: the force points back toward zero and doubles each time the displacement doubles.",
+     "The force points back, but it grows fourfold when the displacement doubles. That is an oscillation of another kind.",
+     "The force points away from zero, so the cart would run off and not come back.",
+     "A restoring force is not enough. It must also be proportional to the displacement."
+    ]
+   }
+  },
+  {
+   "id": "cph-simple-harmonic-motion-11",
+   "unit": "oscillations",
+   "topic": "simple-harmonic-motion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The cart in device 1 has a mass of 0.750 kg. What is its acceleration at a displacement of −3.0 cm, in m/s²? Right is positive.",
+   "stimulus": "simple-harmonic-motion-s3",
+   "why": {
+    "correct": "The force is 1.5 N for each centimeter, and at −3.0 cm it points right: $F = +4.5\\text{ N}$. $a = \\frac{4.5\\text{ N}}{0.750\\text{ kg}} = +6.0\\text{ m/s}^2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1.5,
+        3
+       ]
+      },
+      0.75
+     ]
+    },
+    "prob": false,
+    "unit": "m/s²",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          -1.5,
+          3
+         ]
+        },
+        0.75
+       ]
+      },
+      "why": "To the left of zero, the force points back to the right, which is positive."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        4.5,
+        1
+       ]
+      },
+      "why": "That is the force in newtons. Divide by the mass."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-simple-harmonic-motion-12",
+   "unit": "oscillations",
+   "topic": "simple-harmonic-motion",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "The cart in device 3 is set exactly at x = 0 and is then nudged a little to the right. What happens?",
+   "stimulus": "simple-harmonic-motion-s3",
+   "options": [
+    "It oscillates around x = 0",
+    "It speeds up to the right",
+    "It stops where the nudge leaves it",
+    "It returns to x = 0 and stays there"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "An oscillation needs a force that points back. Without one, a balance point is unstable.",
+    "options": [
+     "That needs a force toward zero. This force points away from it.",
+     "Right: the force grows in the direction of the displacement, so x = 0 is an unstable balance.",
+     "The net force there is not zero, so the cart accelerates.",
+     "The force to the right pushes it farther from zero."
+    ]
+   }
+  },
+  {
+   "id": "cph-simple-harmonic-motion-13",
+   "unit": "oscillations",
+   "topic": "simple-harmonic-motion",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A platform in an engine test moves in simple harmonic motion with an amplitude of 0.0500 m and a period of 0.800 s. Write the setup for its largest speed. Then give the number in m/s.",
+   "why": {
+    "correct": "$v_{max} = A\\omega = \\frac{2\\pi A}{T} = \\frac{2\\pi(0.0500\\text{ m})}{0.800\\text{ s}} = 0.393\\text{ m/s}$."
+   },
+   "setup": {
+    "answer": "2*pi*0.0500/0.800",
+    "mistakes": [
+     {
+      "expr": "0.0500*(1/0.800)",
+      "why": "The factor 2π is missing: ω = 2π/T."
+     },
+     {
+      "expr": "2*pi*0.0500*0.800",
+      "why": "Divide by the period. A longer period means a slower motion."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           2,
+           3.141592653589793
+          ]
+         },
+         0.05
+        ]
+       },
+       0.8
+      ]
+     },
+     "prob": false,
+     "unit": "m/s",
+     "rel": 0.02,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-simple-harmonic-motion-14",
+   "unit": "oscillations",
+   "topic": "simple-harmonic-motion",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An object in simple harmonic motion is started again with twice the amplitude. What happens to the time for one cycle?",
+   "options": [
+    "It doubles, since the path is twice as long",
+    "It is cut in half, since the force is larger",
+    "It stays the same",
+    "It grows by a factor of 1.41"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The period of simple harmonic motion does not depend on the amplitude.",
+    "options": [
+     "The path is longer, but the force is also larger, so the object moves faster.",
+     "The larger force just makes up for the longer path.",
+     "Right: distance and speed both double, so the time does not change.",
+     "A square root enters through mass and stiffness, not through amplitude."
+    ]
+   }
+  },
+  {
+   "id": "cph-simple-harmonic-motion-15",
+   "unit": "oscillations",
+   "topic": "simple-harmonic-motion",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "An object moves in simple harmonic motion. Which statements hold at the moment it passes its equilibrium position? Select all that apply.",
+   "options": [
+    "Its speed is at its largest",
+    "Its acceleration is at its largest",
+    "It is at rest for an instant",
+    "The net force on it is zero"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "It does not stop at equilibrium. No net force acts there, but it has speed, so it coasts through.",
+    "options": [
+     "Right: it has been speeding up all the way in.",
+     "Not right: the net force is zero there, so the acceleration is zero.",
+     "Not right: that happens at the turning points.",
+     "Right: this is what equilibrium position means."
+    ]
+   }
+  },
+  {
+   "id": "cph-simple-harmonic-motion-16",
+   "unit": "oscillations",
+   "topic": "simple-harmonic-motion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A marker follows x = (0.080 m) cos(ωt) with a period of 2.40 s. How long after t = 0 does it first reach x = −0.040 m, in s?",
+   "why": {
+    "correct": "$\\cos(\\omega t) = \\frac{-0.040}{0.080} = -0.50$, so $\\omega t = 120°$. That is $\\frac{120°}{360°} = \\frac{1}{3}$ of a period: $t = \\frac{2.40\\text{ s}}{3} = 0.800\\text{ s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2.4,
+        {
+         "fn": "acos",
+         "args": [
+          -0.5
+         ]
+        }
+       ]
+      },
+      360
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2.4,
+          0.25
+         ]
+        },
+        1.5
+       ]
+      },
+      "why": "The marker does not cover equal distances in equal times. Use the cosine."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2.4,
+          60
+         ]
+        },
+        360
+       ]
+      },
+      "why": "That is when it reaches +0.040 m. The minus sign gives 120°, not 60°."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-simple-harmonic-motion-17",
+   "unit": "oscillations",
+   "topic": "simple-harmonic-motion",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a minus sign in $F = -kx$ tell you?",
+   "options": [
+    "The force gets weaker as x grows",
+    "The force points opposite to the displacement",
+    "The object loses energy as it moves",
+    "The force points to the left at each position"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The sign makes it a restoring force: it points back to x = 0 from either side.",
+    "options": [
+     "The size of the force grows with x.",
+     "Right: pushed right, pulled left, and the other way around.",
+     "The sign is about direction, not about energy.",
+     "When x is negative, the force is positive."
+    ]
+   }
+  }
+ ]
+}

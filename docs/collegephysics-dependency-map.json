@@ -1878,7 +1878,8 @@
    "product",
    "products",
    "substrate",
-   "substrates"
+   "substrates",
+   "laser"
   ]
  },
  "concepts": [
@@ -3358,6 +3359,127 @@
    ]
   },
   {
+   "id": "torque",
+   "term": "torque",
+   "aliases": [
+    "torques"
+   ],
+   "taughtIn": "torque",
+   "dependsOn": [
+    "force",
+    "axis-of-rotation"
+   ]
+  },
+  {
+   "id": "line-of-action",
+   "term": "line of action",
+   "aliases": [
+    "lines of action"
+   ],
+   "taughtIn": "torque",
+   "dependsOn": [
+    "force"
+   ]
+  },
+  {
+   "id": "lever-arm",
+   "term": "lever arm",
+   "aliases": [
+    "moment arm"
+   ],
+   "taughtIn": "torque",
+   "dependsOn": [
+    "line-of-action",
+    "torque"
+   ]
+  },
+  {
+   "id": "net-torque",
+   "term": "net torque",
+   "aliases": [],
+   "taughtIn": "torque",
+   "dependsOn": [
+    "torque"
+   ]
+  },
+  {
+   "id": "oscillation",
+   "term": "oscillation",
+   "aliases": [
+    "oscillations",
+    "oscillate",
+    "oscillates",
+    "oscillating"
+   ],
+   "taughtIn": "simple-harmonic-motion",
+   "dependsOn": []
+  },
+  {
+   "id": "restoring-force",
+   "term": "restoring force",
+   "aliases": [
+    "restoring forces"
+   ],
+   "taughtIn": "simple-harmonic-motion",
+   "dependsOn": []
+  },
+  {
+   "id": "simple-harmonic-motion",
+   "term": "simple harmonic motion",
+   "aliases": [
+    "SHM"
+   ],
+   "taughtIn": "simple-harmonic-motion",
+   "dependsOn": [
+    "oscillation",
+    "restoring-force"
+   ]
+  },
+  {
+   "id": "amplitude",
+   "term": "amplitude",
+   "aliases": [
+    "amplitudes"
+   ],
+   "taughtIn": "simple-harmonic-motion",
+   "dependsOn": [
+    "oscillation"
+   ]
+  },
+  {
+   "id": "period-oscillation",
+   "term": "period (of an oscillation)",
+   "aliases": [],
+   "taughtIn": "simple-harmonic-motion",
+   "dependsOn": [
+    "oscillation"
+   ]
+  },
+  {
+   "id": "frequency",
+   "term": "frequency",
+   "aliases": [
+    "frequencies",
+    "hertz",
+    "Hz"
+   ],
+   "taughtIn": "simple-harmonic-motion",
+   "dependsOn": [
+    "period-oscillation"
+   ]
+  },
+  {
+   "id": "angular-frequency",
+   "term": "angular frequency",
+   "aliases": [
+    "angular frequencies"
+   ],
+   "taughtIn": "simple-harmonic-motion",
+   "dependsOn": [
+    "frequency"
+   ]
+  },
+  {
    "id": "electric-charge",
    "term": "electric charge",
    "aliases": [
@@ -4227,6 +4349,75 @@
    "taughtIn": "nerve-electricity-safety",
    "dependsOn": [
     "electric-current"
+   ]
+  },
+  {
+   "id": "light-ray",
+   "term": "light ray",
+   "aliases": [
+    "light rays"
+   ],
+   "taughtIn": "reflection-plane-mirrors",
+   "dependsOn": []
+  },
+  {
+   "id": "angle-of-incidence",
+   "term": "angle of incidence",
+   "aliases": [
+    "angles of incidence"
+   ],
+   "taughtIn": "reflection-plane-mirrors",
+   "dependsOn": [
+    "light-ray"
+   ]
+  },
+  {
+   "id": "law-of-reflection",
+   "term": "law of reflection",
+   "aliases": [],
+   "taughtIn": "reflection-plane-mirrors",
+   "dependsOn": [
+    "angle-of-incidence"
+   ]
+  },
+  {
+   "id": "specular-reflection",
+   "term": "specular reflection",
+   "aliases": [],
+   "taughtIn": "reflection-plane-mirrors",
+   "dependsOn": [
+    "law-of-reflection"
+   ]
+  },
+  {
+   "id": "diffuse-reflection",
+   "term": "diffuse reflection",
+   "aliases": [],
+   "taughtIn": "reflection-plane-mirrors",
+   "dependsOn": [
+    "law-of-reflection"
+   ]
+  },
+  {
+   "id": "plane-mirror",
+   "term": "plane mirror",
+   "aliases": [
+    "plane mirrors"
+   ],
+   "taughtIn": "reflection-plane-mirrors",
+   "dependsOn": [
+    "law-of-reflection"
+   ]
+  },
+  {
+   "id": "virtual-image",
+   "term": "virtual image",
+   "aliases": [
+    "virtual images"
+   ],
+   "taughtIn": "reflection-plane-mirrors",
+   "dependsOn": [
+    "plane-mirror"
    ]
   }
  ],
