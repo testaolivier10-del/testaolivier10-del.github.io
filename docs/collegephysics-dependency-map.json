@@ -2333,6 +2333,72 @@
    ]
   },
   {
+   "id": "force",
+   "term": "force",
+   "aliases": [],
+   "taughtIn": "force-inertia",
+   "dependsOn": [
+    "vector"
+   ]
+  },
+  {
+   "id": "newton-unit",
+   "term": "newton",
+   "aliases": [
+    "newtons"
+   ],
+   "taughtIn": "force-inertia",
+   "dependsOn": [
+    "force"
+   ]
+  },
+  {
+   "id": "contact-force",
+   "term": "contact force",
+   "aliases": [],
+   "taughtIn": "force-inertia",
+   "dependsOn": [
+    "force"
+   ]
+  },
+  {
+   "id": "net-force",
+   "term": "net force",
+   "aliases": [],
+   "taughtIn": "force-inertia",
+   "dependsOn": [
+    "force",
+    "resultant"
+   ]
+  },
+  {
+   "id": "inertia",
+   "term": "inertia",
+   "aliases": [],
+   "taughtIn": "force-inertia",
+   "dependsOn": []
+  },
+  {
+   "id": "newtons-first-law",
+   "term": "Newton's first law",
+   "aliases": [
+    "law of inertia"
+   ],
+   "taughtIn": "force-inertia",
+   "dependsOn": [
+    "net-force"
+   ]
+  },
+  {
+   "id": "free-body-diagram",
+   "term": "free-body diagram",
+   "aliases": [],
+   "taughtIn": "force-inertia",
+   "dependsOn": [
+    "force"
+   ]
+  },
+  {
    "id": "friction-force",
    "term": "friction (force)",
    "aliases": [],
@@ -2746,6 +2812,60 @@
    "dependsOn": [
     "kinetic-energy",
     "net-work"
+   ]
+  },
+  {
+   "id": "potential-energy",
+   "term": "potential energy",
+   "aliases": [
+    "potential energies"
+   ],
+   "taughtIn": "potential-energy",
+   "dependsOn": [
+    "energy-ability"
+   ]
+  },
+  {
+   "id": "conservative-force",
+   "term": "conservative force",
+   "aliases": [
+    "conservative forces"
+   ],
+   "taughtIn": "potential-energy",
+   "dependsOn": [
+    "work-physics"
+   ]
+  },
+  {
+   "id": "gravitational-potential-energy",
+   "term": "gravitational potential energy",
+   "aliases": [],
+   "taughtIn": "potential-energy",
+   "dependsOn": [
+    "potential-energy",
+    "conservative-force"
+   ]
+  },
+  {
+   "id": "spring-constant",
+   "term": "spring constant",
+   "aliases": [
+    "spring constants",
+    "Hooke's law"
+   ],
+   "taughtIn": "potential-energy",
+   "dependsOn": []
+  },
+  {
+   "id": "elastic-potential-energy",
+   "term": "elastic potential energy",
+   "aliases": [
+    "spring potential energy"
+   ],
+   "taughtIn": "potential-energy",
+   "dependsOn": [
+    "potential-energy",
+    "spring-constant"
    ]
   },
   {
@@ -3247,6 +3367,63 @@
    "taughtIn": "capacitor-energy",
    "dependsOn": [
     "equivalent-capacitance"
+   ]
+  },
+  {
+   "id": "electric-current",
+   "term": "electric current",
+   "aliases": [
+    "electric currents"
+   ],
+   "taughtIn": "current-drift",
+   "dependsOn": [
+    "electric-charge"
+   ]
+  },
+  {
+   "id": "ampere",
+   "term": "ampere",
+   "aliases": [
+    "amperes",
+    "amps",
+    "amp",
+    "milliamps"
+   ],
+   "taughtIn": "current-drift",
+   "dependsOn": [
+    "electric-current"
+   ]
+  },
+  {
+   "id": "conventional-current",
+   "term": "conventional current",
+   "aliases": [],
+   "taughtIn": "current-drift",
+   "dependsOn": [
+    "electric-current"
+   ]
+  },
+  {
+   "id": "charge-carrier",
+   "term": "charge carrier",
+   "aliases": [
+    "charge carriers"
+   ],
+   "taughtIn": "current-drift",
+   "dependsOn": [
+    "electric-current",
+    "electrical-conductor"
+   ]
+  },
+  {
+   "id": "drift-speed",
+   "term": "drift speed",
+   "aliases": [
+    "drift velocity"
+   ],
+   "taughtIn": "current-drift",
+   "dependsOn": [
+    "charge-carrier"
    ]
   }
  ],

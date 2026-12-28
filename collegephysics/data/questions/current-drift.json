@@ -1,0 +1,661 @@
+{
+ "stimuli": {
+  "current-drift-s1": {
+   "kind": "quantitative",
+   "title": "Three very different currents",
+   "text": "Each current is steady for the time shown.",
+   "invented": true,
+   "table": {
+    "caption": "Three very different currents (invented data for practice)",
+    "cols": [
+     "Device",
+     "Current",
+     "Time"
+    ],
+    "rows": [
+     [
+      "Hearing aid",
+      "2.0 mA",
+      "16 h"
+     ],
+     [
+      "Car starter motor",
+      "200 A",
+      "1.5 s"
+     ],
+     [
+      "Lightning stroke",
+      "30 kA",
+      "40 μs"
+     ]
+    ]
+   }
+  },
+  "current-drift-s2": {
+   "kind": "quantitative",
+   "title": "One wire, two thicknesses",
+   "text": "Two copper wires are joined end to end, and a steady 5.0 A flows through both. Copper has 8.5 × 10<sup>28</sup> free electrons in each m³. <i>e</i> = 1.60 × 10<sup>−19</sup> C.",
+   "invented": true,
+   "table": {
+    "caption": "One wire, two thicknesses (invented data for practice)",
+    "cols": [
+     "Wire",
+     "Radius (mm)"
+    ],
+    "rows": [
+     [
+      "P",
+      "1.0"
+     ],
+     [
+      "Q",
+      "0.50"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-current-drift-1",
+   "unit": "electric-circuits",
+   "topic": "current-drift",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Electrons in a wire move to the left. What is the direction of the conventional current?",
+   "options": [
+    "To the left",
+    "Both ways at once",
+    "It has no direction, since the wire is neutral",
+    "To the right"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Negative charge going left has the same effect as positive charge going right.",
+    "options": [
+     "That is the way the electrons go. They are negative.",
+     "The electrons have one average direction, so the current has one too.",
+     "The wire is neutral, and still charge flows through it.",
+     "Right: it is the direction in which positive charge would move."
+    ]
+   }
+  },
+  {
+   "id": "cph-current-drift-2",
+   "unit": "electric-circuits",
+   "topic": "current-drift",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much charge passes through the hearing aid?",
+   "stimulus": "current-drift-s1",
+   "why": {
+    "correct": "$Q = It = (2.0 \\times 10^{-3}\\ \\text{C/s})(16\\ \\text{h})(3600\\ \\text{s/h}) = 115$ C."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.002,
+      16,
+      3600
+     ]
+    },
+    "prob": false,
+    "unit": "C",
+    "units": [
+     "coulombs"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 0.032,
+      "why": "Change hours to seconds: 16 h is 57,600 s."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-current-drift-3",
+   "unit": "electric-circuits",
+   "topic": "current-drift",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of the three moves the most charge?",
+   "stimulus": "current-drift-s1",
+   "options": [
+    "The starter motor",
+    "The lightning stroke",
+    "The hearing aid",
+    "The hearing aid and the lightning stroke, equally"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Charge is current times time. A large current does not mean a large charge.",
+    "options": [
+     "Right: (200 A)(1.5 s) = 300 C.",
+     "(30,000 A)(40 × 10<sup>−6</sup> s) = 1.2 C. A huge current for a very short time.",
+     "2.0 mA for 16 h is 115 C.",
+     "They move 115 C and 1.2 C."
+    ]
+   }
+  },
+  {
+   "id": "cph-current-drift-4",
+   "unit": "electric-circuits",
+   "topic": "current-drift",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many electrons pass through the hearing aid each second, in units of 10<sup>16</sup>?",
+   "stimulus": "current-drift-s1",
+   "why": {
+    "correct": "$\\frac{2.0 \\times 10^{-3}\\ \\text{C/s}}{1.60 \\times 10^{-19}\\ \\text{C}} = 1.25 \\times 10^{16}$ electrons in each second."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1e-16,
+      {
+       "fn": "div",
+       "args": [
+        0.002,
+        1.6e-19
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 1250,
+      "why": "2.0 mA is 0.0020 A, not 2.0 A."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-current-drift-5",
+   "unit": "electric-circuits",
+   "topic": "current-drift",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The hearing aid’s battery is labeled 180 mA·h. How many hours will it last at 2.0 mA?",
+   "stimulus": "current-drift-s1",
+   "why": {
+    "correct": "The label is a charge: current times time. $t = \\frac{180\\ \\text{mA·h}}{2.0\\ \\text{mA}} = 90$ h."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      180,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "units": [
+     "hours",
+     "hour"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 360,
+      "why": "Divide the charge by the current."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-current-drift-6",
+   "unit": "electric-circuits",
+   "topic": "current-drift",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the drift speed in wire P, in mm/s?",
+   "stimulus": "current-drift-s2",
+   "why": {
+    "correct": "$v = \\frac{I}{neA} = \\frac{5.0}{(8.5 \\times 10^{28})(1.60 \\times 10^{-19})\\pi(1.0 \\times 10^{-3})^2} = 1.2 \\times 10^{-4}$ m/s, or 0.12 mm/s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      {
+       "fn": "div",
+       "args": [
+        5,
+        {
+         "fn": "mul",
+         "args": [
+          8.5e+28,
+          1.6e-19,
+          3.141592653589793,
+          1e-06
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "unit": "mm/s",
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000,
+        {
+         "fn": "div",
+         "args": [
+          5,
+          {
+           "fn": "mul",
+           "args": [
+            8.5e+28,
+            1.6e-19,
+            3.141592653589793,
+            1e-06
+           ]
+          }
+         ]
+        },
+        0.25
+       ]
+      },
+      "why": "The area of the wire is π<i>r</i><sup>2</sup>, with the radius and not the diameter."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-current-drift-7",
+   "unit": "electric-circuits",
+   "topic": "current-drift",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "How do the current and the drift speed in wire Q compare with those in wire P?",
+   "stimulus": "current-drift-s2",
+   "options": [
+    "Same current, twice the drift speed",
+    "A quarter of the current, same drift speed",
+    "4 times the current, 4 times the drift speed",
+    "Same current, 4 times the drift speed"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It is the electrical version of continuity: narrower means faster.",
+    "options": [
+     "The area goes with the radius squared: (½)<sup>2</sup> = ¼.",
+     "Charge does not pile up at the joint, so the current is the same in both.",
+     "The same charge passes through both wires each second.",
+     "Right: a quarter of the area needs 4 times the speed to pass the same charge."
+    ]
+   }
+  },
+  {
+   "id": "cph-current-drift-8",
+   "unit": "electric-circuits",
+   "topic": "current-drift",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How long does one electron take, on average, to drift 1.0 m along wire P, in hours?",
+   "stimulus": "current-drift-s2",
+   "why": {
+    "correct": "$t = \\frac{1.0\\ \\text{m}}{1.17 \\times 10^{-4}\\ \\text{m/s}} = 8.5 \\times 10^3$ s, which is 2.4 h."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          5,
+          {
+           "fn": "mul",
+           "args": [
+            8.5e+28,
+            1.6e-19,
+            3.141592653589793,
+            1e-06
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      3600
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "unit": "h",
+    "units": [
+     "hours",
+     "hour"
+    ],
+    "mistakes": [
+     {
+      "value": 8545,
+      "why": "That is the time in seconds. Divide by 3600."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-current-drift-9",
+   "unit": "electric-circuits",
+   "topic": "current-drift",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "If electrons drift so slowly, why does a lamp light at once when you flip the switch?",
+   "stimulus": "current-drift-s2",
+   "options": [
+    "The electric field spreads along the wire at nearly the speed of light",
+    "The first electrons are much faster than the average drift",
+    "The switch stores electrons close to the lamp until they are needed",
+    "Light from the switch travels through the wire to the lamp"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Think of a full garden hose: open the tap, and water comes out of the far end right away.",
+    "options": [
+     "Right: it pushes the electrons everywhere in the circuit almost together.",
+     "They do move fast in random directions, but that does not carry them along the wire.",
+     "No store is needed. The wire in the lamp is already full of free electrons.",
+     "No light travels in the metal. The push on the electrons is what arrives."
+    ]
+   }
+  },
+  {
+   "id": "cph-current-drift-10",
+   "unit": "electric-circuits",
+   "topic": "current-drift",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a tube of salt water, 3.0 × 10<sup>15</sup> Na<sup>+</sup> ions move right past a point each second, and 2.0 × 10<sup>15</sup> Cl<sup>−</sup> ions move left. Write the setup for the size of the current in milliamps, with <i>e</i> = 1.60e−19. Then give the number.",
+   "why": {
+    "correct": "Negative charge going left counts as current to the right, so the two add: $(5.0 \\times 10^{15}\\ \\text{s}^{-1})(1.60 \\times 10^{-19}\\ \\text{C}) = 8.0 \\times 10^{-4}$ A, or 0.80 mA."
+   },
+   "setup": {
+    "answer": "(3.0e15 + 2.0e15) * 1.60e-19 * 1000",
+    "mistakes": [
+     {
+      "expr": "(3.0e15 - 2.0e15) * 1.60e-19 * 1000",
+      "why": "The ions have opposite charge <i>and</i> opposite direction, so both add to the current."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       5000000000000000.0,
+       1.6e-19,
+       1000
+      ]
+     },
+     "prob": false,
+     "unit": "mA",
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "cph-current-drift-11",
+   "unit": "electric-circuits",
+   "topic": "current-drift",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A single channel in a cell membrane opens for 2.0 ms and lets a current of 4.0 pA through. How many ions of charge +<i>e</i> pass? (1 pA is 10<sup>−12</sup> A, <i>e</i> = 1.60 × 10<sup>−19</sup> C.)",
+   "why": {
+    "correct": "$Q = It = (4.0 \\times 10^{-12}\\ \\text{A})(2.0 \\times 10^{-3}\\ \\text{s}) = 8.0 \\times 10^{-15}$ C. $\\frac{8.0 \\times 10^{-15}}{1.60 \\times 10^{-19}} = 5.0 \\times 10^4$ ions."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        4e-12,
+        0.002
+       ]
+      },
+      1.6e-19
+     ]
+    },
+    "prob": false,
+    "unit": "ions",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          4e-12,
+          2
+         ]
+        },
+        1.6e-19
+       ]
+      },
+      "why": "Change the time to seconds: 2.0 ms is 0.0020 s."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-current-drift-12",
+   "unit": "electric-circuits",
+   "topic": "current-drift",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A current falls steadily in a straight line from 6.0 A to zero in 4.0 s. How much charge passes in that time?",
+   "why": {
+    "correct": "Charge is the area under the graph of current against time: $\\frac{1}{2}(6.0\\ \\text{A})(4.0\\ \\text{s}) = 12$ C."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.5,
+      6,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "C",
+    "units": [
+     "coulombs"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 24,
+      "why": "The current was 6.0 A just at the start. Its average is 3.0 A."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-current-drift-13",
+   "unit": "electric-circuits",
+   "topic": "current-drift",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The current in a copper wire is doubled. What happens to the electrons in it?",
+   "options": [
+    "Twice as many free electrons drift at the same speed",
+    "Each electron carries twice the charge",
+    "Their random speeds double",
+    "The same number of free electrons drift twice as fast"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In <i>I</i> = <i>neAv</i>, only the drift speed can change in a given wire.",
+    "options": [
+     "The number of free electrons in each m³ is a property of copper.",
+     "The charge of an electron is fixed.",
+     "The random motion depends on temperature, and it is far faster than the drift.",
+     "Right: <i>n</i>, <i>e</i> and <i>A</i> are fixed, so the drift speed must double."
+    ]
+   }
+  },
+  {
+   "id": "cph-current-drift-14",
+   "unit": "electric-circuits",
+   "topic": "current-drift",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A current flows in the arm of a person who gets a shock. What moves in the tissue?",
+   "options": [
+    "Positive and negative ions, in opposite directions",
+    "Free electrons, as in a copper wire",
+    "Protons that are pulled out of the nuclei",
+    "Water molecules, which are pulled along by their charge"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The carriers depend on the material: electrons in metals, ions in liquids.",
+    "options": [
+     "Right: body fluids are salt water, so ions carry the charge.",
+     "Body fluids have no free electrons to speak of. Their carriers are ions.",
+     "Nuclei stay whole.",
+     "They are neutral. They turn in a field and carry no net charge."
+    ]
+   }
+  },
+  {
+   "id": "cph-current-drift-15",
+   "unit": "electric-circuits",
+   "topic": "current-drift",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A gel runs for 45 minutes at a steady 25 mA. How much charge passes through it?",
+   "why": {
+    "correct": "$Q = It = (0.025\\ \\text{C/s})(45 \\times 60\\ \\text{s}) = 68$ C."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.025,
+      45,
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "C",
+    "units": [
+     "coulombs"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 1.125,
+      "why": "Change 45 minutes to 2700 s, because an amp is a coulomb each second."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-current-drift-16",
+   "unit": "electric-circuits",
+   "topic": "current-drift",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A copper wire leads into a tube of salt water, and another copper wire leads out. A steady 10 mA flows in the first wire. What flows in the tube?",
+   "options": [
+    "5 mA, since just the positive ions count",
+    "10 mA, carried by ions of both signs",
+    "20 mA, since two kinds of carrier move",
+    "10 mA, carried by free electrons"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Charge does not pile up, so the current is the same in every part of one path.",
+    "options": [
+     "Both kinds of ion carry current in the same direction.",
+     "Right: the current is the same along the path, and the carriers change.",
+     "The two together make up the same 10 mA.",
+     "Salt water has no free electrons to speak of. Reactions at the wires hand over the charge."
+    ]
+   }
+  },
+  {
+   "id": "cph-current-drift-17",
+   "unit": "electric-circuits",
+   "topic": "current-drift",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A battery drives a steady current through a small lamp. Which statements are right? Select all that apply.",
+   "options": [
+    "The current is the same just before and just after the lamp",
+    "The lamp uses up some of the electrons",
+    "The wire stays neutral while the current flows",
+    "The battery makes the electrons that flow"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Current is not used up. Energy is what the lamp takes.",
+    "options": [
+     "Right: charge is conserved and does not pile up.",
+     "What leaves the charge in the lamp is energy.",
+     "Right: as many electrons enter each piece as leave it.",
+     "They were in the wires all along. The battery pushes them."
+    ]
+   }
+  }
+ ]
+}
