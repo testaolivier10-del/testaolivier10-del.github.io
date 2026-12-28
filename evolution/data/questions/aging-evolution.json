@@ -1,0 +1,657 @@
+{
+ "stimuli": {
+  "aging-evolution-s1": {
+   "kind": "quantitative",
+   "title": "An animal that does not age",
+   "text": "Imagine a population in which nobody ages. Adults die from accidents and predators alone, with the same chance at every age, and have one young each year from age 1 on. The table gives the share of adults still alive.",
+   "invented": true,
+   "table": {
+    "caption": "Survival without aging (invented data for practice)",
+    "cols": [
+     "Age (years)",
+     "Alive, dangerous place",
+     "Alive, safe place"
+    ],
+    "rows": [
+     [
+      "1",
+      "1.00",
+      "1.00"
+     ],
+     [
+      "2",
+      "0.50",
+      "0.80"
+     ],
+     [
+      "3",
+      "0.25",
+      "0.64"
+     ],
+     [
+      "4",
+      "0.125",
+      "0.512"
+     ],
+     [
+      "5",
+      "0.0625",
+      "0.410"
+     ]
+    ]
+   }
+  },
+  "aging-evolution-s2": {
+   "kind": "quantitative",
+   "title": "Flies bred from old parents",
+   "text": "Two sets of fly lines were kept for many generations. In the \"early\" lines, eggs of young flies started the next generation. In the \"late\" lines, only eggs laid by old flies did.",
+   "invented": true,
+   "table": {
+    "caption": "Flies after many generations (invented data for practice)",
+    "cols": [
+     "Lines",
+     "Mean life of females (days)",
+     "Eggs per female, days 1 to 5",
+     "Eggs per female, days 40 to 45"
+    ],
+    "rows": [
+     [
+      "Early",
+      "38",
+      "310",
+      "20"
+     ],
+     [
+      "Late",
+      "55",
+      "235",
+      "75"
+     ]
+    ]
+   }
+  },
+  "aging-evolution-s3": {
+   "kind": "quantitative",
+   "title": "Opossums on an island",
+   "text": "On Sapelo Island, off Georgia, opossums have lived for some thousands of years with almost no predators. On the mainland, most are killed young. Steven Austad followed females in both places.",
+   "source": "S. N. Austad, Journal of Zoology, 1993",
+   "table": {
+    "caption": "Island and mainland opossums",
+    "cols": [
+     "Trait",
+     "Island, compared with mainland"
+    ],
+    "rows": [
+     [
+      "Survival at each age",
+      "higher"
+     ],
+     [
+      "Rise of the death rate with age",
+      "slower"
+     ],
+     [
+      "Litter size",
+      "smaller"
+     ],
+     [
+      "Growth of young in the mother's second year",
+      "no decline (declines on the mainland)"
+     ],
+     [
+      "Aging of tail tendons",
+      "slower"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-aging-evolution-1",
+   "unit": "social-life-history",
+   "topic": "aging-evolution",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the dangerous place, what share of lifetime reproduction falls at age 5 or later? (Adults that live on keep breeding. Survival per year is 0.50.)",
+   "stimulus": "aging-evolution-s1",
+   "why": {
+    "correct": "From age 5 on, the same series starts again at a scale of $0.50^4$. So the share is $0.50^4 = 0.0625$, about 6%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      0.5,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.0006,
+    "mistakes": [
+     {
+      "value": 0.5,
+      "why": "That is the survival over one year. There are four such steps from age 1 to age 5."
+     },
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        0.5,
+        5
+       ]
+      },
+      "why": "From age 1 to age 5 there are four years, not five."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-aging-evolution-2",
+   "unit": "social-life-history",
+   "topic": "aging-evolution",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the share in the safe place?",
+   "stimulus": "aging-evolution-s1",
+   "why": {
+    "correct": "$0.80^4 = 0.41$. So 41% of reproduction happens at age 5 or later."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      0.8,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        0.8,
+        5
+       ]
+      },
+      "why": "Count the years from age 1 to age 5: four."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-aging-evolution-3",
+   "unit": "social-life-history",
+   "topic": "aging-evolution",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A mutation kills its carriers at age 5. In which place does selection remove it more slowly?",
+   "stimulus": "aging-evolution-s1",
+   "options": [
+    "In the safe place, where many live to be 5",
+    "In both at the same speed, since it kills at a fixed age",
+    "In the dangerous place, where few live to be 5",
+    "In neither, since carriers have already bred by then"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Selection weighs an effect by the reproduction that is still to come.",
+    "options": [
+     "There the mutation costs more, so it is removed faster.",
+     "The age is fixed, and the share still alive at that age is not.",
+     "Right: carriers lose about 6% of their young there, and 41% in the safe place.",
+     "Some breeding is still to come, more in the safe place."
+    ]
+   }
+  },
+  {
+   "id": "evo-aging-evolution-4",
+   "unit": "social-life-history",
+   "topic": "aging-evolution",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The imagined animals do not age. What does the case show?",
+   "stimulus": "aging-evolution-s1",
+   "options": [
+    "Selection gets weaker with age even before there is any aging",
+    "Aging starts because bodies wear out like machines",
+    "Old animals are selected to die and make room",
+    "Animals that live in safe places do not age, and others do"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "J. B. S. Haldane, Peter Medawar and William Hamilton built this argument.",
+    "options": [
+     "Right: fewer are alive at later ages, so late effects matter less.",
+     "Nothing wears out in this model.",
+     "The model has no gain from dying.",
+     "No one ages in either place, by assumption."
+    ]
+   }
+  },
+  {
+   "id": "evo-aging-evolution-5",
+   "unit": "social-life-history",
+   "topic": "aging-evolution",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent did mean life increase in the late lines?",
+   "stimulus": "aging-evolution-s2",
+   "why": {
+    "correct": "$\\frac{55 - 38}{38} \\times 100 = 45\\%$. Real experiments of this kind have found gains of about 40 to 50%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        17,
+        38
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 17,
+      "why": "That is the gain in days. Divide by 38."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          17,
+          55
+         ]
+        }
+       ]
+      },
+      "why": "Divide by the value of the early lines, 38."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-aging-evolution-6",
+   "unit": "social-life-history",
+   "topic": "aging-evolution",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which result points to antagonistic pleiotropy?",
+   "stimulus": "aging-evolution-s2",
+   "options": [
+    "Late lines lay more eggs in days 40 to 45",
+    "Late lines live longer on average than the early lines do",
+    "Early lines lay few eggs in days 40 to 45",
+    "Late lines lay fewer eggs in the first days"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The mark of a trade-off is a loss somewhere else.",
+    "options": [
+     "This is what they were selected for. By itself it shows no cost.",
+     "A longer life alone would also fit the loss of late-acting harmful alleles.",
+     "That fits several ideas.",
+     "Right: alleles that help late in life seem to cost something early."
+    ]
+   }
+  },
+  {
+   "id": "evo-aging-evolution-7",
+   "unit": "social-life-history",
+   "topic": "aging-evolution",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would you expect if harmful alleles with late effects, and no trade-off, were the whole story?",
+   "stimulus": "aging-evolution-s2",
+   "options": [
+    "Late lines would live longer and lay fewer eggs in the first days",
+    "Late lines would live longer with no loss of early eggs",
+    "Late lines would live as long as the early lines do",
+    "Late lines would lay no eggs in the first five days"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Both causes can act. The early eggs help to tell them apart.",
+    "options": [
+     "That is the pattern of a trade-off.",
+     "Right: clearing alleles that harm the old would cost the young nothing.",
+     "Clearing harmful alleles should lengthen life.",
+     "Nothing in the idea calls for that."
+    ]
+   }
+  },
+  {
+   "id": "evo-aging-evolution-8",
+   "unit": "social-life-history",
+   "topic": "aging-evolution",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A critic says that late lines might live longer because they were kept at lower density as larvae. What is the best answer?",
+   "stimulus": "aging-evolution-s2",
+   "options": [
+    "Raise both sets of lines at the same density and measure again",
+    "Measure more flies from each line under the old conditions",
+    "Show that density as a larva does not matter in some other insect",
+    "Keep the late lines for more generations before testing"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Critics of early experiments raised exactly this kind of point, and later ones controlled for it.",
+    "options": [
+     "Right: if the difference remains, it is inherited.",
+     "That makes the numbers firmer and leaves the problem in place.",
+     "The effect could still be there in this one.",
+     "The difference in density would go on."
+    ]
+   }
+  },
+  {
+   "id": "evo-aging-evolution-9",
+   "unit": "social-life-history",
+   "topic": "aging-evolution",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which row shows best that island opossums <i>age</i> more slowly, and not just that they are safer?",
+   "stimulus": "aging-evolution-s3",
+   "options": [
+    "Survival at each age",
+    "Litter size",
+    "Aging of tail tendons",
+    "No row in the table can show it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Separate risk from decline.",
+    "options": [
+     "Safer places raise survival with or without a change in aging.",
+     "This is a difference in reproduction, not in decline.",
+     "Right: this is a change inside the body. Lack of predators cannot act on it directly.",
+     "The tendons and the second litters show slower decline within the body."
+    ]
+   }
+  },
+  {
+   "id": "evo-aging-evolution-10",
+   "unit": "social-life-history",
+   "topic": "aging-evolution",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does the theory explain the smaller litters?",
+   "stimulus": "aging-evolution-s3",
+   "options": [
+    "With few predators, young are not needed to replace the dead",
+    "With a good chance of a second year, it pays to hold back",
+    "With little food on islands, litters of most animals are small",
+    "With slow aging, females forget to breed in some years"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Slow aging and modest effort go together.",
+    "options": [
+     "Selection does not aim at replacing the dead.",
+     "Right: less effort now leaves more for maintenance and for later litters.",
+     "Austad looked at food and found no evidence that it explained the difference.",
+     "Litter size was smaller at each age."
+    ]
+   }
+  },
+  {
+   "id": "evo-aging-evolution-11",
+   "unit": "social-life-history",
+   "topic": "aging-evolution",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The study compares one island with one mainland site. What limits the conclusion?",
+   "stimulus": "aging-evolution-s3",
+   "options": [
+    "Opossums are marsupials, and theories of aging hold for other mammals",
+    "Thousands of years are too short for a life history to change",
+    "Females were studied, and females do not evolve without males",
+    "The two places differ in more ways than the presence of predators"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "One comparison is one data point for the theory.",
+    "options": [
+     "The theory applies to any animal in which parents and young are distinct.",
+     "Guppies changed theirs within decades.",
+     "Traits of females evolve like others.",
+     "Right: disease, food and founder effects could matter. Austad checked several. More islands would make it stronger."
+    ]
+   }
+  },
+  {
+   "id": "evo-aging-evolution-12",
+   "unit": "social-life-history",
+   "topic": "aging-evolution",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is senescence?",
+   "options": [
+    "Death of old animals at the hands of predators or by accident in the wild",
+    "The longest life that has been recorded for a member of a species",
+    "Decline in survival and fertility with age, due to changes in the body",
+    "The stage of life after an animal has reached its full size"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A species can have a short life without much aging, if most die by accident.",
+    "options": [
+     "That is extrinsic mortality.",
+     "That is maximum lifespan.",
+     "Right: it shows as a rising death rate and falling fertility.",
+     "Growing up is not declining."
+    ]
+   }
+  },
+  {
+   "id": "evo-aging-evolution-13",
+   "unit": "social-life-history",
+   "topic": "aging-evolution",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a wild mouse population, a mouse lives through each month with a chance of 0.75. What share of newborn mice is alive at 24 months?",
+   "why": {
+    "correct": "$0.75^{24} = 0.0010$, one in a thousand. An allele that causes illness at two years is almost hidden from selection."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      0.75,
+      24
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.75,
+        24
+       ]
+      },
+      "why": "Multiply the chance by itself 24 times. Do not divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-aging-evolution-14",
+   "unit": "social-life-history",
+   "topic": "aging-evolution",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "An allele adds 0.30 young at ages that 90% of adults reach, and takes away 1.50 young at ages that 10% reach. Write the setup for its net effect on lifetime young. Then give the number.",
+   "why": {
+    "correct": "$0.90 \\times 0.30 - 0.10 \\times 1.50 = 0.27 - 0.15 = +0.12$. The allele spreads although its late harm is five times its early gain."
+   },
+   "setup": {
+    "answer": "0.90 * 0.30 - 0.10 * 1.50",
+    "mistakes": [
+     {
+      "expr": "0.30 - 1.50",
+      "why": "Weigh each effect by the share of adults who live to feel it."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       0.27,
+       0.15
+      ]
+     },
+     "prob": false,
+     "tol": 0.003
+    }
+   }
+  },
+  {
+   "id": "evo-aging-evolution-15",
+   "unit": "social-life-history",
+   "topic": "aging-evolution",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You want to compare aging in wild deer from two forests. Which measure shows decline within the body best?",
+   "options": [
+    "Loss of tooth, muscle and fertility in deer of known age",
+    "Mean age at death of the deer that are found in each forest",
+    "Number of deer older than ten years in each of the two forests",
+    "Oldest deer that has been seen in each forest"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Aging is a change with age and not a short or long life as such.",
+    "options": [
+     "Right: these change inside the animal and can be tracked by age.",
+     "That mixes decline with hunting, traffic and cold.",
+     "This depends on numbers and on outside deaths.",
+     "One lucky animal says little, and more watching finds older ones."
+    ]
+   }
+  },
+  {
+   "id": "evo-aging-evolution-16",
+   "unit": "social-life-history",
+   "topic": "aging-evolution",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a zoo, survival per year of a small antelope is 0.90, against 0.65 in the wild. How many times as likely is a one year old to reach age 9 in the zoo?",
+   "why": {
+    "correct": "Eight years: $0.90^8 = 0.430$ and $0.65^8 = 0.0319$. The ratio is $\\frac{0.430}{0.0319} = 13.5$. Zoo animals reach ages at which decline shows, and wild ones seldom do."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "pow",
+       "args": [
+        0.9,
+        8
+       ]
+      },
+      {
+       "fn": "pow",
+       "args": [
+        0.65,
+        8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.9,
+        0.65
+       ]
+      },
+      "why": "That is the ratio for one year. Eight years separate age 1 from age 9."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-aging-evolution-17",
+   "unit": "social-life-history",
+   "topic": "aging-evolution",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements are at odds with evolutionary theories of aging? Select all that apply.",
+   "options": [
+    "Old individuals die to make room for the young",
+    "Single mutations can lengthen life in worms, sometimes with lower fertility or growth",
+    "Species that fly or live underground tend to live long for their size",
+    "Some alleles that cause disease late in life are fairly common"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "A gain for the group does not protect an allele that harms its carrier.",
+    "options": [
+     "Right, this one is at odds: an allele for dying early would lose out to one for living and breeding on.",
+     "This fits the idea of trade-offs.",
+     "This fits: they are harder to catch, so late life counts for more.",
+     "This fits: selection against them is weak."
+    ]
+   }
+  }
+ ]
+}
