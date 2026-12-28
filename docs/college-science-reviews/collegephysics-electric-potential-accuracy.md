@@ -18,5 +18,5 @@ Independent reviewer. All 83 items solved without keys; every numeric key compar
 ## Not confirmed
 - The dielectric strengths in the 2e edition itself: that column was not readable in the PDF.
 - Carbon nucleus size: two pages tried, neither gave it. Sodium pump, ECG size, X-ray tube voltage: not opened.
-- Searched (11): both written problems, five sets, four single items. Most results were judged by title. Not searched: `potential-energy-charges` sets,
+- Searched (12): both written problems, five sets, five single items. Most results were judged by title. Not searched: `potential-energy-charges` sets,
   `electric-potential-voltage` set 2, `equipotentials` set 2, `capacitors-dielectrics` set 1, other single items, worked problems.

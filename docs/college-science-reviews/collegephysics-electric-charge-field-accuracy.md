@@ -23,5 +23,5 @@ Independent reviewer. All 103 items solved without keys; every numeric key compa
 ## Not confirmed
 - HCl bond length 0.127 nm, the FMI fair weather page, shark and Coulomb 1785 lines, DNA in free solution: not opened.
 - Fiberglass cars and not touching the metal: the weather.gov page opened does not mention them.
-- Searched (16, new sets included): both written problems, seven sets, two single items. Most results were judged by title. Not searched: `electric-field` sets,
+- Searched (13, new sets included): both written problems, seven sets, two single items. Most results were judged by title. Not searched: `electric-field` sets,
   `coulombs-law` set 1, `electric-flux-gauss` set 1, most single numeric items, worked problems.

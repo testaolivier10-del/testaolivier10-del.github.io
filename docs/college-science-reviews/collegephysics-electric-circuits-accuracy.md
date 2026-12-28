@@ -26,5 +26,5 @@ Independent reviewer. All 135 items solved without keys; every numeric key compa
 ## Not confirmed
 - The Mayo Clinic first aid page could not be opened (request not approved). Car battery internal resistance, Hodgkin and Huxley 1952, Kirchhoff 1845:
   not opened.
-- Searched (20, new set included): both written problems, eleven sets, six single items. Most results were judged by title. Not searched: `resistance-ohms-law` sets,
+- Searched (21): both written problems, ten sets, five single items, and four for the bird bath, old and new. Most results were judged by title. Not searched: `resistance-ohms-law` sets,
   `kirchhoffs-rules` set 2, `nerve-electricity-safety` sets, most single numeric items, worked problems.
