@@ -1,0 +1,65 @@
+<p>A drip must deliver 120 mL of fluid each hour. You cannot see milliliters, but you can count drops. If the tubing makes 15 drops from each mL, how many drops should fall each minute? The numbers are easy. The hard part is knowing which to multiply and which to divide. Units decide that for you.</p>
+
+<h2>Three units to start with</h2>
+<p>Physics measures length in <b>meters</b> (m), mass in <b>kilograms</b> (kg) and time in <b>seconds</b> (s). These are <b>SI units</b>, the international metric system. Most units you will meet later are built from these three, so a safe habit is to turn everything into m, kg and s before you calculate.</p>
+<p>A <b>metric prefix</b> is a power of ten in front of a unit.</p>
+<table class="compare">
+<thead><tr><th>Prefix</th><th>Means</th><th>Example</th></tr></thead>
+<tbody>
+<tr><th>kilo, k</th><td>10<sup>3</sup></td><td>1 km = 1000 m</td></tr>
+<tr><th>centi, c</th><td>10<sup>−2</sup></td><td>1 cm = 0.01 m</td></tr>
+<tr><th>milli, m</th><td>10<sup>−3</sup></td><td>1 mm = 0.001 m</td></tr>
+<tr><th>micro, µ</th><td>10<sup>−6</sup></td><td>1 µm = 0.000001 m</td></tr>
+<tr><th>nano, n</th><td>10<sup>−9</sup></td><td>1 nm = 0.000000001 m</td></tr>
+</tbody>
+</table>
+<figure id="fig-powers" data-fig="units-powers-of-ten"><figcaption>Each step along the line is ten times longer than the one before. Sizes are typical, rounded values.</figcaption></figure>
+
+<h2>Changing units: multiply by 1</h2>
+<p>60 s and 1 min are the same length of time, so $\frac{60\ \text{s}}{1\ \text{min}} = 1$. A fraction like this is a <b>conversion factor</b>. You may multiply anything by it. Put the unit you want to lose on the side where it cancels.</p>
+<div class="worked">
+<p><b>Worked problem: from milliliters to drops.</b> Fluid must run in at 120 mL per hour. The tubing makes 15 drops from 1 mL. How many drops fall each minute?</p>
+<p><b>1. Write what you have, with units:</b> 120 mL / 1 h.</p>
+<p><b>2. Multiply by factors until the units are the ones you want:</b></p>
+<p>$$\frac{120\ \text{mL}}{1\ \text{h}} \times \frac{15\ \text{drops}}{1\ \text{mL}} \times \frac{1\ \text{h}}{60\ \text{min}} = 30\ \text{drops/min}$$</p>
+<p><b>3. Check the units:</b> mL cancels mL, h cancels h, and drops per minute are left.</p>
+<p><b>4. Check the size:</b> one drop every 2 seconds. A person can count that.</p>
+</div>
+
+<h2>Areas and volumes</h2>
+<p>Look at one square centimeter ruled in millimeters.</p>
+<figure id="fig-square" data-fig="units-square-centimeter"><figcaption>One square centimeter is 10 mm by 10 mm.</figcaption></figure>
+<p>The factor 10 is needed for each side. So 1 cm<sup>2</sup> = 10<sup>2</sup> mm<sup>2</sup> = 100 mm<sup>2</sup>, and 1 cm<sup>3</sup> = 10<sup>3</sup> mm<sup>3</sup> = 1000 mm<sup>3</sup>. When a unit is squared or cubed, square or cube the whole factor. Two volumes are worth knowing: 1 mL = 1 cm<sup>3</sup>, and 1 L = 1000 cm<sup>3</sup> = 10<sup>−3</sup> m<sup>3</sup>.</p>
+<div class="worked">
+<p><b>Worked problem: a skin patch.</b> A patch releases 2.5 µg of a drug per hour through each cm<sup>2</sup>. The patch measures 35 mm by 40 mm. How many milligrams does it release in 24 hours?</p>
+<p><b>1. Area in cm<sup>2</sup>:</b> 3.5 cm × 4.0 cm = 14 cm<sup>2</sup>.</p>
+<p><b>2. Multiply so that the units cancel:</b></p>
+<p>$$\frac{2.5\ \text{µg}}{1\ \text{cm}^2 \cdot \text{h}} \times 14\ \text{cm}^2 \times 24\ \text{h} = 840\ \text{µg}$$</p>
+<p><b>3. Change the prefix:</b> $840\ \text{µg} \times \frac{1\ \text{mg}}{1000\ \text{µg}} = 0.84\ \text{mg}$.</p>
+<p>If you had multiplied 35 by 40 and then divided by 10, you would have found an area of 140 cm<sup>2</sup> and a dose ten times too large.</p>
+</div>
+
+<h2>How many digits to keep</h2>
+<p>A ruler that reads 4.8 cm tells you nothing about the third digit. The digits that do carry information are the <b>significant figures</b>. Zeros in front do not count (0.0048 has two). Zeros at the end after a decimal point do (4.80 has three).</p>
+<ul>
+<li><b>Multiplying and dividing:</b> keep as many significant figures as the input that has the fewest. 4.8 × 2.37 = 11.</li>
+<li><b>Adding and subtracting:</b> keep as many decimal places as the input that has the fewest. 12.4 + 0.267 = 12.7.</li>
+<li><b>Counted and defined numbers</b>, such as 15 drops or 60 s in a minute, are exact. They never limit the answer.</li>
+</ul>
+<p>Round once, at the end. Rounding in the middle of a problem moves the last digit.</p>
+
+<h2>Units catch wrong formulas</h2>
+<p>You can add meters to meters but not meters to seconds. So all the terms in an equation need the same unit, and so do its two sides. Suppose you half remember that a distance equals a speed divided by a time. Check: (m/s)/s = m/s<sup>2</sup>. That is no distance. A speed times a time gives (m/s) × s = m, which fits.</p>
+<p>The check has a limit. Units say nothing about plain numbers such as 2 or ½.</p>
+
+<h2>Estimate before you trust</h2>
+<p>An <b>order of magnitude</b> is the nearest power of ten. To estimate one, round every input to a single digit. How many times does a heart beat in a year? About 70 per minute × 60 minutes × 24 hours × 365 days. Call it 70 × 60 × 20 × 400 = 3 × 10<sup>7</sup>. The exact product is 3.7 × 10<sup>7</sup>. If your calculator says 10<sup>4</sup>, you know that you slipped.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using the factor once for an area.</b> Square it for an area and cube it for a volume.</li>
+<li><b>Turning the factor upside down.</b> If the old unit does not cancel, flip the fraction.</li>
+<li><b>Mixing mm and cm in one product.</b> Choose one unit first.</li>
+<li><b>Reading m as milli or as meter.</b> In front of a unit it is a prefix (mL). Alone it is the meter.</li>
+<li><b>Copying ten digits from a calculator.</b> Keep what the measurements support.</li>
+</ul>

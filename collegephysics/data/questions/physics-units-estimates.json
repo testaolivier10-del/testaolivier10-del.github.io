@@ -1,0 +1,722 @@
+{
+ "stimuli": {
+  "physics-units-estimates-s1": {
+   "kind": "quantitative",
+   "title": "Setting a drip",
+   "text": "A nurse hangs a bag with 900 mL of fluid that should run in evenly over 7.5 hours. The tubing forms drops of a fixed size.",
+   "invented": true,
+   "table": {
+    "caption": "The drip (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Fluid in the bag",
+      "900 mL"
+     ],
+     [
+      "Time to empty it",
+      "7.5 h"
+     ],
+     [
+      "Drops in 1 mL",
+      "15"
+     ]
+    ]
+   }
+  },
+  "physics-units-estimates-s2": {
+   "kind": "quantitative",
+   "title": "A leaf under the microscope",
+   "text": "A student measures one leaf. Stomata are the pores that let gas in and out.",
+   "invented": true,
+   "table": {
+    "caption": "Leaf measurements (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Area of one side",
+      "48 cm<sup>2</sup>"
+     ],
+     [
+      "Thickness",
+      "0.22 mm"
+     ],
+     [
+      "Stomata on the lower side",
+      "180 per mm<sup>2</sup>"
+     ]
+    ]
+   }
+  },
+  "physics-units-estimates-s3": {
+   "kind": "quantitative",
+   "title": "A smudged handout",
+   "text": "A lab handout lists four measured quantities, but the ink of the formulas has run. You can still use the units.",
+   "invented": true,
+   "table": {
+    "caption": "Quantities on the handout (invented data for practice)",
+    "cols": [
+     "Symbol",
+     "Unit"
+    ],
+    "rows": [
+     [
+      "<i>P</i>",
+      "m/s"
+     ],
+     [
+      "<i>Q</i>",
+      "m/s<sup>2</sup>"
+     ],
+     [
+      "<i>T</i>",
+      "s"
+     ],
+     [
+      "<i>L</i>",
+      "m"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-physics-units-estimates-1",
+   "unit": "measurement-vectors",
+   "topic": "physics-units-estimates",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes a fraction such as $\\frac{60\\ \\text{s}}{1\\ \\text{min}}$ a conversion factor?",
+   "options": [
+    "Its top is a larger number than its bottom",
+    "Its top and bottom are the same amount",
+    "It has seconds, the base unit, on the top",
+    "It changes the amount that was measured"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Because the fraction equals 1, you may multiply any quantity by it, as often as you like.",
+    "options": [
+     "Turned over, 1 min / 60 s works just as well. You pick the way up that cancels the old unit.",
+     "Right: 60 s and 1 min are the same length of time, so the fraction equals 1.",
+     "Seconds may be on the top or the bottom. What matters is that the two amounts are equal.",
+     "Multiplying by 1 leaves the amount alone. Just the unit changes."
+    ]
+   }
+  },
+  {
+   "id": "cph-physics-units-estimates-2",
+   "unit": "measurement-vectors",
+   "topic": "physics-units-estimates",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many milliliters should run in each hour?",
+   "stimulus": "physics-units-estimates-s1",
+   "why": {
+    "correct": "$\\frac{900\\ \\text{mL}}{7.5\\ \\text{h}} = 120\\ \\text{mL/h}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      900,
+      7.5
+     ]
+    },
+    "prob": false,
+    "unit": "mL/h",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        7.5,
+        900
+       ]
+      },
+      "why": "You divided the hours by the milliliters. \"mL per hour\" puts mL on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-physics-units-estimates-3",
+   "unit": "measurement-vectors",
+   "topic": "physics-units-estimates",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the number of drops per minute. Then give the number.",
+   "stimulus": "physics-units-estimates-s1",
+   "why": {
+    "correct": "$\\frac{900\\ \\text{mL}}{7.5\\ \\text{h}} \\times \\frac{15\\ \\text{drops}}{1\\ \\text{mL}} \\times \\frac{1\\ \\text{h}}{60\\ \\text{min}} = 30$ drops/min. The mL and the h cancel."
+   },
+   "setup": {
+    "answer": "(900 / 7.5) * 15 / 60",
+    "mistakes": [
+     {
+      "expr": "(900 / 7.5) * 15 * 60",
+      "why": "Hours are on the bottom, so the hour in 1 h / 60 min must go on top. Divide by 60."
+     },
+     {
+      "expr": "(900 / 7.5) / 60",
+      "why": "That is mL per minute. Each mL holds 15 drops."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           900,
+           7.5
+          ]
+         },
+         15
+        ]
+       },
+       60
+      ]
+     },
+     "prob": false,
+     "unit": "drops/min",
+     "rel": 0.02,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-physics-units-estimates-4",
+   "unit": "measurement-vectors",
+   "topic": "physics-units-estimates",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The ward runs out of this tubing. The new tubing makes 20 drops from each mL. What must happen to the drop count per minute?",
+   "stimulus": "physics-units-estimates-s1",
+   "options": [
+    "It stays the same, since the bag is the same",
+    "It falls to 3/4 of the old count",
+    "It rises by 5 drops per minute",
+    "It rises to 4/3 of the old count"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The fluid per minute is fixed at 2.0 mL. Drops per minute = 2.0 mL/min × drops per mL.",
+    "options": [
+     "The same count of smaller drops would deliver less fluid each minute.",
+     "Smaller drops carry less fluid, so more of them are needed.",
+     "The extra 5 drops are for each mL, and 2 mL run in each minute.",
+     "Right: 20/15 = 4/3, so 30 drops per minute become 40."
+    ]
+   }
+  },
+  {
+   "id": "cph-physics-units-estimates-5",
+   "unit": "measurement-vectors",
+   "topic": "physics-units-estimates",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the area of one side in square meters? You may type it as 4.8e-3.",
+   "stimulus": "physics-units-estimates-s2",
+   "why": {
+    "correct": "1 m = 100 cm, so 1 m<sup>2</sup> = 10,000 cm<sup>2</sup>. $48\\ \\text{cm}^2 \\times \\frac{1\\ \\text{m}^2}{10^4\\ \\text{cm}^2} = 4.8 \\times 10^{-3}\\ \\text{m}^2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      48,
+      {
+       "fn": "pow",
+       "args": [
+        100,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m^2",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        48,
+        100
+       ]
+      },
+      "why": "You divided by 100 once. An area has two sides, so the 100 is needed twice."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-physics-units-estimates-6",
+   "unit": "measurement-vectors",
+   "topic": "physics-units-estimates",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many stomata are on the lower side?",
+   "stimulus": "physics-units-estimates-s2",
+   "why": {
+    "correct": "$48\\ \\text{cm}^2 \\times \\frac{100\\ \\text{mm}^2}{1\\ \\text{cm}^2} \\times \\frac{180}{1\\ \\text{mm}^2} = 8.6 \\times 10^5$ stomata."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        48,
+        100
+       ]
+      },
+      180
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          48,
+          10
+         ]
+        },
+        180
+       ]
+      },
+      "why": "1 cm is 10 mm, but 1 cm<sup>2</sup> is 10 × 10 = 100 mm<sup>2</sup>."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        48,
+        180
+       ]
+      },
+      "why": "The area is in cm<sup>2</sup> and the count is per mm<sup>2</sup>. Convert one of them first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-physics-units-estimates-7",
+   "unit": "measurement-vectors",
+   "topic": "physics-units-estimates",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Treat the leaf as a thin flat slab. What is its volume in cubic centimeters?",
+   "stimulus": "physics-units-estimates-s2",
+   "why": {
+    "correct": "Volume = area × thickness. The thickness is 0.22 mm = 0.022 cm, so $48\\ \\text{cm}^2 \\times 0.022\\ \\text{cm} = 1.1\\ \\text{cm}^3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      48,
+      0.022
+     ]
+    },
+    "prob": false,
+    "unit": "cm^3",
+    "rel": 0.0447,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        48,
+        0.22
+       ]
+      },
+      "why": "The thickness is in mm. Change it to 0.022 cm before you multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-physics-units-estimates-8",
+   "unit": "measurement-vectors",
+   "topic": "physics-units-estimates",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How should the stomata count be reported, given how the measurements were made?",
+   "stimulus": "physics-units-estimates-s2",
+   "options": [
+    "864,000 stomata, just as the calculator shows",
+    "1,000,000 stomata, rounded to the nearest million",
+    "8.6 × 10<sup>5</sup> stomata, with two digits",
+    "8.640 × 10<sup>5</sup> stomata, with four digits"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In a product, the least precise input sets the number of significant figures.",
+    "options": [
+     "That claims three certain digits, but 48 and 180 were not measured that well.",
+     "That throws away a digit that the measurements do support.",
+     "Right: the area, 48 cm<sup>2</sup>, has two significant figures, and the answer cannot have more.",
+     "More digits than the inputs had would claim knowledge nobody has."
+    ]
+   }
+  },
+  {
+   "id": "cph-physics-units-estimates-9",
+   "unit": "measurement-vectors",
+   "topic": "physics-units-estimates",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which combinations could be a length? Select all that apply.",
+   "stimulus": "physics-units-estimates-s3",
+   "options": [
+    "<i>P</i> × <i>T</i>",
+    "<i>Q</i> × <i>T</i>",
+    "<i>P</i><sup>2</sup> / <i>Q</i>",
+    "<i>P</i> / <i>T</i>"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Treat units like algebra symbols: multiply them, divide them and cancel them.",
+    "options": [
+     "Right: (m/s) × s = m.",
+     "Not a length: (m/s<sup>2</sup>) × s = m/s.",
+     "Right: (m<sup>2</sup>/s<sup>2</sup>) / (m/s<sup>2</sup>) = m.",
+     "Not a length: (m/s) / s = m/s<sup>2</sup>."
+    ]
+   }
+  },
+  {
+   "id": "cph-physics-units-estimates-10",
+   "unit": "measurement-vectors",
+   "topic": "physics-units-estimates",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Someone recalls the formula <i>T</i> = 2 × √(<i>L</i>/<i>Q</i>). What does a check of the units tell you?",
+   "stimulus": "physics-units-estimates-s3",
+   "options": [
+    "The units fit, but the 2 cannot be checked this way",
+    "The units fit, so the formula is proved right",
+    "The units fail, because a square root of a length is not a time",
+    "The units fail, because 2 has no unit"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A unit check catches wrong formulas fast. It never confirms the plain numbers in them.",
+    "options": [
+     "Right: m / (m/s<sup>2</sup>) = s<sup>2</sup>, and its square root is s. A plain number has no unit, so units say nothing about it.",
+     "Units can prove a formula wrong. They cannot prove it right, since the 2 might be a 3.",
+     "The root is taken of <i>L</i>/<i>Q</i>, which has the unit s<sup>2</sup>.",
+     "A plain number in front is allowed. It leaves the unit unchanged."
+    ]
+   }
+  },
+  {
+   "id": "cph-physics-units-estimates-11",
+   "unit": "measurement-vectors",
+   "topic": "physics-units-estimates",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The handout also shows <i>L</i> = <i>P</i> + <i>Q</i><i>T</i><sup>2</sup>. What is wrong?",
+   "stimulus": "physics-units-estimates-s3",
+   "options": [
+    "<i>Q</i><i>T</i><sup>2</sup> is not a length",
+    "<i>P</i> is not a length",
+    "A length is not allowed to be a sum",
+    "The two terms should be multiplied"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "You can add or subtract two quantities just when they have the same unit.",
+    "options": [
+     "(m/s<sup>2</sup>) × s<sup>2</sup> = m, so that term is fine.",
+     "Right: <i>P</i> is in m/s. It should be <i>P</i><i>T</i>, which is in m.",
+     "It can, as long as both terms are lengths.",
+     "Their product would be in m<sup>2</sup>/s, not in m."
+    ]
+   }
+  },
+  {
+   "id": "cph-physics-units-estimates-12",
+   "unit": "measurement-vectors",
+   "topic": "physics-units-estimates",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A cheetah in a tracking study ran at 25.9 m/s. How fast is that in km/h?",
+   "why": {
+    "correct": "$25.9\\ \\frac{\\text{m}}{\\text{s}} \\times \\frac{1\\ \\text{km}}{1000\\ \\text{m}} \\times \\frac{3600\\ \\text{s}}{1\\ \\text{h}} = 93.2\\ \\text{km/h}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        25.9,
+        3600
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "km/h",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          25.9,
+          1000
+         ]
+        },
+        3600
+       ]
+      },
+      "why": "You divided by 3.6. The runner covers far more in an hour than in a second."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-physics-units-estimates-13",
+   "unit": "measurement-vectors",
+   "topic": "physics-units-estimates",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A medicine is given at 12 mg for each kilogram of body mass. The liquid holds 50 mg in each mL. How many mL does a 17.5 kg child need?",
+   "why": {
+    "correct": "$17.5\\ \\text{kg} \\times \\frac{12\\ \\text{mg}}{1\\ \\text{kg}} \\times \\frac{1\\ \\text{mL}}{50\\ \\text{mg}} = 4.2\\ \\text{mL}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        12,
+        17.5
+       ]
+      },
+      50
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        12,
+        17.5
+       ]
+      },
+      "why": "That is the dose in mg. Turn it into mL with 1 mL / 50 mg."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          12,
+          17.5
+         ]
+        },
+        50
+       ]
+      },
+      "why": "The mg must cancel, so 50 mg goes on the bottom."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-physics-units-estimates-14",
+   "unit": "measurement-vectors",
+   "topic": "physics-units-estimates",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A student adds the masses 12.4 g, 0.267 g and 3 g. How should the total be written?",
+   "options": [
+    "15.667 g",
+    "15.7 g",
+    "16 g",
+    "20 g"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Sums go by decimal places. Products go by significant figures.",
+    "options": [
+     "The 3 g was read to the nearest gram, so the digits after it are unknown.",
+     "That would fit if each mass were known to 0.1 g. One is known just to 1 g.",
+     "Right: in a sum, the input with the fewest decimal places sets the last digit, here the ones place.",
+     "One significant figure is the rule of thumb for a product with 3. A sum goes by decimal places."
+    ]
+   }
+  },
+  {
+   "id": "cph-physics-units-estimates-15",
+   "unit": "measurement-vectors",
+   "topic": "physics-units-estimates",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "About how many breaths does a person take in a 75-year life? Choose the nearest order of magnitude.",
+   "options": [
+    "10<sup>5</sup>",
+    "10<sup>7</sup>",
+    "10<sup>9</sup>",
+    "10<sup>11</sup>"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Round each input to one digit, multiply, and look at the power of ten.",
+    "options": [
+     "At about 20,000 breaths a day, that takes five days.",
+     "That takes a little more than a year.",
+     "Right: 15 per minute × 5 × 10<sup>5</sup> minutes a year × 75 years is about 6 × 10<sup>8</sup>, and the nearest power of ten is 10<sup>9</sup>.",
+     "That would need about 100 times as many breaths each minute."
+    ]
+   }
+  },
+  {
+   "id": "cph-physics-units-estimates-16",
+   "unit": "measurement-vectors",
+   "topic": "physics-units-estimates",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A red blood cell is about 7.5 µm wide. Complete the statement.",
+   "why": {
+    "correct": "1 mm = 1000 µm, and 1000 µm / 7.5 µm = 133, or about 130."
+   },
+   "specific": {
+    "frame": "In meters this is ___. A row of 1 mm would hold about ___ cells side by side.",
+    "slots": {
+     "a": {
+      "label": "Width in meters",
+      "options": [
+       "7.5 × 10<sup>−6</sup>",
+       "7.5 × 10<sup>−3</sup>",
+       "7.5 × 10<sup>−9</sup>"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would be 7.5 mm. The prefix µ means 10<sup>−6</sup>.",
+       "2": "That is 7.5 nm, smaller than many viruses. The prefix µ means 10<sup>−6</sup>."
+      }
+     },
+     "b": {
+      "label": "Cells in 1 mm",
+      "options": [
+       "130",
+       "13",
+       "7500"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "1 mm is 1000 µm, and 1000 / 7.5 is about 130.",
+       "2": "You multiplied. Divide 1000 µm by 7.5 µm."
+      }
+     }
+    },
+    "model": "In meters this is 7.5 × 10<sup>−6</sup>. A row of 1 mm would hold about 130 cells side by side."
+   }
+  },
+  {
+   "id": "cph-physics-units-estimates-17",
+   "unit": "measurement-vectors",
+   "topic": "physics-units-estimates",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You must give 0.080 mg of a drug and read \"0.080 g\" by mistake. By what factor would the dose be wrong?",
+   "options": [
+    "10 times too large",
+    "100 times too large",
+    "1000 times too small",
+    "1000 times too large"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A slip in a prefix is a slip by a power of ten. That is why hospital orders are checked for units.",
+    "options": [
+     "One prefix step of 10 separates cm from mm. From mg to g the step is 1000.",
+     "There are 1000 mg in 1 g, not 100.",
+     "A gram is the larger unit, so the dose would be too large.",
+     "Right: 1 g = 1000 mg, so 0.080 g is 80 mg."
+    ]
+   }
+  }
+ ]
+}

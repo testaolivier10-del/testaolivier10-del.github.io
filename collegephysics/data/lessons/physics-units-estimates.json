@@ -1,0 +1,49 @@
+{
+ "topic": "physics-units-estimates",
+ "hook": "In 1999 a spacecraft worth more than \\$100 million was lost at Mars. One team had sent numbers in pound units, and the other had read them as metric. The arithmetic was fine. The units were not.",
+ "prereq": [],
+ "figure": {
+  "figure": "units-square-centimeter",
+  "caption": "Count the small squares. That is why an area conversion uses the factor twice."
+ },
+ "chain": [
+  {
+   "cause": "Two amounts in different units are equal",
+   "effect": "their fraction equals 1"
+  },
+  {
+   "cause": "You multiply a quantity by that fraction",
+   "effect": "the unit changes and the amount does not"
+  },
+  {
+   "cause": "You place the old unit so that it cancels",
+   "effect": "just the unit you want is left"
+  },
+  {
+   "cause": "The leftover unit is wrong",
+   "effect": "the setup is wrong, before you touch a calculator"
+  }
+ ],
+ "ideas": [
+  "Write every unit in every step and cancel units like algebra symbols.",
+  "Areas need the conversion factor twice, volumes three times.",
+  "Products keep as many significant figures as the least precise input. Sums keep the fewest decimal places.",
+  "Both sides of an equation, and all terms that are added, must have the same unit.",
+  "Estimate first. An answer that is off by a power of ten then stands out."
+ ],
+ "misconception": {
+  "wrong": "There are 10 mm in 1 cm, so 1 cm<sup>2</sup> is 10 mm<sup>2</sup>.",
+  "right": "A square centimeter is 10 mm along each side, so it holds 10 × 10 = 100 mm<sup>2</sup>. The factor is squared with the unit."
+ },
+ "check": [
+  "cph-physics-units-estimates-1",
+  "cph-physics-units-estimates-2",
+  "cph-physics-units-estimates-3",
+  "cph-physics-units-estimates-5",
+  "cph-physics-units-estimates-6",
+  "cph-physics-units-estimates-9",
+  "cph-physics-units-estimates-13",
+  "cph-physics-units-estimates-17"
+ ],
+ "summary": "Physics uses meters, kilograms and seconds. To change a unit, multiply by fractions equal to 1 so that the old unit cancels, and use the factor twice for an area and three times for a volume. Round at the end to what the measurements support, and compare with a quick estimate."
+}
