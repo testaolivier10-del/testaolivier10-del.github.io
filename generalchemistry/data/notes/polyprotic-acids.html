@@ -1,0 +1,51 @@
+<p>Winemakers, soft drink makers and swimming pool owners all deal with acids that have more than one proton to give. These acids look complicated, because three or four forms can be in the same solution at once. In practice, one simple fact does most of the work: the protons leave one at a time, and each is much harder to pull off than the last.</p>
+
+<h2>One step at a time</h2>
+<p>A <b>polyprotic acid</b> has more than one proton that can come off. With two it is diprotic, with three triprotic. Each proton has its own equation and its own constant. Oxalic acid, found in rhubarb leaves, is diprotic:</p>
+<p>H<sub>2</sub>C<sub>2</sub>O<sub>4</sub> + H<sub>2</sub>O ⇌ HC<sub>2</sub>O<sub>4</sub><sup>−</sup> + H<sub>3</sub>O<sup>+</sup>, <i>K</i><sub>a1</sub> = 6.0 × 10<sup>−2</sup><br>HC<sub>2</sub>O<sub>4</sub><sup>−</sup> + H<sub>2</sub>O ⇌ C<sub>2</sub>O<sub>4</sub><sup>2−</sup> + H<sub>3</sub>O<sup>+</sup>, <i>K</i><sub>a2</sub> = 6.1 × 10<sup>−5</sup></p>
+<p>This is <b>stepwise ionization</b>. The second constant is smaller because the proton has to leave an ion that is already negative.</p>
+<table class="compare">
+<thead><tr><th>Acid</th><th><i>K</i><sub>a1</sub></th><th><i>K</i><sub>a2</sub></th><th><i>K</i><sub>a3</sub></th></tr></thead>
+<tbody>
+<tr><th>Sulfuric, H<sub>2</sub>SO<sub>4</sub></th><td>very large</td><td>1.2 × 10<sup>−2</sup></td><td></td></tr>
+<tr><th>Sulfurous, H<sub>2</sub>SO<sub>3</sub></th><td>1.4 × 10<sup>−2</sup></td><td>6.3 × 10<sup>−8</sup></td><td></td></tr>
+<tr><th>Phosphoric, H<sub>3</sub>PO<sub>4</sub></th><td>7.5 × 10<sup>−3</sup></td><td>6.2 × 10<sup>−8</sup></td><td>4.2 × 10<sup>−13</sup></td></tr>
+<tr><th>Carbonic, H<sub>2</sub>CO<sub>3</sub></th><td>4.5 × 10<sup>−7</sup></td><td>4.7 × 10<sup>−11</sup></td><td></td></tr>
+</tbody>
+</table>
+<p>Carbonic acid needs a footnote. Most dissolved CO<sub>2</sub> stays as CO<sub>2</sub> molecules. The <i>K</i><sub>a1</sub> in tables counts all of it as H<sub>2</sub>CO<sub>3</sub>, which is what we do here.</p>
+
+<h2>The pH comes from the first step</h2>
+<p>Look at the gap between <i>K</i><sub>a1</sub> and <i>K</i><sub>a2</sub>. For most weak acids it is a factor of 1000 or more. So the first step makes nearly all of the H<sub>3</sub>O<sup>+</sup>. Then that H<sub>3</sub>O<sup>+</sup> pushes the second step back even further.</p>
+<div class="worked">
+<p><b>Worked problem: all the ions in phosphoric acid.</b> Find the pH and the concentrations of all forms in 0.100 M H<sub>3</sub>PO<sub>4</sub>.</p>
+<p><b>1. First step only.</b> $\frac{x^2}{0.100 - x} = 7.5 \times 10^{-3}$. The shortcut would give 27%, so use the quadratic: $x = 0.0239\ \text{M}$.</p>
+<p><b>2. pH.</b> $-\log(0.0239) = 1.62$. Also [H<sub>2</sub>PO<sub>4</sub><sup>−</sup>] = 0.0239 M and [H<sub>3</sub>PO<sub>4</sub>] = 0.076 M.</p>
+<p><b>3. Second step.</b> $K_{a2} = \frac{[H_3O^+][HPO_4^{2-}]}{[H_2PO_4^-]}$. The two 0.0239 values cancel, so [HPO<sub>4</sub><sup>2−</sup>] = <i>K</i><sub>a2</sub> = 6.2 × 10<sup>−8</sup> M.</p>
+<p><b>4. Third step.</b> $[PO_4^{3-}] = \frac{K_{a3}[HPO_4^{2-}]}{[H_3O^+]} = \frac{4.2 \times 10^{-13} \times 6.2 \times 10^{-8}}{0.0239} = 1.1 \times 10^{-18}\ \text{M}$</p>
+<p><b>5. Look back.</b> The second step added 6 × 10<sup>−8</sup> M of H<sub>3</sub>O<sup>+</sup> to 0.0239 M. We were right to ignore it.</p>
+</div>
+
+<h2>Sulfuric acid is special</h2>
+<p>The first proton of H<sub>2</sub>SO<sub>4</sub> comes off completely. The second belongs to HSO<sub>4</sub><sup>−</sup>, which is a weak acid but a fairly strong one. You cannot ignore it, and you cannot count it fully.</p>
+<div class="worked">
+<p><b>Worked problem: dilute sulfuric acid.</b> What is the pH of 0.0500 M H<sub>2</sub>SO<sub>4</sub>? (<i>K</i><sub>a2</sub> = 1.2 × 10<sup>−2</sup>)</p>
+<p><b>1. After the first step.</b> [H<sub>3</sub>O<sup>+</sup>] = 0.0500 M and [HSO<sub>4</sub><sup>−</sup>] = 0.0500 M.</p>
+<p><b>2. Second step.</b> $\frac{(0.0500 + x)x}{0.0500 - x} = 0.012$</p>
+<p><b>3. Solve.</b> $x^2 + 0.062x - 6.0 \times 10^{-4} = 0$ gives $x = 0.0085$.</p>
+<p><b>4. Add up.</b> $[H_3O^+] = 0.0500 + 0.0085 = 0.0585\ \text{M}$, so pH = 1.23.</p>
+</div>
+
+<h2>Which form is in charge?</h2>
+<p>Often something else sets the pH, such as a lake, a wine or a buffer. Then the question is what form the acid takes there. Compare the pH with each p<i>K</i><sub>a</sub>. Below a p<i>K</i><sub>a</sub>, that proton is mostly on. Above it, mostly off.</p>
+<figure id="fig-phosphoric" data-fig="polyprotic-acids-phosphoric"><figcaption>In cola, near pH 2.5, phosphoric acid is a mixture of H<sub>3</sub>PO<sub>4</sub> and H<sub>2</sub>PO<sub>4</sub><sup>−</sup>.</figcaption></figure>
+<p>A <b>species diagram</b> shows the change from form to form in full. Two neighboring curves cross at 50% where the pH equals a p<i>K</i><sub>a</sub>.</p>
+<figure id="fig-species" data-fig="polyprotic-acids-species"><figcaption>Sulfurous acid. One unit away from a p<i>K</i><sub>a</sub>, the losing form is at about 9%. Two units away it is at 1%.</figcaption></figure>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Doubling [H<sub>3</sub>O<sup>+</sup>] because there are two protons.</b> The second one barely comes off.</li>
+<li><b>Treating sulfuric acid as twice strong.</b> Only the first proton is complete, except in very dilute solution.</li>
+<li><b>Counting every H.</b> Only an H on oxygen (or on a halogen or sulfur) comes off in water.</li>
+<li><b>Forgetting both protons in a neutralization.</b> The pH uses the first step. Strong base takes them all.</li>
+</ul>

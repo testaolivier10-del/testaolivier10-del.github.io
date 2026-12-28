@@ -1,0 +1,730 @@
+{
+ "stimuli": {
+  "polyprotic-acids-s1": {
+   "kind": "visual",
+   "title": "Sulfur dioxide in wine",
+   "text": "Winemakers add a little sulfur dioxide. In water it acts as sulfurous acid, H<sub>2</sub>SO<sub>3</sub>, with p<i>K</i><sub>a1</sub> = 1.85 and p<i>K</i><sub>a2</sub> = 7.20. Only the form without a charge kills yeast and bacteria well. The graph shows the share of each form.",
+   "invented": true,
+   "figure": "polyprotic-acids-species"
+  },
+  "polyprotic-acids-s2": {
+   "kind": "quantitative",
+   "title": "Sparkling water",
+   "text": "A sealed bottle of sparkling water holds 0.12 M dissolved carbon dioxide, treated here as H<sub>2</sub>CO<sub>3</sub>. After a day in an open glass, only 1.4 × 10<sup>−5</sup> M is left, about what rain picks up from the air. For H<sub>2</sub>CO<sub>3</sub>, <i>K</i><sub>a1</sub> = 4.5 × 10<sup>−7</sup> and <i>K</i><sub>a2</sub> = 4.7 × 10<sup>−11</sup>.",
+   "invented": true,
+   "table": {
+    "caption": "Carbonic acid in two samples (invented data for practice)",
+    "cols": [
+     "Sample",
+     "[H<sub>2</sub>CO<sub>3</sub>] at the start (M)"
+    ],
+    "rows": [
+     [
+      "Sealed bottle",
+      "0.12"
+     ],
+     [
+      "Open glass",
+      "1.4 × 10<sup>−5</sup>"
+     ]
+    ]
+   }
+  },
+  "polyprotic-acids-s3": {
+   "kind": "quantitative",
+   "title": "How far does sulfuric acid go?",
+   "text": "The first proton of H<sub>2</sub>SO<sub>4</sub> comes off completely. The second belongs to a weak acid, HSO<sub>4</sub><sup>−</sup>, with <i>K</i><sub>a2</sub> = 1.2 × 10<sup>−2</sup>. The table compares three ways to find the pH.",
+   "source": "Calculated from the published second constant of sulfuric acid",
+   "table": {
+    "caption": "pH of sulfuric acid at 25 °C",
+    "cols": [
+     "Molarity of H<sub>2</sub>SO<sub>4</sub>",
+     "pH if one proton comes off",
+     "pH if both come off",
+     "pH from <i>K</i><sub>a2</sub>"
+    ],
+    "rows": [
+     [
+      "1.00 M",
+      "0.00",
+      "−0.30",
+      "−0.01"
+     ],
+     [
+      "0.0200 M",
+      "1.70",
+      "1.40",
+      "?"
+     ],
+     [
+      "0.00100 M",
+      "3.00",
+      "2.70",
+      "2.73"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-polyprotic-acids-1",
+   "unit": "acids-bases",
+   "topic": "polyprotic-acids",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Wine has a pH between 3 and 4. Which form of sulfurous acid is the main one there?",
+   "stimulus": "polyprotic-acids-s1",
+   "options": [
+    "H<sub>2</sub>SO<sub>3</sub>",
+    "SO<sub>3</sub><sup>2−</sup>",
+    "HSO<sub>3</sub><sup>−</sup>",
+    "An even mix of H<sub>2</sub>SO<sub>3</sub> and HSO<sub>3</sub><sup>−</sup>"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Place the pH among the p<i>K</i><sub>a</sub> values. Each p<i>K</i><sub>a</sub> you pass takes off one proton.",
+    "options": [
+     "That form is the main one only below pH 1.85.",
+     "That form takes over above pH 7.20.",
+     "Right: the pH lies above p<i>K</i><sub>a1</sub> and below p<i>K</i><sub>a2</sub>, so one proton is off and one is on.",
+     "That happens at pH 1.85, where the two curves cross."
+    ]
+   }
+  },
+  {
+   "id": "gch-polyprotic-acids-2",
+   "unit": "acids-bases",
+   "topic": "polyprotic-acids",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a wine at pH 3.40, what percent of the sulfurous acid is in the form H<sub>2</sub>SO<sub>3</sub>? Ignore SO<sub>3</sub><sup>2−</sup>.",
+   "stimulus": "polyprotic-acids-s1",
+   "why": {
+    "correct": "$\\frac{[HSO_3^-]}{[H_2SO_3]} = \\frac{K_{a1}}{[H_3O^+]} = 10^{3.40-1.85} = 35$. So the share is $\\frac{1}{1+35} \\times 100\\% = 2.7\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      100,
+      {
+       "fn": "add",
+       "args": [
+        1,
+        {
+         "fn": "pow",
+         "args": [
+          10,
+          1.55
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "rel": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        10,
+        1.55
+       ]
+      },
+      "why": "That is the ratio of HSO<sub>3</sub><sup>−</sup> to H<sub>2</sub>SO<sub>3</sub>. Turn it into a share of the whole."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-polyprotic-acids-3",
+   "unit": "acids-bases",
+   "topic": "polyprotic-acids",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A second wine is at pH 3.80. How many times as much total sulfurous acid does it need to have the same [H<sub>2</sub>SO<sub>3</sub>] as the wine at pH 3.40?",
+   "stimulus": "polyprotic-acids-s1",
+   "why": {
+    "correct": "At pH 3.80 the share is $\\frac{1}{1 + 10^{1.95}} = 1.11\\%$, against 2.74% at pH 3.40. The ratio is 2.5. Small changes in pH matter a lot to a winemaker."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        1,
+        {
+         "fn": "pow",
+         "args": [
+          10,
+          1.95
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        1,
+        {
+         "fn": "pow",
+         "args": [
+          10,
+          1.55
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "rel": 0.04,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3.8,
+        3.4
+       ]
+      },
+      "why": "pH is a log scale, so a ratio of pH values has no meaning here."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-polyprotic-acids-4",
+   "unit": "acids-bases",
+   "topic": "polyprotic-acids",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At what pH would [H<sub>2</sub>SO<sub>3</sub>] and [SO<sub>3</sub><sup>2−</sup>] be equal, however small they are?",
+   "stimulus": "polyprotic-acids-s1",
+   "options": [
+    "1.85",
+    "7.0",
+    "7.20",
+    "4.5"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "$K_{a1}K_{a2} = [H_3O^+]^2$ when the two are equal, so the pH is $\\frac{1.85+7.20}{2} = 4.5$.",
+    "options": [
+     "There H<sub>2</sub>SO<sub>3</sub> equals HSO<sub>3</sub><sup>−</sup>, and SO<sub>3</sub><sup>2−</sup> is almost absent.",
+     "Neutral has no special meaning for this acid. SO<sub>3</sub><sup>2−</sup> is already near 39% there.",
+     "There HSO<sub>3</sub><sup>−</sup> equals SO<sub>3</sub><sup>2−</sup>.",
+     "Right: halfway between the two p<i>K</i><sub>a</sub> values, both curves are equally close to zero."
+    ]
+   }
+  },
+  {
+   "id": "gch-polyprotic-acids-5",
+   "unit": "acids-bases",
+   "topic": "polyprotic-acids",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the pH in the sealed bottle?",
+   "stimulus": "polyprotic-acids-s2",
+   "why": {
+    "correct": "Only the first step matters: $x = \\sqrt{4.5 \\times 10^{-7} \\times 0.12} = 2.3 \\times 10^{-4}\\ \\text{M}$, so pH = 3.63."
+   },
+   "numeric": {
+    "from": {
+     "fn": "acidPh",
+     "args": [
+      0.12,
+      4.5e-07
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "acidPh",
+       "args": [
+        0.12,
+        4.7e-11
+       ]
+      },
+      "why": "That uses <i>K</i><sub>a2</sub>. The first proton makes nearly all of the H<sub>3</sub>O<sup>+</sup>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-polyprotic-acids-6",
+   "unit": "acids-bases",
+   "topic": "polyprotic-acids",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is [CO<sub>3</sub><sup>2−</sup>] in the sealed bottle?",
+   "stimulus": "polyprotic-acids-s2",
+   "options": [
+    "2.3 × 10<sup>−4</sup> M",
+    "4.7 × 10<sup>−11</sup> M",
+    "1.2 × 10<sup>−1</sup> M",
+    "2.4 × 10<sup>−6</sup> M"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "$K_{a2} = \\frac{[H_3O^+][CO_3^{2-}]}{[HCO_3^-]}$. For a weak diprotic acid alone in water, the last ion equals <i>K</i><sub>a2</sub>.",
+    "options": [
+     "That is [HCO<sub>3</sub><sup>−</sup>]. The second proton hardly comes off.",
+     "Right: [H<sub>3</sub>O<sup>+</sup>] and [HCO<sub>3</sub><sup>−</sup>] are equal, so they cancel in <i>K</i><sub>a2</sub> and leave [CO<sub>3</sub><sup>2−</sup>] = <i>K</i><sub>a2</sub>.",
+     "That would mean that both protons came off every molecule.",
+     "That is √(<i>K</i><sub>a2</sub> × 0.12), which treats H<sub>2</sub>CO<sub>3</sub> as if it lost its second proton directly."
+    ]
+   }
+  },
+  {
+   "id": "gch-polyprotic-acids-7",
+   "unit": "acids-bases",
+   "topic": "polyprotic-acids",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the pH in the open glass? Check the 5% rule.",
+   "stimulus": "polyprotic-acids-s2",
+   "why": {
+    "correct": "The shortcut gives $2.5 \\times 10^{-6}\\ \\text{M}$, which is 18% of the start. The quadratic gives $2.3 \\times 10^{-6}\\ \\text{M}$ and pH = 5.64. This is why clean rain has a pH near 5.6 and not 7."
+   },
+   "numeric": {
+    "from": {
+     "fn": "acidPh",
+     "args": [
+      1.4e-05,
+      4.5e-07
+     ]
+    },
+    "prob": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "value": 7,
+      "why": "Even this little carbonic acid makes 20 times more H<sub>3</sub>O<sup>+</sup> than pure water holds."
+     },
+     {
+      "from": {
+       "fn": "ph",
+       "args": [
+        1.4e-05
+       ]
+      },
+      "why": "That treats carbonic acid as a strong acid."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-polyprotic-acids-8",
+   "unit": "acids-bases",
+   "topic": "polyprotic-acids",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Find the missing pH. Start with [H<sub>3</sub>O<sup>+</sup>] = [HSO<sub>4</sub><sup>−</sup>] = 0.0200 M and let <i>x</i> be the SO<sub>4</sub><sup>2−</sup> that forms.",
+   "stimulus": "polyprotic-acids-s3",
+   "why": {
+    "correct": "$\\frac{(0.0200 + x)x}{0.0200 - x} = 0.012$ becomes $x^2 + 0.032x - 2.4 \\times 10^{-4} = 0$, so $x = 0.0063$. $[H_3O^+] = 0.0263\\ \\text{M}$ and pH = 1.58."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ph",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        0.02,
+        {
+         "fn": "quad",
+         "args": [
+          1,
+          0.032,
+          -0.00024
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "ph",
+       "args": [
+        0.02
+       ]
+      },
+      "why": "That stops after the first proton. The second one adds almost a third more H<sub>3</sub>O<sup>+</sup>."
+     },
+     {
+      "from": {
+       "fn": "ph",
+       "args": [
+        {
+         "fn": "quad",
+         "args": [
+          1,
+          0.032,
+          -0.00024
+         ]
+        }
+       ]
+      },
+      "why": "That is only the H<sub>3</sub>O<sup>+</sup> from the second step. Add the 0.0200 M from the first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-polyprotic-acids-9",
+   "unit": "acids-bases",
+   "topic": "polyprotic-acids",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the HSO<sub>4</sub><sup>−</sup> has lost its proton in the 0.0200 M solution? Use <i>x</i> = 0.0063 M.",
+   "stimulus": "polyprotic-acids-s3",
+   "why": {
+    "correct": "$\\frac{0.0063\\ \\text{M}}{0.0200\\ \\text{M}} \\times 100\\% = 31\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "quad",
+         "args": [
+          1,
+          0.032,
+          -0.00024
+         ]
+        },
+        0.02
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "quad",
+           "args": [
+            1,
+            0.032,
+            -0.00024
+           ]
+          },
+          0.0263
+         ]
+        }
+       ]
+      },
+      "why": "Divide by the HSO<sub>4</sub><sup>−</sup> you started with, 0.0200 M."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-polyprotic-acids-10",
+   "unit": "acids-bases",
+   "topic": "polyprotic-acids",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In which solution does the second proton come off most completely, and why?",
+   "stimulus": "polyprotic-acids-s3",
+   "options": [
+    "In 1.00 M, because it holds the most HSO<sub>4</sub><sup>−</sup> ions",
+    "In 1.00 M, because its pH is the lowest",
+    "In each to the same share, because <i>K</i><sub>a2</sub> is fixed",
+    "In 0.00100 M, because dilution favors ionization"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The H<sub>3</sub>O<sup>+</sup> from the first step pushes the second one back. That is Le Châtelier's principle at work.",
+    "options": [
+     "There the pH is nearly the one for a single proton. The large [H<sub>3</sub>O<sup>+</sup>] holds the second step back.",
+     "A low pH comes from the large amount of acid, not from the share that ionizes.",
+     "The constant is fixed. The share that ionizes depends on the concentrations.",
+     "Right: the table shows a pH close to the one for both protons."
+    ]
+   }
+  },
+  {
+   "id": "gch-polyprotic-acids-11",
+   "unit": "acids-bases",
+   "topic": "polyprotic-acids",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why is <i>K</i><sub>a2</sub> of an acid smaller than its <i>K</i><sub>a1</sub>?",
+   "options": [
+    "The second proton has a larger mass",
+    "Less acid is left after the first step",
+    "The second proton is bonded to carbon",
+    "A proton leaves a negative ion less easily"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The difference is often a factor of 10<sup>5</sup> for small acids such as H<sub>3</sub>PO<sub>4</sub>.",
+    "options": [
+     "All protons are the same.",
+     "That affects concentrations. The constant would be smaller even so.",
+     "In H<sub>2</sub>SO<sub>3</sub> or H<sub>3</sub>PO<sub>4</sub>, each one that comes off is on oxygen.",
+     "Right: opposite charges attract, so more work is needed to pull H<sup>+</sup> away from HA<sup>−</sup>."
+    ]
+   }
+  },
+  {
+   "id": "gch-polyprotic-acids-12",
+   "unit": "acids-bases",
+   "topic": "polyprotic-acids",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Phosphorous acid has the formula H<sub>3</sub>PO<sub>3</sub>, but one of its H atoms is bonded straight to phosphorus. How many moles of NaOH neutralize 1 mol of it?",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "6"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Count the O–H bonds, not the H atoms in the formula.",
+    "options": [
+     "Both O–H protons react with a strong base.",
+     "Right: only the two H atoms on oxygen come off in water.",
+     "The H on phosphorus stays put. The P–H bond is hardly polar.",
+     "Each proton needs one OH<sup>−</sup>, not two."
+    ]
+   }
+  },
+  {
+   "id": "gch-polyprotic-acids-13",
+   "unit": "acids-bases",
+   "topic": "polyprotic-acids",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What volume, in mL, of 0.125 M KOH takes both protons off the malonic acid in 20.0 mL of a 0.0750 M solution?",
+   "why": {
+    "correct": "$20.0\\ \\text{mL} \\times 0.0750\\ \\text{M} = 1.50\\ \\text{mmol}$ of acid, so 3.00 mmol of OH<sup>−</sup>. $\\frac{3.00\\ \\text{mmol}}{0.125\\ \\text{M}} = 24.0\\ \\text{mL}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        20,
+        0.075
+       ]
+      },
+      0.125
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "That removes only the first proton from each molecule."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-polyprotic-acids-14",
+   "unit": "acids-bases",
+   "topic": "polyprotic-acids",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A solution of the diprotic acid H<sub>2</sub>A (p<i>K</i><sub>a1</sub> = 4.0, p<i>K</i><sub>a2</sub> = 9.0) is held at pH 6.5. What is right? Select all that apply.",
+   "options": [
+    "[H<sub>2</sub>A] and [A<sup>2−</sup>] are about equal",
+    "Half of the acid is H<sub>2</sub>A",
+    "Most of the acid is A<sup>2−</sup>",
+    "The average charge on each molecule is close to −2",
+    "Nearly all of the acid is HA<sup>−</sup>"
+   ],
+   "correct": [
+    0,
+    4
+   ],
+   "why": {
+    "correct": "Between the two p<i>K</i><sub>a</sub> values, the middle form rules.",
+    "options": [
+     "Right: 6.5 is halfway between the two p<i>K</i><sub>a</sub> values.",
+     "Not right: that is the case at pH 4.0.",
+     "Not right: that needs a pH well above 9.0.",
+     "Not right: it is close to −1, the charge of HA<sup>−</sup>.",
+     "Right: the pH is 2.5 units from each p<i>K</i><sub>a</sub>, so the other two forms are below 1%."
+    ]
+   }
+  },
+  {
+   "id": "gch-polyprotic-acids-15",
+   "unit": "acids-bases",
+   "topic": "polyprotic-acids",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is [H<sub>3</sub>O<sup>+</sup>], in M, in 0.150 M selenous acid, H<sub>2</sub>SeO<sub>3</sub>? (<i>K</i><sub>a1</sub> = 2.4 × 10<sup>−3</sup>, <i>K</i><sub>a2</sub> = 4.8 × 10<sup>−9</sup>)",
+   "why": {
+    "correct": "Use the first step only. The shortcut gives 0.019 M, which is 13% of 0.150 M, so solve $x^2 + 0.0024x - 3.6 \\times 10^{-4} = 0$: $x = 0.018\\ \\text{M}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "acidH",
+     "args": [
+      0.15,
+      0.0024
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "value": 0.3,
+      "why": "That would need both protons to come off completely. Selenous acid is weak."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-polyprotic-acids-16",
+   "unit": "acids-bases",
+   "topic": "polyprotic-acids",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For which of these acids would it be a mistake to find the pH from the first proton alone?",
+   "options": [
+    "0.020 M H<sub>2</sub>SO<sub>4</sub>",
+    "0.10 M H<sub>2</sub>CO<sub>3</sub>",
+    "0.10 M H<sub>3</sub>PO<sub>4</sub>",
+    "0.10 M H<sub>2</sub>SO<sub>3</sub>"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The second step matters when <i>K</i><sub>a2</sub> is not tiny next to [H<sub>3</sub>O<sup>+</sup>].",
+    "options": [
+     "Right: its second proton comes off to a large extent.",
+     "Its <i>K</i><sub>a2</sub> is 10,000 times smaller than its <i>K</i><sub>a1</sub>.",
+     "The second step adds less than a millionth of the H<sub>3</sub>O<sup>+</sup>.",
+     "Its <i>K</i><sub>a2</sub> is 200,000 times smaller than its <i>K</i><sub>a1</sub>."
+    ]
+   }
+  },
+  {
+   "id": "gch-polyprotic-acids-17",
+   "unit": "acids-bases",
+   "topic": "polyprotic-acids",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "You add base slowly to H<sub>3</sub>PO<sub>4</sub> (p<i>K</i><sub>a</sub> values 2.12, 7.21 and 12.38). Complete the statement.",
+   "why": {
+    "correct": "Each time the pH passes a p<i>K</i><sub>a</sub>, one more proton comes off."
+   },
+   "specific": {
+    "frame": "At pH 5 the main form is ___. At pH 10 it is ___. PO<sub>4</sub><sup>3−</sup> becomes the main form only above pH ___.",
+    "slots": {
+     "a": {
+      "label": "At pH 5",
+      "options": [
+       "H<sub>2</sub>PO<sub>4</sub><sup>−</sup>",
+       "H<sub>3</sub>PO<sub>4</sub>",
+       "HPO<sub>4</sub><sup>2−</sup>"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "pH 5 is above p<i>K</i><sub>a1</sub>, so the first proton is off.",
+       "2": "pH 5 is below p<i>K</i><sub>a2</sub>, so the second proton is still on."
+      }
+     },
+     "b": {
+      "label": "At pH 10",
+      "options": [
+       "HPO<sub>4</sub><sup>2−</sup>",
+       "H<sub>2</sub>PO<sub>4</sub><sup>−</sup>",
+       "PO<sub>4</sub><sup>3−</sup>"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "pH 10 is above p<i>K</i><sub>a2</sub>, so two protons are off.",
+       "2": "pH 10 is below p<i>K</i><sub>a3</sub>, so the last proton is still on."
+      }
+     },
+     "c": {
+      "label": "Limit",
+      "options": [
+       "12.38",
+       "7.21"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is where HPO<sub>4</sub><sup>2−</sup> takes over from H<sub>2</sub>PO<sub>4</sub><sup>−</sup>."
+      }
+     }
+    },
+    "model": "At pH 5 the main form is H<sub>2</sub>PO<sub>4</sub><sup>−</sup>. At pH 10 it is HPO<sub>4</sub><sup>2−</sup>. PO<sub>4</sub><sup>3−</sup> becomes the main form only above pH 12.38."
+   }
+  }
+ ]
+}

@@ -5169,6 +5169,120 @@
    "dependsOn": [
     "nernst-equation"
    ]
+  },
+  {
+   "id": "primary-battery",
+   "term": "primary battery",
+   "aliases": [
+    "primary batteries"
+   ],
+   "taughtIn": "batteries-corrosion",
+   "dependsOn": [
+    "galvanic-cell"
+   ]
+  },
+  {
+   "id": "secondary-battery",
+   "term": "secondary battery",
+   "aliases": [
+    "rechargeable battery",
+    "secondary batteries",
+    "rechargeable batteries"
+   ],
+   "taughtIn": "batteries-corrosion",
+   "dependsOn": [
+    "galvanic-cell"
+   ]
+  },
+  {
+   "id": "fuel-cell",
+   "term": "fuel cell",
+   "aliases": [
+    "fuel cells"
+   ],
+   "taughtIn": "batteries-corrosion",
+   "dependsOn": [
+    "galvanic-cell"
+   ]
+  },
+  {
+   "id": "corrosion",
+   "term": "corrosion",
+   "aliases": [
+    "rusting"
+   ],
+   "taughtIn": "batteries-corrosion",
+   "dependsOn": [
+    "oxidation",
+    "anode"
+   ]
+  },
+  {
+   "id": "sacrificial-anode",
+   "term": "sacrificial anode",
+   "aliases": [
+    "cathodic protection"
+   ],
+   "taughtIn": "batteries-corrosion",
+   "dependsOn": [
+    "corrosion",
+    "standard-reduction-potential"
+   ]
+  },
+  {
+   "id": "passivation",
+   "term": "passivation",
+   "aliases": [
+    "passive layer"
+   ],
+   "taughtIn": "batteries-corrosion",
+   "dependsOn": [
+    "corrosion"
+   ]
+  },
+  {
+   "id": "electrolysis",
+   "term": "electrolysis",
+   "aliases": [],
+   "taughtIn": "electrolysis",
+   "dependsOn": [
+    "redox-reaction",
+    "standard-cell-potential"
+   ]
+  },
+  {
+   "id": "electrolytic-cell",
+   "term": "electrolytic cell",
+   "aliases": [
+    "electrolytic cells"
+   ],
+   "taughtIn": "electrolysis",
+   "dependsOn": [
+    "electrolysis",
+    "anode"
+   ]
+  },
+  {
+   "id": "electroplating",
+   "term": "electroplating",
+   "aliases": [
+    "electroplated"
+   ],
+   "taughtIn": "electrolysis",
+   "dependsOn": [
+    "electrolytic-cell"
+   ]
+  },
+  {
+   "id": "overvoltage",
+   "term": "overvoltage",
+   "aliases": [
+    "overpotential"
+   ],
+   "taughtIn": "electrolysis",
+   "dependsOn": [
+    "electrolysis"
+   ]
   }
  ],
  "circularDependencies": []

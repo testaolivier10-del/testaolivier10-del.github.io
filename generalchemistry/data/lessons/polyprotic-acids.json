@@ -1,0 +1,72 @@
+{
+ "topic": "polyprotic-acids",
+ "hook": "Cola lists phosphoric acid on the label. The molecule has three protons to give, and in your drink it has let go of about one. Even in strong drain cleaner, the last one holds on to the end.",
+ "prereq": [
+  {
+   "q": "A weak acid HA is at a pH equal to its p<i>K</i><sub>a</sub>. How much of it is A<sup>−</sup>?",
+   "options": [
+    "Half",
+    "None",
+    "Nearly all"
+   ],
+   "correct": 0,
+   "why": "If [H<sub>3</sub>O<sup>+</sup>] = <i>K</i><sub>a</sub>, then [A<sup>−</sup>] = [HA].",
+   "review": "weak-acids-ka"
+  },
+  {
+   "q": "What is the conjugate base of HSO<sub>3</sub><sup>−</sup>?",
+   "options": [
+    "SO<sub>3</sub><sup>2−</sup>",
+    "H<sub>2</sub>SO<sub>3</sub>",
+    "SO<sub>2</sub>"
+   ],
+   "correct": 0,
+   "why": "Take off one proton and lower the charge by one.",
+   "review": "bronsted-lowry-water"
+  }
+ ],
+ "figure": {
+  "figure": "polyprotic-acids-phosphoric",
+  "caption": "Each time the pH passes a p<i>K</i><sub>a</sub>, one more proton is gone."
+ },
+ "chain": [
+  {
+   "cause": "The first proton leaves",
+   "effect": "the rest of the molecule turns negative"
+  },
+  {
+   "cause": "A negative ion holds the next proton more tightly",
+   "effect": "<i>K</i><sub>a2</sub> is much smaller than <i>K</i><sub>a1</sub>"
+  },
+  {
+   "cause": "The first step makes nearly all of the H<sub>3</sub>O<sup>+</sup>",
+   "effect": "you can find the pH from <i>K</i><sub>a1</sub> alone"
+  },
+  {
+   "cause": "The pH passes a p<i>K</i><sub>a</sub>",
+   "effect": "the next form takes over"
+  }
+ ],
+ "ideas": [
+  "Protons leave one at a time: <i>K</i><sub>a1</sub> &gt; <i>K</i><sub>a2</sub> &gt; <i>K</i><sub>a3</sub>.",
+  "<b>pH of a weak polyprotic acid:</b> use <i>K</i><sub>a1</sub> only.",
+  "<b>Second ion:</b> for a weak diprotic acid alone in water, [A<sup>2−</sup>] = <i>K</i><sub>a2</sub>.",
+  "<b>Sulfuric acid:</b> first proton complete, second one from <i>K</i><sub>a2</sub> and the quadratic.",
+  "To find the main form, compare the pH with each p<i>K</i><sub>a</sub>."
+ ],
+ "misconception": {
+  "wrong": "A 0.10 M solution of H<sub>2</sub>CO<sub>3</sub> has twice as much H<sub>3</sub>O<sup>+</sup> as a weak acid with one proton.",
+  "right": "The second proton barely comes off. The first step sets the pH, as if the acid had only one proton."
+ },
+ "check": [
+  "gch-polyprotic-acids-1",
+  "gch-polyprotic-acids-2",
+  "gch-polyprotic-acids-5",
+  "gch-polyprotic-acids-6",
+  "gch-polyprotic-acids-8",
+  "gch-polyprotic-acids-11",
+  "gch-polyprotic-acids-12",
+  "gch-polyprotic-acids-15"
+ ],
+ "summary": "Polyprotic acids lose protons one at a time, and each is harder to lose. For the pH, the first step is enough. For the form an acid takes, compare the pH with each p<i>K</i><sub>a</sub>."
+}
