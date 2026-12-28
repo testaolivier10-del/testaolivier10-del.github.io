@@ -1,0 +1,670 @@
+{
+ "stimuli": {
+  "sexual-selection-theory-s1": {
+   "kind": "quantitative",
+   "title": "Mates and young in a river fish",
+   "text": "In this fish the fathers leave after spawning. The number of mates of each adult was found by testing the DNA of the young. The table gives the mean number of young.",
+   "invented": true,
+   "table": {
+    "caption": "Mates and young (invented data for practice)",
+    "cols": [
+     "Mates",
+     "Young per male",
+     "Young per female"
+    ],
+    "rows": [
+     [
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "1",
+      "24",
+      "70"
+     ],
+     [
+      "2",
+      "46",
+      "73"
+     ],
+     [
+      "3",
+      "70",
+      "76"
+     ]
+    ]
+   }
+  },
+  "sexual-selection-theory-s2": {
+   "kind": "quantitative",
+   "title": "Ten males and ten females",
+   "text": "On a grassy plain, male birds of one species display in a group and females choose among them. Mothers raise the young alone. The table lists the number of young of each adult in one year.",
+   "invented": true,
+   "table": {
+    "caption": "Young per adult (invented data for practice)",
+    "cols": [
+     "Sex",
+     "Young of the ten adults",
+     "Total",
+     "Mean"
+    ],
+    "rows": [
+     [
+      "Males",
+      "0, 0, 0, 0, 0, 1, 2, 3, 6, 18",
+      "30",
+      "3.0"
+     ],
+     [
+      "Females",
+      "2, 3, 3, 4, 3, 2, 4, 3, 3, 3",
+      "30",
+      "3.0"
+     ]
+    ]
+   }
+  },
+  "sexual-selection-theory-s3": {
+   "kind": "quantitative",
+   "title": "Fathers with pouches",
+   "text": "In pipefish, relatives of the seahorse, the female lays her eggs into a pouch on the male. He carries them for weeks and takes no more once the pouch is full. In a bay, divers counted the adults that were ready to mate in one week.",
+   "invented": true,
+   "table": {
+    "caption": "Adults in one week (invented data for practice)",
+    "cols": [
+     "Group",
+     "Total",
+     "Ready to mate"
+    ],
+    "rows": [
+     [
+      "Males",
+      "90",
+      "18"
+     ],
+     [
+      "Females",
+      "90",
+      "63"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-sexual-selection-theory-1",
+   "unit": "sex-sexual-selection",
+   "topic": "sexual-selection-theory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the slope for males between 1 and 3 mates, in young per extra mate?",
+   "stimulus": "sexual-selection-theory-s1",
+   "why": {
+    "correct": "From 1 to 3 mates is a step of 2. The slope is $\\frac{70 - 24}{3 - 1} = 23$ young per extra mate."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        70,
+        24
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 46,
+      "why": "That is the gain for two extra mates. Divide by 2."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        70,
+        3
+       ]
+      },
+      "why": "That starts from zero mates. The question starts at 1 mate."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-sexual-selection-theory-2",
+   "unit": "sex-sexual-selection",
+   "topic": "sexual-selection-theory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the same slope for females?",
+   "stimulus": "sexual-selection-theory-s1",
+   "why": {
+    "correct": "$\\frac{76 - 70}{3 - 1} = 3$ young per extra mate. A second mate adds little, because the first one could already fertilize nearly all the eggs."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        76,
+        70
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "That is the gain for two extra mates. Divide by 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-sexual-selection-theory-3",
+   "unit": "sex-sexual-selection",
+   "topic": "sexual-selection-theory",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "In which sex should selection for traits that win mates be stronger here?",
+   "stimulus": "sexual-selection-theory-s1",
+   "options": [
+    "In females, because they have more young with one mate",
+    "In both alike, because both have more young with more mates",
+    "In males, because each extra mate adds more young",
+    "In neither, because young have one father and one mother"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The slope is called the Bateman gradient.",
+    "options": [
+     "The height of the line is not what counts. What counts is how much one more mate adds.",
+     "Both slopes are positive, but one is almost eight times the other.",
+     "Right: a slope of 23 rewards traits that bring in mates far more than a slope of 3.",
+     "That is why the totals match. It does not make the slopes match."
+    ]
+   }
+  },
+  {
+   "id": "evo-sexual-selection-theory-4",
+   "unit": "sex-sexual-selection",
+   "topic": "sexual-selection-theory",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Females with 3 mates were also the largest females, and large females lay more eggs. What does this do to the female slope?",
+   "stimulus": "sexual-selection-theory-s1",
+   "options": [
+    "It is steeper in truth, since large females are rare and few were tested",
+    "It could be zero in truth, since size may explain the gain",
+    "It is not affected, since DNA tests are exact",
+    "It shows that small females have no young"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "To separate the two, give females of the same size different numbers of mates.",
+    "options": [
+     "Rarity does not hide a slope.",
+     "Right: size could raise both the number of mates and the number of eggs.",
+     "The parents may be known exactly and the cause can still be something else.",
+     "The table has no females sorted by size."
+    ]
+   }
+  },
+  {
+   "id": "evo-sexual-selection-theory-5",
+   "unit": "sex-sexual-selection",
+   "topic": "sexual-selection-theory",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Why are the two means the same?",
+   "stimulus": "sexual-selection-theory-s2",
+   "options": [
+    "The males that fail are made up for by an equal number of females that fail in the same year",
+    "The best male and the best female are as good as each other",
+    "Selection keeps the two sexes at the same mean",
+    "Each young bird has one father and one mother, and the sexes are equal in number"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The means must match when there are as many males as females.",
+    "options": [
+     "Females that fail do not enter the male total.",
+     "The best male has 18 and the best female has 4.",
+     "No selection is needed. It is a matter of counting.",
+     "Right: both totals count the same 30 young."
+    ]
+   }
+  },
+  {
+   "id": "evo-sexual-selection-theory-6",
+   "unit": "sex-sexual-selection",
+   "topic": "sexual-selection-theory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The sample variance of the male numbers is 31.6. The opportunity for selection is the variance divided by the square of the mean. What is it for males?",
+   "stimulus": "sexual-selection-theory-s2",
+   "why": {
+    "correct": "$\\frac{31.6}{3.0^2} = 3.5$. For females the variance is 0.44, so the value is 0.05."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "variance",
+       "args": [
+        [
+         0,
+         0,
+         0,
+         0,
+         0,
+         1,
+         2,
+         3,
+         6,
+         18
+        ]
+       ]
+      },
+      9
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "variance",
+         "args": [
+          [
+           0,
+           0,
+           0,
+           0,
+           0,
+           1,
+           2,
+           3,
+           6,
+           18
+          ]
+         ]
+        },
+        3
+       ]
+      },
+      "why": "You divided by the mean. Divide by its square, 9."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-sexual-selection-theory-7",
+   "unit": "sex-sexual-selection",
+   "topic": "sexual-selection-theory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What share of all young did the most successful male father?",
+   "stimulus": "sexual-selection-theory-s2",
+   "why": {
+    "correct": "$\\frac{18}{30} = 0.60$. One male in ten has 60% of the young."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      18,
+      30
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        10
+       ]
+      },
+      "why": "That is his share of the males."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-sexual-selection-theory-8",
+   "unit": "sex-sexual-selection",
+   "topic": "sexual-selection-theory",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A classmate says, \"The male value is 70 times the female value, so males evolve 70 times as fast.\" What is wrong?",
+   "stimulus": "sexual-selection-theory-s2",
+   "options": [
+    "The value is about the past year, and evolution needs a million years",
+    "The value should be compared with the number of females",
+    "The value is an upper limit. Luck can cause much of the spread",
+    "Males do not evolve, since they do not lay the eggs"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The name says it: an opportunity, not a result.",
+    "options": [
+     "Evolution can be measured over a few generations.",
+     "The mean and variance already use the right numbers.",
+     "Right: variation in success is selection on a trait to the extent that the trait causes it and is inherited.",
+     "Males pass on genes like females do."
+    ]
+   }
+  },
+  {
+   "id": "evo-sexual-selection-theory-9",
+   "unit": "sex-sexual-selection",
+   "topic": "sexual-selection-theory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the number of ready males per ready female?",
+   "stimulus": "sexual-selection-theory-s3",
+   "why": {
+    "correct": "$\\frac{18}{63} = 0.29$. There are about 3.5 females waiting for each free pouch."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      18,
+      63
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "You used the totals, 90 and 90. Count the adults that are ready."
+     },
+     {
+      "value": 3.5,
+      "why": "That is females per male. The question asks for the inverse."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-sexual-selection-theory-10",
+   "unit": "sex-sexual-selection",
+   "topic": "sexual-selection-theory",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which sex do you expect to be more colorful and to compete for partners?",
+   "stimulus": "sexual-selection-theory-s3",
+   "options": [
+    "Females, because free males are in short supply",
+    "Males, because sperm are smaller than eggs here too",
+    "Males, because males compete in most other fishes",
+    "Neither, because there are 90 of each in the bay"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The sex that is ready more often has to compete.",
+    "options": [
+     "Right: in several pipefish, females are larger or brighter and display to males.",
+     "The size of the gametes is one part of investment. Weeks in a pouch tip the balance.",
+     "The rule is not about maleness. It follows from who is in short supply.",
+     "The totals are equal, but most males are busy."
+    ]
+   }
+  },
+  {
+   "id": "evo-sexual-selection-theory-11",
+   "unit": "sex-sexual-selection",
+   "topic": "sexual-selection-theory",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What makes pipefish such a useful test of the theory?",
+   "stimulus": "sexual-selection-theory-s3",
+   "options": [
+    "They have no eggs, so gamete size has no part in it",
+    "They are the oldest fishes, so they show the first state",
+    "They live in water, where the theory was first worked out",
+    "The roles are switched while the sexes stay male and female"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Exceptions that a theory predicts are strong support for it.",
+    "options": [
+     "Females lay eggs, and those are far larger than sperm.",
+     "No living fish is older than another, and nothing here depends on age.",
+     "The setting has no special role.",
+     "Right: if males competed because of being male, pipefish would not differ. If investment decides, they should, and they do."
+    ]
+   }
+  },
+  {
+   "id": "evo-sexual-selection-theory-12",
+   "unit": "sex-sexual-selection",
+   "topic": "sexual-selection-theory",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is sexual selection?",
+   "options": [
+    "Selection that differs between sexual and asexual species",
+    "Selection due to differences in success at getting mates",
+    "Selection for traits that keep an animal alive longer",
+    "Selection by breeders who choose which animals mate"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Darwin treated it at length in 1871.",
+    "options": [
+     "Both are sexual here. The topic is who mates.",
+     "Right: it acts through the number and quality of mates.",
+     "That is selection through survival. A sexually selected trait may shorten life.",
+     "That is artificial selection."
+    ]
+   }
+  },
+  {
+   "id": "evo-sexual-selection-theory-13",
+   "unit": "sex-sexual-selection",
+   "topic": "sexual-selection-theory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a frog pond, 80 females and 200 males breed, and 2,400 froglets come out. How many froglets does the average male have?",
+   "why": {
+    "correct": "Each froglet has one father, so $\\frac{2400}{200} = 12$ per male. The average female has $\\frac{2400}{80} = 30$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      2400,
+      200
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 30,
+      "why": "That is the mean for females."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2400,
+        280
+       ]
+      },
+      "why": "Each froglet counts once for a father and once for a mother. Divide by the males alone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-sexual-selection-theory-14",
+   "unit": "sex-sexual-selection",
+   "topic": "sexual-selection-theory",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which are examples of parental investment? Select all that apply.",
+   "options": [
+    "A male beetle guards one brood and cannot seek other mates meanwhile",
+    "A mother seal turns her fat into milk for a pup",
+    "A male deer grows antlers and fights other males with them",
+    "A large female eats more than a small one"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Investment helps one offspring at a cost to other offspring.",
+    "options": [
+     "Right: his time goes into these young and is lost to others.",
+     "Right: that fat cannot be used for the next pup.",
+     "Not right: this effort goes into getting mates, not into young.",
+     "Not right: eating is not spending on a particular offspring."
+    ]
+   }
+  },
+  {
+   "id": "evo-sexual-selection-theory-15",
+   "unit": "sex-sexual-selection",
+   "topic": "sexual-selection-theory",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a seabird, both parents must feed the single chick for months, or it dies. What do you expect of the sexes?",
+   "options": [
+    "Similar looks, with both sexes choosy about partners",
+    "Showy males, because sperm are cheap in this bird as well",
+    "Showy females, because the males are busy with feeding",
+    "Large males, because pairs that stay together fight more"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "When investment is equal, the gradients are similar.",
+    "options": [
+     "Right: both invest heavily and neither can gain by leaving. This is common in such birds.",
+     "Cheap sperm help little if a male has to stay to raise a chick.",
+     "Both sexes feed the chick, so neither is in short supply.",
+     "Shared care reduces the reward for fighting over mates."
+    ]
+   }
+  },
+  {
+   "id": "evo-sexual-selection-theory-16",
+   "unit": "sex-sexual-selection",
+   "topic": "sexual-selection-theory",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a colony of bats, the number of pups per male has a mean of 2.5 and a variance of 20. Write the setup for the opportunity for selection among males. Then give the number.",
+   "why": {
+    "correct": "Divide the variance by the square of the mean: $\\frac{20}{2.5^2} = \\frac{20}{6.25} = 3.2$."
+   },
+   "setup": {
+    "answer": "20 / 2.5^2",
+    "mistakes": [
+     {
+      "expr": "2.5^2 / 20",
+      "why": "That is upside down. The variance goes on top, because more spread means more opportunity."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       20,
+       {
+        "fn": "mul",
+        "args": [
+         2.5,
+         2.5
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.02
+    }
+   }
+  },
+  {
+   "id": "evo-sexual-selection-theory-17",
+   "unit": "sex-sexual-selection",
+   "topic": "sexual-selection-theory",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You want to know whether male crickets gain more than females from extra mates. Which design is best?",
+   "options": [
+    "Count the mates and the young of wild crickets for one summer",
+    "Compare males with 4 mates with females with 1 mate",
+    "Give each cricket 1, 2 or 4 partners by lot, and count its young",
+    "Keep males and females apart, and measure how long they live"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Setting the number of mates by lot removes hidden causes.",
+    "options": [
+     "Vigorous crickets may have more mates and more young for the same reason.",
+     "Two things differ at once: the sex and the number of mates.",
+     "Right: with the numbers set by lot, extra mates are the only planned difference.",
+     "That says nothing about the gain from mates."
+    ]
+   }
+  }
+ ]
+}
