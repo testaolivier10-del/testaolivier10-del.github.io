@@ -1,0 +1,57 @@
+<p>Sunlight warms a wall, runs a solar panel and burns skin. A wave of fields carries energy, with no matter coming along. How much arrives? That depends on how the energy is spread out.</p>
+
+<h2>Intensity</h2>
+<p>The <b>intensity of an electromagnetic wave</b> is the power that it brings to each square meter of a surface that faces it:</p>
+<p>$$I = \frac{P}{A}$$</p>
+<p>It is the same definition as for sound, in W/m². Turn it around to find what lands on something. A surface of area <i>A</i> gets the energy $IAt$ in a time <i>t</i>.</p>
+<p>Just outside the atmosphere, sunlight brings 1361 W/m². This value is the <b>solar constant</b>. At the ground, with the Sun high in a clear sky, about 1000 W/m² are left.</p>
+<table class="compare">
+<thead><tr><th>Source</th><th>Intensity, about (W/m²)</th></tr></thead>
+<tbody>
+<tr><td>Full moon on the ground</td><td>0.001</td></tr>
+<tr><td>A bright bulb (12 W of light) at 1 m</td><td>1</td></tr>
+<tr><td>Bright sunlight at the ground</td><td>1000</td></tr>
+<tr><td>A laser that cuts tissue</td><td>10<sup>7</sup> and more</td></tr>
+</tbody>
+</table>
+
+<h2>Spreading out</h2>
+<p>A small lamp shines in all directions. At a distance <i>r</i> its light is spread over a sphere of area $4\pi r^2$:</p>
+<p>$$I = \frac{P}{4\pi r^2}$$</p>
+<figure id="fig-spreading" data-fig="em-energy-intensity-spreading"><figcaption>No light is lost. It just covers more area.</figcaption></figure>
+<p>This is the inverse square law again. At 3 times the distance the intensity is a ninth. People who work with X-ray machines use it every day. One step back is the cheapest protection there is.</p>
+<p>A laser beam is different. Its light runs nearly parallel, so the area of the spot hardly grows. The inverse square law does not apply to it.</p>
+<div class="worked">
+<p><b>Worked problem: light for a newborn.</b> Suppose that a baby with jaundice needs blue light of at least 10 W/m² on the skin. A small lamp sends 5.0 W of blue light evenly downward, over half a sphere. How close must it be?</p>
+<p><b>1. Area.</b> Half a sphere has the area $2\pi r^2$.</p>
+<p><b>2. Solve for <i>r</i>.</b> $I = \frac{P}{2\pi r^2}$, so $r = \sqrt{\frac{P}{2\pi I}}$.</p>
+<p><b>3. Numbers.</b> $r = \sqrt{\frac{5.0\ \text{W}}{2\pi(10\ \text{W/m}^2)}} = 0.28\ \text{m}$.</p>
+<p><b>4. Think.</b> At 0.56 m the baby would get just 2.5 W/m². The distance has to be checked with care.</p>
+</div>
+
+<h2>Facing the light</h2>
+<p>All of this is for a surface that <i>faces</i> the light. Tilt it, and the same beam is spread over a longer patch. If the light makes an angle θ with the normal of the surface, each square meter gets just $I\cos\theta$. This is why the noon Sun burns more than the evening Sun, and why solar panels are tilted. It is also the main reason for the seasons. In winter the sunlight comes in low and is spread thin over the ground.</p>
+
+<h2>Intensity and the fields</h2>
+<p>The energy of the wave sits in its fields. A field twice as large holds four times the energy. For a wave whose <b>peak electric field</b> is $E_0$, the average intensity is</p>
+<p>$$I = \frac{1}{2}c\varepsilon_0E_0^2$$</p>
+<div class="worked">
+<p><b>Worked problem: how strong is the field of sunlight?</b> Take 1000 W/m² and find the peaks of the two fields.</p>
+<p><b>1. Solve for the field.</b> $E_0 = \sqrt{\frac{2I}{c\varepsilon_0}} = \sqrt{\frac{2(1000)}{(3.00 \times 10^8)(8.85 \times 10^{-12})}} = 870\ \text{V/m}$.</p>
+<p><b>2. Magnetic field.</b> $B_0 = \frac{E_0}{c} = \frac{870\ \text{V/m}}{3.00 \times 10^8\ \text{m/s}} = 2.9 \times 10^{-6}\ \text{T}$, or 2.9 μT.</p>
+</div>
+
+<h2>Light pushes</h2>
+<p>Light has no mass, but it carries momentum. When it is absorbed, it hands the momentum over. The surface feels a tiny pressure, the <b>radiation pressure</b>:</p>
+<p>$$p = \frac{I}{c}\ \text{(absorbed)} \quad \text{or} \quad p = \frac{2I}{c}\ \text{(sent straight back)}$$</p>
+<figure id="fig-push" data-fig="em-energy-intensity-push"><figcaption>It is like catching a ball, or batting it back.</figcaption></figure>
+<p>On a black shirt in full sunlight the push is $\frac{1000\ \text{W/m}^2}{3.00 \times 10^8\ \text{m/s}} = 3 \times 10^{-6}$ Pa. That is far below anything you could feel. In space, with no friction, it adds up. It helps to push the dust tail of a comet away from the Sun. In 2010 the Japanese probe IKAROS measured a push of 1.12 mN on its thin sail. A tightly gathered laser beam can hold and move a single cell with the same kind of force.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Diameter for radius</b> in the area of a spot.</li>
+<li><b>Power for intensity.</b> The danger of a laser lies in the small spot.</li>
+<li><b>π<i>r</i><sup>2</sup> for a lamp.</b> A sphere has 4π<i>r</i><sup>2</sup>. A flat round spot has π<i>r</i><sup>2</sup>.</li>
+<li><b>Inverse square for a beam.</b> Ask first if the light spreads.</li>
+<li><b>Areas in cm².</b> 1 cm² is 10<sup>−4</sup> m².</li>
+</ul>
