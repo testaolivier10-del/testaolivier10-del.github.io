@@ -1,0 +1,57 @@
+<p>Lift a book, and you store energy. Let it go, and the energy comes back as motion. Push two positive charges together, and you store energy in the same way. Let go, and they fly apart.</p>
+
+<h2>In a uniform field</h2>
+<p>Start with the closest match to gravity. Between two charged plates the force on a charge is constant, <i>qE</i>. When the charge moves a distance <i>d</i> along the field, the field does work $W = qEd$. The <b>electric potential energy</b> <i>U</i> falls by that amount:</p>
+<p>$$\Delta U = -qEd$$</p>
+<figure id="fig-gravity" data-fig="potential-energy-charges-gravity"><figcaption>Same idea, with <i>qE</i> in place of <i>mg</i>.</figcaption></figure>
+<p>Some books write PE where we write <i>U</i>. Two points differ from gravity. The charge can be negative, and then moving along the field <i>raises</i> its energy. And the field can point in any direction, so "down" means "along the field", not toward the floor.</p>
+<p>Moving at right angles to the field changes nothing. The path does not matter either. Only the start and the end count.</p>
+
+<h2>For two point charges</h2>
+<p>The force between point charges changes with distance, so we cannot use force times distance. The result, which calculus gives, is simple:</p>
+<p>$$U = \frac{kq_1q_2}{r}$$</p>
+<p>Here you <b>keep the signs</b> of the charges, and the distance is <b>not squared</b>. The energy is zero when the charges are very far apart.</p>
+<figure id="fig-curves" data-fig="potential-energy-charges-curves"><figcaption>Computed for two ions with one elementary charge each. Both curves approach zero at large distance.</figcaption></figure>
+<table class="compare">
+<thead><tr><th></th><th>Like charges</th><th>Unlike charges</th></tr></thead>
+<tbody>
+<tr><th>Sign of <i>U</i></th><td>Positive</td><td>Negative</td></tr>
+<tr><th>Bring them closer</th><td><i>U</i> rises, and you do work</td><td><i>U</i> falls, and the field does work</td></tr>
+<tr><th>Let them go</th><td>They fly apart</td><td>They come together</td></tr>
+<tr><th>Picture</th><td>A compressed spring</td><td>A ball in a hole</td></tr>
+</tbody>
+</table>
+
+<h2>Energy conservation does the work</h2>
+<p>When only electric forces do work, kinetic plus potential energy stays the same:</p>
+<p>$$K_1 + U_1 = K_2 + U_2$$</p>
+<p>You do not need the acceleration, which changes all the time. You need just the start and the end.</p>
+<div class="worked">
+<p><b>Worked problem: how close can it get?</b> A proton moves at 1.2 × 10<sup>6</sup> m/s straight toward a carbon nucleus (+6<i>e</i>) that is held in place. Find its <b>closest approach</b>.</p>
+<p><b>1. Principle.</b> At the closest point the proton is at rest for an instant, so its kinetic energy has all become potential energy.</p>
+<p><b>2. Kinetic energy at the start.</b> $K = \frac{1}{2}(1.67 \times 10^{-27}\ \text{kg})(1.2 \times 10^6\ \text{m/s})^2 = 1.20 \times 10^{-15}\ \text{J}$.</p>
+<p><b>3. Set equal and solve.</b> $\frac{k(e)(6e)}{r} = K$, so $r = \frac{6ke^2}{K}$.</p>
+<p><b>4. Numbers.</b> $r = \frac{6(8.99 \times 10^9)(1.60 \times 10^{-19})^2}{1.20 \times 10^{-15}} = 1.1 \times 10^{-12}\ \text{m}$.</p>
+<p><b>5. Compare.</b> A nucleus is about 10<sup>−15</sup> m across. This proton turns back hundreds of times farther out.</p>
+</div>
+
+<h2>More than two charges</h2>
+<p>Energy is a number, not a vector, so there are no parts to add. List every pair once, find <i>U</i> for each, and add with signs. The total is the <b>assembly energy</b>: the work needed to bring the charges together from far apart.</p>
+<div class="worked">
+<p><b>Worked problem: three ions in a row.</b> A Cl<sup>−</sup>, a Ca<sup>2+</sup> and another Cl<sup>−</sup> lie on a line, with 0.27 nm from each chloride to the calcium. What is the energy of the group in a vacuum?</p>
+<p><b>1. List the pairs.</b> Two Ca–Cl pairs at 0.27 nm, and one Cl–Cl pair at 0.54 nm.</p>
+<p><b>2. Each Ca–Cl pair.</b> $\frac{(8.99 \times 10^9)(2)(-1)(1.60 \times 10^{-19})^2}{0.27 \times 10^{-9}} = -1.70 \times 10^{-18}\ \text{J}$.</p>
+<p><b>3. The Cl–Cl pair.</b> $\frac{(8.99 \times 10^9)(-1)(-1)(1.60 \times 10^{-19})^2}{0.54 \times 10^{-9}} = +0.43 \times 10^{-18}\ \text{J}$.</p>
+<p><b>4. Add.</b> $2(-1.70) + 0.43 = -2.98$, so $U = -3.0 \times 10^{-18}\ \text{J}$. The group is bound.</p>
+</div>
+
+<h2>Where you meet it</h2>
+<p>Chemical energy is mostly electric potential energy. Atoms in a molecule sit where their electrons and nuclei together have low energy, and pulling them apart costs energy. In water these energies are much smaller than in a vacuum, because water molecules crowd around each ion and weaken the pull. That is why salt falls apart in a glass of water and not on the table.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Squaring <i>r</i>.</b> Force has <i>r</i><sup>2</sup>. Energy has <i>r</i>.</li>
+<li><b>Dropping the signs of the charges.</b> In Coulomb's law you drop them. In the energy you keep them.</li>
+<li><b>Counting a pair twice.</b> Three charges make 3 pairs. Four make 6.</li>
+<li><b>Giving all the energy to one body.</b> If both are free to move, they share it.</li>
+</ul>

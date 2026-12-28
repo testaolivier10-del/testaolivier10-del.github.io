@@ -1,0 +1,924 @@
+{
+ "stimuli": {
+  "potential-energy-charges-s1": {
+   "kind": "quantitative",
+   "title": "Moves in a uniform field",
+   "text": "A uniform field of 2.0 × 10<sup>4</sup> N/C points to the right. A charge is moved from rest to rest in four different ways.",
+   "invented": true,
+   "table": {
+    "caption": "Moves in a uniform field (invented data for practice)",
+    "cols": [
+     "Move",
+     "Charge (nC)",
+     "Path"
+    ],
+    "rows": [
+     [
+      "1",
+      "+3.0",
+      "5.0 cm to the right"
+     ],
+     [
+      "2",
+      "+3.0",
+      "5.0 cm straight up"
+     ],
+     [
+      "3",
+      "−3.0",
+      "5.0 cm to the right"
+     ],
+     [
+      "4",
+      "+3.0",
+      "4.0 cm up, then 5.0 cm to the right"
+     ]
+    ]
+   }
+  },
+  "potential-energy-charges-s2": {
+   "kind": "quantitative",
+   "title": "A pair of ions",
+   "text": "The table gives the electric potential energy of one sodium ion (+<i>e</i>) and one chloride ion (−<i>e</i>) in a vacuum, from Coulomb’s constant. It is zero when they are very far apart.",
+   "source": "Calculated from <i>U</i> = <i>kq</i><sub>1</sub><i>q</i><sub>2</sub>/<i>r</i>",
+   "table": {
+    "caption": "A pair of ions",
+    "cols": [
+     "Distance (nm)",
+     "Potential energy (10<sup>−19</sup> J)"
+    ],
+    "rows": [
+     [
+      "0.25",
+      "−9.2"
+     ],
+     [
+      "0.50",
+      "−4.6"
+     ],
+     [
+      "1.00",
+      "−2.3"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-potential-energy-charges-1",
+   "unit": "electric-potential",
+   "topic": "potential-energy-charges",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A positive charge moves in the direction of the electric field. What happens to its electric potential energy?",
+   "options": [
+    "It falls",
+    "It rises",
+    "It stays the same",
+    "It falls at first and then rises"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "When the force does positive work, potential energy goes down.",
+    "options": [
+     "Right: the field does positive work, as gravity does on a falling ball.",
+     "It would rise if you pushed the charge against the field.",
+     "That happens when the charge moves at right angles to the field.",
+     "The field keeps doing positive work for as long as the charge moves along it."
+    ]
+   }
+  },
+  {
+   "id": "cph-potential-energy-charges-2",
+   "unit": "electric-potential",
+   "topic": "potential-energy-charges",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the change in electric potential energy in move 1, in μJ?",
+   "stimulus": "potential-energy-charges-s1",
+   "why": {
+    "correct": "The field does work $W = qEd = (3.0 \\times 10^{-9}\\ \\text{C})(2.0 \\times 10^4\\ \\text{N/C})(0.050\\ \\text{m}) = 3.0 \\times 10^{-6}$ J. The potential energy falls by that much: $\\Delta U = -3.0$ μJ."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      -1000000.0,
+      3e-09,
+      20000.0,
+      0.05
+     ]
+    },
+    "prob": false,
+    "unit": "μJ",
+    "units": [
+     "uJ"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": -300,
+      "why": "Change 5.0 cm to 0.050 m."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-potential-energy-charges-3",
+   "unit": "electric-potential",
+   "topic": "potential-energy-charges",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "How do moves 2 and 3 change the potential energy?",
+   "stimulus": "potential-energy-charges-s1",
+   "options": [
+    "Move 2: down by 3.0 μJ. Move 3: down by 3.0 μJ",
+    "Move 2: no change. Move 3: up by 3.0 μJ",
+    "Move 2: no change. Move 3: down by 3.0 μJ",
+    "Move 2: up by 3.0 μJ. Move 3: no change"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Δ<i>U</i> = −<i>qEd</i>, where <i>d</i> is the distance moved along the field.",
+    "options": [
+     "The path in move 2 is at right angles to the force, so no work is done.",
+     "Right: moving across the field takes no work, and a negative charge is pushed against the field.",
+     "A negative charge gains potential energy when it is moved along the field.",
+     "Going up means nothing special here. The field, not gravity, sets the direction."
+    ]
+   }
+  },
+  {
+   "id": "cph-potential-energy-charges-4",
+   "unit": "electric-potential",
+   "topic": "potential-energy-charges",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does the change in potential energy in move 4 compare with that in move 1?",
+   "stimulus": "potential-energy-charges-s1",
+   "options": [
+    "Move 4 is larger, since the path is longer",
+    "Move 4 is smaller, since part of the path is sideways",
+    "They are the same",
+    "Move 4 has no change, since the path bends"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The electric force is like gravity: the work depends on where you start and end, not on the path.",
+    "options": [
+     "The part of the path across the field needs no work.",
+     "The sideways part adds nothing and takes nothing away.",
+     "Right: only the shift along the field counts, and it is 5.0 cm in both.",
+     "The charge still ends 5.0 cm farther along the field."
+    ]
+   }
+  },
+  {
+   "id": "cph-potential-energy-charges-5",
+   "unit": "electric-potential",
+   "topic": "potential-energy-charges",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In move 1 the charge is let go from rest in a vacuum instead. Its mass is 6.0 × 10<sup>−9</sup> kg. How fast is it moving after 5.0 cm, in m/s?",
+   "stimulus": "potential-energy-charges-s1",
+   "why": {
+    "correct": "The 3.0 μJ of potential energy becomes kinetic energy: $v = \\sqrt{\\frac{2(3.0 \\times 10^{-6}\\ \\text{J})}{6.0 \\times 10^{-9}\\ \\text{kg}}} = 32$ m/s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          3e-06
+         ]
+        },
+        6e-09
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "unit": "m/s",
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          3e-06,
+          6e-09
+         ]
+        }
+       ]
+      },
+      "why": "Kinetic energy is ½<i>mv</i><sup>2</sup>, so there is a 2 on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-potential-energy-charges-6",
+   "unit": "electric-potential",
+   "topic": "potential-energy-charges",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the potential energy at 0.80 nm, in units of 10<sup>−19</sup> J?",
+   "stimulus": "potential-energy-charges-s2",
+   "why": {
+    "correct": "The energy goes with 1/<i>r</i>: $(-2.3)\\frac{1.00}{0.80} = -2.9$, so $U = -2.9 \\times 10^{-19}$ J."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      -1e+19,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          8990000000.0,
+          {
+           "fn": "pow",
+           "args": [
+            1.6e-19,
+            2
+           ]
+          }
+         ]
+        },
+        8e-10
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "value": -3.6,
+      "why": "That treats the energy as going with 1/<i>r</i><sup>2</sup>. The force does. The energy goes with 1/<i>r</i>."
+     },
+     {
+      "value": 2.88,
+      "why": "Unlike charges have a negative potential energy."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-potential-energy-charges-7",
+   "unit": "electric-potential",
+   "topic": "potential-energy-charges",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a salt crystal the closest ions are 0.28 nm apart. How much energy does it take to pull one such pair completely apart, in units of 10<sup>−19</sup> J?",
+   "stimulus": "potential-energy-charges-s2",
+   "why": {
+    "correct": "$U = \\frac{(8.99 \\times 10^9)(1.60 \\times 10^{-19})(-1.60 \\times 10^{-19})}{0.28 \\times 10^{-9}} = -8.2 \\times 10^{-19}$ J. Far apart it is 0, so you must add $8.2 \\times 10^{-19}$ J."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1e+19,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          8990000000.0,
+          {
+           "fn": "pow",
+           "args": [
+            1.6e-19,
+            2
+           ]
+          }
+         ]
+        },
+        2.8e-10
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1e+19,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            8990000000.0,
+            {
+             "fn": "pow",
+             "args": [
+              1.6e-19,
+              2
+             ]
+            }
+           ]
+          },
+          {
+           "fn": "pow",
+           "args": [
+            0.28,
+            2
+           ]
+          }
+         ]
+        },
+        1000000000.0
+       ]
+      },
+      "why": "The energy has <i>r</i> below the line, not <i>r</i><sup>2</sup>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-potential-energy-charges-8",
+   "unit": "electric-potential",
+   "topic": "potential-energy-charges",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the minus sign on these energies tell you?",
+   "stimulus": "potential-energy-charges-s2",
+   "options": [
+    "The pair has less energy than it would far apart, so it is bound",
+    "The ions push each other away",
+    "The energy has been lost for good",
+    "The chloride ion has more charge than the sodium ion"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Zero is set at “very far apart”. Below zero means bound.",
+    "options": [
+     "Right: you must add energy to separate the ions.",
+     "Unlike ions attract. Like charges would have a positive energy.",
+     "It is stored in no other way than position. It is just measured from zero at far apart.",
+     "The charges are equal in size. The sign comes from their product."
+    ]
+   }
+  },
+  {
+   "id": "cph-potential-energy-charges-9",
+   "unit": "electric-potential",
+   "topic": "potential-energy-charges",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The distance changes from 0.50 nm to 0.25 nm. How do the size of the energy and the size of the force change?",
+   "stimulus": "potential-energy-charges-s2",
+   "options": [
+    "Both double",
+    "Both become 4 times as large",
+    "Energy doubles; force becomes 4 times as large",
+    "Energy becomes 4 times as large; force doubles"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Do not mix the two equations: <i>r</i> for energy, <i>r</i><sup>2</sup> for force.",
+    "options": [
+     "The force has <i>r</i><sup>2</sup> below the line.",
+     "The table shows the energy going from 4.6 to 9.2.",
+     "Right: energy goes with 1/<i>r</i> and force with 1/<i>r</i><sup>2</sup>.",
+     "It is the other way around."
+    ]
+   }
+  },
+  {
+   "id": "cph-potential-energy-charges-10",
+   "unit": "electric-potential",
+   "topic": "potential-energy-charges",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 3,
+   "q": "A proton with 1.6 × 10<sup>−13</sup> J of kinetic energy flies straight at an iron nucleus (charge +26<i>e</i>) that stays in place. How close does it get, in units of 10<sup>−14</sup> m? (<i>k</i> = 8.99 × 10<sup>9</sup> N·m²/C², <i>e</i> = 1.60 × 10<sup>−19</sup> C)",
+   "why": {
+    "correct": "At the closest point the proton stops, so all of its kinetic energy is potential energy: $\\frac{k(e)(26e)}{r} = 1.6 \\times 10^{-13}$ J. $r = \\frac{(8.99 \\times 10^9)(26)(1.60 \\times 10^{-19})^2}{1.6 \\times 10^{-13}} = 3.7 \\times 10^{-14}$ m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100000000000000.0,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          26,
+          {
+           "fn": "mul",
+           "args": [
+            8990000000.0,
+            {
+             "fn": "pow",
+             "args": [
+              1.6e-19,
+              2
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        1.6e-13
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100000000000000.0,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            8990000000.0,
+            {
+             "fn": "pow",
+             "args": [
+              1.6e-19,
+              2
+             ]
+            }
+           ]
+          },
+          1.6e-13
+         ]
+        }
+       ]
+      },
+      "why": "The nucleus has 26 elementary charges. Multiply by 26."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-potential-energy-charges-11",
+   "unit": "electric-potential",
+   "topic": "potential-energy-charges",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "Charges of +2.0 μC, +2.0 μC and −3.0 μC sit at the corners of a triangle with sides of 0.30 m. What is the electric potential energy of the group, in J? (<i>k</i> = 8.99 × 10<sup>9</sup> N·m²/C²)",
+   "why": {
+    "correct": "Add the three pairs: $(2.0)(2.0) + (2.0)(-3.0) + (2.0)(-3.0) = -8.0$, in units of $10^{-12}$ C². $U = \\frac{(8.99 \\times 10^9)(-8.0 \\times 10^{-12})}{0.30} = -0.24$ J."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        8990000000.0,
+        {
+         "fn": "add",
+         "args": [
+          4e-12,
+          -6e-12,
+          -6e-12
+         ]
+        }
+       ]
+      },
+      0.3
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "unit": "J",
+    "units": [
+     "joules"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          8990000000.0,
+          {
+           "fn": "add",
+           "args": [
+            4e-12,
+            -6e-12
+           ]
+          }
+         ]
+        },
+        0.3
+       ]
+      },
+      "why": "There are three pairs. Both +2.0 μC charges are paired with the −3.0 μC charge."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          8990000000.0,
+          1.6e-11
+         ]
+        },
+        0.3
+       ]
+      },
+      "why": "Keep the signs of the charges in this equation."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-potential-energy-charges-12",
+   "unit": "electric-potential",
+   "topic": "potential-energy-charges",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two identical beads, 1.0 g and +20 nC each, are held 2.0 cm apart and let go together on a surface with no friction. How fast is each one moving when they are very far apart? (<i>k</i> = 8.99 × 10<sup>9</sup> N·m²/C²)",
+   "why": {
+    "correct": "$U = \\frac{(8.99 \\times 10^9)(20 \\times 10^{-9})^2}{0.020} = 1.8 \\times 10^{-4}$ J. The beads share it equally: $2 \\cdot \\frac{1}{2}mv^2 = U$, so $v = \\sqrt{\\frac{U}{m}} = \\sqrt{\\frac{1.8 \\times 10^{-4}\\ \\text{J}}{1.0 \\times 10^{-3}\\ \\text{kg}}} = 0.42$ m/s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            8990000000.0,
+            {
+             "fn": "pow",
+             "args": [
+              2e-08,
+              2
+             ]
+            }
+           ]
+          },
+          0.02
+         ]
+        },
+        0.001
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "unit": "m/s",
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          {
+           "fn": "div",
+           "args": [
+            {
+             "fn": "div",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                8990000000.0,
+                {
+                 "fn": "pow",
+                 "args": [
+                  2e-08,
+                  2
+                 ]
+                }
+               ]
+              },
+              0.02
+             ]
+            },
+            0.001
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That gives all of the energy to one bead. Both beads move."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-potential-energy-charges-13",
+   "unit": "electric-potential",
+   "topic": "potential-energy-charges",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a simple picture, an electron sits 0.10 nm from a proton that stays in place. How fast must it move there, in units of 10<sup>6</sup> m/s, to just escape? (<i>k</i> = 8.99 × 10<sup>9</sup> N·m²/C², <i>e</i> = 1.60 × 10<sup>−19</sup> C, electron mass 9.11 × 10<sup>−31</sup> kg)",
+   "why": {
+    "correct": "To just escape means to arrive far away with no speed left, so the total energy is zero: $\\frac{1}{2}mv^2 = \\frac{ke^2}{r} = 2.3 \\times 10^{-18}$ J. $v = \\sqrt{\\frac{2(2.3 \\times 10^{-18})}{9.11 \\times 10^{-31}}} = 2.2 \\times 10^6$ m/s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1e-06,
+      {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            {
+             "fn": "div",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                8990000000.0,
+                {
+                 "fn": "pow",
+                 "args": [
+                  1.6e-19,
+                  2
+                 ]
+                }
+               ]
+              },
+              1e-10
+             ]
+            }
+           ]
+          },
+          9.11e-31
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1e-06,
+        {
+         "fn": "sqrt",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            {
+             "fn": "div",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                8990000000.0,
+                {
+                 "fn": "pow",
+                 "args": [
+                  1.6e-19,
+                  2
+                 ]
+                }
+               ]
+              },
+              1e-10
+             ]
+            },
+            9.11e-31
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Kinetic energy is ½<i>mv</i><sup>2</sup>, so there is a 2 on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-potential-energy-charges-14",
+   "unit": "electric-potential",
+   "topic": "potential-energy-charges",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Four charges sit at the corners of a square. How many terms of the form <i>kq</i><sub>1</sub><i>q</i><sub>2</sub>/<i>r</i> does the energy of the group have?",
+   "options": [
+    "6",
+    "4",
+    "12",
+    "16"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Every pair counts once: 3 + 2 + 1 = 6.",
+    "options": [
+     "Right: four sides and two diagonals, each pair counted once.",
+     "That counts the sides. The two diagonals are pairs as well.",
+     "That counts each pair twice.",
+     "A charge does not form a pair with itself, and each pair counts once."
+    ]
+   }
+  },
+  {
+   "id": "cph-potential-energy-charges-15",
+   "unit": "electric-potential",
+   "topic": "potential-energy-charges",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A Mg<sup>2+</sup> ion and an F<sup>−</sup> ion are 0.20 nm apart in a vacuum. Write the setup for the energy needed to pull them far apart, in kJ for each mole of pairs. Use <i>k</i> = 8.99e9, <i>e</i> = 1.60e−19 and 6.02e23 pairs in a mole. Then give the number.",
+   "why": {
+    "correct": "One pair: $\\frac{(8.99 \\times 10^9)(2)(1.60 \\times 10^{-19})^2}{0.20 \\times 10^{-9}} = 2.3 \\times 10^{-18}$ J. A mole: $(2.3 \\times 10^{-18}\\ \\text{J})(6.02 \\times 10^{23}) = 1.39 \\times 10^6$ J, or 1390 kJ/mol."
+   },
+   "setup": {
+    "answer": "8.99e9 * 2 * (1.60e-19)^2 / 0.20e-9 * 6.02e23 / 1000",
+    "mistakes": [
+     {
+      "expr": "8.99e9 * (1.60e-19)^2 / 0.20e-9 * 6.02e23 / 1000",
+      "why": "Magnesium has a charge of 2<i>e</i>. Put the 2 on top."
+     },
+     {
+      "expr": "8.99e9 * 2 * (1.60e-19)^2 / (0.20e-9)^2 * 6.02e23 / 1000",
+      "why": "Energy has <i>r</i> below the line. The square belongs to the force."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             2,
+             {
+              "fn": "mul",
+              "args": [
+               8990000000.0,
+               {
+                "fn": "pow",
+                "args": [
+                 1.6e-19,
+                 2
+                ]
+               }
+              ]
+             }
+            ]
+           },
+           2e-10
+          ]
+         },
+         6.02e+23
+        ]
+       },
+       1000
+      ]
+     },
+     "prob": false,
+     "unit": "kJ/mol",
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "cph-potential-energy-charges-16",
+   "unit": "electric-potential",
+   "topic": "potential-energy-charges",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two electrons are pushed closer together. Which statements are right? Select all that apply.",
+   "options": [
+    "Their electric potential energy rises",
+    "Their potential energy becomes negative",
+    "If let go, they gain kinetic energy as they fly apart",
+    "Their potential energy stays the same if they are moved slowly"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Pushing like charges together is like compressing a spring.",
+    "options": [
+     "Right: you do positive work against the repulsion.",
+     "The product of two negative charges is positive, so <i>U</i> is positive.",
+     "Right: the stored energy turns into motion.",
+     "The energy depends on where they are, not on how fast they got there."
+    ]
+   }
+  },
+  {
+   "id": "cph-potential-energy-charges-17",
+   "unit": "electric-potential",
+   "topic": "potential-energy-charges",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "An electron is let go near a fixed positive bead. As it moves, what happens to its potential energy <i>U</i> and kinetic energy <i>K</i>?",
+   "options": [
+    "<i>U</i> rises and <i>K</i> falls",
+    "Both rise",
+    "Both fall",
+    "<i>U</i> falls and <i>K</i> rises"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A charge let go moves toward lower potential energy, whatever its sign.",
+    "options": [
+     "That is what happens if it is thrown away from the bead.",
+     "Nothing outside adds energy, so one must fall when the other rises.",
+     "The total is conserved.",
+     "Right: it moves toward the bead, and the total stays the same."
+    ]
+   }
+  }
+ ]
+}

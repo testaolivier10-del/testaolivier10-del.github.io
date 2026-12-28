@@ -1,0 +1,83 @@
+{
+ "topic": "potential-energy-charges",
+ "hook": "Lightning, a heartbeat and the energy in food all come down to charges moving to places where they have less energy. This topic does for charges what potential energy did for a lifted book.",
+ "prereq": [
+  {
+   "q": "You lift a 2 kg book by 1 m at a steady speed. What happens to its gravitational potential energy?",
+   "options": [
+    "It rises by about 20 J",
+    "It falls by about 20 J",
+    "It stays the same"
+   ],
+   "correct": 0,
+   "why": "You do positive work against gravity, and the energy is stored.",
+   "review": "potential-energy"
+  },
+  {
+   "q": "A ball falls with no air drag. What stays the same?",
+   "options": [
+    "Its kinetic plus potential energy",
+    "Its kinetic energy",
+    "Its potential energy"
+   ],
+   "correct": 0,
+   "why": "Mechanical energy is conserved. We will use that for charges.",
+   "review": "conservation-of-energy"
+  },
+  {
+   "q": "A charge of +2 nC is in a field of 300 N/C. What is the force on it?",
+   "options": [
+    "6 × 10<sup>−7</sup> N, along the field",
+    "6 × 10<sup>−7</sup> N, against the field",
+    "150 N, along the field"
+   ],
+   "correct": 0,
+   "why": "<i>F</i> = <i>qE</i>.",
+   "review": "electric-field"
+  }
+ ],
+ "figure": {
+  "figure": "potential-energy-charges-gravity",
+  "caption": "A positive charge falls along the field the way a ball falls in gravity."
+ },
+ "chain": [
+  {
+   "cause": "The electric force does work on a charge",
+   "effect": "electric potential energy falls by the same amount"
+  },
+  {
+   "cause": "Nothing else does work",
+   "effect": "the energy lost turns into kinetic energy"
+  },
+  {
+   "cause": "You push like charges together",
+   "effect": "you do work, and potential energy rises"
+  },
+  {
+   "cause": "Unlike charges come together",
+   "effect": "potential energy goes below zero, and the pair is bound"
+  }
+ ],
+ "ideas": [
+  "Uniform field: $\\Delta U = -qEd$, with <i>d</i> measured along the field.",
+  "Two point charges: $U = \\frac{kq_1q_2}{r}$. Keep the signs. <i>U</i> is 0 at a great distance.",
+  "Energy goes with 1/<i>r</i>. Force goes with 1/<i>r</i><sup>2</sup>.",
+  "For a group, add the energy of every pair.",
+  "Kinetic plus potential energy is conserved if just electric forces do work."
+ ],
+ "misconception": {
+  "wrong": "A negative potential energy means that energy is missing or that a mistake was made.",
+  "right": "Zero was chosen at “very far apart”. A negative value says that the pair is bound, and that you must add energy to separate it."
+ },
+ "check": [
+  "cph-potential-energy-charges-1",
+  "cph-potential-energy-charges-2",
+  "cph-potential-energy-charges-3",
+  "cph-potential-energy-charges-4",
+  "cph-potential-energy-charges-6",
+  "cph-potential-energy-charges-8",
+  "cph-potential-energy-charges-10",
+  "cph-potential-energy-charges-14"
+ ],
+ "summary": "Charges store energy because of where they are. In a uniform field the energy changes by <i>qEd</i>, and for two point charges it is <i>kq</i><sub>1</sub><i>q</i><sub>2</sub>/<i>r</i>, with signs. Conservation of energy then gives speeds and closest distances without the need to follow the motion."
+}
