@@ -1,7 +1,7 @@
 # General Chemistry Chapter 14, kinetics: author's self check (2026-12-28)
 
 - Topics written: 7 of 7, 17 items each (119). Figures: 15, drawn in code and looked at.
-- Written problems: `frq-reaction-mechanisms-acetone-iodine` (10 points), `frq-arrhenius-activation-eye-drops` (10 points).
+- Written problems: `frq-reaction-mechanisms-bromine-ketone` (10 points), `frq-arrhenius-activation-eye-drops` (10 points).
 - Each worked equation in notes and explanations was evaluated by the writing script, and each key was compared with its explanation.
 - Originality: compared with AP® Chemistry's data for shared runs of nine words. An egg cooking set was replaced, since eggs at altitude are a
   textbook classic; the bean set that took its place was searched with no match. Iodination of acetone is a standard teaching lab: the numbers

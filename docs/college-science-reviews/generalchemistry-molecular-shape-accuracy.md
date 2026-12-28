@@ -4,7 +4,7 @@ Reviewed 2026-12-28 by a reviewer who did not write the chapter. Questions were 
 computed again in plain Python. No key was wrong.
 
 ## Changes
-- `frq-molecular-shape-wine-and-rayon`: SO₂ and CS₂ are gone. The problem now uses cyanoacetylene and diacetylene, two straight molecules found on Titan,
+- `frq-molecular-shape-titan-molecules`: SO₂ and CS₂ are gone. The problem now uses cyanoacetylene and diacetylene, two straight molecules found on Titan,
   of which only one is polar. New parts: Lewis structures, sp and bond counts, why the dipoles differ, the charge at the ends (0.16), and a CH₃
   swap. Still 9 points. The id is kept, so it no longer describes the problem; the topic molecular-orbitals was dropped from it, since no part used it.
 - `molecular-polarity-s1`: H–Br is 141 pm, not 142 (NIST 141.4). No key uses it.

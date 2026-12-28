@@ -9,7 +9,7 @@ Written 2026-12-28.
 | hybridization-sigma-pi | 17 | 11 | 805 | 3 |
 | molecular-orbitals | 17 | 10 | 758 | 2 |
 
-Written problem: `frq-molecular-shape-wine-and-rayon`.
+Written problem: `frq-molecular-shape-titan-molecules`.
 
 ## Sources opened
 - Dipole moments: NIST CCCBDB list (HF, HCl, HBr, HI, H2O, NH3, NF3, the fluoromethanes, SO2, LiF, KCl, SF4 and others).

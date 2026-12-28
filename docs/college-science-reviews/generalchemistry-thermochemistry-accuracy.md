@@ -11,7 +11,7 @@ Reviewed 2026-12-28 by a reviewer who did not write the chapter. All 88 items we
 ## Changes
 - `energy-heat-work-s3` (battery), notes and lesson: the battery alone was the system, and heating a wire was called "no work". A battery does electrical
   work on a wire outside it. The system is now the battery with its wires, so <i>w</i> = 0 is true. Numbers and keys are the same.
-- `frq-thermochemistry-flameless-heater`: rewritten (same id, 8 points). Brown (11th ed., 5.101) asks for the same reaction enthalpy and then links it to
+- `frq-thermochemistry-hydrogen-iron`: rewritten (8 points; id renamed 2026-12-28). Brown (11th ed., 5.101) asks for the same reaction enthalpy and then links it to
   heating. It is now iron made with hydrogen: ΔH°, heat per tonne, cooling of the gas, ΔU against ΔH. Hydrogen's 14.7 J/(g °C) comes from NIST-JANAF.
 - `hess-law-5`: McMurry (8th ed., 9.104) gives the same two steps and asks for the same sum. Ours now runs both backward for 2 mol of SO3 (+791.4 kJ).
 - `hess-law-s3` was marked invented but holds real values. It now names its source.
@@ -29,4 +29,4 @@ Searched: battery, syringe, self-heating can, lime kiln, almond, zinc in a cup, 
 three solids, flameless heater, hydrogen and iron ore (twice). The battery comparison is a classic textbook idea; our numbers are our own. Never searched:
 `energy-heat-work-s1`, `enthalpy-reactions-s1`, single items and worked problems. Most searches showed titles only.
 
-The id `frq-thermochemistry-flameless-heater` no longer describes the problem. It was kept because reviewers keep ids; the lead may rename it before launch.
+The id was renamed to `frq-thermochemistry-hydrogen-iron` on 2026-12-28 to fit the new problem.

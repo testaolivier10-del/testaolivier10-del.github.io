@@ -56,7 +56,7 @@
   "moment-of-inertia-s3": {
    "kind": "visual",
    "title": "A bucket on a drum with a brake",
-   "text": "A bucket of wet sand, 5.20 kg, hangs from a cord wound on a drum. The drum has a radius of 0.120 m and a moment of inertia of 0.0900 kg·m². It turns on an axle whose brake rubs with a steady torque of 2.40 N·m against the motion. The bucket is let go from rest and sinks. The drawing shows the forces on the bucket. It leaves out the brake.",
+   "text": "A bucket of wet sand, 5.20 kg, hangs from a cord wound on a drum. The drum has a radius of 0.120 m and a moment of inertia of 0.0900 kg·m². It turns on an axle whose brake rubs with a steady torque of 2.40 N·m against the motion. The bucket is let go from rest and sinks. The drawing shows the forces on the bucket. It leaves out the brake, and its arrows are not to scale.",
    "invented": true,
    "figure": "moment-of-inertia-drum"
   }
@@ -767,7 +767,7 @@
    "q": "Write the setup for the acceleration of the bucket, in m/s². Then give the number.",
    "stimulus": "moment-of-inertia-s3",
    "why": {
-    "correct": "Bucket, down positive: $mg - F_T = ma$. Drum: $F_T R - \\tau_{brake} = I\\alpha = I\\frac{a}{R}$, so $F_T = \\frac{\\tau_{brake}}{R} + \\frac{I}{R^2}a$. Put this into the first law: $a = \\frac{mg - \\tau_{brake}/R}{m + I/R^2} = \\frac{51.0\\text{ N} - 20.0\\text{ N}}{5.20\\text{ kg} + 6.25\\text{ kg}} = 2.70\\text{ m/s}^2$."
+    "correct": "Bucket, down positive: $mg - F_T = ma$. Drum: $F_T R - \\tau_{brake} = I\\alpha = I\\frac{a}{R}$, so $F_T = \\frac{\\tau_{brake}}{R} + \\frac{I}{R^2}a$. Put this into the first equation: $a = \\frac{mg - \\tau_{brake}/R}{m + I/R^2} = \\frac{51.0\\text{ N} - 20.0\\text{ N}}{5.20\\text{ kg} + 6.25\\text{ kg}} = 2.70\\text{ m/s}^2$."
    },
    "setup": {
     "answer": "(5.20*9.80 - 2.40/0.120)/(5.20 + 0.0900/0.120^2)",

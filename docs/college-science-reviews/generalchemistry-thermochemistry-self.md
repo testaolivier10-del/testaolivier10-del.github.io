@@ -10,7 +10,7 @@ Written 2026-12-27/28. Every topic passes `check-generalchemistry-content.mjs --
 | hess-law | 17 | 11 | 877 | 2 |
 | enthalpies-formation | 17 | 11 | 745 | 2 |
 
-Written problem: `frq-thermochemistry-flameless-heater`.
+Written problem: `frq-thermochemistry-hydrogen-iron`.
 
 ## Sources and checks
 - Enthalpies of formation are CRC style values written from memory. About 20 were compared on 2026-12-28 with the Wikipedia table: most agree within 1 kJ/mol. ZnO (we use −350.5, there −348.0) and CuO (−157.3, there −155.2) differ by about 2. ZnS, urea and Cu2O were not listed there.
