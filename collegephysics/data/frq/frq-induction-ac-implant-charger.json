@@ -1,0 +1,336 @@
+{
+ "id": "frq-induction-ac-implant-charger",
+ "type": "problem",
+ "points": 9,
+ "title": "Power through the skin",
+ "units": [
+  "induction-ac"
+ ],
+ "topics": [
+  "magnetic-flux-faraday",
+  "lenz-law",
+  "transformers"
+ ],
+ "practices": [
+  "1",
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Charging an implanted heart pump",
+  "invented": true,
+  "text": "An implanted pump gets its power through the skin. A coil on the chest makes a magnetic field that is switched up and down many thousands of times each second. A flat coil just under the skin picks up the changing flux. No wire passes through the skin. Consider one moment in which the field, which points into the body, falls evenly to zero.",
+  "table": {
+   "caption": "The coil under the skin (invented data for practice)",
+   "cols": [
+    "Quantity",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Turns",
+     "60"
+    ],
+    [
+     "Area of each turn",
+     "28 cm²"
+    ],
+    [
+     "Field at the start",
+     "1.2 mT, along the normal of the coil"
+    ],
+    [
+     "Time to fall to zero",
+     "2.0 μs"
+    ],
+    [
+     "Resistance of the circuit",
+     "25 Ω"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Find the size of the emf induced in the coil.",
+   "rubric": [
+    {
+     "point": "Flux through one turn 3.4 × 10<sup>−6</sup> Wb, with the area in m²",
+     "accept": [
+      "BA with 2.8e-3 m²"
+     ]
+    },
+    {
+     "point": "100 V",
+     "accept": [
+      "101 V"
+     ]
+    }
+   ],
+   "sample": "$\\Phi = BA = (1.2 \\times 10^{-3}\\ \\text{T})(28 \\times 10^{-4}\\ \\text{m}^2) = 3.36 \\times 10^{-6}$ Wb. The emf is $60 \\times \\frac{3.36 \\times 10^{-6}\\ \\text{Wb}}{2.0 \\times 10^{-6}\\ \\text{s}} = 100$ V.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           60,
+           0.0012
+          ]
+         },
+         0.0028
+        ]
+       },
+       2e-06
+      ]
+     },
+     "prob": false,
+     "rel": 0.02,
+     "unit": "V",
+     "units": [
+      "volts"
+     ],
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           0.0012,
+           0.0028
+          ]
+         },
+         2e-06
+        ]
+       },
+       "why": "That is one turn. The coil has 60."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Find the current. Which way does it flow, seen from in front of the patient? Explain the direction.",
+   "rubric": [
+    {
+     "point": "4.0 A",
+     "accept": [
+      "emf divided by 25 ohms"
+     ]
+    },
+    {
+     "point": "The flux into the body shrinks, so the induced field also points into the body",
+     "accept": [
+      "the induced field supports the falling field"
+     ]
+    },
+    {
+     "point": "Clockwise seen from the front",
+     "accept": [
+      "clockwise"
+     ]
+    }
+   ],
+   "sample": "$I = \\frac{100.8\\ \\text{V}}{25\\ \\Omega} = 4.0$ A. The field points into the body, away from the viewer, and shrinks. By Lenz’s law the induced field supports it and points into the body too. By the grip rule the current is clockwise as seen from the front.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             60,
+             0.0012
+            ]
+           },
+           0.0028
+          ]
+         },
+         2e-06
+        ]
+       },
+       25
+      ]
+     },
+     "prob": false,
+     "rel": 0.02,
+     "unit": "A",
+     "units": [
+      "amps"
+     ],
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             {
+              "fn": "mul",
+              "args": [
+               60,
+               0.0012
+              ]
+             },
+             0.0028
+            ]
+           },
+           2e-06
+          ]
+         },
+         25
+        ]
+       },
+       "why": "Divide the emf by the resistance."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "The outer coil slips, so that the field makes an angle of 35° with the normal of the inner coil. Assume the same field strength. What is the emf now?",
+   "rubric": [
+    {
+     "point": "Multiplies by cos 35°",
+     "accept": [
+      "0.819"
+     ]
+    },
+    {
+     "point": "83 V",
+     "accept": [
+      "82.6 V"
+     ]
+    }
+   ],
+   "sample": "Just the part of the field along the normal counts: $(100.8\\ \\text{V})\\cos 35^{\\circ} = 83$ V.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             60,
+             0.0012
+            ]
+           },
+           0.0028
+          ]
+         },
+         2e-06
+        ]
+       },
+       {
+        "fn": "cos",
+        "args": [
+         35
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.02,
+     "unit": "V",
+     "units": [
+      "volts"
+     ],
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             {
+              "fn": "mul",
+              "args": [
+               60,
+               0.0012
+              ]
+             },
+             0.0028
+            ]
+           },
+           2e-06
+          ]
+         },
+         {
+          "fn": "sin",
+          "args": [
+           35
+          ]
+         }
+        ]
+       },
+       "why": "The angle is measured from the normal. Use the cosine."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "An engineer proposes to feed the outer coil with a steady current, which would be simpler. Explain why this cannot work.",
+   "rubric": [
+    {
+     "point": "A steady current makes a steady flux",
+     "accept": [
+      "no change of flux"
+     ]
+    },
+    {
+     "point": "Without a change of flux no emf is induced",
+     "accept": [
+      "Faraday’s law gives zero"
+     ]
+    }
+   ],
+   "sample": "A steady current makes a steady field, so the flux through the inner coil stays the same. By Faraday’s law an emf needs a change of flux. The inner coil would give nothing except at the moments of switching on and off."
+  }
+ ]
+}
