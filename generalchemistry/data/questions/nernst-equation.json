@@ -1,0 +1,845 @@
+{
+ "stimuli": {
+  "nernst-equation-s1": {
+   "kind": "quantitative",
+   "title": "A cadmium and lead cell",
+   "text": "The reaction is Cd(s) + Pb<sup>2+</sup>(aq) → Cd<sup>2+</sup>(aq) + Pb(s), with <i>E</i>°<sub>cell</sub> = 0.27 V, at 25 °C.",
+   "invented": true,
+   "table": {
+    "caption": "Three versions of the cell (invented data for practice)",
+    "cols": [
+     "Cell",
+     "[Pb<sup>2+</sup>] (M)",
+     "[Cd<sup>2+</sup>] (M)"
+    ],
+    "rows": [
+     [
+      "1",
+      "1.0",
+      "1.0"
+     ],
+     [
+      "2",
+      "0.0010",
+      "1.0"
+     ],
+     [
+      "3",
+      "1.0",
+      "0.010"
+     ]
+    ]
+   }
+  },
+  "nernst-equation-s2": {
+   "kind": "quantitative",
+   "title": "Measuring pH with a voltmeter",
+   "text": "A hydrogen half-cell (H<sub>2</sub> at 1 atm) stands in the sample. The other half-cell is Cu<sup>2+</sup> (1 M)/Cu, <i>E</i>° = +0.34 V. Hydrogen is the anode: H<sub>2</sub> + Cu<sup>2+</sup> → 2H<sup>+</sup> + Cu. All at 25 °C.",
+   "invented": true,
+   "table": {
+    "caption": "Three readings (invented data for practice)",
+    "cols": [
+     "Sample",
+     "Voltage (V)"
+    ],
+    "rows": [
+     [
+      "Rain",
+      "0.672"
+     ],
+     [
+      "Pickle juice",
+      "0.547"
+     ],
+     [
+      "Limewater",
+      "1.071"
+     ]
+    ]
+   }
+  },
+  "nernst-equation-s3": {
+   "kind": "quantitative",
+   "title": "Silver on both sides",
+   "text": "Two silver strips stand in AgNO<sub>3</sub> solutions, joined by a salt bridge. The left one holds an unknown amount of Ag<sup>+</sup> from old photo fixer that was cleaned up. The right one holds 0.100 M Ag<sup>+</sup>. The meter reads 0.178 V at 25 °C, and the right strip gains mass.",
+   "invented": true,
+   "table": {
+    "caption": "A cell with the same metal twice (invented data for practice)",
+    "cols": [
+     "Side",
+     "[Ag<sup>+</sup>] (M)"
+    ],
+    "rows": [
+     [
+      "Left",
+      "unknown"
+     ],
+     [
+      "Right",
+      "0.100"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-nernst-equation-1",
+   "unit": "electrochemistry",
+   "topic": "nernst-equation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the voltage of cell 2?",
+   "stimulus": "nernst-equation-s1",
+   "why": {
+    "correct": "$Q = \\frac{[\\text{Cd}^{2+}]}{[\\text{Pb}^{2+}]} = \\frac{1.0}{0.0010} = 1000$. $E = 0.27 - \\frac{0.0592}{2}\\log 1000 = 0.27 - 0.089 = 0.18\\ \\text{V}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "nernst",
+     "args": [
+      0.27,
+      2,
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "V",
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "nernst",
+       "args": [
+        0.27,
+        2,
+        0.001
+       ]
+      },
+      "why": "<i>Q</i> is upside down. The product Cd<sup>2+</sup> goes on top."
+     },
+     {
+      "from": {
+       "fn": "nernst",
+       "args": [
+        0.27,
+        1,
+        1000
+       ]
+      },
+      "why": "Two electrons move, so divide 0.0592 by 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-nernst-equation-2",
+   "unit": "electrochemistry",
+   "topic": "nernst-equation",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Without a calculation: how does the voltage of cell 3 compare with that of cell 1?",
+   "stimulus": "nernst-equation-s1",
+   "options": [
+    "It is lower, because the cadmium ions are more dilute",
+    "It is the same, because the lead ions are still at 1.0 M",
+    "It is zero, because the reaction is far from standard conditions",
+    "It is higher, because there is less product"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Think of Le Châtelier: remove product, and the forward push grows.",
+    "options": [
+     "Cd<sup>2+</sup> is a product. Less product pushes the reaction forward.",
+     "Both concentrations enter <i>Q</i>.",
+     "Zero comes only at equilibrium.",
+     "Right: <i>Q</i> is below 1, so log <i>Q</i> is negative and the voltage goes up."
+    ]
+   }
+  },
+  {
+   "id": "gch-nernst-equation-3",
+   "unit": "electrochemistry",
+   "topic": "nernst-equation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Starting from cell 1, the reaction runs until the cell is dead. What is log <i>Q</i> then? (log is base 10)",
+   "stimulus": "nernst-equation-s1",
+   "why": {
+    "correct": "A dead cell has $E = 0$, and then $Q = K$. $0 = 0.27 - \\frac{0.0592}{2}\\log Q$, so $\\log Q = \\frac{2 \\times 0.27}{0.0592} = 9.1$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        0.27
+       ]
+      },
+      0.05916
+     ]
+    },
+    "prob": false,
+    "tol": 0.12,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.27,
+        0.05916
+       ]
+      },
+      "why": "Two electrons move: multiply 0.27 by 2 before you divide."
+     },
+     {
+      "value": 0,
+      "why": "log <i>Q</i> = 0 is the start, with both at 1 M."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-nernst-equation-4",
+   "unit": "electrochemistry",
+   "topic": "nernst-equation",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Early on, the voltage hardly falls as the cell runs. Why?",
+   "stimulus": "nernst-equation-s1",
+   "options": [
+    "The voltage depends on the log of <i>Q</i>",
+    "The voltage depends on the mass of the metal strips",
+    "The salt bridge puts back the ions that are used up",
+    "The reaction makes as much lead as it uses"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is useful: a battery holds nearly the same voltage until one reactant is almost gone.",
+    "options": [
+     "Right: <i>Q</i> has to change tenfold to move it by 0.03 V.",
+     "Solids do not appear in <i>Q</i>.",
+     "It supplies other ions, such as K<sup>+</sup> and NO<sub>3</sub><sup>−</sup>, not lead.",
+     "It uses Pb<sup>2+</sup> and makes Pb metal."
+    ]
+   }
+  },
+  {
+   "id": "gch-nernst-equation-5",
+   "unit": "electrochemistry",
+   "topic": "nernst-equation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the pH of the rain?",
+   "stimulus": "nernst-equation-s2",
+   "why": {
+    "correct": "$Q = [\\text{H}^+]^2$, so $E = 0.34 - \\frac{0.0592}{2}\\log[\\text{H}^+]^2 = 0.34 + 0.0592\\,\\text{pH}$. Then $\\text{pH} = \\frac{0.672 - 0.34}{0.0592} = 5.61$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        0.672,
+        0.34
+       ]
+      },
+      0.05916
+     ]
+    },
+    "prob": false,
+    "tol": 0.08,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.672,
+        0.05916
+       ]
+      },
+      "why": "Take away the 0.34 V of the copper side first."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          0.672,
+          0.34
+         ]
+        },
+        0.02958
+       ]
+      },
+      "why": "The 2 in the exponent of H<sup>+</sup> cancels the 2 electrons."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-nernst-equation-6",
+   "unit": "electrochemistry",
+   "topic": "nernst-equation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the concentration of H<sup>+</sup> in the pickle juice, in M?",
+   "stimulus": "nernst-equation-s2",
+   "why": {
+    "correct": "$\\text{pH} = \\frac{0.547 - 0.34}{0.0592} = 3.50$. $[\\text{H}^+] = 10^{-3.50} = 3.2 \\times 10^{-4}\\ \\text{M}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      10,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          0.34,
+          0.547
+         ]
+        },
+        0.05916
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "rel": 0.06,
+    "mistakes": [
+     {
+      "value": 3.5,
+      "why": "That is the pH. Raise 10 to the power of −3.50."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-nernst-equation-7",
+   "unit": "electrochemistry",
+   "topic": "nernst-equation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "By how much does the voltage change when the pH of a sample goes up by 1?",
+   "stimulus": "nernst-equation-s2",
+   "options": [
+    "It rises by 0.030 V",
+    "It falls by 0.059 V",
+    "It rises tenfold",
+    "It rises by 0.059 V"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "$E = 0.34 + 0.0592\\,\\text{pH}$ is a straight line.",
+    "options": [
+     "There are 2 electrons but also 2 H<sup>+</sup>, and the two factors cancel.",
+     "Less H<sup>+</sup> is less product, so the voltage goes up.",
+     "H<sup>+</sup> changes tenfold. The voltage depends on its log.",
+     "Right: each unit of pH adds 0.0592 V."
+    ]
+   }
+  },
+  {
+   "id": "gch-nernst-equation-8",
+   "unit": "electrochemistry",
+   "topic": "nernst-equation",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is there any voltage when both sides have the same half-reaction?",
+   "stimulus": "nernst-equation-s3",
+   "options": [
+    "The two concentrations differ",
+    "The two strips differ in mass",
+    "Silver has a potential of +0.80 V",
+    "The salt bridge has its own voltage"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "<i>E</i>°<sub>cell</sub> = 0, so the whole voltage comes from the log term.",
+    "options": [
+     "Right: ions tend to even out, and the electrons have to follow.",
+     "The mass of a solid does not enter <i>Q</i>.",
+     "It has it on both sides, so <i>E</i>°<sub>cell</sub> is 0.",
+     "Its effect is small and not the cause here."
+    ]
+   }
+  },
+  {
+   "id": "gch-nernst-equation-9",
+   "unit": "electrochemistry",
+   "topic": "nernst-equation",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which way does the cell run?",
+   "stimulus": "nernst-equation-s3",
+   "options": [
+    "Silver dissolves on the right and deposits on the left",
+    "Ag<sup>+</sup> ions cross the bridge from right to left",
+    "Silver dissolves on both sides until the strips are gone",
+    "Silver dissolves on the left and deposits on the right"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The dilute side is always the anode when a metal stands in its own ions.",
+    "options": [
+     "That would make the difference larger.",
+     "They do not have to. Electrons cross in the wire, and other ions balance the charge.",
+     "Electrons released on one side have to be used on the other.",
+     "Right: that raises the dilute side and lowers the concentrated one."
+    ]
+   }
+  },
+  {
+   "id": "gch-nernst-equation-10",
+   "unit": "electrochemistry",
+   "topic": "nernst-equation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is [Ag<sup>+</sup>] on the left, in M?",
+   "stimulus": "nernst-equation-s3",
+   "why": {
+    "correct": "$0.178 = 0 - 0.0592\\log\\frac{[\\text{Ag}^+]_{\\text{left}}}{0.100}$. The log is −3.01, so the ratio is 9.8 × 10<sup>−4</sup> and the concentration is 9.8 × 10<sup>−5</sup> M."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.1,
+      {
+       "fn": "pow",
+       "args": [
+        10,
+        {
+         "fn": "div",
+         "args": [
+          -0.178,
+          0.05916
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "rel": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.1,
+        {
+         "fn": "pow",
+         "args": [
+          10,
+          {
+           "fn": "div",
+           "args": [
+            0.178,
+            0.05916
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "The left side is the dilute one. The log of the ratio is negative."
+     },
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        10,
+        {
+         "fn": "div",
+         "args": [
+          -0.178,
+          0.05916
+         ]
+        }
+       ]
+      },
+      "why": "That is the ratio of the two. Multiply by 0.100 M."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-nernst-equation-11",
+   "unit": "electrochemistry",
+   "topic": "nernst-equation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the voltage of a cell when its reaction has reached equilibrium?",
+   "options": [
+    "<i>E</i>°<sub>cell</sub>",
+    "1 V",
+    "Below 0 V, since the reaction reverses",
+    "0 V"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "At equilibrium <i>Q</i> = <i>K</i>, Δ<i>G</i> = 0 and <i>E</i><sub>cell</sub> = 0.",
+    "options": [
+     "That is the voltage when <i>Q</i> is 1.",
+     "No rule gives this value.",
+     "The reaction stops at equilibrium. It does not overshoot.",
+     "Right: there is no push in either direction."
+    ]
+   }
+  },
+  {
+   "id": "gch-nernst-equation-12",
+   "unit": "electrochemistry",
+   "topic": "nernst-equation",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A nerve cell holds 140 mM K<sup>+</sup> inside and 5.0 mM outside, at 37 °C, where <i>R</i><i>T</i>/<i>F</i> is 26.7 mV. The voltage that would balance this difference, inside against outside, is (<i>R</i><i>T</i>/<i>F</i>) ln(outside/inside). Write the setup, then give the number in mV.",
+   "why": {
+    "correct": "$26.7\\ \\text{mV} \\times \\ln\\frac{5.0}{140} = 26.7 \\times (-3.33) = -89\\ \\text{mV}$. The inside is negative, as it is in a real resting nerve cell (about −70 mV)."
+   },
+   "setup": {
+    "answer": "26.7 * ln(5.0 / 140)",
+    "mistakes": [
+     {
+      "expr": "26.7 * ln(140 / 5.0)",
+      "why": "Outside goes on top here. That gives the minus sign of the inside."
+     },
+     {
+      "expr": "26.7 * log(5.0 / 140)",
+      "why": "26.7 mV goes with the natural log."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       26.7,
+       {
+        "fn": "ln",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           5,
+           140
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "mV",
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "gch-nernst-equation-13",
+   "unit": "electrochemistry",
+   "topic": "nernst-equation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "For Zn(s) + Cl<sub>2</sub>(g) → Zn<sup>2+</sup>(aq) + 2Cl<sup>−</sup>(aq), <i>E</i>°<sub>cell</sub> = 2.12 V. What is the voltage at 25 °C with 0.20 M Zn<sup>2+</sup>, 0.40 M Cl<sup>−</sup> and Cl<sub>2</sub> at 0.50 atm?",
+   "why": {
+    "correct": "$Q = \\frac{0.20 \\times 0.40^2}{0.50} = 0.064$. $E = 2.12 - \\frac{0.0592}{2}\\log 0.064 = 2.12 + 0.035 = 2.16\\ \\text{V}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "nernst",
+     "args": [
+      2.12,
+      2,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.2,
+          {
+           "fn": "pow",
+           "args": [
+            0.4,
+            2
+           ]
+          }
+         ]
+        },
+        0.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "V",
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "nernst",
+       "args": [
+        2.12,
+        2,
+        {
+         "fn": "div",
+         "args": [
+          0.5,
+          {
+           "fn": "mul",
+           "args": [
+            0.2,
+            0.16
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "<i>Q</i> is upside down: Zn<sup>2+</sup> and Cl<sup>−</sup> are products."
+     },
+     {
+      "value": 2.12,
+      "why": "That is the standard value. The conditions here are not standard."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-nernst-equation-14",
+   "unit": "electrochemistry",
+   "topic": "nernst-equation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two silver strips are joined as a cell at 25 °C. One stands in 0.100 M Ag<sup>+</sup>. The other stands in 0.050 M NaBr that is saturated with AgBr (solubility product 5.0 × 10<sup>−13</sup>). What does the meter read, in volts?",
+   "why": {
+    "correct": "In the bromide, $[\\text{Ag}^+] = \\frac{5.0 \\times 10^{-13}}{0.050} = 1.0 \\times 10^{-11}\\ \\text{M}$. The ratio is $\\frac{0.100}{1.0 \\times 10^{-11}} = 10^{10}$, so $E = 0.0592 \\times 10 = 0.59\\ \\text{V}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.05916,
+      {
+       "fn": "log10",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          0.1,
+          {
+           "fn": "div",
+           "args": [
+            5e-13,
+            0.05
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "V",
+    "tol": 0.012,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.05916,
+        {
+         "fn": "log10",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            0.1,
+            {
+             "fn": "sqrt",
+             "args": [
+              5e-13
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "The bromide from NaBr holds [Ag<sup>+</sup>] down. It is not the square root of the solubility product here."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-nernst-equation-15",
+   "unit": "electrochemistry",
+   "topic": "nernst-equation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cell with <i>n</i> = 1 and <i>E</i>°<sub>cell</sub> = 0.80 V works at 350 K. (<i>E</i>°<sub>cell</sub> is the value at that temperature.) What is the voltage when <i>Q</i> = 50? Use <i>R</i> = 8.314 J/(mol K) and <i>F</i> = 96,485 C/mol.",
+   "why": {
+    "correct": "$\\frac{RT}{F} = \\frac{8.314 \\times 350}{96485} = 0.0302\\ \\text{V}$. $E = 0.80 - 0.0302 \\times \\ln 50 = 0.80 - 0.118 = 0.68\\ \\text{V}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "nernst",
+     "args": [
+      0.8,
+      1,
+      50,
+      350
+     ]
+    },
+    "prob": false,
+    "unit": "V",
+    "tol": 0.008,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        0.8,
+        0.118
+       ]
+      },
+      "why": "<i>Q</i> is above 1, so the correction lowers the voltage."
+     },
+     {
+      "value": 0.7488,
+      "why": "That uses the natural log factor with the base 10 log. Use ln with <i>R</i><i>T</i>/<i>F</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-nernst-equation-16",
+   "unit": "electrochemistry",
+   "topic": "nernst-equation",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which changes raise the voltage of Cu(s) + 2Ag<sup>+</sup>(aq) → Cu<sup>2+</sup>(aq) + 2Ag(s)? Select all that apply.",
+   "options": [
+    "Adding Na<sub>2</sub>S to the copper side, which precipitates CuS",
+    "Adding more AgNO<sub>3</sub> to the silver side",
+    "Adding NaCl to the silver side",
+    "Adding water to the silver side",
+    "Using a thicker copper strip"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Lower <i>Q</i>, higher voltage.",
+    "options": [
+     "Right: Cu<sup>2+</sup> is a product, and removing it lowers <i>Q</i>.",
+     "Right: Ag<sup>+</sup> is a reactant, so <i>Q</i> falls.",
+     "Not right: AgCl precipitates, and Ag<sup>+</sup> falls, so <i>Q</i> rises.",
+     "Not right: dilution lowers Ag<sup>+</sup>, a reactant.",
+     "Not right: solids are not in <i>Q</i>. The cell lasts longer, at the same voltage."
+    ]
+   }
+  },
+  {
+   "id": "gch-nernst-equation-17",
+   "unit": "electrochemistry",
+   "topic": "nernst-equation",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A cell has <i>E</i>°<sub>cell</sub> = 0.50 V. Complete the statement.",
+   "why": {
+    "correct": "The log term grows until it cancels <i>E</i>°<sub>cell</sub>."
+   },
+   "specific": {
+    "frame": "When <i>Q</i> is above 1, the voltage is ___ 0.50 V. As the cell runs, <i>Q</i> ___. When <i>Q</i> reaches <i>K</i>, the voltage is ___.",
+    "slots": {
+     "a": {
+      "label": "Compared with 0.50 V",
+      "options": [
+       "below",
+       "above"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "log <i>Q</i> is positive, and it is subtracted."
+      }
+     },
+     "b": {
+      "label": "As the cell runs, <i>Q</i>",
+      "options": [
+       "rises",
+       "falls"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Reactants are used up and products form."
+      }
+     },
+     "c": {
+      "label": "Voltage at equilibrium",
+      "options": [
+       "0 V",
+       "0.50 V"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the value at <i>Q</i> = 1."
+      }
+     }
+    },
+    "model": "When <i>Q</i> is above 1, the voltage is below 0.50 V. As the cell runs, <i>Q</i> rises. When <i>Q</i> reaches <i>K</i>, the voltage is 0 V."
+   }
+  }
+ ]
+}

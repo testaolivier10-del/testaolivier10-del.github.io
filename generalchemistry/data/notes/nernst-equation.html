@@ -1,0 +1,59 @@
+<p>Standard conditions are rare. No car battery holds exactly 1 M of everything, and no nerve cell does either. As a cell runs, its concentrations change, and the voltage moves with them. This topic tells you by how much.</p>
+
+<h2>Which way does the voltage move?</h2>
+<p>Look at Cd(s) + Pb<sup>2+</sup>(aq) → Cd<sup>2+</sup>(aq) + Pb(s), with 0.27 V at standard conditions. Dilute the Pb<sup>2+</sup>, and there is less reactant to push. The voltage falls. Remove Cd<sup>2+</sup>, and there is less product to push back. The voltage rises.</p>
+<p>The reaction quotient <i>Q</i> puts both into one number. A larger <i>Q</i> means a lower voltage.</p>
+
+<h2>The Nernst equation</h2>
+<p>You know that $\Delta G = \Delta G° + RT\ln Q$. Replace each Δ<i>G</i> by −<i>nFE</i> and divide by −<i>nF</i>. The result is the <b>Nernst equation</b>:</p>
+<p>$$E = E° - \frac{RT}{nF}\ln Q \qquad \text{at 25 °C:} \qquad E = E° - \frac{0.0592}{n}\log Q$$</p>
+<p>Write <i>Q</i> as in chapter 15: products over reactants, each raised to its coefficient. Leave out solids and pure liquids. Use M for solutions and atm for gases.</p>
+<figure id="fig-line" data-fig="nernst-equation-line"><figcaption>Each tenfold step in <i>Q</i> costs this cell 0.03 V. It takes nine such steps to kill it.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: real concentrations.</b> A cell runs Fe(s) + 2Ag<sup>+</sup>(aq) → Fe<sup>2+</sup>(aq) + 2Ag(s), <i>E</i>°<sub>cell</sub> = 1.25 V, with 0.50 M Fe<sup>2+</sup> and 0.0020 M Ag<sup>+</sup> at 25 °C. What does the meter read?</p>
+<p><b>1. Electrons.</b> <i>n</i> = 2.</p>
+<p><b>2. Quotient.</b> $Q = \frac{[\text{Fe}^{2+}]}{[\text{Ag}^+]^2} = \frac{0.50}{(0.0020)^2} = 1.25 \times 10^{5}$. The coefficient 2 becomes an exponent.</p>
+<p><b>3. Correction.</b> $\frac{0.0592}{2}\log(1.25 \times 10^5) = 0.0296 \times 5.10 = 0.151\ \text{V}$</p>
+<p><b>4. Voltage.</b> $1.25 - 0.15 = 1.10\ \text{V}$. Lower, as expected for so little reactant.</p>
+</div>
+
+<p>Always do the direction check of step 4. If <i>Q</i> is above 1, your answer has to be below <i>E</i>°<sub>cell</sub>. If it is not, you have <i>Q</i> upside down or a sign wrong. This takes two seconds and catches the most common mistakes.</p>
+<p>Notice how small the corrections are. Here a reactant is 500 times more dilute than standard, and the voltage falls by only 12%. For quick estimates, <i>E</i>°<sub>cell</sub> is often good enough. It is not good enough when two half-cells lie close together, because then the correction can change the sign and turn the cell around.</p>
+
+<h2>What a dead battery is</h2>
+<p>As a cell runs, <i>Q</i> grows and the voltage falls. When <i>Q</i> reaches <i>K</i>, the voltage is zero. The reaction is at equilibrium. Nothing is left to push electrons.</p>
+<p>Because of the log, the fall is slow at first. <i>Q</i> must change tenfold for a few hundredths of a volt. Only when a reactant is nearly gone does <i>Q</i> shoot up, and then the voltage drops quickly.</p>
+
+<h2>A cell from one metal</h2>
+<p>Put two silver strips into silver solutions of different strength. The half-reactions are the same, so <i>E</i>°<sub>cell</sub> is zero. Yet a voltage appears. This is a <b>concentration cell</b>.</p>
+<figure id="fig-conc" data-fig="nernst-equation-concentration-cell"><figcaption>The cell runs until both sides are equal. So the dilute side has to make ions: it is the anode.</figcaption></figure>
+<p>$$E = -\frac{0.0592}{n}\log\frac{[\text{ion}]_{\text{dilute}}}{[\text{ion}]_{\text{concentrated}}}$$</p>
+<p>Your nerves use the same idea. A cell membrane keeps K<sup>+</sup> at about 140 mM inside and 5 mM outside. That difference alone is worth about 0.09 V.</p>
+
+<h2>Voltage as a measuring tool</h2>
+<p>Turn the equation around and a voltmeter measures concentration. If H<sup>+</sup> is the only thing that changes, the voltage is a straight line in pH, 0.0592 V for each unit. A <b>pH electrode</b> works this way, with a thin glass wall that responds to H<sup>+</sup>.</p>
+<div class="worked">
+<p><b>Worked problem: a trace of copper.</b> Tin (1.0 M Sn<sup>2+</sup>) is the anode and a copper strip in a water sample is the cathode. <i>E</i>°<sub>cell</sub> is 0.48 V and the meter reads 0.31 V. How much Cu<sup>2+</sup> is in the water?</p>
+<p><b>1. Equation.</b> $0.31 = 0.48 - \frac{0.0592}{2}\log\frac{1.0}{[\text{Cu}^{2+}]}$</p>
+<p><b>2. Solve for the log.</b> $\log\frac{1.0}{[\text{Cu}^{2+}]} = \frac{0.17}{0.0296} = 5.74$</p>
+<p><b>3. Undo the log.</b> $[\text{Cu}^{2+}] = 10^{-5.74} = 1.8 \times 10^{-6}\ \text{M}$</p>
+<p><b>4. Think.</b> That is about 0.1 mg in a liter. Few simple methods can see so little.</p>
+</div>
+<table class="compare">
+<thead><tr><th><i>Q</i></th><th>log <i>Q</i></th><th>Voltage</th></tr></thead>
+<tbody>
+<tr><th>Below 1</th><td>Negative</td><td>Above <i>E</i>°<sub>cell</sub></td></tr>
+<tr><th>1</th><td>0</td><td><i>E</i>°<sub>cell</sub></td></tr>
+<tr><th>Between 1 and <i>K</i></th><td>Positive</td><td>Below <i>E</i>°<sub>cell</sub></td></tr>
+<tr><th><i>K</i></th><td>log <i>K</i></td><td>0</td></tr>
+</tbody>
+</table>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Writing <i>Q</i> for one half only.</b> Use the overall equation.</li>
+<li><b>Forgetting exponents.</b> 2Ag<sup>+</sup> gives [Ag<sup>+</sup>] squared.</li>
+<li><b>Taking <i>n</i> as the sum of both halves.</b> The two electrons that leave are the two that arrive: <i>n</i> = 2.</li>
+<li><b>Using 0.0592 away from 25 °C.</b> In a warm body, use <i>R</i><i>T</i>/<i>F</i> with 310 K.</li>
+<li><b>Saying that <i>E</i>° changes.</b> <i>E</i>° is fixed at a given temperature. <i>E</i> changes.</li>
+</ul>

@@ -1,0 +1,68 @@
+{
+ "topic": "nernst-equation",
+ "hook": "A phone does not lose its voltage evenly. It holds nearly steady for hours and then drops off a cliff. One log in one equation explains the shape of that curve.",
+ "prereq": [
+  {
+   "q": "For Cd + Pb<sup>2+</sup> → Cd<sup>2+</sup> + Pb, what is <i>Q</i>?",
+   "options": [
+    "[Cd<sup>2+</sup>]/[Pb<sup>2+</sup>]",
+    "[Pb<sup>2+</sup>]/[Cd<sup>2+</sup>]",
+    "[Cd][Pb<sup>2+</sup>]"
+   ],
+   "correct": 0,
+   "why": "Products over reactants, and solids are left out.",
+   "review": "reaction-quotient"
+  },
+  {
+   "q": "How are Δ<i>G</i> and Δ<i>G</i>° related?",
+   "options": [
+    "Δ<i>G</i> = Δ<i>G</i>° + <i>R</i><i>T</i> ln <i>Q</i>",
+    "Δ<i>G</i> = Δ<i>G</i>° × <i>Q</i>",
+    "They are always equal"
+   ],
+   "correct": 0,
+   "why": "Δ<i>G</i> applies to the real conditions, Δ<i>G</i>° to standard ones.",
+   "review": "free-energy-equilibrium"
+  }
+ ],
+ "figure": {
+  "figure": "nernst-equation-line",
+  "caption": "A straight line on a log scale. The cell is dead where it reaches zero."
+ },
+ "chain": [
+  {
+   "cause": "The cell runs",
+   "effect": "reactants fall, products rise, and <i>Q</i> grows"
+  },
+  {
+   "cause": "The term with log <i>Q</i> grows",
+   "effect": "it takes more and more off <i>E</i>°<sub>cell</sub>"
+  },
+  {
+   "cause": "<i>Q</i> reaches <i>K</i>",
+   "effect": "the voltage is zero and the cell is dead"
+  }
+ ],
+ "ideas": [
+  "<i>E</i> = <i>E</i>° − (0.0592/<i>n</i>) log <i>Q</i> at 25 °C.",
+  "<i>Q</i> < 1: above <i>E</i>°. <i>Q</i> = 1: equal to <i>E</i>°. <i>Q</i> > 1: below <i>E</i>°.",
+  "Solids stay out of <i>Q</i>. Gases go in as pressures in atm.",
+  "Concentration cell: <i>E</i>°<sub>cell</sub> = 0, and the dilute side is the anode.",
+  "A pH meter is this equation in a box: 0.0592 V for each unit of pH."
+ ],
+ "misconception": {
+  "wrong": "A dead battery is at standard conditions.",
+  "right": "Standard conditions mean <i>Q</i> = 1. A dead battery is at equilibrium: <i>Q</i> = <i>K</i>, and the voltage is 0."
+ },
+ "check": [
+  "gch-nernst-equation-1",
+  "gch-nernst-equation-2",
+  "gch-nernst-equation-3",
+  "gch-nernst-equation-5",
+  "gch-nernst-equation-8",
+  "gch-nernst-equation-10",
+  "gch-nernst-equation-11",
+  "gch-nernst-equation-12"
+ ],
+ "summary": "The Nernst equation corrects the voltage for real concentrations. More product or less reactant lowers it. At equilibrium it is zero. The same equation runs pH meters and describes nerve cells."
+}
