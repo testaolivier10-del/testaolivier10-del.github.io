@@ -1,0 +1,54 @@
+<p>An X-ray tube is a simple device. A hot wire gives off electrons. A high voltage, perhaps 70 kV, pulls them across a vacuum into a block of metal. The electrons stop within a fraction of a millimeter. About 99% of their energy becomes heat. The rest comes out as X-rays.</p>
+
+<h2>Two kinds of X-rays from one tube</h2>
+<figure id="fig-spectrum" data-fig="compton-xrays-spectrum"><figcaption>A model of the spectrum from a tube with a molybdenum target, as used for some breast X-rays.</figcaption></figure>
+<p><b>The smooth part.</b> An electron that passes close to a nucleus is bent and slowed, and it gives off a photon. This is <b>bremsstrahlung</b>, “braking radiation”. The photon can take any share of the electron’s energy, up to all of it. The electron has the energy <i>eV</i>, so the shortest wavelength is</p>
+<p>$$\lambda_{\text{min}} = \frac{hc}{eV}$$</p>
+<p><b>The sharp lines.</b> Some electrons knock an innermost electron out of an atom of the metal. An electron from farther out drops into the gap, and the atom gives off the difference in energy as one photon. These differences are fixed for each element. So the <b>characteristic X-rays</b> are like a fingerprint: 17.5 keV means molybdenum. A lab can learn from them which elements a paint or a coin contains.</p>
+<div class="worked">
+<p><b>Worked problem: the setting for a knee.</b> A tube with a tungsten target runs at 62 kV. (a) What is the shortest wavelength? (b) Do the lines of tungsten appear? An innermost electron of tungsten takes 69.5 keV to remove.</p>
+<p><b>(a)</b> Each electron has 62 keV. $\lambda_{\text{min}} = \frac{1240\ \text{eV·nm}}{62{,}000\ \text{eV}} = 0.020\ \text{nm} = 20\ \text{pm}$.</p>
+<p><b>(b)</b> No. 62 keV is less than 69.5 keV, so no innermost electron is knocked out. All of the X-rays from near the nucleus are bremsstrahlung.</p>
+</div>
+
+<h2>Light can push</h2>
+<p>For anything without mass, relativity gives $E = pc$. So the <b>photon momentum</b> is</p>
+<p>$$p = \frac{E}{c} = \frac{h}{\lambda}$$</p>
+<p>It is tiny for visible light. Sunlight on your open hand pushes with less than a ten millionth of a newton. Still, it helps push the dust of a comet into a tail, and spacecraft have sailed on it.</p>
+
+<h2>Photons bounce like balls</h2>
+<p>In 1923 Arthur Compton scattered X-rays from graphite. Some came out with a <i>longer</i> wavelength than they went in with. A wave that shakes an electron should come out with the same frequency. Compton treated it as a collision between one photon and one electron, with energy and momentum conserved. This is <b>Compton scattering</b>.</p>
+<figure id="fig-scatter" data-fig="compton-xrays-scatter"><figcaption>The upward momentum of the photon and the downward momentum of the electron cancel.</figcaption></figure>
+<p>The two laws of conservation lead to</p>
+<p>$$\Delta\lambda = \frac{h}{m_e c}(1 - \cos\theta) \qquad \frac{h}{m_e c} = 2.43\ \text{pm}$$</p>
+<p>θ is the angle by which the photon turns. The shift is zero straight ahead and largest, 4.86 pm, when the photon bounces straight back. It does not depend on the wavelength. For visible light a few picometers are nothing. For X-rays they matter.</p>
+<div class="worked">
+<p><b>Worked problem: check the figure.</b> A photon of 100 keV scatters by 90°. Find its new energy and what the electron gets.</p>
+<p><b>1. Wavelength before.</b> $\lambda = \frac{1240\ \text{eV·nm}}{100{,}000\ \text{eV}} = 0.0124\ \text{nm} = 12.4\ \text{pm}$.</p>
+<p><b>2. Shift.</b> $\Delta\lambda = (2.43\ \text{pm})(1 - \cos 90°) = 2.43\ \text{pm}$. The new wavelength is 14.8 pm.</p>
+<p><b>3. Energy after.</b> $\frac{1240\ \text{eV·nm}}{0.01483\ \text{nm}} = 83{,}600\ \text{eV}$, or 84 keV.</p>
+<p><b>4. Electron.</b> $100 - 84 = 16\ \text{keV}$.</p>
+</div>
+
+<p>The electron that was hit flies off with real energy, 16 keV in this case. In tissue it tears electrons off hundreds of molecules before it stops. Most of the harm that X-rays do to cells comes from such electrons.</p>
+
+<h2>What an X-ray picture shows</h2>
+<p>In the body a photon can be absorbed by an atom, as in the photoelectric effect. It can scatter from an electron. Or it can pass straight through. The picture is made by those that pass. The <b>half-value layer</b> is the thickness that lets half of them through. Two layers leave a quarter, three an eighth.</p>
+<p>Atoms with many electrons absorb far better. Bone has calcium and phosphorus, and soft tissue is mostly water. So fewer photons reach the detector behind bone. Iodine and barium, with even more electrons, are given to patients to make vessels or the gut stand out.</p>
+<table class="compare">
+<thead><tr><th>In the body</th><th>What happens to the photon</th><th>Effect on the picture</th></tr></thead>
+<tbody>
+<tr><td>Absorbed</td><td>Gone. An electron gets the energy.</td><td>Gives contrast: bone against tissue</td></tr>
+<tr><td>Compton scattering</td><td>Turns aside with less energy</td><td>Lands in the wrong place and adds fog</td></tr>
+<tr><td>Passes through</td><td>Unchanged</td><td>Darkens the detector</td></tr>
+</tbody>
+</table>
+<p>Higher voltage gives photons that go deeper, with less contrast. A chest takes more than 100 kV, a hand about 50 kV.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Moving the lines with the voltage.</b> They belong to the element. The voltage sets just the upper end.</li>
+<li><b>Mixing nm and pm.</b> 1 nm = 1000 pm. Use nm with 1240.</li>
+<li><b>Changing the shift into an energy.</b> Find the energy before and after, and subtract.</li>
+<li><b>Leaving out the 2 for a mirror.</b> Light that bounces back changes its momentum by 2<i>p</i>.</li>
+</ul>
