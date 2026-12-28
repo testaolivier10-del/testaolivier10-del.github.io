@@ -668,7 +668,7 @@
     },
     "prob": false,
     "unit": "mm",
-    "tol": 0.025,
+    "tol": 0.06,
     "askUnit": false,
     "mistakes": [
      {
@@ -677,27 +677,31 @@
        "args": [
         120,
         {
-         "fn": "sub",
+         "fn": "tan",
          "args": [
           {
            "fn": "mul",
            "args": [
-            5.77e-07,
-            300000.0
-           ]
-          },
-          {
-           "fn": "mul",
-           "args": [
-            5.42e-07,
-            300000.0
+            {
+             "fn": "asin",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                3.5e-08,
+                300000.0
+               ]
+              }
+             ]
+            },
+            2
            ]
           }
          ]
         }
        ]
       },
-      "why": "That uses the sine for the place on the detector. On a flat detector the place goes with the tangent of the angle."
+      "why": "Find the place of each band first, then subtract."
      }
     ]
    }

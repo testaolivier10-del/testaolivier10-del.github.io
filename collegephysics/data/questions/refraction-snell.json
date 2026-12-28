@@ -567,14 +567,13 @@
     "mistakes": [
      {
       "from": {
-       "fn": "sub",
+       "fn": "asin",
        "args": [
-        90,
         {
-         "fn": "asin",
+         "fn": "div",
          "args": [
           {
-           "fn": "div",
+           "fn": "mul",
            "args": [
             {
              "fn": "sin",
@@ -584,12 +583,13 @@
             },
             1.333
            ]
-          }
+          },
+          2
          ]
         }
        ]
       },
-      "why": "That is the angle from the surface of the water. The question asks for the angle from the normal."
+      "why": "Divide the sine by 1.333. The angle in water is the smaller one."
      },
      {
       "from": {

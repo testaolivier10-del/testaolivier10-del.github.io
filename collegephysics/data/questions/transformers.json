@@ -607,9 +607,9 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "An old plug-in transformer for a radio delivers 6.0 W and is 75% efficient. How much power does it turn into heat, in watts?",
+   "q": "A transformer in a substation delivers 5.00 MW and is 99.2% efficient. How much power does it turn into heat, in kW?",
    "why": {
-    "correct": "It takes in $\\frac{6.0\\ \\text{W}}{0.75} = 8.0$ W. The difference, 2.0 W, becomes heat, so it feels warm. Large transformers waste a much smaller share."
+    "correct": "It takes in $\\frac{5.00\\ \\text{MW}}{0.992} = 5.04$ MW. The difference, 0.040 MW or 40 kW, becomes heat. That is why such transformers have cooling fins."
    },
    "numeric": {
     "from": {
@@ -618,40 +618,27 @@
       {
        "fn": "div",
        "args": [
-        6.0,
-        0.75
+        5000.0,
+        0.992
        ]
       },
-      6.0
+      5000.0
      ]
     },
     "prob": false,
-    "unit": "W",
-    "units": [
-     "watts"
-    ],
+    "unit": "kW",
+    "tol": 1,
     "askUnit": false,
-    "rel": 0.02,
     "mistakes": [
      {
       "from": {
        "fn": "mul",
        "args": [
-        6.0,
-        0.25
+        5000.0,
+        0.992
        ]
       },
-      "why": "That is 25% of the <i>output</i>. The 25% is lost from the input, so find the input first."
-     },
-     {
-      "from": {
-       "fn": "div",
-       "args": [
-        6.0,
-        0.75
-       ]
-      },
-      "why": "That is the input. Subtract the 6.0 W that it delivers."
+      "why": "That is 99.2% of the output. Find the input first, then subtract the output."
      }
     ]
    }
