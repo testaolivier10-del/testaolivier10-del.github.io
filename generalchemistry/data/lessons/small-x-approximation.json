@@ -1,0 +1,72 @@
+{
+ "topic": "small-x-approximation",
+ "hook": "What is a million dollars minus three? For most purposes, still a million. That one idea turns a quadratic equation into a square root you can do in your head.",
+ "prereq": [
+  {
+   "q": "What do you write in the last row for a reactant that starts at 0.50 M and falls by <i>x</i>?",
+   "options": [
+    "0.50 − <i>x</i>",
+    "0.50 + <i>x</i>",
+    "0.50@x"
+   ],
+   "correct": 0,
+   "why": "Initial plus change.",
+   "review": "ice-tables"
+  },
+  {
+   "q": "<i>K</i> is 10<sup>−8</sup>. What does the equilibrium mixture hold?",
+   "options": [
+    "Almost only reactants",
+    "Almost only products",
+    "About half of each"
+   ],
+   "correct": 0,
+   "why": "A small constant means little product.",
+   "review": "equilibrium-constant"
+  }
+ ],
+ "figure": {
+  "figure": "small-x-approximation-share",
+  "caption": "On the left the orange part is a hairline. Taking it away changes nothing you could measure."
+ },
+ "chain": [
+  {
+   "cause": "<i>K</i> is small",
+   "effect": "little of the reactant is used up"
+  },
+  {
+   "cause": "<i>x</i> is tiny next to the starting amount",
+   "effect": "0.50 − <i>x</i> is still 0.50"
+  },
+  {
+   "cause": "The equation loses its middle term",
+   "effect": "one square root solves it"
+  },
+  {
+   "cause": "You made an assumption",
+   "effect": "check it: <i>x</i> should be at most 5% of the start"
+  }
+ ],
+ "ideas": [
+  "<b>When:</b> <i>K</i> is small and the start is not. Starting concentration ÷ <i>K</i> above about 400.",
+  "<b>What:</b> replace [A]<sub>0</sub> − <i>x</i> with [A]<sub>0</sub>.",
+  "<b>Never drop</b> an <i>x</i> that stands alone or is multiplied.",
+  "<b>Check:</b> <i>x</i> ÷ [A]<sub>0</sub> × 100 is at most 5%.",
+  "<b>If it fails:</b> quadratic formula, or successive approximation."
+ ],
+ "misconception": {
+  "wrong": "Small x means that x is zero.",
+  "right": "If x were zero there would be no product. It is only small next to the number it is taken from. You still solve for it."
+ },
+ "check": [
+  "gch-small-x-approximation-1",
+  "gch-small-x-approximation-2",
+  "gch-small-x-approximation-3",
+  "gch-small-x-approximation-4",
+  "gch-small-x-approximation-6",
+  "gch-small-x-approximation-9",
+  "gch-small-x-approximation-12",
+  "gch-small-x-approximation-15"
+ ],
+ "summary": "When K is small, hardly any reactant is used up. Leave x out where it is subtracted from a much larger number, take the square root, and check with the 5% rule. If x turns out larger than 5%, go back to the full equation."
+}

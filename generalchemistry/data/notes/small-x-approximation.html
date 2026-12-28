@@ -1,0 +1,75 @@
+<p>Many equilibrium constants are tiny: 10<sup>−5</sup>, 10<sup>−10</sup> or less. For those reactions you rarely need the quadratic formula. A short check tells you when you can skip it.</p>
+
+<h2>The idea</h2>
+
+<p>Take A ⇌ B + C with <i>K</i><sub>c</sub> = 3.75 × 10<sup>−5</sup>, starting with 1.00 M A. The ICE table gives</p>
+
+<p>$$\frac{x^2}{1.00 - x} = 3.75 \times 10^{-5}$$</p>
+
+<p><i>K</i> is small, so <i>x</i> is small. Then 1.00 − <i>x</i> is very nearly 1.00. Leave the <i>x</i> out there:</p>
+
+<p>$$\frac{x^2}{1.00} = 3.75 \times 10^{-5} \qquad x = 6.12 \times 10^{-3}$$</p>
+
+<p>Is that good enough? 1.00 − 0.006 = 0.994. We called that 1.00, and the error is less than 1%.</p>
+
+<figure id="fig-ll-x-approximation-share" data-fig="small-x-approximation-share"><figcaption>The same start, two constants. On the left you can ignore what has reacted. On the right you cannot.</figcaption></figure>
+
+<p>This is the <b>small x approximation</b>. You drop <i>x</i> only where it is added to or taken from a much larger number. The other <i>x</i>, the one on top, stays. It is what you are looking for.</p>
+
+<h2>Always check: the 5% rule</h2>
+
+<p>You assumed that <i>x</i> is small. Now test it. Divide <i>x</i> by the starting amount it was taken from. If the result is at most 5%, keep the answer. This is the <b>5% rule</b>. Here 0.00612/1.00 is 0.6%, which passes easily.</p>
+
+<div class="worked">
+<p><b>Worked problem: a passing case.</b> A gas D breaks up by D ⇌ E + G with <i>K</i><sub>c</sub> = 5.0 × 10<sup>−9</sup>. [D] starts at 0.080 M. Find [E].</p>
+<p><b>1. Last row.</b> 0.080 − <i>x</i>, <i>x</i> and <i>x</i></p>
+<p><b>2. Drop <i>x</i>.</b> <i>x</i><sup>2</sup>/0.080 = 5.0 × 10<sup>−9</sup></p>
+<p><b>3. Solve.</b> $x = \sqrt{5.0 \times 10^{-9} \times 0.080} = 2.0 \times 10^{-5}$ M</p>
+<p><b>4. Check.</b> $\frac{2.0 \times 10^{-5}}{0.080} \times 100 = 0.025 \%$. Safe.</p>
+</div>
+
+<h2>Knowing before you start</h2>
+
+<p>You can often tell in advance. Divide the starting concentration by <i>K</i>. If the result is above about 400, the check will pass for a reaction like A ⇌ B + C.</p>
+
+<figure id="fig-ll-x-approximation-error" data-fig="small-x-approximation-error"><figcaption>The curve is the error in <i>x</i> from the shortcut. It fades as the start gets larger compared with <i>K</i>.</figcaption></figure>
+
+<p>Notice that it is not enough for <i>K</i> to be small. The start has to be large compared with it. A very dilute mixture reacts to a larger share.</p>
+
+<h2>When the check fails</h2>
+
+<div class="worked">
+<p><b>Worked problem: a failing case.</b> A ⇌ B + C has <i>K</i><sub>c</sub> = 1.5 × 10<sup>−3</sup>, and [A] starts at 0.050 M. Find <i>x</i>.</p>
+<p><b>1. Shortcut.</b> $x = \sqrt{1.5 \times 10^{-3} \times 0.050} = 8.66 \times 10^{-3}$ M</p>
+<p><b>2. Check.</b> $\frac{8.66 \times 10^{-3}}{0.050} \times 100 = 17.3 \%$. This fails.</p>
+<p><b>3. Quadratic.</b> <i>x</i><sup>2</sup> + 1.5 × 10<sup>−3</sup><i>x</i> − 7.5 × 10<sup>−5</sup> = 0</p>
+<p><b>4. Better answer.</b> $x = \frac{-1.5 \times 10^{-3} + \sqrt{(1.5 \times 10^{-3})^{2} + 4 \times 7.5 \times 10^{-5}}}{2} = 7.94 \times 10^{-3}$ M</p>
+</div>
+
+<p>There is another way, called <b>successive approximation</b>. Put the first <i>x</i> back into the place where you dropped it, and solve again:</p>
+
+<table class="compare">
+<thead><tr><th>Round</th><th>[A] used</th><th>New <i>x</i></th></tr></thead>
+<tbody>
+<tr><th>1</th><td>0.0500</td><td>0.00866</td></tr>
+<tr><th>2</th><td>0.0500 − 0.00866 = 0.0413</td><td>0.00787</td></tr>
+<tr><th>3</th><td>0.0500 − 0.00787 = 0.0421</td><td>0.00795</td></tr>
+<tr><th>4</th><td>0.0500 − 0.00795 = 0.0420</td><td>0.00794</td></tr>
+</tbody>
+</table>
+
+<p>After a few rounds <i>x</i> stops changing. That is the exact answer, with no formula to remember. It also works for equations with <i>x</i><sup>3</sup> or higher powers, where there is no handy formula.</p>
+
+<h2>Coefficients still count</h2>
+
+<p>The shortcut does not change the ICE table. For A ⇌ 2 B the top is (2@x)<sup>2</sup> = 4@x<sup>2</sup>. For 2 A ⇌ 2 B + C it is (2@x)<sup>2</sup><i>x</i> = 4@x<sup>3</sup>, and you need a cube root. If some product is there at the start, you may drop <i>x</i> beside that number as well.</p>
+
+<h2>Slips to watch for</h2>
+
+<ul>
+<li><b>Skipping the check.</b> An unchecked shortcut is a guess.</li>
+<li><b>Dropping every <i>x</i>.</b> Keep the ones that are multiplied or squared.</li>
+<li><b>Checking against the wrong number.</b> Compare <i>x</i> with the amount it was taken from. If there are two reactants, use the smaller one.</li>
+<li><b>Using the shortcut when <i>K</i> is large.</b> If most of the reactant is used up, <i>x</i> is not small.</li>
+<li><b>Comparing 2@x with the start</b> when the reactant falls by <i>x</i>.</li>
+</ul>
