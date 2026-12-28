@@ -1,0 +1,1102 @@
+{
+ "stimuli": {
+  "ac-circuits-s1": {
+   "kind": "quantitative",
+   "title": "Measuring body water",
+   "text": "To estimate the water in a body, a device sends a weak, harmless alternating current of 0.80 mA (rms) and 50 kHz from hand to foot and measures the voltage. Salty water acts as a resistance. Cell membranes act as capacitors. For one patient the body behaves like a resistance and a capacitance in series.",
+   "invented": true,
+   "table": {
+    "caption": "Measuring body water (invented data for practice)",
+    "cols": [
+     "Quantity at 50 kHz",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Resistance",
+      "497 Ω"
+     ],
+     [
+      "Capacitive reactance",
+      "57 Ω"
+     ]
+    ]
+   }
+  },
+  "ac-circuits-s2": {
+   "kind": "quantitative",
+   "title": "A resistor, a coil and a capacitor",
+   "text": "A resistance of 40 Ω, an inductance of 0.20 H and a capacitance of 20 μF are in series on an adjustable AC supply of 120 V (rms). The graph shows the current at each frequency.",
+   "invented": true,
+   "figure": "ac-circuits-resonance"
+  }
+ },
+ "items": [
+  {
+   "id": "cph-ac-circuits-1",
+   "unit": "induction-ac",
+   "topic": "ac-circuits",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "An outlet is marked 120 V. What does this number mean for its alternating voltage?",
+   "options": [
+    "It is the peak value: the voltage swings between 120 V and −120 V",
+    "It is the rms value: it heats a resistor like steady 120 V",
+    "It is the average value of the voltage over one cycle",
+    "It is the lowest value that the voltage reaches"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "AC voltages and currents are given as rms values unless someone says \"peak\".",
+    "options": [
+     "The peak is √2 times as large, 170 V.",
+     "Right: the peak is higher, about 170 V.",
+     "The average over a cycle is zero. It is positive as long as it is negative.",
+     "The voltage passes through zero 120 times each second."
+    ]
+   }
+  },
+  {
+   "id": "cph-ac-circuits-2",
+   "unit": "induction-ac",
+   "topic": "ac-circuits",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What rms voltage does the device measure, in volts?",
+   "stimulus": "ac-circuits-s1",
+   "why": {
+    "correct": "$Z = \\sqrt{(497\\ \\Omega)^2 + (57\\ \\Omega)^2} = 500$ Ω. $V = IZ = (0.80 \\times 10^{-3}\\ \\text{A})(500\\ \\Omega) = 0.40$ V."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.0008,
+      {
+       "fn": "hyp",
+       "args": [
+        497,
+        57
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "V",
+    "units": [
+     "volts"
+    ],
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.0008,
+        {
+         "fn": "add",
+         "args": [
+          497,
+          57
+         ]
+        }
+       ]
+      },
+      "why": "The two voltages do not peak together. Combine <i>R</i> and <i>X</i> as the sides of a right triangle."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-ac-circuits-3",
+   "unit": "induction-ac",
+   "topic": "ac-circuits",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the size of the phase angle between voltage and current, in degrees?",
+   "stimulus": "ac-circuits-s1",
+   "why": {
+    "correct": "$\\tan\\varphi = \\frac{X_C}{R} = \\frac{57}{497} = 0.115$, so $\\varphi = 6.5^{\\circ}$. The current is a little ahead of the voltage. Doctors use this angle as a sign of how healthy the cell membranes are."
+   },
+   "numeric": {
+    "from": {
+     "fn": "atan",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        57,
+        497
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "atan",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          497,
+          57
+         ]
+        }
+       ]
+      },
+      "why": "The reactance is the side opposite the angle, so it goes on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-ac-circuits-4",
+   "unit": "induction-ac",
+   "topic": "ac-circuits",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What capacitance, in nF, has a reactance of 57 Ω at 50 kHz?",
+   "stimulus": "ac-circuits-s1",
+   "why": {
+    "correct": "$X_C = \\frac{1}{2\\pi fC}$, so $C = \\frac{1}{2\\pi fX_C} = \\frac{1}{2\\pi(50 \\times 10^3\\ \\text{Hz})(57\\ \\Omega)} = 5.6 \\times 10^{-8}$ F, or 56 nF."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1000000000.0,
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            3.141592653589793
+           ]
+          },
+          50000.0
+         ]
+        },
+        57
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "nF",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1000000000.0,
+        {
+         "fn": "mul",
+         "args": [
+          50000.0,
+          57
+         ]
+        }
+       ]
+      },
+      "why": "The 2π is missing. A reactance uses 2π<i>f</i>, not <i>f</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-ac-circuits-5",
+   "unit": "induction-ac",
+   "topic": "ac-circuits",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At 1 kHz instead of 50 kHz, almost all the current stays in the fluid outside the cells. Why?",
+   "stimulus": "ac-circuits-s1",
+   "options": [
+    "At a low frequency the membranes have a large capacitance",
+    "At a low frequency the membranes have a large reactance",
+    "At a low frequency the fluid in the cells has no ions",
+    "At a low frequency the fluid outside loses its resistance"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "So two frequencies can tell the water inside the cells from the water outside.",
+    "options": [
+     "The capacitance stays about the same. The reactance changes.",
+     "Right: a capacitor nearly blocks slow alternation, so the current goes around the cells.",
+     "The ions are there at any frequency.",
+     "Its resistance hardly depends on the frequency."
+    ]
+   }
+  },
+  {
+   "id": "cph-ac-circuits-6",
+   "unit": "induction-ac",
+   "topic": "ac-circuits",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the capacitive reactance at 60 Hz, in Ω?",
+   "stimulus": "ac-circuits-s2",
+   "why": {
+    "correct": "$X_C = \\frac{1}{2\\pi fC} = \\frac{1}{2\\pi(60\\ \\text{Hz})(20 \\times 10^{-6}\\ \\text{F})} = 130$ Ω."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            3.141592653589793
+           ]
+          },
+          60
+         ]
+        },
+        2e-05
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.025,
+    "unit": "Ω",
+    "units": [
+     "ohm",
+     "ohms"
+    ],
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            3.141592653589793
+           ]
+          },
+          60
+         ]
+        },
+        2e-05
+       ]
+      },
+      "why": "Turn it over: the reactance of a capacitor is 1/(2π<i>fC</i>)."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        {
+         "fn": "mul",
+         "args": [
+          60,
+          2e-05
+         ]
+        }
+       ]
+      },
+      "why": "The 2π is missing. A reactance uses 2π<i>f</i>, not <i>f</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-ac-circuits-7",
+   "unit": "induction-ac",
+   "topic": "ac-circuits",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the impedance of the circuit at 60 Hz, in Ω?",
+   "stimulus": "ac-circuits-s2",
+   "why": {
+    "correct": "$X_L = 2\\pi(60\\ \\text{Hz})(0.20\\ \\text{H}) = 75$ Ω and $X_C = 133$ Ω. $Z = \\sqrt{(40)^2 + (75 - 133)^2} = 70$ Ω."
+   },
+   "numeric": {
+    "from": {
+     "fn": "impedance",
+     "args": [
+      40,
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            3.141592653589793
+           ]
+          },
+          60
+         ]
+        },
+        0.2
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        1,
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              2,
+              3.141592653589793
+             ]
+            },
+            60
+           ]
+          },
+          2e-05
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.025,
+    "unit": "Ω",
+    "units": [
+     "ohm",
+     "ohms"
+    ],
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          40,
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                2,
+                3.141592653589793
+               ]
+              },
+              60
+             ]
+            },
+            0.2
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          1,
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                2,
+                3.141592653589793
+               ]
+              },
+              60
+             ]
+            },
+            2e-05
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "They do not simply add. The reactances work against each other, and the rest is at right angles to <i>R</i>."
+     },
+     {
+      "from": {
+       "fn": "hyp",
+       "args": [
+        40,
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                2,
+                3.141592653589793
+               ]
+              },
+              60
+             ]
+            },
+            0.2
+           ]
+          },
+          {
+           "fn": "div",
+           "args": [
+            1,
+            {
+             "fn": "mul",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                {
+                 "fn": "mul",
+                 "args": [
+                  2,
+                  3.141592653589793
+                 ]
+                },
+                60
+               ]
+              },
+              2e-05
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Subtract the two reactances. They are half a cycle apart."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-ac-circuits-8",
+   "unit": "induction-ac",
+   "topic": "ac-circuits",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What average power does the circuit use at 60 Hz, in watts?",
+   "stimulus": "ac-circuits-s2",
+   "why": {
+    "correct": "$I = \\frac{120\\ \\text{V}}{69.8\\ \\Omega} = 1.72$ A. Just the resistance turns energy into heat: $P = I^2R = (1.72\\ \\text{A})^2(40\\ \\Omega) = 120$ W."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      40,
+      {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          120,
+          {
+           "fn": "impedance",
+           "args": [
+            40,
+            {
+             "fn": "mul",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                {
+                 "fn": "mul",
+                 "args": [
+                  2,
+                  3.141592653589793
+                 ]
+                },
+                60
+               ]
+              },
+              0.2
+             ]
+            },
+            {
+             "fn": "div",
+             "args": [
+              1,
+              {
+               "fn": "mul",
+               "args": [
+                {
+                 "fn": "mul",
+                 "args": [
+                  {
+                   "fn": "mul",
+                   "args": [
+                    2,
+                    3.141592653589793
+                   ]
+                  },
+                  60
+                 ]
+                },
+                2e-05
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.04,
+    "unit": "W",
+    "units": [
+     "watts"
+    ],
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          120,
+          120
+         ]
+        },
+        {
+         "fn": "impedance",
+         "args": [
+          40,
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                2,
+                3.141592653589793
+               ]
+              },
+              60
+             ]
+            },
+            0.2
+           ]
+          },
+          {
+           "fn": "div",
+           "args": [
+            1,
+            {
+             "fn": "mul",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                {
+                 "fn": "mul",
+                 "args": [
+                  2,
+                  3.141592653589793
+                 ]
+                },
+                60
+               ]
+              },
+              2e-05
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is <i>IV</i>. Multiply by the power factor, <i>R</i>/<i>Z</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-ac-circuits-9",
+   "unit": "induction-ac",
+   "topic": "ac-circuits",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At what frequency is the current largest, in Hz? Calculate it.",
+   "stimulus": "ac-circuits-s2",
+   "why": {
+    "correct": "The reactances cancel at $f_0 = \\frac{1}{2\\pi\\sqrt{LC}} = \\frac{1}{2\\pi\\sqrt{(0.20\\ \\text{H})(20 \\times 10^{-6}\\ \\text{F})}} = 80$ Hz, which fits the graph."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          3.141592653589793
+         ]
+        },
+        {
+         "fn": "sqrt",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.2,
+            2e-05
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "Hz",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        {
+         "fn": "sqrt",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.2,
+            2e-05
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is the angular frequency. Divide by 2π."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-ac-circuits-10",
+   "unit": "induction-ac",
+   "topic": "ac-circuits",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A resistor of 80 Ω replaces the 40 Ω. How does the peak of the graph change?",
+   "stimulus": "ac-circuits-s2",
+   "options": [
+    "Half as high, at twice the frequency",
+    "Half as high, at the same frequency",
+    "Twice as high, at the same frequency",
+    "The same height, at a lower frequency"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A small resistance gives a tall, sharp peak. A large one gives a low, broad one.",
+    "options": [
+     "The frequency of the peak depends on <i>L</i> and <i>C</i> alone.",
+     "Right: at the peak <i>I</i> = <i>V</i>/<i>R</i>, and <i>f</i><sub>0</sub> has no <i>R</i> in it.",
+     "More resistance means less current.",
+     "At the peak the resistance is all that limits the current."
+    ]
+   }
+  },
+  {
+   "id": "cph-ac-circuits-11",
+   "unit": "induction-ac",
+   "topic": "ac-circuits",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "The outlets in many countries supply 230 V (rms). What is the peak voltage, in volts?",
+   "why": {
+    "correct": "$V_{\\text{peak}} = \\sqrt{2} V_{\\text{rms}} = (1.414)(230\\ \\text{V}) = 330$ V."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      230,
+      {
+       "fn": "sqrt",
+       "args": [
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "V",
+    "units": [
+     "volts"
+    ],
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        230,
+        {
+         "fn": "sqrt",
+         "args": [
+          2
+         ]
+        }
+       ]
+      },
+      "why": "The peak is larger than the rms value. Multiply by √2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-ac-circuits-12",
+   "unit": "induction-ac",
+   "topic": "ac-circuits",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A vacuum cleaner draws 9.0 A (rms) from a 120 V outlet with a power factor of 0.85. What average power does it use, in watts?",
+   "why": {
+    "correct": "$P = IV\\cos\\varphi = (9.0\\ \\text{A})(120\\ \\text{V})(0.85) = 920$ W."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        9.0,
+        120
+       ]
+      },
+      0.85
+     ]
+    },
+    "prob": false,
+    "unit": "W",
+    "units": [
+     "watts"
+    ],
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        9.0,
+        120
+       ]
+      },
+      "why": "That would be right for a power factor of 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-ac-circuits-13",
+   "unit": "induction-ac",
+   "topic": "ac-circuits",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A lamp and a large capacitor are in series on an AC supply. The frequency is raised, with the same voltage. What does the lamp do?",
+   "options": [
+    "It gets brighter",
+    "It gets dimmer",
+    "It stays as it was",
+    "It goes out"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Capacitor: easy for high frequencies. Coil: easy for low ones.",
+    "options": [
+     "Right: the reactance 1/(2π<i>fC</i>) falls, so more current flows.",
+     "That would happen with a coil in place of the capacitor.",
+     "The lamp’s resistance does, but the reactance of the capacitor changes.",
+     "A capacitor stops steady current. It lets fast alternation through easily."
+    ]
+   }
+  },
+  {
+   "id": "cph-ac-circuits-14",
+   "unit": "induction-ac",
+   "topic": "ac-circuits",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In an AC circuit with just an ideal inductor, how are current and voltage timed?",
+   "options": [
+    "The voltage peaks a quarter cycle before the current",
+    "The voltage peaks a quarter cycle after the current",
+    "The voltage and the current peak at the same moment",
+    "The voltage peaks when the current is most negative"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "When the current is at its peak it does not change for a moment, so the inductor has no voltage.",
+    "options": [
+     "Right: the voltage goes with the <i>change</i> of the current.",
+     "That is the order for a capacitor.",
+     "That is so for a resistor.",
+     "That would be half a cycle apart."
+    ]
+   }
+  },
+  {
+   "id": "cph-ac-circuits-15",
+   "unit": "induction-ac",
+   "topic": "ac-circuits",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The coil that listens in a 1.5 T MRI scanner must resonate at 64 MHz. Its inductance is 0.10 μH. What capacitance does the circuit need, in pF?",
+   "why": {
+    "correct": "$f_0 = \\frac{1}{2\\pi\\sqrt{LC}}$ gives $C = \\frac{1}{(2\\pi f_0)^2L} = \\frac{1}{(4.02 \\times 10^8\\ \\text{s}^{-1})^2(1.0 \\times 10^{-7}\\ \\text{H})} = 6.2 \\times 10^{-11}$ F, or 62 pF."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1000000000000.0,
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "pow",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              2,
+              3.141592653589793
+             ]
+            },
+            64000000.0
+           ]
+          },
+          2
+         ]
+        },
+        1e-07
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "pF",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1000000000000.0,
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "pow",
+           "args": [
+            64000000.0,
+            2
+           ]
+          },
+          1e-07
+         ]
+        }
+       ]
+      },
+      "why": "Use 2π<i>f</i>, not <i>f</i>, before you square it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-ac-circuits-16",
+   "unit": "induction-ac",
+   "topic": "ac-circuits",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A series circuit is at resonance. Which statements are right? Select all that apply.",
+   "options": [
+    "The two reactances are equal",
+    "The current and the supply voltage are in step",
+    "The voltage across the capacitor is zero",
+    "The impedance is at its largest"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "At resonance <i>X<sub>L</sub></i> − <i>X<sub>C</sub></i> = 0.",
+    "options": [
+     "Right: that is what sets the frequency.",
+     "Right: the circuit acts like its resistance alone.",
+     "It can be large. It is canceled by the equal and opposite voltage of the coil.",
+     "It is at its smallest, <i>Z</i> = <i>R</i>."
+    ]
+   }
+  },
+  {
+   "id": "cph-ac-circuits-17",
+   "unit": "induction-ac",
+   "topic": "ac-circuits",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A coil of 0.15 H is on a 60 Hz supply. Write the setup for its reactance in ohms. Then give the number.",
+   "why": {
+    "correct": "$X_L = 2\\pi fL = 2\\pi(60\\ \\text{Hz})(0.15\\ \\text{H}) = 57$ Ω."
+   },
+   "setup": {
+    "answer": "2*pi * 60 * 0.15",
+    "mistakes": [
+     {
+      "expr": "1/(2*pi * 60 * 0.15)",
+      "why": "That is the form for a capacitor. For a coil the reactance is 2π<i>fL</i>."
+     },
+     {
+      "expr": "60 * 0.15",
+      "why": "The 2π is missing. A reactance uses 2π<i>f</i>, not <i>f</i>."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           2,
+           3.141592653589793
+          ]
+         },
+         60
+        ]
+       },
+       0.15
+      ]
+     },
+     "prob": false,
+     "unit": "Ω",
+     "askUnit": false,
+     "rel": 0.02
+    },
+    "units": [
+     "ohm",
+     "ohms"
+    ]
+   }
+  }
+ ]
+}

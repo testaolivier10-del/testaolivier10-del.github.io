@@ -1,0 +1,54 @@
+<p>The voltage at your outlet is never at rest. It swings from +170 V to −170 V and back, 60 times each second. Ohm's law still works for a resistor at each moment. Coils and capacitors behave in a new way, and this way has uses.</p>
+
+<h2>What does 120 V mean?</h2>
+<p>The average of the voltage over a cycle is zero. That tells us nothing. So we ask: which steady voltage would heat a resistor just as much? Heat goes with $V^2$, and the average of $\sin^2$ is one half. This gives the <b>rms voltage</b>:</p>
+<p>$$V_{rms} = \frac{V_{peak}}{\sqrt{2}} \quad \text{and} \quad I_{rms} = \frac{I_{peak}}{\sqrt{2}}$$</p>
+<p>The letters mean "root mean square". When someone says 120 V AC, it is the rms value. With rms values, $P = IV$ and $V = IR$ work for a resistor as they do for DC. From here on, <i>V</i> and <i>I</i> are rms values.</p>
+
+<h2>Capacitors and coils</h2>
+<p>A capacitor blocks a steady current. With AC it charges, discharges and charges the other way, so a current flows in the wires all the time. A coil works against every change, so it limits AC even if its wire has no resistance. For both we can write $V = IX$. The number <i>X</i> is called <b>reactance</b> and is measured in ohms:</p>
+<p>$$X_C = \frac{1}{2\pi fC} \quad \text{and} \quad X_L = 2\pi fL$$</p>
+<p>At a high frequency a capacitor lets current through easily, and a coil hardly at all. At a low frequency it is the other way around.</p>
+<figure id="fig-phase" data-fig="ac-circuits-phase"><figcaption>A quarter cycle is a phase angle of 90°.</figcaption></figure>
+<table class="compare">
+<thead><tr><th></th><th>Limits the current by</th><th>At higher frequency</th><th>Which peaks first?</th><th>Uses power?</th></tr></thead>
+<tbody>
+<tr><td>Resistor</td><td><i>R</i></td><td>No change</td><td>Both together</td><td>Yes</td></tr>
+<tr><td>Capacitor</td><td><i>X<sub>C</sub></i></td><td>Falls</td><td>Current</td><td>No</td></tr>
+<tr><td>Inductor</td><td><i>X<sub>L</sub></i></td><td>Grows</td><td>Voltage</td><td>No</td></tr>
+</tbody>
+</table>
+
+<h2>In series: the impedance</h2>
+<p>In a series circuit the same current flows through each part. But the voltages do not peak together. Those of the coil and the capacitor are half a cycle apart, so they work against each other. What is left is a quarter cycle away from the voltage of the resistor. Quantities a quarter cycle apart combine like the sides of a right triangle. The total is the <b>impedance</b>:</p>
+<p>$$Z = \sqrt{R^2 + (X_L - X_C)^2} \quad \text{with} \quad I = \frac{V}{Z}$$</p>
+<figure id="fig-triangle" data-fig="ac-circuits-triangle"><figcaption>Drawn to scale. The longer reactance wins, and here that is the capacitor.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: a coil with resistance.</b> The coil of a pump has 25 Ω and 0.11 H. It runs on 120 V at 60 Hz. Find the current and the power.</p>
+<p><b>1. Reactance.</b> $X_L = 2\pi(60\ \text{Hz})(0.11\ \text{H}) = 41\ \Omega$. There is no capacitor, so $X_C$ is left out.</p>
+<p><b>2. Impedance.</b> $Z = \sqrt{(25\ \Omega)^2 + (41\ \Omega)^2} = 48\ \Omega$.</p>
+<p><b>3. Current.</b> $I = \frac{120\ \text{V}}{48\ \Omega} = 2.5\ \text{A}$.</p>
+<p><b>4. Power.</b> $P = I^2R = (2.5\ \text{A})^2(25\ \Omega) = 160\ \text{W}$, much less than $IV = 300\ \text{W}$.</p>
+</div>
+<p>Why less? A coil takes energy in for a part of each cycle and gives it back in the next. Just the resistance keeps it. In general</p>
+<p>$$P = IV\cos\varphi \quad \text{with} \quad \cos\varphi = \frac{R}{Z}$$</p>
+<p>Here φ is the <b>phase angle</b> between voltage and current, and cos φ is the <b>power factor</b>.</p>
+
+<h2>Resonance</h2>
+<p>Raise the frequency slowly. $X_C$ falls and $X_L$ grows. At one frequency they are equal and cancel. Then $Z = R$, and the current is as large as it can be. This is <b>resonance</b>. Set $2\pi fL = \frac{1}{2\pi fC}$ and solve:</p>
+<p>$$f_0 = \frac{1}{2\pi\sqrt{LC}}$$</p>
+<p>It is like pushing a swing at its own rhythm. Energy passes back and forth between the electric field of the capacitor and the magnetic field of the coil.</p>
+<div class="worked">
+<p><b>Worked problem: tune in a station.</b> A radio has a coil of 0.25 mH. Which capacitance picks out a station at 740 kHz?</p>
+<p><b>1. Solve for <i>C</i>.</b> $C = \frac{1}{(2\pi f_0)^2L}$.</p>
+<p><b>2. Angular frequency.</b> $2\pi(740 \times 10^3\ \text{Hz}) = 4.65 \times 10^6\ \text{s}^{-1}$.</p>
+<p><b>3. Put in the numbers.</b> $C = \frac{1}{(4.65 \times 10^6\ \text{s}^{-1})^2(2.5 \times 10^{-4}\ \text{H})} = 1.9 \times 10^{-10}\ \text{F}$, or 190 pF.</p>
+</div>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Adding ohms of different kinds.</b> Use the triangle.</li>
+<li><b>Mixing peak and rms values.</b> Pick one and stay with it.</li>
+<li><b>Using <i>f</i> where 2π<i>f</i> belongs.</b></li>
+<li><b>Giving power to the coil or the capacitor.</b> On average they use none.</li>
+</ul>

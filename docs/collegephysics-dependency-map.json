@@ -4587,6 +4587,83 @@
    ]
   },
   {
+   "id": "phase-change",
+   "term": "phase change",
+   "aliases": [
+    "phase changes"
+   ],
+   "taughtIn": "phase-changes-latent-heat",
+   "dependsOn": [
+    "heat-physics"
+   ]
+  },
+  {
+   "id": "latent-heat",
+   "term": "latent heat",
+   "aliases": [
+    "latent heats"
+   ],
+   "taughtIn": "phase-changes-latent-heat",
+   "dependsOn": [
+    "phase-change"
+   ]
+  },
+  {
+   "id": "heat-of-fusion",
+   "term": "latent heat of fusion",
+   "aliases": [
+    "heat of fusion"
+   ],
+   "taughtIn": "phase-changes-latent-heat",
+   "dependsOn": [
+    "latent-heat"
+   ]
+  },
+  {
+   "id": "heat-of-vaporization",
+   "term": "latent heat of vaporization",
+   "aliases": [
+    "heat of vaporization"
+   ],
+   "taughtIn": "phase-changes-latent-heat",
+   "dependsOn": [
+    "latent-heat"
+   ]
+  },
+  {
+   "id": "evaporation",
+   "term": "evaporation",
+   "aliases": [
+    "evaporative cooling"
+   ],
+   "taughtIn": "phase-changes-latent-heat",
+   "dependsOn": [
+    "phase-change",
+    "kinetic-theory"
+   ]
+  },
+  {
+   "id": "phase-diagram",
+   "term": "phase diagram",
+   "aliases": [
+    "phase diagrams",
+    "triple point"
+   ],
+   "taughtIn": "phase-changes-latent-heat",
+   "dependsOn": [
+    "phase-change"
+   ]
+  },
+  {
+   "id": "relative-humidity",
+   "term": "relative humidity",
+   "aliases": [],
+   "taughtIn": "phase-changes-latent-heat",
+   "dependsOn": [
+    "evaporation"
+   ]
+  },
+  {
    "id": "electric-charge",
    "term": "electric charge",
    "aliases": [
@@ -6059,6 +6136,88 @@
    "taughtIn": "inductors",
    "dependsOn": [
     "rl-circuit"
+   ]
+  },
+  {
+   "id": "rms-voltage",
+   "term": "rms voltage",
+   "aliases": [
+    "rms voltages",
+    "rms current",
+    "rms currents"
+   ],
+   "taughtIn": "ac-circuits",
+   "dependsOn": [
+    "alternating-current"
+   ]
+  },
+  {
+   "id": "capacitive-reactance",
+   "term": "capacitive reactance",
+   "aliases": [
+    "reactance",
+    "reactances"
+   ],
+   "taughtIn": "ac-circuits",
+   "dependsOn": [
+    "capacitance",
+    "rms-voltage"
+   ]
+  },
+  {
+   "id": "inductive-reactance",
+   "term": "inductive reactance",
+   "aliases": [],
+   "taughtIn": "ac-circuits",
+   "dependsOn": [
+    "self-inductance",
+    "rms-voltage"
+   ]
+  },
+  {
+   "id": "circuit-impedance",
+   "term": "impedance of a circuit",
+   "aliases": [
+    "circuit impedance"
+   ],
+   "taughtIn": "ac-circuits",
+   "dependsOn": [
+    "capacitive-reactance",
+    "inductive-reactance"
+   ]
+  },
+  {
+   "id": "phase-angle",
+   "term": "phase angle",
+   "aliases": [
+    "phase angles"
+   ],
+   "taughtIn": "ac-circuits",
+   "dependsOn": [
+    "circuit-impedance"
+   ]
+  },
+  {
+   "id": "power-factor",
+   "term": "power factor",
+   "aliases": [
+    "power factors"
+   ],
+   "taughtIn": "ac-circuits",
+   "dependsOn": [
+    "phase-angle"
+   ]
+  },
+  {
+   "id": "circuit-resonance",
+   "term": "resonance of a circuit",
+   "aliases": [
+    "resonant frequency of a circuit",
+    "resonant circuit"
+   ],
+   "taughtIn": "ac-circuits",
+   "dependsOn": [
+    "circuit-impedance"
    ]
   },
   {
