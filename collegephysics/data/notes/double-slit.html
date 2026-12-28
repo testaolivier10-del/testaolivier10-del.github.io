@@ -1,0 +1,55 @@
+<p>For two chapters light has traveled along straight rays. In 1801 Thomas Young let sunlight fall on two tiny, close openings and looked at the wall behind them. He saw colored stripes. Rays cannot explain them. Waves can, and the stripes even tell you how long the waves are.</p>
+
+<h2>Light spreads behind a narrow opening</h2>
+<p>A wave that passes through an opening spreads out on the other side. This is <b>diffraction</b>. If the opening is much wider than the wavelength, the spreading is too small to notice, and you may use rays. If it is only a few wavelengths wide, the wave fans out. Sound has wavelengths of about a meter, so it spreads from a doorway into the whole room. Visible light has wavelengths between about 400 nm and 700 nm. It needs a slit thinner than a hair before you notice.</p>
+
+<h2>Two slits, two waves</h2>
+<p>Light of one wavelength is called <b>monochromatic</b>. Let it fall on two narrow slits. Each slit sends out circular waves, and the two sets overlap.</p>
+<figure id="fig-crests" data-fig="double-slit-crests"><figcaption>Circles are crests. On the thick lines the two waves arrive in step. The distance between the slits here is three wavelengths.</figcaption></figure>
+<p>At the middle of the screen both waves have traveled the same distance. They arrive in step, and it is bright. A little to the side, the wave from the far slit has farther to go. When the path difference is half a wavelength, crest meets trough, and it is dark. When it reaches one full wavelength, the waves are in step again, and it is bright. The pattern of bright and dark <b>fringes</b> is called <b>two-slit interference</b>.</p>
+
+<h2>The equation</h2>
+<p>Let $d$ be the distance between the slits, from center to center. A screen far away is reached by two rays that are nearly parallel, at the angle $\theta$ from the straight line. The small right triangle at the slits gives the path difference, $d\sin\theta$.</p>
+<figure id="fig-fringes" data-fig="double-slit-fringes"><figcaption>Top: the slits, close up. Bottom: the fringes and their brightness.</figcaption></figure>
+<p>$$\text{bright:}\quad d\sin\theta = m\lambda \qquad\qquad \text{dark:}\quad d\sin\theta = \left(m + \tfrac{1}{2}\right)\lambda$$</p>
+<p>with $m = 0, 1, 2, \ldots$ on each side. The number $m$ is the <b>order</b> of the fringe. It says by how many wavelengths the two paths differ.</p>
+<p>On a screen at a distance $L$, a fringe at the angle $\theta$ is at $y = L\tan\theta$ from the center. For small angles, below about 10°, the sine and the tangent are nearly equal. Then</p>
+<p>$$y = \frac{m\lambda L}{d} \qquad\text{and the fringe spacing is}\qquad \Delta y = \frac{\lambda L}{d}$$</p>
+<div class="worked">
+<p><b>Worked problem: the wavelength of a laser pointer.</b> A green laser pointer shines through two slits 0.200 mm apart onto a wall 3.60 m away. From the fourth bright fringe on the left to the fourth on the right is 76.6 mm. Find the wavelength.</p>
+<p><b>1. Fringe spacing.</b> From order 4 on one side to order 4 on the other there are 8 spacings: $\Delta y = \frac{76.6\ \text{mm}}{8} = 9.58\ \text{mm}$.</p>
+<p><b>2. Solve for λ.</b> $\lambda = \frac{d\,\Delta y}{L} = \frac{(0.200 \times 10^{-3}\ \text{m})(9.58 \times 10^{-3}\ \text{m})}{3.60\ \text{m}} = 5.32 \times 10^{-7}\ \text{m}$.</p>
+<p><b>3. Result.</b> λ = 532 nm, which is green light.</p>
+<p><b>4. Check the angle.</b> $\frac{9.58\ \text{mm}}{3600\ \text{mm}}$ is about 0.003. The angle is tiny, and the short formula is fine.</p>
+</div>
+
+<h2>When the angles are large</h2>
+<p>If the slits are only a few wavelengths apart, use $d\sin\theta = m\lambda$ and not the short formula. And watch the limit: a sine cannot exceed 1, so $m$ cannot exceed $\frac{d}{\lambda}$.</p>
+<div class="worked">
+<p><b>Worked problem: two radio antennas.</b> Two antennas 5.00 m apart send out the same wave in step, with λ = 2.10 m. In which directions, measured from the line straight ahead, is the signal strongest?</p>
+<p><b>1. Highest order.</b> $\frac{d}{\lambda} = \frac{5.00}{2.10} = 2.38$, so $m$ = 0, 1 and 2.</p>
+<p><b>2. Angles.</b> $\sin\theta_1 = \frac{2.10}{5.00} = 0.420$, so $\theta_1 = 24.8°$. $\sin\theta_2 = 0.840$, so $\theta_2 = 57.1°$.</p>
+<p><b>3. All directions ahead.</b> 0°, and 24.8° and 57.1° on both sides: five strong beams. Stations place their antennas in this way to send the signal where the people are.</p>
+</div>
+
+<h2>Why two lamps do not do it</h2>
+<p>The pattern stays in place only if the two waves keep their phase relation. Such light is <b>coherent</b>. The light of a lamp is a jumble of short wave trains, each with a random start. Two lamps drift out of step many millions of times a second, and all you see is the average, an even light. Young's trick was to split one wave in two. Both halves have the same random starts, so their difference is steady. Laser light is coherent to begin with, which makes the experiment easy today.</p>
+
+<table class="compare">
+<thead><tr><th>Change</th><th>Fringe spacing λ<i>L</i>/<i>d</i></th></tr></thead>
+<tbody>
+<tr><th>slits closer together</th><td>larger</td></tr>
+<tr><th>screen farther away</th><td>larger</td></tr>
+<tr><th>red light in place of blue</th><td>larger</td></tr>
+<tr><th>everything under water</th><td>smaller, by the factor <i>n</i></td></tr>
+<tr><th>brighter light</th><td>the same</td></tr>
+</tbody>
+</table>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Mixing units.</b> λ comes in nanometers, <i>d</i> in tenths of a millimeter and <i>L</i> in meters.</li>
+<li><b>Counting fringes, not spacings.</b> From order 0 to order 10 there are ten spacings.</li>
+<li><b>Taking the first bright fringe beside the center as order 0.</b> The center is order 0.</li>
+<li><b>Using the slit width for <i>d</i>.</b> It is the distance between the centers of the slits.</li>
+</ul>
