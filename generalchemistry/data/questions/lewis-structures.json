@@ -1,0 +1,670 @@
+{
+ "stimuli": {
+  "lewis-structures-s1": {
+   "kind": "visual",
+   "title": "Four attempts at one molecule",
+   "text": "Cyanamide, H<sub>2</sub>NCN, is used in farming. Four students drew its Lewis structure.",
+   "invented": true,
+   "figure": "lewis-structures-cyanamide"
+  },
+  "lewis-structures-s2": {
+   "kind": "quantitative",
+   "title": "Count first",
+   "text": "The skeleton tells you which atoms are joined. All bonds in these three can be drawn as single bonds.",
+   "source": "Structures from standard references",
+   "table": {
+    "caption": "Three skeletons",
+    "cols": [
+     "Species",
+     "Skeleton"
+    ],
+    "rows": [
+     [
+      "Bromite ion, BrO<sub>2</sub><sup>−</sup>",
+      "O–Br–O"
+     ],
+     [
+      "Hydroxylammonium ion, NH<sub>3</sub>OH<sup>+</sup>",
+      "three H and one O on N; the last H on O"
+     ],
+     [
+      "Silicon tetrachloride, SiCl<sub>4</sub>",
+      "four Cl on Si"
+     ]
+    ]
+   }
+  },
+  "lewis-structures-s3": {
+   "kind": "quantitative",
+   "title": "How many bonds?",
+   "text": "If every atom obeys the octet rule (two electrons for H), each shared pair is counted twice. So bonds = (electrons needed − electrons available) ÷ 2. \"Needed\" means 8 for each atom and 2 for each H.",
+   "source": "Structures from standard references",
+   "table": {
+    "caption": "Three molecules with multiple bonds",
+    "cols": [
+     "Molecule",
+     "Skeleton",
+     "Use"
+    ],
+    "rows": [
+     [
+      "Diazene, N<sub>2</sub>H<sub>2</sub>",
+      "H–N–N–H",
+      "a reducing agent"
+     ],
+     [
+      "Glyoxal, C<sub>2</sub>H<sub>2</sub>O<sub>2</sub>",
+      "each C holds one H and one O; the C atoms are joined",
+      "paper and textile finishing"
+     ],
+     [
+      "Acrylonitrile, C<sub>3</sub>H<sub>3</sub>N",
+      "H<sub>2</sub>C–CH–C–N",
+      "acrylic fiber"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-lewis-structures-1",
+   "unit": "chemical-bonding",
+   "topic": "lewis-structures",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many valence electrons should the structure show?",
+   "stimulus": "lewis-structures-s1",
+   "why": {
+    "correct": "Two H atoms give 2, two N atoms give 10 and C gives 4. $2 + 10 + 4 = 16$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      2,
+      5,
+      4,
+      5
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        1,
+        7,
+        6,
+        7
+       ]
+      },
+      "why": "You need only the valence electrons, not every electron in the atoms."
+     },
+     {
+      "value": 11,
+      "why": "There are two nitrogen atoms. Count 5 for each."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-lewis-structures-2",
+   "unit": "chemical-bonding",
+   "topic": "lewis-structures",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which drawing is right?",
+   "stimulus": "lewis-structures-s1",
+   "options": [
+    "Drawing 1",
+    "Drawing 3",
+    "Drawing 4",
+    "Drawing 2"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Two checks: the total number of electrons and the octets.",
+    "options": [
+     "It shows 16 electrons, but C has only six.",
+     "It shows 16 electrons, but C has only four.",
+     "Every atom has its octet, but it uses 18 electrons.",
+     "Right: it shows 16 electrons, and C and both N atoms have eight."
+    ]
+   }
+  },
+  {
+   "id": "gch-lewis-structures-3",
+   "unit": "chemical-bonding",
+   "topic": "lewis-structures",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is wrong with drawing 4?",
+   "stimulus": "lewis-structures-s1",
+   "options": [
+    "It leaves the carbon atom two electrons short of eight",
+    "It has two electrons more than the atoms supply",
+    "It gives one hydrogen atom more than two electrons",
+    "It puts a double bond between two second row atoms"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Octets alone are not proof. Count the total as well.",
+    "options": [
+     "Carbon has a lone pair, a single bond and a double bond: eight electrons.",
+     "Right: the octets look fine, but the total is 18.",
+     "Each H has one bond, which is two electrons.",
+     "Double bonds between C and N are common."
+    ]
+   }
+  },
+  {
+   "id": "gch-lewis-structures-4",
+   "unit": "chemical-bonding",
+   "topic": "lewis-structures",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How would you repair drawing 3 without changing the number of electrons?",
+   "stimulus": "lewis-structures-s1",
+   "options": [
+    "Turn two lone pairs of the last N into bonds to C",
+    "Add two new lone pairs to the carbon atom",
+    "Move both hydrogen atoms from N over to C",
+    "Turn one lone pair of the last N into a bond to C"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "If the central atom is short, share lone pairs of a neighbor.",
+    "options": [
+     "Right: carbon goes from four electrons to eight.",
+     "That would raise the total to 20 electrons.",
+     "That changes which atoms are joined, so it is another molecule.",
+     "That gives drawing 1, where C still has only six."
+    ]
+   }
+  },
+  {
+   "id": "gch-lewis-structures-5",
+   "unit": "chemical-bonding",
+   "topic": "lewis-structures",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many valence electrons does NH<sub>3</sub>OH<sup>+</sup> have?",
+   "stimulus": "lewis-structures-s2",
+   "why": {
+    "correct": "N gives 5, four H give 4 and O gives 6: 15. A charge of 1+ means one electron has left: 14."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      5,
+      4,
+      6,
+      -1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 15,
+      "why": "Subtract one electron for the 1+ charge."
+     },
+     {
+      "value": 16,
+      "why": "A positive charge means fewer electrons, not more."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-lewis-structures-6",
+   "unit": "chemical-bonding",
+   "topic": "lewis-structures",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many lone pairs does the Lewis structure of BrO<sub>2</sub><sup>−</sup> show in total?",
+   "stimulus": "lewis-structures-s2",
+   "why": {
+    "correct": "$7 + 2(6) + 1 = 20$ electrons. Two single bonds use 4. The other 16 make 8 lone pairs: three on each O and two on Br."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        20,
+        4
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "That counts the oxygen atoms. Bromine has two lone pairs as well."
+     },
+     {
+      "value": 16,
+      "why": "That is the number of electrons. Two electrons make one pair."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-lewis-structures-7",
+   "unit": "chemical-bonding",
+   "topic": "lewis-structures",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many lone pairs does SiCl<sub>4</sub> have?",
+   "stimulus": "lewis-structures-s2",
+   "why": {
+    "correct": "$4 + 4(7) = 32$ electrons, 8 of them in bonds. $\\frac{24}{2} = 12$: three on each Cl and none on Si."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        32,
+        8
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 16,
+      "why": "That counts the four bonds as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-lewis-structures-8",
+   "unit": "chemical-bonding",
+   "topic": "lewis-structures",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many bonds (shared pairs) does glyoxal have?",
+   "stimulus": "lewis-structures-s3",
+   "why": {
+    "correct": "Needed: $4 \\times 8 + 2 \\times 2 = 36$. Available: $2(4) + 2(1) + 2(6) = 22$. $\\frac{36 - 22}{2} = 7$: two C–H, one C–C and two C=O, which count double."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        36,
+        22
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 14,
+      "why": "Divide by 2. Each bond is a pair of electrons."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          48,
+          22
+         ]
+        },
+        2
+       ]
+      },
+      "why": "Hydrogen needs two electrons, not eight."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-lewis-structures-9",
+   "unit": "chemical-bonding",
+   "topic": "lewis-structures",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Write the setup for the number of bonds in acrylonitrile, C<sub>3</sub>H<sub>3</sub>N. Then give the number.",
+   "stimulus": "lewis-structures-s3",
+   "why": {
+    "correct": "Needed: $4 \\times 8 + 3 \\times 2 = 38$. Available: $12 + 3 + 5 = 20$. $\\frac{38 - 20}{2} = 9$."
+   },
+   "setup": {
+    "answer": "((4 * 8 + 3 * 2) - (3 * 4 + 3 * 1 + 5)) / 2",
+    "mistakes": [
+     {
+      "expr": "(4 * 8 + 3 * 2) - (3 * 4 + 3 * 1 + 5)",
+      "why": "Two electrons make one bond, so divide by 2."
+     },
+     {
+      "expr": "((7 * 8) - (3 * 4 + 3 * 1 + 5)) / 2",
+      "why": "Hydrogen needs two electrons, not eight."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         38,
+         20
+        ]
+       },
+       2
+      ]
+     },
+     "prob": false,
+     "tol": 0.01
+    }
+   }
+  },
+  {
+   "id": "gch-lewis-structures-10",
+   "unit": "chemical-bonding",
+   "topic": "lewis-structures",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The skeleton of acrylonitrile has six connections, but it needs nine bonds. Where do the other three go?",
+   "stimulus": "lewis-structures-s3",
+   "options": [
+    "Three make a quadruple bond between C and N",
+    "One goes to each of the three hydrogen atoms",
+    "One makes C=C and two make C≡N",
+    "Two make a triple C≡C and one makes C=N"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Check each atom: the bonds and lone pairs around it have to add up to eight electrons.",
+    "options": [
+     "Three is the most pairs shared between these atoms.",
+     "Hydrogen holds one bond, two electrons.",
+     "Right: each C and the N then have eight electrons.",
+     "The CH carbon would then have H, a triple bond and a bond to C: ten electrons."
+    ]
+   }
+  },
+  {
+   "id": "gch-lewis-structures-11",
+   "unit": "chemical-bonding",
+   "topic": "lewis-structures",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which bond does diazene have between its nitrogen atoms?",
+   "stimulus": "lewis-structures-s3",
+   "options": [
+    "A single bond",
+    "A triple bond",
+    "A double bond",
+    "No covalent bond"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Each N ends with one N–H bond, a double bond and one lone pair.",
+    "options": [
+     "That gives three bonds in all, and each N would be short of electrons.",
+     "With one H on each N, a triple bond would leave no room for a lone pair and use too few electrons.",
+     "Right: needed 20, available 12, so 4 bonds: two N–H and two between N atoms.",
+     "The skeleton shows that the two N atoms are joined."
+    ]
+   }
+  },
+  {
+   "id": "gch-lewis-structures-12",
+   "unit": "chemical-bonding",
+   "topic": "lewis-structures",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a line between two atoms stand for in a Lewis structure?",
+   "options": [
+    "One shared single electron",
+    "One lone pair on the left atom",
+    "The pull between two opposite ions",
+    "One shared pair of electrons"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "One line is two electrons.",
+    "options": [
+     "That would be half as much. A line is two electrons.",
+     "Lone pairs are drawn as dots beside one atom.",
+     "Lewis lines show sharing. Ions are drawn separately, in brackets.",
+     "Right: two electrons, counted for both atoms."
+    ]
+   }
+  },
+  {
+   "id": "gch-lewis-structures-13",
+   "unit": "chemical-bonding",
+   "topic": "lewis-structures",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are good rules for choosing the skeleton? Select all that apply.",
+   "options": [
+    "Hydrogen goes on the outside",
+    "The atom written last in the formula goes in the center",
+    "The atom with the most electrons goes in the center",
+    "Oxygen atoms form a chain with each other when possible",
+    "The least electronegative atom other than H usually goes in the center"
+   ],
+   "correct": [
+    0,
+    4
+   ],
+   "why": {
+    "correct": "Carbon is almost always central.",
+    "options": [
+     "Right: it holds one bond.",
+     "Not right: in SiCl<sub>4</sub> and NF<sub>3</sub> the last atom is on the outside.",
+     "Not right: in CCl<sub>4</sub> carbon has the fewest electrons and sits in the center.",
+     "Not right: O–O bonds are weak and rare. The peroxides are the main case.",
+     "Right: it shares its electrons most easily."
+    ]
+   }
+  },
+  {
+   "id": "gch-lewis-structures-14",
+   "unit": "chemical-bonding",
+   "topic": "lewis-structures",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In which molecules does the central atom have exactly one lone pair? Select all that apply.",
+   "options": [
+    "PCl<sub>3</sub>",
+    "OF<sub>2</sub>",
+    "H<sub>2</sub>S",
+    "CF<sub>4</sub>",
+    "HCN"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Subtract the bonding electrons and the lone pairs of the outer atoms from the total.",
+    "options": [
+     "Right: 26 electrons: 6 in bonds, 18 on Cl and 2 on P.",
+     "Not right: oxygen has two lone pairs.",
+     "Not right: sulfur has two lone pairs.",
+     "Not right: carbon has four bonds and no lone pair.",
+     "Not right: carbon has four bonds. The lone pair is on N."
+    ]
+   }
+  },
+  {
+   "id": "gch-lewis-structures-15",
+   "unit": "chemical-bonding",
+   "topic": "lewis-structures",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "An ion XO<sub>3</sub><sup>−</sup> has 26 valence electrons. How many valence electrons does an atom of X have?",
+   "why": {
+    "correct": "Three O give 18 and the charge adds 1. $26 - 18 - 1 = 7$. X is a halogen, as in chlorate, ClO<sub>3</sub><sup>−</sup>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      26,
+      {
+       "fn": "add",
+       "args": [
+        18,
+        1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "The negative charge is one of the 26 electrons. Subtract it as well."
+     },
+     {
+      "value": 9,
+      "why": "A 1− charge adds an electron to the ion, so take it away to find X."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-lewis-structures-16",
+   "unit": "chemical-bonding",
+   "topic": "lewis-structures",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Boron joins four fluorine atoms with single bonds. Boron and each F have an octet. What is the charge on the particle?",
+   "options": [
+    "1−",
+    "0",
+    "1+",
+    "3−"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Four bonds (8) and twelve lone pairs on F (24) make 32. One electron has to be added.",
+    "options": [
+     "Right: 32 electrons are needed and the atoms supply 3 + 28 = 31.",
+     "The neutral atoms supply 31 electrons, one too few.",
+     "Removing an electron would leave 30.",
+     "That would give 34 electrons, two more than fit."
+    ]
+   }
+  },
+  {
+   "id": "gch-lewis-structures-17",
+   "unit": "chemical-bonding",
+   "topic": "lewis-structures",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Describe the Lewis structure of the cyanide ion, CN<sup>−</sup>.",
+   "why": {
+    "correct": "Needed 16, available 10: three bonds. The four electrons left over make two lone pairs."
+   },
+   "specific": {
+    "frame": "The ion has ___ valence electrons. The two atoms share ___, and each atom has ___.",
+    "slots": {
+     "a": {
+      "label": "Electrons",
+      "options": [
+       "10",
+       "9",
+       "8"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Add one electron for the 1− charge: 4 + 5 + 1.",
+       "2": "Add one electron for the 1− charge. Do not subtract it."
+      }
+     },
+     "b": {
+      "label": "Bond",
+      "options": [
+       "three pairs",
+       "one pair"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "With one shared pair the atoms could not both reach eight with ten electrons."
+      }
+     },
+     "c": {
+      "label": "Lone pairs",
+      "options": [
+       "one lone pair",
+       "no lone pair"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Three bonds are six electrons. Four electrons remain, two for each atom."
+      }
+     }
+    },
+    "model": "The ion has 10 valence electrons. The two atoms share three pairs, and each atom has one lone pair."
+   }
+  }
+ ]
+}
