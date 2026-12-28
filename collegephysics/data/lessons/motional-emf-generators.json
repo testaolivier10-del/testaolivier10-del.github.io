@@ -1,0 +1,71 @@
+{
+ "topic": "motional-emf-generators",
+ "hook": "Water falls through a dam, steam rushes past the blades of a turbine, wind pushes a rotor. In the end they nearly all do the same job. They turn a coil and a magnet past each other. Most of the electricity you have ever used was made by that motion.",
+ "prereq": [
+  {
+   "q": "A positive charge moves right through a field into the page. Which way is it pushed?",
+   "options": [
+    "Toward the top of the page",
+    "Toward the bottom of the page",
+    "To the right"
+   ],
+   "correct": 0,
+   "why": "Carry the charge inside a moving bar, and it is pushed along the bar.",
+   "review": "force-moving-charge"
+  },
+  {
+   "q": "An induced current flows in a loop that is being pulled out of a field. Which way does the field push the loop?",
+   "options": [
+    "Against the motion",
+    "Along the motion",
+    "Not at all"
+   ],
+   "correct": 0,
+   "why": "That is Lenz’s law. A generator has to be driven.",
+   "review": "lenz-law"
+  }
+ ],
+ "figure": {
+  "figure": "motional-emf-generators-turning",
+  "caption": "Find the moments when the flux is largest. What is the emf then?"
+ },
+ "chain": [
+  {
+   "cause": "A bar moves across a field",
+   "effect": "its charges are pushed to one end: an emf of <i>BLv</i>"
+  },
+  {
+   "cause": "The bar is part of a closed circuit",
+   "effect": "a current flows, and the field pushes back on the bar"
+  },
+  {
+   "cause": "A coil turns in a field instead",
+   "effect": "the flux rises and falls, and the emf switches direction every half turn"
+  },
+  {
+   "cause": "The coil turns faster",
+   "effect": "the peak emf grows and the emf switches more often"
+  }
+ ],
+ "ideas": [
+  "Motional emf: <i>BLv</i>, when bar, field and motion are all at right angles.",
+  "The pull does work at the rate <i>Fv</i>, and the circuit uses the same power, <i>I</i><sup>2</sup><i>R</i>.",
+  "Generator: emf = $NBA\\omega\\sin(\\omega t)$. The peak is <i>NBA</i>ω, with ω in radians per second.",
+  "A motor that turns is a generator too. Its back emf limits the current."
+ ],
+ "misconception": {
+  "wrong": "The emf of a turning coil is largest when the flux is largest.",
+  "right": "It is largest when the flux <i>changes</i> fastest, and that is when the flux is zero."
+ },
+ "check": [
+  "cph-motional-emf-generators-1",
+  "cph-motional-emf-generators-2",
+  "cph-motional-emf-generators-3",
+  "cph-motional-emf-generators-4",
+  "cph-motional-emf-generators-5",
+  "cph-motional-emf-generators-6",
+  "cph-motional-emf-generators-7",
+  "cph-motional-emf-generators-8"
+ ],
+ "summary": "A conductor that moves across a magnetic field has an emf of BLv. A coil that turns in a field has an emf that rises, falls and changes direction with every turn, and its peak is NBAω. The current it drives feels a force against the motion, so someone or something must keep pushing. That is how work becomes electrical energy."
+}
