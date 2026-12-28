@@ -1,0 +1,850 @@
+{
+ "stimuli": {
+  "heat-engines-s1": {
+   "kind": "quantitative",
+   "title": "A biogas engine on a farm",
+   "text": "A farm burns gas from manure in an engine that drives a pump. The numbers are for one cycle.",
+   "invented": true,
+   "table": {
+    "caption": "The engine (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Heat taken in, Q<sub>h</sub>",
+      "2400 J"
+     ],
+     [
+      "Work done, W",
+      "620 J"
+     ],
+     [
+      "Cycles in a second",
+      "30"
+     ],
+     [
+      "Energy from 1 m³ of the gas",
+      "2.2 × 10<sup>7</sup> J"
+     ]
+    ]
+   }
+  },
+  "heat-engines-s2": {
+   "kind": "quantitative",
+   "title": "Three inventions",
+   "text": "Three inventors describe engines. Each engine takes in 1000 J of heat in a cycle.",
+   "invented": true,
+   "table": {
+    "caption": "Claims (invented data for practice)",
+    "cols": [
+     "Engine",
+     "Hot side (K)",
+     "Cold side (K)",
+     "Work claimed (J)"
+    ],
+    "rows": [
+     [
+      "X",
+      "600",
+      "300",
+      "450"
+     ],
+     [
+      "Y",
+      "500",
+      "300",
+      "420"
+     ],
+     [
+      "Z",
+      "400",
+      "320",
+      "150"
+     ]
+    ]
+   }
+  },
+  "heat-engines-s3": {
+   "kind": "quantitative",
+   "title": "Power from a warm sea",
+   "text": "In the tropics the sea is 26 °C at the top and 5 °C at a depth of 1 km. A test plant uses this difference. Its real efficiency is 3.0%.",
+   "invented": true,
+   "table": {
+    "caption": "Ocean plant (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Warm water",
+      "26 °C"
+     ],
+     [
+      "Cold water",
+      "5 °C"
+     ],
+     [
+      "Useful power",
+      "10.0 MW"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-heat-engines-1",
+   "unit": "thermodynamics",
+   "topic": "heat-engines",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What must every heat engine have in order to run in cycles?",
+   "options": [
+    "A fuel that burns",
+    "A cylinder with a piston",
+    "A colder place to which it gives off heat",
+    "A gas that is used up"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Heat flows in at the hot side. Part of it comes out as work, and the rest must leave on the cold side.",
+    "options": [
+     "Sunlight or hot rock will do as well. Burning is just one source of heat.",
+     "A turbine works without one.",
+     "Right: without it, no engine can go on turning heat into work.",
+     "The working gas may go around and around."
+    ]
+   }
+  },
+  {
+   "id": "cph-heat-engines-2",
+   "unit": "thermodynamics",
+   "topic": "heat-engines",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the efficiency of the engine, in percent?",
+   "stimulus": "heat-engines-s1",
+   "why": {
+    "correct": "$e = \\frac{W}{Q_h} = \\frac{620\\text{ J}}{2400\\text{ J}} = 0.258 = 25.8\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        100,
+        620
+       ]
+      },
+      2400
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          100,
+          620
+         ]
+        },
+        {
+         "fn": "sub",
+         "args": [
+          2400,
+          620
+         ]
+        }
+       ]
+      },
+      "why": "Divide by the heat taken in, not by the heat given off."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-heat-engines-3",
+   "unit": "thermodynamics",
+   "topic": "heat-engines",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much heat does the engine give off in each cycle, in J?",
+   "stimulus": "heat-engines-s1",
+   "why": {
+    "correct": "In a full cycle $\\Delta U = 0$, so $Q_c = Q_h - W = 2400\\text{ J} - 620\\text{ J} = 1780\\text{ J}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      2400,
+      620
+     ]
+    },
+    "prob": false,
+    "unit": "J",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        2400,
+        620
+       ]
+      },
+      "why": "Energy in equals energy out: the heat taken in covers both the work and the heat given off."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-heat-engines-4",
+   "unit": "thermodynamics",
+   "topic": "heat-engines",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much power does the engine deliver, in kW?",
+   "stimulus": "heat-engines-s1",
+   "why": {
+    "correct": "$P = (620\\text{ J})(30\\text{ /s}) = 18{,}600\\text{ W} = 18.6\\text{ kW}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        620,
+        30
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "kW",
+    "rel": 0.0245,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2400,
+          30
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "That is the rate at which heat is taken in. Use the work."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-heat-engines-5",
+   "unit": "thermodynamics",
+   "topic": "heat-engines",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How much gas does the engine burn in one hour, in m³?",
+   "stimulus": "heat-engines-s1",
+   "why": {
+    "correct": "Heat in one hour: $(2400\\text{ J})(30\\text{ /s})(3600\\text{ s}) = 2.59 \\times 10^8\\text{ J}$. $\\frac{2.59 \\times 10^8\\text{ J}}{2.2 \\times 10^7\\text{ J/m}^3} = 11.8\\text{ m}^3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2400,
+          30
+         ]
+        },
+        3600
+       ]
+      },
+      22000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "m³",
+    "rel": 0.0215,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            620,
+            30
+           ]
+          },
+          3600
+         ]
+        },
+        22000000.0
+       ]
+      },
+      "why": "The gas supplies all of the heat taken in, not just the work."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-heat-engines-6",
+   "unit": "thermodynamics",
+   "topic": "heat-engines",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the largest possible work of engine Y in a cycle, in J?",
+   "stimulus": "heat-engines-s2",
+   "why": {
+    "correct": "$e_{max} = 1 - \\frac{T_c}{T_h} = 1 - \\frac{300}{500} = 0.400$. So $W \\le 0.400(1000\\text{ J}) = 400\\text{ J}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          300,
+          500
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "J",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1000,
+          300
+         ]
+        },
+        500
+       ]
+      },
+      "why": "That is the least heat it must give off."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-heat-engines-7",
+   "unit": "thermodynamics",
+   "topic": "heat-engines",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which claims break the laws of physics?",
+   "stimulus": "heat-engines-s2",
+   "options": [
+    "X",
+    "Y",
+    "Z",
+    "X and Y"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare W/Q with 1 − T/T, cold over hot, for each engine.",
+    "options": [
+     "Its limit is 1 − 300/600 = 50%, and it claims 45%. That is very good, but allowed.",
+     "Right: its limit is 40%, and it claims 42%.",
+     "Its limit is 1 − 320/400 = 20%, and it claims 15%.",
+     "X stays below its limit of 50%. Just Y goes too far."
+    ]
+   }
+  },
+  {
+   "id": "cph-heat-engines-8",
+   "unit": "thermodynamics",
+   "topic": "heat-engines",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Engine Z is to be improved. Which change raises its limit the most?",
+   "stimulus": "heat-engines-s2",
+   "options": [
+    "More heat for each cycle",
+    "A cold side at 340 K in place of 320 K",
+    "A hot side at 420 K in place of 400 K",
+    "A cold side at 300 K in place of 320 K"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A given number of degrees helps more at the cold side.",
+    "options": [
+     "The limit does not depend on the amount of heat.",
+     "A warmer cold side lowers the limit, to 15%.",
+     "That gives 1 − 320/420 = 23.8%.",
+     "Right: that gives 1 − 300/400 = 25%."
+    ]
+   }
+  },
+  {
+   "id": "cph-heat-engines-9",
+   "unit": "thermodynamics",
+   "topic": "heat-engines",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the highest efficiency possible, in percent?",
+   "stimulus": "heat-engines-s3",
+   "why": {
+    "correct": "In kelvins: $T_h = 299\\text{ K}$, $T_c = 278\\text{ K}$. $e_{max} = 1 - \\frac{278}{299} = 0.070 = 7.0\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          278.15,
+          299.15
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.15,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "sub",
+         "args": [
+          1,
+          {
+           "fn": "div",
+           "args": [
+            5,
+            26
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "The temperatures must be in kelvins."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-heat-engines-10",
+   "unit": "thermodynamics",
+   "topic": "heat-engines",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At what rate must the plant take heat from the warm water, in MW?",
+   "stimulus": "heat-engines-s3",
+   "why": {
+    "correct": "$Q_h = \\frac{W}{e}$ for each second: $\\frac{10.0\\text{ MW}}{0.030} = 333\\text{ MW}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      10.0,
+      0.03
+     ]
+    },
+    "prob": false,
+    "unit": "MW",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        10.0,
+        0.03
+       ]
+      },
+      "why": "The heat taken in is larger than the work. Divide by the efficiency."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        10.0,
+        0.0702
+       ]
+      },
+      "why": "Use the real efficiency, 3.0%, not the limit."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-heat-engines-11",
+   "unit": "thermodynamics",
+   "topic": "heat-engines",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The warm water cools by 3.0 °C as it passes through the plant. How much of it is needed each second, in kg? You may type it as 2.0e4. For water, c = 4186 J/(kg·°C).",
+   "stimulus": "heat-engines-s3",
+   "why": {
+    "correct": "$m = \\frac{Q}{c\\Delta T} = \\frac{3.33 \\times 10^8\\text{ J}}{(4186\\text{ J/(kg·°C)})(3.0\\text{ °C})} = 2.65 \\times 10^4\\text{ kg}$, more than 26 tons each second."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        10000000.0,
+        0.03
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        4186,
+        3.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "rel": 0.03,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        10000000.0,
+        {
+         "fn": "mul",
+         "args": [
+          4186,
+          3.0
+         ]
+        }
+       ]
+      },
+      "why": "The water supplies the heat taken in, 333 MW, not just the useful 10 MW."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-heat-engines-12",
+   "unit": "thermodynamics",
+   "topic": "heat-engines",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A gas turbine works between 1500 K and 700 K and reaches 65% of the efficiency of a Carnot engine. Write the setup for its efficiency in percent. Then give the number.",
+   "why": {
+    "correct": "$e_{max} = 1 - \\frac{700}{1500} = 0.533$. $e = 0.65(0.533) = 0.347 = 34.7\\%$."
+   },
+   "setup": {
+    "answer": "100*0.65*(1-700/1500)",
+    "mistakes": [
+     {
+      "expr": "100*(1-700/1500)",
+      "why": "That is the Carnot limit. The turbine reaches 65% of it."
+     },
+     {
+      "expr": "100*0.65*(700/1500)",
+      "why": "Subtract the ratio from 1 first."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         100,
+         0.65
+        ]
+       },
+       {
+        "fn": "sub",
+        "args": [
+         1,
+         {
+          "fn": "div",
+          "args": [
+           700,
+           1500
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "rel": 0.02,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-heat-engines-13",
+   "unit": "thermodynamics",
+   "topic": "heat-engines",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A car engine has a radiator that blows heat into the air. Could a clever engineer leave it out and turn that heat into work?",
+   "options": [
+    "Yes, with a cylinder that has less friction",
+    "No, since each cycle has to give off heat",
+    "Yes, if the engine ran hot enough",
+    "No, since heat does not turn into work"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The least waste is Q times cold over hot, in kelvins, and the cold temperature is never zero.",
+    "options": [
+     "Even an engine with no friction has to give off heat.",
+     "Right: this is the second law of thermodynamics in the form for engines.",
+     "A hotter engine wastes a smaller share, but never none.",
+     "It can, in part. That is what the engine does."
+    ]
+   }
+  },
+  {
+   "id": "cph-heat-engines-14",
+   "unit": "thermodynamics",
+   "topic": "heat-engines",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What would an engine that turns all of its heat into work violate? Select all that apply.",
+   "options": [
+    "The first law of thermodynamics",
+    "The second law of thermodynamics",
+    "The ideal gas law",
+    "The conservation of momentum"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "The first law says that you cannot win. The second says that you cannot even break even.",
+    "options": [
+     "Not this one: energy would still be conserved.",
+     "Right: no engine that runs in cycles can do it.",
+     "Not this one: it makes no claim about cycles.",
+     "Not this one: momentum has no part in this."
+    ]
+   }
+  },
+  {
+   "id": "cph-heat-engines-15",
+   "unit": "thermodynamics",
+   "topic": "heat-engines",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two power plants have the same useful output. Plant A is 40% efficient and plant B 33%. How do the amounts of waste heat compare?",
+   "options": [
+    "B gives off about 1.35 times as much",
+    "B gives off about 1.12 times as much",
+    "They give off equal amounts",
+    "A gives off more, since it is hotter"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "$\\frac{Q_c}{W} = \\frac{1}{e} - 1$.",
+    "options": [
+     "Right: for 1 J of work A wastes 1.50 J and B wastes 2.03 J.",
+     "That compares 67% with 60%, but B also takes in more heat.",
+     "Equal work does not mean equal waste.",
+     "The more efficient plant wastes less."
+    ]
+   }
+  },
+  {
+   "id": "cph-heat-engines-16",
+   "unit": "thermodynamics",
+   "topic": "heat-engines",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A solar plant should be able to reach 45% at best, with a cold side at 30 °C. How hot must its hot side be, in °C?",
+   "why": {
+    "correct": "$1 - \\frac{T_c}{T_h} = 0.45$, so $T_h = \\frac{303\\text{ K}}{0.55} = 551\\text{ K} = 278\\text{ °C}$. A real plant needs far more, since it stays below the limit."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        303.15,
+        {
+         "fn": "sub",
+         "args": [
+          1,
+          0.45
+         ]
+        }
+       ]
+      },
+      273.15
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "rel": 0.03,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        303.15,
+        {
+         "fn": "sub",
+         "args": [
+          1,
+          0.45
+         ]
+        }
+       ]
+      },
+      "why": "That is in kelvins. Subtract 273."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        30,
+        {
+         "fn": "sub",
+         "args": [
+          1,
+          0.45
+         ]
+        }
+       ]
+      },
+      "why": "Use kelvins in the formula: 30 °C is 303 K."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-heat-engines-17",
+   "unit": "thermodynamics",
+   "topic": "heat-engines",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the gas in an engine cooled before it is squeezed back?",
+   "options": [
+    "So that no heat is wasted",
+    "So that the engine parts do not melt",
+    "So that the gas weighs less",
+    "So that squeezing it takes less work"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The net work is the area between the hot line and the cool line on the PV diagram.",
+    "options": [
+     "Cooling is the very step at which heat is given off.",
+     "Cooling helps the parts too, but it would be needed even if they could stand the heat.",
+     "The mass of the gas does not change.",
+     "Right: a cooler gas has a lower pressure. If the way back cost as much as the way out gained, the net work would be zero."
+    ]
+   }
+  }
+ ]
+}
