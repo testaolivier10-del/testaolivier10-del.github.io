@@ -1,0 +1,71 @@
+{
+ "topic": "entropy-second-law",
+ "hook": "Play a video of a ball that rolls to a stop. Then play it backward. You know at once which one is real, although every law of motion would allow both. Entropy is the quantity that knows which way is forward.",
+ "prereq": [
+  {
+   "q": "What is the best efficiency of an engine between 600 K and 300 K?",
+   "options": [
+    "50%",
+    "100%",
+    "200%"
+   ],
+   "correct": 0,
+   "why": "1 − 300/600.",
+   "review": "heat-engines"
+  },
+  {
+   "q": "Which way does heat flow by itself?",
+   "options": [
+    "From hot to cold",
+    "From cold to hot",
+    "Either way"
+   ],
+   "correct": 0,
+   "why": "The other way takes work.",
+   "review": "refrigerators-heat-pumps"
+  }
+ ],
+ "figure": {
+  "figure": "entropy-heat-flow",
+  "caption": "The same heat counts for more at a low temperature. The arrows are to scale."
+ },
+ "chain": [
+  {
+   "cause": "Heat Q leaves a hot object",
+   "effect": "its entropy falls by Q/T<sub>h</sub>"
+  },
+  {
+   "cause": "The same heat enters a cold object",
+   "effect": "its entropy rises by Q/T<sub>c</sub>, which is more"
+  },
+  {
+   "cause": "The total entropy has grown",
+   "effect": "the process does not run backward by itself"
+  },
+  {
+   "cause": "More entropy is made",
+   "effect": "less of the energy can still be turned into work"
+  }
+ ],
+ "ideas": [
+  "<b>Heat at a steady temperature:</b> $\\Delta S = \\frac{Q}{T}$, in J/K, with kelvins.",
+  "<b>Second law:</b> $\\Delta S_{total} \\ge 0$. It is 0 just for an ideal reversible process.",
+  "<b>Counting:</b> the more arrangements, the higher the entropy.",
+  "A part can lose entropy if its surroundings gain more."
+ ],
+ "misconception": {
+  "wrong": "Entropy means disorder, and life breaks the rule by making order.",
+  "right": "A living thing is not isolated. It lowers its own entropy a little by raising that of its surroundings a lot."
+ },
+ "check": [
+  "cph-entropy-second-law-1",
+  "cph-entropy-second-law-2",
+  "cph-entropy-second-law-3",
+  "cph-entropy-second-law-5",
+  "cph-entropy-second-law-6",
+  "cph-entropy-second-law-8",
+  "cph-entropy-second-law-9",
+  "cph-entropy-second-law-14"
+ ],
+ "summary": "Entropy measures the number of ways to arrange molecules and energy. Heat Q that enters at temperature T raises it by Q/T. In each real process the total entropy grows, so heat runs from hot to cold and not back. This sets the limits for engines and refrigerators."
+}

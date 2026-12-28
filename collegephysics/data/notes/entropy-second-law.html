@@ -1,0 +1,59 @@
+<p>Stir milk into coffee. You can stir for a year, and it will not separate again. Energy conservation has no objection to the milk drawing itself back into a drop. Newton's laws have none either. Still it never happens. Something points from past to future, and it is called <b>entropy</b>.</p>
+
+<h2>Counting arrangements</h2>
+<p>Start with four molecules in a box. Each one is in the left half or in the right half. That makes $2^4 = 16$ equally likely arrangements, or <b>microstates</b>. Just one of them has all four on the left. Six have two on each side.</p>
+<figure id="fig-count" data-fig="entropy-arrangements"><figcaption>Nothing pushes the molecules toward an even spread. There are simply more ways to be spread out.</figcaption></figure>
+<p>With 100 molecules, the chance of finding all on the left is $\frac{1}{2^{100}}$, about 1 in $10^{30}$. With the $10^{23}$ molecules of a breath of air it is zero for all practical purposes. The gas spreads because spread out arrangements outnumber the others beyond imagination.</p>
+<p>Entropy measures this number. If a state can be made in Ω ways, its entropy is $S = k\ln\Omega$, where $k$ is the Boltzmann constant. More ways, more entropy. "Disorder" is a common word for it, but "number of arrangements" is what it means.</p>
+
+<h2>Entropy from heat</h2>
+<p>Heat that flows in gives the molecules more energy to share, so there are more ways to share it. If heat $Q$ enters at a steady temperature $T$, the entropy changes by</p>
+<p>$$\Delta S = \frac{Q}{T}$$</p>
+<p>with $T$ in <b>kelvins</b> and the unit J/K. $Q$ has its sign from the first law: positive when heat enters, negative when it leaves. The same heat counts for more at a low temperature. It is like a gift of a hundred dollars, which changes more for someone with little money than for someone with a lot.</p>
+
+<h2>The second law</h2>
+<p>Let heat flow from hot to cold and add up the changes.</p>
+<figure id="fig-heat" data-fig="entropy-heat-flow"><figcaption>The cold block gains more entropy than the hot block loses. The total grows.</figcaption></figure>
+<p>The total has gone up. It always does, or at best stays the same. That is the <b>second law of thermodynamics</b> in its general form:</p>
+<p>$$\Delta S_{total} \ge 0$$</p>
+<p>"Total" means the system <i>and</i> its surroundings. A process that raises the total is <b>irreversible</b>: it does not run backward by itself. The equal sign holds for a <b>reversible</b> process, an ideal case in which heat flows between nearly equal temperatures and nothing rubs.</p>
+<div class="worked">
+<p><b>Worked problem: water boils in a pan.</b> 0.150 kg of water at 100 °C boils away on a plate at 180 °C. Find the entropy change of the water, of the plate, and the total. Use 2.256 × 10<sup>6</sup> J/kg.</p>
+<p><b>1. Heat.</b> $Q = mL_v = 3.38 \times 10^5\text{ J}$, from the plate to the water.</p>
+<p><b>2. Water.</b> $\Delta S = \frac{+3.38 \times 10^5\text{ J}}{373\text{ K}} = +907\text{ J/K}$.</p>
+<p><b>3. Plate.</b> $\Delta S = \frac{-3.38 \times 10^5\text{ J}}{453\text{ K}} = -747\text{ J/K}$.</p>
+<p><b>4. Total.</b> $+160\text{ J/K}$. Positive, as the law demands.</p>
+</div>
+
+<h2>One law, three forms</h2>
+<table class="compare">
+<thead><tr><th>Statement</th><th>Why entropy forbids the opposite</th></tr></thead>
+<tbody>
+<tr><th>Heat does not flow from cold to hot by itself</th><td>the cold side would lose more entropy than the hot side gains</td></tr>
+<tr><th>No cyclic engine turns heat fully into work</th><td>the hot side would lose entropy, and nothing would gain any</td></tr>
+<tr><th>The total entropy never falls</th><td>this is the general rule</td></tr>
+</tbody>
+</table>
+<p>The Carnot limit follows too. An engine takes $\frac{Q_h}{T_h}$ of entropy from the hot side and must give at least as much to the cold side: $\frac{Q_c}{T_c} \ge \frac{Q_h}{T_h}$. So $Q_c$ is at least $Q_h\frac{T_c}{T_h}$. That is the least waste heat, and it gives $e_{max} = 1 - \frac{T_c}{T_h}$.</p>
+
+<h2>Energy that is spoiled</h2>
+<p>When heat just runs from hot to cold, no energy is lost, but a chance is. An engine in between could have done work. After the temperatures are equal, the energy is still there, but it can do nothing. Each bit of entropy that is made costs work that could have been done, $T_c\Delta S_{total}$. When people say that we "use up" energy, this is what they mean.</p>
+<div class="worked">
+<p><b>Worked problem: a hot stone in a lake.</b> A stone at 80 °C gives off 5.0 × 10<sup>4</sup> J in a lake at 12 °C. Treat the stone as if its average temperature were 46 °C while it cools. Find the total change in entropy and the work that was missed.</p>
+<p><b>1. Stone.</b> $\Delta S = \frac{-5.0 \times 10^4\text{ J}}{319\text{ K}} = -157\text{ J/K}$. (Its temperature changes, so this is an estimate.)</p>
+<p><b>2. Lake.</b> $\frac{+5.0 \times 10^4\text{ J}}{285\text{ K}} = +175\text{ J/K}$. The lake is so large that its temperature stays at 285 K.</p>
+<p><b>3. Total.</b> $+19\text{ J/K}$ (18.7 before rounding).</p>
+<p><b>4. Missed work.</b> $(285\text{ K})(18.7\text{ J/K}) = 5.3\text{ kJ}$, about a tenth of the heat.</p>
+</div>
+
+<h2>What about life?</h2>
+<p>A cell builds large, orderly molecules from small ones, and that lowers its own entropy. The second law has nothing against it, because the cell is not isolated. It takes in food or light and gives off heat and small molecules. Its surroundings gain more entropy than the cell loses. A refrigerator and an ice crystal do the same.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Looking at one part.</b> The law is about the total.</li>
+<li><b>Using Celsius in $\frac{Q}{T}$.</b></li>
+<li><b>Using one temperature for both sides.</b> Each side has its own $T$.</li>
+<li><b>Saying that entropy is conserved.</b> Energy is. Entropy is made.</li>
+<li><b>Dividing by $T$ when $T$ changes a lot.</b> The formula is for a steady temperature. For a small change, the average is a good estimate.</li>
+</ul>

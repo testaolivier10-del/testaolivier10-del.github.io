@@ -1,0 +1,841 @@
+{
+ "stimuli": {
+  "entropy-second-law-s1": {
+   "kind": "quantitative",
+   "title": "Heat runs down",
+   "text": "A metal rod joins a large hot block at 500 K to a large cold block at 300 K. In one minute 1200 J flows through the rod.",
+   "invented": true,
+   "table": {
+    "caption": "One minute of heat flow (invented data for practice)",
+    "cols": [
+     "Block",
+     "Temperature (K)",
+     "Heat that enters (J)"
+    ],
+    "rows": [
+     [
+      "Hot",
+      "500",
+      "−1200"
+     ],
+     [
+      "Cold",
+      "300",
+      "+1200"
+     ]
+    ]
+   }
+  },
+  "entropy-second-law-s2": {
+   "kind": "quantitative",
+   "title": "Four molecules in a box",
+   "text": "A box is divided in the mind into a left and a right half. Four molecules, each with a name tag, fly around in it. Each is in one half or the other with equal chance.",
+   "invented": true,
+   "table": {
+    "caption": "Ways to spread four molecules (invented data for practice)",
+    "cols": [
+     "What we see",
+     "Number of microstates"
+    ],
+    "rows": [
+     [
+      "4 left, 0 right",
+      "1"
+     ],
+     [
+      "3 left, 1 right",
+      "4"
+     ],
+     [
+      "2 left, 2 right",
+      "6"
+     ],
+     [
+      "1 left, 3 right",
+      "4"
+     ],
+     [
+      "0 left, 4 right",
+      "1"
+     ]
+    ]
+   }
+  },
+  "entropy-second-law-s3": {
+   "kind": "quantitative",
+   "title": "Ice melts on a table",
+   "text": "A 0.200 kg block of ice at 0 °C melts on a table. The room stays at 22 °C. Take 3.34 × 10<sup>5</sup> J/kg for melting.",
+   "invented": true,
+   "table": {
+    "caption": "Melting ice (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Mass of ice",
+      "0.200 kg"
+     ],
+     [
+      "Ice and meltwater",
+      "273 K"
+     ],
+     [
+      "Room",
+      "295 K"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-entropy-second-law-1",
+   "unit": "thermodynamics",
+   "topic": "entropy-second-law",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the second law of thermodynamics say about the entropy of an isolated system?",
+   "options": [
+    "It is conserved, like energy",
+    "It stays the same or grows",
+    "It falls as the system comes to rest",
+    "It is zero at equilibrium"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The total never goes down. That gives time its direction.",
+    "options": [
+     "Energy is conserved. Entropy can be made, and it is made all the time.",
+     "Right: it grows in each real process, and it stays the same just in an ideal one.",
+     "A system that settles down has gained entropy.",
+     "At equilibrium it has its largest value."
+    ]
+   }
+  },
+  {
+   "id": "cph-entropy-second-law-2",
+   "unit": "thermodynamics",
+   "topic": "entropy-second-law",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the change in entropy of the hot block, in J/K? Give the sign.",
+   "stimulus": "entropy-second-law-s1",
+   "why": {
+    "correct": "$\\Delta S = \\frac{Q}{T} = \\frac{-1200\\text{ J}}{500\\text{ K}} = -2.40\\text{ J/K}$. Heat leaves, so its entropy falls."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      -1200,
+      500
+     ]
+    },
+    "prob": false,
+    "unit": "J/K",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1200,
+        500
+       ]
+      },
+      "why": "Heat leaves this block, so Q and ΔS are negative."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        -1200,
+        300
+       ]
+      },
+      "why": "Use the temperature of the block that loses the heat."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-entropy-second-law-3",
+   "unit": "thermodynamics",
+   "topic": "entropy-second-law",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the change in the total entropy, in J/K?",
+   "stimulus": "entropy-second-law-s1",
+   "why": {
+    "correct": "Cold block: $\\frac{+1200}{300} = +4.00\\text{ J/K}$. Total: $4.00 - 2.40 = +1.60\\text{ J/K}$. It grew, as it must."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1200,
+        300
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        1200,
+        500
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "J/K",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1200,
+        300
+       ]
+      },
+      "why": "The hot block loses entropy at the same time. Add both changes."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1200,
+          300
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          1200,
+          500
+         ]
+        }
+       ]
+      },
+      "why": "The change of the hot block is negative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-entropy-second-law-4",
+   "unit": "thermodynamics",
+   "topic": "entropy-second-law",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Instead of the rod, an ideal engine carries 1200 J out of the hot block. How much work could it do at most, in J?",
+   "stimulus": "entropy-second-law-s1",
+   "why": {
+    "correct": "$W = Q_h\\left(1 - \\frac{T_c}{T_h}\\right) = (1200\\text{ J})(0.400) = 480\\text{ J}$. The rod wasted this chance. Notice that $480\\text{ J} = (300\\text{ K})(1.60\\text{ J/K})$: the lost work is $T_c$ times the entropy made."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1200,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          300,
+          500
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "J",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1200,
+          300
+         ]
+        },
+        500
+       ]
+      },
+      "why": "That is the heat that the ideal engine gives to the cold block."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-entropy-second-law-5",
+   "unit": "thermodynamics",
+   "topic": "entropy-second-law",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would the entropy balance be if the 1200 J flowed from the cold block to the hot one, with nothing else changed?",
+   "stimulus": "entropy-second-law-s1",
+   "options": [
+    "+1.60 J/K, the same as before",
+    "0, since the energy is conserved",
+    "−1.60 J/K, so it does not happen",
+    "−6.40 J/K, so it does not happen"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A process whose total ΔS is negative does not run by itself.",
+    "options": [
+     "Turning the flow around turns both signs around.",
+     "Conserved energy does not make the entropy zero.",
+     "Right: −4.00 + 2.40 = −1.60 J/K. The first law would allow it, the second forbids it.",
+     "The hot block would gain 2.40 J/K, so the signs differ."
+    ]
+   }
+  },
+  {
+   "id": "cph-entropy-second-law-6",
+   "unit": "thermodynamics",
+   "topic": "entropy-second-law",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the probability of seeing two molecules in each half?",
+   "stimulus": "entropy-second-law-s2",
+   "why": {
+    "correct": "There are $1 + 4 + 6 + 4 + 1 = 16$ microstates, all equally likely. Six of them have two on each side: $\\frac{6}{16} = 0.375$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      6,
+      16
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        5
+       ]
+      },
+      "why": "The five things we can see are not equally likely. Count microstates."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        2
+       ]
+      },
+      "why": "Two on each side is the most likely case, but it is not half of them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-entropy-second-law-7",
+   "unit": "thermodynamics",
+   "topic": "entropy-second-law",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "With 10 molecules in place of 4, how many microstates are there in all?",
+   "stimulus": "entropy-second-law-s2",
+   "why": {
+    "correct": "Each molecule has 2 choices, so there are $2^{10} = 1024$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      2,
+      10
+     ]
+    },
+    "prob": false,
+    "rel": 0.0005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2,
+        10
+       ]
+      },
+      "why": "The choices multiply: 2 × 2 × 2 and so on, ten times."
+     },
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        10,
+        2
+       ]
+      },
+      "why": "It is 2 to the power 10, not 10 to the power 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-entropy-second-law-8",
+   "unit": "thermodynamics",
+   "topic": "entropy-second-law",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A gas has about 10<sup>23</sup> molecules. Why does nobody ever see all of them gather in one half of a room?",
+   "stimulus": "entropy-second-law-s2",
+   "options": [
+    "The molecules push each other apart",
+    "Newton's laws forbid it",
+    "Their energy would not be conserved",
+    "It is far too unlikely"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The second law is a law of enormous numbers.",
+    "options": [
+     "In an ideal gas they hardly act on each other.",
+     "Each single motion that leads there is allowed.",
+     "The energy would be the same.",
+     "Right: it is allowed, but the chance is 1 in 2 to the power 10<sup>23</sup>. You would wait far longer than the age of the universe."
+    ]
+   }
+  },
+  {
+   "id": "cph-entropy-second-law-9",
+   "unit": "thermodynamics",
+   "topic": "entropy-second-law",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how much does the entropy of the ice rise as it melts, in J/K?",
+   "stimulus": "entropy-second-law-s3",
+   "why": {
+    "correct": "$Q = mL_f = (0.200\\text{ kg})(3.34 \\times 10^5\\text{ J/kg}) = 66{,}800\\text{ J}$. $\\Delta S = \\frac{66{,}800\\text{ J}}{273\\text{ K}} = +245\\text{ J/K}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.2,
+        334000.0
+       ]
+      },
+      273
+     ]
+    },
+    "prob": false,
+    "unit": "J/K",
+    "rel": 0.01,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.2,
+          334000.0
+         ]
+        },
+        295
+       ]
+      },
+      "why": "The ice takes in the heat at its own temperature, 273 K."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.2,
+        334000.0
+       ]
+      },
+      "why": "That is the heat in joules. Divide by the temperature in kelvins."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-entropy-second-law-10",
+   "unit": "thermodynamics",
+   "topic": "entropy-second-law",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "By how much does the total entropy of ice and room rise, in J/K?",
+   "stimulus": "entropy-second-law-s3",
+   "why": {
+    "correct": "The room loses $\\frac{66{,}800\\text{ J}}{295\\text{ K}} = 226\\text{ J/K}$. Total: $244.7 - 226.4 = +18.2\\text{ J/K}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.2,
+          334000.0
+         ]
+        },
+        273
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.2,
+          334000.0
+         ]
+        },
+        295
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "J/K",
+    "rel": 0.04,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.2,
+            334000.0
+           ]
+          },
+          273
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.2,
+            334000.0
+           ]
+          },
+          295
+         ]
+        }
+       ]
+      },
+      "why": "Heat leaves the room, so its entropy falls."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-entropy-second-law-11",
+   "unit": "thermodynamics",
+   "topic": "entropy-second-law",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The same ice melts in a refrigerator that is held at 1 °C. How does the total rise in entropy compare?",
+   "stimulus": "entropy-second-law-s3",
+   "options": [
+    "It is far smaller",
+    "It is the same, since the heat is the same",
+    "It is far larger, since melting takes longer",
+    "It is negative, since a refrigerator is cold"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The smaller the difference in temperature, the less entropy is made.",
+    "options": [
+     "Right: the two temperatures are almost equal, so the gain and the loss nearly cancel. Melting is slow and almost reversible.",
+     "The heat is the same, but the surroundings lose it at 274 K, not at 295 K.",
+     "Time does not enter. The temperatures do.",
+     "Heat still flows from warmer to colder, so the total rises."
+    ]
+   }
+  },
+  {
+   "id": "cph-entropy-second-law-12",
+   "unit": "thermodynamics",
+   "topic": "entropy-second-law",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person at rest gives off 100 W of heat. Skin is at 306 K and the room at 294 K. Write the setup for the entropy that this flow of heat makes each hour, in J/K. Then give the number.",
+   "why": {
+    "correct": "$Q = (100\\text{ W})(3600\\text{ s}) = 3.60 \\times 10^5\\text{ J}$. The skin loses $\\frac{Q}{306}$ and the room gains $\\frac{Q}{294}$: $1224.5 - 1176.5 = 48\\text{ J/K}$."
+   },
+   "setup": {
+    "answer": "100*3600*(1/294-1/306)",
+    "mistakes": [
+     {
+      "expr": "100*3600*(1/294+1/306)",
+      "why": "The skin loses entropy, so its part is negative."
+     },
+     {
+      "expr": "100*(1/294-1/306)",
+      "why": "That is for one second. An hour has 3600 of them."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         100,
+         3600
+        ]
+       },
+       {
+        "fn": "sub",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           1,
+           294
+          ]
+         },
+         {
+          "fn": "div",
+          "args": [
+           1,
+           306
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "J/K",
+     "rel": 0.03,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-entropy-second-law-13",
+   "unit": "thermodynamics",
+   "topic": "entropy-second-law",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A seed grows into a tree with highly ordered cells. Does life break the second law?",
+   "options": [
+    "Yes, since order grows from disorder",
+    "No, since the surroundings gain more entropy",
+    "No, since living things are outside of physics",
+    "Yes, but just while the tree is alive"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A part can become more ordered, as long as the whole gains entropy.",
+    "options": [
+     "The law is about the total. The tree is not isolated.",
+     "Right: sunlight comes in, and heat goes out at a low temperature.",
+     "Cells obey the same laws as all other matter.",
+     "It holds at each moment for tree and surroundings together."
+    ]
+   }
+  },
+  {
+   "id": "cph-entropy-second-law-14",
+   "unit": "thermodynamics",
+   "topic": "entropy-second-law",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "In which processes does the entropy of the named system fall? Select all that apply.",
+   "options": [
+    "Water in a tray freezes. System: the water",
+    "Perfume spreads through a room. System: the perfume",
+    "A hot pan and cold water reach one temperature. System: both together",
+    "A gas expands into an empty tank. System: the gas"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "The entropy of a part may fall. The total for system and surroundings does not.",
+    "options": [
+     "Right: heat leaves it, and its molecules settle into fixed places. The air around gains more.",
+     "It rises: the molecules have more places to be.",
+     "It rises: the water gains more than the pan loses.",
+     "It rises: a larger volume means more arrangements, even with no heat."
+    ]
+   }
+  },
+  {
+   "id": "cph-entropy-second-law-15",
+   "unit": "thermodynamics",
+   "topic": "entropy-second-law",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A freezer turns 0.500 kg of water at 0 °C into ice. By how much does the entropy of the water change, in J/K? Give the sign. Use 3.34 × 10<sup>5</sup> J/kg.",
+   "why": {
+    "correct": "Heat leaves: $Q = -(0.500\\text{ kg})(3.34 \\times 10^5\\text{ J/kg}) = -1.67 \\times 10^5\\text{ J}$. $\\Delta S = \\frac{-1.67 \\times 10^5\\text{ J}}{273\\text{ K}} = -612\\text{ J/K}$. The kitchen gains more than this."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        -0.5,
+        334000.0
+       ]
+      },
+      273
+     ]
+    },
+    "prob": false,
+    "unit": "J/K",
+    "rel": 0.01,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.5,
+          334000.0
+         ]
+        },
+        273
+       ]
+      },
+      "why": "The water loses heat, so its entropy falls."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-entropy-second-law-16",
+   "unit": "thermodynamics",
+   "topic": "entropy-second-law",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "An engine takes 1000 J from a reservoir at 400 K, does 300 J of work, and gives 700 J to one at 300 K. What does the entropy balance say?",
+   "options": [
+    "Total +0.17 J/K, so the engine is possible",
+    "Total 0, so it is an ideal engine",
+    "Total −0.17 J/K, so the engine is impossible",
+    "Total −1.75 J/K, so the engine is impossible"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "An engine that would lower the total entropy cannot be built.",
+    "options": [
+     "The signs are turned around. The hot side loses 2.50 J/K and the cold side gains 2.33 J/K.",
+     "That would need 750 J of waste heat.",
+     "Right: 700/300 − 1000/400 = 2.33 − 2.50. The Carnot limit of 25% says the same.",
+     "Use the temperature of each side for its own heat."
+    ]
+   }
+  },
+  {
+   "id": "cph-entropy-second-law-17",
+   "unit": "thermodynamics",
+   "topic": "entropy-second-law",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these is closest to a reversible process?",
+   "options": [
+    "A glass falls and breaks",
+    "Ice at 0 °C melts slowly in water that is a tiny bit warmer",
+    "Gas bursts out of a bottle",
+    "A sled slides to a stop"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Reversible means that the slightest push could send it the other way.",
+    "options": [
+     "It never puts itself together again.",
+     "Right: a tiny change in temperature would turn the process around.",
+     "It never flows back in by itself.",
+     "Friction made thermal energy that does not turn back into motion."
+    ]
+   }
+  }
+ ]
+}
