@@ -1,0 +1,15 @@
+{
+ "slug": "pcr-lab",
+ "kind": "simulator",
+ "topic": "pcr-qpcr",
+ "intro": "<p>Heat and cool a tube of DNA and follow every strand through the first cycles. Then place two primers on a real human gene and see which piece they copy. Last, compare two samples by the cycle where they start to glow.</p>",
+ "howItWorksTitle": "How the tool decides",
+ "howItWorks": "<p><b>Strands.</b> Each new strand starts at a primer’s 5′ end and runs to the end of its template. The tool copies them one by one and counts what comes out.</p><p><b>Primers.</b> A primer melts at 2 °C for each A or T plus 4 °C for each G or C, and 5 °C less for each letter that does not match. It holds on up to that temperature, and it is extended if its last letter matches.</p><p><b>qPCR.</b> The DNA doubles in each cycle. A tube that starts with 1,000,000 copies crosses the line at cycle 16, as in the notes.</p>",
+ "contexts": [
+  { "id": "design", "types": ["design"], "topic": "pcr-qpcr" },
+  { "id": "melt", "types": ["melt"], "topic": "pcr-qpcr" },
+  { "id": "cycles", "types": ["cycles"], "topic": "pcr-qpcr" },
+  { "id": "ct", "types": ["ct"], "topic": "pcr-qpcr" },
+  { "id": "fold", "types": ["fold"], "topic": "pcr-qpcr" }
+ ]
+}
