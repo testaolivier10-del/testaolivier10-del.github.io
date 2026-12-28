@@ -237,7 +237,20 @@
       if(!L.length){ cause.set([{ t: 'no plates yet', role: 'tube' }]); return; }
       if(!ok.length){
         var high = L.filter(function(p){ return X.verdict(p.n) === 'high'; }).length;
-        cause.set([{ t: L.length + (L.length === 1 ? ' plate' : ' plates'), role: 'tube' }, { t: high ? 'all over 300 or a lawn' : 'all under 30', role: 'no' }, { t: high ? 'dilute further' : 'plate a thicker tube', role: 'col' }]);
+        /* the first tube is the thickest there is, so "plate a thicker tube" would be advice nobody can take:
+           on a sample this thin the real answer is to pour the whole 1 mL (review 2026-12-28) */
+        var lowest = Math.min.apply(null, L.map(function(p){ return p.k; }));
+        var fix = high ? 'dilute further' : lowest > 1 ? 'plate a thicker tube' : st.mL === 1 ? 'too thin to count this way' : 'pour 1 mL instead';
+        cause.set([{ t: L.length + (L.length === 1 ? ' plate' : ' plates'), role: 'tube' }, { t: high ? 'all over 300 or a lawn' : 'all under 30', role: 'no' }, { t: fix, role: 'col' }]);
+        say(cause.text()); return;
+      }
+      /* two countable plates: the cause line says what the sum on the picture says (rule 14) */
+      if(ok.length > 1){
+        var sm = ok.reduce(function(a, p2){ return a + p2.n; }, 0), dn = ok.reduce(function(a, p2){ return a + p2.mL * dilAt(p2.k); }, 0);
+        cause.set([{ t: ok.length + ' countable plates', role: 'col' },
+          { t: '(' + ok.map(function(p2){ return p2.n; }).join(' + ') + ') ÷ (' + ok.map(function(p2){ return X.num(p2.mL, 1) + ' × ' + pow(p2.k); }).join(' + ') + ')', role: 'step' },
+          { t: X.sciT(sm / dn) + ' CFU per mL', role: 'out' }]);
+        cause.take('Both plates are inside 30 to 300, so neither is thrown away: the colonies are added and divided by the sample volume they stand for. The true number here is ' + X.sciT(st.conc) + ' per mL.');
         say(cause.text()); return;
       }
       var p = ok[0], v = X.cfu(p.n, dilAt(p.k), p.mL);
@@ -372,6 +385,9 @@
         c.beginPath(); c.arc(ex, G.py, G.pr, 0, 7); c.stroke(); c.restore();
         if(G.pr > 22) txt(c, ex, G.py, 'spread', { s: G.fs - 1, w: 800, fg: P.ok });
       }
+      /* the rest of the bench first, so the stack of fresh plates stands behind the row: drawn after it, the stack
+         covered the last plate's count and its verdict word at 768, 1024 and 1440 (review 2026-12-28) */
+      benchKit(c);
       /* ---- the plates: each one drawn in its own slot, labelled with its own tube */
       var row = B ? rowPlates : CC ? [slipPlate()] : [];
       if(!B && !CC) for(k = 1; k <= G.cols; k++) if(st.plates[k]) row.push(st.plates[k]);
@@ -393,8 +409,7 @@
         var ys = G.rackY - G.th - (G.nar ? 12 : 16);
         txt(c, G.W / 2, ys, 'One plate from every tube. Count the one with 30 to 300 colonies.', { s: G.fs, w: 700, fg: P.mut, halo: true });
       }
-      /* ---- the rest of the bench, then the sum under the countable plate */
-      benchKit(c);
+      /* ---- the sum under the countable plate */
       sumLine(c);
       if(CC) slipPanel(c);
     }
@@ -468,7 +483,7 @@
         '<h3 class="ls-title-l">More than one countable plate</h3><p>Nothing is thrown away. Add the colonies on every countable plate and divide by the volume of the original sample those plates stand for:</p>' +
         '<p><b>CFU per mL = sum of the colonies ÷ sum of (mL on each plate × that plate\u2019s dilution)</b></p>' +
         '<p>This is the weighted mean of BAM chapter 3, D-1. Its own worked example: 232 and 244 colonies on two 1 mL plates at 10\u207B\u00B2 and 33 and 28 on two at 10\u207B\u00B3 give 537 ÷ 0.022 = 24,409, reported as 24,000. (It keeps the plate of 28 because its range starts at 25.)</p>' +
-        '<h3 class="ls-title-l">Why the counts jump about</h3><p>Cells land on the plate independently, so a repeat plate from the same tube gives a different number. The tool draws every count that way. A plate with 150 colonies holds to a few per cent; a plate with 4 can come out anywhere from 0 to 10, which is why 4 is not counted.</p>' +
+        '<h3 class="ls-title-l">Why the counts jump about</h3><p>Cells land on the plate independently, so a repeat plate from the same tube gives a different number. The tool draws every count that way. A plate with 150 colonies comes back between ' + X.spread(150)[0] + ' and ' + X.spread(150)[1] + ' nineteen times in twenty, which moves the answer by about a sixth; a plate with 4 comes back between ' + X.spread(4)[0] + ' and ' + X.spread(4)[1] + ', which can be twice the answer or none of it. That is why 4 is not counted and 150 is.</p>' +
         '<h3 class="ls-title-l">What is simplified</h3><p>Every cell here grows into exactly one colony, and no colony is missed, so the number the tool calls the truth is the number of colony-forming units, not of cells. Real samples hold cells that will not grow on an ordinary plate, often most of them in soil and sea water.</p>' +
         '<p>The sample itself is drawn at random inside a sourced range each time you pick it:</p><ul>' + X.SAMPLES.map(function(x){ return '<li><b>' + T.esc(x.name) + ':</b> ' + x.note + '</li>'; }).join('') + '</ul>' +
         '<p>Mixing is taken to be perfect except in “A slip at the bench”, where every slip is exact volume arithmetic: 0.1 mL into 9 mL really is 1 in 91.</p>';
@@ -478,7 +493,12 @@
     function setTab(v){
       cue.hide(false); st = TB[v]; tabs.value(v); head.purpose(PURP[v]); paintCtl();
       if(v === 'B'){ st.rowCache = null; A.grow = { u: 0 }; }
-      if(v === 'C') slipWhy(); else if(v === 'B') sayRow(); else cause.set([{ t: 'nothing diluted yet', role: 'tube' }, { t: 'tap the first tube', role: 'step' }]);
+      /* coming back to the bench, the cause line says what the bench says: "nothing diluted yet" only when
+         nothing has been plated, never over a row of grown plates (review 2026-12-28) */
+      if(v === 'C') slipWhy();
+      else if(v === 'B') sayRow();
+      else if(st.grown && platesOf().length) sayRow();
+      else cause.set([{ t: 'nothing diluted yet', role: 'tube' }, { t: 'tap the first tube', role: 'step' }]);
       layout(true); go(); say(PURP[v]); refLater();
       if(v === 'A') cue.show();
     }

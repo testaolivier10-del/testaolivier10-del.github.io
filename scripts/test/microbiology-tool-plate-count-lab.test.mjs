@@ -138,11 +138,36 @@ test('the same seed gives the same problem, and a problem never repeats its own 
   }
 });
 
+/* `count` and `design` name one of the four samples and must stay inside that sample's own sourced range
+   (review 2026-12-28), so their pools are finite: 2,671 and 811 different questions. Drawing 300 seeds from
+   a pool of 811 can only be about 251 different ones, so the floor for those two is the size of the pool
+   itself, which is the thing "endless" actually means. The other three draw from an open range. */
+const POOL = { count: 2000, design: 700 };
 test('there is depth in every kind: 300 seeds give many different problems', async () => {
   for (const t of X.TYPES) {
     const seen = new Set();
     for (let i = 1; i <= SEEDS; i++) { const p = X.generate(M.rng(seedOf(i)), t.value); seen.add(JSON.stringify([p.text, p.plates, p.rows, p.key, p.n, p.k, p.mL])); }
-    assert.ok(seen.size >= SEEDS * 0.9, `${t.value}: only ${seen.size} different problems in ${SEEDS}`);
+    const floor = POOL[t.value] ? SEEDS * 0.7 : SEEDS * 0.9;
+    assert.ok(seen.size >= floor, `${t.value}: only ${seen.size} different problems in ${SEEDS}`);
+  }
+});
+
+test('the pools `count` and `design` draw from are large, and every sample is honest about itself', async () => {
+  for (const [type, want] of Object.entries(POOL)) {
+    const texts = new Set();
+    for (let i = 1; i <= 60000; i++) texts.add(X.generate(M.rng((i * 2654435761) % 2147483647), type).text);
+    assert.ok(texts.size >= want, `${type}: only ${texts.size} different questions reachable`);
+  }
+  /* a problem that says "raw milk" states a number raw milk really has */
+  for (const type of ['count', 'design']) {
+    for (let i = 1; i <= 3000; i++) {
+      const p = X.generate(M.rng(i * 7919 + type.length), type);
+      /* `count`'s answer is read back from a whole number of colonies, so it can sit a per cent or two
+         outside the true concentration; 5% catches what matters (raw milk at 10^9, not raw milk at 10^5.31). */
+      const s = X.sampleById(p.sample), said = type === 'count' ? p.key : p.conc;
+      assert.ok(said >= 10 ** s.lo / 1.05 && said <= 10 ** s.hi * 1.05,
+        `${type} seed ${i}: ${p.sample} stated as ${said.toExponential(2)}, sourced range 10^${s.lo} to 10^${s.hi}`);
+    }
   }
 });
 

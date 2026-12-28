@@ -13,8 +13,9 @@
    BAM is quoted in the reference sheet, never mixed into the numbers.
 
    Colonies are drawn from a Poisson distribution with mean (true CFU/mL) x d x V, because the cells land on the plate
-   independently. That is the whole reason for the lower end of the range, and the tool shows it: at a mean of 4 the
-   count swings from 0 to about 10, at a mean of 150 it holds to a few per cent.
+   independently. That is the whole reason for the lower end of the range, and the tool shows it: nineteen repeats in
+   twenty of a mean of 4 land between 0 and 8 (none of the answer, or twice it), and of a mean of 150 between 126 and
+   174, about a sixth either way. spread() is that interval, and every line on screen quotes it rather than a guess.
 
    Sample concentrations are drawn inside sourced ranges; every source is in the reference sheet.
 
@@ -114,6 +115,7 @@
   function dilT(k){ return '10' + sup(-k); }
   function dilSay(k){ return '10 to the minus ' + k; }
   function vol(mL){ return mL === 1 ? '1 mL' : num(mL, 1) + ' mL'; }
+  function steps(k){ return k + (k === 1 ? ' step' : ' steps'); }
   /* a small volume as a plain decimal, never 2.20e-4 */
   function dec(x){ var s = x.toFixed(9).replace(/0+$/, ''); return s.replace(/\.$/, ''); }
 
@@ -134,17 +136,39 @@
     return M.sig(want / (Math.pow(10, -k) * mL), 2);
   }
 
+  /* A problem that names one of the four samples draws its concentration inside that sample's own
+     sourced range, so the number the question states about raw milk or pond water is a number that
+     sample really has. Then the plate volume and the number of 1 in 10 steps are the ones that land
+     the plate inside the countable range: exactly one k does, so the answer to `design` is unique. */
+  /* exactly one number of steps works, and it is not zero: a `design` answer of "none" is never also right */
+  function fitSteps(conc, mL){ var ks = stepsInRange(conc, mL); return ks.length === 1 && ks[0] >= 1 ? ks : []; }
+  function sampleRun(r){
+    var guard = 0, s, conc, mL, ks;
+    do{
+      s = r.pick(SAMPLES);
+      /* rounding to three figures can step just outside the sourced range, so put it back inside */
+      conc = clamp(M.sig(Math.pow(10, s.lo + (s.hi - s.lo) * r()), 3), Math.pow(10, s.lo), Math.pow(10, s.hi));
+      mL = r.pick(MLS); ks = fitSteps(conc, mL);
+      if(ks.length !== 1){ mL = mL === 1 ? 0.1 : 1; ks = fitSteps(conc, mL); }
+      /* the question prints the concentration to two figures, so that number has to give the same answer */
+      if(ks.length === 1 && String(fitSteps(M.sig(conc, 2), mL)) !== String(ks)) ks = [];
+    }while(ks.length !== 1 && guard++ < 60);
+    return { s: s, conc: conc, mL: mL, k: ks.length ? ks[0] : 1 };
+  }
+
   function genCount(r){
-    var q = base('count', 'apply'), mL = r.pick(MLS), k = r.int(2, 7), conc = concFor(r, k, mL), n = Math.round(expect(conc, Math.pow(10, -k), mL));
-    var s = r.pick(SAMPLES);
+    var run = sampleRun(r), q = base('count', 'apply'), mL = run.mL, k = run.k, conc = run.conc;
+    var n = Math.round(expect(conc, Math.pow(10, -k), mL));
+    var s = run.s;
     q.sample = s.id; q.k = k; q.mL = mL; q.n = n; q.conc = conc; q.key = cfu(n, Math.pow(10, -k), mL); q.unit = 'CFU per mL';
     q.plates = [{ k: k, n: n, mL: mL }];
     q.text = 'A plate spread with ' + vol(mL) + ' from the ' + dilT(k) + ' tube grew ' + n + ' colonies. How many CFU per mL were in the ' + s.say + '?';
     q.todo = 'Divide by the dilution and by the volume you put on the plate. You can type 4.2e5 or 4.2 × 10^5.';
     q.hints = ['The sample was thinned ' + com(Math.pow(10, k)) + ' times, so the answer must be far larger than ' + n + '.',
       'CFU per mL = colonies / (dilution × mL on the plate) = ' + n + ' / (' + dilT(k) + ' × ' + num(mL, 1) + ').'];
-    q.solution = ['<b>The dilution:</b> ' + k + ' steps of 1 in 10 is ' + dil(k) + '.',
-      '<b>The volume:</b> only ' + vol(mL) + ' of that tube went on the plate, so divide by ' + num(mL, 1) + ' as well.',
+    q.solution = ['<b>The dilution:</b> ' + steps(k) + ' of 1 in 10 is ' + dil(k) + '.',
+      '<b>The volume:</b> ' + (mL === 1 ? 'a whole 1 mL of that tube went on the plate, so the volume does not change the answer.'
+        : 'only ' + vol(mL) + ' of that tube went on the plate, so divide by ' + num(mL, 1) + ' as well.'),
       '<b>Work back:</b> ' + n + ' / (' + dilT(k) + ' × ' + num(mL, 1) + ') = ' + sci(q.key) + ' CFU per mL.',
       '<b>Check it forward:</b> ' + sciT(q.key) + ' thinned ' + com(Math.pow(10, k)) + ' times is ' + com(q.conc * Math.pow(10, -k)) + ' per mL, and ' + vol(mL) + ' of that holds about ' + n + ' cells.'];
     return q;
@@ -181,7 +205,7 @@
   }
 
   function genDesign(r){
-    var mL = r.pick(MLS), k = r.int(2, 7), conc = concFor(r, k, mL), q = base('design', 'analyze'), s = r.pick(SAMPLES);
+    var run = sampleRun(r), mL = run.mL, k = run.k, conc = run.conc, q = base('design', 'analyze'), s = run.s;
     q.sample = s.id; q.mL = mL; q.conc = conc; q.key = k; q.unit = 'steps';
     q.text = 'A ' + s.say + ' sample holds about ' + sci(conc) + ' CFU per mL. You will spread ' + vol(mL) + ' on each plate. How many steps of 1 mL into 9 mL do you need before the plate is countable?';
     q.todo = 'Count the steps, not the dilution. Aim for 30 to 300 colonies.';
@@ -190,7 +214,7 @@
     var m0 = conc * mL;
     q.solution = ['<b>Start with the plate:</b> ' + vol(mL) + ' of the sample itself holds about ' + sci(m0) + ' cells, far too many.',
       '<b>Thin it:</b> each 1 mL into 9 mL step divides that by 10.',
-      '<b>Count the steps:</b> after ' + k + ' steps the plate holds about ' + Math.round(expect(conc, Math.pow(10, -k), mL)) + ' colonies, inside 30 to 300.',
+      '<b>Count the steps:</b> after ' + steps(k) + ' the plate holds about ' + Math.round(expect(conc, Math.pow(10, -k), mL)) + ' colonies, inside 30 to 300.',
       '<b>So plate the ' + dilT(k) + ' tube.</b> In a real lab you would plate the tubes either side of it as well, because you only guessed the starting number.'];
     return q;
   }
