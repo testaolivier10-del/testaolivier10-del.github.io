@@ -1,0 +1,72 @@
+{
+ "topic": "photoelectron-spectra",
+ "hook": "You have learned to write 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> for neon. How does anyone know that is right? You can check it. Hit the atoms with X-rays, time the electrons that come out, and the configuration appears on a screen.",
+ "prereq": [
+  {
+   "q": "A photon of 5.0 eV frees an electron with 2.0 eV of kinetic energy. How much energy did it take to free it?",
+   "options": [
+    "3.0 eV",
+    "7.0 eV",
+    "2.5 eV"
+   ],
+   "correct": 0,
+   "why": "The photon energy is shared between freeing the electron and its motion.",
+   "review": "photoelectric-effect"
+  },
+  {
+   "q": "Which electron of an atom has the first ionization energy?",
+   "options": [
+    "The most loosely held one",
+    "The one closest to the nucleus",
+    "Any of them"
+   ],
+   "correct": 0,
+   "why": "It is the easiest to remove.",
+   "review": "ionization-electron-affinity"
+  }
+ ],
+ "figure": {
+  "figure": "photoelectron-spectra-neon",
+  "caption": "Three peaks for three subshells: 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup>."
+ },
+ "chain": [
+  {
+   "cause": "A photon of known energy strikes an atom",
+   "effect": "it can free an electron from any subshell that it can afford"
+  },
+  {
+   "cause": "The kinetic energy of the electron is measured",
+   "effect": "subtracting it from the photon energy gives the binding energy"
+  },
+  {
+   "cause": "Each subshell has its own binding energy",
+   "effect": "each one gives a separate peak"
+  },
+  {
+   "cause": "More electrons in a subshell give more signals",
+   "effect": "the height of the peak counts the electrons"
+  }
+ ],
+ "ideas": [
+  "Binding energy = photon energy − kinetic energy.",
+  "Position: how tightly held. The axis usually runs from high on the left to low on the right.",
+  "Height: how many electrons in that subshell.",
+  "Read the heights from left to right to get the configuration.",
+  "More protons shift every peak to higher binding energy."
+ ],
+ "misconception": {
+  "wrong": "The tallest peak belongs to the electrons that are held most tightly.",
+  "right": "Height counts electrons. How tightly they are held is shown by the position along the axis."
+ },
+ "check": [
+  "gch-photoelectron-spectra-1",
+  "gch-photoelectron-spectra-2",
+  "gch-photoelectron-spectra-3",
+  "gch-photoelectron-spectra-5",
+  "gch-photoelectron-spectra-6",
+  "gch-photoelectron-spectra-10",
+  "gch-photoelectron-spectra-12",
+  "gch-photoelectron-spectra-14"
+ ],
+ "summary": "A photoelectron spectrum is an electron configuration that you can measure. Each peak is a subshell, its position gives the binding energy and its height gives the number of electrons. The peak at the lowest binding energy gives the first ionization energy."
+}

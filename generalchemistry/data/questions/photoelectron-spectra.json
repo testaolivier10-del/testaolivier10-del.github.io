@@ -1,0 +1,682 @@
+{
+ "stimuli": {
+  "photoelectron-spectra-s1": {
+   "kind": "visual",
+   "title": "An unlabeled spectrum",
+   "text": "The peaks are labeled with their binding energies in MJ/mol. The scale runs from high on the left to low on the right and is stretched so that all peaks can be seen.",
+   "invented": true,
+   "figure": "photoelectron-spectra-unknown"
+  },
+  "photoelectron-spectra-s2": {
+   "kind": "quantitative",
+   "title": "Electrons from argon",
+   "text": "A helium lamp gives photons of 21.22 eV. They strike argon gas, and the kinetic energy of the freed electrons is measured. A second experiment uses X-ray photons of 1486.6 eV. 1 eV for each atom is 96.49 kJ/mol.",
+   "source": "Atomic photoelectron data from the research literature, rounded",
+   "table": {
+    "caption": "Three groups of electrons",
+    "cols": [
+     "Light (eV)",
+     "Kinetic energy of the electrons (eV)",
+     "Subshell"
+    ],
+    "rows": [
+     [
+      "21.22",
+      "5.46",
+      "3p"
+     ],
+     [
+      "1486.6",
+      "1457.4",
+      "3s"
+     ],
+     [
+      "1486.6",
+      "1237.9",
+      "2p"
+     ]
+    ]
+   }
+  },
+  "photoelectron-spectra-s3": {
+   "kind": "quantitative",
+   "title": "One subshell in three neighbors",
+   "text": "Binding energies of the 1s electrons in three elements of period 3, and of the lone 3s electron or pair.",
+   "source": "Atomic photoelectron data from the research literature, rounded",
+   "table": {
+    "caption": "Binding energies in Na, Mg and Al",
+    "cols": [
+     "Element",
+     "<i>Z</i>",
+     "1s (MJ/mol)",
+     "3s (MJ/mol)"
+    ],
+    "rows": [
+     [
+      "Na",
+      "11",
+      "104",
+      "0.50"
+     ],
+     [
+      "Mg",
+      "12",
+      "126",
+      "0.74"
+     ],
+     [
+      "Al",
+      "13",
+      "151",
+      "1.09"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-photoelectron-spectra-1",
+   "unit": "periodic-trends",
+   "topic": "photoelectron-spectra",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which element is it?",
+   "stimulus": "photoelectron-spectra-s1",
+   "options": [
+    "Nitrogen",
+    "Aluminum",
+    "Phosphorus",
+    "Chlorine"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Read the heights from left to right as an electron configuration.",
+    "options": [
+     "Nitrogen has three peaks, with heights 2, 2 and 3.",
+     "The last peak of aluminum has a height of 1.",
+     "Right: the heights 2, 2, 6, 2, 3 add up to 15 electrons: 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>3</sup>.",
+     "The last peak of chlorine has a height of 5."
+    ]
+   }
+  },
+  {
+   "id": "gch-photoelectron-spectra-2",
+   "unit": "periodic-trends",
+   "topic": "photoelectron-spectra",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the first ionization energy of this element in kJ/mol?",
+   "stimulus": "photoelectron-spectra-s1",
+   "why": {
+    "correct": "The most loosely held electrons are at the far right, at 1.06 MJ/mol. $1.06 \\times 1000 = 1060\\ \\text{kJ/mol}$. (Measured in another way it is 1012 kJ/mol, close to this rounded value.)"
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1.06,
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "rel": 0.05,
+    "units": [
+     "kJ/mole"
+    ],
+    "mistakes": [
+     {
+      "value": 208000,
+      "why": "That is a 1s electron, the hardest to remove. The first ionization energy is for the loosest one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-photoelectron-spectra-3",
+   "unit": "periodic-trends",
+   "topic": "photoelectron-spectra",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which subshell gives the tallest peak, and why?",
+   "stimulus": "photoelectron-spectra-s1",
+   "options": [
+    "2p, because it holds six electrons",
+    "1s, because its electrons are held most tightly",
+    "3p, because its electrons are easiest to remove",
+    "2s, because it is closest in energy to 2p"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Position tells you the energy. Height tells you how many.",
+    "options": [
+     "Right: height follows the number of electrons, not their energy.",
+     "That puts the 1s peak farthest left. Its height is 2.",
+     "That puts it farthest right. It holds three electrons.",
+     "2s holds two electrons, so its height is 2."
+    ]
+   }
+  },
+  {
+   "id": "gch-photoelectron-spectra-4",
+   "unit": "periodic-trends",
+   "topic": "photoelectron-spectra",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How would the spectrum of sulfur differ from this one?",
+   "stimulus": "photoelectron-spectra-s1",
+   "options": [
+    "Each peak would lie farther right, and the last would be one unit taller",
+    "A sixth peak would appear, with a height of one",
+    "Each peak would lie farther left, and the last would be one unit taller",
+    "The first four peaks would stay put, and the last would be one unit taller"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One proton more moves every peak.",
+    "options": [
+     "More protons mean larger binding energies, which are to the left.",
+     "The new electron joins 3p, which has room.",
+     "Right: one more proton pulls every electron harder, and the extra electron goes into 3p.",
+     "The core electrons feel the extra proton too."
+    ]
+   }
+  },
+  {
+   "id": "gch-photoelectron-spectra-5",
+   "unit": "periodic-trends",
+   "topic": "photoelectron-spectra",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the binding energy of a 3p electron of argon, in eV?",
+   "stimulus": "photoelectron-spectra-s2",
+   "why": {
+    "correct": "$21.22 - 5.46 = 15.76\\ \\text{eV}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      21.22,
+      5.46
+     ]
+    },
+    "prob": false,
+    "unit": "eV",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        21.22,
+        5.46
+       ]
+      },
+      "why": "The photon energy is split into the binding energy and the kinetic energy. Subtract."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-photoelectron-spectra-6",
+   "unit": "periodic-trends",
+   "topic": "photoelectron-spectra",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Express that 3p binding energy in kJ/mol.",
+   "stimulus": "photoelectron-spectra-s2",
+   "why": {
+    "correct": "$15.76\\ \\text{eV} \\times 96.49\\ \\frac{\\text{kJ/mol}}{\\text{eV}} = 1521\\ \\text{kJ/mol}$. This is the first ionization energy of argon."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      15.76,
+      96.485
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "rel": 0.02,
+    "units": [
+     "kJ/mole"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        15.76,
+        96.485
+       ]
+      },
+      "why": "Multiply. Each eV for one atom is 96.49 kJ for a mole."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-photoelectron-spectra-7",
+   "unit": "periodic-trends",
+   "topic": "photoelectron-spectra",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many times as large is the binding energy of a 2p electron as that of a 3s electron?",
+   "stimulus": "photoelectron-spectra-s2",
+   "why": {
+    "correct": "2p: $1486.6 - 1237.9 = 248.7\\ \\text{eV}$. 3s: $1486.6 - 1457.4 = 29.2\\ \\text{eV}$. $\\frac{248.7}{29.2} = 8.5$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        1486.6,
+        1237.9
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        1486.6,
+        1457.4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1457.4,
+        1237.9
+       ]
+      },
+      "why": "That compares kinetic energies. Subtract each from the photon energy first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-photoelectron-spectra-8",
+   "unit": "periodic-trends",
+   "topic": "photoelectron-spectra",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the helium lamp not free any 3s electrons from argon?",
+   "stimulus": "photoelectron-spectra-s2",
+   "options": [
+    "The 3s electrons are shielded from the light by the 3p electrons",
+    "One photon carries 21.22 eV, and a 3s electron needs 29.2 eV",
+    "The 3s subshell of argon is full, so its electrons are locked in",
+    "The lamp is too dim to free electrons from an inner subshell"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is the photoelectric rule again, now for single atoms.",
+    "options": [
+     "Light reaches all the electrons. The photon energy is what is missing.",
+     "Right: a photon must cover the whole binding energy.",
+     "The 3p subshell is full as well, and its electrons do come out.",
+     "Brighter light brings more photons of the same energy."
+    ]
+   }
+  },
+  {
+   "id": "gch-photoelectron-spectra-9",
+   "unit": "periodic-trends",
+   "topic": "photoelectron-spectra",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent does the 1s binding energy rise from Na to Al?",
+   "stimulus": "photoelectron-spectra-s3",
+   "why": {
+    "correct": "$\\frac{151 - 104}{104} \\times 100 = 45\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          151,
+          104
+         ]
+        },
+        104
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          47,
+          151
+         ]
+        }
+       ]
+      },
+      "why": "The starting value is sodium. Divide by 104."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-photoelectron-spectra-10",
+   "unit": "periodic-trends",
+   "topic": "photoelectron-spectra",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What causes this rise?",
+   "stimulus": "photoelectron-spectra-s3",
+   "options": [
+    "Each nucleus has one more proton",
+    "Each atom has one more 1s electron",
+    "Each atom has one more shell",
+    "Each atom is larger than the one before"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Inner electrons act like a counter for protons.",
+    "options": [
+     "Right: 1s electrons feel almost no shielding, so they respond to each proton.",
+     "Each of them has two 1s electrons.",
+     "All three have three shells.",
+     "Atoms shrink from Na to Al."
+    ]
+   }
+  },
+  {
+   "id": "gch-photoelectron-spectra-11",
+   "unit": "periodic-trends",
+   "topic": "photoelectron-spectra",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A sample gives a 1s peak at 178 MJ/mol. Which element is it?",
+   "stimulus": "photoelectron-spectra-s3",
+   "options": [
+    "Phosphorus",
+    "Neon",
+    "Silicon",
+    "Magnesium"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The 1s value climbs steadily with <i>Z</i>, so it identifies the element.",
+    "options": [
+     "Two steps beyond aluminum would lie near 208.",
+     "Neon has a smaller <i>Z</i> than sodium, so its 1s peak lies below 104.",
+     "Right: the steps are 22 and 25, so the next is about 27: 151 + 27 = 178.",
+     "Magnesium is in the table, at 126."
+    ]
+   }
+  },
+  {
+   "id": "gch-photoelectron-spectra-12",
+   "unit": "periodic-trends",
+   "topic": "photoelectron-spectra",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does each peak in a photoelectron spectrum stand for?",
+   "options": [
+    "One subshell of the atom",
+    "One electron of the atom",
+    "One shell of the atom",
+    "One photon that was used"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The number of peaks is the number of occupied subshells.",
+    "options": [
+     "Right: all electrons in a subshell have about the same energy.",
+     "A peak can stand for up to 14 electrons.",
+     "A shell can give several peaks, such as 2s and 2p.",
+     "All the photons have the same energy."
+    ]
+   }
+  },
+  {
+   "id": "gch-photoelectron-spectra-13",
+   "unit": "periodic-trends",
+   "topic": "photoelectron-spectra",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many peaks would an ideal spectrum of calcium atoms show?",
+   "why": {
+    "correct": "1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>6</sup> 4s<sup>2</sup> has six occupied subshells."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      2,
+      2,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "That counts shells. Shells 2 and 3 give two peaks each."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-photoelectron-spectra-14",
+   "unit": "periodic-trends",
+   "topic": "photoelectron-spectra",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A spectrum has peaks with relative heights 2, 2, 6, 2, 6, 1, from high to low binding energy. Which statement is right? Select all that apply.",
+   "options": [
+    "The atom is a noble gas",
+    "The last peak belongs to 3d",
+    "The peak on the far left is 4s",
+    "The atom has 13 electrons",
+    "The atom has one valence electron"
+   ],
+   "correct": [
+    4
+   ],
+   "why": {
+    "correct": "2, 2, 6, 2, 6, 1 reads 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>6</sup> 4s<sup>1</sup>.",
+    "options": [
+     "Not right: noble gases after helium end with a peak of height 6.",
+     "Not right: with 19 electrons the last one is in 4s.",
+     "Not right: the far left has the highest binding energy, which is 1s.",
+     "Not right: the heights add up to 19.",
+     "Right: the last peak is 4s with one electron. The element is potassium."
+    ]
+   }
+  },
+  {
+   "id": "gch-photoelectron-spectra-15",
+   "unit": "periodic-trends",
+   "topic": "photoelectron-spectra",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The 4s and 3d peaks of scandium lie at 0.63 and 0.77 MJ/mol. What follows? Select all that apply.",
+   "options": [
+    "A 4s electron leaves first when scandium forms an ion",
+    "In scandium atoms 3d electrons are held more tightly than 4s electrons",
+    "A photon of 0.70 MJ/mol could free a 3d electron",
+    "The 4s subshell of scandium is empty"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Filling order and removal order are not the same thing.",
+    "options": [
+     "Right: the lower binding energy belongs to the more loosely held electron.",
+     "Right: 0.77 is larger than 0.63.",
+     "Not right: a 3d electron needs 0.77 MJ/mol.",
+     "Not right: it gives a peak, so it holds electrons."
+    ]
+   }
+  },
+  {
+   "id": "gch-photoelectron-spectra-16",
+   "unit": "periodic-trends",
+   "topic": "photoelectron-spectra",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "X-ray photons of 1253.6 eV free electrons from carbon atoms with a kinetic energy of 957 eV. Write the setup for the binding energy in MJ/mol, using 96.485 kJ/mol for 1 eV. Then give the number.",
+   "why": {
+    "correct": "$(1253.6 - 957) = 296.6\\ \\text{eV}$. $296.6 \\times \\frac{96.485}{1000} = 28.6\\ \\text{MJ/mol}$. This is the 1s subshell of carbon."
+   },
+   "setup": {
+    "answer": "(1253.6 - 957) * 96.485 / 1000",
+    "mistakes": [
+     {
+      "expr": "957 * 96.485 / 1000",
+      "why": "That converts the kinetic energy. Subtract it from the photon energy first."
+     },
+     {
+      "expr": "(1253.6 - 957) * 96.485",
+      "why": "That is in kJ/mol. Divide by 1000 for MJ/mol."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "sub",
+          "args": [
+           1253.6,
+           957
+          ]
+         },
+         96.485
+        ]
+       },
+       1000
+      ]
+     },
+     "prob": false,
+     "unit": "MJ/mol",
+     "rel": 0.02,
+     "units": [
+      "MJ/mole"
+     ]
+    }
+   }
+  },
+  {
+   "id": "gch-photoelectron-spectra-17",
+   "unit": "periodic-trends",
+   "topic": "photoelectron-spectra",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Compare the 2p peaks in ideal spectra of oxygen and neon. Complete the statement.",
+   "why": {
+    "correct": "Height counts electrons. Position shows the pull."
+   },
+   "specific": {
+    "frame": "The 2p peak of neon is ___ than that of oxygen, and it lies at ___ binding energy. The reason for its position is the ___.",
+    "slots": {
+     "a": {
+      "label": "Height",
+      "options": [
+       "taller",
+       "shorter"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Neon has six 2p electrons and oxygen has four."
+      }
+     },
+     "b": {
+      "label": "Energy",
+      "options": [
+       "higher",
+       "lower"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Neon has more protons and the same shells, so its electrons are held more tightly."
+      }
+     },
+     "c": {
+      "label": "Reason",
+      "options": [
+       "larger nuclear charge",
+       "larger number of 2p electrons"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "More electrons make a peak taller. They do not move it to higher binding energy."
+      }
+     }
+    },
+    "model": "The 2p peak of neon is taller than that of oxygen, and it lies at higher binding energy. The reason for its position is the larger nuclear charge."
+   }
+  }
+ ]
+}
