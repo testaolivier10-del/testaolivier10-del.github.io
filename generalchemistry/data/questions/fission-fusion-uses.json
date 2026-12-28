@@ -65,23 +65,27 @@
   },
   "fission-fusion-uses-s3": {
    "kind": "quantitative",
-   "title": "How much blood is in a person?",
-   "text": "A nurse injects a small volume of a protein labeled with iodine-125, which stays in the blood. After ten minutes the nurse takes a blood sample.",
+   "title": "How full is the tank?",
+   "text": "A town treats its sewage in a large closed tank. No one can see how much sand has settled in it. Engineers add a little bromine-82 (half-life 35.3 h) as bromide, let the pumps mix the tank for 24.0 h and then take a sample.",
    "invented": true,
    "table": {
-    "caption": "A tracer test (invented data for practice)",
+    "caption": "A tracer test in a tank (invented data for practice)",
     "cols": [
      "Measurement",
      "Value"
     ],
     "rows": [
      [
-      "Counts per minute injected in total",
-      "3.60 × 10<sup>5</sup>"
+      "Counts per minute added in total",
+      "9.60 × 10<sup>9</sup>"
      ],
      [
-      "Counts per minute in 1.00 mL of blood afterward",
-      "70.0"
+      "Counts per minute in 1.00 mL after 24.0 h",
+      "1.25"
+     ],
+     [
+      "Volume of the empty tank by its plans",
+      "5600 m³"
      ]
     ]
    }
@@ -401,38 +405,65 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "What is the volume of the blood, in liters?",
+   "q": "What fraction of the bromine-82 is left after the 24.0 h?",
    "stimulus": "fission-fusion-uses-s3",
    "why": {
-    "correct": "All the counts are spread through the blood: $\\frac{3.60 \\times 10^5}{70.0\\ \\text{per mL}} = 5140\\ \\text{mL} = 5.14\\ \\text{L}$."
+    "correct": "$0.5^{24.0/35.3} = 0.5^{0.680} = 0.624$."
    },
    "numeric": {
     "from": {
-     "fn": "div",
+     "fn": "pow",
      "args": [
+      0.5,
       {
        "fn": "div",
        "args": [
-        360000.0,
-        70
+        24,
+        35.3
        ]
-      },
-      1000
+      }
      ]
     },
     "prob": false,
-    "unit": "L",
-    "rel": 0.02,
+    "tol": 0.01,
     "mistakes": [
      {
       "from": {
-       "fn": "div",
+       "fn": "pow",
        "args": [
-        360000.0,
-        70
+        0.5,
+        {
+         "fn": "div",
+         "args": [
+          35.3,
+          24
+         ]
+        }
        ]
       },
-      "why": "That is in milliliters. Divide by 1000 for liters."
+      "why": "The exponent is time over half-life."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "pow",
+         "args": [
+          0.5,
+          {
+           "fn": "div",
+           "args": [
+            24,
+            35.3
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is the fraction that has decayed."
      }
     ]
    }
@@ -445,44 +476,61 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "It turns out that 8.0% of the labeled protein had left the blood before the sample was taken. What is the real blood volume, in liters?",
+   "q": "What volume of liquid, in m³, did the tracer mix with? (1 m³ = 10<sup>6</sup> mL)",
    "stimulus": "fission-fusion-uses-s3",
    "why": {
-    "correct": "Only 92.0% of the counts were in the blood: $\\frac{0.920 \\times 3.60 \\times 10^5}{70.0} = 4730\\ \\text{mL} = 4.73\\ \\text{L}$."
+    "correct": "After 24.0 h the whole tank gives $9.60 \\times 10^9 \\times 0.624 = 5.99 \\times 10^9$ counts per minute. $\\frac{5.99 \\times 10^9}{1.25} = 4.79 \\times 10^9\\ \\text{mL} = 4790\\ \\text{m}^3$."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
       {
-       "fn": "mul",
+       "fn": "div",
        "args": [
-        0.92,
-        360000.0
+        {
+         "fn": "mul",
+         "args": [
+          9600000000.0,
+          {
+           "fn": "pow",
+           "args": [
+            0.5,
+            {
+             "fn": "div",
+             "args": [
+              24,
+              35.3
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        1.25
        ]
       },
-      70000
+      1000000.0
      ]
     },
     "prob": false,
-    "unit": "L",
-    "rel": 0.02,
+    "rel": 0.03,
     "mistakes": [
      {
       "from": {
        "fn": "div",
        "args": [
         {
-         "fn": "mul",
+         "fn": "div",
          "args": [
-          1.08,
-          360000.0
+          9600000000.0,
+          1.25
          ]
         },
-        70000
+        1000000.0
        ]
       },
-      "why": "Fewer counts were in the blood, not more."
+      "why": "Part of the tracer decayed during the mixing. Multiply by 0.624."
      }
     ]
    }
@@ -492,25 +540,25 @@
    "unit": "nuclear-chemistry",
    "topic": "fission-fusion-uses",
    "type": "single",
-   "practice": "1",
+   "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "Why does a tracer behave like the ordinary substance in the body?",
+   "q": "What does the result tell the engineers?",
    "stimulus": "fission-fusion-uses-s3",
    "options": [
-    "Isotopes have the same electrons, so the same chemistry",
-    "Isotopes have the same nucleus, so the same chemistry",
-    "Isotopes in tiny amounts take no part in reactions",
-    "Isotopes lose their radioactivity inside living cells"
+    "About 800 m³ holds sand or is not mixed",
+    "About 800 m³ of liquid has leaked out through a crack",
+    "The tank is larger than its plans say",
+    "The tracer has made the tank radioactive for years"
    ],
    "correct": 0,
    "why": {
-    "correct": "So you see where the substance goes by watching where the radiation comes from.",
+    "correct": "The bromide goes wherever the water goes, and nowhere else.",
     "options": [
-     "Right: the body cannot tell them apart until the moment of decay.",
-     "Their nuclei differ in the number of neutrons.",
-     "They react just as the ordinary atoms do. That is the point.",
-     "Decay goes on at the same rate everywhere."
+     "Right: 5600 − 4790 is what the tracer did not reach.",
+     "A leak would show as water outside. The tracer measures what it mixes with.",
+     "The measured volume is smaller than the plans.",
+     "After ten half-lives, 15 days, 0.1% is left."
     ]
    }
   },
@@ -520,28 +568,55 @@
    "topic": "fission-fusion-uses",
    "type": "single",
    "practice": "1",
-   "level": "recall",
-   "diff": 1,
-   "q": "What keeps a chain reaction going?",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does a radioactive tracer behave like the ordinary substance?",
+   "stimulus": "fission-fusion-uses-s3",
    "options": [
-    "Heat released by one fission causes the next",
-    "Neutrons released by one fission cause the next",
-    "Alpha particles released by one fission cause the next",
-    "Electrons released by one fission cause the next"
+    "Isotopes have the same nucleus, so the same chemistry",
+    "Isotopes have the same electrons, so the same chemistry",
+    "Isotopes in tiny amounts take no part in reactions",
+    "Isotopes lose their radioactivity inside living cells"
    ],
    "correct": 1,
    "why": {
-    "correct": "A neutron has no charge, so nothing keeps it out of a nucleus.",
+    "correct": "So you see where the substance goes by watching where the radiation comes from.",
     "options": [
-     "Heat does not split a nucleus. A neutron does.",
-     "Right: each fission of uranium-235 frees two or three.",
-     "They are repelled by the positive uranium nuclei.",
-     "Electrons do not split nuclei."
+     "Their nuclei differ in the number of neutrons.",
+     "Right: nothing in the tank or in your body can tell them apart until the moment of decay.",
+     "They react just as the ordinary atoms do. That is the point.",
+     "Decay goes on at the same rate everywhere."
     ]
    }
   },
   {
    "id": "gch-fission-fusion-uses-12",
+   "unit": "nuclear-chemistry",
+   "topic": "fission-fusion-uses",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What keeps a chain reaction going?",
+   "options": [
+    "Heat released by one fission causes the next",
+    "Alpha particles released by one fission cause the next",
+    "Electrons released by one fission cause the next",
+    "Neutrons released by one fission cause the next"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A neutron has no charge, so nothing keeps it out of a nucleus.",
+    "options": [
+     "Heat does not split a nucleus. A neutron does.",
+     "They are repelled by the positive uranium nuclei.",
+     "Electrons do not split nuclei.",
+     "Right: each fission of uranium-235 frees two or three."
+    ]
+   }
+  },
+  {
+   "id": "gch-fission-fusion-uses-13",
    "unit": "nuclear-chemistry",
    "topic": "fission-fusion-uses",
    "type": "numeric",
@@ -577,7 +652,7 @@
    }
   },
   {
-   "id": "gch-fission-fusion-uses-13",
+   "id": "gch-fission-fusion-uses-14",
    "unit": "nuclear-chemistry",
    "topic": "fission-fusion-uses",
    "type": "numeric",
@@ -644,7 +719,7 @@
    }
   },
   {
-   "id": "gch-fission-fusion-uses-14",
+   "id": "gch-fission-fusion-uses-15",
    "unit": "nuclear-chemistry",
    "topic": "fission-fusion-uses",
    "type": "numeric",
@@ -682,7 +757,7 @@
    }
   },
   {
-   "id": "gch-fission-fusion-uses-15",
+   "id": "gch-fission-fusion-uses-16",
    "unit": "nuclear-chemistry",
    "topic": "fission-fusion-uses",
    "type": "single",
@@ -708,7 +783,7 @@
    }
   },
   {
-   "id": "gch-fission-fusion-uses-16",
+   "id": "gch-fission-fusion-uses-17",
    "unit": "nuclear-chemistry",
    "topic": "fission-fusion-uses",
    "type": "multi",
@@ -720,8 +795,8 @@
     "The fuel is rarer than uranium",
     "Fusion releases less energy per gram than fission",
     "The nuclei repel each other, so they must be extremely hot to meet",
-    "A fusion plant could melt down in a runaway chain reaction",
-    "The product, helium, is highly radioactive"
+    "The product, helium, is highly radioactive",
+    "A fusion plant could melt down in a runaway chain reaction"
    ],
    "correct": [
     2
@@ -732,13 +807,13 @@
      "Not right: hydrogen-2 is in all water.",
      "Not right: it releases several times more.",
      "Right: about 100 million degrees are needed.",
-     "Not right: there is no chain reaction. If anything goes wrong, the plasma cools and stops.",
-     "Not right: helium-4 is stable."
+     "Not right: helium-4 is stable.",
+     "Not right: there is no chain reaction. If anything goes wrong, the plasma cools and stops."
     ]
    }
   },
   {
-   "id": "gch-fission-fusion-uses-17",
+   "id": "gch-fission-fusion-uses-18",
    "unit": "nuclear-chemistry",
    "topic": "fission-fusion-uses",
    "type": "specific",
