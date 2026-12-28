@@ -1,0 +1,659 @@
+{
+ "stimuli": {
+  "vsepr-shapes-s1": {
+   "kind": "quantitative",
+   "title": "Angles, measured",
+   "text": "Six small molecules in the gas state.",
+   "source": "Standard tables of molecular structure, rounded",
+   "table": {
+    "caption": "Bond angles",
+    "cols": [
+     "Molecule",
+     "Lone pairs on the central atom",
+     "Bond angle"
+    ],
+    "rows": [
+     [
+      "CH<sub>4</sub>",
+      "0",
+      "109.5°"
+     ],
+     [
+      "NH<sub>3</sub>",
+      "1",
+      "106.7°"
+     ],
+     [
+      "NF<sub>3</sub>",
+      "1",
+      "102.4°"
+     ],
+     [
+      "PH<sub>3</sub>",
+      "1",
+      "93.5°"
+     ],
+     [
+      "H<sub>2</sub>O",
+      "2",
+      "104.5°"
+     ],
+     [
+      "H<sub>2</sub>S",
+      "2",
+      "92.1°"
+     ]
+    ]
+   }
+  },
+  "vsepr-shapes-s2": {
+   "kind": "quantitative",
+   "title": "Three ways to be XF<sub>3</sub>",
+   "text": "BF<sub>3</sub>, NF<sub>3</sub> and ClF<sub>3</sub> have the same type of formula and three different shapes.",
+   "source": "Standard tables of molecular structure, rounded",
+   "table": {
+    "caption": "Three fluorides",
+    "cols": [
+     "Molecule",
+     "Valence electrons",
+     "Bond angles"
+    ],
+    "rows": [
+     [
+      "BF<sub>3</sub>",
+      "24",
+      "120°"
+     ],
+     [
+      "NF<sub>3</sub>",
+      "26",
+      "102.4°"
+     ],
+     [
+      "ClF<sub>3</sub>",
+      "28",
+      "87.5°"
+     ]
+    ]
+   }
+  },
+  "vsepr-shapes-s3": {
+   "kind": "visual",
+   "title": "One molecule, three centers",
+   "text": "Glycolonitrile is a small molecule found in interstellar gas. Each central atom has its own shape.",
+   "invented": true,
+   "figure": "vsepr-shapes-glycolonitrile"
+  }
+ },
+ "items": [
+  {
+   "id": "gch-vsepr-shapes-1",
+   "unit": "molecular-shape",
+   "topic": "vsepr-shapes",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many degrees is the angle in water smaller than the tetrahedral angle?",
+   "stimulus": "vsepr-shapes-s1",
+   "why": {
+    "correct": "$109.5 - 104.5 = 5.0$ degrees."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      109.5,
+      104.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.11,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        120,
+        104.5
+       ]
+      },
+      "why": "Water has four electron groups, so compare with 109.5°, not 120°."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-vsepr-shapes-2",
+   "unit": "molecular-shape",
+   "topic": "vsepr-shapes",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statement do CH<sub>4</sub>, NH<sub>3</sub> and H<sub>2</sub>O support?",
+   "stimulus": "vsepr-shapes-s1",
+   "options": [
+    "Each hydrogen atom pushes the lone pairs closer together",
+    "Each lone pair pulls the bonds a little farther apart",
+    "Each extra proton in the center makes the angles wider",
+    "Each lone pair pushes the bonds a little closer together"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A lone pair is held by one nucleus. It spreads out more than a shared pair and takes more room.",
+    "options": [
+     "The angles between bonds shrink. That is what was measured.",
+     "The angles get smaller, not larger.",
+     "From C to O the angle falls.",
+     "Right: 109.5°, then 106.7°, then 104.5°."
+    ]
+   }
+  },
+  {
+   "id": "gch-vsepr-shapes-3",
+   "unit": "molecular-shape",
+   "topic": "vsepr-shapes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why is the angle in PH<sub>3</sub> so much smaller than in NH<sub>3</sub>?",
+   "stimulus": "vsepr-shapes-s1",
+   "options": [
+    "P has a second lone pair that presses on the three bonds from below",
+    "P is larger, so its bonding pairs lie farther apart and repel less",
+    "P is more electronegative, so it pulls the bonding pairs toward itself",
+    "P has two electron groups, so the bonds are close to 90 degrees"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The same step from H<sub>2</sub>O to H<sub>2</sub>S shows the same effect.",
+    "options": [
+     "Both N and P have one lone pair here.",
+     "Right: the lone pair can press the bonds together more.",
+     "P (2.19) is much less electronegative than N (3.04).",
+     "P has four groups, as N does."
+    ]
+   }
+  },
+  {
+   "id": "gch-vsepr-shapes-4",
+   "unit": "molecular-shape",
+   "topic": "vsepr-shapes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Arsenic is below phosphorus. What angle do you expect in AsH<sub>3</sub>?",
+   "stimulus": "vsepr-shapes-s1",
+   "options": [
+    "About 107°",
+    "About 120°",
+    "About 92°",
+    "About 75°"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The measured angle is 91.8°.",
+    "options": [
+     "That is the angle in NH<sub>3</sub>. The drop comes between periods 2 and 3.",
+     "That needs three electron groups. As has four.",
+     "Right: a small step below 93.5° continues the trend toward 90°.",
+     "Nothing pushes the angle so far below 90°."
+    ]
+   }
+  },
+  {
+   "id": "gch-vsepr-shapes-5",
+   "unit": "molecular-shape",
+   "topic": "vsepr-shapes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many electron groups surround Cl in ClF<sub>3</sub>?",
+   "stimulus": "vsepr-shapes-s2",
+   "why": {
+    "correct": "Bonds use 6 electrons and the lone pairs on F use 18. Four are left for Cl: two lone pairs. $3 + 2 = 5$ groups."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      3,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          28,
+          24
+         ]
+        },
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "Count the lone pairs on Cl as well."
+     },
+     {
+      "value": 7,
+      "why": "Each lone pair is one group, not two. Four electrons make two pairs."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-vsepr-shapes-6",
+   "unit": "molecular-shape",
+   "topic": "vsepr-shapes",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the molecular geometry of ClF<sub>3</sub>?",
+   "stimulus": "vsepr-shapes-s2",
+   "options": [
+    "Trigonal planar",
+    "Trigonal pyramidal",
+    "Trigonal bipyramidal",
+    "T-shaped"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Five groups, two of them lone pairs.",
+    "options": [
+     "That would need three groups and no lone pair, as in BF<sub>3</sub>.",
+     "That comes from four groups with one lone pair, as in NF<sub>3</sub>.",
+     "That is the arrangement of all five groups. The shape names the atoms alone.",
+     "Right: the two lone pairs take equatorial positions, and the three F atoms form a T."
+    ]
+   }
+  },
+  {
+   "id": "gch-vsepr-shapes-7",
+   "unit": "molecular-shape",
+   "topic": "vsepr-shapes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The angle in ClF<sub>3</sub> is 87.5°, not 90°. What does the difference tell you?",
+   "stimulus": "vsepr-shapes-s2",
+   "options": [
+    "The lone pairs around the middle push the axial F atoms toward the third F",
+    "The axial F atoms attract each other and bend toward one another",
+    "The three F atoms are pulled together by the large nucleus of chlorine",
+    "The measurement was made on a solid, where neighbors press on it"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Small deviations always point away from the lone pairs.",
+    "options": [
+     "Right: lone pairs repel more strongly than bonds.",
+     "The F atoms are far apart, and their electrons repel.",
+     "The nucleus pulls along each bond. It does not change the angle.",
+     "The value is for the gas. Lone pairs explain it well."
+    ]
+   }
+  },
+  {
+   "id": "gch-vsepr-shapes-8",
+   "unit": "molecular-shape",
+   "topic": "vsepr-shapes",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many electron groups surround atom a (oxygen)?",
+   "stimulus": "vsepr-shapes-s3",
+   "why": {
+    "correct": "Two single bonds and two lone pairs: 4 groups."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      2,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "Lone pairs are electron groups too."
+     },
+     {
+      "value": 6,
+      "why": "A lone pair is one group, although it has two electrons."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-vsepr-shapes-9",
+   "unit": "molecular-shape",
+   "topic": "vsepr-shapes",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What angles do you expect at a, b and c, in that order?",
+   "stimulus": "vsepr-shapes-s3",
+   "options": [
+    "180°, 90°, 180°",
+    "120°, about 109.5°, 120°",
+    "A bit under 109.5°, 90°, 120°",
+    "A bit under 109.5°, about 109.5°, 180°"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Count groups at each atom separately.",
+    "options": [
+     "The flat drawing does not show angles. O and b have four groups each.",
+     "Three groups would be needed at O and at c.",
+     "b is tetrahedral, and the triple bond counts as one group at c.",
+     "Right: four groups with two lone pairs, four groups, two groups."
+    ]
+   }
+  },
+  {
+   "id": "gch-vsepr-shapes-10",
+   "unit": "molecular-shape",
+   "topic": "vsepr-shapes",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which atoms lie on one straight line in the real molecule?",
+   "stimulus": "vsepr-shapes-s3",
+   "options": [
+    "Atom b, atom c and N",
+    "H, atom a and atom b",
+    "Atom a, atom b and atom c",
+    "H, atom a, atom b, atom c and N"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Only a linear center keeps its neighbors in line.",
+    "options": [
+     "Right: c has two groups at 180°, so its neighbors line up with it.",
+     "Oxygen has two lone pairs, so this part is bent.",
+     "b is tetrahedral, so this angle is near 109.5°.",
+     "That is how it is drawn on paper. The bends at O and at b break the line."
+    ]
+   }
+  },
+  {
+   "id": "gch-vsepr-shapes-11",
+   "unit": "molecular-shape",
+   "topic": "vsepr-shapes",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How many electron groups does a double bond count as in the VSEPR model?",
+   "options": [
+    "One",
+    "Two",
+    "Four",
+    "Zero"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Any bond is one group, whatever its order.",
+    "options": [
+     "Right: its electrons lie in one region between the two atoms.",
+     "It has two shared pairs, but both point the same way.",
+     "It has four electrons. Groups count regions, not electrons.",
+     "Every bond counts."
+    ]
+   }
+  },
+  {
+   "id": "gch-vsepr-shapes-12",
+   "unit": "molecular-shape",
+   "topic": "vsepr-shapes",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which particles are bent? Select all that apply.",
+   "options": [
+    "BeCl<sub>2</sub>",
+    "SO<sub>2</sub>",
+    "CO<sub>2</sub>",
+    "OF<sub>2</sub>",
+    "XeF<sub>2</sub>"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "A lone pair on a center with two neighbors bends it, unless three lone pairs balance around it.",
+    "options": [
+     "Not right: two groups and no lone pair on Be: linear.",
+     "Right: three groups, one of them a lone pair.",
+     "Not right: two groups: linear.",
+     "Right: four groups, two of them lone pairs.",
+     "Not right: five groups with three equatorial lone pairs: linear."
+    ]
+   }
+  },
+  {
+   "id": "gch-vsepr-shapes-13",
+   "unit": "molecular-shape",
+   "topic": "vsepr-shapes",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which particle has a tetrahedral molecular geometry? Select all that apply.",
+   "options": [
+    "NH<sub>4</sub><sup>+</sup>",
+    "BrF<sub>4</sub><sup>−</sup>",
+    "XeF<sub>4</sub>",
+    "SF<sub>4</sub>",
+    "H<sub>3</sub>O<sup>+</sup>"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Four neighbors are not enough. The lone pairs decide.",
+    "options": [
+     "Right: four bonds and no lone pair.",
+     "Not right: six groups with two lone pairs: square planar.",
+     "Not right: six groups with two lone pairs: square planar.",
+     "Not right: five groups with one lone pair: seesaw.",
+     "Not right: four groups with one lone pair: trigonal pyramidal."
+    ]
+   }
+  },
+  {
+   "id": "gch-vsepr-shapes-14",
+   "unit": "molecular-shape",
+   "topic": "vsepr-shapes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The SbF<sub>6</sub><sup>−</sup> ion is a regular octahedron. How many F–Sb–F angles of exactly 90° does it contain?",
+   "why": {
+    "correct": "Six F atoms make $\\frac{6 \\times 5}{2} = 15$ pairs. Three pairs are opposite each other, at 180°. The other $15 - 3 = 12$ are at 90°."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          6,
+          5
+         ]
+        },
+        2
+       ]
+      },
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 15,
+      "why": "Three of these pairs lie opposite each other, at 180°."
+     },
+     {
+      "value": 6,
+      "why": "Each F has four neighbors at 90°. That gives 6 × 4 ÷ 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-vsepr-shapes-15",
+   "unit": "molecular-shape",
+   "topic": "vsepr-shapes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the lone pair in SF<sub>4</sub> take an equatorial position and not an axial one?",
+   "options": [
+    "There it has two bonds at 90° instead of three",
+    "There it has three bonds at 90° instead of two",
+    "There it is closer to the sulfur nucleus than it would be above it",
+    "There it can form a bond to the nearest fluorine atom"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Repulsion at 90° counts most, so fewer neighbors at 90° is better.",
+    "options": [
+     "Right: the other two bonds are at 120°, where repulsion is weak.",
+     "It is the axial position that has three neighbors at 90°.",
+     "Distance to the nucleus is not what separates the two places.",
+     "A lone pair is not shared with a neighbor."
+    ]
+   }
+  },
+  {
+   "id": "gch-vsepr-shapes-16",
+   "unit": "molecular-shape",
+   "topic": "vsepr-shapes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In water each O–H bond is 95.8 pm long and the angle is 104.5°. How far apart, in pm, are the two H nuclei? (Half of 104.5° is 52.25°, and sin 52.25° = 0.791.)",
+   "why": {
+    "correct": "Draw the line from O to the middle between the H atoms. It makes two right triangles. Half the distance is $95.8 \\times 0.791 = 75.8\\ \\text{pm}$, so the distance is $152\\ \\text{pm}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      95.8,
+      0.791
+     ]
+    },
+    "prob": false,
+    "unit": "pm",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        95.8,
+        0.791
+       ]
+      },
+      "why": "That is half the distance. There are two right triangles."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2,
+        95.8
+       ]
+      },
+      "why": "That would be a linear molecule. The bend brings the H atoms closer."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-vsepr-shapes-17",
+   "unit": "molecular-shape",
+   "topic": "vsepr-shapes",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Find the shape of IF<sub>5</sub> (42 valence electrons).",
+   "why": {
+    "correct": "Lone pair out of an octahedron: a square pyramid is left."
+   },
+   "specific": {
+    "frame": "Iodine has ___ electron groups, and ___ of them is a lone pair. The electron-group geometry is octahedral and the molecular geometry is ___.",
+    "slots": {
+     "a": {
+      "label": "Groups",
+      "options": [
+       "six",
+       "five"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The bonds use 10 electrons and the F atoms 30. Two are left for I."
+      }
+     },
+     "b": {
+      "label": "Lone pairs",
+      "options": [
+       "one",
+       "two"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "42 − 10 − 30 = 2 electrons, one pair."
+      }
+     },
+     "c": {
+      "label": "Shape",
+      "options": [
+       "square pyramidal",
+       "trigonal bipyramidal",
+       "square planar"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is for five groups with no lone pair.",
+       "2": "That needs two lone pairs, as in XeF<sub>4</sub>."
+      }
+     }
+    },
+    "model": "Iodine has six electron groups, and one of them is a lone pair. The electron-group geometry is octahedral and the molecular geometry is square pyramidal."
+   }
+  }
+ ]
+}
