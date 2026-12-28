@@ -1,0 +1,15 @@
+{
+ "slug": "plate-count-lab",
+ "kind": "simulator",
+ "topic": "counting-cells",
+ "intro": "<p>Tap the next tube to move 1 mL into it, spread a plate from any tube you have made, and incubate overnight. The colonies grow in and only one plate turns out countable. The sum under it is read from the colonies you can see, so you can check every step of the way back to the sample.</p>",
+ "howItWorksTitle": "How the bench decides",
+ "howItWorks": "<p><b>Each step is a tenth.</b> 1 mL into 9 mL makes 10 mL in the tube, so the tube holds a tenth as many cells in each mL, not a ninth. The broth in the tubes grows paler down the row because there really are fewer cells in it.</p><p><b>The colonies are dealt out, not calculated.</b> Cells land on the agar independently, so every plate is drawn from a Poisson distribution with mean (cells per mL × dilution × mL plated). That is why a plate of 150 holds steady and a plate of 4 does not, and why 30 to 300 is the countable range.</p><p><b>Nothing countable is thrown away.</b> When two plates are inside the range the tool adds their colonies and divides by the volume of the sample those plates stand for, the weighted mean the FDA uses.</p>",
+ "contexts": [
+  { "id": "count", "types": ["count"], "topic": "counting-cells" },
+  { "id": "pick", "types": ["pick"], "topic": "counting-cells" },
+  { "id": "design", "types": ["design"], "topic": "counting-cells" },
+  { "id": "pool", "types": ["pool"], "topic": "counting-cells" },
+  { "id": "slip", "types": ["slip"], "topic": "counting-cells" }
+ ]
+}
