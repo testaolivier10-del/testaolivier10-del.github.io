@@ -1,0 +1,62 @@
+<p>A student nets fish from two ponds into one bucket and types 50 of them. The orange allele has a frequency of 0.50, so half of the fish should be heterozygotes. There are 16 instead of 25. Is this a case of inbreeding? No. Each pond on its own is in perfect Hardy-Weinberg proportions. The mistake was the bucket.</p>
+<figure id="fig-ponds" data-fig="population-structure-fst-wahlund"><figcaption>Invented ponds. Each fish is one genotype: orange, blue or two-colored.</figcaption></figure>
+<h2>Lumping hides structure</h2>
+<p>A species is rarely one big mating pool. If groups mate mostly within themselves and their allele frequencies differ, there is <b>population structure</b>. Lump such groups and you find too few heterozygotes. This is the <b>Wahlund effect</b>. The larger the differences between groups, the larger the shortage.</p>
+<p>So the shortage is useful. It measures how different the groups are.</p>
+
+<h2>Measuring it: F<sub>ST</sub></h2>
+<p>You need two numbers:</p>
+<ul>
+<li>$H_S$: the heterozygosity expected within each population, averaged.</li>
+<li>$H_T$: the heterozygosity expected if all were one population, from the average allele frequency.</li>
+</ul>
+<p>$$F_{ST} = \frac{H_T - H_S}{H_T}$$</p>
+<p>It is the share of all variation that is due to differences between populations. At 0 the populations have the same frequencies. At 1 each is fixed for one allele, and they are not all fixed for the same one.</p>
+<div class="worked">
+<p><b>Worked problem: three hot springs.</b> A mite lives in three hot springs of equal population size. An allele has frequencies of 0.20, 0.50 and 0.80. Find F<sub>ST</sub>.</p>
+<p><b>1. Within each.</b> $2 \times 0.2 \times 0.8 = 0.32$, then 0.50, then 0.32. $H_S = \frac{0.32 + 0.50 + 0.32}{3} = 0.38$.</p>
+<p><b>2. Average frequency.</b> $\frac{0.20 + 0.50 + 0.80}{3} = 0.50$.</p>
+<p><b>3. Total.</b> $H_T = 2 \times 0.5 \times 0.5 = 0.50$.</p>
+<p><b>4. Combine.</b> $\frac{0.50 - 0.38}{0.50} = 0.24$.</p>
+<p><b>5. Say it.</b> About a quarter of the variation lies between springs and three quarters within them.</p>
+</div>
+<p>If populations differ in size, use weighted averages.</p>
+
+<h2>What sets the value?</h2>
+<p><b>Drift raises it.</b> Cut all contact, and the populations drift apart: $F_{ST} = 1 - (1 - \frac{1}{2N_e})^t$. Small populations do so quickly.</p>
+<p><b>Gene flow lowers it.</b> In the end the two balance. For many populations that all exchange migrants equally, the <b>island model</b>, the balance is near</p>
+<p>$$F_{ST} = \frac{1}{4 N_e m + 1}$$</p>
+<figure id="fig-few" data-fig="population-structure-fst-island"><figcaption>Computed from the island model.</figcaption></figure>
+<p>Here $N_e m$ is the number of migrants that breed, per population and generation. Strangely, the size of the population drops out. In a large population a migrant is a smaller share, but drift is weaker by the same factor. One migrant per generation gives 0.20, for a population of 50 or of 50,000.</p>
+<div class="worked">
+<p><b>Worked problem: from difference to migrants.</b> Two frog populations have a value of 0.04. How many migrants per generation does the island model suggest, and how far can you trust the number?</p>
+<p><b>1. Turn the formula around.</b> $N_e m = \frac{1}{4}(\frac{1}{F_{ST}} - 1)$.</p>
+<p><b>2. Insert.</b> $\frac{1}{4}(25 - 1) = 6$ migrants per generation.</p>
+<p><b>3. Check the assumptions.</b> Equal sizes, equal exchange, no selection, and enough time to reach a balance.</p>
+<p><b>4. Conclusion.</b> Real populations break these rules. Read 6 as "several", not as a count.</p>
+</div>
+
+<h2>Distance and barriers</h2>
+<p>Most animals and plants breed near their birthplace. So neighbors are alike, and differences grow with distance. This is <b>isolation by distance</b>. It gives you a baseline. If a pair of sites differs much more than its distance predicts, look for a barrier.</p>
+<p>Clinton Epps and colleagues did this with desert bighorn sheep in California (2005). They compared 27 populations. Those separated by highways, canals or towns differed as if they were much farther apart. They had also lost up to 15% of their genetic diversity, in about 40 years. A fence and a road had cut off the visits that used to undo the drift in small herds.</p>
+
+<h2>Reading the number with care</h2>
+<table class="compare">
+<thead><tr><th>You see</th><th>It could mean</th></tr></thead>
+<tbody>
+<tr><th>A low value</th><td>Much gene flow, or large populations that split recently</td></tr>
+<tr><th>A high value</th><td>Little gene flow, small populations, or a long time apart</td></tr>
+<tr><th>A high value at one gene, low at the rest</th><td>Selection for different alleles in different places</td></tr>
+<tr><th>A low value with very variable markers</th><td>The formula has a low ceiling there: $F_{ST}$ cannot exceed $1 - H_S$</td></tr>
+</tbody>
+</table>
+<p>F<sub>ST</sub> describes populations, not individuals. A value above zero does not mean that you can tell from one gene where an animal was born, and it does not divide a species into natural kinds.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Averaging the wrong thing.</b> For $H_T$, average the allele frequencies first. For $H_S$, average the heterozygosities.</li>
+<li><b>Dividing by $H_S$.</b> The total goes in the bottom.</li>
+<li><b>Mixing up $m$ and $N_e m$.</b> One is a share, the other a number of individuals.</li>
+<li><b>Taking a shortage of heterozygotes as inbreeding.</b> Check for lumped populations first.</li>
+<li><b>Reading migrants from a fresh barrier.</b> The value needs many generations to settle.</li>
+</ul>
