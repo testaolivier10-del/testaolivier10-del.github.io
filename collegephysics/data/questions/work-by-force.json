@@ -1,0 +1,755 @@
+{
+ "stimuli": {
+  "work-by-force-s1": {
+   "kind": "quantitative",
+   "title": "Hauling a rescue sledge",
+   "text": "A volunteer pulls a loaded sledge 40.0 m across level snow with a rope. Four forces act on it.",
+   "invented": true,
+   "table": {
+    "caption": "Forces on the sledge (invented data for practice)",
+    "cols": [
+     "Force",
+     "Size (N)",
+     "Angle to the displacement"
+    ],
+    "rows": [
+     [
+      "Rope",
+      "180",
+      "28°"
+     ],
+     [
+      "Kinetic friction",
+      "120",
+      "180°"
+     ],
+     [
+      "Weight",
+      "637",
+      "90°"
+     ],
+     [
+      "Normal force",
+      "552",
+      "90°"
+     ]
+    ]
+   }
+  },
+  "work-by-force-s2": {
+   "kind": "visual",
+   "title": "Drawing a compound bow",
+   "text": "A compound bow has wheels that change the force as the string is drawn. The graph shows the force of the hand along the motion.",
+   "invented": true,
+   "figure": "work-by-force-bow"
+  },
+  "work-by-force-s3": {
+   "kind": "quantitative",
+   "title": "Two ways into the van",
+   "text": "A 75.0 kg cabinet has to be raised 0.600 m into a van at a steady speed. The worker either lifts it straight up with a hoist or pushes it along a ramp that is 2.40 m long, with a force along the ramp.",
+   "invented": true,
+   "table": {
+    "caption": "Raising a cabinet (invented data for practice)",
+    "cols": [
+     "Way",
+     "Distance moved (m)",
+     "Friction (N)"
+    ],
+    "rows": [
+     [
+      "Hoist",
+      "0.600",
+      "0"
+     ],
+     [
+      "Ramp on rollers",
+      "2.40",
+      "0"
+     ],
+     [
+      "Plain wooden ramp",
+      "2.40",
+      "130"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-work-by-force-1",
+   "unit": "work-energy",
+   "topic": "work-by-force",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A nurse carries a tray across a level room at a steady speed. How much work does the upward force of the hands do on the tray?",
+   "options": [
+    "It depends on how fast the nurse walks",
+    "Zero, because the force is at a right angle to the motion",
+    "The weight of the tray times the length of the room",
+    "A negative amount, because the arms get tired"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Work needs a part of the force along the displacement.",
+    "options": [
+     "Speed does not enter W = Fd cos θ.",
+     "Right: cos 90° = 0.",
+     "That needs the force and the displacement to point the same way.",
+     "Tired muscles use up food energy, but they do no work on the tray here."
+    ]
+   }
+  },
+  {
+   "id": "cph-work-by-force-2",
+   "unit": "work-energy",
+   "topic": "work-by-force",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much work does the rope do on the sledge, in J?",
+   "stimulus": "work-by-force-s1",
+   "why": {
+    "correct": "$W = Fd\\cos\\theta = (180\\text{ N})(40.0\\text{ m})\\cos 28° = 6360\\text{ J}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      180,
+      40,
+      {
+       "fn": "cos",
+       "args": [
+        28
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "J",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 7200,
+      "why": "That leaves out the angle. Just the part of the pull along the snow does work."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        180,
+        40,
+        {
+         "fn": "sin",
+         "args": [
+          28
+         ]
+        }
+       ]
+      },
+      "why": "The sine gives the upward part of the pull, which does no work here."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-work-by-force-3",
+   "unit": "work-energy",
+   "topic": "work-by-force",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much work does friction do on the sledge, in J? Include the sign.",
+   "stimulus": "work-by-force-s1",
+   "why": {
+    "correct": "Friction points against the motion: $W = (120\\text{ N})(40.0\\text{ m})\\cos 180° = -4800\\text{ J}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      -120,
+      40
+     ]
+    },
+    "prob": false,
+    "unit": "J",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 4800,
+      "why": "The size is right. A force against the motion does negative work."
+     },
+     {
+      "value": 0,
+      "why": "Friction acts along the motion, at 180°, so its work is not zero."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-work-by-force-4",
+   "unit": "work-energy",
+   "topic": "work-by-force",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the net work done on the sledge, in J?",
+   "stimulus": "work-by-force-s1",
+   "why": {
+    "correct": "Add the work of each force. The weight and the normal force do none. $W_{net} = 6357\\text{ J} - 4800\\text{ J} = 1560\\text{ J}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        180,
+        40,
+        {
+         "fn": "cos",
+         "args": [
+          28
+         ]
+        }
+       ]
+      },
+      4800
+     ]
+    },
+    "prob": false,
+    "unit": "J",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          180,
+          40,
+          {
+           "fn": "cos",
+           "args": [
+            28
+           ]
+          }
+         ]
+        },
+        4800
+       ]
+      },
+      "why": "The work of friction is negative."
+     },
+     {
+      "value": 2400,
+      "why": "That uses the whole pull. Just its part along the snow, 159 N, counts."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-work-by-force-5",
+   "unit": "work-energy",
+   "topic": "work-by-force",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The volunteer holds the rope lower, at 15°, and pulls with the same 180 N over the same 40.0 m. What happens to the work done by the rope?",
+   "stimulus": "work-by-force-s1",
+   "options": [
+    "It falls, because less of the pull lifts the sledge",
+    "It falls, because friction on the sledge gets larger",
+    "It rises, because more of the pull is along the motion",
+    "It stays the same, because the force and distance are the same"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "$W = Fd\\cos\\theta$ is largest at θ = 0.",
+    "options": [
+     "The lifting part does no work on level ground.",
+     "Friction does get larger. That changes the work of friction, not the work of the rope.",
+     "Right: cos 15° is larger than cos 28°.",
+     "The angle matters too."
+    ]
+   }
+  },
+  {
+   "id": "cph-work-by-force-6",
+   "unit": "work-energy",
+   "topic": "work-by-force",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much work does the hand do in part 1, from 0 to 0.20 m, in J?",
+   "stimulus": "work-by-force-s2",
+   "why": {
+    "correct": "The area of the triangle is $\\frac{1}{2}(0.20\\text{ m})(160\\text{ N}) = 16\\text{ J}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.5,
+      0.2,
+      160
+     ]
+    },
+    "prob": false,
+    "unit": "J",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 32,
+      "why": "That is the area of a rectangle. The force starts at zero, so take half."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-work-by-force-7",
+   "unit": "work-energy",
+   "topic": "work-by-force",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How much work does the hand do over the whole draw, in J?",
+   "stimulus": "work-by-force-s2",
+   "why": {
+    "correct": "Part 1: 16 J. Part 2: $(160\\text{ N})(0.30\\text{ m}) = 48\\text{ J}$. Part 3: the average force is $\\frac{160 + 60}{2} = 110\\text{ N}$ over 0.15 m, which gives 16.5 J. The total is 80.5 J."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      16,
+      48,
+      {
+       "fn": "mul",
+       "args": [
+        0.5,
+        0.15,
+        220
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "J",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        160,
+        0.65
+       ]
+      },
+      "why": "That uses 160 N all the way. The force is smaller at both ends."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        60,
+        0.65
+       ]
+      },
+      "why": "That uses just the force at the end."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-work-by-force-8",
+   "unit": "work-energy",
+   "topic": "work-by-force",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What steady force would do the same work over the same 0.65 m, in N?",
+   "stimulus": "work-by-force-s2",
+   "why": {
+    "correct": "$F = \\frac{W}{d} = \\frac{80.5\\text{ J}}{0.65\\text{ m}} = 124\\text{ N}$. This is the average force over the distance."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      80.5,
+      0.65
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          0,
+          160,
+          60
+         ]
+        },
+        3
+       ]
+      },
+      "why": "You averaged three readings. The force stays at 160 N for a longer stretch, so weigh by distance: use the area."
+     },
+     {
+      "value": 110,
+      "why": "That is the average in part 3 alone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-work-by-force-9",
+   "unit": "work-energy",
+   "topic": "work-by-force",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What would a drop of the graph below the axis mean?",
+   "stimulus": "work-by-force-s2",
+   "options": [
+    "The force points against the motion, and its work is negative",
+    "The force has a size below zero",
+    "The hand has let go of the string",
+    "The string moves with a negative speed"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Area above the axis is positive work and area below is negative work.",
+    "options": [
+     "Right: area below the axis counts as negative.",
+     "A size is never below zero. The sign shows the direction along the line.",
+     "Then the force would be zero, and the graph would lie on the axis.",
+     "The graph shows force and position. It has no speed on it."
+    ]
+   }
+  },
+  {
+   "id": "cph-work-by-force-10",
+   "unit": "work-energy",
+   "topic": "work-by-force",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much work does the hoist do on the cabinet, in J?",
+   "stimulus": "work-by-force-s3",
+   "why": {
+    "correct": "At a steady speed the hoist pulls with $mg = 735\\text{ N}$. $W = (735\\text{ N})(0.600\\text{ m}) = 441\\text{ J}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      75,
+      9.8,
+      0.6
+     ]
+    },
+    "prob": false,
+    "unit": "J",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 45,
+      "why": "Multiply the mass by g to get the force in newtons."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        735,
+        2.4
+       ]
+      },
+      "why": "The hoist moves the cabinet 0.600 m, not 2.40 m."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-work-by-force-11",
+   "unit": "work-energy",
+   "topic": "work-by-force",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What push along the ramp on rollers moves the cabinet up at a steady speed, in N?",
+   "stimulus": "work-by-force-s3",
+   "why": {
+    "correct": "The ramp rises 0.600 m in 2.40 m, so $\\sin\\theta = 0.250$. The push balances $mg\\sin\\theta = (735\\text{ N})(0.250) = 184\\text{ N}$. The work is $(184\\text{ N})(2.40\\text{ m}) = 441\\text{ J}$, the same as for the hoist."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      441,
+      2.4
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 735,
+      "why": "That is the force for a straight lift. The ramp holds up most of the weight."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-work-by-force-12",
+   "unit": "work-energy",
+   "topic": "work-by-force",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How much work does the worker do on the plain wooden ramp, in J?",
+   "stimulus": "work-by-force-s3",
+   "why": {
+    "correct": "The push must also balance friction: $184\\text{ N} + 130\\text{ N} = 314\\text{ N}$. $W = (313.8\\text{ N})(2.40\\text{ m}) = 753\\text{ J}$, of which 312 J goes against friction."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      441,
+      {
+       "fn": "mul",
+       "args": [
+        130,
+        2.4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "J",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 441,
+      "why": "That is the work without friction."
+     },
+     {
+      "value": 312,
+      "why": "That is the work against friction alone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-work-by-force-13",
+   "unit": "work-energy",
+   "topic": "work-by-force",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does a ramp on rollers save the worker?",
+   "stimulus": "work-by-force-s3",
+   "options": [
+    "Force, but not work",
+    "Work, but not force",
+    "Both force and work",
+    "Neither force nor work"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Simple machines trade force for distance. With friction, the work goes up.",
+    "options": [
+     "Right: a quarter of the force acts over four times the distance.",
+     "The work is 441 J either way, and the force is smaller.",
+     "The smaller force acts over a longer distance.",
+     "The force drops from 735 N to 184 N."
+    ]
+   }
+  },
+  {
+   "id": "cph-work-by-force-14",
+   "unit": "work-energy",
+   "topic": "work-by-force",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A vacuum cleaner is pushed 3.50 m across a floor. The handle pushes down and forward with 45.0 N, 40° below the horizontal. Write the setup for the work done by the push, in J. Then give the number.",
+   "why": {
+    "correct": "The angle between the push and the displacement is 40°: $W = (45.0\\text{ N})(3.50\\text{ m})\\cos 40° = 121\\text{ J}$."
+   },
+   "setup": {
+    "answer": "45.0*3.50*cos(40)",
+    "mistakes": [
+     {
+      "expr": "45.0*3.50*sin(40)",
+      "why": "The sine gives the part that presses into the floor. It does no work."
+     },
+     {
+      "expr": "-45.0*3.50*cos(40)",
+      "why": "The push has a part along the motion, so its work is positive."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       45,
+       3.5,
+       {
+        "fn": "cos",
+        "args": [
+         40
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "J",
+     "rel": 0.02,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-work-by-force-15",
+   "unit": "work-energy",
+   "topic": "work-by-force",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A 60.0 N pull does 500 J of work on a wagon while it rolls 10.0 m in a straight line. What is the angle between the pull and the motion, in degrees?",
+   "why": {
+    "correct": "$\\cos\\theta = \\frac{W}{Fd} = \\frac{500\\text{ J}}{(60.0\\text{ N})(10.0\\text{ m})} = 0.833$, so $\\theta = 33.6°$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "acos",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        500,
+        600
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°",
+    "tol": 0.6,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "asin",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          500,
+          600
+         ]
+        }
+       ]
+      },
+      "why": "Work has the cosine of the angle between the force and the displacement."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-work-by-force-16",
+   "unit": "work-energy",
+   "topic": "work-by-force",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A satellite moves in a circular orbit at constant speed. How much work does gravity do on it in half an orbit?",
+   "options": [
+    "A positive amount, because the pull is toward the Earth",
+    "Zero, because gravity does not act on a satellite",
+    "A negative amount, because the satellite resists the pull",
+    "Zero, because the pull stays perpendicular to the motion"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Any force that stays perpendicular to the velocity does no work.",
+    "options": [
+     "For positive work the satellite would have to move partly toward the Earth.",
+     "Gravity acts. It bends the path without doing work.",
+     "The satellite does not move away from the Earth either.",
+     "Right: at each moment the force points to the center and the motion is along the circle."
+    ]
+   }
+  },
+  {
+   "id": "cph-work-by-force-17",
+   "unit": "work-energy",
+   "topic": "work-by-force",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "In which cases does the named force do negative work on the named object? Select all that apply.",
+   "options": [
+    "Gravity, on a skier gliding down a slope",
+    "Gravity, on a ball that is still rising",
+    "The hand, on a baby being lowered gently into a crib",
+    "The floor, on a person standing still"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Compare the direction of the force with the direction of motion. The sign follows from the angle.",
+    "options": [
+     "Not right: part of the weight points along the motion, so its work is positive.",
+     "Right: the weight points down and the ball moves up.",
+     "Right: the hand pushes up while the baby moves down.",
+     "Not right: nothing moves, so the work is zero."
+    ]
+   }
+  }
+ ]
+}
