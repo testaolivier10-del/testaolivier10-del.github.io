@@ -1,0 +1,68 @@
+{
+ "topic": "binding-energy",
+ "hook": "Weigh two protons and two neutrons. Join them into helium and weigh again. Nearly 1% of the mass is gone. Nothing was lost or stolen. The missing part left as energy, and it is why the sun shines.",
+ "prereq": [
+  {
+   "q": "What holds protons and neutrons together?",
+   "options": [
+    "The strong nuclear force",
+    "Shared electrons",
+    "Gravity"
+   ],
+   "correct": 0,
+   "why": "It acts between neighbors.",
+   "review": "nuclear-stability"
+  },
+  {
+   "q": "What is 1 u?",
+   "options": [
+    "One twelfth of the mass of a carbon-12 atom",
+    "The mass of one electron",
+    "One gram of carbon"
+   ],
+   "correct": 0,
+   "why": "About 1.66 × 10<sup>−24</sup> g.",
+   "review": "isotopes-atomic-mass"
+  }
+ ],
+ "figure": {
+  "figure": "binding-energy-curve",
+  "caption": "The top of the curve is where nuclear energy runs out."
+ },
+ "chain": [
+  {
+   "cause": "Nucleons come together",
+   "effect": "the strong force pulls them in, and energy leaves"
+  },
+  {
+   "cause": "Energy that leaves takes mass with it",
+   "effect": "the nucleus weighs less than its parts"
+  },
+  {
+   "cause": "Different nuclei hold their nucleons more or less tightly",
+   "effect": "changes that lead to tighter nuclei release energy"
+  }
+ ],
+ "ideas": [
+  "Mass defect = <i>Z</i> × 1.007825 + (<i>A</i> − <i>Z</i>) × 1.008665 − atomic mass.",
+  "Energy: 1 u = 931.5 MeV. Per nucleon: divide by <i>A</i>.",
+  "The curve peaks near iron and nickel, about 8.8 MeV.",
+  "Energy of any nuclear change = mass before minus mass after, times 931.5 MeV/u.",
+  "Keep all six decimals. The answer lives in the last ones."
+ ],
+ "misconception": {
+  "wrong": "Binding energy is energy stored in the nucleus, ready to come out.",
+  "right": "It is the energy that already left when the nucleus formed. You would have to put it back to take the nucleus apart."
+ },
+ "check": [
+  "gch-binding-energy-1",
+  "gch-binding-energy-2",
+  "gch-binding-energy-4",
+  "gch-binding-energy-5",
+  "gch-binding-energy-8",
+  "gch-binding-energy-10",
+  "gch-binding-energy-11",
+  "gch-binding-energy-13"
+ ],
+ "summary": "A nucleus weighs less than its separate parts. The missing mass times <i>c</i>² is the energy that holds it together. Divided by the number of nucleons it shows how stable a nucleus is, with the peak near iron."
+}

@@ -1,0 +1,882 @@
+{
+ "stimuli": {
+  "binding-energy-s1": {
+   "kind": "quantitative",
+   "title": "Weighing three atoms",
+   "text": "The masses are for neutral atoms. Use 1.007825 u for a hydrogen atom, 1.008665 u for a neutron and 931.5 MeV for 1 u.",
+   "source": "Atomic mass evaluation, rounded",
+   "table": {
+    "caption": "Atomic masses",
+    "cols": [
+     "Atom",
+     "<i>Z</i>",
+     "Atomic mass (u)"
+    ],
+    "rows": [
+     [
+      "Lithium-7",
+      "3",
+      "7.016003"
+     ],
+     [
+      "Iron-56",
+      "26",
+      "55.934936"
+     ],
+     [
+      "Lead-208",
+      "82",
+      "207.976652"
+     ]
+    ]
+   }
+  },
+  "binding-energy-s2": {
+   "kind": "quantitative",
+   "title": "The energy of one alpha particle",
+   "text": "Polonium-210 decays to lead-206: <sup>210</sup><sub>84</sub>Po → <sup>206</sup><sub>82</sub>Pb + <sup>4</sup><sub>2</sub>He.",
+   "source": "Atomic mass evaluation, rounded",
+   "table": {
+    "caption": "Atomic masses",
+    "cols": [
+     "Atom",
+     "Mass (u)"
+    ],
+    "rows": [
+     [
+      "Po-210",
+      "209.982874"
+     ],
+     [
+      "Pb-206",
+      "205.974465"
+     ],
+     [
+      "He-4",
+      "4.002603"
+     ]
+    ]
+   }
+  },
+  "binding-energy-s3": {
+   "kind": "quantitative",
+   "title": "Compare the products with the parent",
+   "text": "Total binding energies tell you the energy of a nuclear change: the products minus the parent.",
+   "source": "Atomic mass evaluation, rounded",
+   "table": {
+    "caption": "Binding energies",
+    "cols": [
+     "Nucleus",
+     "Binding energy per nucleon (MeV)"
+    ],
+    "rows": [
+     [
+      "Hydrogen-2",
+      "1.112"
+     ],
+     [
+      "Helium-4",
+      "7.074"
+     ],
+     [
+      "Krypton-92",
+      "8.513"
+     ],
+     [
+      "Barium-141",
+      "8.326"
+     ],
+     [
+      "Uranium-235",
+      "7.591"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-binding-energy-1",
+   "unit": "nuclear-chemistry",
+   "topic": "binding-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the mass defect of iron-56, in u?",
+   "stimulus": "binding-energy-s1",
+   "why": {
+    "correct": "26 hydrogen atoms (protons with their electrons) and 30 neutrons: $26(1.007825) + 30(1.008665) = 56.463400\\ \\text{u}$. $56.463400 - 55.934936 = 0.528464\\ \\text{u}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "defect",
+     "args": [
+      26,
+      56,
+      55.934936
+     ]
+    },
+    "prob": false,
+    "unit": "u",
+    "tol": 0.0006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        56,
+        55.934936
+       ]
+      },
+      "why": "The mass number is a count, not a mass. Add up the real masses of the particles."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-binding-energy-2",
+   "unit": "nuclear-chemistry",
+   "topic": "binding-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the binding energy per nucleon of iron-56, in MeV for each nucleon?",
+   "stimulus": "binding-energy-s1",
+   "why": {
+    "correct": "$0.528464 \\times 931.5 = 492.3\\ \\text{MeV}$ in total. $\\frac{492.3}{56} = 8.79\\ \\text{MeV}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "binding",
+       "args": [
+        26,
+        56,
+        55.934936
+       ]
+      },
+      56
+     ]
+    },
+    "prob": false,
+    "unit": "MeV",
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "binding",
+       "args": [
+        26,
+        56,
+        55.934936
+       ]
+      },
+      "why": "That is the total. Divide by the 56 nucleons."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "binding",
+         "args": [
+          26,
+          56,
+          55.934936
+         ]
+        },
+        26
+       ]
+      },
+      "why": "Divide by all nucleons, neutrons included."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-binding-energy-3",
+   "unit": "nuclear-chemistry",
+   "topic": "binding-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the binding energy per nucleon of lithium-7, in MeV for each nucleon?",
+   "stimulus": "binding-energy-s1",
+   "why": {
+    "correct": "$3(1.007825) + 4(1.008665) = 7.058135\\ \\text{u}$. The defect is 0.042132 u, or 39.2 MeV. $\\frac{39.2}{7} = 5.61\\ \\text{MeV}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "binding",
+       "args": [
+        3,
+        7,
+        7.016003
+       ]
+      },
+      7
+     ]
+    },
+    "prob": false,
+    "unit": "MeV",
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "binding",
+       "args": [
+        3,
+        7,
+        7.016003
+       ]
+      },
+      "why": "That is the total for the nucleus. Divide by 7."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-binding-energy-4",
+   "unit": "nuclear-chemistry",
+   "topic": "binding-energy",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The total binding energy of lead-208 is 1636 MeV, more than three times that of iron-56. Is lead-208 the more tightly bound nucleus?",
+   "stimulus": "binding-energy-s1",
+   "options": [
+    "Yes, since it takes more energy to pull it apart",
+    "No, since it has 7.87 MeV per nucleon against 8.79",
+    "Yes, since lead-208 has magic numbers of both kinds",
+    "No, since lead-208 is radioactive and iron-56 is not"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "To compare nuclei of different size, divide by the number of nucleons.",
+    "options": [
+     "That is true of the whole, but there are 208 pieces to separate.",
+     "Right: the total is larger because there are more nucleons.",
+     "It is very stable for its size, but iron holds each nucleon harder.",
+     "Lead-208 is stable."
+    ]
+   }
+  },
+  {
+   "id": "gch-binding-energy-5",
+   "unit": "nuclear-chemistry",
+   "topic": "binding-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much energy, in MeV, does one decay release? (1 u is 931.5 MeV.)",
+   "stimulus": "binding-energy-s2",
+   "why": {
+    "correct": "Mass lost: $209.982874 - (205.974465 + 4.002603) = 0.005806\\ \\text{u}$. $0.005806 \\times 931.5 = 5.41\\ \\text{MeV}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        209.982874,
+        {
+         "fn": "add",
+         "args": [
+          205.974465,
+          4.002603
+         ]
+        }
+       ]
+      },
+      931.494
+     ]
+    },
+    "prob": false,
+    "unit": "MeV",
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        209.982874,
+        {
+         "fn": "add",
+         "args": [
+          205.974465,
+          4.002603
+         ]
+        }
+       ]
+      },
+      "why": "That is the mass lost in u. Multiply by 931.5."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-binding-energy-6",
+   "unit": "nuclear-chemistry",
+   "topic": "binding-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How much energy, in kJ, does the decay of 1.00 mol of polonium-210 release? (1 MeV = 1.602 × 10<sup>−13</sup> J)",
+   "stimulus": "binding-energy-s2",
+   "why": {
+    "correct": "$5.41\\ \\text{MeV} \\times 1.602 \\times 10^{-13}\\ \\text{J/MeV} = 8.66 \\times 10^{-13}\\ \\text{J}$ for one atom. Times $6.022 \\times 10^{23}$: $5.22 \\times 10^{11}\\ \\text{J} = 5.22 \\times 10^{8}\\ \\text{kJ}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          209.982874,
+          {
+           "fn": "add",
+           "args": [
+            205.974465,
+            4.002603
+           ]
+          }
+         ]
+        },
+        931.494
+       ]
+      },
+      1.602177e-13,
+      6.02214e+23,
+      0.001
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "rel": 0.03,
+    "units": [
+     "kilojoules"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            209.982874,
+            {
+             "fn": "add",
+             "args": [
+              205.974465,
+              4.002603
+             ]
+            }
+           ]
+          },
+          931.494
+         ]
+        },
+        1.602177e-13,
+        6.02214e+23
+       ]
+      },
+      "why": "That is in joules. Divide by 1000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-binding-energy-7",
+   "unit": "nuclear-chemistry",
+   "topic": "binding-energy",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Where does the lost mass show up?",
+   "stimulus": "binding-energy-s2",
+   "options": [
+    "As the mass of the electrons that are left over",
+    "As the energy of motion of the alpha particle and the lead nucleus",
+    "As one neutron that is missing from the products",
+    "As a gas that escapes before it can be weighed"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "All nucleons are still there. Together they have less mass, because they are bound more tightly.",
+    "options": [
+     "The electrons are counted in the atomic masses on both sides.",
+     "Right: both fly apart, and the surroundings get warm.",
+     "206 + 4 = 210. No nucleon is missing.",
+     "The helium is already counted."
+    ]
+   }
+  },
+  {
+   "id": "gch-binding-energy-8",
+   "unit": "nuclear-chemistry",
+   "topic": "binding-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A neutron splits uranium-235 into barium-141, krypton-92 and three free neutrons. How much energy, in MeV, is released?",
+   "stimulus": "binding-energy-s3",
+   "why": {
+    "correct": "Products: $141 \\times 8.326 + 92 \\times 8.513 = 1174.0 + 783.2 = 1957.2\\ \\text{MeV}$. Uranium: $235 \\times 7.591 = 1783.9\\ \\text{MeV}$. Free neutrons have none. The difference is 173 MeV."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          141,
+          8.326
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          92,
+          8.513
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        235,
+        7.591
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "MeV",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          8.326,
+          8.513
+         ]
+        },
+        7.591
+       ]
+      },
+      "why": "Multiply each value by its number of nucleons first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-binding-energy-9",
+   "unit": "nuclear-chemistry",
+   "topic": "binding-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two hydrogen-2 nuclei join to make helium-4. How much energy, in MeV, would that release?",
+   "stimulus": "binding-energy-s3",
+   "why": {
+    "correct": "$4 \\times 7.074 - 2 \\times 2 \\times 1.112 = 28.30 - 4.45 = 23.8\\ \\text{MeV}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        7.074
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        1.112
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "MeV",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        7.074,
+        1.112
+       ]
+      },
+      "why": "That is the gain for each nucleon. There are 4."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          4,
+          7.074
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          1.112
+         ]
+        }
+       ]
+      },
+      "why": "Each hydrogen-2 has 2 nucleons, and there are two of them: 4 in all."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-binding-energy-10",
+   "unit": "nuclear-chemistry",
+   "topic": "binding-energy",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which change releases more energy for each gram of fuel?",
+   "stimulus": "binding-energy-s3",
+   "options": [
+    "Splitting uranium-235: about 173 MeV per nucleus",
+    "Both release the same, since mass turns into energy in both",
+    "Splitting uranium-235, since its nuclei are heavier",
+    "Joining hydrogen-2 to helium-4: about 6 MeV per nucleon"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "23.8 MeV ÷ 4 against 173 MeV ÷ 235.",
+    "options": [
+     "For each of the 235 nucleons that is only 0.7 MeV.",
+     "The share of the mass is about 0.6% for one and 0.08% for the other.",
+     "A heavier nucleus means fewer nuclei in a gram.",
+     "Right: a gram of any fuel has nearly the same number of nucleons."
+    ]
+   }
+  },
+  {
+   "id": "gch-binding-energy-11",
+   "unit": "nuclear-chemistry",
+   "topic": "binding-energy",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a high binding energy per nucleon mean?",
+   "options": [
+    "The nucleus holds a lot of energy that it can release",
+    "The nucleus is hard to take apart",
+    "The nucleus has more mass than its separate parts",
+    "The nucleus is large and has many neutrons"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Like a bond energy: it was given off when the nucleus formed.",
+    "options": [
+     "It is the energy you have to put in. Nuclei low on the curve can release energy.",
+     "Right: each nucleon is held tightly, so the nucleus is stable.",
+     "It has less.",
+     "The highest values belong to middle-sized nuclei."
+    ]
+   }
+  },
+  {
+   "id": "gch-binding-energy-12",
+   "unit": "nuclear-chemistry",
+   "topic": "binding-energy",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Burning 1 mol of methane gives off 8.90 × 10<sup>5</sup> J. Write the setup for the mass, in kg, that the system loses (<i>c</i> = 2.998 × 10<sup>8</sup> m/s). Then give the number.",
+   "why": {
+    "correct": "$m = \\frac{E}{c^2} = \\frac{8.90 \\times 10^5}{(2.998 \\times 10^8)^2} = 9.90 \\times 10^{-12}\\ \\text{kg}$. That is 10 billionths of a gram out of 80 g, so no balance shows it. Conservation of mass holds in chemistry as far as you can measure."
+   },
+   "setup": {
+    "answer": "8.90*10^5 / (2.998*10^8)^2",
+    "mistakes": [
+     {
+      "expr": "8.90*10^5 / (2.998*10^8)",
+      "why": "The speed of light is squared."
+     },
+     {
+      "expr": "8.90*10^5 * (2.998*10^8)^2",
+      "why": "Divide: a huge energy goes with a tiny mass."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       890000.0,
+       {
+        "fn": "pow",
+        "args": [
+         299800000.0,
+         2
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "kg",
+     "rel": 0.03
+    }
+   }
+  },
+  {
+   "id": "gch-binding-energy-13",
+   "unit": "nuclear-chemistry",
+   "topic": "binding-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The sun gives off 3.85 × 10<sup>26</sup> J each second. How much mass does it lose each second, in kg? (<i>c</i> = 2.998 × 10<sup>8</sup> m/s)",
+   "why": {
+    "correct": "$m = \\frac{E}{c^2} = \\frac{3.85 \\times 10^{26}}{(2.998 \\times 10^8)^2} = 4.28 \\times 10^{9}\\ \\text{kg}$, about 4 million tons a second. In a billion years this adds up to less than 0.01% of the sun."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3.85e+26,
+      {
+       "fn": "pow",
+       "args": [
+        299800000.0,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3.85e+26,
+        299800000.0
+       ]
+      },
+      "why": "The speed of light is squared."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-binding-energy-14",
+   "unit": "nuclear-chemistry",
+   "topic": "binding-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Hydrogen-3 (3.0160493 u) turns into helium-3 (3.0160293 u) by beta decay. How much energy is released, in keV? (1 u is 931.5 MeV. With atomic masses, the beta electron is already counted.)",
+   "why": {
+    "correct": "$3.0160493 - 3.0160293 = 0.0000200\\ \\text{u}$. $0.0000200 \\times 931.5 = 0.0186\\ \\text{MeV} = 18.6\\ \\text{keV}$, one of the smallest values known for beta decay."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        3.0160493,
+        3.0160293
+       ]
+      },
+      931494
+     ]
+    },
+    "prob": false,
+    "unit": "keV",
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          3.0160493,
+          3.0160293
+         ]
+        },
+        931.494
+       ]
+      },
+      "why": "That is in MeV. 1 MeV is 1000 keV."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-binding-energy-15",
+   "unit": "nuclear-chemistry",
+   "topic": "binding-energy",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Could iron-56 (55.934936 u) give off an alpha particle (4.002603 u) and become chromium-52 (51.940505 u) on its own?",
+   "options": [
+    "No, the products would weigh more than iron-56",
+    "Yes, since the mass numbers and charges balance",
+    "Yes, it would release about 7.6 MeV per atom",
+    "No, since chromium-52 does not exist in nature"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Compare the mass before and after. Decay goes only to a lower total mass.",
+    "options": [
+     "Right: 55.943108 u is more than 55.934936 u, so energy would have to be put in.",
+     "They do, but a change also needs mass to lose.",
+     "It would cost 7.6 MeV.",
+     "It is the most common isotope of chromium."
+    ]
+   }
+  },
+  {
+   "id": "gch-binding-energy-16",
+   "unit": "nuclear-chemistry",
+   "topic": "binding-energy",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about the curve of binding energy per nucleon are right? Select all that apply.",
+   "options": [
+    "Hydrogen-1 has the highest value",
+    "Very light nuclei can release energy by joining",
+    "It peaks near iron and nickel",
+    "Very heavy nuclei can release energy by splitting",
+    "It is highest for the heaviest nuclei",
+    "Iron can release energy both ways"
+   ],
+   "correct": [
+    1,
+    2,
+    3
+   ],
+   "why": {
+    "correct": "Energy is released whenever nucleons move uphill on this curve.",
+    "options": [
+     "Not right: a single proton has nothing to be bound to: 0.",
+     "Right: they climb toward the peak.",
+     "Right: at about 8.8 MeV.",
+     "Right: the pieces lie closer to the peak.",
+     "Not right: it falls slowly from 8.8 to 7.6 MeV.",
+     "Not right: it is at the top, so neither joining nor splitting pays."
+    ]
+   }
+  },
+  {
+   "id": "gch-binding-energy-17",
+   "unit": "nuclear-chemistry",
+   "topic": "binding-energy",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about helium-4 (atomic mass 4.002603 u).",
+   "why": {
+    "correct": "0.0304 × 931.5 = 28.3."
+   },
+   "specific": {
+    "frame": "Two hydrogen atoms and two neutrons together weigh ___ than one helium atom. The difference, 0.0304 u, is the ___. It equals about ___ MeV.",
+    "slots": {
+     "a": {
+      "label": "Mass of the parts",
+      "options": [
+       "more",
+       "less"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The parts are heavier. Mass is lost as energy leaves when they join."
+      }
+     },
+     "b": {
+      "label": "Name",
+      "options": [
+       "mass defect",
+       "binding energy per nucleon",
+       "atomic mass"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is an energy for each nucleon. This is a mass.",
+       "2": "That is the mass of the whole atom, 4.0026 u."
+      }
+     },
+     "c": {
+      "label": "Energy",
+      "options": [
+       "28",
+       "7.1",
+       "931"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the value for each of the four nucleons.",
+       "2": "That is the energy of a whole u."
+      }
+     }
+    },
+    "model": "Two hydrogen atoms and two neutrons together weigh more than one helium atom. The difference, 0.0304 u, is the mass defect. It equals about 28 MeV."
+   }
+  }
+ ]
+}
