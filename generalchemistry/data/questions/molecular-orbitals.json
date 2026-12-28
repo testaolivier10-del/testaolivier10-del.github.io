@@ -1,0 +1,679 @@
+{
+ "stimuli": {
+  "molecular-orbitals-s1": {
+   "kind": "quantitative",
+   "title": "One pair of atoms, four charges",
+   "text": "Oxygen appears as O<sub>2</sub> and also as three ions. O<sub>2</sub><sup>+</sup> forms in the upper atmosphere, O<sub>2</sub><sup>−</sup> in living cells, and O<sub>2</sub><sup>2−</sup> is the peroxide ion.",
+   "source": "Standard tables of bond lengths, rounded",
+   "table": {
+    "caption": "Oxygen and its ions",
+    "cols": [
+     "Species",
+     "Valence electrons",
+     "O–O length (pm)"
+    ],
+    "rows": [
+     [
+      "O<sub>2</sub><sup>+</sup>",
+      "11",
+      "112"
+     ],
+     [
+      "O<sub>2</sub>",
+      "12",
+      "121"
+     ],
+     [
+      "O<sub>2</sub><sup>−</sup>",
+      "13",
+      "128"
+     ],
+     [
+      "O<sub>2</sub><sup>2−</sup>",
+      "14",
+      "149"
+     ]
+    ]
+   }
+  },
+  "molecular-orbitals-s2": {
+   "kind": "quantitative",
+   "title": "Pairs from period 2",
+   "text": "Some of these molecules exist at high temperature or for a short time. The energy is what it takes to pull the atoms apart.",
+   "source": "University of Michigan course table of diatomic molecules (energies from the bottom of the well), converted to kJ/mol",
+   "table": {
+    "caption": "Diatomic molecules",
+    "cols": [
+     "Molecule",
+     "Bond length (pm)",
+     "Energy to separate the atoms (kJ/mol)"
+    ],
+    "rows": [
+     [
+      "Li<sub>2</sub>",
+      "267",
+      "103"
+     ],
+     [
+      "Be<sub>2</sub>",
+      "about 250",
+      "10"
+     ],
+     [
+      "B<sub>2</sub>",
+      "159",
+      "290"
+     ],
+     [
+      "C<sub>2</sub>",
+      "124",
+      "608"
+     ],
+     [
+      "N<sub>2</sub>",
+      "110",
+      "956"
+     ],
+     [
+      "F<sub>2</sub>",
+      "141",
+      "160"
+     ]
+    ]
+   }
+  },
+  "molecular-orbitals-s3": {
+   "kind": "quantitative",
+   "title": "The simplest molecules",
+   "text": "Only 1s orbitals take part here. Each molecule has the orbitals σ1s and σ*1s.",
+   "source": "University of Michigan course table of diatomic molecules (energies from the bottom of the well), converted to kJ/mol",
+   "table": {
+    "caption": "Hydrogen and helium",
+    "cols": [
+     "Species",
+     "Electrons",
+     "Distance (pm)",
+     "Energy to separate (kJ/mol)"
+    ],
+    "rows": [
+     [
+      "H<sub>2</sub><sup>+</sup>",
+      "1",
+      "106",
+      "269"
+     ],
+     [
+      "H<sub>2</sub>",
+      "2",
+      "74",
+      "458"
+     ],
+     [
+      "He<sub>2</sub><sup>+</sup>",
+      "3",
+      "108",
+      "241"
+     ],
+     [
+      "He<sub>2</sub>",
+      "4",
+      "about 300",
+      "0.09"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-molecular-orbitals-1",
+   "unit": "molecular-shape",
+   "topic": "molecular-orbitals",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Use the order σ2s, σ*2s, σ2p, π2p, π*2p, σ*2p. What is the bond order of O<sub>2</sub><sup>−</sup>?",
+   "stimulus": "molecular-orbitals-s1",
+   "why": {
+    "correct": "Bonding: σ2s, σ2p and two π2p hold 8. Antibonding: σ*2s holds 2 and π*2p holds 3. $\\frac{8 - 5}{2} = 1.5$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        8,
+        5
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "Divide the difference by 2."
+     },
+     {
+      "value": 2,
+      "why": "That is O<sub>2</sub>. The extra electron goes into an antibonding orbital."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-molecular-orbitals-2",
+   "unit": "molecular-shape",
+   "topic": "molecular-orbitals",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many unpaired electrons does O<sub>2</sub> have?",
+   "stimulus": "molecular-orbitals-s1",
+   "why": {
+    "correct": "After ten electrons fill the lower five orbitals, two are left for the two π*2p orbitals. By Hund's rule they go in separately: 2 unpaired."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      6,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "The two π* orbitals have equal energy, so the electrons do not pair up."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-molecular-orbitals-3",
+   "unit": "molecular-shape",
+   "topic": "molecular-orbitals",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the bond get longer from the top of the table to the bottom?",
+   "stimulus": "molecular-orbitals-s1",
+   "options": [
+    "Each added electron goes into a bonding orbital",
+    "Each added electron goes into an antibonding orbital",
+    "Each added electron makes the oxygen nuclei larger",
+    "Each added electron turns a pi bond into a sigma bond"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Fill the diagram step by step and compute the bond order each time.",
+    "options": [
+     "That would shorten the bond.",
+     "Right: the bond order falls: 2.5, 2, 1.5, 1.",
+     "The nuclei do not change.",
+     "The sigma bond stays. The antibonding electrons cancel the pi bonds."
+    ]
+   }
+  },
+  {
+   "id": "gch-molecular-orbitals-4",
+   "unit": "molecular-shape",
+   "topic": "molecular-orbitals",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which species in the table is diamagnetic?",
+   "stimulus": "molecular-orbitals-s1",
+   "options": [
+    "O<sub>2</sub>",
+    "O<sub>2</sub><sup>2−</sup>",
+    "O<sub>2</sub><sup>+</sup>",
+    "O<sub>2</sub><sup>−</sup>"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "An odd total cannot be fully paired. O<sub>2</sub> is the case that surprises people.",
+    "options": [
+     "It has two unpaired electrons in π*.",
+     "Right: both π* orbitals are full, so every electron is paired.",
+     "It has 11 electrons, an odd number.",
+     "It has 13 electrons, an odd number."
+    ]
+   }
+  },
+  {
+   "id": "gch-molecular-orbitals-5",
+   "unit": "molecular-shape",
+   "topic": "molecular-orbitals",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "C<sub>2</sub> has 8 valence electrons. In this part of the period the order is σ2s, σ*2s, π2p, σ2p. What is its bond order?",
+   "stimulus": "molecular-orbitals-s2",
+   "why": {
+    "correct": "σ2s holds 2, σ*2s holds 2 and the two π2p hold 4. $\\frac{6 - 2}{2} = 2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        6,
+        2
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "Four of the eight electrons lie beyond the canceled pair, but bond order counts pairs."
+     },
+     {
+      "value": 3,
+      "why": "That is N<sub>2</sub>, which has two more electrons in σ2p."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-molecular-orbitals-6",
+   "unit": "molecular-shape",
+   "topic": "molecular-orbitals",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How does the diagram explain the tiny value for Be<sub>2</sub>?",
+   "stimulus": "molecular-orbitals-s2",
+   "options": [
+    "Its electrons fill two bonding orbitals, so the bond order is 2",
+    "Its atoms have no valence electrons that could be shared",
+    "Its atoms are too small to come close to each other",
+    "Two electrons are bonding and two antibonding: bond order 0"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Four valence electrons: σ2s and σ*2s are both full.",
+    "options": [
+     "One of the two filled orbitals is σ*2s, which is antibonding.",
+     "Each Be has two valence electrons in 2s.",
+     "Be atoms are larger than C or N atoms, which bond strongly.",
+     "Right: the effects cancel."
+    ]
+   }
+  },
+  {
+   "id": "gch-molecular-orbitals-7",
+   "unit": "molecular-shape",
+   "topic": "molecular-orbitals",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Experiments show that B<sub>2</sub> is paramagnetic. What does this say about the order of its orbitals?",
+   "stimulus": "molecular-orbitals-s2",
+   "options": [
+    "The two π2p orbitals lie below σ2p with one electron each",
+    "The σ2p orbital lies below π2p and takes both electrons",
+    "The σ*2s orbital lies above π2p and stays half empty",
+    "The two boron atoms are not bonded and keep single electrons"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This measurement is the reason for the different order in B<sub>2</sub>, C<sub>2</sub> and N<sub>2</sub>.",
+    "options": [
+     "Right: Hund's rule gives two unpaired electrons.",
+     "Then all electrons would be paired, and B<sub>2</sub> would be diamagnetic.",
+     "B<sub>2</sub> has 6 electrons: four fill the 2s pair of orbitals.",
+     "290 kJ/mol shows that there is a real bond."
+    ]
+   }
+  },
+  {
+   "id": "gch-molecular-orbitals-8",
+   "unit": "molecular-shape",
+   "topic": "molecular-orbitals",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the bond order of He<sub>2</sub><sup>+</sup>?",
+   "stimulus": "molecular-orbitals-s3",
+   "why": {
+    "correct": "Two electrons in σ1s and one in σ*1s: $\\frac{2 - 1}{2} = 0.5$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        2,
+        1
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "Divide the difference by 2."
+     },
+     {
+      "value": 1.5,
+      "why": "Subtract the antibonding electron. Do not add it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-molecular-orbitals-9",
+   "unit": "molecular-shape",
+   "topic": "molecular-orbitals",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "H<sub>2</sub><sup>+</sup> and He<sub>2</sub><sup>+</sup> have a different number of electrons, but similar lengths and energies. Why?",
+   "stimulus": "molecular-orbitals-s3",
+   "options": [
+    "Both have a bond order of one half",
+    "Both have one electron in σ*1s",
+    "Both have nuclei of the same charge",
+    "Both have a full bonding orbital"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Bond order, not the number of electrons, tracks the strength.",
+    "options": [
+     "Right: one bonding electron, or two bonding and one antibonding.",
+     "H<sub>2</sub><sup>+</sup> has no antibonding electron.",
+     "Hydrogen has 1+ and helium has 2+.",
+     "H<sub>2</sub><sup>+</sup> has just one electron in σ1s."
+    ]
+   }
+  },
+  {
+   "id": "gch-molecular-orbitals-10",
+   "unit": "molecular-shape",
+   "topic": "molecular-orbitals",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would happen to He<sub>2</sub><sup>+</sup> if it gained one electron?",
+   "stimulus": "molecular-orbitals-s3",
+   "options": [
+    "It would fall apart into two helium atoms",
+    "It would become a stable molecule with a full bond",
+    "It would hold together with a bond order of one",
+    "It would become an ion with a charge of 2+"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "He<sub>2</sub> is held by 0.09 kJ/mol, far less than the energy of heat at room temperature.",
+    "options": [
+     "Right: the fourth electron fills σ*1s, and the bond order drops to 0.",
+     "The new electron is antibonding, so it weakens the bond.",
+     "That would need fewer antibonding electrons, not more.",
+     "Gaining an electron makes it neutral."
+    ]
+   }
+  },
+  {
+   "id": "gch-molecular-orbitals-11",
+   "unit": "molecular-shape",
+   "topic": "molecular-orbitals",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How is bond order found in molecular orbital theory?",
+   "options": [
+    "Half of the valence electrons in the molecule",
+    "The number of filled orbitals, of either kind",
+    "The bonding electrons minus the antibonding electrons",
+    "Half of (bonding minus antibonding electrons)"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "For N<sub>2</sub>: (8 − 2) ÷ 2 = 3.",
+    "options": [
+     "That would give He a bond.",
+     "Antibonding orbitals count against the bond.",
+     "Two electrons make one bond, so divide by 2.",
+     "Right: that is, (bonding − antibonding) ÷ 2."
+    ]
+   }
+  },
+  {
+   "id": "gch-molecular-orbitals-12",
+   "unit": "molecular-shape",
+   "topic": "molecular-orbitals",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 3,
+   "q": "Which species get a stronger bond when they lose one electron? Select all that apply.",
+   "options": [
+    "N<sub>2</sub>",
+    "C<sub>2</sub>",
+    "F<sub>2</sub>",
+    "NO",
+    "H<sub>2</sub>"
+   ],
+   "correct": [
+    2,
+    3
+   ],
+   "why": {
+    "correct": "Ask where the highest electron sits: in a bonding or an antibonding orbital.",
+    "options": [
+     "Not right: its highest electron is bonding. The bond order falls to 2.5.",
+     "Not right: its highest electrons are in bonding π orbitals.",
+     "Right: its highest electrons are in π*, so the bond order rises from 1 to 1.5.",
+     "Right: its last electron is in π*, so NO<sup>+</sup> has a bond order of 3.",
+     "Not right: it loses a bonding electron. The bond order falls to 0.5."
+    ]
+   }
+  },
+  {
+   "id": "gch-molecular-orbitals-13",
+   "unit": "molecular-shape",
+   "topic": "molecular-orbitals",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What marks an antibonding orbital? Select all that apply.",
+   "options": [
+    "It is lower in energy than the atomic orbitals it came from",
+    "It has a node between the two nuclei",
+    "It belongs to one atom and takes no part in the molecule",
+    "It has no electrons in it in any stable molecule"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "The star in σ* and π* means antibonding.",
+    "options": [
+     "Not right: it is higher.",
+     "Right: the electron is unlikely to be found where it would hold them together.",
+     "Not right: it spreads over both atoms.",
+     "Not right: O<sub>2</sub> and F<sub>2</sub> have electrons in antibonding orbitals."
+    ]
+   }
+  },
+  {
+   "id": "gch-molecular-orbitals-14",
+   "unit": "molecular-shape",
+   "topic": "molecular-orbitals",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "CO has the same number of valence electrons as N<sub>2</sub>. Find the bond order of the ion CO<sup>+</sup>, assuming that the electron comes from the highest bonding orbital.",
+   "why": {
+    "correct": "N<sub>2</sub> and CO have 8 bonding and 2 antibonding electrons. Without one bonding electron: $\\frac{7 - 2}{2} = 2.5$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        7,
+        2
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 3.5,
+      "why": "The electron lost was bonding, so the order falls."
+     },
+     {
+      "value": 3,
+      "why": "That is CO itself. CO<sup>+</sup> has 9 valence electrons."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-molecular-orbitals-15",
+   "unit": "molecular-shape",
+   "topic": "molecular-orbitals",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the bond order of the ion F<sub>2</sub><sup>−</sup>? (It has 15 valence electrons. Use the order for O<sub>2</sub>.)",
+   "why": {
+    "correct": "Bonding orbitals hold 8. The other 7 are antibonding: 2 in σ*2s, 4 in π*2p and 1 in σ*2p. $\\frac{8 - 7}{2} = 0.5$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        8,
+        7
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "That is F<sub>2</sub>. The added electron is antibonding."
+     },
+     {
+      "value": 1.5,
+      "why": "An added electron in σ*2p lowers the bond order."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-molecular-orbitals-16",
+   "unit": "molecular-shape",
+   "topic": "molecular-orbitals",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which list puts the N–O bonds in order of rising length?",
+   "options": [
+    "NO<sup>−</sup>, NO, NO<sup>+</sup>",
+    "NO, NO<sup>+</sup>, NO<sup>−</sup>",
+    "NO<sup>+</sup>, NO<sup>−</sup>, NO",
+    "NO<sup>+</sup>, NO, NO<sup>−</sup>"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Higher bond order, shorter bond.",
+    "options": [
+     "Each extra electron is antibonding, so the negative ion has the longest bond.",
+     "Taking the π* electron out of NO makes the bond shorter, not longer.",
+     "NO<sup>−</sup> has one more antibonding electron than NO.",
+     "Right: bond orders 3, 2.5 and 2 (106, 115 and 126 pm)."
+    ]
+   }
+  },
+  {
+   "id": "gch-molecular-orbitals-17",
+   "unit": "molecular-shape",
+   "topic": "molecular-orbitals",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "NO has 11 valence electrons. In the order for O<sub>2</sub>, 8 are bonding and 3 antibonding. Write the setup for its bond order. Then give the number.",
+   "why": {
+    "correct": "$\\frac{8 - 3}{2} = 2.5$. This fits its bond length of 115 pm, between a double and a triple bond."
+   },
+   "setup": {
+    "answer": "(8 - 3) / 2",
+    "mistakes": [
+     {
+      "expr": "8 / 2 - 3",
+      "why": "Subtract the antibonding electrons first, then divide the result by 2."
+     },
+     {
+      "expr": "(8 + 3) / 2",
+      "why": "Antibonding electrons weaken the bond. Subtract them."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         8,
+         3
+        ]
+       },
+       2
+      ]
+     },
+     "prob": false,
+     "tol": 0.01
+    }
+   }
+  }
+ ]
+}

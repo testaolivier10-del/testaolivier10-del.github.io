@@ -6004,6 +6004,60 @@
    "dependsOn": [
     "band-of-stability"
    ]
+  },
+  {
+   "id": "activity-sample",
+   "term": "activity (of a radioactive sample)",
+   "aliases": [
+    "decays per second"
+   ],
+   "taughtIn": "decay-kinetics-dating",
+   "dependsOn": [
+    "radioactive-decay"
+   ]
+  },
+  {
+   "id": "becquerel",
+   "term": "becquerel",
+   "aliases": [
+    "becquerels"
+   ],
+   "taughtIn": "decay-kinetics-dating",
+   "dependsOn": [
+    "activity-sample"
+   ]
+  },
+  {
+   "id": "decay-constant",
+   "term": "decay constant",
+   "aliases": [],
+   "taughtIn": "decay-kinetics-dating",
+   "dependsOn": [
+    "activity-sample"
+   ]
+  },
+  {
+   "id": "radiometric-dating",
+   "term": "radiometric dating",
+   "aliases": [
+    "radiometric"
+   ],
+   "taughtIn": "decay-kinetics-dating",
+   "dependsOn": [
+    "decay-constant",
+    "isotope"
+   ]
+  },
+  {
+   "id": "radiocarbon-dating",
+   "term": "radiocarbon dating",
+   "aliases": [
+    "radiocarbon"
+   ],
+   "taughtIn": "decay-kinetics-dating",
+   "dependsOn": [
+    "radiometric-dating"
+   ]
   }
  ],
  "circularDependencies": []
