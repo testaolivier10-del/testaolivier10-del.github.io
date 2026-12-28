@@ -10,3 +10,5 @@
   "amps"; the engine needs a small fix (also for A/m² and A·h).
 - College Physics: potential energy is <i>U</i> in Part 1 and Part 2. The first law chapter needs to keep internal energy apart from it.
 - College Physics, nerve-electricity-safety: first aid lines for electric shock should be read by a person.
+- General Chemistry, `electrolytes-solutions-s1`: conductivity of 0.10 M CaCl2 ("about 19 mS/cm") is an estimate; check it against CRC. No key uses it.
+- General Chemistry, `frq-reaction-yield-chromium-furnace`: chromium from Cr2O3 and Si is a common textbook reaction. Numbers and parts are ours; keep it or change the metal?

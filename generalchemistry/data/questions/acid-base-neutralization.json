@@ -10,7 +10,7 @@
   "acid-base-neutralization-s2": {
    "kind": "quantitative",
    "title": "Sweetening the soil",
-   "text": "Farmers spread powdered rock on soil that is too acidic. Each of these uses up two H<sup>+</sup> for each formula unit.",
+   "text": "Farmers spread powders such as crushed limestone on soil that is too acidic. Each of these uses up two H<sup>+</sup> for each formula unit.",
    "source": "Known reactions; molar masses from standard atomic weights",
    "table": {
     "caption": "Three compounds that neutralize acid soil",
@@ -461,32 +461,43 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "Someone spills 20.0 mL of 18.0 M H<sub>2</sub>SO<sub>4</sub>. What mass of baking soda, NaHCO<sub>3</sub> (84.01 g/mol), neutralizes it? H<sub>2</sub>SO<sub>4</sub> + 2 NaHCO<sub>3</sub> → Na<sub>2</sub>SO<sub>4</sub> + 2 H<sub>2</sub>O + 2 CO<sub>2</sub>",
+   "q": "A lab keeps a 250 g box of baking soda, NaHCO<sub>3</sub> (84.01 g/mol), for acid spills. What volume of 18.0 M H<sub>2</sub>SO<sub>4</sub>, in mL, can the whole box neutralize? H<sub>2</sub>SO<sub>4</sub> + 2 NaHCO<sub>3</sub> → Na<sub>2</sub>SO<sub>4</sub> + 2 H<sub>2</sub>O + 2 CO<sub>2</sub>",
    "why": {
-    "correct": "$0.0200 \\text{ L} \\times 18.0 \\text{ mol/L} = 0.360 \\text{ mol H}_{2}\\text{SO}_{4}$. It takes 0.720 mol of NaHCO<sub>3</sub>: $0.720 \\text{ mol} \\times 84.01 \\text{ g/mol} = 60.5 \\text{ g}$."
+    "correct": "$\\frac{250 \\text{ g}}{84.01 \\text{ g/mol}} = 2.976 \\text{ mol NaHCO}_{3}$, which takes 1.488 mol of H<sub>2</sub>SO<sub>4</sub>. Then $\\frac{1.488 \\text{ mol}}{18.0 \\text{ mol/L}} = 0.0827 \\text{ L}$, or 82.7 mL."
    },
    "numeric": {
     "from": {
-     "fn": "grams",
+     "fn": "mul",
      "args": [
+      1000,
       {
-       "fn": "mul",
+       "fn": "div",
        "args": [
-        2,
-        0.02,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "moles",
+           "args": [
+            250,
+            "NaHCO3"
+           ]
+          },
+          2
+         ]
+        },
         18
        ]
-      },
-      "NaHCO3"
+      }
      ]
     },
     "prob": false,
-    "unit": "g",
+    "unit": "mL",
     "rel": 0.02,
     "mistakes": [
      {
-      "value": 30.2,
-      "why": "Each H<sub>2</sub>SO<sub>4</sub> needs two NaHCO<sub>3</sub>."
+      "value": 165.3,
+      "why": "Each H<sub>2</sub>SO<sub>4</sub> needs two NaHCO<sub>3</sub>, so divide the moles by 2."
      }
     ]
    }

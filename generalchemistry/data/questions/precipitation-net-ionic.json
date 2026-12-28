@@ -425,9 +425,9 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "You mix 50.0 mL of 0.120 M AgNO<sub>3</sub> with 30.0 mL of 0.150 M CaCl<sub>2</sub>. What mass of AgCl (143.32 g/mol) forms?",
+   "q": "You mix 45.0 mL of 0.0800 M AgNO<sub>3</sub> with 25.0 mL of 0.0600 M AlCl<sub>3</sub>. What mass of AgCl (143.32 g/mol) forms?",
    "why": {
-    "correct": "Ag<sup>+</sup>: $0.0500 \\text{ L} \\times 0.120 \\text{ mol/L} = 0.00600 \\text{ mol}$. Cl<sup>−</sup>: $2 \\times 0.0300 \\text{ L} \\times 0.150 \\text{ mol/L} = 0.00900 \\text{ mol}$. Silver limits: $0.00600 \\text{ mol} \\times 143.32 \\text{ g/mol} = 0.860 \\text{ g}$."
+    "correct": "Ag<sup>+</sup>: $0.0450 \\text{ L} \\times 0.0800 \\text{ mol/L} = 0.00360 \\text{ mol}$. Cl<sup>−</sup>: $3 \\times 0.0250 \\text{ L} \\times 0.0600 \\text{ mol/L} = 0.00450 \\text{ mol}$. Silver limits: $0.00360 \\text{ mol} \\times 143.32 \\text{ g/mol} = 0.516 \\text{ g}$."
    },
    "numeric": {
     "from": {
@@ -439,16 +439,16 @@
         {
          "fn": "mul",
          "args": [
-          0.05,
-          0.12
+          0.045,
+          0.08
          ]
         },
         {
          "fn": "mul",
          "args": [
-          2,
-          0.03,
-          0.15
+          3,
+          0.025,
+          0.06
          ]
         }
        ]
@@ -461,12 +461,12 @@
     "rel": 0.02,
     "mistakes": [
      {
-      "value": 1.29,
+      "value": 0.645,
       "why": "That uses all the chloride, but the silver runs out first."
      },
      {
-      "value": 0.645,
-      "why": "Each CaCl<sub>2</sub> gives two chloride ions, so chloride is not the one that limits."
+      "value": 0.215,
+      "why": "Each AlCl<sub>3</sub> gives three chloride ions, so chloride is not the one that limits."
      }
     ]
    }
@@ -479,9 +479,9 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "In that mixture of 50.0 mL of 0.120 M AgNO<sub>3</sub> and 30.0 mL of 0.150 M CaCl<sub>2</sub>, what is the molarity of Cl<sup>−</sup> left in solution? Assume that the volumes add up.",
+   "q": "In that mixture of 45.0 mL of 0.0800 M AgNO<sub>3</sub> and 25.0 mL of 0.0600 M AlCl<sub>3</sub>, what is the molarity of Cl<sup>−</sup> left in solution? Assume that the volumes add up.",
    "why": {
-    "correct": "Left over: $0.00900 \\text{ mol} - 0.00600 \\text{ mol} = 0.00300 \\text{ mol}$. The total volume is 80.0 mL: $\\frac{0.00300 \\text{ mol}}{0.0800 \\text{ L}} = 0.0375 \\text{ M}$."
+    "correct": "Left over: $0.00450 \\text{ mol} - 0.00360 \\text{ mol} = 0.00090 \\text{ mol}$. The total volume is 70.0 mL: $\\frac{0.00090 \\text{ mol}}{0.0700 \\text{ L}} = 0.0129 \\text{ M}$."
    },
    "numeric": {
     "from": {
@@ -493,21 +493,21 @@
         {
          "fn": "mul",
          "args": [
-          2,
-          0.03,
-          0.15
+          3,
+          0.025,
+          0.06
          ]
         },
         {
          "fn": "mul",
          "args": [
-          0.05,
-          0.12
+          0.045,
+          0.08
          ]
         }
        ]
       },
-      0.08
+      0.07
      ]
     },
     "prob": false,
@@ -518,11 +518,11 @@
     "rel": 0.02,
     "mistakes": [
      {
-      "value": 0.1,
-      "why": "Divide by the total volume, 80.0 mL, not by 30.0 mL."
+      "value": 0.036,
+      "why": "Divide by the total volume, 70.0 mL, not by 25.0 mL."
      },
      {
-      "value": 0.1125,
+      "value": 0.0643,
       "why": "That is the chloride before the silver takes some of it out."
      }
     ]
@@ -603,39 +603,43 @@
    "practice": "5",
    "level": "analyze",
    "diff": 3,
-   "q": "A 1.500 g mixture of NaCl and NaNO<sub>3</sub> is dissolved in water. Excess AgNO<sub>3</sub> gives 2.150 g of AgCl (143.32 g/mol). What percent of the mixture is NaCl (58.44 g/mol)?",
+   "q": "A pretzel is soaked in water until all its salt has dissolved. Excess AgNO<sub>3</sub> then gives 1.318 g of AgCl (143.32 g/mol). How many milligrams of sodium (22.99 g/mol) are in the pretzel? Assume that all the chloride and all the sodium come from NaCl.",
    "why": {
-    "correct": "$\\frac{2.150 \\text{ g}}{143.32 \\text{ g/mol}} = 0.01500 \\text{ mol AgCl}$, so there was 0.01500 mol of NaCl: $0.01500 \\text{ mol} \\times 58.44 \\text{ g/mol} = 0.8767 \\text{ g}$. Then $\\frac{0.8767 \\text{ g}}{1.500 \\text{ g}} \\times 100 \\% = 58.4 \\%$."
+    "correct": "$\\frac{1.318 \\text{ g}}{143.32 \\text{ g/mol}} = 0.009196 \\text{ mol AgCl}$, so there was 0.009196 mol of NaCl, with 0.009196 mol of sodium: $0.009196 \\text{ mol} \\times 22.99 \\text{ g/mol} = 0.211 \\text{ g}$, or 211 mg."
    },
    "numeric": {
     "from": {
-     "fn": "pct",
+     "fn": "mul",
      "args": [
+      1000,
       {
        "fn": "grams",
        "args": [
         {
          "fn": "moles",
          "args": [
-          2.15,
+          1.318,
           "AgCl"
          ]
         },
-        "NaCl"
+        "Na"
        ]
-      },
-      1.5
+      }
      ]
     },
     "prob": false,
-    "unit": "%",
-    "tol": 0.8,
+    "unit": "mg",
     "mistakes": [
      {
-      "value": 143.3,
-      "why": "You compared the AgCl with the mixture. Turn AgCl into moles, then into NaCl."
+      "value": 537,
+      "why": "That is the mass of NaCl. The question asks for the sodium alone."
+     },
+     {
+      "value": 0.211,
+      "why": "That is in grams. Multiply by 1000."
      }
-    ]
+    ],
+    "rel": 0.02
    }
   },
   {

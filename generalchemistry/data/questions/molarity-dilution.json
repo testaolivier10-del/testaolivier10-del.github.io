@@ -644,11 +644,15 @@
     "units": [
      "mol/L"
     ],
-    "tol": 0.2,
+    "tol": 0.04,
     "mistakes": [
      {
       "value": 16.6,
       "why": "A liter of this liquid is 1050 g, not 1000 g. Use the density."
+     },
+     {
+      "value": 17.49,
+      "why": "Only 99.7% of the mass is acid. Multiply 1050 g by 0.997 first."
      }
     ]
    }

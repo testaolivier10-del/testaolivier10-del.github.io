@@ -470,35 +470,39 @@
    "practice": "4",
    "level": "analyze",
    "diff": 2,
-   "q": "What mass of H<sub>2</sub>SO<sub>4</sub>, in kg, can come from 1.00 kg of FeS<sub>2</sub>?",
+   "q": "What mass of FeS<sub>2</sub>, in kg, is needed to make 50.0 kg of H<sub>2</sub>SO<sub>4</sub>?",
    "stimulus": "mole-ratios-s3",
    "why": {
-    "correct": "$\\frac{1000 \\text{ g}}{119.97 \\text{ g/mol}} = 8.335 \\text{ mol FeS}_{2}$. Double it for the acid: $16.67 \\text{ mol} \\times 98.07 \\text{ g/mol} = 1635 \\text{ g}$, or 1.63 kg."
+    "correct": "$\\frac{50000 \\text{ g}}{98.07 \\text{ g/mol}} = 509.8 \\text{ mol H}_{2}\\text{SO}_{4}$. Each mole of FeS<sub>2</sub> gives two moles of acid, so halve it: $254.9 \\text{ mol} \\times 119.97 \\text{ g/mol} = 30580 \\text{ g}$, or 30.6 kg."
    },
    "numeric": {
     "from": {
-     "fn": "div",
+     "fn": "mul",
      "args": [
+      50,
       {
-       "fn": "grams",
+       "fn": "div",
        "args": [
+        {
+         "fn": "molarMass",
+         "args": [
+          "FeS2"
+         ]
+        },
         {
          "fn": "mul",
          "args": [
           2,
           {
-           "fn": "moles",
+           "fn": "molarMass",
            "args": [
-            1000,
-            "FeS2"
+            "H2SO4"
            ]
           }
          ]
-        },
-        "H2SO4"
+        }
        ]
-      },
-      1000
+      }
      ]
     },
     "prob": false,
@@ -506,8 +510,8 @@
     "rel": 0.02,
     "mistakes": [
      {
-      "value": 0.817,
-      "why": "Each mole of FeS<sub>2</sub> gives two moles of acid. You used one."
+      "value": 61.2,
+      "why": "Each mole of FeS<sub>2</sub> gives two moles of acid, so you need half as many moles of FeS<sub>2</sub>."
      }
     ]
    }
@@ -668,9 +672,9 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "Octane is a liquid with density 0.703 g/mL. It burns by 2 C<sub>8</sub>H<sub>18</sub> + 25 O<sub>2</sub> → 16 CO<sub>2</sub> + 18 H<sub>2</sub>O. What mass of CO<sub>2</sub>, in kg, comes from burning 1.00 L of octane?",
+   "q": "A car gives off 120 g of CO<sub>2</sub> for each kilometer. Treat its fuel as octane, which burns by 2 C<sub>8</sub>H<sub>18</sub> + 25 O<sub>2</sub> → 16 CO<sub>2</sub> + 18 H<sub>2</sub>O. What mass of octane, in kg, does it burn in 100 km?",
    "why": {
-    "correct": "1.00 L has a mass of 703 g. $\\frac{703 \\text{ g}}{114.23 \\text{ g/mol}} = 6.154 \\text{ mol}$, and $6.154 \\text{ mol} \\times \\frac{16 \\text{ mol CO}_{2}}{2 \\text{ mol C}_{8}\\text{H}_{18}} \\times 44.01 \\text{ g/mol} = 2167 \\text{ g}$, or 2.17 kg."
+    "correct": "In 100 km it gives off 12000 g of CO<sub>2</sub>: $\\frac{12000 \\text{ g}}{44.01 \\text{ g/mol}} = 272.7 \\text{ mol}$. Then $272.7 \\text{ mol CO}_{2} \\times \\frac{2 \\text{ mol C}_{8}\\text{H}_{18}}{16 \\text{ mol CO}_{2}} \\times 114.23 \\text{ g/mol} = 3893 \\text{ g}$, or 3.89 kg."
    },
    "numeric": {
     "from": {
@@ -680,19 +684,19 @@
        "fn": "grams",
        "args": [
         {
-         "fn": "mul",
+         "fn": "div",
          "args": [
-          8,
           {
            "fn": "moles",
            "args": [
-            703,
-            "C8H18"
+            12000,
+            "CO2"
            ]
-          }
+          },
+          8
          ]
         },
-        "CO2"
+        "C8H18"
        ]
       },
       1000
@@ -703,12 +707,12 @@
     "rel": 0.02,
     "mistakes": [
      {
-      "value": 3.08,
-      "why": "The density is 0.703 g/mL, so a liter is 703 g, not 1000 g."
+      "value": 31.1,
+      "why": "You left out the mole ratio. Eight moles of CO<sub>2</sub> come from one mole of octane."
      },
      {
-      "value": 4.33,
-      "why": "The ratio is 16 to 2, which is 8, not 16."
+      "value": 1.95,
+      "why": "The ratio is 2 to 16, which is 1 to 8, not 1 to 16."
      }
     ]
    }

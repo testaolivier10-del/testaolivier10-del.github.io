@@ -525,44 +525,44 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "A 12.0 L tank of helium is at 25.0 atm and 20 °C. Balloons are filled from it to 3.00 L at 1.05 atm and 20 °C. How many full balloons can it fill? The tank stops at 1.05 atm, when no more gas flows out.",
+   "q": "A 14.0 L cylinder of argon is at 30.0 atm. A welder uses it to flush the air out of a pipe, 1.80 L at a time, with argon at 1.10 atm. Nothing changes temperature. What does the cylinder read, in atm, after 60 flushes?",
    "why": {
-    "correct": "At one temperature, count <i>PV</i>. The tank can give $12.0 \\text{ L} \\times ( 25.0 - 1.05 ) \\text{ atm} = 287.4 \\text{ L·atm}$. Each balloon takes $3.00 \\text{ L} \\times 1.05 \\text{ atm} = 3.15 \\text{ L·atm}$. $\\frac{287.4}{3.15} = 91.2$, so 91 balloons."
+    "correct": "At one temperature, count <i>PV</i>. The cylinder starts with $14.0 \\text{ L} \\times 30.0 \\text{ atm} = 420 \\text{ L·atm}$. The flushes take $60 \\times 1.80 \\text{ L} \\times 1.10 \\text{ atm} = 118.8 \\text{ L·atm}$. That leaves 301.2 L·atm: $\\frac{301.2 \\text{ L·atm}}{14.0 \\text{ L}} = 21.5 \\text{ atm}$."
    },
    "numeric": {
     "from": {
-     "fn": "div",
+     "fn": "sub",
      "args": [
+      30,
       {
-       "fn": "mul",
+       "fn": "div",
        "args": [
-        12,
         {
-         "fn": "sub",
+         "fn": "mul",
          "args": [
-          25,
-          1.05
+          60,
+          1.8,
+          1.1
          ]
-        }
-       ]
-      },
-      {
-       "fn": "mul",
-       "args": [
-        3,
-        1.05
+        },
+        14
        ]
       }
      ]
     },
     "prob": false,
-    "tol": 0.6,
+    "tol": 0.3,
     "mistakes": [
      {
-      "value": 95.24,
-      "why": "Some gas stays in the tank, at 1.05 atm. Take that away first."
+      "value": 8.49,
+      "why": "That is how far the pressure falls. Subtract it from 30.0 atm."
+     },
+     {
+      "value": 29.9,
+      "why": "That is after one flush. Multiply by 60."
      }
-    ]
+    ],
+    "unit": "atm"
    }
   },
   {
