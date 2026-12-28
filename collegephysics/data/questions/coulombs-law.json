@@ -1,0 +1,943 @@
+{
+ "stimuli": {
+  "coulombs-law-s1": {
+   "kind": "quantitative",
+   "title": "Two beads on a track",
+   "text": "Bead 1 has a charge of +4.0 nC and is fixed. Bead 2 has an unknown positive charge and is moved along a track. A sensor reads the force on it. <i>k</i> = 8.99 × 10<sup>9</sup> N·m²/C².",
+   "invented": true,
+   "table": {
+    "caption": "Two beads on a track (invented data for practice)",
+    "cols": [
+     "Distance between centers (cm)",
+     "Force (μN)"
+    ],
+    "rows": [
+     [
+      "3.0",
+      "240"
+     ],
+     [
+      "6.0",
+      "60"
+     ],
+     [
+      "9.0",
+      "27"
+     ]
+    ]
+   }
+  },
+  "coulombs-law-s2": {
+   "kind": "visual",
+   "title": "Three charges on a line",
+   "text": "The charges in the picture are fixed in place. Take right as positive, and <i>k</i> = 8.99 × 10<sup>9</sup> N·m²/C².",
+   "invented": true,
+   "figure": "coulombs-law-three-charges"
+  }
+ },
+ "items": [
+  {
+   "id": "cph-coulombs-law-1",
+   "unit": "electric-charge-field",
+   "topic": "coulombs-law",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Two small charged beads push on each other. What does the force depend on?",
+   "options": [
+    "Both charges and the square of the distance",
+    "The larger charge and the distance between the beads",
+    "Both charges and both masses",
+    "Both charges and the time they have been apart"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Coulomb’s law has two charges on top and the distance squared below.",
+    "options": [
+     "Right: <i>F</i> = <i>k</i>|<i>q</i><sub>1</sub><i>q</i><sub>2</sub>|/<i>r</i><sup>2</sup>.",
+     "Both charges count. The force is proportional to their product.",
+     "Mass matters for gravity and for the acceleration, not for the electric force itself.",
+     "The force depends on where the charges are now, not on how long."
+    ]
+   }
+  },
+  {
+   "id": "cph-coulombs-law-2",
+   "unit": "electric-charge-field",
+   "topic": "coulombs-law",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What force do you expect at 12.0 cm?",
+   "stimulus": "coulombs-law-s1",
+   "why": {
+    "correct": "12.0 cm is 4 times 3.0 cm, so the force is $\\frac{1}{4^2} = \\frac{1}{16}$ as large: $\\frac{240\\ \\mu\\text{N}}{16} = 15$ μN."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      240,
+      16
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "unit": "μN",
+    "units": [
+     "uN"
+    ],
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "That divides by 4. The distance is squared, so divide by 16."
+     },
+     {
+      "value": 30,
+      "why": "That halves the value at 6.0 cm. Doubling the distance cuts the force to a quarter."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-coulombs-law-3",
+   "unit": "electric-charge-field",
+   "topic": "coulombs-law",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the charge on bead 2?",
+   "stimulus": "coulombs-law-s1",
+   "why": {
+    "correct": "$q_2 = \\frac{Fr^2}{kq_1} = \\frac{(240 \\times 10^{-6}\\ \\text{N})(0.030\\ \\text{m})^2}{(8.99 \\times 10^9\\ \\text{N·m²/C²})(4.0 \\times 10^{-9}\\ \\text{C})} = 6.0 \\times 10^{-9}$ C, or 6.0 nC."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.00024,
+          {
+           "fn": "pow",
+           "args": [
+            0.03,
+            2
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          8990000000.0,
+          4e-09
+         ]
+        }
+       ]
+      },
+      1000000000.0
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "unit": "nC",
+    "mistakes": [
+     {
+      "value": 200,
+      "why": "That leaves the distance unsquared. Multiply by <i>r</i><sup>2</sup>, with <i>r</i> in meters."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-coulombs-law-4",
+   "unit": "electric-charge-field",
+   "topic": "coulombs-law",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which graph of these data is a straight line through the origin?",
+   "stimulus": "coulombs-law-s1",
+   "options": [
+    "Force against 1/<i>r</i><sup>2</sup>",
+    "Force against <i>r</i><sup>2</sup>",
+    "Force against 1/<i>r</i>",
+    "Force against <i>r</i>"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Match the graph to the equation. The straight line has the whole changing part on the horizontal axis.",
+    "options": [
+     "Right: <i>F</i> = (<i>kq</i><sub>1</sub><i>q</i><sub>2</sub>)(1/<i>r</i><sup>2</sup>), so the slope is <i>kq</i><sub>1</sub><i>q</i><sub>2</sub>.",
+     "The force falls as <i>r</i><sup>2</sup> grows. That graph curves downward.",
+     "Halving 1/<i>r</i> cuts the force to a quarter, so this graph curves.",
+     "The force drops steeply at first and then slowly. That is a curve."
+    ]
+   }
+  },
+  {
+   "id": "cph-coulombs-law-5",
+   "unit": "electric-charge-field",
+   "topic": "coulombs-law",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The beads are metal and 1.0 cm wide. With their surfaces almost touching, the measured force is smaller than Coulomb’s law gives for the distance between centers. Why?",
+   "stimulus": "coulombs-law-s1",
+   "options": [
+    "The law works for charges of opposite sign and fails for like charges",
+    "The like charges move to the far sides of the beads",
+    "Some of the charge disappears when the beads are close",
+    "Gravity between the beads cancels most of the force"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Coulomb’s law is for point charges. Beads that are close, compared with their size, are not points, and charge in a metal is free to move.",
+    "options": [
+     "It works for both signs. The sign only sets the direction.",
+     "Right: the real distance between the charges is larger than the distance between centers.",
+     "Charge is conserved. It has moved within each bead.",
+     "Gravity between small beads is billions of times weaker."
+    ]
+   }
+  },
+  {
+   "id": "cph-coulombs-law-6",
+   "unit": "electric-charge-field",
+   "topic": "coulombs-law",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How large is the force that A puts on B?",
+   "stimulus": "coulombs-law-s2",
+   "why": {
+    "correct": "$F = \\frac{(8.99 \\times 10^9)(2.0 \\times 10^{-6})(3.0 \\times 10^{-6})}{(0.30)^2} = 0.60$ N. The charges are unlike, so it pulls B to the left."
+   },
+   "numeric": {
+    "from": {
+     "fn": "abs",
+     "args": [
+      {
+       "fn": "coulomb",
+       "args": [
+        2e-06,
+        -3e-06,
+        0.3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "abs",
+         "args": [
+          {
+           "fn": "coulomb",
+           "args": [
+            2e-06,
+            -3e-06,
+            0.3
+           ]
+          }
+         ]
+        },
+        0.3
+       ]
+      },
+      "why": "That divides by <i>r</i>. The law has <i>r</i><sup>2</sup>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-coulombs-law-7",
+   "unit": "electric-charge-field",
+   "topic": "coulombs-law",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the net force on B, with its sign?",
+   "stimulus": "coulombs-law-s2",
+   "why": {
+    "correct": "A pulls B left with 0.60 N. C pulls B right with $\\frac{(8.99 \\times 10^9)(4.0 \\times 10^{-6})(3.0 \\times 10^{-6})}{(0.20)^2} = 2.70$ N. The net force is $+2.70 - 0.60 = +2.10$ N, to the right."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "abs",
+       "args": [
+        {
+         "fn": "coulomb",
+         "args": [
+          4e-06,
+          -3e-06,
+          0.2
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "abs",
+       "args": [
+        {
+         "fn": "coulomb",
+         "args": [
+          2e-06,
+          -3e-06,
+          0.3
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "abs",
+         "args": [
+          {
+           "fn": "coulomb",
+           "args": [
+            4e-06,
+            -3e-06,
+            0.2
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "abs",
+         "args": [
+          {
+           "fn": "coulomb",
+           "args": [
+            2e-06,
+            -3e-06,
+            0.3
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Both forces are pulls, and they point in opposite directions. Subtract them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-coulombs-law-8",
+   "unit": "electric-charge-field",
+   "topic": "coulombs-law",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the net force on A, with its sign?",
+   "stimulus": "coulombs-law-s2",
+   "why": {
+    "correct": "B pulls A right with 0.599 N. C pushes A left: $\\frac{(8.99 \\times 10^9)(2.0 \\times 10^{-6})(4.0 \\times 10^{-6})}{(0.50)^2} = 0.288$ N. The net force is $+0.599 - 0.288 = +0.31$ N."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "abs",
+       "args": [
+        {
+         "fn": "coulomb",
+         "args": [
+          2e-06,
+          -3e-06,
+          0.3
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "coulomb",
+       "args": [
+        2e-06,
+        4e-06,
+        0.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "unit": "N",
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "abs",
+         "args": [
+          {
+           "fn": "coulomb",
+           "args": [
+            2e-06,
+            -3e-06,
+            0.3
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "coulomb",
+         "args": [
+          2e-06,
+          4e-06,
+          0.5
+         ]
+        }
+       ]
+      },
+      "why": "A and C are both positive, so C pushes A to the left. That force is negative here."
+     },
+     {
+      "from": {
+       "fn": "abs",
+       "args": [
+        {
+         "fn": "coulomb",
+         "args": [
+          2e-06,
+          -3e-06,
+          0.3
+         ]
+        }
+       ]
+      },
+      "why": "C acts on A too. B, in between, does not block it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-coulombs-law-9",
+   "unit": "electric-charge-field",
+   "topic": "coulombs-law",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Without using Coulomb’s law again, how can you get the net force on C?",
+   "stimulus": "coulombs-law-s2",
+   "options": [
+    "It is the negative of the sum of the net forces on A and B",
+    "It equals the net force on B, because they form a pair",
+    "It is zero, because C is at the end of the line",
+    "It is the sum of the net forces on A and B, with the same sign"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "By Newton’s third law, the forces inside the group cancel in pairs: 2.10 + 0.31 − 2.41 = 0.",
+    "options": [
+     "Right: the forces come in equal and opposite pairs, so the three net forces add to zero. It is −2.41 N.",
+     "The two forces between neighbors are a pair. The net forces also include A.",
+     "C is pulled by B and pushed by A, and these are not equal.",
+     "The size is right. The direction must be opposite for the total to be zero."
+    ]
+   }
+  },
+  {
+   "id": "cph-coulombs-law-10",
+   "unit": "electric-charge-field",
+   "topic": "coulombs-law",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "You double one of two charges and triple the distance between them. The force becomes what fraction of the old one?",
+   "options": [
+    "2/9",
+    "2/3",
+    "4/9",
+    "9/2"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Change one thing at a time: × 2 for the charge, ÷ 9 for the distance.",
+    "options": [
+     "Right: 2 on top, and 3<sup>2</sup> = 9 below.",
+     "The distance is squared, so tripling it divides the force by 9.",
+     "Only one charge was doubled, so the product grows by 2 and not by 4.",
+     "A larger distance makes the force weaker."
+    ]
+   }
+  },
+  {
+   "id": "cph-coulombs-law-11",
+   "unit": "electric-charge-field",
+   "topic": "coulombs-law",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a simple model of a hydrogen bond, a hydrogen atom has a charge of +0.30<i>e</i> and an oxygen atom has −0.50<i>e</i>. They are 0.19 nm apart. How large is the force between them, in pN? (1 pN is 10<sup>−12</sup> N, <i>e</i> = 1.60 × 10<sup>−19</sup> C, <i>k</i> = 8.99 × 10<sup>9</sup> N·m²/C².)",
+   "why": {
+    "correct": "$F = \\frac{(8.99 \\times 10^9)(0.30)(0.50)(1.60 \\times 10^{-19})^2}{(0.19 \\times 10^{-9})^2} = 9.6 \\times 10^{-10}$ N, or 960 pN."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "coulomb",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.3,
+          1.6e-19
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          0.5,
+          1.6e-19
+         ]
+        },
+        1.9e-10
+       ]
+      },
+      1000000000000.0
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "unit": "pN",
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "coulomb",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            1,
+            1.6e-19
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            1,
+            1.6e-19
+           ]
+          },
+          1.9e-10
+         ]
+        },
+        1000000000000.0
+       ]
+      },
+      "why": "That gives each atom a full elementary charge. Multiply by 0.30 and 0.50."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-coulombs-law-12",
+   "unit": "electric-charge-field",
+   "topic": "coulombs-law",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 3,
+   "q": "A bead of mass 12 mg and charge +8.0 nC floats at rest directly above a fixed bead with the same charge. How far apart are they, in cm? (<i>k</i> = 8.99 × 10<sup>9</sup> N·m²/C², <i>g</i> = 9.80 m/s²)",
+   "why": {
+    "correct": "The bead is in equilibrium, so $\\frac{kq^2}{r^2} = mg$. Then $r = \\sqrt{\\frac{kq^2}{mg}} = \\sqrt{\\frac{(8.99 \\times 10^9)(8.0 \\times 10^{-9})^2}{(12 \\times 10^{-6}\\ \\text{kg})(9.80\\ \\text{m/s}^2)}} = 0.070$ m, or 7.0 cm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            8990000000.0,
+            {
+             "fn": "pow",
+             "args": [
+              8e-09,
+              2
+             ]
+            }
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            1.2e-05,
+            9.8
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "sqrt",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              8990000000.0,
+              {
+               "fn": "pow",
+               "args": [
+                8e-09,
+                2
+               ]
+              }
+             ]
+            },
+            {
+             "fn": "mul",
+             "args": [
+              0.012,
+              9.8
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That uses 12 g. The mass is 12 mg, which is 12 × 10<sup>−6</sup> kg."
+     },
+     {
+      "value": 0.49,
+      "why": "Take the square root at the end: the equation gives <i>r</i><sup>2</sup>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-coulombs-law-13",
+   "unit": "electric-charge-field",
+   "topic": "coulombs-law",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "An iron(III) ion (+3<i>e</i>) sits 0.21 nm from an ion with charge −1<i>e</i>. Write the setup for the size of the force in nanonewtons, using <i>k</i> = 8.99e9 and <i>e</i> = 1.60e−19. Then give the number.",
+   "why": {
+    "correct": "$F = \\frac{k(3e)(e)}{r^2} = \\frac{(8.99 \\times 10^9)(3)(1.60 \\times 10^{-19})^2}{(0.21 \\times 10^{-9})^2} = 1.57 \\times 10^{-8}$ N, or 15.7 nN."
+   },
+   "setup": {
+    "answer": "8.99e9 * 3 * (1.60e-19)^2 / (0.21e-9)^2 * 1e9",
+    "mistakes": [
+     {
+      "expr": "8.99e9 * (1.60e-19)^2 / (0.21e-9)^2 * 1e9",
+      "why": "The iron ion carries three elementary charges. Put the 3 on top."
+     },
+     {
+      "expr": "8.99e9 * 9 * (1.60e-19)^2 / (0.21e-9)^2 * 1e9",
+      "why": "Only one of the ions has a charge of 3<i>e</i>, so the product of the charges is 3<i>e</i><sup>2</sup>."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "coulomb",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           3,
+           1.6e-19
+          ]
+         },
+         1.6e-19,
+         2.1e-10
+        ]
+       },
+       1000000000.0
+      ]
+     },
+     "prob": false,
+     "unit": "nN",
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "cph-coulombs-law-14",
+   "unit": "electric-charge-field",
+   "topic": "coulombs-law",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A charge of +5.0 nC sits at the origin. A charge of +3.0 nC is 4.0 cm above it on the <i>y</i> axis, and a charge of −6.0 nC is 3.0 cm to the right on the <i>x</i> axis. How large is the net force on the charge at the origin, in μN?",
+   "why": {
+    "correct": "The −6.0 nC charge pulls right: $\\frac{(8.99 \\times 10^9)(5.0 \\times 10^{-9})(6.0 \\times 10^{-9})}{(0.030)^2} = 300$ μN. The +3.0 nC charge pushes down: $\\frac{(8.99 \\times 10^9)(5.0 \\times 10^{-9})(3.0 \\times 10^{-9})}{(0.040)^2} = 84$ μN. They are at right angles: $\\sqrt{300^2 + 84^2} = 311$ μN."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000000.0,
+      {
+       "fn": "hyp",
+       "args": [
+        {
+         "fn": "coulomb",
+         "args": [
+          5e-09,
+          6e-09,
+          0.03
+         ]
+        },
+        {
+         "fn": "coulomb",
+         "args": [
+          5e-09,
+          3e-09,
+          0.04
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "μN",
+    "units": [
+     "uN"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000000.0,
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "coulomb",
+           "args": [
+            5e-09,
+            6e-09,
+            0.03
+           ]
+          },
+          {
+           "fn": "coulomb",
+           "args": [
+            5e-09,
+            3e-09,
+            0.04
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "The forces are at right angles. Use the Pythagorean theorem, not a plain sum."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000000.0,
+        {
+         "fn": "sub",
+         "args": [
+          {
+           "fn": "coulomb",
+           "args": [
+            5e-09,
+            6e-09,
+            0.03
+           ]
+          },
+          {
+           "fn": "coulomb",
+           "args": [
+            5e-09,
+            3e-09,
+            0.04
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "The forces are at right angles, so they neither add nor subtract as plain numbers."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-coulombs-law-15",
+   "unit": "electric-charge-field",
+   "topic": "coulombs-law",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Charges of +2.0 nC and +8.0 nC are fixed 30 cm apart. How far from the +2.0 nC charge, on the line between them, would a third charge feel no net force?",
+   "why": {
+    "correct": "The two pushes are equal when $\\frac{2.0}{x^2} = \\frac{8.0}{(30 - x)^2}$. Take square roots: $\\frac{30 - x}{x} = \\sqrt{4.0} = 2.0$, so $x = 10$ cm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      30,
+      {
+       "fn": "add",
+       "args": [
+        1,
+        {
+         "fn": "sqrt",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            8,
+            2
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That is the distance from the 8.0 nC charge. The balance point is nearer the smaller charge."
+     },
+     {
+      "value": 6,
+      "why": "That splits the distance 1 to 4. The force goes with 1/<i>r</i><sup>2</sup>, so take the square root first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-coulombs-law-16",
+   "unit": "electric-charge-field",
+   "topic": "coulombs-law",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A +1 μC charge and a −5 μC charge are held near each other. Which statements are right? Select all that apply.",
+   "options": [
+    "Each one feels a force of the same size",
+    "The +1 μC charge pulls harder, since it is smaller",
+    "The −5 μC charge feels a force five times smaller",
+    "The force between them pushes them apart"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "One law gives one size for both forces. Only the directions differ.",
+    "options": [
+     "Right: the product of the charges is the same for both, and Newton’s third law agrees.",
+     "The two forces are equal and opposite.",
+     "Its charge appears in both forces, so they are equal.",
+     "Unlike charges attract."
+    ]
+   }
+  },
+  {
+   "id": "cph-coulombs-law-17",
+   "unit": "electric-charge-field",
+   "topic": "coulombs-law",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two charged beads of different mass are released near each other in deep space. What is the same for both at every moment?",
+   "options": [
+    "The size of the acceleration",
+    "The speed",
+    "The kinetic energy",
+    "The size of the force"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Equal forces on unequal masses give unequal accelerations.",
+    "options": [
+     "<i>a</i> = <i>F</i>/<i>m</i>, so the lighter bead accelerates more.",
+     "The lighter bead gains speed faster.",
+     "They share the size of momentum. The lighter one has more kinetic energy.",
+     "Right: the forces are an equal and opposite pair."
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "topic": "coulombs-law",
+ "hook": "Every solid thing you touch is held together by electric forces, and so is your DNA. One short equation gives the size of these forces. It has the same shape as the law of gravity, and it is stronger by an enormous factor.",
+ "prereq": [
+  {
+   "q": "The distance between two planets doubles. What happens to the force of gravity between them?",
+   "options": [
+    "It falls to one quarter",
+    "It falls to one half",
+    "It doubles"
+   ],
+   "correct": 0,
+   "why": "Gravity falls with the square of the distance. The electric force does the same.",
+   "review": "universal-gravitation"
+  },
+  {
+   "q": "Two forces of 3 N and 4 N act at right angles. What is the size of the net force?",
+   "options": [
+    "5 N",
+    "7 N",
+    "1 N"
+   ],
+   "correct": 0,
+   "why": "Forces at right angles add by the Pythagorean theorem. Electric forces add as vectors too.",
+   "review": "vector-addition"
+  },
+  {
+   "q": "Two metal spheres have charges of +5 nC and −1 nC. What is the total?",
+   "options": [
+    "+4 nC",
+    "+6 nC",
+    "−4 nC"
+   ],
+   "correct": 0,
+   "why": "Charges add with their signs.",
+   "review": "charge-conductors"
+  }
+ ],
+ "figure": {
+  "figure": "coulombs-law-distance",
+  "caption": "Arrows to scale: twice as far means one quarter of the force."
+ },
+ "chain": [
+  {
+   "cause": "Two charges are brought near each other",
+   "effect": "each feels a force along the line that joins them"
+  },
+  {
+   "cause": "The product of the charges grows",
+   "effect": "the force grows in proportion"
+  },
+  {
+   "cause": "The distance doubles",
+   "effect": "the force drops to a quarter"
+  },
+  {
+   "cause": "More charges are added",
+   "effect": "the forces on one charge add as vectors"
+  }
+ ],
+ "ideas": [
+  "$F = \\frac{k|q_1 q_2|}{r^2}$, with $k = 8.99 \\times 10^9$ N·m²/C².",
+  "Use the equation for the size. Get the direction from the signs: like charges repel, unlike charges attract.",
+  "The two forces of a pair are equal in size, even when the charges are not.",
+  "With several charges, find each force alone, then add them as vectors."
+ ],
+ "misconception": {
+  "wrong": "The larger charge pulls harder on the smaller one than the smaller one pulls back.",
+  "right": "Both forces contain the same product of charges, so they are equal in size and opposite in direction."
+ },
+ "check": [
+  "cph-coulombs-law-1",
+  "cph-coulombs-law-2",
+  "cph-coulombs-law-3",
+  "cph-coulombs-law-6",
+  "cph-coulombs-law-7",
+  "cph-coulombs-law-10",
+  "cph-coulombs-law-12",
+  "cph-coulombs-law-15"
+ ],
+ "summary": "The force between two point charges is proportional to the product of the charges and falls with the square of the distance. Use the equation for the size and a sketch for the direction. When several charges act, add their forces as vectors."
+}
