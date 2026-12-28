@@ -1,0 +1,683 @@
+{
+ "stimuli": {
+  "competition-for-mates-s1": {
+   "kind": "quantitative",
+   "title": "Four apes",
+   "text": "Adult males of four species, with the usual way of life in the wild. A chimpanzee female in season mates with many males. A gorilla group commonly has one breeding male.",
+   "source": "A. H. Harcourt, P. H. Harvey, S. G. Larson and R. V. Short, Nature, 1981 (rounded)",
+   "table": {
+    "caption": "Body and testes mass",
+    "cols": [
+     "Species",
+     "Body (kg)",
+     "Both testes (g)",
+     "Females in season mate with"
+    ],
+    "rows": [
+     [
+      "Chimpanzee",
+      "44",
+      "119",
+      "Many males"
+     ],
+     [
+      "Human",
+      "66",
+      "41",
+      "Varies"
+     ],
+     [
+      "Orangutan",
+      "75",
+      "35",
+      "Few males"
+     ],
+     [
+      "Gorilla",
+      "169",
+      "30",
+      "One male, usually"
+     ]
+    ]
+   }
+  },
+  "competition-for-mates-s2": {
+   "kind": "quantitative",
+   "title": "Horns in the tunnel",
+   "text": "Females of a dung beetle dig a tunnel under dung and lay eggs there. A male with horns can block the entrance and fight. A small male without horns digs a side tunnel around him. The table shows invented results for males of different size when they use each tactic.",
+   "invented": true,
+   "table": {
+    "caption": "Success of two tactics (invented data for practice)",
+    "cols": [
+     "Body width (mm)",
+     "Young if he fights",
+     "Young if he sneaks"
+    ],
+    "rows": [
+     [
+      "3.0",
+      "0.4",
+      "2.1"
+     ],
+     [
+      "3.5",
+      "1.3",
+      "2.2"
+     ],
+     [
+      "4.0",
+      "2.9",
+      "2.3"
+     ],
+     [
+      "4.5",
+      "5.0",
+      "2.2"
+     ]
+    ]
+   }
+  },
+  "competition-for-mates-s3": {
+   "kind": "quantitative",
+   "title": "Two males, one clutch",
+   "text": "A female cricket mates with two males, and her eggs are tested for paternity. If the sperm mix evenly, a male should father the same share of eggs as his share of the sperm.",
+   "invented": true,
+   "table": {
+    "caption": "Sperm and paternity (invented data for practice)",
+    "cols": [
+     "Pair",
+     "Sperm, first male (millions)",
+     "Sperm, second male (millions)",
+     "Eggs tested",
+     "Eggs of the second male"
+    ],
+    "rows": [
+     [
+      "Field crickets",
+      "2.0",
+      "3.0",
+      "150",
+      "92"
+     ],
+     [
+      "Bush crickets",
+      "4.0",
+      "4.0",
+      "200",
+      "176"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-competition-for-mates-1",
+   "unit": "sex-sexual-selection",
+   "topic": "competition-for-mates",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of body mass are the testes of a chimpanzee?",
+   "stimulus": "competition-for-mates-s1",
+   "why": {
+    "correct": "$44$ kg is $44{,}000$ g. $\\frac{119}{44{,}000} \\times 100 = 0.27\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        119,
+        44000
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          119,
+          44
+         ]
+        }
+       ]
+      },
+      "why": "You divided grams by kilograms. Turn 44 kg into 44,000 g."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        119,
+        44000
+       ]
+      },
+      "why": "That is the fraction. Multiply by 100 for a percent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-competition-for-mates-2",
+   "unit": "sex-sexual-selection",
+   "topic": "competition-for-mates",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Relative to body mass, how many times as large are the testes of a chimpanzee as those of a gorilla?",
+   "stimulus": "competition-for-mates-s1",
+   "why": {
+    "correct": "Chimpanzee: $\\frac{119}{44} = 2.70$ g per kg. Gorilla: $\\frac{30}{169} = 0.178$ g per kg. The ratio is $\\frac{2.70}{0.178} = 15$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        119,
+        44
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        30,
+        169
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        119,
+        30
+       ]
+      },
+      "why": "That compares the testes alone. A gorilla weighs almost four times as much, so divide by body mass first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-competition-for-mates-3",
+   "unit": "sex-sexual-selection",
+   "topic": "competition-for-mates",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Male gorillas are far larger than females and have small testes. Male chimpanzees are a little larger than females and have large testes. What explains both?",
+   "stimulus": "competition-for-mates-s1",
+   "options": [
+    "Gorillas are older as a species, so their testes have had time to shrink",
+    "Gorilla males compete before mating, and chimpanzee males also after it",
+    "Large animals need fewer sperm, because their eggs are easier to find",
+    "Chimpanzees have more offspring per birth, so they need more sperm"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Where a male competes shapes which part of him is selected.",
+    "options": [
+     "Living species are equally old in the sense that matters here.",
+     "Right: fights decide who mates in one species. In the other, sperm of several males meet in one female.",
+     "The egg is about the same size, and a larger body dilutes the sperm more.",
+     "Both usually have one infant at a time."
+    ]
+   }
+  },
+  {
+   "id": "evo-competition-for-mates-4",
+   "unit": "sex-sexual-selection",
+   "topic": "competition-for-mates",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Four species are few. What would make the link between mating system and testes much more convincing?",
+   "stimulus": "competition-for-mates-s1",
+   "options": [
+    "Many more chimpanzees, taken from several places and measured with a better balance",
+    "The same four species, measured once more in captivity",
+    "A species with neither testes nor mates to compare with",
+    "Many pairs of related species in which the mating system changed"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Relatives share traits by descent, so count changes and not species.",
+    "options": [
+     "More animals of one species do not add another test of the link.",
+     "That checks the numbers and not the link.",
+     "Such a species would tell you nothing about the link.",
+     "Right: each change is a separate test. The full study used 33 species of primates in groups."
+    ]
+   }
+  },
+  {
+   "id": "evo-competition-for-mates-5",
+   "unit": "sex-sexual-selection",
+   "topic": "competition-for-mates",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "What should a male of 3.5 mm do?",
+   "stimulus": "competition-for-mates-s2",
+   "options": [
+    "Fight, because fighting can give up to 5.0",
+    "Fight, because sneaking gives about the same at any size",
+    "Sneak, because 2.2 beats 1.3",
+    "Sneak or fight, because the mean of the two is 1.75"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The best tactic depends on his size.",
+    "options": [
+     "That is true for males of 4.5 mm.",
+     "What matters is the better value at 3.5 mm.",
+     "Right: for his size, sneaking gives more young.",
+     "He has to compare the two, not average them."
+    ]
+   }
+  },
+  {
+   "id": "evo-competition-for-mates-6",
+   "unit": "sex-sexual-selection",
+   "topic": "competition-for-mates",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Assume straight lines between 3.5 mm and 4.0 mm. At which width do the two tactics give the same result?",
+   "stimulus": "competition-for-mates-s2",
+   "why": {
+    "correct": "At 3.5 mm sneaking is ahead by $2.2 - 1.3 = 0.9$. At 4.0 mm fighting is ahead by $2.9 - 2.3 = 0.6$. The lines cross $\\frac{0.9}{0.9 + 0.6} = 0.6$ of the way: $3.5 + 0.6 \\times 0.5 = 3.8$ mm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      3.5,
+      {
+       "fn": "mul",
+       "args": [
+        0.5,
+        {
+         "fn": "div",
+         "args": [
+          0.9,
+          1.5
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "askUnit": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 3.75,
+      "why": "That is the middle of the two widths. The gap at 3.5 mm is larger, so the crossing is past the middle."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-competition-for-mates-7",
+   "unit": "sex-sexual-selection",
+   "topic": "competition-for-mates",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In this species, males grow horns if they had plenty of food as larvae and are above a certain width. What is being selected?",
+   "stimulus": "competition-for-mates-s2",
+   "options": [
+    "The size at which horn growth switches on",
+    "An allele for horns that small males do not carry",
+    "The amount of dung that the mother collects and eats before she lays",
+    "The number of small males that agree to stay hornless"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is plasticity with a threshold.",
+    "options": [
+     "Right: one genotype can make both kinds of male. Selection acts on where the switch is set.",
+     "Small males are small from lack of food. They can carry the same alleles as large ones.",
+     "That may matter too, but it does not explain a switch inside the male.",
+     "There is no agreement. Each male does what pays at his size."
+    ]
+   }
+  },
+  {
+   "id": "evo-competition-for-mates-8",
+   "unit": "sex-sexual-selection",
+   "topic": "competition-for-mates",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose that sneakers become very common. What happens to the gain from sneaking, if each guarded tunnel can be entered by a few sneakers at most?",
+   "stimulus": "competition-for-mates-s2",
+   "options": [
+    "It rises, since guards get used to them",
+    "It stays the same, since success depends on size",
+    "It rises, since there are fewer tunnels to dig",
+    "It falls, since sneakers then compete with one another"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Two tactics can last when each does better while it is rare.",
+    "options": [
+     "Nothing in the setup makes guards careless.",
+     "Size matters and so does the number of rivals for the same few eggs.",
+     "More sneakers share the same tunnels.",
+     "Right: success that drops as a tactic becomes common is negative frequency dependence, and it can keep both tactics going."
+    ]
+   }
+  },
+  {
+   "id": "evo-competition-for-mates-9",
+   "unit": "sex-sexual-selection",
+   "topic": "competition-for-mates",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many of the 150 eggs should the second field cricket father if the sperm mix evenly?",
+   "stimulus": "competition-for-mates-s3",
+   "why": {
+    "correct": "His share of the sperm is $\\frac{3.0}{2.0 + 3.0} = 0.60$. So $0.60 \\times 150 = 90$ eggs. The count, 92, is close to it."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      150,
+      {
+       "fn": "div",
+       "args": [
+        3,
+        5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 75,
+      "why": "That gives each male one half. The second male gave more sperm."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        150,
+        {
+         "fn": "div",
+         "args": [
+          2,
+          3
+         ]
+        }
+       ]
+      },
+      "why": "You divided one male by the other. Divide by the total, 5.0 million."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-competition-for-mates-10",
+   "unit": "sex-sexual-selection",
+   "topic": "competition-for-mates",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What share of the eggs did the second bush cricket father?",
+   "stimulus": "competition-for-mates-s3",
+   "why": {
+    "correct": "$\\frac{176}{200} = 0.88$. Even mixing predicts 0.50."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      176,
+      200
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.5,
+      "why": "That is the prediction for even mixing. The question asks for the result."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-competition-for-mates-11",
+   "unit": "sex-sexual-selection",
+   "topic": "competition-for-mates",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the best explanation for the bush crickets?",
+   "stimulus": "competition-for-mates-s3",
+   "options": [
+    "The second male transfers far more sperm than the first",
+    "The second male removes or displaces sperm of the first",
+    "The first male is a poor fighter and gave way",
+    "The female has more eggs than the field cricket"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare the share of eggs with the share of sperm.",
+    "options": [
+     "Both transferred 4.0 million.",
+     "Right: his share is far above his share of the sperm that was transferred. In several insects males scoop or flush out rival sperm.",
+     "The first male did mate, and his sperm count is known.",
+     "The number of eggs does not favor one male."
+    ]
+   }
+  },
+  {
+   "id": "evo-competition-for-mates-12",
+   "unit": "sex-sexual-selection",
+   "topic": "competition-for-mates",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Given the results, in which species does it pay a male more to guard the female after mating?",
+   "stimulus": "competition-for-mates-s3",
+   "options": [
+    "Bush crickets, since a later male takes most eggs",
+    "Field crickets, since a later male takes most eggs",
+    "Neither, since a male has no way to affect what happens later",
+    "Field crickets, since the males have fewer sperm"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The more a rival can take, the more guarding is worth.",
+    "options": [
+     "Right: a first male who leaves would drop to about 12% of the eggs.",
+     "A later male takes his fair share there, so the loss is smaller.",
+     "He can, by staying and driving rivals away.",
+     "The number of sperm is not what makes a rival dangerous. The share he takes is."
+    ]
+   }
+  },
+  {
+   "id": "evo-competition-for-mates-13",
+   "unit": "sex-sexual-selection",
+   "topic": "competition-for-mates",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which is an example of intrasexual selection?",
+   "options": [
+    "Female birds pick the male with the longest song",
+    "Males and females with thick fur survive a long and cold winter",
+    "Male deer wrestle with their antlers over a group of females",
+    "Bees visit the flowers with the most nectar"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "\"Intra\" means within.",
+    "options": [
+     "That is choice by the other sex.",
+     "That is selection through survival, in both sexes.",
+     "Right: it is competition within one sex.",
+     "That is not about mates among bees."
+    ]
+   }
+  },
+  {
+   "id": "evo-competition-for-mates-14",
+   "unit": "sex-sexual-selection",
+   "topic": "competition-for-mates",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "On a beach, 30 male seals and 240 females breed. Each female has one pup. Three males father 180 of the pups. Write the setup for the mean number of pups of the other males. Then give the number.",
+   "why": {
+    "correct": "The rest of the pups go to the rest of the males: $\\frac{240 - 180}{30 - 3} = \\frac{60}{27} = 2.2$. The top three have 60 each."
+   },
+   "setup": {
+    "answer": "(240 - 180) / (30 - 3)",
+    "mistakes": [
+     {
+      "expr": "(240 - 180) / 30",
+      "why": "Take the three top males out of the count as well."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       60,
+       27
+      ]
+     },
+     "prob": false,
+     "tol": 0.03
+    }
+   }
+  },
+  {
+   "id": "evo-competition-for-mates-15",
+   "unit": "sex-sexual-selection",
+   "topic": "competition-for-mates",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about weapons such as horns and antlers are right? Select all that apply.",
+   "options": [
+    "They can cost their owner food, speed or safety",
+    "A larger size is favored until the cost outweighs the gain in mates",
+    "They evolve because the species needs strong males",
+    "They show that males fight to the death in most contests"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "A weapon is a compromise.",
+    "options": [
+     "Right: material and energy go into them, and they can be a burden.",
+     "Right: selection through mates and through survival pull against each other.",
+     "Not right: selection works on differences among males and has no aim for the species.",
+     "Not right: most contests end with displays or a short test of strength."
+    ]
+   }
+  },
+  {
+   "id": "evo-competition-for-mates-16",
+   "unit": "sex-sexual-selection",
+   "topic": "competition-for-mates",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Male damselflies stay attached to their mate while she lays eggs. How would you test whether this protects his paternity?",
+   "options": [
+    "Compare males who chose to stay with males who chose to leave, and count the eggs laid by the two groups of females",
+    "Remove some males by lot, and compare the paternity of their eggs with that of males who stay",
+    "Measure how long each pair stays together on hot days and on cold days",
+    "Remove the females by lot, and see whether the males look for others"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Change the behavior, then measure who fathers the eggs.",
+    "options": [
+     "Males who leave may differ in other ways, and the number of eggs is not paternity.",
+     "Right: lot decides who guards, so guarding is the planned difference, and paternity is the outcome in question.",
+     "That describes guarding and does not test its effect.",
+     "Without the female there are no eggs to test."
+    ]
+   }
+  },
+  {
+   "id": "evo-competition-for-mates-17",
+   "unit": "sex-sexual-selection",
+   "topic": "competition-for-mates",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Females of a wild goat used to live in tight herds. A new road spreads the food out, and the females now live far apart. What do you expect for polygyny?",
+   "options": [
+    "It gets stronger, since males have more room to fight",
+    "It does not change, since the mating system is fixed in each species",
+    "It gets stronger, since scattered females are choosier",
+    "It weakens, since one male can no longer hold many females"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Clumped females can be defended. Scattered ones cannot.",
+    "options": [
+     "Fights pay when there is a group to win.",
+     "Mating systems vary with conditions, even within a species.",
+     "Nothing in the change makes them choosier, and choice alone does not give one male a herd.",
+     "Right: whether a male can monopolize mates depends on how they are spread in space and time."
+    ]
+   }
+  }
+ ]
+}
