@@ -1,0 +1,57 @@
+<p>Peter Buri started 107 bottles of fruit flies in the 1950s. In each bottle, an eye color allele called <i>bw</i><sup>75</sup> had a frequency of 0.50. In every generation he picked 8 males and 8 females at random to start the bottle again. After 19 generations the allele was gone from 30 bottles. In 28 others it was the only allele left. The food, the light and the start were the same. What made the bottles differ?</p>
+
+<h2>Each generation is a sample</h2>
+<p>Sixteen flies carry 32 copies of a gene. Those 32 copies are a random sample of the copies in the generation before. You know from Chapter 5 that a sample rarely matches its source exactly. This is sampling error. Here it does not only affect what a scientist sees. It happens in the population itself. The next generation really has the new frequency, and the next draw starts from there.</p>
+<p>That is <b>genetic drift</b>: change in allele frequencies because each generation is a random sample of gene copies.</p>
+<figure id="fig-draws" data-fig="genetic-drift-draws"><figcaption>Three possible next generations from one pool (invented). None of them is favored, and each would become the pool for the draw after it.</figcaption></figure>
+<p>The simplest model of this is the <b>Wright-Fisher model</b>. The population has $N$ diploid individuals in every generation. Each of the $2N$ copies in the new generation is drawn at random from the old ones, and the same old copy can be drawn more than once. The allele is taken to be neutral: its carriers do no better and no worse than others.</p>
+
+<h2>How big is a step?</h2>
+<p>If an allele has frequency $p$, the frequency after one generation has an average of $p$ and a standard deviation of</p>
+<p>$$\sqrt{\frac{p(1-p)}{2N}}$$</p>
+<p>You met this formula as the standard error of a sample. About two thirds of the time, the real step is no larger than this.</p>
+<div class="worked">
+<p><b>Worked problem: two herds.</b> An allele has a frequency of 0.30 in a herd of 50 wild asses and in a herd of 5,000. How large is a typical change in one generation?</p>
+<p><b>1. Small herd.</b> $\sqrt{\frac{0.30 \times 0.70}{100}} = \sqrt{0.0021} = 0.046$.</p>
+<p><b>2. Large herd.</b> $\sqrt{\frac{0.21}{10000}} = 0.0046$.</p>
+<p><b>3. Compare.</b> A herd 100 times as large takes steps one tenth as large, because $\sqrt{100} = 10$.</p>
+<p><b>4. Say it in words.</b> The small herd may well go from 0.30 to 0.35 or 0.25 in one generation. The large one stays between about 0.29 and 0.31.</p>
+</div><div class="worked">
+<p><b>Worked problem: lost in one step.</b> Four seeds blow onto a bare rock and found a plant population. In the source, an allele has a frequency of 0.25. What is the chance that the new population lacks it?</p>
+<p><b>1. Count the copies.</b> Four diploid seeds carry 8 copies.</p>
+<p><b>2. Each copy must be another allele.</b> The chance is 0.75 for one copy.</p>
+<p><b>3. Multiply.</b> $0.75^8 = 0.10$.</p>
+<p><b>4. Read it.</b> In one case out of ten, an allele that a quarter of the copies had is gone at once.</p>
+</div>
+<h2>No direction, but a clear outcome</h2>
+<p>At each step, up and down balance out. Yet drift has a predictable result if you look at many populations together.</p>
+<figure id="fig-spread" data-fig="genetic-drift-spread"><figcaption>Computed with the Wright-Fisher model for 107 populations with 18 gene copies each. That number copies comes closest to what Buri saw. Orange: one allele is left.</figcaption></figure>
+<ul>
+<li><b>The average over all populations stays the same.</b> It began at 0.50. With 28 populations at 1 and 30 at 0, it is still close to 0.50.</li>
+<li><b>Populations become different from one another.</b> The bars spread out. This is <b>divergence by drift</b>.</li>
+<li><b>Each population loses variation.</b> Frequencies of 0 and 1 are traps. Without new alleles from outside, a population that has reached one cannot leave it.</li>
+</ul>
+<p>Buri's flies drifted faster than 16 parents should. In a model with 16 equal parents, about 25 bottles would have lost an allele, and he saw 58. Some flies left many offspring and some left none. So the true sample was smaller than the count of flies. Topic 7.3 deals with that.</p>
+
+<h2>Drift or selection?</h2>
+<table class="compare">
+<thead><tr><th></th><th>Genetic drift</th><th>Selection</th></tr></thead>
+<tbody>
+<tr><th>Cause</th><td>Random sampling of gene copies</td><td>Differences in fitness</td></tr>
+<tr><th>Direction</th><td>None</td><td>Toward the fitter allele, or a balance</td></tr>
+<tr><th>In small populations</th><td>Strong</td><td>Often hidden by drift</td></tr>
+<tr><th>Separate populations, same conditions</th><td>Go different ways</td><td>Go the same way</td></tr>
+<tr><th>Which genes</th><td>All genes in the genome</td><td>Genes that affect fitness, and their neighbors</td></tr>
+</tbody>
+</table>
+<p>One population is one draw of the dice. If an allele rose from 0.40 to 0.65 in a single small population, either cause could be behind it. If it rose in eight separate populations kept alike, luck is a poor explanation: the chance of eight rises is $(\frac{1}{2})^8$, about 1 in 250. This is why evolution experiments use replicate lines.</p>
+<p>Both forces act at the same time. A helpful allele can be lost by bad luck, above all while it is rare. A slightly harmful one can become common. How the two compete is the subject of the next topic.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Dividing by $N$.</b> A diploid population of 50 has 100 copies.</li>
+<li><b>Saying that drift favors the common allele.</b> The average step is zero for common and rare alleles alike.</li>
+<li><b>Thinking that drift needs a disaster.</b> It happens in every generation of every finite population.</li>
+<li><b>Taking one large change as proof of selection.</b> Compare it with $\sqrt{\frac{p(1-p)}{2N}}$ first, and look for replicates.</li>
+<li><b>Expecting a frequency to swing back.</b> Nothing pulls it back. The dice have no memory.</li>
+</ul>

@@ -1,0 +1,751 @@
+{
+ "stimuli": {
+  "genetic-drift-s1": {
+   "kind": "quantitative",
+   "title": "One hundred and seven bottles",
+   "text": "Peter Buri kept 107 bottles of <i>Drosophila melanogaster</i>. In each generation he started every bottle again with 8 males and 8 females picked at random from the last one. An eye color allele, <i>bw</i><sup>75</sup>, began at a frequency of 0.50 in all bottles. He treated the two alleles as equally fit in these conditions.",
+   "source": "Buri 1956, Evolution",
+   "table": {
+    "caption": "State of the bottles at the end",
+    "cols": [
+     "After 19 generations",
+     "Bottles"
+    ],
+    "rows": [
+     [
+      "<i>bw</i><sup>75</sup> lost (frequency 0)",
+      "30"
+     ],
+     [
+      "Both alleles still present",
+      "49"
+     ],
+     [
+      "<i>bw</i><sup>75</sup> the only allele (frequency 1)",
+      "28"
+     ]
+    ]
+   }
+  },
+  "genetic-drift-s2": {
+   "kind": "quantitative",
+   "title": "Killifish in four pools",
+   "text": "After a flood, four pools in a desert wash each hold killifish. A neutral allele has a frequency of 0.40 in every pool. The pools stay the same size, and the fish mate at random within a pool.",
+   "invented": true,
+   "table": {
+    "caption": "Fish in each pool (invented data for practice)",
+    "cols": [
+     "Pool",
+     "Breeding fish"
+    ],
+    "rows": [
+     [
+      "Lower",
+      "8"
+     ],
+     [
+      "Bend",
+      "50"
+     ],
+     [
+      "Ledge",
+      "200"
+     ],
+     [
+      "Spring",
+      "1250"
+     ]
+    ]
+   }
+  },
+  "genetic-drift-s3": {
+   "kind": "quantitative",
+   "title": "Two genes in eight cages",
+   "text": "Eight cages of flour beetles were started from one stock with 25 pairs each. They were kept apart on a new flour for 15 generations. Two genes were typed at the end. In the stock, the allele of interest had a frequency of 0.40 at both genes.",
+   "invented": true,
+   "table": {
+    "caption": "Allele frequencies after 15 generations (invented data for practice)",
+    "cols": [
+     "Cage",
+     "Gene 1",
+     "Gene 2"
+    ],
+    "rows": [
+     [
+      "1",
+      "0.71",
+      "0.62"
+     ],
+     [
+      "2",
+      "0.22",
+      "0.70"
+     ],
+     [
+      "3",
+      "0.38",
+      "0.66"
+     ],
+     [
+      "4",
+      "0.55",
+      "0.59"
+     ],
+     [
+      "5",
+      "0.09",
+      "0.73"
+     ],
+     [
+      "6",
+      "0.47",
+      "0.64"
+     ],
+     [
+      "7",
+      "0.30",
+      "0.68"
+     ],
+     [
+      "8",
+      "0.40",
+      "0.58"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-genetic-drift-1",
+   "unit": "drift-gene-flow",
+   "topic": "genetic-drift",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is genetic drift?",
+   "options": [
+    "The movement of individuals from one population into another",
+    "A slow change of a population toward the fittest allele",
+    "Chance change in allele frequencies between generations",
+    "The arrival of new alleles by errors in copying of DNA"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "No cause outside of luck is needed. A finite population is enough.",
+    "options": [
+     "Movement between populations is a different process.",
+     "That is selection. Drift is blind to fitness.",
+     "Right: the next generation is a random sample of gene copies, and samples differ from their source.",
+     "That is mutation. Drift changes how common existing alleles are."
+    ]
+   }
+  },
+  {
+   "id": "evo-genetic-drift-2",
+   "unit": "drift-gene-flow",
+   "topic": "genetic-drift",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What share of the bottles had only one allele left?",
+   "stimulus": "genetic-drift-s1",
+   "why": {
+    "correct": "$30 + 28 = 58$ bottles had one allele. $\\frac{58}{107} = 0.54$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      58,
+      107
+     ]
+    },
+    "prob": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        49,
+        107
+       ]
+      },
+      "why": "That is the share with both alleles."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        30,
+        107
+       ]
+      },
+      "why": "Count both ends: bottles that lost the allele and bottles that have nothing else."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-genetic-drift-3",
+   "unit": "drift-gene-flow",
+   "topic": "genetic-drift",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why are the numbers 30 and 28 so telling?",
+   "stimulus": "genetic-drift-s1",
+   "options": [
+    "They are small, so nothing much happened in the bottles",
+    "They are close, as expected if luck alone was at work",
+    "They differ, so <i>bw</i><sup>75</sup> is likely to be the less fit allele",
+    "They add to 58, so the other 49 bottles were not drifting"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Starting from one half, drift takes about as many populations to one end as to the other.",
+    "options": [
+     "More than half of the bottles lost an allele.",
+     "Right: a favored allele would have won in most bottles.",
+     "A gap of 2 in 58 is what chance easily gives.",
+     "The frequencies in those bottles were moving too. They had not reached an end yet."
+    ]
+   }
+  },
+  {
+   "id": "evo-genetic-drift-4",
+   "unit": "drift-gene-flow",
+   "topic": "genetic-drift",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "With 16 flies there are 32 gene copies. What is the standard deviation of the allele frequency after one generation, starting at 0.50?",
+   "stimulus": "genetic-drift-s1",
+   "why": {
+    "correct": "$\\sqrt{\\frac{0.5 \\times 0.5}{32}} = \\sqrt{0.0078} = 0.088$. A first step of 9 percentage points up or down is typical."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.5,
+          0.5
+         ]
+        },
+        32
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          0.25,
+          16
+         ]
+        }
+       ]
+      },
+      "why": "Each fly carries two copies, so divide by 32."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.25,
+        32
+       ]
+      },
+      "why": "That is the variance. Take the square root."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-genetic-drift-5",
+   "unit": "drift-gene-flow",
+   "topic": "genetic-drift",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A computer model with 16 parents that all have the same chances leaves about 25 of 107 bottles with one allele after 19 generations. Buri found 58. What explains the gap best?",
+   "stimulus": "genetic-drift-s1",
+   "options": [
+    "Mutation made new alleles in many of the bottles during the experiment",
+    "Selection favored the allele <i>bw</i><sup>75</sup> through the whole experiment",
+    "The bottles began with several different frequencies of the allele",
+    "Some flies left few or no offspring, so fewer than 16 truly counted"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Drift ran faster than the head count suggests. Topic 7.3 turns this into a number.",
+    "options": [
+     "New alleles would add variation, not remove it.",
+     "Then nearly all of the 58 would have ended with that allele.",
+     "All of them began at 0.50.",
+     "Right: unequal success makes the real sample of gene copies smaller. Buri named this as part of the cause."
+    ]
+   }
+  },
+  {
+   "id": "evo-genetic-drift-6",
+   "unit": "drift-gene-flow",
+   "topic": "genetic-drift",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the standard deviation of the allele frequency after one generation in the Bend pool?",
+   "stimulus": "genetic-drift-s2",
+   "why": {
+    "correct": "50 fish hold 100 copies. $\\sqrt{\\frac{0.40 \\times 0.60}{100}} = 0.049$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.4,
+          0.6
+         ]
+        },
+        100
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          0.24,
+          50
+         ]
+        }
+       ]
+      },
+      "why": "Use the number of copies, 100, and not the number of fish."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-genetic-drift-7",
+   "unit": "drift-gene-flow",
+   "topic": "genetic-drift",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many times as large is a typical step in the Bend pool as in the Spring pool?",
+   "stimulus": "genetic-drift-s2",
+   "why": {
+    "correct": "The step goes with $\\frac{1}{\\sqrt{2N}}$. $\\sqrt{\\frac{1250}{50}} = \\sqrt{25} = 5$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1250,
+        50
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "The population is 25 times larger, but the step depends on the square root."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-genetic-drift-8",
+   "unit": "drift-gene-flow",
+   "topic": "genetic-drift",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the chance that the allele is missing from the next generation in the Lower pool? Type the setup.",
+   "stimulus": "genetic-drift-s2",
+   "why": {
+    "correct": "All 16 copies have to be the other allele, each with a chance of 0.60. $0.60^{16} = 0.00028$. Even with 8 fish, an allele at 0.40 is not lost in a single step."
+   },
+   "setup": {
+    "answer": "0.6^16",
+    "mistakes": [
+     {
+      "expr": "0.6^8",
+      "why": "8 fish carry 16 copies."
+     },
+     {
+      "expr": "0.4^16",
+      "why": "That is the chance that all 16 copies are this allele."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pow",
+      "args": [
+       0.6,
+       16
+      ]
+     },
+     "prob": false,
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "evo-genetic-drift-9",
+   "unit": "drift-gene-flow",
+   "topic": "genetic-drift",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A year later one pool has the allele at 0.58. Which pool is it most likely to be?",
+   "stimulus": "genetic-drift-s2",
+   "options": [
+    "Bend",
+    "Ledge",
+    "Lower",
+    "Spring"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Compare the change with the typical step of each pool.",
+    "options": [
+     "A change of 0.18 is more than three typical steps of 0.049.",
+     "Its typical step is about 0.024.",
+     "Right: its typical step is 0.12, so a change of 0.18 is quite ordinary there.",
+     "Its typical step is about 0.010, so 0.18 is out of reach by chance."
+    ]
+   }
+  },
+  {
+   "id": "evo-genetic-drift-10",
+   "unit": "drift-gene-flow",
+   "topic": "genetic-drift",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the average frequency at gene 1 over the eight cages?",
+   "stimulus": "genetic-drift-s3",
+   "why": {
+    "correct": "The sum is 3.12, and $\\frac{3.12}{8} = 0.39$. The average has hardly moved from 0.40."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mean",
+     "args": [
+      [
+       0.71,
+       0.22,
+       0.38,
+       0.55,
+       0.09,
+       0.47,
+       0.3,
+       0.4
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "value": 0.71,
+      "why": "That is the highest cage. Add all eight and divide by 8."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-genetic-drift-11",
+   "unit": "drift-gene-flow",
+   "topic": "genetic-drift",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which gene shows the mark of selection?",
+   "stimulus": "genetic-drift-s3",
+   "options": [
+    "Gene 2, since all eight cages moved the same way",
+    "Gene 1, since its cages show the largest changes",
+    "Gene 1, since one cage has almost lost the allele",
+    "Both, since the frequencies in the cages have changed"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The average of gene 2 rose from 0.40 to 0.65, and no cage fell.",
+    "options": [
+     "Right: luck would not push eight separate cages in one direction.",
+     "Large changes in both directions are what drift gives.",
+     "One cage near zero is balanced by others that went up.",
+     "A change alone does not show a cause. Look at its direction."
+    ]
+   }
+  },
+  {
+   "id": "evo-genetic-drift-12",
+   "unit": "drift-gene-flow",
+   "topic": "genetic-drift",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "With drift alone, what is the chance that all eight cages end above 0.40? Take up and down as equally likely.",
+   "stimulus": "genetic-drift-s3",
+   "why": {
+    "correct": "$(\\frac{1}{2})^8 = \\frac{1}{256} = 0.0039$. So chance is a poor explanation for gene 2."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      0.5,
+      8
+     ]
+    },
+    "prob": false,
+    "tol": 0.0003,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        8
+       ]
+      },
+      "why": "Multiply one half by itself eight times."
+     },
+     {
+      "value": 0.5,
+      "why": "That is the chance for a single cage."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-genetic-drift-13",
+   "unit": "drift-gene-flow",
+   "topic": "genetic-drift",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You find a change like gene 2 in just one wild population. What would tell you most about the cause?",
+   "stimulus": "genetic-drift-s3",
+   "options": [
+    "Whether the change is larger than the change at most of the other genes typed",
+    "Whether the allele is dominant in crosses in the laboratory",
+    "Whether the population had more alleles before the change",
+    "Whether other separate populations on the same food changed alike"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "One population is one draw of the dice. Replicates show the pattern behind it.",
+    "options": [
+     "Among thousands of genes, some drift far. This helps, but one population stays one draw.",
+     "Dominance does not separate luck from selection.",
+     "That says nothing about why this one rose.",
+     "Right: parallel change in independent populations is hard to get by luck."
+    ]
+   }
+  },
+  {
+   "id": "evo-genetic-drift-14",
+   "unit": "drift-gene-flow",
+   "topic": "genetic-drift",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "An allele has a frequency of 0.90 in a small population. Drift is the only force. What is expected of its frequency in the next generation?",
+   "options": [
+    "Above 0.90, since the common allele is favored by drift",
+    "0.90 on average, with a rise and a fall possible",
+    "Below 0.90, since rare alleles are the ones to gain",
+    "0.50, since drift evens out the two alleles"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Each step starts from where the population is now and has an average change of zero.",
+    "options": [
+     "Its lead makes it more likely to win in the end, but the next step has no direction.",
+     "Right: the expected value is the present value, whatever that is.",
+     "That would be an advantage of rare types, which is selection.",
+     "Drift moves populations away from the middle over time."
+    ]
+   }
+  },
+  {
+   "id": "evo-genetic-drift-15",
+   "unit": "drift-gene-flow",
+   "topic": "genetic-drift",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A forest is cut into 30 small patches, and a beetle species now lives in 30 small, separate populations. An allele with no effect on fitness has a frequency of 0.50 in all of them. What do you expect after many generations?",
+   "options": [
+    "Patches that differ widely, with an average still near 0.50",
+    "Patches that are alike, with the allele near 0.50 in each of them",
+    "Patches that are alike, with the allele lost from most of them",
+    "Patches that differ, with an average far above 0.50"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Within patches variation falls. Between patches it grows.",
+    "options": [
+     "Right: drift spreads the populations out and has no direction.",
+     "That is the average, but the single patches wander away from it.",
+     "Loss and complete takeover are equally likely here.",
+     "Nothing favors this allele, so the average has no reason to rise."
+    ]
+   }
+  },
+  {
+   "id": "evo-genetic-drift-16",
+   "unit": "drift-gene-flow",
+   "topic": "genetic-drift",
+   "type": "multi",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which statements about genetic drift are true? Select all that apply.",
+   "options": [
+    "It acts on alleles that affect fitness too",
+    "It stops when a population stops growing",
+    "It is absent from populations above 1,000",
+    "It makes separate populations differ",
+    "It raises the frequency of rare alleles"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Drift acts everywhere. Population size sets how strongly.",
+    "options": [
+     "Right: a helpful allele can be lost by bad luck.",
+     "Drift goes on in any finite population.",
+     "It is weaker there, not absent.",
+     "Right: each one takes its own random path.",
+     "On average it changes no frequency at all."
+    ]
+   }
+  },
+  {
+   "id": "evo-genetic-drift-17",
+   "unit": "drift-gene-flow",
+   "topic": "genetic-drift",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "A neutral allele begins at 0.30 in very many populations of 20 plants each. After $t$ generations, the variance among populations is $p(1-p)[1 - (1 - \\frac{1}{2N})^t]$. Find it for $t = 10$.",
+   "why": {
+    "correct": "$(1 - \\frac{1}{40})^{10} = 0.776$. So the variance is $0.21 \\times 0.224 = 0.047$, a standard deviation of 0.22."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.21,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "pow",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            1,
+            {
+             "fn": "div",
+             "args": [
+              1,
+              40
+             ]
+            }
+           ]
+          },
+          10
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.21,
+        0.776
+       ]
+      },
+      "why": "That is the part of the variation still inside populations. Use 1 minus it."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.21,
+        40
+       ]
+      },
+      "why": "That is the variance after a single generation."
+     }
+    ]
+   }
+  }
+ ]
+}
