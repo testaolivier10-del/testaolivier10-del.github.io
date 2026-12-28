@@ -1,0 +1,68 @@
+{
+ "topic": "kinetic-molecular-theory",
+ "hook": "Open a bottle of perfume and someone across the room smells it a minute later. Yet its molecules move at about the speed of a jet plane. The model of a gas on this page explains both facts, and it explains every gas law too.",
+ "prereq": [
+  {
+   "q": "What makes the pressure of a gas?",
+   "options": [
+    "Hits of its particles on the walls",
+    "The weight of its particles",
+    "Attraction between its particles"
+   ],
+   "correct": 0,
+   "why": "Each hit is a tiny push.",
+   "review": "pressure-gas-laws"
+  },
+  {
+   "q": "What is 27 °C in kelvins?",
+   "options": [
+    "300 K",
+    "246 K",
+    "27 K"
+   ],
+   "correct": 0,
+   "why": "Add 273.",
+   "review": "density-temperature"
+  }
+ ],
+ "figure": {
+  "figure": "kinetic-molecular-theory-temperature",
+  "caption": "The same gas at two temperatures. Warming shifts the whole crowd to faster speeds and spreads it out."
+ },
+ "chain": [
+  {
+   "cause": "Temperature sets the average kinetic energy",
+   "effect": "all gases at one temperature have the same average"
+  },
+  {
+   "cause": "The same energy with less mass",
+   "effect": "more speed"
+  },
+  {
+   "cause": "Faster particles",
+   "effect": "harder and more frequent hits, so more pressure"
+  }
+ ],
+ "ideas": [
+  "Gas particles are tiny, far apart, and in constant random motion.",
+  "Average kinetic energy = 3/2 <i>RT</i> for a mole. It depends only on <i>T</i>.",
+  "$u_{\\text{rms}} = \\sqrt{\\frac{3RT}{M}}$, with <i>R</i> = 8.314 and <i>M</i> in <b>kg/mol</b>.",
+  "Four times the kelvins gives twice the speed.",
+  "Real samples have a wide spread of speeds, with a long tail on the fast side."
+ ],
+ "misconception": {
+  "wrong": "At the same temperature, heavy molecules have less kinetic energy because they are slower.",
+  "right": "They are slower, and their larger mass makes up for it exactly. The average kinetic energy is the same."
+ },
+ "check": [
+  "gch-kinetic-molecular-theory-1",
+  "gch-kinetic-molecular-theory-2",
+  "gch-kinetic-molecular-theory-3",
+  "gch-kinetic-molecular-theory-4",
+  "gch-kinetic-molecular-theory-5",
+  "gch-kinetic-molecular-theory-9",
+  "gch-kinetic-molecular-theory-10",
+  "gch-kinetic-molecular-theory-14"
+ ],
+ "summary": "A gas is a crowd of tiny particles in constant motion. The kelvin temperature sets their average kinetic energy, whatever the gas. So light particles move faster than heavy ones. The speeds are spread out, and warming the gas shifts them up."
+}

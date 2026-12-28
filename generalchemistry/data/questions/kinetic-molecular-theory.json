@@ -1,0 +1,667 @@
+{
+ "stimuli": {
+  "kinetic-molecular-theory-s1": {
+   "kind": "visual",
+   "title": "Two noble gases",
+   "text": "The curves show the speeds of the atoms in two samples, neon (20.18 g/mol) and krypton (83.80 g/mol). Both are at 250 K.",
+   "invented": true,
+   "figure": "kinetic-molecular-theory-two-gases"
+  },
+  "kinetic-molecular-theory-s2": {
+   "kind": "quantitative",
+   "title": "Gases that get away",
+   "text": "High in the atmosphere, near 500 km, the gas is at about 1000 K. A particle there that moves outward at about 11,000 m/s can leave the Earth. As a rule of thumb, a gas leaks away over the ages if its rms speed is more than one sixth of that, or 1800 m/s.",
+   "source": "Speeds from the rms equation; the escape speed near 500 km is rounded, and the one sixth rule is a common estimate",
+   "table": {
+    "caption": "Speeds in the upper atmosphere",
+    "cols": [
+     "Gas",
+     "Molar mass (g/mol)",
+     "rms speed at 1000 K (m/s)"
+    ],
+    "rows": [
+     [
+      "H<sub>2</sub>",
+      "2.016",
+      "3520"
+     ],
+     [
+      "He",
+      "4.003",
+      "?"
+     ],
+     [
+      "N<sub>2</sub>",
+      "28.01",
+      "944"
+     ],
+     [
+      "O<sub>2</sub>",
+      "32.00",
+      "883"
+     ]
+    ]
+   }
+  },
+  "kinetic-molecular-theory-s3": {
+   "kind": "quantitative",
+   "title": "Three flasks",
+   "text": "Three 5.0 L flasks each hold 1.0 mol of gas.",
+   "invented": true,
+   "table": {
+    "caption": "What is in the flasks (invented data for practice)",
+    "cols": [
+     "Flask",
+     "Gas",
+     "Temperature (K)"
+    ],
+    "rows": [
+     [
+      "1",
+      "H<sub>2</sub> (2.02 g/mol)",
+      "300"
+     ],
+     [
+      "2",
+      "O<sub>2</sub> (32.00 g/mol)",
+      "300"
+     ],
+     [
+      "3",
+      "H<sub>2</sub> (2.02 g/mol)",
+      "600"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-kinetic-molecular-theory-1",
+   "unit": "gases",
+   "topic": "kinetic-molecular-theory",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the kelvin temperature of a gas measure?",
+   "options": [
+    "The one speed that its particles share",
+    "The strength of the hits on each other",
+    "The average energy of motion",
+    "The number of particles in each liter"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Temperature is about motion: average energy of motion = 3/2 <i>RT</i> for each mole.",
+    "options": [
+     "The particles have many speeds. Their average energy is what is fixed.",
+     "Hits between particles do not change the average.",
+     "Right: twice the kelvins, twice the average kinetic energy.",
+     "That is set by pressure and temperature together."
+    ]
+   }
+  },
+  {
+   "id": "gch-kinetic-molecular-theory-2",
+   "unit": "gases",
+   "topic": "kinetic-molecular-theory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the rms speed of CO<sub>2</sub> molecules (44.01 g/mol) at 25 °C, in m/s? Use <i>R</i> = 8.314 J/(mol·K).",
+   "why": {
+    "correct": "$\\sqrt{\\frac{3 \\times 8.314 \\text{ J/(mol·K)} \\times 298 \\text{ K}}{0.04401 \\text{ kg/mol}}} = 411 \\text{ m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "rms",
+     "args": [
+      298.15,
+      44.009
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 13.0,
+      "why": "The molar mass must be in kg/mol: 0.04401."
+     },
+     {
+      "value": 119,
+      "why": "Change 25 °C to 298 K."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-kinetic-molecular-theory-3",
+   "unit": "gases",
+   "topic": "kinetic-molecular-theory",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which curve is neon?",
+   "stimulus": "kinetic-molecular-theory-s1",
+   "options": [
+    "Gas K, because lighter atoms move faster",
+    "Gas J, because lighter atoms move slower",
+    "Gas J, because its curve is taller",
+    "Gas K, because it has more kinetic energy"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Mass × speed² has the same average for both.",
+    "options": [
+     "Right: the same average energy, with less mass, means more speed.",
+     "At one temperature the lighter atoms are the faster ones.",
+     "A tall, narrow curve means that the speeds are close together, as for heavy atoms.",
+     "Both are at 250 K, so the average energies are equal."
+    ]
+   }
+  },
+  {
+   "id": "gch-kinetic-molecular-theory-4",
+   "unit": "gases",
+   "topic": "kinetic-molecular-theory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many times as fast is the rms speed of the neon as that of the krypton?",
+   "stimulus": "kinetic-molecular-theory-s1",
+   "why": {
+    "correct": "At the same temperature, only <i>M</i> differs: $\\sqrt{\\frac{83.80}{20.18}} = 2.04$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        83.798,
+        20.18
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 4.15,
+      "why": "Take the square root of the ratio of the masses."
+     },
+     {
+      "value": 0.491,
+      "why": "Neon is lighter, so it is faster. Turn the ratio over."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-kinetic-molecular-theory-5",
+   "unit": "gases",
+   "topic": "kinetic-molecular-theory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "To what temperature, in K, must the krypton be heated to have the same rms speed as the neon at 250 K?",
+   "stimulus": "kinetic-molecular-theory-s1",
+   "why": {
+    "correct": "<i>T</i>/<i>M</i> must be the same for both: $250 \\text{ K} \\times \\frac{83.80}{20.18} = 1038 \\text{ K}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      250,
+      {
+       "fn": "div",
+       "args": [
+        83.798,
+        20.18
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "K",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 509,
+      "why": "Speed goes with the square root of T, so the temperature needs the full ratio of the masses."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-kinetic-molecular-theory-6",
+   "unit": "gases",
+   "topic": "kinetic-molecular-theory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the missing rms speed of helium, in m/s? Use <i>R</i> = 8.314 J/(mol·K).",
+   "stimulus": "kinetic-molecular-theory-s2",
+   "why": {
+    "correct": "$\\sqrt{\\frac{3 \\times 8.314 \\text{ J/(mol·K)} \\times 1000 \\text{ K}}{0.004003 \\text{ kg/mol}}} = 2496 \\text{ m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "rms",
+     "args": [
+      1000,
+      4.0026
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 78.9,
+      "why": "Change g/mol to kg/mol."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-kinetic-molecular-theory-7",
+   "unit": "gases",
+   "topic": "kinetic-molecular-theory",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which gases in the table does the Earth lose over the ages?",
+   "stimulus": "kinetic-molecular-theory-s2",
+   "options": [
+    "The whole list of four",
+    "N<sub>2</sub> and O<sub>2</sub>",
+    "H<sub>2</sub> and He",
+    "H<sub>2</sub> alone"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is why there is so little helium in the air, though it seeps out of rocks all the time.",
+    "options": [
+     "N<sub>2</sub> and O<sub>2</sub> are far below 1800 m/s.",
+     "They are the heaviest and the slowest, so they stay.",
+     "Right: 3520 and 2500 m/s are both above 1800 m/s.",
+     "Helium moves at about 2500 m/s, which is also above 1800."
+    ]
+   }
+  },
+  {
+   "id": "gch-kinetic-molecular-theory-8",
+   "unit": "gases",
+   "topic": "kinetic-molecular-theory",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The rms speed of H<sub>2</sub> is 3520 m/s, far below 11,000 m/s. How can hydrogen still escape?",
+   "stimulus": "kinetic-molecular-theory-s2",
+   "options": [
+    "The molecules speed up as they rise",
+    "The light molecules float up out of the air",
+    "The rms speed rises each time some leave",
+    "Some molecules are far faster"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A small share goes fast enough at any moment. Over billions of years that adds up.",
+    "options": [
+     "Going up against gravity slows them.",
+     "Floating does not carry a gas into space. Speed does.",
+     "The fastest ones leave, so the rest are slower on average.",
+     "Right: the curve of speeds has a long tail on the fast side."
+    ]
+   }
+  },
+  {
+   "id": "gch-kinetic-molecular-theory-9",
+   "unit": "gases",
+   "topic": "kinetic-molecular-theory",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Compare flasks 1 and 2. What is the same?",
+   "stimulus": "kinetic-molecular-theory-s3",
+   "options": [
+    "The number of hits on the walls each second",
+    "The mass of gas in the flask",
+    "The average kinetic energy of the molecules",
+    "The average speed of the molecules"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Same <i>T</i>, same average energy. Same <i>n</i>, <i>V</i> and <i>T</i>, same pressure.",
+    "options": [
+     "The faster H<sub>2</sub> molecules hit more often, though more lightly.",
+     "2 g and 32 g.",
+     "Right: both are at 300 K.",
+     "The H<sub>2</sub> molecules are about four times as fast."
+    ]
+   }
+  },
+  {
+   "id": "gch-kinetic-molecular-theory-10",
+   "unit": "gases",
+   "topic": "kinetic-molecular-theory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many times as fast is the rms speed in flask 3 as in flask 1?",
+   "stimulus": "kinetic-molecular-theory-s3",
+   "why": {
+    "correct": "Speed goes with the square root of the temperature: $\\sqrt{\\frac{600}{300}} = 1.41$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "The energy doubles, and the speed goes up by the square root of 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-kinetic-molecular-theory-11",
+   "unit": "gases",
+   "topic": "kinetic-molecular-theory",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The pressure in flask 3 is twice the pressure in flask 1. How does the model explain that?",
+   "stimulus": "kinetic-molecular-theory-s3",
+   "options": [
+    "The molecules push each other against the walls",
+    "The hits are 1.41 times as hard and 1.41 times as frequent",
+    "The hits are twice as hard and just as frequent",
+    "There are twice as many molecules to hit the walls"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Pressure depends on how hard the hits are and on how many there are each second.",
+    "options": [
+     "They hardly affect each other.",
+     "Right: $1.41 \\times 1.41 = 2.0$.",
+     "Faster molecules also reach the walls more often.",
+     "Each flask holds 1.0 mol."
+    ]
+   }
+  },
+  {
+   "id": "gch-kinetic-molecular-theory-12",
+   "unit": "gases",
+   "topic": "kinetic-molecular-theory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the average kinetic energy of 1 mol of gas at 350 K, in kJ? Use <i>KE</i> = 3/2 <i>RT</i> with <i>R</i> = 8.314 J/(mol·K).",
+   "why": {
+    "correct": "$1.5 \\times 8.314 \\text{ J/(mol·K)} \\times 350 \\text{ K} = 4365 \\text{ J/mol}$, or 4.36 kJ/mol. It is the same for any gas."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1.5,
+        8.314462618,
+        350
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "units": [
+     "kJ/mol"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 4365,
+      "why": "That is in joules. Divide by 1000."
+     },
+     {
+      "value": 2.91,
+      "why": "Do not leave out the factor 3/2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-kinetic-molecular-theory-13",
+   "unit": "gases",
+   "topic": "kinetic-molecular-theory",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the rms speed of water vapor (0.01802 kg/mol) at 373 K, in m/s. Use 8.314 for <i>R</i>, and leave the units out. Then give the number.",
+   "why": {
+    "correct": "$\\sqrt{\\frac{3 \\times 8.314 \\text{ J/(mol·K)} \\times 373 \\text{ K}}{0.01802 \\text{ kg/mol}}} = 719 \\text{ m/s}$."
+   },
+   "setup": {
+    "answer": "sqrt(3 * 8.314 * 373 / 0.01802)",
+    "mistakes": [
+     {
+      "expr": "sqrt(3 * 8.314 * 0.01802 / 373)",
+      "why": "Temperature goes on top and molar mass on the bottom."
+     },
+     {
+      "expr": "3 * 8.314 * 373 / 0.01802",
+      "why": "Take the square root at the end."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "rms",
+      "args": [
+       373,
+       18.02
+      ]
+     },
+     "prob": false,
+     "unit": "m/s",
+     "rel": 0.02
+    },
+    "tol": 0.005
+   }
+  },
+  {
+   "id": "gch-kinetic-molecular-theory-14",
+   "unit": "gases",
+   "topic": "kinetic-molecular-theory",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A gas in a rigid flask is cooled from 400 K to 100 K. Complete the statement.",
+   "why": {
+    "correct": "Energy goes as <i>T</i>, and speed as the square root of <i>T</i>."
+   },
+   "specific": {
+    "frame": "The average kinetic energy becomes ___ of what it was. The rms speed becomes ___ of what it was. The curve of speeds gets ___.",
+    "slots": {
+     "a": {
+      "label": "Energy",
+      "options": [
+       "1/4",
+       "1/2",
+       "1/16"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the change in speed. Energy is proportional to kelvins.",
+       "2": "Energy is proportional to T, not to T squared."
+      }
+     },
+     "b": {
+      "label": "Speed",
+      "options": [
+       "1/2",
+       "1/4",
+       "1/3"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Speed goes with the square root of T.",
+       "2": "Speed goes with the square root of 1/4."
+      }
+     },
+     "c": {
+      "label": "Curve",
+      "options": [
+       "narrower and taller",
+       "wider and lower"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That happens on heating."
+      }
+     }
+    },
+    "model": "The average kinetic energy becomes 1/4 of what it was. The rms speed becomes 1/2 of what it was. The curve of speeds gets narrower and taller."
+   }
+  },
+  {
+   "id": "gch-kinetic-molecular-theory-15",
+   "unit": "gases",
+   "topic": "kinetic-molecular-theory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A gas has an rms speed of 484 m/s at 300 K. What is its molar mass, in g/mol? Use <i>R</i> = 8.314 J/(mol·K).",
+   "why": {
+    "correct": "$M = \\frac{3 \\times 8.314 \\text{ J/(mol·K)} \\times 300 \\text{ K}}{484 \\times 484 \\text{ m}^{2}\\text{/s}^{2}} = 0.0319 \\text{ kg/mol}$, or 31.9 g/mol. That fits O<sub>2</sub>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          3,
+          8.314462618,
+          300
+         ]
+        },
+        {
+         "fn": "pow",
+         "args": [
+          484,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g/mol",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 0.0319,
+      "why": "That is in kg/mol. Multiply by 1000."
+     },
+     {
+      "value": 15460,
+      "why": "Square the speed before you divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-kinetic-molecular-theory-16",
+   "unit": "gases",
+   "topic": "kinetic-molecular-theory",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Helium leaks into a flask of neon at the same temperature. The atoms collide many times. What happens to the average kinetic energies?",
+   "options": [
+    "Neon gains because it is heavier",
+    "They stay equal",
+    "Helium gains and neon loses",
+    "Both fall as energy is used up"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Energy passes back and forth in single hits, but at the same temperature there is no net change.",
+    "options": [
+     "Mass changes the speed, not the average energy.",
+     "Right: at one temperature the averages are the same, and elastic hits keep the total.",
+     "That would happen only if the neon had been hotter.",
+     "Elastic collisions use up no energy of motion."
+    ]
+   }
+  },
+  {
+   "id": "gch-kinetic-molecular-theory-17",
+   "unit": "gases",
+   "topic": "kinetic-molecular-theory",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements are part of the model of an ideal gas? Select all that apply.",
+   "options": [
+    "The particles take up almost none of the volume",
+    "The particles do not attract or repel each other",
+    "The particles slow down after each collision",
+    "The particles of a heavier gas have more energy",
+    "The particles move at one speed that depends on the temperature"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Tiny, far apart, always moving, no attractions, elastic hits, energy set by temperature.",
+    "options": [
+     "Right: the space between them is far larger than they are.",
+     "Right: they move in straight lines between hits.",
+     "Total energy of motion is kept, so the gas does not run down.",
+     "At one temperature, the average energy is the same.",
+     "They have a wide range of speeds."
+    ]
+   }
+  }
+ ]
+}
