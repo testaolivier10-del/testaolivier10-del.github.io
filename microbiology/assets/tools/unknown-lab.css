@@ -1,0 +1,48 @@
+/* Unknown Lab (microbiology/assets/tools/unknown-lab.js). OWNED BY THIS TOOL ONLY.
+   One color per idea: teal positive, gray negative, yellow "strains differ", red ruled out. */
+.ul-stage{display:flex;flex-direction:column;gap:8px;min-height:0;}
+.ls-root .ul-stage{flex:1;}
+.ul-stage [hidden]{display:none !important;}
+/* the site's reduced motion rule gives everything a tiny transition; the layout reads the new height at once, so none here */
+.ul-stage .ul-scene{transition:none !important;}
+.ul-scene{position:relative;flex:1 1 auto;min-height:480px;border-radius:18px;overflow:hidden;background:#DCE7EC;font-family:var(--font-ui);}
+:root[data-theme="dark"] .ul-scene{background:#17242C;}
+.ul-size{position:absolute;left:0;top:0;pointer-events:none;}
+.ul-cv{position:absolute;left:0;top:0;display:block;pointer-events:none;}
+.ul-b{position:absolute;z-index:3;display:inline-flex;align-items:center;justify-content:flex-start;gap:7px;min-height:44px;padding:0 13px;margin:0;border:2px solid #4A5B68;border-radius:999px;background:#fff;color:#22323F;font:900 14.5px/1 var(--font-ui);white-space:nowrap;cursor:pointer;box-shadow:0 3px 8px rgba(11,27,51,.2);touch-action:manipulation;}
+.ul-b:hover{background:#EDF3F7;} .ul-b .tk2-i{flex:none;width:18px;height:18px;} .ul-b:disabled{color:#5F6D78;border-color:#A7B3BB;box-shadow:none;cursor:default;}
+.ul-b.is-main{background:#17766B;border-color:#0E5049;color:#fff;}
+.ul-b:focus-visible{outline:3px solid #0B1B33;outline-offset:2px;box-shadow:0 0 0 2px #fff;}
+/* the tests are drawn; these are the buttons over them */
+.tk2-tap.ul-tap,.tk2-tap.ul-tap[aria-pressed="true"]{border:0;background:transparent;border-radius:9px;} @media (hover:hover){ .tk2-tap.ul-tap:hover{background:transparent;} }
+.ul-tap .tk2-badge,.ul-tap .tk2-chip{display:none;} .tk2-tap.ul-tap::after{content:none;}
+.tk2-tap.ul-tap:focus-visible{outline:3px solid #0B1B33;outline-offset:0;box-shadow:inset 0 0 0 3px #fff;}
+/* why */
+.ul-why{flex:none;min-height:43px;} .ul-why .tk2-cz{background:var(--cz);}
+.ul-why .is-res{--cz:#E3EDFB;--cz-ink:#234A84;} .ul-why .is-out{--cz:#FCE6DF;--cz-ink:#A32A0A;} .ul-why .is-left{--cz:#EDEFEE;--cz-ink:#3D4643;} .ul-why .is-none{--cz:#FFF3C9;--cz-ink:#5E4A0B;} .ul-why .is-fit{--cz:#DDF3EC;--cz-ink:#0F5B51;}
+:root[data-theme="dark"] .ul-why .is-res{--cz:rgba(150,185,240,.16);--cz-ink:#BCD3F8;} :root[data-theme="dark"] .ul-why .is-out{--cz:rgba(255,154,122,.15);--cz-ink:#FFB59C;} :root[data-theme="dark"] .ul-why .is-left{--cz:rgba(255,255,255,.09);--cz-ink:#D5DCDA;} :root[data-theme="dark"] .ul-why .is-none{--cz:rgba(240,210,110,.14);--cz-ink:#F1DC98;} :root[data-theme="dark"] .ul-why .is-fit{--cz:rgba(120,215,195,.15);--cz-ink:#9CE3D4;}
+/* Test yourself */
+.ul-q,.ul-form,.ul-msg,.ul-act{display:flex;flex-direction:column;gap:12px;}
+.ul-msg:empty,.ul-act:empty,.ul-sol:empty,.ul-q:empty,.ul-below:empty{display:none;}
+.ul-below{display:flex;flex-direction:column;gap:12px;padding:6px 8px 18px;}
+.ul-used{margin:0;font:900 15px/1.3 var(--font-ui);color:var(--ink);}
+.ul-ops{margin:0;padding:0;border:0;display:flex;flex-direction:column;gap:8px;min-width:0;}
+.ul-op{display:flex;align-items:center;gap:10px;min-height:48px;padding:7px 12px;border:2px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink);font:800 15.5px/1.3 var(--font-ui);cursor:pointer;}
+.ul-op:hover{border-color:var(--cink);} .ul-op:has(input:checked){border-color:var(--cink);background:var(--ctint);} .ul-op:has(input:focus-visible){outline:3px solid var(--cink);outline-offset:2px;}
+.ul-op input{flex:none;width:19px;height:19px;margin:0;accent-color:var(--cink);} :root[data-theme="dark"] .ul-op input{color-scheme:dark;}
+.ul-op.is-no{border-color:var(--bad);} .ul-op.is-ok{border-color:var(--good);} .ul-op.is-off{opacity:.55;cursor:default;}
+.ul-below .tk2-ok-t{margin-top:4px;} .ul-below .ul-msg:has(.tk2-ok-t) ~ .ul-form .ul-ops{display:none;}
+.ul-check{align-self:flex-start;min-width:130px;} .ul-check[hidden]{display:none;} .ul-msg .tk2-ok-t{margin:0;}
+.ul-sol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px;font:600 14.5px/1.45 var(--font-ui);color:var(--ink);}
+.ul-act .tk2-btn{align-self:stretch;} .ul-quiet{background:transparent;color:var(--cink);box-shadow:inset 0 0 0 2px var(--cink);}
+.ul-tally{margin:0;font:700 13.5px var(--font-ui);color:var(--muted);text-align:center;}
+.ul-ref p{margin:0 0 10px;} .ul-ref h3{margin:16px 0 8px;} .ul-ref ul{margin:0;padding-left:20px;} .ul-ref li{margin:0 0 6px;}
+@media (min-width:1000px){ .ls-root .ul-scene{min-height:430px;} }
+@media (max-width:999.98px){ .ul-scene{min-height:0;} }
+@media (min-width:641px) and (max-width:999.98px){ .ul-b{padding:0 9px;gap:5px;font-size:13.5px;} }
+/* a narrow picture, or a phone on its side: icons only (the names stay as title and label) */
+.ul-scene.is-ic .ul-b{width:44px;padding:0;justify-content:center;} .ul-scene.is-ic .ul-b span{display:none;}
+@media (max-width:640px){
+  .ul-scene{border-radius:14px;}
+}
+@media (max-width:999.98px) and (max-height:540px) and (orientation:landscape){ .ls-root.tk2 .ls-main{display:flex;flex-direction:column;} .ls-root.tk2 .ls-dock{height:auto;} }

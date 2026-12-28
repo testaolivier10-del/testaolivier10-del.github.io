@@ -21,6 +21,7 @@ All 119 items and both written problems were solved from the questions alone bef
 - The page did not say this. The text, caption, figure, alt text and data source now say it is our calculation with eased limits, and how it
   differs. "Depends only on the sizes of atoms" is now "mainly". The strip at the right edge is explained.
 - Valine's 28% holds only for the three staggered positions. If the side chain may turn freely, valine equals alanine (31%). The set now says so.
+- 2026-12-28: redrawn with 110°, the Backbone Lab's model, so the page and the tool agree: 62 / 33 / 30%.
 
 ## Checked in sources opened today
 

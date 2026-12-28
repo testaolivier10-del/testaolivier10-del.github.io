@@ -1,0 +1,87 @@
+/* Resistance Lab (microbiology/assets/tools/resistance-lab.js). OWNED BY THIS TOOL ONLY.
+   One color per idea: green is ordinary cells, orange is cells that carry resistance, purple is the donor and its
+   plasmid and the drug in the broth, gray is the paper. */
+:root{--rl-sus:#15803D;--rl-res:#B4561A;--rl-don:#6B3FB5;--rl-paper:#FFFFFF;--rl-ink:#1F2A33;--rl-grid:#D3DEE6;}
+:root[data-theme="dark"]{--rl-sus:#6FDC98;--rl-res:#FFB071;--rl-don:#CDB4FF;--rl-paper:#1C2932;--rl-ink:#EAF1F5;--rl-grid:#3A4A56;}
+.rl-stage{display:flex;flex-direction:column;gap:8px;min-height:0;}
+.ls-root .rl-stage{flex:1;}
+.rl-stage [hidden]{display:none !important;}
+/* with motion off the site shortens every transition, so a new height would lag a frame */
+.rl-stage .rl-scene,.rl-stage .rl-svg{transition:none !important;}
+.rl-tabs .tk2-tab-n{display:none;}
+@media (min-width:641px){ .rl-tabs.is-big{justify-content:flex-start;} .rl-tabs.is-big .tk2-tab{flex:0 0 auto;min-width:150px;justify-content:center;padding:0 22px;} }
+.rl-scene{position:relative;flex:1 1 auto;min-height:300px;border-radius:18px;overflow:hidden;background:#EEF3F7;font-family:var(--font-ui);}
+:root[data-theme="dark"] .rl-scene{background:#22303C;}
+.rl-svg{position:absolute;left:0;top:0;display:block;touch-action:pan-y;}
+.rl-svg text{font-family:var(--font-ui);font-variant-numeric:tabular-nums;user-select:none;-webkit-user-select:none;}
+.rl-wall{fill:#E6EEF3;} :root[data-theme="dark"] .rl-wall{fill:#24323E;}
+.rl-b0{stop-color:#D9AC72;} .rl-b1{stop-color:#B98549;} :root[data-theme="dark"] .rl-b0{stop-color:#7A5A36;} :root[data-theme="dark"] .rl-b1{stop-color:#553C22;}
+.rl-paper{fill:var(--rl-paper);stroke:var(--rl-grid);}
+.rl-ring{fill:#2B3944;stroke:#8FA3B2;stroke-width:3;} :root[data-theme="dark"] .rl-ring{fill:#101A22;}
+/* the graph */
+.rl-gr{stroke:var(--rl-grid);stroke-width:1.2;fill:none;} .rl-axl{stroke:var(--rl-ink);stroke-width:2;fill:none;}
+.rl-tk{font-size:14px;font-weight:700;fill:var(--rl-ink);} .rl-tt{font-size:14px;font-weight:800;fill:var(--rl-ink);}
+.rl-sus{stroke:var(--rl-sus);stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.rl-res{stroke:var(--rl-res);stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+.rl-don{stroke:var(--rl-don);stroke-width:3;fill:none;stroke-dasharray:7 5;stroke-linecap:round;}
+.rl-dot{stroke:var(--rl-paper);stroke-width:2.5;} .rl-dot.rl-sus{fill:var(--rl-sus);} .rl-dot.rl-res{fill:var(--rl-res);} .rl-dot.rl-don{fill:var(--rl-don);stroke-dasharray:none;}
+.rl-dp{stroke:var(--rl-ink);stroke-width:1.5;stroke-dasharray:3 4;opacity:.5;fill:none;}
+.rl-dz{fill:#7C3AED;opacity:.12;} :root[data-theme="dark"] .rl-dz{fill:#B48CFF;opacity:.16;}
+.rl-dl{stroke:var(--rl-don);stroke-width:2.5;stroke-dasharray:6 5;fill:none;}
+.rl-fl{stroke:var(--rl-res);stroke-width:1.6;opacity:.55;fill:none;} .rl-fd{fill:var(--rl-res);stroke:var(--rl-paper);stroke-width:2;}
+.rl-en{font-size:14px;font-weight:800;fill:var(--rl-ink);} .rl-en.is-res{fill:var(--rl-res);} .rl-en.is-sus{fill:var(--rl-sus);} .rl-en.is-don,.rl-en.is-drug{fill:var(--rl-don);}
+.rl-br{stroke:var(--rl-don);stroke-width:3;stroke-dasharray:6 5;fill:none;}
+.rl-mark{fill:none;stroke:var(--rl-res);stroke-width:3;stroke-dasharray:6 6;}
+.rl-dna{fill:none;stroke:#3B4C5A;stroke-width:3;stroke-linecap:round;}
+.rl-bnd.is-both{fill:#15803D;opacity:.1;} .rl-bnd.is-res{fill:#B4561A;opacity:.12;} .rl-bnd.is-none{fill:#56626D;opacity:.1;}
+:root[data-theme="dark"] .rl-bnd.is-both{fill:#6FDC98;opacity:.14;} :root[data-theme="dark"] .rl-bnd.is-res{fill:#FFB071;opacity:.16;} :root[data-theme="dark"] .rl-bnd.is-none{fill:#B4C0CA;opacity:.12;}
+/* the drop under the microscope */
+.rl-field{position:absolute;border-radius:50%;overflow:hidden;pointer-events:none;}
+.rl-field canvas{position:absolute;left:0;top:0;width:100%;height:100%;}
+.rl-read{position:absolute;display:flex;flex-direction:column;gap:1px;min-width:166px;padding:8px 12px;border-radius:14px;box-sizing:border-box;background:var(--rl-paper);color:var(--rl-ink);box-shadow:0 3px 10px rgba(11,27,51,.2);font:700 13px/1.25 var(--font-ui);pointer-events:none;}
+.rl-read b{font-size:21px;font-weight:900;color:var(--rl-res);white-space:nowrap;font-variant-numeric:tabular-nums;}
+.rl-read i{font-style:normal;font-weight:800;margin-top:3px;padding-top:3px;border-top:1px solid var(--rl-grid);align-self:stretch;}
+.rl-read sup{line-height:0;font-size:.68em;}
+.rl-key{position:absolute;display:flex;flex-wrap:wrap;gap:4px 10px;max-width:200px;padding:3px 10px;border-radius:999px;background:var(--rl-paper);color:var(--rl-ink);font:800 13px/1.5 var(--font-ui);pointer-events:none;}
+.rl-key span::before{content:"";display:inline-block;width:14px;height:7px;border-radius:5px;margin-right:5px;vertical-align:1px;background:#4DB977;box-shadow:0 0 0 1px #125A31;}
+.rl-key .is-r::before{background:#F08A3C;box-shadow:0 0 0 1px #7E3A0E;} .rl-key .is-d::before{background:#9A6BE8;box-shadow:0 0 0 1px #4A2A80;}
+.rl-key .is-x::before{width:9px;height:9px;border-radius:50%;background:#7C3AED;box-shadow:none;}
+/* the drug's knobs */
+.rl-hd .tk2-dot{border-color:var(--rl-don) !important;color:var(--rl-don);} .rl-hd .tk2-ar{color:var(--rl-don);}
+/* settings */
+.rl-ctl{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;}
+.rl-seg{display:flex;align-items:center;gap:8px;font:800 14px var(--font-ui);color:var(--ink);}
+.rl-seg-b{display:inline-flex;gap:3px;padding:3px;border-radius:999px;background:#E4EAEE;}
+.rl-opt{min-height:38px;min-width:46px;padding:0 13px;border:0;border-radius:999px;background:transparent;color:#2B3944;font:850 14.5px var(--font-ui);white-space:nowrap;cursor:pointer;touch-action:manipulation;}
+.rl-opt:hover{background:#D3DCE2;} .rl-opt[aria-pressed="true"]{background:#2F4557;color:#fff;} .rl-opt:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+:root[data-theme="dark"] .rl-seg-b{background:#2B3944;} :root[data-theme="dark"] .rl-opt{color:#E4ECF1;} :root[data-theme="dark"] .rl-opt:hover{background:#3A4A56;} :root[data-theme="dark"] .rl-opt[aria-pressed="true"]{background:#DDE8EF;color:#14202A;}
+/* the cause line */
+.rl-stage .tk2-cause{flex:none;min-height:46px;box-sizing:border-box;font-variant-numeric:tabular-nums;}
+.tk2-cz.is-food{--cz:#FDEFCF;--cz-ink:#7A4600;} .tk2-cz.is-cell{--cz:#DDF3E4;--cz-ink:#0F5E2C;} .tk2-cz.is-drug{--cz:#ECE4FE;--cz-ink:#5B21B6;} .tk2-cz.is-ink{--cz:#FBEADF;--cz-ink:#8A3B0C;}
+:root[data-theme="dark"] .rl-stage .is-food{--cz:rgba(242,170,48,.16);--cz-ink:#F7CF86;} :root[data-theme="dark"] .rl-stage .is-cell{--cz:rgba(111,220,152,.14);--cz-ink:#93E8B3;}
+:root[data-theme="dark"] .rl-stage .is-drug{--cz:rgba(180,140,255,.18);--cz-ink:#D8C5FF;} :root[data-theme="dark"] .rl-stage .is-ink{--cz:rgba(255,160,100,.16);--cz-ink:#FFC79B;}
+/* Test yourself */
+.rl-q,.rl-form,.rl-msg,.rl-act{display:flex;flex-direction:column;gap:12px;}
+.rl-msg:empty,.rl-act:empty,.rl-sol:empty{display:none;}
+.rl-in{display:flex;align-items:center;gap:10px;font:750 15px var(--font-ui);color:var(--ink);}
+.rl-in input{flex:0 1 190px;min-width:0;width:100%;min-height:46px;box-sizing:border-box;padding:6px 12px;border:2px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);font:800 18px var(--font-ui);}
+.rl-in input:focus-visible{outline:3px solid var(--cink);outline-offset:1px;} .rl-in input.is-no{border-color:var(--bad);} .rl-in input.is-ok{border-color:var(--good);}
+.rl-check{align-self:flex-start;min-width:130px;} .rl-opts{display:flex;flex-direction:column;gap:8px;}
+.rl-ch{min-height:48px;padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink);font:750 15px/1.35 var(--font-ui);text-align:left;cursor:pointer;touch-action:manipulation;}
+.rl-ch:hover:not(:disabled){border-color:var(--cink);} .rl-ch:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.rl-ch.is-no{border-color:var(--bad);text-decoration:line-through;text-decoration-thickness:1px;opacity:.75;} .rl-ch.is-ok{border-color:var(--good);box-shadow:inset 0 0 0 1px var(--good);} .rl-ch:disabled{cursor:default;} .rl-done .rl-ch.is-out{display:none;}
+.rl-msg .tk2-ok-t{margin:0;} .rl-sol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px;font:600 14.5px/1.45 var(--font-ui);color:var(--ink);}
+.rl-act .tk2-btn{align-self:stretch;} .rl-tally{margin:0;font:700 13.5px var(--font-ui);color:var(--muted);text-align:center;}
+.rl-ref p{margin:8px 0 10px;} .rl-ref h3{margin:16px 0 8px;} .rl-ref sup{line-height:0;font-size:.7em;}
+@media (min-width:1000px){ .ls-root .rl-scene{min-height:440px;} }
+.rl-scene.is-narrow{border-radius:14px;}
+.is-narrow .rl-tk,.is-narrow .rl-tt,.is-narrow .rl-en{font-size:13px;}
+.is-narrow .rl-read{min-width:0;width:140px;padding:7px 7px;font-size:12.5px;} .is-narrow .rl-read b{font-size:17px;}
+.is-tiny .rl-read{width:112px;padding:7px 4px;} .is-tiny .rl-read b{font-size:15px;}
+/* one row above the drop at narrow widths, as the Growth Curve Lab's key is one row */
+.is-narrow .rl-key{gap:3px 7px;max-width:none;flex-wrap:nowrap;white-space:nowrap;padding:2px 8px;font-size:12px;}
+.is-tiny .rl-key{gap:2px 5px;padding:2px 6px;font-size:11px;}
+.is-tiny .rl-key span::before{width:11px;margin-right:4px;}
+@media (max-width:640px){ .rl-stage .tk2-cause{min-height:78px;} .rl-seg{flex:1 1 100%;justify-content:space-between;} .rl-opt{min-height:42px;padding:0 11px;} }
+/* a phone on its side: the dock goes under the stage instead of beside it */
+@media (max-width:999.98px) and (max-height:540px) and (orientation:landscape){ .ls-root.tk2 .ls-main{display:flex;flex-direction:column;} .ls-root.tk2 .ls-dock{height:auto;} }
