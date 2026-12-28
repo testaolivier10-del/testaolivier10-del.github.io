@@ -49,3 +49,8 @@
   AgIO3, La(IO3)3 and PbCO3, Kb of morpholine, and the lime data in `free-energy-temperature`.
 - Tables disagree on several constants (H2SO3, HClO, PbI2, SrF2). Pick one source for the whole course if you want keys and tables to match exactly.
 - No item was solved independently by a second reader. One wrong key turned up on reading back, so a cold solve is worth the time.
+
+## General Chemistry: chapters 19 to 22 (2026-12-28)
+- Nuclear masses (Ni-62, Kr-92, Ba-141, H-3, He-3) and the curve of binding energies were typed from memory. Check them against AME2020.
+- Electrochemistry potentials for vanadium, palladium, indium and gallium are from memory; the rest come from a CRC style table.
+- Coordination chemistry: the splitting for [Co(NH3)6]2+, the pairing energy of iron(II) and the EDTA constants are from memory.
