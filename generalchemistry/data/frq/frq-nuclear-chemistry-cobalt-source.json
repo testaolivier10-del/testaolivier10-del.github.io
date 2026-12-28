@@ -89,47 +89,70 @@
   {
    "label": "c",
    "points": 2,
-   "prompt": "The source has to be replaced when its activity falls to 40.0% of the starting value. After how many years is that?",
+   "prompt": "When the source was new, a pallet of syringes needed 20.0 minutes in front of it. How many minutes does a pallet need 3.00 years later to get the same number of gamma rays?",
    "rubric": [
     {
-     "point": "Uses ln(1/0.400) = <i>kt</i> with <i>k</i> = 0.693/5.27 = 0.1315 per year.",
+     "point": "The activity has fallen to (1/2)<sup>3.00/5.27</sup> = 0.674 of the starting value.",
      "accept": [
-      "a correct first order setup"
+      "0.67 of the first activity"
      ]
     },
     {
-     "point": "6.97 years",
+     "point": "20.0/0.674 = 29.7 minutes, longer because fewer gamma rays come each second",
      "accept": [
-      "7.0 years"
+      "29.7 minutes",
+      "30 minutes"
      ]
     }
    ],
-   "sample": "$k = \\frac{0.693}{5.27} = 0.1315\\ \\text{per year}$. $t = \\frac{\\ln(1/0.400)}{0.1315} = \\frac{0.916}{0.1315} = 6.97\\ \\text{years}$, a bit more than one half-life.",
+   "sample": "Fraction left: $0.5^{3.00/5.27} = 0.674$. The same number of gamma rays now takes $\\frac{20.0}{0.674} = 29.7\\ \\text{minutes}$.",
    "check": {
     "type": "numeric",
     "numeric": {
      "from": {
-      "fn": "age",
+      "fn": "div",
       "args": [
-       1,
-       0.4,
-       5.27
+       20,
+       {
+        "fn": "pow",
+        "args": [
+         0.5,
+         {
+          "fn": "div",
+          "args": [
+           3,
+           5.27
+          ]
+         }
+        ]
+       }
       ]
      },
      "prob": false,
-     "unit": "years",
+     "unit": "min",
      "rel": 0.02,
      "mistakes": [
       {
        "from": {
-        "fn": "age",
+        "fn": "mul",
         "args": [
-         1,
-         0.6,
-         5.27
+         20,
+         {
+          "fn": "pow",
+          "args": [
+           0.5,
+           {
+            "fn": "div",
+            "args": [
+             3,
+             5.27
+            ]
+           }
+          ]
+         }
         ]
        },
-       "why": "40.0% is what is left, not what has decayed."
+       "why": "A weaker source needs more time, so divide by the fraction."
       }
      ]
     }
