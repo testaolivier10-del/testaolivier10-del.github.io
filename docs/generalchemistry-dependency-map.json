@@ -3749,6 +3749,60 @@
    "dependsOn": [
     "electron-configuration"
    ]
+  },
+  {
+   "id": "coulombs-law",
+   "term": "Coulomb's law",
+   "aliases": [
+    "Coulomb’s law"
+   ],
+   "taughtIn": "effective-nuclear-charge",
+   "dependsOn": []
+  },
+  {
+   "id": "shielding",
+   "term": "shielding",
+   "aliases": [
+    "shielded",
+    "screening"
+   ],
+   "taughtIn": "effective-nuclear-charge",
+   "dependsOn": [
+    "core-electron",
+    "coulombs-law"
+   ]
+  },
+  {
+   "id": "effective-nuclear-charge",
+   "term": "effective nuclear charge",
+   "aliases": [],
+   "taughtIn": "effective-nuclear-charge",
+   "dependsOn": [
+    "shielding"
+   ]
+  },
+  {
+   "id": "penetration",
+   "term": "penetration",
+   "aliases": [
+    "penetrates"
+   ],
+   "taughtIn": "effective-nuclear-charge",
+   "dependsOn": [
+    "shielding",
+    "orbital-node"
+   ]
+  },
+  {
+   "id": "slaters-rules",
+   "term": "Slater's rules",
+   "aliases": [
+    "Slater’s rules"
+   ],
+   "taughtIn": "effective-nuclear-charge",
+   "dependsOn": [
+    "effective-nuclear-charge"
+   ]
   }
  ],
  "circularDependencies": []

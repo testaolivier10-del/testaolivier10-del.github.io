@@ -1,0 +1,72 @@
+{
+ "topic": "percent-composition",
+ "hook": "A tablet label says \"ferrous sulfate 325 mg (65 mg iron)\". Both numbers are true. The rest of the tablet is sulfur, oxygen and water. If you confuse the two numbers, the dose is off five times.",
+ "prereq": [
+  {
+   "q": "What is the molar mass of SO<sub>2</sub>? (S 32.06, O 15.999)",
+   "options": [
+    "64.06 g/mol",
+    "48.06 g/mol",
+    "32.06 g/mol"
+   ],
+   "correct": 0,
+   "why": "32.06 + 2(15.999) = 64.06.",
+   "review": "mole-molar-mass"
+  },
+  {
+   "q": "Why does each pure sample of a compound have the same percent of each element?",
+   "options": [
+    "Its atoms are joined in a fixed ratio",
+    "Its atoms all have the same mass",
+    "Its samples are all the same size"
+   ],
+   "correct": 0,
+   "why": "This is the law of definite proportions.",
+   "review": "atomic-theory-experiments"
+  }
+ ],
+ "figure": {
+  "figure": "percent-composition-water",
+  "caption": "Hydrogen wins by count. Oxygen wins by mass."
+ },
+ "chain": [
+  {
+   "cause": "A formula fixes the ratio of atoms",
+   "effect": "it also fixes the ratio of masses"
+  },
+  {
+   "cause": "Divide the mass of one element by the molar mass",
+   "effect": "you get its share, the same in every sample"
+  },
+  {
+   "cause": "Multiply a sample by that share",
+   "effect": "you get the grams of the element in it"
+  },
+  {
+   "cause": "A measured percent does not match the formula",
+   "effect": "the sample is impure or is another compound"
+  }
+ ],
+ "ideas": [
+  "Mass percent = (atoms of the element × its atomic mass) / molar mass × 100%.",
+  "Compound to element: multiply by the mass fraction. Element to compound: divide by it.",
+  "For a hydrate, count the water in the total.",
+  "Check: the percents add up to 100.",
+  "Two compounds with the same ratio of atoms have the same percents."
+ ],
+ "misconception": {
+  "wrong": "H<sub>2</sub>O is two thirds hydrogen, so 9 g of water contains 6 g of hydrogen.",
+  "right": "Two thirds of the <i>atoms</i> are hydrogen, but they are light. By mass, water is 11.2% hydrogen, so 9 g holds 1.0 g."
+ },
+ "check": [
+  "gch-percent-composition-1",
+  "gch-percent-composition-2",
+  "gch-percent-composition-3",
+  "gch-percent-composition-4",
+  "gch-percent-composition-8",
+  "gch-percent-composition-9",
+  "gch-percent-composition-12",
+  "gch-percent-composition-13"
+ ],
+ "summary": "Percent composition gives each element's share of the mass of a compound. Find it from the formula: mass of the element in one mole over the molar mass. Use it as a conversion factor between the mass of a compound and the mass of an element in it. Compare measured and expected percents to judge purity."
+}

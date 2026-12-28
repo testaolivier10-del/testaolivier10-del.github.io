@@ -1,0 +1,857 @@
+{
+ "stimuli": {
+  "percent-composition-s1": {
+   "kind": "quantitative",
+   "title": "Three iron supplements",
+   "text": "Tablets for people low in iron contain different iron compounds. The label may give the mass of the compound or the mass of iron.",
+   "invented": true,
+   "table": {
+    "caption": "Three tablets (invented data for practice)",
+    "cols": [
+     "Compound",
+     "Formula",
+     "Compound in one tablet (mg)"
+    ],
+    "rows": [
+     [
+      "Iron(II) sulfate heptahydrate",
+      "FeSO<sub>4</sub>·7H<sub>2</sub>O",
+      "325"
+     ],
+     [
+      "Iron(II) fumarate",
+      "FeC<sub>4</sub>H<sub>2</sub>O<sub>4</sub>",
+      "200."
+     ],
+     [
+      "Iron(II) gluconate",
+      "FeC<sub>12</sub>H<sub>22</sub>O<sub>14</sub>",
+      "325"
+     ]
+    ]
+   }
+  },
+  "percent-composition-s2": {
+   "kind": "quantitative",
+   "title": "Copper from the ground",
+   "text": "A copper ore is rock mixed with a mineral of formula CuFeS<sub>2</sub>. The mineral is the one part of the ore that contains copper.",
+   "invented": true,
+   "table": {
+    "caption": "One day at a mine (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Ore dug up in one day",
+      "40,000 metric tons"
+     ],
+     [
+      "Copper in the ore",
+      "0.62% by mass"
+     ],
+     [
+      "Copper recovered at the plant",
+      "90.% of the copper in the ore"
+     ]
+    ]
+   }
+  },
+  "percent-composition-s3": {
+   "kind": "quantitative",
+   "title": "Fluoride in toothpaste",
+   "text": "Three compounds supply fluoride. Makers choose the amount of compound so that each paste holds the same mass of fluorine.",
+   "source": "Calculated from IUPAC atomic masses",
+   "table": {
+    "caption": "Three sources of fluoride",
+    "cols": [
+     "Compound",
+     "Formula",
+     "Fluorine (% by mass)"
+    ],
+    "rows": [
+     [
+      "Sodium fluoride",
+      "NaF",
+      "45.2"
+     ],
+     [
+      "Tin(II) fluoride",
+      "SnF<sub>2</sub>",
+      "?"
+     ],
+     [
+      "Sodium monofluorophosphate",
+      "Na<sub>2</sub>PO<sub>3</sub>F",
+      "13.2"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-percent-composition-1",
+   "unit": "moles-composition",
+   "topic": "percent-composition",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "The mass percent of sulfur in SO<sub>2</sub> is 50.0%. What does that mean?",
+   "options": [
+    "Half of the atoms in the molecule are sulfur",
+    "The sample has a mass of 50.0 g",
+    "Half of the mass of any sample is sulfur",
+    "Half of the volume of the gas is sulfur"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A sulfur atom happens to weigh almost exactly as much as two oxygen atoms.",
+    "options": [
+     "One atom in three is sulfur. Mass percent counts mass, not atoms.",
+     "A percent holds for a sample of any size.",
+     "Right: 32.06 g of the 64.06 g in each mole.",
+     "Volume plays no part in it."
+    ]
+   }
+  },
+  {
+   "id": "gch-percent-composition-2",
+   "unit": "moles-composition",
+   "topic": "percent-composition",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the mass percent of iron in iron(II) fumarate?",
+   "stimulus": "percent-composition-s1",
+   "why": {
+    "correct": "Molar mass: $55.845 + 4(12.011) + 2(1.008) + 4(15.999) = 169.90$ g/mol. Iron: $\\frac{55.845}{169.90} \\times 100\\% = 32.9\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "massPct",
+     "args": [
+      "Fe",
+      "FeC4H2O4"
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        1,
+        11
+       ]
+      },
+      "why": "One atom in 11 is iron, but percent composition goes by mass."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-percent-composition-3",
+   "unit": "moles-composition",
+   "topic": "percent-composition",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many milligrams of iron are in one tablet of the sulfate?",
+   "stimulus": "percent-composition-s1",
+   "why": {
+    "correct": "Include the water: $M = 151.90 + 7(18.015) = 278.01$ g/mol. Iron is $\\frac{55.845}{278.01} = 20.09\\%$ of the mass. $0.2009 \\times 325\\ \\text{mg} = 65.3$ mg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      325,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "massPct",
+         "args": [
+          "Fe",
+          "FeSO4.7H2O"
+         ]
+        },
+        100
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "tol": 1,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        325,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "massPct",
+           "args": [
+            "Fe",
+            "FeSO4"
+           ]
+          },
+          100
+         ]
+        }
+       ]
+      },
+      "why": "You left out the seven water molecules. They are part of the mass of the tablet."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-percent-composition-4",
+   "unit": "moles-composition",
+   "topic": "percent-composition",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which tablet gives the most iron, and why?",
+   "stimulus": "percent-composition-s1",
+   "options": [
+    "The fumarate, because iron is the largest share of its mass",
+    "The sulfate, because its tablet is the heaviest of the three",
+    "The gluconate, because it has the most atoms in its formula",
+    "The three are equal, because each formula has one iron atom"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The mass of the compound says little about the mass of the element you want.",
+    "options": [
+     "Right: about 66 mg from only 200 mg of compound, just ahead of 65 mg from the sulfate.",
+     "It ties with the gluconate for mass. What counts is mass times iron percent.",
+     "More other atoms means a smaller share of iron, 12.5%, or about 41 mg.",
+     "One iron atom is a larger share of a lighter formula unit."
+    ]
+   }
+  },
+  {
+   "id": "gch-percent-composition-5",
+   "unit": "moles-composition",
+   "topic": "percent-composition",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the mass percent of copper in pure CuFeS<sub>2</sub>?",
+   "stimulus": "percent-composition-s2",
+   "why": {
+    "correct": "$M = 63.546 + 55.845 + 2(32.06) = 183.51$ g/mol, and $\\frac{63.546}{183.51} \\times 100\\% = 34.6\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "massPct",
+     "args": [
+      "Cu",
+      "CuFeS2"
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "One atom in four is copper. Use masses instead."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-percent-composition-6",
+   "unit": "moles-composition",
+   "topic": "percent-composition",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What percent of the ore, by mass, is the mineral?",
+   "stimulus": "percent-composition-s2",
+   "why": {
+    "correct": "Take 100 g of ore. It holds 0.62 g of copper, and the mineral is 34.6% copper: $\\frac{0.62\\ \\text{g}}{0.3463} = 1.8$ g of mineral. So the ore is 1.8% mineral."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.62,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "massPct",
+         "args": [
+          "Cu",
+          "CuFeS2"
+         ]
+        },
+        100
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.62,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "massPct",
+           "args": [
+            "Cu",
+            "CuFeS2"
+           ]
+          },
+          100
+         ]
+        }
+       ]
+      },
+      "why": "The mineral contains more than its copper, so its share must be larger than 0.62%. Divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-percent-composition-7",
+   "unit": "moles-composition",
+   "topic": "percent-composition",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many metric tons of copper does the plant recover in a day?",
+   "stimulus": "percent-composition-s2",
+   "why": {
+    "correct": "$40{,}000\\ \\text{t} \\times 0.0062 \\times 0.90 = 220$ t"
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      40000,
+      0.0062,
+      0.9
+     ]
+    },
+    "prob": false,
+    "unit": "t",
+    "units": [
+     "tons",
+     "metric tons",
+     "tonnes"
+    ],
+    "rel": 0.03,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        40000,
+        0.0062
+       ]
+      },
+      "why": "That is all the copper in the ore. The plant recovers 90.% of it."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        40000,
+        0.62,
+        0.9
+       ]
+      },
+      "why": "0.62% is 0.0062 as a decimal."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-percent-composition-8",
+   "unit": "moles-composition",
+   "topic": "percent-composition",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the mass percent of fluorine in SnF<sub>2</sub>?",
+   "stimulus": "percent-composition-s3",
+   "why": {
+    "correct": "$\\frac{2(18.998)}{118.71 + 2(18.998)} \\times 100\\% = \\frac{37.996}{156.71} \\times 100\\% = 24.2\\%$"
+   },
+   "numeric": {
+    "from": {
+     "fn": "massPct",
+     "args": [
+      "F",
+      "SnF2"
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        18.998,
+        156.706
+       ]
+      },
+      "why": "There are two fluorine atoms in the formula."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-percent-composition-9",
+   "unit": "moles-composition",
+   "topic": "percent-composition",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A 100. g tube must contain 0.145 g of fluorine. How many grams of Na<sub>2</sub>PO<sub>3</sub>F does it need?",
+   "stimulus": "percent-composition-s3",
+   "why": {
+    "correct": "$0.145\\ \\text{g F} \\times \\frac{100\\ \\text{g compound}}{13.2\\ \\text{g F}} = 1.10$ g of compound"
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.145,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "massPct",
+         "args": [
+          "F",
+          "Na2PO3F"
+         ]
+        },
+        100
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.145,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "massPct",
+           "args": [
+            "F",
+            "Na2PO3F"
+           ]
+          },
+          100
+         ]
+        }
+       ]
+      },
+      "why": "The compound must weigh more than the fluorine in it. Divide by the mass fraction."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-percent-composition-10",
+   "unit": "moles-composition",
+   "topic": "percent-composition",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A paste is made with the same mass of NaF in place of Na<sub>2</sub>PO<sub>3</sub>F. What happens to the fluorine content?",
+   "stimulus": "percent-composition-s3",
+   "options": [
+    "It stays the same, since each formula has one fluorine atom",
+    "It falls to about one third",
+    "It rises by about 32 percentage points of the paste",
+    "It becomes about 3.4 times larger"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Swapping compounds gram for gram changes the dose. That is why labels state the fluoride itself.",
+    "options": [
+     "The masses are equal, not the moles. NaF has far more formula units in a gram.",
+     "NaF is richer in fluorine, not poorer.",
+     "The compound itself differs by 32 points. The compound is a small part of the paste.",
+     "Right: 45.2 / 13.2 = 3.4."
+    ]
+   }
+  },
+  {
+   "id": "gch-percent-composition-11",
+   "unit": "moles-composition",
+   "topic": "percent-composition",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the mass of washing soda, Na<sub>2</sub>CO<sub>3</sub>·10H<sub>2</sub>O, is water?",
+   "why": {
+    "correct": "Water: $10(18.015) = 180.15$ g. Whole formula: $105.99 + 180.15 = 286.14$ g. So $\\frac{180.15}{286.14} \\times 100\\% = 63.0\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        10,
+        {
+         "fn": "molarMass",
+         "args": [
+          "H2O"
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "molarMass",
+       "args": [
+        "Na2CO3.10H2O"
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "molarMass",
+         "args": [
+          "H2O"
+         ]
+        },
+        {
+         "fn": "molarMass",
+         "args": [
+          "Na2CO3.10H2O"
+         ]
+        }
+       ]
+      },
+      "why": "There are ten water molecules in each formula unit."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        180.15,
+        105.988
+       ]
+      },
+      "why": "Divide by the mass of the whole hydrate, water included."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-percent-composition-12",
+   "unit": "moles-composition",
+   "topic": "percent-composition",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the mass percent of nitrogen in ammonium nitrate, NH<sub>4</sub>NO<sub>3</sub> (80.04 g/mol), using 14.007 g/mol for N. Then give the number in percent.",
+   "why": {
+    "correct": "Two nitrogen atoms, one in each ion: $\\frac{2(14.007)}{80.04} \\times 100\\% = 35.0\\%$"
+   },
+   "setup": {
+    "answer": "2 * 14.007 / 80.04 * 100",
+    "mistakes": [
+     {
+      "expr": "14.007 / 80.04 * 100",
+      "why": "Nitrogen appears in both ions, so count two atoms."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "massPct",
+      "args": [
+       "N",
+       "NH4NO3"
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.3
+    }
+   }
+  },
+  {
+   "id": "gch-percent-composition-13",
+   "unit": "moles-composition",
+   "topic": "percent-composition",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Acetaldehyde, C<sub>2</sub>H<sub>4</sub>O, helps give ripe fruit its smell. Butanoic acid, C<sub>4</sub>H<sub>8</sub>O<sub>2</sub>, gives rancid butter its smell. How do their mass percents of carbon compare?",
+   "options": [
+    "Butanoic acid is higher, because it has twice as many carbon atoms",
+    "They are equal, because the atoms are in the same ratio",
+    "Acetaldehyde is higher, because its molecule is smaller",
+    "Nobody can tell without a sample of each"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Percent composition depends on the ratio of the atoms. It cannot tell these two apart.",
+    "options": [
+     "It also has twice as much of the other two elements.",
+     "Right: both are 2 C to 4 H to 1 O, which gives 54.5% carbon.",
+     "Size does not matter if the ratio is the same.",
+     "The formulas are enough."
+    ]
+   }
+  },
+  {
+   "id": "gch-percent-composition-14",
+   "unit": "moles-composition",
+   "topic": "percent-composition",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A 2.00 g piece of zinc ore contains 1.15 g of zinc. All of the zinc is in ZnS. What percent of the ore, by mass, is ZnS?",
+   "why": {
+    "correct": "ZnS is $\\frac{65.38}{97.44} = 67.1\\%$ zinc. So the piece holds $\\frac{1.15\\ \\text{g}}{0.671} = 1.714$ g of ZnS, and $\\frac{1.714}{2.00} \\times 100\\% = 85.7\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1.15,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "massPct",
+           "args": [
+            "Zn",
+            "ZnS"
+           ]
+          },
+          100
+         ]
+        }
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        1.15,
+        2
+       ]
+      },
+      "why": "That is the percent of zinc in the ore. Turn zinc into ZnS first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-percent-composition-15",
+   "unit": "moles-composition",
+   "topic": "percent-composition",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The mineral in bone is close to Ca<sub>5</sub>(PO<sub>4</sub>)<sub>3</sub>OH (502.3 g/mol). A skeleton holds about 2.6 kg of it. How many kilograms of calcium is that?",
+   "why": {
+    "correct": "Calcium: $\\frac{5(40.078)}{502.3} = 0.399$ of the mass. $0.399 \\times 2.6\\ \\text{kg} = 1.0$ kg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2.6,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "massPct",
+         "args": [
+          "Ca",
+          "Ca5(PO4)3OH"
+         ]
+        },
+        100
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "tol": 0.05,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2.6,
+        {
+         "fn": "div",
+         "args": [
+          40.078,
+          502.3
+         ]
+        }
+       ]
+      },
+      "why": "There are five calcium atoms in the formula."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-percent-composition-16",
+   "unit": "moles-composition",
+   "topic": "percent-composition",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A white powder labeled KCl (47.6% Cl by mass) is found to be 50.3% Cl. Which mixture could explain this? Select all that apply.",
+   "options": [
+    "KCl with some NaCl, which is 60.7% Cl",
+    "KCl with some sugar, which has no chlorine",
+    "KCl with some KBr, which has no chlorine",
+    "KCl that is damp with water"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "The percent of a mixture lies between the percents of its parts. To go above 47.6%, some part must be higher.",
+    "options": [
+     "Possible: adding something richer in chlorine raises the percent.",
+     "This would lower the percent.",
+     "This would lower the percent.",
+     "Water has no chlorine, so the percent would fall."
+    ]
+   }
+  },
+  {
+   "id": "gch-percent-composition-17",
+   "unit": "moles-composition",
+   "topic": "percent-composition",
+   "type": "specific",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Sort out the two kinds of percent for methane, CH<sub>4</sub>.",
+   "why": {
+    "correct": "12.011 / 16.043 = 74.9%."
+   },
+   "specific": {
+    "frame": "By number of atoms, carbon is ___ of the molecule. By mass, carbon is ___. The two differ because a carbon atom is about ___ times as heavy as a hydrogen atom.",
+    "slots": {
+     "a": {
+      "label": "By atoms",
+      "options": [
+       "20%",
+       "25%",
+       "75%"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "There is one carbon atom among five atoms, not four.",
+       "2": "That is close to the share by mass."
+      }
+     },
+     "b": {
+      "label": "By mass",
+      "options": [
+       "75%",
+       "20%",
+       "92%"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the share of atoms.",
+       "2": "That treats the molecule as CH. Four hydrogen atoms weigh 4.03 u."
+      }
+     },
+     "c": {
+      "label": "Times",
+      "options": [
+       "12",
+       "4",
+       "6"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "4 is the number of hydrogen atoms.",
+       "2": "6 is the atomic number of carbon."
+      }
+     }
+    },
+    "model": "By number of atoms, carbon is 20% of the molecule. By mass, carbon is 75%. The two differ because a carbon atom is about 12 times as heavy as a hydrogen atom."
+   }
+  }
+ ]
+}
