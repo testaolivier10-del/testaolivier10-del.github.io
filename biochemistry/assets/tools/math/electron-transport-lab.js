@@ -237,7 +237,7 @@
     if(fuel === 'nadh'){ var succ = clone(st); succ.fuel = 'succinate'; rows.push(['O₂ use with succinate instead', fmtPair(steady(succ).o2) + ' nmol/min']); }
     var how = pick(r, [
       'One thing was added to mitochondria that were using ' + FUEL[fuel].long + ' with ADP. What was it?',
-      'A chamber of mitochondria on ' + FUEL[fuel].long + ', with ADP, was given one unlabelled compound. Which was it?',
+      'A chamber of mitochondria on ' + FUEL[fuel].long + ', with ADP, was given one unlabeled compound. Which was it?',
       'These readings were taken after one compound was added to mitochondria on ' + FUEL[fuel].long + ' with ADP. Which compound?'
     ]);
     return { ask: 'poison', text: how,
