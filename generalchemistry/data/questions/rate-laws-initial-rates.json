@@ -1,0 +1,748 @@
+{
+ "stimuli": {
+  "rate-laws-initial-rates-s1": {
+   "kind": "quantitative",
+   "title": "Rust from mine water",
+   "text": "Water draining from old coal mines carries dissolved Fe<sup>2+</sup>. Oxygen from the air turns it into Fe<sup>3+</sup>, which settles as orange mud. A team measures the initial rate at 20 °C in four tanks.",
+   "invented": true,
+   "table": {
+    "caption": "Four trials at 20 °C (invented data for practice)",
+    "cols": [
+     "Trial",
+     "[Fe<sup>2+</sup>] (M)",
+     "O<sub>2</sub> pressure (atm)",
+     "[OH<sup>−</sup>] (M)",
+     "Initial rate (M/min)"
+    ],
+    "rows": [
+     [
+      "1",
+      "1.0 × 10<sup>−4</sup>",
+      "0.20",
+      "1.0 × 10<sup>−7</sup>",
+      "1.6 × 10<sup>−5</sup>"
+     ],
+     [
+      "2",
+      "2.0 × 10<sup>−4</sup>",
+      "0.20",
+      "1.0 × 10<sup>−7</sup>",
+      "3.2 × 10<sup>−5</sup>"
+     ],
+     [
+      "3",
+      "1.0 × 10<sup>−4</sup>",
+      "0.10",
+      "1.0 × 10<sup>−7</sup>",
+      "8.0 × 10<sup>−6</sup>"
+     ],
+     [
+      "4",
+      "1.0 × 10<sup>−4</sup>",
+      "0.20",
+      "3.0 × 10<sup>−7</sup>",
+      "1.4 × 10<sup>−4</sup>"
+     ]
+    ]
+   }
+  },
+  "rate-laws-initial-rates-s2": {
+   "kind": "quantitative",
+   "title": "Bleach and iodide",
+   "text": "Bleach reacts with iodide in basic solution: OCl<sup>−</sup>(aq) + I<sup>−</sup>(aq) → OI<sup>−</sup>(aq) + Cl<sup>−</sup>(aq).",
+   "invented": true,
+   "table": {
+    "caption": "Bleach and iodide at 25 °C (invented data for practice)",
+    "cols": [
+     "Trial",
+     "[OCl<sup>−</sup>] (M)",
+     "[I<sup>−</sup>] (M)",
+     "[OH<sup>−</sup>] (M)",
+     "Initial rate (M/s)"
+    ],
+    "rows": [
+     [
+      "1",
+      "0.0024",
+      "0.0030",
+      "0.80",
+      "5.4 × 10<sup>−4</sup>"
+     ],
+     [
+      "2",
+      "0.0024",
+      "0.0060",
+      "0.80",
+      "1.08 × 10<sup>−3</sup>"
+     ],
+     [
+      "3",
+      "0.0036",
+      "0.0030",
+      "0.80",
+      "8.1 × 10<sup>−4</sup>"
+     ],
+     [
+      "4",
+      "0.0024",
+      "0.0030",
+      "0.40",
+      "1.08 × 10<sup>−3</sup>"
+     ]
+    ]
+   }
+  },
+  "rate-laws-initial-rates-s3": {
+   "kind": "quantitative",
+   "title": "Trials that change two things",
+   "text": "A gas phase reaction of X and Y was measured by a student who was in a hurry. Only the first two trials keep one concentration fixed.",
+   "invented": true,
+   "table": {
+    "caption": "Three trials (invented data for practice)",
+    "cols": [
+     "Trial",
+     "[X] (M)",
+     "[Y] (M)",
+     "Initial rate (M/s)"
+    ],
+    "rows": [
+     [
+      "1",
+      "0.040",
+      "0.020",
+      "2.40 × 10<sup>−5</sup>"
+     ],
+     [
+      "2",
+      "0.160",
+      "0.020",
+      "4.80 × 10<sup>−5</sup>"
+     ],
+     [
+      "3",
+      "0.160",
+      "0.060",
+      "1.44 × 10<sup>−4</sup>"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-rate-laws-initial-rates-1",
+   "unit": "kinetics",
+   "topic": "rate-laws-initial-rates",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Where do the powers in a rate law come from?",
+   "options": [
+    "From experiments that measure rates",
+    "From the molar masses of the reactants",
+    "From the charges on the reacting ions",
+    "From the coefficients of the balanced equation"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A rate law has to be measured.",
+    "options": [
+     "Right: the equation shows what reacts, not how.",
+     "Mass has no part in a rate law.",
+     "Charges can affect <i>k</i>, but not in a way that gives the powers.",
+     "They may match by chance, but they do not have to."
+    ]
+   }
+  },
+  {
+   "id": "gch-rate-laws-initial-rates-2",
+   "unit": "kinetics",
+   "topic": "rate-laws-initial-rates",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the order in OH<sup>−</sup>?",
+   "stimulus": "rate-laws-initial-rates-s1",
+   "why": {
+    "correct": "Compare trials 4 and 1. [OH<sup>−</sup>] is 3.0 times as large and the rate is $\\frac{1.4 \\times 10^{-4}}{1.6 \\times 10^{-5}} = 8.75$ times as large, close to 9. $(3.0)^{2} = 9$, so the order is 2."
+   },
+   "numeric": {
+    "from": {
+     "fn": "round",
+     "args": [
+      {
+       "fn": "order",
+       "args": [
+        9,
+        3
+       ]
+      },
+      0
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "That is how much the rate grows. The order is the power of 3 that gives 9."
+     },
+     {
+      "value": 3,
+      "why": "That is how much the concentration grows."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-rate-laws-initial-rates-3",
+   "unit": "kinetics",
+   "topic": "rate-laws-initial-rates",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the rate law.",
+   "stimulus": "rate-laws-initial-rates-s1",
+   "why": {
+    "correct": "Trials 1 and 2 change only Fe<sup>2+</sup>. Trials 1 and 3 change only O<sub>2</sub>."
+   },
+   "specific": {
+    "frame": "rate = <i>k</i> [Fe<sup>2+</sup>]^___ (O<sub>2</sub> pressure)^___ [OH<sup>−</sup>]^2",
+    "slots": {
+     "a": {
+      "label": "Power of Fe(II)",
+      "options": [
+       "1",
+       "2",
+       "0"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "From trial 1 to 2 the concentration doubles and the rate doubles too.",
+       "2": "The rate does change when Fe<sup>2+</sup> changes."
+      }
+     },
+     "b": {
+      "label": "Power of oxygen",
+      "options": [
+       "1",
+       "2",
+       "1/2"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Half the pressure would then give a quarter of the rate.",
+       "2": "Half the pressure gives half the rate, so the power is 1."
+      }
+     }
+    },
+    "model": "rate = <i>k</i> [Fe<sup>2+</sup>] (O<sub>2</sub> pressure) [OH<sup>−</sup>]<sup>2</sup>"
+   }
+  },
+  {
+   "id": "gch-rate-laws-initial-rates-4",
+   "unit": "kinetics",
+   "topic": "rate-laws-initial-rates",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "What is the value of <i>k</i>, in the units that go with the table: M<sup>−2</sup> atm<sup>−1</sup> min<sup>−1</sup>?",
+   "stimulus": "rate-laws-initial-rates-s1",
+   "why": {
+    "correct": "From trial 1: $k = \\frac{1.6 \\times 10^{-5}}{1.0 \\times 10^{-4} \\times 0.20 \\times (1.0 \\times 10^{-7})^{2}} = 8.0 \\times 10^{13}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1.6e-05,
+      {
+       "fn": "mul",
+       "args": [
+        0.0001,
+        0.2,
+        {
+         "fn": "pow",
+         "args": [
+          1e-07,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "M⁻² atm⁻¹ min⁻¹",
+    "askUnit": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "value": 8000000.0,
+      "why": "Square the concentration of OH−."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-rate-laws-initial-rates-5",
+   "unit": "kinetics",
+   "topic": "rate-laws-initial-rates",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Lime makes the water less acidic and raises [OH<sup>−</sup>] tenfold. How does this change the rate?",
+   "stimulus": "rate-laws-initial-rates-s1",
+   "options": [
+    "It goes up 20 times",
+    "It does not change, since OH<sup>−</sup> is not a reactant that gives electrons",
+    "It goes up 10 times",
+    "It goes up 100 times"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "For second order, a factor of 10 becomes 10 × 10.",
+    "options": [
+     "Raise the factor to the power. Do not multiply by it.",
+     "The data show that it matters.",
+     "That would be first order.",
+     "Right: 10<sup>2</sup>. That is why mines add lime."
+    ]
+   }
+  },
+  {
+   "id": "gch-rate-laws-initial-rates-6",
+   "unit": "kinetics",
+   "topic": "rate-laws-initial-rates",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the order in OCl<sup>−</sup>?",
+   "stimulus": "rate-laws-initial-rates-s2",
+   "options": [
+    "Second",
+    "One half",
+    "Zero",
+    "First"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Trials 1 and 3 differ only in OCl<sup>−</sup>. Compare the two factors.",
+    "options": [
+     "Then the rate would be 1.5<sup>2</sup> = 2.25 times as large.",
+     "Then the rate would be only 1.22 times as large.",
+     "The rate does change from trial 1 to trial 3.",
+     "Right: 1.5 times the bleach gives 1.5 times the rate."
+    ]
+   }
+  },
+  {
+   "id": "gch-rate-laws-initial-rates-7",
+   "unit": "kinetics",
+   "topic": "rate-laws-initial-rates",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the order in OH<sup>−</sup>?",
+   "stimulus": "rate-laws-initial-rates-s2",
+   "why": {
+    "correct": "From trial 1 to trial 4, [OH<sup>−</sup>] is halved and the rate doubles: (1/2)<sup><i>n</i></sup> = 2, so <i>n</i> = −1. More OH<sup>−</sup> slows this reaction."
+   },
+   "numeric": {
+    "from": {
+     "fn": "round",
+     "args": [
+      {
+       "fn": "order",
+       "args": [
+        2,
+        0.5
+       ]
+      },
+      0
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "The rate goes up when OH− goes down, so the power is negative."
+     },
+     {
+      "value": 2,
+      "why": "That is the change in the rate. Find the power of 1/2 that gives 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-rate-laws-initial-rates-8",
+   "unit": "kinetics",
+   "topic": "rate-laws-initial-rates",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Find <i>k</i>. The rate law is rate = <i>k</i>[OCl<sup>−</sup>][I<sup>−</sup>]/[OH<sup>−</sup>].",
+   "stimulus": "rate-laws-initial-rates-s2",
+   "why": {
+    "correct": "From trial 1: $k = \\frac{5.4 \\times 10^{-4} \\times 0.80}{0.0024 \\times 0.0030} = 60 \\text{ s}^{-1}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.00054,
+        0.8
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.0024,
+        0.003
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "s⁻¹",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 75,
+      "why": "Put [OH−] on top when you solve for k, since it is on the bottom of the rate law."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-rate-laws-initial-rates-9",
+   "unit": "kinetics",
+   "topic": "rate-laws-initial-rates",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the order in X?",
+   "stimulus": "rate-laws-initial-rates-s3",
+   "why": {
+    "correct": "[X] is 4 times as large and the rate doubles. 4<sup><i>m</i></sup> = 2, so <i>m</i> = 1/2. Orders can be fractions."
+   },
+   "numeric": {
+    "from": {
+     "fn": "order",
+     "args": [
+      2,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is the change in the rate. The order is the power of 4 that gives 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-rate-laws-initial-rates-10",
+   "unit": "kinetics",
+   "topic": "rate-laws-initial-rates",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the order in Y?",
+   "stimulus": "rate-laws-initial-rates-s3",
+   "why": {
+    "correct": "Trials 2 and 3 have the same [X]. [Y] is 3 times as large and the rate is $\\frac{1.44 \\times 10^{-4}}{4.80 \\times 10^{-5}} = 3$ times as large, so the order is 1."
+   },
+   "numeric": {
+    "from": {
+     "fn": "order",
+     "args": [
+      3,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That is the change in the rate. The order is the power of 3 that gives 3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-rate-laws-initial-rates-11",
+   "unit": "kinetics",
+   "topic": "rate-laws-initial-rates",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Predict the initial rate, in M/s, for [X] = 0.090 M and [Y] = 0.040 M.",
+   "stimulus": "rate-laws-initial-rates-s3",
+   "why": {
+    "correct": "Compare with trial 1. X: $\\frac{0.090}{0.040} = 2.25$, and $\\sqrt{2.25} = 1.5$. Y: 2 times. $2.40 \\times 10^{-5} \\times 1.5 \\times 2 = 7.2 \\times 10^{-5}$ M/s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2.4e-05,
+      {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          0.09,
+          0.04
+         ]
+        }
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "M/s",
+    "rel": 0.02,
+    "units": [
+     "mol/(L s)"
+    ],
+    "mistakes": [
+     {
+      "value": 0.000108,
+      "why": "X has order 1/2. Take the square root of its factor."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-rate-laws-initial-rates-12",
+   "unit": "kinetics",
+   "topic": "rate-laws-initial-rates",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A reaction has rate = <i>k</i>[A]<sup>2</sup>[B] with <i>k</i> = 3.5 M<sup>−2</sup> s<sup>−1</sup>. What is the rate, in M/s, when [A] = 0.20 M and [B] = 0.10 M?",
+   "why": {
+    "correct": "$3.5 \\times (0.20)^{2} \\times 0.10 = 0.014$ M/s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3.5,
+      {
+       "fn": "pow",
+       "args": [
+        0.2,
+        2
+       ]
+      },
+      0.1
+     ]
+    },
+    "prob": false,
+    "unit": "M/s",
+    "tol": 0.0003,
+    "units": [
+     "mol/(L s)"
+    ],
+    "mistakes": [
+     {
+      "value": 0.07,
+      "why": "Square the concentration of A."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-rate-laws-initial-rates-13",
+   "unit": "kinetics",
+   "topic": "rate-laws-initial-rates",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A rate law is rate = <i>k</i>[A][B]<sup>2</sup>. Rates are in M/s. What are the units of <i>k</i>?",
+   "options": [
+    "M<sup>−2</sup> s<sup>−1</sup>",
+    "M/s",
+    "s<sup>−1</sup>",
+    "M<sup>−1</sup> s<sup>−1</sup>"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The units of <i>k</i> have to turn the concentrations back into M/s.",
+    "options": [
+     "Right: M/s divided by M<sup>3</sup>.",
+     "These fit an overall order of 0.",
+     "These fit an overall order of 1.",
+     "These fit an overall order of 2."
+    ]
+   }
+  },
+  {
+   "id": "gch-rate-laws-initial-rates-14",
+   "unit": "kinetics",
+   "topic": "rate-laws-initial-rates",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "For rate = <i>k</i>[NO]<sup>2</sup>[Br<sub>2</sub>], one trial has [NO] = 0.050 M, [Br<sub>2</sub>] = 0.020 M and a rate of 6.0 × 10<sup>−4</sup> M/s. Write the setup for <i>k</i>. Then give the number.",
+   "why": {
+    "correct": "$\\frac{6.0 \\times 10^{-4}}{(0.050)^{2} \\times 0.020} = 12$, in M<sup>−2</sup> s<sup>−1</sup>."
+   },
+   "setup": {
+    "answer": "6.0e-4 / (0.050^2 * 0.020)",
+    "mistakes": [
+     {
+      "expr": "6.0e-4 / (0.050 * 0.020)",
+      "why": "The order in NO is 2, so square 0.050."
+     },
+     {
+      "expr": "6.0e-4 * 0.050^2 * 0.020",
+      "why": "Divide the rate by the concentrations to get k."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       0.0006,
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "pow",
+          "args": [
+           0.05,
+           2
+          ]
+         },
+         0.02
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.02
+    },
+    "tol": 0.005
+   }
+  },
+  {
+   "id": "gch-rate-laws-initial-rates-15",
+   "unit": "kinetics",
+   "topic": "rate-laws-initial-rates",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A reaction is second order in A and nothing else affects it. It starts at 0.048 M/s. What is the rate, in M/s, once half of the A has been used up?",
+   "why": {
+    "correct": "Half the concentration gives (1/2)<sup>2</sup> = 1/4 of the rate: $\\frac{0.048 \\text{ M/s}}{4} = 0.012 \\text{ M/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.048,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "M/s",
+    "tol": 0.0003,
+    "units": [
+     "mol/(L s)"
+    ],
+    "mistakes": [
+     {
+      "value": 0.024,
+      "why": "That would be first order. For second order, square the factor of 1/2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-rate-laws-initial-rates-16",
+   "unit": "kinetics",
+   "topic": "rate-laws-initial-rates",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which changes can change the value of <i>k</i>? Select all that apply.",
+   "options": [
+    "Raising the temperature",
+    "Adding a catalyst",
+    "Doubling the concentration of a reactant",
+    "Letting the reaction run for longer"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "The rate depends on concentrations. The rate constant does not.",
+    "options": [
+     "Right: nearly all rate constants grow when it gets warmer.",
+     "Right: it opens a different path with its own constant.",
+     "The rate changes and <i>k</i> stays the same.",
+     "Concentrations fall and <i>k</i> stays the same."
+    ]
+   }
+  },
+  {
+   "id": "gch-rate-laws-initial-rates-17",
+   "unit": "kinetics",
+   "topic": "rate-laws-initial-rates",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For rate = <i>k</i>[P][Q]<sup>2</sup>, which change makes the initial rate 8 times as large? Select all that apply.",
+   "options": [
+    "Making [Q] 4 times as large",
+    "Making [P] 4 times as large",
+    "Halving [P] and making [Q] 3 times as large",
+    "Doubling both [P] and [Q]"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Raise each factor to its power, then multiply.",
+    "options": [
+     "That gives 16 times.",
+     "That gives 4 times.",
+     "That gives 4.5 times.",
+     "Right: 2 × 2<sup>2</sup> = 8."
+    ]
+   }
+  }
+ ]
+}

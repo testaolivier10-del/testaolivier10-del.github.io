@@ -1,0 +1,72 @@
+{
+ "topic": "rate-laws-initial-rates",
+ "hook": "Old coal mines leak water that stays clear for miles and then turns a stream bright orange. A little lime at the mine mouth makes the iron drop out a hundred times faster. No balanced equation would have told the engineers that. A table of rates did.",
+ "prereq": [
+  {
+   "q": "What is an initial rate?",
+   "options": [
+    "The rate at the very start of a reaction",
+    "The average rate over the whole reaction",
+    "The slowest rate that is measured"
+   ],
+   "correct": 0,
+   "why": "The starting concentrations are known exactly.",
+   "review": "reaction-rates"
+  },
+  {
+   "q": "[A] goes from 0.10 M to 0.30 M. By what factor has it changed?",
+   "options": [
+    "3",
+    "0.20",
+    "1/3"
+   ],
+   "correct": 0,
+   "why": "A factor is new divided by old.",
+   "review": "molarity-dilution"
+  }
+ ],
+ "figure": {
+  "figure": "rate-laws-initial-rates-orders",
+  "caption": "Double the concentration: the rate stays, doubles or goes up four times."
+ },
+ "chain": [
+  {
+   "cause": "Change one concentration and keep the rest fixed",
+   "effect": "any change in the rate is due to that one"
+  },
+  {
+   "cause": "Compare the two factors",
+   "effect": "the power that links them is the order"
+  },
+  {
+   "cause": "All the orders are known",
+   "effect": "one trial gives <i>k</i>"
+  },
+  {
+   "cause": "<i>k</i> and the orders are known",
+   "effect": "you can predict the rate of any mixture at that temperature"
+  }
+ ],
+ "ideas": [
+  "<b>Rate law:</b> rate = <i>k</i>[A]<sup>m</sup>[B]<sup>n</sup>",
+  "<b>Order from a pair of trials:</b> (factor in concentration)<sup>order</sup> = factor in rate.",
+  "Factor 2 gives: ×1 (zero), ×2 (first), ×4 (second), ×8 (third).",
+  "<b>Units of <i>k</i>:</b> M<sup>1−n</sup> s<sup>−1</sup>, where <i>n</i> is the overall order.",
+  "Orders can be 0, fractions or even negative."
+ ],
+ "misconception": {
+  "wrong": "The coefficients of the equation are the orders.",
+  "right": "Orders come from data. For 2 NO + O<sub>2</sub> → 2 NO<sub>2</sub> they happen to match the coefficients. For many reactions they do not."
+ },
+ "check": [
+  "gch-rate-laws-initial-rates-1",
+  "gch-rate-laws-initial-rates-2",
+  "gch-rate-laws-initial-rates-4",
+  "gch-rate-laws-initial-rates-6",
+  "gch-rate-laws-initial-rates-7",
+  "gch-rate-laws-initial-rates-10",
+  "gch-rate-laws-initial-rates-14",
+  "gch-rate-laws-initial-rates-17"
+ ],
+ "summary": "A rate law links the rate to the concentrations. Find each order by changing one concentration at a time, then find the rate constant from any trial. The constant stays the same until the temperature or the catalyst changes."
+}
