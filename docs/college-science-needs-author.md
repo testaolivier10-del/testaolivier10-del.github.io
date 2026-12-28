@@ -23,3 +23,8 @@
 
 ## College Physics: relativity-quantum, atomic-nuclear (2026-12-28)
 - `radiation-dose-imaging`: read the lines on cancer risk for tone and for the 5% per sievert rule.
+
+## Evolution: sex-sexual-selection, social-life-history, speciation (2026-12-28)
+- `competition-for-mates`: ape testes and body mass (Harcourt et al. 1981) were typed from memory. Check them against the paper.
+- `game-theory-ess`: the order of lizard colors by year (Sinervo and Lively 1996) was typed from memory. Check it.
+- `sexual-selection-theory`: read the lines about people for tone.
