@@ -1,0 +1,71 @@
+{
+ "topic": "tension-connected-objects",
+ "hook": "A muscle can pull a bone but never push it. It pulls through a tendon, a living rope. Ropes, cables and tendons all pass a pull along, and the third and second laws tell you how large it is.",
+ "prereq": [
+  {
+   "q": "Two boxes slide as a group, pushed by one external force. What sets their acceleration?",
+   "options": [
+    "that force divided by the total mass",
+    "that force divided by the mass of the first box",
+    "the force between the boxes"
+   ],
+   "correct": 0,
+   "why": "Internal forces cancel for the group.",
+   "review": "newtons-third-law"
+  },
+  {
+   "q": "A 10 kg box hangs at rest from a cable. How hard does the cable pull?",
+   "options": [
+    "98 N",
+    "10 N",
+    "more than 98 N"
+   ],
+   "correct": 0,
+   "why": "At rest the pull equals the weight, <i>mg</i>.",
+   "review": "weight-normal-force"
+  }
+ ],
+ "figure": {
+  "figure": "tension-cart-hanging-block",
+  "caption": "The tension is smaller than the weight of the hanging block, or the block would not speed up."
+ },
+ "chain": [
+  {
+   "cause": "A light rope is pulled at one end",
+   "effect": "it pulls equally hard at the other end"
+  },
+  {
+   "cause": "The rope does not stretch",
+   "effect": "the connected objects have accelerations of the same size"
+  },
+  {
+   "cause": "You take all of them together",
+   "effect": "the tension is internal and drops out, which gives <i>a</i>"
+  },
+  {
+   "cause": "You then take one object alone",
+   "effect": "the tension shows up, and you can solve for it"
+  }
+ ],
+ "ideas": [
+  "Whole group first for <i>a</i>. One object second for <i>T</i>. The other object to check.",
+  "For each object, take the direction of its motion as positive.",
+  "A hanging object that speeds up downward has <i>T</i> &lt; <i>mg</i>. One that speeds up upward has <i>T</i> &gt; <i>mg</i>.",
+  "A free, light pulley turns the rope but does not change the tension."
+ ],
+ "misconception": {
+  "wrong": "The tension in a rope equals the weight that hangs from it.",
+  "right": "That is true just while the weight does not accelerate. If it speeds up downward, the tension is smaller. If it speeds up upward, it is larger."
+ },
+ "check": [
+  "cph-tension-connected-objects-1",
+  "cph-tension-connected-objects-2",
+  "cph-tension-connected-objects-3",
+  "cph-tension-connected-objects-4",
+  "cph-tension-connected-objects-5",
+  "cph-tension-connected-objects-6",
+  "cph-tension-connected-objects-14",
+  "cph-tension-connected-objects-17"
+ ],
+ "summary": "Tension is the pull of a rope along its length, the same at both ends if the rope is light. Objects joined by a rope share the size of their acceleration. Find it from the external forces on the whole group, then look at one object alone to find the tension, and check with the other."
+}

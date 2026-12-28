@@ -1,0 +1,834 @@
+{
+ "stimuli": {
+  "tension-connected-objects-s1": {
+   "kind": "quantitative",
+   "title": "Two sleds in a row",
+   "text": "A snowmobile pulls two sleds that are tied one behind the other, with light ropes. The snow is so slick that friction is negligible. All speed up at 1.20 m/s<sup>2</sup>.",
+   "invented": true,
+   "table": {
+    "caption": "The sleds (invented data for practice)",
+    "cols": [
+     "Object",
+     "Mass"
+    ],
+    "rows": [
+     [
+      "Front sled",
+      "85.0 kg"
+     ],
+     [
+      "Rear sled",
+      "55.0 kg"
+     ]
+    ]
+   }
+  },
+  "tension-connected-objects-s2": {
+   "kind": "quantitative",
+   "title": "Mineral samples on a mine cart",
+   "text": "A cart with a mass of 14.0 kg stands on a level track with negligible friction. A light cord runs from it over a light, free-turning pulley to a hanging 3.50 kg bucket of samples. The system is let go from rest.",
+   "invented": true,
+   "table": {
+    "caption": "Cart and bucket (invented data for practice)",
+    "cols": [
+     "Object",
+     "Mass"
+    ],
+    "rows": [
+     [
+      "Cart on the track",
+      "14.0 kg"
+     ],
+     [
+      "Hanging bucket",
+      "3.50 kg"
+     ]
+    ]
+   }
+  },
+  "tension-connected-objects-s3": {
+   "kind": "quantitative",
+   "title": "Stage hands and a counterweight",
+   "text": "A light rope runs over a light, free-turning pulley high above a stage. A 62.0 kg piece of scenery hangs on one side and a 58.0 kg counterweight on the other. They are let go from rest.",
+   "invented": true,
+   "table": {
+    "caption": "The two sides (invented data for practice)",
+    "cols": [
+     "Object",
+     "Mass"
+    ],
+    "rows": [
+     [
+      "Scenery",
+      "62.0 kg"
+     ],
+     [
+      "Counterweight",
+      "58.0 kg"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-tension-connected-objects-1",
+   "unit": "newtons-laws",
+   "topic": "tension-connected-objects",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which way does a rope pull on an object tied to its end?",
+   "options": [
+    "Along the rope, away from the object",
+    "Along the rope, toward the object",
+    "Straight up, whatever the angle of the rope",
+    "In the direction in which the object moves"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Tension points from the object into the rope.",
+    "options": [
+     "Right: a rope can pull but not push.",
+     "That would be a push. A rope would just go slack.",
+     "The pull follows the rope.",
+     "The object may move any way. The pull still follows the rope."
+    ]
+   }
+  },
+  {
+   "id": "cph-tension-connected-objects-2",
+   "unit": "newtons-laws",
+   "topic": "tension-connected-objects",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the tension in the rope between the two sleds, in N?",
+   "stimulus": "tension-connected-objects-s1",
+   "why": {
+    "correct": "That rope alone pulls the rear sled: $T_2 = ma = (55.0\\ \\text{kg})(1.20\\ \\text{m/s}^2) = 66.0\\ \\text{N}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      55.0,
+      1.2
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        140,
+        1.2
+       ]
+      },
+      "why": "That is the tension in the front rope, which moves both sleds."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        85.0,
+        1.2
+       ]
+      },
+      "why": "The rope between them pulls the rear sled forward. Use its mass."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-tension-connected-objects-3",
+   "unit": "newtons-laws",
+   "topic": "tension-connected-objects",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the tension in the rope from the snowmobile to the front sled, in N?",
+   "stimulus": "tension-connected-objects-s1",
+   "why": {
+    "correct": "It moves both sleds: $T_1 = (85.0\\ \\text{kg} + 55.0\\ \\text{kg})(1.20\\ \\text{m/s}^2) = 168\\ \\text{N}$. Check with the front sled: 168 N − 66 N = 102 N = 85.0 kg × 1.20 m/s<sup>2</sup>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        85.0,
+        55.0
+       ]
+      },
+      1.2
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        85.0,
+        1.2
+       ]
+      },
+      "why": "That is the net force on the front sled. The rope must also make up for the backward pull of the rear one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-tension-connected-objects-4",
+   "unit": "newtons-laws",
+   "topic": "tension-connected-objects",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The sleds change places, and the acceleration stays the same. What happens to the tensions?",
+   "stimulus": "tension-connected-objects-s1",
+   "options": [
+    "Both tensions rise",
+    "Both tensions stay the same",
+    "The front one rises, the middle one stays",
+    "The front one stays, the middle one rises"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Each rope carries the load of everything behind it.",
+    "options": [
+     "The front rope still moves the same 140 kg.",
+     "The rope in the middle now pulls the heavier sled.",
+     "The front rope moves the same total mass, whatever the order.",
+     "Right: the middle rope now has to accelerate 85.0 kg instead of 55.0 kg."
+    ]
+   }
+  },
+  {
+   "id": "cph-tension-connected-objects-5",
+   "unit": "newtons-laws",
+   "topic": "tension-connected-objects",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the acceleration of the cart. Then give it in m/s².",
+   "stimulus": "tension-connected-objects-s2",
+   "why": {
+    "correct": "For both together the weight of the bucket is the one force along the motion: $a = \\frac{(3.50\\ \\text{kg})(9.80\\ \\text{m/s}^2)}{14.0\\ \\text{kg} + 3.50\\ \\text{kg}} = 1.96\\ \\text{m/s}^2$."
+   },
+   "setup": {
+    "answer": "3.50 * 9.80 / (14.0 + 3.50)",
+    "mistakes": [
+     {
+      "expr": "3.50 * 9.80 / (14.0 + 0)",
+      "why": "The weight of the bucket also has to accelerate the bucket itself."
+     },
+     {
+      "expr": "14.0 * 9.80 / (14.0 + 3.50)",
+      "why": "The weight of the cart is held up by the track. The weight of the bucket drives the motion."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         3.5,
+         9.8
+        ]
+       },
+       {
+        "fn": "add",
+        "args": [
+         14.0,
+         3.5
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "m/s²",
+     "rel": 0.0234,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-tension-connected-objects-6",
+   "unit": "newtons-laws",
+   "topic": "tension-connected-objects",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the tension in the cord while they move, in N?",
+   "stimulus": "tension-connected-objects-s2",
+   "why": {
+    "correct": "The cord alone moves the cart: $T = (14.0\\ \\text{kg})(1.96\\ \\text{m/s}^2) = 27.4\\ \\text{N}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          14.0,
+          3.5
+         ]
+        },
+        9.8
+       ]
+      },
+      17.5
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        3.5,
+        9.8
+       ]
+      },
+      "why": "That is the weight of the bucket. The tension must be smaller, or the bucket would not speed up downward."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-tension-connected-objects-7",
+   "unit": "newtons-laws",
+   "topic": "tension-connected-objects",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "While the bucket speeds up downward, how does the tension compare with its weight of 34.3 N?",
+   "stimulus": "tension-connected-objects-s2",
+   "options": [
+    "It is equal to the weight, since the cord holds the bucket",
+    "It is smaller than the weight",
+    "It is larger than the weight, since it also moves the cart",
+    "It is zero, since the bucket is falling"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Before release someone holds the cart, and the tension is 34.3 N. It drops the moment the cart is let go.",
+    "options": [
+     "Then the bucket would have no acceleration.",
+     "Right: the net force on the bucket has to point down.",
+     "Then the bucket would speed up upward.",
+     "The bucket falls with 1.96 m/s<sup>2</sup>, not with <i>g</i>. The cord holds it back."
+    ]
+   }
+  },
+  {
+   "id": "cph-tension-connected-objects-8",
+   "unit": "newtons-laws",
+   "topic": "tension-connected-objects",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How long does the bucket take to go down 1.20 m, in seconds?",
+   "stimulus": "tension-connected-objects-s2",
+   "why": {
+    "correct": "$t = \\sqrt{\\frac{2\\Delta y}{a}} = \\sqrt{\\frac{2(1.20\\ \\text{m})}{1.96\\ \\text{m/s}^2}} = 1.11\\ \\text{s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          1.2
+         ]
+        },
+        1.96
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            1.2
+           ]
+          },
+          9.8
+         ]
+        }
+       ]
+      },
+      "why": "That is free fall. The bucket accelerates at just 1.96 m/s<sup>2</sup>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-tension-connected-objects-9",
+   "unit": "newtons-laws",
+   "topic": "tension-connected-objects",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the size of the acceleration, in m/s²?",
+   "stimulus": "tension-connected-objects-s3",
+   "why": {
+    "correct": "$a = \\frac{(62.0\\ \\text{kg} - 58.0\\ \\text{kg})(9.80\\ \\text{m/s}^2)}{120.0\\ \\text{kg}} = 0.327\\ \\text{m/s}^2$. The scenery goes down."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          62.0,
+          58.0
+         ]
+        },
+        9.8
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        62.0,
+        58.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m/s²",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            62.0,
+            58.0
+           ]
+          },
+          9.8
+         ]
+        },
+        62.0
+       ]
+      },
+      "why": "The net pull moves both sides. Divide by the total mass."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-tension-connected-objects-10",
+   "unit": "newtons-laws",
+   "topic": "tension-connected-objects",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the tension in the rope while they move, in N?",
+   "stimulus": "tension-connected-objects-s3",
+   "why": {
+    "correct": "Counterweight: $T - mg = ma$, so $T = (58.0\\ \\text{kg})(9.80 + 0.327)\\ \\text{m/s}^2 = 587\\ \\text{N}$. It lies between the two weights, 568 N and 608 N."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            62.0
+           ]
+          },
+          58.0
+         ]
+        },
+        9.8
+       ]
+      },
+      120.0
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "tol": 5,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        62.0,
+        9.8
+       ]
+      },
+      "why": "That is the weight of the scenery. Then the scenery would not accelerate."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        120.0,
+        9.8
+       ]
+      },
+      "why": "That is the pull of the pulley's support if nothing moved. The rope carries far less."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-tension-connected-objects-11",
+   "unit": "newtons-laws",
+   "topic": "tension-connected-objects",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do theaters and elevators use counterweights?",
+   "stimulus": "tension-connected-objects-s3",
+   "options": [
+    "They make the load weigh less",
+    "They free the rope of its tension",
+    "They leave just a small difference to be lifted or held",
+    "They make the load fall faster if the rope breaks"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The motor or the person works against the difference of the two weights.",
+    "options": [
+     "The weight of the load is <i>mg</i>, with or without a counterweight.",
+     "The tension here is close to 590 N.",
+     "Right: here a stage hand must supply about 39 N instead of 608 N to hold the scenery.",
+     "That would be no reason to use them."
+    ]
+   }
+  },
+  {
+   "id": "cph-tension-connected-objects-12",
+   "unit": "newtons-laws",
+   "topic": "tension-connected-objects",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A light rope passes over a light, free-turning pulley and connects two moving blocks. Which statements are right? Select all that apply.",
+   "options": [
+    "The tension is the same on both sides of the pulley",
+    "The two blocks have accelerations of the same size",
+    "The tension equals the weight of the lighter block",
+    "The two blocks have the same net force on them"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "One rope, one tension. One rope, one size of acceleration.",
+    "options": [
+     "Right: a light wheel that turns freely needs no difference to turn.",
+     "Right: the rope does not stretch, so both cover the same distance in the same time.",
+     "Then that block would not accelerate.",
+     "They have equal accelerations. With different masses the net forces differ."
+    ]
+   }
+  },
+  {
+   "id": "cph-tension-connected-objects-13",
+   "unit": "newtons-laws",
+   "topic": "tension-connected-objects",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A patient's leg is held up by a cord that runs from a boot over three pulleys, so that two segments of the same cord pull on the boot horizontally. A 3.0 kg mass hangs from the end of the cord. With what force is the leg pulled, in N?",
+   "why": {
+    "correct": "The tension is the weight of the hanging mass, 29.4 N, everywhere along the cord. Two segments pull the boot: 2 × 29.4 N = 59 N."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        3.0
+       ]
+      },
+      9.8
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        3.0,
+        9.8
+       ]
+      },
+      "why": "That is the tension in the cord. Two segments pull on the boot."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-tension-connected-objects-14",
+   "unit": "newtons-laws",
+   "topic": "tension-connected-objects",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A rescue winch lifts an 88.0 kg diver with a cable. The diver speeds up upward at 0.90 m/s². What is the tension in the cable, in N?",
+   "why": {
+    "correct": "$T - mg = ma$, so $T = (88.0\\ \\text{kg})(9.80 + 0.90)\\ \\text{m/s}^2 = 942\\ \\text{N}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      88.0,
+      {
+       "fn": "add",
+       "args": [
+        9.8,
+        0.9
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        88.0,
+        9.8
+       ]
+      },
+      "why": "That holds the diver at constant velocity. To speed up, the cable must pull harder."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        88.0,
+        {
+         "fn": "sub",
+         "args": [
+          9.8,
+          0.9
+         ]
+        }
+       ]
+      },
+      "why": "The acceleration points up, so the tension is larger than the weight."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-tension-connected-objects-15",
+   "unit": "newtons-laws",
+   "topic": "tension-connected-objects",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A mover raises a 54.0 kg cabinet at constant velocity with a set of light, free-turning pulleys. Three segments of the same rope hold up the cabinet. With what force does the mover pull, in N?",
+   "why": {
+    "correct": "At constant velocity the three segments together carry the weight: $3T = mg$, so $T = \\frac{(54.0\\ \\text{kg})(9.80\\ \\text{m/s}^2)}{3} = 176\\ \\text{N}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        54.0,
+        9.8
+       ]
+      },
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.0234,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        54.0,
+        9.8
+       ]
+      },
+      "why": "That is the weight. Three segments share it."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        54.0,
+        3
+       ]
+      },
+      "why": "That is a mass. Multiply by <i>g</i> to get a force."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-tension-connected-objects-16",
+   "unit": "newtons-laws",
+   "topic": "tension-connected-objects",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A heavy rope hangs from a ceiling with nothing tied to its lower end. Where is the tension largest?",
+   "options": [
+    "At the bottom, where the rope ends",
+    "At the top, at the ceiling",
+    "In the middle, halfway down",
+    "It is the same at each point of the rope"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "At each point the rope carries whatever hangs below it. \"One rope, one tension\" is a rule for light ropes.",
+    "options": [
+     "Nothing hangs below the bottom end, so the tension there is zero.",
+     "Right: there the rope must hold up its whole weight.",
+     "In the middle it holds up just the lower half.",
+     "That holds for a rope so light that its own weight does not matter."
+    ]
+   }
+  },
+  {
+   "id": "cph-tension-connected-objects-17",
+   "unit": "newtons-laws",
+   "topic": "tension-connected-objects",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Two people pull on the ends of a rope with 300 N each, in opposite directions. Nothing moves. Complete the statement.",
+   "why": {
+    "correct": "The tension is the pull at one end, not the sum of the pulls at both."
+   },
+   "specific": {
+    "frame": "The net force on the rope is ___. The tension in the rope is ___.",
+    "slots": {
+     "a": {
+      "label": "Net force",
+      "options": [
+       "0",
+       "600 N",
+       "300 N"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The two pulls point in opposite directions, so they cancel.",
+       "2": "Each end is pulled with 300 N, and the two pulls cancel."
+      }
+     },
+     "b": {
+      "label": "Tension",
+      "options": [
+       "300 N",
+       "600 N",
+       "0"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Tie one end to a wall instead. The wall pulls with 300 N too, and the rope feels the same.",
+       "2": "A rope without tension is slack."
+      }
+     }
+    },
+    "model": "The net force on the rope is 0. The tension in the rope is 300 N."
+   }
+  }
+ ]
+}
