@@ -1,7 +1,7 @@
 # Tools v2: General Chemistry Limiting Reactant Lab (brief and build notes)
 
 Status file for `generalchemistry/tools/limiting-reactant-lab.html` (Chapter `stoichiometry`, topic `limiting-reactants`; free, the
-course's first tool). Standard: `docs/tools-v2-standard.md`. Built 2026-12-28. Independent review: not done yet.
+course's first tool). Standard: `docs/tools-v2-standard.md`. Built 2026-12-28. Independent review 2026-12-28: **PASS** (see Review).
 
 ## The one main idea
 **The reactant that runs out first sets how much product forms, whichever has fewer grams.**
@@ -56,9 +56,17 @@ are written (commas, units, powers of ten). Each common slip gets its own reply.
   answers. Frames at 1440: median 17 ms, 95% within 17 ms.
 - The checks found and we fixed: a crash in a crowded box, problems with fewer than four choices, an answer off the end of the track.
 
+## Review (2026-12-28, independent)
+**PASS.** Nothing blocks.
+- Chemistry: all 31 equations balance; 6,000 problems (box, first, make, left) worked again from their printed text with separate atomic masses, none wrong.
+- Rule 10: PhET's Molecules screen seen again (three reactions, before and after boxes, no grams, no count of runs), but its canvas could not be operated in review either, so
+  **no one has used it by hand**; the brief says so. The Physics Classroom page was seen, its problems not opened again. The study was not reread. (d) holds: atoms move from old molecules to new ones, and one column is one run.
+- Fixed: carbon could not be seen in the dark theme (CO₂, CS₂, CH₄ looked like loose atoms); the graph's label ran under its dot; small molecules in Test yourself at 1024; larger balances.
+- Looked at 390, 768, 1024 and 1440, light and dark, with the flagship beside them in one theme per width; a wrong answer, then the shown answer, in all six kinds in that theme. The sweep ran again at those widths: 5,064 checks, none failed.
+
 ## Open
 - At 320 px the cause line takes three rows. No touch drag on a real phone, no screen reader program, no students.
-- Not set beside the Water pollution flagship's own shots. The jars on the balances are filled by mass, also for gases ("?" says so).
+- The jars on the balances are filled by mass, also for gases ("?" says so).
 
 ## Files
 `generalchemistry/assets/tools/limiting-reactant-lab.js`, `.css`, `math/limiting-reactant-lab.js` (`GchMath.limitingReactantLab`),
