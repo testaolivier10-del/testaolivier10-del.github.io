@@ -1,0 +1,52 @@
+<p>Grow 40 tubes of the same bacteria. Spread each on a plate covered with a virus that kills them, and count the colonies that survive. One plate has no colonies, the next has 3, and one has over 100. The tubes were treated alike. Why are the counts so different? The answer tells us when mutations happen, and how often.</p>
+
+<h2>A rate needs a "per"</h2>
+<p>A <b>mutation rate</b> is the number of new mutations per site, per gene or per genome, in one generation or one cell division. Two measured examples:</p>
+<table class="compare">
+<thead><tr><th></th><th>Per site per generation</th><th>Genome size</th><th>Per genome copy</th></tr></thead>
+<tbody>
+<tr><th><i>E. coli</i> (Lee and colleagues, 2012)</th><td>2.2 × 10<sup>−10</sup></td><td>4.6 million</td><td>0.001</td></tr>
+<tr><th><i>Arabidopsis</i> (Ossowski and colleagues, 2010)</th><td>7 × 10<sup>−9</sup></td><td>120 million</td><td>0.8</td></tr>
+</tbody>
+</table>
+<p>To go from "per site" to "per genome", multiply by the number of sites. To compare species, check the time unit. A plant generation contains many cell divisions, and a bacterial generation is one.</p>
+
+<h2>Counting without selection</h2>
+<p>If you sequence a wild population, you see only the mutations that selection and chance have left. To count them as they arise, use a <b>mutation accumulation experiment</b>. Start many lines from one individual. In each line, let one individual picked at random (or a brother and sister, or a single seed) found the next generation. With so few parents, even harmful mutations are passed on by luck, unless they kill or sterilize. After many generations, sequence the lines and count the differences.</p>
+<div class="worked">
+<p><b>Worked problem: a rate from sequenced lines.</b> Twelve lines of a mold are kept for 200 generations. In each, 3.0 × 10<sup>7</sup> sites can be read. The lines show 18 new base changes in total. What is the rate?</p>
+<p><b>1. Count the chances.</b> Every site, in every generation, in every line, was one chance to mutate: $12 \times 200 \times 3.0 \times 10^7 = 7.2 \times 10^{10}$.</p>
+<p><b>2. Divide.</b> $\frac{18}{7.2 \times 10^{10}} = 2.5 \times 10^{-10}$ per site per generation.</p>
+<p><b>3. Which way could it be wrong?</b> Lethal changes were never seen, so the true rate is slightly higher.</p>
+</div>
+<p>In animals that breed slowly, researchers sequence two parents and their offspring instead. A base in the offspring that neither parent has is new.</p>
+
+<h2>The fluctuation test</h2>
+<p>Back to the 40 tubes. There were two ideas in the 1940s. Perhaps contact with the virus makes a few cells resistant. Or perhaps resistant mutants arise by chance while the tube is growing, before any virus is present.</p>
+<p>The ideas predict different counts. If the virus causes resistance, every tube has the same number of cells and the same chance per cell, so the counts should be similar. If mutants arise during growth, the timing matters. A mutation in an early cell leaves a large family of resistant descendants. A late one leaves a single cell.</p>
+<figure id="fig-early" data-fig="mutation-rates-early-late"><figcaption>One mutation in each tube. Early, it leaves 4 mutants among 8 cells. Late, it leaves 1.</figcaption></figure>
+<p>Luria and Delbrück found the uneven counts in 1943. This is the <b>fluctuation test</b>. It showed that these mutations came before the virus, not in answer to it.</p>
+<p>The same tubes give a rate. Let $m$ be the average number of mutations per tube. If mutations fall into tubes at random, the share of tubes with none is $e^{-m}$. So count the empty tubes and take a natural log.</p>
+<div class="worked">
+<p><b>Worked problem: a rate from empty tubes.</b> Of 50 tubes, 20 have no resistant colonies. Each tube held 4.0 × 10<sup>8</sup> cells at the end. Estimate the mutation rate to resistance.</p>
+<p><b>1. Share empty:</b> $\frac{20}{50} = 0.40$.</p>
+<p><b>2. Mutations per tube:</b> $m = -\ln 0.40 = 0.916$.</p>
+<p><b>3. Per cell:</b> $\frac{0.916}{4.0 \times 10^8} = 2.3 \times 10^{-9}$.</p>
+<p><b>4. Check.</b> If $m$ were 0, no tube would have mutants. If $m$ were 5, almost none would be empty. A value near 1 fits 40% empty.</p>
+</div>
+<p>Do not use the average number of colonies. One tube with an early mutant would swamp it.</p>
+
+<h2>Rare per site, common per population</h2>
+<p>A rate near 10<sup>−9</sup> looks like nothing. Multiply it by what is there. A flask with 5 billion <i>E. coli</i> gets about one new change at <i>each</i> base pair every generation. A species of a million plants, each with a new change or two, adds more than a million mutations a year. For a small population, waiting for one particular mutation can take a very long time. That difference matters whenever a population meets a new challenge.</p>
+
+<h2>Why rates differ, and why they are not zero</h2>
+<p>Some sites mutate more than others. A cytosine that carries a methyl group and is followed by a guanine is a well-known hot spot in mammals. Genotypes differ too. A <b>mutator</b> has a raised rate, often because a repair gene is broken. Repair-deficient <i>E. coli</i> made base changes 138 times as fast as cells with working repair in the 2012 study.</p>
+<p>Most mutations with an effect do harm, so selection generally favors low rates. Why not zero? Perfect copying may cost too much time and energy, and once errors are very rare, selection to remove the last few is weak. How much each reason matters is still debated.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Dropping a "per".</b> 264 changes in 8 lines over 60 generations must be divided by both 8 and 60.</li>
+<li><b>Mixing up rate and frequency.</b> A rate says how often new copies arise. A frequency says how common the copies are now.</li>
+<li><b>Using log base 10 with</b> $e^{-m}$. Use the natural log.</li>
+<li><b>Thinking that high mutation rates mean fast adaptation.</b> Harmful mutations rise too, and selection still has to act.</li>
+</ul>
