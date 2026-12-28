@@ -1,0 +1,927 @@
+{
+ "stimuli": {
+  "continuity-flow-s1": {
+   "kind": "quantitative",
+   "title": "Where blood slows down",
+   "text": "The heart of an adult at rest pumps 5.0 L of blood each minute. All of it passes through each stage of the circulation in turn. The table gives typical values for the total cross section of all the vessels of one kind, side by side.",
+   "source": "Typical values from J. Hall, Guyton and Hall Textbook of Medical Physiology, circulation overview",
+   "table": {
+    "caption": "Total cross section",
+    "cols": [
+     "Stage",
+     "Total cross section (cm²)"
+    ],
+    "rows": [
+     [
+      "Aorta (the one artery that leaves the heart)",
+      "2.5"
+     ],
+     [
+      "Small arteries",
+      "20"
+     ],
+     [
+      "Capillaries",
+      "2500"
+     ],
+     [
+      "Large veins into the heart",
+      "8"
+     ]
+    ]
+   }
+  },
+  "continuity-flow-s2": {
+   "kind": "quantitative",
+   "title": "An injection",
+   "text": "A nurse pushes the plunger of a syringe at a steady 5.0 mm/s. The barrel is 12.0 mm wide inside. The needle is 0.40 mm wide inside (diameter). The liquid is incompressible.",
+   "invented": true,
+   "table": {
+    "caption": "Syringe and needle (invented data for practice)",
+    "cols": [
+     "Part",
+     "Inner diameter (mm)"
+    ],
+    "rows": [
+     [
+      "Barrel",
+      "12.0"
+     ],
+     [
+      "Needle",
+      "0.40"
+     ]
+    ]
+   }
+  },
+  "continuity-flow-s3": {
+   "kind": "quantitative",
+   "title": "Gauging a stream",
+   "text": "A student measures the width, the average depth and the average speed of a stream at three places. Between places 1 and 2 nothing flows in or out. Between 2 and 3 a small brook joins.",
+   "invented": true,
+   "table": {
+    "caption": "Three places along a stream (invented data for practice)",
+    "cols": [
+     "Place",
+     "Width (m)",
+     "Average depth (m)",
+     "Average speed (m/s)"
+    ],
+    "rows": [
+     [
+      "1",
+      "4.0",
+      "0.50",
+      "0.60"
+     ],
+     [
+      "2",
+      "1.6",
+      "0.75",
+      "?"
+     ],
+     [
+      "3",
+      "5.0",
+      "0.60",
+      "0.52"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-continuity-flow-1",
+   "unit": "fluids",
+   "topic": "continuity-flow",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Water flows steadily through a full pipe that gets narrower. What is the same in the wide and in the narrow part?",
+   "options": [
+    "The speed of the water",
+    "The pressure of the water",
+    "The volume of water that passes each second",
+    "The cross section that the water fills"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "$Q = Av$ is the same at every cross section.",
+    "options": [
+     "It has to be higher where the pipe is narrow.",
+     "Pressure changes too, as the next topic shows.",
+     "Right: water cannot pile up or vanish between the two places.",
+     "That is what gets smaller."
+    ]
+   }
+  },
+  {
+   "id": "cph-continuity-flow-2",
+   "unit": "fluids",
+   "topic": "continuity-flow",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the flow rate of the blood in cm³/s?",
+   "stimulus": "continuity-flow-s1",
+   "why": {
+    "correct": "$Q = \\frac{5.0\\text{ L}}{1\\text{ min}} \\times \\frac{1000\\text{ cm}^3}{1\\text{ L}} \\times \\frac{1\\text{ min}}{60\\text{ s}} = 83.3\\text{ cm}^3\\text{/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      5000,
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "cm³/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        5000,
+        1
+       ]
+      },
+      "why": "That is in cm³ per minute. Divide by 60."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-continuity-flow-3",
+   "unit": "fluids",
+   "topic": "continuity-flow",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the average speed of the blood in the aorta, in cm/s?",
+   "stimulus": "continuity-flow-s1",
+   "why": {
+    "correct": "$v = \\frac{Q}{A} = \\frac{83.3\\text{ cm}^3\\text{/s}}{2.5\\text{ cm}^2} = 33\\text{ cm/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        5000,
+        60
+       ]
+      },
+      2.5
+     ]
+    },
+    "prob": false,
+    "unit": "cm/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          5000,
+          60
+         ]
+        },
+        2.5
+       ]
+      },
+      "why": "From $Q = Av$ you get the speed by dividing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-continuity-flow-4",
+   "unit": "fluids",
+   "topic": "continuity-flow",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the average speed in the capillaries, in mm/s?",
+   "stimulus": "continuity-flow-s1",
+   "why": {
+    "correct": "$v = \\frac{83.3\\text{ cm}^3\\text{/s}}{2500\\text{ cm}^2} = 0.033\\text{ cm/s} = 0.33\\text{ mm/s}$, a thousand times slower than in the aorta."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          5000,
+          60
+         ]
+        },
+        2500
+       ]
+      },
+      10
+     ]
+    },
+    "prob": false,
+    "unit": "mm/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          5000,
+          60
+         ]
+        },
+        2500
+       ]
+      },
+      "why": "That is in cm/s. Multiply by 10."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-continuity-flow-5",
+   "unit": "fluids",
+   "topic": "continuity-flow",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "One capillary is far narrower than the aorta. Why is the blood in it so slow?",
+   "stimulus": "continuity-flow-s1",
+   "options": [
+    "Each one is narrow, and narrow vessels slow the flow down",
+    "There are billions of them, and their total cross section is huge",
+    "The heart has no force left by the time blood gets there",
+    "Much of the blood has already left through the arteries"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Slow flow gives oxygen the time to cross the thin wall.",
+    "options": [
+     "In a single pipe a narrow part speeds the flow up.",
+     "Right: continuity uses the sum of all the paths side by side.",
+     "The same volume passes each second as in the aorta.",
+     "All of it passes on to the next stage."
+    ]
+   }
+  },
+  {
+   "id": "cph-continuity-flow-6",
+   "unit": "fluids",
+   "topic": "continuity-flow",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the flow rate, in mL/s?",
+   "stimulus": "continuity-flow-s2",
+   "why": {
+    "correct": "$Q = Av = \\pi(6.0\\text{ mm})^2(5.0\\text{ mm/s}) = 565\\text{ mm}^3\\text{/s} = 0.57\\text{ mL/s}$, since $1\\text{ mL} = 1000\\text{ mm}^3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          3.141592653589793,
+          {
+           "fn": "pow",
+           "args": [
+            6.0,
+            2
+           ]
+          }
+         ]
+        },
+        5.0
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "mL/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            3.141592653589793,
+            {
+             "fn": "pow",
+             "args": [
+              12.0,
+              2
+             ]
+            }
+           ]
+          },
+          5.0
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "The area uses the radius, 6.0 mm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-continuity-flow-7",
+   "unit": "fluids",
+   "topic": "continuity-flow",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the speed of the liquid in the needle, in m/s. Then give the number.",
+   "stimulus": "continuity-flow-s2",
+   "why": {
+    "correct": "$v_2 = v_1\\frac{A_1}{A_2} = v_1\\left(\\frac{d_1}{d_2}\\right)^2 = (0.0050\\text{ m/s})(30)^2 = 4.5\\text{ m/s}$."
+   },
+   "setup": {
+    "answer": "0.0050 * (12.0/0.40)^2",
+    "mistakes": [
+     {
+      "expr": "0.0050 * (12.0/0.40)",
+      "why": "The areas go as the square of the diameters."
+     },
+     {
+      "expr": "0.0050 * (0.40/12.0)^2",
+      "why": "The liquid is faster in the narrow part."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       0.005,
+       {
+        "fn": "pow",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           12.0,
+           0.4
+          ]
+         },
+         2
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "m/s",
+     "rel": 0.02,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-continuity-flow-8",
+   "unit": "fluids",
+   "topic": "continuity-flow",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The nurse changes to a needle with twice the inner diameter and pushes the plunger at the same speed. What changes?",
+   "stimulus": "continuity-flow-s2",
+   "options": [
+    "The liquid leaves at a quarter of the speed; the dose takes four times as long",
+    "The liquid leaves at half the speed; the dose takes half as long",
+    "The liquid leaves at a quarter of the speed; the dose takes as long",
+    "The liquid leaves at the same speed; the dose takes a quarter of the time"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "What a wider needle does change is the force the nurse needs.",
+    "options": [
+     "The volume per second is set by the plunger, and it has not changed.",
+     "The area grows with the square of the diameter.",
+     "Right: the plunger sets the flow rate, and the needle has four times the area.",
+     "That would need a plunger that moves four times as fast."
+    ]
+   }
+  },
+  {
+   "id": "cph-continuity-flow-9",
+   "unit": "fluids",
+   "topic": "continuity-flow",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the average speed at place 2, in m/s?",
+   "stimulus": "continuity-flow-s3",
+   "why": {
+    "correct": "$Q = (4.0\\text{ m})(0.50\\text{ m})(0.60\\text{ m/s}) = 1.2\\text{ m}^3\\text{/s}$. $v_2 = \\frac{1.2\\text{ m}^3\\text{/s}}{(1.6\\text{ m})(0.75\\text{ m})} = 1.0\\text{ m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          4.0,
+          0.5
+         ]
+        },
+        0.6
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        1.6,
+        0.75
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          4.0,
+          0.6
+         ]
+        },
+        1.6
+       ]
+      },
+      "why": "The depth has changed as well as the width."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-continuity-flow-10",
+   "unit": "fluids",
+   "topic": "continuity-flow",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the flow rate of the brook, in m³/s?",
+   "stimulus": "continuity-flow-s3",
+   "why": {
+    "correct": "At place 3: $Q = (5.0)(0.60)(0.52) = 1.56\\text{ m}^3\\text{/s}$. The brook brings the difference: $1.56 - 1.20 = 0.36\\text{ m}^3\\text{/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          5.0,
+          0.6
+         ]
+        },
+        0.52
+       ]
+      },
+      1.2
+     ]
+    },
+    "prob": false,
+    "unit": "m³/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          5.0,
+          0.6
+         ]
+        },
+        0.52
+       ]
+      },
+      "why": "That is the whole stream after the brook has joined."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-continuity-flow-11",
+   "unit": "fluids",
+   "topic": "continuity-flow",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How long does it take the stream at place 1 to carry the water of a 2500 m³ pool, in minutes?",
+   "stimulus": "continuity-flow-s3",
+   "why": {
+    "correct": "$t = \\frac{V}{Q} = \\frac{2500\\text{ m}^3}{1.2\\text{ m}^3\\text{/s}} = 2080\\text{ s} = 35\\text{ min}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        2500,
+        1.2
+       ]
+      },
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2500,
+        1.2
+       ]
+      },
+      "why": "That is in seconds. Divide by 60."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-continuity-flow-12",
+   "unit": "fluids",
+   "topic": "continuity-flow",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "An order says 125 mL of fluid per hour. The drip set gives 20 drops for each mL. How many drops per minute is that?",
+   "why": {
+    "correct": "$\\frac{125\\text{ mL}}{1\\text{ h}} \\times \\frac{20\\text{ drops}}{1\\text{ mL}} \\times \\frac{1\\text{ h}}{60\\text{ min}} = 42$ drops per minute."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        125,
+        20
+       ]
+      },
+      60
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        125,
+        20
+       ]
+      },
+      "why": "That is per hour. Divide by 60 min."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          125,
+          20
+         ]
+        },
+        60
+       ]
+      },
+      "why": "Multiply by the drops in each mL."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-continuity-flow-13",
+   "unit": "fluids",
+   "topic": "continuity-flow",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A garden hose with an inner diameter of 16 mm feeds a sprinkler with 24 holes, each 1.2 mm wide. The water moves at 0.90 m/s in the hose. How fast does it leave the holes, in m/s?",
+   "why": {
+    "correct": "All the holes together count: $v_2 = v_1\\frac{d_1^2}{24\\,d_2^2} = (0.90\\text{ m/s})\\frac{(16)^2}{24(1.2)^2} = 6.7\\text{ m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.9,
+        {
+         "fn": "pow",
+         "args": [
+          16,
+          2
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        24,
+        {
+         "fn": "pow",
+         "args": [
+          1.2,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.9,
+          {
+           "fn": "pow",
+           "args": [
+            16,
+            2
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "pow",
+         "args": [
+          1.2,
+          2
+         ]
+        }
+       ]
+      },
+      "why": "That is for one hole. The flow is shared among 24."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.9,
+          16
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          24,
+          1.2
+         ]
+        }
+       ]
+      },
+      "why": "Areas go as the diameter squared."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-continuity-flow-14",
+   "unit": "fluids",
+   "topic": "continuity-flow",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A heart beats 72 times a minute and pushes out 68 mL each time. What is its output, in L/min?",
+   "why": {
+    "correct": "$Q = (72\\text{ beats/min})(68\\text{ mL/beat}) = 4900\\text{ mL/min} = 4.9\\text{ L/min}$. This is the cardiac output."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        72,
+        68
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "L/min",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        72,
+        68
+       ]
+      },
+      "why": "That is in mL per minute."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-continuity-flow-15",
+   "unit": "fluids",
+   "topic": "continuity-flow",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "During hard exercise the heart pumps 20 L/min in place of 5 L/min. The aorta keeps its size. In the working muscles, many capillaries that were closed at rest open up. How does the blood speed change?",
+   "options": [
+    "Four times as fast in the aorta, more than four times in the capillaries",
+    "The same in the aorta, four times as fast in the capillaries",
+    "Four times as fast in the aorta, four times slower in the capillaries",
+    "Four times as fast in the aorta, less than four times in the capillaries"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Opening more capillaries keeps the blood in them long enough to give up its oxygen.",
+    "options": [
+     "More open capillaries mean a larger total area, which holds the speed down.",
+     "The same aorta has to carry four times the volume each second.",
+     "The flow rate has grown more than the area, so the blood there is not slower.",
+     "Right: with more capillaries open, their total area grows, and v = Q/A."
+    ]
+   }
+  },
+  {
+   "id": "cph-continuity-flow-16",
+   "unit": "fluids",
+   "topic": "continuity-flow",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For which flows does $A_1v_1 = A_2v_2$ hold between two places? Select all that apply.",
+   "options": [
+    "A water main with a large leak between the two places",
+    "Oil that fills a pipe and flows steadily around a bend",
+    "A calm river with no side streams, taken as an average over the cross section",
+    "Steam that expands a lot between the two places"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Ask two things: is the density the same, and does anything enter or leave?",
+    "options": [
+     "Not right: part of the water leaves on the way.",
+     "Right: a liquid, a full pipe, a steady flow, and no leaks.",
+     "Right: the water level does not change, so as much leaves as enters.",
+     "Not right: its density changes, so equal masses pass, not equal volumes."
+    ]
+   }
+  },
+  {
+   "id": "cph-continuity-flow-17",
+   "unit": "fluids",
+   "topic": "continuity-flow",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Fatty deposits narrow an artery to half of its radius over a short stretch. The same volume of blood passes each second. Complete the statement.",
+   "why": {
+    "correct": "Doctors use sound to measure the speed of blood, and a fast spot shows them where a vessel is narrow."
+   },
+   "specific": {
+    "frame": "In the narrow stretch, the area is ___ of what it was. The blood moves ___ as fast there. After the narrow stretch, its speed is ___.",
+    "slots": {
+     "a": {
+      "label": "Area",
+      "options": [
+       "one quarter",
+       "one half"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The area goes as the square of the radius."
+      }
+     },
+     "b": {
+      "label": "Speed in the narrow stretch",
+      "options": [
+       "four times",
+       "twice",
+       "one quarter"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The speed goes as one over the area, not one over the radius.",
+       "2": "A smaller area needs a higher speed for the same flow."
+      }
+     },
+     "c": {
+      "label": "Speed after it",
+      "options": [
+       "what it was before",
+       "still four times as high"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The artery is wide again, so the speed goes back."
+      }
+     }
+    },
+    "model": "In the narrow stretch, the area is one quarter of what it was. The blood moves four times as fast there. After the narrow stretch, its speed is what it was before."
+   }
+  }
+ ]
+}

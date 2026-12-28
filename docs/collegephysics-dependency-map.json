@@ -4708,6 +4708,85 @@
    ]
   },
   {
+   "id": "conduction-heat",
+   "term": "conduction (of heat)",
+   "aliases": [
+    "conduction of heat"
+   ],
+   "taughtIn": "heat-transfer",
+   "dependsOn": [
+    "heat-physics"
+   ]
+  },
+  {
+   "id": "thermal-conductivity",
+   "term": "thermal conductivity",
+   "aliases": [
+    "thermal conductivities"
+   ],
+   "taughtIn": "heat-transfer",
+   "dependsOn": [
+    "conduction-heat"
+   ]
+  },
+  {
+   "id": "thermal-resistance",
+   "term": "thermal resistance",
+   "aliases": [
+    "R value",
+    "R values"
+   ],
+   "taughtIn": "heat-transfer",
+   "dependsOn": [
+    "thermal-conductivity"
+   ]
+  },
+  {
+   "id": "convection",
+   "term": "convection",
+   "aliases": [
+    "convection current",
+    "convection currents"
+   ],
+   "taughtIn": "heat-transfer",
+   "dependsOn": [
+    "heat-physics"
+   ]
+  },
+  {
+   "id": "thermal-radiation",
+   "term": "thermal radiation",
+   "aliases": [
+    "heat radiation"
+   ],
+   "taughtIn": "heat-transfer",
+   "dependsOn": [
+    "heat-physics"
+   ]
+  },
+  {
+   "id": "stefan-boltzmann-law",
+   "term": "Stefan-Boltzmann law",
+   "aliases": [
+    "Stefan-Boltzmann constant"
+   ],
+   "taughtIn": "heat-transfer",
+   "dependsOn": [
+    "thermal-radiation"
+   ]
+  },
+  {
+   "id": "emissivity",
+   "term": "emissivity",
+   "aliases": [
+    "emissivities"
+   ],
+   "taughtIn": "heat-transfer",
+   "dependsOn": [
+    "thermal-radiation"
+   ]
+  },
+  {
    "id": "electric-charge",
    "term": "electric charge",
    "aliases": [
@@ -7769,6 +7848,85 @@
    "dependsOn": [
     "photon",
     "nucleon"
+   ]
+  },
+  {
+   "id": "nuclear-fission",
+   "term": "nuclear fission",
+   "aliases": [
+    "fission",
+    "fissions"
+   ],
+   "taughtIn": "fission-fusion",
+   "dependsOn": [
+    "nuclear-binding-energy"
+   ]
+  },
+  {
+   "id": "chain-reaction",
+   "term": "chain reaction",
+   "aliases": [
+    "chain reactions"
+   ],
+   "taughtIn": "fission-fusion",
+   "dependsOn": [
+    "nuclear-fission"
+   ]
+  },
+  {
+   "id": "neutron-moderator",
+   "term": "moderator",
+   "aliases": [
+    "moderators"
+   ],
+   "taughtIn": "fission-fusion",
+   "dependsOn": [
+    "nuclear-fission",
+    "elastic-collision"
+   ]
+  },
+  {
+   "id": "control-rod",
+   "term": "control rod",
+   "aliases": [
+    "control rods"
+   ],
+   "taughtIn": "fission-fusion",
+   "dependsOn": [
+    "chain-reaction"
+   ]
+  },
+  {
+   "id": "critical-reactor",
+   "term": "critical (reactor)",
+   "aliases": [],
+   "taughtIn": "fission-fusion",
+   "dependsOn": [
+    "chain-reaction"
+   ]
+  },
+  {
+   "id": "nuclear-fusion",
+   "term": "nuclear fusion",
+   "aliases": [
+    "fusion reactor",
+    "fusion reactors"
+   ],
+   "taughtIn": "fission-fusion",
+   "dependsOn": [
+    "nuclear-binding-energy",
+    "closest-approach"
+   ]
+  },
+  {
+   "id": "nuclear-plasma",
+   "term": "plasma (physics)",
+   "aliases": [
+    "hot plasma"
+   ],
+   "taughtIn": "fission-fusion",
+   "dependsOn": [
+    "nuclear-fusion"
    ]
   }
  ],
