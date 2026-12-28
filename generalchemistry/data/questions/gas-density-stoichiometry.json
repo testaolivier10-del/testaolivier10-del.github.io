@@ -642,9 +642,9 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "A gas has a density of 1.96 g/L at 0 °C and 1.00 atm. It is 27.3% carbon by mass and the rest is oxygen. How many oxygen atoms are in each molecule?",
+   "q": "A sharp smelling gas has a density of 2.86 g/L at 0 °C and 1.00 atm. Half of its mass is sulfur and half is oxygen. How many oxygen atoms are in each molecule?",
    "why": {
-    "correct": "$1.96 \\text{ g/L} \\times 22.4 \\text{ L/mol} = 43.9 \\text{ g/mol}$. Oxygen is 72.7% of that: $0.727 \\times 43.9 \\text{ g/mol} = 31.9 \\text{ g/mol}$, which is 2 atoms at 16.00 g/mol. The gas is CO<sub>2</sub>."
+    "correct": "$2.86 \\text{ g/L} \\times 22.4 \\text{ L/mol} = 64.1 \\text{ g/mol}$. Oxygen is half of that, 32.0 g/mol, which is 2 atoms at 16.00 g/mol. The gas is SO<sub>2</sub>."
    },
    "numeric": {
     "from": {
@@ -656,11 +656,11 @@
         {
          "fn": "mul",
          "args": [
-          0.727,
+          0.5,
           {
            "fn": "gasM",
            "args": [
-            1.96,
+            2.86,
             273.15,
             1
            ]
@@ -683,6 +683,10 @@
      {
       "value": 1,
       "why": "Find the molar mass first, then the grams of oxygen in one mole of the gas."
+     },
+     {
+      "value": 4,
+      "why": "Only half of the 64.1 g/mol is oxygen."
      }
     ]
    }
