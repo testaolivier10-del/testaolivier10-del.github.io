@@ -28,3 +28,7 @@
 - `competition-for-mates`: ape testes and body mass (Harcourt et al. 1981) were typed from memory. Check them against the paper.
 - `game-theory-ess`: the order of lizard colors by year (Sinervo and Lively 1996) was typed from memory. Check it.
 - `sexual-selection-theory`: read the lines about people for tone.
+
+## General Chemistry: solutions, kinetics, equilibrium (2026-12-28)
+- Values typed from memory are listed under "Sources" in the three self reports. Check first: lattice energies in `dissolving-energy`, the Fe(II)
+  rate law in `rate-laws-initial-rates`, and the hot gas constants in `equilibrium-constant` and `reaction-quotient`.

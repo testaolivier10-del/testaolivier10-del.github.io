@@ -124,7 +124,7 @@
    "q": "What is [I] at equilibrium in flask 1, in M? Use the approximation.",
    "stimulus": "small-x-approximation-s1",
    "why": {
-    "correct": "(2@x)<sup>2</sup>/0.200 = 3.8 × 10<sup>−5</sup>. The left side holds 2@x, which is [I] itself: $\\sqrt{3.8 \\times 10^{-5} \\times 0.200} = 2.76 \\times 10^{-3}$ M."
+    "correct": "(2<i>x</i>)<sup>2</sup>/0.200 = 3.8 × 10<sup>−5</sup>. The left side holds 2<i>x</i>, which is [I] itself: $\\sqrt{3.8 \\times 10^{-5} \\times 0.200} = 2.76 \\times 10^{-3}$ M."
    },
    "numeric": {
     "from": {
@@ -223,7 +223,7 @@
    "q": "In flask 3, the approximation gives <i>x</i> = 9.7 × 10<sup>−5</sup> M. That is 9.7% of the start. What is the exact <i>x</i>, in M?",
    "stimulus": "small-x-approximation-s1",
    "why": {
-    "correct": "4@x<sup>2</sup> + 3.8 × 10<sup>−5</sup><i>x</i> − 3.8 × 10<sup>−8</sup> = 0. $x = \\frac{-3.8 \\times 10^{-5} + \\sqrt{(3.8 \\times 10^{-5})^{2} + 4 \\times 4 \\times 3.8 \\times 10^{-8}}}{8} = 9.28 \\times 10^{-5}$ M. The shortcut was 5% too high."
+    "correct": "4<i>x</i><sup>2</sup> + 3.8 × 10<sup>−5</sup><i>x</i> − 3.8 × 10<sup>−8</sup> = 0. $x = \\frac{-3.8 \\times 10^{-5} + \\sqrt{(3.8 \\times 10^{-5})^{2} + 4 \\times 4 \\times 3.8 \\times 10^{-8}}}{8} = 9.28 \\times 10^{-5}$ M. The shortcut was 5% too high."
    },
    "numeric": {
     "from": {
@@ -362,7 +362,7 @@
    "q": "In case 2, use the quadratic formula to find <i>x</i>, in M.",
    "stimulus": "small-x-approximation-s2",
    "why": {
-    "correct": "<i>x</i><sup>2</sup> + 0.0040@x − 4.0 × 10<sup>−4</sup> = 0. $x = \\frac{-0.0040 + \\sqrt{(0.0040)^{2} + 4 \\times 4.0 \\times 10^{-4}}}{2} = 0.0181$ M. The shortcut gives 0.0200, which is 20% of the start."
+    "correct": "<i>x</i><sup>2</sup> + 0.0040<i>x</i> − 4.0 × 10<sup>−4</sup> = 0. $x = \\frac{-0.0040 + \\sqrt{(0.0040)^{2} + 4 \\times 4.0 \\times 10^{-4}}}{2} = 0.0181$ M. The shortcut gives 0.0200, which is 20% of the start."
    },
    "numeric": {
     "from": {
@@ -398,7 +398,7 @@
    "q": "What is the pressure of NO at equilibrium, in atm? Use the approximation.",
    "stimulus": "small-x-approximation-s3",
    "why": {
-    "correct": "(2@x)<sup>2</sup> = 3.8 × 10<sup>−4</sup> × 0.780 × 0.150. $\\sqrt{3.8 \\times 10^{-4} \\times 0.780 \\times 0.150} = 6.67 \\times 10^{-3}$ atm."
+    "correct": "(2<i>x</i>)<sup>2</sup> = 3.8 × 10<sup>−4</sup> × 0.780 × 0.150. $\\sqrt{3.8 \\times 10^{-4} \\times 0.780 \\times 0.150} = 6.67 \\times 10^{-3}$ atm."
    },
    "numeric": {
     "from": {
@@ -565,7 +565,7 @@
    "diff": 3,
    "q": "For 2 H<sub>2</sub>S(g) ⇌ 2 H<sub>2</sub>(g) + S<sub>2</sub>(g), <i>K</i><sub>c</sub> = 1.7 × 10<sup>−7</sup> at 800 °C. [H<sub>2</sub>S] starts at 0.150 M. What is [H<sub>2</sub>] at equilibrium, in M?",
    "why": {
-    "correct": "(2@x)<sup>2</sup>(<i>x</i>)/0.150<sup>2</sup> = 1.7 × 10<sup>−7</sup>, so 4@x<sup>3</sup> = 3.83 × 10<sup>−9</sup> and <i>x</i><sup>3</sup> = 9.56 × 10<sup>−10</sup>. The cube root is 9.85 × 10<sup>−4</sup>. [H<sub>2</sub>] = 2@x = 1.97 × 10<sup>−3</sup> M."
+    "correct": "(2<i>x</i>)<sup>2</sup>(<i>x</i>)/0.150<sup>2</sup> = 1.7 × 10<sup>−7</sup>, so 4<i>x</i><sup>3</sup> = 3.83 × 10<sup>−9</sup> and <i>x</i><sup>3</sup> = 9.56 × 10<sup>−10</sup>. The cube root is 9.85 × 10<sup>−4</sup>. [H<sub>2</sub>] = 2<i>x</i> = 1.97 × 10<sup>−3</sup> M."
    },
    "numeric": {
     "from": {
@@ -719,8 +719,8 @@
    "q": "Where may you leave out a small <i>x</i>? Select all that apply.",
    "options": [
     "In 0.40 − <i>x</i>",
-    "In 0.25 + 2@x",
-    "In (2@x)<sup>2</sup>",
+    "In 0.25 + 2<i>x</i>",
+    "In (2<i>x</i>)<sup>2</sup>",
     "In a term that is just <i>x</i>"
    ],
    "correct": [
