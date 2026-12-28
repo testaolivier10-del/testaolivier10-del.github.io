@@ -1,0 +1,704 @@
+{
+ "stimuli": {
+  "titration-stoichiometry-s1": {
+   "kind": "visual",
+   "title": "Read the buret",
+   "text": "A student titrates 25.00 mL of nitric acid with 0.1250 M KOH. The picture shows the buret at the start and at the end.",
+   "invented": true,
+   "figure": "titration-stoichiometry-buret"
+  },
+  "titration-stoichiometry-s2": {
+   "kind": "quantitative",
+   "title": "How strong is this NaOH?",
+   "text": "NaOH takes up water from the air, so you cannot weigh it exactly. Students dissolve a weighed amount of KHP, a pure solid acid (204.22 g/mol, one proton to give), and titrate it with the NaOH.",
+   "invented": true,
+   "table": {
+    "caption": "Three trials (invented data for practice)",
+    "cols": [
+     "Trial",
+     "KHP (g)",
+     "NaOH added (mL)"
+    ],
+    "rows": [
+     [
+      "1",
+      "0.5105",
+      "24.85"
+     ],
+     [
+      "2",
+      "0.4820",
+      "23.50"
+     ],
+     [
+      "3",
+      "0.5308",
+      "26.90"
+     ]
+    ]
+   }
+  },
+  "titration-stoichiometry-s3": {
+   "kind": "quantitative",
+   "title": "Iron in a tablet",
+   "text": "An iron tablet is dissolved in acid, so that all of its iron is Fe<sup>2+</sup>. It is titrated with 0.0200 M KMnO<sub>4</sub>, which is deep purple: MnO<sub>4</sub><sup>−</sup> + 5 Fe<sup>2+</sup> + 8 H<sup>+</sup> → Mn<sup>2+</sup> + 5 Fe<sup>3+</sup> + 4 H<sub>2</sub>O.",
+   "invented": true,
+   "table": {
+    "caption": "One tablet (invented data for practice)",
+    "cols": [
+     "Measurement",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Iron on the label",
+      "105 mg"
+     ],
+     [
+      "KMnO<sub>4</sub> added",
+      "18.60 mL"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-titration-stoichiometry-1",
+   "unit": "aqueous-reactions",
+   "topic": "titration-stoichiometry",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is true at the equivalence point?",
+   "options": [
+    "The titrant added has just reacted with all of the sample",
+    "The volume of titrant equals the volume of the sample",
+    "The indicator has turned its darkest color",
+    "The flask holds neither ions nor salt"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Equivalence is about moles in the right ratio.",
+    "options": [
+     "Right: the amounts match the balanced equation.",
+     "That happens only if the molarities and the ratio work out that way.",
+     "A dark color means that too much was added.",
+     "The salt that formed is still there, as ions."
+    ]
+   }
+  },
+  {
+   "id": "gch-titration-stoichiometry-2",
+   "unit": "aqueous-reactions",
+   "topic": "titration-stoichiometry",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What volume of KOH, in mL, was added?",
+   "stimulus": "titration-stoichiometry-s1",
+   "why": {
+    "correct": "The buret reads 1.80 mL at the start and 24.60 mL at the end: $24.60 \\text{ mL} - 1.80 \\text{ mL} = 22.80 \\text{ mL}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      24.6,
+      1.8
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 24.6,
+      "why": "The buret did not start at 0. Subtract the first reading."
+     },
+     {
+      "value": 23.4,
+      "why": "Numbers get larger going down. The start is 1.80 mL, and not 1.20 mL."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-titration-stoichiometry-3",
+   "unit": "aqueous-reactions",
+   "topic": "titration-stoichiometry",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the molarity of the nitric acid?",
+   "stimulus": "titration-stoichiometry-s1",
+   "why": {
+    "correct": "$0.02280 \\text{ L} \\times 0.1250 \\text{ mol/L} = 0.002850 \\text{ mol KOH}$. The ratio is 1 to 1: $\\frac{0.002850 \\text{ mol}}{0.02500 \\text{ L}} = 0.1140 \\text{ M}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.125,
+        22.8
+       ]
+      },
+      25
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "units": [
+     "mol/L"
+    ],
+    "rel": 0.01,
+    "mistakes": [
+     {
+      "value": 0.1371,
+      "why": "The volumes are swapped. Divide the moles by the volume of the acid, 25.00 mL."
+     },
+     {
+      "value": 0.123,
+      "why": "The buret started at 1.80 mL, so 22.80 mL was added."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-titration-stoichiometry-4",
+   "unit": "aqueous-reactions",
+   "topic": "titration-stoichiometry",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An air bubble was in the tip of the buret at the start and came out during the titration. How does this change the molarity found for the acid?",
+   "stimulus": "titration-stoichiometry-s1",
+   "options": [
+    "It does not change, because the start was read correctly",
+    "It comes out too high",
+    "It comes out too low",
+    "It does not change, because air does not react"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ask what the error does to the volume, then follow it through the calculation.",
+    "options": [
+     "Liquid filled the tip later, and the level fell for that too.",
+     "Right: the bubble's volume is counted as KOH that was added.",
+     "The reading shows more KOH than really went in, so the acid looks stronger.",
+     "The buret measures volume. It cannot tell air from liquid."
+    ]
+   }
+  },
+  {
+   "id": "gch-titration-stoichiometry-5",
+   "unit": "aqueous-reactions",
+   "topic": "titration-stoichiometry",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What molarity does trial 1 give for the NaOH?",
+   "stimulus": "titration-stoichiometry-s2",
+   "why": {
+    "correct": "$\\frac{0.5105 \\text{ g}}{204.22 \\text{ g/mol}} = 0.002500 \\text{ mol KHP}$, which is also the moles of NaOH: $\\frac{0.002500 \\text{ mol}}{0.02485 \\text{ L}} = 0.1006 \\text{ M}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        0.5105,
+        204.22
+       ]
+      },
+      0.02485
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "units": [
+     "mol/L"
+    ],
+    "rel": 0.01,
+    "mistakes": [
+     {
+      "value": 0.0025,
+      "why": "That is the moles. Divide by the volume of NaOH in liters."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-titration-stoichiometry-6",
+   "unit": "aqueous-reactions",
+   "topic": "titration-stoichiometry",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Trial 2 gives 0.1004 M and trial 3 gives 0.0966 M. What most likely happened in trial 3?",
+   "stimulus": "titration-stoichiometry-s2",
+   "options": [
+    "Too little NaOH was added before stopping",
+    "More KHP was weighed than in trials 1 and 2",
+    "The KHP was dissolved in more water than before",
+    "Too much NaOH was added past the color change"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The amount of solid is allowed to vary. An error in the volume is not.",
+    "options": [
+     "That would make the molarity come out too high.",
+     "More KHP needs more NaOH. The result would be the same.",
+     "The moles of KHP do not change with the water.",
+     "Right: a larger volume for the same moles gives a lower molarity."
+    ]
+   }
+  },
+  {
+   "id": "gch-titration-stoichiometry-7",
+   "unit": "aqueous-reactions",
+   "topic": "titration-stoichiometry",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does it not matter how much water the KHP is dissolved in?",
+   "stimulus": "titration-stoichiometry-s2",
+   "options": [
+    "The water takes part in the reaction and is replaced",
+    "The NaOH in the buret is diluted by the same factor",
+    "The indicator needs a dilute solution to work",
+    "The moles of KHP come from the mass weighed"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A titration counts moles. Extra water in the flask holds no acid or base.",
+    "options": [
+     "Water is a product, but the amount added is not in the calculation.",
+     "The buret is not diluted. Its molarity is what you are finding.",
+     "That is not the reason. The calculation simply does not use that volume.",
+     "Right: water changes its concentration, not its amount."
+    ]
+   }
+  },
+  {
+   "id": "gch-titration-stoichiometry-8",
+   "unit": "aqueous-reactions",
+   "topic": "titration-stoichiometry",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many milligrams of iron (55.85 g/mol) are in the tablet?",
+   "stimulus": "titration-stoichiometry-s3",
+   "why": {
+    "correct": "$0.01860 \\text{ L} \\times 0.0200 \\text{ mol/L} = 3.72 \\times 10^{-4} \\text{ mol MnO}_{4}\\text{}^{-}$. Each takes 5 Fe<sup>2+</sup>: $3.72 \\times 10^{-4} \\text{ mol} \\times 5 \\times 55.85 \\text{ g/mol} = 0.104 \\text{ g}$, or 104 mg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      {
+       "fn": "grams",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          5,
+          0.0186,
+          0.02
+         ]
+        },
+        "Fe"
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 20.8,
+      "why": "One MnO<sub>4</sub>− reacts with five Fe2+."
+     },
+     {
+      "value": 4.155,
+      "why": "The ratio is upside down. There is more iron than permanganate."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-titration-stoichiometry-9",
+   "unit": "aqueous-reactions",
+   "topic": "titration-stoichiometry",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "No indicator is added. How does the student know when to stop?",
+   "stimulus": "titration-stoichiometry-s3",
+   "options": [
+    "The purple color in the flask disappears",
+    "A solid appears at the bottom of the flask",
+    "The liquid stops giving off bubbles",
+    "A faint purple color stays in the flask"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "MnO<sub>4</sub><sup>−</sup> is its own indicator: purple before it reacts, and almost colorless afterward.",
+    "options": [
+     "It disappears with each drop until the iron is used up. Then it stays.",
+     "Every product here is dissolved.",
+     "No gas forms in this reaction.",
+     "Right: once the Fe<sup>2+</sup> is gone, the next drop of MnO<sub>4</sub><sup>−</sup> has nothing to react with."
+    ]
+   }
+  },
+  {
+   "id": "gch-titration-stoichiometry-10",
+   "unit": "aqueous-reactions",
+   "topic": "titration-stoichiometry",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many electrons does each MnO<sub>4</sub><sup>−</sup> take in this reaction?",
+   "stimulus": "titration-stoichiometry-s3",
+   "why": {
+    "correct": "Mn goes from +7 to +2: $7 - 2 = 5$. Five Fe<sup>2+</sup> give one electron each, which is why the ratio is 1 to 5."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      7,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "That is the number of H+ ions. Look at the oxidation number of Mn."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-titration-stoichiometry-11",
+   "unit": "aqueous-reactions",
+   "topic": "titration-stoichiometry",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A chemist dilutes 5.00 mL of car battery acid to 500.0 mL. Then 25.00 mL of the dilute acid takes 23.75 mL of 0.1000 M NaOH. What is the molarity of H<sub>2</sub>SO<sub>4</sub> in the battery? H<sub>2</sub>SO<sub>4</sub> + 2 NaOH → Na<sub>2</sub>SO<sub>4</sub> + 2 H<sub>2</sub>O",
+   "why": {
+    "correct": "NaOH: 0.002375 mol, so H<sub>2</sub>SO<sub>4</sub>: 0.0011875 mol. Dilute acid: $\\frac{0.0011875 \\text{ mol}}{0.02500 \\text{ L}} = 0.0475 \\text{ M}$. The dilution was 100 times: $0.0475 \\text{ M} \\times 100 = 4.75 \\text{ M}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.02375,
+            0.1
+           ]
+          },
+          2
+         ]
+        },
+        0.025
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "units": [
+     "mol/L"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 9.5,
+      "why": "Each H<sub>2</sub>SO<sub>4</sub> takes two NaOH, so divide by 2."
+     },
+     {
+      "value": 0.0475,
+      "why": "That is the dilute acid. It had been diluted 100 times."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-titration-stoichiometry-12",
+   "unit": "aqueous-reactions",
+   "topic": "titration-stoichiometry",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A solid acid has two protons to give. A 0.300 g sample takes 31.98 mL of 0.1250 M NaOH. What is the molar mass of the acid?",
+   "why": {
+    "correct": "NaOH: $0.03198 \\text{ L} \\times 0.1250 \\text{ mol/L} = 0.003998 \\text{ mol}$. Acid: half of that, 0.001999 mol. $\\frac{0.300 \\text{ g}}{0.001999 \\text{ mol}} = 150 \\text{ g/mol}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.3,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.03198,
+          0.125
+         ]
+        },
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g/mol",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 75.05,
+      "why": "Each acid molecule takes two NaOH, so there are half as many moles of acid."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-titration-stoichiometry-13",
+   "unit": "aqueous-reactions",
+   "topic": "titration-stoichiometry",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "It takes 16.40 mL of 0.0500 M Ba(OH)<sub>2</sub> to neutralize 20.00 mL of HCl. Write the setup for the molarity of the HCl. Then give the number.",
+   "why": {
+    "correct": "Ba(OH)<sub>2</sub>: $0.01640 \\text{ L} \\times 0.0500 \\text{ mol/L} = 8.20 \\times 10^{-4} \\text{ mol}$. It takes 2 HCl for each: $\\frac{8.20 \\times 10^{-4} \\text{ mol} \\times 2}{0.02000 \\text{ L}} = 0.0820 \\text{ M}$."
+   },
+   "setup": {
+    "answer": "0.01640 L * 0.0500 mol/L * 2 / 0.02000 L",
+    "mistakes": [
+     {
+      "expr": "0.01640 * 0.0500 / 0.02000",
+      "why": "Each Ba(OH)<sub>2</sub> gives two hydroxide ions, so it neutralizes two HCl."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         2,
+         16.4,
+         0.05
+        ]
+       },
+       20
+      ]
+     },
+     "prob": false,
+     "unit": "M",
+     "rel": 0.01
+    },
+    "units": [
+     "mol/L"
+    ],
+    "tol": 0.00041
+   }
+  },
+  {
+   "id": "gch-titration-stoichiometry-14",
+   "unit": "aqueous-reactions",
+   "topic": "titration-stoichiometry",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A 0.500 g piece of oyster shell is put in 50.00 mL of 0.2500 M HCl, which is more than enough. The acid left over takes 28.40 mL of 0.1000 M NaOH. What percent of the shell is CaCO<sub>3</sub> (100.09 g/mol)? Assume that the rest does not react.",
+   "why": {
+    "correct": "HCl put in: 0.01250 mol. Left over: 0.00284 mol. Used by the shell: $0.01250 \\text{ mol} - 0.00284 \\text{ mol} = 0.00966 \\text{ mol}$. Each CaCO<sub>3</sub> takes 2: 0.00483 mol, or $0.00483 \\text{ mol} \\times 100.09 \\text{ g/mol} = 0.4834 \\text{ g}$. That is $\\frac{0.4834 \\text{ g}}{0.500 \\text{ g}} \\times 100 \\% = 96.7 \\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "grams",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              0.05,
+              0.25
+             ]
+            },
+            {
+             "fn": "mul",
+             "args": [
+              0.0284,
+              0.1
+             ]
+            }
+           ]
+          },
+          2
+         ]
+        },
+        "CaCO3"
+       ]
+      },
+      0.5
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "value": 28.4,
+      "why": "That uses the acid left over. The shell used the rest of it."
+     },
+     {
+      "value": 193.4,
+      "why": "Each CaCO<sub>3</sub> takes two HCl."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-titration-stoichiometry-15",
+   "unit": "aqueous-reactions",
+   "topic": "titration-stoichiometry",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What volume of 0.150 M NaOH, in mL, takes all three protons from 30.0 mL of 0.0800 M H<sub>3</sub>PO<sub>4</sub>?",
+   "why": {
+    "correct": "$0.0300 \\text{ L} \\times 0.0800 \\text{ mol/L} \\times 3 = 0.00720 \\text{ mol OH}^{-}$, and $\\frac{0.00720 \\text{ mol}}{0.150 \\text{ mol/L}} = 0.0480 \\text{ L}$, or 48.0 mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        3,
+        30,
+        0.08
+       ]
+      },
+      0.15
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 16,
+      "why": "Each H<sub>3</sub>PO<sub>4</sub> has three protons to give, so it takes three NaOH."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-titration-stoichiometry-16",
+   "unit": "aqueous-reactions",
+   "topic": "titration-stoichiometry",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A student stops at the first flash of pink, which fades when the flask is swirled. What should the student do?",
+   "options": [
+    "Start again, since the sample has been spoiled",
+    "Keep adding base slowly, drop by drop",
+    "Read the buret, since the end point has passed",
+    "Add more indicator, since it has been used up"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The end point is the first faint color that stays.",
+    "options": [
+     "Nothing is wrong yet. The end point is near.",
+     "Right: the pink fades because acid is still there to use up the base.",
+     "At the end point the pink color stays after swirling.",
+     "The dye is still there. It turned colorless because the flask is still acidic."
+    ]
+   }
+  },
+  {
+   "id": "gch-titration-stoichiometry-17",
+   "unit": "aqueous-reactions",
+   "topic": "titration-stoichiometry",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which mistake would make the molarity found for an acid sample too high? The sample is in the flask and the base is in the buret. Select all that apply.",
+   "options": [
+    "Stopping before the indicator changes",
+    "Going past the end point",
+    "Rinsing the flask with water before adding the sample",
+    "Leaving a drop of the acid sample in the pipet"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Anything that makes the volume of base look larger makes the acid look stronger.",
+    "options": [
+     "Too little base is counted, so the result is too low.",
+     "Right: too much base is counted.",
+     "Water in the flask does not change the moles of acid.",
+     "Less acid in the flask needs less base, so the result is too low."
+    ]
+   }
+  }
+ ]
+}

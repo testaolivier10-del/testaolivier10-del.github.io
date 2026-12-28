@@ -1,0 +1,236 @@
+{
+ "id": "frq-titration-stoichiometry-washing-soda",
+ "type": "problem",
+ "points": 10,
+ "title": "What is in the washing soda?",
+ "units": [
+  "aqueous-reactions"
+ ],
+ "topics": [
+  "titration-stoichiometry",
+  "precipitation-net-ionic",
+  "acid-base-neutralization"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Two tests on one sample",
+  "invented": true,
+  "text": "A bag of washing soda is suspected to be a mixture of `Na2CO3` and NaCl. A chemist dissolves 2.500 g of it in water and makes the volume up to 250.0 mL. Two separate 25.00 mL portions are tested. In test 1, the portion is titrated with HCl until all the carbonate has become `CO2` and water. In test 2, the portion is first treated with excess nitric acid. Then excess `AgNO3` is added, and the white solid is dried and weighed.",
+  "table": {
+   "caption": "Results for the two portions (invented data for practice)",
+   "cols": [
+    "Test",
+    "Result"
+   ],
+   "rows": [
+    [
+     "1",
+     "30.19 mL of 0.1000 M HCl"
+    ],
+    [
+     "2",
+     "0.2207 g of AgCl"
+    ],
+    [
+     "Molar masses (g/mol)",
+     "`Na2CO3` 105.99, NaCl 58.44, AgCl 143.32"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Write the net ionic equation for the titration in test 1, and give the ions that are spectators.",
+   "rubric": [
+    {
+     "point": "CO<sub>3</sub><sup>2−</sup> + 2 H<sup>+</sup> → H<sub>2</sub>O + CO<sub>2</sub>",
+     "accept": [
+      "H<sub>3</sub>O+ in place of H+"
+     ]
+    },
+    {
+     "point": "Spectators: Na<sup>+</sup> and Cl<sup>−</sup>.",
+     "accept": [
+      "sodium and chloride"
+     ]
+    }
+   ],
+   "sample": "CO<sub>3</sub><sup>2−</sup>(aq) + 2 H<sup>+</sup>(aq) → H<sub>2</sub>O(l) + CO<sub>2</sub>(g). The Na<sup>+</sup> and Cl<sup>−</sup> ions stay dissolved and unchanged, so they are spectators."
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Find the percent of Na<sub>2</sub>CO<sub>3</sub> by mass in the mixture.",
+   "rubric": [
+    {
+     "point": "0.003019 mol of HCl was used.",
+     "accept": [
+      "30.19 mL × 0.1000 M"
+     ]
+    },
+    {
+     "point": "The portion holds 0.001510 mol of Na<sub>2</sub>CO<sub>3</sub>, half the moles of HCl.",
+     "accept": [
+      "uses the 1 to 2 ratio"
+     ]
+    },
+    {
+     "point": "Ten portions make the whole sample: 1.600 g, or 64.0%.",
+     "accept": [
+      "64%"
+     ]
+    }
+   ],
+   "sample": "HCl: $0.03019 \\text{ L} \\times 0.1000 \\text{ mol/L} = 0.003019 \\text{ mol}$. Carbonate: $\\frac{0.003019 \\text{ mol}}{2} = 0.0015095 \\text{ mol}$ in the portion. The whole sample has ten times as much: $0.015095 \\text{ mol} \\times 105.99 \\text{ g/mol} = 1.600 \\text{ g}$. Percent: $\\frac{1.600 \\text{ g}}{2.500 \\text{ g}} \\times 100 \\% = 64.0 \\%$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         10,
+         {
+          "fn": "grams",
+          "args": [
+           {
+            "fn": "div",
+            "args": [
+             {
+              "fn": "mul",
+              "args": [
+               0.03019,
+               0.1
+              ]
+             },
+             2
+            ]
+           },
+           "Na2CO3"
+          ]
+         }
+        ]
+       },
+       2.5
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.8,
+     "mistakes": [
+      {
+       "value": 128,
+       "why": "Each carbonate takes two H+, so divide the moles of HCl by 2."
+      },
+      {
+       "value": 6.4,
+       "why": "The portion is one tenth of the solution. Multiply by 10."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Write the net ionic equation for the solid that forms in test 2, and explain why the nitric acid has to be added first.",
+   "rubric": [
+    {
+     "point": "Ag<sup>+</sup> + Cl<sup>−</sup> → AgCl(s)",
+     "accept": [
+      "states may be left out"
+     ]
+    },
+    {
+     "point": "Without the acid, silver carbonate would form too and add to the mass. The acid turns the carbonate into CO<sub>2</sub>.",
+     "accept": [
+      "Ag<sub>2</sub>CO<sub>3</sub> is also insoluble"
+     ]
+    }
+   ],
+   "sample": "Ag<sup>+</sup>(aq) + Cl<sup>−</sup>(aq) → AgCl(s). Silver carbonate does not dissolve either. If carbonate were still there, Ag<sub>2</sub>CO<sub>3</sub> would be weighed with the AgCl. The acid removes the carbonate as CO<sub>2</sub>, and nitrate makes no solid."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Find the percent of NaCl by mass in the mixture.",
+   "rubric": [
+    {
+     "point": "0.001540 mol of AgCl, and so of NaCl, in the portion.",
+     "accept": [
+      "0.2207/143.32"
+     ]
+    },
+    {
+     "point": "0.900 g in the whole sample, or 36.0%.",
+     "accept": [
+      "36%"
+     ]
+    }
+   ],
+   "sample": "$\\frac{0.2207 \\text{ g}}{143.32 \\text{ g/mol}} = 0.001540 \\text{ mol}$ of AgCl, so 0.001540 mol of NaCl. In the whole sample: $0.01540 \\text{ mol} \\times 58.44 \\text{ g/mol} = 0.900 \\text{ g}$. Percent: $\\frac{0.900 \\text{ g}}{2.500 \\text{ g}} \\times 100 \\% = 36.0 \\%$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pct",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         10,
+         {
+          "fn": "grams",
+          "args": [
+           {
+            "fn": "moles",
+            "args": [
+             0.2207,
+             "AgCl"
+            ]
+           },
+           "NaCl"
+          ]
+         }
+        ]
+       },
+       2.5
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.6,
+     "mistakes": [
+      {
+       "value": 3.6,
+       "why": "The portion is one tenth of the solution. Multiply by 10."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "Do the two results support the idea that the bag holds only Na<sub>2</sub>CO<sub>3</sub> and NaCl? Explain.",
+   "rubric": [
+    {
+     "point": "Yes: 64.0% + 36.0% = 100%, so no mass is left for a third substance.",
+     "accept": [
+      "the two masses add up to 2.500 g"
+     ]
+    }
+   ],
+   "sample": "Yes. The two percents add up to 100%, so the two compounds account for all of the mass. If water or another salt were there, the sum would be below 100%."
+  }
+ ]
+}
