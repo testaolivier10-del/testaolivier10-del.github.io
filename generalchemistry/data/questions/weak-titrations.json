@@ -1,0 +1,747 @@
+{
+ "stimuli": {
+  "weak-titrations-s1": {
+   "kind": "visual",
+   "title": "An acid from a berry",
+   "text": "An acid with one proton is purified from a berry. A 25.0 mL sample is titrated with 0.100 M NaOH at 25 °C. The steep rise is centered at 25.0 mL, point C. Point B is at 12.5 mL.",
+   "invented": true,
+   "figure": "weak-titrations-curve"
+  },
+  "weak-titrations-s2": {
+   "kind": "quantitative",
+   "title": "Which acid is in the bottle?",
+   "text": "A white solid is a pure acid with one proton. A student dissolves 0.4560 g of it in 40.0 mL of water and titrates it with 0.1200 M NaOH at 25 °C.",
+   "invented": true,
+   "table": {
+    "caption": "Titration of an unknown acid (invented data for practice)",
+    "cols": [
+     "NaOH added (mL)",
+     "pH"
+    ],
+    "rows": [
+     [
+      "0",
+      "2.28"
+     ],
+     [
+      "12.50",
+      "3.42"
+     ],
+     [
+      "25.00",
+      "8.04"
+     ],
+     [
+      "30.00",
+      "11.93"
+     ]
+    ]
+   }
+  },
+  "weak-titrations-s3": {
+   "kind": "visual",
+   "title": "A base in the flask",
+   "text": "The base hydrazine, N<sub>2</sub>H<sub>4</sub>, is added to boiler water to remove oxygen. Its conjugate acid, N<sub>2</sub>H<sub>5</sub><sup>+</sup>, has p<i>K</i><sub>a</sub> = 8.10. A 20.0 mL sample of 0.120 M hydrazine is titrated with 0.100 M HCl. In this range only one proton is taken.",
+   "invented": true,
+   "figure": "weak-titrations-base"
+  }
+ },
+ "items": [
+  {
+   "id": "gch-weak-titrations-1",
+   "unit": "buffers-solubility",
+   "topic": "weak-titrations",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the p<i>K</i><sub>a</sub> of the acid, read from the graph?",
+   "stimulus": "weak-titrations-s1",
+   "why": {
+    "correct": "Point B is halfway to the equivalence point. Half of the acid has become A<sup>−</sup>, so pH = p<i>K</i><sub>a</sub>. The graph reads 5.0 there."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ph",
+     "args": [
+      1e-05
+     ]
+    },
+    "prob": false,
+    "tol": 0.25,
+    "mistakes": [
+     {
+      "value": 8.85,
+      "why": "That is the pH at the equivalence point. Go to half of that volume."
+     },
+     {
+      "value": 3.0,
+      "why": "That is the pH before any base was added."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-weak-titrations-2",
+   "unit": "buffers-solubility",
+   "topic": "weak-titrations",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The acid turns out to have <i>K</i><sub>a</sub> = 1.0 × 10<sup>−5</sup>. What is the pH at point C?",
+   "stimulus": "weak-titrations-s1",
+   "why": {
+    "correct": "All 2.50 mmol is now A<sup>−</sup> in 50.0 mL: 0.0500 M. $K_b = 1.0 \\times 10^{-9}$ and $[OH^-] = \\sqrt{1.0 \\times 10^{-9} \\times 0.0500} = 7.1 \\times 10^{-6}\\ \\text{M}$. pOH = 5.15 and pH = 8.85."
+   },
+   "numeric": {
+    "from": {
+     "fn": "weakTitration",
+     "args": [
+      0.1,
+      25,
+      0.1,
+      25,
+      1e-05
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 7,
+      "why": "That holds for a strong acid. Here the flask contains the weak base A<sup>−</sup>."
+     },
+     {
+      "from": {
+       "fn": "basePh",
+       "args": [
+        0.1,
+        1e-09
+       ]
+      },
+      "why": "The volume has doubled, so [A<sup>−</sup>] is 0.0500 M, not 0.100 M."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-weak-titrations-3",
+   "unit": "buffers-solubility",
+   "topic": "weak-titrations",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the pH after 20.0 mL of NaOH?",
+   "stimulus": "weak-titrations-s1",
+   "why": {
+    "correct": "2.00 mmol of A<sup>−</sup> has formed and 0.50 mmol of HA is left. $pH = 5.00 + \\log\\frac{2.00}{0.50} = 5.60$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "weakTitration",
+     "args": [
+      0.1,
+      25,
+      0.1,
+      20,
+      1e-05
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "strongTitration",
+       "args": [
+        0.1,
+        25,
+        0.1,
+        20
+       ]
+      },
+      "why": "That treats the acid as strong. This is a buffer, so use the ratio of A<sup>−</sup> to HA."
+     },
+     {
+      "from": {
+       "fn": "hh",
+       "args": [
+        5,
+        2.5,
+        0.5
+       ]
+      },
+      "why": "Only the base added so far has made A<sup>−</sup>: 2.00 mmol."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-weak-titrations-4",
+   "unit": "buffers-solubility",
+   "topic": "weak-titrations",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Compare point D with the same point in the titration of a strong acid of equal amount. What do you find?",
+   "stimulus": "weak-titrations-s1",
+   "options": [
+    "The pH is higher here, because the salt is a base too",
+    "The pH is practically the same",
+    "The pH is lower here, because a weak acid needs more base",
+    "The pH is exactly 7 in both titrations"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "After the equivalence point, both curves run together.",
+    "options": [
+     "A<sup>−</sup> makes about 10<sup>−6</sup> M OH<sup>−</sup> at most. The excess NaOH gives over 10<sup>−2</sup> M.",
+     "Right: excess OH<sup>−</sup> sets the pH in both, and the weak base A<sup>−</sup> adds almost nothing.",
+     "It needs the same amount. Moles count, not strength.",
+     "That is long past. Both are strongly basic at D."
+    ]
+   }
+  },
+  {
+   "id": "gch-weak-titrations-5",
+   "unit": "buffers-solubility",
+   "topic": "weak-titrations",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The equivalence point is at 25.00 mL. What is the molar mass of the acid?",
+   "stimulus": "weak-titrations-s2",
+   "why": {
+    "correct": "$0.02500\\ \\text{L} \\times 0.1200\\ \\text{M} = 0.003000\\ \\text{mol}$. $\\frac{0.4560\\ \\text{g}}{0.003000\\ \\text{mol}} = 152.0\\ \\text{g/mol}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.456,
+      {
+       "fn": "mul",
+       "args": [
+        0.025,
+        0.12
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g/mol",
+    "rel": 0.02,
+    "units": [
+     "g/mole"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.456,
+        {
+         "fn": "mul",
+         "args": [
+          0.04,
+          0.12
+         ]
+        }
+       ]
+      },
+      "why": "The 40.0 mL is only the water that dissolved the solid. Use the volume of NaOH."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-weak-titrations-6",
+   "unit": "buffers-solubility",
+   "topic": "weak-titrations",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which acid fits both the molar mass and the curve?",
+   "stimulus": "weak-titrations-s2",
+   "options": [
+    "Vanillin, 152.1 g/mol, p<i>K</i><sub>a</sub> 7.4",
+    "Lactic acid, 90.1 g/mol, p<i>K</i><sub>a</sub> 3.86",
+    "Mandelic acid, 152.1 g/mol, p<i>K</i><sub>a</sub> 3.41",
+    "Aspirin, 180.2 g/mol, p<i>K</i><sub>a</sub> 3.5"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A titration gives two numbers at once: the volume gives the molar mass, and half the volume gives the p<i>K</i><sub>a</sub>.",
+    "options": [
+     "The molar mass fits, but its curve would pass pH 7.4 at the halfway volume.",
+     "Neither number fits.",
+     "Right: the pH at 12.50 mL, the half-equivalence point, is 3.42.",
+     "The p<i>K</i><sub>a</sub> is near, but the molar mass is 28 g/mol too high."
+    ]
+   }
+  },
+  {
+   "id": "gch-weak-titrations-7",
+   "unit": "buffers-solubility",
+   "topic": "weak-titrations",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The student had weighed out the solid correctly but dissolved it in 60.0 mL of water instead of 40.0 mL. Which reading would stay the same?",
+   "stimulus": "weak-titrations-s2",
+   "options": [
+    "The pH before any NaOH was added",
+    "The pH at the equivalence point",
+    "The pH at 30.00 mL of NaOH",
+    "The volume of NaOH at the equivalence point"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The molar mass and the p<i>K</i><sub>a</sub> come out the same with either amount of water.",
+    "options": [
+     "A more dilute acid has a higher pH.",
+     "A<sup>−</sup> would be more dilute, so the pH would be slightly lower.",
+     "The excess OH<sup>−</sup> would be more dilute.",
+     "Right: the moles of acid are fixed by the mass."
+    ]
+   }
+  },
+  {
+   "id": "gch-weak-titrations-8",
+   "unit": "buffers-solubility",
+   "topic": "weak-titrations",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What volume of HCl, in mL, reaches the equivalence point?",
+   "stimulus": "weak-titrations-s3",
+   "why": {
+    "correct": "$20.0\\ \\text{mL} \\times 0.120\\ \\text{M} = 2.40\\ \\text{mmol}$. $\\frac{2.40\\ \\text{mmol}}{0.100\\ \\text{M}} = 24.0\\ \\text{mL}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        20,
+        0.12
+       ]
+      },
+      0.1
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "That is the half-equivalence point."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-weak-titrations-9",
+   "unit": "buffers-solubility",
+   "topic": "weak-titrations",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the pH at the equivalence point?",
+   "stimulus": "weak-titrations-s3",
+   "why": {
+    "correct": "2.40 mmol of N<sub>2</sub>H<sub>5</sub><sup>+</sup> in 44.0 mL is 0.0545 M. $K_a = 10^{-8.10} = 7.9 \\times 10^{-9}$. $[H_3O^+] = \\sqrt{7.9 \\times 10^{-9} \\times 0.0545} = 2.1 \\times 10^{-5}\\ \\text{M}$, so pH = 4.68."
+   },
+   "numeric": {
+    "from": {
+     "fn": "acidPh",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        2.4,
+        44
+       ]
+      },
+      {
+       "fn": "hFromPh",
+       "args": [
+        8.1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "value": 7,
+      "why": "The flask holds N<sub>2</sub>H<sub>5</sub><sup>+</sup>, a weak acid. The pH is below 7."
+     },
+     {
+      "from": {
+       "fn": "basePh",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          2.4,
+          44
+         ]
+        },
+        {
+         "fn": "hFromPh",
+         "args": [
+          5.9
+         ]
+        }
+       ]
+      },
+      "why": "At this point the base has all been turned into its conjugate acid. Use <i>K</i><sub>a</sub>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-weak-titrations-10",
+   "unit": "buffers-solubility",
+   "topic": "weak-titrations",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the pH after 8.0 mL of HCl. Then give the value.",
+   "stimulus": "weak-titrations-s3",
+   "why": {
+    "correct": "0.80 mmol of HCl has made 0.80 mmol of N<sub>2</sub>H<sub>5</sub><sup>+</sup>, and 1.60 mmol of N<sub>2</sub>H<sub>4</sub> is left. $pH = 8.10 + \\log\\frac{1.60}{0.80} = 8.40$."
+   },
+   "setup": {
+    "answer": "8.10 + log((2.40 - 0.80)/0.80)",
+    "mistakes": [
+     {
+      "expr": "8.10 + log(0.80/(2.40 - 0.80))",
+      "why": "Base goes on top. N<sub>2</sub>H<sub>4</sub> is the base, and there is more of it."
+     },
+     {
+      "expr": "8.10 + log(2.40/0.80)",
+      "why": "The HCl has used up 0.80 mmol of the 2.40 mmol of N<sub>2</sub>H<sub>4</sub>."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "hh",
+      "args": [
+       8.1,
+       1.6,
+       0.8
+      ]
+     },
+     "prob": false,
+     "tol": 0.02
+    }
+   }
+  },
+  {
+   "id": "gch-weak-titrations-11",
+   "unit": "buffers-solubility",
+   "topic": "weak-titrations",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How can you tell from the curve alone that the base is weak?",
+   "stimulus": "weak-titrations-s3",
+   "options": [
+    "The curve falls as the acid is added",
+    "The equivalence point is well below pH 7",
+    "The curve levels off below pH 2 at the end",
+    "The equivalence point comes at 24.0 mL"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The start gives a second clue: a 0.120 M strong base would begin at pH 13.1.",
+    "options": [
+     "A strong base gives a falling curve too.",
+     "Right: a strong base with a strong acid would have it at exactly 7.",
+     "That is the excess HCl. It looks the same after a strong base.",
+     "The volume depends on moles, not on strength."
+    ]
+   }
+  },
+  {
+   "id": "gch-weak-titrations-12",
+   "unit": "buffers-solubility",
+   "topic": "weak-titrations",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is in the flask at the equivalence point of acetic acid with NaOH?",
+   "options": [
+    "Acetic acid and sodium acetate in equal amounts",
+    "Sodium acetate in water",
+    "Sodium acetate and an excess of NaOH",
+    "Water, because the acid and base cancelled"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Name what is in the flask, and you know which calculation to do.",
+    "options": [
+     "That is the half-equivalence point.",
+     "Right: all of the acid has become acetate, a weak base.",
+     "That comes after the equivalence point.",
+     "They made water and a salt. The salt is still there."
+    ]
+   }
+  },
+  {
+   "id": "gch-weak-titrations-13",
+   "unit": "buffers-solubility",
+   "topic": "weak-titrations",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "When one quarter of a weak acid has been neutralized with NaOH, the pH is 3.80. What is its p<i>K</i><sub>a</sub>?",
+   "why": {
+    "correct": "One part is A<sup>−</sup> and three parts are HA. $3.80 = pK_a + \\log\\frac{1}{3} = pK_a - 0.48$, so p<i>K</i><sub>a</sub> = 4.28."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      3.8,
+      {
+       "fn": "log10",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 3.8,
+      "why": "That would be the p<i>K</i><sub>a</sub> if half of the acid had reacted."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        3.8,
+        {
+         "fn": "log10",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            1,
+            3
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Solve for p<i>K</i><sub>a</sub>: subtract the log term. There is more HA than A<sup>−</sup>, so the p<i>K</i><sub>a</sub> is above the pH."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        3.8,
+        {
+         "fn": "log10",
+         "args": [
+          0.25
+         ]
+        }
+       ]
+      },
+      "why": "The ratio is A<sup>−</sup> to HA, 1 to 3. It is not 1 to 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-weak-titrations-14",
+   "unit": "buffers-solubility",
+   "topic": "weak-titrations",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "25.0 mL of 0.0800 M lactic acid (p<i>K</i><sub>a</sub> 3.86) has received 30.0 mL of 0.100 M KOH. What is the pH?",
+   "why": {
+    "correct": "2.00 mmol of acid and 3.00 mmol of OH<sup>−</sup> leave 1.00 mmol of OH<sup>−</sup> in 55.0 mL: 0.0182 M. pOH = 1.74 and pH = 12.26. The p<i>K</i><sub>a</sub> is not needed."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      14,
+      {
+       "fn": "ph",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1,
+          55
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "hh",
+       "args": [
+        3.86,
+        3,
+        2
+       ]
+      },
+      "why": "The equivalence point was passed at 20.0 mL. No HA is left, so there is no ratio to use."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-weak-titrations-15",
+   "unit": "buffers-solubility",
+   "topic": "weak-titrations",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Three weak acids of equal molarity are titrated with NaOH. Their p<i>K</i><sub>a</sub> values are 3, 5 and 8. Which has the highest pH at the equivalence point?",
+   "options": [
+    "The one with p<i>K</i><sub>a</sub> 3",
+    "The one with p<i>K</i><sub>a</sub> 8",
+    "The one with p<i>K</i><sub>a</sub> 5",
+    "The three have the same pH"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "At the equivalence point, the pH depends on <i>K</i><sub>b</sub> of A<sup>−</sup>.",
+    "options": [
+     "Its conjugate base is the weakest of the three, so its pH is closest to 7.",
+     "Right: the weakest acid has the strongest conjugate base.",
+     "It lies between the other two.",
+     "They need the same volume, but the salts that form differ in base strength."
+    ]
+   }
+  },
+  {
+   "id": "gch-weak-titrations-16",
+   "unit": "buffers-solubility",
+   "topic": "weak-titrations",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "20 mL of 0.10 M HCl and 20 mL of 0.10 M formic acid are each titrated with 0.10 M NaOH. What is the same for both? Select all that apply.",
+   "options": [
+    "The pH at the equivalence point",
+    "The pH at the start",
+    "The volume of NaOH at the equivalence point",
+    "The pH at half of the equivalence volume",
+    "The pH after 40 mL of NaOH"
+   ],
+   "correct": [
+    2,
+    4
+   ],
+   "why": {
+    "correct": "Strength changes the pH up to and at the equivalence point. It does not change the volume.",
+    "options": [
+     "Not right: it is 7.0 for HCl and about 8.2 for formic acid.",
+     "Not right: it is 1.0 for HCl and 2.4 for formic acid.",
+     "Right: both flasks hold 2.0 mmol of protons.",
+     "Not right: it is 1.5 for HCl and 3.7, the p<i>K</i><sub>a</sub>, for formic acid.",
+     "Right: the same excess of OH<sup>−</sup> is in the same volume."
+    ]
+   }
+  },
+  {
+   "id": "gch-weak-titrations-17",
+   "unit": "buffers-solubility",
+   "topic": "weak-titrations",
+   "type": "specific",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "You titrate a weak acid with NaOH. Complete the statement about the kind of problem at each stage.",
+   "why": {
+    "correct": "After the equivalence point, it is simply excess strong base."
+   },
+   "specific": {
+    "frame": "Before any NaOH, it is ___. Between the start and the equivalence point, it is ___. At the equivalence point, it is ___.",
+    "slots": {
+     "a": {
+      "label": "Start",
+      "options": [
+       "a weak acid problem",
+       "a buffer problem",
+       "a strong acid problem"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "There is no A<sup>−</sup> to speak of yet.",
+       "2": "The acid is only partly ionized."
+      }
+     },
+     "b": {
+      "label": "In between",
+      "options": [
+       "a buffer problem",
+       "a weak base problem"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Some HA is still there, so both halves are present."
+      }
+     },
+     "c": {
+      "label": "Equivalence point",
+      "options": [
+       "a weak base problem",
+       "a neutral solution",
+       "a buffer problem"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A<sup>−</sup> takes protons from water.",
+       "2": "All of the HA has been used up."
+      }
+     }
+    },
+    "model": "Before any NaOH, it is a weak acid problem. Between the start and the equivalence point, it is a buffer problem. At the equivalence point, it is a weak base problem."
+   }
+  }
+ ]
+}

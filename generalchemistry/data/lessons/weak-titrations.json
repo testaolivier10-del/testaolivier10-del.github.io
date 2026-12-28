@@ -1,0 +1,72 @@
+{
+ "topic": "weak-titrations",
+ "hook": "Two bottles hold the same volume of acid at the same molarity. Each takes 25 mL of base. One is hydrochloric acid and the other is the acid of vinegar, and one look at the curve tells you which is which.",
+ "prereq": [
+  {
+   "q": "How do you find the pH of a mixture of HA and A<sup>−</sup>?",
+   "options": [
+    "p<i>K</i><sub>a</sub> + log([A<sup>−</sup>]/[HA])",
+    "−log of the molarity of HA",
+    "14.00 − p<i>K</i><sub>a</sub>"
+   ],
+   "correct": 0,
+   "why": "It is a buffer, so the ratio sets the pH.",
+   "review": "henderson-hasselbalch"
+  },
+  {
+   "q": "What does CH<sub>3</sub>COO<sup>−</sup> do in water?",
+   "options": [
+    "It takes a proton and makes the water basic",
+    "It gives a proton and makes the water acidic",
+    "It has no effect"
+   ],
+   "correct": 0,
+   "why": "It is the conjugate base of a weak acid.",
+   "review": "salt-solutions"
+  }
+ ],
+ "figure": {
+  "figure": "weak-titrations-curve",
+  "caption": "At B the pH equals the p<i>K</i><sub>a</sub>. At C it is above 7."
+ },
+ "chain": [
+  {
+   "cause": "Base turns part of HA into A<sup>−</sup>",
+   "effect": "the flask holds a buffer, and the pH rises slowly"
+  },
+  {
+   "cause": "Half of HA has reacted",
+   "effect": "pH = p<i>K</i><sub>a</sub>"
+  },
+  {
+   "cause": "All of HA has become A<sup>−</sup>",
+   "effect": "a weak base is left, so the pH is above 7"
+  },
+  {
+   "cause": "More base is added",
+   "effect": "excess OH<sup>−</sup> sets the pH, as in any titration"
+  }
+ ],
+ "ideas": [
+  "<b>Start:</b> weak acid, $\\sqrt{K_a C}$.",
+  "<b>Buffer region:</b> $pK_a + \\log\\frac{\\text{mol A}^-}{\\text{mol HA}}$. Halfway: pH = p<i>K</i><sub>a</sub>.",
+  "<b>Equivalence point:</b> only A<sup>−</sup>. Use <i>K</i><sub>b</sub> and the <i>total</i> volume. pH above 7.",
+  "<b>After:</b> excess strong base.",
+  "A weak base with a strong acid runs the other way: the equivalence point is below 7."
+ ],
+ "misconception": {
+  "wrong": "A weak acid needs less base to reach the equivalence point.",
+  "right": "It needs exactly as much as a strong acid of the same molarity and volume. Base pulls off every proton in the end."
+ },
+ "check": [
+  "gch-weak-titrations-1",
+  "gch-weak-titrations-2",
+  "gch-weak-titrations-5",
+  "gch-weak-titrations-6",
+  "gch-weak-titrations-8",
+  "gch-weak-titrations-9",
+  "gch-weak-titrations-14",
+  "gch-weak-titrations-17"
+ ],
+ "summary": "Ask what is in the flask. Weak acid, buffer, weak base, excess strong base: four stages, four problems you already know. Halfway gives the p<i>K</i><sub>a</sub> for free."
+}
