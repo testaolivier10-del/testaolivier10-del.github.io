@@ -1,0 +1,71 @@
+{
+ "topic": "equipotentials",
+ "hook": "A hiking map shows hills on flat paper by joining points of equal height. Doctors read the heart from maps of the same kind, with volts in place of meters. This topic teaches you to read them.",
+ "prereq": [
+  {
+   "q": "A charge of +2 μC moves through a potential difference of 5 V. How large is the change in its energy?",
+   "options": [
+    "10 μJ",
+    "2.5 μJ",
+    "7 μJ"
+   ],
+   "correct": 0,
+   "why": "Δ<i>U</i> = <i>q</i>Δ<i>V</i>. If Δ<i>V</i> is zero, so is the work.",
+   "review": "electric-potential-voltage"
+  },
+  {
+   "q": "What is the electric field inside a conductor whose charges are at rest?",
+   "options": [
+    "Zero",
+    "The same as outside",
+    "Largest at its center"
+   ],
+   "correct": 0,
+   "why": "So no work is needed to move a charge around in it.",
+   "review": "field-lines-conductors"
+  }
+ ],
+ "figure": {
+  "figure": "equipotentials-dipole",
+  "caption": "Dashed lines join points of equal potential. Field lines cross them at right angles."
+ },
+ "chain": [
+  {
+   "cause": "Two points have the same potential",
+   "effect": "moving a charge between them takes no work"
+  },
+  {
+   "cause": "The field had a part along an equipotential",
+   "effect": "that would do work, so the field must be at right angles to it"
+  },
+  {
+   "cause": "Equipotential lines crowd together",
+   "effect": "the potential changes quickly, so the field is strong"
+  },
+  {
+   "cause": "The field pushes a positive charge",
+   "effect": "it goes toward lower potential, straight across the lines"
+  }
+ ],
+ "ideas": [
+  "An <b>equipotential</b> joins points of equal potential. No work is done along it.",
+  "Field lines cross equipotentials at right angles and point toward lower potential.",
+  "$E = \\frac{|\\Delta V|}{\\Delta s}$, with the distance measured along the field. V/m and N/C are the same unit.",
+  "A conductor at rest is at one potential all through."
+ ],
+ "misconception": {
+  "wrong": "The field is strong where the potential is high.",
+  "right": "The field is strong where the potential <i>changes quickly</i>. A flat stretch at 10,000 V has no field at all."
+ },
+ "check": [
+  "cph-equipotentials-1",
+  "cph-equipotentials-2",
+  "cph-equipotentials-4",
+  "cph-equipotentials-5",
+  "cph-equipotentials-6",
+  "cph-equipotentials-9",
+  "cph-equipotentials-10",
+  "cph-equipotentials-15"
+ ],
+ "summary": "Equipotential lines join points of equal potential, as contour lines join points of equal height. The field crosses them at right angles, points downhill, and has a size equal to the drop in volts for each meter. Close lines mean a strong field."
+}

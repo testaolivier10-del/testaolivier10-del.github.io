@@ -1,0 +1,562 @@
+{
+ "stimuli": {
+  "equipotentials-s1": {
+   "kind": "visual",
+   "title": "Reading a potential map",
+   "text": "The circles are equipotential lines around a small charge, drawn 100 V apart. Their radii are 3.0 cm, 4.0 cm, 6.0 cm and 12.0 cm.",
+   "invented": true,
+   "figure": "equipotentials-map"
+  },
+  "equipotentials-s2": {
+   "kind": "quantitative",
+   "title": "Potential along a line",
+   "text": "The potential was measured along the <i>x</i> axis. Between neighboring points it changes evenly.",
+   "invented": true,
+   "table": {
+    "caption": "Potential along a line (invented data for practice)",
+    "cols": [
+     "<i>x</i> (cm)",
+     "Potential (V)"
+    ],
+    "rows": [
+     [
+      "0",
+      "12"
+     ],
+     [
+      "2",
+      "12"
+     ],
+     [
+      "6",
+      "0"
+     ],
+     [
+      "8",
+      "0"
+     ],
+     [
+      "10",
+      "4"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-equipotentials-1",
+   "unit": "electric-potential",
+   "topic": "equipotentials",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is true of all the points on one equipotential line?",
+   "options": [
+    "They have the same electric field",
+    "They are the same distance from the nearest charge",
+    "A charge can rest anywhere on the line",
+    "They have the same electric potential"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Same potential, so no work is needed to move a charge along the line.",
+    "options": [
+     "The field can be strong at one place on the line and weak at another.",
+     "That holds for one point charge alone. With several charges the lines have other shapes.",
+     "There is usually a field there, and it pushes the charge off the line.",
+     "Right: “equi” means equal."
+    ]
+   }
+  },
+  {
+   "id": "cph-equipotentials-2",
+   "unit": "electric-potential",
+   "topic": "equipotentials",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much work must you do to move a +3.0 nC charge slowly from D to A, in μJ?",
+   "stimulus": "equipotentials-s1",
+   "why": {
+    "correct": "$W = q\\Delta V = (3.0 \\times 10^{-9}\\ \\text{C})(400\\ \\text{V} - 100\\ \\text{V}) = 9.0 \\times 10^{-7}$ J, or 0.90 μJ."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000000.0,
+      3e-09,
+      300
+     ]
+    },
+    "prob": false,
+    "unit": "μJ",
+    "units": [
+     "uJ"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 1.2,
+      "why": "Use the difference between A and D, 300 V, not the potential at A."
+     },
+     {
+      "value": -0.9,
+      "why": "The charge goes up in potential, so you do positive work."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-equipotentials-3",
+   "unit": "electric-potential",
+   "topic": "equipotentials",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much work does it take to move the charge from B to C along the circle, and how much straight through the 300 V line and back?",
+   "stimulus": "equipotentials-s1",
+   "options": [
+    "Zero along the circle, a positive amount for the straight path",
+    "Zero for either path",
+    "More along the circle, since it is longer",
+    "The same positive amount for both"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "<i>W</i> = <i>q</i>Δ<i>V</i>, and Δ<i>V</i> = 0.",
+    "options": [
+     "What you put in on the way up comes back on the way down.",
+     "Right: both points are at 200 V, and the path does not matter.",
+     "Length does not count. Just the potentials at the two ends do.",
+     "The amounts are equal, and they are zero: there is no change in potential."
+    ]
+   }
+  },
+  {
+   "id": "cph-equipotentials-4",
+   "unit": "electric-potential",
+   "topic": "equipotentials",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Estimate the size of the field between the 200 V and 100 V circles.",
+   "stimulus": "equipotentials-s1",
+   "why": {
+    "correct": "The circles are $12.0 - 6.0 = 6.0$ cm apart there: $E = \\frac{|\\Delta V|}{\\Delta s} = \\frac{100\\ \\text{V}}{0.060\\ \\text{m}} = 1700$ V/m. It is an average, because the field changes along the way."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      100,
+      0.06
+     ]
+    },
+    "prob": false,
+    "unit": "V/m",
+    "units": [
+     "N/C"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 833,
+      "why": "Use the distance between the two circles, 6.0 cm, not the radius of the outer one."
+     },
+     {
+      "value": 16.7,
+      "why": "Change 6.0 cm to 0.060 m."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-equipotentials-5",
+   "unit": "electric-potential",
+   "topic": "equipotentials",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Where on this map is the field strongest, and which way does it point there?",
+   "stimulus": "equipotentials-s1",
+   "options": [
+    "Near A, pointing toward the charge",
+    "Near D, pointing away from the charge",
+    "It has the same strength at A and at D, since the lines are 100 V apart",
+    "Near A, pointing away from the charge"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Close lines mean a steep change, as on a hiking map.",
+    "options": [
+     "The potential rises toward the charge, and the field points downhill.",
+     "The lines are far apart near D, so the field is weak.",
+     "The steps in volts are equal, and the distances between lines are not.",
+     "Right: the lines are closest there, and the field points toward lower potential."
+    ]
+   }
+  },
+  {
+   "id": "cph-equipotentials-6",
+   "unit": "electric-potential",
+   "topic": "equipotentials",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the size of the field between <i>x</i> = 2 cm and <i>x</i> = 6 cm?",
+   "stimulus": "equipotentials-s2",
+   "why": {
+    "correct": "$E = \\frac{|\\Delta V|}{\\Delta x} = \\frac{12\\ \\text{V}}{0.040\\ \\text{m}} = 300$ V/m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      12,
+      0.04
+     ]
+    },
+    "prob": false,
+    "unit": "V/m",
+    "units": [
+     "N/C"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 200,
+      "why": "The potential falls over 4 cm, from 2 cm to 6 cm, not over 6 cm."
+     },
+     {
+      "value": 3,
+      "why": "That is in volts per centimeter. The unit asked for is V/m."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-equipotentials-7",
+   "unit": "electric-potential",
+   "topic": "equipotentials",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Where along the axis is the field zero?",
+   "stimulus": "equipotentials-s2",
+   "options": [
+    "From 0 to 2 cm and from 6 to 8 cm",
+    "From 6 to 8 cm",
+    "At 6 cm and at 8 cm, where the potential reaches zero",
+    "From 0 to 2 cm"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A flat stretch means no field, at 12 V as well as at 0 V.",
+    "options": [
+     "Right: the potential does not change there.",
+     "There too, but the potential is also flat from 0 to 2 cm, at 12 V.",
+     "The value of the potential does not matter. Its change does.",
+     "There too, but it is also flat from 6 to 8 cm."
+    ]
+   }
+  },
+  {
+   "id": "cph-equipotentials-8",
+   "unit": "electric-potential",
+   "topic": "equipotentials",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What are the direction and size of the field between 8 and 10 cm?",
+   "stimulus": "equipotentials-s2",
+   "options": [
+    "200 V/m, toward +<i>x</i>",
+    "40 V/m, toward −<i>x</i>",
+    "2 V/m, toward +<i>x</i>",
+    "200 V/m, toward −<i>x</i>"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "4 V over 0.020 m is 200 V/m. The field points downhill.",
+    "options": [
+     "The field points toward lower potential, and that is on the left.",
+     "Divide 4 V by the 2 cm of that stretch, not by the full 10 cm.",
+     "Change centimeters to meters, and look which side is lower.",
+     "Right: the potential rises with <i>x</i>, so downhill is the other way."
+    ]
+   }
+  },
+  {
+   "id": "cph-equipotentials-9",
+   "unit": "electric-potential",
+   "topic": "equipotentials",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What force acts on a −2.0 nC charge at <i>x</i> = 9 cm? Give it in μN, with a sign for its direction along <i>x</i>.",
+   "stimulus": "equipotentials-s2",
+   "why": {
+    "correct": "The field there is $E = -200$ V/m. $F = qE = (-2.0 \\times 10^{-9}\\ \\text{C})(-200\\ \\text{N/C}) = +4.0 \\times 10^{-7}$ N, or +0.40 μN, toward higher potential."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000000.0,
+      -2e-09,
+      -200
+     ]
+    },
+    "prob": false,
+    "unit": "μN",
+    "units": [
+     "uN"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": -0.4,
+      "why": "The charge and the field are both negative, so the force is positive."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-equipotentials-10",
+   "unit": "electric-potential",
+   "topic": "equipotentials",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "The potential difference across a cell membrane is 70 mV, and the membrane is 7.0 nm thick. What is the size of the average field in it?",
+   "why": {
+    "correct": "$E = \\frac{0.070\\ \\text{V}}{7.0 \\times 10^{-9}\\ \\text{m}} = 1.0 \\times 10^7$ V/m. Less than a tenth of a volt makes a huge field, because the distance is so small."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.07,
+      7e-09
+     ]
+    },
+    "prob": false,
+    "unit": "V/m",
+    "units": [
+     "N/C"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 10000000000.0,
+      "why": "Change 70 mV to 0.070 V."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-equipotentials-11",
+   "unit": "electric-potential",
+   "topic": "equipotentials",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Dry air sparks at about 3.0 × 10<sup>6</sup> V/m. Write the setup for the voltage needed to make a spark jump a gap of 0.80 mm between two flat plates. Then give the number.",
+   "why": {
+    "correct": "$\\Delta V = Ed = (3.0 \\times 10^6\\ \\text{V/m})(0.80 \\times 10^{-3}\\ \\text{m}) = 2400$ V."
+   },
+   "setup": {
+    "answer": "3.0e6 * 0.80e-3",
+    "mistakes": [
+     {
+      "expr": "3.0e6 * 0.80",
+      "why": "Change 0.80 mm to 0.80 × 10<sup>−3</sup> m."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       3000000.0,
+       0.0008
+      ]
+     },
+     "prob": false,
+     "unit": "V",
+     "rel": 0.02
+    },
+    "units": [
+     "volts"
+    ]
+   }
+  },
+  {
+   "id": "cph-equipotentials-12",
+   "unit": "electric-potential",
+   "topic": "equipotentials",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A power line has fallen on wet ground. Where a person stands, the potential in the soil drops by 1800 V for each meter away from the wire. What is the voltage between feet that are 0.70 m apart along that direction?",
+   "why": {
+    "correct": "$\\Delta V = E\\Delta s = (1800\\ \\text{V/m})(0.70\\ \\text{m}) = 1260$ V. That is why people are told to keep their feet together and shuffle away."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1800,
+      0.7
+     ]
+    },
+    "prob": false,
+    "unit": "V",
+    "units": [
+     "volts"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 2571,
+      "why": "Multiply volts for each meter by the distance."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-equipotentials-13",
+   "unit": "electric-potential",
+   "topic": "equipotentials",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two metal balls of radius 2.0 cm and 6.0 cm stand far apart. A long thin wire joins them, and together they hold +8.0 nC. How much of it is on the smaller ball, in nC?",
+   "why": {
+    "correct": "Joined conductors at rest are at one potential: $\\frac{kq_1}{R_1} = \\frac{kq_2}{R_2}$. So the charge is in proportion to the radius: $\\frac{2.0}{2.0 + 6.0}$ of 8.0 nC is 2.0 nC."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      8,
+      {
+       "fn": "div",
+       "args": [
+        2,
+        8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "nC",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "The potentials are equal, not the charges. The balls have different sizes."
+     },
+     {
+      "value": 0.8,
+      "why": "The charge goes with the radius, not with the surface area."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-equipotentials-14",
+   "unit": "electric-potential",
+   "topic": "equipotentials",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For those two joined balls, where is the field at the surface stronger?",
+   "options": [
+    "At the larger ball, 3 times as strong",
+    "The same at both, since the potential is the same",
+    "At the smaller ball, 9 times as strong",
+    "At the smaller ball, 3 times as strong"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is why charge leaks from sharp points: a small radius means a strong field.",
+    "options": [
+     "It has more charge, spread over 9 times the area.",
+     "Equal potential on a smaller radius means a steeper drop outside.",
+     "It has a third of the charge on a ninth of the area: 9/3 = 3.",
+     "Right: <i>E</i> = <i>V</i>/<i>R</i> at the surface of a ball, and <i>V</i> is the same."
+    ]
+   }
+  },
+  {
+   "id": "cph-equipotentials-15",
+   "unit": "electric-potential",
+   "topic": "equipotentials",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A charged metal key is at rest. Which statements are right? Select all that apply.",
+   "options": [
+    "The whole key is at one potential",
+    "The potential inside the metal is zero",
+    "The potential is highest at the sharp teeth",
+    "Field lines outside run along its surface"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "A conductor at rest is one big equipotential.",
+    "options": [
+     "Right: with no field in the metal, no work is needed to go from one part to another.",
+     "The <i>field</i> is zero. The potential has the same value as at the surface.",
+     "The field is strongest there. The potential is the same everywhere.",
+     "They leave at right angles to it."
+    ]
+   }
+  },
+  {
+   "id": "cph-equipotentials-16",
+   "unit": "electric-potential",
+   "topic": "equipotentials",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "An ECG lead reads the potential difference between electrodes on the two arms. What would it read if both electrodes were on one equipotential line of the heart’s field?",
+   "options": [
+    "Zero",
+    "The full voltage of the heart",
+    "A steady value that depends on the distance between them",
+    "Half of its usual value"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "That is why several leads are used. Each one sees the heart’s field from another direction.",
+    "options": [
+     "Right: the lead shows a difference, and there would be none.",
+     "A difference needs two points at different potentials.",
+     "Distance along an equipotential line changes nothing.",
+     "Equal potentials give no difference at all."
+    ]
+   }
+  }
+ ]
+}
