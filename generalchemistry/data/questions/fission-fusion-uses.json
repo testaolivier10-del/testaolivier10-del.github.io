@@ -1,0 +1,793 @@
+{
+ "stimuli": {
+  "fission-fusion-uses-s1": {
+   "kind": "quantitative",
+   "title": "One day in a power plant",
+   "text": "A reactor releases heat at a rate of 3.0 × 10<sup>9</sup> J per second. Each fission of uranium-235 gives about 200. MeV.",
+   "invented": true,
+   "table": {
+    "caption": "Numbers for the plant (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "1 MeV",
+      "1.602 × 10<sup>−13</sup> J"
+     ],
+     [
+      "Molar mass of U-235",
+      "235.0 g/mol"
+     ],
+     [
+      "Heat from burning 1 kg of coal",
+      "2.9 × 10<sup>7</sup> J"
+     ]
+    ]
+   }
+  },
+  "fission-fusion-uses-s2": {
+   "kind": "quantitative",
+   "title": "Choosing a nuclide for a patient",
+   "text": "Four nuclides that hospitals use.",
+   "source": "Standard nuclide tables, rounded",
+   "table": {
+    "caption": "Nuclides used in medicine",
+    "cols": [
+     "Nuclide",
+     "Half-life",
+     "Gives off"
+    ],
+    "rows": [
+     [
+      "Technetium-99m",
+      "6.01 h",
+      "Gamma"
+     ],
+     [
+      "Fluorine-18",
+      "110. min",
+      "Positron"
+     ],
+     [
+      "Iodine-131",
+      "8.02 d",
+      "Beta and gamma"
+     ],
+     [
+      "Radium-223",
+      "11.4 d",
+      "Alpha"
+     ]
+    ]
+   }
+  },
+  "fission-fusion-uses-s3": {
+   "kind": "quantitative",
+   "title": "How much blood is in a person?",
+   "text": "A nurse injects a small volume of a protein labeled with iodine-125, which stays in the blood. After ten minutes the nurse takes a blood sample.",
+   "invented": true,
+   "table": {
+    "caption": "A tracer test (invented data for practice)",
+    "cols": [
+     "Measurement",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Counts per minute injected in total",
+      "3.60 × 10<sup>5</sup>"
+     ],
+     [
+      "Counts per minute in 1.00 mL of blood afterward",
+      "70.0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-fission-fusion-uses-1",
+   "unit": "nuclear-chemistry",
+   "topic": "fission-fusion-uses",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many fissions happen each second?",
+   "stimulus": "fission-fusion-uses-s1",
+   "why": {
+    "correct": "One fission: $200 \\times 1.602 \\times 10^{-13} = 3.20 \\times 10^{-11}\\ \\text{J}$. $\\frac{3.0 \\times 10^9}{3.20 \\times 10^{-11}} = 9.4 \\times 10^{19}$ each second."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3000000000.0,
+      {
+       "fn": "mul",
+       "args": [
+        200,
+        1.602e-13
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3000000000.0,
+        200
+       ]
+      },
+      "why": "Turn MeV into joules first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-fission-fusion-uses-2",
+   "unit": "nuclear-chemistry",
+   "topic": "fission-fusion-uses",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What mass of uranium-235, in kg, is split in one day (86,400 s)?",
+   "stimulus": "fission-fusion-uses-s1",
+   "why": {
+    "correct": "$9.36 \\times 10^{19} \\times 86400 = 8.09 \\times 10^{24}$ fissions, or 13.4 mol. $13.4 \\times 235.0 = 3.2 \\times 10^{3}\\ \\text{g} = 3.2\\ \\text{kg}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            3000000000.0,
+            {
+             "fn": "mul",
+             "args": [
+              200,
+              1.602e-13
+             ]
+            }
+           ]
+          },
+          86400
+         ]
+        },
+        6.02214e+23
+       ]
+      },
+      0.235
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "div",
+             "args": [
+              3000000000.0,
+              {
+               "fn": "mul",
+               "args": [
+                200,
+                1.602e-13
+               ]
+              }
+             ]
+            },
+            86400
+           ]
+          },
+          6.02214e+23
+         ]
+        },
+        235
+       ]
+      },
+      "why": "That is in grams. Divide by 1000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-fission-fusion-uses-3",
+   "unit": "nuclear-chemistry",
+   "topic": "fission-fusion-uses",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What mass of coal, in kg, gives the same heat in one day?",
+   "stimulus": "fission-fusion-uses-s1",
+   "why": {
+    "correct": "$\\frac{3.0 \\times 10^9 \\times 86400}{2.9 \\times 10^7} = 8.9 \\times 10^6\\ \\text{kg}$. That is almost 9000 tons, against 3 kg of uranium-235."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        3000000000.0,
+        86400
+       ]
+      },
+      29000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3000000000.0,
+        29000000.0
+       ]
+      },
+      "why": "That is the coal for one second."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-fission-fusion-uses-4",
+   "unit": "nuclear-chemistry",
+   "topic": "fission-fusion-uses",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The operators push the control rods deeper into the core. What happens?",
+   "stimulus": "fission-fusion-uses-s1",
+   "options": [
+    "The rods slow the neutrons down, so the power rises",
+    "The rods split instead of the uranium, so the power stays",
+    "The rods cool the core, so the half-life gets longer",
+    "Fewer neutrons are left to split nuclei, so the power falls"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Steady power means that, on average, one neutron from each fission causes one more.",
+    "options": [
+     "Slowing neutrons is the job of the moderator.",
+     "Rods of boron or cadmium take in neutrons without splitting like uranium.",
+     "A half-life does not depend on temperature.",
+     "Right: the rods absorb neutrons."
+    ]
+   }
+  },
+  {
+   "id": "gch-fission-fusion-uses-5",
+   "unit": "nuclear-chemistry",
+   "topic": "fission-fusion-uses",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is technetium-99m a good choice for a picture of the bones?",
+   "stimulus": "fission-fusion-uses-s2",
+   "options": [
+    "Its gamma rays leave the body, and it is gone within days",
+    "Its alpha particles stop in the bone and light it up",
+    "Its long half-life allows a picture to be taken years later",
+    "Its beta particles destroy the bone cells that are sick"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "For a picture: radiation that gets out, and a half-life of hours.",
+    "options": [
+     "Right: a camera outside sees them, and the dose stays small.",
+     "It gives off gamma rays. Alpha particles would never reach a camera.",
+     "Its half-life is 6 hours.",
+     "For a picture you want as little damage as possible."
+    ]
+   }
+  },
+  {
+   "id": "gch-fission-fusion-uses-6",
+   "unit": "nuclear-chemistry",
+   "topic": "fission-fusion-uses",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Radium-223 collects in bone, where some cancers spread. Why is an alpha emitter used here?",
+   "stimulus": "fission-fusion-uses-s2",
+   "options": [
+    "Alpha particles pass through the body and can be seen by a camera",
+    "Alpha particles do heavy damage, but only a few cells deep",
+    "Alpha particles do hardly any harm to living cells",
+    "Alpha particles make the half-life of the radium shorter"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "For treatment: radiation that stays where the nuclide is.",
+    "options": [
+     "They stop within less than 0.1 mm of tissue.",
+     "Right: the cancer next to the bone is hit, and tissue farther away is spared.",
+     "Inside the body they do the most harm of all. Here that is wanted.",
+     "The half-life is a property of the nuclide."
+    ]
+   }
+  },
+  {
+   "id": "gch-fission-fusion-uses-7",
+   "unit": "nuclear-chemistry",
+   "topic": "fission-fusion-uses",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A clinic needs 370. MBq of fluorine-18 at noon. The delivery leaves at 9:00 am. What activity, in MBq, must be sent?",
+   "stimulus": "fission-fusion-uses-s2",
+   "why": {
+    "correct": "180 min is $\\frac{180}{110} = 1.64$ half-lives. $370 \\times 2^{1.64} = 1.15 \\times 10^3\\ \\text{MBq}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      370,
+      {
+       "fn": "pow",
+       "args": [
+        2,
+        {
+         "fn": "div",
+         "args": [
+          180,
+          110
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "MBq",
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "decay",
+       "args": [
+        370,
+        110,
+        180
+       ]
+      },
+      "why": "That is what would be left if you sent 370. You need more at the start."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-fission-fusion-uses-8",
+   "unit": "nuclear-chemistry",
+   "topic": "fission-fusion-uses",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the volume of the blood, in liters?",
+   "stimulus": "fission-fusion-uses-s3",
+   "why": {
+    "correct": "All the counts are spread through the blood: $\\frac{3.60 \\times 10^5}{70.0\\ \\text{per mL}} = 5140\\ \\text{mL} = 5.14\\ \\text{L}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        360000.0,
+        70
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "L",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        360000.0,
+        70
+       ]
+      },
+      "why": "That is in milliliters. Divide by 1000 for liters."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-fission-fusion-uses-9",
+   "unit": "nuclear-chemistry",
+   "topic": "fission-fusion-uses",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "It turns out that 8.0% of the labeled protein had left the blood before the sample was taken. What is the real blood volume, in liters?",
+   "stimulus": "fission-fusion-uses-s3",
+   "why": {
+    "correct": "Only 92.0% of the counts were in the blood: $\\frac{0.920 \\times 3.60 \\times 10^5}{70.0} = 4730\\ \\text{mL} = 4.73\\ \\text{L}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.92,
+        360000.0
+       ]
+      },
+      70000
+     ]
+    },
+    "prob": false,
+    "unit": "L",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1.08,
+          360000.0
+         ]
+        },
+        70000
+       ]
+      },
+      "why": "Fewer counts were in the blood, not more."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-fission-fusion-uses-10",
+   "unit": "nuclear-chemistry",
+   "topic": "fission-fusion-uses",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does a tracer behave like the ordinary substance in the body?",
+   "stimulus": "fission-fusion-uses-s3",
+   "options": [
+    "Isotopes have the same electrons, so the same chemistry",
+    "Isotopes have the same nucleus, so the same chemistry",
+    "Isotopes in tiny amounts take no part in reactions",
+    "Isotopes lose their radioactivity inside living cells"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "So you see where the substance goes by watching where the radiation comes from.",
+    "options": [
+     "Right: the body cannot tell them apart until the moment of decay.",
+     "Their nuclei differ in the number of neutrons.",
+     "They react just as the ordinary atoms do. That is the point.",
+     "Decay goes on at the same rate everywhere."
+    ]
+   }
+  },
+  {
+   "id": "gch-fission-fusion-uses-11",
+   "unit": "nuclear-chemistry",
+   "topic": "fission-fusion-uses",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What keeps a chain reaction going?",
+   "options": [
+    "Heat released by one fission causes the next",
+    "Neutrons released by one fission cause the next",
+    "Alpha particles released by one fission cause the next",
+    "Electrons released by one fission cause the next"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A neutron has no charge, so nothing keeps it out of a nucleus.",
+    "options": [
+     "Heat does not split a nucleus. A neutron does.",
+     "Right: each fission of uranium-235 frees two or three.",
+     "They are repelled by the positive uranium nuclei.",
+     "Electrons do not split nuclei."
+    ]
+   }
+  },
+  {
+   "id": "gch-fission-fusion-uses-12",
+   "unit": "nuclear-chemistry",
+   "topic": "fission-fusion-uses",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Balance the fission <sup>1</sup><sub>0</sub>n + <sup>235</sup><sub>92</sub>U → <sup>139</sup><sub>54</sub>Xe + <sup>95</sup><sub>38</sub>Sr + ? <sup>1</sup><sub>0</sub>n. How many neutrons come out?",
+   "why": {
+    "correct": "On top: $1 + 235 = 236$, and $139 + 95 = 234$. So 2 neutrons. Below: $92 = 54 + 38$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      236,
+      {
+       "fn": "add",
+       "args": [
+        139,
+        95
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "Count the neutron that went in: the left side has 236."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-fission-fusion-uses-13",
+   "unit": "nuclear-chemistry",
+   "topic": "fission-fusion-uses",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much energy, in MeV, does <sup>2</sup><sub>1</sub>H + <sup>3</sup><sub>1</sub>H → <sup>4</sup><sub>2</sub>He + <sup>1</sup><sub>0</sub>n release? Masses: 2.014102 u, 3.016049 u, 4.002603 u and 1.008665 u. (1 u is 931.5 MeV.)",
+   "why": {
+    "correct": "$5.030151 - 5.011268 = 0.018883\\ \\text{u}$. $0.018883 \\times 931.5 = 17.6\\ \\text{MeV}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          2.014102,
+          3.016049
+         ]
+        },
+        {
+         "fn": "add",
+         "args": [
+          4.002603,
+          1.008665
+         ]
+        }
+       ]
+      },
+      931.494
+     ]
+    },
+    "prob": false,
+    "unit": "MeV",
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          {
+           "fn": "add",
+           "args": [
+            2.014102,
+            3.016049
+           ]
+          },
+          4.002603
+         ]
+        },
+        931.494
+       ]
+      },
+      "why": "The neutron is a product too. Its mass counts."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-fission-fusion-uses-14",
+   "unit": "nuclear-chemistry",
+   "topic": "fission-fusion-uses",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Strontium-90 is a fission product with a half-life of 28.8 years. How many years does it take until 1.0% of it is left?",
+   "why": {
+    "correct": "$t = \\frac{28.8}{0.693}\\ln\\frac{100}{1.0} = 41.6 \\times 4.605 = 191\\ \\text{years}$. This is why used fuel is stored for a long time."
+   },
+   "numeric": {
+    "from": {
+     "fn": "age",
+     "args": [
+      100,
+      1,
+      28.8
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        28.8,
+        50
+       ]
+      },
+      "why": "Each half-life takes half of what is left, so the fall to 1% needs fewer than 7 half-lives."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-fission-fusion-uses-15",
+   "unit": "nuclear-chemistry",
+   "topic": "fission-fusion-uses",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Algae get water with extra oxygen-18 and ordinary CO<sub>2</sub>. The O<sub>2</sub> that they give off is rich in oxygen-18. What does that show?",
+   "options": [
+    "The O<sub>2</sub> comes from the CO<sub>2</sub>",
+    "The algae made oxygen-18 from oxygen-16",
+    "The oxygen-18 decayed inside the algae",
+    "The O<sub>2</sub> comes from the water"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "An experiment of this kind was done in 1941. A tracer can also be a stable isotope that you find with a mass spectrometer.",
+    "options": [
+     "The CO<sub>2</sub> had no extra oxygen-18.",
+     "Living cells do not change nuclei.",
+     "Oxygen-18 is stable. It is followed by its mass.",
+     "Right: the labeled atoms went from H<sub>2</sub>O into O<sub>2</sub>."
+    ]
+   }
+  },
+  {
+   "id": "gch-fission-fusion-uses-16",
+   "unit": "nuclear-chemistry",
+   "topic": "fission-fusion-uses",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is it so hard to build a power plant that runs on fusion? Select all that apply.",
+   "options": [
+    "The fuel is rarer than uranium",
+    "Fusion releases less energy per gram than fission",
+    "The nuclei repel each other, so they must be extremely hot to meet",
+    "A fusion plant could melt down in a runaway chain reaction",
+    "The product, helium, is highly radioactive"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "In the sun, gravity holds the hot gas together. On Earth, magnets or lasers have to do it.",
+    "options": [
+     "Not right: hydrogen-2 is in all water.",
+     "Not right: it releases several times more.",
+     "Right: about 100 million degrees are needed.",
+     "Not right: there is no chain reaction. If anything goes wrong, the plasma cools and stops.",
+     "Not right: helium-4 is stable."
+    ]
+   }
+  },
+  {
+   "id": "gch-fission-fusion-uses-17",
+   "unit": "nuclear-chemistry",
+   "topic": "fission-fusion-uses",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Compare the two ways to get nuclear energy. Complete the statement.",
+   "why": {
+    "correct": "Both ways lead toward iron."
+   },
+   "specific": {
+    "frame": "In fission, a ___ nucleus is split by a neutron. In fusion, ___ nuclei join. Both release energy because the products have ___ binding energy per nucleon.",
+    "slots": {
+     "a": {
+      "label": "Fission",
+      "options": [
+       "heavy",
+       "light"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A light nucleus would need energy to be split."
+      }
+     },
+     "b": {
+      "label": "Fusion",
+      "options": [
+       "light",
+       "heavy"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Heavy nuclei would need energy to be joined."
+      }
+     },
+     "c": {
+      "label": "Binding energy per nucleon",
+      "options": [
+       "more",
+       "less"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Then energy would have to be put in."
+      }
+     }
+    },
+    "model": "In fission, a heavy nucleus is split by a neutron. In fusion, light nuclei join. Both release energy because the products have more binding energy per nucleon."
+   }
+  }
+ ]
+}
