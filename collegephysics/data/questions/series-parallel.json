@@ -9,11 +9,11 @@
   },
   "series-parallel-s2": {
    "kind": "quantitative",
-   "title": "A heating pad with four settings",
-   "text": "A pad runs on 24 V and contains two heating wires, one of 20 Ω and one of 30 Ω. A switch connects them in four ways.",
+   "title": "A bird bath that does not freeze",
+   "text": "The floor of a bird bath holds two heating wires, one of 20 Ω and one of 30 Ω. A controller connects them to 24 V in one of four ways as the air gets colder.",
    "invented": true,
    "table": {
-    "caption": "A heating pad with four settings (invented data for practice)",
+    "caption": "A bird bath that does not freeze (invented data for practice)",
     "cols": [
      "Setting",
      "Connection"
@@ -242,7 +242,7 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "How much power does the pad give at setting 4?",
+   "q": "How much power does the bath get at setting 4?",
    "stimulus": "series-parallel-s2",
    "why": {
     "correct": "Each wire has 24 V: $\\frac{24^2}{20} + \\frac{24^2}{30} = 28.8 + 19.2 = 48$ W. Or use the equivalent resistance, 12 Ω: $\\frac{24^2}{12} = 48$ W."
@@ -295,7 +295,7 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "How much power does the pad give at setting 1?",
+   "q": "How much power does the bath get at setting 1?",
    "stimulus": "series-parallel-s2",
    "why": {
     "correct": "$R = 20 + 30 = 50$ Ω. $P = \\frac{V^2}{R} = \\frac{(24\\ \\text{V})^2}{50\\ \\Omega} = 11.5$ W."
@@ -363,21 +363,21 @@
    "practice": "6",
    "level": "apply",
    "diff": 2,
-   "q": "The 20 Ω wire breaks. At which settings does the pad still warm up?",
+   "q": "The 20 Ω wire breaks. At which settings does the bath still get heat?",
    "stimulus": "series-parallel-s2",
    "options": [
+    "2 and 4",
     "2 alone",
     "1, 2 and 4",
-    "2 and 4",
     "1 and 2"
    ],
-   "correct": 2,
+   "correct": 0,
    "why": {
     "correct": "A break stops a series circuit. In parallel, the other branch goes on.",
     "options": [
+     "Right: the 30 Ω wire still has its own complete path.",
      "At setting 4 the 30 Ω wire is in parallel, so it still works.",
      "At setting 1 the broken wire is in the one and only path.",
-     "Right: the 30 Ω wire still has its own complete path.",
      "A gap in a series circuit stops the current everywhere."
     ]
    }
