@@ -1,0 +1,71 @@
+{
+ "topic": "force-inertia",
+ "hook": "For two thousand years people believed that a moving thing needs a constant push. It looks that way on Earth. Slide a book and it stops. But the book does not stop because the push has ended. It stops because the table rubs against it.",
+ "prereq": [
+  {
+   "q": "Three vectors add up to zero. How does the third compare with the sum of the first two?",
+   "options": [
+    "Same length, opposite direction",
+    "Same length, same direction",
+    "It is zero"
+   ],
+   "correct": 0,
+   "why": "The third undoes the sum of the others.",
+   "review": "vector-addition"
+  },
+  {
+   "q": "A train moves along a straight track at a steady 60 m/s. What is its acceleration?",
+   "options": [
+    "zero",
+    "60 m/s<sup>2</sup>",
+    "It depends on the time"
+   ],
+   "correct": 0,
+   "why": "Its velocity does not change.",
+   "review": "acceleration"
+  }
+ ],
+ "figure": {
+  "figure": "force-inertia-free-body",
+  "caption": "On the right, the bed alone, with every force that acts on it."
+ },
+ "chain": [
+  {
+   "cause": "You pick one object",
+   "effect": "you list the forces that other objects exert on it"
+  },
+  {
+   "cause": "The forces add up to zero",
+   "effect": "its velocity stays as it is: rest stays rest, steady motion stays steady"
+  },
+  {
+   "cause": "The forces do not cancel",
+   "effect": "its velocity changes"
+  },
+  {
+   "cause": "It has a large mass",
+   "effect": "the same net force changes its velocity less"
+  }
+ ],
+ "ideas": [
+  "Every force has two names: the object that acts and the object acted on.",
+  "A free-body diagram shows one object and just the forces <i>on</i> it. No velocities, no \"force of motion\".",
+  "Zero net force means constant velocity, not zero velocity.",
+  "Inertia is a property, measured by mass. It is not a force."
+ ],
+ "misconception": {
+  "wrong": "If an object moves, a force must be pushing it that way.",
+  "right": "A force is needed to change a velocity, not to keep it. A puck on smooth ice glides on with no forward force at all."
+ },
+ "check": [
+  "cph-force-inertia-1",
+  "cph-force-inertia-2",
+  "cph-force-inertia-3",
+  "cph-force-inertia-4",
+  "cph-force-inertia-8",
+  "cph-force-inertia-9",
+  "cph-force-inertia-13",
+  "cph-force-inertia-17"
+ ],
+ "summary": "A force is a push or pull by one object on another, measured in newtons. Add all the forces on one object to get the net force. If it is zero, the velocity stays constant, which may mean rest or steady motion in a straight line. A free-body diagram shows one object with each force on it as an arrow."
+}
