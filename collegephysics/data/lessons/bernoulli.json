@@ -1,0 +1,72 @@
+{
+ "topic": "bernoulli",
+ "hook": "In a hurricane, a roof is often not pushed off a house. It is lifted off. The wind speeds up as it climbs over the house, and the calm air inside does the rest. Moving faster costs a fluid energy, and in level flow the pressure pays for it.",
+ "prereq": [
+  {
+   "q": "Water moves at 1.0 m/s in a pipe and enters a part with one third of the area. What is its speed there?",
+   "options": [
+    "3.0 m/s",
+    "0.33 m/s",
+    "9.0 m/s"
+   ],
+   "correct": 0,
+   "why": "A₁v₁ = A₂v₂.",
+   "review": "continuity-flow"
+  },
+  {
+   "q": "A stone falls 5.0 m from rest without drag. How fast is it?",
+   "options": [
+    "9.9 m/s",
+    "98 m/s",
+    "7.0 m/s"
+   ],
+   "correct": 0,
+   "why": "v = √(2gh).",
+   "review": "conservation-of-energy"
+  }
+ ],
+ "figure": {
+  "figure": "bernoulli-venturi",
+  "caption": "The tubes work as pressure gauges. The faster milk has the lower pressure."
+ },
+ "chain": [
+  {
+   "cause": "A level pipe gets narrower",
+   "effect": "the fluid has to speed up"
+  },
+  {
+   "cause": "It speeds up",
+   "effect": "a net force pushed it from behind, so the pressure behind is higher"
+  },
+  {
+   "cause": "Its kinetic energy goes up",
+   "effect": "its pressure goes down by as much per cubic meter"
+  },
+  {
+   "cause": "It rises to a higher place",
+   "effect": "its pressure or its speed has to fall to pay for ρgh"
+  }
+ ],
+ "ideas": [
+  "<b>Bernoulli's equation:</b> $P_1 + \\frac{1}{2}\\rho v_1^2 + \\rho gy_1 = P_2 + \\frac{1}{2}\\rho v_2^2 + \\rho gy_2$.",
+  "<b>Level flow:</b> faster means lower pressure.",
+  "<b>At rest:</b> it gives back $\\Delta P = \\rho gh$.",
+  "<b>Out of a hole:</b> $v = \\sqrt{2gh}$.",
+  "<b>Open to the air</b> means the pressure is that of the air, at a surface or in a free jet."
+ ],
+ "misconception": {
+  "wrong": "Water in a narrow part of a pipe is squeezed, so its pressure is higher.",
+  "right": "The water speeds up on the way in, so something must push it forward. The pressure is higher behind it, in the wide part, and lower in the narrow part."
+ },
+ "check": [
+  "cph-bernoulli-1",
+  "cph-bernoulli-2",
+  "cph-bernoulli-3",
+  "cph-bernoulli-5",
+  "cph-bernoulli-6",
+  "cph-bernoulli-9",
+  "cph-bernoulli-12",
+  "cph-bernoulli-14"
+ ],
+ "summary": "Bernoulli's equation is conservation of energy for each cubic meter of a fluid. Choose two points, cross out what is zero or equal, and use continuity to link the speeds. It works for smooth, steady flow of a liquid with little rubbing."
+}

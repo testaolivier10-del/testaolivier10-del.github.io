@@ -1,0 +1,1083 @@
+{
+ "stimuli": {
+  "bernoulli-s1": {
+   "kind": "visual",
+   "title": "A flow meter in a dairy",
+   "text": "Milk (1030 kg/m³) flows through a level pipe with a radius of 4.00 cm. A short part of the pipe has a radius of 2.00 cm. Two open tubes show that the pressure is 9.20 kPa lower in the narrow part. Treat milk as an ideal fluid.",
+   "invented": true,
+   "figure": "bernoulli-venturi"
+  },
+  "bernoulli-s2": {
+   "kind": "quantitative",
+   "title": "Wind over a roof",
+   "text": "Wind has to climb over a shed, so it speeds up above the roof, which has an area of 60.0 m². The air inside the shed is at the same pressure as the open wind far in front of the shed. Treat the air as an ideal fluid with a density of 1.20 kg/m³, and ignore differences in height.",
+   "invented": true,
+   "table": {
+    "caption": "Three storms (invented data for practice)",
+    "cols": [
+     "Storm",
+     "Open wind (m/s)",
+     "Above the roof (m/s)"
+    ],
+    "rows": [
+     [
+      "Gale",
+      "16.0",
+      "24.0"
+     ],
+     [
+      "Severe storm",
+      "24.0",
+      "36.0"
+     ],
+     [
+      "Strong hurricane",
+      "48.0",
+      "72.0"
+     ]
+    ]
+   }
+  },
+  "bernoulli-s3": {
+   "kind": "quantitative",
+   "title": "Blood at a heart valve",
+   "text": "A stiff heart valve opens just a little, and blood shoots through it in a fast jet. Doctors measure the speed of the jet with sound. The speed before the valve is so small that its square can be ignored. Use 1060 kg/m³ for blood and 1 mmHg = 133.3 Pa.",
+   "invented": true,
+   "table": {
+    "caption": "Jets through three valves (invented data for practice)",
+    "cols": [
+     "Patient",
+     "Speed of the jet (m/s)"
+    ],
+    "rows": [
+     [
+      "Healthy valve",
+      "1.2"
+     ],
+     [
+      "Patient M",
+      "2.9"
+     ],
+     [
+      "Patient R",
+      "4.4"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-bernoulli-1",
+   "unit": "fluids",
+   "topic": "bernoulli",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Bernoulli's equation comes from which principle?",
+   "options": [
+    "Conservation of energy",
+    "Conservation of momentum",
+    "Conservation of mass",
+    "Newton's third law"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "$P + \\frac{1}{2}\\rho v^2 + \\rho gy = $ constant.",
+    "options": [
+     "Right: each term is an energy, or a work, for each cubic meter of fluid.",
+     "Momentum is not what is added up here.",
+     "That gives the equation of continuity.",
+     "That law links the forces of two objects on each other."
+    ]
+   }
+  },
+  {
+   "id": "cph-bernoulli-2",
+   "unit": "fluids",
+   "topic": "bernoulli",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as fast is the milk in the narrow part?",
+   "stimulus": "bernoulli-s1",
+   "why": {
+    "correct": "Continuity: $A_1v_1 = A_2v_2$. Half the radius means a quarter of the area, so $v_2 = 4v_1$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        4.0,
+        2.0
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2,
+        1
+       ]
+      },
+      "why": "The area goes as the radius squared."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-bernoulli-3",
+   "unit": "fluids",
+   "topic": "bernoulli",
+   "type": "setup",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Write the setup for the speed in the wide part, in m/s. Then give the number.",
+   "stimulus": "bernoulli-s1",
+   "why": {
+    "correct": "At equal heights: $P_1 - P_2 = \\frac{1}{2}\\rho(v_2^2 - v_1^2) = \\frac{1}{2}\\rho(16 - 1)v_1^2$. $v_1 = \\sqrt{\\frac{2(9200\\text{ Pa})}{15(1030\\text{ kg/m}^3)}} = 1.09\\text{ m/s}$."
+   },
+   "setup": {
+    "answer": "sqrt(2 * 9200 / (1030 * (4.00^2 - 1)))",
+    "mistakes": [
+     {
+      "expr": "sqrt(2 * 9200 / 1030)",
+      "why": "That sets the speed in the wide part to zero in one place and uses it in another. Write v₂ = 4v₁ and keep both."
+     },
+     {
+      "expr": "sqrt(2 * 9200 / (1030 * (4.00 - 1)^2))",
+      "why": "It is the squares that are subtracted: 16 − 1, not (4 − 1)²."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sqrt",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           2,
+           9200
+          ]
+         },
+         {
+          "fn": "mul",
+          "args": [
+           1030,
+           {
+            "fn": "sub",
+            "args": [
+             {
+              "fn": "pow",
+              "args": [
+               4.0,
+               2
+              ]
+             },
+             1
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "m/s",
+     "rel": 0.02,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-bernoulli-4",
+   "unit": "fluids",
+   "topic": "bernoulli",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the flow rate of the milk, in L/s?",
+   "stimulus": "bernoulli-s1",
+   "why": {
+    "correct": "$Q = A_1v_1 = \\pi(0.0400\\text{ m})^2(1.09\\text{ m/s}) = 5.5 \\times 10^{-3}\\text{ m}^3\\text{/s} = 5.5\\text{ L/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          3.141592653589793,
+          {
+           "fn": "pow",
+           "args": [
+            0.04,
+            2
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "sqrt",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              2,
+              9200
+             ]
+            },
+            {
+             "fn": "mul",
+             "args": [
+              1030,
+              15
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "L/s",
+    "rel": 0.03,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            3.141592653589793,
+            {
+             "fn": "pow",
+             "args": [
+              0.02,
+              2
+             ]
+            }
+           ]
+          },
+          {
+           "fn": "sqrt",
+           "args": [
+            {
+             "fn": "div",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                2,
+                9200
+               ]
+              },
+              {
+               "fn": "mul",
+               "args": [
+                1030,
+                15
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "The area and the speed must belong to the same place."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-bernoulli-5",
+   "unit": "fluids",
+   "topic": "bernoulli",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The flow rate doubles. What happens to the pressure difference between the two tubes?",
+   "stimulus": "bernoulli-s1",
+   "options": [
+    "It doubles as well",
+    "It stays as it was",
+    "It becomes 16 times as large",
+    "It becomes 4 times as large"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "So a flow meter like this has a scale that is not even: the marks crowd together at the low end.",
+    "options": [
+     "The speeds enter squared.",
+     "Faster flow means a larger difference in ½ρv².",
+     "The ratio of the two speeds is still 4. Each speed is twice what it was.",
+     "Right: both speeds double, and the pressure difference goes as their squares."
+    ]
+   }
+  },
+  {
+   "id": "cph-bernoulli-6",
+   "unit": "fluids",
+   "topic": "bernoulli",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much lower is the pressure above the roof than inside, in the severe storm, in Pa?",
+   "stimulus": "bernoulli-s2",
+   "why": {
+    "correct": "Compare the open wind and the air above the roof: $P_1 - P_2 = \\frac{1}{2}\\rho(v_2^2 - v_1^2) = \\frac{1}{2}(1.20\\text{ kg/m}^3)(36.0^2 - 24.0^2)\\text{ m}^2\\text{/s}^2 = 432\\text{ Pa}$. That is just 0.4% of an atmosphere."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.5,
+        1.2
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "pow",
+         "args": [
+          36.0,
+          2
+         ]
+        },
+        {
+         "fn": "pow",
+         "args": [
+          24.0,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "Pa",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.5,
+          1.2
+         ]
+        },
+        {
+         "fn": "pow",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            36.0,
+            24.0
+           ]
+          },
+          2
+         ]
+        }
+       ]
+      },
+      "why": "Square each speed first, then subtract."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.5,
+          1.2
+         ]
+        },
+        {
+         "fn": "pow",
+         "args": [
+          36.0,
+          2
+         ]
+        }
+       ]
+      },
+      "why": "The open wind moves too. Its ½ρv² has to be subtracted."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-bernoulli-7",
+   "unit": "fluids",
+   "topic": "bernoulli",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What upward force does this put on the roof, in kN?",
+   "stimulus": "bernoulli-s2",
+   "why": {
+    "correct": "$F = \\Delta P\\,A = (432\\text{ Pa})(60.0\\text{ m}^2) = 2.59 \\times 10^4\\text{ N} = 25.9\\text{ kN}$, the weight of about 2600 kg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.5,
+            1.2
+           ]
+          },
+          {
+           "fn": "sub",
+           "args": [
+            {
+             "fn": "pow",
+             "args": [
+              36.0,
+              2
+             ]
+            },
+            {
+             "fn": "pow",
+             "args": [
+              24.0,
+              2
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        60.0
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "kN",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.5,
+            1.2
+           ]
+          },
+          {
+           "fn": "sub",
+           "args": [
+            {
+             "fn": "pow",
+             "args": [
+              36.0,
+              2
+             ]
+            },
+            {
+             "fn": "pow",
+             "args": [
+              24.0,
+              2
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        60.0
+       ]
+      },
+      "why": "That is in newtons. Divide by 1000 for kilonewtons."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-bernoulli-8",
+   "unit": "fluids",
+   "topic": "bernoulli",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many times as large is the lift on the roof in the strong hurricane as in the gale?",
+   "stimulus": "bernoulli-s2",
+   "why": {
+    "correct": "Both speeds are 3 times as large. The pressure difference goes as the squares: $3^2 = 9$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        48.0,
+        16.0
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        3,
+        1
+       ]
+      },
+      "why": "The force grows with the square of the wind speed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-bernoulli-9",
+   "unit": "fluids",
+   "topic": "bernoulli",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how much does the pressure drop across the valve of patient R, in mmHg?",
+   "stimulus": "bernoulli-s3",
+   "why": {
+    "correct": "$P_1 - P_2 = \\frac{1}{2}\\rho v^2 = \\frac{1}{2}(1060)(4.4)^2\\text{ Pa} = 1.03 \\times 10^4\\text{ Pa}$. $\\frac{1.03 \\times 10^4}{133.3} = 77\\text{ mmHg}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.5,
+          1060
+         ]
+        },
+        {
+         "fn": "pow",
+         "args": [
+          4.4,
+          2
+         ]
+        }
+       ]
+      },
+      133.3
+     ]
+    },
+    "prob": false,
+    "unit": "mmHg",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.5,
+          1060
+         ]
+        },
+        {
+         "fn": "pow",
+         "args": [
+          4.4,
+          2
+         ]
+        }
+       ]
+      },
+      "why": "That is in pascals. Divide by 133.3."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.5,
+            1060
+           ]
+          },
+          4.4
+         ]
+        },
+        133.3
+       ]
+      },
+      "why": "The speed is squared."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-bernoulli-10",
+   "unit": "fluids",
+   "topic": "bernoulli",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Doctors use the rule \"pressure drop in mmHg = <i>k</i> × speed²\", with the speed in m/s. What is <i>k</i>?",
+   "stimulus": "bernoulli-s3",
+   "why": {
+    "correct": "$k = \\frac{\\frac{1}{2}\\rho}{133.3} = \\frac{530}{133.3} = 3.98$, so they use 4. Check with patient R: $4(4.4)^2 = 77$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.5,
+        1060
+       ]
+      },
+      133.3
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        530,
+        1
+       ]
+      },
+      "why": "That gives the drop in pascals."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-bernoulli-11",
+   "unit": "fluids",
+   "topic": "bernoulli",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The heart of patient R has to make up for the drop. What must the left side of the heart do, to give the aorta a normal 120 mmHg?",
+   "stimulus": "bernoulli-s3",
+   "options": [
+    "Push with about 43 mmHg at each beat",
+    "Push with 120 mmHg, since the energy is conserved",
+    "Push with less, since the blood moves faster",
+    "Push with nearly 200 mmHg at each beat"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The energy of the jet is lost in swirls behind the valve, so the pressure does not come back.",
+    "options": [
+     "The pressure falls across the valve, so the heart needs more than the aorta gets.",
+     "Energy is conserved, and part of it is now in the motion of the jet.",
+     "The fast jet has taken its energy from the pressure.",
+     "Right: 120 + 77 = 197 mmHg. Over the years the muscle thickens."
+    ]
+   }
+  },
+  {
+   "id": "cph-bernoulli-12",
+   "unit": "fluids",
+   "topic": "bernoulli",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "You empty an aquarium with a full, bent hose. Its open end hangs 0.65 m below the surface of the water. How fast does the water leave the hose, in m/s? Treat it as an ideal fluid.",
+   "why": {
+    "correct": "Compare the surface and the open end. Both are at the pressure of the air, and the surface hardly moves: $\\rho g(0.65\\text{ m}) = \\frac{1}{2}\\rho v^2$. $v = \\sqrt{2(9.80\\text{ m/s}^2)(0.65\\text{ m})} = 3.6\\text{ m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          9.8
+         ]
+        },
+        0.65
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          9.8
+         ]
+        },
+        0.65
+       ]
+      },
+      "why": "That is the speed squared."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-bernoulli-13",
+   "unit": "fluids",
+   "topic": "bernoulli",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Water stands at a gauge pressure of 340 kPa in a street main. In a house, a tap on the third floor is 11.0 m higher. What is the gauge pressure at the closed tap, in kPa?",
+   "why": {
+    "correct": "Nothing moves, so just the height matters: $P_2 = P_1 - \\rho gh = 340\\text{ kPa} - (1000)(9.80)(11.0)\\text{ Pa} = 340 - 108 = 232\\text{ kPa}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      340,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            1000,
+            9.8
+           ]
+          },
+          11.0
+         ]
+        },
+        1000
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kPa",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        340,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              1000,
+              9.8
+             ]
+            },
+            11.0
+           ]
+          },
+          1000
+         ]
+        }
+       ]
+      },
+      "why": "Higher up, the pressure is lower."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-bernoulli-14",
+   "unit": "fluids",
+   "topic": "bernoulli",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A tube on the nose of a small plane faces the wind. The air stops in it, and the pressure there is 2.40 kPa higher than in the moving air. What is the airspeed, in m/s? Use 1.10 kg/m³ for the air at that height.",
+   "why": {
+    "correct": "The air comes to rest in the tube, so its ½ρv² turns into pressure: $v = \\sqrt{\\frac{2\\Delta P}{\\rho}} = \\sqrt{\\frac{2(2400\\text{ Pa})}{1.10\\text{ kg/m}^3}} = 66\\text{ m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          2400
+         ]
+        },
+        1.1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          2400,
+          1.1
+         ]
+        }
+       ]
+      },
+      "why": "The ½ puts a 2 on top."
+     },
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            2.4
+           ]
+          },
+          1.1
+         ]
+        }
+       ]
+      },
+      "why": "A kilopascal is 1000 Pa."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-bernoulli-15",
+   "unit": "fluids",
+   "topic": "bernoulli",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two ferries sail side by side through still water, close together. Seen from the ferries, the water that streams between the hulls has to go through a narrow gap. What happens?",
+   "options": [
+    "The ferries are pushed apart",
+    "Nothing happens, since the water is still",
+    "The ferries are pushed toward each other",
+    "Both ferries are pushed down in the middle"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Captains keep their distance for this reason.",
+    "options": [
+     "That would need a higher pressure in the gap.",
+     "What counts is how it moves past the hulls.",
+     "Right: the water is faster in the gap, so the pressure there is lower than on the outer sides.",
+     "The effect described here acts sideways, between the hulls."
+    ]
+   }
+  },
+  {
+   "id": "cph-bernoulli-16",
+   "unit": "fluids",
+   "topic": "bernoulli",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Water flows along a level pipe that gets wider. Treat it as an ideal fluid. Complete the statement.",
+   "why": {
+    "correct": "A bulge in an artery works like this. The pressure on its thin wall is a little higher than elsewhere."
+   },
+   "specific": {
+    "frame": "In the wide part the speed of the water is ___. Its pressure is ___. The sum P + ½ρv² is ___.",
+    "slots": {
+     "a": {
+      "label": "Speed",
+      "options": [
+       "lower",
+       "higher"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "More area for the same flow rate means less speed."
+      }
+     },
+     "b": {
+      "label": "Pressure",
+      "options": [
+       "higher",
+       "lower"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The water slows down, so something ahead must push back on it."
+      }
+     },
+     "c": {
+      "label": "The sum",
+      "options": [
+       "the same",
+       "lower"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "An ideal fluid loses no energy on the way."
+      }
+     }
+    },
+    "model": "In the wide part the speed of the water is lower. Its pressure is higher. The sum P + ½ρv² is the same."
+   }
+  },
+  {
+   "id": "cph-bernoulli-17",
+   "unit": "fluids",
+   "topic": "bernoulli",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For which of these is Bernoulli's equation a poor model? Select all that apply.",
+   "options": [
+    "Water that speeds up in a smooth, short nozzle",
+    "Slow air that flows around a smooth wing",
+    "Honey that creeps through a long, thin tube",
+    "Water that leaves a large tank through a round hole"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Short, smooth and fast is good. Long, thin and sticky is bad.",
+    "options": [
+     "Not right: the losses are small on a short way.",
+     "Not right: away from the surface, air at low speed is close to ideal.",
+     "Right: rubbing inside the honey uses up nearly all the energy.",
+     "Not right: little energy is lost there, and the equation works well."
+    ]
+   }
+  }
+ ]
+}
