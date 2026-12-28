@@ -1,0 +1,854 @@
+{
+ "stimuli": {
+  "motion-graphs-reading-s1": {
+   "kind": "visual",
+   "title": "A delivery van",
+   "text": "A van drives along a straight road. The graph shows its position, measured from the depot.",
+   "invented": true,
+   "figure": "motion-graphs-delivery-van"
+  },
+  "motion-graphs-reading-s2": {
+   "kind": "visual",
+   "title": "An inspection cart",
+   "text": "A cart checks a straight track. The graph shows its velocity.",
+   "invented": true,
+   "figure": "motion-graphs-inspection-cart"
+  },
+  "motion-graphs-reading-s3": {
+   "kind": "quantitative",
+   "title": "A world record in five pieces",
+   "text": "Usain Bolt ran 100 m in 9.58 s in Berlin in 2009. The table gives his time for each 20 m.",
+   "source": "Krzysztof and Mero 2013, Journal of Human Kinetics 36, Table 4",
+   "table": {
+    "caption": "Section times",
+    "cols": [
+     "Section",
+     "Time (s)"
+    ],
+    "rows": [
+     [
+      "0 to 20 m",
+      "2.88"
+     ],
+     [
+      "20 to 40 m",
+      "1.75"
+     ],
+     [
+      "40 to 60 m",
+      "1.66"
+     ],
+     [
+      "60 to 80 m",
+      "1.63"
+     ],
+     [
+      "80 to 100 m",
+      "1.66"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-motion-graphs-reading-1",
+   "unit": "motion-one-dimension",
+   "topic": "motion-graphs-reading",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the slope of a position-time graph tell you?",
+   "options": [
+    "How far the object has gone in total",
+    "The acceleration of the object",
+    "The velocity of the object",
+    "The time the object needs for each meter"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The units say it too: meters up, seconds across, so the slope is in m/s.",
+    "options": [
+     "For that you must follow the ups and downs of the curve and add them.",
+     "That is the slope of a velocity-time graph.",
+     "Right: rise over run is a change in position divided by a change in time.",
+     "That would be run over rise."
+    ]
+   }
+  },
+  {
+   "id": "cph-motion-graphs-reading-2",
+   "unit": "motion-one-dimension",
+   "topic": "motion-graphs-reading",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the velocity of the van at <i>t</i> = 2 min, in km/min?",
+   "stimulus": "motion-graphs-reading-s1",
+   "why": {
+    "correct": "The graph is straight from 0 to 4 min, so the slope is the same all along: $\\frac{12\\ \\text{km} - 2\\ \\text{km}}{4\\ \\text{min}} = 2.5\\ \\text{km/min}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        12,
+        2
+       ]
+      },
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "km/min",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        7,
+        2
+       ]
+      },
+      "why": "You divided the position, 7 km, by the time, 2 min. The graph does not start at zero, so use changes."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        12,
+        4
+       ]
+      },
+      "why": "The van starts at 2 km, not at 0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-motion-graphs-reading-3",
+   "unit": "motion-one-dimension",
+   "topic": "motion-graphs-reading",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the average velocity from <i>t</i> = 0 to <i>t</i> = 13 min, in km/min?",
+   "stimulus": "motion-graphs-reading-s1",
+   "why": {
+    "correct": "$\\frac{0 - 2\\ \\text{km}}{13\\ \\text{min}} = -0.15\\ \\text{km/min}$. Just the end points matter."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        0,
+        2
+       ]
+      },
+      13
+     ]
+    },
+    "prob": false,
+    "unit": "km/min",
+    "tol": 0.006,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        22,
+        13
+       ]
+      },
+      "why": "That is the average speed, from the full path of 10 km + 12 km."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2,
+        13
+       ]
+      },
+      "why": "The van ends at a smaller position than it began, so the sign is negative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-motion-graphs-reading-4",
+   "unit": "motion-one-dimension",
+   "topic": "motion-graphs-reading",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "When does the van move fastest?",
+   "stimulus": "motion-graphs-reading-s1",
+   "options": [
+    "From 0 to 4 min",
+    "From 4 to 7 min, where the graph is highest",
+    "From 7 to 13 min, where it goes farthest",
+    "At 13 min, where the graph meets the axis"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Steep means fast. High just means far from zero.",
+    "options": [
+     "Right: the slope is 2.5 km/min, steeper than the −2 km/min on the way back.",
+     "The graph is flat there, so the van is parked, far from the depot.",
+     "It covers 12 km then, but in 6 min: 2 km/min.",
+     "That is where the van reaches the depot and stops."
+    ]
+   }
+  },
+  {
+   "id": "cph-motion-graphs-reading-5",
+   "unit": "motion-one-dimension",
+   "topic": "motion-graphs-reading",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the acceleration at <i>t</i> = 12 s, in m/s²?",
+   "stimulus": "motion-graphs-reading-s2",
+   "why": {
+    "correct": "The graph is straight from 10 s to 16 s: $\\frac{-4\\ \\text{m/s} - 8\\ \\text{m/s}}{16\\ \\text{s} - 10\\ \\text{s}} = -2\\ \\text{m/s}^2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        -4,
+        8
+       ]
+      },
+      6
+     ]
+    },
+    "prob": false,
+    "unit": "m/s²",
+    "tol": 0.05,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        4,
+        12
+       ]
+      },
+      "why": "You divided the velocity at 12 s, 4 m/s, by the time. Use the slope: a change over a change."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-motion-graphs-reading-6",
+   "unit": "motion-one-dimension",
+   "topic": "motion-graphs-reading",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the displacement from 0 to 10 s, in meters?",
+   "stimulus": "motion-graphs-reading-s2",
+   "why": {
+    "correct": "Triangle plus rectangle: $\\frac{1}{2}(4\\ \\text{s})(8\\ \\text{m/s}) + (6\\ \\text{s})(8\\ \\text{m/s}) = 16\\ \\text{m} + 48\\ \\text{m} = 64\\ \\text{m}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.5,
+          4
+         ]
+        },
+        8
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        6,
+        8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        80,
+        1
+       ]
+      },
+      "why": "That is 10 s × 8 m/s. The cart did not move at 8 m/s during the first 4 s."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-motion-graphs-reading-7",
+   "unit": "motion-one-dimension",
+   "topic": "motion-graphs-reading",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "When does the cart turn around?",
+   "stimulus": "motion-graphs-reading-s2",
+   "options": [
+    "At 4 s, where the graph has a corner",
+    "At 10 s, where the graph starts to fall",
+    "At 16 s, where the graph is lowest",
+    "At 14 s, where the graph crosses the axis"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A velocity graph shows a turnaround as a crossing of the axis, not as a peak.",
+    "options": [
+     "There the cart stops gaining speed. It keeps going forward.",
+     "There it starts to slow down. The velocity is still positive.",
+     "By then it has been moving backward for 2 s.",
+     "Right: the velocity changes from positive to negative there."
+    ]
+   }
+  },
+  {
+   "id": "cph-motion-graphs-reading-8",
+   "unit": "motion-one-dimension",
+   "topic": "motion-graphs-reading",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How far is the cart from its starting point at 16 s, in meters?",
+   "stimulus": "motion-graphs-reading-s2",
+   "why": {
+    "correct": "Up to 14 s the area is 16 m + 48 m + 16 m = 80 m. From 14 s to 16 s it is $-\\frac{1}{2}(2\\ \\text{s})(4\\ \\text{m/s}) = -4\\ \\text{m}$. Total: 76 m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          16,
+          48
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.5,
+            4
+           ]
+          },
+          8
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.5,
+          2
+         ]
+        },
+        4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "tol": 1,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        84,
+        1
+       ]
+      },
+      "why": "That is the distance traveled. The area below the axis counts as negative for the displacement."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        80,
+        1
+       ]
+      },
+      "why": "You left out the last 2 s, in which the cart moves back."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-motion-graphs-reading-9",
+   "unit": "motion-one-dimension",
+   "topic": "motion-graphs-reading",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What was his average velocity in the fastest section, in m/s?",
+   "stimulus": "motion-graphs-reading-s3",
+   "why": {
+    "correct": "$\\frac{20\\ \\text{m}}{1.63\\ \\text{s}} = 12.3\\ \\text{m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      20,
+      1.63
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.025,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        20,
+        2.88
+       ]
+      },
+      "why": "That is the first section, the slowest. The fastest has the shortest time."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        100,
+        9.58
+       ]
+      },
+      "why": "That is the average for the whole race."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-motion-graphs-reading-10",
+   "unit": "motion-one-dimension",
+   "topic": "motion-graphs-reading",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Take each section's average velocity as the velocity at the middle of its time. Estimate the average acceleration between the middles of the first two sections, in m/s².",
+   "stimulus": "motion-graphs-reading-s3",
+   "why": {
+    "correct": "The velocities are $\\frac{20}{2.88} = 6.94\\ \\text{m/s}$ and $\\frac{20}{1.75} = 11.43\\ \\text{m/s}$. The middles are $1.44\\ \\text{s} + 0.875\\ \\text{s} = 2.315\\ \\text{s}$ apart, so $a = \\frac{4.49}{2.315} = 1.9\\ \\text{m/s}^2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          20,
+          1.75
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          20,
+          2.88
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          2.88,
+          2
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          1.75,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m/s²",
+    "tol": 0.06,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            20,
+            1.75
+           ]
+          },
+          {
+           "fn": "div",
+           "args": [
+            20,
+            2.88
+           ]
+          }
+         ]
+        },
+        1.75
+       ]
+      },
+      "why": "The change happens between the two middles, which are 2.315 s apart."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-motion-graphs-reading-11",
+   "unit": "motion-one-dimension",
+   "topic": "motion-graphs-reading",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How would the position-time graph of this race look?",
+   "stimulus": "motion-graphs-reading-s3",
+   "options": [
+    "A straight line from start to finish",
+    "A curve that gets steeper, then a nearly straight line",
+    "A curve that rises, levels off and turns flat",
+    "A curve that climbs more and more steeply to the finish"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Sprinters stop gaining speed after about 60 m. The end of a race goes to whoever loses the least.",
+    "options": [
+     "His velocity more than doubled along the way, so the slope changes.",
+     "Right: the slope grows from zero to about 12 m/s and then hardly changes.",
+     "A flat graph would mean that he stood still at the end.",
+     "The last section took longer than the one before, so the slope drops a little."
+    ]
+   }
+  },
+  {
+   "id": "cph-motion-graphs-reading-12",
+   "unit": "motion-one-dimension",
+   "topic": "motion-graphs-reading",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A position-time graph rises and curves over, getting flatter until it is level. Which statements are right? Select all that apply.",
+   "options": [
+    "The velocity is positive and falling",
+    "The acceleration is positive, since the graph rises",
+    "The object comes to rest at the end",
+    "The object turns around at the end"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Read a curve in two steps: the slope gives the velocity, and the change of the slope gives the sign of the acceleration.",
+    "options": [
+     "Right: the slope is upward but shrinking.",
+     "Rising means positive velocity. The slope shrinks, so the acceleration is negative.",
+     "Right: a level graph has a slope of zero.",
+     "Then the graph would go down again."
+    ]
+   }
+  },
+  {
+   "id": "cph-motion-graphs-reading-13",
+   "unit": "motion-one-dimension",
+   "topic": "motion-graphs-reading",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A tangent line drawn to a position-time curve passes through (1.0 s, 2.0 m) and (4.0 s, 9.5 m). What is the velocity at the point where it touches the curve, in m/s?",
+   "why": {
+    "correct": "The slope of the tangent line is $\\frac{9.5\\ \\text{m} - 2.0\\ \\text{m}}{4.0\\ \\text{s} - 1.0\\ \\text{s}} = 2.5\\ \\text{m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        9.5,
+        2.0
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        4.0,
+        1.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        9.5,
+        4.0
+       ]
+      },
+      "why": "A slope needs two points. The line does not pass through zero."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-motion-graphs-reading-14",
+   "unit": "motion-one-dimension",
+   "topic": "motion-graphs-reading",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "The velocity-time graphs of two runners cross at <i>t</i> = 8 s. What do the runners share at that moment?",
+   "options": [
+    "Their position",
+    "Their velocity",
+    "Their acceleration",
+    "Their distance from the start"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Read the axis label first. A crossing means that the plotted quantity is equal, and nothing more.",
+    "options": [
+     "For that their position graphs would have to cross.",
+     "Right: the crossing point has one velocity and one time.",
+     "That would need equal slopes at 8 s, and crossing lines have different slopes.",
+     "That is the area under each graph up to 8 s, and the areas can differ."
+    ]
+   }
+  },
+  {
+   "id": "cph-motion-graphs-reading-15",
+   "unit": "motion-one-dimension",
+   "topic": "motion-graphs-reading",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "After a dive, a swimmer glides. The velocity-time graph is a straight line from 2.4 m/s at <i>t</i> = 0 down to 1.2 m/s at <i>t</i> = 3.0 s. How many meters does the swimmer glide in that time?",
+   "why": {
+    "correct": "The area is a rectangle, 1.2 m/s × 3.0 s = 3.6 m, plus a triangle, ½ × 3.0 s × 1.2 m/s = 1.8 m. Together: 5.4 m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.5,
+        {
+         "fn": "add",
+         "args": [
+          2.4,
+          1.2
+         ]
+        }
+       ]
+      },
+      3.0
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.5,
+          2.4
+         ]
+        },
+        3.0
+       ]
+      },
+      "why": "That triangle would reach zero at 3.0 s. The swimmer still moves at 1.2 m/s then."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2.4,
+        3.0
+       ]
+      },
+      "why": "The velocity falls along the way. Use the area under the sloping line."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-motion-graphs-reading-16",
+   "unit": "motion-one-dimension",
+   "topic": "motion-graphs-reading",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A position-time graph falls, and it gets steeper and steeper as it falls. What are the signs of the velocity and the acceleration?",
+   "options": [
+    "Both are negative",
+    "Both are positive",
+    "The velocity is negative, the acceleration positive",
+    "The velocity is positive, the acceleration negative"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Falling and steepening: the object speeds up in the negative direction.",
+    "options": [
+     "Right: it slopes down, and the slope becomes more negative.",
+     "A graph that falls has a negative slope.",
+     "Then the falling graph would flatten out.",
+     "Then the graph would rise and flatten out."
+    ]
+   }
+  },
+  {
+   "id": "cph-motion-graphs-reading-17",
+   "unit": "motion-one-dimension",
+   "topic": "motion-graphs-reading",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "A velocity-time graph is a level line at −3 m/s. Complete the statement.",
+   "why": {
+    "correct": "The slope of the position graph is −3 m/s all along."
+   },
+   "specific": {
+    "frame": "The acceleration is ___, the object moves ___, and its position-time graph is ___.",
+    "slots": {
+     "a": {
+      "label": "Acceleration",
+      "options": [
+       "zero",
+       "−3 m/s²"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "−3 is the value of the velocity. The slope of a level line is zero."
+      }
+     },
+     "b": {
+      "label": "Motion",
+      "options": [
+       "steadily in the negative direction",
+       "more and more slowly",
+       "not at all"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A level velocity graph means that the velocity does not change.",
+       "2": "At rest the line would lie at 0."
+      }
+     },
+     "c": {
+      "label": "Position graph",
+      "options": [
+       "a straight line that slopes down",
+       "a level line",
+       "a curve that bends down"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A level position graph means no motion.",
+       "2": "A curve would mean that the velocity changes."
+      }
+     }
+    },
+    "model": "The acceleration is zero, the object moves steadily in the negative direction, and its position-time graph is a straight line that slopes down."
+   }
+  }
+ ]
+}

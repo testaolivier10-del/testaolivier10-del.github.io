@@ -1,0 +1,71 @@
+{
+ "topic": "motion-graphs-reading",
+ "hook": "A hospital monitor, an earthquake record and a running watch all show motion as a line on a screen. The line is not a picture of the path. A runner on a flat road can make a graph that looks like a mountain.",
+ "prereq": [
+  {
+   "q": "An object goes from <i>x</i> = 12 m to <i>x</i> = 6 m in 3 s. What is its average velocity?",
+   "options": [
+    "−2 m/s",
+    "+2 m/s",
+    "+4 m/s"
+   ],
+   "correct": 0,
+   "why": "(6 m − 12 m) / 3 s = −2 m/s.",
+   "review": "displacement-velocity"
+  },
+  {
+   "q": "Velocity is negative and acceleration is positive. What does the object do?",
+   "options": [
+    "It slows down",
+    "It speeds up",
+    "It stays at rest"
+   ],
+   "correct": 0,
+   "why": "Opposite signs mean slowing down.",
+   "review": "acceleration"
+  }
+ ],
+ "figure": {
+  "figure": "motion-graphs-stacked",
+  "caption": "Follow one dashed line from top to bottom: all three graphs show the same moment."
+ },
+ "chain": [
+  {
+   "cause": "The position graph is steep",
+   "effect": "the velocity is large there"
+  },
+  {
+   "cause": "The position graph bends",
+   "effect": "the velocity is changing, so there is an acceleration"
+  },
+  {
+   "cause": "The velocity graph slopes",
+   "effect": "its slope is the acceleration"
+  },
+  {
+   "cause": "You add up <i>v</i> × Δ<i>t</i> in thin strips",
+   "effect": "the area under the velocity graph is the displacement"
+  }
+ ],
+ "ideas": [
+  "Read the axis labels before you read the line.",
+  "Slope goes down the ladder: position, velocity, acceleration. Area goes back up.",
+  "Area below the time axis counts as negative displacement.",
+  "A flat position graph means at rest. A flat velocity graph means steady motion."
+ ],
+ "misconception": {
+  "wrong": "A point high on a position-time graph means that the object is moving fast.",
+  "right": "Height is position. Speed is steepness: a high, flat graph shows an object at rest, far from zero."
+ },
+ "check": [
+  "cph-motion-graphs-reading-1",
+  "cph-motion-graphs-reading-2",
+  "cph-motion-graphs-reading-3",
+  "cph-motion-graphs-reading-4",
+  "cph-motion-graphs-reading-5",
+  "cph-motion-graphs-reading-6",
+  "cph-motion-graphs-reading-7",
+  "cph-motion-graphs-reading-8"
+ ],
+ "summary": "On a position-time graph the slope is the velocity. On a velocity-time graph the slope is the acceleration, and the area to the time axis is the displacement, negative below the axis. A turnaround is a peak or valley on a position graph and a crossing of zero on a velocity graph."
+}
