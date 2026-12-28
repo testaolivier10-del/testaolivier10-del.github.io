@@ -2,31 +2,31 @@
  "stimuli": {
   "atomic-theory-experiments-s1": {
    "kind": "quantitative",
-   "title": "Three powders of lead and oxygen",
-   "text": "Lead forms more than one compound with oxygen. A chemist splits a sample of each and weighs the two elements.",
+   "title": "Three powders of tin and sulfur",
+   "text": "Tin forms more than one compound with sulfur. A chemist splits a sample of each and weighs the two elements.",
    "invented": true,
    "table": {
     "caption": "What each sample contained (invented data for practice)",
     "cols": [
      "Powder",
-     "Lead (g)",
-     "Oxygen (g)"
+     "Tin (g)",
+     "Sulfur (g)"
     ],
     "rows": [
      [
-      "Yellow",
+      "Dark",
       "8.00",
-      "0.618"
+      "2.16"
      ],
      [
-      "Dark brown",
+      "Golden",
       "12.00",
-      "1.853"
+      "6.48"
      ],
      [
-      "Red",
+      "Third",
       "5.00",
-      "0.515"
+      "2.03"
      ]
     ]
    }
@@ -125,22 +125,22 @@
    "practice": "4",
    "level": "apply",
    "diff": 1,
-   "q": "How many grams of oxygen go with each 1.00 g of lead in the yellow powder?",
+   "q": "How many grams of sulfur go with each 1.00 g of tin in the dark powder?",
    "stimulus": "atomic-theory-experiments-s1",
    "why": {
-    "correct": "$\\frac{0.618\\ \\text{g oxygen}}{8.00\\ \\text{g lead}} = 0.0773$ g of oxygen for each gram of lead"
+    "correct": "$\\frac{2.16\\ \\text{g sulfur}}{8.00\\ \\text{g tin}} = 0.270$ g of sulfur for each gram of tin"
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
-      0.618,
+      2.16,
       8
      ]
     },
     "prob": false,
     "unit": "g",
-    "tol": 0.0012,
+    "tol": 0.004,
     "askUnit": false,
     "mistakes": [
      {
@@ -148,10 +148,10 @@
        "fn": "div",
        "args": [
         8,
-        0.618
+        2.16
        ]
       },
-      "why": "That is lead for each gram of oxygen. Put oxygen on top."
+      "why": "That is tin for each gram of sulfur. Put sulfur on top."
      }
     ]
    }
@@ -164,10 +164,10 @@
    "practice": "5",
    "level": "apply",
    "diff": 2,
-   "q": "For the same mass of lead, how many times more oxygen is in the dark brown powder than in the yellow one?",
+   "q": "For the same mass of tin, how many times more sulfur is in the golden powder than in the dark one?",
    "stimulus": "atomic-theory-experiments-s1",
    "why": {
-    "correct": "Brown: $\\frac{1.853}{12.00} = 0.1544$. Yellow: 0.0773. The ratio is $\\frac{0.1544}{0.0773} = 2.00$."
+    "correct": "Golden: $\\frac{6.48}{12.00} = 0.540$. Dark: 0.270. The ratio is $\\frac{0.540}{0.270} = 2.00$."
    },
    "numeric": {
     "from": {
@@ -176,14 +176,14 @@
       {
        "fn": "div",
        "args": [
-        1.853,
+        6.48,
         12
        ]
       },
       {
        "fn": "div",
        "args": [
-        0.618,
+        2.16,
         8
        ]
       }
@@ -197,11 +197,11 @@
       "from": {
        "fn": "div",
        "args": [
-        1.853,
-        0.618
+        6.48,
+        2.16
        ]
       },
-      "why": "The samples have different amounts of lead. Work out oxygen per gram of lead first."
+      "why": "The samples have different amounts of tin. Work out sulfur per gram of tin first."
      }
     ]
    }
@@ -214,22 +214,22 @@
    "practice": "5",
    "level": "analyze",
    "diff": 3,
-   "q": "The red powder has 0.103 g of oxygen for each gram of lead. What whole-number ratio of oxygen, red to yellow, is this for the same mass of lead?",
+   "q": "The dark powder is SnS, with one sulfur atom for each tin atom, Sn. The third powder has 0.406 g of sulfur for each gram of tin. Which formula fits the third powder?",
    "stimulus": "atomic-theory-experiments-s1",
    "options": [
-    "1 to 1",
-    "2 to 1",
-    "4 to 3",
-    "13 to 10"
+    "SnS<sub>2</sub>",
+    "Sn<sub>3</sub>S<sub>2</sub>",
+    "Sn<sub>2</sub>S<sub>3</sub>",
+    "Sn<sub>4</sub>S<sub>5</sub>"
    ],
    "correct": 2,
    "why": {
-    "correct": "A decimal such as 1.33, 1.5 or 1.25 is a fraction in disguise: 4/3, 3/2 or 5/4.",
+    "correct": "Compare it with a compound that you know. A decimal such as 1.33, 1.5 or 1.25 is a fraction in disguise: 4/3, 3/2 or 5/4.",
     "options": [
-     "0.103 is a third larger than 0.0773.",
-     "That is the dark brown powder.",
-     "Right: 0.103 / 0.0773 = 1.33, which is 4/3.",
-     "1.33 lies so close to 4/3 that the small whole numbers 4 and 3 are the better reading."
+     "That is the golden powder, with twice the sulfur of SnS.",
+     "That has less sulfur for each tin atom than SnS. The third powder has more.",
+     "Right: 0.406 / 0.270 = 1.50, so there are 3 sulfur atoms for each 2 tin atoms.",
+     "That would be 1.25 times the sulfur of SnS, or 0.338 g for each gram of tin."
     ]
    }
   },
@@ -244,19 +244,19 @@
    "q": "What do these small whole-number ratios suggest?",
    "stimulus": "atomic-theory-experiments-s1",
    "options": [
-    "Lead and oxygen can blend in whatever amounts are at hand",
+    "Tin and sulfur can blend in whatever amounts are at hand",
     "Elements join atom by atom, in whole numbers of atoms",
-    "An oxygen atom has exactly twice the mass of a lead atom",
+    "A sulfur atom has exactly twice the mass of a tin atom",
     "Compounds hold their elements in a ratio of 1 to 2"
    ],
    "correct": 1,
    "why": {
-    "correct": "You cannot have half an atom of oxygen in the count. That is why the ratios are whole numbers.",
+    "correct": "You cannot have half an atom of sulfur in the count. That is why the ratios are whole numbers.",
     "options": [
      "Then the ratios could be any decimals at all.",
-     "Right: twice the oxygen for the same lead means twice as many oxygen atoms for each lead atom.",
-     "The ratios compare oxygen with oxygen. They do not give the mass of an atom.",
-     "The red powder gives 4 to 3."
+     "Right: twice the sulfur for the same tin means twice as many sulfur atoms for each tin atom.",
+     "The ratios compare sulfur with sulfur. They do not give the mass of an atom.",
+     "The third powder has 3 sulfur atoms for each 2 tin atoms."
     ]
    }
   },

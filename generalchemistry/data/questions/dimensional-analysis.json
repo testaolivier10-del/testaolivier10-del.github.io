@@ -61,7 +61,7 @@
   "dimensional-analysis-s3": {
    "kind": "quantitative",
    "title": "A dripping tap",
-   "text": "A tap drips once every 2.0 seconds, and 20 drops make 1.0 mL. Three students want the liters lost in one day.",
+   "text": "A tap drips once every 1.5 seconds, and 16 drops make 1.0 mL. Three students want the liters lost in one day.",
    "invented": true,
    "table": {
     "caption": "Three setups (invented data for practice)",
@@ -72,15 +72,15 @@
     "rows": [
      [
       "Ana",
-      "$\\frac{24\\ \\text{h}}{1\\ \\text{day}} \\times \\frac{3600\\ \\text{s}}{1\\ \\text{h}} \\times \\frac{1\\ \\text{drop}}{2.0\\ \\text{s}} \\times \\frac{1\\ \\text{mL}}{20\\ \\text{drops}} \\times \\frac{1\\ \\text{L}}{1000\\ \\text{mL}}$"
+      "$\\frac{24\\ \\text{h}}{1\\ \\text{day}} \\times \\frac{3600\\ \\text{s}}{1\\ \\text{h}} \\times \\frac{1\\ \\text{drop}}{1.5\\ \\text{s}} \\times \\frac{1\\ \\text{mL}}{16\\ \\text{drops}} \\times \\frac{1\\ \\text{L}}{1000\\ \\text{mL}}$"
      ],
      [
       "Ben",
-      "$\\frac{24\\ \\text{h}}{1\\ \\text{day}} \\times \\frac{3600\\ \\text{s}}{1\\ \\text{h}} \\times \\frac{2.0\\ \\text{s}}{1\\ \\text{drop}} \\times \\frac{1\\ \\text{mL}}{20\\ \\text{drops}} \\times \\frac{1\\ \\text{L}}{1000\\ \\text{mL}}$"
+      "$\\frac{24\\ \\text{h}}{1\\ \\text{day}} \\times \\frac{3600\\ \\text{s}}{1\\ \\text{h}} \\times \\frac{1.5\\ \\text{s}}{1\\ \\text{drop}} \\times \\frac{1\\ \\text{mL}}{16\\ \\text{drops}} \\times \\frac{1\\ \\text{L}}{1000\\ \\text{mL}}$"
      ],
      [
       "Caro",
-      "$\\frac{24\\ \\text{h}}{1\\ \\text{day}} \\times \\frac{3600\\ \\text{s}}{1\\ \\text{h}} \\times \\frac{1\\ \\text{drop}}{2.0\\ \\text{s}} \\times \\frac{20\\ \\text{drops}}{1\\ \\text{mL}} \\times \\frac{1\\ \\text{L}}{1000\\ \\text{mL}}$"
+      "$\\frac{24\\ \\text{h}}{1\\ \\text{day}} \\times \\frac{3600\\ \\text{s}}{1\\ \\text{h}} \\times \\frac{1\\ \\text{drop}}{1.5\\ \\text{s}} \\times \\frac{16\\ \\text{drops}}{1\\ \\text{mL}} \\times \\frac{1\\ \\text{L}}{1000\\ \\text{mL}}$"
      ]
     ]
    }
@@ -266,7 +266,7 @@
    ],
    "correct": 2,
    "why": {
-    "correct": "A unit error multiplies through everything after it. That is why clinics weigh patients in kilograms only.",
+    "correct": "A unit error multiplies through everything after it. That is why drug safety groups ask clinics to weigh patients in kilograms only.",
     "options": [
      "39.7 is larger than 18.0, and the dose grows with mass.",
      "The pump multiplies the number it gets. It cannot see the child.",
@@ -419,7 +419,7 @@
      "Right: hours, seconds, drops and milliliters all cancel.",
      "His drop factor is upside down, so seconds end up squared on top.",
      "Her drops-to-milliliters factor is upside down, so drops end up squared on top.",
-     "Both give the right number of drops, but Caro then multiplies by 20 and does not divide."
+     "Both give the right number of drops, but Caro then multiplies by 16 and does not divide."
     ]
    }
   },
@@ -434,7 +434,7 @@
    "q": "How many liters does the tap lose in one day?",
    "stimulus": "dimensional-analysis-s3",
    "why": {
-    "correct": "$86{,}400\\ \\text{s}$ in a day gives $43{,}200$ drops, which is $2160$ mL, or 2.2 L."
+    "correct": "$86{,}400\\ \\text{s}$ in a day gives $57{,}600$ drops, which is $3600$ mL, or 3.6 L."
    },
    "numeric": {
     "from": {
@@ -450,8 +450,8 @@
       {
        "fn": "mul",
        "args": [
-        2,
-        20,
+        1.5,
+        16,
         1000
        ]
       }
@@ -463,7 +463,7 @@
     "askUnit": false,
     "mistakes": [
      {
-      "value": 2160,
+      "value": 3600,
       "why": "That is in milliliters. Divide by 1000."
      },
      {
@@ -475,19 +475,19 @@
          "args": [
           24,
           3600,
-          2
+          1.5
          ]
         },
         {
          "fn": "mul",
          "args": [
-          20,
+          16,
           1000
          ]
         }
        ]
       },
-      "why": "You multiplied by 2.0 s. One drop every 2.0 s means half a drop each second."
+      "why": "You multiplied by 1.5 s. One drop every 1.5 s means that you divide the seconds by 1.5."
      }
     ]
    }
@@ -503,19 +503,19 @@
    "q": "What number would Caro get, and how could she notice the mistake without looking at the units?",
    "stimulus": "dimensional-analysis-s3",
    "options": [
-    "0.0054, which is too small for a dripping tap",
-    "2.2, the same as Ana's, so nothing would look wrong",
-    "8.6, a believable number for one day",
-    "864, a volume that would fill several bathtubs"
+    "0.014, which is too small for a dripping tap",
+    "3.6, the same as Ana's, so nothing would look wrong",
+    "8.1, a believable number for one day",
+    "922, a volume that would fill several bathtubs"
    ],
    "correct": 3,
    "why": {
     "correct": "After you calculate, picture the answer. Is it a sensible size?",
     "options": [
-     "She multiplies by 20 where Ana divides, so her number is larger than Ana's, not smaller.",
-     "She multiplies by 20 where Ana divides, so the results differ 400 times.",
+     "She multiplies by 16 where Ana divides, so her number is larger than Ana's, not smaller.",
+     "She multiplies by 16 where Ana divides, so the results differ 256 times.",
      "That comes from the drip factor turned over, not the drops in a milliliter.",
-     "Right: 43,200 drops × 20 / 1000 = 864. A slow drip cannot do that in a day."
+     "Right: 57,600 drops × 16 / 1000 = 922. A slow drip cannot do that in a day."
     ]
    }
   },

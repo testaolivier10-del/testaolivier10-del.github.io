@@ -686,9 +686,9 @@
    "practice": "3",
    "level": "analyze",
    "diff": 3,
-   "q": "A gas is 25.24% sulfur and 74.76% fluorine by mass. Its molar mass is about 254 g/mol. How many fluorine atoms are in one molecule?",
+   "q": "An orange solid is built only of cobalt atoms and carbon monoxide units, CO (28.010 g/mol). It is 34.47% cobalt by mass, and its molar mass is about 342 g/mol. How many CO units are in one molecule?",
    "why": {
-    "correct": "In 100 g: $\\frac{25.24}{32.06} = 0.7873$ mol S and $\\frac{74.76}{18.998} = 3.935$ mol F, a ratio of 1 to 5. SF<sub>5</sub> has a mass of 127.05, and $\\frac{254}{127.05} = 2$. The molecule is S<sub>2</sub>F<sub>10</sub>, with 10 fluorine atoms."
+    "correct": "In 100 g: $\\frac{34.47}{58.933} = 0.5849$ mol Co and $\\frac{65.53}{28.010} = 2.340$ mol CO, a ratio of 1 to 4. Co(CO)<sub>4</sub> has a mass of 170.97, and $\\frac{342}{170.97} = 2$. The molecule is Co<sub>2</sub>(CO)<sub>8</sub>, with 8 CO units."
    },
    "numeric": {
     "from": {
@@ -697,14 +697,14 @@
       {
        "fn": "mul",
        "args": [
-        254,
-        0.7476
+        342,
+        0.6553
        ]
       },
       {
        "fn": "molarMass",
        "args": [
-        "F"
+        "CO"
        ]
       }
      ]
@@ -713,8 +713,12 @@
     "tol": 0.1,
     "mistakes": [
      {
-      "value": 5,
-      "why": "That is the empirical formula, SF5. Compare its mass with 254 g/mol."
+      "value": 4,
+      "why": "That is the simplest ratio, one Co to four CO. Compare its mass, 170.97, with 342 g/mol."
+     },
+     {
+      "value": 2,
+      "why": "That is the number of cobalt atoms. The question asks for the CO units."
      }
     ]
    }

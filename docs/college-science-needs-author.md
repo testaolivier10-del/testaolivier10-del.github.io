@@ -15,3 +15,4 @@
 ## Evolution: evidence-evolution, natural-selection, phylogenetic-trees (review, 2026-12-28)
 - `reading-trees`: compare the insect tree with Figure 1 of Misof 2014 (Science). The reviewer saw only a partial text; Peters 2014 agrees.
 - `parsimony`: check pig and camel for KM14, HIP4, HIP24 and AF in Figure 7A of Nikaido 1999 (an image the reviewer could not read).
+- General Chemistry, dimensional-analysis: the child's antibiotic set (invented drug) and the pounds for kilograms item should be read by a person with clinical training.

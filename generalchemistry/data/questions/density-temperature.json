@@ -470,80 +470,60 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "A spool holds 250. g of copper wire that is 1.00 mm in diameter. Copper has a density of 8.96 g/cm<sup>3</sup>. How many meters long is the wire? (The volume of a cylinder is π<i>r</i><sup>2</sup> times its length.)",
+   "q": "A spool holds 250. g of copper wire that is 1.00 mm in diameter. An electrician cuts off 12.0 m of it. How many grams of wire are left? Copper has a density of 8.96 g/cm<sup>3</sup>. (The volume of a cylinder is π<i>r</i><sup>2</sup> times its length.)",
    "why": {
-    "correct": "Volume: $\\frac{250.\\ \\text{g}}{8.96\\ \\text{g/cm}^3} = 27.9\\ \\text{cm}^3$. The radius is 0.0500 cm, so the end has an area of $\\pi (0.0500\\ \\text{cm})^2 = 7.85 \\times 10^{-3}\\ \\text{cm}^2$. Length: $\\frac{27.9}{7.85 \\times 10^{-3}} = 3550$ cm, or 35.5 m."
+    "correct": "The radius is 0.0500 cm and the piece is 1200 cm long. Its volume is $\\pi (0.0500\\ \\text{cm})^2 (1200\\ \\text{cm}) = 9.42\\ \\text{cm}^3$. Its mass is $9.42\\ \\text{cm}^3 \\times \\frac{8.96\\ \\text{g}}{1\\ \\text{cm}^3} = 84.4$ g. That leaves $250. - 84.4 = 166$ g."
    },
    "numeric": {
     "from": {
-     "fn": "div",
+     "fn": "sub",
      "args": [
-      {
-       "fn": "div",
-       "args": [
-        250,
-        8.96
-       ]
-      },
+      250,
       {
        "fn": "mul",
        "args": [
         3.141592653589793,
         0.0025,
-        100
+        1200,
+        8.96
        ]
       }
      ]
     },
     "prob": false,
-    "unit": "m",
+    "unit": "g",
     "rel": 0.02,
     "askUnit": false,
     "mistakes": [
      {
       "from": {
-       "fn": "div",
+       "fn": "mul",
        "args": [
-        {
-         "fn": "div",
-         "args": [
-          250,
-          8.96
-         ]
-        },
-        {
-         "fn": "mul",
-         "args": [
-          3.141592653589793,
-          0.01,
-          100
-         ]
-        }
+        3.141592653589793,
+        0.0025,
+        1200,
+        8.96
        ]
       },
-      "why": "You used the diameter as the radius. The radius is half of 1.00 mm."
+      "why": "That is the piece that was cut off. Take it away from 250. g."
      },
      {
       "from": {
-       "fn": "div",
+       "fn": "sub",
        "args": [
-        {
-         "fn": "div",
-         "args": [
-          250,
-          8.96
-         ]
-        },
+        250,
         {
          "fn": "mul",
          "args": [
           3.141592653589793,
-          0.0025
+          0.0025,
+          120,
+          8.96
          ]
         }
        ]
       },
-      "why": "That is in centimeters. Divide by 100."
+      "why": "12.0 m is 1200 cm, not 120 cm."
      }
     ]
    }
@@ -725,44 +705,54 @@
    "practice": "4",
    "level": "analyze",
    "diff": 2,
-   "q": "A truck takes on 60.0 L of gasoline on a cold morning, when its density is 0.750 g/mL. By afternoon the fuel has warmed, and its density is 0.735 g/mL. What volume does the same fuel fill now, in liters?",
+   "q": "A steel drum with a volume of 210. L is loaded with 175 kg of sunflower oil in a cold warehouse, where the oil has a density of 0.930 kg/L. In a hot truck its density falls to 0.895 kg/L. How many liters of the drum are still empty in the truck?",
    "why": {
-    "correct": "The mass does not change: $60.0\\ \\text{L} \\times 0.750\\ \\text{kg/L} = 45.0$ kg. Then $\\frac{45.0\\ \\text{kg}}{0.735\\ \\text{kg/L}} = 61.2$ L. (A density in g/mL has the same number in kg/L.)"
+    "correct": "The mass does not change, so use the density in the truck: $\\frac{175\\ \\text{kg}}{0.895\\ \\text{kg/L}} = 195.5$ L of oil. That leaves $210. - 195.5 = 14.5$ L empty. In the warehouse 21.8 L was empty. Drums are never filled to the top, because the oil needs room to expand."
    },
    "numeric": {
     "from": {
-     "fn": "div",
+     "fn": "sub",
      "args": [
+      210,
       {
-       "fn": "mul",
+       "fn": "div",
        "args": [
-        60,
-        0.75
+        175,
+        0.895
        ]
-      },
-      0.735
+      }
      ]
     },
     "prob": false,
     "unit": "L",
-    "tol": 0.25,
+    "tol": 0.6,
     "askUnit": false,
     "mistakes": [
      {
       "from": {
-       "fn": "div",
+       "fn": "sub",
        "args": [
+        210,
         {
-         "fn": "mul",
+         "fn": "div",
          "args": [
-          60,
-          0.735
+          175,
+          0.93
          ]
-        },
-        0.75
+        }
        ]
       },
-      "why": "That is smaller than 60.0 L, but a lower density means that the same mass needs more space."
+      "why": "That is the empty space in the cold warehouse. Use the density in the truck."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        175,
+        0.895
+       ]
+      },
+      "why": "That is the volume of the oil. Take it away from the volume of the drum."
      }
     ]
    }

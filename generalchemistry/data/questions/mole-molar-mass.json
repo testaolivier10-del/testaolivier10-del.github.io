@@ -2,11 +2,11 @@
  "stimuli": {
   "mole-molar-mass-s1": {
    "kind": "quantitative",
-   "title": "Why dogs must not eat chocolate",
-   "text": "Theobromine, C<sub>7</sub>H<sub>8</sub>N<sub>4</sub>O<sub>2</sub>, is a mild stimulant for people and a poison for dogs, which break it down slowly. A small bar of dark chocolate holds about 220. mg of it.",
-   "source": "IUPAC atomic masses; the amount in a bar is a typical value",
+   "title": "The smell of rain on soil",
+   "text": "Soil bacteria make geosmin, C<sub>12</sub>H<sub>22</sub>O, which gives wet earth its smell. The nose is so sensitive that many people notice it in water with just 8.0 ng in each liter.",
+   "source": "IUPAC atomic masses; published smell limits in water are about 6 to 10 ng/L",
    "table": {
-    "caption": "One molecule of theobromine",
+    "caption": "One molecule of geosmin",
     "cols": [
      "Element",
      "Atomic mass (u)",
@@ -16,22 +16,17 @@
      [
       "C",
       "12.011",
-      "7"
+      "12"
      ],
      [
       "H",
       "1.008",
-      "8"
-     ],
-     [
-      "N",
-      "14.007",
-      "4"
+      "22"
      ],
      [
       "O",
       "15.999",
-      "2"
+      "1"
      ]
     ]
    }
@@ -110,16 +105,16 @@
    "practice": "4",
    "level": "apply",
    "diff": 1,
-   "q": "What is the molar mass of theobromine, in g/mol?",
+   "q": "What is the molar mass of geosmin, in g/mol?",
    "stimulus": "mole-molar-mass-s1",
    "why": {
-    "correct": "$7(12.011) + 8(1.008) + 4(14.007) + 2(15.999) = 180.17$ g/mol"
+    "correct": "$12(12.011) + 22(1.008) + 1(15.999) = 182.31$ g/mol"
    },
    "numeric": {
     "from": {
      "fn": "molarMass",
      "args": [
-      "C7H8N4O2"
+      "C12H22O"
      ]
     },
     "prob": false,
@@ -133,7 +128,6 @@
        "args": [
         12.011,
         1.008,
-        14.007,
         15.999
        ]
       },
@@ -150,17 +144,17 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "How many moles of theobromine are in the bar? You may type it as 1.2e-3.",
+   "q": "How many moles of geosmin are in one liter of this water? You may type it as 1.2e-3.",
    "stimulus": "mole-molar-mass-s1",
    "why": {
-    "correct": "$0.220\\ \\text{g} \\times \\frac{1\\ \\text{mol}}{180.17\\ \\text{g}} = 1.22 \\times 10^{-3}$ mol"
+    "correct": "$8.0\\ \\text{ng} = 8.0 \\times 10^{-9}$ g, and $8.0 \\times 10^{-9}\\ \\text{g} \\times \\frac{1\\ \\text{mol}}{182.31\\ \\text{g}} = 4.4 \\times 10^{-11}$ mol"
    },
    "numeric": {
     "from": {
      "fn": "moles",
      "args": [
-      0.22,
-      "C7H8N4O2"
+      8e-09,
+      "C12H22O"
      ]
     },
     "prob": false,
@@ -172,11 +166,11 @@
       "from": {
        "fn": "moles",
        "args": [
-        220,
-        "C7H8N4O2"
+        8,
+        "C12H22O"
        ]
       },
-      "why": "The mass is in milligrams. Change 220. mg to 0.220 g first."
+      "why": "The mass is in nanograms. Change 8.0 ng to 8.0 × 10⁻⁹ g first."
      }
     ]
    }
@@ -189,22 +183,21 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "How many nitrogen atoms are in the theobromine in the bar? You may type it as 1.2e20.",
+   "q": "How many geosmin molecules are in one 0.050 mL drop of this water? You may type it as 1.2e20.",
    "stimulus": "mole-molar-mass-s1",
    "why": {
-    "correct": "$1.22 \\times 10^{-3}\\ \\text{mol} \\times \\frac{6.022 \\times 10^{23}\\ \\text{molecules}}{1\\ \\text{mol}} \\times \\frac{4\\ \\text{N}}{1\\ \\text{molecule}} = 2.94 \\times 10^{21}$ atoms"
+    "correct": "The drop is $5.0 \\times 10^{-5}$ L, so it holds $5.0 \\times 10^{-5} \\times 8.0 \\times 10^{-9}\\ \\text{g} = 4.0 \\times 10^{-13}$ g. Then $4.0 \\times 10^{-13}\\ \\text{g} \\times \\frac{1\\ \\text{mol}}{182.31\\ \\text{g}} \\times \\frac{6.022 \\times 10^{23}\\ \\text{molecules}}{1\\ \\text{mol}} = 1.3 \\times 10^{9}$ molecules. Even a drop that you can barely smell holds over a billion of them."
    },
    "numeric": {
     "from": {
      "fn": "mul",
      "args": [
-      4,
       6.02214076e+23,
       {
        "fn": "moles",
        "args": [
-        0.22,
-        "C7H8N4O2"
+        4e-13,
+        "C12H22O"
        ]
       }
      ]
@@ -220,13 +213,13 @@
         {
          "fn": "moles",
          "args": [
-          0.22,
-          "C7H8N4O2"
+          8e-09,
+          "C12H22O"
          ]
         }
        ]
       },
-      "why": "That is the number of molecules. Each has 4 nitrogen atoms."
+      "why": "That is a whole liter. The drop is 0.050 mL, or 5.0 × 10⁻⁵ L."
      }
     ]
    }
