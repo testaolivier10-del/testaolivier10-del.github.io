@@ -1,0 +1,656 @@
+{
+ "stimuli": {
+  "cooperation-reciprocity-s1": {
+   "kind": "quantitative",
+   "title": "A meal for a hungry neighbor",
+   "text": "Vampire bats starve if they miss blood meals for a few nights. A fed bat may bring up blood for a hungry one. In a captive colony, researchers kept one bat at a time from feeding and recorded who fed it.",
+   "source": "G. G. Carter and G. S. Wilkinson, Proceedings of the Royal Society B, 2013",
+   "table": {
+    "caption": "Food sharing in captive vampire bats",
+    "cols": [
+     "Finding",
+     "Result"
+    ],
+    "rows": [
+     [
+      "Hungry bats that were fed by others",
+      "in 48 of 52 trials"
+     ],
+     [
+      "Pairs that shared food",
+      "98"
+     ],
+     [
+      "Pairs that shared food and were not related",
+      "63"
+     ],
+     [
+      "Share expected if partners were picked at random",
+      "67% unrelated"
+     ],
+     [
+      "How well past help predicted giving, against relatedness",
+      "8.5 times better"
+     ]
+    ]
+   }
+  },
+  "cooperation-reciprocity-s2": {
+   "kind": "quantitative",
+   "title": "Give or keep",
+   "text": "Two animals meet and each can give or keep. Giving costs the giver 2 units of fitness and brings the other 5. The table shows the result for you.",
+   "invented": true,
+   "table": {
+    "caption": "What you get (invented data for practice)",
+    "cols": [
+     "You",
+     "The other gives",
+     "The other keeps"
+    ],
+    "rows": [
+     [
+      "Give",
+      "+3",
+      "−2"
+     ],
+     [
+      "Keep",
+      "+5",
+      "0"
+     ]
+    ]
+   }
+  },
+  "cooperation-reciprocity-s3": {
+   "kind": "quantitative",
+   "title": "Iron for everyone",
+   "text": "Many bacteria release molecules that catch iron. Any cell nearby can take up the iron. A mutant makes none and saves the cost. The table gives growth over one day, each strain alone and mixed one to one.",
+   "invented": true,
+   "table": {
+    "caption": "Growth in a medium with little iron (invented data for practice)",
+    "cols": [
+     "Culture",
+     "Growth of producers (doublings)",
+     "Growth of the mutant (doublings)"
+    ],
+    "rows": [
+     [
+      "Alone",
+      "6.0",
+      "2.5"
+     ],
+     [
+      "Mixed",
+      "4.8",
+      "5.6"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-cooperation-reciprocity-1",
+   "unit": "social-life-history",
+   "topic": "cooperation-reciprocity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the pairs that shared were unrelated?",
+   "stimulus": "cooperation-reciprocity-s1",
+   "why": {
+    "correct": "$\\frac{63}{98} \\times 100 = 64\\%$, close to the 67% expected from random picks. So relatives were hardly favored here."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        63,
+        98
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          35,
+          98
+         ]
+        }
+       ]
+      },
+      "why": "That is the share of related pairs."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-cooperation-reciprocity-2",
+   "unit": "social-life-history",
+   "topic": "cooperation-reciprocity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which explanation do the data favor?",
+   "stimulus": "cooperation-reciprocity-s1",
+   "options": [
+    "Kin selection: bats give to those who share their genes",
+    "Shared benefits: a fed bat gains at once by giving blood",
+    "Reciprocity: bats give to those who gave to them",
+    "Error: bats give to whoever is hungry, without distinction"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In wild groups, kinship and help are often mixed. The captive colony helped to separate them.",
+    "options": [
+     "Most pairs were unrelated, about as many as chance would give.",
+     "It loses part of a meal and gains nothing at that moment.",
+     "Right: past help predicted giving far better than kinship did.",
+     "Then past help would predict nothing."
+    ]
+   }
+  },
+  {
+   "id": "evo-cooperation-reciprocity-3",
+   "unit": "social-life-history",
+   "topic": "cooperation-reciprocity",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How could one test more directly that help depends on help received?",
+   "stimulus": "cooperation-reciprocity-s1",
+   "options": [
+    "Count for one more year how often each pair of bats in the colony shares blood",
+    "Keep some bats from giving, and see whether they are fed less later",
+    "Measure relatedness with a larger number of genes",
+    "Feed the whole colony well, and see whether the bats still share"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A cause is tested by changing it.",
+    "options": [
+     "More counting gives a firmer pattern and not a cause.",
+     "Right: this changes the past help and watches the response.",
+     "Relatedness is not the question here.",
+     "Without hunger there is little sharing to see."
+    ]
+   }
+  },
+  {
+   "id": "evo-cooperation-reciprocity-4",
+   "unit": "social-life-history",
+   "topic": "cooperation-reciprocity",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which change would make this kind of sharing less likely to last?",
+   "stimulus": "cooperation-reciprocity-s1",
+   "options": [
+    "Bats live for many years in the same roost with the same neighbors",
+    "Bats can tell each other apart by voice",
+    "A meal costs a full bat little and saves a hungry one",
+    "Bats move to a new roost with new neighbors each week"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Reciprocity needs repeated meetings and memory.",
+    "options": [
+     "Long lives with the same neighbors favor returns.",
+     "That helps them to avoid giving to cheaters.",
+     "That is the case that makes sharing pay.",
+     "Right: a gift can be returned if the two meet again."
+    ]
+   }
+  },
+  {
+   "id": "evo-cooperation-reciprocity-5",
+   "unit": "social-life-history",
+   "topic": "cooperation-reciprocity",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The two will meet once and never again. What does best for you?",
+   "stimulus": "cooperation-reciprocity-s2",
+   "options": [
+    "Give, whatever the other does",
+    "Give if the other gives, and keep if it keeps",
+    "Keep, whatever the other does",
+    "Keep if the other gives, and give if it keeps"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Both reason the same way and end with 0 each, although 3 each was possible. That is the prisoner's dilemma.",
+    "options": [
+     "Giving is worse in each column.",
+     "You would do better by keeping in the first case as well.",
+     "Right: 5 beats 3 if the other gives, and 0 beats −2 if it keeps.",
+     "Giving to a keeper brings −2, the worst result."
+    ]
+   }
+  },
+  {
+   "id": "evo-cooperation-reciprocity-6",
+   "unit": "social-life-history",
+   "topic": "cooperation-reciprocity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two animals meet 10 times. Both start by giving and then copy what the other did last time. What is the total for each?",
+   "stimulus": "cooperation-reciprocity-s2",
+   "why": {
+    "correct": "Both give in all rounds: $10 \\times 3 = 30$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      10,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        10,
+        5
+       ]
+      },
+      "why": "You used the result for keeping against a giver."
+     },
+     {
+      "value": 0,
+      "why": "That happens if both keep from the start."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-cooperation-reciprocity-7",
+   "unit": "social-life-history",
+   "topic": "cooperation-reciprocity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "One animal gives first and then copies. It meets another 10 times that keeps each time. How much more does the keeper get than the copier over the 10 rounds?",
+   "stimulus": "cooperation-reciprocity-s2",
+   "why": {
+    "correct": "In round 1 the keeper gets 5 and the copier −2. From round 2 on both keep and get 0. The totals are 5 and −2, a difference of 7."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      5,
+      -2
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        10,
+        7
+       ]
+      },
+      "why": "The copier is fooled once. After that it keeps."
+     },
+     {
+      "value": 5,
+      "why": "That is the total of the keeper. The copier lost 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-cooperation-reciprocity-8",
+   "unit": "social-life-history",
+   "topic": "cooperation-reciprocity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A population has many copiers. A copier gets 30 against a copier in 10 rounds. A keeper gets 5 against a copier. Now let the number of rounds be $n$. For how many rounds are the two equal?",
+   "stimulus": "cooperation-reciprocity-s2",
+   "why": {
+    "correct": "A copier gets $3n$ and a keeper gets 5, once. They are equal at $n = \\frac{5}{3} = 1.7$. With 2 or more rounds, copying is better."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      5,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "That is how many times as much a copier gets in 10 rounds. Set 3n equal to 5."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-cooperation-reciprocity-9",
+   "unit": "social-life-history",
+   "topic": "cooperation-reciprocity",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the two rows show together?",
+   "stimulus": "cooperation-reciprocity-s3",
+   "options": [
+    "The mutant wins inside a mix, and a group of mutants does badly",
+    "Producers win both inside a mix and as a group",
+    "The mutant wins both inside a mix and as a group",
+    "Making the iron catcher costs a cell nothing, whether alone or in a mix"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Selection within groups and success of groups point in opposite directions.",
+    "options": [
+     "Right: 5.6 beats 4.8 in the mix, and 2.5 is far below 6.0 when alone.",
+     "In the mix they grow more slowly than the mutant.",
+     "Alone the mutant has little iron and grows slowly.",
+     "Then the producers would keep up with the mutant in the mix."
+    ]
+   }
+  },
+  {
+   "id": "evo-cooperation-reciprocity-10",
+   "unit": "social-life-history",
+   "topic": "cooperation-reciprocity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The mix starts with equal numbers. What share of the cells is mutant after one day?",
+   "stimulus": "cooperation-reciprocity-s3",
+   "why": {
+    "correct": "Mutants grow by $2^{5.6} = 48.5$ and producers by $2^{4.8} = 27.9$. The share is $\\frac{48.5}{48.5 + 27.9} = 0.64$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "pow",
+       "args": [
+        2,
+        5.6
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "pow",
+         "args": [
+          2,
+          5.6
+         ]
+        },
+        {
+         "fn": "pow",
+         "args": [
+          2,
+          4.8
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        5.6,
+        10.4
+       ]
+      },
+      "why": "You divided the doublings. Each doubling multiplies by 2, so use powers of 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-cooperation-reciprocity-11",
+   "unit": "social-life-history",
+   "topic": "cooperation-reciprocity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In which setting should producers do best?",
+   "stimulus": "cooperation-reciprocity-s3",
+   "options": [
+    "A shaken flask, where cells of both kinds mix evenly",
+    "A medium with plenty of free iron",
+    "A flask with new mutants added each day",
+    "Thick mud, where daughter cells stay close together"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "If neighbors are relatives, this is kin selection in microbes.",
+    "options": [
+     "There the mutant gets as much iron as the producers.",
+     "Then the molecule is a cost without use, and the mutant wins.",
+     "That adds cells which take and do not give.",
+     "Right: then the iron goes mostly to relatives, which are producers too."
+    ]
+   }
+  },
+  {
+   "id": "evo-cooperation-reciprocity-12",
+   "unit": "social-life-history",
+   "topic": "cooperation-reciprocity",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a cheater in the study of cooperation?",
+   "options": [
+    "One that plans to deceive its partners",
+    "One that takes the benefit and does not pay its share",
+    "One that helps relatives more than strangers",
+    "One that breaks a rule set by the group"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The word describes an effect on fitness.",
+    "options": [
+     "No plan is needed. Bacteria can cheat.",
+     "Right: it can spread inside a group of cooperators.",
+     "That is what kin selection predicts.",
+     "No rule is needed. The term is about costs and benefits."
+    ]
+   }
+  },
+  {
+   "id": "evo-cooperation-reciprocity-13",
+   "unit": "social-life-history",
+   "topic": "cooperation-reciprocity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Soybean roots house bacteria that supply nitrogen. Toby Kiers and colleagues put some root swellings in air without nitrogen, so that the bacteria could not deliver. These bacteria then multiplied about half as much. What does this suggest?",
+   "options": [
+    "The plant gives less to partners who give nothing",
+    "The bacteria feed on nitrogen gas and starved without it",
+    "The plant is related to the bacteria that deliver",
+    "The bacteria chose to leave for a better plant"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The plant seems to cut the supply of oxygen to swellings that fail (2003).",
+    "options": [
+     "Right: such sanctions make cheating a poor choice for the bacteria.",
+     "They get their food as sugar from the plant. They use up energy to fix nitrogen.",
+     "A plant and a bacterium are not kin in any useful sense.",
+     "They were inside the swellings during the test."
+    ]
+   }
+  },
+  {
+   "id": "evo-cooperation-reciprocity-14",
+   "unit": "social-life-history",
+   "topic": "cooperation-reciprocity",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which conditions help cooperation between unrelated individuals to last? Select all that apply.",
+   "options": [
+    "The same partners meet many times",
+    "Partners who give little can be left or punished",
+    "Partners are strangers who meet once",
+    "Helping costs more than it brings to anyone"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Each of these conditions takes the gain out of cheating.",
+    "options": [
+     "Right: a favor can then be returned.",
+     "Right: cheating then stops paying.",
+     "Not right: the best move in a single meeting is to keep.",
+     "Not right: then there is nothing to share between them."
+    ]
+   }
+  },
+  {
+   "id": "evo-cooperation-reciprocity-15",
+   "unit": "social-life-history",
+   "topic": "cooperation-reciprocity",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a herd of musk oxen, adults form a ring against wolves. Each one is safer in the ring than outside it. Do we need reciprocity to explain this?",
+   "options": [
+    "No, since oxen in a herd are full siblings",
+    "Yes, since each ox helps to protect the others",
+    "No, since each ox gains at once",
+    "Yes, since the wolves come back many times"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Check for a direct gain first. It is the simplest explanation.",
+    "options": [
+     "Many are not, and the direct gain is enough.",
+     "It protects itself in the same act.",
+     "Right: a shared benefit that is direct needs no favors returned.",
+     "Repeated danger is not a repeated exchange of favors."
+    ]
+   }
+  },
+  {
+   "id": "evo-cooperation-reciprocity-16",
+   "unit": "social-life-history",
+   "topic": "cooperation-reciprocity",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Small cleaner fish eat parasites off large fish, and sometimes bite healthy skin instead. Which observation would show that the clients keep them in line?",
+   "options": [
+    "Cleaners eat more parasites on days when there are more of them",
+    "Cleaners bite less after clients have swum off from biters",
+    "Clients with more parasites visit cleaners more often than others",
+    "Cleaners and clients are found on the same parts of the reef"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A sanction has to change what the cheater gains.",
+    "options": [
+     "That follows from the supply of food.",
+     "Right: the response of the client changes what pays the cleaner.",
+     "That shows that clients gain, not that cheating is controlled.",
+     "Living close together is needed and does not limit biting."
+    ]
+   }
+  },
+  {
+   "id": "evo-cooperation-reciprocity-17",
+   "unit": "social-life-history",
+   "topic": "cooperation-reciprocity",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A monkey can groom another for 10 minutes at a cost of 0.4 units and gives the other a benefit of 1.5. The favor is returned with a chance of 0.35, with the same cost and benefit. Write the setup for the net gain of the first monkey. Then give the number.",
+   "why": {
+    "correct": "Expected return minus own cost: $0.35 \\times 1.5 - 0.4 = 0.525 - 0.4 = +0.125$. Grooming pays if the chance of a return is above $\\frac{0.4}{1.5} = 0.27$."
+   },
+   "setup": {
+    "answer": "0.35 * 1.5 - 0.4",
+    "mistakes": [
+     {
+      "expr": "1.5 - 0.4",
+      "why": "The benefit comes back with a chance of 0.35, not for sure."
+     },
+     {
+      "expr": "0.35 * 1.5 - 0.35 * 0.4",
+      "why": "The first monkey pays its cost for sure."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         0.35,
+         1.5
+        ]
+       },
+       0.4
+      ]
+     },
+     "prob": false,
+     "tol": 0.004
+    }
+   }
+  }
+ ]
+}

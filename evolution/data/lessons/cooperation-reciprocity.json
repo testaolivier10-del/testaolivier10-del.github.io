@@ -1,0 +1,72 @@
+{
+ "topic": "cooperation-reciprocity",
+ "hook": "A vampire bat comes home without a meal. A roost mate that is no relative of hers brings up some of its own blood and feeds her. Why give away food?",
+ "prereq": [
+  {
+   "q": "What does Hamilton's rule need for help to spread?",
+   "options": [
+    "rB larger than C",
+    "B larger than 1",
+    "r larger than C"
+   ],
+   "correct": 0,
+   "why": "The benefit is weighted by relatedness.",
+   "review": "kin-selection"
+  },
+  {
+   "q": "Two birds are unrelated. What is r?",
+   "options": [
+    "0",
+    "0.25",
+    "0.5"
+   ],
+   "correct": 0,
+   "why": "Then kin selection cannot favor help between them.",
+   "review": "kin-selection"
+  }
+ ],
+ "figure": {
+  "figure": "cooperation-reciprocity-rounds",
+  "caption": "Gains of 5 for keeping against a giver, 3 for giving to a giver. One meeting favors the cheater. Two are enough to turn it round."
+ },
+ "chain": [
+  {
+   "cause": "Helping costs the giver and benefits the receiver",
+   "effect": "in a single meeting it pays to keep"
+  },
+  {
+   "cause": "The same two meet again",
+   "effect": "the receiver can return the favor"
+  },
+  {
+   "cause": "Animals remember who gave",
+   "effect": "cheaters get no second gift"
+  },
+  {
+   "cause": "Givers end up with more",
+   "effect": "the behavior spreads without kinship"
+  }
+ ],
+ "ideas": [
+  "Look for a direct benefit first. Many group actions pay each member at once.",
+  "Reciprocity needs repeated meetings, recognition and a benefit larger than the cost.",
+  "In the prisoner's dilemma each does better by keeping, and both do better by giving.",
+  "Public goods invite cheaters. Neighbors who are relatives limit the damage.",
+  "Sanctions make cheating a poor choice."
+ ],
+ "misconception": {
+  "wrong": "Cooperation evolves when animals see that working together is better for all.",
+  "right": "A group of cooperators may do well and still be taken over by cheaters. Cooperation lasts where something makes the cooperators themselves do better."
+ },
+ "check": [
+  "evo-cooperation-reciprocity-1",
+  "evo-cooperation-reciprocity-2",
+  "evo-cooperation-reciprocity-5",
+  "evo-cooperation-reciprocity-6",
+  "evo-cooperation-reciprocity-9",
+  "evo-cooperation-reciprocity-10",
+  "evo-cooperation-reciprocity-13",
+  "evo-cooperation-reciprocity-14"
+ ],
+ "summary": "Unrelated individuals help one another when helping pays them. The gain can be direct, can come back later through reciprocity, or can be protected by leaving or punishing cheaters. Without such a mechanism, cheaters spread, even if the group suffers."
+}
