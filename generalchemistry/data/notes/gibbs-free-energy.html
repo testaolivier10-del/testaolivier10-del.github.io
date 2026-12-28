@@ -1,0 +1,55 @@
+<p>The second law asks for the entropy of the universe. That sounds like a lot of work for one test tube. Fortunately, the surroundings enter only through the heat they receive. Josiah Willard Gibbs used this to build a quantity that needs nothing but the system.</p>
+
+<h2>Where it comes from</h2>
+<p>At constant temperature and pressure:</p>
+<p>$$\Delta S_{univ} = \Delta S - \frac{\Delta H}{T}$$</p>
+<p>Multiply everything by −<i>T</i>:</p>
+<p>$$-T\Delta S_{univ} = \Delta H - T\Delta S$$</p>
+<p>The right side has only system quantities. It is the change in <b>Gibbs free energy</b>, <i>G</i>:</p>
+<p>$$\Delta G = \Delta H - T\Delta S$$</p>
+<p>The unit is an energy, usually kJ. Like enthalpy and entropy, <i>G</i> is a state function.</p>
+<p>The minus sign turns the test around. Δ<i>S</i><sub>univ</sub> has to go <i>up</i>, so Δ<i>G</i> has to go <i>down</i>.</p>
+<table class="compare">
+<thead><tr><th>Δ<i>G</i></th><th>What it means</th></tr></thead>
+<tbody>
+<tr><th>Negative</th><td>Spontaneous in the direction written</td></tr>
+<tr><th>Positive</th><td>Not spontaneous. The reverse is.</td></tr>
+<tr><th>Zero</th><td>At equilibrium</td></tr>
+</tbody>
+</table>
+
+<h2>Two ways to calculate it</h2>
+<p>The <b>standard free energy change</b>, Δ<i>G</i>°, is for reactants and products in their standard states: gases at 1 bar, dissolved substances at 1 M. The small circle matters. Most real mixtures are not at standard conditions, and the last topic of this chapter deals with them.</p>
+<div class="worked">
+<p><b>Worked problem: from <i>H</i> and <i>S</i>.</b> In chip factories, silane gas burns by itself as soon as it leaks into air: SiH<sub>4</sub>(g) + 2O<sub>2</sub>(g) → SiO<sub>2</sub>(s) + 2H<sub>2</sub>O(l). Δ<i>H</i>° = −1516.7 kJ and Δ<i>S</i>° = −433.5 J/K. Find Δ<i>G</i>° at 298 K.</p>
+<p><b>1. Match the units.</b> −433.5 J/K = −0.4335 kJ/K</p>
+<p><b>2. Find <i>T</i>Δ<i>S</i>.</b> $298 \times (-0.4335) = -129.2\ \text{kJ}$</p>
+<p><b>3. Subtract.</b> $-1516.7 - (-129.2) = -1387.5\ \text{kJ}$</p>
+<p><b>4. Read it.</b> The entropy falls, which costs 129 kJ. The heat released pays for it more than ten times over.</p>
+</div>
+<p>The second way uses a table. The <b>standard free energy of formation</b>, Δ<i>G</i>°<sub>f</sub>, is Δ<i>G</i>° for making 1 mol of a substance from its elements. It works just like Δ<i>H</i>°<sub>f</sub>, and it is zero for elements in their standard states.</p>
+<div class="worked">
+<p><b>Worked problem: from a table.</b> Check the silane result. Δ<i>G</i>°<sub>f</sub> in kJ/mol: SiH<sub>4</sub>(g) +56.9, SiO<sub>2</sub>(s) −856.3, H<sub>2</sub>O(l) −237.1.</p>
+<p><b>1. Products.</b> $-856.3 + 2(-237.1) = -1330.5\ \text{kJ}$</p>
+<p><b>2. Reactants.</b> $+56.9 + 0 = +56.9\ \text{kJ}$</p>
+<p><b>3. Subtract.</b> $-1330.5 - 56.9 = -1387.4\ \text{kJ}$. The two ways agree.</p>
+</div>
+<p>The table holds for 25 °C only. For any other temperature, use Δ<i>H</i> − <i>T</i>Δ<i>S</i>.</p>
+<figure id="fig-tin" data-fig="gibbs-free-energy-tin"><figcaption>Three reactions that take the oxygen out of tin ore. At 298 K, Δ<i>H</i> is larger than <i>T</i>Δ<i>S</i> in each one, so Δ<i>G</i>° is positive.</figcaption></figure>
+
+<h2>Free to do work</h2>
+<p>Why "free"? Because Δ<i>G</i> is the part of the energy that is available. Its size is the <b>maximum useful work</b> a spontaneous change can deliver at constant temperature and pressure. The rest, <i>T</i>Δ<i>S</i>, has to go to the surroundings as heat, or the second law would be broken.</p>
+<figure id="fig-work" data-fig="gibbs-free-energy-work"><figcaption>One mole of liquid methanol reacting with oxygen at 25 °C. Real devices get less than 702 kJ.</figcaption></figure>
+<p>For a change that is not spontaneous, Δ<i>G</i> is the least work you must put in. Splitting 1 mol of liquid water takes at least 237.1 kJ.</p>
+
+<h2>One reaction can drive another</h2>
+<p>Δ<i>G</i> is a state function, so you can add it up as in Hess's law. That gives a useful trick. <b>Coupled reactions</b> share a substance. If one has a very negative Δ<i>G</i>, the sum can be negative even when the other is positive. Most metals were first made this way: carbon takes up the oxygen that the metal would not give up by itself.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Joules with kilojoules.</b> Δ<i>S</i> usually comes in J/K. Divide by 1000.</li>
+<li><b>Celsius.</b> <i>T</i> is in kelvin.</li>
+<li><b>Two minus signs.</b> If Δ<i>S</i> is negative, −<i>T</i>Δ<i>S</i> is positive.</li>
+<li><b>Reading speed into Δ<i>G</i>.</b> Paper in air has a very negative Δ<i>G</i>. The book on your desk is in no danger.</li>
+<li><b>Using a 25 °C table at 800 °C.</b> Δ<i>G</i>° changes a lot with temperature.</li>
+</ul>

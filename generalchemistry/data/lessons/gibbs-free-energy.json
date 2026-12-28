@@ -1,0 +1,72 @@
+{
+ "topic": "gibbs-free-energy",
+ "hook": "To test whether a reaction can run, you had to add up the entropy of the system and of the whole rest of the universe. In the 1870s Josiah Willard Gibbs found a way to stop worrying about the universe.",
+ "prereq": [
+  {
+   "q": "How do you find Δ<i>S</i><sub>surr</sub> at constant temperature and pressure?",
+   "options": [
+    "−Δ<i>H</i>/<i>T</i>",
+    "Δ<i>H</i> × <i>T</i>",
+    "<i>T</i>/Δ<i>H</i>"
+   ],
+   "correct": 0,
+   "why": "Heat that leaves the system raises the entropy of the surroundings.",
+   "review": "entropy-changes"
+  },
+  {
+   "q": "Two equations are added. What happens to their Δ<i>H</i> values?",
+   "options": [
+    "They are added",
+    "They are multiplied",
+    "The larger one counts"
+   ],
+   "correct": 0,
+   "why": "That is Hess's law. It works for every state function.",
+   "review": "hess-law"
+  }
+ ],
+ "figure": {
+  "figure": "gibbs-free-energy-tin",
+  "caption": "What is left of Δ<i>H</i> after <i>T</i>Δ<i>S</i> has been taken away is Δ<i>G</i>."
+ },
+ "chain": [
+  {
+   "cause": "Both the system and the surroundings change in entropy",
+   "effect": "Δ<i>S</i><sub>univ</sub> = Δ<i>S</i> − Δ<i>H</i>/<i>T</i>"
+  },
+  {
+   "cause": "Multiply by −<i>T</i>",
+   "effect": "Δ<i>G</i> = Δ<i>H</i> − <i>T</i>Δ<i>S</i>, with only system quantities in it"
+  },
+  {
+   "cause": "Δ<i>G</i> is negative",
+   "effect": "the entropy of the universe rises, and the change is spontaneous"
+  },
+  {
+   "cause": "The change is used to drive something",
+   "effect": "it can deliver work up to the size of Δ<i>G</i>"
+  }
+ ],
+ "ideas": [
+  "Δ<i>G</i> = Δ<i>H</i> − <i>T</i>Δ<i>S</i>. Kelvin for <i>T</i>, and the same energy unit for both terms.",
+  "Δ<i>G</i> &lt; 0 spontaneous. Δ<i>G</i> &gt; 0 the reverse is spontaneous. Δ<i>G</i> = 0 equilibrium.",
+  "From a table: $\\Delta G^{\\circ} = \\sum n \\Delta G^{\\circ}_f$ (products) − same for reactants.",
+  "Δ<i>G</i> values add up like Δ<i>H</i> values. A very negative one can drive a positive one.",
+  "The size of Δ<i>G</i> is the maximum useful work."
+ ],
+ "misconception": {
+  "wrong": "A negative free energy change means that the reaction will happen soon.",
+  "right": "It means that the reaction can happen. A high activation energy can keep it waiting for a million years."
+ },
+ "check": [
+  "gch-gibbs-free-energy-1",
+  "gch-gibbs-free-energy-3",
+  "gch-gibbs-free-energy-5",
+  "gch-gibbs-free-energy-6",
+  "gch-gibbs-free-energy-7",
+  "gch-gibbs-free-energy-9",
+  "gch-gibbs-free-energy-12",
+  "gch-gibbs-free-energy-17"
+ ],
+ "summary": "Free energy puts the second law into system quantities: Δ<i>G</i> = Δ<i>H</i> − <i>T</i>Δ<i>S</i>. Negative means spontaneous. Its size is the most useful work you can get, and because it is a state function, you can add it from step to step."
+}
