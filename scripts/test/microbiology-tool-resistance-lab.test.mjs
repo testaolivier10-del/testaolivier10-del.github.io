@@ -58,7 +58,7 @@ test('each type gives many different problems', () => {
   for (const t of X.TYPES) {
     const seen = new Set();
     for (let i = 1; i <= 400; i++) seen.add(X.generate(M.rng(i * 7919 + 13), t.value).text);
-    assert.ok(seen.size >= (t.value === 'transfer' ? 12 : 30), `${t.value}: only ${seen.size} different problems in 400 seeds`);
+    assert.ok(seen.size >= (t.value === 'transfer' ? 24 : 30), `${t.value}: only ${seen.size} different problems in 400 seeds`);
   }
 });
 
@@ -68,4 +68,17 @@ test('nothing in the tool tells anyone how to take a medicine', () => {
   for (const [name, src] of [['page', js], ['model', model], ['data', JSON.stringify(data)]])
     assert.ok(!/\b(you should take|finish the course|always finish|stop taking|do not stop)\b/i.test(src), `${name} gives advice about taking medicine`);
   assert.ok(/still disagree|contested|question for a doctor/i.test(js), 'the page must say that this is not advice');
+});
+
+/* At the lowest mutation rate with the drug in from the first hour a lineage can start inside the drug band, so no
+   file may promise that every flag stands before the drug. The point the tool teaches is that the drug does not
+   write the gene, not that the gene always comes first. */
+test('no file claims that every resistant lineage starts before the drug', () => {
+  const js = readFileSync(join(ROOT, 'microbiology', 'assets', 'tools', 'resistance-lab.js'), 'utf8');
+  const model = readFileSync(join(ROOT, 'microbiology', 'assets', 'tools', 'math', 'resistance-lab.js'), 'utf8');
+  for (const [name, src] of [['page', js], ['model', model], ['data', JSON.stringify(data)]])
+    assert.ok(!/always before any drug|were there before it, whatever|every flag stands before/i.test(src), `${name} promises that resistance always predates the drug`);
+  // and the case really is reachable, so the words have to allow for it
+  const r = X.run({ mu: 1e-10, dose: 0.5, at: 0, course: 18, seed: 7 });
+  assert.ok(r.ev.length && r.ev[0].t > 0, 'expected a lineage that starts after the drug goes in at 0 h');
 });

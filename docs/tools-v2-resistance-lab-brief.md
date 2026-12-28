@@ -3,7 +3,8 @@
 Status file for `microbiology/tools/resistance-lab.html` (topic `antibiotic-resistance`; also listed under
 `horizontal-gene-transfer` and `bacterial-mutation`; Premium). Standard: `docs/tools-v2-standard.md`. Nearest
 neighbours, read before building: `docs/tools-v2-growth-curve-lab-brief.md`, `docs/tools-v2-mic-lab-brief.md`,
-`docs/tools-v2-unknown-lab-brief.md`. Built 2026-12-28, waiting for the independent review.
+`docs/tools-v2-unknown-lab-brief.md`. Built 2026-12-28. **Independent review 2026-12-28: PASS**, after one must fix
+made by the reviewer (section "Independent review" below).
 
 ## The one main idea
 **The drug does not make resistance. The few cells that were already resistant live through it and take the room the
@@ -32,9 +33,12 @@ alike and the survivors were lucky*. Gene transfer is unfamiliar as well (PMC975
 | New Visions | Resistant cells are there before any dose; the dish and the count graph move together; three drugs show that resistance is to a drug, not to drugs in general | Mutation is a 2% per division chance that can also *remove* resistance, which is nothing like the real rate and quietly teaches that traits come and go. Nothing dates the mutation, so a student cannot see that it came first. No explanation beside the picture, and no questions |
 | All-Science Sims | A clear model note; the resistant fraction is shown; the fitness cost keeps resistant cells rare with no drug | The two groups are smooth numbers that never go below one cell, so nothing is ever rare in a real sense. Mutation has no date either. No plasmids at all (its own notes say so). The picture is dots on a dark field, with no sense of a culture |
 
-**(d) Ours is better because** every resistant lineage carries the hour it started, drawn as a flag on the graph, so the
-student can read off that the resistance was there before the drug at any dose and at any hour they choose, and because
-a donor of another species can bring a plasmid and keep it.
+**(d) Ours is better because** every resistant lineage carries the hour it started, drawn as a flag on the graph, so
+the student can read off when the resistance arose and compare it with the hour the drug went in, at any dose; and
+because a donor of another species can bring a plasmid and keep it. (Reviewer, 2026-12-28: the tool does do this, and
+the flag is dated and drawn at every setting. What it cannot promise, and no longer claims, is that the flag always
+falls *before* the drug: with the drug in from the first hour at the lowest mutation rate a flag can land inside the
+band, which is real and is now said in the cause line and in "?".)
 
 Changed after using them: the mutation rate is a real per-division rate with three settings, never a per-cell chance of
 gaining or losing resistance; the graph carries the date of each lineage; the drop shows one resistant cell as soon as
@@ -60,7 +64,7 @@ Eight kinds: How many were resistant before, How often the mutation arises, Two 
 problem), Which cells grow at this dose, **Why the resistant cells took over** (the misconception question: the three
 wrong options are the three documented wrong ideas), A plasmid passes on, Which route moved the gene (DNase and filter),
 Resistant or only resting (persisters). In 400 seeds every kind gives at least 30 different problems except the
-plasmid one (12 wordings over 4 species pairs). `?seed=4242&type=why` opens one. The flask drawn for a "why" question is
+plasmid one (24 over 8 species pairs, raised from 12 over 4 by the reviewer). `?seed=4242&type=why` opens one. The flask drawn for a "why" question is
 the flask the question describes: its seed is chosen so that the first lineage starts at the hour the text gives.
 
 ## Model and sources
@@ -82,7 +86,7 @@ Heriot and Jamrozik 2026, PMC7619178; Hanretty and Gallagher 2018, PMID 29679383
 is a question for a doctor. A test fails the build if any file of this tool tells anyone to finish or to stop a course.
 
 ## Checks run (2026-12-28)
-- Node test (`scripts/test/microbiology-tool-resistance-lab.test.mjs`, 9 tests): the flask stepped again by a separate
+- Node test (`scripts/test/microbiology-tool-resistance-lab.test.mjs`, 10 tests after the review): the flask stepped again by a separate
   RK4 solver written in the validator (four doses, two course lengths, six times each, within 0.02 on the log scale);
   the mutations before the drug are identical whatever the drug does; a lineage that survives always started before the
   drug; the donor keeps its plasmid; within-species transfer beats cross-species; 300 seeded problems of every kind
@@ -92,16 +96,99 @@ is a question for a doctor. A test fails the build if any file of this tool tell
   motion at 390. Every tab, every setting clicked, keys on the knobs, all eight question kinds answered wrong and then
   right. No console errors, no sideways scroll at any size.
 - By eye: shots at 1440, 1024, 844 by 390 and 390 in both themes, beside the Growth Curve Lab's and the MIC Lab's.
+- Reviewer, 2026-12-28: the model integrated again by a third solver, all 3 200 seeded problems solved again by
+  independent code, both cited papers opened and every number in this brief checked against them, and the whole
+  size sweep measured in Chromium rather than judged by eye. See "Independent review".
+
+## Independent review (2026-12-28, by someone who did not build it): PASS
+
+Checked against the whole standard. What the reviewer did, and found:
+
+**The sources, read in full, not taken from the brief.** Richard, Coley and Tanner 2017 (PMC5589435) was opened and
+every number in this brief checked against it: 484 undergraduates, 73% producing scientifically inaccurate
+explanations, 81% agreeing with the teleological item, 57% with the anthropocentric item, 37% with the essentialist
+item, and the three construals named as the paper names them. All correct, and the item wordings are quoted
+faithfully. Regoes and others 2004 (PMC521919) was opened: Table 1 gives ampicillin ψmax 0.75 h⁻¹, ψmin −4.0 h⁻¹,
+κ 0.75, zMIC 3.4 μg/mL against *E. coli* O18:K1:H7, exactly what the model uses, and the paper states its rates are
+the change per hour in log₁₀, so the model's ln 10 factor is right.
+
+**The model, recomputed.** The pharmacodynamic function was evaluated by hand at eleven concentrations and matches
+`psi()` to five decimals, with ψ = 0 at the MIC as the paper defines it. The whole flask was then integrated again
+by a separate RK4 solver written for this review (step 0.002 h against the tool's 0.01 h Euler-with-exact-factors),
+over eleven settings and eight times each. Every group above about 10⁴ cells per mL agrees within 0.05 on the log
+scale; the handful of larger gaps are all in groups under 10⁴·¹ in a flask of 2 × 10⁹, where the "below one cell per
+mL is gone" floor and the step size part company. Nothing a student can see. The brief's three headline claims hold:
+half the stopping amount kills nobody and still lifts the resistant from 5.6 × 10³ to 3.4 × 10⁶; 8 × clears the
+ordinary cells and the resistant fill the flask; 300 × leaves the flask sterile by 12 h. The donor's count never
+falls by transfer, and transfer within a species beats transfer between species by about sixty fold at 6 h.
+
+**Every answer key.** 3 200 problems (400 seeds × 8 kinds) were regenerated and solved again by independent code
+written from the question text alone. **Zero** wrong keys, zero mismatches between a stem and its key, and every
+wrong option carries a "why" line. Depth in 400 seeds: already 93 distinct problems, arise 79, two 166, window 45,
+why 374, route 281, persist 295, transfer 12.
+
+**Must fix, found and fixed by the reviewer.** The brief asks whether a lineage can start after the drug at half the
+stopping amount, and it can — but the tool's words denied it. Sweeping every reachable setting found **45** of them
+where the first resistant lineage starts *inside* the drug band; the worst is the headline "Before the drug" tab at
+1 in 10¹⁰ with the drug in from 0.0 h, where the first flag lands at 9.7 h, nearly ten hours after the drug. Driven
+live, the tool then drew the flag "first resistant cell, 9.7 h" inside the violet band while:
+- the cause line said "a copying error at 9.7 h, **with no drug in the flask**",
+- "?" said the flag dates each one "**always before any drug**",
+- the tour said "The resistant cells were there before it, **whatever hour you choose**".
+
+A picture that contradicts its own caption breaks rule 14, and here it does it on the one claim the tool exists to
+make. Fixed: the cause line now says which case it is ("while the drug was in and the cells were still dividing",
+with "the drug did not write it, it only cleared the rest"); the "?" row and the tour step were rewritten to the
+claim that is actually true and is the stronger one anyway — *the drug cannot reach back and make a cell resistant*.
+The validator was widened to the settings that hid this (`at` 0 and 0.2, mutation rate 1 in 10¹⁰) and its one
+impossible assertion scoped to `at >= 1`; a new test forbids any file from promising that resistance always predates
+the drug, and asserts that the after-the-drug case really is reachable, so the words cannot drift back.
+
+**Smaller fixes made by the reviewer.**
+- The key pill overlapped the drop at every narrow width (by 35 px at 390, 30 at 320, 12 at 768, 3 at 844 × 390).
+  It is now one row above the drop, as the Growth Curve Lab's key is one row; measured gap is 8 px or more at every
+  size, and the desktop sizes are untouched.
+- On a phone held sideways the readout was being clipped by the foot of the stage, by 5 px before this round. The
+  drop now takes what is left after the key above it and the readout below it, so nothing is cut.
+- `transfer` was the one shallow kind, 12 problems over 4 species pairs. Four more Enterobacterales pairs were added
+  (24 problems), and the test's floor for that kind raised from 12 to 24.
+- `events()` in the model was dead code that returned a count of 1 for every lineage; it now returns what its own
+  header says.
+
+**Pressed and found sound.** The donor keeping its plasmid is right in the model, in the cause line and in all three
+`transfer` wordings. Transfer across species is offered, drawn, and slower than within a species, as the sources
+say. "Lineages never die out by chance" does overstate how surely a new mutant survives — in a real flask most new
+lineages are lost to drift in their first few generations — but it does not teach the misconception backwards: the
+main idea is when the gene arose, not how many lineages persist, and "?" states the simplification plainly under
+"What is simplified". Left as is, and recorded here. No file in this tool tells anyone to take, finish or stop a
+medicine; the contested point is marked as contested in "?" with two reviews cited and sent to a doctor, and a test
+enforces it.
+
+**Measured, not guessed.** Checked in Chromium at 1440 × 900, 1024 × 768, 768, 390 × 844, 844 × 390, 667 × 375 and
+320, light and dark, and with reduced motion on and off, driving every tab, every dose, every mutation rate and all
+eight question kinds. **No console errors at any size**, no sideways scroll anywhere, every tab and dose switching
+cleanly in both motion settings. The drop is 309 px across at 1440, 251 at 1024, 164 on a phone and 148 on a phone
+held sideways. Test yourself follows the owner's navigation map: hints as "Hint 0 of 2", a per-option "why" on a
+wrong answer, and a finished card with "Next question" as the one main button and "Try this one again" under it.
+The picture at 1440 stands beside the flagship: a lit drop of rendered rods with depth, log paper, no empty bands.
+
+**Should fix, left to the builder (neither blocks).**
+1. The end label at the right edge is drawn at the height of the value *at the current time*, not at the end of the
+   curve. On first load the green "ordinary" tag floats at 10⁵ at the far right where the green curve is already
+   dead, so it names nothing drawn beside it (rule 15). Either move these labels to the current time's x or drop
+   them when that group's curve does not reach the right edge.
+2. The first-move cue "Drag to let time pass" lands on top of the "first resistant cell, 1.5 h" flag label at 390
+   and at 1440, hiding the tool's most important label until the first drag. It clears on that drag, so it is a
+   first-impression problem, not a lasting one; it needs a placement call on the shared cue, so it was not changed
+   here.
 
 ## Open
 - Not put beside the Water pollution flagship (its preview page is behind Premium, as the MIC Lab's reviewer found);
   compared with the two neighbouring Microbiology tools instead.
 - No real phone, no screen reader program, no students.
-- On a phone held sideways the stage shrinks to fit the screen, so the drop is small (about 55 px across).
-- The key card's pill overlaps the rim of the drop at narrow widths.
 - The model follows a lineage as a smooth number once it has started, so no lineage dies out by chance. Said on "?".
-- A new lineage can still start after the drug goes in at half the stopping amount, because the cells are still
-  dividing then. That is real, and the cause line names it, but a reviewer should look at whether it reads clearly.
+  Reviewed 2026-12-28 and kept: see "Pressed and found sound" above.
+- The two should fixes above.
 
 ## Files
 `microbiology/assets/tools/resistance-lab.js`, `.css`, `math/resistance-lab.js` (`MbiMath.resistanceLab`),

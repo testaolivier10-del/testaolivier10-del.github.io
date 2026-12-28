@@ -78,7 +78,10 @@
 .is-narrow .rl-tk,.is-narrow .rl-tt,.is-narrow .rl-en{font-size:13px;}
 .is-narrow .rl-read{min-width:0;width:140px;padding:7px 7px;font-size:12.5px;} .is-narrow .rl-read b{font-size:17px;}
 .is-tiny .rl-read{width:112px;padding:7px 4px;} .is-tiny .rl-read b{font-size:15px;}
-.is-narrow .rl-key{gap:3px 7px;max-width:150px;padding:2px 8px;font-size:12px;}
+/* one row above the drop at narrow widths, as the Growth Curve Lab's key is one row */
+.is-narrow .rl-key{gap:3px 7px;max-width:none;flex-wrap:nowrap;white-space:nowrap;padding:2px 8px;font-size:12px;}
+.is-tiny .rl-key{gap:2px 5px;padding:2px 6px;font-size:11px;}
+.is-tiny .rl-key span::before{width:11px;margin-right:4px;}
 @media (max-width:640px){ .rl-stage .tk2-cause{min-height:78px;} .rl-seg{flex:1 1 100%;justify-content:space-between;} .rl-opt{min-height:42px;padding:0 11px;} }
 /* a phone on its side: the dock goes under the stage instead of beside it */
 @media (max-width:999.98px) and (max-height:540px) and (orientation:landscape){ .ls-root.tk2 .ls-main{display:flex;flex-direction:column;} .ls-root.tk2 .ls-dock{height:auto;} }

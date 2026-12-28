@@ -21,7 +21,7 @@
 
      run(o) -> { t[], S[], R[], D[], T[], a[], food[], events[], o }      o: see DEF below
      at(run, t) -> { S, R, D, T, a, food, res, frac }                     res = R + T
-     events(run) -> [{ t, n }]            when each resistant lineage started, and how many cells it has at the end
+     events(run) -> [{ t, i }]            when each resistant lineage started, in order
      psi(c), zOf(kind), fateWord(run, t), TYPES, generate(r, type), grade(p, answer)                                  */
 (function(G){
   'use strict';
@@ -75,7 +75,7 @@
     var i = idx(run, t), S = run.S[i], R = run.R[i], D = run.D[i], Tc = run.T[i], res = R + Tc, all = S + res;
     return { S: S, R: R, D: D, T: Tc, a: run.a[i], food: run.food[i], res: res, all: all + D, frac: all > 0 ? res / all : 0 };
   }
-  function events(r){ var last = r.t.length - 1; return r.ev.map(function(e){ return { t: e.t, n: Math.exp(0) }; }); }
+  function events(r){ return r.ev.map(function(e){ return { t: e.t, i: e.i }; }); }
   /* the one sentence under the picture */
   function fateWord(r, t){
     var p = at(r, t), on = p.a > 0, first = r.ev.length ? r.ev[0].t : null;
@@ -211,7 +211,9 @@
     return q;
   }
   /* 6. conjugation: who holds the plasmid afterwards */
-  var PAIRS = [['Escherichia coli', 'Klebsiella pneumoniae'], ['Klebsiella pneumoniae', 'Escherichia coli'], ['Escherichia coli', 'Salmonella enterica'], ['Enterobacter cloacae', 'Escherichia coli']];
+  // all Enterobacterales, between which conjugative resistance plasmids are known to move
+  var PAIRS = [['Escherichia coli', 'Klebsiella pneumoniae'], ['Klebsiella pneumoniae', 'Escherichia coli'], ['Escherichia coli', 'Salmonella enterica'], ['Enterobacter cloacae', 'Escherichia coli'],
+    ['Salmonella enterica', 'Escherichia coli'], ['Klebsiella pneumoniae', 'Enterobacter cloacae'], ['Escherichia coli', 'Citrobacter freundii'], ['Serratia marcescens', 'Klebsiella pneumoniae']];
   function genTransfer(r){
     var q = base('transfer', 'horizontal-gene-transfer', '3', 'apply'), p = r.pick(PAIRS), ask = r.pick(['donor', 'count', 'species']);
     q.donor = p[0]; q.rec = p[1]; q.ask = ask;

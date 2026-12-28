@@ -33,11 +33,13 @@ export function flask(o, times, h = 0.002) {
 /* Every resistant lineage must start before the drug goes in, whatever the settings. */
 export function modelErrs() {
   const { model: X } = runtime('resistance-lab'), errs = [];
-  for (const dose of [0, 0.5, 8, 300]) for (const at of [2, 6, 12]) for (const mu of [1e-6, 1e-8]) {
+  for (const dose of [0, 0.5, 8, 300]) for (const at of [0, 0.2, 2, 6, 12]) for (const mu of [1e-6, 1e-8, 1e-10]) {
     const r = X.run({ dose, at, mu, course: 18, seed: 7 });
-    // cells go on dividing below the amount that stops them, so a new lineage can start then as well; what must
-    // always hold is that the line the drug leaves behind was already there, that is, the first one came first
-    if (dose >= 1 && X.at(r, 24).res >= 1 && !(r.ev.length && r.ev[0].t < at)) errs.push(`resistant cells at the end, but no lineage before the drug at ${at} h`);
+    // cells go on dividing below the amount that stops them, so a new lineage can start then as well. Where the
+    // drug goes in after the culture has been growing (the case the tool teaches), the line that survives it was
+    // already there. With the drug in from the very first hour there is no "before" to be in, and at the lowest
+    // rate a lineage can start inside the band: that is real, and the cause line and "?" say which case it is.
+    if (at >= 1 && dose >= 1 && X.at(r, 24).res >= 1 && !(r.ev.length && r.ev[0].t < at)) errs.push(`resistant cells at the end, but no lineage before the drug at ${at} h`);
     const no = X.run({ dose: 0, at, mu, course: 18, seed: 7 });
     if (JSON.stringify(r.ev.filter(e => e.t <= at)) !== JSON.stringify(no.ev.filter(e => e.t <= at)))
       errs.push(`the mutations before ${at} h change when the drug is given: the drug must not make them`);

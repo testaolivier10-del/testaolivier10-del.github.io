@@ -111,11 +111,17 @@
       }
       if(g.wide){
         g.LW = clamp(W * 0.36, 280, 470); g.P = [g.LW, 14, W - g.LW - 16, H - 28];
-        g.R = Math.min(g.LW * 0.38, H * 0.285); g.fx = g.LW * 0.54; g.fy = H * 0.40;
+        // on a phone held sideways the stage is short: shrink the drop just enough that the key above it and the
+        // readout below it both still fit in the left column, instead of the key clipping the drop's rim
+        // 46 above for the key, 16 + 84 below for the readout, 6 of margin: the rest is the drop
+        g.R = Math.min(g.LW * 0.38, H * 0.285, Math.max(48, (H - 152) / 2));
+        g.fx = g.LW * 0.54; g.fy = Math.max(H * 0.40, 46 + g.R);
         g.read = [14, g.fy + g.R + 16]; g.key = [14, 12];
       } else {
+        // the key is one row here and sits above the drop, which starts below it, so the pill never covers the rim
         g.LW = W; g.TH = 206; g.P = [6, g.TH, W - 12, H - g.TH - 6];
-        g.R = Math.min(W * 0.26, 86); g.fx = W * 0.3; g.fy = 100; g.read = [Math.min(W - 148, g.fx + g.R + 8), 30]; g.key = [6, 6];
+        g.R = Math.min(W * 0.26, 82); g.fx = W * 0.3; g.fy = 36 + Math.min(W * 0.26, 82);
+        g.read = [Math.min(W - 148, g.fx + g.R + 8), 44]; g.key = [6, 6];
       }
       var ml = g.wide ? 70 : 52;
       g.x0 = g.P[0] + ml; g.x1 = g.P[0] + g.P[2] - (g.wide ? 104 : 20); g.y0 = g.P[1] + (g.wide ? 46 : 40); g.y1 = g.P[1] + g.P[3] - (g.wide ? 46 : 40);
@@ -203,7 +209,8 @@
       var band = st.dose > 0 && st.course > 0 ? '<rect class="rl-dz" x="' + f1(xo(st.at)) + '" y="' + f1(G.y0) + '" width="' + f1(xo(Math.min(st.T, st.at + st.course)) - xo(st.at)) + '" height="' + f1(G.y1 - G.y0) + '"/>' +
         '<path class="rl-dl" d="M' + f1(xo(st.at)) + ' ' + f1(G.y0 - 18) + 'V' + f1(G.y1) + '"/>' : '';
       o += band;
-      // the flags: when each resistant lineage started, always with no drug in the flask
+      // the flags: when each resistant lineage started. Usually that is before the drug; at the lowest mutation
+      // rate with the drug in from the first hour a flag can fall inside the band, and the cause line says so.
       if(st.tab !== 'plasmid') D.ev.slice(0, 8).forEach(function(te, i){
         if(te > st.T) return; var x = xo(te), y = yo(1.6);
         o += '<path class="rl-fl" d="M' + f1(x) + ' ' + f1(G.y1) + 'V' + f1(i ? y : yo(Math.pow(10, 2.1))) + '"/><circle class="rl-fd" cx="' + f1(x) + '" cy="' + f1(i ? y : yo(Math.pow(10, 2.1))) + '" r="' + (i ? 3.5 : 5) + '"/>';
@@ -251,8 +258,10 @@
       } else if(cur.S < 1 && cur.E < 1){
         L = [{ t: 'the drug went in at ' + h1(st.at) + ' h', role: 'drug' }, { t: 'no cell was resistant yet', role: 'cell' }, { t: 'nothing is left alive', role: 'ink' }];
       } else if(first != null && st.t >= first){
-        L = [{ t: 'a copying error at ' + h1(first) + ' h, with no drug in the flask', role: 'cell' },
-          { t: st.t < st.at || st.dose <= 0 ? 'it grows like the rest, and stays rare' : 'the drug removed its competition', role: 'drug' },
+        // the mutation can also arise while a low dose is in, because the cells are still dividing: say which it was
+        var preDrug = st.dose <= 0 || first < st.at;
+        L = [{ t: 'a copying error at ' + h1(first) + ' h, ' + (preDrug ? 'with no drug in the flask' : 'while the drug was in and the cells were still dividing'), role: 'cell' },
+          { t: st.t < st.at || st.dose <= 0 ? 'it grows like the rest, and stays rare' : preDrug ? 'the drug removed its competition' : 'the drug did not write it, it only cleared the rest', role: 'drug' },
           { t: p.E >= 1 ? X.sciT(p.E) + ' resistant cells per mL' : 'none left', role: 'ink' }];
       } else L = [{ t: 'fresh broth, no drug', role: 'food' }, { t: 'every cell doubles', role: 'cell' }, { t: 'no resistant cell yet', role: 'ink' }];
       cause.set(L);
@@ -369,7 +378,7 @@
     var cue = K.cue(layer, { key: 'mbi-res-t', text: 'Drag to let time pass', side: 'up', at: function(){ return G && D ? [xo(st.t), yo(topOf(st.t))] : [0, 0]; } });
     var tour = K.tour({ key: 'mbi-res', label: 'Show me how', steps: [
       { id: 'time', text: 'Drag the point along the hours. Watch when the first resistant cell appears, and when the drug goes in.', target: function(){ return hT.knob; } },
-      { id: 'drug', text: 'Drag "drug in" to any hour. The resistant cells were there before it, whatever hour you choose.', target: function(){ return hD.knob; } },
+      { id: 'drug', text: 'Drag "drug in" to any hour. Nothing before that hour moves: the drug cannot reach back and make a cell resistant.', target: function(){ return hD.knob; } },
       { id: 'course', text: 'In "Dose and course" the second knob sets how long the drug is given, and the tabs hold the plasmid.', target: function(){ return tabs.el; } }],
       onClose: function(had){ if(had) try{ head.how && head.how.focus(); }catch(e){} } });
     function startTour(){ cue.hide(false); tour.start(true); }
@@ -381,7 +390,7 @@
         '<p>A rare cell would never land in one small drop, so the drop shows one resistant cell as soon as the flask holds one, even when that is one cell in a million. The number and the share beside the drop are the real ones.</p>' +
         '<h3 class="ls-title-l">Where resistance comes from</h3>' +
         T.dataTable(['Route', 'What happens', 'Does it need the drug?'], [
-          ['A copying error', 'One cell in about 10⁸ divisions gets a change that the drug cannot work around.', 'No. The flag on the graph dates each one, always before any drug.'],
+          ['A copying error', 'One cell in about 10⁸ divisions gets a change that the drug cannot work around.', 'No. The flag on the graph dates each one. Put the drug in after a few hours of growth and the flags are all behind it; put it in at the first hour, at the lowest rate, and you can watch a flag appear while the drug is there, because the cells are still dividing. Either way the error is a copying mistake, not an answer to the drug.'],
           ['A plasmid from another cell', 'One strand of a resistance plasmid crosses on contact. Both cells end with a whole copy.', 'No. The donor keeps its plasmid, and the plasmid can cross between species.'],
           ['The drug', 'It kills or stops the cells that are not resistant, so the few that are get the room and the food.', 'This is all the drug does. It picks; it does not make.']], 'Where resistance comes from') +
         '<h3 class="ls-title-l">The model</h3><p>Growth and killing follow the published pharmacodynamic function of Regoes and others (2004) fitted to <i>Escherichia coli</i> under ampicillin: at rest the cells double about every 24 minutes, and at eight times the amount that stops them the count falls about thirty fold an hour. A resistance mutation or the plasmid multiplies that amount by 64. Resistant cells grow 5% slower, which is why they stay rare with no drug.</p>' +
