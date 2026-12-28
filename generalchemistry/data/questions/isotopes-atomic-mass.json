@@ -1,0 +1,771 @@
+{
+ "stimuli": {
+  "isotopes-atomic-mass-s1": {
+   "kind": "quantitative",
+   "title": "A mass spectrum of silicon",
+   "text": "A piece of a computer chip is vaporized, and its silicon atoms are sorted by mass. The height of each bar is the percent of the atoms with that mass.",
+   "invented": true,
+   "figure": "isotopes-atomic-mass-silicon"
+  },
+  "isotopes-atomic-mass-s2": {
+   "kind": "quantitative",
+   "title": "Three elements with two isotopes each",
+   "text": "The masses and the averages are measured values. The percentages are left for you.",
+   "source": "IUPAC isotope masses and standard atomic weights, rounded",
+   "table": {
+    "caption": "Isotope masses",
+    "cols": [
+     "Element",
+     "Lighter isotope (u)",
+     "Heavier isotope (u)",
+     "Average atomic mass (u)"
+    ],
+    "rows": [
+     [
+      "Silver",
+      "106.905",
+      "108.905",
+      "107.868"
+     ],
+     [
+      "Antimony",
+      "120.904",
+      "122.904",
+      "121.760"
+     ],
+     [
+      "Rubidium",
+      "84.912",
+      "86.909",
+      "85.468"
+     ]
+    ]
+   }
+  },
+  "isotopes-atomic-mass-s3": {
+   "kind": "quantitative",
+   "title": "Two bottles of lithium",
+   "text": "Natural lithium has two isotopes: lithium-6 (6.015 u) and lithium-7 (7.016 u). Lithium-6 is taken out of some batches for use in the nuclear industry, and what is left may be sold. A lab compares two bottles.",
+   "invented": true,
+   "table": {
+    "caption": "Two bottles (invented data for practice)",
+    "cols": [
+     "Bottle",
+     "Lithium-6 (% of atoms)"
+    ],
+    "rows": [
+     [
+      "Natural",
+      "7.6"
+     ],
+     [
+      "Left over",
+      "2.0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-isotopes-atomic-mass-1",
+   "unit": "atoms-molecules-ions",
+   "topic": "isotopes-atomic-mass",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Two atoms are isotopes of the same element. What must be true?",
+   "options": [
+    "They have the same number of neutrons",
+    "They have the same mass number",
+    "They have the same number of protons",
+    "They have different numbers of protons"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Same <i>Z</i>, different <i>A</i>.",
+    "options": [
+     "If the protons matched as well, they would be the same isotope.",
+     "Isotopes differ in mass number.",
+     "Right: protons decide the element. Only the neutrons differ.",
+     "Then they would be atoms of two different elements."
+    ]
+   }
+  },
+  {
+   "id": "gch-isotopes-atomic-mass-2",
+   "unit": "atoms-molecules-ions",
+   "topic": "isotopes-atomic-mass",
+   "type": "numeric",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Silicon has atomic number 14. How many neutrons are in an atom of its heaviest isotope shown?",
+   "stimulus": "isotopes-atomic-mass-s1",
+   "why": {
+    "correct": "The heaviest bar is at mass number 30. $30 - 14 = 16$ neutrons."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      30,
+      14
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 30,
+      "why": "That is protons and neutrons together. Take away the 14 protons."
+     },
+     {
+      "value": 14,
+      "why": "That is the number of protons."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-isotopes-atomic-mass-3",
+   "unit": "atoms-molecules-ions",
+   "topic": "isotopes-atomic-mass",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the average atomic mass of silicon, in u?",
+   "stimulus": "isotopes-atomic-mass-s1",
+   "why": {
+    "correct": "$(27.9769)(0.9223) + (28.9765)(0.0467) + (29.9738)(0.0310) = 25.803 + 1.353 + 0.929 = 28.09$ u"
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        27.9769,
+        0.9223
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        28.9765,
+        0.0467
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        29.9738,
+        0.031
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "u",
+    "units": [
+     "amu"
+    ],
+    "tol": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mean",
+       "args": [
+        27.9769,
+        28.9765,
+        29.9738
+       ]
+      },
+      "why": "That treats the three isotopes as equally common. Weight each mass by its fraction."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-isotopes-atomic-mass-4",
+   "unit": "atoms-molecules-ions",
+   "topic": "isotopes-atomic-mass",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the best description of a single silicon atom?",
+   "stimulus": "isotopes-atomic-mass-s1",
+   "options": [
+    "It has a mass of 28.09 u",
+    "It has a mass close to 28, 29 or 30 u",
+    "It has 14.09 neutrons",
+    "It changes between the three masses over time"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "An average describes a crowd. A family can average 2.4 children, but no family has 2.4.",
+    "options": [
+     "No silicon atom has this mass. It is an average over many atoms.",
+     "Right: each atom is one isotope, and most are silicon-28.",
+     "An atom has a whole number of neutrons.",
+     "These isotopes are stable. An atom keeps its neutrons."
+    ]
+   }
+  },
+  {
+   "id": "gch-isotopes-atomic-mass-5",
+   "unit": "atoms-molecules-ions",
+   "topic": "isotopes-atomic-mass",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Without a full calculation, which element has its two isotopes in the most nearly equal amounts?",
+   "stimulus": "isotopes-atomic-mass-s2",
+   "options": [
+    "Silver",
+    "Antimony",
+    "Rubidium",
+    "The table does not say"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The average sits closer to the more common isotope, like a balance point.",
+    "options": [
+     "Right: its average lies very near the midpoint, 107.905 u.",
+     "Its average is 0.14 u below the midpoint, 121.904 u.",
+     "Its average is far below the midpoint, 85.911 u, so the lighter isotope is much more common.",
+     "The position of the average between the two masses tells you."
+    ]
+   }
+  },
+  {
+   "id": "gch-isotopes-atomic-mass-6",
+   "unit": "atoms-molecules-ions",
+   "topic": "isotopes-atomic-mass",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Write the setup for the fraction of antimony atoms that are the <b>lighter</b> isotope. Then give the number.",
+   "stimulus": "isotopes-atomic-mass-s2",
+   "why": {
+    "correct": "Let $x$ be the lighter fraction: $120.904x + 122.904(1 - x) = 121.760$. So $x = \\frac{122.904 - 121.760}{122.904 - 120.904} = 0.572$, or 57.2%."
+   },
+   "setup": {
+    "answer": "(122.904 - 121.760) / (122.904 - 120.904)",
+    "mistakes": [
+     {
+      "expr": "(121.760 - 120.904) / (122.904 - 120.904)",
+      "why": "That is the fraction of the heavier isotope. The two fractions add up to 1."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         122.904,
+         121.76
+        ]
+       },
+       {
+        "fn": "sub",
+        "args": [
+         122.904,
+         120.904
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.004
+    }
+   }
+  },
+  {
+   "id": "gch-isotopes-atomic-mass-7",
+   "unit": "atoms-molecules-ions",
+   "topic": "isotopes-atomic-mass",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What percent of rubidium atoms are the heavier isotope?",
+   "stimulus": "isotopes-atomic-mass-s2",
+   "why": {
+    "correct": "Let $y$ be the heavier fraction: $84.912(1 - y) + 86.909y = 85.468$. So $y = \\frac{85.468 - 84.912}{86.909 - 84.912} = 0.278$, or 27.8%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        85.468,
+        84.912
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        86.909,
+        84.912
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          86.909,
+          85.468
+         ]
+        },
+        {
+         "fn": "sub",
+         "args": [
+          86.909,
+          84.912
+         ]
+        }
+       ]
+      },
+      "why": "That is the lighter isotope. Its share is larger, because the average is closer to it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-isotopes-atomic-mass-8",
+   "unit": "atoms-molecules-ions",
+   "topic": "isotopes-atomic-mass",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the average mass of the lithium atoms in the \"left over\" bottle, in u?",
+   "stimulus": "isotopes-atomic-mass-s3",
+   "why": {
+    "correct": "$(0.020)(6.015) + (0.980)(7.016) = 6.996$ u"
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.02,
+        6.015
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.98,
+        7.016
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "u",
+    "units": [
+     "amu"
+    ],
+    "tol": 0.004,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.076,
+          6.015
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          0.924,
+          7.016
+         ]
+        }
+       ]
+      },
+      "why": "That is the natural bottle. Use 2.0% and 98.0%."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.98,
+          6.015
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          0.02,
+          7.016
+         ]
+        }
+       ]
+      },
+      "why": "You swapped the fractions. Lithium-7 is the common isotope."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-isotopes-atomic-mass-9",
+   "unit": "atoms-molecules-ions",
+   "topic": "isotopes-atomic-mass",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Out of 5000 atoms from the natural bottle, about how many are lithium-7?",
+   "stimulus": "isotopes-atomic-mass-s3",
+   "why": {
+    "correct": "$100\\% - 7.6\\% = 92.4\\%$, and $0.924 \\times 5000 = 4620$ atoms."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      5000,
+      0.924
+     ]
+    },
+    "prob": false,
+    "tol": 25,
+    "mistakes": [
+     {
+      "value": 380,
+      "why": "That is the number of lithium-6 atoms."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-isotopes-atomic-mass-10",
+   "unit": "atoms-molecules-ions",
+   "topic": "isotopes-atomic-mass",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student uses the value 6.94 u from the periodic table for the \"left over\" bottle. What is the problem?",
+   "stimulus": "isotopes-atomic-mass-s3",
+   "options": [
+    "The atoms in that bottle have fewer protons than normal",
+    "The bottle holds a different element from the natural one",
+    "The periodic table gives the mass number, not a mass",
+    "The table value assumes the natural mix of isotopes"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Atomic masses are averages for ordinary samples. For lithium, real samples differ enough to matter.",
+    "options": [
+     "All lithium atoms have 3 protons.",
+     "Changing the mix of isotopes does not change the element.",
+     "6.94 is not a whole number, so it cannot be a mass number. It is an average mass.",
+     "Right: this bottle has less of the light isotope, so its average is higher, 7.00 u."
+    ]
+   }
+  },
+  {
+   "id": "gch-isotopes-atomic-mass-11",
+   "unit": "atoms-molecules-ions",
+   "topic": "isotopes-atomic-mass",
+   "type": "numeric",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Strontium-90 is a radioactive isotope with atomic number 38. How many neutrons does each atom have?",
+   "why": {
+    "correct": "$A - Z = 90 - 38 = 52$ neutrons"
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      90,
+      38
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        90,
+        38
+       ]
+      },
+      "why": "The 90 already includes the protons. Subtract."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-isotopes-atomic-mass-12",
+   "unit": "atoms-molecules-ions",
+   "topic": "isotopes-atomic-mass",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about a neutral atom of <sup>65</sup><sub>30</sub>Zn.",
+   "why": {
+    "correct": "The lower number is the protons. The upper minus the lower is the neutrons. A neutral atom has equal protons and electrons."
+   },
+   "specific": {
+    "frame": "It has ___ protons, ___ neutrons and ___ electrons.",
+    "slots": {
+     "a": {
+      "label": "Protons",
+      "options": [
+       "30",
+       "65",
+       "35"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "65 is the mass number, protons and neutrons together.",
+       "2": "35 is the number of neutrons."
+      }
+     },
+     "b": {
+      "label": "Neutrons",
+      "options": [
+       "35",
+       "30",
+       "65"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "30 is the lower number, the count of protons.",
+       "2": "Take the protons away from 65."
+      }
+     },
+     "c": {
+      "label": "Electrons",
+      "options": [
+       "30",
+       "35"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A neutral atom has as many electrons as protons, not neutrons."
+      }
+     }
+    },
+    "model": "It has 30 protons, 35 neutrons and 30 electrons."
+   }
+  },
+  {
+   "id": "gch-isotopes-atomic-mass-13",
+   "unit": "atoms-molecules-ions",
+   "topic": "isotopes-atomic-mass",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the mass of one atom of gold-197 (196.97 u), in grams? (1 u = 1.6605 × 10<sup>−24</sup> g) You may type it as 1.2e-20.",
+   "why": {
+    "correct": "$196.97\\ \\text{u} \\times \\frac{1.6605 \\times 10^{-24}\\ \\text{g}}{1\\ \\text{u}} = 3.271 \\times 10^{-22}$ g"
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      196.97,
+      1.6605e-24
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "rel": 0.01,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        196.97,
+        1.6605e-24
+       ]
+      },
+      "why": "An atom cannot have a mass of 10²⁶ grams. Multiply so that u cancels."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-isotopes-atomic-mass-14",
+   "unit": "atoms-molecules-ions",
+   "topic": "isotopes-atomic-mass",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which pairs are isotopes of one element? The lower number is the number of protons. Select all that apply.",
+   "options": [
+    "<sup>40</sup><sub>18</sub>X and <sup>40</sup><sub>20</sub>X",
+    "<sup>31</sup><sub>15</sub>X and <sup>32</sup><sub>16</sub>X",
+    "<sup>112</sup><sub>50</sub>X and <sup>124</sup><sub>50</sub>X",
+    "<sup>59</sup><sub>27</sub>X and <sup>60</sup><sub>28</sub>X"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Look at the lower number first. If it differs, stop.",
+    "options": [
+     "Not isotopes: the mass numbers match, but the protons do not.",
+     "Not isotopes: they have 15 and 16 protons.",
+     "Isotopes: both have 50 protons, with 62 and 74 neutrons.",
+     "Not isotopes: they have the same number of neutrons, 32, but different protons."
+    ]
+   }
+  },
+  {
+   "id": "gch-isotopes-atomic-mass-15",
+   "unit": "atoms-molecules-ions",
+   "topic": "isotopes-atomic-mass",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Bromine has two isotopes, bromine-79 and bromine-81, in nearly equal amounts. Bromine gas is made of Br<sub>2</sub> molecules. What does the mass spectrum of whole molecules look like?",
+   "options": [
+    "Two equal bars, at 158 and 162",
+    "Three bars, at 158, 160 and 162, with the middle one tallest",
+    "Three equal bars, at 158, 160 and 162",
+    "One bar at 159.8, twice the average atomic mass"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It is like tossing two coins. One head and one tail comes up half of the time.",
+    "options": [
+     "This leaves out molecules with one atom of each kind.",
+     "Right: there are two ways to get one of each, so the heights are close to 1 to 2 to 1.",
+     "The mixed molecule can form in two ways, 79 with 81 and 81 with 79.",
+     "A spectrum shows real molecules, and none has the average mass."
+    ]
+   }
+  },
+  {
+   "id": "gch-isotopes-atomic-mass-16",
+   "unit": "atoms-molecules-ions",
+   "topic": "isotopes-atomic-mass",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The atomic mass of chlorine is 35.45 u, and its atoms have mass numbers 35 and 37. A student concludes that chlorine-36 must be common in nature. What is the mistake?",
+   "options": [
+    "An average between 35 and 37 needs no atoms of mass 36",
+    "The average should have been rounded up to 37 first",
+    "Chlorine-36 would have a different number of protons",
+    "Mass numbers do not apply to elements that are gases"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "An average tells you nothing certain about which values are present.",
+    "options": [
+     "Right: about three atoms in four are chlorine-35, and the rest are chlorine-37.",
+     "Averages are not rounded to find isotopes.",
+     "It would still have 17 protons. It exists, but only in traces.",
+     "Mass numbers describe atoms, whatever the state."
+    ]
+   }
+  },
+  {
+   "id": "gch-isotopes-atomic-mass-17",
+   "unit": "atoms-molecules-ions",
+   "topic": "isotopes-atomic-mass",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Some instruments set the tallest bar to 100 and scale the others to it. Europium shows a bar of height 91.6 at 150.920 u and a bar of height 100.0 at 152.921 u. What is its average atomic mass, in u?",
+   "why": {
+    "correct": "The heights are not percents, so divide by their total, 191.6. $\\frac{(91.6)(150.920) + (100.0)(152.921)}{191.6} = 151.96$ u"
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          91.6,
+          150.92
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          100,
+          152.921
+         ]
+        }
+       ]
+      },
+      191.6
+     ]
+    },
+    "prob": false,
+    "unit": "u",
+    "units": [
+     "amu"
+    ],
+    "tol": 0.03,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mean",
+       "args": [
+        150.92,
+        152.921
+       ]
+      },
+      "why": "That gives both isotopes the same weight. The second bar is taller."
+     }
+    ]
+   }
+  }
+ ]
+}
