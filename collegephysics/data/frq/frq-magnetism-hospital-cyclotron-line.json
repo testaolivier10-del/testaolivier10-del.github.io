@@ -1,0 +1,291 @@
+{
+ "id": "frq-magnetism-hospital-cyclotron-line",
+ "type": "problem",
+ "points": 9,
+ "title": "Protons for a hospital tracer",
+ "units": [
+  "magnetism"
+ ],
+ "topics": [
+  "force-moving-charge",
+  "charged-particle-circles",
+  "fields-from-currents"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "From the cyclotron to the target",
+  "invented": true,
+  "text": "A hospital cyclotron sends protons down a pipe toward one of two targets. On the way they pass a magnet, which can bend the beam. Seen from above, the protons move to the right, and the field of the magnet points up, out of the drawing. Use <i>e</i> = 1.60 × 10<sup>−19</sup> C, <i>m</i> = 1.67 × 10<sup>−27</sup> kg and μ<sub>0</sub> = 4π × 10<sup>−7</sup> T·m/A.",
+  "table": {
+   "caption": "The beam line (invented data for practice)",
+   "cols": [
+    "Quantity",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Speed of the protons",
+     "4.6 × 10<sup>7</sup> m/s"
+    ],
+    [
+     "Field of the bending magnet",
+     "0.40 T"
+    ],
+    [
+     "Beam current",
+     "60 μA"
+    ],
+    [
+     "Turns of the magnet’s coil, for each meter",
+     "2500"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Find the size of the magnetic force on one proton in the magnet. In which direction of the drawing does the beam bend?",
+   "rubric": [
+    {
+     "point": "2.9 × 10<sup>−12</sup> N",
+     "accept": [
+      "F = qvB with 90 degrees"
+     ]
+    },
+    {
+     "point": "Toward the bottom of the drawing",
+     "accept": [
+      "to the right of the protons as they move",
+      "downward on the page"
+     ]
+    }
+   ],
+   "sample": "$F = qvB = (1.60 \\times 10^{-19}\\ \\text{C})(4.6 \\times 10^7\\ \\text{m/s})(0.40\\ \\text{T}) = 2.9 \\times 10^{-12}$ N. Right hand: thumb to the right, fingers toward the viewer. The palm faces the bottom of the drawing.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         1.6e-19,
+         46000000.0
+        ]
+       },
+       0.4
+      ]
+     },
+     "prob": false,
+     "rel": 0.02,
+     "unit": "N",
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           1.6e-19,
+           46000000.0
+          ]
+         },
+         4.0
+        ]
+       },
+       "why": "The field is 0.40 T. Check the decimal point."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Find the radius of the path inside the magnet.",
+   "rubric": [
+    {
+     "point": "Sets <i>qvB</i> equal to <i>mv</i><sup>2</sup>/<i>r</i>",
+     "accept": [
+      "the magnetic force is the centripetal force"
+     ]
+    },
+    {
+     "point": "1.2 m",
+     "accept": [
+      "1.20 m"
+     ]
+    }
+   ],
+   "sample": "$qvB = \\frac{mv^2}{r}$, so $r = \\frac{mv}{qB} = \\frac{(1.67 \\times 10^{-27}\\ \\text{kg})(4.6 \\times 10^7\\ \\text{m/s})}{(1.60 \\times 10^{-19}\\ \\text{C})(0.40\\ \\text{T})} = 1.2$ m.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         1.67e-27,
+         46000000.0
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         1.6e-19,
+         0.4
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.02,
+     "unit": "m",
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           1.6e-19,
+           0.4
+          ]
+         },
+         {
+          "fn": "mul",
+          "args": [
+           1.67e-27,
+           46000000.0
+          ]
+         }
+        ]
+       },
+       "why": "Turn the fraction over: the momentum goes on top."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "A student says that the protons leave the magnet with more kinetic energy, because a force acted on them. Explain why this is wrong.",
+   "rubric": [
+    {
+     "point": "The magnetic force is always at right angles to the velocity",
+     "accept": [
+      "the angle between force and motion is 90 degrees"
+     ]
+    },
+    {
+     "point": "So it does no work, and the kinetic energy stays the same",
+     "accept": [
+      "the speed does not change"
+     ]
+    }
+   ],
+   "sample": "The magnetic force is at right angles to the velocity at every moment. Its work is $Fd\\cos 90^{\\circ} = 0$, so the kinetic energy and the speed stay the same. Just the direction changes."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Treat the coil of the magnet as a long solenoid without iron. What current would it need for 0.40 T? Give one change to the magnet that lets it reach 0.40 T with a much smaller current.",
+   "rubric": [
+    {
+     "point": "130 A",
+     "accept": [
+      "127 A"
+     ]
+    },
+    {
+     "point": "Add an iron core",
+     "accept": [
+      "iron, whose domains add their field",
+      "more turns for each meter"
+     ]
+    }
+   ],
+   "sample": "$I = \\frac{B}{\\mu_0 n} = \\frac{0.40\\ \\text{T}}{(4\\pi \\times 10^{-7}\\ \\text{T·m/A})(2500\\ \\text{m}^{-1})} = 130$ A. An iron core adds the field of its lined-up domains, so a much smaller current is enough.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       0.4,
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           4e-07,
+           3.141592653589793
+          ]
+         },
+         2500
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.024,
+     "unit": "A",
+     "units": [
+      "amps"
+     ],
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         0.4,
+         {
+          "fn": "mul",
+          "args": [
+           2e-07,
+           2500
+          ]
+         }
+        ]
+       },
+       "why": "Inside a solenoid the field is μ<sub>0</sub><i>nI</i>, with no 2π."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "The other target can make its tracer from a different particle, with twice the charge and four times the mass of a proton, at the same speed. How does the radius in the magnet change? Explain.",
+   "rubric": [
+    {
+     "point": "It doubles, because <i>r</i> goes with <i>m</i>/<i>q</i> at the same speed and field",
+     "accept": [
+      "4 divided by 2",
+      "2.4 m"
+     ]
+    }
+   ],
+   "sample": "$r = \\frac{mv}{qB}$. With 4 times the mass and 2 times the charge, the radius is $\\frac{4}{2} = 2$ times as large, 2.4 m."
+  }
+ ]
+}
