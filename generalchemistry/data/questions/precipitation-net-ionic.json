@@ -1,0 +1,718 @@
+{
+ "stimuli": {
+  "precipitation-net-ionic-s1": {
+   "kind": "visual",
+   "title": "What is in the beaker?",
+   "text": "Solutions of lead(II) nitrate and potassium iodide were mixed. The picture shows the ions after the yellow solid settled.",
+   "invented": true,
+   "figure": "precipitation-net-ionic-lead-iodide"
+  },
+  "precipitation-net-ionic-s2": {
+   "kind": "quantitative",
+   "title": "Four bottles without labels",
+   "text": "Four bottles each hold a dilute solution of one nitrate: AgNO<sub>3</sub>, Ba(NO<sub>3</sub>)<sub>2</sub>, Cu(NO<sub>3</sub>)<sub>2</sub> or KNO<sub>3</sub>. A student adds three other solutions to a sample of each.",
+   "invented": true,
+   "table": {
+    "caption": "What the student saw (invented data for practice)",
+    "cols": [
+     "Bottle",
+     "With NaCl",
+     "With Na<sub>2</sub>SO<sub>4</sub>",
+     "With NaOH"
+    ],
+    "rows": [
+     [
+      "W",
+      "No change",
+      "White solid",
+      "No change"
+     ],
+     [
+      "X",
+      "White solid",
+      "No change",
+      "Brown solid"
+     ],
+     [
+      "Y",
+      "No change",
+      "No change",
+      "Blue solid"
+     ],
+     [
+      "Z",
+      "No change",
+      "No change",
+      "No change"
+     ]
+    ]
+   }
+  },
+  "precipitation-net-ionic-s3": {
+   "kind": "quantitative",
+   "title": "Sulfate in mineral water",
+   "text": "A chemist adds excess BaCl<sub>2</sub> to 250.0 mL of mineral water. The white solid is filtered off, washed, dried and weighed. Assume that it is pure BaSO<sub>4</sub> (233.39 g/mol).",
+   "invented": true,
+   "table": {
+    "caption": "Weighing a precipitate (invented data for practice)",
+    "cols": [
+     "Measurement",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Volume of water",
+      "250.0 mL"
+     ],
+     [
+      "Mass of BaSO<sub>4</sub>",
+      "0.1167 g"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-precipitation-net-ionic-1",
+   "unit": "aqueous-reactions",
+   "topic": "precipitation-net-ionic",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a spectator ion?",
+   "options": [
+    "An ion that ends up in the solid that forms",
+    "An ion that is left over because it was in excess",
+    "An ion that carries no charge in the solution",
+    "An ion that is dissolved both before and after"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Cross out what looks the same on both sides, with the same formula and the same state.",
+    "options": [
+     "That ion reacts. It belongs in the net ionic equation.",
+     "A leftover reactant still takes part in the reaction.",
+     "Every ion has a charge.",
+     "Right: it takes no part, so it is left out of the net ionic equation."
+    ]
+   }
+  },
+  {
+   "id": "gch-precipitation-net-ionic-2",
+   "unit": "aqueous-reactions",
+   "topic": "precipitation-net-ionic",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which compound does not dissolve well in water?",
+   "options": [
+    "Pb(NO<sub>3</sub>)<sub>2</sub>",
+    "K<sub>3</sub>PO<sub>4</sub>",
+    "FeCO<sub>3</sub>",
+    "(NH<sub>4</sub>)<sub>2</sub>CO<sub>3</sub>"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Look first for a group 1 ion, ammonium or nitrate. If one is there, the compound dissolves.",
+    "options": [
+     "Nitrates dissolve, whatever the metal is.",
+     "Compounds of potassium dissolve.",
+     "Right: carbonates do not dissolve unless the positive ion is ammonium or from group 1.",
+     "Ammonium compounds dissolve, carbonates included."
+    ]
+   }
+  },
+  {
+   "id": "gch-precipitation-net-ionic-3",
+   "unit": "aqueous-reactions",
+   "topic": "precipitation-net-ionic",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which is the net ionic equation?",
+   "stimulus": "precipitation-net-ionic-s1",
+   "options": [
+    "Pb<sup>2+</sup>(aq) + 2 I<sup>−</sup>(aq) → PbI<sub>2</sub>(s)",
+    "K<sup>+</sup>(aq) + NO<sub>3</sub><sup>−</sup>(aq) → KNO<sub>3</sub>(aq)",
+    "Pb<sup>2+</sup>(aq) + I<sub>2</sub>(aq) → PbI<sub>2</sub>(s)",
+    "Pb(NO<sub>3</sub>)<sub>2</sub>(aq) + 2 KI(aq) → PbI<sub>2</sub>(s) + 2 KNO<sub>3</sub>(aq)"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Write only the ions that joined to make the solid.",
+    "options": [
+     "Right: the ions that changed, and nothing else.",
+     "Those ions are free before and after. They are spectators.",
+     "Iodide in solution is I<sup>−</sup>. I<sub>2</sub> is a different substance.",
+     "This is true, but it shows whole formulas and includes the spectators."
+    ]
+   }
+  },
+  {
+   "id": "gch-precipitation-net-ionic-4",
+   "unit": "aqueous-reactions",
+   "topic": "precipitation-net-ionic",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which reactant was in excess?",
+   "stimulus": "precipitation-net-ionic-s1",
+   "options": [
+    "Neither one",
+    "You need the masses to tell",
+    "Lead(II) nitrate",
+    "Potassium iodide"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The limiting ion is gone from the liquid. The excess ion is still there.",
+    "options": [
+     "One Pb<sup>2+</sup> is still free, so the amounts did not match.",
+     "The picture shows which reacting ion is left.",
+     "Right: a free Pb<sup>2+</sup> is left, and no free I<sup>−</sup> is.",
+     "All the iodide is in the solid, so it ran out."
+    ]
+   }
+  },
+  {
+   "id": "gch-precipitation-net-ionic-5",
+   "unit": "aqueous-reactions",
+   "topic": "precipitation-net-ionic",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many more formula units of KI would use up the lead ions that are still free?",
+   "stimulus": "precipitation-net-ionic-s1",
+   "why": {
+    "correct": "One Pb<sup>2+</sup> is free, and it needs 2 I<sup>−</sup>: 2 KI."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "Each Pb2+ takes two iodide ions."
+     },
+     {
+      "value": 6,
+      "why": "The nitrate ions do not react. Count the free Pb2+ only."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-precipitation-net-ionic-6",
+   "unit": "aqueous-reactions",
+   "topic": "precipitation-net-ionic",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which ion is in bottle W?",
+   "stimulus": "precipitation-net-ionic-s2",
+   "options": [
+    "K<sup>+</sup>",
+    "Ag<sup>+</sup>",
+    "Ba<sup>2+</sup>",
+    "Cu<sup>2+</sup>"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Sulfates dissolve, with a few exceptions. Barium is one of them.",
+    "options": [
+     "It would give no solid with any of the three.",
+     "It would give a white solid with chloride.",
+     "Right: BaSO<sub>4</sub> does not dissolve, but BaCl<sub>2</sub> and Ba(OH)<sub>2</sub> do.",
+     "It would give a blue solid with hydroxide."
+    ]
+   }
+  },
+  {
+   "id": "gch-precipitation-net-ionic-7",
+   "unit": "aqueous-reactions",
+   "topic": "precipitation-net-ionic",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the blue solid from bottle Y?",
+   "stimulus": "precipitation-net-ionic-s2",
+   "options": [
+    "Cu(OH)<sub>2</sub>",
+    "CuSO<sub>4</sub>",
+    "NaNO<sub>3</sub>",
+    "CuCl<sub>2</sub>"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Pair Cu<sup>2+</sup> with the new negative ion, OH<sup>−</sup>. Two are needed to balance the charge.",
+    "options": [
+     "Right: most hydroxides do not dissolve.",
+     "It is blue when it holds water, but it dissolves, and the test with sulfate gave no solid.",
+     "It is white, and it dissolves.",
+     "It dissolves. The test with chloride gave no solid."
+    ]
+   }
+  },
+  {
+   "id": "gch-precipitation-net-ionic-8",
+   "unit": "aqueous-reactions",
+   "topic": "precipitation-net-ionic",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A mixture holds both Ag<sup>+</sup> and Ba<sup>2+</sup>. What would you add first to take out the silver and leave the barium in solution?",
+   "stimulus": "precipitation-net-ionic-s2",
+   "options": [
+    "NaCl",
+    "Na<sub>2</sub>SO<sub>4</sub>",
+    "Na<sub>2</sub>CO<sub>3</sub>",
+    "NaNO<sub>3</sub>"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Pick a negative ion that makes a solid with one ion and not with the other.",
+    "options": [
+     "Right: AgCl forms a solid, and BaCl<sub>2</sub> stays dissolved.",
+     "That takes out the barium.",
+     "Both carbonates form solids, so nothing is separated.",
+     "Nitrates dissolve, so no solid forms."
+    ]
+   }
+  },
+  {
+   "id": "gch-precipitation-net-ionic-9",
+   "unit": "aqueous-reactions",
+   "topic": "precipitation-net-ionic",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the molarity of SO<sub>4</sub><sup>2−</sup> in the water?",
+   "stimulus": "precipitation-net-ionic-s3",
+   "why": {
+    "correct": "$\\frac{0.1167 \\text{ g}}{233.39 \\text{ g/mol}} = 5.000 \\times 10^{-4} \\text{ mol BaSO}_{4}$, and each holds one sulfate. $\\frac{5.000 \\times 10^{-4} \\text{ mol}}{0.2500 \\text{ L}} = 2.000 \\times 10^{-3} \\text{ M}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "moles",
+       "args": [
+        0.1167,
+        "BaSO4"
+       ]
+      },
+      0.25
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "units": [
+     "mol/L"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 0.0005,
+      "why": "That is the moles in the sample. Divide by 0.2500 L."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-precipitation-net-ionic-10",
+   "unit": "aqueous-reactions",
+   "topic": "precipitation-net-ionic",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many milligrams of sulfate (96.06 g/mol) are in 1 L of the water?",
+   "stimulus": "precipitation-net-ionic-s3",
+   "why": {
+    "correct": "$2.000 \\times 10^{-3} \\text{ mol} \\times 96.06 \\text{ g/mol} = 0.192 \\text{ g}$, or 192 mg in each liter."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "moles",
+         "args": [
+          0.1167,
+          "BaSO4"
+         ]
+        },
+        0.25
+       ]
+      },
+      {
+       "fn": "molarMass",
+       "args": [
+        "SO4"
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 467,
+      "why": "That is the mass of BaSO<sub>4</sub> for one liter. The question asks for the sulfate alone."
+     },
+     {
+      "value": 48,
+      "why": "That is for the 250.0 mL sample. A liter holds four times as much."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-precipitation-net-ionic-11",
+   "unit": "aqueous-reactions",
+   "topic": "precipitation-net-ionic",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The solid was weighed before it was fully dry. How does this change the sulfate result?",
+   "stimulus": "precipitation-net-ionic-s3",
+   "options": [
+    "It comes out too low",
+    "It does not change, because barium was in excess",
+    "It does not change, because water is not sulfate",
+    "It comes out too high"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Every extra gram is read as more BaSO<sub>4</sub>, and so as more sulfate.",
+    "options": [
+     "Extra mass on the balance gives more moles, not fewer.",
+     "Excess barium makes sure that all the sulfate is caught. It does not dry the solid.",
+     "The balance cannot tell the difference.",
+     "Right: the water is counted as BaSO<sub>4</sub>."
+    ]
+   }
+  },
+  {
+   "id": "gch-precipitation-net-ionic-12",
+   "unit": "aqueous-reactions",
+   "topic": "precipitation-net-ionic",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "You mix 50.0 mL of 0.120 M AgNO<sub>3</sub> with 30.0 mL of 0.150 M CaCl<sub>2</sub>. What mass of AgCl (143.32 g/mol) forms?",
+   "why": {
+    "correct": "Ag<sup>+</sup>: $0.0500 \\text{ L} \\times 0.120 \\text{ mol/L} = 0.00600 \\text{ mol}$. Cl<sup>−</sup>: $2 \\times 0.0300 \\text{ L} \\times 0.150 \\text{ mol/L} = 0.00900 \\text{ mol}$. Silver limits: $0.00600 \\text{ mol} \\times 143.32 \\text{ g/mol} = 0.860 \\text{ g}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "grams",
+     "args": [
+      {
+       "fn": "min",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.05,
+          0.12
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          0.03,
+          0.15
+         ]
+        }
+       ]
+      },
+      "AgCl"
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 1.29,
+      "why": "That uses all the chloride, but the silver runs out first."
+     },
+     {
+      "value": 0.645,
+      "why": "Each CaCl<sub>2</sub> gives two chloride ions, so chloride is not the one that limits."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-precipitation-net-ionic-13",
+   "unit": "aqueous-reactions",
+   "topic": "precipitation-net-ionic",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In that mixture of 50.0 mL of 0.120 M AgNO<sub>3</sub> and 30.0 mL of 0.150 M CaCl<sub>2</sub>, what is the molarity of Cl<sup>−</sup> left in solution? Assume that the volumes add up.",
+   "why": {
+    "correct": "Left over: $0.00900 \\text{ mol} - 0.00600 \\text{ mol} = 0.00300 \\text{ mol}$. The total volume is 80.0 mL: $\\frac{0.00300 \\text{ mol}}{0.0800 \\text{ L}} = 0.0375 \\text{ M}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          0.03,
+          0.15
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          0.05,
+          0.12
+         ]
+        }
+       ]
+      },
+      0.08
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "units": [
+     "mol/L"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 0.1,
+      "why": "Divide by the total volume, 80.0 mL, not by 30.0 mL."
+     },
+     {
+      "value": 0.1125,
+      "why": "That is the chloride before the silver takes some of it out."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-precipitation-net-ionic-14",
+   "unit": "aqueous-reactions",
+   "topic": "precipitation-net-ionic",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What volume of 0.200 M Na<sub>2</sub>CO<sub>3</sub>, in mL, just takes all the Ca<sup>2+</sup> out of 45.0 mL of 0.160 M CaCl<sub>2</sub>? Write the setup, then give the volume.",
+   "why": {
+    "correct": "Ca<sup>2+</sup> + CO<sub>3</sub><sup>2−</sup> → CaCO<sub>3</sub> is 1 to 1. $0.0450 \\text{ L} \\times 0.160 \\text{ mol/L} = 0.00720 \\text{ mol}$, and $\\frac{0.00720 \\text{ mol}}{0.200 \\text{ mol/L}} = 0.0360 \\text{ L}$, or 36.0 mL."
+   },
+   "setup": {
+    "answer": "0.0450 L * 0.160 mol/L / (0.200 mol/L) * 1000 mL/L",
+    "mistakes": [
+     {
+      "expr": "0.0450 * 0.200 / 0.160 * 1000",
+      "why": "The molarities are swapped. First find moles of Ca2+ with its own molarity, 0.160 M."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         45,
+         0.16
+        ]
+       },
+       0.2
+      ]
+     },
+     "prob": false,
+     "unit": "mL",
+     "rel": 0.02
+    },
+    "tol": 0.005
+   }
+  },
+  {
+   "id": "gch-precipitation-net-ionic-15",
+   "unit": "aqueous-reactions",
+   "topic": "precipitation-net-ionic",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A solution of Na<sub>2</sub>SO<sub>4</sub> is mixed with a solution of Cu(NO<sub>3</sub>)<sub>2</sub>. What is the net ionic equation?",
+   "options": [
+    "2 Na<sup>+</sup>(aq) + Cu<sup>2+</sup>(aq) → Na<sub>2</sub>Cu(s)",
+    "There is none, because no solid forms",
+    "Cu<sup>2+</sup>(aq) + SO<sub>4</sub><sup>2−</sup>(aq) → CuSO<sub>4</sub>(s)",
+    "Na<sup>+</sup>(aq) + NO<sub>3</sub><sup>−</sup>(aq) → NaNO<sub>3</sub>(s)"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Test both new pairs. If both dissolve, all the ions stay as they were.",
+    "options": [
+     "Two positive ions repel. They do not join.",
+     "Right: NaNO<sub>3</sub> and CuSO<sub>4</sub> both dissolve.",
+     "Copper is not one of the exceptions for sulfate, so CuSO<sub>4</sub> dissolves.",
+     "Compounds of sodium and of nitrate dissolve."
+    ]
+   }
+  },
+  {
+   "id": "gch-precipitation-net-ionic-16",
+   "unit": "aqueous-reactions",
+   "topic": "precipitation-net-ionic",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A 1.500 g mixture of NaCl and NaNO<sub>3</sub> is dissolved in water. Excess AgNO<sub>3</sub> gives 2.150 g of AgCl (143.32 g/mol). What percent of the mixture is NaCl (58.44 g/mol)?",
+   "why": {
+    "correct": "$\\frac{2.150 \\text{ g}}{143.32 \\text{ g/mol}} = 0.01500 \\text{ mol AgCl}$, so there was 0.01500 mol of NaCl: $0.01500 \\text{ mol} \\times 58.44 \\text{ g/mol} = 0.8767 \\text{ g}$. Then $\\frac{0.8767 \\text{ g}}{1.500 \\text{ g}} \\times 100 \\% = 58.4 \\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "grams",
+       "args": [
+        {
+         "fn": "moles",
+         "args": [
+          2.15,
+          "AgCl"
+         ]
+        },
+        "NaCl"
+       ]
+      },
+      1.5
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "value": 143.3,
+      "why": "You compared the AgCl with the mixture. Turn AgCl into moles, then into NaCl."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-precipitation-net-ionic-17",
+   "unit": "aqueous-reactions",
+   "topic": "precipitation-net-ionic",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Solutions of FeCl<sub>3</sub> and NaOH are mixed, and a rust brown solid forms. Complete the net ionic equation.",
+   "why": {
+    "correct": "The sodium and chloride ions stay dissolved, so they drop out."
+   },
+   "specific": {
+    "frame": "Fe<sup>3+</sup>(aq) + ___ (aq) → ___ (s)",
+    "slots": {
+     "a": {
+      "label": "Second reactant",
+      "options": [
+       "3 OH<sup>−</sup>",
+       "OH<sup>−</sup>",
+       "3 NaOH"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Charge must balance: 3+ needs three 1− ions.",
+       "2": "NaOH is a strong electrolyte, so it is written as ions. Na<sup>+</sup> is a spectator."
+      }
+     },
+     "b": {
+      "label": "Solid",
+      "options": [
+       "Fe(OH)<sub>3</sub>",
+       "FeOH",
+       "NaCl"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A 3+ ion needs three hydroxides.",
+       "2": "It dissolves, so its ions are spectators."
+      }
+     }
+    },
+    "model": "Fe<sup>3+</sup>(aq) + 3 OH<sup>−</sup>(aq) → Fe(OH)<sub>3</sub>(s)"
+   }
+  },
+  {
+   "id": "gch-precipitation-net-ionic-18",
+   "unit": "aqueous-reactions",
+   "topic": "precipitation-net-ionic",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which pairs of solutions give a precipitate when they are mixed? Select all that apply.",
+   "options": [
+    "Na<sub>3</sub>PO<sub>4</sub> and CaCl<sub>2</sub>",
+    "Pb(NO<sub>3</sub>)<sub>2</sub> and K<sub>2</sub>SO<sub>4</sub>",
+    "KNO<sub>3</sub> and NH<sub>4</sub>Cl",
+    "Na<sub>2</sub>S and K<sub>2</sub>CO<sub>3</sub>",
+    "Zn(NO<sub>3</sub>)<sub>2</sub> and NaCl"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Swap the partners and test both new compounds with the rules.",
+    "options": [
+     "Right: Ca<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub> does not dissolve.",
+     "Right: PbSO<sub>4</sub> is one of the sulfates that do not dissolve.",
+     "Every pairing of these ions dissolves.",
+     "Every pairing here has Na<sup>+</sup> or K<sup>+</sup>, so it dissolves.",
+     "ZnCl<sub>2</sub> and NaNO<sub>3</sub> both dissolve."
+    ]
+   }
+  }
+ ]
+}
