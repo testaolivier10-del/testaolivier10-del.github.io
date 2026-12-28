@@ -1,0 +1,1043 @@
+{
+ "stimuli": {
+  "viscosity-poiseuille-s1": {
+   "kind": "quantitative",
+   "title": "Which cannula for a fast drip?",
+   "text": "A salt solution with a viscosity of 1.00 × 10⁻³ Pa·s runs into a vein through a thin plastic tube, a cannula. The pressure difference between its two ends is 2.00 kPa. The flow is laminar. Nearly all of the resistance is in the cannula.",
+   "invented": true,
+   "table": {
+    "caption": "Three cannulas (invented data for practice)",
+    "cols": [
+     "Cannula",
+     "Inner radius (mm)",
+     "Length (mm)"
+    ],
+    "rows": [
+     [
+      "Orange",
+      "0.42",
+      "32"
+     ],
+     [
+      "Blue",
+      "0.21",
+      "32"
+     ],
+     [
+      "Long orange",
+      "0.42",
+      "64"
+     ]
+    ]
+   }
+  },
+  "viscosity-poiseuille-s2": {
+   "kind": "quantitative",
+   "title": "A narrowed artery",
+   "text": "Fat deposits have narrowed a stretch of a small artery to 80% of its old radius. Assume laminar flow and the same length and viscosity of blood as before.",
+   "invented": true,
+   "table": {
+    "caption": "Radius and flow (invented data for practice)",
+    "cols": [
+     "Radius left",
+     "Flow at the same pressure difference"
+    ],
+    "rows": [
+     [
+      "100%",
+      "100%"
+     ],
+     [
+      "90%",
+      "66%"
+     ],
+     [
+      "80%",
+      "?"
+     ],
+     [
+      "70%",
+      "24%"
+     ],
+     [
+      "50%",
+      "6%"
+     ]
+    ]
+   }
+  },
+  "viscosity-poiseuille-s3": {
+   "kind": "quantitative",
+   "title": "Where the pressure is lost",
+   "text": "The table gives the average blood pressure where blood enters and leaves each stage of the circulation, for a flow of 5.0 L/min (83 mL/s). In the capillaries the pressure falls from 35 to 10 mmHg.",
+   "source": "Rounded from J. Hall, Guyton and Hall Textbook of Medical Physiology, circulation overview",
+   "table": {
+    "caption": "Pressure along the circulation",
+    "cols": [
+     "Stage",
+     "Enters (mmHg)",
+     "Leaves (mmHg)"
+    ],
+    "rows": [
+     [
+      "Large arteries",
+      "100",
+      "85"
+     ],
+     [
+      "Smallest arteries",
+      "85",
+      "35"
+     ],
+     [
+      "Capillaries",
+      "35",
+      "10"
+     ],
+     [
+      "Veins",
+      "10",
+      "0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-viscosity-poiseuille-1",
+   "unit": "fluids",
+   "topic": "viscosity-poiseuille",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the viscosity of a liquid measure?",
+   "options": [
+    "How much mass it has in each cubic meter",
+    "How strongly it sticks to the wall of its container",
+    "How much it shrinks when it is put under pressure",
+    "How strongly its layers resist sliding"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Viscosity is rubbing inside a fluid.",
+    "options": [
+     "That is density. Oil is lighter than water and more viscous.",
+     "That is another property. Viscosity acts inside the liquid.",
+     "Liquids hardly shrink, whatever their viscosity.",
+     "Right: honey has a high viscosity and water a low one."
+    ]
+   }
+  },
+  {
+   "id": "cph-viscosity-poiseuille-2",
+   "unit": "fluids",
+   "topic": "viscosity-poiseuille",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the flow rate through the orange cannula, in mL/min?",
+   "stimulus": "viscosity-poiseuille-s1",
+   "why": {
+    "correct": "$Q = \\frac{\\pi r^4\\Delta P}{8\\eta L} = \\frac{\\pi(4.2 \\times 10^{-4}\\text{ m})^4(2000\\text{ Pa})}{8(1.00 \\times 10^{-3}\\text{ Pa·s})(0.032\\text{ m})} = 7.6 \\times 10^{-7}\\text{ m}^3\\text{/s}$. Times $60\\text{ s/min}$ and $10^6\\text{ mL/m}^3$: 46 mL/min."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            3.141592653589793,
+            {
+             "fn": "pow",
+             "args": [
+              0.00042,
+              4
+             ]
+            }
+           ]
+          },
+          2000
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            8,
+            0.001
+           ]
+          },
+          0.032
+         ]
+        }
+       ]
+      },
+      60000000
+     ]
+    },
+    "prob": false,
+    "unit": "mL/min",
+    "rel": 0.03,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              3.141592653589793,
+              {
+               "fn": "pow",
+               "args": [
+                0.00042,
+                4
+               ]
+              }
+             ]
+            },
+            2000
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              8,
+              0.001
+             ]
+            },
+            0.032
+           ]
+          }
+         ]
+        },
+        1000000
+       ]
+      },
+      "why": "That is in mL per second. Multiply by 60."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              3.141592653589793,
+              {
+               "fn": "pow",
+               "args": [
+                0.00042,
+                2
+               ]
+              }
+             ]
+            },
+            2000
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              8,
+              0.001
+             ]
+            },
+            0.032
+           ]
+          }
+         ]
+        },
+        60
+       ]
+      },
+      "why": "The radius enters to the fourth power."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-viscosity-poiseuille-3",
+   "unit": "fluids",
+   "topic": "viscosity-poiseuille",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as fast does the solution run through the orange cannula as through the blue one?",
+   "stimulus": "viscosity-poiseuille-s1",
+   "why": {
+    "correct": "Everything but the radius is the same: $\\left(\\frac{0.42}{0.21}\\right)^4 = 2^4 = 16$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        0.42,
+        0.21
+       ]
+      },
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2,
+        1
+       ]
+      },
+      "why": "That is the ratio of the radii. It enters to the fourth power."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        4,
+        1
+       ]
+      },
+      "why": "That is the ratio of the areas. The liquid also moves faster in the wider tube."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-viscosity-poiseuille-4",
+   "unit": "fluids",
+   "topic": "viscosity-poiseuille",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A patient has lost a lot of blood and needs fluid fast. Which choice helps most?",
+   "stimulus": "viscosity-poiseuille-s1",
+   "options": [
+    "A short, wide cannula, and a bag that is squeezed",
+    "A long, wide cannula, and a bag that is squeezed",
+    "A short, thin cannula, and a bag that hangs higher",
+    "Two long, thin cannulas side by side"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Emergency teams use wide, short cannulas for this reason.",
+    "options": [
+     "Right: each of the three raises the flow, and the width does by far the most.",
+     "Twice the length cuts the flow in half.",
+     "Half the radius cuts the flow to one sixteenth. A higher bag cannot make up for that.",
+     "Two flows add, but each of them is tiny."
+    ]
+   }
+  },
+  {
+   "id": "cph-viscosity-poiseuille-5",
+   "unit": "fluids",
+   "topic": "viscosity-poiseuille",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the old flow is left at 80% of the radius, if the pressure difference is the same?",
+   "stimulus": "viscosity-poiseuille-s2",
+   "why": {
+    "correct": "$(0.80)^4 = 0.41$, so 41% of the flow is left."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "pow",
+       "args": [
+        0.8,
+        4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        80,
+        1
+       ]
+      },
+      "why": "The flow goes as the fourth power of the radius."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        64,
+        1
+       ]
+      },
+      "why": "That is the area. The speed goes down as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-viscosity-poiseuille-6",
+   "unit": "fluids",
+   "topic": "viscosity-poiseuille",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "By what factor must the pressure difference across this stretch rise to bring back the old flow?",
+   "stimulus": "viscosity-poiseuille-s2",
+   "why": {
+    "correct": "$\\Delta P = \\frac{8\\eta LQ}{\\pi r^4}$. With the same $Q$, it goes as $\\frac{1}{r^4}$: $\\frac{1}{0.41} = 2.4$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      {
+       "fn": "pow",
+       "args": [
+        0.8,
+        4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "rel": 0.03,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        0.8
+       ]
+      },
+      "why": "The radius enters to the fourth power."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        {
+         "fn": "pow",
+         "args": [
+          0.8,
+          2
+         ]
+        }
+       ]
+      },
+      "why": "That is the change of the speed, not of the pressure difference."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-viscosity-poiseuille-7",
+   "unit": "fluids",
+   "topic": "viscosity-poiseuille",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "To what percent of its old radius must a vessel shrink to cut its flow to one third, at the same pressure difference?",
+   "stimulus": "viscosity-poiseuille-s2",
+   "why": {
+    "correct": "$\\left(\\frac{r}{r_0}\\right)^4 = \\frac{1}{3}$, so $\\frac{r}{r_0} = \\left(\\frac{1}{3}\\right)^{1/4} = 0.76$. A vessel that is a quarter narrower lets a third of the blood through."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "sqrt",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            1,
+            3
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        33.3,
+        1
+       ]
+      },
+      "why": "A third of the radius leaves about 1% of the flow."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "sqrt",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            1,
+            3
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is the square root. The flow goes as the fourth power."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-viscosity-poiseuille-8",
+   "unit": "fluids",
+   "topic": "viscosity-poiseuille",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The body steers blood to working muscles by relaxing the muscle in the walls of small arteries. Why does that work so well?",
+   "stimulus": "viscosity-poiseuille-s2",
+   "options": [
+    "A small gain in radius makes the blood less viscous",
+    "A wider vessel lets the heart beat more slowly",
+    "A wider vessel is shorter, so the flow goes up",
+    "A small gain in radius gives a large gain in flow"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The fourth power turns a tiny change in the wall into a strong control.",
+    "options": [
+     "The viscosity depends on the blood, not on the size of these vessels.",
+     "The heart beats faster in exercise.",
+     "The length hardly changes.",
+     "Right: 19% more radius doubles the flow."
+    ]
+   }
+  },
+  {
+   "id": "cph-viscosity-poiseuille-9",
+   "unit": "fluids",
+   "topic": "viscosity-poiseuille",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which stage has the largest flow resistance?",
+   "stimulus": "viscosity-poiseuille-s3",
+   "options": [
+    "Billions of capillaries",
+    "Smallest arteries",
+    "Large arteries",
+    "Veins"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "$R = \\frac{\\Delta P}{Q}$. With one $Q$, the largest drop marks the largest resistance.",
+    "options": [
+     "Each capillary is thinner, but billions of them lie side by side.",
+     "Right: the same flow passes each stage, and here the drop is the largest, 50 mmHg.",
+     "They lose 15 mmHg.",
+     "They lose just 10 mmHg."
+    ]
+   }
+  },
+  {
+   "id": "cph-viscosity-poiseuille-10",
+   "unit": "fluids",
+   "topic": "viscosity-poiseuille",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the flow resistance of the whole circulation, in mmHg·s/mL?",
+   "stimulus": "viscosity-poiseuille-s3",
+   "why": {
+    "correct": "$R = \\frac{\\Delta P}{Q} = \\frac{100\\text{ mmHg}}{83.3\\text{ mL/s}} = 1.2\\text{ mmHg·s/mL}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        5000,
+        60
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        100,
+        5
+       ]
+      },
+      "why": "Use the flow in mL/s, as the unit asks."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        83.3,
+        100
+       ]
+      },
+      "why": "Resistance is pressure difference over flow."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-viscosity-poiseuille-11",
+   "unit": "fluids",
+   "topic": "viscosity-poiseuille",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In hard exercise, a flow of 20 L/min passes at a pressure of 120 mmHg. To what percent of its value at rest has the resistance fallen?",
+   "stimulus": "viscosity-poiseuille-s3",
+   "why": {
+    "correct": "$\\frac{R_2}{R_1} = \\frac{120/20}{100/5.0} = \\frac{6.0}{20} = 0.30$, or 30%. Vessels in the muscles have opened."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          120,
+          20
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        100,
+        5.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        25,
+        1
+       ]
+      },
+      "why": "The pressure has gone up too, by a factor of 1.2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-viscosity-poiseuille-12",
+   "unit": "fluids",
+   "topic": "viscosity-poiseuille",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Blood (1060 kg/m³, 3.5 × 10⁻³ Pa·s) moves at 0.33 m/s through an artery 1.8 cm wide (diameter). What is the Reynolds number, ρvd/η?",
+   "why": {
+    "correct": "$Re = \\frac{\\rho vd}{\\eta} = \\frac{(1060)(0.33)(0.018)}{3.5 \\times 10^{-3}} = 1800$. It has no unit. Below 2000 the flow is smooth."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1060,
+          0.33
+         ]
+        },
+        0.018
+       ]
+      },
+      0.0035
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            1060,
+            0.33
+           ]
+          },
+          0.009
+         ]
+        },
+        0.0035
+       ]
+      },
+      "why": "This form uses the diameter, not the radius."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            1060,
+            0.33
+           ]
+          },
+          1.8
+         ]
+        },
+        0.0035
+       ]
+      },
+      "why": "Change the diameter to meters."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-viscosity-poiseuille-13",
+   "unit": "fluids",
+   "topic": "viscosity-poiseuille",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A doctor hears a rushing sound over an artery of a patient whose blood has too few red cells. The blood is thinner and flows faster than usual. What is the likely cause of the sound?",
+   "options": [
+    "The Reynolds number is lower, so the flow is turbulent",
+    "The Reynolds number is higher, so the flow is laminar",
+    "The viscosity is higher, so the blood rubs on the wall",
+    "The Reynolds number is higher, so the flow is turbulent"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The sounds a doctor listens for with a cuff come from turbulent blood as well.",
+    "options": [
+     "Turbulence comes with a high Reynolds number.",
+     "Smooth flow is silent, and a high value favors swirls.",
+     "Fewer red cells make the blood less viscous.",
+     "Right: a higher speed and a lower viscosity both raise it. Swirls make noise."
+    ]
+   }
+  },
+  {
+   "id": "cph-viscosity-poiseuille-14",
+   "unit": "fluids",
+   "topic": "viscosity-poiseuille",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a patient with too many red cells, the viscosity of the blood is 5.6 × 10⁻³ Pa·s in place of 3.5 × 10⁻³ Pa·s. The vessels and the pressure are unchanged. By what percent is the flow lower?",
+   "why": {
+    "correct": "The flow goes as $\\frac{1}{\\eta}$: $\\frac{Q_2}{Q_1} = \\frac{3.5}{5.6} = 0.625$. The flow is 37.5% lower, so the heart has to push harder."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          3.5,
+          5.6
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "rel": 0.03,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "sub",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            5.6,
+            3.5
+           ]
+          },
+          1
+         ]
+        }
+       ]
+      },
+      "why": "That is by how much the viscosity is higher."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        62.5,
+        1
+       ]
+      },
+      "why": "That is the part of the flow that is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-viscosity-poiseuille-15",
+   "unit": "fluids",
+   "topic": "viscosity-poiseuille",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two pipes of equal length and radius carry oil side by side from one tank to another. They are replaced by a single pipe of the same length. What must its radius be, as a multiple of the old radius, to give the same total flow?",
+   "why": {
+    "correct": "The single pipe has to carry twice the flow of one old pipe at the same pressure difference: $\\left(\\frac{r}{r_0}\\right)^4 = 2$, so $r = 2^{1/4}r_0 = 1.19r_0$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "sqrt",
+       "args": [
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "tol": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        2
+       ]
+      },
+      "why": "That gives the same total area. The flow goes as the fourth power of the radius."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2,
+        1
+       ]
+      },
+      "why": "A pipe twice as wide carries 16 times as much."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-viscosity-poiseuille-16",
+   "unit": "fluids",
+   "topic": "viscosity-poiseuille",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Water flows steadily and smoothly through a long, level tube of one width. Complete the statement.",
+   "why": {
+    "correct": "Continuity fixes the speed. Viscosity uses up the pressure."
+   },
+   "specific": {
+    "frame": "Along the tube the average speed of the water ___. Its pressure ___. The energy that is lost ends up as ___.",
+    "slots": {
+     "a": {
+      "label": "Average speed",
+      "options": [
+       "stays the same",
+       "falls"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The same volume passes each cross section, and the area does not change."
+      }
+     },
+     "b": {
+      "label": "Pressure",
+      "options": [
+       "falls",
+       "stays the same",
+       "rises"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would be an ideal fluid. Real water rubs and loses energy.",
+       "2": "Then the water would be pushed back."
+      }
+     },
+     "c": {
+      "label": "Energy",
+      "options": [
+       "thermal energy",
+       "kinetic energy"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The speed does not change, so the kinetic energy does not either."
+      }
+     }
+    },
+    "model": "Along the tube the average speed of the water stays the same. Its pressure falls. The energy that is lost ends up as thermal energy."
+   }
+  },
+  {
+   "id": "cph-viscosity-poiseuille-17",
+   "unit": "fluids",
+   "topic": "viscosity-poiseuille",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A liquid flows through a tube as Poiseuille's law describes. Which changes, made one at a time, double the flow rate? Select all that apply.",
+   "options": [
+    "Twice the radius of the tube",
+    "Twice the viscosity of the liquid",
+    "Twice the pressure difference",
+    "Half the length of the tube"
+   ],
+   "correct": [
+    2,
+    3
+   ],
+   "why": {
+    "correct": "$Q = \\frac{\\pi r^4\\Delta P}{8\\eta L}$: look at the power of each quantity.",
+    "options": [
+     "Not right: this gives 16 times the flow.",
+     "Not right: this cuts the flow in half.",
+     "Right: Q goes as ΔP.",
+     "Right: Q goes as one over L."
+    ]
+   }
+  }
+ ]
+}
