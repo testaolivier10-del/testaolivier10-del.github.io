@@ -1,0 +1,834 @@
+{
+ "stimuli": {
+  "batteries-corrosion-s1": {
+   "kind": "quantitative",
+   "title": "A zinc and air battery for a hearing aid",
+   "text": "You pull off a sticker, and air enters through tiny holes. The overall reaction is 2Zn(s) + O<sub>2</sub>(g) → 2ZnO(s). One ampere is one coulomb per second.",
+   "invented": true,
+   "table": {
+    "caption": "One button battery (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Zinc in the battery",
+      "0.72 g"
+     ],
+     [
+      "Current that the hearing aid draws",
+      "8.0 mA"
+     ],
+     [
+      "Voltage",
+      "1.4 V"
+     ]
+    ]
+   }
+  },
+  "batteries-corrosion-s2": {
+   "kind": "quantitative",
+   "title": "Inside a car battery",
+   "text": "A car battery is six lead cells in a row. Each runs Pb(s) + PbO<sub>2</sub>(s) + 2H<sub>2</sub>SO<sub>4</sub>(aq) → 2PbSO<sub>4</sub>(s) + 2H<sub>2</sub>O(l).",
+   "source": "CRC Handbook, rounded",
+   "table": {
+    "caption": "The two half-reactions",
+    "cols": [
+     "Half-reaction",
+     "<i>E</i>° (V)"
+    ],
+    "rows": [
+     [
+      "PbO<sub>2</sub> + SO<sub>4</sub><sup>2−</sup> + 4H<sup>+</sup> + 2e<sup>−</sup> → PbSO<sub>4</sub> + 2H<sub>2</sub>O",
+      "+1.69"
+     ],
+     [
+      "PbSO<sub>4</sub> + 2e<sup>−</sup> → Pb + SO<sub>4</sub><sup>2−</sup>",
+      "−0.36"
+     ]
+    ]
+   }
+  },
+  "batteries-corrosion-s3": {
+   "kind": "quantitative",
+   "title": "Steel nails in salt water",
+   "text": "Clean steel nails stay in salt water for 30 days. Some are joined to a strip of another metal. <i>E</i>° (V): Mg<sup>2+</sup>/Mg −2.37, Zn<sup>2+</sup>/Zn −0.76, Fe<sup>2+</sup>/Fe −0.45, Cu<sup>2+</sup>/Cu +0.34.",
+   "invented": true,
+   "table": {
+    "caption": "Iron lost in 30 days (invented data for practice)",
+    "cols": [
+     "Nail",
+     "Loss of iron (mg)"
+    ],
+    "rows": [
+     [
+      "Alone",
+      "62"
+     ],
+     [
+      "Joined to magnesium",
+      "1"
+     ],
+     [
+      "Joined to zinc",
+      "3"
+     ],
+     [
+      "Joined to copper",
+      "148"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-batteries-corrosion-1",
+   "unit": "electrochemistry",
+   "topic": "batteries-corrosion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many coulombs can the zinc deliver? (<i>F</i> = 96,485 C/mol)",
+   "stimulus": "batteries-corrosion-s1",
+   "why": {
+    "correct": "$\\frac{0.72}{65.38} = 0.0110\\ \\text{mol}$ of Zn gives 0.0220 mol of electrons. $0.0220 \\times 96485 = 2.1 \\times 10^{3}\\ \\text{C}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        0.72,
+        65.38
+       ]
+      },
+      2,
+      96485
+     ]
+    },
+    "prob": false,
+    "unit": "C",
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          0.72,
+          65.38
+         ]
+        },
+        96485
+       ]
+      },
+      "why": "Each Zn atom gives 2 electrons."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-batteries-corrosion-2",
+   "unit": "electrochemistry",
+   "topic": "batteries-corrosion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "For how many hours could it run the hearing aid?",
+   "stimulus": "batteries-corrosion-s1",
+   "why": {
+    "correct": "$8.0\\ \\text{mA} = 0.0080\\ \\text{C/s}$. $\\frac{2125\\ \\text{C}}{0.0080\\ \\text{C/s}} = 2.66 \\times 10^{5}\\ \\text{s}$, and that is 74 h."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          0.72,
+          65.38
+         ]
+        },
+        2,
+        96485
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.008,
+        3600
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            0.72,
+            65.38
+           ]
+          },
+          2,
+          96485
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          8,
+          3600
+         ]
+        }
+       ]
+      },
+      "why": "Convert 8.0 mA to 0.0080 A first."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            0.72,
+            65.38
+           ]
+          },
+          2,
+          96485
+         ]
+        },
+        0.008
+       ]
+      },
+      "why": "That is in seconds. Divide by 3600 for hours."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-batteries-corrosion-3",
+   "unit": "electrochemistry",
+   "topic": "batteries-corrosion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "By how much does the battery gain mass, in grams, when all the zinc has reacted?",
+   "stimulus": "batteries-corrosion-s1",
+   "why": {
+    "correct": "It takes in O<sub>2</sub> from the air: $\\frac{0.0110}{2} = 0.00551\\ \\text{mol}$, and $0.00551 \\times 32.00 = 0.18\\ \\text{g}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          0.72,
+          65.38
+         ]
+        },
+        2
+       ]
+      },
+      31.998
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          0.72,
+          65.38
+         ]
+        },
+        31.998
+       ]
+      },
+      "why": "Two Zn need one O<sub>2</sub>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-batteries-corrosion-4",
+   "unit": "electrochemistry",
+   "topic": "batteries-corrosion",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does this battery store more energy per gram than one that holds MnO<sub>2</sub>?",
+   "stimulus": "batteries-corrosion-s1",
+   "options": [
+    "Its zinc releases more electrons per atom",
+    "Its voltage is far above that of other batteries",
+    "Its oxidizing agent comes from the air",
+    "Its zinc oxide reacts again to give more current"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The cost is that it has to breathe. Once the sticker is off, it slowly dries out.",
+    "options": [
+     "Zinc gives 2 electrons in both batteries.",
+     "1.4 V is about the same as that of an alkaline battery, 1.5 V.",
+     "Right: the case holds little besides zinc.",
+     "ZnO is the product. This is a primary battery."
+    ]
+   }
+  },
+  {
+   "id": "gch-batteries-corrosion-5",
+   "unit": "electrochemistry",
+   "topic": "batteries-corrosion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the standard voltage of the whole battery, with its six cells in a row?",
+   "stimulus": "batteries-corrosion-s2",
+   "why": {
+    "correct": "One cell: $1.69 - (-0.36) = 2.05\\ \\text{V}$. Six in a row add up: 12.3 V."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      6,
+      {
+       "fn": "sub",
+       "args": [
+        1.69,
+        -0.36
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "V",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 2.05,
+      "why": "That is one cell. Six cells in a row add their voltages."
+     },
+     {
+      "value": 7.98,
+      "why": "Subtracting −0.36 means adding 0.36."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-batteries-corrosion-6",
+   "unit": "electrochemistry",
+   "topic": "batteries-corrosion",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is unusual about the products of this cell?",
+   "stimulus": "batteries-corrosion-s2",
+   "options": [
+    "Both electrodes turn into lead metal",
+    "Both electrodes turn into the same solid, PbSO<sub>4</sub>",
+    "One electrode gives off SO<sub>3</sub> gas",
+    "Both electrodes stay as they were, and the acid reacts"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "0 and +4 meet at +2.",
+    "options": [
+     "Lead metal is a reactant here, not a product.",
+     "Right: Pb goes up to +2 and PbO<sub>2</sub> comes down to +2.",
+     "No gas appears in the equation.",
+     "Lead changes its oxidation number at both."
+    ]
+   }
+  },
+  {
+   "id": "gch-batteries-corrosion-7",
+   "unit": "electrochemistry",
+   "topic": "batteries-corrosion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A battery delivers 50.0 A for 1.00 h in total. How many grams of H<sub>2</sub>SO<sub>4</sub> (98.07 g/mol) does each cell use up? (<i>F</i> = 96,485 C/mol)",
+   "stimulus": "batteries-corrosion-s2",
+   "why": {
+    "correct": "$50.0 \\times 3600 = 1.80 \\times 10^{5}\\ \\text{C}$, or 1.87 mol of electrons. The equation moves 2 electrons for 2 H<sub>2</sub>SO<sub>4</sub>, so 1.87 mol of acid: 183 g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          50,
+          3600
+         ]
+        },
+        96485
+       ]
+      },
+      98.07
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            50,
+            3600
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            96485
+           ]
+          }
+         ]
+        },
+        98.07
+       ]
+      },
+      "why": "Two electrons go with two H<sub>2</sub>SO<sub>4</sub>, so the ratio is 1 to 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-batteries-corrosion-8",
+   "unit": "electrochemistry",
+   "topic": "batteries-corrosion",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why can a mechanic judge the charge of the battery from the density of its liquid?",
+   "stimulus": "batteries-corrosion-s2",
+   "options": [
+    "Lead dissolves in the liquid as the battery runs",
+    "The liquid evaporates each time the battery is used",
+    "Acid is used up and water forms",
+    "Electrons collect in the liquid and add to its mass"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Charging makes the acid again, and the density rises.",
+    "options": [
+     "The lead ends as solid PbSO<sub>4</sub> on the plates.",
+     "A sealed battery loses hardly any liquid.",
+     "Right: the liquid gets closer to pure water, which is less dense.",
+     "Electrons travel through the wires, not the liquid."
+    ]
+   }
+  },
+  {
+   "id": "gch-batteries-corrosion-9",
+   "unit": "electrochemistry",
+   "topic": "batteries-corrosion",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why did zinc protect the iron?",
+   "stimulus": "batteries-corrosion-s3",
+   "options": [
+    "Zinc became the anode",
+    "Zinc covered the nail with a tight layer",
+    "Zinc used up the salt in the water",
+    "Zinc is reduced more easily, so it took the oxygen"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "−0.76 V is below −0.45 V.",
+    "options": [
+     "Right: it is oxidized more easily, so the iron kept its electrons.",
+     "The strip only touched the nail. The two were joined, not coated.",
+     "Na<sup>+</sup> and Cl<sup>−</sup> are not consumed.",
+     "Zn has no electrons to gain. It loses them."
+    ]
+   }
+  },
+  {
+   "id": "gch-batteries-corrosion-10",
+   "unit": "electrochemistry",
+   "topic": "batteries-corrosion",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did copper make things worse?",
+   "stimulus": "batteries-corrosion-s3",
+   "options": [
+    "Copper atoms went into the iron and made it softer",
+    "Copper dissolved and its ions coated the nail",
+    "Copper is the anode, so it sends electrons to the iron",
+    "Iron gives electrons to oxygen through the copper"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is why a copper pipe should not be joined directly to a steel one.",
+    "options": [
+     "No atoms mix in cold metal joined this way.",
+     "Copper does not dissolve while iron is there to give electrons.",
+     "Iron has the lower <i>E</i>°, so iron is the anode.",
+     "Right: the copper is a large, good cathode."
+    ]
+   }
+  },
+  {
+   "id": "gch-batteries-corrosion-11",
+   "unit": "electrochemistry",
+   "topic": "batteries-corrosion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A steel tank under the ground needs a steady 15 mA from a magnesium block. How many grams of Mg (24.305 g/mol) does that use in one year (3.156 × 10<sup>7</sup> s)? (<i>F</i> = 96,485 C/mol)",
+   "stimulus": "batteries-corrosion-s3",
+   "why": {
+    "correct": "$0.015 \\times 3.156 \\times 10^7 = 4.73 \\times 10^{5}\\ \\text{C}$, or 4.91 mol of electrons. That is 2.45 mol of Mg, 60 g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.015,
+          31560000.0
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          96485
+         ]
+        }
+       ]
+      },
+      24.305
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.015,
+            31560000.0
+           ]
+          },
+          96485
+         ]
+        },
+        24.305
+       ]
+      },
+      "why": "Each Mg gives 2 electrons, so half as many moles of Mg are needed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-batteries-corrosion-12",
+   "unit": "electrochemistry",
+   "topic": "batteries-corrosion",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes a fuel cell different from a battery?",
+   "options": [
+    "Its reactants are supplied from outside while it runs",
+    "Its reaction does not involve electrons",
+    "Its fuel is burned, and the heat drives a generator",
+    "Its electrodes are used up and have to be replaced"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In a hydrogen fuel cell the only product is water.",
+    "options": [
+     "Right: it does not run down as long as fuel comes in.",
+     "It is a galvanic cell, so electrons go through the wire.",
+     "The fuel is oxidized at an electrode without a flame.",
+     "The electrodes only provide a surface."
+    ]
+   }
+  },
+  {
+   "id": "gch-batteries-corrosion-13",
+   "unit": "electrochemistry",
+   "topic": "batteries-corrosion",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a lithium-ion battery that is running a phone, what moves inside the cell, and which way?",
+   "options": [
+    "Li<sup>+</sup> ions, from the graphite to the metal oxide",
+    "Li atoms, from the metal oxide to the graphite",
+    "Electrons, from the graphite through the liquid",
+    "O<sup>2−</sup> ions, from the metal oxide to the graphite"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Charging pushes the ions back.",
+    "options": [
+     "Right: the electrons go the same way through the phone.",
+     "Ions move, and this is the direction during charging.",
+     "Electrons take the outer wire.",
+     "The oxide keeps its oxygen. Only lithium ions move."
+    ]
+   }
+  },
+  {
+   "id": "gch-batteries-corrosion-14",
+   "unit": "electrochemistry",
+   "topic": "batteries-corrosion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A hydrogen fuel cell (2H<sub>2</sub> + O<sub>2</sub> → 2H<sub>2</sub>O) runs at 0.70 V. How much electrical work, in megajoules, does it get from 1.00 kg of H<sub>2</sub> (2.016 g/mol)? (<i>F</i> = 96,485 C/mol)",
+   "why": {
+    "correct": "$\\frac{1000}{2.016} = 496\\ \\text{mol}$ of H<sub>2</sub> gives 992 mol of electrons. $992 \\times 96485 \\times 0.70 = 6.7 \\times 10^{7}\\ \\text{J} = 67\\ \\text{MJ}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1000,
+          2.016
+         ]
+        },
+        2,
+        96485,
+        0.7
+       ]
+      },
+      1000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "MJ",
+    "askUnit": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            1000,
+            2.016
+           ]
+          },
+          96485,
+          0.7
+         ]
+        },
+        1000000.0
+       ]
+      },
+      "why": "Each H<sub>2</sub> gives 2 electrons."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-batteries-corrosion-15",
+   "unit": "electrochemistry",
+   "topic": "batteries-corrosion",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these slow down the rusting of a steel bridge? Select all that apply.",
+   "options": [
+    "Copper bolts through the steel",
+    "Acid rain",
+    "Zinc plates bolted to the steel",
+    "Paint that keeps out water and air",
+    "Salt spread on the road in winter"
+   ],
+   "correct": [
+    2,
+    3
+   ],
+   "why": {
+    "correct": "Rust needs iron, oxygen, water and a path for ions.",
+    "options": [
+     "Not right: copper acts as a cathode and makes it worse.",
+     "Not right: H<sup>+</sup> helps oxygen take electrons.",
+     "Right: zinc is a sacrificial anode.",
+     "Right: both are needed for rust.",
+     "Not right: dissolved ions carry charge and speed up the current."
+    ]
+   }
+  },
+  {
+   "id": "gch-batteries-corrosion-16",
+   "unit": "electrochemistry",
+   "topic": "batteries-corrosion",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Aluminum has a very low <i>E</i>° (−1.66 V), yet a window frame lasts for decades. Which statement explains it? Select all that apply.",
+   "options": [
+    "Its potential is higher than that of iron",
+    "A thin oxide layer seals the surface",
+    "Its oxide dissolves and washes the metal clean",
+    "Aluminum does not react with oxygen"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Rust flakes off and exposes fresh iron. Aluminum oxide stays.",
+    "options": [
+     "Not right: −1.66 V is lower than −0.45 V.",
+     "Right: Al<sub>2</sub>O<sub>3</sub> sticks tightly and keeps oxygen out.",
+     "Not right: the oxide does not dissolve in rain.",
+     "Not right: it reacts at once, and that is what makes the layer."
+    ]
+   }
+  },
+  {
+   "id": "gch-batteries-corrosion-17",
+   "unit": "electrochemistry",
+   "topic": "batteries-corrosion",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A food can is steel with a thin coat of tin (<i>E</i>° = −0.14 V for tin, −0.45 V for iron). The coat gets a deep scratch. Complete the statement.",
+   "why": {
+    "correct": "A noble coat protects only while it is whole."
+   },
+   "specific": {
+    "frame": "At the scratch, ___ is the anode. So the can rusts ___ than it would without any tin. With a coat of zinc, the scratched iron would be ___.",
+    "slots": {
+     "a": {
+      "label": "Anode",
+      "options": [
+       "iron",
+       "tin"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Tin has the higher <i>E</i>°, so it is not the one that is oxidized."
+      }
+     },
+     "b": {
+      "label": "Speed of rusting",
+      "options": [
+       "faster",
+       "more slowly"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Tin protects as a cover. Once it is scratched, it is a cathode next to the iron."
+      }
+     },
+     "c": {
+      "label": "With zinc instead",
+      "options": [
+       "protected",
+       "attacked even faster"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Zinc is oxidized more easily than iron, so it goes first."
+      }
+     }
+    },
+    "model": "At the scratch, iron is the anode. So the can rusts faster than it would without any tin. With a coat of zinc, the scratched iron would be protected."
+   }
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "topic": "batteries-corrosion",
+ "hook": "The Statue of Liberty is a copper skin on an iron frame. Damp salt air turned that pair into a slow battery. By the 1980s many of the iron bars had lost a large part of their metal, and nearly all of them had to be replaced.",
+ "prereq": [
+  {
+   "q": "Which metal is the anode in a cell of iron (−0.45 V) and copper (+0.34 V)?",
+   "options": [
+    "Iron",
+    "Copper",
+    "Neither"
+   ],
+   "correct": 0,
+   "why": "The lower <i>E</i>° is oxidized.",
+   "review": "standard-potentials"
+  },
+  {
+   "q": "Why does a cell die?",
+   "options": [
+    "Its reaction reaches equilibrium",
+    "Its electrodes get too heavy",
+    "Its electrons are all used up"
+   ],
+   "correct": 0,
+   "why": "At <i>Q</i> = <i>K</i> the voltage is 0.",
+   "review": "nernst-equation"
+  }
+ ],
+ "figure": {
+  "figure": "batteries-corrosion-rust",
+  "caption": "The iron dissolves in one place and the oxygen reacts in another. The metal itself is the wire."
+ },
+ "chain": [
+  {
+   "cause": "Iron and oxygen stand far apart in <i>E</i>°",
+   "effect": "iron tends to give electrons to oxygen"
+  },
+  {
+   "cause": "Water with ions touches the metal",
+   "effect": "a tiny cell forms on the surface"
+  },
+  {
+   "cause": "Iron dissolves in the middle, and oxygen reacts at the edge",
+   "effect": "rust appears between them"
+  },
+  {
+   "cause": "A more active metal is joined to it",
+   "effect": "that metal dissolves instead"
+  }
+ ],
+ "ideas": [
+  "Primary: use once. Secondary: charge again. Fuel cell: feed from outside.",
+  "Charge (C) = current (A) × time (s) = moles of electrons × <i>F</i>.",
+  "Cells in a row add their voltages. Larger cells last longer at the same voltage.",
+  "Rust needs iron, oxygen, water and ions.",
+  "Protect: cover it, join it to Zn or Mg, or use a metal with a tight oxide."
+ ],
+ "misconception": {
+  "wrong": "A coat of any metal protects iron as well as any other.",
+  "right": "While it is whole, yes. Once scratched, zinc still protects (it is the anode), and tin makes the rust worse (it is the cathode)."
+ },
+ "check": [
+  "gch-batteries-corrosion-1",
+  "gch-batteries-corrosion-2",
+  "gch-batteries-corrosion-5",
+  "gch-batteries-corrosion-6",
+  "gch-batteries-corrosion-9",
+  "gch-batteries-corrosion-10",
+  "gch-batteries-corrosion-13",
+  "gch-batteries-corrosion-16"
+ ],
+ "summary": "Batteries are galvanic cells that have been packed well. Corrosion is a galvanic cell that no one wanted. Both follow the same potentials, and a more active metal can be sacrificed to save iron."
+}
