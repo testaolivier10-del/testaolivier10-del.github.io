@@ -1,0 +1,48 @@
+<p>A small freshwater snail lives in the lakes of New Zealand. Some females mate and have sons and daughters. Others, in the same lake, never mate. Their eggs develop without sperm, and all the young are daughters like themselves. This is <b>parthenogenesis</b>. If you count mothers, the second kind should take over within a few dozen generations. Yet sexual snails are still there, and so is sex in the great majority of animals and plants. Why?</p>
+
+<h2>The cost of making sons</h2>
+<p>Suppose that both kinds of female raise the same number of young, and that fathers give nothing except sperm. Half of a sexual brood is male, and males bear no young. So the sexual line makes half as many mothers. This is the <b>twofold cost of sex</b>.</p>
+<figure id="fig-cost" data-fig="why-sex-cost"><figcaption>After two generations the sexual line has one mother and the all-female line has four.</figcaption></figure><div class="worked">
+<p><b>Worked problem: how fast does a clone spread?.</b> One female in a population of 1,000 breeding females becomes asexual. The ratio of asexual to sexual females doubles each generation. When do asexuals pass one half?</p>
+<p><b>1. Start:</b> the ratio is 1 to 999.</p>
+<p><b>2. After <i>g</i> generations</b> it is $\frac{2^g}{999}$.</p>
+<p><b>3. One half</b> means a ratio of 1, so $2^g = 999$.</p>
+<p><b>4. Solve:</b> $2^{10} = 1024$, so it takes 10 generations.</p>
+</div>
+<p>Is the cost real? In 2017 a team followed both kinds of New Zealand snail in outdoor tanks without parasites. From one generation to the next, asexuals gained by a factor of 2.14, with an uncertainty from 1.81 to 2.55. That is twofold, within the error. The cost is smaller where fathers feed the young, and it does not apply in this form to algae whose two gametes are the same size. Sex has further costs too: finding a mate, infections, and breaking up combinations that work.</p>
+
+<h2>Benefit 1: joining helpful mutations</h2>
+<p>Say one asexual line has helpful mutation 1 and another has mutation 2. They cannot be joined. The lines compete, one wins, and the other mutation is lost. This is <b>clonal interference</b>. With recombination, both can end up in one line. In yeast grown for about 1,000 generations, lines with rounds of sex adapted faster than asexual ones, and they also shed more of their harmful mutations (McDonald and others, 2016).</p>
+
+<h2>Benefit 2: clearing harmful mutations</h2>
+<p>Sort an asexual population by the number of harmful mutations. The class with the fewest is small. One bad year can wipe it out by chance. New mutations add to the load, and almost nothing takes it away, so the best class is gone for good. Then the next one is lost. Hermann Muller compared this to a ratchet, a wheel that turns one way. <b>Muller's ratchet</b> turns fastest in small populations.</p>
+<figure id="fig-ratchet" data-fig="why-sex-ratchet"><figcaption>Computed classes with 3.2 mutations more than the best class on average. Dashed boxes: classes that are lost.</figcaption></figure><div class="worked">
+<p><b>Worked problem: how big is the best class?.</b> An asexual plant has $U = 0.6$ new harmful mutations per offspring, and each costs $s = 0.2$. In theory the class with the fewest mutations holds $N e^{-U/s}$ plants. Compare $N = 400$ with $N = 400{,}000$.</p>
+<p><b>1. Exponent:</b> $\frac{U}{s} = \frac{0.6}{0.2} = 3$, and $e^{-3} = 0.050$.</p>
+<p><b>2. Small population:</b> $400 \times 0.050 = 20$ plants. Chance can remove 20 plants.</p>
+<p><b>3. Large population:</b> $400{,}000 \times 0.050 = 20{,}000$ plants. Losing them all by chance is very unlikely.</p>
+</div>
+<p>With recombination, two parents with different mutations can have offspring with fewer than either. The lost class is rebuilt.</p>
+
+<h2>Benefit 3: staying ahead of parasites</h2>
+<p>Parasites have short lives and evolve fast. They adapt to whatever host genotype is common, because that is where most of their food is. A clone that has spread becomes a large target. A sexual mother makes offspring with new, rare genotypes. This idea is the <b>Red Queen hypothesis</b>, after the queen in <i>Through the Looking-Glass</i> who has to run to stay in place.</p>
+<p>In the worm <i>C. elegans</i>, individuals can fertilize themselves or mate with males. When a deadly bacterium was allowed to adapt to the worms, matings with males rose from about 20% to over 70% and stayed high. With bacteria from an unchanging stock the rate rose and then fell back. Lines that could only self died out within 20 generations when the bacteria could adapt (Morran and others, 2011).</p>
+
+<h2>Putting it together</h2>
+<table class="compare">
+<thead><tr><th>Idea</th><th>What sex does</th><th>Works best when</th></tr></thead>
+<tbody>
+<tr><th>Clonal interference</th><td>Joins helpful mutations</td><td>Many helpful mutations arise at once</td></tr>
+<tr><th>Muller's ratchet</th><td>Rebuilds the class with few mutations</td><td>The population is small</td></tr>
+<tr><th>Red Queen hypothesis</th><td>Makes rare genotypes</td><td>Parasites are common and adapt to hosts</td></tr>
+</tbody>
+</table>
+<p>These ideas do not exclude one another, and biologists still disagree about their weights. One pattern supports them as a group. Most asexual animals sit on short twigs of the tree of life, among sexual relatives. New asexual lines keep arising and few last. The bdelloid rotifers, tiny animals of ponds and moss, were long the great exception, with no males ever found. Recent genome studies report signs that some of them do exchange DNA.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Saying that sex exists to help the species.</b> Selection acts on what happens now. Ask why asexual mutants do not take over.</li>
+<li><b>Doubling the share.</b> The <i>ratio</i> doubles. A share cannot pass 1.</li>
+<li><b>Thinking that sex makes better offspring.</b> It makes more varied ones. Some are worse.</li>
+<li><b>Calling the twofold cost a law.</b> It rests on equal broods, half sons, and fathers who do not help.</li>
+</ul>

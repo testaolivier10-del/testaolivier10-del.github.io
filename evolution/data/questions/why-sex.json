@@ -1,0 +1,692 @@
+{
+ "stimuli": {
+  "why-sex-s1": {
+   "kind": "quantitative",
+   "title": "Two kinds of snail in one tank",
+   "text": "In New Zealand lakes, sexual and all-female asexual <i>Potamopyrgus</i> snails live side by side. Researchers put young snails of both kinds into outdoor tanks without parasites. At the start 29% were asexual. Among their offspring the asexual share was 1.60 times as large.",
+   "source": "A. K. Gibson, L. F. Delph and C. M. Lively, Evolution Letters, 2017 (offspring shares calculated from the reported 1.60-fold rise)",
+   "table": {
+    "caption": "Share of each kind of snail",
+    "cols": [
+     "Generation",
+     "Asexual share",
+     "Sexual share"
+    ],
+    "rows": [
+     [
+      "Parents",
+      "0.290",
+      "0.710"
+     ],
+     [
+      "Offspring",
+      "0.464",
+      "0.536"
+     ]
+    ]
+   }
+  },
+  "why-sex-s2": {
+   "kind": "quantitative",
+   "title": "Worms that can choose",
+   "text": "The worm <i>C. elegans</i> can fertilize itself or mate with a male. Researchers kept lines of worms for 30 generations with a deadly bacterium. In one treatment the bacteria were taken from the same stock each time. In another, the bacteria that had killed worms were used for the next round, so they could adapt to the worms.",
+   "source": "L. T. Morran and others, Science, 2011 (rounded)",
+   "table": {
+    "caption": "Share of worms produced by mating",
+    "cols": [
+     "Treatment",
+     "Mating with males, start",
+     "After 8 generations",
+     "After 30 generations"
+    ],
+    "rows": [
+     [
+      "No living parasite",
+      "about 20%",
+      "20 to 30%",
+      "20 to 30%"
+     ],
+     [
+      "Parasite from the same stock",
+      "about 20%",
+      "over 70%",
+      "back to the level with no parasite"
+     ],
+     [
+      "Parasite that adapts",
+      "about 20%",
+      "over 70%",
+      "still high"
+     ]
+    ]
+   }
+  },
+  "why-sex-s3": {
+   "kind": "quantitative",
+   "title": "Counting harmful mutations in an asexual fish",
+   "text": "A pond holds an all-female fish that reproduces without recombination. Each fish is sorted by the number of harmful mutations it carries. Each mutation lowers fitness by the same amount.",
+   "invented": true,
+   "table": {
+    "caption": "Fish sorted by load (invented data for practice)",
+    "cols": [
+     "Harmful mutations",
+     "Fish, year 0",
+     "Fish, year 40"
+    ],
+    "rows": [
+     [
+      "0",
+      "6",
+      "0"
+     ],
+     [
+      "1",
+      "31",
+      "0"
+     ],
+     [
+      "2",
+      "68",
+      "19"
+     ],
+     [
+      "3",
+      "89",
+      "57"
+     ],
+     [
+      "4",
+      "70",
+      "88"
+     ],
+     [
+      "5 or more",
+      "56",
+      "156"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-why-sex-1",
+   "unit": "sex-sexual-selection",
+   "topic": "why-sex",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Suppose that both kinds have the same number of offspring, and half of the offspring of sexual females are sons, who bear no young. What asexual share do you predict among the offspring?",
+   "stimulus": "why-sex-s1",
+   "why": {
+    "correct": "Per parent, asexuals leave twice as many daughters who can bear young. Weight their share by 2: $\\frac{2 \\times 0.29}{2 \\times 0.29 + 0.71} = \\frac{0.58}{1.29} = 0.45$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        0.29
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          0.29
+         ]
+        },
+        0.71
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2,
+        0.29
+       ]
+      },
+      "why": "You doubled the share and did not divide by the new total. The shares have to add to 1."
+     },
+     {
+      "value": 0.29,
+      "why": "That is no change. Sons bear no young, so the sexual lineage grows more slowly."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-why-sex-2",
+   "unit": "sex-sexual-selection",
+   "topic": "why-sex",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Use the ratio of asexual to sexual snails before and after. By what factor did the ratio grow in one generation?",
+   "stimulus": "why-sex-s1",
+   "why": {
+    "correct": "Before: $\\frac{0.290}{0.710} = 0.408$. After: $\\frac{0.464}{0.536} = 0.866$. The ratio grew by $\\frac{0.866}{0.408} = 2.12$. That is close to 2, the size the theory predicts."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        0.464,
+        0.536
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        0.29,
+        0.71
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 1.6,
+      "why": "That is the growth of the share. Shares are squeezed because they must add to 1, so compare ratios."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-why-sex-3",
+   "unit": "sex-sexual-selection",
+   "topic": "why-sex",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Snails with parasites were left out of the study. Why does that matter for what it shows?",
+   "stimulus": "why-sex-s1",
+   "options": [
+    "It proves that parasites do not affect these snails",
+    "It makes the two kinds of snail genetically alike in the tanks",
+    "It measures the cost of sex without a possible benefit",
+    "It turns the asexual snails into sexual ones"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The study asked how large the cost is. Why sexual snails persist in the lakes is a second question.",
+    "options": [
+     "Leaving something out cannot show that it has no effect.",
+     "The kinds still differ. Asexuals here even have three sets of chromosomes.",
+     "Right: if parasites give sexual snails an advantage, that advantage is missing from the tanks.",
+     "Being asexual is inherited here and does not depend on parasites."
+    ]
+   }
+  },
+  {
+   "id": "evo-why-sex-4",
+   "unit": "sex-sexual-selection",
+   "topic": "why-sex",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In another lake asexuals start at 1 for every 99 sexual snails. If the ratio doubles each generation, what is the asexual share after 10 generations?",
+   "stimulus": "why-sex-s1",
+   "why": {
+    "correct": "The ratio starts at $\\frac{1}{99}$. After 10 doublings it is $\\frac{2^{10}}{99} = \\frac{1024}{99}$. The share is $\\frac{1024}{1024 + 99} = 0.91$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1024,
+      {
+       "fn": "add",
+       "args": [
+        1024,
+        99
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        20,
+        {
+         "fn": "add",
+         "args": [
+          20,
+          99
+         ]
+        }
+       ]
+      },
+      "why": "You added ten times. Doubling multiplies by 2 each time, so ten doublings give 1,024."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-why-sex-5",
+   "unit": "sex-sexual-selection",
+   "topic": "why-sex",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the fall in the middle row suggest?",
+   "stimulus": "why-sex-s2",
+   "options": [
+    "The parasite had died out by the end of the experiment",
+    "Mating helped while the worms were adapting to the parasite",
+    "Mating with males had been harmful from the start",
+    "The worms had run out of males by generation 30"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A parasite that does not change poses a problem that can be solved once.",
+    "options": [
+     "It was supplied fresh from the stock each time.",
+     "Right: once the worms had caught up with a parasite that stood still, mating lost its edge and its cost remained.",
+     "Then it would not have risen to over 70% first.",
+     "Males were still produced. The share returned to its starting level, not to zero."
+    ]
+   }
+  },
+  {
+   "id": "evo-why-sex-6",
+   "unit": "sex-sexual-selection",
+   "topic": "why-sex",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which comparison tests whether it matters that the parasite can adapt?",
+   "stimulus": "why-sex-s2",
+   "options": [
+    "No parasite whatsoever against the parasite that comes from the same stock",
+    "Generation 0 against generation 8 in the last row",
+    "Generation 8 against generation 30 in the first row",
+    "The parasite from the stock against the parasite that adapts"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A good comparison changes one thing.",
+    "options": [
+     "That tests whether a parasite matters, with no change in it.",
+     "That shows a change over time without a control.",
+     "There is no parasite in that row.",
+     "Right: these two treatments differ in that one respect."
+    ]
+   }
+  },
+  {
+   "id": "evo-why-sex-7",
+   "unit": "sex-sexual-selection",
+   "topic": "why-sex",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The researchers also had worms that could reproduce by selfing alone. What happened to them in the treatment with adapting parasites?",
+   "stimulus": "why-sex-s2",
+   "options": [
+    "They did better than the other worms, because they pay no cost for males",
+    "They began to mate with males after a few generations",
+    "All of the lines died out within 20 generations",
+    "They stayed the same, because selfing stops evolution"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Selfing makes offspring alike, and an adapting parasite punishes that.",
+    "options": [
+     "That is what happens without a parasite that keeps up.",
+     "These lines carry a mutation that rules out mating with males.",
+     "Right: they could not change fast enough. In the other two treatments no selfing line died out.",
+     "Selfing lines do evolve, only with less new combination."
+    ]
+   }
+  },
+  {
+   "id": "evo-why-sex-8",
+   "unit": "sex-sexual-selection",
+   "topic": "why-sex",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "How far has the ratchet turned between year 0 and year 40?",
+   "stimulus": "why-sex-s3",
+   "options": [
+    "Two clicks: the classes with 0 and with 1 are gone",
+    "One click: the class with 0 mutations is gone",
+    "Four clicks: most fish now carry 4 or more",
+    "No click: the pond still holds the same number of fish"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Count the classes lost at the low end.",
+    "options": [
+     "Right: the best fish left carry 2 mutations.",
+     "The class with 1 is empty as well.",
+     "A click is the loss of the best class. It is not read from the average.",
+     "The total is not the point. The best class has changed."
+    ]
+   }
+  },
+  {
+   "id": "evo-why-sex-9",
+   "unit": "sex-sexual-selection",
+   "topic": "why-sex",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What share of the fish belonged to the class with no harmful mutations in year 0?",
+   "stimulus": "why-sex-s3",
+   "why": {
+    "correct": "Add the column: $6 + 31 + 68 + 89 + 70 + 56 = 320$. The share is $\\frac{6}{320} = 0.019$. So few fish can easily be lost in one bad year."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      6,
+      320
+     ]
+    },
+    "prob": false,
+    "tol": 0.0006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        6,
+        89
+       ]
+      },
+      "why": "You divided by the largest class. Divide by all 320 fish."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-why-sex-10",
+   "unit": "sex-sexual-selection",
+   "topic": "why-sex",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In theory the best class has $N e^{-U/s}$ members, where $U$ is the number of new harmful mutations per offspring and $s$ is the cost of each. How many fish are expected for $N = 320$, $U = 0.40$ and $s = 0.10$?",
+   "stimulus": "why-sex-s3",
+   "why": {
+    "correct": "$\\frac{U}{s} = \\frac{0.40}{0.10} = 4$, so $320 \\times e^{-4} = 320 \\times 0.0183 = 5.9$ fish."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      320,
+      {
+       "fn": "exp",
+       "args": [
+        -4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        320,
+        {
+         "fn": "exp",
+         "args": [
+          -0.04
+         ]
+        }
+       ]
+      },
+      "why": "You multiplied U and s. The exponent is U divided by s."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        320,
+        {
+         "fn": "exp",
+         "args": [
+          -0.4
+         ]
+        }
+       ]
+      },
+      "why": "You left out s. The exponent is 0.40 / 0.10 = 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-why-sex-11",
+   "unit": "sex-sexual-selection",
+   "topic": "why-sex",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would two sexual fish from year 40, one with mutations at two genes and one with mutations at two other genes, be able to do that the asexual fish cannot?",
+   "stimulus": "why-sex-s3",
+   "options": [
+    "Repair the mutations in their own cells",
+    "Have offspring in which no new mutation arises",
+    "Pass on twice as many copies of each gene",
+    "Have descendants with fewer mutations than either of them"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Shuffling makes offspring with more and with fewer mutations than their parents. Selection keeps the latter.",
+    "options": [
+     "Sex does not repair the DNA of the parents.",
+     "New mutations arise in sexual species too.",
+     "A sexual parent passes on half of its genes to each offspring.",
+     "Right: recombination can put the clean copies together. This rebuilds the lost class."
+    ]
+   }
+  },
+  {
+   "id": "evo-why-sex-12",
+   "unit": "sex-sexual-selection",
+   "topic": "why-sex",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Where does the twofold cost of sex come from, when mothers get no help from fathers?",
+   "options": [
+    "Sexual females need twice as much food to make one egg",
+    "Half of the offspring are sons, who do not bear young",
+    "Sexual offspring have two copies of each harmful mutation",
+    "Mating takes up half of the breeding season"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It is often called the cost of males.",
+    "options": [
+     "The argument assumes the same number of offspring for both kinds.",
+     "Right: a lineage of females who make daughters alone grows twice as fast.",
+     "Having two parents does not double the number of mutations.",
+     "Time spent on mating is a real cost and a separate one."
+    ]
+   }
+  },
+  {
+   "id": "evo-why-sex-13",
+   "unit": "sex-sexual-selection",
+   "topic": "why-sex",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A female salamander has 60 eggs in her life, and 1 in 20 grows up to breed. In a sexual line half of the eggs are sons. In an all-female line none are. How many times as many great-granddaughters (three generations on) does the all-female founder have?",
+   "why": {
+    "correct": "Per generation the sexual line gives $30 \\times \\frac{1}{20} = 1.5$ breeding daughters and the other gives $60 \\times \\frac{1}{20} = 3$. After three generations: $\\frac{3^3}{1.5^3} = 2^3 = 8$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      2,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "You multiplied 2 by 3. The advantage is multiplied by 2 in each of three generations."
+     },
+     {
+      "value": 2,
+      "why": "That is the advantage after one generation."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-why-sex-14",
+   "unit": "sex-sexual-selection",
+   "topic": "why-sex",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which observations fit the idea that parasites favor sex? Select all that apply.",
+   "options": [
+    "In a lake, sexual snails are more common where parasitic worms are more common",
+    "An asexual clone that was common becomes the most heavily infected one",
+    "Asexual lines grow faster than sexual ones in tanks without parasites",
+    "Sexual and asexual females have the same number of eggs"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "The idea needs parasites that track common genotypes.",
+    "options": [
+     "Right: that is the pattern the idea predicts, and it has been reported for New Zealand snails.",
+     "Right: the parasites have adapted to what was common.",
+     "Not right: this shows the cost of sex, not a benefit against parasites.",
+     "Not right: this is an assumption of the cost argument and says nothing about parasites."
+    ]
+   }
+  },
+  {
+   "id": "evo-why-sex-15",
+   "unit": "sex-sexual-selection",
+   "topic": "why-sex",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Bacteria in ten flasks each carry several helpful mutations, in different cells. In five flasks the cells can exchange DNA. Which result would show that clonal interference had slowed the others?",
+   "options": [
+    "The flasks with exchange gain fitness faster",
+    "The flasks with exchange have a higher mutation rate",
+    "The flasks without exchange lose their mutations at once",
+    "Both sets of flasks gain fitness at the same rate"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In an asexual line two helpful mutations are rivals until one arises on top of the other.",
+    "options": [
+     "Right: exchange puts helpful mutations into one line, so they do not have to compete.",
+     "That would be another difference between the flasks, and it would spoil the test.",
+     "Some helpful mutations win there too. The others are lost over time.",
+     "Then interference made no difference."
+    ]
+   }
+  },
+  {
+   "id": "evo-why-sex-16",
+   "unit": "sex-sexual-selection",
+   "topic": "why-sex",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a species of fish the father guards and feeds the young, and a mother without a partner raises half as many. What happens to the cost of sex?",
+   "options": [
+    "It doubles, because fathers use up food as well",
+    "It stays twofold, because half of the young are still sons",
+    "It disappears",
+    "It falls on the asexual line, which then has to make sons"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The size of the cost depends on what fathers give.",
+    "options": [
+     "Fathers here raise the number of surviving young. That is a gain.",
+     "The factor of two assumes equal broods for both kinds of mother.",
+     "Right: an all-female line would make daughters alone and lose half of its brood for lack of help. The two effects cancel.",
+     "An all-female line makes daughters with or without help."
+    ]
+   }
+  },
+  {
+   "id": "evo-why-sex-17",
+   "unit": "sex-sexual-selection",
+   "topic": "why-sex",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "All-female lizards and fishes exist, but most sit on short twigs of the tree, with sexual close relatives. How do biologists read this?",
+   "options": [
+    "Asexual lines are the ancestors of the sexual ones",
+    "Asexual lines arise again and again and seldom last long",
+    "Asexual lines live in places that sexual ones do not reach",
+    "Asexual lines have stopped evolving, so they look young"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "An advantage in growth now does not guarantee a lineage a long future.",
+    "options": [
+     "Their position inside sexual groups shows the opposite.",
+     "Right: few old asexual clades are known, so the long-term price seems high.",
+     "Many live side by side.",
+     "They still collect mutations, and that is how their age is estimated."
+    ]
+   }
+  }
+ ]
+}
