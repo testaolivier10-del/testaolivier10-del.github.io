@@ -1,0 +1,1027 @@
+{
+ "stimuli": {
+  "specific-heat-calorimetry-s1": {
+   "kind": "quantitative",
+   "title": "Warming four materials",
+   "text": "A heater gives 6280 J to 0.100 kg of each material. None of them melts or boils.",
+   "source": "OpenStax, College Physics (2012), Table 14.1",
+   "table": {
+    "caption": "Specific heats",
+    "cols": [
+     "Material",
+     "Specific heat (J/(kg·°C))"
+    ],
+    "rows": [
+     [
+      "Water",
+      "4186"
+     ],
+     [
+      "Ethyl alcohol",
+      "2450"
+     ],
+     [
+      "Glass",
+      "840"
+     ],
+     [
+      "Copper",
+      "387"
+     ]
+    ]
+   }
+  },
+  "specific-heat-calorimetry-s2": {
+   "kind": "quantitative",
+   "title": "An unknown metal",
+   "text": "A student warms a 0.180 kg piece of metal to 98.0 °C in hot water and drops it into 0.250 kg of water at 20.0 °C in a foam cup. The water settles at 24.6 °C. Ignore the cup and any losses to the room.",
+   "invented": true,
+   "table": {
+    "caption": "The foam cup (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Mass of metal",
+      "0.180 kg"
+     ],
+     [
+      "Metal at the start",
+      "98.0 °C"
+     ],
+     [
+      "Mass of water",
+      "0.250 kg"
+     ],
+     [
+      "Water at the start",
+      "20.0 °C"
+     ],
+     [
+      "Both at the end",
+      "24.6 °C"
+     ]
+    ]
+   }
+  },
+  "specific-heat-calorimetry-s3": {
+   "kind": "quantitative",
+   "title": "Fever",
+   "text": "A patient of 70.0 kg has a fever. The specific heat of the human body is about 3500 J/(kg·°C). At rest the body turns food energy into thermal energy at about 95 W.",
+   "invented": true,
+   "table": {
+    "caption": "Thermal data of the body (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Mass",
+      "70.0 kg"
+     ],
+     [
+      "Specific heat of the body",
+      "3500 J/(kg·°C)"
+     ],
+     [
+      "Power at rest",
+      "95 W"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-specific-heat-calorimetry-1",
+   "unit": "temperature-heat",
+   "topic": "specific-heat-calorimetry",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is heat, as the word is used in physics?",
+   "options": [
+    "The energy that a hot object contains",
+    "Another word for temperature",
+    "Energy that flows because of a difference in temperature",
+    "A fluid that passes from hot to cold objects"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "An object has thermal energy. It gives off or takes in heat.",
+    "options": [
+     "That is thermal energy. Heat is energy on its way.",
+     "Temperature is in °C or K. Heat is in joules.",
+     "Right: once it has arrived, it is part of the thermal energy of the object.",
+     "No substance passes over. The scales show no change in mass."
+    ]
+   }
+  },
+  {
+   "id": "cph-specific-heat-calorimetry-2",
+   "unit": "temperature-heat",
+   "topic": "specific-heat-calorimetry",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many degrees does the water warm, in °C?",
+   "stimulus": "specific-heat-calorimetry-s1",
+   "why": {
+    "correct": "$\\Delta T = \\frac{Q}{mc} = \\frac{6280\\text{ J}}{(0.100\\text{ kg})(4186\\text{ J/(kg·°C)})} = 15.0\\text{ °C}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      6280,
+      {
+       "fn": "mul",
+       "args": [
+        0.1,
+        4186
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          6280,
+          0.1
+         ]
+        },
+        4186
+       ]
+      },
+      "why": "Divide by the mass. More mass means a smaller rise."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-specific-heat-calorimetry-3",
+   "unit": "temperature-heat",
+   "topic": "specific-heat-calorimetry",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which material warms the most, and by about how much more than water?",
+   "stimulus": "specific-heat-calorimetry-s1",
+   "options": [
+    "Water, since it holds the most energy",
+    "Alcohol, by a factor of 1.7",
+    "Glass, by a factor of 5",
+    "Copper, by a factor of 11"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "$\\Delta T = \\frac{Q}{mc}$: a small c gives a large rise.",
+    "options": [
+     "A large specific heat means a <i>small</i> rise for the same energy.",
+     "It does warm 1.7 times as much as water, but two others warm more.",
+     "Copper has an even lower specific heat.",
+     "Right: 4186/387 = 10.8."
+    ]
+   }
+  },
+  {
+   "id": "cph-specific-heat-calorimetry-4",
+   "unit": "temperature-heat",
+   "topic": "specific-heat-calorimetry",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much energy would it take to warm 2.50 kg of glass from 18 °C to 95 °C, in kJ?",
+   "stimulus": "specific-heat-calorimetry-s1",
+   "why": {
+    "correct": "$Q = mc\\Delta T = (2.50\\text{ kg})(840\\text{ J/(kg·°C)})(77\\text{ °C}) = 1.62 \\times 10^5\\text{ J} = 162\\text{ kJ}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2.5,
+          840
+         ]
+        },
+        77
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2.5,
+            840
+           ]
+          },
+          95
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "Use the change in temperature, 95 − 18 = 77 °C."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2.5,
+          840
+         ]
+        },
+        77
+       ]
+      },
+      "why": "That is in joules. Divide by 1000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-specific-heat-calorimetry-5",
+   "unit": "temperature-heat",
+   "topic": "specific-heat-calorimetry",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much heat does the water take in, in J?",
+   "stimulus": "specific-heat-calorimetry-s2",
+   "why": {
+    "correct": "$Q = mc\\Delta T = (0.250\\text{ kg})(4186\\text{ J/(kg·°C)})(4.6\\text{ °C}) = 4810\\text{ J}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.25,
+        4186
+       ]
+      },
+      4.6
+     ]
+    },
+    "prob": false,
+    "unit": "J",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.25,
+          4186
+         ]
+        },
+        24.6
+       ]
+      },
+      "why": "Use the rise of the water, 24.6 − 20.0 = 4.6 °C."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-specific-heat-calorimetry-6",
+   "unit": "temperature-heat",
+   "topic": "specific-heat-calorimetry",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "What is the specific heat of the metal, in J/(kg·°C)?",
+   "stimulus": "specific-heat-calorimetry-s2",
+   "why": {
+    "correct": "The metal loses the same 4810 J while it cools by $98.0 - 24.6 = 73.4\\text{ °C}$. $c = \\frac{4810\\text{ J}}{(0.180\\text{ kg})(73.4\\text{ °C})} = 364\\text{ J/(kg·°C)}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.25,
+          4186
+         ]
+        },
+        4.6
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.18,
+        73.4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "J/(kg·°C)",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.25,
+            4186
+           ]
+          },
+          4.6
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          0.18,
+          98.0
+         ]
+        }
+       ]
+      },
+      "why": "The metal cools to 24.6 °C, not to zero."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.25,
+            4186
+           ]
+          },
+          4.6
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          0.18,
+          4.6
+         ]
+        }
+       ]
+      },
+      "why": "Metal and water have different changes in temperature."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-specific-heat-calorimetry-7",
+   "unit": "temperature-heat",
+   "topic": "specific-heat-calorimetry",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Some heat went into the cup and the room during the test. Is the true specific heat of the metal larger or smaller than the result?",
+   "stimulus": "specific-heat-calorimetry-s2",
+   "options": [
+    "Larger, since some heat was missed",
+    "Smaller, since the water ended up too cold",
+    "Equal, since losses do not depend on the metal",
+    "Unknown, without the mass of the cup"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The best guess, 387 J/(kg·°C), belongs to copper. The result was a little low, as expected.",
+    "options": [
+     "Right: the real Q is larger, and c = Q/(mΔT) grows with it.",
+     "Colder water means that we counted too little heat, so our c came out too low.",
+     "The losses are part of what the metal gave off, and the calculation left them out.",
+     "The size of the error needs more data. Its direction does not."
+    ]
+   }
+  },
+  {
+   "id": "cph-specific-heat-calorimetry-8",
+   "unit": "temperature-heat",
+   "topic": "specific-heat-calorimetry",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The student repeats the test with the same start temperatures and with 0.500 kg of water. What end temperature do you expect, in °C? Use c = 364 J/(kg·°C) for the metal.",
+   "stimulus": "specific-heat-calorimetry-s2",
+   "why": {
+    "correct": "Heat lost = heat gained: $(0.180)(364)(98.0 - T) = (0.500)(4186)(T - 20.0)$. So $65.5(98.0 - T) = 2093(T - 20.0)$ and $T = 22.4\\text{ °C}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.18,
+            364
+           ]
+          },
+          98.0
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.5,
+            4186
+           ]
+          },
+          20.0
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.18,
+          364
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          0.5,
+          4186
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "tol": 0.25,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          98.0,
+          20.0
+         ]
+        },
+        2
+       ]
+      },
+      "why": "The average works just if both parts have the same mc."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        20.0,
+        {
+         "fn": "mul",
+         "args": [
+          4.6,
+          2
+         ]
+        }
+       ]
+      },
+      "why": "Twice the water warms less, not more."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-specific-heat-calorimetry-9",
+   "unit": "temperature-heat",
+   "topic": "specific-heat-calorimetry",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much energy raises the body from 37.0 to 39.0 °C, in kJ?",
+   "stimulus": "specific-heat-calorimetry-s3",
+   "why": {
+    "correct": "$Q = mc\\Delta T = (70.0\\text{ kg})(3500\\text{ J/(kg·°C)})(2.0\\text{ °C}) = 4.9 \\times 10^5\\text{ J} = 490\\text{ kJ}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          70.0,
+          3500
+         ]
+        },
+        2.0
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            70.0,
+            4186
+           ]
+          },
+          2.0
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "The body is not pure water. Use 3500 J/(kg·°C)."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-specific-heat-calorimetry-10",
+   "unit": "temperature-heat",
+   "topic": "specific-heat-calorimetry",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "If the body kept all of its 95 W inside, how long would this rise take, in hours?",
+   "stimulus": "specific-heat-calorimetry-s3",
+   "why": {
+    "correct": "$t = \\frac{Q}{P} = \\frac{4.9 \\times 10^5\\text{ J}}{95\\text{ W}} = 5160\\text{ s} = 1.43\\text{ h}$. A healthy body must get rid of heat all the time."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            70.0,
+            3500
+           ]
+          },
+          2.0
+         ]
+        },
+        95
+       ]
+      },
+      3600
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "rel": 0.0259,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            70.0,
+            3500
+           ]
+          },
+          2.0
+         ]
+        },
+        95
+       ]
+      },
+      "why": "That is in seconds. Divide by 3600."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-specific-heat-calorimetry-11",
+   "unit": "temperature-heat",
+   "topic": "specific-heat-calorimetry",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the body keep so steady a temperature when the weather changes within an hour?",
+   "stimulus": "specific-heat-calorimetry-s3",
+   "options": [
+    "It makes no thermal energy of its own",
+    "Its mass and specific heat are large",
+    "Its specific heat is far below that of a metal",
+    "Heat does not pass through skin"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The body is mostly water, and water is slow to warm and slow to cool.",
+    "options": [
+     "It makes about 95 W of it even at rest.",
+     "Right: mc is about 245 kJ for each degree, so even a large flow of heat changes the temperature slowly.",
+     "It is about nine times that of copper.",
+     "It can, and it does all the time."
+    ]
+   }
+  },
+  {
+   "id": "cph-specific-heat-calorimetry-12",
+   "unit": "temperature-heat",
+   "topic": "specific-heat-calorimetry",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A 1500 W kettle holds 0.800 kg of water at 15.0 °C. Suppose all of the energy goes into the water. Write the setup for the time to reach 100.0 °C. Then give the number in s.",
+   "why": {
+    "correct": "$Q = mc\\Delta T = (0.800\\text{ kg})(4186\\text{ J/(kg·°C)})(85.0\\text{ °C}) = 2.85 \\times 10^5\\text{ J}$. $t = \\frac{Q}{P} = \\frac{2.85 \\times 10^5\\text{ J}}{1500\\text{ W}} = 190\\text{ s}$."
+   },
+   "setup": {
+    "answer": "0.800*4186*(100.0-15.0)/1500",
+    "mistakes": [
+     {
+      "expr": "0.800*4186*100.0/1500",
+      "why": "The water starts at 15.0 °C, so it warms by 85.0 °C."
+     },
+     {
+      "expr": "0.800*4186*(100.0-15.0)*1500",
+      "why": "Power is energy per time, so divide the energy by the power."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           0.8,
+           4186
+          ]
+         },
+         {
+          "fn": "sub",
+          "args": [
+           100.0,
+           15.0
+          ]
+         }
+        ]
+       },
+       1500
+      ]
+     },
+     "prob": false,
+     "unit": "s",
+     "rel": 0.02,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-specific-heat-calorimetry-13",
+   "unit": "temperature-heat",
+   "topic": "specific-heat-calorimetry",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Equal masses of hot water at 80 °C and cold alcohol at 20 °C are mixed with no losses. How does the end temperature compare with 50 °C?",
+   "options": [
+    "Equal to 50 °C, since the masses are equal",
+    "Below 50 °C, since the alcohol is colder",
+    "Above 50 °C, since water has the larger specific heat",
+    "Above 80 °C, since alcohol warms easily"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The part with the larger mc moves less.",
+    "options": [
+     "The specific heats differ, so the average does not work.",
+     "Being colder is already in the 50 °C. The specific heats decide the rest.",
+     "Right: the water changes less for the same heat, so the end is nearer to 80 °C.",
+     "The end lies between the two starting temperatures."
+    ]
+   }
+  },
+  {
+   "id": "cph-specific-heat-calorimetry-14",
+   "unit": "temperature-heat",
+   "topic": "specific-heat-calorimetry",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A waterfall is 90.0 m high. If all of the potential energy ends up as thermal energy of the water, by how much does the water warm, in °C?",
+   "why": {
+    "correct": "$mgh = mc\\Delta T$, and the mass cancels: $\\Delta T = \\frac{gh}{c} = \\frac{(9.80\\text{ m/s}^2)(90.0\\text{ m})}{4186\\text{ J/(kg·°C)}} = 0.211\\text{ °C}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        9.8,
+        90.0
+       ]
+      },
+      4186
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        90.0,
+        4186
+       ]
+      },
+      "why": "Potential energy is mgh. The g is missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-specific-heat-calorimetry-15",
+   "unit": "temperature-heat",
+   "topic": "specific-heat-calorimetry",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about heat and temperature are right? Select all that apply.",
+   "options": [
+    "A bathtub of lukewarm water can hold more thermal energy than a cup of boiling water",
+    "Two objects at the same temperature hold the same thermal energy",
+    "Heat flows from the object with more thermal energy to the one with less",
+    "An object can warm up without any heat flowing in"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Temperature decides the direction. Mass and specific heat decide the amounts.",
+    "options": [
+     "Right: it has far more molecules, each with a little less energy.",
+     "Not right: it also depends on the mass and the material.",
+     "Not right: it flows from the higher to the lower temperature.",
+     "Right: work can do it. Rub your hands and they get warm."
+    ]
+   }
+  },
+  {
+   "id": "cph-specific-heat-calorimetry-16",
+   "unit": "temperature-heat",
+   "topic": "specific-heat-calorimetry",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The iron brakes of a car have a mass of 28 kg. The car, 1400 kg, stops from 25.0 m/s, and all of its kinetic energy goes into the brakes. By how much do they warm, in °C? For iron, c = 452 J/(kg·°C).",
+   "why": {
+    "correct": "$\\Delta T = \\frac{\\frac{1}{2}Mv^2}{mc} = \\frac{0.5(1400\\text{ kg})(25.0\\text{ m/s})^2}{(28\\text{ kg})(452\\text{ J/(kg·°C)})} = \\frac{4.38 \\times 10^5\\text{ J}}{12{,}700\\text{ J/°C}} = 34.6\\text{ °C}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.5,
+          1400
+         ]
+        },
+        {
+         "fn": "pow",
+         "args": [
+          25.0,
+          2
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        28,
+        452
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1400,
+          {
+           "fn": "pow",
+           "args": [
+            25.0,
+            2
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          28,
+          452
+         ]
+        }
+       ]
+      },
+      "why": "Kinetic energy has a factor ½."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.5,
+            1400
+           ]
+          },
+          {
+           "fn": "pow",
+           "args": [
+            25.0,
+            2
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          1400,
+          452
+         ]
+        }
+       ]
+      },
+      "why": "The brakes warm up, not the whole car. Use 28 kg below."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-specific-heat-calorimetry-17",
+   "unit": "temperature-heat",
+   "topic": "specific-heat-calorimetry",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two pans have the same mass, one of aluminum (c = 900) and one of copper (c = 387). Both come out of a 200 °C oven. Which gives off more heat while it cools to 20 °C?",
+   "options": [
+    "The copper pan, since it conducts better",
+    "The aluminum pan",
+    "Neither, since both cool by 180 °C",
+    "The copper pan, since it is denser"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Equal m and equal ΔT, so compare c.",
+    "options": [
+     "How well it conducts sets how fast it cools, not how much heat it gives.",
+     "Right: Q = mcΔT, and just c differs. It gives off 2.3 times as much.",
+     "The change is the same, but each degree holds more energy in aluminum.",
+     "For equal masses the density does not matter."
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "topic": "specific-heat-calorimetry",
+ "hook": "Bite into a hot slice of pizza. The crust is fine, but the sauce burns your tongue. Both came out of the same oven at the same temperature. The sauce is mostly water, and water holds a lot of energy for each degree.",
+ "prereq": [
+  {
+   "q": "Two objects touch and no energy flows between them. What do they share?",
+   "options": [
+    "Their temperature",
+    "Their thermal energy",
+    "Their mass"
+   ],
+   "correct": 0,
+   "why": "This is thermal equilibrium.",
+   "review": "temperature-expansion"
+  },
+  {
+   "q": "A heater runs at 200 W for 60 s. How much energy does it give?",
+   "options": [
+    "12,000 J",
+    "3.3 J",
+    "260 J"
+   ],
+   "correct": 0,
+   "why": "E = Pt.",
+   "review": "power-efficiency"
+  }
+ ],
+ "figure": {
+  "figure": "specific-heat-thermometers",
+  "caption": "Water warms the least, because it has the largest specific heat."
+ },
+ "chain": [
+  {
+   "cause": "Two objects with different temperatures touch",
+   "effect": "heat flows from the hotter to the colder"
+  },
+  {
+   "cause": "The hot one loses energy",
+   "effect": "its temperature falls by Q/(mc)"
+  },
+  {
+   "cause": "The cold one gains the same energy",
+   "effect": "its temperature rises by Q/(mc), with its own m and c"
+  },
+  {
+   "cause": "The temperatures become equal",
+   "effect": "the flow stops"
+  }
+ ],
+ "ideas": [
+  "<b>Warming and cooling:</b> $Q = mc\\Delta T$.",
+  "<b>Mixing without losses:</b> heat lost by the hot parts = heat gained by the cold parts.",
+  "Water: $c = 4186\\text{ J/(kg·°C)}$, larger than almost any other common material.",
+  "The part with the larger <i>mc</i> changes its temperature less."
+ ],
+ "misconception": {
+  "wrong": "Heat and temperature are the same thing.",
+  "right": "Temperature says how energetic each molecule is on average. Heat is the energy that passes over. A spark is very hot but gives your hand hardly any heat."
+ },
+ "check": [
+  "cph-specific-heat-calorimetry-1",
+  "cph-specific-heat-calorimetry-2",
+  "cph-specific-heat-calorimetry-3",
+  "cph-specific-heat-calorimetry-5",
+  "cph-specific-heat-calorimetry-6",
+  "cph-specific-heat-calorimetry-7",
+  "cph-specific-heat-calorimetry-12",
+  "cph-specific-heat-calorimetry-13"
+ ],
+ "summary": "Heat is energy that flows because of a difference in temperature. An object of mass m and specific heat c needs Q = mcΔT to change its temperature. In a well insulated cup, what the hot parts lose, the cold parts gain, and that fixes the end temperature or an unknown specific heat."
+}
