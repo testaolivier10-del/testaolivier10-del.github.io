@@ -1,0 +1,619 @@
+{
+ "stimuli": {
+  "homology-homoplasy-s1": {
+   "kind": "quantitative",
+   "title": "Five traits of four lizards",
+   "text": "Four species of lizard and an outgroup were scored for five traits. 0 means absent and 1 means present.",
+   "invented": true,
+   "table": {
+    "caption": "Traits of four lizards (invented data for practice)",
+    "cols": [
+     "Species",
+     "Trait 1: throat fan",
+     "Trait 2: ear flap",
+     "Trait 3: split claw",
+     "Trait 4: horn",
+     "Trait 5: blue belly"
+    ],
+    "rows": [
+     [
+      "Outgroup",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "Species A",
+      "1",
+      "1",
+      "0",
+      "1",
+      "0"
+     ],
+     [
+      "Species B",
+      "1",
+      "1",
+      "0",
+      "0",
+      "1"
+     ],
+     [
+      "Species C",
+      "1",
+      "0",
+      "1",
+      "0",
+      "1"
+     ],
+     [
+      "Species D",
+      "1",
+      "0",
+      "1",
+      "0",
+      "0"
+     ]
+    ]
+   }
+  },
+  "homology-homoplasy-s2": {
+   "kind": "quantitative",
+   "title": "Two fish that do not freeze",
+   "text": "Seawater near the poles is colder than the freezing point of ordinary fish blood. Two groups of fish carry antifreeze proteins built from the same repeated unit of three amino acids.",
+   "source": "L. Chen and others, PNAS, 1997, summarized",
+   "table": {
+    "caption": "Antifreeze in two groups of fish",
+    "cols": [
+     "",
+     "Antarctic icefish and relatives",
+     "Arctic cod"
+    ],
+    "rows": [
+     [
+      "Repeated unit in the protein",
+      "Thr-Ala-Ala, many times",
+      "Thr-Ala-Ala, many times"
+     ],
+     [
+      "DNA used to code the repeat",
+      "One pattern of triplets",
+      "A different pattern of triplets"
+     ],
+     [
+      "Where the gene came from",
+      "Partly from a gene for a digestive enzyme",
+      "No match to that enzyme gene"
+     ],
+     [
+      "Close relatives without antifreeze",
+      "Yes",
+      "Yes"
+     ]
+    ]
+   }
+  },
+  "homology-homoplasy-s3": {
+   "kind": "visual",
+   "title": "Shells lost and found",
+   "text": "The tree shows six sea snails. Filled circles have a coiled shell and open circles have none. The outgroup, not shown, has a coiled shell.",
+   "invented": true,
+   "figure": "homology-homoplasy-snails"
+  }
+ },
+ "items": [
+  {
+   "id": "evo-homology-homoplasy-1",
+   "unit": "phylogenetic-trees",
+   "topic": "homology-homoplasy",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which trait is evidence that A and B form a clade within these four species?",
+   "stimulus": "homology-homoplasy-s1",
+   "options": [
+    "Trait 1",
+    "Trait 3",
+    "Trait 5",
+    "Trait 2"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Look for a state that is new, compared with the outgroup, and shared by exactly the members of the proposed clade.",
+    "options": [
+     "All four species have it, so it sorts nobody inside the group.",
+     "The other two species have it. It supports a clade of those two.",
+     "It is found in B and in C, which would join a different pair.",
+     "Right: these two have it, and the others and the outgroup do not."
+    ]
+   }
+  },
+  {
+   "id": "evo-homology-homoplasy-2",
+   "unit": "phylogenetic-trees",
+   "topic": "homology-homoplasy",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Traits 2 and 3 say that the tree is ((A,B),(C,D)). What does this make of trait 5?",
+   "stimulus": "homology-homoplasy-s1",
+   "options": [
+    "A shared derived trait of a clade",
+    "A shared ancestral trait of the four",
+    "A homoplasy",
+    "A trait that carries an error in scoring"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A trait that does not fit the tree has more than one change on it.",
+    "options": [
+     "No clade on this tree holds just those two species.",
+     "The outgroup lacks it, and so do two of the four species.",
+     "Right: species B and species C share it, but they are not each other's closest relatives. It changed at least twice.",
+     "That is possible and should be checked. The pattern itself is called homoplasy."
+    ]
+   }
+  },
+  {
+   "id": "evo-homology-homoplasy-3",
+   "unit": "phylogenetic-trees",
+   "topic": "homology-homoplasy",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "On the tree ((A,B),(C,D)), what is the smallest number of changes that explains trait 5?",
+   "stimulus": "homology-homoplasy-s1",
+   "why": {
+    "correct": "It could have been gained once on the line to B and once on the line to C. One gain and one loss cannot do it: a gain in the shared ancestor would then need losses in two species."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "One change would put the trait in a whole clade. These two species are not a clade on this tree."
+     },
+     {
+      "value": 3,
+      "why": "Three works, as a gain followed by two losses. Look for fewer."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-homology-homoplasy-4",
+   "unit": "phylogenetic-trees",
+   "topic": "homology-homoplasy",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the outgroup for in this study?",
+   "stimulus": "homology-homoplasy-s1",
+   "options": [
+    "It shows which state of each trait is the older one",
+    "It shows which of the four species is the oldest",
+    "It supplies a trait that the four species are missing",
+    "It lets you leave out traits that do not fit the tree"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Without an outgroup you know that the species differ. You do not know which way the change went.",
+    "options": [
+     "Right: a state found in the outgroup was probably present in the ancestor of the four.",
+     "No living species is the oldest of the four.",
+     "The traits are chosen from the species under study.",
+     "Traits are not thrown out because they disagree."
+    ]
+   }
+  },
+  {
+   "id": "evo-homology-homoplasy-5",
+   "unit": "phylogenetic-trees",
+   "topic": "homology-homoplasy",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do these data say about the two antifreeze proteins?",
+   "stimulus": "homology-homoplasy-s2",
+   "options": [
+    "They were inherited from a shared ancestor",
+    "One group got the gene from the other by breeding",
+    "They are alike by chance, with no selection involved",
+    "They arose separately and became alike"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Look under the surface. Convergent traits are often built from different parts.",
+    "options": [
+     "Then the genes should match, and relatives in between should have them or show their remains.",
+     "The genes differ in DNA and in origin.",
+     "Both groups live in freezing water, and the protein keeps them alive.",
+     "Right: different source, different DNA and relatives without them. This is convergent evolution."
+    ]
+   }
+  },
+  {
+   "id": "evo-homology-homoplasy-6",
+   "unit": "phylogenetic-trees",
+   "topic": "homology-homoplasy",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which line of the table is the weakest evidence that the origin was separate?",
+   "stimulus": "homology-homoplasy-s2",
+   "options": [
+    "The two genes use different triplets",
+    "The repeated unit is the same in both",
+    "The two genes have different sources",
+    "Both groups have relatives with no antifreeze"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ask of each fact: would I expect it under both explanations?",
+    "options": [
+     "A shared gene would show mostly the same silent choices.",
+     "Right: that is the likeness to be explained. It fits a shared origin as well as a separate one.",
+     "That is strong evidence.",
+     "That fits a separate gain in each group."
+    ]
+   }
+  },
+  {
+   "id": "evo-homology-homoplasy-7",
+   "unit": "phylogenetic-trees",
+   "topic": "homology-homoplasy",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Are the fins of these two fish homologous, and are their antifreeze proteins?",
+   "stimulus": "homology-homoplasy-s2",
+   "options": [
+    "The fins are, and the proteins are not",
+    "Both are, since both groups are fish",
+    "Neither is, since they live at opposite poles",
+    "The proteins are, and the fins are not"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Homology is judged trait by trait.",
+    "options": [
+     "Right: both inherited fins from an early fish. The proteins arose twice.",
+     "Being related does not make each shared trait homologous.",
+     "Place does not decide where a trait came from.",
+     "It is the other way around."
+    ]
+   }
+  },
+  {
+   "id": "evo-homology-homoplasy-8",
+   "unit": "phylogenetic-trees",
+   "topic": "homology-homoplasy",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the smallest number of changes on this tree, starting from an ancestor with a shell?",
+   "stimulus": "homology-homoplasy-s3",
+   "why": {
+    "correct": "There are two ways to do it in two changes: an early loss in the ancestor of K, L, M and N with a gain on the line to M, or two losses, one on the line to N and one in the ancestor of K and L."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That counts a separate loss for K, for L and for N. K and L are sisters and can share one loss."
+     },
+     {
+      "value": 1,
+      "why": "One loss would leave M without a shell."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-homology-homoplasy-9",
+   "unit": "phylogenetic-trees",
+   "topic": "homology-homoplasy",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Suppose that the shell was lost early, in the ancestor of K, L, M and N, and that M gained one later. What do you call the shell of M in this history?",
+   "stimulus": "homology-homoplasy-s3",
+   "options": [
+    "A shared ancestral trait",
+    "A shared derived trait",
+    "A reversal",
+    "A vestigial structure"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A reversal brings back an older state. It is one of the two kinds of homoplasy.",
+    "options": [
+     "In this history the shell was gone before M got its own.",
+     "M is the one species in its clade with a shell.",
+     "Right: the line lost its shell and gained one again.",
+     "It is a full shell, not a remnant."
+    ]
+   }
+  },
+  {
+   "id": "evo-homology-homoplasy-10",
+   "unit": "phylogenetic-trees",
+   "topic": "homology-homoplasy",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The other history has two separate losses, and the line to M kept its shell all along. Which evidence would favor it?",
+   "stimulus": "homology-homoplasy-s3",
+   "options": [
+    "A larger body in M than in the other five snails",
+    "Different breaks in the shell genes of N and of K and L",
+    "A living snail elsewhere that has a coiled shell",
+    "A shared sea for the three snails without a shell"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Counting changes cannot decide between two histories with the same count. Look for other evidence.",
+    "options": [
+     "Size has no bearing on the question.",
+     "Right: separate losses leave separate scars. One early loss could leave the same scar in all three.",
+     "That does not say when the shell was lost here.",
+     "Place does not tell you when the shell was lost."
+    ]
+   }
+  },
+  {
+   "id": "evo-homology-homoplasy-11",
+   "unit": "phylogenetic-trees",
+   "topic": "homology-homoplasy",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which kind of trait is evidence for a clade?",
+   "options": [
+    "A shared ancestral trait",
+    "A trait found in one species alone",
+    "A trait that arose by convergence",
+    "A shared derived trait"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Sharing is not enough. The shared state must be new.",
+    "options": [
+     "It is older than the clade, so others have it too.",
+     "It says nothing about that species' relatives.",
+     "It joins species that are not close relatives.",
+     "Right: new in the ancestor of the clade and passed to its members."
+    ]
+   }
+  },
+  {
+   "id": "evo-homology-homoplasy-12",
+   "unit": "phylogenetic-trees",
+   "topic": "homology-homoplasy",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "You want to know which two are closest among a salmon, a horse and a gecko. All three have a backbone. Why does the backbone not help?",
+   "options": [
+    "It arose separately in each of the three",
+    "It has been lost and regained in the horse",
+    "They all inherited it from an older ancestor",
+    "It is used in a different way by each animal"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The same trait can be derived at one level and ancestral at another.",
+    "options": [
+     "The backbone arose once.",
+     "There is no sign of that.",
+     "Right: it is a shared ancestral trait for these three. It would help to separate them from a snail.",
+     "Use does not matter here."
+    ]
+   }
+  },
+  {
+   "id": "evo-homology-homoplasy-13",
+   "unit": "phylogenetic-trees",
+   "topic": "homology-homoplasy",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which clues suggest that a likeness is convergent? Select all that apply.",
+   "options": [
+    "Close relatives of each species lack the trait",
+    "The trait is built from different parts in the two species",
+    "The two species live in different places",
+    "The trait is complex, with many matching details"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Position on the tree and details of the build are the two best clues.",
+    "options": [
+     "Right: a trait inherited from a distant ancestor should show up in between.",
+     "Right: a different build points to a different origin.",
+     "Not a clue: convergence is common in places that are alike, near or far.",
+     "Not a clue for convergence: many matching details point to homology."
+    ]
+   }
+  },
+  {
+   "id": "evo-homology-homoplasy-14",
+   "unit": "phylogenetic-trees",
+   "topic": "homology-homoplasy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A trait has a 2% chance of arising on any one branch. Which history is more likely? Give the chance that it arose on two named branches, divided by the chance that it arose on one named branch.",
+   "why": {
+    "correct": "$\\frac{0.02 \\times 0.02}{0.02} = 0.02$. One origin is 50 times as likely as two, if nothing else is known."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "product",
+       "args": [
+        0.02,
+        0.02
+       ]
+      },
+      0.02
+     ]
+    },
+    "prob": false,
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "value": 0.0004,
+      "why": "That is the chance of two origins. Divide it by the chance of one."
+     },
+     {
+      "value": 2,
+      "why": "Chances of independent events multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-homology-homoplasy-15",
+   "unit": "phylogenetic-trees",
+   "topic": "homology-homoplasy",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Cacti in the Americas and some euphorbias in Africa both have thick green stems, spines and no broad leaves. What best explains the likeness?",
+   "options": [
+    "Similar selection in dry places on two separate lineages",
+    "A shared ancestor that already lived in the desert",
+    "Seeds carried from one continent to the other",
+    "A desert climate that turned leaves into spines during life"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Alike in form, different in ancestry. Flowers, which are not shaped by drought in the same way, give the kinship away.",
+    "options": [
+     "Right: both save water in this way, and their flowers show that they belong to different families.",
+     "Most relatives of both have ordinary leaves, so the shared ancestor probably did too.",
+     "Then the two would be close relatives.",
+     "Conditions during life do not rewrite inherited form."
+    ]
+   }
+  },
+  {
+   "id": "evo-homology-homoplasy-16",
+   "unit": "phylogenetic-trees",
+   "topic": "homology-homoplasy",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At one position in a gene, a frog and a pine tree have the base G, and a toad has A. Other data make frog and toad close relatives. What is the best reading?",
+   "options": [
+    "The frog is a closer relative of the pine than of the toad",
+    "The toad gene is not homologous to the frog gene",
+    "The pine got this base from a frog",
+    "The match of frog and pine is a homoplasy or an old state"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Single sites are weak witnesses. Many sites together are strong.",
+    "options": [
+     "One site cannot outweigh the rest of the data.",
+     "One difference is no sign of that.",
+     "Nothing points to such a transfer, and chance explains it.",
+     "Right: a site has just four states, so matches between distant relatives are common."
+    ]
+   }
+  },
+  {
+   "id": "evo-homology-homoplasy-17",
+   "unit": "phylogenetic-trees",
+   "topic": "homology-homoplasy",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Choose the right term for each case.",
+   "why": {
+    "correct": "Ask when the trait arose, and how many times."
+   },
+   "specific": {
+    "frame": "Milk in a cat and in a whale is a ___ trait when you ask how the two fit among mammals. The wings of a bat and of a moth are ___. The missing legs of a snake are a ___.",
+    "slots": {
+     "a": {
+      "label": "Milk among mammals",
+      "options": [
+       "shared ancestral",
+       "shared derived"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "All mammals make milk, so it is older than the question."
+      }
+     },
+     "b": {
+      "label": "Wings of bat and moth",
+      "options": [
+       "convergent",
+       "homologous as wings"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Their shared ancestor had no wings."
+      }
+     },
+     "c": {
+      "label": "No legs in a snake",
+      "options": [
+       "reversal",
+       "shared ancestral trait"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The ancestors of snakes had legs. The loss is a later change."
+      }
+     }
+    },
+    "model": "Milk in a cat and in a whale is a shared ancestral trait when you ask how the two fit among mammals. The wings of a bat and of a moth are convergent. The missing legs of a snake are a reversal."
+   }
+  }
+ ]
+}
