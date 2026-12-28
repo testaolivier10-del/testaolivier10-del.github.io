@@ -1,0 +1,979 @@
+{
+ "stimuli": {
+  "angular-momentum-s1": {
+   "kind": "quantitative",
+   "title": "A trampoline gymnast",
+   "text": "A gymnast leaves the trampoline with a straight body, turning slowly head over heels. In the air the gymnast tucks, then opens again before landing. The table gives the moment of inertia about the center of mass. Ignore drag. With the straight body, the angular velocity is 2.50 rad/s.",
+   "invented": true,
+   "table": {
+    "caption": "Body shapes in the air (invented data for practice)",
+    "cols": [
+     "Body shape",
+     "Moment of inertia (kg·m²)"
+    ],
+    "rows": [
+     [
+      "Straight",
+      "14.0"
+     ],
+     [
+      "Bent at the hips",
+      "7.00"
+     ],
+     [
+      "Tight tuck",
+      "4.00"
+     ]
+    ]
+   }
+  },
+  "angular-momentum-s2": {
+   "kind": "quantitative",
+   "title": "Planets that speed up and slow down",
+   "text": "An orbit is a slightly flattened circle with the Sun off center. The table gives the distance and the speed of two planets at the nearest and the farthest point. At these two points the velocity is at a right angle to the line to the Sun.",
+   "source": "NASA Planetary Fact Sheets (Mercury and Earth), NSSDC",
+   "table": {
+    "caption": "Nearest and farthest points",
+    "cols": [
+     "Planet",
+     "Nearest (10<sup>6</sup> km)",
+     "Speed there (km/s)",
+     "Farthest (10<sup>6</sup> km)",
+     "Speed there (km/s)"
+    ],
+    "rows": [
+     [
+      "Mercury",
+      "46.0",
+      "58.97",
+      "69.8",
+      "38.86"
+     ],
+     [
+      "Earth",
+      "147.1",
+      "30.29",
+      "152.1",
+      "?"
+     ]
+    ]
+   },
+   "figure": "angular-momentum-mercury"
+  },
+  "angular-momentum-s3": {
+   "kind": "quantitative",
+   "title": "Turning a space telescope",
+   "text": "A small space telescope floats at rest and does not turn. It carries a wheel on a motor. When the motor spins up the wheel, the rest of the telescope turns the other way. No outside torque acts. Counterclockwise is positive.",
+   "invented": true,
+   "table": {
+    "caption": "While the motor runs at a steady rate (invented data for practice)",
+    "cols": [
+     "Part",
+     "Moment of inertia (kg·m²)",
+     "Angular velocity"
+    ],
+    "rows": [
+     [
+      "Wheel",
+      "0.0400",
+      "+315 rad/s"
+     ],
+     [
+      "Rest of the telescope",
+      "120",
+      "?"
+     ]
+    ]
+   },
+   "figure": "angular-momentum-satellite"
+  }
+ },
+ "items": [
+  {
+   "id": "cph-angular-momentum-1",
+   "unit": "rotation",
+   "topic": "angular-momentum",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "When does the angular momentum of a system stay constant?",
+   "options": [
+    "When the net outside force on it is zero",
+    "When the net outside torque on it is zero",
+    "When its moment of inertia is constant",
+    "When its angular velocity is constant"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "$\\Sigma\\tau = \\frac{\\Delta L}{\\Delta t}$. No net torque, no change in $L$.",
+    "options": [
+     "Two opposite forces can give no net force and still a net torque.",
+     "Right: torque is what changes angular momentum.",
+     "The moment of inertia may change. Then ω changes to make up for it.",
+     "A changing shape can keep L constant while ω changes."
+    ]
+   }
+  },
+  {
+   "id": "cph-angular-momentum-2",
+   "unit": "rotation",
+   "topic": "angular-momentum",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the angular velocity in the tight tuck, in rad/s?",
+   "stimulus": "angular-momentum-s1",
+   "why": {
+    "correct": "Gravity acts at the center of mass and gives no torque about it, so $L$ is conserved: $I_1\\omega_1 = I_2\\omega_2$. $\\omega_2 = \\frac{(14.0\\text{ kg·m}^2)(2.50\\text{ rad/s})}{4.00\\text{ kg·m}^2} = 8.75\\text{ rad/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        14.0,
+        2.5
+       ]
+      },
+      4.0
+     ]
+    },
+    "prob": false,
+    "unit": "rad/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          4.0,
+          2.5
+         ]
+        },
+        14.0
+       ]
+      },
+      "why": "A smaller moment of inertia means faster turning. The ratio is upside down."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "sqrt",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            14.0,
+            4.0
+           ]
+          }
+         ]
+        },
+        2.5
+       ]
+      },
+      "why": "That would keep the kinetic energy constant. Angular momentum is what is conserved."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-angular-momentum-3",
+   "unit": "rotation",
+   "topic": "angular-momentum",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The tuck is held for 1.10 s. How many turns does the gymnast make in that time?",
+   "stimulus": "angular-momentum-s1",
+   "why": {
+    "correct": "$\\Delta\\theta = \\omega t = (8.75\\text{ rad/s})(1.10\\text{ s}) = 9.63\\text{ rad}$. $\\frac{9.63\\text{ rad}}{2\\pi\\text{ rad/rev}} = 1.53$ turns."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        8.75,
+        1.1
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        3.141592653589793
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "rev",
+    "rel": 0.0238,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        8.75,
+        1.1
+       ]
+      },
+      "why": "That is the angle in radians."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2.5,
+          1.1
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          3.141592653589793
+         ]
+        }
+       ]
+      },
+      "why": "That is the rate with a straight body. In the tuck it is 8.75 rad/s."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-angular-momentum-4",
+   "unit": "rotation",
+   "topic": "angular-momentum",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "By how much does the kinetic energy of turning rise when the gymnast goes from straight to tucked, in J?",
+   "stimulus": "angular-momentum-s1",
+   "why": {
+    "correct": "Before: $\\frac{1}{2}(14.0\\text{ kg·m}^2)(2.50\\text{ rad/s})^2 = 43.8\\text{ J}$. After: $\\frac{1}{2}(4.00\\text{ kg·m}^2)(8.75\\text{ rad/s})^2 = 153\\text{ J}$. The rise is $109\\text{ J}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.5,
+          4.0
+         ]
+        },
+        {
+         "fn": "pow",
+         "args": [
+          8.75,
+          2
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.5,
+          14.0
+         ]
+        },
+        {
+         "fn": "pow",
+         "args": [
+          2.5,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "J",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0,
+        1
+       ]
+      },
+      "why": "Angular momentum is conserved. Kinetic energy is not, because the muscles do work."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.5,
+          4.0
+         ]
+        },
+        {
+         "fn": "pow",
+         "args": [
+          8.75,
+          2
+         ]
+        }
+       ]
+      },
+      "why": "That is the energy in the tuck. Subtract what was there before."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-angular-momentum-5",
+   "unit": "rotation",
+   "topic": "angular-momentum",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Where does the extra kinetic energy come from?",
+   "stimulus": "angular-momentum-s1",
+   "options": [
+    "The muscles do work as they pull the arms and legs in",
+    "Gravity does work on the gymnast while the tuck is held",
+    "The air pushes on the back of the gymnast",
+    "The trampoline stores it and gives it back in the air"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "To open up again, the limbs move outward and the energy goes down.",
+    "options": [
+     "Right: the limbs have to be pulled toward the axis, along the direction in which they move.",
+     "Gravity changes the height and the speed of the center of mass. It gives no torque about it.",
+     "Drag is ignored, and it would slow the turning.",
+     "After takeoff nothing but gravity acts from outside."
+    ]
+   }
+  },
+  {
+   "id": "cph-angular-momentum-6",
+   "unit": "rotation",
+   "topic": "angular-momentum",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the speed of the Earth at its farthest point, in km/s?",
+   "stimulus": "angular-momentum-s2",
+   "why": {
+    "correct": "The pull of the Sun points straight at the Sun, so it has no lever arm and gives no torque about it. $mv_1r_1 = mv_2r_2$, so $v_2 = \\frac{(30.29\\text{ km/s})(147.1)}{152.1} = 29.29\\text{ km/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        147.1,
+        30.29
+       ]
+      },
+      152.1
+     ]
+    },
+    "prob": false,
+    "unit": "km/s",
+    "rel": 0.005,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          152.1,
+          30.29
+         ]
+        },
+        147.1
+       ]
+      },
+      "why": "Farther out, the planet moves more slowly."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-angular-momentum-7",
+   "unit": "rotation",
+   "topic": "angular-momentum",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the angular momentum of Mercury about the Sun, in units of 10³⁸ kg·m²/s? Its mass is 3.30 × 10²³ kg.",
+   "stimulus": "angular-momentum-s2",
+   "why": {
+    "correct": "At the nearest point: $L = mvr = (3.30 \\times 10^{23}\\text{ kg})(5.897 \\times 10^4\\text{ m/s})(4.60 \\times 10^{10}\\text{ m}) = 8.95 \\times 10^{38}\\text{ kg·m}^2\\text{/s}$. The farthest point gives the same."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          3.3,
+          46.0
+         ]
+        },
+        58.97
+       ]
+      },
+      0.0001
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            3.3,
+            46.0
+           ]
+          },
+          38.86
+         ]
+        },
+        0.0001
+       ]
+      },
+      "why": "That mixes the nearest distance with the speed at the farthest point."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-angular-momentum-8",
+   "unit": "rotation",
+   "topic": "angular-momentum",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The pull of the Sun changes the speed of Mercury all the time. Why does it leave the angular momentum about the Sun alone?",
+   "stimulus": "angular-momentum-s2",
+   "options": [
+    "The force always points at the axis, so its torque is zero",
+    "The force is too weak to matter for a planet",
+    "The force is at a right angle to the velocity at each point",
+    "The force is balanced by an outward force on the planet"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Kepler found the same fact as \"equal areas in equal times\" long before anyone knew of angular momentum.",
+    "options": [
+     "Right: a force through the axis has no lever arm.",
+     "It is strong enough to hold the planet on its orbit.",
+     "That is so at two points. At the others the force speeds the planet up or slows it down.",
+     "Nothing balances it. The planet accelerates toward the Sun."
+    ]
+   }
+  },
+  {
+   "id": "cph-angular-momentum-9",
+   "unit": "rotation",
+   "topic": "angular-momentum",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the angular velocity of the telescope, in rad/s? Include the sign.",
+   "stimulus": "angular-momentum-s3",
+   "why": {
+    "correct": "The total was zero and stays zero: $0 = (0.0400\\text{ kg·m}^2)(315\\text{ rad/s}) + (120\\text{ kg·m}^2)\\omega$. $\\omega = \\frac{-12.6\\text{ kg·m}^2\\text{/s}}{120\\text{ kg·m}^2} = -0.105\\text{ rad/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        -0.04,
+        315
+       ]
+      },
+      120
+     ]
+    },
+    "prob": false,
+    "unit": "rad/s",
+    "rel": 0.0506,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.04,
+          315
+         ]
+        },
+        120
+       ]
+      },
+      "why": "The telescope turns against the wheel, so its sign is negative."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        -315,
+        1
+       ]
+      },
+      "why": "Equal and opposite angular momenta, not equal angular velocities."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-angular-momentum-10",
+   "unit": "rotation",
+   "topic": "angular-momentum",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How long must the wheel run to turn the telescope through 60.0°, in seconds? Ignore the time to start and stop the wheel.",
+   "stimulus": "angular-momentum-s3",
+   "why": {
+    "correct": "$60.0° = 1.047\\text{ rad}$. $t = \\frac{\\Delta\\theta}{\\omega} = \\frac{1.047\\text{ rad}}{0.105\\text{ rad/s}} = 9.97\\text{ s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          60.0,
+          3.141592653589793
+         ]
+        },
+        180
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.04,
+          315
+         ]
+        },
+        120
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        60.0,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.04,
+            315
+           ]
+          },
+          120
+         ]
+        }
+       ]
+      },
+      "why": "Change the angle to radians first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-angular-momentum-11",
+   "unit": "rotation",
+   "topic": "angular-momentum",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The motor then brings the wheel to rest again. What does the telescope do?",
+   "stimulus": "angular-momentum-s3",
+   "options": [
+    "It goes on turning, as no outside torque acts on it",
+    "It turns back to the angle at which it started",
+    "It turns faster, because the wheel gave up its motion",
+    "It stops turning and stays at its new angle"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The Hubble telescope points itself with wheels like these, and it needs no fuel to do so.",
+    "options": [
+     "The wheel gives the telescope an equal and opposite torque as it stops.",
+     "Its angular velocity goes to zero. Nothing makes it turn back.",
+     "The wheel gives back exactly what it took. The total is zero.",
+     "Right: with the wheel at rest, the telescope must have zero angular momentum too."
+    ]
+   }
+  },
+  {
+   "id": "cph-angular-momentum-12",
+   "unit": "rotation",
+   "topic": "angular-momentum",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Over months, sunlight gives a telescope like this a tiny steady torque of 2.0 × 10⁻⁵ N·m. The wheel takes it up to keep the telescope still. After how many days does the wheel, starting from rest, reach 315 rad/s?",
+   "stimulus": "angular-momentum-s3",
+   "why": {
+    "correct": "The angular impulse equals the change in $L$: $\\tau t = 12.6\\text{ kg·m}^2\\text{/s}$. $t = \\frac{12.6}{2.0 \\times 10^{-5}}\\text{ s} = 6.3 \\times 10^5\\text{ s} = 7.3\\text{ days}$. After that, small jets have to slow the wheel."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.04,
+          315
+         ]
+        },
+        2e-05
+       ]
+      },
+      86400
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "rel": 0.03,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.04,
+          315
+         ]
+        },
+        2e-05
+       ]
+      },
+      "why": "That is in seconds. One day is 86,400 s."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-angular-momentum-13",
+   "unit": "rotation",
+   "topic": "angular-momentum",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At a museum, a coin circles in a wide funnel and slides slowly inward. It moves at 0.45 m/s at 0.40 m from the center line. How fast does it move at 0.090 m, in m/s? Ignore friction.",
+   "why": {
+    "correct": "Seen from above, no force on the coin has a torque about the center line, so $mvr$ is constant: $v = \\frac{(0.45\\text{ m/s})(0.40\\text{ m})}{0.090\\text{ m}} = 2.0\\text{ m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.45,
+        0.4
+       ]
+      },
+      0.09
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.45,
+          0.09
+         ]
+        },
+        0.4
+       ]
+      },
+      "why": "Closer in, the coin moves faster."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.45,
+        {
+         "fn": "pow",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            0.4,
+            0.09
+           ]
+          },
+          2
+         ]
+        }
+       ]
+      },
+      "why": "That is how the angular velocity changes. The speed changes with the first power."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-angular-momentum-14",
+   "unit": "rotation",
+   "topic": "angular-momentum",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A swallow with a mass of 0.019 kg flies past a tree in a straight line at 11 m/s. Its path passes 3.0 m from the trunk at the closest point. What is its angular momentum about the trunk, in kg·m²/s?",
+   "why": {
+    "correct": "At the closest point the velocity is at a right angle to the line to the trunk: $L = mvr = (0.019\\text{ kg})(11\\text{ m/s})(3.0\\text{ m}) = 0.63\\text{ kg·m}^2\\text{/s}$. It is the same all along the straight path."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.019,
+        11
+       ]
+      },
+      3.0
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0,
+        1
+       ]
+      },
+      "why": "A straight path also has angular momentum about a point beside it."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.019,
+        11
+       ]
+      },
+      "why": "That is the momentum. Multiply by the closest distance to the axis."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-angular-momentum-15",
+   "unit": "rotation",
+   "topic": "angular-momentum",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A helicopter hovers with its main rotor turning. The small tail rotor suddenly stops. What does the body of the helicopter start to do?",
+   "options": [
+    "Turn in the same direction as the main rotor",
+    "Turn opposite to the main rotor",
+    "Fall straight down without turning",
+    "Tip forward and speed up along the ground"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The tail rotor gives an outside torque that cancels the one from the engine.",
+    "options": [
+     "The torque on the body is opposite to the torque on the rotor.",
+     "Right: the engine turns the rotor one way, so the rotor turns the body the other way.",
+     "The main rotor still gives lift. What is lost is the torque that kept the body from turning.",
+     "The lost torque was about the vertical axis."
+    ]
+   }
+  },
+  {
+   "id": "cph-angular-momentum-16",
+   "unit": "rotation",
+   "topic": "angular-momentum",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person sits at rest on a stool that turns freely. Which actions can make the person and the stool turn, with nothing outside to push on? Select all that apply.",
+   "options": [
+    "Holding a heavy wheel that does not turn",
+    "Spinning up a wheel held flat above the head",
+    "Pulling both arms in to the chest",
+    "Leaning straight back over the edge of the seat"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "The total has to stay zero. To turn one way, something else has to turn the other way.",
+    "options": [
+     "Not right: the wheel has no angular momentum to balance.",
+     "Right: the wheel gets angular momentum one way, and the person gets as much the other way.",
+     "Not right: with no turning to begin with, L is zero, and changing I leaves ω at zero.",
+     "Not right: this gives no angular momentum about the vertical axis."
+    ]
+   }
+  },
+  {
+   "id": "cph-angular-momentum-17",
+   "unit": "rotation",
+   "topic": "angular-momentum",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A hamster sits at the rim of a flat running disk that turns freely. It walks to the center while the disk turns. Ignore friction in the axle. Complete the statement about the hamster and the disk together.",
+   "why": {
+    "correct": "The feet of the hamster push the disk forward as it walks inward and slows to the speed of the inner parts."
+   },
+   "specific": {
+    "frame": "The moment of inertia gets ___. The angular momentum ___. The disk turns ___.",
+    "slots": {
+     "a": {
+      "label": "Moment of inertia",
+      "options": [
+       "smaller",
+       "larger"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The hamster gets closer to the axis, so its mr² falls."
+      }
+     },
+     "b": {
+      "label": "Angular momentum",
+      "options": [
+       "stays the same",
+       "gets larger",
+       "gets smaller"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would take an outside torque about the axis.",
+       "2": "The hamster gives its share to the disk. The total is kept."
+      }
+     },
+     "c": {
+      "label": "Rate of turning",
+      "options": [
+       "faster",
+       "more slowly"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "L = Iω is constant and I has fallen, so ω must rise."
+      }
+     }
+    },
+    "model": "The moment of inertia gets smaller. The angular momentum stays the same. The disk turns faster."
+   }
+  }
+ ]
+}

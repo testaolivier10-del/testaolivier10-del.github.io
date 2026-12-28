@@ -1,0 +1,64 @@
+<p>A gymnast leaves a trampoline turning at 2.5 rad/s. The knees come in, and the rate jumps to almost 9 rad/s. Then the body opens and the turning slows again. Between takeoff and landing, the only outside force is gravity, and it acts at the center of mass. It cannot turn the body. So something must stay the same.</p>
+
+<h2>Angular momentum</h2>
+<p>The turning partner of momentum is <b>angular momentum</b>, $L$. For a rigid object that turns about an axis:</p>
+<p>$$L = I\omega$$</p>
+<p>Its unit is kg·m²/s. It has a direction, which we show with a sign: counterclockwise positive, clockwise negative.</p>
+<p>A small object that moves past a point also has angular momentum about that point:</p>
+<p>$$L = mvr$$</p>
+<p>Here $r$ is the shortest distance from the point to the line of motion. That is the lever arm of the momentum. The object does not have to move in a circle. A ball that flies past you in a straight line has angular momentum about you.</p>
+
+<h2>Torque changes it</h2>
+<p>From $\Sigma\tau = I\alpha$ and $\alpha = \frac{\Delta\omega}{\Delta t}$ you get</p>
+<p>$$\Sigma\tau\,\Delta t = \Delta L$$</p>
+<p>Net torque times time is the <b>angular impulse</b>. A small torque for a long time can do as much as a large one for a short time. This is the turning version of force times time equals change in momentum.</p>
+<p>It also explains why a large spinning object is steady. With a large $L$, a brief knock changes the axis and the rate very little. Quarterbacks and rifle makers use spin for this reason.</p>
+
+<h2>When it is conserved</h2>
+<p>If the net outside torque on a system is zero, its angular momentum does not change. This is <b>conservation of angular momentum</b>. If the shape changes:</p>
+<p>$$I_1\omega_1 = I_2\omega_2$$</p>
+<p>Smaller $I$, larger $\omega$. Always ask first: which system, which axis, and is there an outside torque about it?</p>
+<table class="compare">
+<thead><tr><th>System and axis</th><th>Why no outside torque</th><th>What follows</th></tr></thead>
+<tbody>
+<tr><th>Gymnast in the air, center of mass</th><td>Gravity acts at that point</td><td>A tuck turns faster</td></tr>
+<tr><th>Planet, the Sun</th><td>Gravity points at the axis</td><td>Faster when closer</td></tr>
+<tr><th>Satellite and the wheel inside it</th><td>Nothing outside touches it</td><td>They turn opposite ways</td></tr>
+</tbody>
+</table>
+<div class="worked">
+<p><b>Worked problem: a probe stretches its booms.</b> A space probe spins at 12.0 rpm. Its body has a moment of inertia of 40.0 kg·m². Two instruments of 5.00 kg each then slide out along light booms, from 0.500 m to 4.00 m from the axis. What is the new rate?</p>
+<p><b>1. Principle.</b> The motors that move the booms are inside. No outside torque acts, so $L$ is conserved.</p>
+<p><b>2. Before.</b> $I_1 = 40.0 + 2(5.00\text{ kg})(0.500\text{ m})^2 = 42.5\text{ kg·m}^2$.</p>
+<p><b>3. After.</b> $I_2 = 40.0 + 2(5.00\text{ kg})(4.00\text{ m})^2 = 200\text{ kg·m}^2$.</p>
+<p><b>4. Solve.</b> $\omega_2 = \frac{(42.5)(12.0\text{ rpm})}{200} = 2.55\text{ rpm}$. In a ratio, rpm may stay as it is.</p>
+<p><b>5. Make sense of it.</b> Ten kilograms moved outward outweigh the whole body, because the distance is squared.</p>
+</div>
+
+<h2>Energy is another matter</h2>
+<p>Write the kinetic energy with $L$: $K = \frac{1}{2}I\omega^2 = \frac{L^2}{2I}$. If $L$ stays the same and $I$ falls, $K$ goes up. The gymnast's muscles supply that energy as they pull the limbs in against their tendency to fly straight. So never set the kinetic energies equal in these problems.</p>
+
+<h2>Orbits</h2>
+<p>The Sun pulls on a planet along the line between them. That force has no lever arm about the Sun. So $mvr$ is the same at the nearest point and at the farthest point, where the velocity is at a right angle to that line:</p>
+<p>$$v_1r_1 = v_2r_2$$</p>
+<figure id="fig-mercury" data-fig="angular-momentum-mercury"><figcaption>Mercury is 1.5 times faster at its nearest point than at its farthest, and 1.5 times closer.</figcaption></figure>
+
+<h2>One part turns, the other turns back</h2>
+<p>A system that starts with $L = 0$ keeps $L = 0$. If a motor inside spins a wheel one way, the rest has to turn the other way. Spacecraft use this to point themselves without fuel.</p>
+<figure id="fig-satellite" data-fig="angular-momentum-satellite"><figcaption>The two angular momenta add to zero. The heavy telescope turns slowly and the light wheel turns fast.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: landing on a turning platform.</b> A 1.2 kg owl flies at 6.0 m/s and grabs the end of a light perch, 0.50 m from its vertical axle. The perch can turn freely and is at rest. Its moment of inertia is 0.10 kg·m². The owl's path is at a right angle to the perch. How fast do they turn together?</p>
+<p><b>1. System.</b> Owl and perch, about the axle. The axle pushes on the perch, but at the axis, so it gives no torque.</p>
+<p><b>2. Before.</b> $L = mvr = (1.2\text{ kg})(6.0\text{ m/s})(0.50\text{ m}) = 3.6\text{ kg·m}^2\text{/s}$.</p>
+<p><b>3. After.</b> $I = 0.10 + (1.2\text{ kg})(0.50\text{ m})^2 = 0.40\text{ kg·m}^2$.</p>
+<p><b>4. Solve.</b> $\omega = \frac{3.6\text{ kg·m}^2\text{/s}}{0.40\text{ kg·m}^2} = 9.0\text{ rad/s}$.</p>
+<p><b>5. Note.</b> The momentum of owl and perch is not conserved here, because the axle pushes from outside.</p>
+</div>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Conserving kinetic energy</b> when the shape changes.</li>
+<li><b>Using linear momentum when an axle holds the object.</b> The axle can push.</li>
+<li><b>Taking r to the object</b> when the velocity is not at a right angle to it. Use the closest distance of the path.</li>
+<li><b>Forgetting the sign</b> when two parts turn in opposite directions.</li>
+</ul>
