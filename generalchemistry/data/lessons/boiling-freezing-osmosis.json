@@ -1,0 +1,72 @@
+{
+ "topic": "boiling-freezing-osmosis",
+ "hook": "A caterpillar of the goldenrod gall moth spends a northern winter inside a dry plant stem. Its body holds so much glycerol that its fluids stay liquid far below 0 °C. The glycerol does not warm anything. It only gets in the way of the ice.",
+ "prereq": [
+  {
+   "q": "A solute is added to water. What happens to the vapor pressure?",
+   "options": [
+    "It falls",
+    "It rises",
+    "It stays the same"
+   ],
+   "correct": 0,
+   "why": "The solvent is a smaller share of the liquid.",
+   "review": "vapor-pressure-lowering"
+  },
+  {
+   "q": "When does a liquid boil?",
+   "options": [
+    "When its vapor pressure equals the pressure around it",
+    "When its molecules break apart",
+    "When its vapor pressure is zero"
+   ],
+   "correct": 0,
+   "why": "That is why water boils at a lower temperature on a mountain.",
+   "review": "vapor-pressure"
+  }
+ ],
+ "figure": {
+  "figure": "boiling-freezing-osmosis-phase",
+  "caption": "Solid black: pure water. Dashed red: a solution. The shifts are drawn much larger than they are."
+ },
+ "chain": [
+  {
+   "cause": "A solute lowers the vapor pressure",
+   "effect": "the liquid has to be hotter to boil"
+  },
+  {
+   "cause": "A solute is left out of the solid that forms",
+   "effect": "the liquid has to be colder to freeze"
+  },
+  {
+   "cause": "Solvent crosses a membrane toward the side with more solute",
+   "effect": "that side rises until its extra pressure stops the flow"
+  },
+  {
+   "cause": "Only the number of particles counts",
+   "effect": "one constant for each solvent is enough"
+  }
+ ],
+ "ideas": [
+  "$\\Delta T_{\\text{b}} = K_{\\text{b}}m$, added to the boiling point.",
+  "$\\Delta T_{\\text{f}} = K_{\\text{f}}m$, taken away from the freezing point.",
+  "$\\Pi = MRT$, with M in mol/L and T in kelvins.",
+  "For water: <i>K</i><sub>b</sub> = 0.512 °C/m and <i>K</i><sub>f</sub> = 1.86 °C/m.",
+  "<b>Isotonic:</b> same osmotic pressure. <b>Hypertonic:</b> higher. <b>Hypotonic:</b> lower."
+ ],
+ "misconception": {
+  "wrong": "In osmosis, the solute spreads out through the membrane.",
+  "right": "The membrane holds the solute back. The solvent is what moves, toward the side with more solute particles."
+ },
+ "check": [
+  "gch-boiling-freezing-osmosis-1",
+  "gch-boiling-freezing-osmosis-2",
+  "gch-boiling-freezing-osmosis-3",
+  "gch-boiling-freezing-osmosis-5",
+  "gch-boiling-freezing-osmosis-6",
+  "gch-boiling-freezing-osmosis-8",
+  "gch-boiling-freezing-osmosis-13",
+  "gch-boiling-freezing-osmosis-15"
+ ],
+ "summary": "A solute raises the boiling point, lowers the freezing point and sets up an osmotic pressure. All three depend on how many solute particles there are. Use molality with the constants of the solvent, and use molarity with RT for osmotic pressure."
+}

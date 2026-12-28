@@ -1,0 +1,721 @@
+{
+ "stimuli": {
+  "boiling-freezing-osmosis-s1": {
+   "kind": "quantitative",
+   "title": "Boiling maple sap",
+   "text": "Maple sap is mostly water with a little sucrose (342.3 g/mol). Boiling drives off water until the sap becomes syrup. Take <i>K</i><sub>b</sub> = 0.512 °C/m for water and a boiling point of 100.00 °C for pure water that day.",
+   "invented": true,
+   "table": {
+    "caption": "Sugar in the kettle (invented data for practice)",
+    "cols": [
+     "Stage",
+     "Sucrose per 1000 g of water"
+    ],
+    "rows": [
+     [
+      "Fresh sap",
+      "20.4 g"
+     ],
+     [
+      "Half done",
+      "340 g"
+     ],
+     [
+      "Nearly syrup",
+      "?"
+     ]
+    ]
+   }
+  },
+  "boiling-freezing-osmosis-s2": {
+   "kind": "quantitative",
+   "title": "Potato strips in sugar water",
+   "text": "Strips cut from one potato sit for an hour in sucrose solutions at 22 °C. Water can cross the cell membranes. Sucrose hardly can.",
+   "invented": true,
+   "table": {
+    "caption": "Potato strips after one hour (invented data for practice)",
+    "cols": [
+     "Sucrose (M)",
+     "Change in mass (%)"
+    ],
+    "rows": [
+     [
+      "0.00",
+      "+21"
+     ],
+     [
+      "0.10",
+      "+13"
+     ],
+     [
+      "0.20",
+      "+6"
+     ],
+     [
+      "0.30",
+      "−1"
+     ],
+     [
+      "0.40",
+      "−9"
+     ]
+    ]
+   }
+  },
+  "boiling-freezing-osmosis-s3": {
+   "kind": "quantitative",
+   "title": "Three solvents for one experiment",
+   "text": "A chemist wants a large, easily read change in freezing point.",
+   "source": "HyperPhysics table of boiling and freezing constants, rounded",
+   "table": {
+    "caption": "Constants for three solvents",
+    "cols": [
+     "Solvent",
+     "Freezing point (°C)",
+     "<i>K</i><sub>f</sub> (°C/m)",
+     "Boiling point (°C)",
+     "<i>K</i><sub>b</sub> (°C/m)"
+    ],
+    "rows": [
+     [
+      "Water",
+      "0.00",
+      "1.86",
+      "100.0",
+      "0.512"
+     ],
+     [
+      "Benzene",
+      "5.46",
+      "5.07",
+      "80.2",
+      "2.61"
+     ],
+     [
+      "Cyclohexane",
+      "6.55",
+      "20.0",
+      "80.7",
+      "2.79"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-boiling-freezing-osmosis-1",
+   "unit": "solutions-colligative",
+   "topic": "boiling-freezing-osmosis",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why does a sugar solution boil above 100 °C at 1 atm?",
+   "options": [
+    "Its specific heat is higher, so it warms more slowly",
+    "Sugar has a boiling point far above that of water",
+    "Its vapor pressure reaches 1 atm at a higher temperature",
+    "Sugar raises the pressure of the air on the liquid"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Lower vapor pressure at every temperature means a higher boiling temperature.",
+    "options": [
+     "That changes how long it takes, not the boiling point.",
+     "The sugar does not boil here at all. Only water leaves.",
+     "Right: a liquid boils when its vapor pressure equals the pressure of the air.",
+     "The air is the same."
+    ]
+   }
+  },
+  {
+   "id": "gch-boiling-freezing-osmosis-2",
+   "unit": "solutions-colligative",
+   "topic": "boiling-freezing-osmosis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At what temperature, in °C, does the half done sap boil?",
+   "stimulus": "boiling-freezing-osmosis-s1",
+   "why": {
+    "correct": "$\\frac{340 \\text{ g}}{342.3 \\text{ g/mol}} = 0.993 \\text{ mol}$ in 1.000 kg of water, so 0.993 m. $0.512 \\times 0.993 = 0.509 \\text{ °C}$. It boils at 100.51 °C."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      100,
+      {
+       "fn": "elev",
+       "args": [
+        0.512,
+        {
+         "fn": "moles",
+         "args": [
+          340,
+          "C12H22O11"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "tol": 0.02,
+    "units": [
+     "C",
+     "deg C"
+    ],
+    "mistakes": [
+     {
+      "value": 0.51,
+      "why": "That is the rise. Add it to 100.00 °C."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-boiling-freezing-osmosis-3",
+   "unit": "solutions-colligative",
+   "topic": "boiling-freezing-osmosis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At what temperature, in °C, does the fresh sap freeze? <i>K</i><sub>f</sub> is 1.86 °C/m.",
+   "stimulus": "boiling-freezing-osmosis-s1",
+   "why": {
+    "correct": "$\\frac{20.4 \\text{ g}}{342.3 \\text{ g/mol}} = 0.0596 \\text{ mol}$ in 1.000 kg, so 0.0596 m. $1.86 \\times 0.0596 = 0.111 \\text{ °C}$. It freezes at −0.11 °C."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      -1,
+      {
+       "fn": "elev",
+       "args": [
+        1.86,
+        {
+         "fn": "moles",
+         "args": [
+          20.4,
+          "C12H22O11"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "tol": 0.004,
+    "units": [
+     "C",
+     "deg C"
+    ],
+    "mistakes": [
+     {
+      "value": 0.111,
+      "why": "The freezing point goes down, so the temperature is below zero."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-boiling-freezing-osmosis-4",
+   "unit": "solutions-colligative",
+   "topic": "boiling-freezing-osmosis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The kettle reads 102.00 °C. By Raoult's law, how many grams of sucrose are there for each 1000 g of water?",
+   "stimulus": "boiling-freezing-osmosis-s1",
+   "why": {
+    "correct": "$\\frac{2.00 \\text{ °C}}{0.512 \\text{ °C/m}} = 3.91 \\text{ mol}$ for each kilogram of water. $3.91 \\text{ mol} \\times 342.3 \\text{ g/mol} = 1340 \\text{ g}$. A solution this strong is far from ideal, so the real amount is lower."
+   },
+   "numeric": {
+    "from": {
+     "fn": "grams",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        2,
+        0.512
+       ]
+      },
+      "C12H22O11"
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "tol": 20,
+    "mistakes": [
+     {
+      "value": 3.91,
+      "why": "That is in moles. Change it to grams."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-boiling-freezing-osmosis-5",
+   "unit": "solutions-colligative",
+   "topic": "boiling-freezing-osmosis",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Why do the strips in 0.40 M sucrose lose mass?",
+   "stimulus": "boiling-freezing-osmosis-s2",
+   "options": [
+    "Sucrose leaves the cells for the solution outside",
+    "The sucrose breaks the cells down",
+    "Water enters the cells and pushes solutes out",
+    "Water leaves the cells for the solution outside"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Water moves toward the side with more solute particles.",
+    "options": [
+     "Sucrose hardly crosses the membrane, and there is more of it outside.",
+     "Nothing in the data shows this. The steady trend points to water.",
+     "Then the strips would gain mass.",
+     "Right: there are more solute particles outside than inside."
+    ]
+   }
+  },
+  {
+   "id": "gch-boiling-freezing-osmosis-6",
+   "unit": "solutions-colligative",
+   "topic": "boiling-freezing-osmosis",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the osmotic pressure of the fluid in the cells, in atm? First estimate the concentration at which the mass would not change.",
+   "stimulus": "boiling-freezing-osmosis-s2",
+   "why": {
+    "correct": "Between 0.20 M (+6) and 0.30 M (−1), zero falls near 0.29 M. $0.286 \\text{ mol/L} \\times 0.08206 \\text{ L·atm/(mol·K)} \\times 295 \\text{ K} = 6.9 \\text{ atm}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "osmotic",
+     "args": [
+      0.286,
+      295
+     ]
+    },
+    "prob": false,
+    "unit": "atm",
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 0.52,
+      "why": "Use kelvins: 22 °C is 295 K."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-boiling-freezing-osmosis-7",
+   "unit": "solutions-colligative",
+   "topic": "boiling-freezing-osmosis",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A strip from the 0.40 M solution is moved to pure water. What happens?",
+   "stimulus": "boiling-freezing-osmosis-s2",
+   "options": [
+    "It stays as it is, since the damage is done",
+    "It gains mass as water flows into its cells",
+    "It loses more mass, since its water flows out",
+    "It gains mass as sucrose flows into its cells"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare the two sides again each time the outside changes.",
+    "options": [
+     "The membranes still work, so water can go back in.",
+     "Right: now the inside has far more solute particles.",
+     "Water flows toward the solute particles, which are now inside.",
+     "There is no sucrose outside."
+    ]
+   }
+  },
+  {
+   "id": "gch-boiling-freezing-osmosis-8",
+   "unit": "solutions-colligative",
+   "topic": "boiling-freezing-osmosis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "0.0500 mol of a nonpolar solid is dissolved in 250.0 g of cyclohexane. At what temperature, in °C, does it freeze?",
+   "stimulus": "boiling-freezing-osmosis-s3",
+   "why": {
+    "correct": "$\\frac{0.0500 \\text{ mol}}{0.2500 \\text{ kg}} = 0.200 \\text{ mol/kg}$. $20.0 \\times 0.200 = 4.00 \\text{ °C}$. $6.55 - 4.00 = 2.55 \\text{ °C}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      6.55,
+      {
+       "fn": "elev",
+       "args": [
+        20,
+        {
+         "fn": "div",
+         "args": [
+          0.05,
+          0.25
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "tol": 0.06,
+    "units": [
+     "C",
+     "deg C"
+    ],
+    "mistakes": [
+     {
+      "value": -4,
+      "why": "Cyclohexane starts from 6.55 °C, not from 0 °C."
+     },
+     {
+      "value": 4,
+      "why": "That is the size of the drop. Subtract it from 6.55 °C."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-boiling-freezing-osmosis-9",
+   "unit": "solutions-colligative",
+   "topic": "boiling-freezing-osmosis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times larger is the freezing point depression in cyclohexane than in water, for the same molality?",
+   "stimulus": "boiling-freezing-osmosis-s3",
+   "why": {
+    "correct": "The molality is the same, so the ratio is the ratio of the constants: $\\frac{20.0}{1.86} = 10.8$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      20,
+      1.86
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 1.5,
+      "why": "That compares the boiling constants with something else. Use the two Kf values."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-boiling-freezing-osmosis-10",
+   "unit": "solutions-colligative",
+   "topic": "boiling-freezing-osmosis",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The constants do not depend on the solute. Why not?",
+   "stimulus": "boiling-freezing-osmosis-s3",
+   "options": [
+    "Solutes attract one solvent as strongly as another",
+    "Each belongs to the solvent, and solutes only count by number",
+    "The solutes in use have nearly equal molar masses, within a few percent",
+    "The solute turns into vapor before the change happens"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One number for the solvent, times how many particles per kilogram.",
+    "options": [
+     "They do not. In dilute solutions this hardly matters.",
+     "Right: this is what colligative means.",
+     "Molar masses run from tens to millions.",
+     "A nonvolatile solute stays in the liquid."
+    ]
+   }
+  },
+  {
+   "id": "gch-boiling-freezing-osmosis-11",
+   "unit": "solutions-colligative",
+   "topic": "boiling-freezing-osmosis",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A solution holds 45.0 g of urea (60.06 g/mol) in 500.0 g of water. <i>K</i><sub>f</sub> is 1.86 °C/m. Write the setup for the size of the freezing point depression, in °C. Then give the number.",
+   "why": {
+    "correct": "$\\frac{45.0 \\text{ g}}{60.06 \\text{ g/mol}} = 0.749 \\text{ mol}$, and $\\frac{0.749 \\text{ mol}}{0.5000 \\text{ kg}} = 1.50 \\text{ mol/kg}$. $1.86 \\times 1.50 = 2.79 \\text{ °C}$."
+   },
+   "setup": {
+    "answer": "1.86 * 45.0 / 60.06 / 0.5000",
+    "mistakes": [
+     {
+      "expr": "1.86 * 45.0 / 60.06 / 0.5450",
+      "why": "Molality uses the solvent alone, 0.5000 kg."
+     },
+     {
+      "expr": "1.86 * 45.0 / 0.5000",
+      "why": "Change grams of urea to moles."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "elev",
+      "args": [
+       1.86,
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "moles",
+          "args": [
+           45,
+           "CO(NH2)2"
+          ]
+         },
+         0.5
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.02
+    },
+    "tol": 0.005
+   }
+  },
+  {
+   "id": "gch-boiling-freezing-osmosis-12",
+   "unit": "solutions-colligative",
+   "topic": "boiling-freezing-osmosis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A 5.0% glucose drip holds 50.0 g of glucose (180.16 g/mol) in each liter. What is its osmotic pressure at 37 °C, in atm?",
+   "why": {
+    "correct": "$\\frac{50.0 \\text{ g}}{180.16 \\text{ g/mol}} = 0.278 \\text{ mol}$ in 1 L. $0.278 \\text{ mol/L} \\times 0.08206 \\text{ L·atm/(mol·K)} \\times 310 \\text{ K} = 7.07 \\text{ atm}$. Blood is near 7.7 atm, so the two are close."
+   },
+   "numeric": {
+    "from": {
+     "fn": "osmotic",
+     "args": [
+      {
+       "fn": "moles",
+       "args": [
+        50,
+        "C6H12O6"
+       ]
+      },
+      310.15
+     ]
+    },
+    "prob": false,
+    "unit": "atm",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 0.84,
+      "why": "Use kelvins: 37 °C is 310 K."
+     },
+     {
+      "value": 1272,
+      "why": "Change grams to moles before you use the equation."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-boiling-freezing-osmosis-13",
+   "unit": "solutions-colligative",
+   "topic": "boiling-freezing-osmosis",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Red blood cells are put into a solution with a much lower osmotic pressure than their own fluid. What happens?",
+   "options": [
+    "They shrink and wrinkle",
+    "They keep their shape",
+    "They sink, since water leaves them",
+    "They swell and may burst"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The outside is hypotonic, so water moves in.",
+    "options": [
+     "That happens in a solution with a higher osmotic pressure.",
+     "That needs equal osmotic pressures.",
+     "Water enters here.",
+     "Right: water flows in, toward the solute particles."
+    ]
+   }
+  },
+  {
+   "id": "gch-boiling-freezing-osmosis-14",
+   "unit": "solutions-colligative",
+   "topic": "boiling-freezing-osmosis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "0.100 mol of sucrose and 0.150 mol of glucose are dissolved together in 500.0 g of water. At what temperature, in °C, does the solution freeze? <i>K</i><sub>f</sub> is 1.86 °C/m.",
+   "why": {
+    "correct": "Count all the particles: $\\frac{0.100 \\text{ mol} + 0.150 \\text{ mol}}{0.5000 \\text{ kg}} = 0.500 \\text{ mol/kg}$. $1.86 \\times 0.500 = 0.93 \\text{ °C}$, so it freezes at −0.93 °C."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      -1,
+      {
+       "fn": "elev",
+       "args": [
+        1.86,
+        {
+         "fn": "div",
+         "args": [
+          0.25,
+          0.5
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "tol": 0.02,
+    "units": [
+     "C",
+     "deg C"
+    ],
+    "mistakes": [
+     {
+      "value": -0.558,
+      "why": "That counts the glucose alone. Both sugars get in the way of the ice."
+     },
+     {
+      "value": 0.93,
+      "why": "The freezing point falls below 0 °C, so the sign is negative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-boiling-freezing-osmosis-15",
+   "unit": "solutions-colligative",
+   "topic": "boiling-freezing-osmosis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A small pump on a sailboat makes drinking water by reverse osmosis from water with 0.60 mol of dissolved particles per liter, at 15 °C. What is the least pressure, in atm above that of the fresh water, that gets it started?",
+   "why": {
+    "correct": "It has to beat the osmotic pressure: $0.60 \\text{ mol/L} \\times 0.08206 \\text{ L·atm/(mol·K)} \\times 288 \\text{ K} = 14.2 \\text{ atm}$. Real pumps push harder, since the solution gets stronger as water leaves."
+   },
+   "numeric": {
+    "from": {
+     "fn": "osmotic",
+     "args": [
+      0.6,
+      288.15
+     ]
+    },
+    "prob": false,
+    "unit": "atm",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 0.74,
+      "why": "Use kelvins: 15 °C is 288 K."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-boiling-freezing-osmosis-16",
+   "unit": "solutions-colligative",
+   "topic": "boiling-freezing-osmosis",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Glucose is dissolved in water. Which of these go up? Select all that apply.",
+   "options": [
+    "The boiling point",
+    "The osmotic pressure",
+    "The freezing point",
+    "The vapor pressure of the water"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Two go up and two go down. All four depend on the number of particles.",
+    "options": [
+     "Right: the vapor pressure is lower, so more heat is needed.",
+     "Right: it grows with the concentration of particles.",
+     "It goes down.",
+     "It goes down."
+    ]
+   }
+  },
+  {
+   "id": "gch-boiling-freezing-osmosis-17",
+   "unit": "solutions-colligative",
+   "topic": "boiling-freezing-osmosis",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Four solutions of sugars in water. Which one has the lowest freezing point? Select all that apply.",
+   "options": [
+    "0.40 mol of sucrose in 1.0 kg of water",
+    "0.15 mol of glucose in 0.25 kg of water",
+    "0.90 mol of sucrose in 2.0 kg of water",
+    "0.40 mol of glucose in 1.0 kg of water"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Find each molality. The largest one freezes at the lowest temperature.",
+    "options": [
+     "0.40 m, the same as for glucose.",
+     "Right: $\\frac{0.15}{0.25} = 0.60$ m is the largest.",
+     "0.45 m, which is lower than 0.60 m.",
+     "0.40 m, which is lower than 0.60 m."
+    ]
+   }
+  }
+ ]
+}
