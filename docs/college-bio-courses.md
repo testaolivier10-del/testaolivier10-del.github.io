@@ -7,7 +7,7 @@ The status file for all three. A fresh session reads this, `CLAUDE.md` and the G
 - Asked for the courses every biology major takes that LevlPrep lacks; from the list given, chose 1, 2, 3 ("start building
   1,2,3"): Biochemistry, Microbiology, Cell and Molecular Biology. Physics 2 was fourth and was not chosen.
 - Not school specific. College courses beside Organic Chemistry, A&P and Genetics.
-- Nothing goes live, on sale or into the sitemap without his word.
+- Live and on sale since 2026-12-27, on his word ("Make all courses live", "Make premium work as well"). The sitemap still waits for his word.
 - The outlines and identities below are Claude's proposals. He has not reviewed them yet.
 
 ## Status
@@ -18,8 +18,8 @@ The status file for all three. A fresh session reads this, `CLAUDE.md` and the G
 | Microbiology | `microbiology` | `mbi`, `Mbi` | 14, 77 | 1,360 | 19 | growth-curve-lab, gram-stain-lab, mic-lab |
 | Cell and Molecular Biology | `cellbiology` | `cel`, `Cel` | 16, 88 | 1,532 | 23 | membrane-potential-lab, gel-lab, cell-cycle-lab |
 
-**All 264 topics written 2026-12-27** ("Build everything"): lesson, notes, questions, glossary and figures each. Hidden, unpaid, no chapter
-published, so the repo's pages are empty shells; see them with `scripts/preview-<key>.sh <chapter,chapter>`. All pages of all three
+**All 264 topics written 2026-12-27** ("Build everything"): lesson, notes, questions, glossary and figures each. Every chapter is
+published and live. All pages of all three
 opened at 390 px without errors that day. Chapter reviews: `docs/college-bio-reviews/`. Tools: `docs/college-bio-tools.md`.
 
 Outlines: `docs/<key>-dependency-map.json`. For comparison, Genetics is 12 chapters and 66 topics.
@@ -31,7 +31,7 @@ Outlines: `docs/<key>-dependency-map.json`. For comparison, Genetics is 12 chapt
 identity, page descriptions and free chapters by hand. 5. Cover art, manifest, a first `assets/path/<key>.json`, then
 `build-courses`, `build-<key>`, `build-paths`, `build-<key>`.
 
-Unpaid on purpose: no database, Worker sales or `premium.js` entry until launch, so ONE migration covers all three.
+A new fork stays out of the database, the Worker and `premium.js` until its launch.
 
 ## Writing rules
 
@@ -55,10 +55,15 @@ No text, figure or question comes from any of them or from a textbook.
 - A short list of facts nobody could confirm is in the `*-final*.md` files (e.g. RNA virus error rate, skin pH, hexokinase Km).
 - Not tested: a real phone, a screen reader, students.
 
-## Next: launch, on the owner's word only
+## Launch record (2026-12-27)
 
-1. Refresh the dated health figures the same day (`docs/college-bio-needs-author.md`).
-2. `docs/genetics-architecture.md`, "At launch", plus `paid: true`, passes, `premium.js`, one migration for all three.
+- Dated health figures refreshed that day (`docs/college-bio-needs-author.md`); they age, so refresh them now and then.
+- Database: applied live as Supabase migration `2026_12h_college_bio`. It was run as one block that edits the course lists
+  in place; the result was compared with `2026-12h-college-bio.sql` by md5 (two functions differ in one comment each).
+- Premium: $29 a semester (150 days), $49 a year (365), as Genetics. Six Polar products; their ids ship in
+  `LIVE_PRODUCTS` in `worker/src/premium.js` because the Cloudflare dashboard was signed out. An id in `POLAR_PRODUCTS` wins.
+- Free: Chapters 1 and 2, all notes, 15 questions a day, one exam, two tools (one in Cell and Molecular Biology).
+- Still held back: the sitemap (`scripts/sitemap-hold.json`, as Genetics) and the ChatGPT app (`build-chatgpt-app.mjs`).
 
 `scripts/college_author.py` is the authoring helper: a topic is one short Python script, and it writes the JSON, HTML and SVG.
 Checks that catch most drafts: correct option longest too often; "always/never/only/every" in wrong options; an option named by

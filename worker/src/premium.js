@@ -73,7 +73,7 @@ export const PASSES = {
   // Not sold until both are in the POLAR_PRODUCTS setting (launch steps); the course is hidden.
   'genetics-semester': { course: 'genetics', days: 150 },
   'genetics-year':     { course: 'genetics', days: 365 },
-  // The three college biology courses, as Genetics. Not sold until each is in POLAR_PRODUCTS (docs/college-bio-courses.md).
+  // The three college biology courses, as Genetics. Their product ids are in LIVE_PRODUCTS below (docs/college-bio-courses.md).
   'biochemistry-semester': { course: 'biochemistry', days: 150 },
   'biochemistry-year': { course: 'biochemistry', days: 365 },
   'microbiology-semester': { course: 'microbiology', days: 150 },
@@ -157,12 +157,25 @@ export function successUrl(returnTo, course) {
   return u.href + '&checkout_id={CHECKOUT_ID}';
 }
 
+/* Production product ids that ship with the code (a product id is public: it is in every checkout link).
+   Used only against the real Polar, never the sandbox, and an id in POLAR_PRODUCTS wins. */
+const LIVE_PRODUCTS = {
+  'biochemistry-semester': 'ee034dd1-823f-458f-acb6-5f117c03140c',
+  'biochemistry-year': 'fc59f102-285a-4758-a508-d086d266cdfb',
+  'microbiology-semester': '608bb2d8-d311-4e18-8fea-d2fd904f2799',
+  'microbiology-year': 'b42556ac-f589-4e4c-9451-b924daf2eaf0',
+  'cellbiology-semester': 'a11f1aed-f288-4a8c-9827-c1f7ea95fa4b',
+  'cellbiology-year': '12ab1115-a10b-4084-970e-b86dda7c3716',
+};
+
 /* POLAR_PRODUCTS is JSON, passId -> Polar product id. Kept in a variable
-   rather than in this file so sandbox and production can differ. */
+   so sandbox and production can differ. With the variable unset, Premium is
+   not set up and nothing is sold. */
 export function productMap(env) {
   try {
     const m = JSON.parse(env.POLAR_PRODUCTS || '{}');
-    return m && typeof m === 'object' ? m : {};
+    if (!m || typeof m !== 'object' || !Object.keys(m).length) return {};
+    return polarApi(env) === 'https://api.polar.sh' ? { ...LIVE_PRODUCTS, ...m } : m;
   } catch {
     return {};
   }

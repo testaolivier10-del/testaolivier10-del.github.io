@@ -12,7 +12,7 @@ import { premiumRpc } from './worker-fakes.mjs';
 import worker from '../../worker/src/index.js';
 import {
   PASSES, safeReturnTo, successUrl, verifyWebhook, premiumWebhook, refundRefusal, REFUND_WINDOW_DAYS,
-  COURSE_NAMES, passesEnding, runPassEnding, reconcilePolar, DISPUTE_WINDOW_DAYS, passOnSale, passTerms, urlCourse,
+  COURSE_NAMES, passesEnding, runPassEnding, reconcilePolar, productMap, DISPUTE_WINDOW_DAYS, passOnSale, passTerms, urlCourse,
 } from '../../worker/src/premium.js';
 
 const SECRET = 'polar_whs_test_secret';
@@ -527,7 +527,8 @@ test('reconcile: a paid order with no pass is added once; a full refund is appli
   // The call Polar sees: recent orders, our products only.
   const q = new URL('https://x' + w.polarCalls[0]).searchParams;
   assert.equal(q.get('created_after'), iso(now - 48 * 3600000));
-  assert.deepEqual(q.getAll('product_id'), ['prod_oy']);
+  assert.deepEqual(q.getAll('product_id').sort(), Object.values(productMap(CRON_ENV)).sort());
+  assert.ok(q.getAll('product_id').includes('prod_oy'));
   // Next hour: nothing new.
   const r2 = await reconcilePolar(CRON_ENV, now + 3600000);
   assert.equal(r2.added, 0);
@@ -665,4 +666,17 @@ test('order.paid for a fixed-date pass already owned is refunded in full and not
   assert.ok(db.rows.find((x) => x.order_id === 'ord_b').refunded_at);
   assert.ok(!db.rows.find((x) => x.order_id === 'ord_a').refunded_at, 'the real pass stays');
   assert.deepEqual(db.counts, ['apbio'], 'one sale counted, not two');
+});
+
+test('productMap: the college biology ids ship with the code, for the real Polar only, and the setting wins', () => {
+  const set = (o, more = {}) => productMap({ POLAR_PRODUCTS: JSON.stringify(o), ...more });
+  const live = set({ 'ochem-year': 'oy' });
+  for (const c of ['biochemistry', 'microbiology', 'cellbiology']) for (const p of ['semester', 'year']) {
+    assert.match(live[`${c}-${p}`], /^[0-9a-f-]{36}$/);
+  }
+  assert.equal(new Set(Object.values(live)).size, 7);
+  assert.equal(live['ochem-year'], 'oy');
+  assert.equal(set({ 'biochemistry-year': 'mine' })['biochemistry-year'], 'mine');
+  assert.deepEqual(set({ 'ochem-year': 'oy' }, { POLAR_API: 'https://sandbox-api.polar.sh' }), { 'ochem-year': 'oy' });
+  assert.deepEqual(productMap({}), {});
 });

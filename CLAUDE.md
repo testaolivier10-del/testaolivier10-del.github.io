@@ -149,7 +149,7 @@ Topic 8.5 `phage-genetics` is not written: see `docs/genetics-needs-author.md`.
 ## Biochemistry, Microbiology, Cell and Molecular Biology (college, started 2026-12-27)
 
 `docs/college-bio-courses.md` is the status file for all three (owner brief, how a course is forked and registered, next
-steps); read it first. All 264 topics and nine tools (`docs/college-bio-tools.md`) are written; reviews in `docs/college-bio-reviews/`. Specs: `docs/<key>-spec.md`. Hidden and unpaid; nothing goes live without the owner's word.
+steps); read it first. All 264 topics and nine tools (`docs/college-bio-tools.md`) are written; reviews in `docs/college-bio-reviews/`. Specs: `docs/<key>-spec.md`. Live and on sale since 2026-12-27 (launch record there); out of the sitemap.
 
 ## AI FRQ grader (AP® courses)
 

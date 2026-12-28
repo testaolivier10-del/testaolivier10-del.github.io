@@ -737,9 +737,6 @@
     },
     biochemistry: {
       name: 'Biochemistry',
-      // Live since 2026-12-27, everything open: no Polar product exists yet. To sell it: create the products, add
-      // their ids to the Worker's POLAR_PRODUCTS, then delete this line (docs/college-bio-courses.md).
-      onSale: false,
       dailyFree: 15,
       // Keep in step with FREE_CHAPTERS in scripts/lib/biochemistry-build.mjs
       // (scripts/test/college-launch.test.mjs compares them).
@@ -777,9 +774,6 @@
     },
     microbiology: {
       name: 'Microbiology',
-      // Live since 2026-12-27, everything open: no Polar product exists yet. To sell it: create the products, add
-      // their ids to the Worker's POLAR_PRODUCTS, then delete this line (docs/college-bio-courses.md).
-      onSale: false,
       dailyFree: 15,
       // Keep in step with FREE_CHAPTERS in scripts/lib/microbiology-build.mjs
       // (scripts/test/college-launch.test.mjs compares them).
@@ -817,9 +811,6 @@
     },
     cellbiology: {
       name: 'Cell and Molecular Biology',
-      // Live since 2026-12-27, everything open: no Polar product exists yet. To sell it: create the products, add
-      // their ids to the Worker's POLAR_PRODUCTS, then delete this line (docs/college-bio-courses.md).
-      onSale: false,
       dailyFree: 15,
       // Keep in step with FREE_CHAPTERS in scripts/lib/cellbiology-build.mjs
       // (scripts/test/college-launch.test.mjs compares them).
