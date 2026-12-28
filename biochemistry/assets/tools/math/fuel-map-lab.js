@@ -534,7 +534,7 @@
       todo: 'Type the grams of new glucose a day.', key: gl, tol: Math.max(3, gl * 0.04), practice: '4', level: 'analyze', diff: 3, topic: 'fed-fasted-states',
       slips: [{ value: gl + OBLIGATE, why: 'The ' + OBLIGATE + ' g comes back as lactate, which the liver turns into glucose again. It is borrowed, not lost.' }, { value: tot * kb, why: 'That is the share the ketone bodies cover. The question asks for the glucose that is still needed.' }],
       hints: ['Only glucose that is burned all the way to CO₂ has to be replaced.', 'Red cells return their carbon as lactate, so the liver can make it into glucose again. The brain\u2019s glucose does not come back.'],
-      solution: ['The brain still burns ' + Math.round((1 - kb) * 100) + '% of ' + tot + ' = ' + M.fixed(gl, 0) + ' g of glucose a day, and burns it all the way.', 'The ' + OBLIGATE + ' g that the red cells take comes back as lactate, so it is made into glucose again and costs no new carbon.', 'So ' + M.fixed(gl, 0) + ' g of new glucose a day. Owen and colleagues measured about 86 g a day at 5 to 6 weeks, half of it from the kidney.'] };
+      solution: ['The brain still burns ' + Math.round((1 - kb) * 100) + '% of ' + tot + ' = ' + M.fixed(gl, 0) + ' g of glucose a day, and burns it all the way.', 'The ' + OBLIGATE + ' g that the red cells take comes back as lactate, so it is made into glucose again and costs no new carbon.', 'So ' + M.fixed(gl, 0) + ' g of new carbon a day. The liver and kidney hand out more than that, because they also keep remaking the ' + OBLIGATE + ' g: Owen and colleagues measured about 86 g a day leaving them at 5 to 6 weeks, 45% of it from the kidney.'] };
   }
 
   /* 5. The phosphate rule (notes: hormonal-control, glycogen-regulation) */
@@ -583,7 +583,7 @@
       why: 'Three steps have to be there: fatty acids out of the fat cell, into the liver mitochondria, and through HMG-CoA synthase. Take any one away and there are none.',
       ok: function(q){ return q.t >= 60 && q.bhb < 0.1; } },
     { id: 'highboth', text: 'Make blood glucose and ketone bodies both run high at the same time.',
-      why: 'That takes no insulin at all: nothing clears the glucose and nothing holds lipolysis back, so both climb together. The course meets this in the diabetes topic.',
+      why: 'That takes no insulin at all, with a meal arriving: nothing clears the glucose coming from the gut and nothing holds lipolysis back, so both climb together. Switch insulin off and put the time bar in the first few hours. The course meets this in the diabetes topic.',
       ok: function(q){ return q.bg > 9 && q.bhb > 2; } },
     { id: 'lactate', text: 'Make muscle pour lactate into the blood.',
       why: 'At full power glycolysis makes pyruvate faster than the mitochondria can burn it, and the muscle has no glucose 6-phosphatase, so what leaves is lactate.',

@@ -149,4 +149,81 @@ Weak spots for the reviewer to look at: the drawn molecules are small beside the
 muscle's stacked captions are the first things dropped when a short landscape screen runs out of room; and the ketone
 curve is the lean one, which is a choice, not a fact (see "Where sources disagree").
 
-Status: **Built 2026-12-28**, waiting for the independent review.
+## The independent review (2026-12-28): **BLOCK**
+
+Reviewer did not build it. The model and the problems were recomputed from scratch, not read off the tool's own
+solutions: a second budget solved from the chapter; the liver glycogen curve integrated again at two step sizes
+(empty at 28.6 h both ways); and 400 seeded problems of each of the six kinds re-solved independently.
+
+**What stands.** The arithmetic is sound. All six kinds agreed with my own solutions: 0 disagreements on the
+phosphate rule (400), on every switch direction (400), and on all six Work-the-numbers sub-kinds (protein spared,
+glycerol, RQ, the arteriovenous oxygen comparison with 23/6/3 O₂ per palmitate, glucose and lactate, store life, new
+glucose). Read the body: all 600 generated problems have readings that pick out exactly one of the six states. All
+seven Set-up-the-body goals are reachable (swept 38,592 settings: every time, work and switch combination). Rothman
+1991 and Bak 2018 were opened and quote exactly as the brief cites them. No console errors, no sideways scroll at
+390, 768, 844×390, 1024×768 or 1440, light or dark; reduced motion is clean; the kidney earning its place at three
+weeks works well, and the organs are drawn as themselves at the flagship's level.
+
+**Must fix (blocking).**
+1. **On a phone held sideways (844×390) the main control is off the first screen.** The time bar's top is 22 px
+   below the fold, every switch and the cause line are further down, and the one cue on screen reads "Drag the time
+   bar" while pointing at nothing the student can see. The landscape rule in the CSS says so on purpose ("the
+   picture keeps its height and the controls scroll under it"). This fails rule 3 and the standard's own test. I
+   tested scene height caps: the time bar only comes above the fold at a 170 px scene, which guts rule 12's picture
+   and still leaves the switches below. The fix is a landscape layout (picture beside controls), which is the
+   builder's call, not a tweak. The builder's own check reported 844×390 as fine apart from dropped captions.
+2. **Rule 14: in Work the numbers the stage contradicts the question.** The budget problems carry no state, so the
+   picture stays as the student left it. "A liver holds 100 g of glycogen. Glycogenolysis gives out 5 g of glucose
+   an hour" is read beside a liver captioned "48 g glycogen" and "7.4 g/h glucose out". Two numbers for one organ,
+   side by side. Either set the stage from the problem, or neutralise it for this kind.
+3. **The gluconeogenesis shares misread Rothman.** `GSHARE` plants 64 / 82 / 96% as the value *reached at* 22, 36
+   and 54 h. Rothman reports them as the **average across** 0–22, 22–36 and 36–54 h. Weighting the tool's own curve
+   by its own glucose production gives **49% / 73% / 89%** for those windows, every one of them low, the first by 15
+   points (3 SEM). Equivalently, over the first 22 h the model takes **51%** of the glucose it makes out of glycogen
+   where Rothman measured **36%** — about 1.4× too much. That matters, because the brief's claim that "'it lasts
+   about a day' is a result, not a claim" is a result of this: refit so the window averages land on 64/82/96 and the
+   store is still at 16 g at 36 h and 7 g at 54 h, i.e. a day and a half to two days, not 28.6 h. Decide which
+   reading you want and say it; do not keep the measured averages as point values and present the glycogen lifetime
+   as an independent result. (The brief's own excuse, that the windows "sit a few hours later" because the clock
+   runs from the meal, makes the fit worse, not better: 42 / 68 / 86%.)
+
+**Fixed in this review** (text and label only; no answer key changed, the nine tests and the 300-seed validator
+still pass):
+- The student-facing "How the tool decides" said the budget "lands on about 86 g of glucose a day, half of it from
+  the kidney, which is what Owen and colleagues measured". It lands on **81 g** at 49%, and Owen 1969 reports
+  **86 g with 55% liver and 45% kidney**, not half. Both the panel and the "?" table now give the tool's own figure
+  and Owen's separately. Same correction in the "?" simplification note and in the Work-the-numbers solution.
+- The Work-the-numbers "new glucose" solution ended "So 36 g of new glucose a day. Owen measured about 86 g a day",
+  with the student's own correct answer ranging 36–90 g depending on the ketone share. It compared a brain-only
+  figure with Owen's total production, which includes the 45 g the question had just told the student to leave out.
+  Reworded to say why the two differ.
+- The "?" row for Rothman now states that he reports an average per stretch and that this tool runs below it over
+  the first day (must fix 3 remains open: the curve itself is unchanged).
+- The lean-versus-chapter note was incomplete as well as buried: it said only that the tool's ketone bodies "rise
+  earlier". Measured against the chapter's own figure, the tool is **higher** from day 2 to about week 2 (3.0 mM
+  against 1.8 at three days) but **lower** on day 1 (0.30 against 0.67) and after three weeks (6.0 against 6.33), so
+  it is not one shift. The sharpest difference is the crossing with glucose: **day 5.1 here against day 9.7 in the
+  figure**, and the figure's own caption tells students "passes glucose after about ten days". The note now says in
+  bold that every ketone body reading in the tool is a lean adult, gives both crossing days, and tells a student
+  answering on the chapter's figure to read its days. The notes were left alone: they are the course's, not this
+  slug's, and the obesity curve they draw is correctly sourced.
+- On a phone the blood card shortened "Ketone bodies" to "Ketones". The reading shown is β-hydroxybutyrate, which is
+  not a ketone. It now gives the course's own name, at a smaller size so it still fits.
+- The "glucose and ketone bodies both high" goal is reachable in only 22 of 38,592 settings — insulin off **and**
+  the first four hours after the meal — while its hint said only "that takes no insulin at all". The hint now names
+  the meal. (See should fix 1 for why the window is so narrow.)
+
+**Should fix (not blocking).**
+1. With no insulin at all and three days without food, blood glucose reaches only 7.5 mM: the model adds a flat
+   3.5 mM and nothing else, so a fasted body with no insulin never passes 9 mM. The chapter's diabetes topic rests
+   on this switch, and untreated type 1 runs far higher. That is also why the goal above has a 22-setting window.
+2. The kidney is the one organ drawn without a number. At three weeks it makes 40% of the glucose while the liver
+   beside it is captioned "2.2 g/h glucose out", against the brief's "every organ's uptake and output is drawn".
+3. At 844×390 every state chip is 32 px tall, under the 34 px the builder's own check reports meeting.
+4. On a phone in portrait the cause line sits below the fold, and the first-move cue covers the fat organ's
+   readout while it is up.
+
+Rule 10's parts (a) to (d) are all present, and (d)'s claim holds: no other tool opened runs the meal-to-forty-days
+arc with the switches on one picture.
+
+Status: **Built 2026-12-28; reviewed 2026-12-28: BLOCK** (three must fixes above; six items fixed by the reviewer).

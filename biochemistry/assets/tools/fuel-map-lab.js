@@ -539,7 +539,8 @@
       var cw = (w - pad * 2) / 3, i2;
       for(i2 = 0; i2 < 3; i2++){
         var r2 = rows[i2], cx2 = x + pad + cw * (i2 + 0.5);
-        txt(c, cx2, y + h * 0.26, r2[0].replace('Ketone bodies', 'Ketones'), { s: s1 - 0.5, w: 700, halo: false, fg: P.soft });
+        // the reading is β-hydroxybutyrate, which is not a ketone, so the row keeps the course's own name
+        txt(c, cx2, y + h * 0.26, r2[0], { s: r2[0].length > 10 ? s1 - 1.6 : s1 - 0.5, w: 700, halo: false, fg: P.soft });
         txt(c, cx2, y + h * 0.52, r2[1], { s: s2, w: 900, halo: false, fg: r2[2] });
       }
       var by2 = y + h * 0.78, bh2 = Math.max(5, h * 0.09), bw2 = (w - pad * 2) / 2 - 62;
@@ -617,17 +618,17 @@
           ['The brain\u2019s need', '120 g of glucose a day', 'The chapter (Fed, fasted and starved; Ketone bodies)'],
           ['Liver glycogen', '100 g full; 70 g when the meal arrives', 'The chapter (What each tissue does)'],
           ['Ketone bodies in the blood', '0.6 mM at 36 h, 2.2 at 60 h, 3.0 at 72 h, about 5 after a week', 'Lean volunteers, gathered in a 2026 systematic review (PMC13762781): Andriessen 2023, Bak 2018, Solianik 2023, Stec 2023'],
-          ['Gluconeogenesis as a share of the glucose made', '64% in the first day, 82%, then 96%', 'Rothman and colleagues, Science 254:573 (1991), PMID 1948033'],
-          ['Glucose made at 5 to 6 weeks', 'about 86 g a day, half from the kidney', 'Owen and colleagues, J Clin Invest 48:574 (1969), PMID 5773093'],
+          ['Gluconeogenesis as a share of the glucose made', '64% by 22 h, 82% by 36 h, 96% by 54 h', 'Rothman and colleagues, Science 254:573 (1991), PMID 1948033. They report an average across each stretch; this tool reads each figure as the share reached at the end of it, so over the first day it runs below their 64%'],
+          ['Glucose made at 5 to 6 weeks', '81 g a day here, about half from the kidney', 'Owen and colleagues, J Clin Invest 48:574 (1969), PMID 5773093: about 86 g a day, 55% from the liver and 45% from the kidney'],
           ['The brain\u2019s fuel after weeks', 'ketone bodies take most of it', 'Owen and colleagues, J Clin Invest 46:1589 (1967), PMID 6061736'],
           ['A long run', 'muscle glycogen the largest fuel, blood glucose next, fat about a quarter', 'Romijn and colleagues, Am J Physiol 265:E380 (1993), PMID 8214047']
         ], 'Every number on screen is worked out from these') +
         '<h3 class="ls-title-l">Reading the picture</h3><p>Each drawn molecule is one fuel on its way between an organ and the blood: glucose blue, fatty acids gold, ketone bodies orange, lactate green, amino acids purple. How fast they flow follows the rate, but they are not drawn to scale. The bar in the liver and in the muscle is the glycogen left; the bar under the brain is how its energy is split between glucose and ketone bodies.</p>' +
         '<p>The kidney is drawn only once it is making a real share of the glucose, which is what happens in a long fast.</p>' +
         '<h3 class="ls-title-l">What is simplified</h3>' +
-        '<p>One budget holds the whole tool together: the brain\u2019s need and the body\u2019s energy use are fixed, the measured curves give the hormones, the blood levels and the brain\u2019s ketone share, and everything else follows. The glucose made each day comes out at about 86 g at 5 to 6 weeks, which is what Owen and colleagues measured.</p>' +
+        '<p>One budget holds the whole tool together: the brain\u2019s need and the body\u2019s energy use are fixed, the measured curves give the hormones, the blood levels and the brain\u2019s ketone share, and everything else follows. The glucose made each day comes out at 81 g at 5 to 6 weeks, a little under the 86 g Owen and colleagues measured.</p>' +
         '<p>Left out: the gut hormones, cortisol and growth hormone; the glucose-alanine and Cori cycles as separate paths (the lactate that comes back is counted, but not drawn as a cycle); any change in body weight; the amount of protein broken down as a number, which is shown only as a level, because the carbon that comes back as lactate makes a gram figure easy to read wrongly. A sprint is not balanced over its seconds: it is paid for by phosphocreatine and muscle glycogen, and the tool shows that without a sum.</p>' +
-        '<p><b>Where sources disagree.</b> Lean and heavier people ketose at different speeds: at 72 h of fasting β-hydroxybutyrate reached 3.0 mM in lean men and 1.9 mM in men with obesity in the same study (Bak 2018). This tool follows the lean figures, so its ketone bodies rise earlier than the chapter\u2019s figure, which was drawn after the classic measurements in volunteers with obesity.</p>' +
+        '<p><b>This curve and the chapter\u2019s figure are not the same people.</b> Lean and heavier people ketose at different speeds: at 72 h of fasting β-hydroxybutyrate reached 3.0 mM in lean men and 1.9 mM in men with obesity in the same study (Bak 2018). <b>Every ketone body reading in this tool is a lean adult.</b> The chapter\u2019s figure was drawn after the classic measurements in volunteers with obesity, so the two do not line up, and the gap is not one simple shift: from the second day to the second week this tool runs higher (3.0 mM against 1.8 at three days), while in the first day and after about three weeks the two are close. The clearest difference is when ketone bodies pass glucose in the blood: about five days here, about ten days in the chapter\u2019s figure. Neither is wrong; they are different bodies. If you are answering on the chapter\u2019s figure, read its days, not these.</p>' +
         '<p>Switching a hormone or an enzyme off means this body never had it working, so the picture is the whole history, not a change made at that moment. Blood glucose falls in proportion to how far the liver and kidney fall short; the size of that fall is illustrative, the direction and the cause are not. Nothing here is advice about eating, fasting or any illness; diabetes appears only as the chapter teaches it.</p>';
     }
     ref.addEventListener('click', function(e){ if(e.target.closest('[data-how]')){ s.close(); setTimeout(startTour, 280); } });
