@@ -1,0 +1,809 @@
+{
+ "stimuli": {
+  "liquid-properties-s1": {
+   "kind": "quantitative",
+   "title": "Four liquids at 20 °C",
+   "text": "Surface tension is given in millinewtons per meter (mN/m), which is the same as millijoules per square meter. Viscosity is in millipascal seconds (mPa·s).",
+   "source": "Handbook values, rounded",
+   "table": {
+    "caption": "Properties of four liquids",
+    "cols": [
+     "Liquid",
+     "Surface tension (mN/m)",
+     "Viscosity (mPa·s)"
+    ],
+    "rows": [
+     [
+      "Ethanol, C<sub>2</sub>H<sub>5</sub>OH",
+      "22.3",
+      "1.20"
+     ],
+     [
+      "Water",
+      "72.8",
+      "1.00"
+     ],
+     [
+      "Glycerol, HOCH<sub>2</sub>CH(OH)CH<sub>2</sub>OH",
+      "63.0",
+      "1410"
+     ],
+     [
+      "Mercury",
+      "486",
+      "1.55"
+     ]
+    ]
+   }
+  },
+  "liquid-properties-s2": {
+   "kind": "quantitative",
+   "title": "Water gets warmer",
+   "text": "The same two properties of water at four temperatures.",
+   "source": "Standard tables for water, rounded",
+   "table": {
+    "caption": "Water from freezing to boiling",
+    "cols": [
+     "Temperature (°C)",
+     "Surface tension (mN/m)",
+     "Viscosity (mPa·s)"
+    ],
+    "rows": [
+     [
+      "0",
+      "75.6",
+      "1.79"
+     ],
+     [
+      "25",
+      "72.0",
+      "0.890"
+     ],
+     [
+      "50",
+      "67.9",
+      "0.547"
+     ],
+     [
+      "100",
+      "58.9",
+      "0.282"
+     ]
+    ]
+   }
+  },
+  "liquid-properties-s3": {
+   "kind": "quantitative",
+   "title": "Longer chains flow more slowly",
+   "text": "These molecules are straight chains of carbon with hydrogen, like the ones in gasoline, diesel and motor oil. All are nonpolar.",
+   "source": "Handbook values, rounded",
+   "table": {
+    "caption": "Viscosity and chain length",
+    "cols": [
+     "Molecule",
+     "Carbon atoms",
+     "Viscosity at about 25 °C (mPa·s)"
+    ],
+    "rows": [
+     [
+      "Hexane, C<sub>6</sub>H<sub>14</sub>",
+      "6",
+      "0.30"
+     ],
+     [
+      "Octane, C<sub>8</sub>H<sub>18</sub>",
+      "8",
+      "0.51"
+     ],
+     [
+      "Decane, C<sub>10</sub>H<sub>22</sub>",
+      "10",
+      "0.85"
+     ],
+     [
+      "Dodecane, C<sub>12</sub>H<sub>26</sub>",
+      "12",
+      "1.36"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-liquid-properties-1",
+   "unit": "liquids-solids",
+   "topic": "liquid-properties",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as large is the surface tension of mercury as that of water?",
+   "stimulus": "liquid-properties-s1",
+   "why": {
+    "correct": "$\\frac{486}{72.8} = 6.68$. Mercury atoms are held together by the strong attraction between metal atoms, which is much stronger than hydrogen bonding."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      486,
+      72.8
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1.55,
+        1.0
+       ]
+      },
+      "why": "That compares the viscosities. Use the first column of numbers."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-liquid-properties-2",
+   "unit": "liquids-solids",
+   "topic": "liquid-properties",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Glycerol and water both form hydrogen bonds. Why is glycerol about 1400 times as viscous?",
+   "stimulus": "liquid-properties-s1",
+   "options": [
+    "Its larger molecules have three O–H groups each and hold several neighbors",
+    "Its molecules have a lower surface tension, and liquids with a low value flow slowly",
+    "Its molecules are joined by covalent bonds into long chains when the liquid is at rest",
+    "Its molecules carry a full electric charge at each end, which locks them into place"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Flow means sliding past neighbors. More hydrogen bonds for each molecule, more resistance.",
+    "options": [
+     "Right: each molecule has to break many attractions to move past the others.",
+     "Ethanol has a low surface tension and flows easily.",
+     "They are separate molecules, held by hydrogen bonds.",
+     "Glycerol is not ionic. It has partial charges."
+    ]
+   }
+  },
+  {
+   "id": "gch-liquid-properties-3",
+   "unit": "liquids-solids",
+   "topic": "liquid-properties",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student says: \"The higher the surface tension, the higher the viscosity.\" Which pair in the table proves that this is not a rule?",
+   "stimulus": "liquid-properties-s1",
+   "options": [
+    "Water and glycerol",
+    "Ethanol and glycerol",
+    "Ethanol and mercury",
+    "Water and mercury"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Both properties depend on attractions, but viscosity also depends on the size and shape of the molecules.",
+    "options": [
+     "Right: water has the higher surface tension and the far lower viscosity.",
+     "Glycerol is higher in both, which fits the claim.",
+     "Mercury is higher in both, which fits the claim.",
+     "Mercury is higher in both, which fits the claim."
+    ]
+   }
+  },
+  {
+   "id": "gch-liquid-properties-4",
+   "unit": "liquids-solids",
+   "topic": "liquid-properties",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent does the viscosity of water fall from 0 °C to 50 °C?",
+   "stimulus": "liquid-properties-s2",
+   "why": {
+    "correct": "$\\frac{1.79 - 0.547}{1.79} \\times 100 = 69.4\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          1.79,
+          0.547
+         ]
+        },
+        1.79
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          0.547,
+          1.79
+         ]
+        }
+       ]
+      },
+      "why": "That is the percent that is left. Subtract it from 100."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            1.79,
+            0.547
+           ]
+          },
+          0.547
+         ]
+        }
+       ]
+      },
+      "why": "Divide by the starting value, 1.79."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-liquid-properties-5",
+   "unit": "liquids-solids",
+   "topic": "liquid-properties",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why do both values fall as water warms up?",
+   "stimulus": "liquid-properties-s2",
+   "options": [
+    "Molecules lose their polarity as they are heated and stop forming hydrogen bonds",
+    "Molecules break up into hydrogen and oxygen gas as the water gets warmer",
+    "Faster molecules overcome the pull of their neighbors more easily",
+    "Molecules get closer together, so there is less room for the forces between them"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "More kinetic energy against the same attractions.",
+    "options": [
+     "The molecule keeps its shape and its dipole. Fewer hydrogen bonds hold at any moment.",
+     "That takes far more energy than heating to 100 °C.",
+     "Right: the attractions themselves are the same kind as before.",
+     "Water expands when it is heated above 4 °C."
+    ]
+   }
+  },
+  {
+   "id": "gch-liquid-properties-6",
+   "unit": "liquids-solids",
+   "topic": "liquid-properties",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Spraying 1.00 L of water at 25 °C into fine mist makes about 600 m² of new surface. How much energy, in J, does the new surface take? (72.0 mN/m = 0.0720 J/m²)",
+   "stimulus": "liquid-properties-s2",
+   "why": {
+    "correct": "$600\\ \\text{m}^2 \\times 0.0720\\ \\text{J/m}^2 = 43.2\\ \\text{J}$. That is little: warming the same water by 1 °C takes about 4200 J."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      600,
+      0.072
+     ]
+    },
+    "prob": false,
+    "unit": "J",
+    "rel": 0.02,
+    "units": [
+     "joules"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        600,
+        72
+       ]
+      },
+      "why": "72.0 mN/m is 0.0720 J/m². Mind the prefix milli."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        600,
+        0.072
+       ]
+      },
+      "why": "Energy is surface tension times area."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-liquid-properties-7",
+   "unit": "liquids-solids",
+   "topic": "liquid-properties",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which force explains the trend?",
+   "stimulus": "liquid-properties-s3",
+   "options": [
+    "Hydrogen bonding, which grows with the number of H atoms",
+    "Dipole-dipole attraction, which grows with the size of the molecule",
+    "Ion-dipole attraction, which grows with the number of electrons",
+    "London dispersion, which grows with the length of the chain"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Long chains also get tangled, which slows the flow further.",
+    "options": [
+     "The H atoms are bonded to C, so there are no hydrogen bonds.",
+     "These molecules have almost no dipole moment.",
+     "There are no ions here.",
+     "Right: longer chains have more electrons and more contact."
+    ]
+   }
+  },
+  {
+   "id": "gch-liquid-properties-8",
+   "unit": "liquids-solids",
+   "topic": "liquid-properties",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "By what factor does the viscosity grow, on average, for each step of two carbon atoms? (Three steps lead from 0.30 to 1.36, so take the cube root of the total factor.)",
+   "stimulus": "liquid-properties-s3",
+   "why": {
+    "correct": "Total factor: $\\frac{1.36}{0.30} = 4.53$. The cube root of 4.53 is 1.65. Each step multiplies the viscosity by about 1.65."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1.36,
+        0.3
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        1,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1.36,
+          0.3
+         ]
+        },
+        3
+       ]
+      },
+      "why": "Equal steps multiply. Take the cube root, do not divide by 3."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1.36,
+        0.3
+       ]
+      },
+      "why": "That is the factor for all three steps together."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-liquid-properties-9",
+   "unit": "liquids-solids",
+   "topic": "liquid-properties",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "If the pattern continues, what viscosity do you expect for the chain with 14 carbon atoms, C<sub>14</sub>H<sub>30</sub>?",
+   "stimulus": "liquid-properties-s3",
+   "options": [
+    "About 2.2 mPa·s",
+    "About 1.5 mPa·s",
+    "About 1.9 mPa·s",
+    "About 6.2 mPa·s"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Each step multiplies, so the differences get larger.",
+    "options": [
+     "Right: 1.36 × 1.65 = 2.2. (Measured: about 2.1.)",
+     "That adds about 0.1, but the steps have been growing: 0.21, 0.34, 0.51.",
+     "That repeats the last step, 0.51. The steps themselves grow.",
+     "That applies the factor for three steps, 4.5, once more."
+    ]
+   }
+  },
+  {
+   "id": "gch-liquid-properties-10",
+   "unit": "liquids-solids",
+   "topic": "liquid-properties",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why does a molecule at the surface feel a net pull into the liquid?",
+   "options": [
+    "It is heavier than the molecules below it",
+    "It has neighbors beside and below it, but hardly any above",
+    "It has a stronger dipole than the molecules inside",
+    "It is pushed down by the pressure of the air above"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Because of this pull a liquid takes the shape with the least surface. A drop is round.",
+    "options": [
+     "All the molecules are alike.",
+     "Right: the sideways pulls cancel and the downward pulls do not.",
+     "The molecule is the same wherever it sits.",
+     "Drops keep their round shape in a vacuum chamber too."
+    ]
+   }
+  },
+  {
+   "id": "gch-liquid-properties-11",
+   "unit": "liquids-solids",
+   "topic": "liquid-properties",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which changes make water rise higher in a tube? Select all that apply.",
+   "options": [
+    "A wider glass tube",
+    "Colder water in the same tube",
+    "A narrower glass tube",
+    "A tube of wax in place of glass",
+    "A drop of dish soap in the water"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Strong attraction to the wall, high surface tension and a small radius help.",
+    "options": [
+     "Not right: the same pull has to lift more water.",
+     "Right: the surface tension is a little higher.",
+     "Right: the height grows as the radius shrinks.",
+     "Not right: water is not drawn to wax, so it does not climb.",
+     "Not right: soap lowers the surface tension."
+    ]
+   }
+  },
+  {
+   "id": "gch-liquid-properties-12",
+   "unit": "liquids-solids",
+   "topic": "liquid-properties",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Mercury in a glass tube curves down at the wall. What does this show? Select all that apply.",
+   "options": [
+    "Mercury atoms attract the glass more than they attract each other",
+    "Mercury has a higher viscosity than water, so it stays down",
+    "Mercury has a lower surface tension than water has",
+    "Mercury atoms attract each other more than they attract the glass"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Read the bottom of the curve for water, and the top for mercury.",
+    "options": [
+     "Not right: then the surface would curve up, as water does.",
+     "Not right: viscosity affects how fast a liquid moves, not where it ends up.",
+     "Not right: it is almost seven times as high.",
+     "Right: cohesive forces win."
+    ]
+   }
+  },
+  {
+   "id": "gch-liquid-properties-13",
+   "unit": "liquids-solids",
+   "topic": "liquid-properties",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The height a liquid climbs in a tube grows with surface tension divided by density. Ethanol has 22.3 mN/m and 0.789 g/mL, water 72.8 mN/m and 0.998 g/mL. In the same clean glass tube water climbs 40.0 mm. How far does ethanol climb, in mm? (Both wet the glass completely.)",
+   "why": {
+    "correct": "Ratio: $\\frac{22.3 / 0.789}{72.8 / 0.998} = \\frac{28.3}{72.9} = 0.387$. $0.387 \\times 40.0 = 15.5\\ \\text{mm}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      40,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          22.3,
+          0.789
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          72.8,
+          0.998
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        40,
+        {
+         "fn": "div",
+         "args": [
+          22.3,
+          72.8
+         ]
+        }
+       ]
+      },
+      "why": "Ethanol is also less dense, so it climbs a little higher than that."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        40,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            22.3,
+            0.789
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            72.8,
+            0.998
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Density is in the denominator. A lighter liquid climbs higher."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-liquid-properties-14",
+   "unit": "liquids-solids",
+   "topic": "liquid-properties",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Ethanol has one O–H group (1.20 mPa·s) and glycerol has three (1410 mPa·s). What viscosity is most likely for ethylene glycol, HOCH<sub>2</sub>CH<sub>2</sub>OH?",
+   "options": [
+    "About 0.5 mPa·s",
+    "About 20 mPa·s",
+    "About 1.3 mPa·s",
+    "About 5000 mPa·s"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "More O–H groups for each molecule, slower flow.",
+    "options": [
+     "A second O–H group adds hydrogen bonds, so the value has to be higher than for ethanol.",
+     "Right: two O–H groups put it between the other two.",
+     "That is almost the value for ethanol. The second O–H group makes a large difference.",
+     "That is higher than glycerol, which has more O–H groups."
+    ]
+   }
+  },
+  {
+   "id": "gch-liquid-properties-15",
+   "unit": "liquids-solids",
+   "topic": "liquid-properties",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Rain forms round beads on a waxed car, but spreads out on clean glass. What is the difference?",
+   "options": [
+    "Water has a lower surface tension on wax than it has on clean glass",
+    "Water is drawn to itself more than to wax, but more to glass than to itself",
+    "Water reacts with wax and forms a new substance that rolls up into beads",
+    "Water forms hydrogen bonds with wax, and these pull it up into a round bead"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare adhesive with cohesive forces.",
+    "options": [
+     "The surface tension of water against air is the same. The attraction to the solid differs.",
+     "Right: wax is nonpolar, and glass has O–H groups.",
+     "No reaction takes place. The beads are water.",
+     "Wax has no N–H, O–H or F–H groups and hardly attracts water."
+    ]
+   }
+  },
+  {
+   "id": "gch-liquid-properties-16",
+   "unit": "liquids-solids",
+   "topic": "liquid-properties",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Water climbs in a clean glass tube to the height $h = \\frac{2\\gamma}{\\rho g r}$. In a tree the water vessels can have a radius of 2.0 × 10<sup>−5</sup> m. Write the setup for the height in meters, with γ = 0.0728 N/m, ρ = 998 kg/m³ and <i>g</i> = 9.80 m/s². Then give the number.",
+   "why": {
+    "correct": "$h = \\frac{2 \\times 0.0728}{998 \\times 9.80 \\times 2.0 \\times 10^{-5}} = 0.74\\ \\text{m}$. So capillary action alone cannot lift water to the top of a tall tree. Evaporation from the leaves does the rest."
+   },
+   "setup": {
+    "answer": "2 * 0.0728 / (998 * 9.80 * 2.0*10^-5)",
+    "mistakes": [
+     {
+      "expr": "0.0728 / (998 * 9.80 * 2.0*10^-5)",
+      "why": "The formula has a factor of 2 on top."
+     },
+     {
+      "expr": "2 * 0.0728 * 2.0*10^-5 / (998 * 9.80)",
+      "why": "The radius goes in the denominator: a narrower tube lifts water higher."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         2,
+         0.0728
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         998,
+         9.8,
+         2e-05
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "m",
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "gch-liquid-properties-17",
+   "unit": "liquids-solids",
+   "topic": "liquid-properties",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "A paper towel soaks up spilled water. Complete the explanation.",
+   "why": {
+    "correct": "Oil also soaks in, because it is drawn to the fibers by dispersion."
+   },
+   "specific": {
+    "frame": "Water is drawn to the O–H groups of the paper by ___. This ___ force pulls the edge of the water along the fibers, and ___ pulls the rest of the water after it.",
+    "slots": {
+     "a": {
+      "label": "Force",
+      "options": [
+       "hydrogen bonds",
+       "dispersion alone"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Paper is made of cellulose, which has many O–H groups."
+      }
+     },
+     "b": {
+      "label": "Name",
+      "options": [
+       "adhesive",
+       "cohesive"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Cohesive forces act within the water. Here water meets another substance."
+      }
+     },
+     "c": {
+      "label": "What follows",
+      "options": [
+       "cohesion",
+       "gravity"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The water can climb upward, against gravity."
+      }
+     }
+    },
+    "model": "Water is drawn to the O–H groups of the paper by hydrogen bonds. This adhesive force pulls the edge of the water along the fibers, and cohesion pulls the rest of the water after it."
+   }
+  }
+ ]
+}
