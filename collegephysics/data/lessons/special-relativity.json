@@ -1,0 +1,67 @@
+{
+ "topic": "special-relativity",
+ "hook": "Particles called muons rain down on you right now. They are made about 15 km up and they fall apart in millionths of a second. Even near the speed of light, hardly any should reach the ground. Yet about one crosses your hand each second. Their clocks run slow.",
+ "prereq": [
+  {
+   "q": "You walk forward at 1.5 m/s in a train that moves at 20 m/s. How fast do you move over the ground?",
+   "options": [
+    "21.5 m/s",
+    "20 m/s",
+    "18.5 m/s"
+   ],
+   "correct": 0,
+   "why": "Velocities in different reference frames add. This topic shows where that rule stops working.",
+   "review": "relative-velocity"
+  },
+  {
+   "q": "A right triangle has short sides of 3 m and 4 m. How long is the third side?",
+   "options": [
+    "5 m",
+    "7 m",
+    "25 m"
+   ],
+   "correct": 0,
+   "why": "√(3² + 4²) = 5. The light clock uses this same triangle.",
+   "review": "vectors-components"
+  }
+ ],
+ "figure": {
+  "figure": "special-relativity-light-clock",
+  "caption": "The same clock, seen at rest and in motion at 0.60<i>c</i>. Drawn to scale."
+ },
+ "chain": [
+  {
+   "cause": "Light has the same speed for every observer",
+   "effect": "light in a moving clock cannot go faster to make up for its longer path"
+  },
+  {
+   "cause": "Its path is longer and its speed is the same",
+   "effect": "one tick takes longer: the moving clock runs slow by γ"
+  },
+  {
+   "cause": "The traveler ages less but agrees on the relative speed",
+   "effect": "the traveler must find the distance shorter by the same γ"
+  }
+ ],
+ "ideas": [
+  "<b>Two postulates:</b> the laws of physics are the same in all frames that move at constant velocity, and light has the same speed in all of them.",
+  "<b>Lorentz factor:</b> $\\gamma = \\frac{1}{\\sqrt{1 - v^2/c^2}}$. It is never below 1.",
+  "<b>Moving clocks run slow:</b> $\\Delta t = \\gamma \\Delta t_0$. The proper time Δ<i>t</i><sub>0</sub> belongs to the clock that is at both events.",
+  "<b>Moving objects are short:</b> $L = \\frac{L_0}{\\gamma}$, along the motion and in no other direction."
+ ],
+ "misconception": {
+  "wrong": "Time dilation is an illusion: the moving clock just looks slow because its light takes time to arrive.",
+  "right": "The slowing is what remains after you allow for the travel time of light. Muons that move fast really do live longer, and clocks flown around the world came back with a different time."
+ },
+ "check": [
+  "cph-special-relativity-1",
+  "cph-special-relativity-2",
+  "cph-special-relativity-4",
+  "cph-special-relativity-5",
+  "cph-special-relativity-10",
+  "cph-special-relativity-11",
+  "cph-special-relativity-15",
+  "cph-special-relativity-17"
+ ],
+ "summary": "Light moves at the same speed for everyone. For that to hold, moving clocks must run slow and moving objects must be short along their motion, both by the Lorentz factor. At everyday speeds the factor is so close to 1 that nobody notices. Near the speed of light it decides how far a particle gets."
+}
