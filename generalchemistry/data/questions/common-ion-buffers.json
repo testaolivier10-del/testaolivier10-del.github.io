@@ -1,0 +1,728 @@
+{
+ "stimuli": {
+  "common-ion-buffers-s1": {
+   "kind": "quantitative",
+   "title": "An etching bath",
+   "text": "A glass studio etches patterns with hydrofluoric acid, HF (<i>K</i><sub>a</sub> = 6.4 × 10<sup>−4</sup>). Sodium fluoride is dissolved in two of three baths. All three are at 25 °C.",
+   "invented": true,
+   "table": {
+    "caption": "Three etching baths (invented data for practice)",
+    "cols": [
+     "Bath",
+     "HF (M)",
+     "NaF (M)"
+    ],
+    "rows": [
+     [
+      "1",
+      "0.10",
+      "0"
+     ],
+     [
+      "2",
+      "0.10",
+      "0.10"
+     ],
+     [
+      "3",
+      "0.10",
+      "0.40"
+     ]
+    ]
+   }
+  },
+  "common-ion-buffers-s2": {
+   "kind": "visual",
+   "title": "Four mixtures as particles",
+   "text": "Each box shows the same small volume. HA is a weak acid with p<i>K</i><sub>a</sub> 4.9. Water, H<sub>3</sub>O<sup>+</sup> and the ions that balance the charge are not drawn.",
+   "invented": true,
+   "figure": "common-ion-buffers-boxes"
+  },
+  "common-ion-buffers-s3": {
+   "kind": "quantitative",
+   "title": "Mixing up buffers",
+   "text": "Each mixture is made in 1.0 L of water at 25 °C.",
+   "invented": true,
+   "table": {
+    "caption": "Five mixtures (invented data for practice)",
+    "cols": [
+     "Mixture",
+     "First substance",
+     "Second substance"
+    ],
+    "rows": [
+     [
+      "1",
+      "0.10 mol HNO<sub>2</sub>",
+      "0.10 mol KNO<sub>2</sub>"
+     ],
+     [
+      "2",
+      "0.10 mol HNO<sub>3</sub>",
+      "0.10 mol KNO<sub>3</sub>"
+     ],
+     [
+      "3",
+      "0.20 mol pyridine",
+      "0.10 mol HCl"
+     ],
+     [
+      "4",
+      "0.10 mol benzoic acid",
+      "0.10 mol NaOH"
+     ],
+     [
+      "5",
+      "0.10 mol NH<sub>4</sub>Cl",
+      "0.10 mol HCl"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-common-ion-buffers-1",
+   "unit": "buffers-solubility",
+   "topic": "common-ion-buffers",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "Why does adding NaF raise the pH of the bath?",
+   "stimulus": "common-ion-buffers-s1",
+   "options": [
+    "F<sup>−</sup> pushes the ionization of HF back",
+    "Na<sup>+</sup> takes the place of H<sub>3</sub>O<sup>+</sup> in the bath",
+    "NaF makes the <i>K</i><sub>a</sub> of HF smaller",
+    "NaF is a strong base, like NaOH"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "HF + H<sub>2</sub>O ⇌ H<sub>3</sub>O<sup>+</sup> + F<sup>−</sup>. F<sup>−</sup> is common to the acid and to the salt.",
+    "options": [
+     "Right: the extra product makes H<sub>3</sub>O<sup>+</sup> join with F<sup>−</sup> until <i>K</i><sub>a</sub> is satisfied again.",
+     "Na<sup>+</sup> takes no part in the equilibrium.",
+     "<i>K</i><sub>a</sub> is constant at 25 °C. The concentrations change.",
+     "It is a salt with the weak base F<sup>−</sup>."
+    ]
+   }
+  },
+  {
+   "id": "gch-common-ion-buffers-2",
+   "unit": "buffers-solubility",
+   "topic": "common-ion-buffers",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is [H<sub>3</sub>O<sup>+</sup>], in M, in bath 3?",
+   "stimulus": "common-ion-buffers-s1",
+   "why": {
+    "correct": "$[H_3O^+] = K_a \\times \\frac{[HF]}{[F^-]} = 6.4 \\times 10^{-4} \\times \\frac{0.10}{0.40} = 1.6 \\times 10^{-4}\\ \\text{M}$. It is tiny next to 0.10, so the starting amounts can be used."
+   },
+   "numeric": {
+    "from": {
+     "fn": "quad",
+     "args": [
+      1,
+      {
+       "fn": "add",
+       "args": [
+        0.4,
+        0.00064
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        -1,
+        0.00064,
+        0.1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "acidH",
+       "args": [
+        0.1,
+        0.00064
+       ]
+      },
+      "why": "That is bath 1, with no NaF. Start the ICE table with 0.40 M F<sup>−</sup>."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.00064,
+        4
+       ]
+      },
+      "why": "The ratio is upside down. More F<sup>−</sup> means less H<sub>3</sub>O<sup>+</sup>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-common-ion-buffers-3",
+   "unit": "buffers-solubility",
+   "topic": "common-ion-buffers",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "By what factor is the percent ionization of HF smaller in bath 2 than in bath 1? In bath 1, 7.7% of the HF is ionized.",
+   "stimulus": "common-ion-buffers-s1",
+   "why": {
+    "correct": "In bath 2, $[H_3O^+] = 6.4 \\times 10^{-4} \\times \\frac{0.10}{0.10} = 6.4 \\times 10^{-4}\\ \\text{M}$, which is 0.64% of 0.10 M. $\\frac{7.7}{0.64} = 12$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "acidH",
+       "args": [
+        0.1,
+        0.00064
+       ]
+      },
+      {
+       "fn": "quad",
+       "args": [
+        1,
+        {
+         "fn": "add",
+         "args": [
+          0.1,
+          0.00064
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          -1,
+          0.00064,
+          0.1
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "rel": 0.05,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "The amount of fluoride compound doubled, but the share that ionizes does not simply halve. Work out [H<sub>3</sub>O<sup>+</sup>] in both baths."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-common-ion-buffers-4",
+   "unit": "buffers-solubility",
+   "topic": "common-ion-buffers",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which bath has a pH equal to the p<i>K</i><sub>a</sub> of HF?",
+   "stimulus": "common-ion-buffers-s1",
+   "options": [
+    "Bath 1",
+    "Bath 3",
+    "Neither, because p<i>K</i><sub>a</sub> belongs to pure water",
+    "Bath 2"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "When [HA] = [A<sup>−</sup>], pH = p<i>K</i><sub>a</sub>.",
+    "options": [
+     "Its pH is 2.11, well below the p<i>K</i><sub>a</sub> of 3.19.",
+     "It has four times as much F<sup>−</sup> as HF, so the pH lies above the p<i>K</i><sub>a</sub>.",
+     "p<i>K</i><sub>a</sub> belongs to the acid. The pH can be equal to it.",
+     "Right: equal amounts of HF and F<sup>−</sup> cancel in <i>K</i><sub>a</sub> and leave [H<sub>3</sub>O<sup>+</sup>] = <i>K</i><sub>a</sub>."
+    ]
+   }
+  },
+  {
+   "id": "gch-common-ion-buffers-5",
+   "unit": "buffers-solubility",
+   "topic": "common-ion-buffers",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which box is not a buffer?",
+   "stimulus": "common-ion-buffers-s2",
+   "options": [
+    "P",
+    "Q",
+    "R",
+    "S"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A buffer needs both members of the pair.",
+    "options": [
+     "It has equal amounts of both, the best kind of buffer.",
+     "Right: it has no A<sup>−</sup> to speak of, so nothing there can use up added acid.",
+     "It is uneven, but it has some of each.",
+     "It has little of each, so it is a weak buffer, but it is one."
+    ]
+   }
+  },
+  {
+   "id": "gch-common-ion-buffers-6",
+   "unit": "buffers-solubility",
+   "topic": "common-ion-buffers",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two boxes have the same pH. Which are they?",
+   "stimulus": "common-ion-buffers-s2",
+   "options": [
+    "P and Q",
+    "P and S",
+    "Q and R",
+    "R and S"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "$[H_3O^+] = K_a \\times \\frac{[HA]}{[A^-]}$. Only the ratio counts.",
+    "options": [
+     "Q has no A<sup>−</sup> worth counting, so it is much more acidic.",
+     "Right: the ratio of HA to A<sup>−</sup> is 1 to 1 in both, and the ratio sets the pH.",
+     "Q has the lowest pH of the four and R the highest.",
+     "R has four A<sup>−</sup> for each HA. S has one for one."
+    ]
+   }
+  },
+  {
+   "id": "gch-common-ion-buffers-7",
+   "unit": "buffers-solubility",
+   "topic": "common-ion-buffers",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Four H<sub>3</sub>O<sup>+</sup> ions are added to box P. What does the box hold after the reaction?",
+   "stimulus": "common-ion-buffers-s2",
+   "options": [
+    "5 HA, 5 A<sup>−</sup> and 4 H<sub>3</sub>O<sup>+</sup>",
+    "1 HA and 9 A<sup>−</sup>",
+    "9 HA and 1 A<sup>−</sup>",
+    "9 HA and 5 A<sup>−</sup>"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The total of HA and A<sup>−</sup> stays at 10. Acid moves particles from one side to the other.",
+    "options": [
+     "That would mean no reaction. A<sup>−</sup> takes the protons.",
+     "That is what four OH<sup>−</sup> would do.",
+     "Right: each H<sub>3</sub>O<sup>+</sup> turns one A<sup>−</sup> into HA.",
+     "The new HA is made from A<sup>−</sup>, so A<sup>−</sup> has to go down."
+    ]
+   }
+  },
+  {
+   "id": "gch-common-ion-buffers-8",
+   "unit": "buffers-solubility",
+   "topic": "common-ion-buffers",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which box can take the most OH<sup>−</sup> and still be a buffer?",
+   "stimulus": "common-ion-buffers-s2",
+   "options": [
+    "R",
+    "P",
+    "S",
+    "R and S equally, and more than P"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Against base, count HA. Against acid, count A<sup>−</sup>.",
+    "options": [
+     "It has only 2 HA. It is good against acid and poor against base.",
+     "Right: it has the most HA of the three buffers, and HA is what uses up OH<sup>−</sup>.",
+     "It has only 2 HA as well.",
+     "They tie with each other, but P has more HA than either."
+    ]
+   }
+  },
+  {
+   "id": "gch-common-ion-buffers-9",
+   "unit": "buffers-solubility",
+   "topic": "common-ion-buffers",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which mixtures are buffers? Select all that apply.",
+   "stimulus": "common-ion-buffers-s3",
+   "options": [
+    "Mixture 1",
+    "Mixture 4",
+    "Mixture 2",
+    "Mixture 5",
+    "Mixture 3"
+   ],
+   "correct": [
+    0,
+    4
+   ],
+   "why": {
+    "correct": "Let the strong acid or base react first. Then see what is left.",
+    "options": [
+     "Right: it holds a weak acid and its conjugate base, NO<sub>2</sub><sup>−</sup>.",
+     "Not right: the NaOH turns all of the acid into benzoate. No acid is left.",
+     "Not right: HNO<sub>3</sub> is strong, and NO<sub>3</sub><sup>−</sup> does not take protons.",
+     "Not right: both substances are acids. Nothing here takes up more H<sub>3</sub>O<sup>+</sup>.",
+     "Right: HCl turns half of the pyridine into its conjugate acid, so both are there."
+    ]
+   }
+  },
+  {
+   "id": "gch-common-ion-buffers-10",
+   "unit": "buffers-solubility",
+   "topic": "common-ion-buffers",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the pH of mixture 3? The conjugate acid of pyridine has p<i>K</i><sub>a</sub> = 5.23.",
+   "stimulus": "common-ion-buffers-s3",
+   "why": {
+    "correct": "0.10 mol of HCl reacts with 0.10 mol of the 0.20 mol of pyridine. That leaves 0.10 mol of pyridine and makes 0.10 mol of its conjugate acid. Equal amounts mean pH = p<i>K</i><sub>a</sub> = 5.23."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ph",
+     "args": [
+      {
+       "fn": "hFromPh",
+       "args": [
+        5.23
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 1.0,
+      "why": "That is 0.10 M HCl on its own. The pyridine has taken all of those protons."
+     },
+     {
+      "value": 8.77,
+      "why": "That is p<i>K</i><sub>b</sub> of pyridine. The pH equals the p<i>K</i><sub>a</sub> of its conjugate acid."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-common-ion-buffers-11",
+   "unit": "buffers-solubility",
+   "topic": "common-ion-buffers",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How could you turn mixture 4 into a buffer with a pH near 4.2, the p<i>K</i><sub>a</sub> of benzoic acid?",
+   "stimulus": "common-ion-buffers-s3",
+   "options": [
+    "Add 0.10 mol of sodium benzoate",
+    "Add 0.10 mol of NaOH",
+    "Add 0.10 mol of HCl",
+    "Add 0.10 mol of benzoic acid"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The mixture holds 0.10 mol of benzoate. It lacks an equal amount of the acid.",
+    "options": [
+     "That adds more of the base. There would still be no weak acid.",
+     "That leaves a strong base in excess.",
+     "That turns all of the benzoate back into the acid. 0.050 mol would work.",
+     "Right: then 0.10 mol of acid and 0.10 mol of benzoate are present."
+    ]
+   }
+  },
+  {
+   "id": "gch-common-ion-buffers-12",
+   "unit": "buffers-solubility",
+   "topic": "common-ion-buffers",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a buffer need to contain?",
+   "options": [
+    "A weak acid and its conjugate base",
+    "A strong acid and a strong base",
+    "A weak acid and a strong acid",
+    "A salt of a strong acid and a strong base"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The two have to be a pair, so that each turns into the other.",
+    "options": [
+     "Right: one uses up added base, the other uses up added acid.",
+     "They would neutralize each other.",
+     "Neither of them can take up added H<sub>3</sub>O<sup>+</sup>.",
+     "Such ions do not react with acid or base."
+    ]
+   }
+  },
+  {
+   "id": "gch-common-ion-buffers-13",
+   "unit": "buffers-solubility",
+   "topic": "common-ion-buffers",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "A buffer is made from HPO<sub>4</sub><sup>2−</sup> and H<sub>2</sub>PO<sub>4</sub><sup>−</sup>. Which reaction uses up added OH<sup>−</sup>?",
+   "options": [
+    "HPO<sub>4</sub><sup>2−</sup> + OH<sup>−</sup> → H<sub>2</sub>PO<sub>4</sub><sup>−</sup> + O<sup>2−</sup>",
+    "HPO<sub>4</sub><sup>2−</sup> + H<sub>3</sub>O<sup>+</sup> → H<sub>2</sub>PO<sub>4</sub><sup>−</sup> + H<sub>2</sub>O",
+    "H<sub>2</sub>PO<sub>4</sub><sup>−</sup> + OH<sup>−</sup> → H<sub>3</sub>PO<sub>4</sub> + O<sup>2−</sup>",
+    "H<sub>2</sub>PO<sub>4</sub><sup>−</sup> + OH<sup>−</sup> → HPO<sub>4</sub><sup>2−</sup> + H<sub>2</sub>O"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Base is met by the acid half. A full arrow is right: the reaction goes nearly to the end.",
+    "options": [
+     "Hydroxide takes protons in this reaction. It does not give one.",
+     "That is how the buffer deals with added acid.",
+     "H<sub>2</sub>PO<sub>4</sub><sup>−</sup> has to lose a proton here, not gain one.",
+     "Right: the acid of the pair gives its proton to hydroxide."
+    ]
+   }
+  },
+  {
+   "id": "gch-common-ion-buffers-14",
+   "unit": "buffers-solubility",
+   "topic": "common-ion-buffers",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A 1.0 L buffer holds 0.150 mol of HNO<sub>2</sub> (<i>K</i><sub>a</sub> = 4.6 × 10<sup>−4</sup>) and 0.200 mol of NO<sub>2</sub><sup>−</sup>. You add 0.050 mol of HCl. What is [H<sub>3</sub>O<sup>+</sup>] then, in M?",
+   "why": {
+    "correct": "HCl turns 0.050 mol of NO<sub>2</sub><sup>−</sup> into HNO<sub>2</sub>: now 0.200 mol of HNO<sub>2</sub> and 0.150 mol of NO<sub>2</sub><sup>−</sup>. $4.6 \\times 10^{-4} \\times \\frac{0.200}{0.150} = 6.1 \\times 10^{-4}\\ \\text{M}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.00046,
+      {
+       "fn": "div",
+       "args": [
+        0.2,
+        0.15
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.00046,
+        {
+         "fn": "div",
+         "args": [
+          0.15,
+          0.2
+         ]
+        }
+       ]
+      },
+      "why": "That is the value before the HCl was added."
+     },
+     {
+      "value": 0.05,
+      "why": "The added H<sub>3</sub>O<sup>+</sup> is used up by NO<sub>2</sub><sup>−</sup>. It does not stay free."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-common-ion-buffers-15",
+   "unit": "buffers-solubility",
+   "topic": "common-ion-buffers",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A solution is 0.30 M in methylamine (<i>K</i><sub>b</sub> = 4.4 × 10<sup>−4</sup>) and 0.20 M in methylammonium chloride. Write the setup for [OH<sup>−</sup>]. Then give the value in M.",
+   "why": {
+    "correct": "From $K_b = \\frac{[CH_3NH_3^+][OH^-]}{[CH_3NH_2]}$, $[OH^-] = 4.4 \\times 10^{-4} \\times \\frac{0.30}{0.20} = 6.6 \\times 10^{-4}\\ \\text{M}$."
+   },
+   "setup": {
+    "answer": "4.4*10^(-4) * 0.30 / 0.20",
+    "mistakes": [
+     {
+      "expr": "4.4*10^(-4) * 0.20 / 0.30",
+      "why": "The base goes on top. More base has to give more OH<sup>−</sup>."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       0.00044,
+       1.5
+      ]
+     },
+     "prob": false,
+     "unit": "M",
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "gch-common-ion-buffers-16",
+   "unit": "buffers-solubility",
+   "topic": "common-ion-buffers",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "You have 0.500 L of 0.20 M HF (<i>K</i><sub>a</sub> = 6.4 × 10<sup>−4</sup>). How many grams of NaF (41.99 g/mol) bring it to pH 3.50? Ignore the change in volume.",
+   "why": {
+    "correct": "$[H_3O^+] = 10^{-3.50} = 3.2 \\times 10^{-4}\\ \\text{M}$. $[F^-] = K_a \\times \\frac{[HF]}{[H_3O^+]} = \\frac{6.4 \\times 10^{-4} \\times 0.20}{3.2 \\times 10^{-4}} = 0.40\\ \\text{M}$. $0.500\\ \\text{L} \\times 0.40\\ \\text{M} \\times 41.99\\ \\text{g/mol} = 8.5\\ \\text{g}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.5,
+      41.99,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.00064,
+          0.2
+         ]
+        },
+        {
+         "fn": "hFromPh",
+         "args": [
+          3.5
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        41.99,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.00064,
+            0.2
+           ]
+          },
+          {
+           "fn": "hFromPh",
+           "args": [
+            3.5
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is for 1 L. There is only half a liter."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-common-ion-buffers-17",
+   "unit": "buffers-solubility",
+   "topic": "common-ion-buffers",
+   "type": "specific",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Some NaF is dissolved in 0.10 M HNO<sub>3</sub>, and some in 0.10 M HF. Complete the statement.",
+   "why": {
+    "correct": "A buffer can also be made from a strong acid and an excess of a weak base."
+   },
+   "specific": {
+    "frame": "In the HNO<sub>3</sub> solution, F<sup>−</sup> ___. In the HF solution, F<sup>−</sup> ___. A buffer forms for certain in the ___ solution.",
+    "slots": {
+     "a": {
+      "label": "With HNO<sub>3</sub>",
+      "options": [
+       "takes protons and becomes HF",
+       "does nothing"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "F<sup>−</sup> is a weak base, and there is plenty of H<sub>3</sub>O<sup>+</sup> to react with."
+      }
+     },
+     "b": {
+      "label": "With HF",
+      "options": [
+       "holds back the ionization of HF",
+       "turns HF into a strong acid"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It pushes the equilibrium back toward whole HF molecules."
+      }
+     },
+     "c": {
+      "label": "Buffer",
+      "options": [
+       "HF",
+       "HNO<sub>3</sub>"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That depends on the amounts. There has to be more F<sup>−</sup> than H<sub>3</sub>O<sup>+</sup> for some to be left."
+      }
+     }
+    },
+    "model": "In the HNO<sub>3</sub> solution, F<sup>−</sup> takes protons and becomes HF. In the HF solution, F<sup>−</sup> holds back the ionization of HF. A buffer forms for certain in the HF solution."
+   }
+  }
+ ]
+}
