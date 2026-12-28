@@ -20,6 +20,4 @@
 - College Physics, conservation-of-energy notes: flea jump height is given as tenths of a meter; one source opened says about a yard. Check a jump study.
 
 ## College Physics: relativity-quantum, atomic-nuclear (2026-12-28)
-- `relativistic-energy`: Bertozzi's measured (v/c)² values were typed from memory. Check them against the 1964 paper.
-- `compton-xrays`: half-value layers at 60 keV and the energies of innermost electrons were typed from memory. Check them against the NIST tables the set names.
 - `radiation-dose-imaging`: read the lines on cancer risk for tone and for the 5% per sievert rule.

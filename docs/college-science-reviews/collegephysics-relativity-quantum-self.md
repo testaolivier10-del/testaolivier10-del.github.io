@@ -10,11 +10,11 @@ the worked line in its explanation. No second author has solved the items.
   level, and the set says "about 410". The set's mean speed of 0.992c lies between the values at the top and at the bottom.
 - Clocks around the world (Hafele and Keating 1972): HyperPhysics table.
 - Work functions: HyperPhysics table. X-ray lines: table of the University of Saarland.
+- Bertozzi 1964: values confirmed by the figure caption of "Tests of relativistic energy and momentum" (v/c 0.867, 0.910, 0.960, 0.987, 1).
+- Half-value layers at 60 keV: computed from the NIST coefficients (water 0.2059, cortical bone 0.3148, lead 5.021 cm²/g) and usual densities.
 
 ## From memory, for the reviewer to check
-- Bertozzi's five values of (v/c)² (1964). Wikipedia confirms the path of 8.4 m and the energy range, not the table.
-- Energies to remove an innermost electron (Cu 8.98, Mo 20.0, W 69.5 keV) and the half-value layers at 60 keV (water, cortical bone, lead).
-  The set names NIST as the source, so check these against the NIST tables first.
+- Energies to remove an innermost electron (Cu 8.98, Mo 20.0, W 69.5 keV).
 - Kaon lifetime 12.4 ns, pion lifetime 26.0 ns; satellite clock effects of −7 and +45 μs a day; energy of 1 kg of sunlight and similar round values.
 
 ## Choices
