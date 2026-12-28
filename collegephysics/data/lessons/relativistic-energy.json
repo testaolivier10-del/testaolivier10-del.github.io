@@ -1,0 +1,67 @@
+{
+ "topic": "relativistic-energy",
+ "hook": "A grain of sand holds as much energy as a power plant delivers in minutes. You cannot get at it with a match. In a PET scanner, though, a particle of matter meets one of antimatter in your body, and all of their mass turns into radiation.",
+ "prereq": [
+  {
+   "q": "A ball of mass <i>m</i> moves at speed <i>v</i>, slow compared with light. What is its kinetic energy?",
+   "options": [
+    "½<i>mv</i>²",
+    "<i>mv</i>",
+    "<i>mv</i>²"
+   ],
+   "correct": 0,
+   "why": "The new formula has to give this one at low speeds.",
+   "review": "kinetic-energy-theorem"
+  },
+  {
+   "q": "What is the Lorentz factor of a particle at 0.60<i>c</i>?",
+   "options": [
+    "1.25",
+    "0.80",
+    "1.67"
+   ],
+   "correct": 0,
+   "why": "1/√(1 − 0.36) = 1/0.80.",
+   "review": "special-relativity"
+  }
+ ],
+ "figure": {
+  "figure": "relativistic-energy-electrons",
+  "caption": "More energy always means more speed, but never more than <i>c</i>."
+ },
+ "chain": [
+  {
+   "cause": "You push a particle and do work on it",
+   "effect": "its energy γ<i>mc</i>² goes up"
+  },
+  {
+   "cause": "Near <i>c</i>, γ grows and the speed hardly does",
+   "effect": "no amount of energy brings it to <i>c</i>"
+  },
+  {
+   "cause": "A system gives off energy Δ<i>E</i>",
+   "effect": "it loses the mass Δ<i>E</i>/<i>c</i>²"
+  }
+ ],
+ "ideas": [
+  "<b>Rest energy:</b> $E_0 = mc^2$. An electron has 0.511 MeV, a proton 938 MeV.",
+  "<b>Total energy:</b> $E = \\gamma mc^2$, which is rest energy plus kinetic energy.",
+  "<b>Kinetic energy:</b> $K = (\\gamma - 1)mc^2$. If <i>K</i> is far below <i>mc</i>², use ½<i>mv</i>².",
+  "<b>A quick route:</b> $\\gamma = 1 + \\frac{K}{mc^2}$, then find the speed from γ."
+ ],
+ "misconception": {
+  "wrong": "E = mc² applies to nuclear reactions, not to chemical ones.",
+  "right": "It applies to every change in energy. A burning match loses mass too. The loss is just too small to weigh, about a ten billionth of the mass of the fuel and oxygen."
+ },
+ "check": [
+  "cph-relativistic-energy-1",
+  "cph-relativistic-energy-2",
+  "cph-relativistic-energy-3",
+  "cph-relativistic-energy-4",
+  "cph-relativistic-energy-8",
+  "cph-relativistic-energy-10",
+  "cph-relativistic-energy-12",
+  "cph-relativistic-energy-17"
+ ],
+ "summary": "Mass is a form of energy, <i>mc</i>². A moving particle has the energy γ<i>mc</i>², and what it has beyond its rest energy is kinetic. Because γ has no limit, the energy can grow forever while the speed stays below <i>c</i>. Whenever a system gives off energy, its mass goes down by the energy divided by <i>c</i>²."
+}

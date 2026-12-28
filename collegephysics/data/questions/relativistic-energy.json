@@ -1,0 +1,944 @@
+{
+ "stimuli": {
+  "relativistic-energy-s1": {
+   "kind": "quantitative",
+   "title": "How fast do electrons get?",
+   "text": "In 1964 a physicist gave electrons a known kinetic energy and timed them over a path of 8.4 m. The table shows the square of their speed. The rest energy of an electron is 0.511 MeV.",
+   "source": "W. Bertozzi, American Journal of Physics 32, 551 (1964)",
+   "table": {
+    "caption": "How fast do electrons get?",
+    "cols": [
+     "Kinetic energy (MeV)",
+     "Measured (<i>v</i>/<i>c</i>)²"
+    ],
+    "rows": [
+     [
+      "0.5",
+      "0.752"
+     ],
+     [
+      "1.0",
+      "0.828"
+     ],
+     [
+      "1.5",
+      "0.922"
+     ],
+     [
+      "4.5",
+      "0.974"
+     ],
+     [
+      "15",
+      "1.0"
+     ]
+    ]
+   }
+  },
+  "relativistic-energy-s2": {
+   "kind": "quantitative",
+   "title": "Three machines in medicine and research",
+   "text": "The table gives typical kinetic energies. Rest energies: electron 0.511 MeV, proton 938 MeV.",
+   "source": "Typical published settings, rounded",
+   "table": {
+    "caption": "Three machines in medicine and research",
+    "cols": [
+     "Machine",
+     "Particle",
+     "Kinetic energy"
+    ],
+    "rows": [
+     [
+      "Hospital cyclotron that makes tracers",
+      "proton",
+      "11 MeV"
+     ],
+     [
+      "Proton therapy, deep tumor",
+      "proton",
+      "230 MeV"
+     ],
+     [
+      "X-ray treatment machine",
+      "electron",
+      "18 MeV"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-relativistic-energy-1",
+   "unit": "relativity-quantum",
+   "topic": "relativistic-energy",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the rest energy of an object?",
+   "options": [
+    "The energy it takes to bring it to rest",
+    "The heat it gives off when it stops",
+    "Its potential energy at the lowest point",
+    "The energy it has because of its mass, <i>mc</i>²"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "<i>E</i><sub>0</sub> = <i>mc</i>².",
+    "options": [
+     "That is its kinetic energy.",
+     "That is energy that was kinetic before.",
+     "Rest energy does not depend on height.",
+     "Right: it is there even when the object does not move."
+    ]
+   }
+  },
+  {
+   "id": "cph-relativistic-energy-2",
+   "unit": "relativity-quantum",
+   "topic": "relativistic-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What value of (<i>v</i>/<i>c</i>)² does ½<i>mv</i>² predict for the electrons of 1.5 MeV?",
+   "stimulus": "relativistic-energy-s1",
+   "why": {
+    "correct": "From $K = \\frac{1}{2}mv^2$: $\\frac{v^2}{c^2} = \\frac{2K}{mc^2} = \\frac{2(1.5)}{0.511} = 5.87$. That would be 2.4 times the speed of light. The measured value is 0.922."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        1.5
+       ]
+      },
+      0.511
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1.5,
+        0.511
+       ]
+      },
+      "why": "Solve ½<i>mv</i>² = <i>K</i> for <i>v</i>²: there is a factor of 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-relativistic-energy-3",
+   "unit": "relativity-quantum",
+   "topic": "relativistic-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the Lorentz factor of these 1.5 MeV electrons?",
+   "stimulus": "relativistic-energy-s1",
+   "why": {
+    "correct": "$K = (\\gamma - 1)mc^2$, so $\\gamma = 1 + \\frac{K}{mc^2} = 1 + \\frac{1.5}{0.511} = 3.94$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      {
+       "fn": "div",
+       "args": [
+        1.5,
+        0.511
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1.5,
+        0.511
+       ]
+      },
+      "why": "That is γ − 1. Add 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-relativistic-energy-4",
+   "unit": "relativity-quantum",
+   "topic": "relativistic-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does relativity predict for (<i>v</i>/<i>c</i>)² of the 1.5 MeV electrons?",
+   "stimulus": "relativistic-energy-s1",
+   "why": {
+    "correct": "$\\gamma^2 = \\frac{1}{1 - v^2/c^2}$, so $\\frac{v^2}{c^2} = 1 - \\frac{1}{\\gamma^2} = 1 - \\frac{1}{3.94^2} = 0.935$. The measurement gave 0.922, within a few percent."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1,
+      {
+       "fn": "div",
+       "args": [
+        1,
+        {
+         "fn": "pow",
+         "args": [
+          3.935,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.012,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          1,
+          {
+           "fn": "div",
+           "args": [
+            1,
+            {
+             "fn": "pow",
+             "args": [
+              3.935,
+              2
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is <i>v</i>/<i>c</i>. The question asks for its square."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        {
+         "fn": "pow",
+         "args": [
+          3.935,
+          2
+         ]
+        }
+       ]
+      },
+      "why": "That is 1 − <i>v</i>²/<i>c</i>². Subtract it from 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-relativistic-energy-5",
+   "unit": "relativity-quantum",
+   "topic": "relativistic-energy",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "From 4.5 to 15 MeV the energy more than triples, and the speed hardly changes. Where does the energy go?",
+   "stimulus": "relativistic-energy-s1",
+   "options": [
+    "Into heat inside the electron, which stores the energy that is not motion",
+    "Into a larger γ, so into more energy and momentum at nearly the same speed",
+    "Into radiation, so that the electrons arrive with less energy",
+    "Into making the electrons’ charge larger"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "<i>K</i> = (γ − 1)<i>mc</i>² has no upper limit. Speed has one.",
+    "options": [
+     "An electron has no parts that could warm up.",
+     "Right: near <i>c</i>, energy keeps growing while speed is almost used up.",
+     "Bertozzi caught the electrons in a metal disk and measured the heat: the energy had arrived.",
+     "Charge does not change with speed."
+    ]
+   }
+  },
+  {
+   "id": "cph-relativistic-energy-6",
+   "unit": "relativity-quantum",
+   "topic": "relativistic-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the speed of the therapy protons, as a fraction of <i>c</i>?",
+   "stimulus": "relativistic-energy-s2",
+   "why": {
+    "correct": "$\\gamma = 1 + \\frac{230}{938} = 1.245$. $\\frac{v}{c} = \\sqrt{1 - \\frac{1}{1.245^2}} = 0.596$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          1,
+          {
+           "fn": "pow",
+           "args": [
+            {
+             "fn": "add",
+             "args": [
+              1,
+              {
+               "fn": "div",
+               "args": [
+                230,
+                938
+               ]
+              }
+             ]
+            },
+            2
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            230
+           ]
+          },
+          938
+         ]
+        }
+       ]
+      },
+      "why": "½<i>mv</i>² is too rough here: the kinetic energy is a quarter of the rest energy."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          1,
+          {
+           "fn": "pow",
+           "args": [
+            {
+             "fn": "add",
+             "args": [
+              1,
+              {
+               "fn": "div",
+               "args": [
+                230,
+                938
+               ]
+              }
+             ]
+            },
+            2
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Take the square root at the end."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-relativistic-energy-7",
+   "unit": "relativity-quantum",
+   "topic": "relativistic-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the Lorentz factor of the electrons in the treatment machine?",
+   "stimulus": "relativistic-energy-s2",
+   "why": {
+    "correct": "$\\gamma = 1 + \\frac{18\\ \\text{MeV}}{0.511\\ \\text{MeV}} = 36.2$. Their speed is 0.9996<i>c</i>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      {
+       "fn": "div",
+       "args": [
+        18,
+        0.511
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          18,
+          938
+         ]
+        }
+       ]
+      },
+      "why": "Use the rest energy of the electron, 0.511 MeV."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-relativistic-energy-8",
+   "unit": "relativity-quantum",
+   "topic": "relativistic-energy",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For which of these particles is ½<i>mv</i>² good to about 1%?",
+   "stimulus": "relativistic-energy-s2",
+   "options": [
+    "The therapy protons, because protons are heavy",
+    "The electrons, because they have the smallest mass",
+    "The cyclotron protons, whose kinetic energy is 1% of the rest energy",
+    "The electrons, because 18 MeV is less than 230 MeV"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Compare <i>K</i> with <i>mc</i>². If it is far smaller, the old formula works.",
+    "options": [
+     "What counts is <i>K</i> compared with <i>mc</i>²: 230/938 is 25%.",
+     "Their kinetic energy is 35 times their rest energy.",
+     "Right: γ is just 1.012.",
+     "Compare each energy with the rest energy of the same particle."
+    ]
+   }
+  },
+  {
+   "id": "cph-relativistic-energy-9",
+   "unit": "relativity-quantum",
+   "topic": "relativistic-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the rest energy of a 2.0 mg grain of sand, in joules?",
+   "why": {
+    "correct": "$E_0 = mc^2 = (2.0 \\times 10^{-6}\\ \\text{kg})(3.00 \\times 10^{8}\\ \\text{m/s})^2 = 1.8 \\times 10^{11}$ J. A large power plant needs about three minutes to deliver that."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2e-06,
+      {
+       "fn": "pow",
+       "args": [
+        300000000.0,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "J",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.002,
+        {
+         "fn": "pow",
+         "args": [
+          300000000.0,
+          2
+         ]
+        }
+       ]
+      },
+      "why": "2.0 mg is 2.0 × 10<sup>−6</sup> kg."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2e-06,
+        300000000.0
+       ]
+      },
+      "why": "Square the speed of light."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-relativistic-energy-10",
+   "unit": "relativity-quantum",
+   "topic": "relativistic-energy",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The Sun radiates 3.83 × 10<sup>26</sup> J each second. Write the setup for the mass it loses each second, in kilograms. Then give the number.",
+   "why": {
+    "correct": "$\\Delta m = \\frac{\\Delta E}{c^2} = \\frac{3.83 \\times 10^{26}\\ \\text{J}}{(3.00 \\times 10^{8}\\ \\text{m/s})^2} = 4.26 \\times 10^{9}$ kg, over four million tons. The Sun is so heavy that it can go on for billions of years."
+   },
+   "setup": {
+    "answer": "3.83*10^26 / (3.00*10^8)^2",
+    "mistakes": [
+     {
+      "expr": "3.83*10^26 / (3.00*10^8)",
+      "why": "Divide by the square of the speed of light."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         3.83,
+         {
+          "fn": "pow",
+          "args": [
+           10,
+           26
+          ]
+         }
+        ]
+       },
+       {
+        "fn": "pow",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           3.0,
+           {
+            "fn": "pow",
+            "args": [
+             10,
+             8
+            ]
+           }
+          ]
+         },
+         2
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "kg",
+     "rel": 0.02,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-relativistic-energy-11",
+   "unit": "relativity-quantum",
+   "topic": "relativistic-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A fully charged car battery pack holds 2.7 × 10<sup>8</sup> J more than an empty one. How much more mass does it have, in micrograms? (1 kg = 10<sup>9</sup> μg)",
+   "why": {
+    "correct": "$\\Delta m = \\frac{2.7 \\times 10^{8}\\ \\text{J}}{9.00 \\times 10^{16}\\ \\text{m²/s²}} = 3.0 \\times 10^{-9}$ kg, or 3.0 μg. No scale could notice it on a pack of 400 kg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        270000000.0,
+        {
+         "fn": "pow",
+         "args": [
+          300000000.0,
+          2
+         ]
+        }
+       ]
+      },
+      1000000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "μg",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          270000000.0,
+          300000000.0
+         ]
+        },
+        1000000000.0
+       ]
+      },
+      "why": "Divide by <i>c</i>², not by <i>c</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-relativistic-energy-12",
+   "unit": "relativity-quantum",
+   "topic": "relativistic-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A positron meets an electron. Both are almost at rest, and they annihilate. How much energy is released in all, in MeV?",
+   "why": {
+    "correct": "Both rest energies are set free: $2(0.511\\ \\text{MeV}) = 1.02$ MeV. It leaves as two equal bursts of radiation in opposite directions, so that the momentum stays zero."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      0.511
+     ]
+    },
+    "prob": false,
+    "unit": "MeV",
+    "rel": 0.0245,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 0.511,
+      "why": "The positron has as much mass as the electron. Count both."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-relativistic-energy-13",
+   "unit": "relativity-quantum",
+   "topic": "relativistic-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How much energy, in MeV, does it take to speed an electron up from 0.900<i>c</i> to 0.990<i>c</i>?",
+   "why": {
+    "correct": "$\\gamma = 2.294$ at 0.900<i>c</i> and 7.089 at 0.990<i>c</i>. $\\Delta K = (7.089 - 2.294)(0.511\\ \\text{MeV}) = 2.45$ MeV. From rest to 0.900<i>c</i> took just 0.661 MeV."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "gamma",
+         "args": [
+          0.99
+         ]
+        },
+        {
+         "fn": "gamma",
+         "args": [
+          0.9
+         ]
+        }
+       ]
+      },
+      0.511
+     ]
+    },
+    "prob": false,
+    "unit": "MeV",
+    "rel": 0.03,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.5,
+          0.511
+         ]
+        },
+        {
+         "fn": "sub",
+         "args": [
+          {
+           "fn": "pow",
+           "args": [
+            0.99,
+            2
+           ]
+          },
+          {
+           "fn": "pow",
+           "args": [
+            0.9,
+            2
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "½<i>mv</i>² fails at these speeds. Use the change in γ<i>mc</i>²."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          {
+           "fn": "gamma",
+           "args": [
+            0.9
+           ]
+          },
+          1
+         ]
+        },
+        0.511
+       ]
+      },
+      "why": "That is the energy from rest to 0.900<i>c</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-relativistic-energy-14",
+   "unit": "relativity-quantum",
+   "topic": "relativistic-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the momentum of an electron at 0.900<i>c</i>, in units of 10<sup>−22</sup> kg·m/s? (mass 9.11 × 10<sup>−31</sup> kg)",
+   "why": {
+    "correct": "$p = \\gamma mv = 2.294(9.11 \\times 10^{-31}\\ \\text{kg})(2.70 \\times 10^{8}\\ \\text{m/s}) = 5.64 \\times 10^{-22}$ kg·m/s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "gamma",
+             "args": [
+              0.9
+             ]
+            },
+            9.11e-31
+           ]
+          },
+          0.9
+         ]
+        },
+        300000000.0
+       ]
+      },
+      1e+22
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            9.11e-31,
+            0.9
+           ]
+          },
+          300000000.0
+         ]
+        },
+        1e+22
+       ]
+      },
+      "why": "That is <i>mv</i>. At this speed the momentum is γ times larger."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-relativistic-energy-15",
+   "unit": "relativity-quantum",
+   "topic": "relativistic-energy",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A closed box holds a lit candle and enough oxygen. No energy leaves the box. What happens to the mass of the box and its contents while the candle burns?",
+   "options": [
+    "It goes down, because burning turns wax into energy",
+    "It goes up, because hot gas has more energy than cold wax",
+    "It stays the same, because the energy is still inside",
+    "It goes down by the mass of the wax that burned"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Mass falls when energy leaves. Let the box cool, and it loses a tiny amount of mass.",
+    "options": [
+     "Energy that stays in the box still adds to its mass.",
+     "The total energy of the box did not change.",
+     "Right: the chemical energy is now thermal energy, and energy in any form counts as mass.",
+     "The wax became carbon dioxide and water, which are still there."
+    ]
+   }
+  },
+  {
+   "id": "cph-relativistic-energy-16",
+   "unit": "relativity-quantum",
+   "topic": "relativistic-energy",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two protons move at 0.10<i>c</i> and 0.99<i>c</i>. Each gets 1 MeV more. Which speeds up more?",
+   "options": [
+    "The fast one",
+    "Both by the same amount",
+    "Neither, since protons are heavy",
+    "The slow one"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Look at how flat the curve of speed against energy is at each start.",
+    "options": [
+     "It already has nearly all the speed there is.",
+     "Equal energy gives equal changes in γ, not in speed.",
+     "Added kinetic energy means added speed, at least a little.",
+     "Right: near <i>c</i>, extra energy goes into γ and hardly into speed."
+    ]
+   }
+  },
+  {
+   "id": "cph-relativistic-energy-17",
+   "unit": "relativity-quantum",
+   "topic": "relativistic-energy",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about a particle with mass are right? Select all that apply.",
+   "options": [
+    "Its momentum has no upper limit",
+    "Its speed stays below <i>c</i>",
+    "Its rest energy grows with its speed",
+    "Its kinetic energy is zero until it is close to <i>c</i>"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Energy and momentum can grow forever. Speed cannot.",
+    "options": [
+     "Right: <i>p</i> = γ<i>mv</i>, and γ grows without limit.",
+     "Right: at <i>c</i> its energy would be infinite.",
+     "Rest energy is <i>mc</i>² with a fixed <i>m</i>. The kinetic energy grows.",
+     "At low speeds it is ½<i>mv</i>², as before."
+    ]
+   }
+  }
+ ]
+}
