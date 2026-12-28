@@ -1,6 +1,6 @@
 -- Biochemistry, Microbiology, Cell and Molecular Biology (course keys biochemistry, microbiology, cellbiology): the
 -- database half of registering the three courses (docs/college-bio-courses.md). The same lists as schema.sql, with the
--- three keys added after 'genetics'. Applied to the live database 2026-12-27.
+-- three keys added after 'genetics'. NOT APPLIED until it is run (launch, 2026-12-27).
 --
 -- Idempotent: every check constraint is dropped and re-added, every function is create-or-replace. Signatures are unchanged.
 --   1. The course check on premium_passes, premium_funnel, exam_completions.

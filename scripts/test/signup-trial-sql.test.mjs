@@ -9,10 +9,14 @@ import { pathToFileURL } from 'node:url';
 
 const MIG = readFileSync('scripts/sql/migrations/2026-12g-signup-trial.sql', 'utf8');
 const SCHEMA = readFileSync('scripts/sql/schema.sql', 'utf8');
+// Courses added since give the trial too: 2026-12h redefines premium_start_trial with a longer list.
+const LATEST = readFileSync('scripts/sql/migrations/2026-12h-college-bio.sql', 'utf8');
+const ADDED = ", 'biochemistry', 'microbiology', 'cellbiology'";
 
-test('schema.sql ends with the migration, word for word', () => {
+test('schema.sql ends with the migration, word for word but for the courses added since', () => {
   const body = MIG.slice(MIG.indexOf('create table if not exists public.premium_trials'));
-  assert.ok(SCHEMA.trimEnd().endsWith(body.trimEnd()));
+  const tail = SCHEMA.slice(SCHEMA.lastIndexOf('create table if not exists public.premium_trials'));
+  assert.equal(tail.replace(ADDED, '').trimEnd(), body.trimEnd());
 });
 
 test('only signed-in accounts can start the trial; the table is closed', () => {
@@ -29,8 +33,10 @@ test('only signed-in accounts can start the trial; the table is closed', () => {
 test('the trial gives every course premium_add_pass knows', () => {
   const add = SCHEMA.slice(SCHEMA.lastIndexOf('create or replace function public.premium_add_pass('));
   const known = add.match(/p_course not in \(([^)]*)\)/)[1].match(/'[a-z]+'/g).sort();
-  const given = MIG.match(/foreach v_course in array array\[([^\]]*)\]/)[1].match(/'[a-z]+'/g).sort();
-  assert.deepEqual(given, known);
+  for (const sql of [LATEST, SCHEMA]) {
+    const given = sql.match(/foreach v_course in array array\[([^\]]*)\]/)[1].match(/'[a-z]+'/g).sort();
+    assert.deepEqual(given, known);
+  }
 });
 
 async function pglite() {
