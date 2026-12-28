@@ -1,0 +1,59 @@
+<p>A rescue helicopter is told that a hiker is 8.0 km away. The pilot cannot use that. Told "8.0 km, 37° north of east", the pilot can fly straight there. The second message has a size and a direction. Quantities of that kind are called vectors, and this topic shows how to turn them into plain numbers.</p>
+
+<h2>Vectors and scalars</h2>
+<p>A <b>scalar</b> has just a size: a mass of 70 kg, a time of 3 s, a volume of 5 L. A <b>vector</b> has a size and a direction: a wind of 9 m/s toward the south, a walk of 2 km toward the east. The size alone is called the <b>magnitude</b>.</p>
+<p>We draw a vector as an arrow. The arrow points in the vector's direction, and its length shows the magnitude, to a scale you choose. An arrow may be moved around the page. As long as its length and direction stay the same, it is the same vector.</p>
+<p>In this course a bold letter, <b>d</b>, is the whole vector. The same letter in italics, <i>d</i>, is its magnitude.</p>
+
+<h2>Splitting a vector into components</h2>
+<p>Choose two axes at right angles. Often east is +<i>x</i> and north is +<i>y</i>. Now ask: how far east and how far north does the arrow reach? Those two signed numbers are its <b>components</b>, written <i>d<sub>x</sub></i> and <i>d<sub>y</sub></i>.</p>
+<figure id="fig-components" data-fig="vectors-one-vector-two-components"><figcaption>The arrow is the longest side of a right triangle. Its components are the other two sides.</figcaption></figure>
+<p>Right triangles need just three facts:</p>
+<p>$$\cos\theta = \frac{\text{adjacent}}{\text{hypotenuse}} \qquad \sin\theta = \frac{\text{opposite}}{\text{hypotenuse}} \qquad \tan\theta = \frac{\text{opposite}}{\text{adjacent}}$$</p>
+<p>"Adjacent" is the side next to the angle. When θ is measured from the <i>x</i> axis, that gives</p>
+<p>$$d_x = d\cos\theta \qquad d_y = d\sin\theta$$</p>
+<p>When the angle is measured from the <i>y</i> axis, the two trade places. Do not memorize "x is cosine". Look at the triangle.</p>
+<div class="worked">
+<p><b>Worked problem: an angle measured from north.</b> A research drone flies 640 m in the direction 35° east of south. East is +<i>x</i> and north is +<i>y</i>. Find its components.</p>
+<p><b>1. Sketch it.</b> Start by facing south and turn 35° toward the east. The arrow points down and to the right.</p>
+<p><b>2. Find the sides.</b> South is next to the angle: 640 m × cos 35° = 524 m. East is opposite: 640 m × sin 35° = 367 m.</p>
+<p><b>3. Add signs from the sketch.</b> East is positive and south is negative: $d_x = +367\ \text{m}$ and $d_y = -524\ \text{m}$.</p>
+<p><b>4. Check.</b> $\sqrt{367^2 + 524^2}\ \text{m} = 640\ \text{m}$.</p>
+</div>
+
+<h2>From components back to the arrow</h2>
+<p>The Pythagorean theorem gives the magnitude, and the tangent gives the angle:</p>
+<p>$$d = \sqrt{d_x^2 + d_y^2} \qquad \theta = \arctan\frac{d_y}{d_x}$$</p>
+<p>A calculator can mislead you here. It returns angles between −90° and 90°, which always point to the right. If <i>d<sub>x</sub></i> is negative, the arrow points left, and you must add 180°. A safer way is to use the sizes of the two sides, find the angle inside the triangle, and read the direction from your sketch.</p>
+<div class="worked">
+<p><b>Worked problem: a vector that points left.</b> A vector has components $d_x = -4.0\ \text{cm}$ and $d_y = -7.5\ \text{cm}$. Find its magnitude and direction.</p>
+<p><b>1. Magnitude:</b> $\sqrt{(-4.0\ \text{cm})^2 + (-7.5\ \text{cm})^2} = \sqrt{72.25\ \text{cm}^2} = 8.5\ \text{cm}$.</p>
+<p><b>2. Angle inside the triangle:</b> $\arctan\frac{7.5}{4.0} = 62^\circ$.</p>
+<p><b>3. Sketch:</b> both components are negative, so the arrow points left and down. The direction is 62° below the −<i>x</i> axis.</p>
+<p><b>4. Same direction, measured counterclockwise from +<i>x</i>:</b> 180° + 62° = 242°. A calculator asked for arctan(−7.5/−4.0) says 62°, which would point up and to the right.</p>
+</div>
+
+<h2>What a component can and cannot be</h2>
+<table class="compare">
+<thead><tr><th>The arrow points</th><th><i>x</i> component</th><th><i>y</i> component</th></tr></thead>
+<tbody>
+<tr><th>right and up</th><td>positive</td><td>positive</td></tr>
+<tr><th>left and up</th><td>negative</td><td>positive</td></tr>
+<tr><th>left and down</th><td>negative</td><td>negative</td></tr>
+<tr><th>right and down</th><td>positive</td><td>negative</td></tr>
+<tr><th>straight up</th><td>zero</td><td>positive</td></tr>
+</tbody>
+</table>
+<p>A component is never larger than the magnitude, because no side of a right triangle is longer than the hypotenuse. If you find a 14 km component for a 12 km vector, you divided by a cosine where you should have multiplied.</p>
+
+<h2>You choose the axes</h2>
+<p>Nothing in nature draws the axes for you. Pick the ones that make the problem short. For a road on a hillside, one axis along the road is often best. The components change with the axes, but the arrow stays where it is. Write your choice down: "east is +<i>x</i>, up is +<i>y</i>".</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Cosine by habit.</b> Find the side next to the angle first.</li>
+<li><b>Losing the minus sign.</b> Sine and cosine of the triangle's angle are positive. The sketch supplies the sign.</li>
+<li><b>Trusting arctan.</b> It cannot tell left from right.</li>
+<li><b>A calculator set to radians.</b> Test it: sin 30° must give 0.5.</li>
+<li><b>Adding components to get the length.</b> 3 m east and 4 m north is 5 m from the start, not 7 m.</li>
+</ul>
