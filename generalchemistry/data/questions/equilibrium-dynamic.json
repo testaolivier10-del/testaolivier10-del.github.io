@@ -1,0 +1,642 @@
+{
+ "stimuli": {
+  "equilibrium-dynamic-s1": {
+   "kind": "visual",
+   "title": "Glucose changes its shape",
+   "text": "Dissolved glucose has two ring forms that turn into each other: α ⇌ β. A chemist dissolves pure α glucose in water at 25 °C and follows both forms.",
+   "source": "Equilibrium shares of 36% α and 64% β are the accepted values for water at 25 °C. The curve uses a typical rate.",
+   "figure": "equilibrium-dynamic-glucose"
+  },
+  "equilibrium-dynamic-s2": {
+   "kind": "quantitative",
+   "title": "The two rates",
+   "text": "Here are the rates of the same reaction, measured in the same run.",
+   "invented": true,
+   "table": {
+    "caption": "Rates of α to β and back (invented data for practice)",
+    "cols": [
+     "Time (min)",
+     "Forward rate (M/min)",
+     "Reverse rate (M/min)"
+    ],
+    "rows": [
+     [
+      "0",
+      "1.54 × 10<sup>−3</sup>",
+      "0"
+     ],
+     [
+      "30",
+      "1.03 × 10<sup>−3</sup>",
+      "2.8 × 10<sup>−4</sup>"
+     ],
+     [
+      "60",
+      "7.9 × 10<sup>−4</sup>",
+      "4.2 × 10<sup>−4</sup>"
+     ],
+     [
+      "240",
+      "5.5 × 10<sup>−4</sup>",
+      "5.5 × 10<sup>−4</sup>"
+     ]
+    ]
+   }
+  },
+  "equilibrium-dynamic-s3": {
+   "kind": "quantitative",
+   "title": "Two kinds of hydrogen",
+   "text": "D is deuterium, a hydrogen atom with one neutron. On a metal surface H<sub>2</sub>(g) + D<sub>2</sub>(g) ⇌ 2 HD(g) soon comes to equilibrium. Three 1.00 L flasks at 25 °C start in different ways.",
+   "invented": true,
+   "table": {
+    "caption": "Three flasks at 25 °C (invented data for practice)",
+    "cols": [
+     "Flask",
+     "Start (mol): H<sub>2</sub>, D<sub>2</sub>, HD",
+     "Equilibrium (mol): H<sub>2</sub>, D<sub>2</sub>, HD"
+    ],
+    "rows": [
+     [
+      "1",
+      "1.00, 1.00, 0",
+      "0.524, 0.524, 0.952"
+     ],
+     [
+      "2",
+      "0, 0, 2.00",
+      "?"
+     ],
+     [
+      "3",
+      "1.50, 0.50, 0",
+      "1.139, 0.139, 0.722"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-equilibrium-dynamic-1",
+   "unit": "equilibrium",
+   "topic": "equilibrium-dynamic",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is true at dynamic equilibrium?",
+   "options": [
+    "Both reactions have stopped",
+    "The forward and reverse rates are equal",
+    "The amounts of reactants and products are equal",
+    "The two rate constants are equal"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Equal rates, constant amounts.",
+    "options": [
+     "Both go on. They cancel each other out.",
+     "Right: each substance is made as fast as it is used.",
+     "They are constant, and they can be very different.",
+     "The rates are equal. The constants usually differ."
+    ]
+   }
+  },
+  {
+   "id": "gch-equilibrium-dynamic-2",
+   "unit": "equilibrium",
+   "topic": "equilibrium-dynamic",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "At about what time does the mixture reach equilibrium?",
+   "stimulus": "equilibrium-dynamic-s1",
+   "options": [
+    "At 63 min, where the curves cross",
+    "At 10 min, where the curves start to bend",
+    "At 180 min, where both curves are flat",
+    "At 240 min, where the graph ends"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Look for flat lines, not for a crossing.",
+    "options": [
+     "There the two concentrations are equal, but both are still changing.",
+     "They bend from the start. They are not flat yet.",
+     "Right: from there on nothing changes that you can measure.",
+     "The curves have been flat for some time by then."
+    ]
+   }
+  },
+  {
+   "id": "gch-equilibrium-dynamic-3",
+   "unit": "equilibrium",
+   "topic": "equilibrium-dynamic",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the ratio [β]/[α] at equilibrium?",
+   "stimulus": "equilibrium-dynamic-s1",
+   "why": {
+    "correct": "$\\frac{0.064 \\text{ M}}{0.036 \\text{ M}} = 1.78$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.064,
+      0.036
+     ]
+    },
+    "prob": false,
+    "tol": 0.09,
+    "mistakes": [
+     {
+      "value": 0.5625,
+      "why": "That is [α]/[β]. Put β on top."
+     },
+     {
+      "value": 1,
+      "why": "At equilibrium the rates are equal, not the concentrations."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-equilibrium-dynamic-4",
+   "unit": "equilibrium",
+   "topic": "equilibrium-dynamic",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The chemist starts again with 0.100 M of pure β glucose. What is [α] at equilibrium, in M?",
+   "stimulus": "equilibrium-dynamic-s1",
+   "why": {
+    "correct": "The same mixture forms from either side: 36% α and 64% β. $0.100 \\text{ M} \\times 0.36 = 0.036 \\text{ M}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.1,
+      0.36
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "tol": 0.003,
+    "units": [
+     "mol/L"
+    ],
+    "mistakes": [
+     {
+      "value": 0.064,
+      "why": "That is the β form. The shares do not depend on where you start."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-equilibrium-dynamic-5",
+   "unit": "equilibrium",
+   "topic": "equilibrium-dynamic",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the net rate at which β forms at 60 min, in M/min?",
+   "stimulus": "equilibrium-dynamic-s2",
+   "why": {
+    "correct": "Net = forward − reverse: $7.9 \\times 10^{-4} - 4.2 \\times 10^{-4} = 3.7 \\times 10^{-4}$ M/min."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      0.00079,
+      0.00042
+     ]
+    },
+    "prob": false,
+    "unit": "M/min",
+    "tol": 8e-06,
+    "units": [
+     "mol/(L min)"
+    ],
+    "mistakes": [
+     {
+      "value": 0.00121,
+      "why": "The two reactions work against each other. Subtract."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-equilibrium-dynamic-6",
+   "unit": "equilibrium",
+   "topic": "equilibrium-dynamic",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the forward rate fall between 0 and 240 min?",
+   "stimulus": "equilibrium-dynamic-s2",
+   "options": [
+    "The reverse reaction blocks it",
+    "β is more stable, so it stops the reaction",
+    "Less α is left to react",
+    "The rate constant gets smaller"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Both reactions are first order here. Each rate follows its own reactant.",
+    "options": [
+     "The two reactions do not get in each other's way.",
+     "The forward reaction never stops.",
+     "Right: the rate is <i>k</i>[α], and [α] falls.",
+     "The temperature is constant, so <i>k</i> is too."
+    ]
+   }
+  },
+  {
+   "id": "gch-equilibrium-dynamic-7",
+   "unit": "equilibrium",
+   "topic": "equilibrium-dynamic",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At equilibrium [α] = 0.036 M and [β] = 0.064 M. What is the rate constant of the reverse reaction, in min<sup>−1</sup>?",
+   "stimulus": "equilibrium-dynamic-s2",
+   "why": {
+    "correct": "The reverse rate is <i>k</i>[β]: $\\frac{5.5 \\times 10^{-4}}{0.064} = 0.0086$ min<sup>−1</sup>. For the forward reaction it is $\\frac{5.5 \\times 10^{-4}}{0.036} = 0.0153$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.00055,
+      0.064
+     ]
+    },
+    "prob": false,
+    "unit": "min⁻¹",
+    "tol": 0.0002,
+    "mistakes": [
+     {
+      "value": 0.0153,
+      "why": "That is for the forward reaction. The reverse one starts from β."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-equilibrium-dynamic-8",
+   "unit": "equilibrium",
+   "topic": "equilibrium-dynamic",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In flask 1, how many moles of H<sub>2</sub> have reacted by the time equilibrium is reached?",
+   "stimulus": "equilibrium-dynamic-s3",
+   "why": {
+    "correct": "$1.00 - 0.524 = 0.476 \\text{ mol}$. That makes $2 \\times 0.476 = 0.952 \\text{ mol}$ of HD, as the table shows."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1,
+      0.524
+     ]
+    },
+    "prob": false,
+    "unit": "mol",
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "value": 0.952,
+      "why": "That is the HD that formed. Two HD form for each H<sub>2</sub>."
+     },
+     {
+      "value": 0.524,
+      "why": "That is what is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-equilibrium-dynamic-9",
+   "unit": "equilibrium",
+   "topic": "equilibrium-dynamic",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many moles of HD does flask 2 hold at equilibrium?",
+   "stimulus": "equilibrium-dynamic-s3",
+   "why": {
+    "correct": "Flask 2 has the same atoms as flask 1: 2.00 mol of H and 2.00 mol of D. The same mixture forms from the other side, with 0.952 mol of HD."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      0.952
+     ]
+    },
+    "prob": false,
+    "unit": "mol",
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "Some of the HD turns into H<sub>2</sub> and D2."
+     },
+     {
+      "value": 1.048,
+      "why": "That is H<sub>2</sub> and D2 together. The HD is what is left of the 2.00 mol."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-equilibrium-dynamic-10",
+   "unit": "equilibrium",
+   "topic": "equilibrium-dynamic",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For flask 3, work out <i>n</i>(HD)<sup>2</sup>/[<i>n</i>(H<sub>2</sub>) × <i>n</i>(D<sub>2</sub>)] at equilibrium.",
+   "stimulus": "equilibrium-dynamic-s3",
+   "why": {
+    "correct": "$\\frac{(0.722)^{2}}{1.139 \\times 0.139} = 3.29$. Flask 1 gives $\\frac{(0.952)^{2}}{0.524 \\times 0.524} = 3.30$. The mixtures differ, but this ratio is the same."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "pow",
+       "args": [
+        0.722,
+        2
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        1.139,
+        0.139
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.07,
+    "mistakes": [
+     {
+      "value": 4.56,
+      "why": "Square the amount of HD."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-equilibrium-dynamic-11",
+   "unit": "equilibrium",
+   "topic": "equilibrium-dynamic",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Saturated sugar water stands on top of solid sugar in a closed jar at a steady temperature. What is going on? Select all that apply.",
+   "options": [
+    "Nothing moves, since the water is full",
+    "The crystals slowly shrink until they are gone",
+    "Sugar molecules leave the crystals and others join them",
+    "The mass of solid sugar stays the same"
+   ],
+   "correct": [
+    2,
+    3
+   ],
+   "why": {
+    "correct": "Constant amounts do not mean that the particles are at rest.",
+    "options": [
+     "The traffic goes on in both directions.",
+     "The solution has no room for more.",
+     "Right: at equal rates.",
+     "Right: what leaves and what joins cancel out."
+    ]
+   }
+  },
+  {
+   "id": "gch-equilibrium-dynamic-12",
+   "unit": "equilibrium",
+   "topic": "equilibrium-dynamic",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of these can come to equilibrium?",
+   "options": [
+    "Marble heated in an open pan, giving off CO<sub>2</sub>",
+    "Water and its vapor in a closed bottle",
+    "A candle burning in a room",
+    "Soda going flat in a glass"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A system can settle only if nothing gets in or out.",
+    "options": [
+     "The CO<sub>2</sub> drifts away, so the reverse reaction has nothing to work with.",
+     "Right: nothing can leave, so evaporation and condensation can match.",
+     "Fresh air flows in and the gases leave.",
+     "The CO<sub>2</sub> escapes into the room."
+    ]
+   }
+  },
+  {
+   "id": "gch-equilibrium-dynamic-13",
+   "unit": "equilibrium",
+   "topic": "equilibrium-dynamic",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A flask holds an equilibrium mixture. A catalyst is added. What happens?",
+   "options": [
+    "The amount of product goes up",
+    "Both rates go up equally, so the amounts stay the same",
+    "The forward rate goes up and the reverse rate stays the same",
+    "Both reactions stop, since the mixture has settled"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A catalyst gets you to equilibrium sooner. It does not move it.",
+    "options": [
+     "A catalyst speeds up both directions alike.",
+     "Right: they were equal and still are.",
+     "The catalyst lowers the hill from both sides.",
+     "Neither had stopped."
+    ]
+   }
+  },
+  {
+   "id": "gch-equilibrium-dynamic-14",
+   "unit": "equilibrium",
+   "topic": "equilibrium-dynamic",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For A ⇌ B, both directions are single steps. The forward constant is 0.060 s<sup>−1</sup> and the reverse constant is 0.015 s<sup>−1</sup>. What percent of the mixture is B at equilibrium?",
+   "why": {
+    "correct": "Equal rates: 0.060[A] = 0.015[B], so [B]/[A] = 4.0. B is 4 parts out of 5: 80%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        0.06,
+        0.075
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "The ratio is upside down. The faster constant makes B, so B is the larger part."
+     },
+     {
+      "value": 75,
+      "why": "The ratio is 4 to 1, so B is 4 out of 5 parts."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-equilibrium-dynamic-15",
+   "unit": "equilibrium",
+   "topic": "equilibrium-dynamic",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "For P ⇌ Q, both directions are single steps. The forward constant is 2.0 × 10<sup>−3</sup> s<sup>−1</sup>. At equilibrium [P] = 0.30 M and [Q] = 0.12 M. Write the setup for the reverse constant. Then give the number in s<sup>−1</sup>.",
+   "why": {
+    "correct": "Equal rates: <i>k</i>(forward)[P] = <i>k</i>(reverse)[Q]. $\\frac{2.0 \\times 10^{-3} \\times 0.30}{0.12} = 5.0 \\times 10^{-3}$ s<sup>−1</sup>."
+   },
+   "setup": {
+    "answer": "2.0e-3 * 0.30 / 0.12",
+    "mistakes": [
+     {
+      "expr": "2.0e-3 * 0.12 / 0.30",
+      "why": "Divide the forward rate by [Q], since the reverse reaction starts from Q."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         0.002,
+         0.3
+        ]
+       },
+       0.12
+      ]
+     },
+     "prob": false,
+     "rel": 0.02
+    },
+    "tol": 2.5e-05
+   }
+  },
+  {
+   "id": "gch-equilibrium-dynamic-16",
+   "unit": "equilibrium",
+   "topic": "equilibrium-dynamic",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "0.900 mol of O<sub>2</sub> is sealed in a flask and some of it turns into ozone: 3 O<sub>2</sub>(g) ⇌ 2 O<sub>3</sub>(g). At equilibrium the flask holds 0.120 mol of O<sub>3</sub>. How many moles of O<sub>2</sub> are left?",
+   "why": {
+    "correct": "Three O<sub>2</sub> are used for every two O<sub>3</sub>: $0.120 \\times \\frac{3}{2} = 0.180 \\text{ mol}$. Left: $0.900 - 0.180 = 0.720 \\text{ mol}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      0.9,
+      {
+       "fn": "mul",
+       "args": [
+        0.12,
+        1.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mol",
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.78,
+      "why": "O<sub>2</sub> and O3 are not one to one. Use the coefficients."
+     },
+     {
+      "value": 0.82,
+      "why": "The ratio is upside down. Three O<sub>2</sub> make two O3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-equilibrium-dynamic-17",
+   "unit": "equilibrium",
+   "topic": "equilibrium-dynamic",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "You watch a reaction in a closed flask. What shows that it has reached equilibrium? Select all that apply.",
+   "options": [
+    "Each substance in the equation is there",
+    "Two readings of the color, taken an hour apart, are the same",
+    "The concentrations of the reactant and the product are equal",
+    "The product has stopped forming"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Look for no change over time, not for equal amounts.",
+    "options": [
+     "It does so on the way too.",
+     "Right: constant amounts.",
+     "This can happen on the way.",
+     "It still forms, as fast as it is used up."
+    ]
+   }
+  }
+ ]
+}
