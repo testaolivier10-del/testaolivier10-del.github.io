@@ -1,6 +1,6 @@
 # General Chemistry, Thermochemistry: accuracy review
 
-Reviewed 2026-12-28 by a reviewer who did not write the chapter. All 88 items were solved without the key and compared. No key was wrong.
+Reviewed 2026-12-28 by a reviewer who did not write the chapter. All 88 items were solved and compared with the key, without seeing it first except in the fill-in items. No key was wrong.
 
 ## Values typed from memory
 - Enthalpies of formation match two CRC style tables (Saylor General Chemistry appendix A; eCampusOntario appendix G): TiO2, TiCl4, MgCl2, ZnS, ZnO, CuO, Cu2O,

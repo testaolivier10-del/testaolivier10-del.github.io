@@ -1,6 +1,6 @@
 # General Chemistry, Periodic trends: accuracy review
 
-Reviewed 2026-12-28 by a reviewer who did not write the chapter. All 85 items were solved without the key and compared. No key was wrong.
+Reviewed 2026-12-28 by a reviewer who did not write the chapter. All 85 items were solved and compared with the key, without seeing it first except in the fill-in items. No key was wrong.
 
 ## Values typed from memory: all checked, none was wrong
 - **Atomic radii.** Every radius in the questions, notes and figures matches the Cordero 2008 table as printed on Wikipedia (Covalent radius).

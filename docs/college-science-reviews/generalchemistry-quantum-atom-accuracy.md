@@ -1,6 +1,6 @@
 # General Chemistry, Quantum atom: accuracy review
 
-Reviewed 2026-12-28 by a reviewer who did not write the chapter. All 102 items were solved without the key and compared. No key was wrong.
+Reviewed 2026-12-28 by a reviewer who did not write the chapter. All 102 items were solved and compared with the key, without seeing it first except in the fill-in items. No key was wrong.
 
 ## Values typed from memory
 - **Work functions.** K 2.29, Ca 2.87, Ag 4.26, Au 5.10 and Na 2.36 eV match LibreTexts (B1: Workfunction Values). Wikipedia agrees except for sodium
