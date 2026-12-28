@@ -1,0 +1,72 @@
+{
+ "topic": "heating-curves",
+ "hook": "A burn from steam is far worse than one from boiling water at the same temperature. Ice cools a drink much better than cold water does. In both cases the large effect comes from a change of phase, not from a change of temperature.",
+ "prereq": [
+  {
+   "q": "Which equation gives the heat to warm a sample?",
+   "options": [
+    "<i>q</i> = <i>mc</i>Δ<i>T</i>",
+    "<i>q</i> = <i>mc</i>",
+    "<i>q</i> = Δ<i>H</i>"
+   ],
+   "correct": 0,
+   "why": "Mass, specific heat and temperature change.",
+   "review": "calorimetry"
+  },
+  {
+   "q": "What does temperature measure?",
+   "options": [
+    "Average kinetic energy of the particles",
+    "Total energy of the sample",
+    "The strength of the attractions"
+   ],
+   "correct": 0,
+   "why": "Potential energy does not show on a thermometer.",
+   "review": "kinetic-molecular-theory"
+  }
+ ],
+ "figure": {
+  "figure": "heating-curves-water",
+  "caption": "On a slope the molecules speed up. On a flat part they separate. The longest flat part is boiling."
+ },
+ "chain": [
+  {
+   "cause": "Heat flows into a solid",
+   "effect": "the particles move faster and the temperature rises"
+  },
+  {
+   "cause": "The melting point is reached",
+   "effect": "heat now loosens attractions, and the temperature stands still"
+  },
+  {
+   "cause": "The liquid is heated to its boiling point",
+   "effect": "the molecules separate completely, which takes the most energy"
+  },
+  {
+   "cause": "The process runs backward",
+   "effect": "the same amounts of heat are given off"
+  }
+ ],
+ "ideas": [
+  "Slope: <i>q</i> = <i>mc</i>Δ<i>T</i>. Flat part: <i>q</i> = amount × enthalpy of the change.",
+  "Never use one formula for the whole curve. Cut it into steps and add.",
+  "Use the specific heat of the phase you are in.",
+  "Vaporization takes more than fusion: all the attractions have to go.",
+  "Freezing and condensing give off what melting and boiling take in."
+ ],
+ "misconception": {
+  "wrong": "When you heat boiling water harder, it gets hotter.",
+  "right": "At constant pressure it stays at its boiling point. More heat makes more steam in the same time."
+ },
+ "check": [
+  "gch-heating-curves-1",
+  "gch-heating-curves-2",
+  "gch-heating-curves-3",
+  "gch-heating-curves-4",
+  "gch-heating-curves-5",
+  "gch-heating-curves-6",
+  "gch-heating-curves-11",
+  "gch-heating-curves-14"
+ ],
+ "summary": "Heating a substance takes turns: warm, melt, warm, boil, warm. During a phase change the temperature stands still because the energy goes into separating particles. Work out each step alone and add the heats."
+}

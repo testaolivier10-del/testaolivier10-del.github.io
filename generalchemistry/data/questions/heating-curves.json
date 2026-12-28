@@ -1,0 +1,883 @@
+{
+ "stimuli": {
+  "heating-curves-s1": {
+   "kind": "visual",
+   "title": "An unknown solid",
+   "text": "A heater gives 100 J every second to 50.0 g of a solid called Z. No heat is lost. The graph shows the temperature.",
+   "invented": true,
+   "figure": "heating-curves-substance-z"
+  },
+  "heating-curves-s2": {
+   "kind": "quantitative",
+   "title": "Metal that melts in your hand",
+   "text": "Gallium melts at 29.8 °C, so a piece melts in a warm hand.",
+   "source": "Handbook values",
+   "table": {
+    "caption": "Gallium",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Molar mass",
+      "69.72 g/mol"
+     ],
+     [
+      "Enthalpy of fusion",
+      "5.59 kJ/mol"
+     ],
+     [
+      "Specific heat, solid",
+      "0.371 J/(g °C)"
+     ],
+     [
+      "Specific heat, liquid",
+      "about 0.40 J/(g °C)"
+     ],
+     [
+      "Melting point",
+      "29.8 °C"
+     ]
+    ]
+   }
+  },
+  "heating-curves-s3": {
+   "kind": "quantitative",
+   "title": "Saving an orchard with water",
+   "text": "On a frosty night growers spray their trees with water. The water freezes on the buds, and the ice keeps them close to 0 °C. The buds survive that, but not −5 °C.",
+   "source": "Standard tables for water",
+   "table": {
+    "caption": "Data for water",
+    "cols": [
+     "Quantity for water",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Specific heat, liquid",
+      "4.18 J/(g °C)"
+     ],
+     [
+      "Enthalpy of fusion",
+      "334 J/g"
+     ],
+     [
+      "Enthalpy of vaporization near 0 °C",
+      "2500 J/g"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-heating-curves-1",
+   "unit": "liquids-solids",
+   "topic": "heating-curves",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What are the melting point and the boiling point of Z?",
+   "stimulus": "heating-curves-s1",
+   "options": [
+    "−20 °C and 130 °C",
+    "45 °C and 150 °C",
+    "0 °C and 100 °C",
+    "40 °C and 100 °C"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Look for the flat parts.",
+    "options": [
+     "Those are the start and the end of the experiment.",
+     "45 and 150 are times in seconds.",
+     "The first flat part lies at 40 °C. Z is not water.",
+     "Right: the temperature stands still while a phase change goes on."
+    ]
+   }
+  },
+  {
+   "id": "gch-heating-curves-2",
+   "unit": "liquids-solids",
+   "topic": "heating-curves",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the enthalpy of fusion of Z, in J/g?",
+   "stimulus": "heating-curves-s1",
+   "why": {
+    "correct": "Melting lasts from 45 s to 90 s. $45\\ \\text{s} \\times 100\\ \\text{J/s} = 4500\\ \\text{J}$. $\\frac{4500\\ \\text{J}}{50.0\\ \\text{g}} = 90\\ \\text{J/g}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        100,
+        45
+       ]
+      },
+      50
+     ]
+    },
+    "prob": false,
+    "unit": "J/g",
+    "tol": 4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          100,
+          90
+         ]
+        },
+        50
+       ]
+      },
+      "why": "At 90 s melting ends. It began at 45 s, so it lasts 45 s."
+     },
+     {
+      "value": 4500,
+      "why": "That is for the whole sample. Divide by 50.0 g."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-heating-curves-3",
+   "unit": "liquids-solids",
+   "topic": "heating-curves",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the specific heat of liquid Z, in J/(g °C)?",
+   "stimulus": "heating-curves-s1",
+   "why": {
+    "correct": "From 90 s to 150 s: 6000 J warm 50.0 g by $100 - 40 = 60\\ °\\text{C}$. $c = \\frac{6000}{50.0 \\times 60} = 2.0\\ \\text{J/(g °C)}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        100,
+        60
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        50,
+        60
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "J/(g °C)",
+    "tol": 0.12,
+    "units": [
+     "J/g°C",
+     "J/(g K)",
+     "J/gK",
+     "J/(g C)",
+     "J/gC"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          100,
+          150
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          50,
+          100
+         ]
+        }
+       ]
+      },
+      "why": "Use only the part of the curve where Z is liquid and gets warmer."
+     },
+     {
+      "value": 0.5,
+      "why": "Heat goes on top: c = q ÷ (m × ΔT)."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-heating-curves-4",
+   "unit": "liquids-solids",
+   "topic": "heating-curves",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What percent of Z is gas at 200 s?",
+   "stimulus": "heating-curves-s1",
+   "why": {
+    "correct": "Boiling lasts from 150 s to 300 s. After 50 s of 150 s, one third is gas: 33%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          200,
+          150
+         ]
+        },
+        {
+         "fn": "sub",
+         "args": [
+          300,
+          150
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          200,
+          300
+         ]
+        }
+       ]
+      },
+      "why": "Count from the start of boiling at 150 s, not from zero."
+     },
+     {
+      "value": 0,
+      "why": "At 200 s boiling has been going on for 50 s."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-heating-curves-5",
+   "unit": "liquids-solids",
+   "topic": "heating-curves",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much heat, in J, does it take to melt 25.0 g of gallium at 29.8 °C?",
+   "stimulus": "heating-curves-s2",
+   "why": {
+    "correct": "$\\frac{25.0}{69.72} = 0.3586\\ \\text{mol}$. $0.3586 \\times 5.59\\ \\text{kJ} = 2.00\\ \\text{kJ} = 2000\\ \\text{J}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        25,
+        69.72
+       ]
+      },
+      5590
+     ]
+    },
+    "prob": false,
+    "unit": "J",
+    "rel": 0.02,
+    "units": [
+     "joules"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        25,
+        5.59
+       ]
+      },
+      "why": "5.59 kJ is for one mole. Convert grams to moles first."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          25,
+          69.72
+         ]
+        },
+        5.59
+       ]
+      },
+      "why": "That is in kJ. The question asks for J."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-heating-curves-6",
+   "unit": "liquids-solids",
+   "topic": "heating-curves",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How much heat, in J, does it take to bring 25.0 g of gallium from 20.0 °C to liquid at 37.0 °C?",
+   "stimulus": "heating-curves-s2",
+   "why": {
+    "correct": "Warm the solid: $25.0 \\times 0.371 \\times 9.8 = 91\\ \\text{J}$. Melt: 2004 J. Warm the liquid: $25.0 \\times 0.40 \\times 7.2 = 72\\ \\text{J}$. Total: 2167 J."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        25,
+        0.371,
+        9.8
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          25,
+          69.72
+         ]
+        },
+        5590
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        25,
+        0.4,
+        7.2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "J",
+    "rel": 0.02,
+    "units": [
+     "joules"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        25,
+        0.371,
+        17
+       ]
+      },
+      "why": "The metal melts on the way. That step takes most of the heat."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          25,
+          69.72
+         ]
+        },
+        5590
+       ]
+      },
+      "why": "That is the melting alone. The metal also warms up before and after."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-heating-curves-7",
+   "unit": "liquids-solids",
+   "topic": "heating-curves",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What will you feel while the gallium melts in your hand?",
+   "stimulus": "heating-curves-s2",
+   "options": [
+    "A growing warmth, since melting releases the energy stored in the solid",
+    "A burning heat, since metals melt at several hundred degrees",
+    "No change, since the temperature of the metal is constant",
+    "A steady coolness, since the metal takes in heat as it melts"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Constant temperature does not mean that no heat flows.",
+    "options": [
+     "Melting takes energy in. Freezing releases it.",
+     "Gallium melts at 29.8 °C.",
+     "The metal stays at 29.8 °C, and your hand is warmer, so heat flows.",
+     "Right: skin is warmer than that, so heat keeps flowing into the metal."
+    ]
+   }
+  },
+  {
+   "id": "gch-heating-curves-8",
+   "unit": "liquids-solids",
+   "topic": "heating-curves",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Water arrives at 8.0 °C and freezes at 0 °C. How much heat, in kJ, does 1.00 kg give off in all?",
+   "stimulus": "heating-curves-s3",
+   "why": {
+    "correct": "Cooling: $1000 \\times 4.18 \\times 8.0 = 33{,}400\\ \\text{J}$. Freezing: $1000 \\times 334 = 334{,}000\\ \\text{J}$. Total: 367 kJ."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        4.18,
+        8
+       ]
+      },
+      334
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "rel": 0.02,
+    "units": [
+     "kilojoules"
+    ],
+    "mistakes": [
+     {
+      "value": 334,
+      "why": "Add the heat given off as the water cools from 8.0 °C."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        4.18,
+        8
+       ]
+      },
+      "why": "That is the cooling alone. Freezing gives off ten times as much."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-heating-curves-9",
+   "unit": "liquids-solids",
+   "topic": "heating-curves",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Wind makes some water evaporate, and that takes heat away. How many grams have to evaporate to cancel the heat given off when 1000 g freezes?",
+   "stimulus": "heating-curves-s3",
+   "why": {
+    "correct": "$\\frac{1000 \\times 334}{2500} = 134\\ \\text{g}$. If more than about an eighth of the water evaporates, spraying does harm. So growers do not spray on dry, windy nights."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1000,
+        334
+       ]
+      },
+      2500
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1000,
+          2500
+         ]
+        },
+        334
+       ]
+      },
+      "why": "The large value belongs to evaporation: a little evaporation cancels a lot of freezing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-heating-curves-10",
+   "unit": "liquids-solids",
+   "topic": "heating-curves",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does freezing water give off heat?",
+   "stimulus": "heating-curves-s3",
+   "options": [
+    "Molecules break their hydrogen bonds, and breaking bonds releases energy",
+    "Molecules speed up as the ice forms, and faster molecules are warmer",
+    "Molecules settle into the lattice, where the attractions lower their energy",
+    "Molecules take in energy from the air to be able to build the crystal"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Freezing is the reverse of melting: same amount of energy, opposite sign.",
+    "options": [
+     "Breaking any attraction costs energy.",
+     "The temperature is constant during freezing.",
+     "Right: the difference leaves as heat.",
+     "That would cool the air. Here it is warmed."
+    ]
+   }
+  },
+  {
+   "id": "gch-heating-curves-11",
+   "unit": "liquids-solids",
+   "topic": "heating-curves",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why does the temperature stay constant while ice melts, although you keep heating?",
+   "options": [
+    "The heat goes back into the heater until the ice has melted",
+    "The heat goes into breaking the O–H bonds of the molecules",
+    "The heat goes into loosening attractions, not into faster motion",
+    "The heat is used up, since melting is an exothermic process"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Temperature measures the average kinetic energy. Potential energy rises here.",
+    "options": [
+     "Heat keeps flowing into the ice.",
+     "The molecules stay whole.",
+     "Right: average kinetic energy stays the same, and so does the temperature.",
+     "Melting is endothermic."
+    ]
+   }
+  },
+  {
+   "id": "gch-heating-curves-12",
+   "unit": "liquids-solids",
+   "topic": "heating-curves",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At 0 °C it takes 6.01 kJ to melt one mole of ice and 45.05 kJ to vaporize one mole of water. How much heat, in kJ, does it take to turn 9.01 g of ice at 0 °C straight into vapor? (18.02 g/mol)",
+   "why": {
+    "correct": "By Hess's law, solid to gas equals solid to liquid plus liquid to gas: $6.01 + 45.05 = 51.06\\ \\text{kJ/mol}$. For 0.500 mol: 25.5 kJ."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.5,
+      {
+       "fn": "add",
+       "args": [
+        6.01,
+        45.05
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "rel": 0.02,
+    "units": [
+     "kilojoules"
+    ],
+    "mistakes": [
+     {
+      "value": 51.06,
+      "why": "That is for one mole. 9.01 g is half a mole."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.5,
+        45.05
+       ]
+      },
+      "why": "Add the enthalpy of fusion: the ice has to leave the solid."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-heating-curves-13",
+   "unit": "liquids-solids",
+   "topic": "heating-curves",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which phase changes are exothermic? Select all that apply.",
+   "options": [
+    "Snow disappears on a cold, dry day without melting",
+    "Alcohol dries on your arm",
+    "Frost forms on a window from water vapor",
+    "Wax melts beside a candle flame",
+    "Dew forms on grass"
+   ],
+   "correct": [
+    2,
+    4
+   ],
+   "why": {
+    "correct": "Moving toward the more ordered state releases energy.",
+    "options": [
+     "Not right: solid to gas takes in energy.",
+     "Not right: liquid to gas takes in energy.",
+     "Right: gas to solid: deposition.",
+     "Not right: solid to liquid takes in energy.",
+     "Right: gas to liquid: the molecules come together."
+    ]
+   }
+  },
+  {
+   "id": "gch-heating-curves-14",
+   "unit": "liquids-solids",
+   "topic": "heating-curves",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "You stir 100 g of ice at 0 °C into 200 g of water at 15.0 °C. How many grams of ice melt? (4.18 J/(g °C), 334 J/g, no heat lost)",
+   "why": {
+    "correct": "Cooling the water to 0 °C gives $200 \\times 4.18 \\times 15.0 = 12{,}540\\ \\text{J}$. That melts $\\frac{12{,}540}{334} = 37.5\\ \\text{g}$. The rest stays ice, and the mixture is at 0 °C."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        200,
+        4.18,
+        15
+       ]
+      },
+      334
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 100,
+      "why": "Melting all the ice would take 33,400 J. The water can give 12,540 J."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          300,
+          4.18,
+          15
+         ]
+        },
+        334
+       ]
+      },
+      "why": "Only the 200 g of liquid water cools down."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-heating-curves-15",
+   "unit": "liquids-solids",
+   "topic": "heating-curves",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Drops of very pure water can be cooled to −10.0 °C without freezing. When a crystal forms at last, part of the water freezes and the drop warms to 0 °C. What percent of the water freezes? (4.18 J/(g °C), 334 J/g)",
+   "why": {
+    "correct": "Warming 1 g from −10 to 0 °C takes $4.18 \\times 10.0 = 41.8\\ \\text{J}$. Freezing must supply it: $\\frac{41.8}{334} = 0.125$, or 12.5%. The rest freezes as the drop loses heat to the air."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          4.18,
+          10
+         ]
+        },
+        334
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 100,
+      "why": "Freezing all of it would give off 334 J for each gram, far more than the warming needs."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-heating-curves-16",
+   "unit": "liquids-solids",
+   "topic": "heating-curves",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "You repeat a heating experiment with twice the mass and the same heater. How does the curve of temperature against time change?",
+   "options": [
+    "Each flat part lies at twice the temperature, with the same length in time",
+    "Each part takes twice as long, at the same melting and boiling points",
+    "Each slope is twice as steep, and the flat parts keep their length",
+    "The flat parts vanish, because the heater is too weak for more mass"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Melting point: intensive. Heat needed: extensive.",
+    "options": [
+     "Melting and boiling points do not depend on the amount.",
+     "Right: heat needed grows with mass. The temperatures of the changes do not.",
+     "More mass warms more slowly, so the slopes are less steep.",
+     "A weaker heater makes them longer, not shorter."
+    ]
+   }
+  },
+  {
+   "id": "gch-heating-curves-17",
+   "unit": "liquids-solids",
+   "topic": "heating-curves",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Steam at 100 °C touches skin, condenses and cools to 37 °C. Write the setup for the heat, in J, given off by 1.50 g of steam. Use 2257 J/g for condensation and 4.18 J/(g °C) for the water. Then give the number.",
+   "why": {
+    "correct": "Condensing: $1.50 \\times 2257 = 3386\\ \\text{J}$. Cooling: $1.50 \\times 4.18 \\times 63 = 395\\ \\text{J}$. Total: 3781 J. The same mass of boiling water would give off only the 395 J."
+   },
+   "setup": {
+    "answer": "1.50 * 2257 + 1.50 * 4.18 * (100 - 37)",
+    "mistakes": [
+     {
+      "expr": "1.50 * 4.18 * (100 - 37)",
+      "why": "The steam condenses first. That step gives off most of the heat."
+     },
+     {
+      "expr": "1.50 * 2257 + 1.50 * 4.18 * 37",
+      "why": "The water cools from 100 to 37, a change of 63 degrees."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         1.5,
+         2257
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         1.5,
+         4.18,
+         63
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "J",
+     "rel": 0.02,
+     "units": [
+      "joules"
+     ]
+    }
+   }
+  }
+ ]
+}
