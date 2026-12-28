@@ -1,0 +1,647 @@
+{
+ "stimuli": {
+  "coordination-isomers-s1": {
+   "kind": "quantitative",
+   "title": "One formula, two drugs, one of them useless",
+   "text": "Two substances have the formula [Pt(NH<sub>3</sub>)<sub>2</sub>Cl<sub>2</sub>], 300.05 g/mol. Both are flat, with platinum in the middle of a square. The cis form is the cancer drug cisplatin.",
+   "source": "Published solubilities, rounded",
+   "table": {
+    "caption": "Two isomers of a platinum complex",
+    "cols": [
+     "",
+     "Cis form",
+     "Trans form"
+    ],
+    "rows": [
+     [
+      "Two Cl are",
+      "Neighbors",
+      "Opposite"
+     ],
+     [
+      "Solubility at 25 °C (g/L)",
+      "2.5",
+      "0.4"
+     ],
+     [
+      "Effect on tumors",
+      "Strong",
+      "Hardly any"
+     ]
+    ]
+   }
+  },
+  "coordination-isomers-s2": {
+   "kind": "quantitative",
+   "title": "Violet or red?",
+   "text": "Two salts have the formula Co(NH<sub>3</sub>)<sub>5</sub>BrSO<sub>4</sub>. A chemist dissolves 0.0200 mol of each and tests the solutions.",
+   "source": "Classic experiments by S. M. Jørgensen; amounts are for practice",
+   "table": {
+    "caption": "Two tests on two salts",
+    "cols": [
+     "Salt",
+     "With BaCl<sub>2</sub>",
+     "With AgNO<sub>3</sub>"
+    ],
+    "rows": [
+     [
+      "Violet",
+      "White solid",
+      "No change"
+     ],
+     [
+      "Red",
+      "No change",
+      "Pale yellow solid"
+     ]
+    ]
+   }
+  },
+  "coordination-isomers-s3": {
+   "kind": "quantitative",
+   "title": "How many isomers?",
+   "text": "Four octahedral cobalt(III) complexes. Count mirror images as separate isomers.",
+   "source": "Known cobalt chemistry",
+   "table": {
+    "caption": "Four complexes",
+    "cols": [
+     "Complex",
+     "Ligands"
+    ],
+    "rows": [
+     [
+      "1",
+      "[Co(NH<sub>3</sub>)<sub>4</sub>Cl<sub>2</sub>]<sup>+</sup>"
+     ],
+     [
+      "2",
+      "[Co(NH<sub>3</sub>)<sub>3</sub>Cl<sub>3</sub>]"
+     ],
+     [
+      "3",
+      "[Co(en)<sub>3</sub>]<sup>3+</sup>"
+     ],
+     [
+      "4",
+      "[Co(en)<sub>2</sub>Cl<sub>2</sub>]<sup>+</sup>"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-coordination-isomers-1",
+   "unit": "coordination-chemistry",
+   "topic": "coordination-isomers",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which form is polar, and why?",
+   "stimulus": "coordination-isomers-s1",
+   "options": [
+    "The trans form, since its Cl atoms are farther apart",
+    "Both forms, since each has two kinds of ligands",
+    "Neither form, since both are flat",
+    "The cis form, since both Cl are on the same side"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This also explains why the cis form dissolves better in water.",
+    "options": [
+     "Opposite dipoles cancel, so the trans form is not polar.",
+     "The arrangement decides whether the dipoles cancel.",
+     "Flat molecules can be polar. Water is flat.",
+     "Right: the bond dipoles do not cancel."
+    ]
+   }
+  },
+  {
+   "id": "gch-coordination-isomers-2",
+   "unit": "coordination-chemistry",
+   "topic": "coordination-isomers",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the molarity of a saturated solution of the cis form?",
+   "stimulus": "coordination-isomers-s1",
+   "why": {
+    "correct": "$\\frac{2.5\\ \\text{g/L}}{300.05\\ \\text{g/mol}} = 0.0083\\ \\text{M}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      2.5,
+      300.05
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2.5,
+        300.05
+       ]
+      },
+      "why": "Divide by the molar mass to turn grams into moles."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-coordination-isomers-3",
+   "unit": "coordination-chemistry",
+   "topic": "coordination-isomers",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How do the two isomers prove that the complex is a square and not a tetrahedron?",
+   "stimulus": "coordination-isomers-s1",
+   "options": [
+    "In a tetrahedron there is no room for four ligands",
+    "In a tetrahedron the two Cl would sit opposite",
+    "In a tetrahedron the complex would have a charge",
+    "In a tetrahedron any two corners are neighbors"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Counting isomers was how Werner found the shapes, long before X-rays could show them.",
+    "options": [
+     "[CoCl<sub>4</sub>]<sup>2−</sup> has four ligands in a tetrahedron.",
+     "No two corners of a tetrahedron are opposite.",
+     "The shape does not change the charge.",
+     "Right: so there would be only one form."
+    ]
+   }
+  },
+  {
+   "id": "gch-coordination-isomers-4",
+   "unit": "coordination-chemistry",
+   "topic": "coordination-isomers",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a cell, cisplatin loses its two Cl and binds two neighboring N atoms of one DNA strand. Why does the trans form fail at this?",
+   "stimulus": "coordination-isomers-s1",
+   "options": [
+    "Its Pt–Cl bonds are too strong to break in water",
+    "Its two open places are opposite",
+    "Its platinum has a different oxidation number",
+    "Its ammonia molecules are lost first"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Shape decides what a drug can do.",
+    "options": [
+     "They break as well, even a bit faster.",
+     "Right: they cannot both reach N atoms that sit side by side.",
+     "It is +2 in both.",
+     "Both forms keep the ammonia."
+    ]
+   }
+  },
+  {
+   "id": "gch-coordination-isomers-5",
+   "unit": "coordination-chemistry",
+   "topic": "coordination-isomers",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the formula of the violet salt?",
+   "stimulus": "coordination-isomers-s2",
+   "options": [
+    "[Co(NH<sub>3</sub>)<sub>5</sub>Br]SO<sub>4</sub>",
+    "[Co(NH<sub>3</sub>)<sub>5</sub>SO<sub>4</sub>]Br",
+    "[Co(NH<sub>3</sub>)<sub>5</sub>]BrSO<sub>4</sub>",
+    "[Co(NH<sub>3</sub>)<sub>5</sub>BrSO<sub>4</sub>]"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The ion that reacts is the one outside the brackets.",
+    "options": [
+     "Right: sulfate is free, so BaSO<sub>4</sub> precipitates.",
+     "Then bromide would be free, and AgBr would precipitate.",
+     "Then both tests would give a solid.",
+     "Then neither test would give a solid."
+    ]
+   }
+  },
+  {
+   "id": "gch-coordination-isomers-6",
+   "unit": "coordination-chemistry",
+   "topic": "coordination-isomers",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What mass of AgBr (187.77 g/mol), in grams, comes from the red salt?",
+   "stimulus": "coordination-isomers-s2",
+   "why": {
+    "correct": "One free Br<sup>−</sup> for each formula: $0.0200 \\times 187.77 = 3.76\\ \\text{g}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.02,
+      187.774
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.04,
+        187.774
+       ]
+      },
+      "why": "There is one bromide in each formula, not two."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-coordination-isomers-7",
+   "unit": "coordination-chemistry",
+   "topic": "coordination-isomers",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What kind of isomers are they?",
+   "stimulus": "coordination-isomers-s2",
+   "options": [
+    "Linkage isomers",
+    "Geometric isomers",
+    "Enantiomers",
+    "Ionization isomers"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "They give different ions in water, hence the name.",
+    "options": [
+     "Then the same ligand would bind through a different atom.",
+     "Then the same ligands would sit in different places around cobalt.",
+     "Mirror images would give the same results in both tests.",
+     "Right: a ligand and a counter ion have traded places."
+    ]
+   }
+  },
+  {
+   "id": "gch-coordination-isomers-8",
+   "unit": "coordination-chemistry",
+   "topic": "coordination-isomers",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many isomers does complex 2 have?",
+   "stimulus": "coordination-isomers-s3",
+   "why": {
+    "correct": "Two: three Cl on one face (fac), or three Cl in a row around the middle (mer). Each is the same as its mirror image."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "Start with two Cl. The third can sit next to both, or opposite one of them."
+     },
+     {
+      "value": 3,
+      "why": "Some drawings that look different are the same molecule turned around."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-coordination-isomers-9",
+   "unit": "coordination-chemistry",
+   "topic": "coordination-isomers",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many isomers does complex 4 have?",
+   "stimulus": "coordination-isomers-s3",
+   "why": {
+    "correct": "Trans is one. Cis exists in two mirror image forms that cannot be laid on top of each other. $1 + 2 = 3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "The cis form has a mirror image that is a different molecule."
+     },
+     {
+      "value": 4,
+      "why": "The trans form is the same as its mirror image, so it counts once."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-coordination-isomers-10",
+   "unit": "coordination-chemistry",
+   "topic": "coordination-isomers",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Complex 3 has six equal Co–N bonds. How can it have two isomers?",
+   "stimulus": "coordination-isomers-s3",
+   "options": [
+    "Its rings can be cis or trans to each other",
+    "It can wind to the left or to the right",
+    "Its en can bind through N or through C",
+    "Its cobalt can be +2 or +3"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare a left and a right hand: the same fingers, but they do not match.",
+    "options": [
+     "With three equal rings there is one arrangement and its mirror image.",
+     "Right: the three rings look like the blades of a propeller. The two forms are mirror images.",
+     "C in en has no lone pair.",
+     "Then they would not be isomers."
+    ]
+   }
+  },
+  {
+   "id": "gch-coordination-isomers-11",
+   "unit": "coordination-chemistry",
+   "topic": "coordination-isomers",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What do all isomers of a compound share?",
+   "options": [
+    "The melting point",
+    "The shape",
+    "The color",
+    "The molecular formula"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Same atoms, different arrangement.",
+    "options": [
+     "Isomers are different substances, often with different melting points.",
+     "A different shape is what makes some of them isomers.",
+     "The two salts of cobalt in this topic have different colors.",
+     "Right: they differ in how the atoms are arranged."
+    ]
+   }
+  },
+  {
+   "id": "gch-coordination-isomers-12",
+   "unit": "coordination-chemistry",
+   "topic": "coordination-isomers",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The ion SCN<sup>−</sup> can bind a metal through S or through N. What would you call the pair [Co(NH<sub>3</sub>)<sub>5</sub>(SCN)]<sup>2+</sup> and [Co(NH<sub>3</sub>)<sub>5</sub>(NCS)]<sup>2+</sup>?",
+   "options": [
+    "Ionization isomers",
+    "Geometric isomers",
+    "Linkage isomers",
+    "Enantiomers"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "NO<sub>2</sub><sup>−</sup> does the same: through N (nitro) or O (nitrito).",
+    "options": [
+     "No ion has left the coordination sphere.",
+     "There is just one such ligand, so it has no cis or trans.",
+     "Right: the same ligand is joined through a different atom.",
+     "They are not mirror images."
+    ]
+   }
+  },
+  {
+   "id": "gch-coordination-isomers-13",
+   "unit": "coordination-chemistry",
+   "topic": "coordination-isomers",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A square complex of platinum has four different ligands: NH<sub>3</sub>, H<sub>2</sub>O, Cl<sup>−</sup> and Br<sup>−</sup>. How many geometric isomers are possible?",
+   "why": {
+    "correct": "Pick one ligand, say NH<sub>3</sub>. Any one of the other three can sit opposite it, and the last two then fill the remaining places. That gives 3."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      4,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is the number for two pairs of like ligands."
+     },
+     {
+      "value": 24,
+      "why": "That counts every way to place the ligands. Most of them are the same molecule turned around."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-coordination-isomers-14",
+   "unit": "coordination-chemistry",
+   "topic": "coordination-isomers",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A pure enantiomer turns polarized light by +56° in a certain tube, and its mirror twin by −56°. What is the angle, in degrees, for a mixture of 70% of the first and 30% of the second?",
+   "why": {
+    "correct": "$0.70 \\times 56 + 0.30 \\times (-56) = 56 \\times 0.40 = +22°$. The two cancel in part."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      56,
+      {
+       "fn": "sub",
+       "args": [
+        0.7,
+        0.3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        56,
+        0.7
+       ]
+      },
+      "why": "The other 30% turn the light the other way."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-coordination-isomers-15",
+   "unit": "coordination-chemistry",
+   "topic": "coordination-isomers",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which complexes can exist as cis and trans isomers? Select all that apply.",
+   "options": [
+    "[Co(NH<sub>3</sub>)<sub>5</sub>Cl]<sup>2+</sup>, an octahedron",
+    "[Cr(H<sub>2</sub>O)<sub>4</sub>Cl<sub>2</sub>]<sup>+</sup>, an octahedron",
+    "[Pt(NH<sub>3</sub>)<sub>3</sub>Cl]<sup>+</sup>, a square",
+    "[Zn(NH<sub>3</sub>)<sub>2</sub>Cl<sub>2</sub>], a tetrahedron",
+    "[Pt(NH<sub>3</sub>)<sub>2</sub>Br<sub>2</sub>], a square"
+   ],
+   "correct": [
+    1,
+    4
+   ],
+   "why": {
+    "correct": "You need two like ligands and a square or an octahedron.",
+    "options": [
+     "Not right: one Cl has nothing to be next to.",
+     "Right: two Cl can be neighbors or opposite.",
+     "Not right: all places for the one Cl are the same.",
+     "Not right: all corners of a tetrahedron are neighbors.",
+     "Right: two of each kind in a square."
+    ]
+   }
+  },
+  {
+   "id": "gch-coordination-isomers-16",
+   "unit": "coordination-chemistry",
+   "topic": "coordination-isomers",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which property differs between two enantiomers? Select all that apply.",
+   "options": [
+    "The number of cis neighbors",
+    "The melting point",
+    "The direction in which they turn polarized light",
+    "The color",
+    "The solubility in water"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "They also behave differently toward other molecules that come in a left and a right form, as in your body.",
+    "options": [
+     "Not right: it is the same in both.",
+     "Not right: it is the same.",
+     "Right: by the same angle, one to the left and one to the right.",
+     "Not right: they absorb the same light.",
+     "Not right: it is the same."
+    ]
+   }
+  },
+  {
+   "id": "gch-coordination-isomers-17",
+   "unit": "coordination-chemistry",
+   "topic": "coordination-isomers",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Look at [Co(NH<sub>3</sub>)<sub>4</sub>Cl<sub>2</sub>]<sup>+</sup>. Complete the statement.",
+   "why": {
+    "correct": "Real angles differ by a degree or two."
+   },
+   "specific": {
+    "frame": "In the cis form the angle Cl–Co–Cl is ___. In the trans form it is ___. The ___ form has no dipole moment.",
+    "slots": {
+     "a": {
+      "label": "Cis angle",
+      "options": [
+       "90°",
+       "180°",
+       "109.5°"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is for ligands on opposite sides.",
+       "2": "That is the angle in a tetrahedron."
+      }
+     },
+     "b": {
+      "label": "Trans angle",
+      "options": [
+       "180°",
+       "90°",
+       "120°"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is for neighbors.",
+       "2": "That angle belongs to a flat triangle."
+      }
+     },
+     "c": {
+      "label": "No dipole",
+      "options": [
+       "trans",
+       "cis"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Its two Co–Cl dipoles point to the same side and add up."
+      }
+     }
+    },
+    "model": "In the cis form the angle Cl–Co–Cl is 90°. In the trans form it is 180°. The trans form has no dipole moment."
+   }
+  }
+ ]
+}
