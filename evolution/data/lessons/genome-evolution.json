@@ -1,0 +1,71 @@
+{
+ "topic": "genome-evolution",
+ "hook": "The largest genome known in 2024 belongs to a small fern from New Caledonia. It holds 55 times as much DNA as yours. Nobody thinks that the fern is 55 times as complicated. So what is all that DNA, and why is it there?",
+ "prereq": [
+  {
+   "q": "What usually happens to a gene copy that nobody needs?",
+   "options": [
+    "It collects mutations and stops working",
+    "It is protected by selection",
+    "It turns into a protein"
+   ],
+   "correct": 0,
+   "why": "Without constraint, changes pile up.",
+   "review": "gene-duplication"
+  },
+  {
+   "q": "When can a slightly harmful change become fixed?",
+   "options": [
+    "when the effective size is small",
+    "when the effective size is large",
+    "when it is recessive"
+   ],
+   "correct": 0,
+   "why": "Then drift overrides weak selection.",
+   "review": "neutral-theory"
+  }
+ ],
+ "figure": {
+  "figure": "genome-evolution-grasses",
+  "caption": "Compare the green parts of the two bars, then the orange parts."
+ },
+ "chain": [
+  {
+   "cause": "Transposable elements copy themselves",
+   "effect": "the genome grows"
+  },
+  {
+   "cause": "Deletions remove DNA",
+   "effect": "the genome shrinks"
+  },
+  {
+   "cause": "Selection against extra DNA is weak",
+   "effect": "drift decides much of the outcome, above all in small populations"
+  },
+  {
+   "cause": "The balance differs among lines",
+   "effect": "sizes differ thousands of times, with similar gene numbers"
+  }
+ ],
+ "ideas": [
+  "Genome size says little about the number of genes or about complexity.",
+  "Size = gain (elements, duplications) minus loss (deletions).",
+  "Bacteria inside cells lose genes that the host makes unnecessary, and cannot get them back.",
+  "Active DNA is not always important DNA. Ask whether selection keeps it."
+ ],
+ "misconception": {
+  "wrong": "Each piece of DNA in a genome has a job, or it would have been removed.",
+  "right": "Selection against a bit of extra DNA is very weak. In most plants and animals, drift lets it stay."
+ },
+ "check": [
+  "evo-genome-evolution-1",
+  "evo-genome-evolution-2",
+  "evo-genome-evolution-3",
+  "evo-genome-evolution-5",
+  "evo-genome-evolution-7",
+  "evo-genome-evolution-10",
+  "evo-genome-evolution-13",
+  "evo-genome-evolution-14"
+ ],
+ "summary": "Genomes grow by the spread of transposable elements and by duplications, and they shrink by deletions. That is why closely related species can differ greatly in size with nearly the same genes. Bacteria that live inside cells show the opposite extreme, stripped down to a few hundred genes. How much of a large genome matters for fitness is best judged by what selection keeps."
+}

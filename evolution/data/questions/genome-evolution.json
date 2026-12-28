@@ -1,0 +1,671 @@
+{
+ "stimuli": {
+  "genome-evolution-s1": {
+   "kind": "quantitative",
+   "title": "Five genomes",
+   "text": "The table gives genome size and the share made up of transposable elements and what is left of them.",
+   "source": "Huang, Burns and Boeke 2012, Annual Review of Genetics",
+   "table": {
+    "caption": "Size and content of five genomes",
+    "cols": [
+     "Species",
+     "Genome size (Mb)",
+     "Share from such elements"
+    ],
+    "rows": [
+     [
+      "Thale cress",
+      "125",
+      "10%"
+     ],
+     [
+      "Pufferfish",
+      "365",
+      "2.7%"
+     ],
+     [
+      "Rice",
+      "420",
+      "25%"
+     ],
+     [
+      "Maize",
+      "2,300",
+      "85%"
+     ],
+     [
+      "Human",
+      "2,900",
+      "46%"
+     ]
+    ]
+   }
+  },
+  "genome-evolution-s2": {
+   "kind": "quantitative",
+   "title": "Bacteria inside insects",
+   "text": "Some bacteria have lived inside the cells of insects for over a hundred million years. They pass from mother to eggs, a few at a time. The insect feeds and shelters them. <i>E. coli</i> lives freely.",
+   "source": "Moran and Mira 2001, Genome Biology; Nakabachi and colleagues 2006, Science; Welch and colleagues 2002, PNAS",
+   "table": {
+    "caption": "Three bacterial genomes",
+    "cols": [
+     "Bacterium",
+     "Genome size (kb)",
+     "Protein genes"
+    ],
+    "rows": [
+     [
+      "<i>E. coli</i>, free",
+      "4,640",
+      "about 4,300"
+     ],
+     [
+      "<i>Buchnera</i>, in aphids",
+      "643",
+      "564"
+     ],
+     [
+      "<i>Carsonella</i>, in jumping plant lice",
+      "160",
+      "about 180"
+     ]
+    ]
+   }
+  },
+  "genome-evolution-s3": {
+   "kind": "quantitative",
+   "title": "Two related lilies",
+   "text": "Two lilies split 6 million years ago. Their ancestor is thought to have had a genome of 9,000 Mb. Almost all of the change is due to one family of elements, 10 kb long each.",
+   "invented": true,
+   "table": {
+    "caption": "Genome sizes of the lilies (invented data for practice)",
+    "cols": [
+     "Species",
+     "Genome size today (Mb)"
+    ],
+    "rows": [
+     [
+      "Valley lily",
+      "8,400"
+     ],
+     [
+      "Ridge lily",
+      "15,000"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-genome-evolution-1",
+   "unit": "molecular-evolution",
+   "topic": "genome-evolution",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What explains most of the large differences in genome size among plants and animals?",
+   "options": [
+    "The number of genes that code for proteins",
+    "The complexity of the body and its behavior",
+    "The number of copies of transposable elements",
+    "The number of chromosomes in each of the cells"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Gene numbers are fairly similar. The rest of the genome is not.",
+    "options": [
+     "It differs a few times at most, while sizes differ thousands of times.",
+     "An onion has about five times as much DNA as a person.",
+     "Right: they can make up from a few percent to most of a genome.",
+     "Chromosomes can be few and large or many and small."
+    ]
+   }
+  },
+  {
+   "id": "evo-genome-evolution-2",
+   "unit": "molecular-evolution",
+   "topic": "genome-evolution",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many megabases of the maize genome come from transposable elements?",
+   "stimulus": "genome-evolution-s1",
+   "why": {
+    "correct": "$2300 \\times 0.85 = 1955$ Mb. This is more than four whole rice genomes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2300,
+      0.85
+     ]
+    },
+    "prob": false,
+    "unit": "Mb",
+    "tol": 8,
+    "mistakes": [
+     {
+      "value": 345,
+      "why": "That is what is left without them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-genome-evolution-3",
+   "unit": "molecular-evolution",
+   "topic": "genome-evolution",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Leave out the transposable elements in both species. How many times as large is the rest of the maize genome as the rest of the rice genome?",
+   "stimulus": "genome-evolution-s1",
+   "why": {
+    "correct": "Maize: $2300 \\times 0.15 = 345$ Mb. Rice: $420 \\times 0.75 = 315$ Mb. $\\frac{345}{315} = 1.1$. Without the elements the two grasses are nearly alike."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2300,
+        0.15
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        420,
+        0.75
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2300,
+        420
+       ]
+      },
+      "why": "That is the ratio of the whole genomes."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1955,
+        105
+       ]
+      },
+      "why": "That compares the elements themselves."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-genome-evolution-4",
+   "unit": "molecular-evolution",
+   "topic": "genome-evolution",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Pufferfish and people have about the same number of genes that code for proteins. Yet the human genome is eight times as large. What is the best conclusion?",
+   "stimulus": "genome-evolution-s1",
+   "options": [
+    "People need the extra DNA, because their bodies are more complex",
+    "Most of the difference has little to do with gene number",
+    "Pufferfish are losing genes and will soon have too few of them",
+    "The human genome has been duplicated three times since the split"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Size and gene number are two different things.",
+    "options": [
+     "Many species with simpler bodies have far more DNA than people.",
+     "Right: people have far more copies of transposable elements, longer introns and longer stretches between genes.",
+     "Their gene number is similar, so the genes are still there.",
+     "That would give about eight times as many copies of genes, and they are not there."
+    ]
+   }
+  },
+  {
+   "id": "evo-genome-evolution-5",
+   "unit": "molecular-evolution",
+   "topic": "genome-evolution",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The ancestor of <i>Buchnera</i> is thought to have had about 2,425 protein genes. What percent of them has been lost?",
+   "stimulus": "genome-evolution-s2",
+   "why": {
+    "correct": "$1 - \\frac{564}{2425} = 0.77$, so 77%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          564,
+          2425
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          564,
+          2425
+         ]
+        }
+       ]
+      },
+      "why": "That is the share that was kept."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          564,
+          4300
+         ]
+        }
+       ]
+      },
+      "why": "Compare with the ancestor, 2,425 genes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-genome-evolution-6",
+   "unit": "molecular-evolution",
+   "topic": "genome-evolution",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "<i>Buchnera</i> has kept about 55 genes for making amino acids that aphids cannot make or find in plant sap. Why these?",
+   "stimulus": "genome-evolution-s2",
+   "options": [
+    "These genes are safe from mutation, since they are essential to life",
+    "These genes were taken over from the aphid host",
+    "Bacteria inside cells keep genes in the order of their size",
+    "Aphids without them grew poorly, so losses were removed"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Genes that are no longer needed fade. Genes that serve the host are held in place.",
+    "options": [
+     "Any gene can mutate. Selection removes the harmful changes.",
+     "They are ordinary bacterial genes from the ancestor.",
+     "Size plays no part in this.",
+     "Right: selection on the pair of partners protects these genes."
+    ]
+   }
+  },
+  {
+   "id": "evo-genome-evolution-7",
+   "unit": "molecular-evolution",
+   "topic": "genome-evolution",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Harmful mutations and losses of useful genes are common in such bacteria. Which feature of their life makes this likely?",
+   "stimulus": "genome-evolution-s2",
+   "options": [
+    "Many cells pass to each egg, so that selection is very strong",
+    "They exchange genes with many other bacteria in the wild",
+    "A few cells pass to each egg, so drift is strong",
+    "Their hosts live in large populations and reproduce quickly"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A lost gene stays lost. That gives the shrinkage a direction.",
+    "options": [
+     "The number passed on is small.",
+     "Shut inside cells, they have hardly any contact with others.",
+     "Right: it overrides weak selection, and there is no way to get lost genes back from other bacteria.",
+     "What counts is the number of bacteria that found each new line."
+    ]
+   }
+  },
+  {
+   "id": "evo-genome-evolution-8",
+   "unit": "molecular-evolution",
+   "topic": "genome-evolution",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In the <i>Carsonella</i> genome, 97% of the DNA codes for something, and some genes overlap. What does this show?",
+   "stimulus": "genome-evolution-s2",
+   "options": [
+    "Small genomes can be stripped of nearly all spare DNA",
+    "Small genomes have many transposable elements left",
+    "Small genomes have longer genes than large ones",
+    "Small genomes are found in the simplest free cells"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "With 160 kb it lacks genes that most cells need. How it manages is still being studied.",
+    "options": [
+     "Right: deletions go on, and nothing refills the genome.",
+     "There is hardly room for any.",
+     "Its genes are shorter than those of its relatives.",
+     "This bacterium cannot live on its own."
+    ]
+   }
+  },
+  {
+   "id": "evo-genome-evolution-9",
+   "unit": "molecular-evolution",
+   "topic": "genome-evolution",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "About how many copies of the element did the ridge lily gain, on balance?",
+   "stimulus": "genome-evolution-s3",
+   "why": {
+    "correct": "It gained $15000 - 9000 = 6000$ Mb, which is 6,000,000 kb. At 10 kb a copy that is 600,000 copies."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        6000,
+        1000
+       ]
+      },
+      10
+     ]
+    },
+    "prob": false,
+    "rel": 0.01,
+    "mistakes": [
+     {
+      "value": 600,
+      "why": "Turn megabases into kilobases first: 1 Mb is 1,000 kb."
+     },
+     {
+      "value": 1500000,
+      "why": "Subtract the size of the ancestor."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-genome-evolution-10",
+   "unit": "molecular-evolution",
+   "topic": "genome-evolution",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How can the valley lily have become smaller than its ancestor?",
+   "stimulus": "genome-evolution-s3",
+   "options": [
+    "Its elements stopped moving, so it lost their DNA",
+    "It needs fewer genes, since life in a valley is easier",
+    "Its cells copy just the useful part of the DNA",
+    "It lost DNA by deletions faster than new copies arose"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Growth and shrinkage go on at the same time in each genome.",
+    "options": [
+     "Old copies stay where they are unless they are deleted.",
+     "The change concerns the elements. No need shapes a genome.",
+     "Cells copy the whole genome before they divide.",
+     "Right: genome size is a balance of gain and loss."
+    ]
+   }
+  },
+  {
+   "id": "evo-genome-evolution-11",
+   "unit": "molecular-evolution",
+   "topic": "genome-evolution",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many new copies per year is that in the ridge lily, on average?",
+   "stimulus": "genome-evolution-s3",
+   "why": {
+    "correct": "$\\frac{600000}{6000000} = 0.1$ per year, one in ten years. A steady trickle is enough to add 6,000 Mb."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      600000,
+      6000000
+     ]
+    },
+    "prob": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "That is the number of years for one copy."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-genome-evolution-12",
+   "unit": "molecular-evolution",
+   "topic": "genome-evolution",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An element inserts into the control region of a gene for petal color in one plant. What are its most likely fates?",
+   "options": [
+    "Fixed, since elements copy themselves",
+    "Lost by chance or removed by selection",
+    "Kept in the plant for use in bad times",
+    "Fixed, since petal color affects fitness"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In rare cases such an insertion changes the use of the gene in a way that helps, and then it can spread.",
+    "options": [
+     "Copies in new places do not make this copy more common in the population.",
+     "Right: it starts as a single copy, and most changes to a working control region do harm.",
+     "No plant holds DNA for later use.",
+     "That makes a harmful effect more likely, not less."
+    ]
+   }
+  },
+  {
+   "id": "evo-genome-evolution-13",
+   "unit": "molecular-evolution",
+   "topic": "genome-evolution",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A population of flies has an effective size of 1,000,000, and one of parrots 1,000. An insertion of extra DNA costs $s = 0.000005$. Find $4N_e s$ for the parrots.",
+   "why": {
+    "correct": "$4 \\times 1000 \\times 0.000005 = 0.02$, far below 1, so drift decides. For the flies it is 20, and selection removes the insertion."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      4,
+      1000,
+      5e-06
+     ]
+    },
+    "prob": false,
+    "tol": 0.0005,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That is the value for the flies."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-genome-evolution-14",
+   "unit": "molecular-evolution",
+   "topic": "genome-evolution",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "The fork fern <i>Tmesipteris oblanceolata</i> has 160,450 Mb of DNA in one set of chromosomes, the most known in 2024. How many times the human genome of 2,900 Mb is that?",
+   "why": {
+    "correct": "$\\frac{160450}{2900} = 55$ times. The plant itself is small."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      160450,
+      2900
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2900,
+        160450
+       ]
+      },
+      "why": "Put the larger genome on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-genome-evolution-15",
+   "unit": "molecular-evolution",
+   "topic": "genome-evolution",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In 2012 a large project reported that 80% of the human genome is active in some way. In 2014 a study found that just 8.2% is held in place by selection. How can both be right?",
+   "options": [
+    "They measure different things: activity and importance for fitness",
+    "The genome lost most of its working parts between the two studies",
+    "The first study counted people, and the second study counted other mammals",
+    "Selection holds in place just the 1% of the genome that codes for proteins"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The debate is about the meaning of \"function\". Most evolutionary biologists ask whether losing the DNA would lower fitness.",
+    "options": [
+     "Right: DNA can be copied into RNA or bind a protein without any effect on the body.",
+     "No genome changes in two years.",
+     "Both are about the human genome. The second used other mammals for comparison.",
+     "More than that is held: a good part of the 8.2% controls genes."
+    ]
+   }
+  },
+  {
+   "id": "evo-genome-evolution-16",
+   "unit": "molecular-evolution",
+   "topic": "genome-evolution",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "After a whole-genome duplication, a fish line has twice as many genes. What do you expect after 100 million years?",
+   "options": [
+    "Most pairs of genes are still there, and both copies do the same job",
+    "The extra genes have been lost to the last one, and the line is as before",
+    "Most of the extra copies are gone, and some pairs have split their jobs",
+    "The number of genes has doubled again, since doubling speeds up"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Doublings happened early in the history of vertebrates and many times in plants.",
+    "options": [
+     "Two copies with one job are rarely both kept that long.",
+     "Some pairs last. Zebrafish still have many from an old doubling.",
+     "Right: loss is the usual fate of a spare copy, as with single genes.",
+     "One doubling does not cause the next."
+    ]
+   }
+  },
+  {
+   "id": "evo-genome-evolution-17",
+   "unit": "molecular-evolution",
+   "topic": "genome-evolution",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why can transposable elements spread although most insertions do nothing for the body? Select all that apply.",
+   "options": [
+    "They make copies of themselves, so their number grows",
+    "Cells need a certain amount of DNA in order to work",
+    "Weakly harmful insertions can be fixed by drift",
+    "The body calls them up when new genes are needed"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Selection acts at two levels here: on the elements and on their hosts.",
+    "options": [
+     "Right: they spread within genomes much like a parasite within hosts.",
+     "Genome sizes differ thousands of times among species that work well.",
+     "Right: above all in species with a small effective size.",
+     "No such foresight exists. A few copies have turned out to be useful later."
+    ]
+   }
+  }
+ ]
+}
