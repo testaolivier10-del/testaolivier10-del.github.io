@@ -1,0 +1,623 @@
+{
+ "stimuli": {
+  "major-transitions-s1": {
+   "kind": "quantitative",
+   "title": "Three genomes in one alga",
+   "text": "A green alga has DNA in its nucleus, in its mitochondria and in its chloroplast. All three hold a gene for a piece of ribosome. The table shows how similar each copy is to the same gene in three other organisms.",
+   "invented": true,
+   "table": {
+    "caption": "Percent of identical bases (invented data for practice)",
+    "cols": [
+     "Copy in the alga",
+     "Yeast, nucleus (%)",
+     "Soil bacterium of the alpha group (%)",
+     "Cyanobacterium (%)"
+    ],
+    "rows": [
+     [
+      "Nucleus",
+      "81",
+      "53",
+      "52"
+     ],
+     [
+      "Mitochondrion",
+      "54",
+      "74",
+      "66"
+     ],
+     [
+      "Chloroplast",
+      "53",
+      "67",
+      "85"
+     ]
+    ]
+   }
+  },
+  "major-transitions-s2": {
+   "kind": "text",
+   "title": "A bacterium on its way to becoming an organelle",
+   "source": "LevlPrep summary of Coale and others 2024, Science 384:217, and Cornejo-Castillo and others 2024, Cell",
+   "passage": "<p>A single-celled marine alga carries a round body that turns nitrogen gas into a usable form. It was long thought to be a bacterium living inside the alga. Studies of 2024 found that it divides in step with the alga, that its size keeps a fixed ratio to that of the host cell, and that it takes in proteins made from genes in the alga's nucleus, marked with a kind of address label. It has lost many genes that free relatives have. The authors call it a nitroplast and estimate that the partnership is about 100 million years old.</p>",
+   "text": "Read the passage, then answer."
+  },
+  "major-transitions-s3": {
+   "kind": "quantitative",
+   "title": "Yeast that stay together",
+   "text": "Researchers let yeast settle in a tube once a day. They kept the cells that had sunk to the bottom fastest and grew them again. In the first weeks, a mutation appeared that keeps mother and daughter cells attached, so that branched clusters form. Lines without oxygen went on to 600 daily rounds.",
+   "source": "Bozdag and others 2023, Nature; the first clusters: Ratcliff and others 2012, PNAS",
+   "table": {
+    "caption": "Clusters before and after 600 rounds",
+    "cols": [
+     "Daily rounds",
+     "Mean radius of a cluster (µm)",
+     "Cells"
+    ],
+    "rows": [
+     [
+      "0 (clusters first formed)",
+      "16",
+      "nearly round"
+     ],
+     [
+      "600",
+      "434",
+      "long, with tangled branches"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-major-transitions-1",
+   "unit": "macroevolution",
+   "topic": "major-transitions",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "To which organism is the chloroplast copy most closely related?",
+   "stimulus": "major-transitions-s1",
+   "options": [
+    "The cyanobacterium",
+    "The yeast",
+    "The soil bacterium",
+    "The three are equally close"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A cell can hold genes with different family histories.",
+    "options": [
+     "Right: 85% of the bases match, far more than with the other two.",
+     "Just 53% match, although yeast is a eukaryote like the alga.",
+     "67% match, less than with the cyanobacterium.",
+     "The values run from 53% to 85%."
+    ]
+   }
+  },
+  {
+   "id": "evo-major-transitions-2",
+   "unit": "macroevolution",
+   "topic": "major-transitions",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "If chloroplasts had formed by folding of the alga's own membranes, what would you expect?",
+   "stimulus": "major-transitions-s1",
+   "options": [
+    "The chloroplast copy would be closest to the cyanobacterium",
+    "The chloroplast would have more genes than the nucleus",
+    "The chloroplast copy would be closest to the nuclear copy",
+    "The mitochondrial copy would be missing from the cell"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Write down what each idea predicts before you look at the numbers.",
+    "options": [
+     "That is what the idea of a captured bacterium predicts.",
+     "The idea of folding says nothing about that, and chloroplasts have few genes.",
+     "Right: it would have come from the alga's own genome. The data show the opposite.",
+     "Mitochondria are a separate question."
+    ]
+   }
+  },
+  {
+   "id": "evo-major-transitions-3",
+   "unit": "macroevolution",
+   "topic": "major-transitions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The gene is 1,500 bases long. At how many positions does the mitochondrial copy differ from the copy of the soil bacterium?",
+   "stimulus": "major-transitions-s1",
+   "why": {
+    "correct": "74% match, so 26% differ: $1500 \\times 0.26 = 390$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1500,
+      0.26
+     ]
+    },
+    "prob": false,
+    "unit": "positions",
+    "askUnit": false,
+    "tol": 3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1500,
+        0.74
+       ]
+      },
+      "why": "That is the number that match."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1500,
+        0.34
+       ]
+      },
+      "why": "That uses the cyanobacterium. Use the 74% of the soil bacterium."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-major-transitions-4",
+   "unit": "macroevolution",
+   "topic": "major-transitions",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does the table say about the order of events?",
+   "stimulus": "major-transitions-s1",
+   "options": [
+    "Chloroplasts came first, since their copy is the most similar",
+    "Nothing for sure, since similarity alone does not date a capture",
+    "Mitochondria came last, since their copy matches least well",
+    "Both came at the same time, since one alga has both of them"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The spread of a trait over the tree tells its order: mitochondria deep, chloroplasts later on some branches.",
+    "options": [
+     "A slowly changing gene also looks more similar.",
+     "Right: genes change at different speeds. The order comes from other facts: nearly all eukaryotes have mitochondria or traces of them, and just some have chloroplasts.",
+     "Mitochondrial genes can change fast. That lowers the match without a late start.",
+     "Having both today does not show when each arrived."
+    ]
+   }
+  },
+  {
+   "id": "evo-major-transitions-5",
+   "unit": "macroevolution",
+   "topic": "major-transitions",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which finding is the strongest reason to call it an organelle and not a guest?",
+   "stimulus": "major-transitions-s2",
+   "options": [
+    "It turns nitrogen gas into a form that the alga can use",
+    "It has been living inside the alga for about 100 million years",
+    "It has a round shape and lies inside of the host cell",
+    "It takes in proteins made from the host's genes"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The line between guest and organelle is drawn where the host supplies its proteins.",
+    "options": [
+     "Many free and guest bacteria do that too.",
+     "Some guests have been inside insects for even longer.",
+     "So do many guests and many parasites.",
+     "Right: part of its machinery is now run by the host. It cannot go back to living alone."
+    ]
+   }
+  },
+  {
+   "id": "evo-major-transitions-6",
+   "unit": "macroevolution",
+   "topic": "major-transitions",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The body has lost genes for making some of its own parts. Why was that loss not fatal?",
+   "stimulus": "major-transitions-s2",
+   "options": [
+    "The body has no use for proteins",
+    "Bacteria can live without any genes",
+    "The host supplies what is missing",
+    "The genes will come back when it leaves"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Dependence grows step by step: loss on one side, supply on the other.",
+    "options": [
+     "It is full of proteins. Some are made by the host.",
+     "No cell works without genes or their products.",
+     "Right: selection to keep a gene relaxes when its product comes from elsewhere.",
+     "It has no way of leaving, and lost genes do not return on call."
+    ]
+   }
+  },
+  {
+   "id": "evo-major-transitions-7",
+   "unit": "macroevolution",
+   "topic": "major-transitions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Mitochondria arose at least 1.6 billion years ago. How many times as old as the nitroplast is that?",
+   "stimulus": "major-transitions-s2",
+   "why": {
+    "correct": "$\\frac{1{,}600}{100} = 16$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1600,
+      100
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 0.016,
+      "why": "Use the same unit for both: 1.6 billion is 1,600 million years."
+     },
+     {
+      "value": 1500,
+      "why": "That is the difference in millions of years. The question asks how many times."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-major-transitions-8",
+   "unit": "macroevolution",
+   "topic": "major-transitions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor did the volume of a cluster grow? Volume goes with the cube of the radius.",
+   "stimulus": "major-transitions-s3",
+   "why": {
+    "correct": "$\\left(\\frac{434}{16}\\right)^3 = 27.1^3 = 20{,}000$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        434,
+        16
+       ]
+      },
+      3
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        434,
+        16
+       ]
+      },
+      "why": "That is the factor for the radius. Volume goes with its cube."
+     },
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          434,
+          16
+         ]
+        },
+        2
+       ]
+      },
+      "why": "The square gives the surface. Use the cube."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-major-transitions-9",
+   "unit": "macroevolution",
+   "topic": "major-transitions",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What was the agent of selection?",
+   "stimulus": "major-transitions-s3",
+   "options": [
+    "Settling: big clusters sink faster and were kept",
+    "Lack of oxygen: it kills cells that live alone",
+    "The mutation: it makes the cells stay together",
+    "Crowding: cells at the center die for lack of food"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Mutation proposes, selection disposes.",
+    "options": [
+     "Right: at the start of each round just the fast sinkers got to grow.",
+     "Single cells of yeast grow without oxygen too.",
+     "Mutation supplied the variant. Settling decided its fate.",
+     "That is a cost of being large. It works against big clusters."
+    ]
+   }
+  },
+  {
+   "id": "evo-major-transitions-10",
+   "unit": "macroevolution",
+   "topic": "major-transitions",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do these results tell us about how animals became multicellular?",
+   "stimulus": "major-transitions-s3",
+   "options": [
+    "Animals descend from yeast that began to sink in ancient ponds",
+    "Many cells arise with certainty if you wait long enough",
+    "It takes hundreds of new genes before cells can stay together",
+    "A first step can be simple, though the agent was another"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "An experiment shows what is possible. The history has to be read from trees and fossils.",
+    "options": [
+     "Yeasts are fungi. They are relatives of animals, not ancestors.",
+     "Most lineages have stayed single-celled for billions of years.",
+     "Here one mutation was enough for the first clusters.",
+     "Right: a single change can keep cells together. In nature, being too large to eat may have been the gain."
+    ]
+   }
+  },
+  {
+   "id": "evo-major-transitions-11",
+   "unit": "macroevolution",
+   "topic": "major-transitions",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which line of evidence shows that mitochondria descend from bacteria?",
+   "options": [
+    "Their presence in nearly every animal, plant, fungus and alga",
+    "Their own DNA, with genes closest to those of bacteria",
+    "Their job of supplying most of the ATP of the cell",
+    "Their shape, since they look like small beans"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Lynn Margulis argued for this in 1967. Gene sequences settled it.",
+    "options": [
+     "That shows that the last common ancestor of eukaryotes had them. It does not show where they came from.",
+     "Right: DNA, ribosomes and division all fit a bacterial past.",
+     "What they do today does not tell their ancestry.",
+     "Shape alone proves little."
+    ]
+   }
+  },
+  {
+   "id": "evo-major-transitions-12",
+   "unit": "macroevolution",
+   "topic": "major-transitions",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Eukaryotes branch from within the Asgard archaea in recent trees. Which statements follow? Select all that apply.",
+   "options": [
+    "Some archaea are closer relatives of ours than of other archaea",
+    "Archaea without eukaryotes are a paraphyletic group",
+    "Eukaryotes evolved from archaea that live today",
+    "Mitochondria come from archaea as well"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "The host was an archaeon or close to one, and the guest was a bacterium. A eukaryote is a merger.",
+    "options": [
+     "Right: that is what branching from within means.",
+     "Right: the group leaves out some descendants of its common ancestor.",
+     "Not right: they share an ancestor with living Asgard archaea.",
+     "Not right: they come from bacteria that were taken in."
+    ]
+   }
+  },
+  {
+   "id": "evo-major-transitions-13",
+   "unit": "macroevolution",
+   "topic": "major-transitions",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Some single-celled eukaryotes have no mitochondria. In several of them, researchers found genes in the nucleus that clearly come from mitochondria. What does this suggest?",
+   "options": [
+    "Their ancestors had mitochondria and lost them",
+    "They split off before mitochondria arrived",
+    "They are about to evolve mitochondria of their own",
+    "Mitochondria arose from the nucleus of such cells"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Absence can mean \"not yet\" or \"no more\". Leftovers tell the two apart.",
+    "options": [
+     "Right: the genes are leftovers in the nucleus.",
+     "Then their nuclei would hold no genes from mitochondria.",
+     "Evolution does not get ready for the future.",
+     "Mitochondrial genes are closest to those of bacteria."
+    ]
+   }
+  },
+  {
+   "id": "evo-major-transitions-14",
+   "unit": "macroevolution",
+   "topic": "major-transitions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In an alga that swims in balls, each cell gives 1.0 offspring on average. A mutant ball has 30% swimmers that never divide. Its other cells each give 1.6 offspring, since the ball stays near the light. How many offspring does the mutant ball have per cell, all cells counted?",
+   "why": {
+    "correct": "$0.70 \\times 1.6 + 0.30 \\times 0 = 1.12$. That is more than 1.0, so giving up reproduction in some cells pays for the ball."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.7,
+      1.6
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 1.6,
+      "why": "Count the swimmers too. They have no offspring, and they are 30% of the cells."
+     },
+     {
+      "value": 1.3,
+      "why": "Weight each kind of cell by its share: 0.70 × 1.6."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-major-transitions-15",
+   "unit": "macroevolution",
+   "topic": "major-transitions",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Human mitochondria contain about 1,140 kinds of protein. Their own DNA codes for 13 of them. Write the setup for the percent that is coded in the nucleus. Then give the number.",
+   "why": {
+    "correct": "$100 \\times \\frac{1140 - 13}{1140} = 98.9\\%$. Most genes of the old bacterium were lost or moved to the nucleus."
+   },
+   "setup": {
+    "answer": "100*(1140-13)/1140",
+    "mistakes": [
+     {
+      "expr": "100*13/1140",
+      "why": "That is the percent coded in the mitochondria."
+     },
+     {
+      "expr": "1140-13",
+      "why": "That is the number of proteins. Turn it into a percent of 1,140."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       100,
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "sub",
+          "args": [
+           1140,
+           13
+          ]
+         },
+         1140
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.15
+    }
+   }
+  },
+  {
+   "id": "evo-major-transitions-16",
+   "unit": "macroevolution",
+   "topic": "major-transitions",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a body of many cells, a skin cell never founds a new animal. Why does selection not remove its cooperation?",
+   "options": [
+    "It has no genes of its own, so it is hidden from selection",
+    "It gives up its own success for the good of the species",
+    "Its genes are also in the eggs or sperm that it helps",
+    "It will become an egg or sperm later in life"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Starting each body from one cell keeps the cells alike. When a cell breaks the pact, the result is a tumor.",
+    "options": [
+     "It has the full set of genes.",
+     "Selection does not work for the species. It works through shared genes.",
+     "Right: cells of one body are nearly identical copies. This is kin selection with relatedness close to 1.",
+     "Skin cells do not."
+    ]
+   }
+  },
+  {
+   "id": "evo-major-transitions-17",
+   "unit": "macroevolution",
+   "topic": "major-transitions",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A green alga lives in balls of 32 cells. In small balls all cells swim and then divide. In a related species with 2,000 cells, most cells only swim and a few only divide. What does the second one show?",
+   "options": [
+    "A colony of 2,000 separate species that live together",
+    "Division of labor between body cells and reproductive cells",
+    "A step back, since most cells have lost an ability",
+    "A case of endosymbiosis with many guests in one host"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Once some cells give up reproduction, the ball is the unit that selection acts on.",
+    "options": [
+     "All cells of a ball come from one cell.",
+     "Right: large balls sink unless some cells keep swimming while others divide.",
+     "Losing a job is part of specializing. The ball as a whole does more.",
+     "No cell lives inside another here."
+    ]
+   }
+  }
+ ]
+}
