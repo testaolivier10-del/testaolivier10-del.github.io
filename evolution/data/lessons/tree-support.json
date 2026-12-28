@@ -1,0 +1,72 @@
+{
+ "topic": "tree-support",
+ "hook": "You and a chimpanzee are closer kin than either of you is to a gorilla. Yet for about 30% of the genome, one of you matches the gorilla better than the other. The tree is not wrong. Genes and species simply have different histories.",
+ "prereq": [
+  {
+   "q": "Two lineages have very long branches. What may parsimony do?",
+   "options": [
+    "Join them because of chance matches",
+    "Leave them out of the tree",
+    "Put them at the root"
+   ],
+   "correct": 0,
+   "why": "Matches by chance look like shared descent.",
+   "review": "parsimony"
+  },
+  {
+   "q": "What does a posterior probability refer to?",
+   "options": [
+    "The tree, given the data, model and prior",
+    "The data, given the tree",
+    "The share of sites that match"
+   ],
+   "correct": 0,
+   "why": "The likelihood is the one about the data.",
+   "review": "distance-likelihood"
+  }
+ ],
+ "figure": {
+  "figure": "tree-support-snakes",
+  "caption": "Read each number as a statement about one clade."
+ },
+ "chain": [
+  {
+   "cause": "Sites are a sample",
+   "effect": "another sample might give another tree"
+  },
+  {
+   "cause": "Draw the sites again many times",
+   "effect": "the bootstrap shows which clades keep coming back"
+  },
+  {
+   "cause": "A method makes the same mistake each time",
+   "effect": "high support can be given to a wrong clade"
+  },
+  {
+   "cause": "Genes sort at random through quick splits",
+   "effect": "some gene trees differ from the species tree"
+  }
+ ],
+ "ideas": [
+  "Bootstrap: percent of replicate data sets in which the clade appears.",
+  "It measures steadiness, not truth. Bias survives the bootstrap.",
+  "Collapse weak clades into polytomies and say so.",
+  "Gene trees can disagree with the species tree even when both are right.",
+  "Equal minorities point to random sorting. Unequal ones point to gene exchange."
+ ],
+ "misconception": {
+  "wrong": "A clade with 100% support has been proven.",
+  "right": "Support of 100% means that every replicate gave the same answer. If the method is biased, every replicate can be wrong in the same way."
+ },
+ "check": [
+  "evo-tree-support-1",
+  "evo-tree-support-2",
+  "evo-tree-support-3",
+  "evo-tree-support-5",
+  "evo-tree-support-6",
+  "evo-tree-support-8",
+  "evo-tree-support-9",
+  "evo-tree-support-11"
+ ],
+ "summary": "Trees come with uncertainty. The bootstrap draws sites again and reports how often each clade returns. High support means that the data speak with one voice, not that they are right, because a biased method repeats its error. Genes can also have histories that differ from that of the species, most of all when splits followed one another quickly."
+}

@@ -1,0 +1,55 @@
+<p>A published tree looks final. Every line is crisp and every species has its place. In truth some parts are as solid as anything in biology, and others are little better than a guess. The numbers on the tree tell you which is which, if you know what they mean.</p>
+
+<h2>The bootstrap</h2>
+<p>Your sequences are a sample. Other sites might have given another tree. You cannot easily collect a thousand new data sets, but you can imitate it. That is the <b>bootstrap</b>, brought to trees by Joe Felsenstein in 1985.</p>
+<ol>
+<li>Take the alignment, say 3,200 sites.</li>
+<li>Draw 3,200 sites at random <i>with replacement</i>. Some come up twice or more, and about a third not at all.</li>
+<li>Build a tree from this replicate.</li>
+<li>Do it 1,000 times, and count how often each clade appears.</li>
+</ol>
+<figure id="fig-snakes" data-fig="tree-support-snakes"><figcaption>Invented data. The number belongs to the clade to the right of the branch point.</figcaption></figure><div class="worked">
+<p><b>Worked problem: read the support.</b> In the tree above, how sure is it that Q is closer to R than to P? That S is closer to T than to U?</p>
+<p><b>1. Q with R:</b> the clade Q + R has 98%. The data support it steadily.</p>
+<p><b>2. S with T:</b> the clade S + T has 46%. Fewer than half of the replicates found it.</p>
+<p><b>3. What you may say:</b> S, T and U form a clade (88%), and the order inside is unresolved.</p>
+<p><b>4. Draw it:</b> collapse the weak branch, so that S, T and U leave one point.</p>
+</div>
+<p>There is no magic limit. Many authors call 70% moderate and 95% strong. A Bayesian analysis gives posterior probabilities instead. They are often higher than bootstrap values for the same clade, so do not mix the two scales.</p>
+<p>When many trees are equally good, a <b>consensus tree</b> shows just the groups they agree on.</p>
+
+<h2>Two kinds of error</h2>
+<p>Random error comes from having too few sites. More data cures it, and the bootstrap detects it. <b>Systematic error</b> comes from a method whose assumptions the data break. More data makes it worse, because every replicate repeats the mistake.</p>
+<p>The best known case is <b>long-branch attraction</b>. Two lineages that change fast collect chance matches, and a simple method joins them. To deal with it, add relatives that break up the long branches, use sites that change more slowly, or use a model that expects repeated changes.</p>
+
+<h2>Gene trees and species trees</h2>
+<p>A <b>gene tree</b> follows the copies of one gene back in time. A <b>species tree</b> follows the populations. The copies live inside the populations, and they need not join in the same order.</p>
+<figure id="fig-genes" data-fig="tree-support-gene-trees"><figcaption>Time runs down the page. X and Y are sister species in both drawings. For gene 2, the copies in X and Y are older than the split from Z.</figcaption></figure>
+<p>Suppose that the ancestor carries several versions of a gene. Z splits off, and soon after that X and Y split. If more than one version is still around at the second split, chance decides which species keeps which. The copy in Y may happen to be closer to the copy in Z. This is <b>incomplete lineage sorting</b>. It is common when populations are large and the splits are close together.</p>
+<p>Humans, chimpanzees and gorillas are such a case. When the gorilla genome was published in 2012, about 30% of it did not follow the species tree.</p>
+<div class="worked">
+<p><b>Worked problem: random sorting or gene exchange?.</b> Among 1,000 genes, 700 support ((X,Y),Z), 220 support ((Y,Z),X) and 80 support ((X,Z),Y). What do you conclude?</p>
+<p><b>1. Most common tree:</b> X with Y, the best guess for the species tree.</p>
+<p><b>2. Compare the two minorities.</b> Random sorting favors neither wrong pair, so expect about 150 each.</p>
+<p><b>3. Seen:</b> 220 and 80. That is far from equal.</p>
+<p><b>4. Conclusion:</b> something beyond random sorting has tied Y to Z. Gene exchange after the split is the usual suspect.</p>
+</div>
+
+<h2>Where biologists still disagree</h2>
+<p>Is the sister group of all other animals the sponges or the comb jellies? Large data sets have given both answers with high support, and the result depends on the model and on which genes are used. The splits were quick and more than 500 million years ago. This is what an open question looks like: not a lack of data, but data that speak faintly about that one moment.</p>
+<table class="compare">
+<thead><tr><th>Problem</th><th>Sign</th><th>What helps</th></tr></thead>
+<tbody>
+<tr><th>Too few sites</th><td>Low support</td><td>More data</td></tr>
+<tr><th>Biased method</th><td>High support for clades that change with the model</td><td>More taxa, better model</td></tr>
+<tr><th>Quick splits</th><td>Genes disagree</td><td>Many genes and methods that allow for it</td></tr>
+</tbody>
+</table>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Reading 98 as "98% likely to be true".</b> It is how often the replicates agreed.</li>
+<li><b>Applying the number to the wrong clade.</b> Look to the right of the branch point.</li>
+<li><b>Rejecting a tree because one gene disagrees.</b> Some disagreement is expected.</li>
+<li><b>Treating support as a cure for bias.</b></li>
+</ul>
