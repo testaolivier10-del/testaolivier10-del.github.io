@@ -1,0 +1,715 @@
+{
+ "stimuli": {
+  "mutation-types-s1": {
+   "kind": "quantitative",
+   "title": "Nine neighbors of one codon",
+   "text": "A codon has three positions, and each can change to three other bases. So any codon has nine codons one step away. The table shows the nine neighbors of three codons.",
+   "source": "Counted from the standard genetic code",
+   "table": {
+    "caption": "Where one base change leads (from the standard genetic code)",
+    "cols": [
+     "Codon (amino acid)",
+     "Same amino acid",
+     "Different amino acid",
+     "Stop"
+    ],
+    "rows": [
+     [
+      "GCT (alanine)",
+      "3",
+      "6",
+      "0"
+     ],
+     [
+      "AAA (lysine)",
+      "1",
+      "7",
+      "1"
+     ],
+     [
+      "TGG (tryptophan)",
+      "0",
+      "7",
+      "2"
+     ]
+    ]
+   }
+  },
+  "mutation-types-s2": {
+   "kind": "quantitative",
+   "title": "What 240 random changes did",
+   "text": "Researchers make 240 yeast strains. Each has one random point mutation somewhere in the same set of genes. They measure how fast each strain grows compared with the unchanged strain. Differences under 1% cannot be seen with this method.",
+   "invented": true,
+   "table": {
+    "caption": "Growth of 240 strains in rich medium (invented data for practice)",
+    "cols": [
+     "Result",
+     "Strains"
+    ],
+    "rows": [
+     [
+      "No growth at all",
+      "48"
+     ],
+     [
+      "Slower growth",
+      "84"
+     ],
+     [
+      "No difference seen",
+      "102"
+     ],
+     [
+      "Faster growth",
+      "6"
+     ]
+    ]
+   }
+  },
+  "mutation-types-s3": {
+   "kind": "quantitative",
+   "title": "Four mutants in two places",
+   "text": "A plant breeder finds four mutations in a wild lentil. For each, the table gives the average number of seeds per plant, compared with plants that lack it (set at 1.00).",
+   "invented": true,
+   "table": {
+    "caption": "Seeds per plant, relative to plants without the mutation (invented data for practice)",
+    "cols": [
+     "Mutation",
+     "Dry field",
+     "Wet field"
+    ],
+    "rows": [
+     [
+      "K1, a base change in a protein",
+      "1.12",
+      "0.94"
+     ],
+     [
+      "K2, a synonymous change",
+      "1.00",
+      "1.00"
+     ],
+     [
+      "K3, one base deleted near the start of a gene",
+      "0.41",
+      "0.39"
+     ],
+     [
+      "K4, a base change upstream of a gene",
+      "1.00",
+      "1.09"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-mutation-types-1",
+   "unit": "genetic-variation",
+   "topic": "mutation-types",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A mutation arises in one cell of a fox. When can it matter for the evolution of the fox population?",
+   "options": [
+    "When it is in a skin cell that divides many times during life",
+    "When it is in a cell that gives rise to an egg or a sperm",
+    "When it changes the protein that the cell makes most",
+    "When it happens after the fox has finished growing"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Evolution is a change across generations, so the mutation has to cross into the next one.",
+    "options": [
+     "Those copies die with the fox. They are not passed on.",
+     "Right: a mutation has to reach offspring before it can become more or less common in the population.",
+     "A large effect in a body cell still ends with that body.",
+     "Age is not the test. What counts is whether a gamete carries it."
+    ]
+   }
+  },
+  {
+   "id": "evo-mutation-types-2",
+   "unit": "genetic-variation",
+   "topic": "mutation-types",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "If all nine changes are equally likely, what fraction of point mutations in the codon GCT are synonymous?",
+   "stimulus": "mutation-types-s1",
+   "why": {
+    "correct": "Three of the nine neighbors still mean alanine: $\\frac{3}{9} = 0.33$. All three are changes at the third position."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3,
+      9
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3,
+        6
+       ]
+      },
+      "why": "You divided by the changes that alter the amino acid. Divide by all nine."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-mutation-types-3",
+   "unit": "genetic-variation",
+   "topic": "mutation-types",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A gene segment has 40 GCT codons, 30 AAA codons and 10 TGG codons. If every single base change is equally likely, what fraction of point mutations in it create a stop codon?",
+   "stimulus": "mutation-types-s1",
+   "why": {
+    "correct": "Stops: $40 \\times 0 + 30 \\times 1 + 10 \\times 2 = 50$. All possible changes: $80 \\times 9 = 720$. $\\frac{50}{720} = 0.069$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          30,
+          1
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          10,
+          2
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        80,
+        9
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3,
+        27
+       ]
+      },
+      "why": "You averaged the three rows. The segment has many more AAA codons than TGG codons, so weight each row by its count."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-mutation-types-4",
+   "unit": "genetic-variation",
+   "topic": "mutation-types",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of these codons is the most likely to keep its amino acid after a random point mutation, and why?",
+   "stimulus": "mutation-types-s1",
+   "options": [
+    "TGG, because tryptophan has a large side chain",
+    "AAA, because its three bases are the same",
+    "TGG, because it has the fewest neighbors with a stop",
+    "GCT, because any third base there gives alanine"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The genetic code has more spare meanings for some amino acids than for others. Four codons mean alanine, two mean lysine and one means tryptophan.",
+    "options": [
+     "The size of the side chain does not decide it. No neighbor of TGG means tryptophan.",
+     "Repeated bases give no protection. One of its nine neighbors means lysine.",
+     "It has the most stops of the three, two.",
+     "Right: the whole third position is free to change."
+    ]
+   }
+  },
+  {
+   "id": "evo-mutation-types-5",
+   "unit": "genetic-variation",
+   "topic": "mutation-types",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In real genomes, changes at the third position of codons build up faster over time than changes at the first two. Which explanation fits this table?",
+   "stimulus": "mutation-types-s1",
+   "options": [
+    "More third position changes leave the protein as it was",
+    "The third base of a codon is copied more carelessly than the others",
+    "A changed third base is repaired back to the first base",
+    "Selection favors a change of the third base in most genes"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Mutation puts changes everywhere. What we see later is what selection has left.",
+    "options": [
+     "Right: they are more often synonymous, so selection removes fewer of them.",
+     "Copying does not track codon positions. The difference comes after the mutation arises.",
+     "Repair does not read codons.",
+     "Being removed less often is not the same as being favored."
+    ]
+   }
+  },
+  {
+   "id": "evo-mutation-types-6",
+   "unit": "genetic-variation",
+   "topic": "mutation-types",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What fraction of these mutations are deleterious in rich medium, counting the lethal ones?",
+   "stimulus": "mutation-types-s2",
+   "why": {
+    "correct": "$48 + 84 = 132$ strains grow more slowly or not at all. $\\frac{132}{240} = 0.55$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      132,
+      240
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        84,
+        240
+       ]
+      },
+      "why": "You left out the strains that did not grow. A lethal mutation is the most deleterious kind."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-mutation-types-7",
+   "unit": "genetic-variation",
+   "topic": "mutation-types",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Suppose a cell picks up three independent mutations of this kind. What is the chance that none of the three is deleterious?",
+   "stimulus": "mutation-types-s2",
+   "why": {
+    "correct": "Each has a chance of $\\frac{108}{240} = 0.45$ of not being deleterious. For three in a row: $0.45^3 = 0.091$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        108,
+        240
+       ]
+      },
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          132,
+          240
+         ]
+        },
+        3
+       ]
+      },
+      "why": "That is the chance that all three are deleterious. Start from the 108 strains that did no worse."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        108,
+        240
+       ]
+      },
+      "why": "That is the chance for one mutation. Multiply it by itself for three."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-mutation-types-8",
+   "unit": "genetic-variation",
+   "topic": "mutation-types",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What can be said about the 102 strains with no difference seen?",
+   "stimulus": "mutation-types-s2",
+   "options": [
+    "Their mutations are neutral, since growth did not change",
+    "Their mutations are synonymous ones",
+    "Their mutations change growth by less than about 1% here",
+    "Their mutations were repaired before the test"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "\"No difference seen\" describes the test as much as the mutation. A field population followed for hundreds of generations is a much finer test.",
+    "options": [
+     "The method misses effects under 1%, and small effects can matter in nature.",
+     "Some nonsynonymous changes also have little effect. Growth alone does not show which kind it is.",
+     "Right: that is what the measurement supports, in this medium.",
+     "Each strain still has its mutation. It just has no large effect."
+    ]
+   }
+  },
+  {
+   "id": "evo-mutation-types-9",
+   "unit": "genetic-variation",
+   "topic": "mutation-types",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The same 240 strains are now grown in medium with very little iron. What should the researchers expect?",
+   "stimulus": "mutation-types-s2",
+   "options": [
+    "The same strains in the same four groups",
+    "Some strains move from one group to another",
+    "New mutations that improve the use of iron",
+    "More of the 48 strains with no growth begin to grow"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "\"Deleterious\" and \"helpful\" are statements about a mutation in an environment.",
+    "options": [
+     "An effect on growth depends on the conditions, not on the DNA change alone.",
+     "Right: a change that costs growth in rich medium may help, hurt or do nothing when iron is scarce.",
+     "The medium does not call up helpful mutations. It changes which existing ones do well.",
+     "Lethal in rich medium usually means a basic function is broken."
+    ]
+   }
+  },
+  {
+   "id": "evo-mutation-types-10",
+   "unit": "genetic-variation",
+   "topic": "mutation-types",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which mutation is helpful in one field and deleterious in the other?",
+   "stimulus": "mutation-types-s3",
+   "options": [
+    "K1",
+    "K2",
+    "K3",
+    "K4"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The DNA change is the same in both places. Its effect on reproduction is not.",
+    "options": [
+     "Right: 12% more seeds in the dry field and 6% fewer in the wet one.",
+     "It makes no difference in either field.",
+     "It lowers seed number in both fields.",
+     "It helps in the wet field and makes no difference in the dry one."
+    ]
+   }
+  },
+  {
+   "id": "evo-mutation-types-11",
+   "unit": "genetic-variation",
+   "topic": "mutation-types",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does K3 have such a large effect?",
+   "stimulus": "mutation-types-s3",
+   "options": [
+    "It removes a whole gene and its neighbors from the chromosome",
+    "It changes one amino acid that plants need to make seeds",
+    "It shifts the reading of all the codons after it",
+    "It slows the copying of the chromosome"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Codons are read three bases at a time from a fixed start. Losing one base moves every later codon.",
+    "options": [
+     "One base is gone. The rest of the gene is still there.",
+     "Deleting a base does more than swap one amino acid.",
+     "Right: this is a frameshift. Near the start of a gene, almost the whole protein is wrong or cut short.",
+     "The harm comes from the protein, not from copying."
+    ]
+   }
+  },
+  {
+   "id": "evo-mutation-types-12",
+   "unit": "genetic-variation",
+   "topic": "mutation-types",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "K4 changes no protein sequence, yet plants with it make more seeds in the wet field. What is the best explanation?",
+   "stimulus": "mutation-types-s3",
+   "options": [
+    "K4 is synonymous, so it improves the protein",
+    "The wet field caused the mutation in those plants",
+    "The seed counts for the wet field are probably an error",
+    "It alters when or how much the gene is used"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Many differences between related species lie in how genes are controlled, not in the proteins themselves.",
+    "options": [
+     "Synonymous describes a change inside a coding region. K4 lies outside it.",
+     "The mutation was there before planting, in both fields.",
+     "A change outside the coding region can have a real effect.",
+     "Right: DNA upstream of a gene helps to control it."
+    ]
+   }
+  },
+  {
+   "id": "evo-mutation-types-13",
+   "unit": "genetic-variation",
+   "topic": "mutation-types",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The climate changes so that 3 of every 5 years are dry and 2 are wet. Over five years, what is the total seed output of K1 plants, as a fraction of plants without it? Add the yearly values and divide by 5.",
+   "stimulus": "mutation-types-s3",
+   "why": {
+    "correct": "$\\frac{3 \\times 1.12 + 2 \\times 0.94}{5} = \\frac{5.24}{5} = 1.048$. On this simple total, K1 comes out ahead."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          3,
+          1.12
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          0.94
+         ]
+        }
+       ]
+      },
+      5
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          1.12,
+          0.94
+         ]
+        },
+        2
+       ]
+      },
+      "why": "You gave the two kinds of year equal weight. There are 3 dry years for every 2 wet ones."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-mutation-types-14",
+   "unit": "genetic-variation",
+   "topic": "mutation-types",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Biologists say that mutation is random. What do they mean?",
+   "options": [
+    "Each base in a genome is equally likely to mutate in a generation",
+    "Mutations do not arise because they would be useful",
+    "Mutations have no cause that can be studied",
+    "Mutations have effects that average out to zero"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Random here means random with respect to what would help the organism.",
+    "options": [
+     "Some sites mutate far more often than others. Random does not mean even.",
+     "Right: a drought does not make drought tolerance mutations more likely than others.",
+     "Copying errors, radiation and chemicals are well studied causes.",
+     "More of the mutations with an effect are harmful than helpful."
+    ]
+   }
+  },
+  {
+   "id": "evo-mutation-types-15",
+   "unit": "genetic-variation",
+   "topic": "mutation-types",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which changes in a coding region cause a frameshift? Select all that apply.",
+   "options": [
+    "A deletion of three bases",
+    "An insertion of four bases",
+    "A swap of one base for another",
+    "A deletion of two bases"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Count the bases added or removed. If the number is not a multiple of three, the frame shifts.",
+    "options": [
+     "One codon is lost, or two are merged, and the frame after it is kept.",
+     "Right: four is not a multiple of three.",
+     "Nothing is added or removed.",
+     "Right: every later codon starts two bases off."
+    ]
+   }
+  },
+  {
+   "id": "evo-mutation-types-16",
+   "unit": "genetic-variation",
+   "topic": "mutation-types",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A long stretch of a chromosome is flipped end to end in one beetle. No gene is broken and no DNA is lost. Which statements are right? Select all that apply.",
+   "options": [
+    "The genes in the stretch now make reversed proteins",
+    "The beetle has fewer genes than its parents",
+    "The genes inside may now be inherited together more often",
+    "The change is synonymous"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Such a flip, an inversion, can matter in evolution because it keeps a set of alleles together.",
+    "options": [
+     "Each gene is still read from its own start, on its own strand.",
+     "Nothing was lost. The order changed.",
+     "Right: in beetles with one flipped and one standard chromosome, exchange within the stretch gives gametes that mostly fail.",
+     "That word is for a base change within a codon."
+    ]
+   }
+  },
+  {
+   "id": "evo-mutation-types-17",
+   "unit": "genetic-variation",
+   "topic": "mutation-types",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A point mutation turns the codon CAA (glutamine) into TAA (stop), early in a gene that the animal needs. Complete the statement.",
+   "why": {
+    "correct": "A stop near the start of a needed gene usually removes its function."
+   },
+   "specific": {
+    "frame": "The mutation is ___. Its protein is ___, so the mutation is most likely ___.",
+    "slots": {
+     "a": {
+      "label": "Kind",
+      "options": [
+       "nonsynonymous",
+       "synonymous"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A synonymous change would still give glutamine."
+      }
+     },
+     "b": {
+      "label": "Protein",
+      "options": [
+       "cut short",
+       "longer than before",
+       "unchanged"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A new stop ends the protein earlier, not later.",
+       "2": "The rest of the protein after the stop is not made."
+      }
+     },
+     "c": {
+      "label": "Effect",
+      "options": [
+       "deleterious",
+       "neutral"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Losing most of a needed protein lowers survival or reproduction."
+      }
+     }
+    },
+    "model": "The mutation is nonsynonymous. Its protein is cut short, so the mutation is most likely deleterious."
+   }
+  }
+ ]
+}

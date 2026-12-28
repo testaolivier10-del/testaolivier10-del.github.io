@@ -1,0 +1,61 @@
+<p>The codon GCT means the amino acid alanine. Change its last base to anything you like, and it still means alanine. Change its first base, and you get threonine, proline or serine instead. Two mutations of the same size, one base each, can have very different results. This page sorts mutations by what they change, and then by what they do to the organism.</p>
+
+<h2>Only some mutations can take part in evolution</h2>
+<p>A mutation is a lasting change in DNA. Most arise as copying errors or as damage that was not repaired. In an animal, a mutation in a skin or liver cell ends with that body. A mutation in the cells that give rise to eggs and sperm can be inherited. Those are the ones that matter here.</p>
+
+<h2>Small changes in a coding region</h2>
+<p>A <b>point mutation</b> swaps one base pair for another. In a coding region it falls into one of two groups:</p>
+<ul>
+<li><b>Synonymous:</b> the new codon means the same amino acid. The protein is unchanged.</li>
+<li><b>Nonsynonymous:</b> the new codon means a different amino acid, or it is a stop codon that cuts the protein short.</li>
+</ul>
+<figure id="fig-neighbors" data-fig="mutation-types-codon-neighbors"><figcaption>Every codon has nine neighbors one base away. For GCT, the whole third position is free to change.</figcaption></figure>
+<p>An insertion or deletion adds or removes bases. Codons are read in threes from a fixed start. If the number of bases added or removed is not a multiple of three, every later codon is read differently. This is a <b>frameshift</b>, and near the start of a gene it usually destroys the protein.</p>
+
+<div class="worked">
+<p><b>Worked problem: how often is a change synonymous?</b> A codon for lysine is AAA. AAG also means lysine, and TAA is a stop. If all single changes are equally likely, what shares of the point mutations in AAA are synonymous, and what share create a stop?</p>
+<p><b>1. Count the neighbors.</b> Three positions times three other bases is 9.</p>
+<p><b>2. Position 3.</b> AAG is lysine. AAC and AAT are asparagine. That is 1 synonymous change.</p>
+<p><b>3. Positions 1 and 2.</b> CAA, GAA, ACA, AGA and ATA all mean other amino acids. TAA is a stop.</p>
+<p><b>4. Divide.</b> Synonymous: $\frac{1}{9} = 0.11$. Stop: $\frac{1}{9} = 0.11$. The other 7 of 9 swap the amino acid.</p>
+</div>
+
+<h2>Changes outside genes, and large changes</h2>
+<p>DNA near a gene helps to control when, where and how much the gene is used. A mutation there leaves the protein alone and can still change the organism a great deal, for example by switching a gene off in one tissue.</p>
+<table class="compare">
+<thead><tr><th>Mutation</th><th>What changes</th><th>Why it matters in evolution</th></tr></thead>
+<tbody>
+<tr><th>Point mutation</th><td>One base pair</td><td>The most common source of new alleles</td></tr>
+<tr><th>Small insertion or deletion</th><td>A few bases</td><td>Often breaks a gene</td></tr>
+<tr><th>Control region change</th><td>Use of a gene</td><td>Can change one body part and spare the rest</td></tr>
+<tr><th>Duplication</th><td>An extra copy of a gene or more</td><td>Raw material for new genes</td></tr>
+<tr><th>Inversion</th><td>The order of genes in a stretch</td><td>Can keep a set of alleles together</td></tr>
+</tbody>
+</table>
+
+<h2>What a mutation does to the organism</h2>
+<p>Now ask a different question: do carriers leave more or fewer offspring? A <b>deleterious mutation</b> lowers survival or reproduction. A <b>neutral mutation</b> has no effect that selection can act on. A few mutations help. The shares of each kind are called the <b>distribution of fitness effects</b>.</p>
+<figure id="fig-effects" data-fig="mutation-types-effects"><figcaption>Invented data for 240 yeast strains, each with one random mutation. The overall pattern, many small or harmful effects and few helpful ones, is what real studies find. The exact shares differ between species and genes.</figcaption></figure>
+<p>Why so few helpful ones? A working gene is the product of long selection. A random change to something that already works is more likely to make it worse than better. But "more likely" is not "certain", and a large population tries very many changes.</p>
+
+<div class="worked">
+<p><b>Worked problem: waiting for a helpful mutation.</b> In a fish population, 1 new mutation in 5,000 is helpful. Each newborn carries 40 new mutations, and 2,000 fish are born each year. How many new helpful mutations arise per year?</p>
+<p><b>1. All new mutations:</b> $2000 \times 40 = 80{,}000$ per year.</p>
+<p><b>2. Helpful share:</b> $\frac{80000}{5000} = 16$ per year.</p>
+<p><b>3. Read it carefully.</b> Each of the 16 starts as a single copy in a single fish. Most will be lost by chance within a few generations, even though they help. Arising is only the first step.</p>
+</div>
+
+<h2>The environment decides</h2>
+<p>The same mutation can be helpful in one place and deleterious in another. A change that saves water may raise seed output in a dry field and lower it in a wet one. So "good mutation" is short for "good here, now, in this genome".</p>
+
+<h2>What "random" means</h2>
+<p>Mutations are random in one precise sense: they do not arise because they would be useful. A drought does not make drought tolerance mutations more likely than others. Random does not mean that all sites mutate equally often. Some mutate many times faster than others. It also does not mean without a cause.</p>
+<p>There are real cases where stress raises the overall mutation rate in some bacteria. Biologists still discuss how much this matters. Even there, harmful changes go up along with helpful ones.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Treating "synonymous" and "neutral" as one word.</b> The first is about the amino acid. The second is about reproduction. Many synonymous changes are close to neutral, but some affect how well a gene is read, and some nonsynonymous changes do almost nothing.</li>
+<li><b>Calling every deletion a frameshift.</b> A deletion of 3, 6 or 9 bases keeps the frame.</li>
+<li><b>Saying that a species mutated in order to adapt.</b> Mutation comes first and without aim. Selection comes after.</li>
+<li><b>Reading "no effect seen" as "no effect".</b> A lab test may miss a 0.1% difference that adds up over many generations.</li>
+</ul>
