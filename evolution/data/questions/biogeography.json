@@ -1,0 +1,662 @@
+{
+ "stimuli": {
+  "biogeography-s1": {
+   "kind": "quantitative",
+   "title": "A chain of islands on a moving plate",
+   "text": "The Hawaiian Islands form one at a time over a hot spot under the sea floor. The Pacific plate carries each finished island away to the northwest. Kilauea sits at the hot spot today.",
+   "source": "Published potassium-argon ages, University of Hawaiʻi at Mānoa, rounded",
+   "table": {
+    "caption": "Five Hawaiian volcanoes",
+    "cols": [
+     "Volcano",
+     "Distance from Kilauea (km)",
+     "Age (million years)"
+    ],
+    "rows": [
+     [
+      "Kilauea, Hawaiʻi",
+      "0",
+      "0 to 0.4"
+     ],
+     [
+      "West Maui",
+      "221",
+      "1.3"
+     ],
+     [
+      "Waiʻanae, Oʻahu",
+      "374",
+      "3.7"
+     ],
+     [
+      "Kauaʻi",
+      "519",
+      "5.1"
+     ],
+     [
+      "Necker",
+      "1,058",
+      "10.3"
+     ]
+    ]
+   }
+  },
+  "biogeography-s2": {
+   "kind": "quantitative",
+   "title": "Two islands of the same size",
+   "text": "Island C lies 40 km off a coast in water 60 m deep. Island D lies 900 km from land in water 4,000 m deep. The two have the same area and climate. During the last ice age, about 20,000 years ago, sea level was about 120 m lower than today. Counts are native species.",
+   "invented": true,
+   "table": {
+    "caption": "Native animals of two islands (invented data for practice)",
+    "cols": [
+     "Group",
+     "Island C",
+     "Island D"
+    ],
+    "rows": [
+     [
+      "Land birds",
+      "88",
+      "31"
+     ],
+     [
+      "Bats",
+      "9",
+      "2"
+     ],
+     [
+      "Other land mammals",
+      "24",
+      "0"
+     ],
+     [
+      "Frogs",
+      "11",
+      "0"
+     ],
+     [
+      "Endemic species among land birds",
+      "1",
+      "27"
+     ]
+    ]
+   }
+  },
+  "biogeography-s3": {
+   "kind": "quantitative",
+   "title": "Shrimp on two sides of a land bridge",
+   "text": "Three to four million years ago, land rose and joined North and South America. It cut one tropical sea into two. For four kinds of shrimp, the closest relative of each Pacific species lives in the Caribbean. The last column gives the time since each pair split, estimated from DNA.",
+   "invented": true,
+   "table": {
+    "caption": "Four pairs of shrimp (invented data for practice)",
+    "cols": [
+     "Pair",
+     "Where it lives",
+     "Split (million years ago)"
+    ],
+    "rows": [
+     [
+      "1",
+      "Mangrove mud at the shore",
+      "3.4"
+     ],
+     [
+      "2",
+      "Mangrove mud at the shore",
+      "3.6"
+     ],
+     [
+      "3",
+      "Reef, 5 m deep",
+      "4.9"
+     ],
+     [
+      "4",
+      "Reef, 30 m deep",
+      "8.8"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-biogeography-1",
+   "unit": "evidence-evolution",
+   "topic": "biogeography",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How fast has the plate moved, on average, since Kauaʻi formed? Answer in cm per year.",
+   "stimulus": "biogeography-s1",
+   "why": {
+    "correct": "$519 \\text{ km} = 5.19 \\times 10^7$ cm. $\\frac{5.19 \\times 10^7}{5.1 \\times 10^6} = 10$ cm per year."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        519,
+        100000.0
+       ]
+      },
+      5100000.0
+     ]
+    },
+    "prob": false,
+    "unit": "cm/year",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        519,
+        5.1
+       ]
+      },
+      "why": "That is in km per million years. Turn it into cm per year: multiply by 100,000 and divide by 1,000,000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-biogeography-2",
+   "unit": "evidence-evolution",
+   "topic": "biogeography",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A group of flightless crickets lives on Kauaʻi, Oʻahu, Maui and Hawaiʻi. Each time a new island rose, crickets from the next older island reached it. Which two species should be each other's closest relatives?",
+   "stimulus": "biogeography-s1",
+   "options": [
+    "Those on Kauaʻi and Oʻahu",
+    "Those on Kauaʻi and Hawaiʻi",
+    "Those on Maui and Hawaiʻi",
+    "Those on Oʻahu and Hawaiʻi"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "If the islands were settled in order, the family tree follows the order of the islands.",
+    "options": [
+     "That step came first, so those lines have been apart for the longest time.",
+     "They are at opposite ends of the chain and share the oldest ancestor.",
+     "Right: that step came last, so those two lines have been apart for the shortest time.",
+     "The Maui line lies between them."
+    ]
+   }
+  },
+  {
+   "id": "evo-biogeography-3",
+   "unit": "evidence-evolution",
+   "topic": "biogeography",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The Maui and Hawaiʻi crickets share an ancestor that lived 2.8 million years ago. The oldest part of Hawaiʻi above water is under 1 million years old. How can the split be older than the island?",
+   "stimulus": "biogeography-s1",
+   "options": [
+    "The lines split on an older island, and one moved later",
+    "The crickets lived on Hawaiʻi before it rose out of the sea",
+    "The island is older than the rocks at its surface suggest",
+    "The two lines are not related, since the dates do not match"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Island age limits when a lineage arrived. It does not limit when the lineage split.",
+    "options": [
+     "Right: a species can be older than the ground it stands on.",
+     "Land crickets need land.",
+     "Older rocks underneath would not have been above water.",
+     "They share an ancestor by the evidence given."
+    ]
+   }
+  },
+  {
+   "id": "evo-biogeography-4",
+   "unit": "evidence-evolution",
+   "topic": "biogeography",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Necker is now a small dry rock, once a tall wet island. What might you expect to find in lineages that are found on Kauaʻi today?",
+   "stimulus": "biogeography-s1",
+   "options": [
+    "Lineages that began on Hawaiʻi and moved up the chain in order",
+    "Lineages that began on Kauaʻi, back when it was the first island",
+    "Lineages of the same age as the hot spot under Kilauea",
+    "Some that are older than Kauaʻi and came from worn islands"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Islands sink and wear away. Their passengers can move on.",
+    "options": [
+     "Hawaiʻi is the youngest, so the usual order runs the other way.",
+     "Older islands existed before it.",
+     "The hot spot is over 60 million years old. That does not date the crickets.",
+     "Right: older islands were stepping stones, and some Hawaiian lineages are older than the high islands of today."
+    ]
+   }
+  },
+  {
+   "id": "evo-biogeography-5",
+   "unit": "evidence-evolution",
+   "topic": "biogeography",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the land birds of island D are endemic?",
+   "stimulus": "biogeography-s2",
+   "why": {
+    "correct": "$\\frac{27}{31} = 87\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        27,
+        31
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          1,
+          88
+         ]
+        }
+       ]
+      },
+      "why": "That is island C. Use the column for D."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-biogeography-6",
+   "unit": "evidence-evolution",
+   "topic": "biogeography",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What explains the frogs on island C and their absence on D?",
+   "stimulus": "biogeography-s2",
+   "options": [
+    "C has fresh water, and D has a climate too dry for frogs",
+    "C was once joined to the coast, and D was not",
+    "Frogs on D were eaten by its 31 kinds of land birds",
+    "Frogs evolved on C, which is an older island than D"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare the depth of the water with the drop in sea level. That tells you which islands were once hills on the mainland.",
+    "options": [
+     "The two have the same climate.",
+     "Right: a 60 m channel was dry when the sea stood 120 m lower. Frogs could walk over to C, and few survive days in salt water.",
+     "C has more birds and has frogs.",
+     "Nothing gives the ages, and the frogs could have come from the coast."
+    ]
+   }
+  },
+  {
+   "id": "evo-biogeography-7",
+   "unit": "evidence-evolution",
+   "topic": "biogeography",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "People brought goats, rats and toads to D in 1880. All three are thriving. What does this rule out?",
+   "stimulus": "biogeography-s2",
+   "options": [
+    "That D lacks mammals and frogs because it is unsuitable",
+    "That D is a volcano that rose from the sea floor",
+    "That birds and bats reached D by flying across the sea",
+    "That the land birds of D share ancestors with birds of the mainland"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Darwin used this argument. If each species had been placed where conditions suit it, remote islands should have frogs.",
+    "options": [
+     "Right: they do well once they get there. Getting there was the obstacle.",
+     "This says nothing about how D formed.",
+     "That fits the table well.",
+     "The new arrivals do not bear on that."
+    ]
+   }
+  },
+  {
+   "id": "evo-biogeography-8",
+   "unit": "evidence-evolution",
+   "topic": "biogeography",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does D have such a high share of endemic birds?",
+   "stimulus": "biogeography-s2",
+   "options": [
+    "Birds on remote islands have far more mutations than other birds",
+    "Birds on D breed with the bats and form new species",
+    "Birds arrive rarely, so the settlers change by themselves",
+    "Mainland birds died out, and D has kept the last of them"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Isolation and time make endemic species.",
+    "options": [
+     "Distance does not cause mutations.",
+     "Birds and bats cannot interbreed.",
+     "Right: with almost no mixing with the mainland, differences build up for a very long time.",
+     "That can happen now and then, but it would not explain 27 of 31."
+    ]
+   }
+  },
+  {
+   "id": "evo-biogeography-9",
+   "unit": "evidence-evolution",
+   "topic": "biogeography",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which pairs fit a split made by the final closing of the land bridge?",
+   "stimulus": "biogeography-s3",
+   "options": [
+    "Pairs 3 and 4",
+    "Pairs 1 and 2",
+    "Pair 4 alone",
+    "The four pairs together"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A barrier can explain a split only if the two happened at about the same time.",
+    "options": [
+     "They split before the land bridge was finished.",
+     "Right: their split times match the time when the land closed the last shallow gap.",
+     "It split about 5 million years before.",
+     "Their split times run from 3.4 to 8.8 million years."
+    ]
+   }
+  },
+  {
+   "id": "evo-biogeography-10",
+   "unit": "evidence-evolution",
+   "topic": "biogeography",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why might the deeper pairs have split earlier?",
+   "stimulus": "biogeography-s3",
+   "options": [
+    "Deep-water animals change faster than animals of the shore",
+    "Deep-water animals can walk around the land bridge",
+    "The land bridge rose first at the shore and later in deep water",
+    "Deep channels closed first as the sea floor rose"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "One barrier can split different species at different times.",
+    "options": [
+     "The dates estimate time since the split. The simpler reading is that they were cut off at different times.",
+     "A longer route would delay the split.",
+     "The shore is the last place where water remains as land rises.",
+     "Right: animals that live deep were cut off first. Animals of the shore could still pass until the end."
+    ]
+   }
+  },
+  {
+   "id": "evo-biogeography-11",
+   "unit": "evidence-evolution",
+   "topic": "biogeography",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does the case of the shrimp differ from the case of birds that settle a volcanic island?",
+   "stimulus": "biogeography-s3",
+   "options": [
+    "The shrimp crossed a barrier, while the birds were cut off by a new one",
+    "The shrimp have a common ancestor, while the birds do not",
+    "The barrier split the shrimp, while the birds crossed one",
+    "The shrimp changed after they split, while the birds did not"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ask which came first, the barrier or the wide range.",
+    "options": [
+     "It is the other way around.",
+     "Both cases start from a common ancestor.",
+     "Right: the first is vicariance and the second is dispersal.",
+     "Endemic birds changed a great deal."
+    ]
+   }
+  },
+  {
+   "id": "evo-biogeography-12",
+   "unit": "evidence-evolution",
+   "topic": "biogeography",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is an endemic species?",
+   "options": [
+    "One that lives in one place and nowhere else",
+    "One that people brought to a place",
+    "One that lives on several continents and in many climates",
+    "One that is close to extinction"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Endemic always needs a place: endemic to Madagascar, endemic to one lake.",
+    "options": [
+     "Right: the giant tortoises of the Galápagos are an example.",
+     "That is an introduced species.",
+     "That is a cosmopolitan species.",
+     "Many endemic species are at risk, but the word is about where they live."
+    ]
+   }
+  },
+  {
+   "id": "evo-biogeography-13",
+   "unit": "evidence-evolution",
+   "topic": "biogeography",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Almost all marsupials live in Australia and the Americas. Before 1982, scientists who knew that the southern continents had once been joined made a prediction. Which one?",
+   "options": [
+    "Marsupials should be living in Antarctica today",
+    "Marsupial fossils should be missing from South America",
+    "Marsupials swam from Australia to South America",
+    "Marsupial fossils should turn up in Antarctica"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Biogeography joins with geology to predict where fossils will be.",
+    "options": [
+     "It is far too cold now. When the continents were joined it was forested.",
+     "South America has living marsupials and many fossils.",
+     "They could have walked by way of Antarctica.",
+     "Right: Antarctica lay between South America and Australia. A marsupial jaw was found on Seymour Island in 1982."
+    ]
+   }
+  },
+  {
+   "id": "evo-biogeography-14",
+   "unit": "evidence-evolution",
+   "topic": "biogeography",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Sugar gliders of Australia and flying squirrels of North America look much alike and glide in the same way. Sugar gliders are marsupials. Which relatives should be closest to a sugar glider?",
+   "options": [
+    "Flying squirrels",
+    "Kangaroos and koalas",
+    "Bats",
+    "Gliding lizards of Southeast Asia"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Place predicts kinship better than way of life does.",
+    "options": [
+     "They share a way of life, not a recent ancestor.",
+     "Right: they share a more recent ancestor in Australia. The gliding shape arose separately.",
+     "Bats are placental mammals, like squirrels.",
+     "Those are reptiles."
+    ]
+   }
+  },
+  {
+   "id": "evo-biogeography-15",
+   "unit": "evidence-evolution",
+   "topic": "biogeography",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which findings are better explained by descent than by the idea that each species was made to suit its place? Select all that apply.",
+   "options": [
+    "Birds of the Cape Verde Islands resemble those of Africa, while birds of the Galápagos resemble those of the Americas",
+    "Polar bears have thick fur",
+    "Deserts in Africa and in the Americas have different families of spiny plants",
+    "Fish live in water"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Look for facts about history that suitability alone would not predict.",
+    "options": [
+     "Right: the two groups of islands have much in common, but their birds match the nearest mainland.",
+     "Not this one: fur suits a cold place under either idea.",
+     "Right: similar places hold unrelated plants with separate histories.",
+     "Not this one: any account predicts it."
+    ]
+   }
+  },
+  {
+   "id": "evo-biogeography-16",
+   "unit": "evidence-evolution",
+   "topic": "biogeography",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A seed can stay alive in seawater for 60 days. A current moves at 0.5 m/s. Write the setup for how far the current could carry it in that time, in km. Then give the number.",
+   "why": {
+    "correct": "$0.5 \\times 60 \\times 24 \\times 3600 = 2.6 \\times 10^6$ m, which is about 2,600 km."
+   },
+   "setup": {
+    "answer": "0.5 * 60 * 24 * 3600 / 1000",
+    "mistakes": [
+     {
+      "expr": "0.5 * 60 * 24 / 1000",
+      "why": "A day has 24 hours of 3,600 seconds. The speed is per second."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         0.5,
+         60,
+         24,
+         3600
+        ]
+       },
+       1000
+      ]
+     },
+     "prob": false,
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "evo-biogeography-17",
+   "unit": "evidence-evolution",
+   "topic": "biogeography",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about a bird lineage on a volcanic island.",
+   "why": {
+    "correct": "Arrive, become isolated, change."
+   },
+   "specific": {
+    "frame": "The ancestors reached the island by ___. Mixing with the mainland was ___, so the island birds changed and became ___.",
+    "slots": {
+     "a": {
+      "label": "How they came",
+      "options": [
+       "dispersal",
+       "vicariance"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would need the island to break away from land where the birds already lived."
+      }
+     },
+     "b": {
+      "label": "Mixing",
+      "options": [
+       "rare",
+       "constant"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Constant mixing would keep the two populations alike."
+      }
+     },
+     "c": {
+      "label": "Result",
+      "options": [
+       "endemic",
+       "introduced"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Introduced species are brought by people."
+      }
+     }
+    },
+    "model": "The ancestors reached the island by dispersal. Mixing with the mainland was rare, so the island birds changed and became endemic."
+   }
+  }
+ ]
+}
