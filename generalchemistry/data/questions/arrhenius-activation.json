@@ -1,0 +1,653 @@
+{
+ "stimuli": {
+  "arrhenius-activation-s1": {
+   "kind": "visual",
+   "title": "One energy profile",
+   "text": "The curve shows the energy along the path of a reaction.",
+   "invented": true,
+   "figure": "arrhenius-activation-profile"
+  },
+  "arrhenius-activation-s2": {
+   "kind": "quantitative",
+   "title": "How long does aspirin last in water?",
+   "text": "Aspirin slowly breaks down in water in a reaction that behaves as first order. A group measured rate constants in water that is as acidic as blood. Use <i>R</i> = 8.314 J/(mol·K).",
+   "source": "Laboratory module on aspirin hydrolysis, PubMed Central PMC11823444, 2025. Values as printed, with one or two figures.",
+   "table": {
+    "caption": "Aspirin in water",
+    "cols": [
+     "Temperature",
+     "<i>k</i> (s<sup>−1</sup>)"
+    ],
+    "rows": [
+     [
+      "25 °C (298 K)",
+      "7.0 × 10<sup>−6</sup>"
+     ],
+     [
+      "50 °C (323 K)",
+      "4.0 × 10<sup>−5</sup>"
+     ],
+     [
+      "75 °C (348 K)",
+      "3.0 × 10<sup>−4</sup>"
+     ]
+    ]
+   }
+  },
+  "arrhenius-activation-s3": {
+   "kind": "quantitative",
+   "title": "Dried beans at altitude",
+   "text": "Water boils at a lower temperature high up, so food cooks more slowly. A cook times how long the same beans take to go soft. Treat the rate as 1/time.",
+   "invented": true,
+   "table": {
+    "caption": "Beans at two heights (invented data for practice)",
+    "cols": [
+     "Place",
+     "Boiling water",
+     "Time until soft"
+    ],
+    "rows": [
+     [
+      "Coast",
+      "100 °C",
+      "50 min"
+     ],
+     [
+      "Town at 2400 m",
+      "92 °C",
+      "90 min"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-arrhenius-activation-1",
+   "unit": "kinetics",
+   "topic": "arrhenius-activation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the activation energy of a reaction?",
+   "options": [
+    "The energy of the products minus that of the reactants",
+    "The energy released when the products form",
+    "The least energy a collision needs to react",
+    "The average energy of the molecules at that temperature"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It is measured from the reactants up to the transition state.",
+    "options": [
+     "That is Δ<i>H</i>.",
+     "That is related to Δ<i>H</i>.",
+     "Right: the height of the hill, seen from the reactants.",
+     "Most molecules have less than the activation energy."
+    ]
+   }
+  },
+  {
+   "id": "gch-arrhenius-activation-2",
+   "unit": "kinetics",
+   "topic": "arrhenius-activation",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the activation energy of the forward reaction, in kJ/mol?",
+   "stimulus": "arrhenius-activation-s1",
+   "why": {
+    "correct": "From the reactants to the top: $135 - 50 = 85 \\text{ kJ/mol}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      135,
+      50
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "tol": 4,
+    "mistakes": [
+     {
+      "value": 135,
+      "why": "Measure from the level of the reactants, not from zero."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-arrhenius-activation-3",
+   "unit": "kinetics",
+   "topic": "arrhenius-activation",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the activation energy of the reverse reaction, in kJ/mol?",
+   "stimulus": "arrhenius-activation-s1",
+   "why": {
+    "correct": "From the products to the top: $135 - 10 = 125 \\text{ kJ/mol}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      135,
+      10
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "tol": 4,
+    "mistakes": [
+     {
+      "value": 85,
+      "why": "That is the forward one. The reverse reaction starts from the products."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-arrhenius-activation-4",
+   "unit": "kinetics",
+   "topic": "arrhenius-activation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Another reaction has the same Δ<i>H</i> but a hill that is 20 kJ/mol lower. At the same temperature and with the same frequency factor, how does it compare?",
+   "stimulus": "arrhenius-activation-s1",
+   "options": [
+    "It has the same speed, since Δ<i>H</i> is the same",
+    "It releases 20 kJ/mol more",
+    "It is faster and releases the same energy",
+    "It is faster, and it releases less energy"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Height of the hill: how fast. Difference between the ends: how much heat.",
+    "options": [
+     "Speed depends on the height of the hill.",
+     "Δ<i>H</i> depends on the two ends, and they are the same.",
+     "Right: the hill sets the speed and the ends set Δ<i>H</i>.",
+     "The ends of the path have not moved."
+    ]
+   }
+  },
+  {
+   "id": "gch-arrhenius-activation-5",
+   "unit": "kinetics",
+   "topic": "arrhenius-activation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Use the values at 25 °C and 75 °C to find the activation energy, in kJ/mol.",
+   "stimulus": "arrhenius-activation-s2",
+   "why": {
+    "correct": "$\\ln\\left(\\frac{3.0 \\times 10^{-4}}{7.0 \\times 10^{-6}}\\right) = 3.76$. $\\frac{1}{298} - \\frac{1}{348} = 4.82 \\times 10^{-4}$ K<sup>−1</sup>. $\\frac{8.314 \\times 3.76}{4.82 \\times 10^{-4}} = 64900 \\text{ J/mol}$, or 65 kJ/mol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "arrheniusEa",
+     "args": [
+      7e-06,
+      298.15,
+      0.0003,
+      348.15
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "value": 64900,
+      "why": "That is in J/mol. Divide by 1000."
+     },
+     {
+      "value": 0.624,
+      "why": "The equation needs kelvins, not degrees Celsius."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-arrhenius-activation-6",
+   "unit": "kinetics",
+   "topic": "arrhenius-activation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the half-life of aspirin in this solution at 25 °C, in hours?",
+   "stimulus": "arrhenius-activation-s2",
+   "why": {
+    "correct": "$\\frac{0.693}{7.0 \\times 10^{-6} \\text{ s}^{-1}} = 99000 \\text{ s}$, and $\\frac{99000}{3600} = 27.5$ h."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "halfLife",
+       "args": [
+        7e-06
+       ]
+      },
+      3600
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 99000,
+      "why": "That is in seconds. Divide by 3600."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-arrhenius-activation-7",
+   "unit": "kinetics",
+   "topic": "arrhenius-activation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Predict <i>k</i> in a refrigerator at 5 °C (278 K), in s<sup>−1</sup>. Use an activation energy of 65 kJ/mol.",
+   "stimulus": "arrhenius-activation-s2",
+   "why": {
+    "correct": "$\\frac{65000}{8.314} \\times ( \\frac{1}{278} - \\frac{1}{298} ) = 1.89$, and it is colder, so <i>k</i> goes down: $7.0 \\times 10^{-6} \\times e^{-1.89} = 1.06 \\times 10^{-6}$ s<sup>−1</sup>. The half-life grows from about a day to about a week."
+   },
+   "numeric": {
+    "from": {
+     "fn": "arrheniusK",
+     "args": [
+      7e-06,
+      65,
+      298.15,
+      278.15
+     ]
+    },
+    "prob": false,
+    "unit": "s⁻¹",
+    "rel": 0.05,
+    "mistakes": [
+     {
+      "value": 4.6e-05,
+      "why": "That is larger than at 25 °C. A colder solution has to have a smaller constant, so check the sign."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-arrhenius-activation-8",
+   "unit": "kinetics",
+   "topic": "arrhenius-activation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What activation energy do these data give, in kJ/mol?",
+   "stimulus": "arrhenius-activation-s3",
+   "why": {
+    "correct": "The ratio of the rates is $\\frac{90}{50} = 1.80$. $\\ln\\left(1.80\\right) = 0.588$. $\\frac{1}{365.15} - \\frac{1}{373.15} = 5.87 \\times 10^{-5}$ K<sup>−1</sup>. $\\frac{8.314 \\times 0.588}{5.87 \\times 10^{-5}} = 83200$ J/mol, or 83 kJ/mol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "arrheniusEa",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1,
+        90
+       ]
+      },
+      365.15,
+      {
+       "fn": "div",
+       "args": [
+        1,
+        50
+       ]
+      },
+      373.15
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": -83.2,
+      "why": "A faster rate goes with the higher temperature. The activation energy is positive."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-arrhenius-activation-9",
+   "unit": "kinetics",
+   "topic": "arrhenius-activation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many minutes would the beans take in a pressure cooker at 120 °C? Use 83 kJ/mol.",
+   "stimulus": "arrhenius-activation-s3",
+   "why": {
+    "correct": "$\\frac{83000}{8.314} \\times ( \\frac{1}{373.15} - \\frac{1}{393.15} ) = 1.36$. The rate is $e^{1.36} = 3.90$ times as large: $\\frac{50}{3.90} = 12.8$ min."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      50,
+      {
+       "fn": "arrheniusK",
+       "args": [
+        1,
+        83,
+        373.15,
+        393.15
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "units": [
+     "minutes"
+    ],
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 195,
+      "why": "A higher temperature makes the reaction faster, so the time has to be shorter."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-arrhenius-activation-10",
+   "unit": "kinetics",
+   "topic": "arrhenius-activation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A cook says: \"At 92 °C it is 8% cooler, so it should take 8% longer.\" What is wrong with this?",
+   "stimulus": "arrhenius-activation-s3",
+   "options": [
+    "The rate does not depend on temperature once water boils",
+    "The rate depends on the air pressure and not on temperature",
+    "The rate depends on temperature through an exponent",
+    "The rate depends on the square root of the Celsius temperature"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "8 °C made the cooking 1.8 times slower.",
+    "options": [
+     "Boiling only fixes the temperature. The beans react at that temperature.",
+     "Pressure matters only because it sets the boiling point.",
+     "Right: a small change in <i>T</i> makes a large change in the share of collisions with enough energy.",
+     "The speed of the molecules goes that way, with kelvins. It is a small effect."
+    ]
+   }
+  },
+  {
+   "id": "gch-arrhenius-activation-11",
+   "unit": "kinetics",
+   "topic": "arrhenius-activation",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why do most collisions between reacting molecules lead to nothing? Select all that apply.",
+   "options": [
+    "Most collisions happen after the reactants are used up",
+    "Most of them have less than the activation energy",
+    "In many, the wrong parts of the molecules meet",
+    "Molecules lose their energy before they collide"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Enough energy and a suitable position: both are needed.",
+    "options": [
+     "Collisions happen all the time.",
+     "Right: they bounce apart unchanged.",
+     "Right: the atoms that form the new bond have to touch.",
+     "Energy is not lost on the way."
+    ]
+   }
+  },
+  {
+   "id": "gch-arrhenius-activation-12",
+   "unit": "kinetics",
+   "topic": "arrhenius-activation",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The temperature rises from 300 K to 310 K. The molecules move only 1.7% faster. Why can the reaction still go twice as fast?",
+   "options": [
+    "The molecules collide twice as often",
+    "The share of collisions with enough energy doubles",
+    "The products move away twice as fast",
+    "The activation energy falls as the temperature rises"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Look at the area beyond the activation energy, not at the average.",
+    "options": [
+     "They collide only about 2% more often.",
+     "Right: the high energy tail of the distribution grows quickly.",
+     "That does not set the rate.",
+     "It is nearly the same at both temperatures."
+    ]
+   }
+  },
+  {
+   "id": "gch-arrhenius-activation-13",
+   "unit": "kinetics",
+   "topic": "arrhenius-activation",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "An Arrhenius plot of ln <i>k</i> against 1/<i>T</i> has a slope of −9250 K. Write the setup for the activation energy in kJ/mol, with <i>R</i> = 8.314 J/(mol·K). Then give the number.",
+   "why": {
+    "correct": "The slope is −<i>E</i><sub>a</sub>/<i>R</i>, so <i>E</i><sub>a</sub> = 9250 K × 8.314 J/(mol·K): $\\frac{9250 \\times 8.314}{1000} = 76.9$ kJ/mol."
+   },
+   "setup": {
+    "answer": "9250 * 8.314 / 1000",
+    "mistakes": [
+     {
+      "expr": "9250 / 8.314 / 1000",
+      "why": "Multiply the slope by R. The slope is Ea divided by R."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         9250,
+         8.314
+        ]
+       },
+       1000
+      ]
+     },
+     "prob": false,
+     "rel": 0.02
+    },
+    "tol": 0.005
+   }
+  },
+  {
+   "id": "gch-arrhenius-activation-14",
+   "unit": "kinetics",
+   "topic": "arrhenius-activation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What fraction of collisions has at least 50.0 kJ/mol at 298 K? Use <i>e</i><sup>−Ea/RT</sup> with <i>R</i> = 8.314 J/(mol·K).",
+   "why": {
+    "correct": "$e^{-20.18} = 1.72 \\times 10^{-9}$. About two collisions in a billion."
+   },
+   "numeric": {
+    "from": {
+     "fn": "exp",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        -50000,
+        {
+         "fn": "mul",
+         "args": [
+          8.314,
+          298
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.05,
+    "mistakes": [
+     {
+      "value": 0.98,
+      "why": "Change kJ to J before you divide by R."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-arrhenius-activation-15",
+   "unit": "kinetics",
+   "topic": "arrhenius-activation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What activation energy, in kJ/mol, makes a rate constant exactly double between 25 °C and 35 °C?",
+   "why": {
+    "correct": "$\\frac{1}{298.15} - \\frac{1}{308.15} = 1.088 \\times 10^{-4}$ K<sup>−1</sup>. $\\frac{8.314 \\times \\ln\\left(2\\right)}{1.088 \\times 10^{-4}} = 52960$ J/mol, or 53 kJ/mol. That is where the rule \"double for every 10 degrees\" comes from."
+   },
+   "numeric": {
+    "from": {
+     "fn": "arrheniusEa",
+     "args": [
+      1,
+      298.15,
+      2,
+      308.15
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 0.504,
+      "why": "Use kelvins, not degrees Celsius."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-arrhenius-activation-16",
+   "unit": "kinetics",
+   "topic": "arrhenius-activation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A first order reaction has <i>E</i><sub>a</sub> = 72.0 kJ/mol and <i>k</i> = 2.40 × 10<sup>−3</sup> s<sup>−1</sup> at 350 K. What is its frequency factor, in s<sup>−1</sup>?",
+   "why": {
+    "correct": "<i>A</i> = <i>k</i>@e<sup>Ea/RT</sup>. $\\frac{72000}{8.314 \\times 350} = 24.74$, and $2.40 \\times 10^{-3} \\times e^{24.74} = 1.33 \\times 10^{8}$ s<sup>−1</sup>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.0024,
+      {
+       "fn": "exp",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          72000,
+          {
+           "fn": "mul",
+           "args": [
+            8.314,
+            350
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "s⁻¹",
+    "rel": 0.04,
+    "mistakes": [
+     {
+      "value": 4.3e-14,
+      "why": "Solve for A first. The sign of the exponent changes when it moves to the other side."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-arrhenius-activation-17",
+   "unit": "kinetics",
+   "topic": "arrhenius-activation",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two reactions have the same rate constant at 25 °C. Reaction 1 has <i>E</i><sub>a</sub> = 40 kJ/mol and reaction 2 has <i>E</i><sub>a</sub> = 90 kJ/mol. Which is true? Select all that apply.",
+   "options": [
+    "At 60 °C reaction 1 is the faster one",
+    "At 60 °C they still have the same rate constant",
+    "At 5 °C reaction 2 is the faster one",
+    "At 60 °C reaction 2 is the faster one"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "The higher the hill, the more a change in temperature matters.",
+    "options": [
+     "It speeds up too, but by much less.",
+     "That would need equal activation energies.",
+     "On cooling, reaction 2 slows down the most.",
+     "Right: a larger activation energy means a stronger response to heat."
+    ]
+   }
+  }
+ ]
+}

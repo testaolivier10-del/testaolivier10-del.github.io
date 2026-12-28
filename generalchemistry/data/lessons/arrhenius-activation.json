@@ -1,0 +1,72 @@
+{
+ "topic": "arrhenius-activation",
+ "hook": "Beans that go soft in 50 minutes on the coast need an hour and a half in a mountain town. The water is boiling in both pots. Eight degrees of difference is all it takes.",
+ "prereq": [
+  {
+   "q": "What does a higher temperature do to the speeds of molecules?",
+   "options": [
+    "More of them move fast",
+    "They all move at the same speed",
+    "More of them move slowly"
+   ],
+   "correct": 0,
+   "why": "The distribution spreads toward higher speeds.",
+   "review": "kinetic-molecular-theory"
+  },
+  {
+   "q": "What does a larger rate constant mean?",
+   "options": [
+    "A faster reaction at the same concentrations",
+    "A higher order",
+    "More product at the end"
+   ],
+   "correct": 0,
+   "why": "The rate is <i>k</i> times the concentrations to their powers.",
+   "review": "rate-laws-initial-rates"
+  }
+ ],
+ "figure": {
+  "figure": "arrhenius-activation-distribution",
+  "caption": "The shaded areas are the collisions that can lead to a reaction. Warming makes the area grow several times."
+ },
+ "chain": [
+  {
+   "cause": "Bonds have to stretch before new ones form",
+   "effect": "the path goes over an energy hill"
+  },
+  {
+   "cause": "Only collisions with enough energy get over",
+   "effect": "most collisions change nothing"
+  },
+  {
+   "cause": "Warming moves more collisions past the top",
+   "effect": "the rate constant grows quickly"
+  },
+  {
+   "cause": "The higher the hill, the fewer get over",
+   "effect": "the reaction is slower and more sensitive to temperature"
+  }
+ ],
+ "ideas": [
+  "<b>Arrhenius equation:</b> $k = Ae^{-E_a/RT}$",
+  "<b>Two temperatures:</b> $\\ln\\frac{k_2}{k_1} = \\frac{E_a}{R}\\left(\\frac{1}{T_1} - \\frac{1}{T_2}\\right)$",
+  "<b>Plot:</b> ln <i>k</i> against 1/<i>T</i> is straight, with slope −<i>E</i><sub>a</sub>/<i>R</i>.",
+  "Use kelvins, and <i>R</i> = 8.314 J/(mol·K) with <i>E</i><sub>a</sub> in J/mol.",
+  "<b>Profile:</b> <i>E</i><sub>a</sub>(reverse) = <i>E</i><sub>a</sub>(forward) − Δ<i>H</i>."
+ ],
+ "misconception": {
+  "wrong": "Heating speeds up a reaction by lowering the activation energy.",
+  "right": "The hill stays the same height. Heating gives more of the collisions enough energy to get over it."
+ },
+ "check": [
+  "gch-arrhenius-activation-1",
+  "gch-arrhenius-activation-2",
+  "gch-arrhenius-activation-4",
+  "gch-arrhenius-activation-5",
+  "gch-arrhenius-activation-7",
+  "gch-arrhenius-activation-8",
+  "gch-arrhenius-activation-11",
+  "gch-arrhenius-activation-13"
+ ],
+ "summary": "Reactants have to climb an energy hill. The share of collisions that can do it grows steeply with temperature, and the Arrhenius equation puts this into numbers. Two rate constants give the height of the hill, and the hill gives the rate constant at any other temperature."
+}

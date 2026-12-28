@@ -4701,6 +4701,85 @@
    ]
   },
   {
+   "id": "intermolecular-force",
+   "term": "intermolecular force",
+   "aliases": [
+    "intermolecular forces",
+    "intermolecular attraction",
+    "intermolecular attractions"
+   ],
+   "taughtIn": "intermolecular-forces",
+   "dependsOn": [
+    "molecule",
+    "coulombs-law"
+   ]
+  },
+  {
+   "id": "dispersion-force",
+   "term": "London dispersion force",
+   "aliases": [
+    "London dispersion forces",
+    "dispersion force",
+    "dispersion forces",
+    "dispersion"
+   ],
+   "taughtIn": "intermolecular-forces",
+   "dependsOn": [
+    "intermolecular-force"
+   ]
+  },
+  {
+   "id": "polarizability",
+   "term": "polarizability",
+   "aliases": [
+    "polarizable"
+   ],
+   "taughtIn": "intermolecular-forces",
+   "dependsOn": [
+    "dispersion-force"
+   ]
+  },
+  {
+   "id": "dipole-dipole-force",
+   "term": "dipole-dipole force",
+   "aliases": [
+    "dipole-dipole forces",
+    "dipole-dipole attraction",
+    "dipole-dipole attractions"
+   ],
+   "taughtIn": "intermolecular-forces",
+   "dependsOn": [
+    "intermolecular-force",
+    "polar-molecule"
+   ]
+  },
+  {
+   "id": "hydrogen-bond",
+   "term": "hydrogen bond",
+   "aliases": [
+    "hydrogen bonds",
+    "hydrogen bonding"
+   ],
+   "taughtIn": "intermolecular-forces",
+   "dependsOn": [
+    "dipole-dipole-force"
+   ]
+  },
+  {
+   "id": "ion-dipole-force",
+   "term": "ion-dipole force",
+   "aliases": [
+    "ion-dipole forces",
+    "ion-dipole attraction",
+    "ion-dipole attractions"
+   ],
+   "taughtIn": "intermolecular-forces",
+   "dependsOn": [
+    "dipole-dipole-force",
+    "ion-basic"
+   ]
+  },
+  {
    "id": "enthalpy-of-solution",
    "term": "enthalpy of solution",
    "aliases": [
@@ -5533,6 +5612,39 @@
    "taughtIn": "henderson-hasselbalch",
    "dependsOn": [
     "henderson-hasselbalch-equation"
+   ]
+  },
+  {
+   "id": "titration-curve",
+   "term": "titration curve",
+   "aliases": [
+    "titration curves"
+   ],
+   "taughtIn": "strong-titrations",
+   "dependsOn": [
+    "ph-scale",
+    "titration"
+   ]
+  },
+  {
+   "id": "ph-jump",
+   "term": "pH jump",
+   "aliases": [
+    "steep part of the curve"
+   ],
+   "taughtIn": "strong-titrations",
+   "dependsOn": [
+    "titration-curve",
+    "equivalence-point"
+   ]
+  },
+  {
+   "id": "excess-titrant",
+   "term": "excess titrant",
+   "aliases": [],
+   "taughtIn": "strong-titrations",
+   "dependsOn": [
+    "titration-curve"
    ]
   },
   {
