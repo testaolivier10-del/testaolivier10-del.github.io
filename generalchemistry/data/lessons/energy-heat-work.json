@@ -1,0 +1,72 @@
+{
+ "topic": "energy-heat-work",
+ "hook": "Drain a battery through a motor and it barely gets warm. Drain it through a bare wire and it gets hot. The battery ends up just as empty either way, and that fact lets chemists keep an exact budget of energy.",
+ "prereq": [
+  {
+   "q": "Which description of particles fits a gas?",
+   "options": [
+    "Far apart and moving fast",
+    "Packed in a fixed pattern",
+    "Touching but sliding past each other"
+   ],
+   "correct": 0,
+   "why": "Gas particles are far apart, so a gas is easy to squeeze or stretch. That makes it good at doing work.",
+   "review": "kinetic-molecular-theory"
+  },
+  {
+   "q": "A gas at constant temperature is squeezed to half its volume. What happens to its pressure?",
+   "options": [
+    "It doubles",
+    "It halves",
+    "It stays the same"
+   ],
+   "correct": 0,
+   "why": "Pressure and volume are inversely related at constant temperature.",
+   "review": "pressure-gas-laws"
+  }
+ ],
+ "figure": {
+  "figure": "energy-heat-work-signs",
+  "caption": "Energy enters or leaves a system in two ways: heat and work."
+ },
+ "chain": [
+  {
+   "cause": "You choose a system and call everything else the surroundings",
+   "effect": "each transfer of energy gets a clear direction"
+  },
+  {
+   "cause": "Heat or work brings energy in",
+   "effect": "<i>q</i> or <i>w</i> is positive and the internal energy rises"
+  },
+  {
+   "cause": "The system gives off heat or pushes something",
+   "effect": "<i>q</i> or <i>w</i> is negative and the internal energy falls"
+  },
+  {
+   "cause": "The start and end states are fixed",
+   "effect": "Δ<i>U</i> is fixed, however the energy splits between heat and work"
+  }
+ ],
+ "ideas": [
+  "Signs are written for the system: in is plus, out is minus.",
+  "<b>First law:</b> Δ<i>U</i> = <i>q</i> + <i>w</i>.",
+  "Work against an outside pressure is <i>w</i> = −<i>P</i>Δ<i>V</i>. Multiply L·atm by 101.325 to get joules.",
+  "No change in volume means no pressure-volume work.",
+  "Internal energy is a state function. Heat and work are not."
+ ],
+ "misconception": {
+  "wrong": "A hot object contains heat.",
+  "right": "A hot object has internal energy. Heat is the name for energy while it crosses from something hot to something cooler."
+ },
+ "check": [
+  "gch-energy-heat-work-1",
+  "gch-energy-heat-work-3",
+  "gch-energy-heat-work-4",
+  "gch-energy-heat-work-5",
+  "gch-energy-heat-work-7",
+  "gch-energy-heat-work-9",
+  "gch-energy-heat-work-11",
+  "gch-energy-heat-work-12"
+ ],
+ "summary": "Pick a system and watch its boundary. Energy crosses as heat or as work, plus when it comes in and minus when it goes out. The sum of the two is the change in internal energy, and that sum depends only on where the system starts and ends."
+}

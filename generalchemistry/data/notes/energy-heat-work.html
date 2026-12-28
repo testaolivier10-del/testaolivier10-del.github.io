@@ -1,0 +1,62 @@
+<p>Light a camping stove under a pot with a loose lid. The water warms, and soon the lid rattles. The burning gas has done two things. It moved energy into the pot as heat, and the steam then used some of that energy to lift the lid. This chapter keeps track of energy like that, down to the last joule.</p>
+
+<h2>Two kinds of energy</h2>
+<p>Energy is the ability to move something or to warm it. <b>Kinetic energy</b> is the energy of motion:</p>
+<p>$$E_k = \frac{1}{2}mv^2$$</p>
+<p><b>Potential energy</b> is energy due to position. A book on a high shelf has it. So do charged particles: opposite charges have less potential energy when they are close together. Chemical energy is mostly this second kind. When atoms rearrange, their electrons and nuclei end up at new distances, and the potential energy changes.</p>
+<p>The unit is the joule: 1 J = 1 kg·m²/s². Lifting a small apple by one meter takes about 1 J. Older tables use the calorie: 1 cal = 4.184 J exactly. The Calorie on a food label is a kilocalorie.</p>
+
+<h2>Choose a system</h2>
+<p>To count energy you need a boundary. The <b>system</b> is the part you study, often the chemicals that react. The <b>surroundings</b> are everything else: the flask, the bench, the air, you.</p>
+<p>The particles inside a system move and attract each other. The total of all that kinetic and potential energy is the <b>internal energy</b>, <i>U</i>. Nobody can measure the total, but we can measure its change:</p>
+<p>$$\Delta U = U_{\text{final}} - U_{\text{initial}}$$</p>
+
+<h2>The first law: energy is only moved</h2>
+<p>Energy crosses the boundary in two ways. <b>Heat</b>, <i>q</i>, flows because of a difference in temperature. <b>Work</b>, <i>w</i>, is done when a force moves something. The <b>first law of thermodynamics</b> says that nothing is lost on the way:</p>
+<p>$$\Delta U = q + w$$</p>
+<figure id="fig-signs" data-fig="energy-heat-work-signs"><figcaption>Heat coming in makes <i>q</i> positive. A gas that lifts its piston spends energy, so its <i>w</i> is negative.</figcaption></figure>
+<p>Think of the system as a bank account. Deposits are positive. Withdrawals are negative.</p>
+<table class="compare">
+<thead><tr><th></th><th>Positive</th><th>Negative</th></tr></thead>
+<tbody>
+<tr><th><i>q</i></th><td>Heat flows into the system</td><td>Heat flows out of the system</td></tr>
+<tr><th><i>w</i></th><td>Work is done on the system</td><td>The system does work</td></tr>
+<tr><th>Δ<i>U</i></th><td>The system ends with more energy</td><td>The system ends with less energy</td></tr>
+</tbody>
+</table>
+<p>Some physics and engineering books define <i>w</i> as the work done <i>by</i> the system and write Δ<i>U</i> = <i>q</i> − <i>w</i>. The physics is the same. In chemistry the plus form is standard, and we use it throughout.</p>
+
+<h2>Work done by a gas</h2>
+<p>Most work in a chemistry lab is done by gases that grow or shrink. If the outside pressure <i>P</i> stays constant, this <b>pressure-volume work</b> is:</p>
+<p>$$w = -P\Delta V$$</p>
+<p>The minus sign does the bookkeeping. When the gas expands, Δ<i>V</i> is positive and <i>w</i> comes out negative, because the gas paid for the push. With <i>P</i> in atm and Δ<i>V</i> in L, the answer is in L·atm. Convert with 1 L·atm = 101.325 J.</p>
+<div class="worked">
+<p><b>Worked problem: heat in, work out.</b> A gas takes in 640 J of heat and expands from 2.50 L to 4.10 L against a constant 1.20 atm. Find Δ<i>U</i>.</p>
+<p><b>1. Find the change in volume.</b> $\Delta V = 4.10\ \text{L} - 2.50\ \text{L} = 1.60\ \text{L}$.</p>
+<p><b>2. Find the work.</b> $w = -(1.20\ \text{atm})(1.60\ \text{L}) = -1.92\ \text{L atm}$.</p>
+<p><b>3. Change to joules.</b> $-1.92\ \text{L atm} \times \frac{101.325\ \text{J}}{1\ \text{L atm}} = -195\ \text{J}$.</p>
+<p><b>4. Add.</b> $\Delta U = 640\ \text{J} + (-195\ \text{J}) = +445\ \text{J}$.</p>
+<p><b>5. Check the sense.</b> More came in than went out, so the gas ends with more energy.</p>
+</div>
+<p>Two cases give zero work. In a rigid container the volume cannot change. In a vacuum there is no outside pressure to push against, so a gas that rushes into an empty flask does no work at all.</p>
+<div class="worked">
+<p><b>Worked problem: a reaction that makes gas.</b> A reaction in an open flask at 298 K makes 0.250 mol of gas from solids. How much work does it do on the air?</p>
+<p><b>1. Use the gas law.</b> At constant pressure and temperature, $P\Delta V = \Delta n\,RT$, where $\Delta n$ is the change in moles of gas.</p>
+<p><b>2. Put in numbers.</b> $w = -(0.250\ \text{mol})(8.314\ \frac{\text{J}}{\text{mol K}})(298\ \text{K}) = -619\ \text{J}$.</p>
+<p><b>3. Compare.</b> That is 0.6 kJ. Many reactions of this size release tens or hundreds of kJ of heat, so the work is often a small part of the budget.</p>
+</div>
+
+<h2>State functions and paths</h2>
+<p>Two hikers climb the same hill, one by a steep trail and one by a long, gentle one. They walk different distances. They gain the same height. Height is like a <b>state function</b>: it depends only on where you start and where you stop.</p>
+<p>Internal energy, temperature, pressure and volume are state functions. Heat and work are not. They describe the trip.</p>
+<figure id="fig-paths" data-fig="energy-heat-work-paths"><figcaption>A battery that runs a motor gives most of its energy as work. The same battery connected to a wire gives it all as heat. The drop in energy is 4.20 kJ both times.</figcaption></figure>
+<p>This is useful. If you know Δ<i>U</i> for one path between two states, you know it for all of them. Later in this chapter you will find the energy of reactions nobody can run cleanly, just by choosing an easier path.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Switching point of view halfway.</b> Decide what the system is, then write both signs for it.</li>
+<li><b>Stopping at L·atm.</b> You cannot add L·atm to joules. Convert first.</li>
+<li><b>Dropping the minus sign in <i>w</i> = −<i>P</i>Δ<i>V</i>.</b> Check with words: did the gas push, or was it pushed?</li>
+<li><b>Using the pressure of the gas.</b> The work depends on the outside pressure it pushes against.</li>
+<li><b>Saying that something contains heat.</b> It has internal energy. Heat is energy in transit.</li>
+</ul>

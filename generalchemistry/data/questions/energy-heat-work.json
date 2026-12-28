@@ -1,0 +1,877 @@
+{
+ "stimuli": {
+  "energy-heat-work-s1": {
+   "kind": "quantitative",
+   "title": "Four runs with one gas",
+   "text": "A gas sits in a cylinder with a movable piston. In each run it trades heat (<i>q</i>) and work (<i>w</i>) with its surroundings. The signs are written from the point of view of the gas.",
+   "invented": true,
+   "table": {
+    "caption": "Heat and work in four runs (invented data for practice)",
+    "cols": [
+     "Run",
+     "<i>q</i> (J)",
+     "<i>w</i> (J)"
+    ],
+    "rows": [
+     [
+      "1",
+      "+250",
+      "−90"
+     ],
+     [
+      "2",
+      "−120",
+      "+120"
+     ],
+     [
+      "3",
+      "−75",
+      "−40"
+     ],
+     [
+      "4",
+      "0",
+      "+210"
+     ]
+    ]
+   }
+  },
+  "energy-heat-work-s2": {
+   "kind": "quantitative",
+   "title": "A sealed syringe in three stages",
+   "text": "A gas is trapped in a glass syringe. In the first stage it pushes the plunger out against the air. Then the plunger is locked and the gas is warmed. Last, the plunger is pushed back in. 1 L·atm = 101.325 J.",
+   "invented": true,
+   "table": {
+    "caption": "Pressure and volume in each stage (invented data for practice)",
+    "cols": [
+     "Stage",
+     "Outside pressure (atm)",
+     "Starting volume (L)",
+     "Final volume (L)"
+    ],
+    "rows": [
+     [
+      "Push out",
+      "1.00",
+      "0.500",
+      "0.820"
+     ],
+     [
+      "Locked",
+      "1.00",
+      "0.820",
+      "0.820"
+     ],
+     [
+      "Push in",
+      "2.00",
+      "0.820",
+      "0.610"
+     ]
+    ]
+   }
+  },
+  "energy-heat-work-s3": {
+   "kind": "quantitative",
+   "title": "Two ways to drain a battery",
+   "text": "The same kind of battery is taken from full to empty in two ways. The battery is the system, and it ends in the same state each time.",
+   "invented": true,
+   "table": {
+    "caption": "One battery, two paths (invented data for practice)",
+    "cols": [
+     "Path",
+     "<i>w</i> (kJ)",
+     "<i>q</i> (kJ)"
+    ],
+    "rows": [
+     [
+      "Runs a small motor",
+      "−3.85",
+      "−0.35"
+     ],
+     [
+      "Warms a wire, no work",
+      "0",
+      "?"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-energy-heat-work-1",
+   "unit": "thermochemistry",
+   "topic": "energy-heat-work",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is Δ<i>U</i> for the gas in run 1?",
+   "stimulus": "energy-heat-work-s1",
+   "why": {
+    "correct": "$\\Delta U = q + w = 250\\ \\text{J} + (-90\\ \\text{J}) = +160\\ \\text{J}$. The gas took in 250 J and spent 90 J pushing the piston."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      250,
+      -90
+     ]
+    },
+    "prob": false,
+    "unit": "J",
+    "rel": 0.02,
+    "units": [
+     "joules"
+    ],
+    "mistakes": [
+     {
+      "value": 340,
+      "why": "That adds the sizes. The work is negative because the gas did it, so it takes energy away."
+     },
+     {
+      "value": -160,
+      "why": "Check the sign. More energy came in as heat than left as work."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-energy-heat-work-2",
+   "unit": "thermochemistry",
+   "topic": "energy-heat-work",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is Δ<i>U</i> for the gas in run 3?",
+   "stimulus": "energy-heat-work-s1",
+   "why": {
+    "correct": "$\\Delta U = -75\\ \\text{J} + (-40\\ \\text{J}) = -115\\ \\text{J}$. The gas lost energy both ways."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      -75,
+      -40
+     ]
+    },
+    "prob": false,
+    "unit": "J",
+    "rel": 0.02,
+    "units": [
+     "joules"
+    ],
+    "mistakes": [
+     {
+      "value": -35,
+      "why": "Both signs are negative, so the two losses add up."
+     },
+     {
+      "value": 115,
+      "why": "The size is right. The gas lost energy, so the sign is negative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-energy-heat-work-3",
+   "unit": "thermochemistry",
+   "topic": "energy-heat-work",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "In which run is the internal energy of the gas the same at the end as at the start?",
+   "stimulus": "energy-heat-work-s1",
+   "options": [
+    "Run 1",
+    "Run 3",
+    "Run 4",
+    "Run 2"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Δ<i>U</i> is zero when <i>q</i> and <i>w</i> are equal in size and opposite in sign.",
+    "options": [
+     "The gas gained 160 J in this run.",
+     "The gas lost heat and also did work, so its energy fell.",
+     "No heat moved, but the gas gained 210 J as work.",
+     "Right: the 120 J that left as heat was replaced by 120 J of work."
+    ]
+   }
+  },
+  {
+   "id": "gch-energy-heat-work-4",
+   "unit": "thermochemistry",
+   "topic": "energy-heat-work",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which description fits run 4?",
+   "stimulus": "energy-heat-work-s1",
+   "options": [
+    "An insulated gas is squeezed to a smaller volume",
+    "An insulated gas pushes the piston outward",
+    "A gas at a fixed volume is warmed by a flame",
+    "A gas at a fixed volume is cooled with ice water"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Read each zero first. <i>q</i> = 0 means no heat crossed the wall. A positive <i>w</i> means the surroundings pushed on the gas.",
+    "options": [
+     "Right: insulation makes <i>q</i> zero, and squeezing does work on the gas.",
+     "The gas would be doing the work, so <i>w</i> would be negative.",
+     "A fixed volume makes <i>w</i> zero, and the flame makes <i>q</i> positive.",
+     "Then <i>w</i> would be zero and <i>q</i> would be negative."
+    ]
+   }
+  },
+  {
+   "id": "gch-energy-heat-work-5",
+   "unit": "thermochemistry",
+   "topic": "energy-heat-work",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much work, in J, is done in the push out stage? Include the sign.",
+   "stimulus": "energy-heat-work-s2",
+   "why": {
+    "correct": "$w = -P\\Delta V = -(1.00\\ \\text{atm})(0.820 - 0.500\\ \\text{L}) = -0.320\\ \\text{L atm}$. Then $-0.320 \\times 101.325\\ \\text{J} = -32.4\\ \\text{J}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      -1.0,
+      {
+       "fn": "sub",
+       "args": [
+        0.82,
+        0.5
+       ]
+      },
+      101.325
+     ]
+    },
+    "prob": false,
+    "unit": "J",
+    "rel": 0.02,
+    "units": [
+     "joules"
+    ],
+    "mistakes": [
+     {
+      "value": 32.4,
+      "why": "The size is right. The gas does the pushing, so energy leaves it and <i>w</i> is negative."
+     },
+     {
+      "value": -0.32,
+      "why": "That is in L·atm. Multiply by 101.325 J for each L·atm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-energy-heat-work-6",
+   "unit": "thermochemistry",
+   "topic": "energy-heat-work",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The gas takes in 45.0 J of heat while the plunger is locked. What is Δ<i>U</i> for that stage?",
+   "stimulus": "energy-heat-work-s2",
+   "why": {
+    "correct": "The volume does not change, so $w = 0$ and $\\Delta U = q = +45.0\\ \\text{J}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      45.0,
+      0
+     ]
+    },
+    "prob": false,
+    "unit": "J",
+    "rel": 0.02,
+    "units": [
+     "joules"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        45.0,
+        83.0865
+       ]
+      },
+      "why": "That uses the whole volume as if it were a change in volume. Here Δ<i>V</i> is zero, so no work is done."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-energy-heat-work-7",
+   "unit": "thermochemistry",
+   "topic": "energy-heat-work",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the work, in J, done in the push in stage. Then give the value with its sign.",
+   "stimulus": "energy-heat-work-s2",
+   "why": {
+    "correct": "$w = -(2.00\\ \\text{atm})(0.610 - 0.820\\ \\text{L})(101.325\\ \\frac{\\text{J}}{\\text{L atm}}) = +42.6\\ \\text{J}$. The volume fell, so the surroundings did work on the gas."
+   },
+   "setup": {
+    "answer": "-2.00 * (0.610 - 0.820) * 101.325",
+    "mistakes": [
+     {
+      "expr": "-2.00 * (0.820 - 0.610) * 101.325",
+      "why": "Δ<i>V</i> is final minus starting volume. Here that is 0.610 − 0.820, a negative number."
+     },
+     {
+      "expr": "-1.00 * (0.610 - 0.820) * 101.325",
+      "why": "Use the outside pressure of this stage, 2.00 atm."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       -2.0,
+       {
+        "fn": "sub",
+        "args": [
+         0.61,
+         0.82
+        ]
+       },
+       101.325
+      ]
+     },
+     "prob": false,
+     "unit": "J",
+     "rel": 0.02
+    },
+    "units": [
+     "joules"
+    ]
+   }
+  },
+  {
+   "id": "gch-energy-heat-work-8",
+   "unit": "thermochemistry",
+   "topic": "energy-heat-work",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the total work for the three stages together?",
+   "stimulus": "energy-heat-work-s2",
+   "why": {
+    "correct": "$-32.4\\ \\text{J} + 0 + 42.6\\ \\text{J} = +10.1\\ \\text{J}$. The gas was pushed in with a higher pressure than it pushed out against."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      101.325,
+      {
+       "fn": "add",
+       "args": [
+        -0.32,
+        0.42
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "J",
+    "rel": 0.03,
+    "units": [
+     "joules"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        101.325,
+        0.74
+       ]
+      },
+      "why": "That adds the sizes. The push out stage has negative work."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        -101.325,
+        {
+         "fn": "sub",
+         "args": [
+          0.61,
+          0.5
+         ]
+        }
+       ]
+      },
+      "why": "Work depends on the path. Using only the first and last volumes skips the change in outside pressure."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-energy-heat-work-9",
+   "unit": "thermochemistry",
+   "topic": "energy-heat-work",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the missing value of <i>q</i>?",
+   "stimulus": "energy-heat-work-s3",
+   "why": {
+    "correct": "The start and the end are the same, so Δ<i>U</i> is the same: $-3.85 + (-0.35) = -4.20\\ \\text{kJ}$. With no work, all of it leaves as heat: $q = -4.20\\ \\text{kJ}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      -3.85,
+      -0.35
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "rel": 0.02,
+    "units": [
+     "kilojoules"
+    ],
+    "mistakes": [
+     {
+      "value": -0.35,
+      "why": "Heat depends on the path. What stays the same is Δ<i>U</i>, the sum of heat and work."
+     },
+     {
+      "value": 4.2,
+      "why": "The energy leaves the battery, so <i>q</i> is negative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-energy-heat-work-10",
+   "unit": "thermochemistry",
+   "topic": "energy-heat-work",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "On the motor path, what percent of the energy that leaves the battery leaves as work?",
+   "stimulus": "energy-heat-work-s3",
+   "why": {
+    "correct": "$\\frac{3.85\\ \\text{kJ}}{4.20\\ \\text{kJ}} \\times 100 = 91.7\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      3.85,
+      4.2
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        0.35,
+        4.2
+       ]
+      },
+      "why": "That is the share that leaves as heat."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-energy-heat-work-11",
+   "unit": "thermochemistry",
+   "topic": "energy-heat-work",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which quantity must be the same on both paths?",
+   "stimulus": "energy-heat-work-s3",
+   "options": [
+    "The heat given off by the battery",
+    "The change in internal energy",
+    "The work done by the battery",
+    "The temperature reached by the surroundings"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Δ<i>U</i> is a state function. Heat and work are ways of moving energy, and their split depends on the path.",
+    "options": [
+     "The two rows of the table show different values of <i>q</i>.",
+     "Right: both paths join the same two states, and Δ<i>U</i> depends on nothing else.",
+     "It is −3.85 kJ on one path and zero on the other.",
+     "The wire path puts far more heat into the surroundings."
+    ]
+   }
+  },
+  {
+   "id": "gch-energy-heat-work-12",
+   "unit": "thermochemistry",
+   "topic": "energy-heat-work",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A chemist studies the reaction in a beaker of water. The chemicals and the water are the system. What does a negative <i>q</i> mean?",
+   "options": [
+    "Heat flows from the room into the beaker's contents",
+    "Heat flows from the beaker's contents to the room",
+    "The reaction destroys some of its energy",
+    "The temperature of the room falls"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Signs are always written for the system: in is positive, out is negative.",
+    "options": [
+     "That would make <i>q</i> positive.",
+     "Right: the sign is the system's point of view, so negative means energy went out.",
+     "Energy is never destroyed. It moves to the surroundings.",
+     "The room gains heat, so if anything it warms."
+    ]
+   }
+  },
+  {
+   "id": "gch-energy-heat-work-13",
+   "unit": "thermochemistry",
+   "topic": "energy-heat-work",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are state functions? Select all that apply.",
+   "options": [
+    "The work done to compress a gas",
+    "The temperature of a cup of tea",
+    "The distance a hiker walks to reach a summit",
+    "The heat a cup of tea gives off while it cools",
+    "The volume of a gas"
+   ],
+   "correct": [
+    1,
+    4
+   ],
+   "why": {
+    "correct": "Ask whether you could know the value from the present state alone.",
+    "options": [
+     "Not right: squeezing slowly or fast to the same volume can take different amounts of work.",
+     "Right: two cups in the same state have the same temperature, whatever their history.",
+     "Not right: a longer trail gives a longer distance. The height gained is the state function.",
+     "Not right: the amount depends on the path, for example on whether you also stir it.",
+     "Right: it depends on the state now, not on how the gas got there."
+    ]
+   }
+  },
+  {
+   "id": "gch-energy-heat-work-14",
+   "unit": "thermochemistry",
+   "topic": "energy-heat-work",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In which cases is work done <i>on</i> the gas? Select all that apply.",
+   "options": [
+    "The gas spreads into an empty, evacuated flask",
+    "The gas lifts a piston as it is heated",
+    "The gas is heated in a steel tank with rigid walls",
+    "A falling weight drives a piston into the gas"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Work on the gas needs a push from outside and a shrinking volume.",
+    "options": [
+     "Not right: there is no outside pressure to push against, so <i>w</i> is zero.",
+     "Not right: the gas does the work here, so <i>w</i> is negative.",
+     "Not right: nothing moves, so <i>w</i> is zero.",
+     "Right: the volume shrinks, so energy enters the gas as work."
+    ]
+   }
+  },
+  {
+   "id": "gch-energy-heat-work-15",
+   "unit": "thermochemistry",
+   "topic": "energy-heat-work",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A tennis ball has a mass of 58.0 g and leaves the racket at 45.0 m/s. What is its kinetic energy in J? (1 J = 1 kg·m²/s²)",
+   "why": {
+    "correct": "$E_k = \\frac{1}{2}mv^2 = \\frac{1}{2}(0.0580\\ \\text{kg})(45.0\\ \\text{m/s})^2 = 58.7\\ \\text{J}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.5,
+      0.058,
+      {
+       "fn": "pow",
+       "args": [
+        45,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "J",
+    "rel": 0.02,
+    "units": [
+     "joules"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.5,
+        58,
+        2025
+       ]
+      },
+      "why": "Use kilograms. 58.0 g is 0.0580 kg."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.058,
+        2025
+       ]
+      },
+      "why": "The formula has a factor of one half."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-energy-heat-work-16",
+   "unit": "thermochemistry",
+   "topic": "energy-heat-work",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A snack bar label says 240 Calories. A food Calorie is 1 kcal, and 1 cal = 4.184 J. How many kJ is that?",
+   "why": {
+    "correct": "$240\\ \\text{kcal} \\times \\frac{4.184\\ \\text{kJ}}{1\\ \\text{kcal}} = 1.00 \\times 10^3\\ \\text{kJ}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      240,
+      4.184
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "rel": 0.02,
+    "units": [
+     "kilojoules"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        240,
+        4.184
+       ]
+      },
+      "why": "A joule is smaller than a calorie, so the number of kJ must be larger than the number of kcal."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.24,
+        4.184
+       ]
+      },
+      "why": "The Calorie on a food label is already a kilocalorie."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-energy-heat-work-17",
+   "unit": "thermochemistry",
+   "topic": "energy-heat-work",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A 2.00 g piece of dry ice, CO<sub>2</sub>(s), turns to gas in an open dish. The gas ends at 298.15 K and pushes back the air at constant pressure. Ignore the small volume of the solid. How much work, in J, is done? (<i>R</i> = 8.314 J/(mol K))",
+   "why": {
+    "correct": "At constant pressure $P\\Delta V = nRT$ for the gas made. $n = \\frac{2.00\\ \\text{g}}{44.01\\ \\text{g/mol}} = 0.0454\\ \\text{mol}$, so $w = -(0.0454\\ \\text{mol})(8.314\\ \\frac{\\text{J}}{\\text{mol K}})(298.15\\ \\text{K}) = -113\\ \\text{J}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      -1,
+      {
+       "fn": "moles",
+       "args": [
+        2.0,
+        "CO2"
+       ]
+      },
+      8.314462618,
+      298.15
+     ]
+    },
+    "prob": false,
+    "unit": "J",
+    "rel": 0.02,
+    "units": [
+     "joules"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "moles",
+         "args": [
+          2.0,
+          "CO2"
+         ]
+        },
+        8.314462618,
+        298.15
+       ]
+      },
+      "why": "The gas pushes the air back, so the system does the work and <i>w</i> is negative."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        -2,
+        8.314462618,
+        298.15
+       ]
+      },
+      "why": "Change grams to moles before using <i>nRT</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-energy-heat-work-18",
+   "unit": "thermochemistry",
+   "topic": "energy-heat-work",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student writes \"hot soup contains a lot of heat\". What is a better way to say it?",
+   "options": [
+    "Hot soup has a high internal energy, and it can pass energy on as heat",
+    "Hot soup has a lot of work stored in it, and it turns that work into heat as it cools",
+    "Hot soup has a high heat, and its internal energy is zero until it starts to cool",
+    "Hot soup holds heat, but cold soup holds cold, and the two trade places when mixed"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A system has internal energy. Heat and work name the two ways energy crosses its boundary.",
+    "options": [
+     "Right: heat is energy on the move, not something stored.",
+     "Work is also energy on the move, so it is not stored either.",
+     "The particles have energy at every moment, before and after cooling.",
+     "Cold is not a substance. Energy goes one way, from hot to cold."
+    ]
+   }
+  },
+  {
+   "id": "gch-energy-heat-work-19",
+   "unit": "thermochemistry",
+   "topic": "energy-heat-work",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A warm gas in a cylinder lifts its piston while it also loses heat to the cool air. Complete the statement.",
+   "why": {
+    "correct": "Both terms of Δ<i>U</i> = <i>q</i> + <i>w</i> are losses."
+   },
+   "specific": {
+    "frame": "The sign of <i>q</i> is ___, the sign of <i>w</i> is ___, and the internal energy of the gas ___.",
+    "slots": {
+     "a": {
+      "label": "Sign of q",
+      "options": [
+       "negative",
+       "positive"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Heat leaves the gas here, and out is negative."
+      }
+     },
+     "b": {
+      "label": "Sign of w",
+      "options": [
+       "negative",
+       "positive"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The gas does the lifting, so energy leaves it as work."
+      }
+     },
+     "c": {
+      "label": "Internal energy",
+      "options": [
+       "falls",
+       "rises",
+       "stays the same"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Energy left in both ways and none came in.",
+       "2": "For that, one of the two would have to bring energy in."
+      }
+     }
+    },
+    "model": "The sign of q is negative, the sign of w is negative, and the internal energy of the gas falls."
+   }
+  }
+ ]
+}
