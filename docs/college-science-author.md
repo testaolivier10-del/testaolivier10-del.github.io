@@ -39,3 +39,12 @@ each worked problem one they could really meet? No filler, no "it is important t
 
 Work through your topics in order. Commit after each. At most one browser-free Python process at a time (the machine has two cores and other
 authors). Do not run page builds, do not push, do not start other agents.
+
+## Learned from the first chapters (2026-12-28)
+- Physics authors use `scripts/college_physics.py` (typed expressions become recipes; one color per quantity; arrows to scale). Read its header.
+- Units: the graders read spelled out units (meters, amps, grams per mole). Tiny setup keys are graded relatively, so 1e-19 J is safe.
+- The order check flags ordinary uses of a word once a later topic owns it as a term. Name a term narrowly ("nuclear binding energy", since
+  "binding energy" in chemistry chapter 9 is an electron's), and do not claim everyday words such as "soluble" or "reduces".
+- Look up real values (constants, radii, dates, body data) while writing and name the source in the self report. "From memory" is for the
+  reviewer to redo, so keep that list short.
+- Search each data set and written problem by setting and numbers. The first authors found and replaced five that matched published problems.

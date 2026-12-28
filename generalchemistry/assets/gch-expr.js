@@ -596,7 +596,8 @@
     if(!key.ok) return { valid: false, correct: false, error: 'This item has a broken key.' };
     // The answer alone is not a setup: ask for the work and leave the question open (unless the key is one value too).
     if(bareAnswer(got.tree) && !bareAnswer(key.tree)) return { valid: false, correct: false, bare: true, error: 'That is only an answer. Type the setup that gives it, like 3/4 * 1/2.' };
-    function close(a, b){ return Math.abs(a - b) <= tol * Math.max(1, Math.abs(a), Math.abs(b)); }
+    // Relative, so a tiny key (a photon's energy, a Ksp) is graded as strictly as a large one.
+    function close(a, b){ return a === b || (b === 0 ? Math.abs(a) <= 1e-12 : Math.abs(a - b) <= tol * Math.max(Math.abs(a), Math.abs(b))); }
     var notes = [], mistake = null, valueOk = close(got.value, key.value);
     if(!valueOk){
       (S.mistakes || []).some(function(m){ var r = evaluate(String(m.expr), bind, U); if(r.ok && close(got.value, r.value)){ mistake = m; return true; } return false; });

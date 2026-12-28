@@ -83,11 +83,34 @@
      words. */
   var WORDS = {
     percent: '%', percents: '%', pct: '%',
-    person: 'person', people: 'person', persons: 'person', child: 'child', children: 'child', kids: 'child', woman: 'woman', women: 'woman', man: 'man', men: 'man',
-    offspring: 'offspring', progeny: 'offspring', fly: 'fly', flies: 'fly', mouse: 'mouse', mice: 'mouse', family: 'family', families: 'family', colony: 'colony', colonies: 'colony',
-    class: 'class', classes: 'class', phenotype: 'phenotype', phenotypes: 'phenotype', genotype: 'genotype', genotypes: 'genotype',
-    centimorgan: 'cM', centimorgans: 'cM', cm: 'cM', mu: 'cM', 'm.u.': 'cM', 'map-unit': 'cM', 'map-units': 'cM',
-    basepair: 'bp', basepairs: 'bp', bp: 'bp', kb: 'kb', kilobase: 'kb', kilobases: 'kb',
+    // Units a chemistry or physics student may spell out. One letter symbols are matched as typed (m is not M).
+    'meter': 'm', 'meters': 'm', 'metre': 'm', 'metres': 'm', 'centimeter': 'cm', 'centimeters': 'cm',
+    'millimeter': 'mm', 'millimeters': 'mm', 'kilometer': 'km', 'kilometers': 'km', 'nanometer': 'nm',
+    'nanometers': 'nm', 'picometer': 'pm', 'picometers': 'pm', 'micrometer': 'um', 'micrometers': 'um', 'micron': 'um',
+    'microns': 'um', 'second': 's', 'seconds': 's', 'sec': 's', 'millisecond': 'ms', 'milliseconds': 'ms', 'hour': 'h',
+    'hours': 'h', 'hr': 'h', 'day': 'day', 'gram': 'g', 'grams': 'g', 'kilogram': 'kg', 'kilograms': 'kg',
+    'milligram': 'mg', 'milligrams': 'mg', 'microgram': 'ug', 'micrograms': 'ug', 'liter': 'L', 'liters': 'L',
+    'litre': 'L', 'litres': 'L', 'l': 'L', 'milliliter': 'mL', 'milliliters': 'mL', 'ml': 'mL', 'microliter': 'uL',
+    'microliters': 'uL', 'mole': 'mol', 'moles': 'mol', 'millimole': 'mmol', 'millimoles': 'mmol', 'kelvin': 'K',
+    'kelvins': 'K', 'molar': 'M', 'molars': 'M', 'molal': 'm', 'molals': 'm', 'joule': 'J', 'joules': 'J',
+    'kilojoule': 'kJ', 'kilojoules': 'kJ', 'calorie': 'cal', 'calories': 'cal', 'kilocalorie': 'kcal',
+    'kilocalories': 'kcal', 'volt': 'V', 'volts': 'V', 'millivolt': 'mV', 'millivolts': 'mV', 'kilovolt': 'kV',
+    'kilovolts': 'kV', 'ampere': 'A', 'amperes': 'A', 'amp': 'A', 'milliampere': 'mA', 'milliamperes': 'mA',
+    'milliamp': 'mA', 'milliamps': 'mA', 'coulomb': 'C', 'coulombs': 'C', 'pascal': 'Pa', 'pascals': 'Pa',
+    'kilopascal': 'kPa', 'kilopascals': 'kPa', 'atmosphere': 'atm', 'atmospheres': 'atm', 'torr': 'torr',
+    'newton': 'N', 'newtons': 'N', 'kilonewton': 'kN', 'kilonewtons': 'kN', 'watt': 'W', 'watts': 'W',
+    'kilowatt': 'kW', 'kilowatts': 'kW', 'hertz': 'Hz', 'hz': 'Hz', 'kilohertz': 'kHz', 'kilohertzs': 'kHz',
+    'megahertz': 'MHz', 'megahertzs': 'MHz', 'ohm': 'ohm', 'farad': 'F', 'farads': 'F', 'microfarad': 'uF',
+    'microfarads': 'uF', 'picofarad': 'pF', 'picofarads': 'pF', 'tesla': 'T', 'teslas': 'T', 'millitesla': 'mT',
+    'milliteslas': 'mT', 'weber': 'Wb', 'webers': 'Wb', 'henry': 'H', 'henries': 'H', 'electronvolt': 'eV',
+    'electronvolts': 'eV', 'ev': 'eV', 'kev': 'keV', 'mev': 'MeV', 'degree': 'deg', 'degrees': 'deg', 'deg': 'deg',
+    'radian': 'rad', 'radians': 'rad', 'revolution': 'rev', 'revolutions': 'rev', 'diopter': 'D', 'diopters': 'D',
+    'dioptre': 'D', 'dioptres': 'D', 'decibel': 'dB', 'decibels': 'dB', 'db': 'dB', 'becquerel': 'Bq',
+    'becquerels': 'Bq', 'curie': 'Ci', 'curies': 'Ci', 'gray': 'Gy', 'grays': 'Gy', 'sievert': 'Sv', 'sieverts': 'Sv',
+    'atom': 'atom', 'atoms': 'atom', 'molecule': 'molecule', 'molecules': 'molecule', 'ion': 'ion',
+    'electron': 'electron', 'electrons': 'electron', 'amu': 'u', 'secs': 's', 'hrs': 'h', 'days': 'day', 'mols': 'mol',
+    'mol': 'mol', 'amps': 'A', 'ohms': 'ohm', '°': 'deg', 'Ω': 'ohm', 'Å': 'angstrom', 'angstrom': 'angstrom',
+    '°C': 'degC', 'degC': 'degC', 'celsius': 'degC', 'g/mL': 'g/mL',
     generation: 'generation', generations: 'generation', year: 'yr', years: 'yr', yr: 'yr', yrs: 'yr', minute: 'min', minutes: 'min', min: 'min', mins: 'min',
     times: 'times', x: 'times', X: 'times', fold: 'times', '-fold': 'times',
     hundred: 'n100', thousand: 'n1000', million: 'n1000000'
@@ -96,10 +119,10 @@
     u = unsup(String(u || '')).trim();
     if(!u) return '';
     if(/^(?:×|x|X|times|-?fold)$/.test(u)) return 'times';
-    u = u.replace(/\bmap[\s-]+units?\b/gi, 'cM').replace(/\bbase\s+pairs?\b/gi, 'bp')
+    u = u.replace(/\bdegrees?\s+(?:c|celsius)\b/gi, '°C').replace(/°\s*C\b/g, 'degC').replace(/\belectron\s+volts?\b/gi, 'eV')
       .replace(/\bsquare\s+([A-Za-z]+)/gi, '$1^2').replace(/\bsq\.?\s+([A-Za-z]+)/gi, '$1^2').replace(/\bcubic\s+([A-Za-z]+)/gi, '$1^3')
       .replace(/([A-Za-z]+)\s+squared\b/gi, '$1^2').replace(/([A-Za-z]+)\s+cubed\b/gi, '$1^3')
-      .replace(/\b(?:per|each|every|a)\b/gi, '/').replace(/\s*[·*•⋅×]\s*/g, ' ').replace(/[()]/g, ' ').replace(/\^/g, '');
+      .replace(/\b(?:per|each|every)\b/gi, '/').replace(/\s*[·*•⋅×]\s*/g, ' ').replace(/[()]/g, ' ').replace(/\^/g, '');
     var agg = {};
     u.split('/').forEach(function(part, i){
       part.trim().split(/\s+/).filter(Boolean).forEach(function(tok){
@@ -107,9 +130,9 @@
         // A number in a unit ("per 1,000 people", "/100000"): one token, commas dropped.
         if(/^\d[\d,]*$/.test(tok)){ var nt = 'n' + tok.replace(/,/g, ''); agg[nt] = (agg[nt] || 0) + (i ? -1 : 1); return; }
         if(tok === '×'){ agg.times = (agg.times || 0) + 1; return; }
-        var m = /^([A-Za-z°%$µμ][A-Za-z°%µμ-]*?)(-?\d+)?$/.exec(tok);
+        var m = /^([A-Za-z°%$µμΩÅ][A-Za-z°%µμΩ-]*?)(-?\d+)?$/.exec(tok);
         if(!m){ agg['?' + tok] = (agg['?' + tok] || 0) + 1; return; }
-        var name = m[1].replace(/[µμ]/g, 'u'), low = name.toLowerCase();
+        var name = m[1].replace(/[µμ]/g, 'u').replace(/([mku])Ω/g, '$1ohm'), low = name.toLowerCase();
         var canon = WORDS[name] || WORDS[low] || (/^[a-z]{4,}s$/.test(name) && (WORDS[low.slice(0, -1)] || (/[^su]s$/.test(low) && low.slice(0, -1)))) || (/^[A-Za-z]{4,}$/.test(name) ? low : name);
         var e = (m[2] ? +m[2] : 1) * (i ? -1 : 1);
         agg[canon] = (agg[canon] || 0) + e;
