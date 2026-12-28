@@ -1,0 +1,706 @@
+{
+ "stimuli": {
+  "heterozygote-advantage-s1": {
+   "kind": "quantitative",
+   "title": "Rats, poison and vitamin K",
+   "text": "Warfarin kills rats by blocking the use of vitamin K. An allele <i>R</i> gives resistance, but <i>RR</i> rats need far more vitamin K in their food. On farms along the border of England and Wales where poison was used, researchers estimated fitness.",
+   "source": "Greaves and colleagues 1977, Genetical Research",
+   "table": {
+    "caption": "Estimates for 1975",
+    "cols": [
+     "Genotype",
+     "Relative fitness"
+    ],
+    "rows": [
+     [
+      "<i>SS</i>",
+      "0.68"
+     ],
+     [
+      "<i>RS</i>",
+      "1.00"
+     ],
+     [
+      "<i>RR</i>",
+      "0.37"
+     ]
+    ]
+   }
+  },
+  "heterozygote-advantage-s2": {
+   "kind": "quantitative",
+   "title": "A missing piece of chromosome in cattle",
+   "text": "In some Nordic red cattle, a deletion on one chromosome is common. Embryos with two copies die. Cows with one copy give more milk, and bulls are chosen for the milk of their daughters. The table shows the share of animals that carry one copy.",
+   "source": "Kadri and colleagues 2014, PLOS Genetics",
+   "table": {
+    "caption": "Carriers of the deletion",
+    "cols": [
+     "Breed",
+     "Carriers among adults"
+    ],
+    "rows": [
+     [
+      "Finnish Ayrshire",
+      "32%"
+     ],
+     [
+      "Swedish Red",
+      "23%"
+     ],
+     [
+      "Danish Red",
+      "13%"
+     ]
+    ]
+   }
+  },
+  "heterozygote-advantage-s3": {
+   "kind": "quantitative",
+   "title": "When the heterozygote is worst",
+   "text": "Two forms of a chromosome, <i>P</i> and <i>Q</i>, occur in a grasshopper. Heterozygotes make many unbalanced gametes.",
+   "invented": true,
+   "table": {
+    "caption": "Fitness of three chromosome types (invented data for practice)",
+    "cols": [
+     "Genotype",
+     "Relative fitness"
+    ],
+    "rows": [
+     [
+      "<i>PP</i>",
+      "1.0"
+     ],
+     [
+      "<i>PQ</i>",
+      "0.7"
+     ],
+     [
+      "<i>QQ</i>",
+      "0.9"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-heterozygote-advantage-1",
+   "unit": "selection-models",
+   "topic": "heterozygote-advantage",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which fitnesses keep both alleles in a population by selection alone?",
+   "options": [
+    "<i>AA</i> 1, <i>Aa</i> 0.9, <i>aa</i> 0.8",
+    "<i>AA</i> 1, <i>Aa</i> 0.7, <i>aa</i> 1",
+    "<i>AA</i> 0.8, <i>Aa</i> 1, <i>aa</i> 0.6",
+    "<i>AA</i> 0.9, <i>Aa</i> 0.9, <i>aa</i> 1"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The heterozygote has to be the best of the three.",
+    "options": [
+     "<i>A</i> does better at each frequency and takes over.",
+     "The worst heterozygote pushes the population to one side or the other.",
+     "Right: when either allele is rare, it sits in the fittest genotype and rises.",
+     "<i>a</i> wins, although slowly at first."
+    ]
+   }
+  },
+  {
+   "id": "evo-heterozygote-advantage-2",
+   "unit": "selection-models",
+   "topic": "heterozygote-advantage",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the equilibrium frequency of <i>S</i>? Use $\\frac{\\text{cost to } RR}{\\text{cost to } SS + \\text{cost to } RR}$.",
+   "stimulus": "heterozygote-advantage-s1",
+   "why": {
+    "correct": "The costs are $1 - 0.68 = 0.32$ and $1 - 0.37 = 0.63$. $\\frac{0.63}{0.32 + 0.63} = 0.663$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "hetAdvantage",
+     "args": [
+      0.32,
+      0.63
+     ]
+    },
+    "prob": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "hetAdvantage",
+       "args": [
+        0.63,
+        0.32
+       ]
+      },
+      "why": "That is the frequency of <i>R</i>. The allele whose homozygote suffers less ends up more common."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-heterozygote-advantage-3",
+   "unit": "selection-models",
+   "topic": "heterozygote-advantage",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "At that equilibrium, what fraction of newborn rats carries at least one <i>R</i> and so is resistant?",
+   "stimulus": "heterozygote-advantage-s1",
+   "why": {
+    "correct": "$1 - 0.663^2 = 1 - 0.440 = 0.56$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1,
+      {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "hetAdvantage",
+         "args": [
+          0.32,
+          0.63
+         ]
+        },
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.012,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "hetAdvantage",
+         "args": [
+          0.32,
+          0.63
+         ]
+        }
+       ]
+      },
+      "why": "That is the frequency of the allele <i>R</i>. Resistant rats are <i>RS</i> or <i>RR</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-heterozygote-advantage-4",
+   "unit": "selection-models",
+   "topic": "heterozygote-advantage",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "On average, 44% of the trapped rats were resistant, with little change over nine years. How well does the simple model do?",
+   "stimulus": "heterozygote-advantage-s1",
+   "options": [
+    "It fits exactly, so the fitness estimates are correct",
+    "Right that both alleles last, but off on the level",
+    "It fails, since resistance should have reached 100%",
+    "It fails, since resistance should have disappeared"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A model with three constant numbers rarely hits a field value. Getting the pattern right is worth something.",
+    "options": [
+     "56% and 44% are not the same.",
+     "Right: fitness was measured in one year, and poison use and food differ between farms and seasons.",
+     "With these fitnesses, <i>RR</i> rats do badly, so resistance cannot take over.",
+     "<i>RS</i> rats do best where poison is used, so <i>R</i> is kept."
+    ]
+   }
+  },
+  {
+   "id": "evo-heterozygote-advantage-5",
+   "unit": "selection-models",
+   "topic": "heterozygote-advantage",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Farmers in one valley stop using the poison. What should happen to <i>R</i>?",
+   "stimulus": "heterozygote-advantage-s1",
+   "options": [
+    "It falls, since <i>SS</i> rats no longer pay a cost",
+    "It stays, since a balanced polymorphism is permanent",
+    "It rises, since <i>RR</i> rats are safe from poison",
+    "It stays, since heterozygotes still have the highest fitness"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Take away one of the two pressures and the balance tips.",
+    "options": [
+     "Right: the need for more vitamin K remains. Resistance did fall in valleys where little poison was used.",
+     "The balance lasts while the fitnesses last.",
+     "They were safe before. Their cost is the vitamin K.",
+     "Without poison, resistance brings no gain and some cost."
+    ]
+   }
+  },
+  {
+   "id": "evo-heterozygote-advantage-6",
+   "unit": "selection-models",
+   "topic": "heterozygote-advantage",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the frequency of the deletion among adult Finnish Ayrshires?",
+   "stimulus": "heterozygote-advantage-s2",
+   "why": {
+    "correct": "No adult has two copies. So the copies are one for each carrier, out of two per animal: $\\frac{0.32}{2} = 0.16$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.32,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "value": 0.32,
+      "why": "That is the share of animals. Each carrier has one copy of the two."
+     },
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        0.32
+       ]
+      },
+      "why": "There are no homozygous adults, so $q^2$ does not apply here."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-heterozygote-advantage-7",
+   "unit": "selection-models",
+   "topic": "heterozygote-advantage",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "If this were an equilibrium, $q = \\frac{s}{s + 1}$, where $s$ is the cost to animals with no deletion, compared with carriers, and 1 is the cost to embryos with two copies. What $s$ would hold the deletion at 0.16?",
+   "stimulus": "heterozygote-advantage-s2",
+   "why": {
+    "correct": "$0.16(s + 1) = s$, so $s = \\frac{0.16}{0.84} = 0.19$. Animals without the deletion would have to leave 19% fewer young than carriers."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.16,
+      0.84
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.16,
+      "why": "Solve for $s$: put the terms with $s$ on one side."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-heterozygote-advantage-8",
+   "unit": "selection-models",
+   "topic": "heterozygote-advantage",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does this case show about the word \"advantage\"?",
+   "stimulus": "heterozygote-advantage-s2",
+   "options": [
+    "The deletion is good for the cattle that inherit it",
+    "Carriers are healthier than other cattle in the wild",
+    "A lethal allele has to be rare in any population",
+    "It means more offspring, whatever the reason"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Fitness is about offspring left. In a herd, people decide much of that.",
+    "options": [
+     "Embryos with two copies die.",
+     "These are farm animals, and nothing here measures health.",
+     "Here one is carried by up to a third of the animals.",
+     "Right: here breeders cause the advantage, by choosing for milk."
+    ]
+   }
+  },
+  {
+   "id": "evo-heterozygote-advantage-9",
+   "unit": "selection-models",
+   "topic": "heterozygote-advantage",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "At one frequency of <i>P</i> nothing changes: $\\frac{w_{QQ} - w_{PQ}}{(w_{PP} - w_{PQ}) + (w_{QQ} - w_{PQ})}$. What is it?",
+   "stimulus": "heterozygote-advantage-s3",
+   "why": {
+    "correct": "$\\frac{0.2}{0.3 + 0.2} = 0.40$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        0.9,
+        0.7
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          1,
+          0.7
+         ]
+        },
+        {
+         "fn": "sub",
+         "args": [
+          0.9,
+          0.7
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.6,
+      "why": "That is the frequency of <i>Q</i> at this point."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-heterozygote-advantage-10",
+   "unit": "selection-models",
+   "topic": "heterozygote-advantage",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A population starts with <i>P</i> at 0.35. What is its frequency in the next generation?",
+   "stimulus": "heterozygote-advantage-s3",
+   "why": {
+    "correct": "Top: $0.1225 + 0.2275 \\times 0.7 = 0.2818$. Mean fitness: $0.1225 + 0.455 \\times 0.7 + 0.4225 \\times 0.9 = 0.8213$. $\\frac{0.2818}{0.8213} = 0.343$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "selectNext",
+     "args": [
+      0.35,
+      [
+       1,
+       0.7,
+       0.9
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "value": 0.4,
+      "why": "0.40 is where the change is zero. Below it, the population moves away from it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-heterozygote-advantage-11",
+   "unit": "selection-models",
+   "topic": "heterozygote-advantage",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What happens in the long run to a population that starts at 0.35, and to one that starts at 0.45?",
+   "stimulus": "heterozygote-advantage-s3",
+   "options": [
+    "The first loses <i>P</i>, and the second loses <i>Q</i>",
+    "Both settle at 0.40, where the fitnesses balance",
+    "Both lose <i>Q</i>, since <i>PP</i> has the highest fitness",
+    "Both stay where they started, since selection is weak"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Selection does not always lead to the best type. Here it depends on where you start.",
+    "options": [
+     "Right: each side of 0.40 moves away from it.",
+     "The balance is unstable, so small differences grow.",
+     "Below 0.40, <i>P</i> is found mostly in unfit heterozygotes.",
+     "Selection is strong here, and 0.35 and 0.45 both change."
+    ]
+   }
+  },
+  {
+   "id": "evo-heterozygote-advantage-12",
+   "unit": "selection-models",
+   "topic": "heterozygote-advantage",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Fitnesses are <i>AA</i> 0.9, <i>Aa</i> 1 and <i>aa</i> 0.5. What is the mean fitness at equilibrium?",
+   "why": {
+    "correct": "<i>A</i> settles at $\\frac{0.5}{0.1 + 0.5} = 0.833$. Mean: $0.694 \\times 0.9 + 0.278 + 0.0278 \\times 0.5 = 0.917$. Random mating keeps making the less fit homozygotes, so the mean stays below 1."
+   },
+   "numeric": {
+    "from": {
+     "fn": "meanFitness",
+     "args": [
+      {
+       "fn": "hetAdvantage",
+       "args": [
+        0.1,
+        0.5
+       ]
+      },
+      [
+       0.9,
+       1,
+       0.5
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "That would need a population of heterozygotes alone, which random mating cannot keep."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-heterozygote-advantage-13",
+   "unit": "selection-models",
+   "topic": "heterozygote-advantage",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Heterozygotes at a marker gene survive best in an inbred flock. A colleague calls it heterozygote advantage at that gene. Which other explanation should be tested? Select all that apply.",
+   "options": [
+    "The marker gene has no effect in any of the birds because it mutated",
+    "The flock has more heterozygotes than homozygotes",
+    "Heterozygous birds are less inbred across the whole genome",
+    "The birds were typed in one and the same laboratory"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Test birds with known pedigrees, or look at whether other genes show the same pattern.",
+    "options": [
+     "A lack of effect would not give a survival difference.",
+     "How common they are does not explain why they survive.",
+     "Right: they may survive better because harmful recessives elsewhere are covered.",
+     "That makes the typing more even, not less."
+    ]
+   }
+  },
+  {
+   "id": "evo-heterozygote-advantage-14",
+   "unit": "selection-models",
+   "topic": "heterozygote-advantage",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Absolute fitness, in surviving young per newborn, is 1.2 for <i>MM</i>, 1.5 for <i>MN</i> and 0.9 for <i>NN</i>. What is the equilibrium frequency of <i>M</i>?",
+   "why": {
+    "correct": "Divide by the best, 1.5: 0.8, 1 and 0.6. The costs are 0.2 and 0.4. $\\frac{0.4}{0.2 + 0.4} = 0.667$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "hetAdvantage",
+     "args": [
+      0.2,
+      0.4
+     ]
+    },
+    "prob": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1.2,
+        2.1
+       ]
+      },
+      "why": "You used the fitnesses themselves. First set the heterozygote at 1, then use the costs."
+     },
+     {
+      "from": {
+       "fn": "hetAdvantage",
+       "args": [
+        0.4,
+        0.2
+       ]
+      },
+      "why": "That is the frequency of <i>N</i>. Put the cost to the other homozygote on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-heterozygote-advantage-15",
+   "unit": "selection-models",
+   "topic": "heterozygote-advantage",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "With fitnesses <i>AA</i> 0.9, <i>Aa</i> 1 and <i>aa</i> 0.5, a population has <i>A</i> at 0.60. What is the frequency of <i>A</i> after one generation?",
+   "why": {
+    "correct": "Top: $0.36 \\times 0.9 + 0.24 = 0.564$. Mean fitness: $0.324 + 0.48 + 0.08 = 0.884$. $\\frac{0.564}{0.884} = 0.638$. It moves toward 0.833."
+   },
+   "numeric": {
+    "from": {
+     "fn": "selectNext",
+     "args": [
+      0.6,
+      [
+       0.9,
+       1,
+       0.5
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "hetAdvantage",
+       "args": [
+        0.1,
+        0.5
+       ]
+      },
+      "why": "That is the equilibrium. One generation covers part of the way."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-heterozygote-advantage-16",
+   "unit": "selection-models",
+   "topic": "heterozygote-advantage",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a region with a poison, allele <i>R</i> is held at 0.34 by heterozygote advantage. Then a new allele, <i>R*</i>, appears. One copy of it gives full resistance, and it has no cost in any genotype. What is most likely in the long run, if it is not lost early by chance?",
+   "options": [
+    "<i>R</i> and <i>R*</i> stay at equal frequencies",
+    "<i>R*</i> replaces the other alleles",
+    "<i>R*</i> stays rare, since <i>R</i> was there first",
+    "<i>S</i> rises again, since <i>R</i> has a rival"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A balance of two alleles with harmful side effects is open to anything better.",
+    "options": [
+     "Nothing makes them equally fit.",
+     "Right: its carriers are as fit as <i>RS</i> or fitter, and its homozygotes pay no price.",
+     "Being first gives no protection in a large population.",
+     "<i>S</i> homozygotes still die of the poison."
+    ]
+   }
+  },
+  {
+   "id": "evo-heterozygote-advantage-17",
+   "unit": "selection-models",
+   "topic": "heterozygote-advantage",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "In a mussel, heterozygotes at one gene survive best. Complete the statement.",
+   "why": {
+    "correct": "The same argument works for the other allele, so neither is lost through selection."
+   },
+   "specific": {
+    "frame": "If one allele becomes rare, most of its copies are in ___, so its frequency ___. The equilibrium is therefore ___.",
+    "slots": {
+     "a": {
+      "label": "Where the copies are",
+      "options": [
+       "heterozygotes",
+       "homozygotes"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A rare allele seldom meets itself."
+      }
+     },
+     "b": {
+      "label": "Change",
+      "options": [
+       "rises",
+       "falls"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Its copies sit in the fittest genotype."
+      }
+     },
+     "c": {
+      "label": "Kind of balance",
+      "options": [
+       "stable",
+       "unstable"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A push away from it is undone, not made larger."
+      }
+     }
+    },
+    "model": "If one allele becomes rare, most of its copies are in heterozygotes, so its frequency rises. The equilibrium is therefore stable."
+   }
+  }
+ ]
+}
