@@ -1,0 +1,602 @@
+{
+ "stimuli": {
+  "electron-configurations-s1": {
+   "kind": "visual",
+   "title": "Four orbital diagrams",
+   "text": "A student drew these diagrams for the ground states of four atoms. An arrow is an electron, and its direction is the spin.",
+   "invented": true,
+   "figure": "electron-configurations-check"
+  },
+  "electron-configurations-s2": {
+   "kind": "quantitative",
+   "title": "Metal ions from used batteries",
+   "text": "A recycling plant recovers these metals from old batteries as ions in solution.",
+   "source": "Ground state configurations from standard tables",
+   "table": {
+    "caption": "Four metals in battery waste",
+    "cols": [
+     "Metal",
+     "Atomic number",
+     "Configuration of the atom",
+     "Ion"
+    ],
+    "rows": [
+     [
+      "Manganese",
+      "25",
+      "[Ar] 4s<sup>2</sup> 3d<sup>5</sup>",
+      "Mn<sup>2+</sup>"
+     ],
+     [
+      "Cobalt",
+      "27",
+      "[Ar] 4s<sup>2</sup> 3d<sup>7</sup>",
+      "Co<sup>3+</sup>"
+     ],
+     [
+      "Nickel",
+      "28",
+      "[Ar] 4s<sup>2</sup> 3d<sup>8</sup>",
+      "Ni<sup>2+</sup>"
+     ],
+     [
+      "Lithium",
+      "3",
+      "[He] 2s<sup>1</sup>",
+      "Li<sup>+</sup>"
+     ]
+    ]
+   }
+  },
+  "electron-configurations-s3": {
+   "kind": "quantitative",
+   "title": "Which element is it?",
+   "text": "Each row gives the end of the ground state configuration of a neutral atom. All inner subshells are full.",
+   "invented": true,
+   "table": {
+    "caption": "Four neutral atoms (invented data for practice)",
+    "cols": [
+     "Atom",
+     "Configuration after the noble gas core"
+    ],
+    "rows": [
+     [
+      "W",
+      "4s<sup>2</sup> 3d<sup>10</sup> 4p<sup>3</sup>"
+     ],
+     [
+      "X",
+      "3s<sup>2</sup> 3p<sup>4</sup>"
+     ],
+     [
+      "Y",
+      "5s<sup>1</sup>"
+     ],
+     [
+      "Z",
+      "4s<sup>2</sup> 3d<sup>3</sup>"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-electron-configurations-1",
+   "unit": "quantum-atom",
+   "topic": "electron-configurations",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which atom is drawn correctly?",
+   "stimulus": "electron-configurations-s1",
+   "options": [
+    "Nitrogen",
+    "Carbon",
+    "Oxygen",
+    "Boron"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Check three things: order of filling, opposite spins in a pair, and spreading out within a subshell.",
+    "options": [
+     "Its three 2p electrons should be in three separate boxes.",
+     "The two 2s electrons have the same spin, which is not allowed.",
+     "Right: eight electrons, lowest subshells first, and the 2p electrons spread out before one pair forms.",
+     "One of its 2p electrons belongs in 2s, which is lower and has room."
+    ]
+   }
+  },
+  {
+   "id": "gch-electron-configurations-2",
+   "unit": "quantum-atom",
+   "topic": "electron-configurations",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which rule does the nitrogen diagram break?",
+   "stimulus": "electron-configurations-s1",
+   "options": [
+    "The Pauli exclusion principle",
+    "The Aufbau principle",
+    "The first law of thermodynamics",
+    "Hund's rule"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Electrons repel each other, so they take separate orbitals of equal energy while they can.",
+    "options": [
+     "The paired electrons have opposite spins, so this rule is kept.",
+     "The subshells are filled in the right order.",
+     "The number of electrons and the energy balance are not in question.",
+     "Right: the 2p electrons should each take an own box, with the same spin."
+    ]
+   }
+  },
+  {
+   "id": "gch-electron-configurations-3",
+   "unit": "quantum-atom",
+   "topic": "electron-configurations",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the boron diagram really show?",
+   "stimulus": "electron-configurations-s1",
+   "options": [
+    "A boron ion with a charge of +1",
+    "An atom of carbon",
+    "A state that breaks the Pauli principle",
+    "An excited state of boron"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Breaking the filling order costs energy. Breaking the Pauli principle is impossible.",
+    "options": [
+     "The diagram has five arrows, the same as the number of protons.",
+     "Carbon has six electrons.",
+     "No box holds two equal spins. The state is possible, just higher in energy.",
+     "Right: a 2s electron has been lifted to 2p. This can exist for a moment, but it is not the ground state."
+    ]
+   }
+  },
+  {
+   "id": "gch-electron-configurations-4",
+   "unit": "quantum-atom",
+   "topic": "electron-configurations",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "If the carbon diagram is corrected, how many unpaired electrons does the atom have?",
+   "stimulus": "electron-configurations-s1",
+   "why": {
+    "correct": "Correct carbon is 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>2</sup>. The 2s electrons are paired. The two 2p electrons sit in separate boxes, so 2 are unpaired."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "The 2s electrons must have opposite spins, so they count as a pair."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-electron-configurations-5",
+   "unit": "quantum-atom",
+   "topic": "electron-configurations",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the configuration of Ni<sup>2+</sup>?",
+   "stimulus": "electron-configurations-s2",
+   "options": [
+    "[Ar] 4s<sup>2</sup> 3d<sup>6</sup>",
+    "[Ar] 4s<sup>2</sup> 3d<sup>10</sup>",
+    "[Ar] 4s<sup>1</sup> 3d<sup>7</sup>",
+    "[Ar] 3d<sup>8</sup>"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Remove from the highest <i>n</i> first. For nickel that is 4s.",
+    "options": [
+     "The 4s electrons leave before the 3d electrons.",
+     "That adds two electrons. A 2+ ion has lost two.",
+     "Both electrons come from the 4s subshell.",
+     "Right: the two electrons that leave come from 4s."
+    ]
+   }
+  },
+  {
+   "id": "gch-electron-configurations-6",
+   "unit": "quantum-atom",
+   "topic": "electron-configurations",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many 3d electrons does Co<sup>3+</sup> have?",
+   "stimulus": "electron-configurations-s2",
+   "why": {
+    "correct": "Cobalt is [Ar] 4s<sup>2</sup> 3d<sup>7</sup>. Two electrons leave from 4s and the third from 3d. That leaves 3d<sup>6</sup>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      7,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "Take the two 4s electrons first. Then just one comes from 3d."
+     },
+     {
+      "value": 7,
+      "why": "That is the atom. The third electron to leave is a 3d electron."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-electron-configurations-7",
+   "unit": "quantum-atom",
+   "topic": "electron-configurations",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many unpaired electrons does Mn<sup>2+</sup> have?",
+   "stimulus": "electron-configurations-s2",
+   "why": {
+    "correct": "Mn<sup>2+</sup> is [Ar] 3d<sup>5</sup>. Five electrons spread out over five 3d orbitals, so all 5 are unpaired."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      5,
+      0
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "Remove the 4s electrons, not two of the 3d electrons."
+     },
+     {
+      "value": 1,
+      "why": "Hund's rule spreads the electrons out before they pair."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-electron-configurations-8",
+   "unit": "quantum-atom",
+   "topic": "electron-configurations",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which atom or ion has the same electron configuration as Li<sup>+</sup>?",
+   "stimulus": "electron-configurations-s2",
+   "options": [
+    "Ne",
+    "He",
+    "H",
+    "Be"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Li<sup>+</sup> has 3 − 1 = 2 electrons.",
+    "options": [
+     "Neon has ten electrons.",
+     "Right: both have two electrons, 1s<sup>2</sup>.",
+     "A hydrogen atom has one electron.",
+     "Beryllium has four electrons, 1s<sup>2</sup> 2s<sup>2</sup>."
+    ]
+   }
+  },
+  {
+   "id": "gch-electron-configurations-9",
+   "unit": "quantum-atom",
+   "topic": "electron-configurations",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which element is atom X?",
+   "stimulus": "electron-configurations-s3",
+   "options": [
+    "Oxygen",
+    "Sulfur",
+    "Silicon",
+    "Selenium"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The highest <i>n</i> gives the period. s and p electrons in that shell give the group.",
+    "options": [
+     "Oxygen has the same pattern one shell lower, 2s<sup>2</sup> 2p<sup>4</sup>.",
+     "Right: the core is [Ne] with 10 electrons, and 10 + 6 = 16.",
+     "Silicon ends in 3s<sup>2</sup> 3p<sup>2</sup>.",
+     "Selenium has the same pattern one shell higher, 4s<sup>2</sup> 3d<sup>10</sup> 4p<sup>4</sup>."
+    ]
+   }
+  },
+  {
+   "id": "gch-electron-configurations-10",
+   "unit": "quantum-atom",
+   "topic": "electron-configurations",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many valence electrons does atom W have?",
+   "stimulus": "electron-configurations-s3",
+   "why": {
+    "correct": "The outermost shell is <i>n</i> = 4. It holds 4s<sup>2</sup> 4p<sup>3</sup>: 5 electrons. The full 3d subshell is part of the core here."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      2,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 15,
+      "why": "The ten 3d electrons are in shell 3, inside the valence shell."
+     },
+     {
+      "value": 3,
+      "why": "Count the 4s electrons as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-electron-configurations-11",
+   "unit": "quantum-atom",
+   "topic": "electron-configurations",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the atomic number of atom Z?",
+   "stimulus": "electron-configurations-s3",
+   "why": {
+    "correct": "The core before 4s is [Ar], with 18 electrons. $18 + 2 + 3 = 23$, which is vanadium."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      18,
+      2,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "Add the 18 electrons of the argon core."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-electron-configurations-12",
+   "unit": "quantum-atom",
+   "topic": "electron-configurations",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which atom most easily forms a 1+ ion, and why?",
+   "stimulus": "electron-configurations-s3",
+   "options": [
+    "X, because it needs two more electrons to fill its shell",
+    "Z, because its 3d electrons are the first to leave",
+    "Y, because one electron sits alone outside a full core",
+    "W, because half of its 4p subshell is filled"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Y is rubidium, [Kr] 5s<sup>1</sup>, an alkali metal.",
+    "options": [
+     "Atoms like this tend to gain two electrons and form 2− ions.",
+     "In vanadium the 4s electrons leave first, and the usual ions are 2+ and higher.",
+     "Right: losing it leaves the configuration of krypton.",
+     "A half filled subshell does not make losing one electron easy."
+    ]
+   }
+  },
+  {
+   "id": "gch-electron-configurations-13",
+   "unit": "quantum-atom",
+   "topic": "electron-configurations",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why does 4s fill before 3d in potassium and calcium?",
+   "options": [
+    "In these atoms 4s is slightly lower in energy",
+    "The 4s orbital is smaller than the 3d orbitals",
+    "Shell 3 is already full after argon",
+    "The 3d subshell exists from scandium onward"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Filling order follows energy, not the number <i>n</i> alone.",
+    "options": [
+     "Right: a 4s electron spends some time very close to the nucleus, inside the core electrons.",
+     "4s is larger on average. Its small inner peaks are what lower its energy.",
+     "Shell 3 has room for 18 electrons. Argon has 8 in it.",
+     "3d orbitals are possible in any atom. In potassium they are empty."
+    ]
+   }
+  },
+  {
+   "id": "gch-electron-configurations-14",
+   "unit": "quantum-atom",
+   "topic": "electron-configurations",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many electrons in a bromine atom (atomic number 35) are in p orbitals?",
+   "why": {
+    "correct": "1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>6</sup> 4s<sup>2</sup> 3d<sup>10</sup> 4p<sup>5</sup>. $6 + 6 + 5 = 17$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      6,
+      6,
+      5
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "That counts 4p alone. Add 2p and 3p."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-electron-configurations-15",
+   "unit": "quantum-atom",
+   "topic": "electron-configurations",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which measured ground states differ from the simple filling order? Select all that apply.",
+   "options": [
+    "Chromium, [Ar] 4s<sup>1</sup> 3d<sup>5</sup>",
+    "Iron, [Ar] 4s<sup>2</sup> 3d<sup>6</sup>",
+    "Copper, [Ar] 4s<sup>1</sup> 3d<sup>10</sup>",
+    "Zinc, [Ar] 4s<sup>2</sup> 3d<sup>10</sup>",
+    "Titanium, [Ar] 4s<sup>2</sup> 3d<sup>2</sup>"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "4s and 3d are so close in energy that small effects tip the balance.",
+    "options": [
+     "Right: the simple order predicts 4s<sup>2</sup> 3d<sup>4</sup>.",
+     "Not right: this is just what the filling order predicts.",
+     "Right: the simple order predicts 4s<sup>2</sup> 3d<sup>9</sup>.",
+     "Not right: both subshells are full, as predicted.",
+     "Not right: this follows the order too."
+    ]
+   }
+  },
+  {
+   "id": "gch-electron-configurations-16",
+   "unit": "quantum-atom",
+   "topic": "electron-configurations",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement about chlorine and Cl<sup>−</sup> is right? Select all that apply.",
+   "options": [
+    "Cl<sup>−</sup> has one more proton than Cl",
+    "Cl<sup>−</sup> has the same configuration as argon",
+    "Cl has eight valence electrons",
+    "The extra electron goes into 4s"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Add electrons where the next one would go in the filling order.",
+    "options": [
+     "Not right: the nucleus does not change when an ion forms.",
+     "Right: 17 + 1 = 18 electrons, [Ne] 3s<sup>2</sup> 3p<sup>6</sup>.",
+     "Not right: the atom has seven, 3s<sup>2</sup> 3p<sup>5</sup>. The ion has eight.",
+     "Not right: 3p still has room for one, and it is lower in energy."
+    ]
+   }
+  },
+  {
+   "id": "gch-electron-configurations-17",
+   "unit": "quantum-atom",
+   "topic": "electron-configurations",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Write the setup that adds up the electrons in 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>6</sup> 4s<sup>2</sup> 3d<sup>10</sup> 4p<sup>6</sup> 5s<sup>2</sup>. Then give the total, which is the atomic number.",
+   "why": {
+    "correct": "The total is 38, so the element is strontium."
+   },
+   "setup": {
+    "answer": "2+2+6+2+6+2+10+6+2",
+    "mistakes": [
+     {
+      "expr": "1+2+2+3+3+4+3+4+5",
+      "why": "Those are the shell numbers. Add the small raised numbers."
+     },
+     {
+      "expr": "2+2+6+2+6+2+6+2",
+      "why": "The 3d subshell holds ten electrons. Include it."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       2,
+       2,
+       6,
+       2,
+       6,
+       2,
+       10,
+       6,
+       2
+      ]
+     },
+     "prob": false,
+     "tol": 0.01
+    }
+   }
+  }
+ ]
+}

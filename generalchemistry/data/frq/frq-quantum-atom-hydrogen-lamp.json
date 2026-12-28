@@ -1,0 +1,282 @@
+{
+ "id": "frq-quantum-atom-hydrogen-lamp",
+ "type": "problem",
+ "points": 9,
+ "title": "A hydrogen lamp and a cesium detector",
+ "units": [
+  "quantum-atom"
+ ],
+ "topics": [
+  "bohr-line-spectra",
+  "photoelectric-effect",
+  "matter-waves-uncertainty",
+  "light-energy"
+ ],
+ "practices": [
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "From lamp to detector",
+  "invented": true,
+  "text": "A lamp filled with hydrogen shines on a small cesium plate in a vacuum. A filter lets one line through at a time. The energy levels of hydrogen are <i>E</i><sub><i>n</i></sub> = −2.180 × 10<sup>−18</sup> J/<i>n</i>². Use <i>h</i> = 6.626 × 10<sup>−34</sup> J·s, <i>c</i> = 2.998 × 10<sup>8</sup> m/s and an electron mass of 9.109 × 10<sup>−31</sup> kg.",
+  "table": {
+   "caption": "Three runs (invented data for practice)",
+   "cols": [
+    "Run",
+    "Jump in hydrogen",
+    "Photons per second",
+    "Current (relative)"
+   ],
+   "rows": [
+    [
+     "1",
+     "4 to 2",
+     "2.0 × 10<sup>14</sup>",
+     "1.0"
+    ],
+    [
+     "2",
+     "4 to 2",
+     "6.0 × 10<sup>14</sup>",
+     "3.0"
+    ],
+    [
+     "3",
+     "4 to 3",
+     "6.0 × 10<sup>14</sup>",
+     "0"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Calculate the wavelength, in nm, of the light in run 1.",
+   "rubric": [
+    {
+     "point": "Energy difference of 4.088 × 10<sup>−19</sup> J.",
+     "accept": [
+      "2.180 × 10<sup>−18</sup> (1/4 − 1/16)"
+     ]
+    },
+    {
+     "point": "λ = 486 nm.",
+     "accept": [
+      "485 to 487 nm"
+     ]
+    }
+   ],
+   "sample": "$\\Delta E = 2.180 \\times 10^{-18}\\left(\\frac{1}{4} - \\frac{1}{16}\\right) = 4.088 \\times 10^{-19}\\ \\text{J}$. $\\lambda = \\frac{hc}{\\Delta E} = \\frac{1.986 \\times 10^{-25}}{4.088 \\times 10^{-19}} = 4.86 \\times 10^{-7}\\ \\text{m} = 486\\ \\text{nm}$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "line",
+      "args": [
+       4,
+       2
+      ]
+     },
+     "prob": false,
+     "unit": "nm",
+     "rel": 0.01,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "line",
+        "args": [
+         4,
+         3
+        ]
+       },
+       "why": "That is the jump from 4 to 3, which is used in run 3."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "The work function of the plate is 3.36 × 10<sup>−19</sup> J. Calculate the greatest kinetic energy of the electrons in run 1, in J.",
+   "rubric": [
+    {
+     "point": "Subtracts the work function from the photon energy.",
+     "accept": [
+      "4.088 × 10<sup>−19</sup> − 3.36 × 10<sup>−19</sup>"
+     ]
+    },
+    {
+     "point": "7.3 × 10<sup>−20</sup> J.",
+     "accept": [
+      "7.2 to 7.4 × 10<sup>−20</sup> J"
+     ]
+    }
+   ],
+   "sample": "$E_k = h\\nu - \\Phi = 4.09 \\times 10^{-19} - 3.36 \\times 10^{-19} = 7.3 \\times 10^{-20}\\ \\text{J}$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         {
+          "fn": "level",
+          "args": [
+           4
+          ]
+         },
+         {
+          "fn": "level",
+          "args": [
+           2
+          ]
+         }
+        ]
+       },
+       3.36e-19
+      ]
+     },
+     "prob": false,
+     "unit": "J",
+     "rel": 0.03,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "sub",
+        "args": [
+         {
+          "fn": "level",
+          "args": [
+           4
+          ]
+         },
+         {
+          "fn": "level",
+          "args": [
+           2
+          ]
+         }
+        ]
+       },
+       "why": "That is the energy of the photon. Subtract the work function."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "Find the speed of these electrons and their de Broglie wavelength in nm.",
+   "rubric": [
+    {
+     "point": "Uses $v = \\sqrt{2E_k/m}$.",
+     "accept": [
+      "solves ½<i>mv</i>² for <i>v</i>"
+     ]
+    },
+    {
+     "point": "Speed of about 4.0 × 10<sup>5</sup> m/s.",
+     "accept": [
+      "their kinetic energy used correctly"
+     ]
+    },
+    {
+     "point": "Wavelength of about 1.8 nm.",
+     "accept": [
+      "<i>h</i>/(<i>mv</i>) with their speed"
+     ]
+    }
+   ],
+   "sample": "$v = \\sqrt{\\frac{2(7.3 \\times 10^{-20})}{9.109 \\times 10^{-31}}} = 4.0 \\times 10^5\\ \\text{m/s}$. $\\lambda = \\frac{6.626 \\times 10^{-34}}{(9.109 \\times 10^{-31})(4.0 \\times 10^5)} = 1.8 \\times 10^{-9}\\ \\text{m} = 1.8\\ \\text{nm}$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       1000000000.0,
+       {
+        "fn": "deBroglie",
+        "args": [
+         9.109e-31,
+         {
+          "fn": "sqrt",
+          "args": [
+           {
+            "fn": "div",
+            "args": [
+             {
+              "fn": "mul",
+              "args": [
+               2,
+               {
+                "fn": "sub",
+                "args": [
+                 {
+                  "fn": "sub",
+                  "args": [
+                   {
+                    "fn": "level",
+                    "args": [
+                     4
+                    ]
+                   },
+                   {
+                    "fn": "level",
+                    "args": [
+                     2
+                    ]
+                   }
+                  ]
+                 },
+                 3.36e-19
+                ]
+               }
+              ]
+             },
+             9.109e-31
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "nm",
+     "rel": 0.04
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Explain the currents in runs 2 and 3, compared with run 1.",
+   "rubric": [
+    {
+     "point": "Run 2 has three times as many photons of the same energy, so it frees three times as many electrons.",
+     "accept": [
+      "more photons, more electrons"
+     ]
+    },
+    {
+     "point": "The photon of run 3 has 1.06 × 10<sup>−19</sup> J, less than the work function, so no electrons leave at any brightness.",
+     "accept": [
+      "the photon energy is below the threshold"
+     ]
+    }
+   ],
+   "sample": "Run 2 uses the same photons as run 1, but three times as many each second. Each photon frees at most one electron, so the current triples. In run 3 each photon has only $2.180 \\times 10^{-18}\\left(\\frac{1}{9} - \\frac{1}{16}\\right) = 1.06 \\times 10^{-19}\\ \\text{J}$. This is less than the work function, so no electron leaves, however many photons arrive."
+  }
+ ]
+}
