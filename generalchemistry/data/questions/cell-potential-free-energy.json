@@ -1,0 +1,847 @@
+{
+ "stimuli": {
+  "cell-potential-free-energy-s1": {
+   "kind": "quantitative",
+   "title": "Three cells compared",
+   "text": "Standard conditions, 25 °C. The number <i>n</i> is the moles of electrons in the balanced equation as written.",
+   "source": "Calculated from CRC reduction potentials, rounded",
+   "table": {
+    "caption": "Cells at standard conditions",
+    "cols": [
+     "Cell reaction",
+     "<i>n</i>",
+     "<i>E</i>°<sub>cell</sub> (V)"
+    ],
+    "rows": [
+     [
+      "Sn + 2Ag<sup>+</sup> → Sn<sup>2+</sup> + 2Ag",
+      "2",
+      "0.94"
+     ],
+     [
+      "2Cr + 3Cd<sup>2+</sup> → 2Cr<sup>3+</sup> + 3Cd",
+      "6",
+      "0.34"
+     ],
+     [
+      "Fe<sup>2+</sup> + Ce<sup>4+</sup> → Fe<sup>3+</sup> + Ce<sup>3+</sup>",
+      "1",
+      "0.95"
+     ]
+    ]
+   }
+  },
+  "cell-potential-free-energy-s2": {
+   "kind": "quantitative",
+   "title": "The steps of vanadium",
+   "text": "Vanadium ions change charge one step after another. Two reduction potentials are known.",
+   "source": "CRC Handbook, rounded",
+   "table": {
+    "caption": "Reduction potentials of vanadium",
+    "cols": [
+     "Half-reaction",
+     "<i>E</i>° (V)"
+    ],
+    "rows": [
+     [
+      "V<sup>3+</sup> + e<sup>−</sup> → V<sup>2+</sup>",
+      "−0.26"
+     ],
+     [
+      "V<sup>2+</sup> + 2e<sup>−</sup> → V",
+      "−1.18"
+     ]
+    ]
+   }
+  },
+  "cell-potential-free-energy-s3": {
+   "kind": "quantitative",
+   "title": "Solubility from voltages",
+   "text": "A silver halide can be reduced directly: AgX(s) + e<sup>−</sup> → Ag(s) + X<sup>−</sup>(aq). Compare with Ag<sup>+</sup> + e<sup>−</sup> → Ag, <i>E</i>° = +0.80 V.",
+   "source": "CRC Handbook, rounded",
+   "table": {
+    "caption": "Reduction potentials of silver halides",
+    "cols": [
+     "Salt",
+     "<i>E</i>° (V)"
+    ],
+    "rows": [
+     [
+      "AgCl",
+      "+0.22"
+     ],
+     [
+      "AgBr",
+      "+0.07"
+     ],
+     [
+      "AgI",
+      "−0.15"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-cell-potential-free-energy-1",
+   "unit": "electrochemistry",
+   "topic": "cell-potential-free-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is Δ<i>G</i>°, in kJ, for the reaction of chromium and cadmium as written? (<i>F</i> = 96,485 C/mol)",
+   "stimulus": "cell-potential-free-energy-s1",
+   "why": {
+    "correct": "$\\Delta G° = -nFE° = -6 \\times 96485 \\times 0.34 = -1.97 \\times 10^{5}\\ \\text{J}$, which is −197 kJ."
+   },
+   "numeric": {
+    "from": {
+     "fn": "cellG",
+     "args": [
+      6,
+      0.34
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "rel": 0.02,
+    "units": [
+     "kilojoules"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "cellG",
+       "args": [
+        2,
+        0.34
+       ]
+      },
+      "why": "Two Cr give 3 electrons each, so <i>n</i> is 6."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        -1,
+        {
+         "fn": "cellG",
+         "args": [
+          6,
+          0.34
+         ]
+        }
+       ]
+      },
+      "why": "A positive voltage goes with a negative free energy change."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000,
+        {
+         "fn": "cellG",
+         "args": [
+          6,
+          0.34
+         ]
+        }
+       ]
+      },
+      "why": "That is in joules. Divide by 1000 for kJ."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-cell-potential-free-energy-2",
+   "unit": "electrochemistry",
+   "topic": "cell-potential-free-energy",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The chromium cell has a much lower voltage than the tin cell, but its Δ<i>G</i>° is more negative (−197 against −181 kJ). How can that be?",
+   "stimulus": "cell-potential-free-energy-s1",
+   "options": [
+    "Its electrons each carry more energy than those of the tin cell",
+    "Its equation moves 6 mol of electrons, not 2",
+    "Its reaction is faster, so it releases more energy",
+    "Its voltage was measured the wrong way around"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Volts are joules for each coulomb. Free energy is the total for the equation as written.",
+    "options": [
+     "A lower voltage means less energy for each electron.",
+     "Right: the energy is charge times voltage.",
+     "Free energy does not depend on speed.",
+     "A voltage of +0.34 V is right for these two metals."
+    ]
+   }
+  },
+  {
+   "id": "gch-cell-potential-free-energy-3",
+   "unit": "electrochemistry",
+   "topic": "cell-potential-free-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is log <i>K</i> for the reaction of Fe<sup>2+</sup> with Ce<sup>4+</sup> at 25 °C? (log is base 10)",
+   "stimulus": "cell-potential-free-energy-s1",
+   "why": {
+    "correct": "$\\log K = \\frac{nE°}{0.0592} = \\frac{1 \\times 0.95}{0.0592} = 16.0$. So <i>K</i> is about 10<sup>16</sup>, and the reaction goes to completion."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1,
+        0.95
+       ]
+      },
+      0.05916
+     ]
+    },
+    "prob": false,
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.95,
+        0.025693
+       ]
+      },
+      "why": "That is ln <i>K</i>. Divide by 2.303 for the base 10 log."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-cell-potential-free-energy-4",
+   "unit": "electrochemistry",
+   "topic": "cell-potential-free-energy",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "You write the tin reaction with all coefficients doubled. What happens to <i>E</i>°<sub>cell</sub>, Δ<i>G</i>° and <i>K</i>?",
+   "stimulus": "cell-potential-free-energy-s1",
+   "options": [
+    "<i>E</i>°<sub>cell</sub> stays, Δ<i>G</i>° doubles, <i>K</i> is squared",
+    "<i>E</i>°<sub>cell</sub>, Δ<i>G</i>° and <i>K</i> double, since there is twice the reaction",
+    "<i>E</i>°<sub>cell</sub> doubles, Δ<i>G</i>° doubles, <i>K</i> stays the same",
+    "<i>E</i>°<sub>cell</sub> stays, Δ<i>G</i>° stays, <i>K</i> doubles"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "$\\ln K = -\\frac{\\Delta G°}{RT}$, so twice the Δ<i>G</i>° means <i>K</i> times itself.",
+    "options": [
+     "Right: charge and energy both double, so their ratio stays.",
+     "Potential is energy for each unit of charge, and <i>K</i> is not additive.",
+     "Potentials do not depend on the amount.",
+     "<i>n</i> goes from 2 to 4, so Δ<i>G</i>° doubles."
+    ]
+   }
+  },
+  {
+   "id": "gch-cell-potential-free-energy-5",
+   "unit": "electrochemistry",
+   "topic": "cell-potential-free-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is Δ<i>G</i>°, in kJ/mol, for V<sup>2+</sup> + 2e<sup>−</sup> → V? (<i>F</i> = 96,485 C/mol)",
+   "stimulus": "cell-potential-free-energy-s2",
+   "why": {
+    "correct": "$-2 \\times 96485 \\times (-1.18) = +2.28 \\times 10^{5}\\ \\text{J/mol} = +228\\ \\text{kJ/mol}$. A negative potential means a positive Δ<i>G</i>°."
+   },
+   "numeric": {
+    "from": {
+     "fn": "cellG",
+     "args": [
+      2,
+      -1.18
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "rel": 0.02,
+    "units": [
+     "kJ/mole"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "cellG",
+       "args": [
+        2,
+        1.18
+       ]
+      },
+      "why": "Keep the minus sign of the potential: two minus signs give a plus."
+     },
+     {
+      "from": {
+       "fn": "cellG",
+       "args": [
+        1,
+        -1.18
+       ]
+      },
+      "why": "Two electrons are used, so <i>n</i> is 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-cell-potential-free-energy-6",
+   "unit": "electrochemistry",
+   "topic": "cell-potential-free-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is <i>E</i>°, in volts, for V<sup>3+</sup> + 3e<sup>−</sup> → V?",
+   "stimulus": "cell-potential-free-energy-s2",
+   "why": {
+    "correct": "Add the free energies, not the volts. In units of <i>F</i>: $1 \\times (-0.26) + 2 \\times (-1.18) = -2.62$. Divide by the 3 electrons of the new half-reaction: $\\frac{-2.62}{3} = -0.87\\ \\text{V}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        -0.26,
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          -1.18
+         ]
+        }
+       ]
+      },
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "V",
+    "tol": 0.012,
+    "mistakes": [
+     {
+      "value": -1.44,
+      "why": "Potentials of half-reactions with different numbers of electrons do not add."
+     },
+     {
+      "value": -0.72,
+      "why": "A plain average gives both steps the same weight. The second step has 2 electrons."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-cell-potential-free-energy-7",
+   "unit": "electrochemistry",
+   "topic": "cell-potential-free-energy",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Will V<sup>2+</sup> disproportionate: 3V<sup>2+</sup> → 2V<sup>3+</sup> + V?",
+   "stimulus": "cell-potential-free-energy-s2",
+   "options": [
+    "No, because the cell potential is −0.92 V",
+    "No, because an ion takes one role at a time",
+    "Yes, because the cell potential is +0.92 V",
+    "Yes, because the charges balance on both sides"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Cathode minus anode works here too: V<sup>2+</sup>/V is the reduction.",
+    "options": [
+     "Right: −1.18 − (−0.26) = −0.92.",
+     "Cu<sup>+</sup> plays both roles in water, so it can happen. The numbers decide.",
+     "The reduction is V<sup>2+</sup> to V, −1.18 V. The oxidation belongs to the −0.26 V line.",
+     "They do balance at 6+, but that does not tell you the direction."
+    ]
+   }
+  },
+  {
+   "id": "gch-cell-potential-free-energy-8",
+   "unit": "electrochemistry",
+   "topic": "cell-potential-free-energy",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which combination gives the dissolving reaction AgX(s) → Ag<sup>+</sup>(aq) + X<sup>−</sup>(aq)?",
+   "stimulus": "cell-potential-free-energy-s3",
+   "options": [
+    "Ag<sup>+</sup> reduced at the cathode, AgX formed at the anode",
+    "Both half-reactions run as reductions and then added",
+    "Both half-reactions run as oxidations and then added",
+    "AgX reduced at the cathode, Ag oxidized at the anode"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "AgX + e<sup>−</sup> → Ag + X<sup>−</sup> plus Ag → Ag<sup>+</sup> + e<sup>−</sup>.",
+    "options": [
+     "That gives the reverse, precipitation.",
+     "Then electrons would be left over.",
+     "Then no one would take the electrons.",
+     "Right: the metal and the electrons cancel."
+    ]
+   }
+  },
+  {
+   "id": "gch-cell-potential-free-energy-9",
+   "unit": "electrochemistry",
+   "topic": "cell-potential-free-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the solubility product of AgCl at 25 °C, by these values? (Use <i>F</i> = 96,485 C/mol and <i>R</i> = 8.314 J/(mol K).)",
+   "stimulus": "cell-potential-free-energy-s3",
+   "why": {
+    "correct": "$E° = 0.22 - 0.80 = -0.58\\ \\text{V}$. $\\ln K = \\frac{nFE°}{RT} = \\frac{-0.58}{0.0257} = -22.6$, so $K = 1.6 \\times 10^{-10}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "cellK",
+     "args": [
+      1,
+      {
+       "fn": "sub",
+       "args": [
+        0.22,
+        0.8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.15,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "cellK",
+       "args": [
+        1,
+        0.58
+       ]
+      },
+      "why": "The sign: AgCl hardly dissolves, so <i>E</i>° is negative and <i>K</i> is tiny."
+     },
+     {
+      "from": {
+       "fn": "cellK",
+       "args": [
+        1,
+        0.22
+       ]
+      },
+      "why": "Subtract the value of the anode, +0.80 V, first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-cell-potential-free-energy-10",
+   "unit": "electrochemistry",
+   "topic": "cell-potential-free-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is Δ<i>G</i>°, in kJ/mol, for dissolving AgBr? (<i>F</i> = 96,485 C/mol)",
+   "stimulus": "cell-potential-free-energy-s3",
+   "why": {
+    "correct": "$E° = 0.07 - 0.80 = -0.73\\ \\text{V}$. $\\Delta G° = -1 \\times 96485 \\times (-0.73) = +70.4\\ \\text{kJ/mol}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "cellG",
+     "args": [
+      1,
+      {
+       "fn": "sub",
+       "args": [
+        0.07,
+        0.8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "rel": 0.02,
+    "units": [
+     "kJ/mole"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "cellG",
+       "args": [
+        1,
+        0.73
+       ]
+      },
+      "why": "The cell potential for dissolving is negative, so Δ<i>G</i>° is positive."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-cell-potential-free-energy-11",
+   "unit": "electrochemistry",
+   "topic": "cell-potential-free-energy",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of the three salts is the least soluble, and how can you tell without a calculation?",
+   "stimulus": "cell-potential-free-energy-s3",
+   "options": [
+    "AgCl, because its potential is the closest to +0.80 V",
+    "AgI, because iodide is the largest of the three ions",
+    "AgBr, because its potential is the closest to zero",
+    "AgI, because its potential lies farthest below +0.80 V"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Compare each value with that of Ag<sup>+</sup>/Ag.",
+    "options": [
+     "A smaller gap means a larger <i>K</i>, so AgCl is the most soluble of the three.",
+     "The answer is right by luck, but size is not in the data. The gap in voltage is.",
+     "Zero volts is the value of hydrogen. It has no meaning here.",
+     "Right: the most negative cell potential means the smallest <i>K</i>."
+    ]
+   }
+  },
+  {
+   "id": "gch-cell-potential-free-energy-12",
+   "unit": "electrochemistry",
+   "topic": "cell-potential-free-energy",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which set of signs belongs to a reaction that is favored at standard conditions?",
+   "options": [
+    "<i>E</i>°<sub>cell</sub> > 0, Δ<i>G</i>° > 0, <i>K</i> > 1",
+    "<i>E</i>°<sub>cell</sub> < 0, Δ<i>G</i>° < 0, <i>K</i> < 1",
+    "<i>E</i>°<sub>cell</sub> > 0, Δ<i>G</i>° < 0, <i>K</i> > 1",
+    "<i>E</i>°<sub>cell</sub> > 0, Δ<i>G</i>° < 0, <i>K</i> < 1"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "If you know one of them, you know the other two.",
+    "options": [
+     "The minus sign in −<i>nFE</i>° makes the signs of the first two opposite.",
+     "A negative potential goes with a positive Δ<i>G</i>°.",
+     "Right: all three say the same thing.",
+     "A negative Δ<i>G</i>° means that <i>K</i> is above 1."
+    ]
+   }
+  },
+  {
+   "id": "gch-cell-potential-free-energy-13",
+   "unit": "electrochemistry",
+   "topic": "cell-potential-free-energy",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about a cell with <i>E</i>°<sub>cell</sub> = 0 are right? Select all that apply.",
+   "options": [
+    "Its <i>K</i> is 1",
+    "Its two electrodes have the same mass",
+    "Its Δ<i>G</i>° is 0",
+    "Its reaction is impossible at any concentration",
+    "Its reaction has zero reactants left"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "All three quantities measure the same distance from equilibrium.",
+    "options": [
+     "Right: ln 1 = 0.",
+     "Not right: Mass has no part in it.",
+     "Right: −<i>nF</i> times 0.",
+     "Not right: away from standard conditions it can go one way or the other.",
+     "Not right: <i>K</i> = 1 means that both sides are present in similar amounts."
+    ]
+   }
+  },
+  {
+   "id": "gch-cell-potential-free-energy-14",
+   "unit": "electrochemistry",
+   "topic": "cell-potential-free-energy",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Cu<sup>+</sup> falls apart in water: 2Cu<sup>+</sup> → Cu<sup>2+</sup> + Cu. <i>E</i>° is +0.52 V for Cu<sup>+</sup>/Cu and +0.15 V for Cu<sup>2+</sup>/Cu<sup>+</sup>. Write the setup for ln <i>K</i> at 25 °C, using 0.02569 V for <i>R</i><i>T</i>/<i>F</i>. Then give the number.",
+   "why": {
+    "correct": "One electron moves. $\\ln K = \\frac{1 \\times (0.52 - 0.15)}{0.02569} = 14.4$, so <i>K</i> is about 2 × 10<sup>6</sup>. That is why you do not find Cu<sup>+</sup> dissolved in water."
+   },
+   "setup": {
+    "answer": "1 * (0.52 - 0.15) / 0.02569",
+    "mistakes": [
+     {
+      "expr": "2 * (0.52 - 0.15) / 0.02569",
+      "why": "Two Cu<sup>+</sup> react, but one electron moves between them."
+     },
+     {
+      "expr": "(0.52 + 0.15) / 0.02569",
+      "why": "The second value belongs to the oxidation, so subtract it."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       0.37,
+       0.02569
+      ]
+     },
+     "prob": false,
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "gch-cell-potential-free-energy-15",
+   "unit": "electrochemistry",
+   "topic": "cell-potential-free-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A cell with <i>n</i> = 2 reads 1.3500 V at 298 K and 1.3420 V at 318 K, at standard conditions. What is Δ<i>S</i>° of its reaction, in J/K? (<i>F</i> = 96,485 C/mol)",
+   "why": {
+    "correct": "Δ<i>G</i>° is $-2 \\times 96485 \\times 1.3500 = -260510\\ \\text{J}$ at 298 K and −258966 J at 318 K. From $\\Delta G° = \\Delta H° - T\\Delta S°$, the change of 1544 J over 20 K gives $\\Delta S° = -\\frac{1544}{20} = -77\\ \\text{J/K}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      96485,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          1.342,
+          1.35
+         ]
+        },
+        20
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "J/K",
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2,
+        96485,
+        {
+         "fn": "div",
+         "args": [
+          0.008,
+          20
+         ]
+        }
+       ]
+      },
+      "why": "Δ<i>G</i>° becomes less negative as <i>T</i> rises, so Δ<i>S</i>° is negative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-cell-potential-free-energy-16",
+   "unit": "electrochemistry",
+   "topic": "cell-potential-free-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A cell holds 1.50 V while 0.0800 mol of electrons go through the wire. What is the most electrical work it can do, in kJ? (<i>F</i> = 96,485 C/mol)",
+   "why": {
+    "correct": "Charge: $0.0800 \\times 96485 = 7719\\ \\text{C}$. Work: $7719\\ \\text{C} \\times 1.50\\ \\text{J/C} = 11{,}600\\ \\text{J} = 11.6\\ \\text{kJ}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      -1,
+      {
+       "fn": "cellG",
+       "args": [
+        0.08,
+        1.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "rel": 0.02,
+    "units": [
+     "kilojoules"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        -1000,
+        {
+         "fn": "cellG",
+         "args": [
+          0.08,
+          1.5
+         ]
+        }
+       ]
+      },
+      "why": "That is in joules. Divide by 1000."
+     },
+     {
+      "value": 0.12,
+      "why": "Turn moles of electrons into coulombs with <i>F</i> first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-cell-potential-free-energy-17",
+   "unit": "electrochemistry",
+   "topic": "cell-potential-free-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "For 2H<sub>2</sub>(g) + O<sub>2</sub>(g) → 2H<sub>2</sub>O(l), Δ<i>G</i>° is −474.3 kJ as written. What voltage can this reaction give at standard conditions? (<i>F</i> = 96,485 C/mol)",
+   "why": {
+    "correct": "Four H go from 0 to +1, so <i>n</i> = 4. $E° = \\frac{474300}{4 \\times 96485} = 1.23\\ \\text{V}$. This is the best that a hydrogen fuel cell could do."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      474300,
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        96485
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "V",
+    "tol": 0.015,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        474300,
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          96485
+         ]
+        }
+       ]
+      },
+      "why": "The equation as written has 2 H<sub>2</sub>, so 4 electrons move."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-cell-potential-free-energy-18",
+   "unit": "electrochemistry",
+   "topic": "cell-potential-free-energy",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A reaction has Δ<i>G</i>° = −50 kJ/mol. Complete the statement.",
+   "why": {
+    "correct": "Fewer electrons for the same energy means more energy for each."
+   },
+   "specific": {
+    "frame": "Its standard cell potential is ___. Its <i>K</i> is ___ 1. If its equation has <i>n</i> = 1 instead of <i>n</i> = 2 with the same Δ<i>G</i>°, the voltage is ___.",
+    "slots": {
+     "a": {
+      "label": "Sign of the potential",
+      "options": [
+       "positive",
+       "negative"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Δ<i>G</i>° = −<i>nFE</i>°, so the signs are opposite."
+      }
+     },
+     "b": {
+      "label": "<i>K</i> is",
+      "options": [
+       "above",
+       "below"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A negative Δ<i>G</i>° favors products."
+      }
+     },
+     "c": {
+      "label": "Voltage for <i>n</i> = 1",
+      "options": [
+       "twice as large",
+       "half as large",
+       "the same"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The same energy is spread over half as many electrons.",
+       "2": "<i>E</i>° = −Δ<i>G</i>°/<i>nF</i>, so it depends on <i>n</i> when Δ<i>G</i>° is fixed."
+      }
+     }
+    },
+    "model": "Its standard cell potential is positive. Its <i>K</i> is above 1. If its equation has <i>n</i> = 1 instead of <i>n</i> = 2 with the same Δ<i>G</i>°, the voltage is twice as large."
+   }
+  }
+ ]
+}

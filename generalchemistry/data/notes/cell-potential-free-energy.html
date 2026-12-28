@@ -1,0 +1,56 @@
+<p>In a cell of silver and nickel ions, the reaction runs until almost no silver ions are left. How few? Far too few to weigh or to see. You could look for them for a week. Or you could read a voltmeter once and do one line of math.</p>
+
+<h2>Voltage is energy for each unit of charge</h2>
+<p>A volt is a joule for each coulomb. So the energy that a cell delivers is the charge times the voltage. For chemists, the handy amount of charge is that of one mole of electrons, the <b>Faraday constant</b>:</p>
+<p>$$F = 96{,}485\ \text{C/mol}$$</p>
+<p>If <i>n</i> moles of electrons go through the wire, the charge is <i>nF</i> and the <b>maximum electrical work</b> is <i>nF</i><i>E</i>. A real cell delivers a bit less, because some energy is lost as heat.</p>
+<p>In chapter 18 you saw that the free energy change is the most work a reaction can do. So the two are equal. The cell does the work, so its free energy goes down:</p>
+<p>$$\Delta G° = -nFE°_{\text{cell}}$$</p>
+<div class="worked">
+<p><b>Worked problem: from volts to kilojoules.</b> Find Δ<i>G</i>° for 2Al + 3Sn<sup>2+</sup> → 2Al<sup>3+</sup> + 3Sn. <i>E</i>° is −1.66 V for aluminum and −0.14 V for tin.</p>
+<p><b>1. Voltage.</b> $-0.14 - (-1.66) = 1.52\ \text{V}$</p>
+<p><b>2. Electrons.</b> Two Al lose 3 each, so <i>n</i> = 6.</p>
+<p><b>3. Free energy.</b> $-6 \times 96485\ \text{C/mol} \times 1.52\ \text{J/C} = -880{,}000\ \text{J/mol}$, or −880 kJ/mol.</p>
+</div>
+<p>To find <i>n</i>, balance the two halves and look at the electrons just before they cancel.</p>
+
+<p>The formula also runs backward. If you know Δ<i>G</i>° from tables of formation values, you can predict the voltage of a cell that no one has built yet. Divide by −<i>nF</i>, with Δ<i>G</i>° in joules. This is how engineers know the best voltage that a new kind of battery could reach.</p>
+
+<h2>Voltage and the equilibrium constant</h2>
+<p>You also know that $\Delta G° = -RT\ln K$. Set the two equal:</p>
+<p>$$\ln K = \frac{nFE°}{RT} \qquad \text{or, at 25 °C,} \qquad \log K = \frac{nE°}{0.0592}$$</p>
+<p>The number 0.0592 V is $\frac{2.303\,RT}{F}$ at 298 K. It works at 25 °C and nowhere else.</p>
+<figure id="fig-k" data-fig="cell-potential-free-energy-k"><figcaption>The voltage sits in an exponent. That is why cell reactions tend to go all the way or not at all.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: how far does it go?</b> Find <i>K</i> at 25 °C for Ni + 2Ag<sup>+</sup> → Ni<sup>2+</sup> + 2Ag, with <i>E</i>° of −0.26 V for nickel and +0.80 V for silver.</p>
+<p><b>1. Voltage.</b> $0.80 - (-0.26) = 1.06\ \text{V}$, with <i>n</i> = 2.</p>
+<p><b>2. Log.</b> $\log K = \frac{2 \times 1.06}{0.0592} = 35.8$</p>
+<p><b>3. Answer.</b> <i>K</i> is about 6 × 10<sup>35</sup>. If Ni<sup>2+</sup> ends at 1 M, then $[\text{Ag}^+] = \sqrt{\frac{1}{6 \times 10^{35}}} \approx 1 \times 10^{-18}\ \text{M}$.</p>
+</div>
+<p>Read the graph from left to right. With two electrons, 0.1 V already gives a <i>K</i> above 2000. At 0.5 V, <i>K</i> is near 10<sup>17</sup>. So most cells on a lab bench run until one reactant is gone, and only pairs with potentials within a few hundredths of a volt give a true mixture at equilibrium.</p>
+<p>The method works for reactions that do not look like cells. If two half-reactions add up to the dissolving of a salt, their difference gives you its solubility product. Many values in your tables were found that way.</p>
+
+<h2>Volts do not add. Free energies do.</h2>
+<p>Suppose you want <i>E</i>° for V<sup>3+</sup> + 3e<sup>−</sup> → V and you know the two steps in between. The potentials have different numbers of electrons behind them, so you cannot add or average them. Turn each into free energy first.</p>
+<figure id="fig-v" data-fig="cell-potential-free-energy-vanadium"><figcaption>Each step has a height of <i>n</i> times the voltage. Add the heights, then divide by the electrons of the whole climb.</figcaption></figure>
+<p>$$E°_{3} = \frac{n_1E°_1 + n_2E°_2}{n_3} = \frac{1(-0.26) + 2(-1.18)}{3} = -0.87\ \text{V}$$</p>
+<p>You need this only when the result is itself a half-reaction, with electrons still in it. For a whole cell the electrons cancel, and plain subtraction is right.</p>
+
+<table class="compare">
+<thead><tr><th></th><th><i>E</i>°<sub>cell</sub></th><th>Δ<i>G</i>°</th><th><i>K</i></th></tr></thead>
+<tbody>
+<tr><th>Products favored</th><td>Positive</td><td>Negative</td><td>Above 1</td></tr>
+<tr><th>Balanced</th><td>0</td><td>0</td><td>1</td></tr>
+<tr><th>Reactants favored</th><td>Negative</td><td>Positive</td><td>Below 1</td></tr>
+<tr><th>Equation doubled</th><td>Same</td><td>Doubled</td><td>Squared</td></tr>
+</tbody>
+</table>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Joules and kilojoules.</b> −<i>nFE</i>° comes out in joules.</li>
+<li><b>Using the electrons of one half for <i>n</i>.</b> In the aluminum and tin cell, <i>n</i> is 6. It is neither 3 nor 2.</li>
+<li><b>Losing the minus sign.</b> A working cell has a positive voltage and a negative Δ<i>G</i>°.</li>
+<li><b>Mixing up ln and log.</b> 0.0592 goes with log, 0.0257 goes with ln.</li>
+<li><b>Using 0.0592 at 37 °C.</b> Go back to <i>nFE</i>°/<i>R</i><i>T</i> with the right temperature.</li>
+</ul>
