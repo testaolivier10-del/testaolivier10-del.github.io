@@ -1,0 +1,710 @@
+{
+ "stimuli": {
+  "archaic-admixture-s1": {
+   "kind": "quantitative",
+   "title": "Matches with a Neanderthal",
+   "text": "You compare two living people and one Neanderthal at places in the genome where the two people differ. The chimpanzee shows which base is the old one. You count the places where one person shares a new base with the Neanderthal.",
+   "invented": true,
+   "table": {
+    "caption": "Shared new bases (invented data for practice)",
+    "cols": [
+     "Person who shares the new base with the Neanderthal",
+     "Number of places"
+    ],
+    "rows": [
+     [
+      "Person 1, all ancestors from West Africa",
+      "9,600"
+     ],
+     [
+      "Person 2, all ancestors from Europe",
+      "10,400"
+     ]
+    ]
+   }
+  },
+  "archaic-admixture-s2": {
+   "kind": "quantitative",
+   "title": "Pieces that shrink",
+   "text": "At mixing, a child receives whole chromosomes from each side. In each later generation, recombination cuts the pieces. After <i>t</i> generations the mean length of a piece is about $\\frac{1}{r\\,t}$, with <i>r</i> = 10<sup>−8</sup> per base per generation.",
+   "invented": true,
+   "table": {
+    "caption": "Length of Neanderthal pieces (invented data for practice)",
+    "cols": [
+     "Person",
+     "Lived (years ago)",
+     "Mean length of Neanderthal pieces (thousand bases)"
+    ],
+    "rows": [
+     [
+      "Person A",
+      "45,000",
+      "500"
+     ],
+     [
+      "Person B",
+      "8,000",
+      "66"
+     ],
+     [
+      "Person today",
+      "0",
+      "55"
+     ]
+    ]
+   }
+  },
+  "archaic-admixture-s3": {
+   "kind": "text",
+   "title": "A gene for thin air",
+   "source": "LevlPrep summary of Huerta-Sánchez and others 2014, Nature 512:194",
+   "passage": "<p>Air on the Tibetan Plateau has about 40% less oxygen than at sea level. Most Tibetans carry a version of the gene <i>EPAS1</i> that keeps the number of red blood cells from rising too high. The version is rare in Han Chinese and unknown in most of the world. Around it lies a long stretch of DNA that is very similar to that of the Denisovan genome.</p>",
+   "text": "Read the passage, then answer."
+  }
+ },
+ "items": [
+  {
+   "id": "evo-archaic-admixture-1",
+   "unit": "human-evolution",
+   "topic": "archaic-admixture",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "If neither person had Neanderthal ancestors, what would you expect?",
+   "stimulus": "archaic-admixture-s1",
+   "options": [
+    "No shared places in either person",
+    "About the same number for both",
+    "More in the person from West Africa",
+    "More in the person who is older"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The excess tells you about mixing, not the sharing as such.",
+    "options": [
+     "Incomplete lineage sorting makes some shared places in any case.",
+     "Right: old variants from the shared ancestors of all three would be sorted by chance, equally often in each person.",
+     "Without mixing, both are equally distant from the Neanderthal.",
+     "Age has no effect on which bases a person inherited."
+    ]
+   }
+  },
+  {
+   "id": "evo-archaic-admixture-2",
+   "unit": "human-evolution",
+   "topic": "archaic-admixture",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Compute the excess as $D = \\frac{\\text{person 2} - \\text{person 1}}{\\text{person 2} + \\text{person 1}}$, in percent.",
+   "stimulus": "archaic-admixture-s1",
+   "why": {
+    "correct": "$\\frac{10{,}400 - 9{,}600}{10{,}400 + 9{,}600} = \\frac{800}{20{,}000} = 4\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          10400,
+          9600
+         ]
+        },
+        {
+         "fn": "add",
+         "args": [
+          10400,
+          9600
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          800,
+          9600
+         ]
+        }
+       ]
+      },
+      "why": "Divide by the sum of both numbers."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          10400,
+          20000
+         ]
+        }
+       ]
+      },
+      "why": "That is the share of person 2. Take the difference on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-archaic-admixture-3",
+   "unit": "human-evolution",
+   "topic": "archaic-admixture",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Does a <i>D</i> of 4% mean that person 2 has 4% Neanderthal DNA?",
+   "stimulus": "archaic-admixture-s1",
+   "options": [
+    "No, <i>D</i> shows that there was mixing and not how much",
+    "No, <i>D</i> has nothing to do with Neanderthals or their DNA",
+    "Yes, since <i>D</i> counts the bases that come from Neanderthals",
+    "Yes, since 4% of the places in the genome are different"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A test for whether is not a measure of how much.",
+    "options": [
+     "Right: <i>D</i> also depends on how long ago the groups split and on the size of the old population. The share is about 1 to 2%.",
+     "The excess is measured with a Neanderthal genome.",
+     "Most of the shared places have another cause, and it adds to both sides.",
+     "The 4% refers to an excess, not to the genome."
+    ]
+   }
+  },
+  {
+   "id": "evo-archaic-admixture-4",
+   "unit": "human-evolution",
+   "topic": "archaic-admixture",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many generations before person A did the mixing take place?",
+   "stimulus": "archaic-admixture-s2",
+   "why": {
+    "correct": "$t = \\frac{1}{10^{-8} \\times 500{,}000} = 200$ generations."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "pow",
+         "args": [
+          10,
+          -8
+         ]
+        },
+        500000
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "generations",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "pow",
+           "args": [
+            10,
+            -8
+           ]
+          },
+          500
+         ]
+        }
+       ]
+      },
+      "why": "The table is in thousands of bases: 500 thousand is 500,000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-archaic-admixture-5",
+   "unit": "human-evolution",
+   "topic": "archaic-admixture",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Take 28 years per generation. How many years ago did the mixing take place, by the data of person A?",
+   "stimulus": "archaic-admixture-s2",
+   "why": {
+    "correct": "$200 \\times 28 = 5{,}600$ years before person A lived, so about 50,600 years ago."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      45000,
+      {
+       "fn": "mul",
+       "args": [
+        200,
+        28
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "askUnit": false,
+    "tol": 600,
+    "mistakes": [
+     {
+      "value": 5600,
+      "why": "Add the 45,000 years since person A lived."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        45000,
+        5600
+       ]
+      },
+      "why": "The mixing came before person A, so add."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-archaic-admixture-6",
+   "unit": "human-evolution",
+   "topic": "archaic-admixture",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is an ancient person better for dating the mixing than you are?",
+   "stimulus": "archaic-admixture-s2",
+   "options": [
+    "The pieces have more Neanderthal bases, since they mutated less",
+    "The DNA is better preserved in old bones than in living cells",
+    "The pieces are longer, since fewer generations have cut them",
+    "The person had seen Neanderthals and carried their genes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Closer to the event, the signal is fresher.",
+    "options": [
+     "Mutation adds little. Length is what is used.",
+     "Ancient DNA is broken and damaged.",
+     "Right: long pieces are easier to find and count, and a small error in years matters less.",
+     "A person of 45,000 years ago may or may not have. The genes are what is measured."
+    ]
+   }
+  },
+  {
+   "id": "evo-archaic-admixture-7",
+   "unit": "human-evolution",
+   "topic": "archaic-admixture",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why do the authors think that the version came by mixing and was not simply left over from the shared ancestors?",
+   "stimulus": "archaic-admixture-s3",
+   "options": [
+    "The shared stretch is short, as expected for a recent mixing",
+    "The shared stretch is long, and an old one would be short",
+    "The version is found in people outside Africa in equal shares",
+    "The Denisovans lived in Tibet at the same time as living Tibetans"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Length is the clock that tells mixing from old shared variants.",
+    "options": [
+     "Recent pieces are long, not short.",
+     "Right: since the shared ancestors lived, over 500,000 years have passed. Pieces that old are very short.",
+     "It is common just in Tibet.",
+     "They were long gone. A fossil from the plateau shows that they had lived there."
+    ]
+   }
+  },
+  {
+   "id": "evo-archaic-admixture-8",
+   "unit": "human-evolution",
+   "topic": "archaic-admixture",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is the version common in Tibet and rare elsewhere?",
+   "stimulus": "archaic-admixture-s3",
+   "options": [
+    "It was brought to Tibet by a larger number of Denisovans",
+    "It appears in each person who moves to a high altitude",
+    "It drifted to a high frequency in many regions of Asia by chance",
+    "It was favored at high altitude, so it rose there"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Mixing brought the variant, and selection made it common.",
+    "options": [
+     "Their share of the genome is small in Tibet too. This stretch stands out from the rest.",
+     "It is inherited. Moving does not change it.",
+     "It is rare in other regions.",
+     "Right: too many red blood cells make the blood thick, which is dangerous in pregnancy and for the heart."
+    ]
+   }
+  },
+  {
+   "id": "evo-archaic-admixture-9",
+   "unit": "human-evolution",
+   "topic": "archaic-admixture",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does this case show about DNA from other humans?",
+   "stimulus": "archaic-admixture-s3",
+   "options": [
+    "Most of it was useful, and that is why it was kept until today",
+    "It makes up a large part of the genome in Tibet",
+    "Some of it was useful in places where they had long lived",
+    "It made some people superior to others"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Borrowing can be faster than waiting for a mutation.",
+    "options": [
+     "Most was neutral or slightly harmful, and much was lost.",
+     "It is a small part. One stretch became common.",
+     "Right: they had adapted to these places before our ancestors arrived.",
+     "A variant can help in thin air. That says nothing about the worth or general ability of anyone."
+    ]
+   }
+  },
+  {
+   "id": "evo-archaic-admixture-10",
+   "unit": "human-evolution",
+   "topic": "archaic-admixture",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How were the Denisovans discovered?",
+   "options": [
+    "By DNA from a finger bone in a Siberian cave",
+    "By a complete skeleton found in Tibet",
+    "By cave paintings in the south of France",
+    "By stone tools of a kind that no one had seen before"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The first human group to be recognized by its genome.",
+    "options": [
+     "Right: in 2010 its genome matched neither Neanderthals nor us.",
+     "Bones were few for a long time. A skull was matched to them in 2025.",
+     "No art is known to be theirs.",
+     "Tools alone would not have told them apart."
+    ]
+   }
+  },
+  {
+   "id": "evo-archaic-admixture-11",
+   "unit": "human-evolution",
+   "topic": "archaic-admixture",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A man who lived in Romania about 40,000 years ago had one Neanderthal great-great-grandparent. What percent of his genome came from this ancestor, on average?",
+   "why": {
+    "correct": "A great-great-grandparent is 4 generations back: $0.5^4 = 6.25\\%$. The real man, called Oase 1, had 6 to 9%, so his Neanderthal ancestor lived 4 to 6 generations before him."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "pow",
+       "args": [
+        0.5,
+        4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 12.5,
+      "why": "That is for a great-grandparent, 3 generations back."
+     },
+     {
+      "value": 25,
+      "why": "That is for a grandparent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-archaic-admixture-12",
+   "unit": "human-evolution",
+   "topic": "archaic-admixture",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The Y chromosome and some long stretches of our genome hold no Neanderthal DNA in anyone tested. What is the best explanation?",
+   "options": [
+    "Neanderthals had no DNA in these regions of their genome",
+    "The laboratories have not yet looked at these regions",
+    "Mutation has made these regions look modern again",
+    "Neanderthal variants there were harmful and were removed"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "What is missing tells as much as what is there.",
+    "options": [
+     "They had the same regions, with somewhat different sequences.",
+     "They were tested. This is how the deserts were found.",
+     "Mutation does not restore a sequence over long stretches.",
+     "Right: such deserts lie in regions with many important genes. They formed within a few thousand years."
+    ]
+   }
+  },
+  {
+   "id": "evo-archaic-admixture-13",
+   "unit": "human-evolution",
+   "topic": "archaic-admixture",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about ancestry from other humans fit the evidence at the end of 2026? Select all that apply.",
+   "options": [
+    "People with ancestors from outside Africa carry about 1 to 2% Neanderthal DNA",
+    "People in Oceania and the Philippines carry the most Denisovan DNA",
+    "People in Africa have no Neanderthal DNA at all",
+    "Neanderthals and Denisovans also had children together"
+   ],
+   "correct": [
+    0,
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Groups met wherever they overlapped.",
+    "options": [
+     "Right: the mixing took place about 50,000 to 43,000 years ago.",
+     "Right: a few percent, the highest known shares.",
+     "Not right: small amounts came back with people who moved into Africa later.",
+     "Right: a girl who died in Siberia over 50,000 years ago had a Neanderthal mother and a Denisovan father."
+    ]
+   }
+  },
+  {
+   "id": "evo-archaic-admixture-14",
+   "unit": "human-evolution",
+   "topic": "archaic-admixture",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A 500,000-year-old shared ancestor passed a stretch of DNA to two lines that never mixed again. With <i>r</i> = 10<sup>−8</sup> and 25 years per generation, what is the mean length of an uncut piece after this time, counting one line alone, in thousands of bases?",
+   "why": {
+    "correct": "$t = \\frac{500{,}000}{25} = 20{,}000$ generations. Length $= \\frac{1}{10^{-8} \\times 20{,}000} = 5{,}000$ bases, or 5 thousand. A shared stretch of 30,000 bases is far longer than that, so it points to mixing."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1,
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "pow",
+           "args": [
+            10,
+            -8
+           ]
+          },
+          20000
+         ]
+        }
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "thousand bases",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1,
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "pow",
+             "args": [
+              10,
+              -8
+             ]
+            },
+            500000
+           ]
+          }
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "Turn years into generations first: 500,000 / 25."
+     },
+     {
+      "value": 5000,
+      "why": "That is in bases. Divide by 1,000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-archaic-admixture-15",
+   "unit": "human-evolution",
+   "topic": "archaic-admixture",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A gene tree of one stretch of DNA joins some people from Oceania with a Denisovan, and all other people branch off earlier. What is the likeliest reading for this stretch?",
+   "options": [
+    "Those people belong to the Denisovans and not to our species",
+    "Those people inherited the stretch from Denisovan ancestors",
+    "Denisovans descend from people who lived in Oceania",
+    "The stretch evolved twice in just the same way by selection"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Read it as the history of a stretch of DNA, not of a people.",
+    "options": [
+     "One stretch is not a species tree. The rest of the genome joins them with everyone else.",
+     "Right: for this stretch their closest relative is the Denisovan.",
+     "Denisovans split off hundreds of thousands of years before anyone lived in Oceania.",
+     "A long match base by base does not arise twice."
+    ]
+   }
+  },
+  {
+   "id": "evo-archaic-admixture-16",
+   "unit": "human-evolution",
+   "topic": "archaic-admixture",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "You carry about 1.5% Neanderthal DNA. Suppose that, of two people, each carries 1.5% and that they share a third of it. Write the setup for the percent of the genome that has Neanderthal DNA in at least one of the two. Then give the number.",
+   "why": {
+    "correct": "Together they have $1.5 + 1.5 = 3.0$, and the shared part of $\\frac{1.5}{3} = 0.5$ is counted twice: $2.5\\%$. Added up over many people, far more than 2% of the Neanderthal genome survives, about 40% by one estimate."
+   },
+   "setup": {
+    "answer": "1.5 + 1.5 - 1.5/3",
+    "mistakes": [
+     {
+      "expr": "1.5 + 1.5",
+      "why": "The shared part is counted twice. Subtract it once."
+     },
+     {
+      "expr": "1.5 + 1.5/3",
+      "why": "Add the full share of both and subtract the shared part."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       3,
+       0.5
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.05
+    }
+   }
+  },
+  {
+   "id": "evo-archaic-admixture-17",
+   "unit": "human-evolution",
+   "topic": "archaic-admixture",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A lab wants to read DNA from a 60,000-year-old bone. What is the greatest danger for the result?",
+   "options": [
+    "DNA of people who handled it",
+    "DNA of the plants that grew above the grave",
+    "The decay of carbon-14 in the bone over time",
+    "Too many copies of the genome in one bone"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Clean rooms, gloves and checks for damage are standard.",
+    "options": [
+     "Right: modern human DNA is everywhere. Damage patterns help to tell old from new.",
+     "It is easy to tell plant DNA from human DNA.",
+     "That affects dating, not the sequence.",
+     "Too few is the usual trouble."
+    ]
+   }
+  }
+ ]
+}
