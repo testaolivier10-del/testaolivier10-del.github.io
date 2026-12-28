@@ -1,0 +1,388 @@
+{
+ "id": "frq-fluids-leaking-boat",
+ "type": "problem",
+ "points": 9,
+ "title": "A hole in a rowboat",
+ "units": [
+  "fluids"
+ ],
+ "topics": [
+  "buoyancy",
+  "bernoulli",
+  "density-pressure-depth"
+ ],
+ "practices": [
+  "1",
+  "3",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A hole in a rowboat",
+  "invented": true,
+  "text": "Two people row on a calm lake when a plank cracks and leaves a small round hole in the bottom of the boat. Water shoots in. The boat stays level. Water runs over its edge once the hull has pushed aside its full volume.",
+  "table": {
+   "caption": "A hole in a rowboat (invented data for practice)",
+   "cols": [
+    "Quantity",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Mass of the boat",
+     "115 kg"
+    ],
+    [
+     "Mass of the two people",
+     "145 kg"
+    ],
+    [
+     "Volume of the hull, up to its edge",
+     "0.900 m³"
+    ],
+    [
+     "Area of the hole",
+     "2.00 cm²"
+    ],
+    [
+     "Depth of the hole below the surface of the lake",
+     "0.200 m"
+    ],
+    [
+     "Density of the water",
+     "1000 kg/m³"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Before the hole opens, how many cubic meters of water does the boat push aside? Name the principle.",
+   "rubric": [
+    {
+     "point": "The boat floats at rest, so the buoyant force equals the total weight, and it equals the weight of the displaced water.",
+     "accept": [
+      "Archimedes' principle"
+     ]
+    },
+    {
+     "point": "$V = \\frac{260\\text{ kg}}{1000\\text{ kg/m}^3} = 0.260\\text{ m}^3$.",
+     "accept": [
+      "260 L"
+     ]
+    }
+   ],
+   "sample": "The boat floats at rest, so $F_B = mg$. By Archimedes' principle, $F_B = \\rho Vg$. So $V = \\frac{m}{\\rho} = \\frac{115\\text{ kg} + 145\\text{ kg}}{1000\\text{ kg/m}^3} = 0.260\\text{ m}^3$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       260,
+       1000
+      ]
+     },
+     "prob": false,
+     "unit": "m³",
+     "rel": 0.02,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         115,
+         1000
+        ]
+       },
+       "why": "The people have to be carried too."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "How fast does the water come in at first, and what is the flow rate in L/min?",
+   "rubric": [
+    {
+     "point": "Bernoulli's equation between the surface of the lake and the hole, both at the pressure of the air.",
+     "accept": [
+      "Torricelli's theorem"
+     ]
+    },
+    {
+     "point": "$v = \\sqrt{2gh} = 1.98\\text{ m/s}$.",
+     "accept": [
+      "any value from 1.95 to 2.0 m/s"
+     ]
+    },
+    {
+     "point": "$Q = Av = 3.96 \\times 10^{-4}\\text{ m}^3\\text{/s} = 23.8\\text{ L/min}$.",
+     "accept": [
+      "any value from 23 to 24.5 L/min"
+     ]
+    }
+   ],
+   "sample": "Compare the surface of the lake with the jet inside the boat. Both are at the pressure of the air, and the lake is at rest: $\\rho gh = \\frac{1}{2}\\rho v^2$. $v = \\sqrt{2(9.80\\text{ m/s}^2)(0.200\\text{ m})} = 1.98\\text{ m/s}$. $Q = Av = (2.00 \\times 10^{-4}\\text{ m}^2)(1.98\\text{ m/s}) = 3.96 \\times 10^{-4}\\text{ m}^3\\text{/s}$, which is 23.8 L/min.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         0.0002,
+         {
+          "fn": "sqrt",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             {
+              "fn": "mul",
+              "args": [
+               2,
+               9.8
+              ]
+             },
+             0.2
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       60000
+      ]
+     },
+     "prob": false,
+     "unit": "L/min",
+     "rel": 0.02,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           0.0002,
+           {
+            "fn": "sqrt",
+            "args": [
+             {
+              "fn": "mul",
+              "args": [
+               {
+                "fn": "mul",
+                "args": [
+                 2,
+                 9.8
+                ]
+               },
+               0.2
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         1000
+        ]
+       },
+       "why": "That is in liters per second. Multiply by 60."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 1,
+   "prompt": "One person presses a hand flat over the hole. What force does the hand need?",
+   "rubric": [
+    {
+     "point": "$F = \\rho gh\\,A = (1960\\text{ Pa})(2.00 \\times 10^{-4}\\text{ m}^2) = 0.39\\text{ N}$.",
+     "accept": [
+      "0.4 N"
+     ]
+    }
+   ],
+   "sample": "With the hole closed, the water outside is at rest, with a gauge pressure of $\\rho gh = (1000)(9.80)(0.200)\\text{ Pa} = 1960\\text{ Pa}$. The air presses on the back of the hand. $F = (1960\\text{ Pa})(2.00 \\times 10^{-4}\\text{ m}^2) = 0.39\\text{ N}$, the weight of a few coins.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           1000,
+           9.8
+          ]
+         },
+         0.2
+        ]
+       },
+       0.0002
+      ]
+     },
+     "prob": false,
+     "unit": "N",
+     "rel": 0.03,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "add",
+          "args": [
+           101300,
+           1960
+          ]
+         },
+         0.0002
+        ]
+       },
+       "why": "The air also presses on the back of the hand. Use the gauge pressure."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "If nobody closes the hole, about how many minutes pass until water runs over the edge? Assume that water keeps coming in at the rate from part b.",
+   "rubric": [
+    {
+     "point": "Water that fits in: $0.900 - 0.260 = 0.640\\text{ m}^3$.",
+     "accept": [
+      "640 kg of water"
+     ]
+    },
+    {
+     "point": "$t = \\frac{0.640\\text{ m}^3}{3.96 \\times 10^{-4}\\text{ m}^3\\text{/s}} = 1620\\text{ s} = 27\\text{ min}$.",
+     "accept": [
+      "any value from 26 to 28 min"
+     ]
+    }
+   ],
+   "sample": "At the limit the hull displaces $0.900\\text{ m}^3$, which can carry 900 kg. Boat and people take 260 kg, so 640 kg of water, or $0.640\\text{ m}^3$, fits in. $t = \\frac{0.640\\text{ m}^3}{3.96 \\times 10^{-4}\\text{ m}^3\\text{/s}} = 1620\\text{ s} = 27\\text{ min}$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         0.64,
+         {
+          "fn": "mul",
+          "args": [
+           0.0002,
+           {
+            "fn": "sqrt",
+            "args": [
+             {
+              "fn": "mul",
+              "args": [
+               {
+                "fn": "mul",
+                "args": [
+                 2,
+                 9.8
+                ]
+               },
+               0.2
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       60
+      ]
+     },
+     "prob": false,
+     "unit": "min",
+     "rel": 0.03,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           0.9,
+           {
+            "fn": "mul",
+            "args": [
+             0.0002,
+             {
+              "fn": "sqrt",
+              "args": [
+               {
+                "fn": "mul",
+                "args": [
+                 {
+                  "fn": "mul",
+                  "args": [
+                   2,
+                   9.8
+                  ]
+                 },
+                 0.2
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         60
+        ]
+       },
+       "why": "The boat already pushes aside 0.260 m³ before any water comes in."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "The boat sinks deeper as it fills, and the water inside rises too. Explain why the rate from part b is a fair estimate for the later minutes as well.",
+   "rubric": [
+    {
+     "point": "The flow depends on the difference between the water levels outside and inside. The lake level climbs up the hull while the water inside climbs too, so the difference changes much less than either one.",
+     "accept": [
+      "both levels rise above the hole, and what counts is the difference in height"
+     ]
+    }
+   ],
+   "sample": "Once the hole is covered inside, water inside pushes back. What drives the flow is the difference in height between the lake and the water in the boat. As the boat sinks, the hole gets deeper. At the same time the water inside gets deeper. Their difference stays of the same size, since the hull has to displace the weight of boat and people beyond the water inside. So the rate changes little."
+  }
+ ]
+}
