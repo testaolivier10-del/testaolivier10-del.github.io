@@ -1,0 +1,59 @@
+<p>Sprinkle table salt into a gas flame and it flashes yellow. A copper wire turns the flame green. If you spread that light with a prism, you do not see a rainbow. You see a few thin bright lines on black, and each element has its own set.</p>
+
+<h2>Lines, not a rainbow</h2>
+<p>White light from a hot solid contains every color. Light from a glowing gas does not. It has a <b>line spectrum</b>: a few separate wavelengths.</p>
+<figure id="fig-strips" data-fig="bohr-line-spectra-strips"><figcaption>The main visible lines of four elements. The pattern works like a barcode.</figcaption></figure>
+<p>There is a reverse version. Send white light through a cool gas and dark lines appear at some of the same wavelengths. That is an <b>absorption spectrum</b>. The gas takes out just the photons it could also give off.</p>
+<p>Lines were a puzzle. If an electron could have any energy, an atom could give off any color. Separate lines mean separate energies.</p>
+
+<h2>Bohr's idea</h2>
+<p>In 1913 Niels Bohr suggested that the electron in a hydrogen atom can have only certain energies, called <b>energy levels</b>. He numbered them <i>n</i> = 1, 2, 3 and so on. In the <b>Bohr model</b> each level is a circular orbit, larger for larger <i>n</i>. His equation for the energies fits hydrogen beautifully:</p>
+<p>$$E_n = -\frac{2.180 \times 10^{-18}\ \text{J}}{n^2}$$</p>
+<p>Why negative? The zero is a free electron, far from the nucleus and at rest. An electron inside the atom has less energy than that, so its energy is below zero. The lowest level, <i>n</i> = 1, is the <b>ground state</b>. Every higher level is an <b>excited state</b>.</p>
+<figure id="fig-levels" data-fig="bohr-line-spectra-hydrogen"><figcaption>The gap between levels 1 and 2 is larger than all the gaps above it put together. That is why falls to level 1 give ultraviolet light.</figcaption></figure>
+
+<h2>Jumps and photons</h2>
+<p>An electron changes level in one jump, and one photon makes up the difference:</p>
+<p>$$E_{\text{photon}} = |E_{\text{final}} - E_{\text{initial}}|$$</p>
+<ul>
+<li><b>Down:</b> the atom loses energy and gives off a photon.</li>
+<li><b>Up:</b> the atom takes in a photon that matches the gap.</li>
+</ul>
+<p>Put the energy equation in and you get a form that is quick to use:</p>
+<p>$$\Delta E = -2.180 \times 10^{-18}\ \text{J}\left(\frac{1}{n_f^2} - \frac{1}{n_i^2}\right)$$</p>
+<div class="worked">
+<p><b>Worked problem: the red line of hydrogen.</b> Find the wavelength for the jump from <i>n</i> = 3 to <i>n</i> = 2.</p>
+<p><b>1. Energies.</b> $E_3 = \frac{-2.180 \times 10^{-18}}{9} = -2.422 \times 10^{-19}\ \text{J}$ and $E_2 = \frac{-2.180 \times 10^{-18}}{4} = -5.450 \times 10^{-19}\ \text{J}$.</p>
+<p><b>2. Difference.</b> $\Delta E = -5.450 \times 10^{-19} - (-2.422 \times 10^{-19}) = -3.028 \times 10^{-19}\ \text{J}$. It is negative, so light is given off.</p>
+<p><b>3. Wavelength.</b> Use the size of the energy: $\lambda = \frac{1.986 \times 10^{-25}\ \text{J m}}{3.028 \times 10^{-19}\ \text{J}} = 6.56 \times 10^{-7}\ \text{m} = 656\ \text{nm}$.</p>
+<p><b>4. Check.</b> The hydrogen strip has a red line at 656 nm.</p>
+</div>
+<div class="worked">
+<p><b>Worked problem: which level did it reach?</b> A hydrogen atom in its ground state absorbs a photon of 97.2 nm. Where does the electron end?</p>
+<p><b>1. Photon energy.</b> $E = \frac{1.986 \times 10^{-25}}{9.72 \times 10^{-8}} = 2.043 \times 10^{-18}\ \text{J}$.</p>
+<p><b>2. New energy.</b> $-2.180 \times 10^{-18} + 2.043 \times 10^{-18} = -1.37 \times 10^{-19}\ \text{J}$.</p>
+<p><b>3. Solve for <i>n</i>.</b> $n^2 = \frac{2.180 \times 10^{-18}}{1.37 \times 10^{-19}} = 15.9$, so <i>n</i> = 4. A level must be a whole number, and 15.9 rounds to 16.</p>
+</div>
+
+<h2>Other one-electron ions</h2>
+<p>The same equation works for any species with a single electron, such as He<sup>+</sup> or Li<sup>2+</sup>. A larger nuclear charge <i>Z</i> pulls harder, and each energy is multiplied by <i>Z</i>². The levels of He<sup>+</sup> are four times as deep as those of hydrogen.</p>
+
+<h2>What the model gets right and wrong</h2>
+<table class="compare">
+<thead><tr><th>Still true</th><th>Replaced</th></tr></thead>
+<tbody>
+<tr><td>Electrons in atoms have fixed energy levels</td><td>Electrons do not circle like planets</td></tr>
+<tr><td>One jump goes with one photon</td><td>The path of an electron cannot be drawn at all</td></tr>
+<tr><td>The energies of hydrogen</td><td>The equation fails for atoms with two or more electrons</td></tr>
+</tbody>
+</table>
+<p>The next two topics show what took the place of the orbits.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using one level instead of the difference.</b> Find both energies, then subtract.</li>
+<li><b>Forgetting to square <i>n</i>.</b> Level 2 is one quarter as deep as level 1, not one half.</li>
+<li><b>Putting a negative energy into λ = <i>hc</i>/<i>E</i>.</b> A photon has a positive energy. The minus sign of Δ<i>E</i> only tells you that light went out.</li>
+<li><b>Taking <i>n</i> = 1 for the first excited state.</b> Level 1 is the ground state. The first excited state is <i>n</i> = 2.</li>
+<li><b>Expecting a near match to work.</b> A photon that does not match a gap is not absorbed by a jump.</li>
+</ul>
