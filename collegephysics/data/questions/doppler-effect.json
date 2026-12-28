@@ -1,0 +1,1005 @@
+{
+ "stimuli": {
+  "doppler-effect-s1": {
+   "kind": "quantitative",
+   "title": "A drone with a buzzer",
+   "text": "A drone with a steady buzzer flies level past a microphone. The speed of sound is 343 m/s.",
+   "invented": true,
+   "table": {
+    "caption": "The drone (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Frequency of the buzzer",
+      "1500 Hz"
+     ],
+     [
+      "Speed of the drone",
+      "22.0 m/s"
+     ]
+    ]
+   }
+  },
+  "doppler-effect-s2": {
+   "kind": "quantitative",
+   "title": "What an echo depends on",
+   "text": "Part of a sound pulse is reflected where the acoustic impedance Z changes. The reflected fraction of the intensity is $\\left(\\frac{Z_2 - Z_1}{Z_2 + Z_1}\\right)^2$.",
+   "source": "OpenStax, College Physics (2012), Table 17.5",
+   "table": {
+    "caption": "Acoustic impedance",
+    "cols": [
+     "Material",
+     "Z (10<sup>6</sup> kg/(m²·s))"
+    ],
+    "rows": [
+     [
+      "Air",
+      "0.000429"
+     ],
+     [
+      "Water",
+      "1.50"
+     ],
+     [
+      "Fat",
+      "1.34"
+     ],
+     [
+      "Muscle",
+      "1.70"
+     ],
+     [
+      "Bone (a dense sample)",
+      "7.8"
+     ]
+    ]
+   }
+  },
+  "doppler-effect-s3": {
+   "kind": "quantitative",
+   "title": "Blood in an artery",
+   "text": "A probe sends 4.00 MHz ultrasound into the neck, at 60.0° to the flow in an artery. Sound travels at 1540 m/s in tissue. The red blood cells send back a frequency that is shifted by $\\Delta f = \\frac{2fv\\cos\\theta}{c}$.",
+   "invented": true,
+   "table": {
+    "caption": "Doppler record of the artery (invented data for practice)",
+    "cols": [
+     "Moment",
+     "Shift Δf (Hz)"
+    ],
+    "rows": [
+     [
+      "Peak of the heartbeat",
+      "+2340"
+     ],
+     [
+      "Between beats",
+      "+650"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-doppler-effect-1",
+   "unit": "waves-sound",
+   "topic": "doppler-effect",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "An ice cream truck plays one steady note as it drives past you. What do you hear?",
+   "options": [
+    "A pitch that climbs as it nears and falls as it leaves",
+    "The same pitch the whole time, just louder and softer",
+    "A lower pitch before it passes and a higher one after",
+    "A higher pitch before it passes and a lower one after"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Loudness depends on distance. Pitch depends on motion toward you or away.",
+    "options": [
+     "At a steady speed straight toward you, the pitch is steady and high. It drops as the truck passes.",
+     "Loudness does change, but the pitch changes as well.",
+     "It is the other way around. Coming closer squeezes the waves.",
+     "Right: the waves are squeezed ahead of the truck and stretched behind it."
+    ]
+   }
+  },
+  {
+   "id": "cph-doppler-effect-2",
+   "unit": "waves-sound",
+   "topic": "doppler-effect",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What frequency does the microphone record while the drone flies straight toward it, in Hz?",
+   "stimulus": "doppler-effect-s1",
+   "why": {
+    "correct": "The source moves toward the observer, so the bottom gets smaller: $f' = f\\frac{v}{v - v_s} = (1500\\text{ Hz})\\frac{343}{343 - 22.0} = 1603\\text{ Hz}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1500,
+        343
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        343,
+        22
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "Hz",
+    "rel": 0.005,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1500,
+          343
+         ]
+        },
+        {
+         "fn": "add",
+         "args": [
+          343,
+          22
+         ]
+        }
+       ]
+      },
+      "why": "That is for a drone that flies away."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1500,
+          22
+         ]
+        },
+        343
+       ]
+      },
+      "why": "That is about the change in frequency, not the frequency itself."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-doppler-effect-3",
+   "unit": "waves-sound",
+   "topic": "doppler-effect",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What frequency does it record when the drone flies straight away, in Hz?",
+   "stimulus": "doppler-effect-s1",
+   "why": {
+    "correct": "Moving away, the bottom gets larger: $f = (1500\\text{ Hz})\\frac{343}{343 + 22.0} = 1410\\text{ Hz}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1500,
+        343
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        343,
+        22
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "Hz",
+    "rel": 0.005,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1500,
+          343
+         ]
+        },
+        {
+         "fn": "sub",
+         "args": [
+          343,
+          22
+         ]
+        }
+       ]
+      },
+      "why": "That is for the approach. Moving away must lower the frequency."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1500,
+        103
+       ]
+      },
+      "why": "The drop is not the same size as the rise. Use the formula again."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-doppler-effect-4",
+   "unit": "waves-sound",
+   "topic": "doppler-effect",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the wavelength of the sound ahead of the drone, in m?",
+   "stimulus": "doppler-effect-s1",
+   "why": {
+    "correct": "In one period the wave runs $\\frac{343}{1500}\\text{ m}$, and the drone follows by $\\frac{22.0}{1500}\\text{ m}$. $\\lambda = \\frac{343\\text{ m/s} - 22.0\\text{ m/s}}{1500\\text{ Hz}} = 0.214\\text{ m}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        343,
+        22
+       ]
+      },
+      1500
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "rel": 0.0217,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        343,
+        1500
+       ]
+      },
+      "why": "That is for a buzzer at rest. This one chases its own waves."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          343,
+          22
+         ]
+        },
+        1500
+       ]
+      },
+      "why": "That is the wavelength behind the drone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-doppler-effect-5",
+   "unit": "waves-sound",
+   "topic": "doppler-effect",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How fast do the sound waves ahead of the drone travel through the air?",
+   "stimulus": "doppler-effect-s1",
+   "options": [
+    "365 m/s",
+    "343 m/s",
+    "321 m/s",
+    "Slower and slower as the drone nears"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A moving source changes the wavelength. The air fixes the speed.",
+    "options": [
+     "The motion of the source is not added to the wave speed.",
+     "Right: the air sets the speed, whatever the source does.",
+     "That is how fast the waves get away from the drone.",
+     "The speed of the wave stays the same all along."
+    ]
+   }
+  },
+  {
+   "id": "cph-doppler-effect-6",
+   "unit": "waves-sound",
+   "topic": "doppler-effect",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the intensity is reflected where fat meets muscle?",
+   "stimulus": "doppler-effect-s2",
+   "why": {
+    "correct": "$\\left(\\frac{1.70 - 1.34}{1.70 + 1.34}\\right)^2 = (0.118)^2 = 0.0140 = 1.40\\%$. This weak echo is enough for an image."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            1.7,
+            1.34
+           ]
+          },
+          {
+           "fn": "add",
+           "args": [
+            1.7,
+            1.34
+           ]
+          }
+         ]
+        },
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "rel": 0.03,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          100,
+          {
+           "fn": "sub",
+           "args": [
+            1.7,
+            1.34
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "add",
+         "args": [
+          1.7,
+          1.34
+         ]
+        }
+       ]
+      },
+      "why": "Square the fraction. Intensity goes with the square of the amplitude."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-doppler-effect-7",
+   "unit": "waves-sound",
+   "topic": "doppler-effect",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent is reflected where muscle meets the dense bone?",
+   "stimulus": "doppler-effect-s2",
+   "why": {
+    "correct": "$\\left(\\frac{7.8 - 1.70}{7.8 + 1.70}\\right)^2 = (0.642)^2 = 0.41 = 41\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            7.8,
+            1.7
+           ]
+          },
+          {
+           "fn": "add",
+           "args": [
+            7.8,
+            1.7
+           ]
+          }
+         ]
+        },
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          100,
+          {
+           "fn": "sub",
+           "args": [
+            7.8,
+            1.7
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "add",
+         "args": [
+          7.8,
+          1.7
+         ]
+        }
+       ]
+      },
+      "why": "Square the fraction to get the share of the intensity."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-doppler-effect-8",
+   "unit": "waves-sound",
+   "topic": "doppler-effect",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the operator put gel between the probe and the skin?",
+   "stimulus": "doppler-effect-s2",
+   "options": [
+    "The gel warms the skin and speeds up the sound",
+    "The gel makes the sound louder before it enters",
+    "A thin layer of air would reflect almost all of the sound",
+    "The gel lets the operator hear the echoes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Gel has nearly the impedance of tissue, so little is reflected at the skin.",
+    "options": [
+     "A little warmth hardly changes the speed. The gel is there to replace air.",
+     "A gel has no source of energy. It just lets more of the sound in.",
+     "Right: the impedance of air is thousands of times smaller, so more than 99% would bounce back.",
+     "The echoes are too high to hear. The probe picks them up."
+    ]
+   }
+  },
+  {
+   "id": "cph-doppler-effect-9",
+   "unit": "waves-sound",
+   "topic": "doppler-effect",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "How fast does the blood move at the peak of the heartbeat, in m/s?",
+   "stimulus": "doppler-effect-s3",
+   "why": {
+    "correct": "$v = \\frac{c \\Delta f}{2f\\cos\\theta} = \\frac{(1540\\text{ m/s})(2340\\text{ Hz})}{2(4.00 \\times 10^6\\text{ Hz})\\cos 60.0°} = 0.901\\text{ m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2340,
+        1540
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          4000000.0
+         ]
+        },
+        {
+         "fn": "cos",
+         "args": [
+          60
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2340,
+          1540
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          4000000.0
+         ]
+        }
+       ]
+      },
+      "why": "Just the part of the velocity along the beam shifts the frequency. Divide by cos 60°."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2340,
+          1540
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          4000000.0,
+          {
+           "fn": "cos",
+           "args": [
+            60
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "The shift happens twice, once on the way in and once on the way back."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-doppler-effect-10",
+   "unit": "waves-sound",
+   "topic": "doppler-effect",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "The shift is positive. What does this tell the operator?",
+   "stimulus": "doppler-effect-s3",
+   "options": [
+    "The blood has a velocity toward the probe",
+    "The blood has a velocity away from the probe",
+    "The blood is speeding up",
+    "The artery is narrow at this place"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Toward raises the frequency. Away lowers it.",
+    "options": [
+     "Right: the cells meet the waves and send them back at a higher frequency.",
+     "That would lower the frequency and give a negative shift.",
+     "The shift tells the velocity at the moment, not its change.",
+     "That takes a comparison with the speed at another place."
+    ]
+   }
+  },
+  {
+   "id": "cph-doppler-effect-11",
+   "unit": "waves-sound",
+   "topic": "doppler-effect",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Farther along, the artery is narrowed to one third of its area. What peak shift do you expect there with the same probe and angle, in Hz?",
+   "stimulus": "doppler-effect-s3",
+   "why": {
+    "correct": "The flow rate is the same, so by continuity the speed is three times as large. The shift goes with the speed: $3(2340\\text{ Hz}) = 7020\\text{ Hz}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3,
+      2340
+     ]
+    },
+    "prob": false,
+    "unit": "Hz",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2340,
+        3
+       ]
+      },
+      "why": "Blood moves faster through a narrow place, not slower."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        9,
+        2340
+       ]
+      },
+      "why": "The speed goes with one over the area, and the area is given. No square is needed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-doppler-effect-12",
+   "unit": "waves-sound",
+   "topic": "doppler-effect",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The probe is turned until its beam meets the artery at 90°. What does the operator see?",
+   "stimulus": "doppler-effect-s3",
+   "options": [
+    "The largest shift, since the beam hits the cells squarely",
+    "Half of the shift",
+    "No shift, although the blood still flows",
+    "A negative shift"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Operators keep the angle at 60° or less, since near 90° a small error in the angle spoils the speed.",
+    "options": [
+     "What matters is motion along the beam, and there is none.",
+     "cos 60° is already ½. At 90° the cosine is zero.",
+     "Right: cos 90° = 0. The blood moves across the beam.",
+     "That needs flow away from the probe, at an angle above 90°."
+    ]
+   }
+  },
+  {
+   "id": "cph-doppler-effect-13",
+   "unit": "waves-sound",
+   "topic": "doppler-effect",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "An echo from the back wall of a kidney returns 130 µs after the pulse left the probe. Sound travels at 1540 m/s in tissue. Write the setup for the depth of the wall in cm. Then give the number.",
+   "why": {
+    "correct": "The pulse goes there and back: $d = \\frac{vt}{2} = \\frac{(1540\\text{ m/s})(1.30 \\times 10^{-4}\\text{ s})}{2} = 0.100\\text{ m} = 10.0\\text{ cm}$."
+   },
+   "setup": {
+    "answer": "100*1540*130e-6/2",
+    "mistakes": [
+     {
+      "expr": "100*1540*130e-6",
+      "why": "That is the whole path. The wall is half as far away."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           100,
+           1540
+          ]
+         },
+         0.00013
+        ]
+       },
+       2
+      ]
+     },
+     "prob": false,
+     "unit": "cm",
+     "rel": 0.02,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-doppler-effect-14",
+   "unit": "waves-sound",
+   "topic": "doppler-effect",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A bat flies at 8.00 m/s toward a cliff and calls at 50.0 kHz. What frequency does its echo have when the bat hears it, in kHz? Use 343 m/s.",
+   "why": {
+    "correct": "Two steps. The cliff receives $f_1 = f\\frac{343}{343 - 8}$, since the source moves toward it. It sends that back, and the bat moves toward the echo: $f_2 = f_1\\frac{343 + 8}{343}$. Together: $50.0\\text{ kHz} \\times \\frac{351}{335} = 52.4\\text{ kHz}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        50,
+        {
+         "fn": "add",
+         "args": [
+          343,
+          8
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        343,
+        8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kHz",
+    "rel": 0.006,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          50,
+          343
+         ]
+        },
+        {
+         "fn": "sub",
+         "args": [
+          343,
+          8
+         ]
+        }
+       ]
+      },
+      "why": "That is the frequency that reaches the cliff. The bat also moves toward the echo."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          50,
+          {
+           "fn": "sub",
+           "args": [
+            343,
+            8
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "add",
+         "args": [
+          343,
+          8
+         ]
+        }
+       ]
+      },
+      "why": "Coming together raises the frequency."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-doppler-effect-15",
+   "unit": "waves-sound",
+   "topic": "doppler-effect",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which changes would let an ultrasound image show smaller details? Select all that apply.",
+   "options": [
+    "A lower frequency",
+    "A higher frequency",
+    "A higher intensity at the same frequency",
+    "A probe that is held farther away"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "$\\lambda = \\frac{v}{f}$: at 5 MHz it is 0.3 mm in tissue.",
+    "options": [
+     "Not helpful: the waves get longer. Details smaller than a wavelength are lost.",
+     "Right: the waves are shorter. The price is that they do not reach as deep.",
+     "Not helpful: the wavelength stays the same.",
+     "Not helpful: distance does not shorten the waves."
+    ]
+   }
+  },
+  {
+   "id": "cph-doppler-effect-16",
+   "unit": "waves-sound",
+   "topic": "doppler-effect",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cyclist rides at 9.50 m/s straight away from a church bell that rings at 440 Hz. What frequency does the cyclist hear, in Hz? Use 343 m/s.",
+   "why": {
+    "correct": "The observer moves away, so the crests catch up at just $343 - 9.50\\text{ m/s}$: $f' = (440\\text{ Hz})\\frac{343 - 9.50}{343} = 428\\text{ Hz}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        440,
+        {
+         "fn": "sub",
+         "args": [
+          343,
+          9.5
+         ]
+        }
+       ]
+      },
+      343
+     ]
+    },
+    "prob": false,
+    "unit": "Hz",
+    "rel": 0.006,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          440,
+          {
+           "fn": "add",
+           "args": [
+            343,
+            9.5
+           ]
+          }
+         ]
+        },
+        343
+       ]
+      },
+      "why": "That is for riding toward the bell. Moving away lowers the frequency."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-doppler-effect-17",
+   "unit": "waves-sound",
+   "topic": "doppler-effect",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two frogs croak at the same pitch. One sits still, and the other rides past on a floating log at 1 m/s, toward you. How large is the change in pitch of the second frog?",
+   "options": [
+    "About 30%, easy to hear",
+    "About 0.3%, hard to hear",
+    "Exactly zero, since the log is slow",
+    "About 3%, half a musical step"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "For slow motion the relative change in frequency is about the speed divided by the speed of sound.",
+    "options": [
+     "That would take a speed near 80 m/s.",
+     "Right: the change is about v/343 for a slow source, and 1/343 = 0.003.",
+     "A slow source makes a small shift, but not zero.",
+     "That would take a speed near 10 m/s."
+    ]
+   }
+  }
+ ]
+}
