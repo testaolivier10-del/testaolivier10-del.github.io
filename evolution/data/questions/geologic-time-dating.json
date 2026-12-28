@@ -1,0 +1,716 @@
+{
+ "stimuli": {
+  "geologic-time-dating-s1": {
+   "kind": "quantitative",
+   "title": "A trilobite between two ash beds",
+   "text": "A cliff of mudstone has two beds of volcanic ash. Crystals in the ash were dated. A new trilobite lies between the beds, 9 m above the lower one.",
+   "invented": true,
+   "table": {
+    "caption": "Heights and ages in a cliff (invented data for practice)",
+    "cols": [
+     "Layer",
+     "Height above the lower ash (m)",
+     "Age (million years)"
+    ],
+    "rows": [
+     [
+      "Upper ash",
+      "24",
+      "451.8 ± 0.3"
+     ],
+     [
+      "Trilobite",
+      "9",
+      "not dated"
+     ],
+     [
+      "Lower ash",
+      "0",
+      "454.2 ± 0.4"
+     ]
+    ]
+   }
+  },
+  "geologic-time-dating-s2": {
+   "kind": "quantitative",
+   "title": "Crystals from one ash bed",
+   "text": "Zircon is a crystal that takes in uranium and shuts out lead as it grows. Three zircons come from one ash bed. The table gives atoms of uranium-235 that are left and of the lead-207 that it turned into, per 100 atoms of the two together. The half-life is 704 million years.",
+   "invented": true,
+   "table": {
+    "caption": "Atoms in three crystals of one ash bed (invented data for practice)",
+    "cols": [
+     "Zircon",
+     "Uranium-235 left",
+     "Lead-207 made"
+    ],
+    "rows": [
+     [
+      "1",
+      "88",
+      "12"
+     ],
+     [
+      "2",
+      "88",
+      "12"
+     ],
+     [
+      "3, cracked",
+      "94",
+      "6"
+     ]
+    ]
+   }
+  },
+  "geologic-time-dating-s3": {
+   "kind": "quantitative",
+   "title": "Pick the clock",
+   "text": "A clock has to run long enough to show a change and not so long that nothing is left to measure.",
+   "source": "Standard decay constants, rounded",
+   "table": {
+    "caption": "Three radioactive clocks",
+    "cols": [
+     "Isotope",
+     "Half-life",
+     "Found in"
+    ],
+    "rows": [
+     [
+      "Carbon-14",
+      "5,730 years",
+      "wood, charcoal, bone, shell"
+     ],
+     [
+      "Potassium-40",
+      "1,250 million years",
+      "volcanic minerals"
+     ],
+     [
+      "Uranium-235",
+      "704 million years",
+      "zircon crystals"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-geologic-time-dating-1",
+   "unit": "macroevolution",
+   "topic": "geologic-time-dating",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What can you say about the age of the trilobite without any assumption about how fast the mud settled?",
+   "stimulus": "geologic-time-dating-s1",
+   "options": [
+    "It lies between about 454 and 452 million years",
+    "It is about the same age as the lower ash bed",
+    "It is older than both of the ash beds in the cliff",
+    "It has no age until its own shell has been dated"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Date the ash and bracket the fossil.",
+    "options": [
+     "Right: it is younger than the ash below and older than the ash above.",
+     "It is closer in height, but it was buried later.",
+     "The lower ash was there before the mud on top of it.",
+     "Dates above and below bracket it."
+    ]
+   }
+  },
+  {
+   "id": "evo-geologic-time-dating-2",
+   "unit": "macroevolution",
+   "topic": "geologic-time-dating",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Assume that mud settled at a steady rate. Estimate the age of the trilobite in million years.",
+   "stimulus": "geologic-time-dating-s1",
+   "why": {
+    "correct": "The beds are 2.4 million years apart. $454.2 - \\frac{9}{24} \\times 2.4 = 453.3$ million years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      454.2,
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          9,
+          24
+         ]
+        },
+        2.4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "million years",
+    "askUnit": false,
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        451.8,
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            9,
+            24
+           ]
+          },
+          2.4
+         ]
+        }
+       ]
+      },
+      "why": "That counts 9 m down from the upper bed. The height is measured from the lower bed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-geologic-time-dating-3",
+   "unit": "macroevolution",
+   "topic": "geologic-time-dating",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would weaken the estimate the most?",
+   "stimulus": "geologic-time-dating-s1",
+   "options": [
+    "A second trilobite of the same kind at 12 m",
+    "A third ash bed at 40 m that is 450 million years old",
+    "A different color of the mud in the two halves",
+    "A gap in the mudstone where layers were worn away"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The bracket needs superposition. The point estimate also takes a steady rate.",
+    "options": [
+     "That fits the picture and tells you more about how long the species lived.",
+     "It lies above the others and is younger, as expected.",
+     "Color alone says little about the speed of settling.",
+     "Right: then height is no longer a steady clock. The bracket of 454 to 452 would still hold."
+    ]
+   }
+  },
+  {
+   "id": "evo-geologic-time-dating-4",
+   "unit": "macroevolution",
+   "topic": "geologic-time-dating",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How old is zircon 1, in million years?",
+   "stimulus": "geologic-time-dating-s2",
+   "why": {
+    "correct": "$t = 704 \\times \\frac{\\ln(100/88)}{\\ln 2} = 704 \\times 0.184 = 130$ million years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "age",
+     "args": [
+      100,
+      88,
+      704
+     ]
+    },
+    "prob": false,
+    "unit": "million years",
+    "askUnit": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        704,
+        0.12
+       ]
+      },
+      "why": "Decay is not a straight line. Use logarithms: the age is 704 × ln(100/88) / ln 2."
+     },
+     {
+      "from": {
+       "fn": "age",
+       "args": [
+        100,
+        12,
+        704
+       ]
+      },
+      "why": "12 is the daughter. Use the parent that is left, 88."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-geologic-time-dating-5",
+   "unit": "macroevolution",
+   "topic": "geologic-time-dating",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What best explains zircon 3?",
+   "stimulus": "geologic-time-dating-s2",
+   "options": [
+    "It grew long after the other two crystals in the same ash",
+    "Lead escaped through the cracks, so it reads too young",
+    "Uranium decays more slowly in a crystal that has cracks",
+    "It began with more uranium, so decay took longer to show"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A clock works just while the crystal is a closed system.",
+    "options": [
+     "Crystals in an ash formed before or at the eruption, and this one is cracked.",
+     "Right: less daughter looks like less time.",
+     "Decay rates do not depend on the state of the crystal.",
+     "The share that decays does not depend on the starting amount."
+    ]
+   }
+  },
+  {
+   "id": "evo-geologic-time-dating-6",
+   "unit": "macroevolution",
+   "topic": "geologic-time-dating",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 3,
+   "q": "Uranium-238 decays to lead-206 with another half-life. Why do laboratories measure both pairs in each crystal?",
+   "stimulus": "geologic-time-dating-s2",
+   "options": [
+    "Two clocks that agree show that nothing leaked",
+    "The mean of the two clocks is close to the true age",
+    "One of the two clocks works just in older rocks",
+    "Two clocks double the amount of uranium in the crystal"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Zircon carries its own cross-check. This is why it is a favorite.",
+    "options": [
+     "Right: a leak shifts the two ages by different amounts, so they stop agreeing.",
+     "If lead was lost, both are too young, and so is the mean.",
+     "Both can be used for an ash of this age.",
+     "Measuring adds nothing to the crystal."
+    ]
+   }
+  },
+  {
+   "id": "evo-geologic-time-dating-7",
+   "unit": "macroevolution",
+   "topic": "geologic-time-dating",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Charcoal from a hearth is thought to be about 12,000 years old. Which clock fits?",
+   "stimulus": "geologic-time-dating-s3",
+   "options": [
+    "Uranium-235 in the charcoal",
+    "Potassium-40 in the stones of the hearth",
+    "Carbon-14 in the charcoal",
+    "Any of the three would do about equally well"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ask two things: does the material hold the isotope, and is the age within a few half-lives?",
+    "options": [
+     "Wood holds next to no uranium, and hardly any would have decayed.",
+     "That dates when the stones cooled from lava, not when the fire burned.",
+     "Right: about two half-lives, so roughly a quarter is left.",
+     "They differ in time range and in the material."
+    ]
+   }
+  },
+  {
+   "id": "evo-geologic-time-dating-8",
+   "unit": "macroevolution",
+   "topic": "geologic-time-dating",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the carbon-14 is left after 10 half-lives, or 57,300 years?",
+   "stimulus": "geologic-time-dating-s3",
+   "why": {
+    "correct": "$0.5^{10} = 0.00098$, which is 0.098%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "pow",
+       "args": [
+        0.5,
+        10
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          1,
+          20
+         ]
+        }
+       ]
+      },
+      "why": "Halving ten times is a power, not a division by 20."
+     },
+     {
+      "value": 0,
+      "why": "A little is always left. It halves each time."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-geologic-time-dating-9",
+   "unit": "macroevolution",
+   "topic": "geologic-time-dating",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A lab dates a dinosaur bone with carbon-14 and reports 38,000 years. What is the best explanation?",
+   "stimulus": "geologic-time-dating-s3",
+   "options": [
+    "The dinosaur lived 38,000 years ago in a refuge",
+    "A trace of modern carbon got into the bone",
+    "Carbon-14 decayed more slowly in the distant past",
+    "The bone has more carbon than most bones have"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Outside its range a clock reports noise.",
+    "options": [
+     "Rocks with dinosaur bones are dated many times over to more than 66 million years.",
+     "Right: after 66 million years no original carbon-14 is left. A little fresh carbon gives a false young age.",
+     "Decay rates have been checked against tree rings and other clocks.",
+     "The amount of carbon does not set the age. The share of carbon-14 does."
+    ]
+   }
+  },
+  {
+   "id": "evo-geologic-time-dating-10",
+   "unit": "macroevolution",
+   "topic": "geologic-time-dating",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a half-life?",
+   "options": [
+    "Half of the time in which a whole sample has decayed",
+    "The time in which one atom splits into two halves",
+    "Half of the age of the rock that holds the isotope",
+    "The time in which half of the atoms of an isotope decay"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "100, 50, 25, 12.5: equal times, shrinking steps.",
+    "options": [
+     "A sample never runs out on schedule. Each half-life leaves half.",
+     "It describes a large number of atoms, not one.",
+     "It is a constant of the isotope, whatever the age of the rock.",
+     "Right: the next half-life takes half of the rest."
+    ]
+   }
+  },
+  {
+   "id": "evo-geologic-time-dating-11",
+   "unit": "macroevolution",
+   "topic": "geologic-time-dating",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the uranium-235 that was in Earth when it formed, 4,567 million years ago, is still there? Use a half-life of 704 million years.",
+   "why": {
+    "correct": "$\\frac{4567}{704} = 6.49$ half-lives. $0.5^{6.49} = 0.011$, or 1.1%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "decay",
+       "args": [
+        1,
+        704,
+        4567
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          704,
+          4567
+         ]
+        }
+       ]
+      },
+      "why": "That divides the times. The share left is 0.5 to the power of the number of half-lives."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-geologic-time-dating-12",
+   "unit": "macroevolution",
+   "topic": "geologic-time-dating",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A sandstone holds zircon grains of 310, 540 and 1,100 million years. An ash bed above it is 290 million years old. When was the sand laid down?",
+   "options": [
+    "Between 1,100 and 310 million years ago",
+    "About 650 million years ago, the mean of the grains",
+    "Between 310 and 290 million years ago",
+    "Less than 290 million years ago, after the ash fell"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Grains give an oldest possible age. A bed on top gives a youngest one.",
+    "options": [
+     "That is when the grains formed in other rocks. They were washed together later.",
+     "Grains from different mountains have no useful mean.",
+     "Right: the sand cannot be older than its youngest grain or younger than the ash on top.",
+     "The sand lies below the ash, so it is older."
+    ]
+   }
+  },
+  {
+   "id": "evo-geologic-time-dating-13",
+   "unit": "macroevolution",
+   "topic": "geologic-time-dating",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The share of carbon-14 in the air has varied a little over time. How do scientists correct for that?",
+   "options": [
+    "They date tree rings of known age and draw a correction curve",
+    "They use a longer half-life for samples from cold periods",
+    "They average the dates of bones from different continents",
+    "They date samples just from years when the air was the same"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A second, independent clock checks the first.",
+    "options": [
+     "Right: counting rings gives the true year, and carbon-14 in the same ring shows how far off the simple formula is.",
+     "The half-life is constant. The starting share is what varied.",
+     "An average of uncorrected dates keeps the shared error.",
+     "You would have to know the year first."
+    ]
+   }
+  },
+  {
+   "id": "evo-geologic-time-dating-14",
+   "unit": "macroevolution",
+   "topic": "geologic-time-dating",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A wooden tool has 21% of its original carbon-14. The half-life is 5,730 years. Write the setup for its age in years, using ln. Then give the number.",
+   "why": {
+    "correct": "$t = 5730 \\times \\frac{\\ln(1/0.21)}{\\ln 2} = 12{,}900$ years. Check: two half-lives leave 25%, so a bit more than 11,460 years makes sense."
+   },
+   "setup": {
+    "answer": "5730*ln(1/0.21)/ln(2)",
+    "mistakes": [
+     {
+      "expr": "5730*(1-0.21)",
+      "why": "Decay is not a straight line. Use ln(1/0.21)/ln(2) for the number of half-lives."
+     },
+     {
+      "expr": "5730*ln(0.21)/ln(2)",
+      "why": "This gives a negative age. Divide the start by what is left: 1/0.21."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "age",
+      "args": [
+       1,
+       0.21,
+       5730
+      ]
+     },
+     "prob": false,
+     "unit": "years",
+     "tol": 120
+    }
+   }
+  },
+  {
+   "id": "evo-geologic-time-dating-15",
+   "unit": "macroevolution",
+   "topic": "geologic-time-dating",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which fossil would make the best index fossil?",
+   "options": [
+    "A snail species of one lake that lasted 1 million years",
+    "A type of shark tooth found in most oceans that lasted 90 million years",
+    "A land mammal known from a single skeleton in one cave",
+    "A plankton species of most oceans that lasted 1 million years"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Wide in space, narrow in time, and common.",
+    "options": [
+     "Short-lived, but it can match rocks just around that lake.",
+     "Widespread, but it tells you very little about when.",
+     "It is too rare to find in other rocks.",
+     "Right: it is widespread and short-lived, so it pins down a narrow slice of time."
+    ]
+   }
+  },
+  {
+   "id": "evo-geologic-time-dating-16",
+   "unit": "macroevolution",
+   "topic": "geologic-time-dating",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Earth is 4,567 million years old. Draw its history as a line 100 m long. How many millimeters does our species take, if it is 0.3 million years old?",
+   "why": {
+    "correct": "$\\frac{0.3}{4567} \\times 100{,}000$ mm $= 6.6$ mm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100000,
+      {
+       "fn": "div",
+       "args": [
+        0.3,
+        4567
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          0.3,
+          4567
+         ]
+        }
+       ]
+      },
+      "why": "That is in meters. Multiply by 1,000."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100000,
+        {
+         "fn": "div",
+         "args": [
+          3,
+          4567
+         ]
+        }
+       ]
+      },
+      "why": "Our species is 0.3 million years old, not 3 million."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-geologic-time-dating-17",
+   "unit": "macroevolution",
+   "topic": "geologic-time-dating",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about dating rocks are correct? Select all that apply.",
+   "options": [
+    "Dates mostly come from volcanic layers, not from the fossils themselves",
+    "Two methods with different half-lives that agree support each other",
+    "Sand grains in a sandstone give the date when the sand settled",
+    "Fossil ages were known in years before radioactivity was found"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Order came first, in the 1800s. Numbers came in the 1900s.",
+    "options": [
+     "Right: volcanic crystals start their clocks when they form.",
+     "Right: they would have to be wrong by the same amount for different reasons.",
+     "Not right: a grain can be far older than the layer. It gives an oldest possible age.",
+     "Not right: geologists knew the order of the periods, but not their length in years."
+    ]
+   }
+  }
+ ]
+}
