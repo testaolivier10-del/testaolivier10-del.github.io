@@ -1,0 +1,695 @@
+{
+ "stimuli": {
+  "limits-adaptation-s1": {
+   "kind": "quantitative",
+   "title": "Two tongues",
+   "text": "Two types of a bumblebee differ in tongue length, which is heritable. Long tongues reach nectar in deep flowers but take it up more slowly. Values are sugar gained in milligrams per minute.",
+   "invented": true,
+   "table": {
+    "caption": "Sugar gained by two types of bee (invented data for practice)",
+    "cols": [
+     "Flower depth (mm)",
+     "Short tongue",
+     "Long tongue"
+    ],
+    "rows": [
+     [
+      "4",
+      "6.0",
+      "4.5"
+     ],
+     [
+      "8",
+      "3.0",
+      "4.2"
+     ],
+     [
+      "12",
+      "0.5",
+      "3.6"
+     ]
+    ]
+   }
+  },
+  "limits-adaptation-s2": {
+   "kind": "text",
+   "title": "A nerve that takes the long way",
+   "source": "LevlPrep summary; giraffe length from a BBC Wildlife article, about 4.5 m",
+   "passage": "<p>In fish, a branch of the vagus nerve runs from the brain straight to the gills, passing behind a blood vessel. In mammals the same nerve goes to the voice box, and the same vessel has moved into the chest. The nerve still passes behind it. So it runs down the neck, loops under the great artery near the heart and climbs back up. In an adult giraffe the whole trip is about 4.5 m. The straight path from the brain to the voice box is short.</p>",
+   "text": "Read the passage, then answer."
+  },
+  "limits-adaptation-s3": {
+   "kind": "quantitative",
+   "title": "White hares on brown ground",
+   "text": "In one mountain range, hares turn white in autumn. The date of the change is set by day length and is heritable. Snow now comes later than it used to. A white hare on bare ground is easy to see. The study follows radio-collared hares.",
+   "invented": true,
+   "table": {
+    "caption": "Coat color and snow (invented data for practice)",
+    "cols": [
+     "Period",
+     "Mean date of the white coat",
+     "Mean date of lasting snow",
+     "Weekly survival when matched",
+     "Weekly survival when white on bare ground"
+    ],
+    "rows": [
+     [
+      "1980s",
+      "November 10",
+      "November 12",
+      "0.96",
+      "0.89"
+     ],
+     [
+      "2020s",
+      "November 8",
+      "December 6",
+      "0.96",
+      "0.89"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-limits-adaptation-1",
+   "unit": "natural-selection",
+   "topic": "limits-adaptation",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which statement describes the trade-off?",
+   "stimulus": "limits-adaptation-s1",
+   "options": [
+    "Long tongues win on deep flowers and lose on shallow",
+    "Long tongues gain more sugar whatever the depth",
+    "Short tongues gain more sugar whatever the depth",
+    "Both types gain the same once the depths are averaged"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In a trade-off, better at one thing means worse at another.",
+    "options": [
+     "Right: neither type is best at both.",
+     "On 4 mm flowers the short tongue gains more.",
+     "On 8 and 12 mm flowers the long tongue gains more.",
+     "The means are 3.2 and 4.1. A trade-off is about which one wins where."
+    ]
+   }
+  },
+  {
+   "id": "evo-limits-adaptation-2",
+   "unit": "natural-selection",
+   "topic": "limits-adaptation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A meadow has 70% flowers of 4 mm and 30% flowers of 12 mm, visited in that proportion of time. How many mg per minute does the short-tongued type gain on average?",
+   "stimulus": "limits-adaptation-s1",
+   "why": {
+    "correct": "$0.70 \\times 6.0 + 0.30 \\times 0.5 = 4.35$. The long tongue gains $0.70 \\times 4.5 + 0.30 \\times 3.6 = 4.23$, so the short tongue is slightly ahead."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.7,
+        6.0
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.3,
+        0.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mg/min",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 3.25,
+      "why": "That is the plain average. Weight each flower by its share of the time."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-limits-adaptation-3",
+   "unit": "natural-selection",
+   "topic": "limits-adaptation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What percent of the time must go to 12 mm flowers for the two types to gain the same? The rest goes to 4 mm flowers.",
+   "stimulus": "limits-adaptation-s1",
+   "why": {
+    "correct": "Let <i>x</i> be the share of 12 mm flowers. The short tongue is ahead by 1.5 on shallow flowers and behind by 3.1 on deep ones: $1.5(1 - x) = 3.1x$, so $x = \\frac{1.5}{4.6} = 33\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        1.5,
+        {
+         "fn": "add",
+         "args": [
+          1.5,
+          3.1
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "The gains are not equal. The long tongue wins by more on deep flowers than it loses on shallow ones."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          1.5,
+          3.1
+         ]
+        }
+       ]
+      },
+      "why": "Divide by the sum of the two differences, 1.5 + 3.1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-limits-adaptation-4",
+   "unit": "natural-selection",
+   "topic": "limits-adaptation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why has no bee evolved that is best on both kinds of flower?",
+   "stimulus": "limits-adaptation-s1",
+   "options": [
+    "Bees have not had enough time to reach perfection",
+    "Bees choose the flowers that suit their tongues",
+    "A tongue that reaches deep is slower to fill",
+    "Tongue length is not passed on from queens to workers"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Trade-offs set a ceiling that time does not lift.",
+    "options": [
+     "More time does not remove a conflict between two uses of one organ.",
+     "They may, but that does not make one tongue best at both.",
+     "Right: the same length that helps in one flower costs time in the other. No mutation of length can fix both.",
+     "The text says that it is heritable."
+    ]
+   }
+  },
+  {
+   "id": "evo-limits-adaptation-5",
+   "unit": "natural-selection",
+   "topic": "limits-adaptation",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What best explains the detour?",
+   "stimulus": "limits-adaptation-s2",
+   "options": [
+    "The loop protects the nerve from injury, so selection favored it",
+    "Small changes stretched the nerve and none rerouted it",
+    "The nerve is vestigial in mammals and has no work left to do",
+    "Giraffes need a long nerve to control their very long necks"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Evolution works like a tinkerer who cannot stop the engine.",
+    "options": [
+     "Nothing in the passage points to a benefit, and the path matches the old fish layout.",
+     "Right: as necks grew and the vessel moved down, a slightly longer loop always worked. Moving it across the artery would have meant cutting it.",
+     "It moves muscles of the voice box.",
+     "Humans have the same loop in a short neck."
+    ]
+   }
+  },
+  {
+   "id": "evo-limits-adaptation-6",
+   "unit": "natural-selection",
+   "topic": "limits-adaptation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Signals in this nerve travel at about 60 m/s. How long does a signal take over 4.5 m, in milliseconds?",
+   "stimulus": "limits-adaptation-s2",
+   "why": {
+    "correct": "$\\frac{4.5}{60} = 0.075$ s, which is 75 ms."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      {
+       "fn": "div",
+       "args": [
+        4.5,
+        60
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "ms",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000,
+        {
+         "fn": "div",
+         "args": [
+          60,
+          4.5
+         ]
+        }
+       ]
+      },
+      "why": "Upside down: time is distance divided by speed."
+     },
+     {
+      "value": 0.075,
+      "why": "That is in seconds. Multiply by 1000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-limits-adaptation-7",
+   "unit": "natural-selection",
+   "topic": "limits-adaptation",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which other feature is best explained in the same way?",
+   "stimulus": "limits-adaptation-s2",
+   "options": [
+    "In the Arctic, foxes grow white fur in winter and brown fur in summer",
+    "In dim caves, fish lose the pigment in their skin over many generations",
+    "In rich soil, plants of one species grow taller than in poor soil",
+    "In your eye, nerve fibers run in front of the light sensors"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Look for a layout that no engineer would choose and that relatives share.",
+    "options": [
+     "That is an adaptation to a changing background.",
+     "Loss of a trait with no use is not a leftover layout.",
+     "That is an effect of the surroundings.",
+     "Right: the vertebrate eye grows from an outfold of the brain, and that layout was set early. The octopus eye has it the other way around."
+    ]
+   }
+  },
+  {
+   "id": "evo-limits-adaptation-8",
+   "unit": "natural-selection",
+   "topic": "limits-adaptation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many days, on average, was a hare white before the snow came in the 2020s?",
+   "stimulus": "limits-adaptation-s3",
+   "why": {
+    "correct": "From November 8 to November 30 is 22 days, and 6 more days make 28."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      22,
+      6
+     ]
+    },
+    "prob": false,
+    "unit": "days",
+    "askUnit": false,
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is the gap in the 1980s. Use the row for the 2020s."
+     },
+     {
+      "value": 30,
+      "why": "November has 30 days, and the coat turned on the 8th: 22 + 6 = 28."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-limits-adaptation-9",
+   "unit": "natural-selection",
+   "topic": "limits-adaptation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the chance of surviving four weeks white on bare ground, as a percent of the chance for four matched weeks?",
+   "stimulus": "limits-adaptation-s3",
+   "why": {
+    "correct": "$\\frac{0.89^4}{0.96^4} = \\frac{0.627}{0.849} = 74\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "pow",
+         "args": [
+          0.89,
+          4
+         ]
+        },
+        {
+         "fn": "pow",
+         "args": [
+          0.96,
+          4
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          0.89,
+          0.96
+         ]
+        }
+       ]
+      },
+      "why": "That is for one week. Survival multiplies over the weeks."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "pow",
+         "args": [
+          0.89,
+          4
+         ]
+        }
+       ]
+      },
+      "why": "That is the chance itself. Divide it by the chance for matched hares."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-limits-adaptation-10",
+   "unit": "natural-selection",
+   "topic": "limits-adaptation",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is this case an example of?",
+   "stimulus": "limits-adaptation-s3",
+   "options": [
+    "A by-product of selection",
+    "A historical constraint on fur color",
+    "Evolutionary mismatch",
+    "A trade-off between running and hiding"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A trait can be well shaped by the past and badly timed for the present.",
+    "options": [
+     "White winter fur was favored for hiding on snow.",
+     "Hares can be brown or white. The trouble is the date.",
+     "Right: the date worked for the snow of the past, and the snow has moved.",
+     "Nothing here involves running."
+    ]
+   }
+  },
+  {
+   "id": "evo-limits-adaptation-11",
+   "unit": "natural-selection",
+   "topic": "limits-adaptation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What decides whether the population can catch up?",
+   "stimulus": "limits-adaptation-s3",
+   "options": [
+    "Whether the date of the change varies and is heritable",
+    "Whether the hares notice that the snow comes later",
+    "Whether each hare can wait for snow by staying hidden",
+    "Whether the climate stays fixed for the next million years or so"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "No variation, no response, however strong the selection.",
+    "options": [
+     "Right: selection can move the date only if some hares inherit a later one.",
+     "Noticing does not change an inherited date.",
+     "That may help one hare. It does not change the next generation.",
+     "Evolution does not wait for that. Steady change makes it harder to catch up."
+    ]
+   }
+  },
+  {
+   "id": "evo-limits-adaptation-12",
+   "unit": "natural-selection",
+   "topic": "limits-adaptation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a trade-off?",
+   "options": [
+    "A trait that has lost the function it had in ancestors",
+    "A trait that has been taken over for a new function",
+    "A gain in one function that brings gains in others",
+    "A gain in one function that brings a loss in another"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "You cannot spend the same energy twice.",
+    "options": [
+     "That is a vestigial structure.",
+     "That is an exaptation.",
+     "That happens, and it is the opposite of a trade-off.",
+     "Right: time, material and body parts can be spent once."
+    ]
+   }
+  },
+  {
+   "id": "evo-limits-adaptation-13",
+   "unit": "natural-selection",
+   "topic": "limits-adaptation",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A moss lives next to a copper mine. Other plants there have evolved copper tolerance within decades. The moss has not, although copper kills most of it. What is the likeliest reason?",
+   "options": [
+    "Selection for tolerance is too weak in the moss to matter",
+    "No heritable variant for tolerance has been present",
+    "The moss does not need tolerance as much as the others",
+    "The moss is too simple a plant to evolve new traits"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Which species adapt and which die out can hang on which mutations happen to exist.",
+    "options": [
+     "Copper kills most of it. Selection could hardly be stronger.",
+     "Right: strong selection can do nothing without the raw material.",
+     "Need has no effect, and the moss is dying.",
+     "Simple organisms evolve quickly in many cases."
+    ]
+   }
+  },
+  {
+   "id": "evo-limits-adaptation-14",
+   "unit": "natural-selection",
+   "topic": "limits-adaptation",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which are reasons why organisms are not perfect? Select all that apply.",
+   "options": [
+    "Selection modifies what is there by steps that each have to work",
+    "Selection picks the best design that could exist",
+    "Surroundings can change faster than a population does",
+    "Evolution stops once a species is well suited to its place"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Trade-offs, history, missing variation, chance and time lags all limit the result.",
+    "options": [
+     "Right: this is historical constraint.",
+     "Not right: it picks the best of the variants that are present.",
+     "Right: this gives a mismatch.",
+     "Not right: mutation and change in the surroundings go on."
+    ]
+   }
+  },
+  {
+   "id": "evo-limits-adaptation-15",
+   "unit": "natural-selection",
+   "topic": "limits-adaptation",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Physics sets limits too. Why is there no insect the size of a horse with the build of an ant?",
+   "options": [
+    "Weight rises faster than the strength of legs",
+    "Insects have not lived long enough to become that large",
+    "Horses would compete with it for grass and win",
+    "Mutations for large size do not happen in insects"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Double the length: strength goes up 4 times and weight 8 times.",
+    "options": [
+     "Right: weight goes with volume and strength with the cross-section of the leg.",
+     "They have been around for over 400 million years.",
+     "The build would fail before any competition started.",
+     "Size varies a great deal among insects."
+    ]
+   }
+  },
+  {
+   "id": "evo-limits-adaptation-16",
+   "unit": "natural-selection",
+   "topic": "limits-adaptation",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "An animal is scaled up to 5 times its length with the same shape. Weight goes with the cube of length and leg strength with the square. Write the setup for how many times larger the load on each unit of leg cross-section becomes. Then give the number.",
+   "why": {
+    "correct": "$\\frac{5^3}{5^2} = \\frac{125}{25} = 5$ times the load."
+   },
+   "setup": {
+    "answer": "5^3 / 5^2",
+    "mistakes": [
+     {
+      "expr": "5^2 / 5^3",
+      "why": "Upside down: the load is weight divided by cross-section."
+     },
+     {
+      "expr": "5^3",
+      "why": "That is the weight. Divide it by the gain in cross-section."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "pow",
+        "args": [
+         5,
+         3
+        ]
+       },
+       {
+        "fn": "pow",
+        "args": [
+         5,
+         2
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.05
+    }
+   }
+  },
+  {
+   "id": "evo-limits-adaptation-17",
+   "unit": "natural-selection",
+   "topic": "limits-adaptation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A lake fish spreads its eggs over open gravel. A new predator that eats eggs arrives, and all known members of the species spawn in the open. A related species in another lake hides its eggs. What can selection do for the first species in the next few generations?",
+   "options": [
+    "Bring in the hiding behavior, since it would help so much",
+    "Copy the alleles of the related species across the land",
+    "Favor any heritable differences in where or when eggs are laid",
+    "Slow down the predator until the fish have caught up"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Selection starts from the variants at hand.",
+    "options": [
+     "Being helpful does not make a variant appear.",
+     "The lakes are separate, so the alleles cannot spread that way.",
+     "Right: it can use what is there, such as fish that spawn in deeper water or at night.",
+     "Selection on the fish does nothing on behalf of the fish as a group."
+    ]
+   }
+  }
+ ]
+}
