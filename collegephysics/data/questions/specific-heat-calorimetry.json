@@ -547,7 +547,7 @@
         2
        ]
       },
-      "why": "The average works just if both parts have the same mc."
+      "why": "The average works only if both parts have the same mc."
      },
      {
       "from": {
@@ -818,9 +818,9 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "A waterfall is 90.0 m high. If all of the potential energy ends up as thermal energy of the water, by how much does the water warm, in °C?",
+   "q": "The water in the pool below a waterfall is 0.150 °C warmer than the water at the top. Suppose that all of this warming comes from the fall. How high is the waterfall, in m?",
    "why": {
-    "correct": "$mgh = mc\\Delta T$, and the mass cancels: $\\Delta T = \\frac{gh}{c} = \\frac{(9.80\\text{ m/s}^2)(90.0\\text{ m})}{4186\\text{ J/(kg·°C)}} = 0.211\\text{ °C}$."
+    "correct": "$mgh = mc\\Delta T$, and the mass cancels: $h = \\frac{c\\Delta T}{g} = \\frac{(4186\\text{ J/(kg·°C)})(0.150\\text{ °C})}{9.80\\text{ m/s}^2} = 64.1\\text{ m}$. A tall fall warms the water very little."
    },
    "numeric": {
     "from": {
@@ -829,27 +829,27 @@
       {
        "fn": "mul",
        "args": [
-        9.8,
-        90.0
+        4186,
+        0.15
        ]
       },
-      4186
+      9.8
      ]
     },
     "prob": false,
-    "unit": "°C",
+    "unit": "m",
     "rel": 0.02,
     "askUnit": false,
     "mistakes": [
      {
       "from": {
-       "fn": "div",
+       "fn": "mul",
        "args": [
-        90.0,
-        4186
+        4186,
+        0.15
        ]
       },
-      "why": "Potential energy is mgh. The g is missing."
+      "why": "That is the energy in joules for each kilogram. Potential energy is mgh, so divide by g."
      }
     ]
    }

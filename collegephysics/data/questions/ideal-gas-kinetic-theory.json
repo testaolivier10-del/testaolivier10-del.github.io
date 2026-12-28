@@ -676,10 +676,10 @@
    "practice": "5",
    "level": "analyze",
    "diff": 2,
-   "q": "What percent of oxygen would a mask have to supply in the mountain town to give the sea level value of 21 kPa?",
+   "q": "At the base camp a climber breathes a mixture with 32% oxygen from a mask, at the pressure of the camp. Ordinary air at which total pressure would give the same partial pressure of oxygen, in kPa?",
    "stimulus": "ideal-gas-kinetic-theory-s3",
    "why": {
-    "correct": "The partial pressure is the fraction times the total: $\\frac{21.2\\text{ kPa}}{70\\text{ kPa}} = 0.30$, so 30% oxygen."
+    "correct": "The mask gives $0.32 \\times 53\\text{ kPa} = 17.0\\text{ kPa}$ of oxygen. Ordinary air is 21% oxygen, so its total pressure would have to be $\\frac{17.0\\text{ kPa}}{0.21} = 81\\text{ kPa}$. For oxygen, the climber is now lower than the mountain town."
    },
    "numeric": {
     "from": {
@@ -688,24 +688,28 @@
       {
        "fn": "mul",
        "args": [
-        {
-         "fn": "mul",
-         "args": [
-          100,
-          0.21
-         ]
-        },
-        101
+        0.32,
+        53
        ]
       },
-      70
+      0.21
      ]
     },
     "prob": false,
-    "unit": "%",
-    "tol": 1,
+    "unit": "kPa",
+    "tol": 1.7,
     "askUnit": false,
     "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.32,
+        53
+       ]
+      },
+      "why": "That is the partial pressure of oxygen. Divide by the share of oxygen in ordinary air."
+     },
      {
       "from": {
        "fn": "div",
@@ -713,14 +717,14 @@
         {
          "fn": "mul",
          "args": [
-          21,
-          70
+          0.21,
+          53
          ]
         },
-        101
+        0.32
        ]
       },
-      "why": "A lower total pressure calls for a larger share of oxygen, not a smaller one."
+      "why": "More oxygen in the mix is like a higher air pressure, not a lower one. Turn the ratio over."
      }
     ]
    }
@@ -871,9 +875,9 @@
    "practice": "4",
    "level": "analyze",
    "diff": 2,
-   "q": "A good laboratory pump lowers the pressure in a chamber to 1.0 × 10<sup>−6</sup> Pa at 295 K. How many molecules are left in each cubic centimeter? You may type it as 2.0e8. Use k = 1.38 × 10<sup>−23</sup> J/K.",
+   "q": "A steel chamber of 40.0 L must hold no more than 5.0 × 10<sup>12</sup> gas molecules at 295 K. To what pressure does a pump have to lower it, in Pa? You may type it as 2.0e-7. Use k = 1.38 × 10<sup>−23</sup> J/K.",
    "why": {
-    "correct": "$N = \\frac{PV}{kT} = \\frac{(1.0 \\times 10^{-6}\\text{ Pa})(1.0 \\times 10^{-6}\\text{ m}^3)}{(1.38 \\times 10^{-23}\\text{ J/K})(295\\text{ K})} = 2.5 \\times 10^8$. Even a good vacuum is full of molecules."
+    "correct": "$P = \\frac{NkT}{V} = \\frac{(5.0 \\times 10^{12})(1.38 \\times 10^{-23}\\text{ J/K})(295\\text{ K})}{0.0400\\text{ m}^3} = 5.1 \\times 10^{-7}\\text{ Pa}$. Even this good vacuum holds more than 100 million molecules in each cubic centimeter."
    },
    "numeric": {
     "from": {
@@ -882,27 +886,7 @@
       {
        "fn": "mul",
        "args": [
-        1e-06,
-        1e-06
-       ]
-      },
-      {
-       "fn": "mul",
-       "args": [
-        1.38e-23,
-        295
-       ]
-      }
-     ]
-    },
-    "prob": false,
-    "rel": 0.03,
-    "mistakes": [
-     {
-      "from": {
-       "fn": "div",
-       "args": [
-        1e-06,
+        5000000000000.0,
         {
          "fn": "mul",
          "args": [
@@ -912,7 +896,35 @@
         }
        ]
       },
-      "why": "That is the number in a cubic meter. One cm³ is 10⁻⁶ m³."
+      0.04
+     ]
+    },
+    "prob": false,
+    "unit": "Pa",
+    "rel": 0.03,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          5000000000000.0,
+          {
+           "fn": "mul",
+           "args": [
+            1.38e-23,
+            295
+           ]
+          }
+         ]
+        },
+        40
+       ]
+      },
+      "why": "The volume must be in cubic meters: 40.0 L is 0.0400 m³."
      }
     ]
    }

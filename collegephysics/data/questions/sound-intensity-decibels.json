@@ -811,90 +811,93 @@
    "practice": "4",
    "level": "analyze",
    "diff": 2,
-   "q": "An eardrum has an area of 0.60 cm². How much energy does a 90 dB sound bring to it in one hour, in J? You may type it as 2.2e-4.",
+   "q": "The thin plate of a small microphone has an area of 0.25 cm². A steady sound brings it 1.5 × 10<sup>−8</sup> W. What is the sound level at the microphone, in dB?",
    "why": {
-    "correct": "90 dB is $I = 1.0 \\times 10^{-3}\\text{ W/m}^2$. $E = IAt = (1.0 \\times 10^{-3}\\text{ W/m}^2)(6.0 \\times 10^{-5}\\text{ m}^2)(3600\\text{ s}) = 2.2 \\times 10^{-4}\\text{ J}$."
+    "correct": "Change the area first: 0.25 cm² is $2.5 \\times 10^{-5}\\text{ m}^2$. $I = \\frac{P}{A} = \\frac{1.5 \\times 10^{-8}\\text{ W}}{2.5 \\times 10^{-5}\\text{ m}^2} = 6.0 \\times 10^{-4}\\text{ W/m}^2$. $\\beta = 10\\log\\left(\\frac{6.0 \\times 10^{-4}}{10^{-12}}\\right) = 87.8\\text{ dB}$."
    },
    "numeric": {
     "from": {
      "fn": "mul",
      "args": [
+      10,
       {
-       "fn": "mul",
+       "fn": "log10",
        "args": [
         {
-         "fn": "mul",
+         "fn": "div",
          "args": [
-          1e-12,
           {
-           "fn": "pow",
+           "fn": "div",
            "args": [
-            10,
-            9
+            1.5e-08,
+            2.5e-05
            ]
-          }
+          },
+          1e-12
          ]
-        },
-        6e-05
+        }
        ]
-      },
-      3600
+      }
      ]
     },
     "prob": false,
-    "unit": "J",
-    "rel": 0.03,
+    "unit": "dB",
+    "tol": 0.5,
     "askUnit": false,
     "mistakes": [
      {
       "from": {
        "fn": "mul",
        "args": [
+        10,
         {
-         "fn": "mul",
+         "fn": "log10",
          "args": [
           {
-           "fn": "mul",
+           "fn": "div",
            "args": [
-            1e-12,
             {
-             "fn": "pow",
+             "fn": "div",
              "args": [
-              10,
-              9
+              1.5e-08,
+              0.25
              ]
-            }
+            },
+            1e-12
            ]
-          },
-          0.6
+          }
          ]
-        },
-        3600
+        }
        ]
       },
-      "why": "Change cm² to m²: 0.60 cm² is 6.0 × 10⁻⁵ m²."
+      "why": "Change cm² to m²: 0.25 cm² is 2.5 × 10⁻⁵ m²."
      },
      {
       "from": {
        "fn": "mul",
        "args": [
+        10,
         {
-         "fn": "mul",
+         "fn": "log10",
          "args": [
-          1e-12,
           {
-           "fn": "pow",
+           "fn": "div",
            "args": [
-            10,
-            9
+            {
+             "fn": "mul",
+             "args": [
+              1.5e-08,
+              1
+             ]
+            },
+            1e-12
            ]
           }
          ]
-        },
-        6e-05
+        }
        ]
       },
-      "why": "That is the power in watts. Multiply by the time in seconds."
+      "why": "That puts the power into the logarithm. Divide it by the area to get the intensity first."
      }
     ]
    }
@@ -996,7 +999,7 @@
    "practice": "6",
    "level": "analyze",
    "diff": 3,
-   "q": "A worker may spend 8 hours a day at 85 dB. Each further 3 dB cuts the safe time in half. What is the safe time at 94 dB?",
+   "q": "NIOSH, a US health agency, advises that a worker spend at most 8 hours a day at 85 dB. Each further 3 dB cuts the advised time in half. What is the advised limit at 94 dB?",
    "options": [
     "2 hours",
     "1 hour",
