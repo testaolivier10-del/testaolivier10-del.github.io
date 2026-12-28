@@ -112,3 +112,18 @@ class Draw:
     def curve(d, px, py, f, a, b, c=VEL, w=3, n=60, dash=None): d.poly([(px(a + (b - a) * i / n), py(f(a + (b - a) * i / n))) for i in range(n + 1)], c, w, dash=dash)
 def terms(topic, rows): concepts('collegephysics', topic, [(r + ([], []))[:4] if len(r) == 2 else (r + ([],))[:4] for r in rows])
 def look(*figs): png('collegephysics', *figs)
+def frq(fid, title, chapters, topics, practices, stim, parts):
+    """A written problem. stim = dict(title, text, table=(cols, rows) or None, figure=None); parts: (prompt, [(point, [also accept]), ...], sample, check);
+    check = None or (expression, options, [(slip, why)]). One point a rubric line."""
+    s = dict(kind='quantitative', title=stim['title'], invented=True, text=stim['text'])
+    if stim.get('table'): s['table'] = dict(caption=stim['title'] + ' (invented data for practice)', cols=stim['table'][0], rows=stim['table'][1])
+    if stim.get('figure'): s['figure'] = stim['figure']; s['kind'] = 'quantitative' if stim.get('table') else 'visual'
+    out = []
+    for n, (q, rub, sample, chk) in enumerate(parts):
+        o = dict(label='abcdefgh'[n], points=len(rub), prompt=q, rubric=[dict(point=p, accept=a) for p, a in rub], sample=sample)
+        if chk:
+            x, opt, slips = chk; opt = loose(x, dict(opt)); opt.get('unit') and opt.setdefault('askUnit', False)
+            o['check'] = dict(type='numeric', numeric={'from': E(x), 'prob': False, **opt, 'mistakes': [({'from': E(a)} if isinstance(a, str) else {'value': a}) | {'why': w} for a, w in slips]}); print(o['label'], f'{value(x):.4g}', '|', sample[-120:])
+        out.append(o)
+    os.makedirs('collegephysics/data/frq', exist_ok=True); pts = sum(p['points'] for p in out)
+    open(f'collegephysics/data/frq/{fid}.json', 'w').write(json.dumps(dict(id=fid, type='problem', points=pts, title=title, units=chapters, topics=topics, practices=[str(p) for p in practices], stimulus=s, parts=out), ensure_ascii=False, indent=1) + '\n'); print(fid, pts, 'points')

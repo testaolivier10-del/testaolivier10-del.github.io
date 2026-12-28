@@ -1,0 +1,71 @@
+{
+ "topic": "vector-addition",
+ "hook": "Walk 3 km and then 4 km. How far are you from where you began? The answer can be anything from 1 km to 7 km. It all depends on which way you turned in between.",
+ "prereq": [
+  {
+   "q": "A vector points left and up. What are the signs of its components?",
+   "options": [
+    "<i>x</i> negative, <i>y</i> positive",
+    "<i>x</i> positive, <i>y</i> negative",
+    "both negative"
+   ],
+   "correct": 0,
+   "why": "Left is −<i>x</i> and up is +<i>y</i>.",
+   "review": "vectors-components"
+  },
+  {
+   "q": "A vector 10 m long points 30° above +<i>x</i>. Which is its <i>y</i> component?",
+   "options": [
+    "10 m × sin 30°",
+    "10 m × cos 30°",
+    "10 m × tan 30°"
+   ],
+   "correct": 0,
+   "why": "The <i>y</i> side is opposite the angle, so it takes the sine.",
+   "review": "vectors-components"
+  }
+ ],
+ "figure": {
+  "figure": "vector-addition-tip-to-tail",
+  "caption": "The horizontal parts add up, and so do the vertical parts."
+ },
+ "chain": [
+  {
+   "cause": "The second arrow starts where the first one ends",
+   "effect": "the sum runs from the first tail to the last tip"
+  },
+  {
+   "cause": "Each arrow is split into <i>x</i> and <i>y</i> parts",
+   "effect": "all the parts along one axis can be added like plain signed numbers"
+  },
+  {
+   "cause": "You have the two totals",
+   "effect": "the Pythagorean theorem gives the length and the arctangent gives the angle"
+  },
+  {
+   "cause": "Subtracting <b>q</b> means adding its opposite",
+   "effect": "you change the sign of both its components"
+  }
+ ],
+ "ideas": [
+  "Add <i>x</i> with <i>x</i> and <i>y</i> with <i>y</i>. Never add two magnitudes unless the arrows point the same way.",
+  "The length of a sum lies between the difference and the sum of the two lengths.",
+  "The order does not matter for a sum. It does for a difference.",
+  "\"From here to there\" is there minus here."
+ ],
+ "misconception": {
+  "wrong": "A vector 5 m long plus a vector 8 m long gives a vector 13 m long.",
+  "right": "That is true for one case, two arrows in the same direction. The length can be anything from 3 m to 13 m."
+ },
+ "check": [
+  "cph-vector-addition-1",
+  "cph-vector-addition-2",
+  "cph-vector-addition-3",
+  "cph-vector-addition-5",
+  "cph-vector-addition-6",
+  "cph-vector-addition-7",
+  "cph-vector-addition-13",
+  "cph-vector-addition-16"
+ ],
+ "summary": "To add vectors, split each one into components, add the components with their signs, and rebuild one arrow from the totals. On paper, draw the arrows tip to tail. To subtract a vector, add its opposite. Then compare the result with a sketch."
+}
