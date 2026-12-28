@@ -1,0 +1,878 @@
+{
+ "stimuli": {
+  "single-slit-resolution-s1": {
+   "kind": "quantitative",
+   "title": "How thin is a fiber?",
+   "text": "A thin fiber in a laser beam makes the same dark places on a screen as a slit of the same width. A textile lab uses green light of 532 nm and a screen 0.800 m behind the fiber.",
+   "invented": true,
+   "table": {
+    "caption": "Measured on the screen (invented data for practice)",
+    "cols": [
+     "Fiber",
+     "Distance from the center to the first dark place (mm)"
+    ],
+    "rows": [
+     [
+      "Silk",
+      "35.5"
+     ],
+     [
+      "Cotton",
+      "28.4"
+     ],
+     [
+      "Unknown",
+      "18.9"
+     ]
+    ]
+   }
+  },
+  "single-slit-resolution-s2": {
+   "kind": "quantitative",
+   "title": "What can they tell apart?",
+   "text": "Two points can just be told apart when the angle between them is 1.22 λ/<i>D</i>, where <i>D</i> is the width of the round opening.",
+   "invented": true,
+   "table": {
+    "caption": "Three openings (invented data for practice)",
+    "cols": [
+     "Instrument",
+     "Opening <i>D</i>",
+     "Wavelength"
+    ],
+    "rows": [
+     [
+      "Eye in daylight",
+      "3.0 mm",
+      "550 nm"
+     ],
+     [
+      "Hubble Space Telescope",
+      "2.4 m",
+      "500 nm"
+     ],
+     [
+      "Radio dish",
+      "100 m",
+      "0.21 m"
+     ]
+    ]
+   }
+  },
+  "single-slit-resolution-s3": {
+   "kind": "quantitative",
+   "title": "Detail in a light microscope",
+   "text": "For a microscope the smallest distance between two points that can be told apart is about 0.61 λ/NA. Here NA is the numerical aperture printed on the objective. The light has a wavelength of 550 nm.",
+   "invented": true,
+   "table": {
+    "caption": "Three objectives (invented data for practice)",
+    "cols": [
+     "Objective",
+     "NA"
+    ],
+    "rows": [
+     [
+      "10×",
+      "0.25"
+     ],
+     [
+      "40×",
+      "0.65"
+     ],
+     [
+      "100×, used with oil",
+      "1.25"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-single-slit-resolution-1",
+   "unit": "wave-optics",
+   "topic": "single-slit-resolution",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Light passes through one slit, and the slit is then made narrower. What happens to the bright band in the middle of the screen?",
+   "options": [
+    "It gets narrower, like the slit",
+    "It keeps its width but gets dimmer",
+    "It gets wider",
+    "It splits into two bands"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Squeeze the light in one place and it spreads more farther on.",
+    "options": [
+     "That is what rays would do. A wave spreads more behind a narrower opening.",
+     "It gets dimmer, and its width changes as well.",
+     "Right: the first dark place is at sin θ = λ/<i>a</i>, and a smaller <i>a</i> gives a larger angle.",
+     "One slit gives one central band."
+    ]
+   }
+  },
+  {
+   "id": "cph-single-slit-resolution-2",
+   "unit": "wave-optics",
+   "topic": "single-slit-resolution",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the diameter of the silk fiber, in μm? The angles are small, so sin θ is close to <i>y</i>/<i>L</i>.",
+   "stimulus": "single-slit-resolution-s1",
+   "why": {
+    "correct": "$a\\sin\\theta = \\lambda$ with $\\sin\\theta = \\frac{y}{L}$: $a = \\frac{\\lambda L}{y} = \\frac{(0.532\\ \\text{μm})(800\\ \\text{mm})}{35.5\\ \\text{mm}} = 12.0\\ \\text{μm}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.532,
+        800
+       ]
+      },
+      35.5
+     ]
+    },
+    "prob": false,
+    "unit": "μm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            1.22,
+            0.532
+           ]
+          },
+          800
+         ]
+        },
+        35.5
+       ]
+      },
+      "why": "The factor 1.22 belongs to round openings. A fiber acts like a slit."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            0.532
+           ]
+          },
+          800
+         ]
+        },
+        35.5
+       ]
+      },
+      "why": "The first dark place is one wavelength of path difference from edge to edge, not two."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-single-slit-resolution-3",
+   "unit": "wave-optics",
+   "topic": "single-slit-resolution",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which fiber is the thickest?",
+   "stimulus": "single-slit-resolution-s1",
+   "options": [
+    "Silk",
+    "The unknown one",
+    "Cotton",
+    "They have the same thickness"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Wide pattern, thin fiber.",
+    "options": [
+     "Its first dark place is farthest out, so it is the thinnest.",
+     "Right: the pattern is narrowest, so the fiber is widest: 22.5 μm.",
+     "Its dark place lies between the other two.",
+     "Then the dark places would be at the same distance."
+    ]
+   }
+  },
+  {
+   "id": "cph-single-slit-resolution-4",
+   "unit": "wave-optics",
+   "topic": "single-slit-resolution",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How wide is the whole central bright band for cotton, in mm?",
+   "stimulus": "single-slit-resolution-s1",
+   "why": {
+    "correct": "The band reaches from the first dark place on one side to the first on the other: 2 × 28.4 mm = 56.8 mm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      28.4
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        28.4,
+        1
+       ]
+      },
+      "why": "That is half of the band, from the center to one dark place."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-single-slit-resolution-5",
+   "unit": "wave-optics",
+   "topic": "single-slit-resolution",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How far from the center is the second dark place for silk, in mm?",
+   "stimulus": "single-slit-resolution-s1",
+   "why": {
+    "correct": "Dark places are at $a\\sin\\theta = m\\lambda$, so the second is twice as far out: 71.0 mm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      35.5
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1.5,
+        35.5
+       ]
+      },
+      "why": "That is close to the bright band between the first two dark places."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-single-slit-resolution-6",
+   "unit": "wave-optics",
+   "topic": "single-slit-resolution",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the smallest angle for the eye, in milliradians?",
+   "stimulus": "single-slit-resolution-s2",
+   "why": {
+    "correct": "$\\theta = \\frac{1.22\\lambda}{D} = \\frac{1.22(550 \\times 10^{-9}\\ \\text{m})}{3.0 \\times 10^{-3}\\ \\text{m}} = 2.24 \\times 10^{-4}\\ \\text{rad} = 0.224\\ \\text{mrad}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1000,
+          1.22
+         ]
+        },
+        5.5e-07
+       ]
+      },
+      0.003
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1000,
+          5.5e-07
+         ]
+        },
+        0.003
+       ]
+      },
+      "why": "A round opening needs the factor 1.22."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1.22,
+          5.5e-07
+         ]
+        },
+        0.003
+       ]
+      },
+      "why": "That is in radians. Multiply by 1000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-single-slit-resolution-7",
+   "unit": "wave-optics",
+   "topic": "single-slit-resolution",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The dots of a large LED display are 4.0 mm apart. Up to what distance can the eye tell them apart at best, in m?",
+   "stimulus": "single-slit-resolution-s2",
+   "why": {
+    "correct": "$\\theta = \\frac{s}{d}$, so $d = \\frac{s}{\\theta} = \\frac{4.0 \\times 10^{-3}\\ \\text{m}}{2.24 \\times 10^{-4}} = 17.9\\ \\text{m}$. From farther away the picture looks smooth."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.004,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1.22,
+          5.5e-07
+         ]
+        },
+        0.003
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.004,
+        {
+         "fn": "div",
+         "args": [
+          5.5e-07,
+          0.003
+         ]
+        }
+       ]
+      },
+      "why": "A round opening needs the factor 1.22."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-single-slit-resolution-8",
+   "unit": "wave-optics",
+   "topic": "single-slit-resolution",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the smallest distance between two rocks on the Moon that Hubble could tell apart, in m? The Moon is 3.84 × 10<sup>8</sup> m away.",
+   "stimulus": "single-slit-resolution-s2",
+   "why": {
+    "correct": "$\\theta = \\frac{1.22(500 \\times 10^{-9}\\ \\text{m})}{2.4\\ \\text{m}} = 2.54 \\times 10^{-7}\\ \\text{rad}$. $s = d\\theta = (3.84 \\times 10^8\\ \\text{m})(2.54 \\times 10^{-7}) = 98\\ \\text{m}$. The landers left there are only a few meters wide."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          384000000.0,
+          1.22
+         ]
+        },
+        5e-07
+       ]
+      },
+      2.4
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          384000000.0,
+          5e-07
+         ]
+        },
+        2.4
+       ]
+      },
+      "why": "A round opening needs the factor 1.22."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-single-slit-resolution-9",
+   "unit": "wave-optics",
+   "topic": "single-slit-resolution",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The radio dish is 33,000 times wider than the pupil. How does its sharpness compare with that of the eye?",
+   "stimulus": "single-slit-resolution-s2",
+   "options": [
+    "It is 33,000 times sharper",
+    "It is as sharp as the eye",
+    "It is about 11 times sharper",
+    "It is about 11 times less sharp"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "What counts is λ/<i>D</i>. That is why radio astronomers combine dishes that stand far apart.",
+    "options": [
+     "That would hold for the same wavelength. Radio waves are far longer.",
+     "Its smallest angle is 2.6 mrad, against 0.22 mrad for the eye.",
+     "A larger smallest angle means less detail.",
+     "Right: 1.22(0.21)/100 = 2.6 mrad. The wavelength is 380,000 times longer."
+    ]
+   }
+  },
+  {
+   "id": "cph-single-slit-resolution-10",
+   "unit": "wave-optics",
+   "topic": "single-slit-resolution",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the smallest distance for the 40× objective, in nm?",
+   "stimulus": "single-slit-resolution-s3",
+   "why": {
+    "correct": "$d = \\frac{0.61\\lambda}{\\text{NA}} = \\frac{0.61(550\\ \\text{nm})}{0.65} = 516\\ \\text{nm}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.61,
+        550
+       ]
+      },
+      0.65
+     ]
+    },
+    "prob": false,
+    "unit": "nm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.61,
+          550
+         ]
+        },
+        0.65
+       ]
+      },
+      "why": "A larger NA shows finer detail, so it goes below the fraction bar."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1.22,
+          550
+         ]
+        },
+        0.65
+       ]
+      },
+      "why": "The factor for a microscope with its NA is 0.61."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-single-slit-resolution-11",
+   "unit": "wave-optics",
+   "topic": "single-slit-resolution",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two bacteria lie side by side, with centers 0.40 μm apart. Which objectives can show them as two?",
+   "stimulus": "single-slit-resolution-s3",
+   "options": [
+    "The 100× objective alone",
+    "The 40× and the 100× objective",
+    "The 10× objective, with a strong eyepiece",
+    "No objective in the table"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Compare the distance of the two objects with 0.61λ/NA.",
+    "options": [
+     "Right: its limit is 0.27 μm. The limits of the others are 0.52 μm and 1.3 μm.",
+     "The limit of the 40× objective is 0.52 μm, which is more than 0.40 μm.",
+     "An eyepiece enlarges the blur along with the picture.",
+     "The 100× objective reaches 0.27 μm."
+    ]
+   }
+  },
+  {
+   "id": "cph-single-slit-resolution-12",
+   "unit": "wave-optics",
+   "topic": "single-slit-resolution",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The 100× objective is now used with violet light of 405 nm. What is its smallest distance, in nm?",
+   "stimulus": "single-slit-resolution-s3",
+   "why": {
+    "correct": "$d = \\frac{0.61(405\\ \\text{nm})}{1.25} = 198\\ \\text{nm}$. With 550 nm it was 268 nm. Shorter waves show finer detail."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.61,
+        405
+       ]
+      },
+      1.25
+     ]
+    },
+    "prob": false,
+    "unit": "nm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.61,
+          550
+         ]
+        },
+        1.25
+       ]
+      },
+      "why": "That is the value for green light."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-single-slit-resolution-13",
+   "unit": "wave-optics",
+   "topic": "single-slit-resolution",
+   "type": "setup",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Light of 480 nm passes through a slit 1.60 μm wide. Write the setup for the angle from the center to the first dark place. Then give it in degrees.",
+   "why": {
+    "correct": "$a\\sin\\theta = \\lambda$, so $\\theta = \\sin^{-1}\\left(\\frac{0.480}{1.60}\\right) = 17.5°$."
+   },
+   "setup": {
+    "answer": "asin(0.480 / 1.60)",
+    "mistakes": [
+     {
+      "expr": "asin(1.22 * 0.480 / 1.60)",
+      "why": "The factor 1.22 is for round openings."
+     },
+     {
+      "expr": "asin(0.5 * 0.480 / 1.60)",
+      "why": "For one slit the first dark place is at a full wavelength from edge to edge."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "asin",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         0.48,
+         1.6
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "°",
+     "rel": 0.0292,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-single-slit-resolution-14",
+   "unit": "wave-optics",
+   "topic": "single-slit-resolution",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A laser pulse with a wavelength of 532 nm leaves a round telescope mirror 1.50 m wide and flies to the Moon, 3.84 × 10<sup>8</sup> m away. How far from the center of its spot on the Moon is the first dark ring, in m? Ignore the air.",
+   "why": {
+    "correct": "$\\theta = \\frac{1.22(532 \\times 10^{-9}\\ \\text{m})}{1.50\\ \\text{m}} = 4.33 \\times 10^{-7}\\ \\text{rad}$, and $(3.84 \\times 10^8\\ \\text{m})(4.33 \\times 10^{-7}) = 166\\ \\text{m}$. No beam stays narrow forever."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          384000000.0,
+          1.22
+         ]
+        },
+        5.32e-07
+       ]
+      },
+      1.5
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "rel": 0.0261,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          384000000.0,
+          5.32e-07
+         ]
+        },
+        1.5
+       ]
+      },
+      "why": "A round opening needs the factor 1.22."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.75,
+        1
+       ]
+      },
+      "why": "A beam spreads by diffraction. Its spot is far wider than the mirror."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-single-slit-resolution-15",
+   "unit": "wave-optics",
+   "topic": "single-slit-resolution",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two slits are 0.120 mm apart from center to center, and each is 0.040 mm wide. One bright order of the pair falls on the first dark place of the single slits and is missing. Which order <i>m</i> is it?",
+   "why": {
+    "correct": "The pair is bright at $\\sin\\theta = \\frac{m\\lambda}{d}$. Each slit is dark at $\\sin\\theta = \\frac{\\lambda}{a}$. Both hold at the same angle if $m = \\frac{d}{a} = \\frac{0.120}{0.040} = 3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.12,
+      0.04
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.04,
+        0.12
+       ]
+      },
+      "why": "Turn the fraction over. An order is a whole number."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-single-slit-resolution-16",
+   "unit": "wave-optics",
+   "topic": "single-slit-resolution",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What improves the finest detail that an instrument can show? Select all that apply.",
+   "options": [
+    "A stronger eyepiece",
+    "A wider opening for the light",
+    "Light with a shorter wavelength",
+    "Brighter light of the same color",
+    "A lens with a longer focal length and the same width"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "The limit is λ/<i>D</i>. No polishing gets around it.",
+    "options": [
+     "It makes the same blur larger.",
+     "Right: a larger <i>D</i> gives a smaller angle 1.22λ/<i>D</i>.",
+     "Right: the spots of light get smaller in proportion to λ.",
+     "It helps the eye, but the spots keep their size.",
+     "The angle depends on the width and the wavelength."
+    ]
+   }
+  },
+  {
+   "id": "cph-single-slit-resolution-17",
+   "unit": "wave-optics",
+   "topic": "single-slit-resolution",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "In bright sunlight the pupil of an eye shrinks to half its width. Think about diffraction alone. Complete the statement.",
+   "why": {
+    "correct": "In dim light the pupil is wide, but then other errors of the eye take over. About 2 to 3 mm is best."
+   },
+   "specific": {
+    "frame": "The smallest angle that the eye can tell apart ___, so the detail it can see gets ___.",
+    "slots": {
+     "a": {
+      "label": "Smallest angle",
+      "options": [
+       "doubles",
+       "is cut in half",
+       "stays the same"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "<i>D</i> is below the fraction bar, so a smaller <i>D</i> gives a larger angle.",
+       "2": "The angle 1.22λ/<i>D</i> depends on the width of the pupil."
+      }
+     },
+     "b": {
+      "label": "Detail",
+      "options": [
+       "coarser",
+       "finer"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A larger smallest angle means that points must be farther apart."
+      }
+     }
+    },
+    "model": "The smallest angle that the eye can tell apart doubles, so the detail it can see gets coarser."
+   }
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+<p>Make a small gap between two fingers, hold it close to one eye and look at a bright lamp. When the gap is almost closed, you see thin dark lines in it. No second slit is involved. One opening is enough to make a pattern. That pattern sets a limit to what every eye, camera and telescope can see.</p>
+
+<h2>One slit has its own dark places</h2>
+<p>Light of wavelength λ falls on a slit of width $a$. Think of the slit as many tiny sources side by side. Straight ahead, all of them are in step, and it is bright. Now go to the side until the path from one edge of the slit is one full wavelength longer than the path from the other edge. Compare a source at the top edge with the one in the middle: half a wavelength of difference, so they cancel. The next one down cancels with the one just below the middle, and so on. The whole upper half cancels the whole lower half. It is dark.</p>
+<p>These <b>diffraction minima</b> are at</p>
+<p>$$\text{dark:}\quad a\sin\theta = m\lambda \qquad m = 1, 2, 3, \ldots$$</p>
+<p>Look out: this equation has the form of the one for <i>bright</i> fringes of two slits. The meaning is the opposite, and $m = 0$ is missing, because the center is bright.</p>
+<figure id="fig-slit" data-fig="single-slit-pattern"><figcaption>The pattern of <b>single-slit diffraction</b>. The dim bands on the screen are drawn brighter than they are. The graph shows the true brightness.</figcaption></figure>
+<p>The bright band in the middle is the <b>central maximum</b>. On a screen at a distance $L$ its edges are at $y = \pm\frac{\lambda L}{a}$ for small angles, so it is $\frac{2\lambda L}{a}$ wide. The narrower the slit, the wider the band.</p>
+<div class="worked">
+<p><b>Worked problem: a slit made of razor blades.</b> Red light of 650 nm passes a slit onto a wall 3.00 m away. The middle band is 5.2 cm wide. How wide is the slit?</p>
+<p><b>1. First dark place.</b> Half of the band: $y = 2.6\ \text{cm} = 0.026\ \text{m}$.</p>
+<p><b>2. Angle.</b> $\sin\theta$ is close to $\frac{y}{L} = \frac{0.026}{3.00} = 0.00867$.</p>
+<p><b>3. Width.</b> $a = \frac{\lambda}{\sin\theta} = \frac{650 \times 10^{-9}\ \text{m}}{0.00867} = 7.5 \times 10^{-5}\ \text{m} = 0.075\ \text{mm}$.</p>
+<p><b>4. Compare.</b> The band is almost 700 times as wide as the slit. Rays could never explain that.</p>
+</div>
+<p>In a real two-slit experiment both patterns appear together. The fringes of the pair are bright inside the wide band of the single slit, and they fade at its edges.</p>
+
+<h2>Round openings and the Rayleigh criterion</h2>
+<p>A lens or a pupil is a round opening. Its pattern is a bright spot with faint rings around it. The first dark ring is at</p>
+<p>$$\sin\theta = \frac{1.22\,\lambda}{D}$$</p>
+<p>where $D$ is the diameter. The 1.22 comes from the round shape. So even a perfect lens turns each star into a small spot. Two stars that are too close make spots that overlap.</p>
+<figure id="fig-rayleigh" data-fig="single-slit-rayleigh"><figcaption>Two equal points seen through a round opening, computed for three angles. Dashed: each point alone. Solid: both together.</figcaption></figure>
+<p>When can you still tell that there are two? The <b>Rayleigh criterion</b> draws the line where the center of one spot falls on the first dark ring of the other. For small angles, in radians:</p>
+<p>$$\theta_{min} = \frac{1.22\,\lambda}{D}$$</p>
+<p>This is the <b>diffraction limit</b>. Better glass does not beat it. A wider opening or a shorter wavelength does.</p>
+<div class="worked">
+<p><b>Worked problem: how close must the car be?</b> The headlights of a car are 1.5 m apart. At night your pupil is 6.0 mm wide. At what distance could a perfect eye just see two lights? Use λ = 550 nm.</p>
+<p><b>1. Smallest angle.</b> $\theta_{min} = \frac{1.22(550 \times 10^{-9}\ \text{m})}{6.0 \times 10^{-3}\ \text{m}} = 1.12 \times 10^{-4}\ \text{rad}$.</p>
+<p><b>2. Distance.</b> $d = \frac{s}{\theta} = \frac{1.5\ \text{m}}{1.12 \times 10^{-4}} = 13{,}400\ \text{m}$, about 13 km.</p>
+<p><b>3. Reality.</b> Most people need the car to be much closer. With a wide pupil the lens of the eye is not perfect, and its errors blur more than diffraction does. The formula gives the best case.</p>
+</div>
+<p>In daylight, with a pupil of about 3 mm, a good eye does come close to its limit. The smallest angle is then 0.22 mrad. On the retina that is about 4 μm. The light sensitive cells in the center of the retina are 2 to 3 μm apart. Finer cells would gain nothing.</p>
+
+<h2>Microscopes</h2>
+<p>In a microscope the object is close to a wide lens, so the light comes in as a wide cone. If α is the angle from the axis to the edge of the cone, and $n$ is the index of what lies between slide and lens, then $\text{NA} = n\sin\alpha$ is the <b>numerical aperture</b>. The Rayleigh criterion becomes</p>
+<p>$$d = \frac{0.61\,\lambda}{\text{NA}}$$</p>
+<p>In air NA stays below 1. With a drop of oil between slide and lens it reaches about 1.4. Then $d$ is about 0.24 μm for green light. You see bacteria as rods, but the parts inside them blur, and most viruses are far too small. Biologists use tricks with glowing molecules to get around this limit, or they use electrons in place of light.</p>
+
+<table class="compare">
+<thead><tr><th>Pattern</th><th>Equation</th><th>What it gives</th></tr></thead>
+<tbody>
+<tr><th>two slits, grating</th><td><i>d</i> sin θ = <i>m</i>λ</td><td>bright places</td></tr>
+<tr><th>one slit</th><td><i>a</i> sin θ = <i>m</i>λ, <i>m</i> not 0</td><td>dark places</td></tr>
+<tr><th>round opening</th><td>θ = 1.22λ/<i>D</i></td><td>first dark ring, smallest angle</td></tr>
+<tr><th>microscope</th><td>0.61λ/NA</td><td>smallest distance</td></tr>
+</tbody>
+</table>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Taking $a\sin\theta = \lambda$ for a bright place.</b> For one slit it is dark there.</li>
+<li><b>Taking the first dark place as the edge-to-edge width.</b> The band has two halves.</li>
+<li><b>Putting 1.22 into a slit problem</b>, or leaving it out for a round opening.</li>
+<li><b>Reading a larger angle as better.</b> A small $\theta_{min}$ means a sharp instrument.</li>
+</ul>
