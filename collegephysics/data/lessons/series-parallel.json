@@ -1,0 +1,82 @@
+{
+ "topic": "series-parallel",
+ "hook": "On old strings of holiday lights, one dead lamp put out the whole string. In your home, one dead lamp puts out just itself. The parts can be the same. What differs is how they are joined.",
+ "prereq": [
+  {
+   "q": "What is the voltage across a 6 Ω resistor that carries 2 A?",
+   "options": [
+    "12 V",
+    "3 V",
+    "8 V"
+   ],
+   "correct": 0,
+   "why": "<i>V</i> = <i>IR</i>.",
+   "review": "resistance-ohms-law"
+  },
+  {
+   "q": "Two capacitors are joined to the same two points. What do they share?",
+   "options": [
+    "The voltage",
+    "The charge",
+    "The energy"
+   ],
+   "correct": 0,
+   "why": "Parallel parts share a voltage. That is as true for resistors.",
+   "review": "capacitor-energy"
+  },
+  {
+   "q": "Two equal pipes side by side replace one pipe. What happens to the total flow at the same pressure difference?",
+   "options": [
+    "It doubles",
+    "It is halved",
+    "It stays the same"
+   ],
+   "correct": 0,
+   "why": "Two paths carry twice as much. Parallel resistors work the same way.",
+   "review": "viscosity-poiseuille"
+  }
+ ],
+ "figure": {
+  "figure": "series-parallel-rules",
+  "caption": "Follow the current with your finger: does it have to choose?"
+ },
+ "chain": [
+  {
+   "cause": "Resistors follow one another in one path",
+   "effect": "the same current passes through each, and the voltages add"
+  },
+  {
+   "cause": "Resistors sit side by side",
+   "effect": "each has the same voltage, and the currents add"
+  },
+  {
+   "cause": "A path is added in parallel",
+   "effect": "the total resistance falls and the total current rises"
+  },
+  {
+   "cause": "A path breaks",
+   "effect": "a series circuit stops, and parallel branches go on"
+  }
+ ],
+ "ideas": [
+  "<b>Series:</b> same current, $R = R_1 + R_2$.",
+  "<b>Parallel:</b> same voltage, $\\frac{1}{R} = \\frac{1}{R_1} + \\frac{1}{R_2}$. The result is below the smallest.",
+  "For a network: reduce step by step, find the total current, then work back.",
+  "An ammeter goes in series and has a tiny resistance. A voltmeter goes in parallel and has a huge one."
+ ],
+ "misconception": {
+  "wrong": "A battery always supplies the same current.",
+  "right": "A battery supplies nearly the same <i>voltage</i>. The current depends on the resistance of the whole circuit."
+ },
+ "check": [
+  "cph-series-parallel-1",
+  "cph-series-parallel-2",
+  "cph-series-parallel-3",
+  "cph-series-parallel-4",
+  "cph-series-parallel-5",
+  "cph-series-parallel-6",
+  "cph-series-parallel-10",
+  "cph-series-parallel-14"
+ ],
+ "summary": "In series, resistors carry the same current and their resistances add. In parallel, they have the same voltage and their reciprocals add. To solve a network, shrink it to one resistor, find the total current, and then work back out. A break stops a series path and leaves parallel ones running."
+}

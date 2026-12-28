@@ -1,0 +1,61 @@
+<p>Trace a circuit with your finger, starting at the battery. If you never have to choose where to go, everything you pass is in <b>series</b>. If the path splits and joins again, the branches are in <b>parallel</b>. Almost all simple circuits are built from these two patterns.</p>
+
+<h2>Series: one path</h2>
+<p>With one path, the same current <i>I</i> passes through each resistor. The voltages add up to that of the battery: $V = IR_1 + IR_2$. A single resistor that draws the same current would need</p>
+<p>$$R = R_1 + R_2 + \ldots$$</p>
+<p>This is the <b>equivalent resistance</b>. The voltage is shared in proportion to the resistance, so the largest resistor takes the largest part.</p>
+<figure id="fig-rules" data-fig="series-parallel-rules"><figcaption>Same current on the left. Same voltage on the right.</figcaption></figure>
+
+<h2>Parallel: a choice of paths</h2>
+<p>Branches in parallel are joined to the same two points, so they have the same voltage <i>V</i>. The currents add: $I = \frac{V}{R_1} + \frac{V}{R_2}$. Divide by <i>V</i>:</p>
+<p>$$\frac{1}{R} = \frac{1}{R_1} + \frac{1}{R_2} + \ldots$$</p>
+<p>Each added branch gives the charge one more way through, so the total resistance goes <i>down</i>. It is below that of the smallest branch. For <i>N</i> equal resistors in parallel, <i>R</i> is divided by <i>N</i>.</p>
+<p>The rules look like those for capacitors with series and parallel switched. That makes sense: more ohms means less current, and more farads means more charge.</p>
+<table class="compare">
+<thead><tr><th></th><th>Series</th><th>Parallel</th></tr></thead>
+<tbody>
+<tr><th>Same for each</th><td>Current</td><td>Voltage</td></tr>
+<tr><th>Adds up</th><td>Voltage</td><td>Current</td></tr>
+<tr><th>More heat in</th><td>The larger resistor</td><td>The smaller resistor</td></tr>
+<tr><th>If one part breaks</th><td>Everything stops</td><td>The others go on</td></tr>
+<tr><th>Example</th><td>A switch and its lamp</td><td>The outlets in a home</td></tr>
+</tbody>
+</table>
+
+<h2>Solving a network</h2>
+<ol>
+<li>Find a group that is purely series or purely parallel. Replace it with one resistor.</li>
+<li>Draw the circuit again. Repeat until one resistor is left.</li>
+<li>Find the total current.</li>
+<li>Work back out. A series step passes the <i>current</i> on. A parallel step passes the <i>voltage</i> on.</li>
+</ol>
+<div class="worked">
+<p><b>Worked problem: four resistors.</b> A 24 V battery feeds a 5.0 Ω resistor in series with two branches in parallel. Branch 1 is 4.0 Ω and 8.0 Ω in series. Branch 2 is 4.0 Ω. Find the current in each branch.</p>
+<p><b>1. Branch 1.</b> $4.0 + 8.0 = 12\ \Omega$.</p>
+<p><b>2. The parallel part.</b> $\frac{1}{12} + \frac{1}{4.0} = \frac{1}{3.0}$, so 3.0 Ω.</p>
+<p><b>3. The whole circuit.</b> $5.0 + 3.0 = 8.0\ \Omega$, and $I = \frac{24\ \text{V}}{8.0\ \Omega} = 3.0\ \text{A}$.</p>
+<p><b>4. Voltage of the parallel part.</b> $(3.0\ \text{A})(3.0\ \Omega) = 9.0\ \text{V}$.</p>
+<p><b>5. Branches.</b> $I_1 = \frac{9.0\ \text{V}}{12\ \Omega} = 0.75\ \text{A}$ and $I_2 = \frac{9.0\ \text{V}}{4.0\ \Omega} = 2.25\ \text{A}$.</p>
+<p><b>6. Check.</b> $0.75 + 2.25 = 3.0\ \text{A}$, the total.</p>
+</div>
+
+<h2>What if something changes?</h2>
+<p>These questions are common, and guessing goes wrong. The battery keeps its voltage, not its current. So go in order: what happens to the total resistance, then to the total current, then to the voltage of each group.</p>
+<div class="worked">
+<p><b>Worked problem: one lamp out.</b> Lamp A is in series with lamps B and C, which are in parallel. All three have resistance <i>R</i>, taken as constant, and the battery gives <i>V</i>. Lamp C burns out. What happens to A and B?</p>
+<p><b>1. Before.</b> The total is $R + \frac{R}{2} = 1.5R$. The current in A is $\frac{V}{1.5R} = 0.67\frac{V}{R}$, and B gets half of it, $0.33\frac{V}{R}$.</p>
+<p><b>2. After.</b> A and B are in series: $2R$. Both carry $0.50\frac{V}{R}$.</p>
+<p><b>3. Compare.</b> A gets dimmer (0.67 to 0.50). B gets brighter (0.33 to 0.50).</p>
+</div>
+
+<h2>Meters and short circuits</h2>
+<p>An <b>ammeter</b> measures the current that passes through it, so it goes <i>in series</i>. It has almost no resistance, to leave the circuit as it was. A <b>voltmeter</b> compares two points, so it goes <i>in parallel</i> with a part. It has a very high resistance, so that almost no current goes through it.</p>
+<p>A <b>short circuit</b> is a path with almost no resistance across a source. The current jumps to hundreds of amps. In a home, a breaker or a fuse in series with everything opens the path.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Forgetting to turn 1/<i>R</i> over.</b></li>
+<li><b>Splitting current equally between unequal branches.</b> Use the voltage of the branch.</li>
+<li><b>Judging by the drawing.</b> Two resistors drawn side by side may still be in series. Follow the wires.</li>
+<li><b>Keeping the battery's current fixed</b> when a part is added or removed.</li>
+</ul>
