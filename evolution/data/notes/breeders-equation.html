@@ -1,0 +1,52 @@
+<p>In 1977 a drought struck Daphne Major, a small island in the Galápagos. The small, soft seeds were soon eaten. What remained were large, hard ones, and most medium ground finches starved. Peter Boag, Peter Grant and Rosemary Grant had measured the birds beforehand. Mean bill depth was 9.31 mm before the drought and 9.84 mm among the survivors. In 1978 the survivors raised young. How deep would the bills of the young be?</p>
+
+<h2>One equation, two parts</h2>
+<p>You need to know how strong selection was, and how much of a difference between parents is passed on. The first is the selection differential, $S$. The second is the narrow-sense heritability, $h^2$. Together they give the <b>response to selection</b>, $R$:</p>
+<p>$$R = h^2 S$$</p>
+<p>This is the <b>breeder's equation</b>. Farmers use it for milk and eggs. It works just as well for finches.</p>
+<figure id="fig-finch" data-fig="breeders-equation-finches"><figcaption>Means are from the study. The shapes of the curves are simplified.</figcaption></figure><div class="worked">
+<p><b>Worked problem: the finches.</b> The heritability of bill depth, from families in 1976, was 0.78. Predict the mean of the young.</p>
+<p><b>1. Selection differential.</b> $S = 9.84 - 9.31 = 0.53$ mm.</p>
+<p><b>2. Response.</b> $R = 0.78 \times 0.53 = 0.41$ mm.</p>
+<p><b>3. New mean.</b> $9.31 + 0.41 = 9.72$ mm.</p>
+<p><b>4. Compare.</b> The young measured 9.70 mm. The prediction was off by 0.02 mm.</p>
+</div>
+<p>Always add $R$ to the mean of the whole population <b>before</b> selection. The young do not start from the level of the survivors. Part of what made the survivors special was good food or lucky pairs of alleles, and that is not passed on.</p>
+
+<h2>Working backward</h2>
+<p>If you know $S$ and $R$, you can solve for $h^2$. This is the <b>realized heritability</b>. Over several generations, use totals.</p>
+<div class="worked">
+<p><b>Worked problem: two generations of mustard.</b> Plants are selected for early flowering. Generation 0 has a mean of 40.0 days, and its chosen parents 36.0. Generation 1 has a mean of 39.0, and its chosen parents 35.0. Generation 2 has a mean of 37.8. Find the realized heritability.</p>
+<p><b>1. Differentials.</b> $36.0 - 40.0 = -4.0$ and $35.0 - 39.0 = -4.0$. Sum: $-8.0$ days.</p>
+<p><b>2. Total response.</b> $37.8 - 40.0 = -2.2$ days.</p>
+<p><b>3. Divide.</b> $\frac{-2.2}{-8.0} = 0.28$.</p>
+<p><b>4. Mind the signs.</b> Both are negative, because selection was for lower values. The heritability is positive.</p>
+</div>
+<p>If one sex is selected and the other is not, average the two differentials. Choosing the best fathers alone gives half of the gain.</p>
+
+<h2>How far can it go?</h2>
+<p>The equation is made for one generation, and it holds for a few. In the long run, selection changes the very thing it feeds on. As plus alleles become common, $2p(1-p)$ falls. Drift removes alleles too. Mutation and recombination put variation back.</p>
+<p>The longest test is still running. Since 1896, corn has been selected for oil at the University of Illinois. The seeds had 47 g of oil per kg at the start. In the high line they had 161 after 65 generations and 224 after 100, far beyond any plant in the first field. That line had not slowed down. The line selected for low oil stopped changing after about 76 generations. It had met a <b>selection limit</b>: there is no less than none.</p>
+<p>Population size matters as well. Weber and Diggins (1990) selected flies for 65 generations with either 160 or 1,600 parents each time. The large lines gained 1.6 times as much, although selection was equally strict.</p>
+<table class="compare">
+<thead><tr><th>Why a response ends</th><th>What you would see</th></tr></thead>
+<tbody>
+<tr><th>Additive variance is used up</th><td>Relatives no longer resemble each other in the trait</td></tr>
+<tr><th>Natural selection pulls the other way</th><td>The mean slides back when breeding stops</td></tr>
+<tr><th>A physical limit, such as zero</th><td>Change stops at one end only</td></tr>
+<tr><th>Few parents</th><td>Separate lines stop at different levels</td></tr>
+</tbody>
+</table>
+
+<h2>In the wild</h2>
+<p>For the finches the equation worked, but years like 1977 are rare. In 1983 heavy rain brought masses of small seeds, and selection turned toward smaller bills. Over decades the mean went up and down.</p>
+<p>Many wild populations show a heritable trait under selection and still do not change as predicted. There are several reasons. Selection at one stage of life may cancel selection at another. Conditions may change and hide a genetic shift. Or selection may act on something that good conditions cause, such as fat, rather than on genes. And traits come in packages, which is the subject of topic 8.5.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Adding $R$ to the mean of the chosen parents.</b> Start from the mean of all individuals before selection.</li>
+<li><b>Using $H^2$.</b> Dominance is not passed on in a predictable way. Take $h^2$.</li>
+<li><b>Comparing each generation of parents with generation 0.</b> Each $S$ is measured within its own generation.</li>
+<li><b>Losing a minus sign.</b> Selection for lower values gives a negative $S$ and a negative $R$.</li>
+<li><b>Predicting fifty generations from one.</b> Both $h^2$ and $S$ will change on the way.</li>
+</ul>

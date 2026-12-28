@@ -1,0 +1,722 @@
+{
+ "stimuli": {
+  "breeders-equation-s1": {
+   "kind": "quantitative",
+   "title": "Finches after a drought",
+   "text": "In 1977 a drought hit the island of Daphne Major. Small seeds ran out, and large, hard ones were left. Most medium ground finches died. Bill depth had been measured on the birds before, and the survivors bred in 1978.",
+   "source": "Data of P. Boag, P. Grant and R. Grant, as tabulated by D. Stratton, University of Vermont",
+   "table": {
+    "caption": "Bill depth of the finches",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Mean bill depth before the drought (mm)",
+      "9.31"
+     ],
+     [
+      "Mean bill depth of the survivors (mm)",
+      "9.84"
+     ],
+     [
+      "Narrow-sense heritability, from families of 1976",
+      "0.78"
+     ],
+     [
+      "Mean bill depth of the offspring born in 1978 (mm)",
+      "9.70"
+     ]
+    ]
+   }
+  },
+  "breeders-equation-s2": {
+   "kind": "quantitative",
+   "title": "Heavier moths, step by step",
+   "text": "A breeder of silk moths chose the heaviest pupae as parents in each of four generations. Food and temperature were kept the same.",
+   "invented": true,
+   "table": {
+    "caption": "Pupal mass under selection (invented data for practice)",
+    "cols": [
+     "Generation",
+     "Mean of all pupae (mg)",
+     "Mean of the chosen parents (mg)"
+    ],
+    "rows": [
+     [
+      "0",
+      "200",
+      "220"
+     ],
+     [
+      "1",
+      "208",
+      "226"
+     ],
+     [
+      "2",
+      "215",
+      "233"
+     ],
+     [
+      "3",
+      "222",
+      "240"
+     ],
+     [
+      "4",
+      "229",
+      "not selected"
+     ]
+    ]
+   }
+  },
+  "breeders-equation-s3": {
+   "kind": "quantitative",
+   "title": "Many parents or few",
+   "text": "Fruit flies were selected for resistance to alcohol vapor for 65 generations. In all lines the choice was equally strict, but the number of parents per generation differed. The value is the time a fly stays on its feet.",
+   "source": "Weber and Diggins 1990, Genetics",
+   "table": {
+    "caption": "Results after 65 generations",
+    "cols": [
+     "Lines",
+     "Parents per generation",
+     "Final mean (minutes)"
+    ],
+    "rows": [
+     [
+      "Large",
+      "1,600",
+      "27.9"
+     ],
+     [
+      "Small",
+      "160",
+      "19.4"
+     ],
+     [
+      "Not selected",
+      "320",
+      "5.0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-breeders-equation-1",
+   "unit": "quantitative-traits",
+   "topic": "breeders-equation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does $R$ stand for in $R = h^2 S$?",
+   "options": [
+    "The difference between the survivors and the group before selection",
+    "The rate at which new alleles for the trait arise by mutation",
+    "The share of the population that survives and goes on to breed",
+    "The change of the mean between generations"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "$S$ is within a generation. $R$ is between generations.",
+    "options": [
+     "That is $S$, the selection differential, measured within one generation.",
+     "Mutation is not part of the equation.",
+     "That affects how large $S$ can be.",
+     "Right: offspring mean minus the mean of the parent generation before selection."
+    ]
+   }
+  },
+  {
+   "id": "evo-breeders-equation-2",
+   "unit": "quantitative-traits",
+   "topic": "breeders-equation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What was the selection differential, in mm?",
+   "stimulus": "breeders-equation-s1",
+   "why": {
+    "correct": "$S = 9.84 - 9.31 = 0.53$ mm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      9.84,
+      9.31
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.39,
+      "why": "That uses the offspring. $S$ compares the survivors with all birds before the drought."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-breeders-equation-3",
+   "unit": "quantitative-traits",
+   "topic": "breeders-equation",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What mean bill depth does the breeder's equation predict for the offspring, in mm?",
+   "stimulus": "breeders-equation-s1",
+   "why": {
+    "correct": "$R = 0.78 \\times 0.53 = 0.41$ mm. $9.31 + 0.41 = 9.72$ mm. The offspring measured 9.70 mm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      9.31,
+      {
+       "fn": "response",
+       "args": [
+        0.78,
+        0.53
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "tol": 0.012,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        9.84,
+        {
+         "fn": "mul",
+         "args": [
+          0.78,
+          0.53
+         ]
+        }
+       ]
+      },
+      "why": "Add the response to the mean before selection, not to the mean of the survivors."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.78,
+        0.53
+       ]
+      },
+      "why": "That is the response. Add it to the starting mean."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-breeders-equation-4",
+   "unit": "quantitative-traits",
+   "topic": "breeders-equation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Work backward from the result. What was the realized heritability?",
+   "stimulus": "breeders-equation-s1",
+   "why": {
+    "correct": "$\\frac{R}{S} = \\frac{9.70 - 9.31}{0.53} = \\frac{0.39}{0.53} = 0.74$. This is close to the 0.78 from families."
+   },
+   "numeric": {
+    "from": {
+     "fn": "realizedH",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        9.7,
+        9.31
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        9.84,
+        9.31
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.53,
+        0.39
+       ]
+      },
+      "why": "Divide the response by the differential, not the other way round."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-breeders-equation-5",
+   "unit": "quantitative-traits",
+   "topic": "breeders-equation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why were the offspring not as deep-billed as their parents, on average?",
+   "stimulus": "breeders-equation-s1",
+   "options": [
+    "Selection had turned around by the time the chicks were born",
+    "The survivors mated with small-billed birds from other islands",
+    "Part of what set the survivors apart was not passed on",
+    "Deep bills are recessive, so half of the chicks lacked them"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "With a heritability of 0.78, offspring keep about 78% of the gain.",
+    "options": [
+     "No later selection is needed. The gap follows from a heritability below 1.",
+     "The equation needs no such mating, and it predicted the result.",
+     "Right: some had deep bills because of good food as chicks or because of lucky pairs of alleles.",
+     "Bill depth depends on many genes with small effects."
+    ]
+   }
+  },
+  {
+   "id": "evo-breeders-equation-6",
+   "unit": "quantitative-traits",
+   "topic": "breeders-equation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What was the realized heritability in the first step, from generation 0 to 1?",
+   "stimulus": "breeders-equation-s2",
+   "why": {
+    "correct": "$S = 220 - 200 = 20$ mg and $R = 208 - 200 = 8$ mg. $\\frac{8}{20} = 0.40$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "realizedH",
+     "args": [
+      8,
+      20
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        8,
+        28
+       ]
+      },
+      "why": "$S$ compares chosen parents and all pupae of the same generation."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-breeders-equation-7",
+   "unit": "quantitative-traits",
+   "topic": "breeders-equation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the realized heritability over all four steps? Divide the total response by the sum of the selection differentials.",
+   "stimulus": "breeders-equation-s2",
+   "why": {
+    "correct": "Total response: $229 - 200 = 29$ mg. Sum of $S$: $20 + 18 + 18 + 18 = 74$ mg. $\\frac{29}{74} = 0.39$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      29,
+      {
+       "fn": "add",
+       "args": [
+        20,
+        18,
+        18,
+        18
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        29,
+        20
+       ]
+      },
+      "why": "Add up the differentials of all four generations."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        29,
+        40
+       ]
+      },
+      "why": "Compare each group of parents with its own generation, not with generation 0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-breeders-equation-8",
+   "unit": "quantitative-traits",
+   "topic": "breeders-equation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In generation 4 the breeder stops choosing and lets all moths mate at random. What will the mean do?",
+   "stimulus": "breeders-equation-s2",
+   "options": [
+    "Stay near 229 mg",
+    "Go back to 200 mg within a generation or two",
+    "Keep rising by about 7 mg per generation",
+    "Fall to 208 mg, the mean after the first step"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "If the mean does slide back, that hints at natural selection against the bred trait.",
+    "options": [
+     "Right: with no selection and no change in conditions, the allele frequencies stay where they are.",
+     "Nothing pulls it back. The alleles have become more common for good, unless heavy moths are less fit.",
+     "A response needs selection in that generation.",
+     "That mean belonged to earlier allele frequencies."
+    ]
+   }
+  },
+  {
+   "id": "evo-breeders-equation-9",
+   "unit": "quantitative-traits",
+   "topic": "breeders-equation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as large was the total response of the large lines as that of the small lines? Measure both from the lines that were not selected.",
+   "stimulus": "breeders-equation-s3",
+   "why": {
+    "correct": "Large: $27.9 - 5.0 = 22.9$ min. Small: $19.4 - 5.0 = 14.4$ min. $\\frac{22.9}{14.4} = 1.6$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        27.9,
+        5
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        19.4,
+        5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        27.9,
+        19.4
+       ]
+      },
+      "why": "Subtract the mean of the lines that were not selected first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-breeders-equation-10",
+   "unit": "quantitative-traits",
+   "topic": "breeders-equation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Selection was equally strict. Why did large lines go further?",
+   "stimulus": "breeders-equation-s3",
+   "options": [
+    "Flies in large lines were given more alcohol than those in small lines",
+    "The heritability of a trait equals the number of parents used",
+    "Selection is stronger in large lines, since more flies are thrown away",
+    "Fewer helpful alleles were lost by drift, and more new ones arose"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A response over many generations needs a supply of variation. Drift drains it.",
+    "options": [
+     "All lines were tested in the same way.",
+     "Heritability is a share of variance. Size matters through the loss of alleles.",
+     "The share that was chosen, and so the strictness, was the same.",
+     "Right: both the first stock of alleles and the supply of mutations are larger with 1,600 parents."
+    ]
+   }
+  },
+  {
+   "id": "evo-breeders-equation-11",
+   "unit": "quantitative-traits",
+   "topic": "breeders-equation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Would you expect the same large gap between the lines after just two generations?",
+   "stimulus": "breeders-equation-s3",
+   "options": [
+    "Yes, since the number of parents acts from the start",
+    "No, both would have responded about equally",
+    "Yes, since large lines have a higher mean before selection",
+    "No, the small lines would be ahead at first"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The breeder's equation works for a few generations. The long run depends on how much variation is kept.",
+    "options": [
+     "A few generations of drift with 160 parents remove little.",
+     "Right: early on, the response depends on $h^2$ and $S$, and those were nearly the same.",
+     "The lines came from the same stock.",
+     "Nothing gives them a head start."
+    ]
+   }
+  },
+  {
+   "id": "evo-breeders-equation-12",
+   "unit": "quantitative-traits",
+   "topic": "breeders-equation",
+   "type": "setup",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a population of guppies the mean length is 24.0 mm. The parents of the next generation average 26.5 mm, and $h^2 = 0.32$. Type the setup for the expected mean of the offspring.",
+   "why": {
+    "correct": "$S = 2.5$ mm. $R = 0.32 \\times 2.5 = 0.80$ mm. $24.0 + 0.80 = 24.8$ mm."
+   },
+   "setup": {
+    "answer": "24.0+0.32*(26.5-24.0)",
+    "mistakes": [
+     {
+      "expr": "26.5+0.32*(26.5-24.0)",
+      "why": "Start from the mean before selection."
+     },
+     {
+      "expr": "0.32*26.5",
+      "why": "The heritability multiplies the difference, not the whole length."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       24,
+       {
+        "fn": "mul",
+        "args": [
+         0.32,
+         2.5
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.05
+    }
+   }
+  },
+  {
+   "id": "evo-breeders-equation-13",
+   "unit": "quantitative-traits",
+   "topic": "breeders-equation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A breeder of turkeys uses males that are 1.8 kg heavier than the average male. Females are not selected. With $h^2 = 0.40$, what gain do you expect in the next generation, in kg?",
+   "why": {
+    "correct": "Each sex gives half of the genes. Averaged over both, $S = \\frac{1.8 + 0}{2} = 0.90$ kg. $R = 0.40 \\times 0.90 = 0.36$ kg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.4,
+      {
+       "fn": "div",
+       "args": [
+        1.8,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.72,
+      "why": "The females have a differential of 0. Average the two sexes first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-breeders-equation-14",
+   "unit": "quantitative-traits",
+   "topic": "breeders-equation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Selection applies $S = 1.2$ mm to a trait in each generation, and $h^2 = 0.25$ stays the same. How many generations does it take to move the mean by 3.0 mm?",
+   "why": {
+    "correct": "$R = 0.25 \\times 1.2 = 0.30$ mm per generation. $\\frac{3.0}{0.30} = 10$ generations."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3,
+      {
+       "fn": "mul",
+       "args": [
+        0.25,
+        1.2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 2.5,
+      "why": "That divides by $S$. Offspring keep just a quarter of each differential."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-breeders-equation-15",
+   "unit": "quantitative-traits",
+   "topic": "breeders-equation",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a greenhouse, all tomato plants are cuttings of one plant. A grower keeps seeds of self-fertilized flowers from the tallest cuttings, and the plant they came from is homozygous at all genes. What response do you expect?",
+   "options": [
+    "None",
+    "A response equal to the full differential",
+    "A response of half of the differential",
+    "A response that grows with each generation"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Strong selection without heritable variation leads nowhere.",
+    "options": [
+     "Right: there is no genetic variance, so $h^2 = 0$ and $R = 0$, however tall the chosen plants are.",
+     "That would need a heritability of 1. Here the differences come from conditions.",
+     "That would need a heritability of 0.5.",
+     "Without genetic differences there is nothing to build on."
+    ]
+   }
+  },
+  {
+   "id": "evo-breeders-equation-16",
+   "unit": "quantitative-traits",
+   "topic": "breeders-equation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "From 1896, corn at the University of Illinois was selected for high and for low oil in the seeds. Oil began at 47 g/kg. After 65 generations it was at 161 in the high line, and after 100 at 224. The low line stopped changing after about 76 generations. What explains the difference?",
+   "options": [
+    "The high line had used up its genetic variance by then",
+    "The low line was selected less strictly than the high line",
+    "Oil cannot fall below zero, but it can still rise",
+    "Genes for low oil are recessive, and genes for high oil are dominant"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "From 65 to 100 the gain was 63 g/kg in 35 generations, as fast as before. More than 50 genes are thought to be involved.",
+    "options": [
+     "It was still rising at about the same rate, so variance was left.",
+     "Both were chosen in the same way each year.",
+     "Right: the low line ran into a floor. The high line had many genes and new mutations to draw on.",
+     "No dominance is needed, and a recessive allele would still become fixed."
+    ]
+   }
+  },
+  {
+   "id": "evo-breeders-equation-17",
+   "unit": "quantitative-traits",
+   "topic": "breeders-equation",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A trait has a heritability of 0.50 in a wild bird, and large birds survive better in most years. Yet the mean has not moved in 20 years. What could explain this? Select all that apply.",
+   "options": [
+    "Small birds raise more young in spring",
+    "A heritability of 0.50 is too low for a response",
+    "Food has become scarcer, so chicks grow less",
+    "Many genes affect the trait, so selection fails"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The equation predicts the response when nothing else changes. In the wild, something usually does.",
+    "options": [
+     "Right: selection at another stage of life can cancel the gain.",
+     "Half of the differential should be passed on.",
+     "Right: worse conditions can hide a genetic change.",
+     "The equation is made for such traits."
+    ]
+   }
+  }
+ ]
+}
