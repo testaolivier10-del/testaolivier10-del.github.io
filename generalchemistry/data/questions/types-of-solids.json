@@ -1,0 +1,746 @@
+{
+ "stimuli": {
+  "types-of-solids-s1": {
+   "kind": "quantitative",
+   "title": "Four solids without labels",
+   "text": "A lab assistant finds four jars and tests each solid.",
+   "source": "Handbook properties of naphthalene, calcium fluoride, titanium and silicon dioxide",
+   "table": {
+    "caption": "Test results",
+    "cols": [
+     "Solid",
+     "Melting point (°C)",
+     "Conducts as a solid?",
+     "Conducts when melted?",
+     "Other"
+    ],
+    "rows": [
+     [
+      "K",
+      "80",
+      "no",
+      "no",
+      "soft, smells of mothballs"
+     ],
+     [
+      "L",
+      "1418",
+      "no",
+      "yes",
+      "brittle, hardly dissolves in water"
+     ],
+     [
+      "M",
+      "1668",
+      "yes",
+      "yes",
+      "can be hammered into a sheet"
+     ],
+     [
+      "N",
+      "1713",
+      "no",
+      "no",
+      "scratches glass"
+     ]
+    ]
+   }
+  },
+  "types-of-solids-s2": {
+   "kind": "quantitative",
+   "title": "Gaps and colors",
+   "text": "A photon can lift an electron across the band gap if its energy is at least as large as the gap. For light, energy in eV = 1240 ÷ wavelength in nm.",
+   "source": "Handbook values, rounded",
+   "table": {
+    "caption": "Band gaps at room temperature",
+    "cols": [
+     "Solid",
+     "Band gap (eV)"
+    ],
+    "rows": [
+     [
+      "Germanium",
+      "0.66"
+     ],
+     [
+      "Silicon",
+      "1.12"
+     ],
+     [
+      "Cadmium telluride",
+      "1.5"
+     ],
+     [
+      "Gallium nitride",
+      "3.4"
+     ],
+     [
+      "Diamond",
+      "5.5"
+     ]
+    ]
+   }
+  },
+  "types-of-solids-s3": {
+   "kind": "quantitative",
+   "title": "Which atoms fit where?",
+   "text": "Atomic radii decide which kind of alloy forms.",
+   "source": "Standard tables of metallic and covalent radii, rounded",
+   "table": {
+    "caption": "Atomic radii",
+    "cols": [
+     "Element",
+     "Radius (pm)"
+    ],
+    "rows": [
+     [
+      "Fe",
+      "126"
+     ],
+     [
+      "Cr",
+      "128"
+     ],
+     [
+      "Cu",
+      "128"
+     ],
+     [
+      "Zn",
+      "134"
+     ],
+     [
+      "Ag",
+      "144"
+     ],
+     [
+      "C",
+      "77"
+     ],
+     [
+      "N",
+      "75"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-types-of-solids-1",
+   "unit": "liquids-solids",
+   "topic": "types-of-solids",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which solid is ionic?",
+   "stimulus": "types-of-solids-s1",
+   "options": [
+    "L",
+    "K",
+    "M",
+    "N"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Conducts when melted but not as a solid: ionic.",
+    "options": [
+     "Right: ions are locked in place in the solid and free to move in the melt.",
+     "A low melting point and no conduction in the melt point to molecules.",
+     "It conducts as a solid, so it is a metal.",
+     "Its melt does not conduct, so it has no ions."
+    ]
+   }
+  },
+  {
+   "id": "gch-types-of-solids-2",
+   "unit": "liquids-solids",
+   "topic": "types-of-solids",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which type of solid is N?",
+   "stimulus": "types-of-solids-s1",
+   "options": [
+    "A covalent network solid",
+    "A molecular solid held by dispersion forces",
+    "A metallic solid with delocalized electrons",
+    "An ionic solid with ions of large charge"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It is SiO<sub>2</sub>, the main part of sand.",
+    "options": [
+     "Right: very high melting point, hard, and no charges that can move.",
+     "That would melt at a low temperature and be soft.",
+     "A metal conducts as a solid.",
+     "The melt of an ionic solid conducts."
+    ]
+   }
+  },
+  {
+   "id": "gch-types-of-solids-3",
+   "unit": "liquids-solids",
+   "topic": "types-of-solids",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What has to be overcome when K melts, and what when N melts?",
+   "stimulus": "types-of-solids-s1",
+   "options": [
+    "Covalent bonds in K, dispersion forces in N",
+    "Covalent bonds in both, but fewer of them in K",
+    "Dispersion forces in both, but more of them in N",
+    "Dispersion forces in K, covalent bonds in N"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ask first which particles sit at the lattice points.",
+    "options": [
+     "The weaker force goes with the lower melting point.",
+     "The molecules of K stay whole when it melts.",
+     "Dispersion alone would not hold a solid together up to 1713 °C.",
+     "Right: that is why one melts at 80 °C and the other at 1713 °C."
+    ]
+   }
+  },
+  {
+   "id": "gch-types-of-solids-4",
+   "unit": "liquids-solids",
+   "topic": "types-of-solids",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the longest wavelength, in nm, that silicon can absorb in this way?",
+   "stimulus": "types-of-solids-s2",
+   "why": {
+    "correct": "$\\lambda = \\frac{1240}{1.12} = 1110\\ \\text{nm}$. That is in the infrared, so silicon absorbs all visible light. This makes it useful in solar cells."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1240,
+      1.12
+     ]
+    },
+    "prob": false,
+    "unit": "nm",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1240,
+        1.12
+       ]
+      },
+      "why": "Divide 1240 by the energy."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-types-of-solids-5",
+   "unit": "liquids-solids",
+   "topic": "types-of-solids",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Visible light has photons of about 1.8 to 3.1 eV. Which solid lets all visible light pass through?",
+   "stimulus": "types-of-solids-s2",
+   "options": [
+    "Silicon",
+    "Germanium",
+    "Cadmium telluride",
+    "Diamond"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "No absorption in the visible range means that the solid is clear.",
+    "options": [
+     "Its gap is 1.12 eV, so it absorbs all visible light and looks dark.",
+     "Its gap is 0.66 eV, so it absorbs all visible light.",
+     "Its gap is 1.5 eV, below the energy of red light, so it is black.",
+     "Right: its gap of 5.5 eV is larger than the energy of any visible photon."
+    ]
+   }
+  },
+  {
+   "id": "gch-types-of-solids-6",
+   "unit": "liquids-solids",
+   "topic": "types-of-solids",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "An LED gives out photons with about the energy of its band gap. What wavelength, in nm, does pure gallium nitride give?",
+   "stimulus": "types-of-solids-s2",
+   "why": {
+    "correct": "$\\lambda = \\frac{1240}{3.4} = 365\\ \\text{nm}$, in the near ultraviolet. Blue LEDs contain some indium, which makes the gap smaller."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1240,
+      3.4
+     ]
+    },
+    "prob": false,
+    "unit": "nm",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1240,
+        1.12
+       ]
+      },
+      "why": "That uses the gap of silicon. Gallium nitride has 3.4 eV."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-types-of-solids-7",
+   "unit": "liquids-solids",
+   "topic": "types-of-solids",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which pair forms an interstitial alloy?",
+   "stimulus": "types-of-solids-s3",
+   "options": [
+    "Iron with some chromium",
+    "Copper with some zinc",
+    "Iron with a little nitrogen",
+    "Silver with some copper"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Small atoms fit in the gaps. Atoms of similar size swap places.",
+    "options": [
+     "The radii are almost equal, so chromium takes the places of iron atoms.",
+     "The radii differ by 5%, so zinc takes the places of copper atoms.",
+     "Right: the nitrogen atom is small enough to sit between iron atoms.",
+     "The radii differ by 11%. Copper is far too large for a gap."
+    ]
+   }
+  },
+  {
+   "id": "gch-types-of-solids-8",
+   "unit": "liquids-solids",
+   "topic": "types-of-solids",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Sterling silver is 92.5% silver and 7.5% copper by mass. What percent of its atoms are copper? (Ag 107.87, Cu 63.55 g/mol)",
+   "stimulus": "types-of-solids-s3",
+   "why": {
+    "correct": "In 100 g: $\\frac{7.5}{63.55} = 0.118\\ \\text{mol}$ Cu and $\\frac{92.5}{107.87} = 0.858\\ \\text{mol}$ Ag. $\\frac{0.118}{0.118 + 0.858} \\times 100 = 12.1\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          7.5,
+          63.55
+         ]
+        },
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            7.5,
+            63.55
+           ]
+          },
+          {
+           "fn": "div",
+           "args": [
+            92.5,
+            107.87
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 7.5,
+      "why": "That is the percent by mass. Copper atoms are lighter, so there are more of them."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            7.5,
+            63.55
+           ]
+          },
+          {
+           "fn": "div",
+           "args": [
+            92.5,
+            107.87
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Divide by all the atoms, copper and silver together."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-types-of-solids-9",
+   "unit": "liquids-solids",
+   "topic": "types-of-solids",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A steel is 0.80% carbon by mass, and the rest is iron. For every 100 iron atoms, how many carbon atoms are there? (C 12.01, Fe 55.85 g/mol)",
+   "stimulus": "types-of-solids-s3",
+   "why": {
+    "correct": "In 100 g: $\\frac{0.80}{12.01} = 0.0666\\ \\text{mol}$ C and $\\frac{99.2}{55.85} = 1.776\\ \\text{mol}$ Fe. $\\frac{0.0666}{1.776} \\times 100 = 3.75$. A few small atoms are enough to make iron much harder."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          0.8,
+          12.01
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          99.2,
+          55.85
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 0.8,
+      "why": "That is grams of carbon in 100 g. Convert both to moles."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-types-of-solids-10",
+   "unit": "liquids-solids",
+   "topic": "types-of-solids",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What holds a metal together?",
+   "options": [
+    "Attraction between cations and anions in a fixed pattern",
+    "Shared pairs that link each atom to four neighbors",
+    "Attraction between cations and electrons that move among them",
+    "Weak forces between separate molecules of the metal"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Free electrons explain conduction, shine and bending.",
+    "options": [
+     "That describes an ionic solid.",
+     "That describes a network such as diamond.",
+     "Right: the electrons belong to the whole piece.",
+     "A metal has no molecules."
+    ]
+   }
+  },
+  {
+   "id": "gch-types-of-solids-11",
+   "unit": "liquids-solids",
+   "topic": "types-of-solids",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about graphite and diamond are correct? Select all that apply.",
+   "options": [
+    "Graphite is soft because its atoms are held by weak bonds inside the sheets",
+    "Both are covalent networks of carbon atoms",
+    "Both are molecular solids that melt at a low temperature",
+    "Diamond conducts because its electrons move freely through the frame",
+    "Graphite conducts because some electrons are delocalized over its sheets"
+   ],
+   "correct": [
+    1,
+    4
+   ],
+   "why": {
+    "correct": "Same atoms, different network, different properties.",
+    "options": [
+     "Not right: the bonds in a sheet are strong. The sheets slide over each other.",
+     "Right: bonds link the atoms into giant sheets or a giant frame.",
+     "Not right: both stay solid above 3500 °C.",
+     "Not right: its electrons are held in bonds, with a gap of 5.5 eV.",
+     "Right: each carbon bonds to three others and shares the fourth electron."
+    ]
+   }
+  },
+  {
+   "id": "gch-types-of-solids-12",
+   "unit": "liquids-solids",
+   "topic": "types-of-solids",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which substances form molecular solids? Select all that apply.",
+   "options": [
+    "Solid carbon dioxide",
+    "Silicon carbide, SiC",
+    "Magnesium oxide, MgO",
+    "Table sugar, C<sub>12</sub>H<sub>22</sub>O<sub>11</sub>",
+    "Bronze"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Can you point to a separate molecule? Then it is a molecular solid.",
+    "options": [
+     "Right: whole CO<sub>2</sub> molecules held by dispersion.",
+     "Not right: a covalent network, almost as hard as diamond.",
+     "Not right: an ionic solid.",
+     "Right: whole molecules held by hydrogen bonds.",
+     "Not right: an alloy of copper and tin."
+    ]
+   }
+  },
+  {
+   "id": "gch-types-of-solids-13",
+   "unit": "liquids-solids",
+   "topic": "types-of-solids",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A clear solid begins to soften at 550 °C and flows freely near 800 °C, with no sharp melting point. What does that tell you?",
+   "options": [
+    "Its particles are ions of two different sizes",
+    "Its particles are small molecules in a lattice",
+    "Its particles share a sea of moving electrons",
+    "Its particles have no regular arrangement"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It is amorphous. Window glass behaves like this.",
+    "options": [
+     "An ionic crystal melts at a sharp temperature.",
+     "A molecular crystal also melts sharply, and at a low temperature.",
+     "A metal is not clear, and a pure metal melts sharply.",
+     "Right: some are held more tightly than others, so they come loose at different temperatures."
+    ]
+   }
+  },
+  {
+   "id": "gch-types-of-solids-14",
+   "unit": "liquids-solids",
+   "topic": "types-of-solids",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Pure silicon has 5.0 × 10<sup>22</sup> atoms in each cm³. A chip maker replaces 1 of every 10 million silicon atoms with phosphorus. Each phosphorus atom gives one electron that can move. How many such electrons are there in 1 cm³? Give the answer in units of 10<sup>15</sup>.",
+   "why": {
+    "correct": "$\\frac{5.0 \\times 10^{22}}{1 \\times 10^{7}} = 5.0 \\times 10^{15}$. Pure silicon has only about $10^{10}$ of them at room temperature, so a trace of phosphorus multiplies the number by several hundred thousand."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      5e+22,
+      {
+       "fn": "mul",
+       "args": [
+        10000000.0,
+        1000000000000000.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "Ten million is 10<sup>7</sup>. Check the powers of ten."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-types-of-solids-15",
+   "unit": "liquids-solids",
+   "topic": "types-of-solids",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A photon of orange light (620 nm) hits a silicon solar cell with a band gap of 1.12 eV. The energy above the gap is lost as heat. Write the setup for the energy lost for each photon, in eV, with 1240 eV nm for the product of energy and wavelength. Then give the number.",
+   "why": {
+    "correct": "The photon has $\\frac{1240}{620} = 2.00\\ \\text{eV}$. $2.00 - 1.12 = 0.88\\ \\text{eV}$ becomes heat, 44% of the energy."
+   },
+   "setup": {
+    "answer": "1240 / 620 - 1.12",
+    "mistakes": [
+     {
+      "expr": "1240 / 620 + 1.12",
+      "why": "Subtract the gap: that part is what the cell can use."
+     },
+     {
+      "expr": "620 / 1240 - 1.12",
+      "why": "Energy is 1240 divided by the wavelength."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       2,
+       1.12
+      ]
+     },
+     "prob": false,
+     "unit": "eV",
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "gch-types-of-solids-16",
+   "unit": "liquids-solids",
+   "topic": "types-of-solids",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Boron nitride, BN, has the same number of valence electrons for each pair of atoms as carbon. One form scratches almost everything and does not conduct. What structure fits?",
+   "options": [
+    "Separate BN molecules like CO, held by dispersion",
+    "A network like diamond, with B and N in turn",
+    "Flat sheets like graphite that slide over each other",
+    "Cations of B in a sea of electrons, like a metal"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "B brings 3 and N brings 5 valence electrons: 8 for a pair, as for two C atoms.",
+    "options": [
+     "That would be a soft solid or a gas.",
+     "Right: each atom has four strong covalent bonds.",
+     "BN has such a form too, but it is soft and slippery.",
+     "A metal would conduct."
+    ]
+   }
+  },
+  {
+   "id": "gch-types-of-solids-17",
+   "unit": "liquids-solids",
+   "topic": "types-of-solids",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "Explain why you can bend a copper wire but not a salt crystal.",
+   "why": {
+    "correct": "Metallic bonding has no direction and no fixed partners."
+   },
+   "specific": {
+    "frame": "When layers of copper slide, the cations are still ___, so the metal holds together. When layers of salt slide by one ion, ___ face each other, and the crystal ___.",
+    "slots": {
+     "a": {
+      "label": "Copper",
+      "options": [
+       "surrounded by electrons",
+       "bonded to the same neighbors"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The neighbors change as the layers slide."
+      }
+     },
+     "b": {
+      "label": "Salt",
+      "options": [
+       "ions of like charge",
+       "ions of opposite charge"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Opposite charges would hold it together."
+      }
+     },
+     "c": {
+      "label": "Result",
+      "options": [
+       "splits",
+       "bends"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Like charges repel and push the layers apart."
+      }
+     }
+    },
+    "model": "When layers of copper slide, the cations are still surrounded by electrons, so the metal holds together. When layers of salt slide by one ion, ions of like charge face each other, and the crystal splits."
+   }
+  }
+ ]
+}
