@@ -149,7 +149,8 @@
         g.gy = Math.min(g.top + (S.q ? 6 : short ? 18 : 40), g.yT - g.gh - 8);
         if(short){ g.gx = Math.round(g.fw * 0.44); g.gw = g.fw - g.gx + 2; }
       }
-      g.tight = !g.addOut && g.yB + 50 > g.addY;                    // little room under the membrane
+      // little room under the membrane: either the Add row or the trace is close under it
+      g.tight = (!g.addOut && g.yB + 50 > g.addY) || ((g.trH ? g.trT : g.H) - g.yB) < 80;
       g.r = nar ? 4.6 : 6;                                          // a particle's radius
       var cols = nar ? [0.1, 0.37, 0.61, 0.87] : [0.13, 0.39, 0.62, 0.87];
       g.x = { I: g.fw * cols[0], II: g.fw * cols[0], III: g.fw * cols[1], IV: g.fw * cols[2], V: g.fw * cols[3] };
@@ -253,6 +254,14 @@
       else if(o.halo !== false){ c.lineWidth = 4; c.strokeStyle = P.halo; c.strokeText(t, x, y); }
       c.fillStyle = o.fg || P.lab; c.fillText(t, x, y); return c.measureText(t).width;
     }
+    // a label on its own plate, where it has to be drawn over something else
+    function plate(c, x, y, t, s){
+      c.font = '800 ' + s + 'px ' + font;
+      var w = c.measureText(t).width + 14, h = s + 10;
+      c.save(); c.globalAlpha = 0.9; rr(c, x - w / 2, y - h / 2, w, h, h / 2); c.fillStyle = P.panel; c.fill(); c.globalAlpha = 1;
+      c.lineWidth = 1.2; c.strokeStyle = P.pS; c.stroke(); c.restore();
+      txt(c, x, y, t, { s: s, w: 800, halo: false });
+    }
     function arrow(c, x, y, dy, w, col){
       var d = dy < 0 ? -1 : 1, L = Math.abs(dy), h = Math.min(w * 1.8, L * 0.55);
       c.beginPath(); c.moveTo(x - w / 2, y); c.lineTo(x + w / 2, y); c.lineTo(x + w / 2, y + d * (L - h)); c.lineTo(x + w * 1.2, y + d * (L - h)); c.lineTo(x, y + d * L); c.lineTo(x - w * 1.2, y + d * (L - h)); c.lineTo(x - w / 2, y + d * (L - h)); c.closePath();
@@ -288,7 +297,9 @@
       A.e = A.e.filter(function(p){ return p.u < 1; });
       // protons out, through whichever complexes are pumping
       var sitesOn = pumpSites();
-      A.dueH += dt * rateH; while(A.dueH >= 1 && A.h.length < 40 && sitesOn.length){ A.dueH -= 1; var at = sitesOn[Math.floor(Math.random() * sitesOn.length)]; A.h.push({ x: G.x[at] + (Math.random() - 0.5) * (G.nar ? 12 : 18), u: 0, dir: 'out' }); }
+      A.dueH += dt * rateH; while(A.dueH >= 1 && A.h.length < 40 && sitesOn.length){ A.dueH -= 1; var at = sitesOn[Math.floor(Math.random() * sitesOn.length)],
+          side = (Math.random() < 0.5 ? -1 : 1) * ((G.nar ? 18 : 24) * clamp(G.cs, 0.8, 1.2) + Math.random() * 4); // along the edges of the complex, never over its numeral
+        A.h.push({ x: G.x[at] + side, u: 0, dir: 'out' }); }
       if(A.dueH > 2) A.dueH = 2;
       // protons back in, through the synthase and through a leak
       var inRate = (Q.hSyn + Q.hUnc + Q.hLeak) / 60 * 0.06;
@@ -431,14 +442,15 @@
     function words2(c, blind, sec){
       var nar = G.nar, t1 = nar ? 12.5 : 15.5, en = entry();
       if(!blind){
-        txt(c, nar ? 6 : 10, G.top + (nar ? 9 : 12), 'Between the membranes', { al: 'left', s: t1, w: 900 });
-        txt(c, nar ? 6 : 10, G.top + (nar ? 24 : 31), 'more H⁺, positive', { al: 'left', s: t1 - 1.5, w: 700, fg: P.soft });
-        // on a phone the matrix is named just under the membrane, between Complex I's arm and the synthase head
-        if(G.tight){ txt(c, G.fw * 0.5, Math.min(G.yB + 15, G.addY - 46), 'Matrix (inside), fewer H⁺, negative', { s: t1 - 1, w: 800 }); }
-        else if(nar){
-          var mx = G.fw * 0.47;
-          txt(c, mx, G.yB + 18, 'Matrix (inside)', { s: t1, w: 900 });
-          txt(c, mx, G.yB + 32, 'fewer H⁺, negative', { s: t1 - 1.5, w: 700, fg: P.soft });
+        // the force strip can sit in the same band (a question on a narrow stage): the side labels go under it
+        var ty = G.top, over = G.strip && G.gx < (nar ? 6 : 10) + 170 && G.gy < G.top + (nar ? 34 : 41);
+        if(over) ty = G.gy + G.gh + 4;
+        txt(c, nar ? 6 : 10, ty + (nar ? 9 : 12), 'Between the membranes', { al: 'left', s: t1, w: 900 });
+        txt(c, nar ? 6 : 10, ty + (nar ? 24 : 31), 'more H⁺, positive', { al: 'left', s: t1 - 1.5, w: 700, fg: P.soft });
+        // on a phone the matrix is named just under the membrane, on a plate so it is never read as part of a complex
+        if(G.tight){ plate(c, G.fw * 0.5, Math.min(G.yB + 15, G.addY - 46), 'Matrix (inside), fewer H⁺, negative', t1 - 1); }
+        else if(nar || (G.trH ? G.trT : G.H) - G.yB < 140){ // little room: one plate, clear of the feet of the complexes and of the fuel's name
+          plate(c, G.fw * 0.5, Math.min(G.yB + 30, ((G.trH ? G.trT : G.H) + G.yB) / 2), 'Matrix (inside), fewer H⁺, negative', t1 - 1);
         } else {
           var by2 = clamp(G.addY - (G.addOut ? 20 : 48), G.yB + 62, (G.trH ? G.trT : G.H) - 26);
           txt(c, 12, by2 - 18, 'Matrix (inside)', { al: 'left', s: t1, w: 900 });
@@ -454,7 +466,8 @@
         }
         if(!G.short) txt(c, clamp(G.x.V, 40, G.fw - 40), y, lean ? 'synthase' : 'ATP synthase', { s: lean ? 11.5 : 13.5, w: 800, fg: P.soft });
       }
-      if(!blind && !G.tight){
+      // on a phone on its side there is no room under the membrane: the fuel and O₂ names give way to the numerals
+      if(!blind && !G.tight && !G.short){
         var fy = G.yB + (nar ? 52 : 58), fx = clamp(G.x[en] + (nar ? 2 : -34), nar ? 26 : 30, G.fw - 70);
         txt(c, fx, fy, S.st.fuel === 'nadh' ? 'NADH' : 'succinate', { s: nar ? 11.5 : 14, w: 900, fg: P.e });
         txt(c, clamp(G.x.IV + (nar ? 22 : 30), 40, G.fw - 34), nar ? G.yT - 18 : fy, 'O₂ → H₂O', { s: nar ? 11.5 : 14, w: 900, fg: P.water });
@@ -641,7 +654,7 @@
       var form = el('form', 'et-form'), msg = el('div', 'et-msg'), sol = el('ol', 'et-sol'), act = el('div', 'et-act'), ops = [], inp = null, num = null, table = null;
       form.setAttribute('novalidate', ''); msg.setAttribute('role', 'status');
       var clearNo = function(){ msg.innerHTML = ''; ops.forEach(function(l){ l.classList.remove('is-no'); }); if(num) num.classList.remove('is-no'); };
-      if(p.rows) table = el('div', 'et-rows', T.dataTable(['Reading', 'Value'], p.rows, 'Measured in the chamber'));
+      if(p.rows) table = el('div', 'et-rows', T.dataTable(['Reading', 'Value'], p.rows, 'Readings from this chamber. How reduced a carrier is, is illustrative except for the full-and-empty pattern at a block.'));
       if(p.key !== undefined && !p.options){
         num = el('label', 'et-num', '<span class="et-lab">' + (p.ask === 'rcr' ? 'Respiratory control ratio' : p.ask === 'rate' ? 'Rate' : p.ask === 'hpair' ? 'Protons per pair' : 'Answer') + '</span><span class="et-in"><input type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"><span>' + (p.ask === 'rate' ? 'nmol O₂/min' : p.ask === 'hpair' ? 'H⁺' : p.ask === 'rcr' || p.ask === 'ring' ? '' : 'ATP') + '</span></span>');
         inp = num.querySelector('input'); form.appendChild(num);

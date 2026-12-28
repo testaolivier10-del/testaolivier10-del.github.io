@@ -3,14 +3,20 @@
 Status file for `biochemistry/tools/electron-transport-lab.html` (Chapter 15 oxidative phosphorylation, topic
 `electron-transport-complexes`, Premium; it also serves `proton-motive-force`, `atp-synthase`, `respiration-inhibitors` and
 `shuttles-atp-yield`). Standard: `docs/tools-v2-standard.md`; plan and builder brief: `docs/college-bio-tools.md`.
-Built 2026-12-28. Independent review: not done yet.
+Built 2026-12-28. **Independent review 2026-12-28: PASS** (see "Independent review" at the end).
 
 ## The one main idea
 **Electrons, protons and ATP synthase are tied together: stop one and the others stop, unless the membrane leaks.**
 
 ## Why students struggle (the two checks)
 The CourseSource DNP lesson records the common wrong ideas about uncouplers and the chain, and says students miss how the parts
-depend on each other (qubeshub.org id 2594, named in `docs/college-bio-tools.md`; not reopened by the builder). Seeing it beats
+depend on each other (qubeshub.org id 2594). **Reopened by the reviewer 2026-12-28** (Freeman et al. 2021, "Evaluating the Quick
+Fix: Weight Loss Drugs and Cellular Respiration"). It supports the claim and sharpens it: it states that "students struggle to
+understand the connections among the various components of cellular respiration (glycolysis, the citric acid cycle, electron
+transport chain and oxidative phosphorylation)", that conventional teaching leaves students memorising isolated steps, and it
+records the exact wrong prediction this tool overturns: asked what DNP does, "the majority of students will draw a bar for ATP
+concentration ... much larger than that of the control cells", reasoning that more glucose oxidation means more ATP. The lesson's
+own frame is a weight-loss case study; this tool deliberately keeps the chemistry and drops that frame. Seeing it beats
 reading it because the dependence is a *behaviour*: you only meet it by stopping one part and watching what the others do, which
 is exactly what the classic oxygen-electrode experiments do and what notes and flashcards cannot.
 
@@ -21,6 +27,8 @@ is exactly what the classic oxygen-electrode experiments do and what notes and f
 | dmccreary MicroSim "Mitochondria & Electron Transport Chain" (dmccreary.github.io/biology/sims/mitochondria) | Opened, hovered the fifteen markers, Explore and Quiz tried | Tap a part and read its job at once; the chain is drawn in order with Complex II as the side door | Nothing moves and nothing can be changed: it is a labelled picture with a naming quiz. No protons, no ADP, no poisons |
 | CK-12 PLIX "Electron Transport: Electron and Proton Flow" (through LabXchange) | Launched; **the player served a different PLIX** (Electrolytes), so it could not be judged | — | — |
 | dmccreary "ATP Yield Calculator" | Opened; its p5 canvas drew nothing in this browser | — | — |
+| Biology Simulations "Oxidative phosphorylation" (biologysimulations.co.uk, free, no sign-in) — **added by the reviewer 2026-12-28, driven** | Opened in the cloud browser, all three modes used; Experiment mode worked and was run (Uncouple, then Block ATP synthase, readings read each time). Its 3D view needs WebGL 2 and died in this browser, leaving a dead panel with the lesson text still working | Three one-tap cases (Remove O₂, Uncouple, Block ATP synthase) make the dependence the point of the mode; it says plainly that its model is qualitative; its check question is the misconception itself ("Why can ATP output fall while electron transport speeds up?") | Numbers are "arbitrary units" with no trace and no time, so nothing can be read off a slope; electron flow and the gradient did not move at all between my two cases (only ATP did) until Play was pressed, so the dependence it promises is hard to see; no inhibitor acts at a named complex, so no crossover, no state 3 and state 4, no respiratory control ratio. Ours answers in real units against a trace, and every addition moves every reading at once |
+| PEEBEDU "Electron Transport Chain Simulator" (peebedu.com/interactives/electrontransportchain) — **added by the reviewer 2026-12-28, driven** | Opened in the cloud browser, intro dismissed, run with its three sliders | It runs by itself, in 2D, with carriers moving along a labelled membrane and ATP counting up; the complexes are in order with CoQ and cyt c between them | The controls are temperature, carrier supply and O₂, none of which is the thing that limits respiration in a cell; the complexes are flat blocks; and while running it showed H⁺ 16 above and **H⁺ 18 below** with a "ΔH⁺ −2 (Need 5)" counter, which teaches the gradient backwards. Ours fixes the sides for good (out is always up), draws the count of free protons from the force itself, and never shows more protons in the matrix than outside |
 
 **(d) What ours does better:** one picture carries both halves at once — the membrane where you can see which way the electrons
 and the protons go, and the oxygen trace that the same chamber is writing while you add things to it — so a poison changes the
@@ -83,8 +91,47 @@ sides change with the force, so the root is unique.
   and the controls are live only in "Set up the chamber".
 - Shots at 390, 768, 1440, light and dark, and 844 by 390, beside the flagship's: `/tmp/shots-etl` (not committed).
 
+## Independent review (2026-12-28, by someone who did not build it): PASS
+
+What was checked by hand, not taken from the build notes: the proton counts (4 + 4 + 2 = 10 for NADH, 0 at Complex II so 6 for
+succinate), the P/O ratios (10/4 = 2.5 and 6/4 = 1.5 at 4 H⁺ per ATP), both parts of the force (168 mV of charge + 0.71 of a pH
+unit = 210 mV, and 5.7 × 0.71 + 96.5 × 0.168 = 20.3 kJ per mole of protons, the notes' 20.4), state 4 at 15 and state 3 at 90 with
+a respiratory control ratio of 6, oligomycin falling back to the state 4 rate, DNP the fastest of all with no ATP, oligomycin then
+DNP freeing the chamber with still no ATP, DNP then cyanide still flat, rotenone with succinate running on (and rotenone with NADH
+stopped), antimycin stopping both fuels, and the carriers on each side of every block (rotenone: NADH full, Q and c empty;
+antimycin: Q full, c empty; cyanide: both full). All of it is right. The nine "sides and direction" items are right too (matrix
+near pH 7.8 against 7.0 to 7.4 outside, matrix negative, Q within the membrane, cytochrome c on the outer face, protons back in
+through the synthase, electrons never crossing). The 13 tests, the content check and the sweeps were re-run by the reviewer:
+`node --test` 13/13; sweeps at 390, 768, 1024 and 1440 light and dark (192 states), 844 by 390 (24) and reduced motion (48), all
+with 0 problems.
+
+**The carrier colours "in between".** They cannot teach anything wrong: the direction is the real one (the faster the chain runs
+the more oxidized the carriers; state 4 more reduced than state 3; an uncoupler the most oxidized), and the exact pattern is only
+claimed at a block. The one place the made-up numbers looked like measurements was the readings table in "Name what was added",
+whose caption said "Measured in the chamber"; the caption now says the percentages are illustrative except at a block.
+
+**The picture and the trace, as a student who reads almost nothing sees them.** The chamber reads in a few seconds: the Add row is
+the only row of coloured buttons, "Add ADP" points at the first move, and adding anything changes the force number, the particles,
+the cause line and the trace mark together. What was quieted: labels that were drawn over the complexes or over each other, which
+the sweep could not see because the scene is a canvas (see "Fixed in review").
+
+**Fixed in review** (all in `biochemistry/assets/tools/electron-transport-lab.js`):
+- Pumped protons rose through the middle of a complex and sat on its numeral; they now travel along its edges, so I, III and IV
+  are always named.
+- On a phone on its side the fuel's name was written through "fewer H⁺, negative", and "O₂ → H₂O" was clipped by the trace. The
+  brief already said those names give way on a phone on its side; now they do.
+- "Matrix (inside), fewer H⁺, negative" was written across Complex III and Complex IV on a phone, at 1024 and at 1280, and ran
+  into "NADH". Where the matrix band is short it is now one line on its own plate, clear of the complexes' feet and of the fuel.
+- In a question on a narrow stage the force strip covered "Between the membranes"; the side labels now sit under the strip.
+
+**Not fixed, for the owner or a later pass (not blocking):** the live trace in Explore is drawn against the whole chamber of O₂
+(480 nmol) over 150 seconds, so the slope differences that are the point of a trace read weakly at a glance (state 4 drops about
+2 per cent of the panel in a minute, state 3 about 19). The rate is printed at the pen, the marks are named and the quiz traces
+(drawn stretch by stretch) are clear, so nothing is wrong or unreadable; but if the trace is revisited, a tighter O₂ axis or a
+per-stretch rate would make "which stretch is fastest" visible without reading.
+
 ## Open
-- No independent review yet; no real phone, screen reader or students.
+- No real phone, screen reader or students.
 - The in-between carrier colours are illustrative (said in "?"); only the pattern at a block is exact.
 - The home page's tool line (`scripts/lib/course-homes.json`) is left to the lead.
 
