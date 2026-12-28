@@ -1,0 +1,852 @@
+{
+ "stimuli": {
+  "thermodynamic-processes-s1": {
+   "kind": "visual",
+   "title": "A gas goes around a triangle",
+   "text": "0.250 mol of an ideal gas of single atoms is taken from A to B to C and back to A. Use R = 8.31 J/(mol·K). Hint: 1 kPa × 1 L = 1 J.",
+   "invented": true,
+   "figure": "pv-triangle-cycle"
+  },
+  "thermodynamic-processes-s2": {
+   "kind": "visual",
+   "title": "Four ways from one state",
+   "text": "An ideal gas of single atoms starts at 2.0 L and 300 kPa. In lines 1, 2 and 3 it expands to 5.0 L. Line 4 has a fixed volume.",
+   "invented": true,
+   "figure": "pv-four-processes"
+  }
+ },
+ "items": [
+  {
+   "id": "cph-thermodynamic-processes-1",
+   "unit": "thermodynamics",
+   "topic": "thermodynamic-processes",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the area under a line on a PV diagram stand for?",
+   "options": [
+    "The work done by the gas",
+    "The heat that enters the gas",
+    "The change in internal energy",
+    "The temperature of the gas"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It is positive when the line runs to the right and negative when it runs to the left.",
+    "options": [
+     "Right: pressure times change in volume, added up along the way.",
+     "Heat is found from the first law, not from the area alone.",
+     "For an ideal gas this follows from the temperatures at the two ends.",
+     "Temperature goes with the product PV at a single point."
+    ]
+   }
+  },
+  {
+   "id": "cph-thermodynamic-processes-2",
+   "unit": "thermodynamics",
+   "topic": "thermodynamic-processes",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much work does the gas do from A to B, in J?",
+   "stimulus": "thermodynamic-processes-s1",
+   "why": {
+    "correct": "The area under the horizontal line: $W = P\\Delta V = (300\\text{ kPa})(6.0\\text{ L} - 2.0\\text{ L}) = 1200\\text{ J}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      300,
+      {
+       "fn": "sub",
+       "args": [
+        6,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "J",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        300,
+        6
+       ]
+      },
+      "why": "Use the change in volume, 4.0 L."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.5,
+          200
+         ]
+        },
+        4
+       ]
+      },
+      "why": "That is the area inside the triangle, the work of the whole cycle."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-thermodynamic-processes-3",
+   "unit": "thermodynamics",
+   "topic": "thermodynamic-processes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the temperature at A, in K?",
+   "stimulus": "thermodynamic-processes-s1",
+   "why": {
+    "correct": "$T = \\frac{PV}{nR} = \\frac{600\\text{ J}}{(0.250\\text{ mol})(8.31\\text{ J/(mol·K)})} = 289\\text{ K}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        300,
+        2
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.25,
+        8.31
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "K",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          300,
+          6
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          0.25,
+          8.31
+         ]
+        }
+       ]
+      },
+      "why": "That is the temperature at B, where the volume is 6.0 L."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-thermodynamic-processes-4",
+   "unit": "thermodynamics",
+   "topic": "thermodynamic-processes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How much heat enters the gas from A to B, in J?",
+   "stimulus": "thermodynamic-processes-s1",
+   "why": {
+    "correct": "$\\Delta U = \\frac{3}{2}\\Delta(PV) = 1.5(1800\\text{ J} - 600\\text{ J}) = 1800\\text{ J}$. $Q = \\Delta U + W = 1800\\text{ J} + 1200\\text{ J} = 3000\\text{ J}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1.5,
+        {
+         "fn": "sub",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            300,
+            6
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            300,
+            2
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        300,
+        4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "J",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1.5,
+        {
+         "fn": "sub",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            300,
+            6
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            300,
+            2
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is ΔU. The gas also does 1200 J of work, and the heat has to pay for both."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        300,
+        4
+       ]
+      },
+      "why": "That is the work alone. The gas gets hotter as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-thermodynamic-processes-5",
+   "unit": "thermodynamics",
+   "topic": "thermodynamic-processes",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the net work done by the gas in one full cycle, in J?",
+   "stimulus": "thermodynamic-processes-s1",
+   "why": {
+    "correct": "From B to C no work is done. From C to A the work is minus the area under the sloping line, $-\\frac{300 + 100}{2}(4.0)\\text{ J} = -800\\text{ J}$. Net: $1200 - 800 = 400\\text{ J}$, the area of the triangle."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.5,
+        {
+         "fn": "sub",
+         "args": [
+          6,
+          2
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        300,
+        100
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "J",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        300,
+        4
+       ]
+      },
+      "why": "That is the work from A to B alone. The way back costs 800 J."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          6,
+          2
+         ]
+        },
+        {
+         "fn": "sub",
+         "args": [
+          300,
+          100
+         ]
+        }
+       ]
+      },
+      "why": "The loop is a triangle, so its area has a factor ½."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-thermodynamic-processes-6",
+   "unit": "thermodynamics",
+   "topic": "thermodynamic-processes",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do you know about the heat for the whole cycle?",
+   "stimulus": "thermodynamic-processes-s1",
+   "options": [
+    "It is zero, since the gas is back at the start",
+    "It is −400 J, since the gas cools at the end",
+    "It is +400 J, the same as the net work",
+    "It is +3000 J, the heat that enters from A to B"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A clockwise loop turns heat into work.",
+    "options": [
+     "ΔU is zero. Heat is not a state variable, so its sum need not be zero.",
+     "The first law with ΔU = 0 gives Q = W, which is positive.",
+     "Right: ΔU = 0 for a cycle, so Q = W.",
+     "Heat also leaves the gas on the other two legs."
+    ]
+   }
+  },
+  {
+   "id": "cph-thermodynamic-processes-7",
+   "unit": "thermodynamics",
+   "topic": "thermodynamic-processes",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "In which process does the gas do the most work?",
+   "stimulus": "thermodynamic-processes-s2",
+   "options": [
+    "1, at constant pressure",
+    "2, at constant temperature",
+    "3, with no heat",
+    "4, at constant volume"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Same change in volume, so the line that stays highest wins.",
+    "options": [
+     "Right: the area under this line is the largest.",
+     "The pressure falls along the way, so the area is smaller than under line 1.",
+     "Its curve is the lowest of the three, so it has the smallest area.",
+     "A vertical line has no area under it, so no work is done."
+    ]
+   }
+  },
+  {
+   "id": "cph-thermodynamic-processes-8",
+   "unit": "thermodynamics",
+   "topic": "thermodynamic-processes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "How much work does the gas do in process 2, in J?",
+   "stimulus": "thermodynamic-processes-s2",
+   "why": {
+    "correct": "$W = nRT\\ln\\left(\\frac{V_2}{V_1}\\right)$, and $nRT = PV = 600\\text{ J}$. $W = (600\\text{ J})\\ln 2.5 = 550\\text{ J}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      600,
+      {
+       "fn": "ln",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          5,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "J",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        300,
+        3
+       ]
+      },
+      "why": "That is for constant pressure. Here the pressure falls as the gas expands."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        600,
+        {
+         "fn": "log10",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            5,
+            2
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Use the natural logarithm, ln, not log."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-thermodynamic-processes-9",
+   "unit": "thermodynamics",
+   "topic": "thermodynamic-processes",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does curve 3 fall more steeply than curve 2?",
+   "stimulus": "thermodynamic-processes-s2",
+   "options": [
+    "Heat leaves the gas in process 3",
+    "The gas does more work in process 3",
+    "Fewer molecules take part in process 3",
+    "The gas cools in process 3"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In process 2 heat flows in to keep the temperature up.",
+    "options": [
+     "No heat passes in process 3, in either direction.",
+     "It does less: the area under curve 3 is smaller.",
+     "The amount of gas is the same in all four.",
+     "Right: with no heat coming in, the work is paid from internal energy, so T falls and the pressure falls further."
+    ]
+   }
+  },
+  {
+   "id": "cph-thermodynamic-processes-10",
+   "unit": "thermodynamics",
+   "topic": "thermodynamic-processes",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "In which processes does the internal energy of the gas fall?",
+   "stimulus": "thermodynamic-processes-s2",
+   "options": [
+    "1 and 2",
+    "3 and 4",
+    "2 and 3",
+    "2, 3 and 4"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "For an ideal gas U goes with PV. Compare the product at the end with 600 J.",
+    "options": [
+     "In 1 it rises, and in 2 it stays the same.",
+     "Right: in both, PV and so T goes down.",
+     "In 2 the temperature is constant, so U is too.",
+     "In 2 the product PV stays at 600 J."
+    ]
+   }
+  },
+  {
+   "id": "cph-thermodynamic-processes-11",
+   "unit": "thermodynamics",
+   "topic": "thermodynamic-processes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "In a diesel engine, air at 295 K is squeezed to 1/18 of its volume so fast that no heat gets out. For air, $TV^{0.40}$ stays constant. What temperature does the air reach, in K?",
+   "why": {
+    "correct": "$T_2 = T_1\\left(\\frac{V_1}{V_2}\\right)^{0.40} = (295\\text{ K})(18)^{0.40} = 937\\text{ K}$. Fuel sprayed into air this hot catches fire by itself. No spark is needed."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      295,
+      {
+       "fn": "pow",
+       "args": [
+        18,
+        0.4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "K",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        295,
+        18
+       ]
+      },
+      "why": "The exponent 0.40 is missing."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        295,
+        {
+         "fn": "pow",
+         "args": [
+          18,
+          0.4
+         ]
+        }
+       ]
+      },
+      "why": "Squeezing with no heat loss warms the gas."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-thermodynamic-processes-12",
+   "unit": "thermodynamics",
+   "topic": "thermodynamic-processes",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cylinder holds 0.400 mol of an ideal gas of single atoms. It is warmed by 60.0 K at constant pressure. Use R = 8.31 J/(mol·K). Write the setup for the heat needed. Then give the number in J.",
+   "why": {
+    "correct": "At constant pressure the heat pays for the internal energy, $\\frac{3}{2}nR\\Delta T$, and for the work, $nR\\Delta T$. $Q = \\frac{5}{2}nR\\Delta T = 2.5(0.400)(8.31)(60.0)\\text{ J} = 499\\text{ J}$."
+   },
+   "setup": {
+    "answer": "2.5*0.400*8.31*60.0",
+    "mistakes": [
+     {
+      "expr": "1.5*0.400*8.31*60.0",
+      "why": "That is for constant volume. Here the gas also does work."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           2.5,
+           0.4
+          ]
+         },
+         8.31
+        ]
+       },
+       60.0
+      ]
+     },
+     "prob": false,
+     "unit": "J",
+     "rel": 0.02,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-thermodynamic-processes-13",
+   "unit": "thermodynamics",
+   "topic": "thermodynamic-processes",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements hold for an isothermal expansion of an ideal gas? Select all that apply.",
+   "options": [
+    "The heat that enters equals the work the gas does",
+    "No heat enters, since the temperature is constant",
+    "The pressure falls as one over the volume",
+    "The internal energy falls, since the gas works"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Constant temperature is not the same as no heat.",
+    "options": [
+     "Right: ΔU = 0, so Q = W.",
+     "Not right: without heat, the gas would cool as it works.",
+     "Right: PV = nRT is constant.",
+     "Not right: heat replaces what the work takes away."
+    ]
+   }
+  },
+  {
+   "id": "cph-thermodynamic-processes-14",
+   "unit": "thermodynamics",
+   "topic": "thermodynamic-processes",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Moist air blows up a mountain side, and a cloud forms near the top. Which process cools the air?",
+   "options": [
+    "It gives off heat to the cold rock",
+    "It expands almost without heat, so its work costs internal energy",
+    "It is squeezed by the mountain",
+    "It loses potential energy as it climbs"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "An adiabatic expansion cools a gas. Dry air cools by about 1 °C for each 100 m.",
+    "options": [
+     "Just a thin layer touches the ground. The bulk of the air has little contact.",
+     "Right: the pressure is lower higher up, so the air expands and cools by itself.",
+     "Squeezing would warm it. That happens on the way down the other side.",
+     "Climbing raises its potential energy."
+    ]
+   }
+  },
+  {
+   "id": "cph-thermodynamic-processes-15",
+   "unit": "thermodynamics",
+   "topic": "thermodynamic-processes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A gas in a cylinder is squeezed at constant temperature from 5.00 L to 1.50 L. At the start its pressure is 1.00 × 10<sup>5</sup> Pa. How much heat leaves the gas, in J? Give a positive number.",
+   "why": {
+    "correct": "$nRT = PV = (1.00 \\times 10^5\\text{ Pa})(5.00 \\times 10^{-3}\\text{ m}^3) = 500\\text{ J}$. $W = (500\\text{ J})\\ln\\frac{1.50}{5.00} = -602\\text{ J}$. With $\\Delta U = 0$, $Q = W = -602\\text{ J}$: 602 J leaves."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      500,
+      {
+       "fn": "ln",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          5.0,
+          1.5
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "J",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100000.0,
+        0.0035
+       ]
+      },
+      "why": "The pressure rises as the gas is squeezed, so PΔV with the first pressure is too small."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-thermodynamic-processes-16",
+   "unit": "thermodynamics",
+   "topic": "thermodynamic-processes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Helium in a balloon expands from 2.00 m³ to 5.00 m³ as it rises, with almost no heat flow. It starts at 290 K. For helium, $TV^{2/3}$ stays constant. What is its temperature afterward, in K?",
+   "why": {
+    "correct": "$T_2 = T_1\\left(\\frac{V_1}{V_2}\\right)^{2/3} = (290\\text{ K})(0.400)^{0.667} = 157\\text{ K}$. In practice some heat flows in from the air, and the balloon ends up warmer than this."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      290,
+      {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          2.0,
+          5.0
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          2,
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "K",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        290,
+        {
+         "fn": "pow",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            5.0,
+            2.0
+           ]
+          },
+          {
+           "fn": "div",
+           "args": [
+            2,
+            3
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "A gas that expands without heat cools. Turn the ratio over."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          290,
+          2.0
+         ]
+        },
+        5.0
+       ]
+      },
+      "why": "The exponent 2/3 is missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-thermodynamic-processes-17",
+   "unit": "thermodynamics",
+   "topic": "thermodynamic-processes",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "On a PV diagram a cycle runs counterclockwise around a loop with an area of 350 J. What happens in each cycle?",
+   "options": [
+    "The gas does 350 J of net work and takes in 350 J of heat",
+    "The gas does no net work, since it returns to its start",
+    "The internal energy of the gas grows by 350 J",
+    "350 J of net work is done on the gas, and 350 J leaves as heat"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Clockwise: work out. Counterclockwise: work in.",
+    "options": [
+     "That is the clockwise case.",
+     "ΔU is zero. The work is the area of the loop.",
+     "In a cycle the gas comes back to the same state, so ΔU = 0.",
+     "Right: the upper line runs to the left, so the work done by the gas is negative."
+    ]
+   }
+  }
+ ]
+}

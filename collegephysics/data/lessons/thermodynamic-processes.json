@@ -1,0 +1,71 @@
+{
+ "topic": "thermodynamic-processes",
+ "hook": "Open the valve of a full bicycle tire and hold a finger in the stream. The air is cold. It was at room temperature inside. As it rushed out it expanded, did work, and paid for it with its own internal energy.",
+ "prereq": [
+  {
+   "q": "A gas does 40 J of work, and no heat enters. What is ΔU?",
+   "options": [
+    "−40 J",
+    "+40 J",
+    "0"
+   ],
+   "correct": 0,
+   "why": "ΔU = Q − W = 0 − 40 J.",
+   "review": "first-law"
+  },
+  {
+   "q": "What does the area under a force-position graph stand for?",
+   "options": [
+    "Work",
+    "Power",
+    "Momentum"
+   ],
+   "correct": 0,
+   "why": "Force times distance, added up.",
+   "review": "work-by-force"
+  }
+ ],
+ "figure": {
+  "figure": "pv-four-processes",
+  "caption": "All four start in the same state. The area under each line is the work."
+ },
+ "chain": [
+  {
+   "cause": "A gas expands",
+   "effect": "it does work: the area under its line on the PV diagram"
+  },
+  {
+   "cause": "Constant volume",
+   "effect": "no work, and all of the heat changes U"
+  },
+  {
+   "cause": "Constant temperature",
+   "effect": "U stays the same, and heat turns into work one for one"
+  },
+  {
+   "cause": "No heat",
+   "effect": "the work is paid from U, and the gas cools"
+  }
+ ],
+ "ideas": [
+  "<b>Work</b> = area under the line. To the right it is positive, to the left negative.",
+  "<b>Constant temperature:</b> $W = nRT\\ln\\left(\\frac{V_2}{V_1}\\right)$ and $Q = W$.",
+  "<b>No heat:</b> $PV^\\gamma$ stays constant, with γ = 5/3 for single atoms and 1.40 for air.",
+  "<b>Full cycle:</b> ΔU = 0, and the net work is the area inside the loop."
+ ],
+ "misconception": {
+  "wrong": "Isothermal means that no heat flows.",
+  "right": "It means that the temperature stays the same. To keep it so while a gas expands, heat <i>must</i> flow in. The process without heat is called adiabatic."
+ },
+ "check": [
+  "cph-thermodynamic-processes-1",
+  "cph-thermodynamic-processes-2",
+  "cph-thermodynamic-processes-4",
+  "cph-thermodynamic-processes-5",
+  "cph-thermodynamic-processes-7",
+  "cph-thermodynamic-processes-8",
+  "cph-thermodynamic-processes-12",
+  "cph-thermodynamic-processes-14"
+ ],
+ "summary": "A PV diagram shows the states of a gas and the work it does. Four simple processes keep the pressure, the volume, the temperature or the energy without heat fixed. Use the first law with each one. In a full cycle the internal energy returns to its start, and the enclosed area is the net work."
+}

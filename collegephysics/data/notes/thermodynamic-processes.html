@@ -1,0 +1,52 @@
+<p>A syringe with its tip closed is a small laboratory. Push the plunger in slowly, and the air inside stays at room temperature. Slam it in, and the air gets hot. The change in volume is the same. The way it happens makes the difference, and a graph shows it best.</p>
+
+<h2>The PV diagram</h2>
+<p>Plot the pressure of a gas against its volume. Each point is one <i>state</i>. For a fixed amount of ideal gas, the temperature belongs to the point as well: $T = \frac{PV}{nR}$. Points far from the corner are hot.</p>
+<p>A process is a line from one point to another. We assume that it is slow enough for the gas to have one pressure throughout at each moment. For a small step the work is $P\Delta V$, a thin strip under the line. Add all the strips: <b>the work done by the gas is the area under the line</b>. If the line runs to the right, the gas expands and $W$ is positive. If it runs to the left, $W$ is negative.</p>
+
+<h2>Four simple processes</h2>
+<figure id="fig-four" data-fig="pv-four-processes"><figcaption>One start, four lines. The dashed line marks the final volume of 5.0 L.</figcaption></figure>
+<table class="compare">
+<thead><tr><th>Process</th><th>Work <i>W</i></th><th>First law</th></tr></thead>
+<tbody>
+<tr><th>1. Constant pressure (isobaric)</th><td><i>P</i>Δ<i>V</i></td><td><i>Q</i> = Δ<i>U</i> + <i>P</i>Δ<i>V</i></td></tr>
+<tr><th>2. Constant temperature (isothermal)</th><td><i>nRT</i> ln(<i>V</i><sub>2</sub>/<i>V</i><sub>1</sub>)</td><td>Δ<i>U</i> = 0, so <i>Q</i> = <i>W</i></td></tr>
+<tr><th>3. No heat (adiabatic)</th><td>−Δ<i>U</i></td><td><i>Q</i> = 0, so Δ<i>U</i> = −<i>W</i></td></tr>
+<tr><th>4. Constant volume (isochoric)</th><td>0</td><td><i>Q</i> = Δ<i>U</i></td></tr>
+</tbody>
+</table>
+<p>For an ideal gas of single atoms, $\Delta U = \frac{3}{2}nR\Delta T$ in <i>every</i> one of these, since $U$ depends on temperature alone.</p>
+<p>Two of them are easy to mix up. In an <b>isothermal</b> process the temperature is fixed. Heat has to flow in to make up for the work, so the process must be slow and in contact with something large. In an <b>adiabatic</b> process no heat flows, because the walls insulate or because there is no time. An expanding gas then pays for its work with its own internal energy, and it cools. It follows the curve</p>
+<p>$$PV^\gamma = constant \qquad TV^{\gamma - 1} = constant$$</p>
+<p>with $\gamma = \frac{5}{3}$ for single atoms and 1.40 for air. The adiabatic curve is steeper than the isothermal one.</p>
+<div class="worked">
+<p><b>Worked problem: slow or fast?</b> Air in a syringe, 60 mL at 1.0 × 10<sup>5</sup> Pa and 293 K, is squeezed to 20 mL. Find the final pressure and the work done by the gas if this is done slowly. Then find the final temperature and pressure if it is done fast.</p>
+<p><b>1. Slow: isothermal.</b> $PV$ is constant, so a third of the volume gives three times the pressure: $3.0 \times 10^5\text{ Pa}$.</p>
+<p><b>2. Work.</b> $nRT = PV = (1.0 \times 10^5\text{ Pa})(60 \times 10^{-6}\text{ m}^3) = 6.0\text{ J}$. $W = (6.0\text{ J})\ln\frac{20}{60} = -6.6\text{ J}$. The minus sign says that you did the work. The same 6.6 J leaves as heat.</p>
+<p><b>3. Fast: adiabatic.</b> $T_2 = (293\text{ K})(3)^{0.40} = 455\text{ K}$, which is 182 °C.</p>
+<p><b>4. Pressure.</b> $P_2 = (1.0 \times 10^5\text{ Pa})(3)^{1.40} = 4.7 \times 10^5\text{ Pa}$. It is higher than in the slow case, because the air is hot.</p>
+</div>
+
+<p>Real processes lie between the two. Sound waves squeeze air so quickly that the adiabatic curve applies. The slow breathing of a lung is close to isothermal. When you are not told which one it is, ask how much time there is for heat to flow.</p>
+
+<h2>Two specific heats</h2>
+<p>To warm a gas at constant volume, you pay just for internal energy: $Q = \frac{3}{2}nR\Delta T$ for single atoms. At constant pressure the gas also expands and does work $P\Delta V = nR\Delta T$, so $Q = \frac{5}{2}nR\Delta T$. The heat for one mole and one kelvin is the <b>molar specific heat</b>. The one at constant pressure is always larger, by $R$. Their ratio is the $\gamma$ above.</p>
+
+<h2>Around a loop</h2>
+<p>When a process returns to its first state, $\Delta U = 0$, whatever happened on the way. The first law then says that the net heat equals the net work. On the diagram, the work out is the area under the upper line and the work back in is the area under the lower one. The difference is <b>the area inside the loop</b>. Clockwise loops give net work. Counterclockwise loops need it. That is the difference between an engine and a refrigerator, the next two topics.</p>
+<figure id="fig-triangle" data-fig="pv-triangle-cycle"><figcaption>A clockwise loop. The shaded area is the net work, 400 J.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: a rectangular loop.</b> A gas goes around a rectangle on the PV diagram: from 1.0 L to 4.0 L at 250 kPa, down to 100 kPa, back to 1.0 L, and up again. Find the net work for each cycle and the power at 20 cycles per second.</p>
+<p><b>1. Out.</b> $W = (250\text{ kPa})(3.0\text{ L}) = 750\text{ J}$.</p>
+<p><b>2. Back.</b> $W = (100\text{ kPa})(-3.0\text{ L}) = -300\text{ J}$. The two vertical lines add nothing.</p>
+<p><b>3. Net.</b> $450\text{ J}$. The area of the rectangle agrees: $(150\text{ kPa})(3.0\text{ L})$.</p>
+<p><b>4. Power.</b> $(450\text{ J})(20\text{ /s}) = 9.0\text{ kW}$.</p>
+</div>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Mixing up isothermal and adiabatic.</b> One keeps $T$, the other has $Q = 0$.</li>
+<li><b>Setting $\Delta U = \frac{3}{2}nR\Delta T$ just for constant volume.</b> For an ideal gas it holds for all processes.</li>
+<li><b>Forgetting the sign on the way back.</b> Lines to the left count as negative work.</li>
+<li><b>Celsius in the adiabatic formula.</b> Kelvins, as in every gas law.</li>
+</ul>
