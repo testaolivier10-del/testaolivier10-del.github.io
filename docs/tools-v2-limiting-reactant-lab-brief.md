@@ -38,8 +38,8 @@ Explore (three tabs, four reactions) <-> Test yourself (top bar). In Test yourse
 Next problem. "?" and its close button return to the same screen. `?seed=4242&type=mix` opens one problem.
 
 ## Test yourself (seeded, no limit; different problems found in 2,000 draws of each kind)
-Predict the box 498, Which runs out first? 1,997, How much forms? 1,989, How much is left? 1,989, Read the graph 743, Set up the box 372
-(counted before the last fixes; the test holds floors just under these). 31 reactions, 12 of them drawn. Numbers are read however they
+Predict the box 498, Which runs out first? 1,997, How much forms? 1,989, How much is left? 1,989, Read the graph 743, Set up the box 339
+(the test holds floors under these). 31 reactions, 12 of them drawn. Numbers are read however they
 are written (commas, units, powers of ten). Each common slip gets its own reply.
 
 ## Model and accuracy
@@ -51,8 +51,8 @@ are written (commas, units, powers of ten). Each common slip gets its own reply.
 ## Checks run (2026-12-28)
 - `scripts/test/generalchemistry-tool-limiting-reactant-lab.test.mjs`: every setting of every drawn reaction against taking molecules out one
   run at a time; 2,000 random amounts against a search; the notes' worked problems; 300 problems of each kind answered again.
-- `scripts/tools-v2/limiting-reactant-lab-sweep.mjs`: eleven widths, light and dark; after the last fixes six widths again (320, 360, 390, 768,
-  1024, 1440), 7,015 checks, none failed. It counts the molecules drawn while they react. Also mouse, keys, reduced motion, wrong and right
+- `scripts/tools-v2/limiting-reactant-lab-sweep.mjs`: eleven widths, light and dark; after the last fixes five widths again (390, 768, 1024,
+  1280, 1440), 6,356 checks, none failed. It counts the molecules drawn while they react. Also mouse, keys, reduced motion, wrong and right
   answers. Frames at 1440: median 17 ms, 95% within 17 ms.
 - The checks found and we fixed: a crash in a crowded box, problems with fewer than four choices, an answer off the end of the track.
 
