@@ -531,7 +531,8 @@ FIGURES.push({
     const c = P(628, 170);
     s += flatCarbon(c, {});
     s += `<circle class="fg-lp" cx="${c.x}" cy="${c.y - 21}" r="3"></circle>`;
-    s += text(c.x + 24, c.y - 58, 'one electron in p', { cls: 'fg-sm', size: 10.5, anchor: 'start' });
+    s += text(c.x + 24, c.y - 68, 'one electron', { cls: 'fg-sm', size: 10.5, anchor: 'start' });
+    s += text(c.x + 24, c.y - 52, 'in p', { cls: 'fg-sm', size: 10.5, anchor: 'start' });
     return s;
   },
   caption: 'The cation and the radical are drawn in perspective: the dashed ellipse is the flat plane of carbon and its three hydrogens. The dashed p orbital on the cation holds no electrons.',

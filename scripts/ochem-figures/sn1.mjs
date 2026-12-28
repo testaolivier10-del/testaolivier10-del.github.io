@@ -275,7 +275,7 @@ FIGURES.push({
     const c = P(190, 196);
     s += cationEdge(c);
     s += bromide(P(190, 94), 20);
-    s += sm(236, 90, 'bromide still beside', 'start');
+    s += sm(236, 90, 'Br⁻ still beside', 'start');
     s += sm(236, 106, 'the face it left', 'start');
     const w = P(190, 326);
     s += atom(w.x, w.y, 'H₂O', { r: 19, size: 10 });
@@ -290,8 +290,8 @@ FIGURES.push({
     const d = P(560, 196);
     s += cationEdge(d);
     s += bromide(P(700, 70), 225);
-    s += sm(700, 116, 'solvent now between');
-    s += sm(700, 132, 'the ions');
+    s += sm(694, 116, 'solvent now');
+    s += sm(694, 132, 'between the ions');
     const w1 = P(560, 66), w2 = P(560, 326);
     s += atom(w1.x, w1.y, 'H₂O', { r: 19, size: 10 });
     s += lp(w1, 220, 25) + lp(w1, 320, 25);
@@ -299,7 +299,7 @@ FIGURES.push({
     s += atom(w2.x, w2.y, 'H₂O', { r: 19, size: 10 });
     s += lp(w2, 40, 25) + lp(w2, 140, 25);
     s += fromLp(w2, 40, P(d.x + 4, d.y + 74), 12);
-    s += sm(606, 334, 'both faces equally open', 'start');
+    s += sm(606, 326, 'both faces', 'start') + sm(606, 342, 'equally open', 'start');
     return s;
   },
   caption: 'Compare where the bromide sits in the two panels, and which faces water can reach.',

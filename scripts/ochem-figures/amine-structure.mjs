@@ -464,13 +464,13 @@ FIGURES.push({
       s += away(P(an.lp.x - 6, an.lp.y), K.mid(C.x, C.y, 3, 4), C, 12);
       s += away(K.mid(C.x, C.y, 4, 4), K.out(C.x, C.y, 5, 9), C, 12);
     }
-    s += tag(C.x, C.y + 72, 'on the para carbon');
+    s += tag(C.x, C.y + 80, 'on the para carbon');
 
     // D: charge on the other ortho carbon (vertex 5)
     s += K.ring(D.x, D.y, [1, 3]);
     s += topN(D, true).g;
     s += K.anion(D.x, D.y, 5).s;
-    s += tag(D.x, D.y + 72, 'on the other ortho');
+    s += tag(D.x, D.y + 80, 'on the other ortho');
 
     s += resArrow(P(140, A.y), P(200, A.y));
     s += resArrow(P(326, 150), P(326, 234));

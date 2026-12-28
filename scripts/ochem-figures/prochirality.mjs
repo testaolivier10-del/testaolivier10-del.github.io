@@ -278,7 +278,7 @@ FIGURES.push({
       ['(2R,3S)', 'fg-tag-good'],
     ]);
 
-    s += text(170, 508, 'C2 matches, C3 is opposite: diastereomers,', { cls: 'fg-lbl' });
+    s += text(170, 508, 'C2 same, C3 opposite: diastereomers,', { cls: 'fg-lbl' });
     s += text(170, 530, 'so Ha and Hb are diastereotopic', { cls: 'fg-lbl' });
     return s;
   },

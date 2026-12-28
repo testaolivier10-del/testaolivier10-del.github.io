@@ -140,7 +140,8 @@ FIGURES.push({
     s += row(164, 'R–OH', 'H₂SO₄ or HBr', 'strong acid', 'R–OH₂⁺', [
       { t: 'what leaves is water:' },
       { t: 'pKaH −1.7', cls: 'fg-tag-good' },
-      { t: 'cost: acid everywhere, and a cation can form' },
+      { t: 'cost: acid everywhere,' },
+      { t: 'and a cation can form' },
     ]);
     s += row(248, 'R–OH', 'TsCl, pyridine', 'mild base', 'R–OTs', [
       { t: 'what leaves is the tosylate ion:' },
