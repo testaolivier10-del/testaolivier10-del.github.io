@@ -22,7 +22,9 @@
 - College Physics, conservation-of-energy notes: flea jump height is given as tenths of a meter; one source opened says about a yard. Check a jump study.
 
 ## College Physics: relativity-quantum, atomic-nuclear (2026-12-28)
-- `radiation-dose-imaging`: read the lines on cancer risk for tone and for the 5% per sievert rule.
+- `radiation-dose-imaging`: the risk lines were rewritten to follow ICRP 103 (5% per Sv at low doses). Read them for tone, and check "about 20%
+  die of cancer" and the 4 Gy half-lethal dose against ACS and CDC pages, which the reviewer could not open.
+- Both chapters: no originality search was done in the review (search budget used up). Written problems first.
 
 ## Evolution: sex-sexual-selection, social-life-history, speciation (2026-12-28)
 - `competition-for-mates`: ape testes and body mass (Harcourt et al. 1981) were typed from memory. Check them against the paper.

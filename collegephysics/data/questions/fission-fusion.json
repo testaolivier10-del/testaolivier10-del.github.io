@@ -18,7 +18,7 @@
      ],
      [
       "Uranium-235",
-      "235.043930"
+      "235.043928"
      ],
      [
       "Xenon-140",
@@ -203,7 +203,7 @@
    "q": "How much energy does this fission set free, in MeV?",
    "stimulus": "fission-fusion-s1",
    "why": {
-    "correct": "Before: $235.043930 + 1.008665 = 236.052595$ u. After: $139.921646 + 93.915356 + 2(1.008665) = 235.854332$ u. $\\Delta m = 0.198263$ u, and $E = (0.198263)(931.5) = 185$ MeV."
+    "correct": "Before: $235.043928 + 1.008665 = 236.052593$ u. After: $139.921646 + 93.915356 + 2(1.008665) = 235.854332$ u. $\\Delta m = 0.198261$ u, and $E = (0.198261)(931.5) = 185$ MeV."
    },
    "numeric": {
     "from": {
@@ -221,7 +221,7 @@
             {
              "fn": "add",
              "args": [
-              235.04393,
+              235.043928,
               1.008665
              ]
             },
@@ -261,7 +261,7 @@
             {
              "fn": "sub",
              "args": [
-              235.04393,
+              235.043928,
               139.921646
              ]
             },
@@ -706,7 +706,7 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "A fission neutron starts with 2.0 MeV. On average it loses half of its energy in each collision with a hydrogen nucleus in water. About how many collisions does it take to bring it down to 0.025 eV?",
+   "q": "A fission neutron starts with 2.0 MeV. Suppose that each collision with a hydrogen nucleus in water takes half of the energy it has left. About how many collisions does it take to bring it down to 0.025 eV?",
    "why": {
     "correct": "The energy must fall by a factor of $\\frac{2.0 \\times 10^{6}}{0.025} = 8.0 \\times 10^{7}$. Each hit halves it: $2^n = 8.0 \\times 10^{7}$, so $n = \\frac{\\log(8.0 \\times 10^{7})}{\\log 2} = 26$ collisions."
    },

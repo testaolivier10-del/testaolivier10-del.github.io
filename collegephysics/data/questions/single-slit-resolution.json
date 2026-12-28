@@ -433,10 +433,10 @@
    "practice": "4",
    "level": "analyze",
    "diff": 2,
-   "q": "What is the smallest distance between two rocks on the Moon that Hubble could tell apart, in m? The Moon is 3.84 × 10<sup>8</sup> m away.",
+   "q": "What is the smallest distance between two spots on Saturn that Hubble could tell apart, in km? Take Saturn to be 1.28 × 10<sup>9</sup> km away.",
    "stimulus": "single-slit-resolution-s2",
    "why": {
-    "correct": "$\\theta = \\frac{1.22(500 \\times 10^{-9}\\ \\text{m})}{2.4\\ \\text{m}} = 2.54 \\times 10^{-7}\\ \\text{rad}$. $s = d\\theta = (3.84 \\times 10^8\\ \\text{m})(2.54 \\times 10^{-7}) = 98\\ \\text{m}$. The landers left there are only a few meters wide."
+    "correct": "$\\theta = \\frac{1.22(500 \\times 10^{-9}\\ \\text{m})}{2.4\\ \\text{m}} = 2.54 \\times 10^{-7}\\ \\text{rad}$. $s = d\\theta = (1.28 \\times 10^9\\ \\text{km})(2.54 \\times 10^{-7}) = 325\\ \\text{km}$. The dark gap in the rings of Saturn is several thousand kilometers wide, so it shows clearly."
    },
    "numeric": {
     "from": {
@@ -448,7 +448,7 @@
         {
          "fn": "mul",
          "args": [
-          384000000.0,
+          1280000000.0,
           1.22
          ]
         },
@@ -459,7 +459,7 @@
      ]
     },
     "prob": false,
-    "unit": "m",
+    "unit": "km",
     "rel": 0.02,
     "askUnit": false,
     "mistakes": [
@@ -470,7 +470,7 @@
         {
          "fn": "mul",
          "args": [
-          384000000.0,
+          1280000000.0,
           5e-07
          ]
         },
@@ -706,9 +706,9 @@
    "practice": "4",
    "level": "analyze",
    "diff": 2,
-   "q": "A laser pulse with a wavelength of 532 nm leaves a round telescope mirror 1.50 m wide and flies to the Moon, 3.84 × 10<sup>8</sup> m away. How far from the center of its spot on the Moon is the first dark ring, in m? Ignore the air.",
+   "q": "A satellite 3.60 × 10<sup>7</sup> m above the ground sends data down with a laser beam of 1550 nm. The first dark ring of the spot on the ground must be no more than 150 m from its center. How wide must the round lens be that sends the beam, at least, in m? Ignore the air.",
    "why": {
-    "correct": "$\\theta = \\frac{1.22(532 \\times 10^{-9}\\ \\text{m})}{1.50\\ \\text{m}} = 4.33 \\times 10^{-7}\\ \\text{rad}$, and $(3.84 \\times 10^8\\ \\text{m})(4.33 \\times 10^{-7}) = 166\\ \\text{m}$. No beam stays narrow forever."
+    "correct": "The ring is at the angle $\\theta = \\frac{150\\ \\text{m}}{3.60 \\times 10^7\\ \\text{m}} = 4.17 \\times 10^{-6}\\ \\text{rad}$. $D = \\frac{1.22\\lambda}{\\theta} = \\frac{1.22(1550 \\times 10^{-9}\\ \\text{m})}{4.17 \\times 10^{-6}} = 0.454\\ \\text{m}$. A smaller lens would give a wider spot."
    },
    "numeric": {
     "from": {
@@ -720,14 +720,14 @@
         {
          "fn": "mul",
          "args": [
-          384000000.0,
-          1.22
+          1.22,
+          1.55e-06
          ]
         },
-        5.32e-07
+        36000000.0
        ]
       },
-      1.5
+      150
      ]
     },
     "prob": false,
@@ -742,24 +742,42 @@
         {
          "fn": "mul",
          "args": [
-          384000000.0,
-          5.32e-07
+          {
+           "fn": "mul",
+           "args": [
+            1,
+            1.55e-06
+           ]
+          },
+          36000000.0
          ]
         },
-        1.5
+        150
        ]
       },
       "why": "A round opening needs the factor 1.22."
      },
      {
       "from": {
-       "fn": "mul",
+       "fn": "div",
        "args": [
-        0.75,
-        1
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            1.22,
+            1.55e-06
+           ]
+          },
+          36000000.0
+         ]
+        },
+        300
        ]
       },
-      "why": "A beam spreads by diffraction. Its spot is far wider than the mirror."
+      "why": "The 150 m already counts from the center of the spot. Do not double it."
      }
     ]
    }
