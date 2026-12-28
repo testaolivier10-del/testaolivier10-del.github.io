@@ -1,0 +1,72 @@
+{
+ "topic": "density-temperature",
+ "hook": "A steel ship floats and a steel nail sinks. The steel is the same. What matters is how much mass is packed into the whole volume, and a ship is mostly air.",
+ "prereq": [
+  {
+   "q": "How many mL are in 2.5 cm<sup>3</sup>?",
+   "options": [
+    "2.5",
+    "25",
+    "0.0025"
+   ],
+   "correct": 0,
+   "why": "1 cm<sup>3</sup> and 1 mL are the same volume.",
+   "review": "units-prefixes"
+  },
+  {
+   "q": "You want mL from grams, and you know that 1 mL has a mass of 1.38 g. Which factor do you use?",
+   "options": [
+    "1 mL / 1.38 g",
+    "1.38 g / 1 mL",
+    "1.38 mL / 1 g"
+   ],
+   "correct": 0,
+   "why": "Grams must be on the bottom so that they cancel.",
+   "review": "dimensional-analysis"
+  }
+ ],
+ "figure": {
+  "figure": "density-temperature-column",
+  "caption": "A solid sinks through any liquid that is less dense than it is."
+ },
+ "chain": [
+  {
+   "cause": "A sample is cut in half",
+   "effect": "its mass and its volume both halve"
+  },
+  {
+   "cause": "Density is mass over volume",
+   "effect": "the ratio stays the same, so density identifies a substance"
+  },
+  {
+   "cause": "A solid is denser than the liquid around it",
+   "effect": "it sinks, however small the piece"
+  },
+  {
+   "cause": "A substance warms and expands",
+   "effect": "the same mass fills more space, and its density falls"
+  }
+ ],
+ "ideas": [
+  "<i>d</i> = <i>m</i>/<i>V</i>. Treat density as a conversion factor between grams and milliliters.",
+  "On a graph of mass against volume, the slope is the density.",
+  "<i>T</i><sub>K</sub> = <i>T</i><sub>C</sub> + 273.15",
+  "<i>T</i><sub>F</sub> = 1.8 <i>T</i><sub>C</sub> + 32",
+  "For a <i>change</i> in temperature, 1 °C = 1 K = 1.8 °F. Add nothing."
+ ],
+ "misconception": {
+  "wrong": "Heavy things sink and light things float.",
+  "right": "A log floats and a pebble sinks. Density decides, not mass."
+ },
+ "check": [
+  "gch-density-temperature-1",
+  "gch-density-temperature-2",
+  "gch-density-temperature-3",
+  "gch-density-temperature-5",
+  "gch-density-temperature-6",
+  "gch-density-temperature-8",
+  "gch-density-temperature-9",
+  "gch-density-temperature-14"
+ ],
+ "summary": "Density is mass divided by volume. It does not depend on the size of the sample, so it helps to identify a substance and to predict what floats. It also converts between grams and milliliters. Celsius and Kelvin steps are the same size, and the Kelvin scale starts at absolute zero."
+}

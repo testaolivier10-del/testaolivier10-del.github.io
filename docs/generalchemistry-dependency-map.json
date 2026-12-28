@@ -2352,6 +2352,53 @@
    "dependsOn": [
     "hess-law"
    ]
+  },
+  {
+   "id": "standard-state",
+   "term": "standard state",
+   "aliases": [
+    "standard states",
+    "standard conditions"
+   ],
+   "taughtIn": "enthalpies-formation",
+   "dependsOn": []
+  },
+  {
+   "id": "standard-enthalpy-formation",
+   "term": "standard enthalpy of formation",
+   "aliases": [
+    "standard enthalpies of formation",
+    "enthalpy of formation",
+    "enthalpies of formation"
+   ],
+   "taughtIn": "enthalpies-formation",
+   "dependsOn": [
+    "standard-state",
+    "enthalpy"
+   ]
+  },
+  {
+   "id": "formation-equation",
+   "term": "formation equation",
+   "aliases": [
+    "formation equations"
+   ],
+   "taughtIn": "enthalpies-formation",
+   "dependsOn": [
+    "standard-enthalpy-formation"
+   ]
+  },
+  {
+   "id": "standard-enthalpy-reaction",
+   "term": "standard enthalpy of reaction",
+   "aliases": [
+    "standard enthalpies of reaction"
+   ],
+   "taughtIn": "enthalpies-formation",
+   "dependsOn": [
+    "standard-enthalpy-formation",
+    "hess-law"
+   ]
   }
  ],
  "circularDependencies": []
