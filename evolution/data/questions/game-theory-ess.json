@@ -1,0 +1,641 @@
+{
+ "stimuli": {
+  "game-theory-ess-s1": {
+   "kind": "quantitative",
+   "title": "Two cranes, one feeding place",
+   "text": "Cranes meet in pairs at small feeding places. The place is worth $V = 6$ units of fitness. A lost fight costs $C = 10$. A hawk attacks. A dove displays, and leaves if attacked. Two hawks each win half of the time. Two doves share.",
+   "invented": true,
+   "table": {
+    "caption": "Gain for you (invented data for practice)",
+    "cols": [
+     "You",
+     "Against a hawk",
+     "Against a dove"
+    ],
+    "rows": [
+     [
+      "Hawk",
+      "?",
+      "6"
+     ],
+     [
+      "Dove",
+      "0",
+      "3"
+     ]
+    ]
+   }
+  },
+  "game-theory-ess-s2": {
+   "kind": "quantitative",
+   "title": "Three colors of throat",
+   "text": "In California, male side-blotched lizards have orange, blue or yellow throats. Orange males are aggressive and hold large areas with several females. Blue males hold small areas and guard their mate. Yellow males look like females and sneak into areas of others. The table shows the most successful color of the time.",
+   "source": "B. Sinervo and C. M. Lively, Nature, 1996 (simplified)",
+   "table": {
+    "caption": "The common color over five years",
+    "cols": [
+     "Year",
+     "Most common color"
+    ],
+    "rows": [
+     [
+      "1991",
+      "Blue"
+     ],
+     [
+      "1992",
+      "Orange"
+     ],
+     [
+      "1993 to 1994",
+      "Yellow"
+     ],
+     [
+      "1995",
+      "Blue"
+     ]
+    ]
+   }
+  },
+  "game-theory-ess-s3": {
+   "kind": "quantitative",
+   "title": "Who was here first?",
+   "text": "Two animals of equal strength meet at a sunny spot worth $V = 4$. A lost fight costs $C = 6$. Consider a third strategy besides hawk and dove: fight if you were there first, and leave if you came second. Call it \"owner rule\". Each animal is first half of the time.",
+   "invented": true,
+   "table": {
+    "caption": "Gain for you (invented data for practice)",
+    "cols": [
+     "You",
+     "Against a hawk",
+     "Against the owner rule"
+    ],
+    "rows": [
+     [
+      "Hawk",
+      "−1",
+      "1.5"
+     ],
+     [
+      "Owner rule",
+      "−0.5",
+      "2"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-game-theory-ess-1",
+   "unit": "social-life-history",
+   "topic": "game-theory-ess",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the missing value, for a hawk against a hawk?",
+   "stimulus": "game-theory-ess-s1",
+   "why": {
+    "correct": "Half of the time it wins 6 and half of the time it loses 10: $\\frac{6 - 10}{2} = -2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        6,
+        10
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That leaves out the cost of a lost fight."
+     },
+     {
+      "value": -4,
+      "why": "That is V minus C. A hawk wins half and loses half, so divide by 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-game-theory-ess-2",
+   "unit": "social-life-history",
+   "topic": "game-theory-ess",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "If 30% of the cranes are hawks, what does a hawk gain on average per meeting?",
+   "stimulus": "game-theory-ess-s1",
+   "why": {
+    "correct": "It meets a hawk with a chance of 0.3 and a dove with 0.7: $0.3 \\times (-2) + 0.7 \\times 6 = 3.6$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.3,
+        -2
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.7,
+        6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "You took the plain mean of −2 and 6. Weigh each by how often it occurs."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-game-theory-ess-3",
+   "unit": "social-life-history",
+   "topic": "game-theory-ess",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does a dove gain on average in the same population?",
+   "stimulus": "game-theory-ess-s1",
+   "why": {
+    "correct": "$0.3 \\times 0 + 0.7 \\times 3 = 2.1$. Hawks gain 3.6, so hawks increase."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.7,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That is against another dove. Three meetings in ten are with hawks."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-game-theory-ess-4",
+   "unit": "social-life-history",
+   "topic": "game-theory-ess",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At what share of hawks do both do equally well?",
+   "stimulus": "game-theory-ess-s1",
+   "why": {
+    "correct": "Set $-2p + 6(1 - p) = 3(1 - p)$. Then $3(1 - p) = 2p$, so $p = 0.6$. This equals $\\frac{V}{C} = \\frac{6}{10}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "hawkDove",
+     "args": [
+      6,
+      10
+     ]
+    },
+    "prob": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        10,
+        6
+       ]
+      },
+      "why": "That is C divided by V, and a share cannot pass 1."
+     },
+     {
+      "value": 0.5,
+      "why": "Equal numbers are not the balance here. Put 0.5 in both formulas and compare."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-game-theory-ess-5",
+   "unit": "social-life-history",
+   "topic": "game-theory-ess",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a dry year, food is scarce and each place is worth 12, still with a cost of 10. What happens?",
+   "stimulus": "game-theory-ess-s1",
+   "options": [
+    "Doves take over, since hungry cranes avoid fights",
+    "The balance moves to a share of 1.2 for hawks",
+    "Nothing changes, since the cost of losing is the same",
+    "Hawks take over, since a fight is now worth its cost"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "When V is above C, hawk is the stable strategy.",
+    "options": [
+     "Doves get 0 against hawks, and hawks now get +1.",
+     "The formula V/C holds for V below C. Above it, the share is 1.",
+     "The value has gone up, and the balance depends on both.",
+     "Right: hawk against hawk gives +1, so hawks do better whatever the others do."
+    ]
+   }
+  },
+  {
+   "id": "evo-game-theory-ess-6",
+   "unit": "social-life-history",
+   "topic": "game-theory-ess",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which rule fits the order of the colors?",
+   "stimulus": "game-theory-ess-s2",
+   "options": [
+    "Blue beats orange, orange beats yellow, yellow beats blue",
+    "Orange beats blue, yellow beats orange, blue beats yellow",
+    "Orange beats both of the others in any year",
+    "Each color beats the others when it is the most common"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It is the game of rock, paper, scissors.",
+    "options": [
+     "Then blue would have followed orange, and it was yellow that did.",
+     "Right: orange follows blue, yellow follows orange and blue follows yellow.",
+     "Then orange would have stayed common after 1992.",
+     "Then a common color would stay common."
+    ]
+   }
+  },
+  {
+   "id": "evo-game-theory-ess-7",
+   "unit": "social-life-history",
+   "topic": "game-theory-ess",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which color is an evolutionarily stable strategy?",
+   "stimulus": "game-theory-ess-s2",
+   "options": [
+    "None, since each can be invaded by one of the others",
+    "Orange, since it is the most aggressive",
+    "Blue, since it was common at the start and the end",
+    "Yellow, since it spends no effort at all on fights and land"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A game can have no stable strategy and cycle.",
+    "options": [
+     "Right: whatever is common, one rare color does better.",
+     "Yellow males sneak past orange ones, who have too much ground to watch.",
+     "It was replaced by orange in between.",
+     "Blue males guard their mates and keep yellow ones out."
+    ]
+   }
+  },
+  {
+   "id": "evo-game-theory-ess-8",
+   "unit": "social-life-history",
+   "topic": "game-theory-ess",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which change would most likely end the cycle?",
+   "stimulus": "game-theory-ess-s2",
+   "options": [
+    "Females start to have two clutches a year, whatever the male color",
+    "The number of lizards doubles, with the same shares",
+    "Blue males lose the skill to keep yellow males out",
+    "Orange males get a brighter throat without other change"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The cycle needs all three links.",
+    "options": [
+     "All colors gain alike, so their order stays the same.",
+     "Shares, and who beats whom, matter here. Both are the same.",
+     "Right: then nothing beats yellow, and yellow would stay.",
+     "A color alone does not alter who wins."
+    ]
+   }
+  },
+  {
+   "id": "evo-game-theory-ess-9",
+   "unit": "social-life-history",
+   "topic": "game-theory-ess",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Is the owner rule stable against hawks?",
+   "stimulus": "game-theory-ess-s3",
+   "options": [
+    "Yes, since −0.5 is more than −1 when most follow the rule",
+    "Yes, since 2 is more than 1.5 when nearly all follow the rule",
+    "No, since hawks win each fight that they start",
+    "No, since 1.5 is more than −0.5 in the table"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "To test stability, compare the gains against the common strategy.",
+    "options": [
+     "Those numbers are for meetings with hawks, which are rare in this case.",
+     "Right: a rare hawk meets the rule almost every time and gains 1.5. Those who follow it gain 2.",
+     "They fight owners as strong as they are and lose half of those fights.",
+     "These two numbers belong to different opponents. Compare within a column."
+    ]
+   }
+  },
+  {
+   "id": "evo-game-theory-ess-10",
+   "unit": "social-life-history",
+   "topic": "game-theory-ess",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How is the 1.5 for a hawk against the owner rule found? Work it out: half of the time the hawk is the second to arrive and has to fight an owner, and half of the time it is first.",
+   "stimulus": "game-theory-ess-s3",
+   "why": {
+    "correct": "First: the other leaves, a gain of 4. Second: a fight, $\\frac{4 - 6}{2} = -1$. The mean is $\\frac{4 + (-1)}{2} = 1.5$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.5,
+        4
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.5,
+        -1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "You added 4 and −1. Each happens half of the time, so take the mean."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-game-theory-ess-11",
+   "unit": "social-life-history",
+   "topic": "game-theory-ess",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Now a lost fight costs 3 in place of 6. What does a hawk gain on average against the owner rule?",
+   "stimulus": "game-theory-ess-s3",
+   "why": {
+    "correct": "First: a gain of 4. Second: a fight, $\\frac{4 - 3}{2} = 0.5$. The mean is $\\frac{4 + 0.5}{2} = 2.25$. That is more than the 2 that the rule gains against itself, so hawks can now invade."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.5,
+        4
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.5,
+        0.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 1.5,
+      "why": "That is the value with a cost of 6. The fight now gives +0.5, not −1."
+     },
+     {
+      "value": 4.5,
+      "why": "You added the two cases. Each happens half of the time."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-game-theory-ess-12",
+   "unit": "social-life-history",
+   "topic": "game-theory-ess",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a butterfly, an owner of a sunny spot wins nearly all contests with newcomers. Someone claims this proves the owner rule. What else could explain it?",
+   "stimulus": "game-theory-ess-s3",
+   "options": [
+    "Newcomers may want the spot more than owners",
+    "Males may not be able to see who came first",
+    "Sunny spots may be worth nothing to butterflies",
+    "Stronger males may already hold the spots"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "To test it, make both males believe that they are the owner.",
+    "options": [
+     "Then newcomers would win more often.",
+     "Then owners would not win so often under that rule.",
+     "Then there would be few contests.",
+     "Right: then strength decides, and being first is a result of it. In some studies of the speckled wood butterfly, owners differed in motivation or warmth."
+    ]
+   }
+  },
+  {
+   "id": "evo-game-theory-ess-13",
+   "unit": "social-life-history",
+   "topic": "game-theory-ess",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes a strategy evolutionarily stable?",
+   "options": [
+    "When it is common, the population grows fastest",
+    "When it is rare, it does better than the common one",
+    "When it is common, no rare alternative does better",
+    "When it has not changed for a million years"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "John Maynard Smith and George Price introduced the idea in 1973.",
+    "options": [
+     "Stable does not mean best for the population.",
+     "That shows that it can invade. It may still be replaced later.",
+     "Right: that is the test, and it must hold for each alternative that can arise.",
+     "Age is not a part of the definition."
+    ]
+   }
+  },
+  {
+   "id": "evo-game-theory-ess-14",
+   "unit": "social-life-history",
+   "topic": "game-theory-ess",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a shorebird, a feeding hole is worth 3 units and a lost fight costs 12. Write the setup for the share of hawks at the balance. Then give the number.",
+   "why": {
+    "correct": "The share is $\\frac{V}{C} = \\frac{3}{12} = 0.25$. Costly fights make hawks rare."
+   },
+   "setup": {
+    "answer": "3 / 12",
+    "mistakes": [
+     {
+      "expr": "12 / 3 / 2",
+      "why": "A share cannot be above 1. Put the value of the prize on top."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "hawkDove",
+      "args": [
+       3,
+       12
+      ]
+     },
+     "prob": false,
+     "tol": 0.003
+    }
+   }
+  },
+  {
+   "id": "evo-game-theory-ess-15",
+   "unit": "social-life-history",
+   "topic": "game-theory-ess",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "With $V = 6$ and $C = 10$, the balance is at 60% hawks. How much does each crane gain on average there?",
+   "why": {
+    "correct": "Use the dove formula, since both are equal: $0.6 \\times 0 + 0.4 \\times 3 = 1.2$. If all were doves, each would gain 3."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.4,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That is the gain in a population of doves. At the balance, six out of ten opponents are hawks."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-game-theory-ess-16",
+   "unit": "social-life-history",
+   "topic": "game-theory-ess",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about the balance of hawks and doves are right? Select all that apply.",
+   "options": [
+    "It could be 60 hawks and 40 doves, or each bird acting as a hawk 60% of the time",
+    "The birds gain less on average than in a population of doves",
+    "Birds at the balance have worked out the formula",
+    "Hawks at the balance gain more than doves"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Stable and best for all are two different things.",
+    "options": [
+     "Right: both give the same chances of meeting a hawk. The second is a mixed strategy.",
+     "Right: fights cost, and yet a population of doves is open to hawks.",
+     "Not right: selection does the sorting, through who leaves more offspring.",
+     "Not right: at the balance the two are equal."
+    ]
+   }
+  },
+  {
+   "id": "evo-game-theory-ess-17",
+   "unit": "social-life-history",
+   "topic": "game-theory-ess",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a flock of sparrows, \"finders\" search for food and \"joiners\" eat what finders dig up. Joiners do well when they are few. What do you expect?",
+   "options": [
+    "A stable mix of finders and joiners",
+    "Joiners alone, since they save the work of searching",
+    "Finders alone, since they are the ones who find food",
+    "A mix that swings without end between two extremes"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It is the same logic as in the hawk-dove game.",
+    "options": [
+     "Right: each type does better when it is rare, so neither takes over.",
+     "Then nobody finds food, and a single finder would do better.",
+     "A single joiner would then live well.",
+     "Both types gain by being rare, so the shares are pulled back to one point."
+    ]
+   }
+  }
+ ]
+}

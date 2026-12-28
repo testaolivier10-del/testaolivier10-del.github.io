@@ -1,0 +1,51 @@
+<p>Male rattlesnakes wrestle over females. They rear up, twist around each other and push until one is pinned to the ground. They do not bite. A biologist of the 1950s might have said that this protects the species. But a male who bit his rival would win, and his sons would inherit the habit. So why does biting not spread?</p>
+
+<h2>When the best move depends on others</h2>
+<p>For most traits so far, you could state a fitness without knowing what everyone else does. In contests you cannot. <b>Evolutionary game theory</b> handles such cases. It needs three things: a list of strategies, a table of gains, and the question "what happens to a rare newcomer?"</p>
+<p>The table is called a <b>payoff matrix</b>. Each entry is the change in fitness for <i>you</i> when you use the strategy of the row and meet the strategy of the column.</p>
+
+<h2>Hawks and doves</h2>
+<p>Two animals of one species meet at a prize worth <i>V</i>. In the <b>hawk-dove game</b>, a hawk attacks and fights until it wins or is hurt. A lost fight costs <i>C</i>. A dove displays, and leaves as soon as it is attacked. (These are names for behavior. Both are the same species.)</p>
+<table class="compare">
+<thead><tr><th>You</th><th>Against a hawk</th><th>Against a dove</th></tr></thead>
+<tbody>
+<tr><th>Hawk</th><td>$\frac{V - C}{2}$</td><td>$V$</td></tr>
+<tr><th>Dove</th><td>$0$</td><td>$\frac{V}{2}$</td></tr>
+</tbody>
+</table>
+<p>Suppose <i>V</i> = 6 and <i>C</i> = 10. If all are doves, each gains 3. A single hawk gains 6 and spreads. If all are hawks, each gains −2. A single dove gains 0, and 0 is better than −2. So neither can hold the field alone.</p>
+<figure id="fig-hd" data-fig="game-theory-ess-hawk-dove"><figcaption>Below 60% hawks gain more. Above 60% doves do.</figcaption></figure><div class="worked">
+<p><b>Worked problem: find the balance.</b> A prize is worth 8 and a lost fight costs 20. What share <i>p</i> of hawks is stable?</p>
+<p><b>1. Table:</b> hawk against hawk $\frac{8 - 20}{2} = -6$, hawk against dove 8, dove against dove 4.</p>
+<p><b>2. Mean gains:</b> hawk $-6p + 8(1 - p)$, dove $4(1 - p)$.</p>
+<p><b>3. Set equal:</b> $4(1 - p) = 6p$, so $4 = 10p$ and $p = 0.40$.</p>
+<p><b>4. Shortcut:</b> $\frac{V}{C} = \frac{8}{20} = 0.40$.</p>
+<p><b>5. Check for stability.</b> At $p = 0.2$ hawks gain 5.2 and doves 3.2, so hawks increase. At $p = 0.6$ hawks gain −0.4 and doves 1.6, so they decrease.</p>
+</div>
+<p>This answers the question about the snakes. When a lost fight is very costly, all-out fighting stays rare. If <i>V</i> is larger than <i>C</i>, a hawk does better in any company, and hawks take over. Male elephant seals do fight until they bleed. One season on the beach can be worth most of a lifetime of breeding.</p>
+
+<h2>Evolutionarily stable strategies</h2>
+<p>An <b>evolutionarily stable strategy</b>, or ESS, is one that cannot be replaced by a rare alternative once it is common. To test a strategy, look at its column in the table, because almost everyone you meet uses it. If no other row has a larger gain there, it is stable.</p>
+<p>The balance in the hawk-dove game can be reached in two ways. Some animals can be hawks for life and others doves. Or each animal can use a <b>mixed strategy</b>, for example attack in 60% of meetings.</p>
+<div class="worked">
+<p><b>Worked problem: can sharing be invaded?.</b> In a table, a sharer gets 5 against a sharer. A thief gets 7 against a sharer and 1 against a thief. A sharer gets 2 against a thief. What is stable?</p>
+<p><b>1. Column "sharer":</b> sharer 5, thief 7. A rare thief does better, so sharing is not stable.</p>
+<p><b>2. Column "thief":</b> sharer 2, thief 1. A rare sharer does better, so theft is not stable either.</p>
+<p><b>3. Balance:</b> with a share <i>p</i> of thieves, $7(1 - p) + 1p = 5(1 - p) + 2p$. So $2(1 - p) = p$ and $p = 0.67$.</p>
+</div>
+
+<h2>Games without an end</h2>
+<p>Some games have no stable point. In the side-blotched lizard, orange males take land from blue ones by force. Yellow males, who look like females, sneak past orange males. Blue males guard their mates closely and keep yellow ones out. In the years 1991 to 1995 blue, orange, yellow and again blue were the common color in turn (Sinervo and Lively, 1996).</p>
+<figure id="fig-liz" data-fig="game-theory-ess-lizards"><figcaption>No color can stay common for long.</figcaption></figure>
+
+<h2>What the models can do</h2>
+<p>You have met such a stable point before. A sex ratio of one half is stable because any other ratio can be invaded. The same method has been used for the time a male spends with one mate, for how plants share light and for when to leave a patch of food.</p>
+<p>The models leave a lot out. Real rivals differ in size, know one another and judge their chances. The numbers in a table are often hard to measure. The strength of a game is its logic. It shows which assumptions would make a behavior stable, and those can be tested.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Taking the stable point for the best one.</b> At 60% hawks each animal gains 1.2. Among doves alone it would gain 3.</li>
+<li><b>Comparing across a row.</b> To see who can invade, compare the entries in one column.</li>
+<li><b>Using <i>V</i>/<i>C</i> when <i>V</i> is larger than <i>C</i>.</b> Then the answer is all hawks.</li>
+<li><b>Thinking that animals must reason.</b> Strategies are inherited or learned habits, and success sorts them.</li>
+</ul>

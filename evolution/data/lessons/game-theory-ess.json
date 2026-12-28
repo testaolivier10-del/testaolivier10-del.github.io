@@ -1,0 +1,72 @@
+{
+ "topic": "game-theory-ess",
+ "hook": "Two rattlesnake males wrestle for a female, neck against neck, and neither of them bites. Why hold back the most deadly weapon in a fight that matters so much?",
+ "prereq": [
+  {
+   "q": "Two types each do better when rare. Where does the mix settle?",
+   "options": [
+    "Where both do equally well",
+    "Where one is gone",
+    "At one half in each case"
+   ],
+   "correct": 0,
+   "why": "Solve for equal fitness.",
+   "review": "frequency-dependent"
+  },
+  {
+   "q": "Why can cheaters spread in a group of cooperators?",
+   "options": [
+    "They gain without paying",
+    "They work harder",
+    "They are more closely related"
+   ],
+   "correct": 0,
+   "why": "Being better for the group is not enough.",
+   "review": "cooperation-reciprocity"
+  }
+ ],
+ "figure": {
+  "figure": "game-theory-ess-hawk-dove",
+  "caption": "With a prize of 6 and a cost of 10, hawks do better below 60% and doves above it."
+ },
+ "chain": [
+  {
+   "cause": "The best behavior depends on what others do",
+   "effect": "write a table of gains, strategy against strategy"
+  },
+  {
+   "cause": "Doves are common",
+   "effect": "a rare hawk wins each contest and spreads"
+  },
+  {
+   "cause": "Hawks are common",
+   "effect": "fights are costly, and a rare dove does better"
+  },
+  {
+   "cause": "The two gains meet",
+   "effect": "the share of hawks stays at <i>V</i>/<i>C</i>"
+  }
+ ],
+ "ideas": [
+  "A payoff matrix lists what each strategy gains against each other one.",
+  "A strategy is stable if no rare alternative does better against it. Compare within a column.",
+  "Hawk-dove: if <i>V</i> is less than <i>C</i>, the stable share of hawks is <i>V</i>/<i>C</i>. If <i>V</i> is larger, hawks take over.",
+  "Some games have no stable strategy and cycle.",
+  "Stable does not mean best for everyone."
+ ],
+ "misconception": {
+  "wrong": "Animals hold back in fights to avoid harm to the species.",
+  "right": "An animal that holds back also protects itself. When fights are dangerous, restraint pays the one who shows it."
+ },
+ "check": [
+  "evo-game-theory-ess-1",
+  "evo-game-theory-ess-2",
+  "evo-game-theory-ess-3",
+  "evo-game-theory-ess-4",
+  "evo-game-theory-ess-8",
+  "evo-game-theory-ess-9",
+  "evo-game-theory-ess-12",
+  "evo-game-theory-ess-14"
+ ],
+ "summary": "When fitness depends on what others do, write down the gains and ask what can invade what. A strategy that no rare alternative can beat is an evolutionarily stable strategy. In contests, the balance of hawks and doves depends on the value of the prize and the cost of a lost fight. Some games settle, and some go round and round."
+}
