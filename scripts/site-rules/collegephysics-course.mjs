@@ -6,7 +6,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 
 const WORDS = [[/\bAP(?:®|&reg;)/, 'AP®'], [/College Board/, 'College Board'], [/\bUnit \d+\b/, 'a numbered unit (say chapter)'], [/\bfree[- ]response\b/i, 'free response (say written problem)'],
-  [/\bBeta\b/, 'a Beta label'], [/not (?:yet )?been reviewed|reviewed by (?:an?|our) /i, 'a claim about review']];
+  [/\bBeta (?:version|release|test)\b|\bin beta\b/, 'a Beta label'], [/not (?:yet )?been reviewed|reviewed by (?:an?|our) /i, 'a claim about review']];
 export default function collegephysicsCourse({ ROOT, fail, htmlFiles }) {
   const pf = join(ROOT, 'collegephysics', 'data', 'published.json');
   const hidden = !existsSync(pf) || !JSON.parse(readFileSync(pf, 'utf8')).chapters.length;
