@@ -1,0 +1,701 @@
+{
+ "stimuli": {
+  "what-evolution-is-s1": {
+   "kind": "quantitative",
+   "title": "Shell bands in a stream snail",
+   "text": "In one stream snail, bands on the shell are inherited: snails raised in the lab look like their parents whatever they eat. A class sampled the same stream three times. Snails live about 2 years. In 2010 the class also glued number tags on 50 snails and checked them a year later. No tagged snail had gained or lost its bands.",
+   "invented": true,
+   "table": {
+    "caption": "Snails sampled in one stream (invented data for practice)",
+    "cols": [
+     "Year",
+     "Banded snails",
+     "Plain snails"
+    ],
+    "rows": [
+     [
+      "1996",
+      "36",
+      "204"
+     ],
+     [
+      "2010",
+      "78",
+      "182"
+     ],
+     [
+      "2024",
+      "117",
+      "143"
+     ]
+    ]
+   }
+  },
+  "what-evolution-is-s2": {
+   "kind": "quantitative",
+   "title": "Two fields and a greenhouse",
+   "text": "Daisies in a rich field and in a poor field differ in height and in flowering date. A student grows seeds from both fields side by side in one greenhouse, in the same soil. Each value is a mean of 40 plants. Flowering date is counted in days from January 1 outdoors, and in days from sowing in the greenhouse.",
+   "invented": true,
+   "table": {
+    "caption": "The same two populations outdoors and in the greenhouse (invented data for practice)",
+    "cols": [
+     "Trait and place",
+     "Seeds from the rich field",
+     "Seeds from the poor field"
+    ],
+    "rows": [
+     [
+      "Height outdoors (cm)",
+      "62",
+      "41"
+     ],
+     [
+      "Height in the greenhouse (cm)",
+      "55",
+      "54"
+     ],
+     [
+      "Flowering outdoors (day)",
+      "140",
+      "118"
+     ],
+     [
+      "Flowering in the greenhouse (day)",
+      "131",
+      "112"
+     ]
+    ]
+   }
+  },
+  "what-evolution-is-s3": {
+   "kind": "visual",
+   "title": "Four living mammals",
+   "text": "The diagram shows how four living mammals are related, with rounded published estimates of when their lines split. Each dot is a population that lived long ago.",
+   "source": "Split times: rounded published estimates",
+   "figure": "what-evolution-is-relatives"
+  }
+ },
+ "items": [
+  {
+   "id": "evo-what-evolution-is-1",
+   "unit": "evidence-evolution",
+   "topic": "what-evolution-is",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is it that evolves?",
+   "options": [
+    "An individual, over its lifetime",
+    "A single cell, each time it divides",
+    "An organ, each time it is used",
+    "A population, over generations"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ask of any claim: did the makeup of a population change, and was the change inherited?",
+    "options": [
+     "An individual can grow, learn or tan. Its inherited makeup stays the same.",
+     "A dividing cell may pass on a mutation, but the word describes change in a population.",
+     "Use can change an organ in one body. The change is not inherited.",
+     "Right: evolution is a change in how common inherited variants are in a population."
+    ]
+   }
+  },
+  {
+   "id": "evo-what-evolution-is-2",
+   "unit": "evidence-evolution",
+   "topic": "what-evolution-is",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the snails were banded in 2024?",
+   "stimulus": "what-evolution-is-s1",
+   "why": {
+    "correct": "$\\frac{117}{117 + 143} = \\frac{117}{260} = 45\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        117,
+        {
+         "fn": "add",
+         "args": [
+          117,
+          143
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          117,
+          143
+         ]
+        }
+       ]
+      },
+      "why": "You divided by the plain snails. Divide by all the snails in the sample."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-what-evolution-is-3",
+   "unit": "evidence-evolution",
+   "topic": "what-evolution-is",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how many percentage points did the share of banded snails rise per decade, on average, from 1996 to 2024?",
+   "stimulus": "what-evolution-is-s1",
+   "why": {
+    "correct": "The share rose from 15% to 45%, which is 30 points in 28 years, or 2.8 decades: $\\frac{30}{2.8} = 10.7$ points per decade."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          100,
+          {
+           "fn": "div",
+           "args": [
+            117,
+            260
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          100,
+          {
+           "fn": "div",
+           "args": [
+            36,
+            240
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      2.8
+     ]
+    },
+    "prob": false,
+    "unit": "points/decade",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        30,
+        28
+       ]
+      },
+      "why": "That is the rise per year. Multiply by 10 for a decade."
+     },
+     {
+      "value": 30,
+      "why": "That is the whole rise. Divide it by the number of decades."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-what-evolution-is-4",
+   "unit": "evidence-evolution",
+   "topic": "what-evolution-is",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which observation shows best that this change was not made by individual snails changing?",
+   "stimulus": "what-evolution-is-s1",
+   "options": [
+    "The three samples differed in size",
+    "Each snail lives for about 2 years",
+    "No tagged snail gained or lost its bands in a year",
+    "The share of banded snails rose in both intervals"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The population changed because snails with different shells were born and died, not because any snail changed.",
+    "options": [
+     "Sample size does not tell you how a change came about.",
+     "That tells you many generations passed. It does not rule out change within a life.",
+     "Right: individuals stayed as they were while the makeup of the population shifted.",
+     "A steady rise would look the same if individuals were changing."
+    ]
+   }
+  },
+  {
+   "id": "evo-what-evolution-is-5",
+   "unit": "evidence-evolution",
+   "topic": "what-evolution-is",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What can you conclude from these data alone?",
+   "stimulus": "what-evolution-is-s1",
+   "options": [
+    "The population evolved, for a cause not yet known",
+    "The population evolved because bands helped snails survive",
+    "The population did not evolve, because it is still one species",
+    "The population did not evolve, because plain snails remain"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Keep two questions apart: did it evolve, and why?",
+    "options": [
+     "Right: an inherited trait changed in frequency. Whether bands helped, or chance did it, takes more evidence.",
+     "Nothing here compares how banded and plain snails survive or breed.",
+     "Evolution includes change within a species.",
+     "The shares changed. One form does not have to vanish."
+    ]
+   }
+  },
+  {
+   "id": "evo-what-evolution-is-6",
+   "unit": "evidence-evolution",
+   "topic": "what-evolution-is",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which difference between the fields is mostly inherited?",
+   "stimulus": "what-evolution-is-s2",
+   "options": [
+    "Height",
+    "Both height and flowering date",
+    "Neither, because both changed in the greenhouse",
+    "Flowering date"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Growing both groups in the same place removes differences made by the surroundings. What is left is inherited.",
+    "options": [
+     "The gap of 21 cm shrinks to 1 cm in the same soil, so the soil made it.",
+     "Height becomes almost equal in the greenhouse.",
+     "The values shifted, but for flowering the gap between the fields stayed.",
+     "Right: the gap remains when both grow in the same conditions."
+    ]
+   }
+  },
+  {
+   "id": "evo-what-evolution-is-7",
+   "unit": "evidence-evolution",
+   "topic": "what-evolution-is",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the outdoor gap in flowering date is still there in the greenhouse?",
+   "stimulus": "what-evolution-is-s2",
+   "why": {
+    "correct": "Outdoors the gap is $140 - 118 = 22$ days. In the greenhouse it is $131 - 112 = 19$ days. $\\frac{19}{22} = 86\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          131,
+          112
+         ]
+        },
+        {
+         "fn": "sub",
+         "args": [
+          140,
+          118
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 19,
+      "why": "That is the gap in days. Divide it by the outdoor gap, 22 days."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-what-evolution-is-8",
+   "unit": "evidence-evolution",
+   "topic": "what-evolution-is",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The seeds came straight from plants in the fields. Rich soil can give a mother plant bigger seeds, and bigger seeds may flower at a different time. Which change to the experiment deals with this?",
+   "stimulus": "what-evolution-is-s2",
+   "options": [
+    "Grow 400 plants from each of the fields in place of 40 plants",
+    "Grow both for one generation indoors, then test their offspring",
+    "Compare the heights of the two groups as well as the dates",
+    "Grow half of the plants outdoors in the rich field"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A generation in shared conditions removes effects that mothers pass on without genes.",
+    "options": [
+     "More plants shrink random error. The effect of the mothers would still be there.",
+     "Right: the mothers then share the same conditions, so seed quality no longer differs between the groups.",
+     "That measures another trait and leaves the problem as it is.",
+     "That adds a second place. The seeds still come from different mothers."
+    ]
+   }
+  },
+  {
+   "id": "evo-what-evolution-is-9",
+   "unit": "evidence-evolution",
+   "topic": "what-evolution-is",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The poor field is fertilized for 20 years. In year 1 its daisies already grow to 60 cm. What explains the jump in year 1?",
+   "stimulus": "what-evolution-is-s2",
+   "options": [
+    "The same genes gave taller plants in richer soil",
+    "The population evolved to be tall within one season",
+    "Tall plants moved in from the rich field and took over",
+    "The plants gained mutations for height because of the fertilizer"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A trait can change fast in a population with no evolution at all.",
+    "options": [
+     "Right: the greenhouse shows that height depends mostly on soil. One year is one generation of change in surroundings, not in genes.",
+     "The greenhouse shows that the two populations are nearly equal in inherited height.",
+     "Nothing suggests that, and soil alone explains the height.",
+     "Fertilizer does not cause mutations for being tall."
+    ]
+   }
+  },
+  {
+   "id": "evo-what-evolution-is-10",
+   "unit": "evidence-evolution",
+   "topic": "what-evolution-is",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Humans and chimpanzees last shared an ancestor about 6 million years ago. How many million years of separate change lie between a living human and a living chimpanzee, counting both lines?",
+   "stimulus": "what-evolution-is-s3",
+   "why": {
+    "correct": "Six million years on the human line and six million on the chimpanzee line: $6 + 6 = 12$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      6
+     ]
+    },
+    "prob": false,
+    "unit": "million years",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "That is one line. Both lines have been changing since the split."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-what-evolution-is-11",
+   "unit": "evidence-evolution",
+   "topic": "what-evolution-is",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which statement fits the diagram?",
+   "stimulus": "what-evolution-is-s3",
+   "options": [
+    "Humans descend from chimpanzees like the ones living today",
+    "Chimpanzees descend from macaques, and humans descend from chimpanzees",
+    "Humans and chimpanzees share an ancestor that was neither",
+    "Mice stopped changing when the other lines split off"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Living species sit at the ends of the branches. Their ancestors sit at the dots.",
+    "options": [
+     "Living chimpanzees are cousins of ours, not ancestors.",
+     "The four are all living today. None is the ancestor of another.",
+     "Right: the ancestor was a separate species, and both lines have changed since.",
+     "The mouse line has had just as much time to change."
+    ]
+   }
+  },
+  {
+   "id": "evo-what-evolution-is-12",
+   "unit": "evidence-evolution",
+   "topic": "what-evolution-is",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which living species has been evolving for the longest time since the oldest dot?",
+   "stimulus": "what-evolution-is-s3",
+   "options": [
+    "The mouse, because its branch splits off first",
+    "All four, for the same time",
+    "The human, because it changed the most",
+    "The macaque, because it sits in the middle"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "No living species is older or \"more evolved\" than another in this sense.",
+    "options": [
+     "Splitting off early does not add time. The other lines started at the same dot.",
+     "Right: every branch runs from that ancestor to today.",
+     "Amount of change is not the same as time, and the diagram shows only time.",
+     "Position on the page carries no meaning."
+    ]
+   }
+  },
+  {
+   "id": "evo-what-evolution-is-13",
+   "unit": "evidence-evolution",
+   "topic": "what-evolution-is",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "\"Evolution is only a theory.\" What does the word theory mean in science?",
+   "options": [
+    "A guess that has not been tested yet",
+    "An idea that becomes a law once it is proven",
+    "An opinion shared by most scientists",
+    "A well-tested explanation that ties many observations together"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "That populations evolve is an observed fact. Evolutionary theory explains how and why it happens.",
+    "options": [
+     "That is the everyday meaning. In science an untested idea is a hypothesis.",
+     "Laws describe patterns and theories explain them. One does not turn into the other.",
+     "Agreement follows from the evidence. It is not what makes a theory.",
+     "Right: germ theory and atomic theory are theories in the same sense."
+    ]
+   }
+  },
+  {
+   "id": "evo-what-evolution-is-14",
+   "unit": "evidence-evolution",
+   "topic": "what-evolution-is",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Some fish that live in dark caves descend from fish with eyes and have none themselves. What does this show about evolution?",
+   "options": [
+    "It ran backward in the cave, toward an earlier stage",
+    "It happens when a fish stops using its eyes for many years",
+    "It has no set direction, and complex parts can be lost",
+    "It stops in the dark, so unused parts wear away"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Evolution is change, not progress.",
+    "options": [
+     "The cave fish are a new form. Their ancestors with eyes were not blind first.",
+     "Not using an eye does not change the genes a fish passes on.",
+     "Right: a change can spread in a lineage whether it adds or removes parts.",
+     "Losing eyes over generations is evolution."
+    ]
+   }
+  },
+  {
+   "id": "evo-what-evolution-is-15",
+   "unit": "evidence-evolution",
+   "topic": "what-evolution-is",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are examples of evolution? Select all that apply.",
+   "options": [
+    "The share of flies carrying an allele for pesticide resistance rises from 2% to 30% in ten years",
+    "A weightlifter's muscles grow over five years of training",
+    "A herd gets heavier when the farmer switches to richer feed",
+    "Two island populations of a lizard come to differ in inherited body size"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Test each case twice: is it about a population over generations, and is the change inherited?",
+    "options": [
+     "Right: an inherited variant became more common in a population.",
+     "Not evolution: one body changed, and the change is not inherited.",
+     "Not evolution: the surroundings changed, not the genes.",
+     "Right: inherited differences built up between populations that share an ancestor."
+    ]
+   }
+  },
+  {
+   "id": "evo-what-evolution-is-16",
+   "unit": "evidence-evolution",
+   "topic": "what-evolution-is",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about how evolution happens.",
+   "why": {
+    "correct": "Individuals live or die, breed or do not breed. Populations evolve."
+   },
+   "specific": {
+    "frame": "New variants begin as ___. Natural selection acts on ___, and the result is a change in ___.",
+    "slots": {
+     "a": {
+      "label": "Source",
+      "options": [
+       "mutations",
+       "needs of the organism"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A need does not produce a DNA change. Mutations arise without regard to what would help."
+      }
+     },
+     "b": {
+      "label": "What is sorted",
+      "options": [
+       "individuals that differ",
+       "identical individuals"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "If all individuals are the same, none leaves more offspring because of its traits."
+      }
+     },
+     "c": {
+      "label": "What evolves",
+      "options": [
+       "the population",
+       "each individual"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "An individual keeps the genes it was born with."
+      }
+     }
+    },
+    "model": "New variants begin as mutations. Natural selection acts on individuals that differ, and the result is a change in the population."
+   }
+  },
+  {
+   "id": "evo-what-evolution-is-17",
+   "unit": "evidence-evolution",
+   "topic": "what-evolution-is",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A mouse population has 4 generations a year. A tortoise population has 1 generation every 25 years. How many mouse generations pass in the time of 3 tortoise generations?",
+   "why": {
+    "correct": "Three tortoise generations take $3 \\times 25 = 75$ years. In that time the mice have $75 \\times 4 = 300$ generations."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3,
+      25,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 75,
+      "why": "That is the number of years. Mice have 4 generations in each."
+     },
+     {
+      "value": 12,
+      "why": "You left out the 25 years that each tortoise generation takes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-what-evolution-is-18",
+   "unit": "evidence-evolution",
+   "topic": "what-evolution-is",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In which population would you expect inherited traits to be able to change within ten years?",
+   "options": [
+    "Moths with yearly generations and inherited color forms",
+    "Oaks that first make acorns at 40 years, with many leaf forms",
+    "Clones of a single strawberry plant, grown on many farms",
+    "Lab mice whose coats are dyed a new color each spring"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Evolution takes generations and inherited differences. Years matter less than generations.",
+    "options": [
+     "Right: ten generations have passed, and there is inherited variation to sort.",
+     "No new generation starts in ten years, so there is almost no chance for change.",
+     "With no inherited variation, shares of variants have nothing to change from.",
+     "Dye is not inherited."
+    ]
+   }
+  }
+ ]
+}

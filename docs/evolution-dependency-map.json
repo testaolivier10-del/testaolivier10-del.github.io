@@ -1230,6 +1230,125 @@
    "substrates"
   ]
  },
- "concepts": [],
+ "concepts": [
+  {
+   "id": "evolution",
+   "term": "evolution",
+   "aliases": [],
+   "taughtIn": "what-evolution-is",
+   "dependsOn": []
+  },
+  {
+   "id": "population-evo",
+   "term": "population",
+   "aliases": [],
+   "taughtIn": "what-evolution-is",
+   "dependsOn": []
+  },
+  {
+   "id": "lineage",
+   "term": "lineage",
+   "aliases": [],
+   "taughtIn": "what-evolution-is",
+   "dependsOn": []
+  },
+  {
+   "id": "common-ancestor",
+   "term": "common ancestor",
+   "aliases": [],
+   "taughtIn": "what-evolution-is",
+   "dependsOn": [
+    "lineage"
+   ]
+  },
+  {
+   "id": "mutation",
+   "term": "mutation",
+   "aliases": [],
+   "taughtIn": "what-evolution-is",
+   "dependsOn": []
+  },
+  {
+   "id": "natural-selection",
+   "term": "natural selection",
+   "aliases": [],
+   "taughtIn": "what-evolution-is",
+   "dependsOn": [
+    "evolution",
+    "population-evo"
+   ]
+  },
+  {
+   "id": "point-mutation",
+   "term": "point mutation",
+   "aliases": [
+    "point mutations"
+   ],
+   "taughtIn": "mutation-types",
+   "dependsOn": []
+  },
+  {
+   "id": "synonymous-mutation",
+   "term": "synonymous mutation",
+   "aliases": [
+    "synonymous mutations",
+    "synonymous"
+   ],
+   "taughtIn": "mutation-types",
+   "dependsOn": [
+    "point-mutation"
+   ]
+  },
+  {
+   "id": "nonsynonymous-mutation",
+   "term": "nonsynonymous mutation",
+   "aliases": [
+    "nonsynonymous mutations",
+    "nonsynonymous"
+   ],
+   "taughtIn": "mutation-types",
+   "dependsOn": [
+    "point-mutation"
+   ]
+  },
+  {
+   "id": "frameshift",
+   "term": "frameshift",
+   "aliases": [
+    "frameshifts"
+   ],
+   "taughtIn": "mutation-types",
+   "dependsOn": []
+  },
+  {
+   "id": "deleterious-mutation",
+   "term": "deleterious mutation",
+   "aliases": [
+    "deleterious mutations",
+    "deleterious"
+   ],
+   "taughtIn": "mutation-types",
+   "dependsOn": []
+  },
+  {
+   "id": "neutral-mutation",
+   "term": "neutral mutation",
+   "aliases": [
+    "neutral mutations"
+   ],
+   "taughtIn": "mutation-types",
+   "dependsOn": []
+  },
+  {
+   "id": "distribution-fitness-effects",
+   "term": "distribution of fitness effects",
+   "aliases": [],
+   "taughtIn": "mutation-types",
+   "dependsOn": [
+    "deleterious-mutation",
+    "neutral-mutation"
+   ]
+  }
+ ],
  "circularDependencies": []
 }
