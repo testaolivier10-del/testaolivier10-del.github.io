@@ -1,0 +1,648 @@
+{
+ "stimuli": {
+  "electric-flux-gauss-s1": {
+   "kind": "visual",
+   "title": "A frame in a uniform field",
+   "text": "A flat wire frame measures 0.20 m by 0.30 m. It is held in a uniform field of 500 N/C and tilted as shown. The normal is the line at right angles to the frame.",
+   "invented": true,
+   "figure": "electric-flux-gauss-tilt"
+  },
+  "electric-flux-gauss-s2": {
+   "kind": "quantitative",
+   "title": "Three charges, four surfaces",
+   "text": "Three charges sit near each other: P is +3.0 nC, Q is −5.0 nC and R is +8.0 nC. Four closed surfaces are drawn around some of them. ε<sub>0</sub> = 8.85 × 10<sup>−12</sup> C²/(N·m²).",
+   "invented": true,
+   "table": {
+    "caption": "Three charges, four surfaces (invented data for practice)",
+    "cols": [
+     "Surface",
+     "Charges inside"
+    ],
+    "rows": [
+     [
+      "1",
+      "P, Q"
+     ],
+     [
+      "2",
+      "Q, R"
+     ],
+     [
+      "3",
+      "P"
+     ],
+     [
+      "4",
+      "P, Q, R"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-electric-flux-gauss-1",
+   "unit": "electric-charge-field",
+   "topic": "electric-flux-gauss",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does Gauss’s law connect?",
+   "options": [
+    "The field at a point and the force on a charge that is placed at that point",
+    "The flux out of a closed surface and the net charge inside it",
+    "The flux through a flat sheet and the charge that lies on the sheet",
+    "The flux out of a closed surface and the total charge near it, inside or outside"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Closed surface, net charge inside. Those are the two parts of the law.",
+    "options": [
+     "That is <i>F</i> = <i>qE</i>.",
+     "Right: Φ = <i>Q</i><sub>inside</sub>/ε<sub>0</sub>.",
+     "The law needs a closed surface, one with an inside.",
+     "Charge outside sends in as much flux as it takes out."
+    ]
+   }
+  },
+  {
+   "id": "cph-electric-flux-gauss-2",
+   "unit": "electric-charge-field",
+   "topic": "electric-flux-gauss",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the flux through the frame at θ = 0°, in N·m²/C?",
+   "stimulus": "electric-flux-gauss-s1",
+   "why": {
+    "correct": "$\\Phi = EA\\cos\\theta = (500\\ \\text{N/C})(0.060\\ \\text{m}^2)(1) = 30$ N·m²/C."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      500,
+      0.2,
+      0.3
+     ]
+    },
+    "prob": false,
+    "unit": "N·m²/C",
+    "units": [
+     "N m^2/C",
+     "N*m^2/C"
+    ],
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 250,
+      "why": "The area is 0.20 m × 0.30 m = 0.060 m². Do not add the sides."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-electric-flux-gauss-3",
+   "unit": "electric-charge-field",
+   "topic": "electric-flux-gauss",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the flux if the <i>frame itself</i> makes an angle of 25° with the field, in N·m²/C?",
+   "stimulus": "electric-flux-gauss-s1",
+   "why": {
+    "correct": "The normal is at right angles to the frame, so θ = 90° − 25° = 65°. $\\Phi = (30)(\\cos 65°) = 12.7$ N·m²/C."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      30,
+      {
+       "fn": "sin",
+       "args": [
+        25
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "N·m²/C",
+    "units": [
+     "N m^2/C",
+     "N*m^2/C"
+    ],
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        30,
+        {
+         "fn": "cos",
+         "args": [
+          25
+         ]
+        }
+       ]
+      },
+      "why": "25° is the angle to the frame. The equation uses the angle to the normal, 65°."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-electric-flux-gauss-4",
+   "unit": "electric-charge-field",
+   "topic": "electric-flux-gauss",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Both sides of the frame are made twice as long, and θ is changed from 0° to 60°. How does the flux compare with 30 N·m²/C?",
+   "stimulus": "electric-flux-gauss-s1",
+   "options": [
+    "It is twice as large",
+    "It is the same",
+    "It is 4 times as large",
+    "It is half as large"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "4 × ½ = 2.",
+    "options": [
+     "Right: 4 times the area and half the cosine.",
+     "The area grows 4 times, not 2 times.",
+     "That leaves out the tilt. cos 60° is one half.",
+     "That leaves out the larger area."
+    ]
+   }
+  },
+  {
+   "id": "cph-electric-flux-gauss-5",
+   "unit": "electric-charge-field",
+   "topic": "electric-flux-gauss",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The frame is one face of a closed box with nothing inside, still in the uniform field. What is the total flux out of the whole box?",
+   "stimulus": "electric-flux-gauss-s1",
+   "options": [
+    "Zero",
+    "30 N·m²/C, from the face at 0°",
+    "60 N·m²/C, from two faces",
+    "180 N·m²/C, from six faces"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Outward flux is positive and inward flux is negative. With no charge inside they cancel.",
+    "options": [
+     "Right: each line that goes in comes out again, and there is no charge inside.",
+     "The opposite face has −30, because the field goes in there.",
+     "Flux in counts as negative, so the two faces cancel.",
+     "Four faces lie along the field and have no flux."
+    ]
+   }
+  },
+  {
+   "id": "cph-electric-flux-gauss-6",
+   "unit": "electric-charge-field",
+   "topic": "electric-flux-gauss",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the total flux out of surface 1, in N·m²/C?",
+   "stimulus": "electric-flux-gauss-s2",
+   "why": {
+    "correct": "The net charge inside is $3.0 - 5.0 = -2.0$ nC. $\\Phi = \\frac{-2.0 \\times 10^{-9}\\ \\text{C}}{8.85 \\times 10^{-12}} = -230$ N·m²/C. The minus sign means that more field goes in than out."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      -2e-09,
+      8.85e-12
+     ]
+    },
+    "prob": false,
+    "unit": "N·m²/C",
+    "units": [
+     "N m^2/C",
+     "N*m^2/C"
+    ],
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        8e-09,
+        8.85e-12
+       ]
+      },
+      "why": "Add the charges with their signs: 3.0 − 5.0."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        6e-09,
+        8.85e-12
+       ]
+      },
+      "why": "Charge R is outside surface 1, so it does not count."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-electric-flux-gauss-7",
+   "unit": "electric-charge-field",
+   "topic": "electric-flux-gauss",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which two surfaces have the same total flux?",
+   "stimulus": "electric-flux-gauss-s2",
+   "options": [
+    "1 and 3",
+    "2 and 4",
+    "1 and 2",
+    "2 and 3"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Only the net charge inside matters, not its number of pieces.",
+    "options": [
+     "They hold −2.0 nC and +3.0 nC.",
+     "They hold +3.0 nC and +6.0 nC.",
+     "They hold −2.0 nC and +3.0 nC, although each has two charges.",
+     "Right: both hold a net charge of +3.0 nC."
+    ]
+   }
+  },
+  {
+   "id": "cph-electric-flux-gauss-8",
+   "unit": "electric-charge-field",
+   "topic": "electric-flux-gauss",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Charge R is moved closer to surface 1 but stays outside it. What changes for surface 1?",
+   "stimulus": "electric-flux-gauss-s2",
+   "options": [
+    "The field at its points changes, and the total flux does not",
+    "The total flux changes, and the field at its points does not",
+    "Both the field at its points and the total flux change",
+    "Neither changes, since R is outside"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The flux counts charge inside. The field at a point comes from every charge.",
+    "options": [
+     "Right: R sends in and takes out equal flux, wherever it is outside.",
+     "R acts on every point, so the field on the surface does change.",
+     "The total flux depends just on the charge inside.",
+     "The law says nothing about the field being unchanged. The field is the sum from all three charges."
+    ]
+   }
+  },
+  {
+   "id": "cph-electric-flux-gauss-9",
+   "unit": "electric-charge-field",
+   "topic": "electric-flux-gauss",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A fifth surface has a total flux of +904 N·m²/C. Which charges does it hold?",
+   "stimulus": "electric-flux-gauss-s2",
+   "options": [
+    "P, Q and R",
+    "P and R",
+    "Q and R",
+    "R alone"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Turn the flux into charge: <i>Q</i> = ε<sub>0</sub>Φ.",
+    "options": [
+     "Their sum is +6.0 nC, which gives 678 N·m²/C.",
+     "Their sum is +11.0 nC, which gives 1240 N·m²/C.",
+     "Their sum is +3.0 nC, which gives 339 N·m²/C.",
+     "Right: 904 × 8.85 × 10<sup>−12</sup> = 8.0 × 10<sup>−9</sup> C."
+    ]
+   }
+  },
+  {
+   "id": "cph-electric-flux-gauss-10",
+   "unit": "electric-charge-field",
+   "topic": "electric-flux-gauss",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A charge of +5.3 nC sits at the center of a closed cube. What is the flux through one face, in N·m²/C? (ε<sub>0</sub> = 8.85 × 10<sup>−12</sup> C²/(N·m²))",
+   "why": {
+    "correct": "Total: $\\frac{5.3 \\times 10^{-9}}{8.85 \\times 10^{-12}} = 599$ N·m²/C. By symmetry each of the 6 faces gets one sixth: 100 N·m²/C."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        5.3e-09,
+        8.85e-12
+       ]
+      },
+      6
+     ]
+    },
+    "prob": false,
+    "unit": "N·m²/C",
+    "units": [
+     "N m^2/C",
+     "N*m^2/C"
+    ],
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        5.3e-09,
+        8.85e-12
+       ]
+      },
+      "why": "That is the flux through the whole cube. One face gets a sixth of it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-electric-flux-gauss-11",
+   "unit": "electric-charge-field",
+   "topic": "electric-flux-gauss",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The charge in the cube is moved from the center to a spot near one corner, still inside. What happens to the flux?",
+   "options": [
+    "The total stays the same, but the faces no longer share it equally",
+    "The total rises, because the charge is closer to three of the faces",
+    "The total and the share of each face stay the same",
+    "The total becomes zero, because the field is no longer symmetric"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Gauss’s law gives the total. Symmetry gives the shares.",
+    "options": [
+     "Right: the charge inside is the same, and the symmetry is gone.",
+     "The three near faces get more, and the three far ones get less by the same amount.",
+     "Equal shares need the charge at the center.",
+     "Zero total would need zero net charge inside."
+    ]
+   }
+  },
+  {
+   "id": "cph-electric-flux-gauss-12",
+   "unit": "electric-charge-field",
+   "topic": "electric-flux-gauss",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 3,
+   "q": "In fair weather the field at the Earth’s surface is about 100 N/C, pointing down. The Earth’s radius is 6.37 × 10<sup>6</sup> m. Write the setup for the size of the net charge on the Earth in coulombs, from Gauss’s law with ε<sub>0</sub> = 8.85e−12. Then give the number.",
+   "why": {
+    "correct": "Take a sphere just above the ground: $\\Phi = E(4\\pi R^2)$. Then $Q = \\varepsilon_0 E(4\\pi R^2) = (8.85 \\times 10^{-12})(100)(4\\pi)(6.37 \\times 10^6)^2 = 4.5 \\times 10^5$ C. The field points in, so the charge is negative."
+   },
+   "setup": {
+    "answer": "8.85e-12 * 100 * 4 * pi * (6.37e6)^2",
+    "mistakes": [
+     {
+      "expr": "8.85e-12 * 100 * pi * (6.37e6)^2",
+      "why": "The field passes through the whole sphere. Its area is 4π<i>R</i><sup>2</sup>, not the area of a circle."
+     },
+     {
+      "expr": "100 * 4 * pi * (6.37e6)^2 / 8.85e-12",
+      "why": "Φ = <i>Q</i>/ε<sub>0</sub>, so <i>Q</i> is the flux times ε<sub>0</sub>."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       8.85e-12,
+       100,
+       4,
+       3.141592653589793,
+       {
+        "fn": "pow",
+        "args": [
+         6370000.0,
+         2
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "C",
+     "rel": 0.02
+    },
+    "units": [
+     "coulombs"
+    ]
+   }
+  },
+  {
+   "id": "cph-electric-flux-gauss-13",
+   "unit": "electric-charge-field",
+   "topic": "electric-flux-gauss",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two parallel metal plates of area 0.020 m² carry +35 nC and −35 nC. What is the field between them, away from the edges? (ε<sub>0</sub> = 8.85 × 10<sup>−12</sup> C²/(N·m²))",
+   "why": {
+    "correct": "$\\sigma = \\frac{Q}{A} = \\frac{35 \\times 10^{-9}\\ \\text{C}}{0.020\\ \\text{m}^2} = 1.75 \\times 10^{-6}$ C/m². $E = \\frac{\\sigma}{\\varepsilon_0} = \\frac{1.75 \\times 10^{-6}}{8.85 \\times 10^{-12}} = 2.0 \\times 10^5$ N/C."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3.5e-08,
+      {
+       "fn": "mul",
+       "args": [
+        8.85e-12,
+        0.02
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "N/C",
+    "units": [
+     "V/m"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        7e-08,
+        {
+         "fn": "mul",
+         "args": [
+          8.85e-12,
+          0.02
+         ]
+        }
+       ]
+      },
+      "why": "Use the charge on one plate. The other plate is where the lines end."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-electric-flux-gauss-14",
+   "unit": "electric-charge-field",
+   "topic": "electric-flux-gauss",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The field just outside a metal part is 4.0 × 10<sup>5</sup> N/C. What is the surface charge density there, in μC/m²? (ε<sub>0</sub> = 8.85 × 10<sup>−12</sup> C²/(N·m²))",
+   "why": {
+    "correct": "$\\sigma = \\varepsilon_0 E = (8.85 \\times 10^{-12})(4.0 \\times 10^5) = 3.5 \\times 10^{-6}$ C/m², or 3.5 μC/m²."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000000.0,
+      8.85e-12,
+      400000.0
+     ]
+    },
+    "prob": false,
+    "unit": "μC/m²",
+    "units": [
+     "uC/m^2",
+     "μC/m^2"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2000000.0,
+        8.85e-12,
+        400000.0
+       ]
+      },
+      "why": "All of the field is on the outer side of the metal, so σ = ε<sub>0</sub><i>E</i> with no factor of 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-electric-flux-gauss-15",
+   "unit": "electric-charge-field",
+   "topic": "electric-flux-gauss",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A Gaussian surface is drawn inside the metal of a charged copper block, just under its skin. What does Gauss’s law say?",
+   "options": [
+    "The field outside the block is zero",
+    "The copper atoms inside it have no charge of either sign",
+    "No net charge lies inside that surface",
+    "The charge is spread evenly through the block"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Zero field gives zero flux, and zero flux gives zero net charge. So the excess sits on the skin.",
+    "options": [
+     "The surface is inside the metal, so it says nothing about the outside.",
+     "They hold equal amounts of both. The net charge is what is zero.",
+     "Right: the field in the metal is zero, so the flux is zero.",
+     "Then the surface would hold net charge and have a flux."
+    ]
+   }
+  },
+  {
+   "id": "cph-electric-flux-gauss-16",
+   "unit": "electric-charge-field",
+   "topic": "electric-flux-gauss",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "The total flux out of a closed surface is zero. What must be true? Select all that apply.",
+   "options": [
+    "The net charge inside is zero",
+    "The field is zero at each point of the surface",
+    "There are no charges inside",
+    "There are no charges outside"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Zero total flux tells you about the sum of the charge inside, and nothing more.",
+    "options": [
+     "Right: Φ = <i>Q</i><sub>inside</sub>/ε<sub>0</sub>.",
+     "An empty box in a uniform field has zero total flux and a field at each point.",
+     "A dipole inside gives zero net charge too.",
+     "Outside charges add nothing to the total, so they may be there."
+    ]
+   }
+  },
+  {
+   "id": "cph-electric-flux-gauss-17",
+   "unit": "electric-charge-field",
+   "topic": "electric-flux-gauss",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A round balloon with charge spread evenly over it is blown up to twice its radius. The charge stays the same. What happens at a point outside, at a fixed distance from the center?",
+   "options": [
+    "The field is the same",
+    "The field is half as large",
+    "The field is a quarter as large",
+    "The field doubles, since the skin is closer"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Draw a sphere through the point. The charge inside it is what counts.",
+    "options": [
+     "Right: a sphere through the point still holds the same charge.",
+     "The distance to the center has not changed, and neither has the charge.",
+     "That happens to the field at the skin of the balloon, not at a fixed point.",
+     "Outside, an even sphere acts as if its charge were at the center."
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+<p>Hold a wire frame in the rain. If it faces the rain, a lot of water passes through. Tilt it and less gets through. Turn it edge on and nothing does. Now replace the rain with an electric field.</p>
+
+<h2>Flux: how much field passes through</h2>
+<p>The <b>electric flux</b> Φ through a flat surface of area <i>A</i> in a uniform field <i>E</i> is</p>
+<p>$$\Phi = EA\cos\theta$$</p>
+<p>θ is the angle between the field and the <b>normal</b>, the line at right angles to the surface. The unit is N·m²/C.</p>
+<figure id="fig-tilt" data-fig="electric-flux-gauss-tilt"><figcaption>The same frame at three tilts. The angle is measured from the normal, not from the frame.</figcaption></figure>
+<p>For a <b>closed</b> surface, such as a box or a ball, the normal points outward. Field that goes out counts as positive flux, and field that goes in counts as negative.</p>
+
+<h2>Gauss's law</h2>
+<p>Put a positive charge inside a closed surface. All of its lines must cross the surface to get out. Make the surface larger, or dent it, and the same lines still cross. Put the charge outside, and each line that goes in comes out again.</p>
+<figure id="fig-surfaces" data-fig="electric-flux-gauss-surfaces"><figcaption>The dashed surfaces are imagined. They are called Gaussian surfaces.</figcaption></figure>
+<p>So the total flux counts the net charge inside, and nothing else. This is <b>Gauss's law</b>:</p>
+<p>$$\Phi_{total} = \frac{Q_{inside}}{\varepsilon_0}$$</p>
+<p>Flux and field lines tell the same story. The number of lines on a charge is in proportion to its size, so counting the lines that leave a surface is the same as counting the charge in it. The law turns that picture into a number, and it holds for every shape of surface and every arrangement of charge.</p>
+<p>The constant $\varepsilon_0 = 8.85 \times 10^{-12}$ C²/(N·m²) is the <b>permittivity of free space</b>. It holds the same information as the Coulomb constant: $k = \frac{1}{4\pi\varepsilon_0}$.</p>
+<div class="worked">
+<p><b>Worked problem: what is in the bag?</b> A closed surface around a plastic bag has a total flux of −1500 N·m²/C. What is the net charge in the bag, and how many extra electrons is that?</p>
+<p><b>1. Law.</b> $Q = \varepsilon_0 \Phi = (8.85 \times 10^{-12})(-1500) = -1.33 \times 10^{-8}\ \text{C}$, or −13 nC.</p>
+<p><b>2. Electrons.</b> $\frac{1.33 \times 10^{-8}\ \text{C}}{1.60 \times 10^{-19}\ \text{C}} = 8.3 \times 10^{10}$ more electrons than protons.</p>
+<p><b>3. What you do not know.</b> Where the charge is, and whether there is positive charge in there as well.</p>
+</div>
+
+<h2>Using the law to find a field</h2>
+<p>Gauss's law is true for every closed surface. It gives you the <i>field</i> only when the charge is so regular that <i>E</i> has one value all over a surface you choose.</p>
+<ol>
+<li>Use symmetry to see which way the field points.</li>
+<li>Choose a <b>Gaussian surface</b> on which <i>E</i> is constant and at right angles, or along which it has no flux.</li>
+<li>Write the flux, set it equal to <i>Q</i>/ε<sub>0</sub>, and solve.</li>
+</ol>
+<p><b>Outside an even sphere of charge.</b> Choose a larger sphere of radius <i>r</i>. The flux is $E(4\pi r^2)$, so $E = \frac{Q}{4\pi\varepsilon_0 r^2} = \frac{kQ}{r^2}$. That is the field of a point charge. We used this for metal balls already, and now you see why it works.</p>
+<p><b>Next to a conductor.</b> Let the <b>surface charge density</b> be $\sigma = \frac{Q}{A}$. Choose a small flat can that is half inside the metal. There is no field inside, so all of the flux leaves through the outer lid: $EA = \frac{\sigma A}{\varepsilon_0}$, and $E = \frac{\sigma}{\varepsilon_0}$. The same result holds between two parallel plates.</p>
+<div class="worked">
+<p><b>Worked problem: plates in an air cleaner.</b> Two metal plates of 0.15 m by 0.40 m face each other. The field between them must be 6.0 × 10<sup>5</sup> N/C. What charge does each plate need?</p>
+<p><b>1. Principle.</b> $E = \frac{\sigma}{\varepsilon_0} = \frac{Q}{\varepsilon_0 A}$.</p>
+<p><b>2. Area.</b> $A = (0.15\ \text{m})(0.40\ \text{m}) = 0.060\ \text{m}^2$.</p>
+<p><b>3. Solve.</b> $Q = \varepsilon_0 AE = (8.85 \times 10^{-12})(0.060\ \text{m}^2)(6.0 \times 10^5\ \text{N/C}) = 3.2 \times 10^{-7}\ \text{C}$.</p>
+<p><b>4. Signs.</b> One plate has +0.32 μC and the other −0.32 μC.</p>
+</div>
+<table class="compare">
+<thead><tr><th>Charge</th><th>Field</th><th>With distance</th></tr></thead>
+<tbody>
+<tr><td>Point, or outside an even sphere</td><td>$\frac{kQ}{r^2}$</td><td>Falls as 1/<i>r</i><sup>2</sup></td></tr>
+<tr><td>Between parallel plates</td><td>$\frac{\sigma}{\varepsilon_0}$</td><td>Constant</td></tr>
+<tr><td>Inside a conductor at rest</td><td>0</td><td>Zero all through</td></tr>
+</tbody>
+</table>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Measuring θ from the surface.</b> It is measured from the normal. If the problem gives the angle to the surface, subtract it from 90°.</li>
+<li><b>Counting charge that is outside.</b> It changes the field at each point and leaves the total flux alone.</li>
+<li><b>Reading zero flux as zero field.</b></li>
+<li><b>Using the law for a field with no symmetry.</b> The law still holds, but it does not give you <i>E</i>.</li>
+</ul>
