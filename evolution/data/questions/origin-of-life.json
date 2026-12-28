@@ -1,0 +1,647 @@
+{
+ "stimuli": {
+  "origin-of-life-s1": {
+   "kind": "quantitative",
+   "title": "A short calendar of early life",
+   "text": "The dates come from three kinds of evidence: crystals and meteorites, fossils, and differences between genes.",
+   "source": "LUCA: Moody and others 2024, Nature Ecology & Evolution; other dates: general geological consensus, rounded",
+   "table": {
+    "caption": "Early life",
+    "cols": [
+     "Event",
+     "Billion years ago",
+     "Evidence"
+    ],
+    "rows": [
+     [
+      "Earth forms",
+      "4.57",
+      "oldest solids in meteorites"
+     ],
+     [
+      "LUCA lives",
+      "about 4.2 (4.09 to 4.33)",
+      "a molecular clock on genes that had doubled before LUCA"
+     ],
+     [
+      "Oldest widely accepted fossils",
+      "about 3.5",
+      "stromatolites in Western Australia"
+     ],
+     [
+      "Oxygen builds up in the air",
+      "about 2.4",
+      "chemistry of old rocks"
+     ],
+     [
+      "Oldest widely accepted eukaryote fossils",
+      "about 1.65",
+      "large cells with patterned walls"
+     ]
+    ]
+   }
+  },
+  "origin-of-life-s2": {
+   "kind": "quantitative",
+   "title": "Sparks in a flask",
+   "text": "A student repeats a famous idea with a new gas mix. Each flask holds warm water and gases that may have been in early air. After one week the student measures amino acids in the water.",
+   "invented": true,
+   "table": {
+    "caption": "Amino acids after one week (invented data for practice)",
+    "cols": [
+     "Flask",
+     "Spark",
+     "Oxygen added",
+     "Amino acids (micromoles)"
+    ],
+    "rows": [
+     [
+      "1",
+      "yes",
+      "no",
+      "46"
+     ],
+     [
+      "2",
+      "no",
+      "no",
+      "0.4"
+     ],
+     [
+      "3",
+      "yes",
+      "yes",
+      "1.1"
+     ],
+     [
+      "4, sterilized first",
+      "yes",
+      "no",
+      "45"
+     ]
+    ]
+   }
+  },
+  "origin-of-life-s3": {
+   "kind": "quantitative",
+   "title": "Evolution in a test tube",
+   "text": "Researchers start with a huge mix of random RNA molecules. In each round they keep the ones that can join a tag to themselves. They copy these with a few errors and start the next round.",
+   "invented": true,
+   "table": {
+    "caption": "Selection of RNA that joins a tag to itself (invented data for practice)",
+    "cols": [
+     "Round",
+     "Molecules that work (%)",
+     "Joining rate of the mix (relative)"
+    ],
+    "rows": [
+     [
+      "0",
+      "0.0001",
+      "1"
+     ],
+     [
+      "4",
+      "0.02",
+      "60"
+     ],
+     [
+      "8",
+      "11",
+      "9,000"
+     ],
+     [
+      "10",
+      "65",
+      "300,000"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-origin-of-life-1",
+   "unit": "macroevolution",
+   "topic": "origin-of-life",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How long after the oldest widely accepted fossils did oxygen build up in the air, in billions of years?",
+   "stimulus": "origin-of-life-s1",
+   "why": {
+    "correct": "$3.5 - 2.4 = 1.1$ billion years. For that long, life went on in air with almost no oxygen."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      3.5,
+      2.4
+     ]
+    },
+    "prob": false,
+    "unit": "billion years",
+    "askUnit": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        4.57,
+        2.4
+       ]
+      },
+      "why": "That counts from the start of Earth. Count from the oldest fossils, 3.5."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-origin-of-life-2",
+   "unit": "macroevolution",
+   "topic": "origin-of-life",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "LUCA is dated about 700 million years before the oldest accepted fossils. Do the two findings contradict each other?",
+   "stimulus": "origin-of-life-s1",
+   "options": [
+    "No, since LUCA was an idea and not a real organism",
+    "Yes, since a species has to leave fossils when it lives",
+    "Yes, since genes hold no information about dates",
+    "No, since very few rocks of that age have survived"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The oldest fossil gives a youngest possible age for a group.",
+    "options": [
+     "LUCA was a real population. We know it from its descendants.",
+     "Most species leave none, and microbes least of all.",
+     "Genes can be used as clocks, with wide margins. The result here has a range of 240 million years.",
+     "Right: a missing record is what you expect, because most of the crust from that time has been melted or crushed."
+    ]
+   }
+  },
+  {
+   "id": "evo-origin-of-life-3",
+   "unit": "macroevolution",
+   "topic": "origin-of-life",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which statement about LUCA is correct?",
+   "stimulus": "origin-of-life-s1",
+   "options": [
+    "LUCA was the first living cell on Earth and had no ancestors",
+    "LUCA was the simplest kind of cell that could possibly survive",
+    "Other cells lived at the time, and their lines died out",
+    "LUCA lived until the oldest eukaryotes appeared"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A most recent common ancestor always has older ancestors and contemporaries.",
+    "options": [
+     "Life must be older. LUCA already had thousands of genes, by recent estimates.",
+     "The 2024 study puts it at the level of modern bacteria, with about 2,600 proteins.",
+     "Right: LUCA is the ancestor of what survives. It was not alone and not the first.",
+     "Its line split into bacteria and archaea long before that."
+    ]
+   }
+  },
+  {
+   "id": "evo-origin-of-life-4",
+   "unit": "macroevolution",
+   "topic": "origin-of-life",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which comparison shows that the spark is what drives the reaction?",
+   "stimulus": "origin-of-life-s2",
+   "options": [
+    "Flask 1 with 2",
+    "Flask 1 with flask 3",
+    "Flask 2 with flask 3",
+    "Flask 1 with flask 4"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Change one thing at a time.",
+    "options": [
+     "Right: they differ just in the spark.",
+     "They differ in the oxygen.",
+     "They differ in two things, spark and oxygen.",
+     "They differ in the sterilizing step."
+    ]
+   }
+  },
+  {
+   "id": "evo-origin-of-life-5",
+   "unit": "macroevolution",
+   "topic": "origin-of-life",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is flask 4 for?",
+   "stimulus": "origin-of-life-s2",
+   "options": [
+    "To show that heat alone makes amino acids from the gases",
+    "To see whether life starts more easily in a clean flask",
+    "To repeat flask 1 so that the mean gets more precise",
+    "To rule out microbes as the source of the amino acids"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "If you look for chemistry without life, make sure no life got in.",
+    "options": [
+     "Flask 4 had the spark as well. Flask 2 is the one without it.",
+     "Nobody expects a cell after a week. The test is about chemistry.",
+     "A plain repeat would leave out the sterilizing.",
+     "Right: the yield is the same without living cells."
+    ]
+   }
+  },
+  {
+   "id": "evo-origin-of-life-6",
+   "unit": "macroevolution",
+   "topic": "origin-of-life",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do flasks 1 and 3 suggest about early Earth?",
+   "stimulus": "origin-of-life-s2",
+   "options": [
+    "Such chemistry works best in air like that of today",
+    "Such chemistry works best in air with almost no oxygen",
+    "Such chemistry proves that life began in a pond with lightning",
+    "Such chemistry shows that amino acids are alive"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Conditions at the time matter. Today such molecules would also be eaten.",
+    "options": [
+     "Flask 3 has oxygen and made about 1/40 as much.",
+     "Right: oxygen attacks these molecules. Early air had hardly any.",
+     "It shows that building blocks can form. It does not show where life began.",
+     "They are building blocks. A pile of bricks is not a house."
+    ]
+   }
+  },
+  {
+   "id": "evo-origin-of-life-7",
+   "unit": "macroevolution",
+   "topic": "origin-of-life",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor did the share of working molecules rise from round 0 to round 4?",
+   "stimulus": "origin-of-life-s3",
+   "why": {
+    "correct": "$\\frac{0.02}{0.0001} = 200$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.02,
+      0.0001
+     ]
+    },
+    "prob": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "That is the change in the joining rate."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        11,
+        0.0001
+       ]
+      },
+      "why": "That is round 8. Use the share in round 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-origin-of-life-8",
+   "unit": "macroevolution",
+   "topic": "origin-of-life",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which parts of the experiment supply variation, inheritance and selection, in this order?",
+   "stimulus": "origin-of-life-s3",
+   "options": [
+    "Random start and copying errors, copying, keeping those that work",
+    "Copying, keeping those that work, random start and copying errors",
+    "Keeping those that work, copying errors, copying of the rest",
+    "The researchers supply the three, so the molecules in the tube do not evolve"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Selection works on anything that varies, copies itself with errors and differs in success.",
+    "options": [
+     "Right: all three conditions are met without a single cell.",
+     "The order is mixed up. Copying is inheritance.",
+     "Keeping some and not others is selection.",
+     "They set the conditions. Which molecules spread depends on what the molecules do."
+    ]
+   }
+  },
+  {
+   "id": "evo-origin-of-life-9",
+   "unit": "macroevolution",
+   "topic": "origin-of-life",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does this support the idea of an RNA world?",
+   "stimulus": "origin-of-life-s3",
+   "options": [
+    "It shows that RNA was the first complex molecule on early Earth",
+    "It shows that RNA copies itself without any help",
+    "It shows that RNA can carry information and do chemistry",
+    "It shows that proteins are poor at speeding up reactions"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Possible is not the same as proven, but it is a needed first step.",
+    "options": [
+     "It shows what RNA can do, not what happened.",
+     "Here enzymes do the copying. A fully self-copying RNA has not been made so far.",
+     "Right: one molecule with both jobs gets around the puzzle of which came first, DNA or protein.",
+     "Proteins are far better at it, which may be why they took over."
+    ]
+   }
+  },
+  {
+   "id": "evo-origin-of-life-10",
+   "unit": "macroevolution",
+   "topic": "origin-of-life",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a stromatolite?",
+   "options": [
+    "A fossil of one very large single cell",
+    "A layered mound built by mats of microbes",
+    "A layered rock that forms around hot springs without life",
+    "A meteorite that carries amino acids"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The structure is the fossil. The cells themselves are rarely preserved.",
+    "options": [
+     "It is built by whole communities of tiny cells.",
+     "Right: they still form today in a few salty bays.",
+     "Some rocks look similar. That is why the oldest claims are debated.",
+     "Such meteorites exist, but this is not their name."
+    ]
+   }
+  },
+  {
+   "id": "evo-origin-of-life-11",
+   "unit": "macroevolution",
+   "topic": "origin-of-life",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which observations support the idea that all living things share one ancestor? Select all that apply.",
+   "options": [
+    "Nearly the same genetic code is used in all cells",
+    "Ribosomes in all cells have the same core of RNA",
+    "Living cells of each kind contain water",
+    "Living things are adapted to where they live"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Shared features that could have been otherwise are the strong evidence.",
+    "options": [
+     "Right: the code could have been different, so a shared one points to shared descent.",
+     "Right: a complex machine with the same core is unlikely to arise twice.",
+     "Weak: water is the common liquid on Earth, so separate origins would share it too.",
+     "Not evidence: separate lines of life would adapt as well."
+    ]
+   }
+  },
+  {
+   "id": "evo-origin-of-life-12",
+   "unit": "macroevolution",
+   "topic": "origin-of-life",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a tube, ribozyme P copies at 1.20 times per hour and ribozyme Q at 1.00 times, so P gains by a factor of 1.2 on Q each hour. At the start there is 1 P for every 1,000 Q. After how many hours are there equal numbers?",
+   "why": {
+    "correct": "$1.2^t = 1000$, so $t = \\frac{\\ln 1000}{\\ln 1.2} = \\frac{6.91}{0.182} = 38$ hours."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "ln",
+       "args": [
+        1000
+       ]
+      },
+      {
+       "fn": "ln",
+       "args": [
+        1.2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "hours",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1000,
+        1.2
+       ]
+      },
+      "why": "Growth multiplies each hour. Use logarithms."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1000,
+        0.2
+       ]
+      },
+      "why": "P gains 20% of its current number each hour, not a fixed amount."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-origin-of-life-13",
+   "unit": "macroevolution",
+   "topic": "origin-of-life",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Of the genes traced back to LUCA, several encode defenses against viruses. What does this suggest?",
+   "options": [
+    "Viruses are the ancestors of the first cells",
+    "LUCA had taken these genes from modern bacteria",
+    "LUCA was a virus that lived in other cells",
+    "Viruses were already around when LUCA lived"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Even the last shared ancestor lived in a community with enemies.",
+    "options": [
+     "A defense in cells says nothing about which came first.",
+     "Modern bacteria are descendants of LUCA and came later.",
+     "It is inferred to have been a cell with its own ribosomes.",
+     "Right: a defense spreads just if there is something to defend against."
+    ]
+   }
+  },
+  {
+   "id": "evo-origin-of-life-14",
+   "unit": "macroevolution",
+   "topic": "origin-of-life",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "An early copying system gets each base right with a chance of 0.98. Write the setup for the chance that a strand of 60 bases is copied without an error. Then give the number.",
+   "why": {
+    "correct": "$0.98^{60} = 0.30$. With 600 bases it would be $0.000005$. So long genes had to wait for better copying."
+   },
+   "setup": {
+    "answer": "0.98^60",
+    "mistakes": [
+     {
+      "expr": "1 - 60*0.02",
+      "why": "Chances multiply. This sum even goes below zero for longer strands."
+     },
+     {
+      "expr": "0.02^60",
+      "why": "That is the chance that each single base is wrong."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pow",
+      "args": [
+       0.98,
+       60
+      ]
+     },
+     "prob": false,
+     "tol": 0.006
+    }
+   }
+  },
+  {
+   "id": "evo-origin-of-life-15",
+   "unit": "macroevolution",
+   "topic": "origin-of-life",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What did oxygen do to life when it built up in the air?",
+   "options": [
+    "It allowed the first cells to form from simple chemicals",
+    "It wiped out the microbes that were not able to use it",
+    "It poisoned many microbes and made a new respiration possible",
+    "It came from the first land plants and soon let animals come ashore"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The waste of one group remade the planet for all others.",
+    "options": [
+     "Cells had been around for more than a billion years.",
+     "Many still live today in mud, guts and deep rock.",
+     "Right: it harmed cells without defenses, and others came to use it to get more energy from food.",
+     "Plants came about 2 billion years later. Photosynthetic bacteria made the first oxygen."
+    ]
+   }
+  },
+  {
+   "id": "evo-origin-of-life-16",
+   "unit": "macroevolution",
+   "topic": "origin-of-life",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Fat-like molecules in water form hollow bubbles by themselves. Why does a bubble matter for the start of evolution?",
+   "options": [
+    "It keeps a good copying molecule together with what it makes",
+    "It lets the molecules inside plan how to divide",
+    "It keeps chemicals of any size from getting in or out of it",
+    "It turns the molecules inside into DNA"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Without a compartment, a useful product drifts off and helps competitors.",
+    "options": [
+     "Right: then bubbles with better molecules can grow and divide more. Selection can act on the whole.",
+     "Division of such bubbles is physics, not planning.",
+     "A sealed bubble would starve. Simple ones leak small molecules.",
+     "The membrane does not change one molecule into another."
+    ]
+   }
+  },
+  {
+   "id": "evo-origin-of-life-17",
+   "unit": "macroevolution",
+   "topic": "origin-of-life",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Evolution by natural selection explains how life diversified. Why does it not by itself explain the very first step?",
+   "options": [
+    "It takes at least two species that compete with each other for food",
+    "It takes oxygen in the air, which came much later",
+    "It takes DNA, and DNA appeared just before LUCA",
+    "It takes something that makes copies of itself with variation"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ask what has to be there before selection can start.",
+    "options": [
+     "One population with variation is enough.",
+     "Selection worked in microbes for a billion years without it.",
+     "RNA in a test tube evolves too.",
+     "Right: before that point chemistry has to do the work. This is why the origin of life is studied as chemistry."
+    ]
+   }
+  }
+ ]
+}
