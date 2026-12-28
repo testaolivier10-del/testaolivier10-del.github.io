@@ -1,0 +1,64 @@
+<p>Until now the currents in our circuits were steady. Put a capacitor in the circuit and they change with time. The change follows one pattern, and you meet it again in medicine, chemistry and nuclear physics.</p>
+
+<h2>Charging</h2>
+<figure id="fig-diagram" data-fig="rc-circuits-diagram"><figcaption>An RC circuit: one resistor and one capacitor.</figcaption></figure>
+<p>Close the switch in this <b>RC circuit</b>. The capacitor is empty, so its voltage is zero, and the resistor has the full battery voltage $V_0$. The current starts at $\frac{V_0}{R}$. As charge builds up, the capacitor's voltage rises and leaves less for the resistor. The current drops. So the charging slows down more and more as it nears the end.</p>
+<p>The result is</p>
+<p>$$V = V_0(1 - e^{-t/RC})$$</p>
+<p>Here <i>e</i> is the number 2.718, the base of natural logs. It has nothing to do with the elementary charge.</p>
+<figure id="fig-charging" data-fig="rc-circuits-charging"><figcaption>Fast at first, then slower and slower.</figcaption></figure>
+
+<h2>The time constant</h2>
+<p>The product <i>RC</i> is a time. It is called the <b>time constant</b> τ (tau):</p>
+<p>$$\tau = RC$$</p>
+<p>A large resistance lets the charge through slowly. A large capacitance needs more charge. Both make the time longer. The battery voltage does not matter: with twice the voltage you need twice the charge, and it comes twice as fast.</p>
+
+<h2>Discharging</h2>
+<p>Join a charged capacitor to a resistor. Its own voltage drives the current, and the current drains it. The less that is left, the slower it goes:</p>
+<p>$$V = V_0e^{-t/RC}$$</p>
+<p>The charge and the current follow the same curve. This is <b>exponential decay</b>: in equal times, equal <i>fractions</i> are lost.</p>
+<figure id="fig-discharging" data-fig="rc-circuits-discharging"><figcaption>Multiply by 0.37 for each time constant.</figcaption></figure>
+<table class="compare">
+<thead><tr><th>Time</th><th>Discharging: left</th><th>Charging: reached</th></tr></thead>
+<tbody>
+<tr><td>0.69τ</td><td>50%</td><td>50%</td></tr>
+<tr><td>1τ</td><td>37%</td><td>63%</td></tr>
+<tr><td>2τ</td><td>14%</td><td>86%</td></tr>
+<tr><td>3τ</td><td>5%</td><td>95%</td></tr>
+<tr><td>5τ</td><td>0.7%</td><td>99.3%</td></tr>
+</tbody>
+</table>
+<div class="worked">
+<p><b>Worked problem: is it safe yet?</b> A 470 μF capacitor in a power supply is at 160 V when it is unplugged. A 33 kΩ resistor drains it. What is the voltage after 20 s, and when is it below 10 V?</p>
+<p><b>1. Time constant.</b> $\tau = (33 \times 10^3\ \Omega)(470 \times 10^{-6}\ \text{F}) = 15.5\ \text{s}$.</p>
+<p><b>2. After 20 s.</b> $V = 160e^{-20/15.5} = 160(0.275) = 44\ \text{V}$.</p>
+<p><b>3. Down to 10 V.</b> $10 = 160e^{-t/15.5}$. Divide by 160 and take the natural log: $\ln(0.0625) = -2.77 = -\frac{t}{15.5}$.</p>
+<p><b>4. Solve.</b> $t = (2.77)(15.5\ \text{s}) = 43\ \text{s}$. "Unplugged" does not mean "safe".</p>
+</div>
+
+<h2>Why the curve bends</h2>
+<p>Think of a tank that drains through a small hole at the bottom. When it is full, the pressure is high and water shoots out. As the level falls, the pressure falls, and the stream gets weaker. The tank empties quickly at first and slowly at the end. In a capacitor the voltage plays the part of the pressure, and the resistor plays the part of the hole. The current at any moment is $\frac{V}{R}$, so half the voltage means half the current, and half the rate of loss.</p>
+
+<h2>The first moment and the end</h2>
+<p>Many questions ask only about these two. You need no exponentials for them.</p>
+<ul>
+<li><b>First moment, capacitor empty:</b> it has no voltage. Treat it as a plain wire.</li>
+<li><b>After a long time:</b> no current flows into it. Treat it as a gap in the circuit, and find the voltage between its ends.</li>
+</ul>
+<div class="worked">
+<p><b>Worked problem: reading a time constant from a graph.</b> A sensor charges toward 5.0 V. It passes 3.2 V at 0.12 s. The resistor is 82 kΩ. What is the capacitance?</p>
+<p><b>1. Look for 63%.</b> $0.63(5.0\ \text{V}) = 3.2\ \text{V}$. So the time constant is 0.12 s.</p>
+<p><b>2. Solve.</b> $C = \frac{\tau}{R} = \frac{0.12\ \text{s}}{82 \times 10^3\ \Omega} = 1.5 \times 10^{-6}\ \text{F}$, or 1.5 μF.</p>
+</div>
+
+<h2>Where it matters</h2>
+<p>A simple pacemaker charges a capacitor until its voltage reaches a set value, then releases a pulse and starts over. The resistance sets the time between beats. A camera flash takes seconds to charge through a large resistance and a millisecond to empty through the lamp, which has a small one. A cell membrane has both resistance and capacitance, so its voltage needs some milliseconds to change.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Mixing up the two curves.</b> Ask first: does the voltage rise or fall?</li>
+<li><b>Losing a prefix.</b> kΩ times μF gives milliseconds. MΩ times μF gives seconds.</li>
+<li><b>Using a straight line.</b> After 2τ it is not empty.</li>
+<li><b>Using log for ln.</b> The base here is <i>e</i>, not 10.</li>
+<li><b>Applying 37% to the energy.</b> Energy goes with <i>V</i><sup>2</sup>, so after one τ just 14% is left.</li>
+</ul>

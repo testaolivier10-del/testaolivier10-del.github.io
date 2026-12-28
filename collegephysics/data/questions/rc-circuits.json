@@ -1,0 +1,658 @@
+{
+ "stimuli": {
+  "rc-circuits-s1": {
+   "kind": "visual",
+   "title": "Charging through a resistor",
+   "text": "A 40 μF capacitor with no charge is connected through a 50 kΩ resistor to a 12 V battery at time zero. The picture shows its voltage.",
+   "invented": true,
+   "figure": "rc-circuits-charging"
+  },
+  "rc-circuits-s2": {
+   "kind": "quantitative",
+   "title": "A shock that fades",
+   "text": "A 100 μF capacitor in a test unit is discharged through a resistor that stands in for a patient’s chest.",
+   "invented": true,
+   "table": {
+    "caption": "A shock that fades (invented data for practice)",
+    "cols": [
+     "Time (ms)",
+     "Voltage (V)"
+    ],
+    "rows": [
+     [
+      "0",
+      "1600"
+     ],
+     [
+      "2.0",
+      "1072"
+     ],
+     [
+      "4.0",
+      "719"
+     ],
+     [
+      "6.0",
+      "482"
+     ],
+     [
+      "8.0",
+      "323"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-rc-circuits-1",
+   "unit": "electric-circuits",
+   "topic": "rc-circuits",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the time constant of an RC circuit tell you?",
+   "options": [
+    "The time in which a discharging capacitor falls to zero",
+    "The time in which a discharging capacitor falls to half of its voltage",
+    "The time in which a discharging capacitor falls to 37% of its voltage",
+    "The time in which a capacitor passes its charge from one plate to the other"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "τ = <i>RC</i>: 37% left, or 63% of the way there.",
+    "options": [
+     "It never quite gets there. After five time constants less than 1% is left.",
+     "That takes 0.69 time constants, which is a little less.",
+     "Right: after one time constant a fraction 1/2.718 = 0.37 is left.",
+     "There is no such single time. The current is large at first and then fades."
+    ]
+   }
+  },
+  {
+   "id": "cph-rc-circuits-2",
+   "unit": "electric-circuits",
+   "topic": "rc-circuits",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the time constant of this circuit?",
+   "stimulus": "rc-circuits-s1",
+   "why": {
+    "correct": "$\\tau = RC = (50 \\times 10^3\\ \\Omega)(40 \\times 10^{-6}\\ \\text{F}) = 2.0$ s. An ohm times a farad is a second: (V/A)(C/V) = C/A = s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      50000.0,
+      4e-05
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "units": [
+     "sec",
+     "seconds"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 2000,
+      "why": "Change both prefixes: kΩ is 10<sup>3</sup> and μF is 10<sup>−6</sup>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-rc-circuits-3",
+   "unit": "electric-circuits",
+   "topic": "rc-circuits",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the current just after the switch is closed, in mA?",
+   "stimulus": "rc-circuits-s1",
+   "why": {
+    "correct": "The capacitor has no charge yet, so it has no voltage. The resistor has the full 12 V: $I = \\frac{12\\ \\text{V}}{50 \\times 10^3\\ \\Omega} = 2.4 \\times 10^{-4}$ A, or 0.24 mA."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      {
+       "fn": "div",
+       "args": [
+        12,
+        50000.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mA",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "The current is largest at the start. It is the <i>charge</i> that starts at zero."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-rc-circuits-4",
+   "unit": "electric-circuits",
+   "topic": "rc-circuits",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the voltage across the capacitor at 3.0 s?",
+   "stimulus": "rc-circuits-s1",
+   "why": {
+    "correct": "$V = 12(1 - e^{-t/RC}) = 12(1 - e^{-3.0/2.0}) = 12(1 - 0.223) = 9.3$ V."
+   },
+   "numeric": {
+    "from": {
+     "fn": "charging",
+     "args": [
+      12,
+      50000.0,
+      4e-05,
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "V",
+    "units": [
+     "volts"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "decaying",
+       "args": [
+        12,
+        50000.0,
+        4e-05,
+        3
+       ]
+      },
+      "why": "That is the voltage across the resistor. The capacitor has the rest."
+     },
+     {
+      "value": 12,
+      "why": "It gets close to 12 V after about five time constants, 10 s."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-rc-circuits-5",
+   "unit": "electric-circuits",
+   "topic": "rc-circuits",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The resistor is replaced by one of 100 kΩ. What changes?",
+   "stimulus": "rc-circuits-s1",
+   "options": [
+    "It charges more slowly, to the same final voltage",
+    "It charges more slowly, to a lower final voltage",
+    "It charges at the same rate, to a lower final voltage",
+    "It charges faster, to the same final voltage"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The resistor sets the pace. The battery sets the end.",
+    "options": [
+     "Right: the time constant is 4.0 s, and the end is still 12 V.",
+     "At the end no current flows, so the resistor takes no voltage.",
+     "The rate depends on <i>RC</i>, which has doubled.",
+     "A larger resistance lets less current through."
+    ]
+   }
+  },
+  {
+   "id": "cph-rc-circuits-6",
+   "unit": "electric-circuits",
+   "topic": "rc-circuits",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor is the voltage multiplied in each 2.0 ms?",
+   "stimulus": "rc-circuits-s2",
+   "why": {
+    "correct": "$\\frac{1072}{1600} = 0.67$, $\\frac{719}{1072} = 0.67$, and so on. Equal times, equal fractions: that is exponential decay."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1072,
+      1600
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0.33,
+      "why": "That is the fraction lost. The factor is the fraction that is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-rc-circuits-7",
+   "unit": "electric-circuits",
+   "topic": "rc-circuits",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the time constant, in ms?",
+   "stimulus": "rc-circuits-s2",
+   "why": {
+    "correct": "$\\frac{1072}{1600} = e^{-2.0/\\tau}$. Take the natural log: $\\ln(0.67) = -0.40 = -\\frac{2.0}{\\tau}$, so $\\tau = 5.0$ ms. Check: 37% of 1600 V is 590 V, which falls between 4.0 and 6.0 ms."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      2,
+      {
+       "fn": "ln",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1600,
+          1072
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.04,
+    "unit": "ms",
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "About 30% is left at 6.0 ms. You need the time at which 37% is left."
+     },
+     {
+      "value": 4,
+      "why": "About 45% is left at 4.0 ms. You need the time at which 37% is left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-rc-circuits-8",
+   "unit": "electric-circuits",
+   "topic": "rc-circuits",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the resistance of the test load?",
+   "stimulus": "rc-circuits-s2",
+   "why": {
+    "correct": "$R = \\frac{\\tau}{C} = \\frac{5.0 \\times 10^{-3}\\ \\text{s}}{100 \\times 10^{-6}\\ \\text{F}} = 50$ Ω."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.005,
+      0.0001
+     ]
+    },
+    "prob": false,
+    "rel": 0.04,
+    "unit": "Ω",
+    "units": [
+     "ohm",
+     "ohms"
+    ],
+    "mistakes": [
+     {
+      "value": 0.5,
+      "why": "Convert: 5.0 ms is 5.0 × 10<sup>−3</sup> s and 100 μF is 1.0 × 10<sup>−4</sup> F."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-rc-circuits-9",
+   "unit": "electric-circuits",
+   "topic": "rc-circuits",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What percent of the <i>energy</i> at the start is still in the capacitor after one time constant?",
+   "stimulus": "rc-circuits-s2",
+   "why": {
+    "correct": "The energy goes with $V^2$. The voltage is at $e^{-1} = 0.368$ of its first value, so the energy is at $(0.368)^2 = 0.135$, or 14%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "exp",
+       "args": [
+        -2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "value": 36.8,
+      "why": "That is the share of the voltage left. The energy goes with the voltage squared."
+     },
+     {
+      "value": 63.2,
+      "why": "That is the share of the voltage lost."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-rc-circuits-10",
+   "unit": "electric-circuits",
+   "topic": "rc-circuits",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 3,
+   "q": "A timer lets a 0.50 μF capacitor fall from 9.0 V to 4.0 V through a 1.2 MΩ resistor. Write the setup for the time this takes, in seconds. Then give the number.",
+   "why": {
+    "correct": "$4.0 = 9.0e^{-t/RC}$, so $t = RC\\ln\\frac{9.0}{4.0} = (0.60\\ \\text{s})(0.811) = 0.49$ s."
+   },
+   "setup": {
+    "answer": "1.2e6 * 0.50e-6 * ln(9.0/4.0)",
+    "mistakes": [
+     {
+      "expr": "1.2e6 * 0.50e-6 * ln(4.0/9.0)",
+      "why": "That gives a negative time. Put the starting voltage on top."
+     },
+     {
+      "expr": "1.2e6 * 0.50e-6 * (9.0 - 4.0) / 9.0",
+      "why": "The voltage does not fall in a straight line. Use the natural log."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       0.6,
+       {
+        "fn": "ln",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           9,
+           4
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "s",
+     "rel": 0.02
+    },
+    "units": [
+     "sec",
+     "seconds"
+    ]
+   }
+  },
+  {
+   "id": "cph-rc-circuits-11",
+   "unit": "electric-circuits",
+   "topic": "rc-circuits",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The membrane of a nerve cell acts like a 110 pF capacitor in parallel with a 90 MΩ resistance. What is its time constant, in ms?",
+   "why": {
+    "correct": "$\\tau = RC = (90 \\times 10^6\\ \\Omega)(110 \\times 10^{-12}\\ \\text{F}) = 9.9 \\times 10^{-3}$ s, or 9.9 ms. The voltage of the cell cannot follow signals much faster than that."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      1.1e-10,
+      90000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "ms",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 0.0099,
+      "why": "That is in seconds. Multiply by 1000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-rc-circuits-12",
+   "unit": "electric-circuits",
+   "topic": "rc-circuits",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A 12 V battery feeds a 4.0 Ω resistor in series with an 8.0 Ω resistor. A capacitor is joined in parallel with the 8.0 Ω resistor. What is the voltage across the capacitor after a long time?",
+   "why": {
+    "correct": "A full capacitor lets no steady current through, so leave it out: $I = \\frac{12}{4.0 + 8.0} = 1.0$ A. The capacitor has the voltage of the 8.0 Ω resistor: $(1.0\\ \\text{A})(8.0\\ \\Omega) = 8.0$ V."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      12,
+      {
+       "fn": "div",
+       "args": [
+        8,
+        12
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "V",
+    "units": [
+     "volts"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "The current through the 4.0 Ω resistor does not stop, so it keeps 4.0 V."
+     },
+     {
+      "value": 0,
+      "why": "It is the current into the capacitor that ends at zero, not its voltage."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-rc-circuits-13",
+   "unit": "electric-circuits",
+   "topic": "rc-circuits",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "How does an uncharged capacitor behave at the first instant, and how does it behave after a long time?",
+   "options": [
+    "First like a gap, then like a plain wire",
+    "First like a plain wire, then like a gap",
+    "Like a plain wire the whole time",
+    "Like a gap the whole time"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "At first <i>Q</i> = 0, so <i>V</i> = 0, as for a wire. At the end the current is 0, as for a gap.",
+    "options": [
+     "It is the other way around. The current starts large and dies away.",
+     "Right: no charge means no voltage, and a full capacitor stops the current.",
+     "Then its voltage would stay zero. It rises as charge builds up.",
+     "Charge does flow onto the plates at first."
+    ]
+   }
+  },
+  {
+   "id": "cph-rc-circuits-14",
+   "unit": "electric-circuits",
+   "topic": "rc-circuits",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The battery voltage in a charging circuit is doubled. What happens to the time it takes to reach 90% of the final voltage?",
+   "options": [
+    "It stays the same",
+    "It is cut in half",
+    "It doubles",
+    "It becomes a quarter as long"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The time depends on <i>R</i> and <i>C</i> alone.",
+    "options": [
+     "Right: the current and the final charge both double.",
+     "The current is doubled, and so is the charge that is needed.",
+     "More charge is needed, and it comes twice as fast.",
+     "The time is set by <i>RC</i>. The voltage is not in it."
+    ]
+   }
+  },
+  {
+   "id": "cph-rc-circuits-15",
+   "unit": "electric-circuits",
+   "topic": "rc-circuits",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A 2.2 μF capacitor has to charge to 95% of the battery voltage in 0.33 s. That takes 3.0 time constants. What resistance is needed, in kΩ?",
+   "why": {
+    "correct": "$\\tau = \\frac{0.33\\ \\text{s}}{3.0} = 0.11$ s. $R = \\frac{\\tau}{C} = \\frac{0.11\\ \\text{s}}{2.2 \\times 10^{-6}\\ \\text{F}} = 5.0 \\times 10^4$ Ω, or 50 kΩ."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.001,
+      {
+       "fn": "div",
+       "args": [
+        0.11,
+        2.2e-06
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kΩ",
+    "units": [
+     "kohm",
+     "kohms",
+     "kilohm",
+     "kilohms"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 150,
+      "why": "The 0.33 s is three time constants. Divide it by 3.0 first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-rc-circuits-16",
+   "unit": "electric-circuits",
+   "topic": "rc-circuits",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A capacitor falls from 80 V to 40 V in 6 s. What is its voltage after another 6 s?",
+   "options": [
+    "0 V",
+    "30 V",
+    "20 V",
+    "29 V"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "80, 40, 20: halved every 6 s.",
+    "options": [
+     "It does not lose 40 V each time. It loses half of what is left.",
+     "The fraction lost is one half, not a quarter.",
+     "Right: the same fraction, one half, is lost in the same time.",
+     "That is 37% of 80 V, the value after one time constant. Here 12 s is 1.4 time constants."
+    ]
+   }
+  },
+  {
+   "id": "cph-rc-circuits-17",
+   "unit": "electric-circuits",
+   "topic": "rc-circuits",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A charged capacitor is discharging through a resistor. Which of these fall together, by the same fraction in the same time? Select all that apply.",
+   "options": [
+    "The charge on the capacitor",
+    "The current in the resistor",
+    "The energy in the capacitor",
+    "The capacitance"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Charge, voltage and current all share the factor e<sup>−<i>t</i>/<i>RC</i></sup>.",
+    "options": [
+     "Right: <i>Q</i> = <i>CV</i>.",
+     "Right: <i>I</i> = <i>V</i>/<i>R</i>.",
+     "It goes with <i>V</i><sup>2</sup>, so it falls faster.",
+     "It stays fixed. It depends on the plates and the gap."
+    ]
+   }
+  }
+ ]
+}
