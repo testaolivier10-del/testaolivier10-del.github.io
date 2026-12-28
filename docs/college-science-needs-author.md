@@ -3,7 +3,9 @@
 - General Chemistry, periodic trends: atomic and ionic radii were checked 2026-12-28 against the Cordero and Shannon tables as printed on Wikipedia; all match. The papers were not opened.
 - General Chemistry, `frq-thermochemistry-flameless-heater` is now about iron made with hydrogen: rename the id before launch?
 - Engine: `gradeSetup` compared tiny keys absolutely; fixed 2026-12-28 in these three courses. Genetics, Biochemistry, Microbiology and Cell Biology still have the old line.
-- General Chemistry, chapters 10 to 12: handbook values typed from memory are listed in the three self reports (chemical-bonding, molecular-shape, liquids-solids).
+- General Chemistry, chapters 10 to 12: reviewed 2026-12-28. Values and originality searches still open are listed in the three accuracy reports (web search ran out). Search the new Titan problem first.
+- General Chemistry, `frq-molecular-shape-wine-and-rayon` is now about two molecules on Titan: rename the id before launch?
+- General Chemistry, `functional-groups`: "why does 1-propanol boil higher than acetone" is also OpenStax Chemistry 2e, chapter 10, exercise 14. Rewrite?
 - General Chemistry, sulfate ion: both Lewis drawings are shown. Decide if the course should prefer one.
 
 ## Evolution: genetic-variation, hardy-weinberg, selection-models (2026-12-27)
