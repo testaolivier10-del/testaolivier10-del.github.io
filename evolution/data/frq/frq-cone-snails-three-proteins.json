@@ -1,0 +1,217 @@
+{
+ "id": "frq-cone-snails-three-proteins",
+ "type": "problem",
+ "points": 8,
+ "title": "Three proteins of two cone snails",
+ "units": [
+  "molecular-evolution"
+ ],
+ "topics": [
+  "dn-ds",
+  "molecular-clocks",
+  "neutral-theory"
+ ],
+ "practices": [
+  "1",
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Three proteins of two cone snails",
+  "invented": true,
+  "text": "Two species of cone snail split 12 million years ago. For three genes, changes between the species were counted. Each gene has 450 nonsynonymous and 150 synonymous sites. For gene 2, sites that vary within one species were counted too: 3 are nonsynonymous and 24 are synonymous.",
+  "table": {
+   "caption": "Changes between two cone snails (invented data for practice)",
+   "cols": [
+    "Gene",
+    "Nonsynonymous changes",
+    "Synonymous changes"
+   ],
+   "rows": [
+    [
+     "1: a protein of the muscles",
+     "2",
+     "18"
+    ],
+    [
+     "2: a protein that carries oxygen",
+     "20",
+     "20"
+    ],
+    [
+     "3: a venom",
+     "81",
+     "15"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Calculate the ratio $d_N/d_S$ for the venom gene.",
+   "rubric": [
+    {
+     "point": "$d_N = \\frac{81}{450} = 0.18$ and $d_S = \\frac{15}{150} = 0.10$.",
+     "accept": [
+      "0.18 and 0.10"
+     ]
+    },
+    {
+     "point": "The ratio is 1.8.",
+     "accept": [
+      "1.8"
+     ]
+    }
+   ],
+   "sample": "$d_N = 0.18$ and $d_S = 0.10$, so the ratio is $\\frac{0.18}{0.10} = 1.8$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         81,
+         450
+        ]
+       },
+       {
+        "fn": "div",
+        "args": [
+         15,
+         150
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.03,
+     "mistakes": [
+      {
+       "value": 5.4,
+       "why": "Divide each count by its own number of sites first."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "What does this ratio say about selection on the venom? Suggest a reason.",
+   "rubric": [
+    {
+     "point": "Positive selection: amino acid changes were fixed faster than neutral ones.",
+     "accept": [
+      "change was favored"
+     ]
+    },
+    {
+     "point": "A sound reason, such as prey that become resistant, or a change of prey.",
+     "accept": [
+      "an arms race with prey"
+     ]
+    }
+   ],
+   "sample": "The ratio is above 1, so new versions of the venom were favored. Prey may evolve resistance, and then a changed venom works better."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Use the synonymous changes of gene 1 to estimate the synonymous rate per site per million years in one line. No correction for multiple hits is needed.",
+   "rubric": [
+    {
+     "point": "$d_S = \\frac{18}{150} = 0.12$, divided by $2 \\times 12$ million years.",
+     "accept": [
+      "divides by twice the time"
+     ]
+    },
+    {
+     "point": "0.005 per site per million years.",
+     "accept": [
+      "$5 \\times 10^{-9}$ per year"
+     ]
+    }
+   ],
+   "sample": "$d_S = \\frac{18}{150} = 0.12$. $r = \\frac{0.12}{2 \\times 12} = 0.005$ per site per million years.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         18,
+         150
+        ]
+       },
+       24
+      ]
+     },
+     "prob": false,
+     "tol": 0.0001,
+     "mistakes": [
+      {
+       "value": 0.01,
+       "why": "Both lines have changed. Divide by twice the time."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Gene 2 has a ratio of 0.33. Use the numbers within the species to test it for positive selection.",
+   "rubric": [
+    {
+     "point": "Within the species the ratio of counts is $\\frac{3}{24} = 0.125$, so $20 \\times 0.125 = 2.5$ fixed nonsynonymous changes are expected.",
+     "accept": [
+      "2.5 expected"
+     ]
+    },
+    {
+     "point": "20 were found, a large excess, which points to positive selection although the ratio is below 1.",
+     "accept": [
+      "about 17.5 extra changes"
+     ]
+    }
+   ],
+   "sample": "If all changes were neutral, I would expect $20 \\times \\frac{3}{24} = 2.5$ fixed nonsynonymous changes. There are 20. The excess of 17.5 points to positive selection, even though $d_N/d_S$ is just 0.33.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       20,
+       {
+        "fn": "div",
+        "args": [
+         3,
+         24
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.05,
+     "mistakes": [
+      {
+       "value": 160,
+       "why": "Turn the ratio over: nonsynonymous divided by synonymous."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,627 @@
+{
+ "stimuli": {
+  "horizontal-transfer-s1": {
+   "kind": "quantitative",
+   "title": "Five strains of a soil bacterium",
+   "text": "Five strains of one species were sequenced, one after the other. The table shows how the counts change with each strain that is added.",
+   "invented": true,
+   "table": {
+    "caption": "Shared and total genes (invented data for practice)",
+    "cols": [
+     "Strains compared",
+     "Genes in all of them",
+     "Genes in at least one"
+    ],
+    "rows": [
+     [
+      "1",
+      "4,000",
+      "4,000"
+     ],
+     [
+      "2",
+      "3,300",
+      "4,700"
+     ],
+     [
+      "3",
+      "3,000",
+      "5,300"
+     ],
+     [
+      "4",
+      "2,860",
+      "5,850"
+     ],
+     [
+      "5",
+      "2,800",
+      "6,350"
+     ]
+    ]
+   }
+  },
+  "horizontal-transfer-s2": {
+   "kind": "quantitative",
+   "title": "Red and green aphids",
+   "text": "Pea aphids can be red or green. The red color comes from carotenoids, which animals normally get from food. Nancy Moran and Tyler Jarvik searched the aphid genome.",
+   "source": "Moran and Jarvik 2010, Science, and reports on the study",
+   "table": {
+    "caption": "Findings on the color genes",
+    "cols": [
+     "Observation",
+     "Result"
+    ],
+    "rows": [
+     [
+      "Genes for making carotenoids in the aphid genome",
+      "7"
+     ],
+     [
+      "Closest relatives of these genes",
+      "genes of fungi"
+     ],
+     [
+      "Same genes in other animal genomes known in 2010",
+      "none, except in related aphids"
+     ],
+     [
+      "Color after the bacteria in the aphid were removed",
+      "unchanged"
+     ],
+     [
+      "Inheritance of the color in crosses",
+      "like an ordinary gene"
+     ]
+    ]
+   }
+  },
+  "horizontal-transfer-s3": {
+   "kind": "quantitative",
+   "title": "A gene that does not fit",
+   "text": "A beetle that lives on lupine seeds has a gene for breaking down a seed sugar. You compare it with the best matches in other species. \"GC share\" is the share of G and C among the bases.",
+   "invented": true,
+   "table": {
+    "caption": "The gene and its matches (invented data for practice)",
+    "cols": [
+     "Compared with",
+     "Protein identity",
+     "GC share"
+    ],
+    "rows": [
+     [
+      "The beetle gene itself",
+      "100%",
+      "38%"
+     ],
+     [
+      "Soil bacterium",
+      "71%",
+      "43%"
+     ],
+     [
+      "Other beetles",
+      "no match found",
+      "37% on average"
+     ],
+     [
+      "Moth and fly",
+      "no match found",
+      "38% to 42%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-horizontal-transfer-1",
+   "unit": "molecular-evolution",
+   "topic": "horizontal-transfer",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which event is horizontal gene transfer?",
+   "options": [
+    "A virus carries a gene from one bacterium to another",
+    "A bacterium divides and passes its genes to two cells",
+    "A gene is copied and lands elsewhere in the same genome",
+    "Two flies mate, and their young get genes from both"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Think of a family tree. Inheritance runs along the branches. This runs across them.",
+    "options": [
+     "Right: DNA passes between cells that are not parent and offspring.",
+     "That is inheritance from parent to offspring.",
+     "That is duplication within one line.",
+     "That is sexual reproduction, from parents to young."
+    ]
+   }
+  },
+  {
+   "id": "evo-horizontal-transfer-2",
+   "unit": "molecular-evolution",
+   "topic": "horizontal-transfer",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the genes of a strain with 4,000 genes belongs to the core shared by all five?",
+   "stimulus": "horizontal-transfer-s1",
+   "why": {
+    "correct": "$\\frac{2800}{4000} = 70\\%$. The other 30% differ among strains."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        2800,
+        4000
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          2800,
+          6350
+         ]
+        }
+       ]
+      },
+      "why": "That is the share of all genes found so far. The question is about one strain."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-horizontal-transfer-3",
+   "unit": "molecular-evolution",
+   "topic": "horizontal-transfer",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of all genes found in the five strains is shared by all of them?",
+   "stimulus": "horizontal-transfer-s1",
+   "why": {
+    "correct": "$\\frac{2800}{6350} = 44\\%$. More than half of the genes of the species are missing from at least one strain."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        2800,
+        6350
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 70,
+      "why": "That is the share within one strain. Divide by the total, 6,350."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-horizontal-transfer-4",
+   "unit": "molecular-evolution",
+   "topic": "horizontal-transfer",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do you expect when a sixth strain is added?",
+   "stimulus": "horizontal-transfer-s1",
+   "options": [
+    "No genes not seen before, as five strains are enough",
+    "About 4,000 genes not seen before, a full genome",
+    "A few hundred genes not seen before",
+    "A core genome larger than the one of five strains"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In some species the total keeps growing. New genes keep coming in from other bacteria.",
+    "options": [
+     "The last strain still added 500 genes.",
+     "Most of its genes will be core genes or known ones.",
+     "Right: the total rose by 700, 600, 550 and 500 genes. It has not leveled off.",
+     "Adding a strain can only leave the core as it is or shrink it."
+    ]
+   }
+  },
+  {
+   "id": "evo-horizontal-transfer-5",
+   "unit": "molecular-evolution",
+   "topic": "horizontal-transfer",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a real case, three strains of <i>E. coli</i>, one harmless and two that cause disease, shared 39.2% of their combined set of proteins (Welch and colleagues 2002). What does this mean for the word \"species\" in bacteria?",
+   "stimulus": "horizontal-transfer-s1",
+   "options": [
+    "The three strains belong to three unrelated species",
+    "Strains of one species can differ in very many genes",
+    "Bacteria have no genes that are typical of a species",
+    "Strains that cause disease have lost most of their genes"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The two disease strains each carried many genes that the harmless one lacks.",
+    "options": [
+     "Their shared genes are nearly alike and show a close relationship.",
+     "Right: they share a core for basic life and differ in genes that come and go.",
+     "The core is typical.",
+     "They had more genes than the harmless one, not fewer."
+    ]
+   }
+  },
+  {
+   "id": "evo-horizontal-transfer-6",
+   "unit": "molecular-evolution",
+   "topic": "horizontal-transfer",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which finding shows best that the genes sit in the aphid's own chromosomes and not in microbes living in it?",
+   "stimulus": "horizontal-transfer-s2",
+   "options": [
+    "The closest relatives of the genes are genes of fungi",
+    "Seven genes for making carotenoids were found, and not one",
+    "Red aphids are more common on some plants than on others",
+    "The color is inherited like an ordinary gene in crosses"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "That the color stayed after the bacteria were removed points the same way.",
+    "options": [
+     "This shows where they came from, not where they are now.",
+     "The number does not tell where they sit.",
+     "This has to do with enemies and not with the place of the genes.",
+     "Right: microbes would be passed on by the mother alone."
+    ]
+   }
+  },
+  {
+   "id": "evo-horizontal-transfer-7",
+   "unit": "molecular-evolution",
+   "topic": "horizontal-transfer",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Someone suggests: \"The common ancestor of animals and fungi had these genes, and all other animals lost them.\" Why is a transfer the better explanation?",
+   "stimulus": "horizontal-transfer-s2",
+   "options": [
+    "Genes that have been lost by one line are soon lost by the others too",
+    "Fungi and animals have no common ancestor that had any genes",
+    "One transfer replaces a large number of separate losses",
+    "Losses of genes are too rare to be used in an explanation"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "If the genes were inherited, aphid genes would be as far from all fungal genes as aphids are from fungi.",
+    "options": [
+     "Each line loses genes on its own.",
+     "They do share an ancestor.",
+     "Right: and the aphid genes group inside the fungi on the gene tree, which loss would not explain.",
+     "Loss is common. Here far too many losses would be needed."
+    ]
+   }
+  },
+  {
+   "id": "evo-horizontal-transfer-8",
+   "unit": "molecular-evolution",
+   "topic": "horizontal-transfer",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "The seven genes are thought to go back to two that were transferred. What happened after that?",
+   "stimulus": "horizontal-transfer-s2",
+   "options": [
+    "Gene duplication",
+    "Whole-genome duplication",
+    "Five more transfers",
+    "Convergent evolution"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A transferred gene evolves on like any other: it is copied, changed or broken. Green aphids lack a working copy of one.",
+    "options": [
+     "Right: copies arose within the aphid line, and some took on different jobs.",
+     "That would have doubled all genes, not these alone.",
+     "Possible, but the relationships among the genes fit copying within aphids.",
+     "The genes are too alike to have arisen separately."
+    ]
+   }
+  },
+  {
+   "id": "evo-horizontal-transfer-9",
+   "unit": "molecular-evolution",
+   "topic": "horizontal-transfer",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A critic says that the gene came from bacteria that got into the sample. Which result would answer this best?",
+   "stimulus": "horizontal-transfer-s3",
+   "options": [
+    "The gene is found in the DNA of a second lab that used the same tube",
+    "The gene is 71% identical to a gene in a bacterium that lives in soil",
+    "The gene is missing in the genomes of the other beetles sequenced",
+    "The gene sits between two beetle genes on one long read of DNA"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Finding the gene in beetles from many places, and in tissue without gut bacteria, helps as well.",
+    "options": [
+     "The same contaminated tube would give the same error.",
+     "That is the reason for the doubt, not an answer to it.",
+     "Contamination would show the same pattern.",
+     "Right: bacterial contamination would not be joined to beetle DNA."
+    ]
+   }
+  },
+  {
+   "id": "evo-horizontal-transfer-10",
+   "unit": "molecular-evolution",
+   "topic": "horizontal-transfer",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The GC share of the gene is 38%, like the rest of the beetle genome and unlike the bacterium. What does this suggest?",
+   "stimulus": "horizontal-transfer-s3",
+   "options": [
+    "The transfer did not happen, since the shares do not match",
+    "The transfer is old, and the gene has come to resemble its new home",
+    "The gene moved from the beetle to the bacterium in recent times",
+    "The gene has no function in the beetle, so that its bases are random"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Odd base composition is a clue for recent transfers. Its absence does not rule out an old one.",
+    "options": [
+     "The match of the protein is strong evidence, and GC share drifts over time.",
+     "Right: mutation patterns of the beetle have worked on it for a long time.",
+     "Other beetles lack it, while it is one of many related genes in bacteria.",
+     "A random sequence would not keep 71% identity."
+    ]
+   }
+  },
+  {
+   "id": "evo-horizontal-transfer-11",
+   "unit": "molecular-evolution",
+   "topic": "horizontal-transfer",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why might such a gene spread quickly in the beetle once it had arrived?",
+   "stimulus": "horizontal-transfer-s3",
+   "options": [
+    "It opened up a food that other insects cannot use well",
+    "Genes from bacteria copy themselves within animal genomes",
+    "Beetles needed such a gene, so that they took it up",
+    "Genes from other species are dominant over local ones"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A real case is much like this: the coffee berry borer has a bacterial gene for the enzyme mannanase (Acuña and colleagues 2012).",
+    "options": [
+     "Right: a complete working gene arrived at once, and selection favored its carriers.",
+     "This one is an ordinary gene for an enzyme.",
+     "Uptake is an accident. The need does not cause it.",
+     "There was no local version, and dominance does not cause spread."
+    ]
+   }
+  },
+  {
+   "id": "evo-horizontal-transfer-12",
+   "unit": "molecular-evolution",
+   "topic": "horizontal-transfer",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A gene is found in many plants and in one group of mites. On the tree of life, 11 other lines of animals and fungi that branch off between plants and these mites lack it. If the gene had been inherited from the common ancestor, how many more events would be needed than with a single transfer? Assume that each line lost it separately.",
+   "why": {
+    "correct": "Inheritance needs 11 losses, and a transfer needs 1 event. $11 - 1 = 10$ more events."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      11,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 11,
+      "why": "That is the number of losses. Subtract the one transfer."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-horizontal-transfer-13",
+   "unit": "molecular-evolution",
+   "topic": "horizontal-transfer",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Foreign DNA enters bacterial cells all the time. Why do genomes of bacteria not keep growing?",
+   "options": [
+    "Bacteria check each piece and take up just the useful ones",
+    "Bacteria replace one of their own genes for each new one",
+    "Most new pieces are useless and are lost again by deletion",
+    "Foreign pieces have no effect, so they stay but do not count"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The pangenome is large, while each single genome stays compact.",
+    "options": [
+     "They cannot test a gene before it is in use.",
+     "Some transfers do replace a gene, but there is no rule of one for one.",
+     "Right: bacterial populations are large, so even small costs count, and deletions are frequent.",
+     "They would count for the size of the genome."
+    ]
+   }
+  },
+  {
+   "id": "evo-horizontal-transfer-14",
+   "unit": "molecular-evolution",
+   "topic": "horizontal-transfer",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Resistance to an antibiotic appears in a hospital in three unrelated species of bacteria within weeks. All carry the gene on the same small ring of DNA. What happened most likely?",
+   "options": [
+    "The three species mutated in the same way at once",
+    "The ring passed between species by cell contact",
+    "The three species inherited the ring from an ancestor",
+    "The antibiotic caused the gene to form in each species"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Transfer is one reason why resistance spreads so fast, and why careful use of antibiotics matters for all.",
+    "options": [
+     "The same long sequence would not arise three times.",
+     "Right: identical DNA in unrelated species is the mark of a recent transfer.",
+     "They would then differ at many sites after so long a time.",
+     "Drugs select for resistance. They do not make the genes."
+    ]
+   }
+  },
+  {
+   "id": "evo-horizontal-transfer-15",
+   "unit": "molecular-evolution",
+   "topic": "horizontal-transfer",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does frequent transfer mean for a tree of bacterial species?",
+   "options": [
+    "Bacteria have no history of common descent",
+    "Trees should be built from genes for resistance",
+    "The branches of the tree have one and the same length",
+    "Trees of different genes will often disagree"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Some biologists prefer to draw a web near the base of life. How much of a tree can be rescued there is still debated.",
+    "options": [
+     "They do. Most genes are passed on by cell division most of the time.",
+     "These move most and tell least about the lines of descent.",
+     "Transfer has no such effect.",
+     "Right: genes that rarely move, such as those for ribosomes, are used to find the main line of descent."
+    ]
+   }
+  },
+  {
+   "id": "evo-horizontal-transfer-16",
+   "unit": "molecular-evolution",
+   "topic": "horizontal-transfer",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A transferred gene and its closest relative in the donor group differ by 0.12 synonymous changes per site. Such sites change at $1.5 \\times 10^{-9}$ per site and year in each line. At most how many million years ago did the transfer happen?",
+   "why": {
+    "correct": "$t = \\frac{0.12}{2 \\times 1.5 \\times 10^{-9}} = 4.0 \\times 10^7$ years, or 40 million. It can be more recent, if the true donor was a relative that nobody has sampled."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "clockAge",
+       "args": [
+        0.12,
+        1.5e-09
+       ]
+      },
+      1000000
+     ]
+    },
+    "prob": false,
+    "unit": "million years",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 80,
+      "why": "Both lines have changed. Divide by twice the rate."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-horizontal-transfer-17",
+   "unit": "molecular-evolution",
+   "topic": "horizontal-transfer",
+   "type": "multi",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which of these are ways in which bacteria get DNA from others? Select all that apply.",
+   "options": [
+    "Taking up free DNA from the surroundings",
+    "Copying a gene twice before the cell divides",
+    "Receiving a ring of DNA through contact",
+    "Being infected by a virus that carries bacterial genes",
+    "Losing a gene that the cell does not use",
+    "Repairing a break with the cell's own second copy"
+   ],
+   "correct": [
+    0,
+    2,
+    3
+   ],
+   "why": {
+    "correct": "Three routes: from the surroundings, by contact, and by virus.",
+    "options": [
+     "Right: transformation.",
+     "That is duplication within the cell.",
+     "Right: conjugation.",
+     "Right: transduction.",
+     "That is deletion.",
+     "No outside DNA is involved."
+    ]
+   }
+  }
+ ]
+}
