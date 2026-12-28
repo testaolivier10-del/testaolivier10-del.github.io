@@ -4544,6 +4544,56 @@
    ]
   },
   {
+   "id": "bond-dipole",
+   "term": "bond dipole",
+   "aliases": [
+    "bond dipoles"
+   ],
+   "taughtIn": "molecular-polarity",
+   "dependsOn": [
+    "polar-covalent-bond",
+    "partial-charge"
+   ]
+  },
+  {
+   "id": "dipole-moment",
+   "term": "dipole moment",
+   "aliases": [
+    "dipole moments",
+    "debye"
+   ],
+   "taughtIn": "molecular-polarity",
+   "dependsOn": [
+    "bond-dipole",
+    "molecular-geometry"
+   ]
+  },
+  {
+   "id": "polar-molecule",
+   "term": "polar molecule",
+   "aliases": [
+    "polar molecules",
+    "nonpolar molecule",
+    "nonpolar molecules",
+    "molecular polarity"
+   ],
+   "taughtIn": "molecular-polarity",
+   "dependsOn": [
+    "dipole-moment"
+   ]
+  },
+  {
+   "id": "percent-ionic",
+   "term": "percent ionic character",
+   "aliases": [
+    "ionic character"
+   ],
+   "taughtIn": "molecular-polarity",
+   "dependsOn": [
+    "dipole-moment"
+   ]
+  },
+  {
    "id": "enthalpy-of-solution",
    "term": "enthalpy of solution",
    "aliases": [
@@ -5538,6 +5588,100 @@
    "taughtIn": "electrolysis",
    "dependsOn": [
     "electrolysis"
+   ]
+  },
+  {
+   "id": "radioactive-decay",
+   "term": "radioactive decay",
+   "aliases": [
+    "radioactivity",
+    "radioactive"
+   ],
+   "taughtIn": "nuclear-equations",
+   "dependsOn": [
+    "nucleus",
+    "isotope"
+   ]
+  },
+  {
+   "id": "nuclide",
+   "term": "nuclide",
+   "aliases": [
+    "nuclides"
+   ],
+   "taughtIn": "nuclear-equations",
+   "dependsOn": [
+    "isotope"
+   ]
+  },
+  {
+   "id": "nuclear-equation",
+   "term": "nuclear equation",
+   "aliases": [
+    "nuclear equations"
+   ],
+   "taughtIn": "nuclear-equations",
+   "dependsOn": [
+    "radioactive-decay",
+    "mass-number"
+   ]
+  },
+  {
+   "id": "alpha-decay",
+   "term": "alpha decay",
+   "aliases": [
+    "alpha emission"
+   ],
+   "taughtIn": "nuclear-equations",
+   "dependsOn": [
+    "nuclear-equation",
+    "alpha-particle"
+   ]
+  },
+  {
+   "id": "beta-decay",
+   "term": "beta decay",
+   "aliases": [
+    "beta particle",
+    "beta emission"
+   ],
+   "taughtIn": "nuclear-equations",
+   "dependsOn": [
+    "nuclear-equation"
+   ]
+  },
+  {
+   "id": "positron-emission",
+   "term": "positron emission",
+   "aliases": [
+    "positron"
+   ],
+   "taughtIn": "nuclear-equations",
+   "dependsOn": [
+    "nuclear-equation"
+   ]
+  },
+  {
+   "id": "electron-capture",
+   "term": "electron capture",
+   "aliases": [],
+   "taughtIn": "nuclear-equations",
+   "dependsOn": [
+    "nuclear-equation",
+    "core-electron"
+   ]
+  },
+  {
+   "id": "gamma-ray",
+   "term": "gamma ray",
+   "aliases": [
+    "gamma emission",
+    "gamma photon"
+   ],
+   "taughtIn": "nuclear-equations",
+   "dependsOn": [
+    "radioactive-decay",
+    "photon"
    ]
   }
  ],

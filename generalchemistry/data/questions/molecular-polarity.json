@@ -1,0 +1,751 @@
+{
+ "stimuli": {
+  "molecular-polarity-s1": {
+   "kind": "quantitative",
+   "title": "Hydrogen halides in the gas state",
+   "text": "If one full electron were moved across 100 pm, the dipole moment would be 4.80 D. At other distances it grows in proportion.",
+   "source": "NIST Computational Chemistry Comparison and Benchmark Database (dipole moments); standard bond lengths",
+   "table": {
+    "caption": "Dipole moments and bond lengths",
+    "cols": [
+     "Molecule",
+     "Bond length (pm)",
+     "Measured dipole moment (D)"
+    ],
+    "rows": [
+     [
+      "HF",
+      "92",
+      "1.83"
+     ],
+     [
+      "HCl",
+      "127",
+      "1.09"
+     ],
+     [
+      "HBr",
+      "142",
+      "0.83"
+     ],
+     [
+      "HI",
+      "161",
+      "0.45"
+     ]
+    ]
+   }
+  },
+  "molecular-polarity-s2": {
+   "kind": "quantitative",
+   "title": "Methane, one fluorine at a time",
+   "text": "All five molecules are tetrahedral, or nearly so.",
+   "source": "NIST Computational Chemistry Comparison and Benchmark Database",
+   "table": {
+    "caption": "Dipole moments in the gas state",
+    "cols": [
+     "Molecule",
+     "Dipole moment (D)"
+    ],
+    "rows": [
+     [
+      "CH<sub>4</sub>",
+      "0"
+     ],
+     [
+      "CH<sub>3</sub>F",
+      "1.85"
+     ],
+     [
+      "CH<sub>2</sub>F<sub>2</sub>",
+      "1.97"
+     ],
+     [
+      "CHF<sub>3</sub>",
+      "1.65"
+     ],
+     [
+      "CF<sub>4</sub>",
+      "0"
+     ]
+    ]
+   }
+  },
+  "molecular-polarity-s3": {
+   "kind": "visual",
+   "title": "Two chlorines, three places",
+   "text": "P, Q and R all have the formula C<sub>2</sub>H<sub>2</sub>Cl<sub>2</sub>. The molecules are flat, and the double bond keeps them from twisting. The measured dipole moments are 1.90, 1.34 and 0 D.",
+   "source": "Standard tables of dipole moments",
+   "figure": "molecular-polarity-ethenes"
+  }
+ },
+ "items": [
+  {
+   "id": "gch-molecular-polarity-1",
+   "unit": "molecular-shape",
+   "topic": "molecular-polarity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What would the dipole moment of HCl be, in D, if hydrogen gave its electron to chlorine completely?",
+   "stimulus": "molecular-polarity-s1",
+   "why": {
+    "correct": "127 pm is 1.27 times 100 pm. $4.80 \\times 1.27 = 6.10\\ \\text{D}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      4.8,
+      1.27
+     ]
+    },
+    "prob": false,
+    "unit": "D",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 4.8,
+      "why": "That is for 100 pm. The bond is 127 pm long."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        4.8,
+        1.27
+       ]
+      },
+      "why": "A longer distance gives a larger dipole moment."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-molecular-polarity-2",
+   "unit": "molecular-shape",
+   "topic": "molecular-polarity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the percent ionic character of the bond in HCl?",
+   "stimulus": "molecular-polarity-s1",
+   "why": {
+    "correct": "$\\frac{1.09}{6.10} \\times 100 = 17.9\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        1.09,
+        {
+         "fn": "mul",
+         "args": [
+          4.8,
+          1.27
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          1.09,
+          4.8
+         ]
+        }
+       ]
+      },
+      "why": "Use the full transfer value at 127 pm, which is 6.10 D."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-molecular-polarity-3",
+   "unit": "molecular-shape",
+   "topic": "molecular-polarity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the percent ionic character of the bond in HF?",
+   "stimulus": "molecular-polarity-s1",
+   "why": {
+    "correct": "Full transfer: $4.80 \\times 0.92 = 4.42\\ \\text{D}$. $\\frac{1.83}{4.42} \\times 100 = 41\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        1.83,
+        {
+         "fn": "mul",
+         "args": [
+          4.8,
+          0.92
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          1.83,
+          {
+           "fn": "mul",
+           "args": [
+            4.8,
+            1.27
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Use the bond length of HF, 92 pm, not that of HCl."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          1.83,
+          4.8
+         ]
+        }
+       ]
+      },
+      "why": "4.80 D belongs to 100 pm. Scale it to 92 pm first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-molecular-polarity-4",
+   "unit": "molecular-shape",
+   "topic": "molecular-polarity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What explains the trend from HF to HI?",
+   "stimulus": "molecular-polarity-s1",
+   "options": [
+    "The bonds get longer, and a longer bond has a smaller dipole moment",
+    "The mass of the halogen grows, and heavy atoms hold less charge",
+    "The electronegativity of the halogen falls, so the charges at the ends shrink",
+    "The number of lone pairs on the halogen falls from HF to HI"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Charge and distance work against each other. Here the charge wins.",
+    "options": [
+     "For equal charges a longer bond gives a larger dipole moment.",
+     "Mass has no part in a dipole moment.",
+     "Right: even though the bonds get longer.",
+     "Each halogen has three lone pairs here."
+    ]
+   }
+  },
+  {
+   "id": "gch-molecular-polarity-5",
+   "unit": "molecular-shape",
+   "topic": "molecular-polarity",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Each C–F bond is strongly polar. Why is the dipole moment of CF<sub>4</sub> zero?",
+   "stimulus": "molecular-polarity-s2",
+   "options": [
+    "Its four fluorine atoms take turns holding the negative charge of the molecule",
+    "Its four bonds become nonpolar when the same atom sits at each corner",
+    "Its carbon atom has a lone pair that points away from the fluorine atoms",
+    "Its four equal bond dipoles point to the corners of a tetrahedron and cancel"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Same atoms in a symmetric shape: no net dipole.",
+    "options": [
+     "Each F is δ− all the time. The effects cancel because of the shape.",
+     "Each bond is still polar. The molecule as a whole is not.",
+     "Carbon has four bonds and no lone pair.",
+     "Right: their sum is zero."
+    ]
+   }
+  },
+  {
+   "id": "gch-molecular-polarity-6",
+   "unit": "molecular-shape",
+   "topic": "molecular-polarity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "CF<sub>4</sub> and SF<sub>4</sub> both have four polar bonds to fluorine. Which has a dipole moment?",
+   "stimulus": "molecular-polarity-s2",
+   "options": [
+    "SF<sub>4</sub> alone, because a lone pair on S makes the shape uneven",
+    "Both, because any molecule with polar bonds is polar",
+    "CF<sub>4</sub> alone, because C–F bonds are more polar than S–F bonds",
+    "Neither, because each has four equal bonds around the center"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Draw the Lewis structure and count groups before you judge polarity.",
+    "options": [
+     "Right: five groups with one lone pair: seesaw (measured 0.63 D).",
+     "In CF<sub>4</sub> the four dipoles cancel.",
+     "The shape decides here. A tetrahedron with four equal atoms cancels.",
+     "The bonds in SF<sub>4</sub> are not arranged symmetrically."
+    ]
+   }
+  },
+  {
+   "id": "gch-molecular-polarity-7",
+   "unit": "molecular-shape",
+   "topic": "molecular-polarity",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how much, in D, does the dipole moment fall from CH<sub>2</sub>F<sub>2</sub> to CHF<sub>3</sub>?",
+   "stimulus": "molecular-polarity-s2",
+   "why": {
+    "correct": "$1.97 - 1.65 = 0.32\\ \\text{D}$. The third C–F dipole partly points against the other two."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1.97,
+      1.65
+     ]
+    },
+    "prob": false,
+    "unit": "D",
+    "tol": 0.011,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1.85,
+        1.65
+       ]
+      },
+      "why": "That compares CHF<sub>3</sub> with CH<sub>3</sub>F."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-molecular-polarity-8",
+   "unit": "molecular-shape",
+   "topic": "molecular-polarity",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which molecule has a dipole moment of zero?",
+   "stimulus": "molecular-polarity-s3",
+   "options": [
+    "P",
+    "R",
+    "Q",
+    "No molecule here, since C–Cl bonds are polar"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Turn Q by half a circle: it looks the same. So there is no preferred direction.",
+    "options": [
+     "Both C–Cl dipoles have a part that points up, so they add.",
+     "Both C–Cl dipoles point to the right side, so they add.",
+     "Right: the two C–Cl dipoles point in opposite directions, and so do the C–H dipoles.",
+     "Opposite and equal dipoles cancel, even if each bond is polar."
+    ]
+   }
+  },
+  {
+   "id": "gch-molecular-polarity-9",
+   "unit": "molecular-shape",
+   "topic": "molecular-polarity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In which direction does the dipole of P point, toward its δ− end?",
+   "stimulus": "molecular-polarity-s3",
+   "options": [
+    "Straight down, toward the side with the hydrogen atoms",
+    "To the right, along the line of the C=C double bond",
+    "Out of the page, at right angles to the flat molecule",
+    "Straight up, toward the side with the chlorine atoms"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Split each arrow into a part along C=C and a part across it.",
+    "options": [
+     "Chlorine is more electronegative than hydrogen, so the δ− side is up.",
+     "The two sides mirror each other, so nothing points left or right.",
+     "All bonds lie in the plane, so the sum does too.",
+     "Right: the left and right parts of the two dipoles cancel."
+    ]
+   }
+  },
+  {
+   "id": "gch-molecular-polarity-10",
+   "unit": "molecular-shape",
+   "topic": "molecular-polarity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A chemist has a bottle of one of the three and measures 1.90 D. Can it be Q?",
+   "stimulus": "molecular-polarity-s3",
+   "options": [
+    "No. Q has three polar bonds and a much larger value",
+    "No. Q has no dipole moment because of its symmetry",
+    "Yes. The three have the same formula, so the same value",
+    "Yes. The value for Q rises as the liquid is stirred"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One measurement can rule out a structure.",
+    "options": [
+     "Q has two C–Cl bonds, and they cancel.",
+     "Right: the sample is P or R. (P has 1.90 D.)",
+     "The arrangement of atoms differs, and that changes the sum.",
+     "A dipole moment is a property of the molecule, not of stirring."
+    ]
+   }
+  },
+  {
+   "id": "gch-molecular-polarity-11",
+   "unit": "molecular-shape",
+   "topic": "molecular-polarity",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What two things must be true for a molecule to be polar?",
+   "options": [
+    "It has a net charge, and it contains a metal atom",
+    "It has polar bonds, and its shape is symmetric",
+    "It has polar bonds, and their dipoles do not cancel",
+    "It has lone pairs, and it contains hydrogen"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Bonds first, then shape.",
+    "options": [
+     "A polar molecule has no net charge. That describes an ion.",
+     "A symmetric shape makes the dipoles cancel.",
+     "Right: both the bonds and the shape matter.",
+     "XeF<sub>2</sub> has lone pairs and no dipole. CO has no H and is polar."
+    ]
+   }
+  },
+  {
+   "id": "gch-molecular-polarity-12",
+   "unit": "molecular-shape",
+   "topic": "molecular-polarity",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which molecules are polar? Select all that apply.",
+   "options": [
+    "SO<sub>3</sub>",
+    "PCl<sub>3</sub>",
+    "XeF<sub>4</sub>",
+    "SO<sub>2</sub>",
+    "CS<sub>2</sub>",
+    "BrF<sub>5</sub>"
+   ],
+   "correct": [
+    1,
+    3,
+    5
+   ],
+   "why": {
+    "correct": "A lone pair on the center usually makes a molecule polar. XeF<sub>4</sub> shows that there are exceptions.",
+    "options": [
+     "Not right: trigonal planar with three equal atoms: they cancel.",
+     "Right: trigonal pyramidal, so the three dipoles add.",
+     "Not right: square planar: they cancel in pairs.",
+     "Right: bent, so the two S–O dipoles add.",
+     "Not right: linear with equal ends: they cancel.",
+     "Right: square pyramidal, with one bond that nothing balances."
+    ]
+   }
+  },
+  {
+   "id": "gch-molecular-polarity-13",
+   "unit": "molecular-shape",
+   "topic": "molecular-polarity",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which molecule has a zero dipole moment although its central atom has lone pairs? Select all that apply.",
+   "options": [
+    "ClF<sub>3</sub>",
+    "H<sub>2</sub>S",
+    "XeF<sub>2</sub>",
+    "NCl<sub>3</sub>",
+    "OF<sub>2</sub>"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Lone pairs matter for polarity only if they make the shape uneven.",
+    "options": [
+     "Not right: T-shaped: one Cl–F dipole is not balanced.",
+     "Not right: bent: the dipoles add.",
+     "Right: the three lone pairs are spread evenly, and the two bonds point in opposite directions.",
+     "Not right: pyramidal, with a lone pair on one side.",
+     "Not right: bent: the two dipoles add."
+    ]
+   }
+  },
+  {
+   "id": "gch-molecular-polarity-14",
+   "unit": "molecular-shape",
+   "topic": "molecular-polarity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The dipole moment of water is 1.86 D. It is the sum of two equal O–H bond dipoles, each at 52.25° from the line that halves the angle (cos 52.25° = 0.612). How large is each bond dipole, in D?",
+   "why": {
+    "correct": "Only the part along the line counts: $2 \\mu \\times 0.612 = 1.86$, so $\\mu = \\frac{1.86}{1.224} = 1.52\\ \\text{D}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1.86,
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        0.612
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "D",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 0.93,
+      "why": "Half of 1.86 would be right if both dipoles pointed the same way."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1.86,
+        0.612
+       ]
+      },
+      "why": "There are two bonds. Divide by 2 as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-molecular-polarity-15",
+   "unit": "molecular-shape",
+   "topic": "molecular-polarity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Take 1.52 D as the dipole of one O–H bond in water, with a bond length of 96 pm. What fraction of an electron charge sits at each end of the bond? (One full charge across 100 pm gives 4.80 D.)",
+   "why": {
+    "correct": "A full charge across 96 pm would give $4.80 \\times 0.96 = 4.61\\ \\text{D}$. $\\frac{1.52}{4.61} = 0.33$, about a third of an electron charge."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1.52,
+      {
+       "fn": "mul",
+       "args": [
+        4.8,
+        0.96
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.015,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1.52,
+        {
+         "fn": "div",
+         "args": [
+          4.8,
+          0.96
+         ]
+        }
+       ]
+      },
+      "why": "The full value shrinks with the distance: multiply 4.80 by 0.96."
+     },
+     {
+      "value": 3.03,
+      "why": "You divided the wrong way around. A partial charge is less than 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-molecular-polarity-16",
+   "unit": "molecular-shape",
+   "topic": "molecular-polarity",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A molecule of KCl in the gas state has a dipole moment of 10.24 D and a bond length of 267 pm. Write the setup for its percent ionic character, using 4.80 D for one electron charge across 100 pm. Then give the number.",
+   "why": {
+    "correct": "Full transfer: $4.80 \\times 2.67 = 12.8\\ \\text{D}$. $\\frac{10.24}{12.8} \\times 100 = 80\\%$. Even here the transfer is not complete."
+   },
+   "setup": {
+    "answer": "10.24 / (4.80 * 267 / 100) * 100",
+    "mistakes": [
+     {
+      "expr": "10.24 / 4.80 * 100",
+      "why": "4.80 D is for 100 pm. Scale it to 267 pm first."
+     },
+     {
+      "expr": "(4.80 * 267 / 100) / 10.24 * 100",
+      "why": "The measured value goes on top."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       100,
+       {
+        "fn": "div",
+        "args": [
+         10.24,
+         {
+          "fn": "mul",
+          "args": [
+           4.8,
+           2.67
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 1.5
+    }
+   }
+  },
+  {
+   "id": "gch-molecular-polarity-17",
+   "unit": "molecular-shape",
+   "topic": "molecular-polarity",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "Compare NH<sub>3</sub> (1.48 D) with BF<sub>3</sub> (0 D).",
+   "why": {
+    "correct": "B–F bonds are more polar than N–H bonds. The shape makes the difference."
+   },
+   "specific": {
+    "frame": "NH<sub>3</sub> is ___, so its three bond dipoles ___. BF<sub>3</sub> is ___, so its bond dipoles cancel.",
+    "slots": {
+     "a": {
+      "label": "Shape of ammonia",
+      "options": [
+       "trigonal pyramidal",
+       "trigonal planar"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "N has a lone pair, so there are four groups."
+      }
+     },
+     "b": {
+      "label": "Sum",
+      "options": [
+       "add up",
+       "cancel"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They all have a part that points toward N."
+      }
+     },
+     "c": {
+      "label": "Shape of boron trifluoride",
+      "options": [
+       "trigonal planar",
+       "trigonal pyramidal"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "B has no lone pair, so there are three groups in a plane."
+      }
+     }
+    },
+    "model": "NH<sub>3</sub> is trigonal pyramidal, so its three bond dipoles add up. BF<sub>3</sub> is trigonal planar, so its bond dipoles cancel."
+   }
+  }
+ ]
+}
