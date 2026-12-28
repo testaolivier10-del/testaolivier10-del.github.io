@@ -1,0 +1,71 @@
+{
+ "topic": "magnetic-flux-faraday",
+ "hook": "A cooktop warms a pan without a flame. A toothbrush charges through its plastic shell. A bank card pays without touching. In all three a magnetic field changes, and a current starts to flow in a loop that is not connected to anything. Michael Faraday found out how in 1831.",
+ "prereq": [
+  {
+   "q": "What makes a magnetic field inside a coil?",
+   "options": [
+    "A current in the coil",
+    "A voltage without a current",
+    "A charge at rest in the coil"
+   ],
+   "correct": 0,
+   "why": "That was the last chapter. Can a field make a current in return?",
+   "review": "fields-from-currents"
+  },
+  {
+   "q": "An electric field crosses a flat surface at right angles. What is the flux?",
+   "options": [
+    "<i>EA</i>",
+    "<i>E</i>/<i>A</i>",
+    "zero"
+   ],
+   "correct": 0,
+   "why": "Magnetic flux works the same way, with <i>B</i>.",
+   "review": "electric-flux-gauss"
+  }
+ ],
+ "figure": {
+  "figure": "magnetic-flux-faraday-magnet",
+  "caption": "Compare the needle in the three pictures. What is different?"
+ },
+ "chain": [
+  {
+   "cause": "A loop sits in a magnetic field",
+   "effect": "some flux passes through it: Φ = <i>BA</i> cos θ"
+  },
+  {
+   "cause": "The field, the area or the angle changes",
+   "effect": "the flux changes"
+  },
+  {
+   "cause": "The flux changes",
+   "effect": "an emf appears for as long as the change lasts"
+  },
+  {
+   "cause": "The loop is closed",
+   "effect": "the emf drives an induced current"
+  }
+ ],
+ "ideas": [
+  "Flux: $\\Phi = BA\\cos\\theta$, with θ from the normal of the loop. Unit: weber, 1 Wb = 1 T·m².",
+  "Faraday’s law: the size of the emf is $N\\frac{\\Delta\\Phi}{\\Delta t}$.",
+  "On a graph of flux against time, the emf is the <i>slope</i>, times <i>N</i>.",
+  "Three ways to change the flux: change <i>B</i>, change <i>A</i>, or turn the loop."
+ ],
+ "misconception": {
+  "wrong": "A strong magnet near a coil keeps a current going.",
+  "right": "Just a <i>change</i> of flux induces an emf. A magnet at rest induces nothing."
+ },
+ "check": [
+  "cph-magnetic-flux-faraday-2",
+  "cph-magnetic-flux-faraday-3",
+  "cph-magnetic-flux-faraday-4",
+  "cph-magnetic-flux-faraday-5",
+  "cph-magnetic-flux-faraday-6",
+  "cph-magnetic-flux-faraday-7",
+  "cph-magnetic-flux-faraday-1",
+  "cph-magnetic-flux-faraday-16"
+ ],
+ "summary": "Magnetic flux tells how much field passes through a loop, BA cos θ. When it changes, for any reason, an emf is induced in the loop. Faraday’s law gives its size: the number of turns times the change of flux divided by the time. A fast change, a large area, a strong field and many turns all make a large emf."
+}

@@ -1,0 +1,55 @@
+<p>A current makes a magnetic field. Can a magnetic field make a current? Michael Faraday looked for this for years. He put strong magnets inside coils and saw nothing. Then, in 1831, he noticed that the needle of his meter twitched at the moment when he switched the magnet <i>on</i>, and again when he switched it <i>off</i>. The field had to change.</p>
+<figure id="fig-magnet" data-fig="magnetic-flux-faraday-magnet"><figcaption>The meter answers to motion, not to the magnet itself.</figcaption></figure>
+
+<h2>Magnetic flux</h2>
+<p>We need a number for "how much field passes through the loop". It is the <b>magnetic flux</b>, Φ (phi):</p>
+<p>$$\Phi = BA\cos\theta$$</p>
+<p><i>A</i> is the area of the loop. The angle θ is between the field and the <i>normal</i>, the line at right angles to the loop. The unit is the <b>weber</b>: $1\ \text{Wb} = 1\ \text{T·m}^2$.</p>
+<figure id="fig-angle" data-fig="magnetic-flux-faraday-angle"><figcaption>Count the lines that pass through. That is what flux measures.</figcaption></figure>
+<p>A loop that faces the field has θ = 0° and the largest flux. A loop that lies along the field has θ = 90° and no flux at all.</p>
+
+<h2>Faraday's law</h2>
+<p>While the flux through a loop changes, an <b>induced emf</b> appears in it. If the loop is closed, the emf drives an <b>induced current</b>. The effect is called <b>electromagnetic induction</b>. For a coil of <i>N</i> turns, the size of the average emf is</p>
+<p>$$\text{emf} = N\frac{\Delta\Phi}{\Delta t}$$</p>
+<p>This is <b>Faraday's law</b>. The direction of the current has its own rule, which is the next topic. Here we find sizes.</p>
+<div class="worked">
+<p><b>Worked problem: a coil that charges a toothbrush.</b> The coil in a toothbrush has 90 turns of area 1.6 cm². The base makes a field through it that goes from 0 to 5.0 mT in 1.0 × 10<sup>−5</sup> s. How large is the average emf?</p>
+<p><b>1. Area in m².</b> $1.6\ \text{cm}^2 = 1.6 \times 10^{-4}\ \text{m}^2$.</p>
+<p><b>2. Change of flux in one turn.</b> The field points along the normal, so $\Delta\Phi = (5.0 \times 10^{-3}\ \text{T})(1.6 \times 10^{-4}\ \text{m}^2) = 8.0 \times 10^{-7}\ \text{Wb}$.</p>
+<p><b>3. Faraday's law.</b> $90 \times \frac{8.0 \times 10^{-7}\ \text{Wb}}{1.0 \times 10^{-5}\ \text{s}} = 7.2\ \text{V}$.</p>
+<p><b>4. Read it.</b> The flux is tiny. The change is fast and there are many turns, and that is what gives volts.</p>
+</div>
+
+<h2>Three ways to change the flux</h2>
+<table class="compare">
+<thead><tr><th>What changes</th><th>Change of flux in one turn</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>The field</td><td>Δ<i>B</i> · <i>A</i> cos θ</td><td>Induction cooktop, card reader</td></tr>
+<tr><td>The area in the field</td><td><i>B</i> · Δ<i>A</i> cos θ</td><td>A bar that slides on rails</td></tr>
+<tr><td>The angle</td><td><i>BA</i> · Δ(cos θ)</td><td>A coil that turns in a power plant</td></tr>
+</tbody>
+</table>
+<div class="worked">
+<p><b>Worked problem: a coil that turns.</b> A coil of 200 turns, 5.0 cm by 8.0 cm, faces a field of 0.12 T. In 0.020 s it turns until θ is 50°. Find the average emf.</p>
+<p><b>1. Area.</b> $A = (0.050\ \text{m})(0.080\ \text{m}) = 4.0 \times 10^{-3}\ \text{m}^2$.</p>
+<p><b>2. Flux before.</b> $\Phi_1 = (0.12\ \text{T})(4.0 \times 10^{-3}\ \text{m}^2)\cos 0^{\circ} = 4.8 \times 10^{-4}\ \text{Wb}$.</p>
+<p><b>3. Flux after.</b> $\Phi_2 = (4.8 \times 10^{-4}\ \text{Wb})\cos 50^{\circ} = 3.1 \times 10^{-4}\ \text{Wb}$.</p>
+<p><b>4. Emf.</b> The change is $1.7 \times 10^{-4}\ \text{Wb}$ in size. $200 \times \frac{1.7 \times 10^{-4}\ \text{Wb}}{0.020\ \text{s}} = 1.7\ \text{V}$.</p>
+</div>
+
+<h2>Reading a flux graph</h2>
+<p>The emf is <i>N</i> times the slope of the graph of flux against time. A steep line means a large emf. A flat line means no emf, even if it runs high up. A falling line gives an emf in the direction opposite to that of a rising line.</p>
+
+<h2>No contact needed</h2>
+<p>The coil that makes the changing field and the coil that feels it need not touch. A card reader sends an alternating current through its coil. A thin coil inside your bank card catches the changing flux, and the emf runs the chip. The card has no battery. Move it a few centimeters away, and too little flux passes through its coil to wake the chip.</p>
+
+<h2>In the body</h2>
+<p>A coil on the scalp can switch a field of one or two teslas on in about a ten-thousandth of a second. The change induces currents in the brain under it, without any wires through the skin. This is transcranial magnetic stimulation. Doctors use it to test nerves and to treat some cases of depression.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Large flux, large emf.</b> No: a large <i>rate of change</i>, large emf.</li>
+<li><b>Measuring θ from the plane of the loop.</b> Measure it from the normal.</li>
+<li><b>Areas in cm².</b> Multiply by 10<sup>−4</sup> to get m².</li>
+<li><b>Forgetting <i>N</i></b>, or counting it twice.</li>
+</ul>

@@ -1,0 +1,899 @@
+{
+ "stimuli": {
+  "magnetic-flux-faraday-s1": {
+   "kind": "quantitative",
+   "title": "A coil and a switched magnet",
+   "text": "An electromagnet is switched on and off beside a coil of 40 turns. The graph shows the flux through one turn. The coil is connected to a lamp, and the whole circuit has a resistance of 8.0 Ω.",
+   "invented": true,
+   "figure": "magnetic-flux-faraday-graph"
+  },
+  "magnetic-flux-faraday-s2": {
+   "kind": "quantitative",
+   "title": "A gold ring at the scanner",
+   "text": "A technician wears a gold ring near an MRI scanner, in a field of 3.0 T. The opening of the ring has an area of 3.1 cm². The table gives the angle between the field and the normal of the ring.",
+   "invented": true,
+   "table": {
+    "caption": "A gold ring at the scanner (invented data for practice)",
+    "cols": [
+     "Position",
+     "Angle"
+    ],
+    "rows": [
+     [
+      "1",
+      "0°"
+     ],
+     [
+      "2",
+      "60°"
+     ],
+     [
+      "3",
+      "90°"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-magnetic-flux-faraday-1",
+   "unit": "induction-ac",
+   "topic": "magnetic-flux-faraday",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What must happen for an emf to be induced in a loop of wire?",
+   "options": [
+    "A strong, steady field has to pass through the loop",
+    "The loop has to be connected to a battery first",
+    "The magnetic flux through the loop must change",
+    "The loop has to be made of a ferromagnetic metal"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Change is what counts, not flux itself.",
+    "options": [
+     "A steady field gives no emf, however strong it is.",
+     "The point of induction is that no battery is needed.",
+     "Right: the faster it changes, the larger the emf.",
+     "Copper works well. An emf appears even if the loop is not closed."
+    ]
+   }
+  },
+  {
+   "id": "cph-magnetic-flux-faraday-2",
+   "unit": "induction-ac",
+   "topic": "magnetic-flux-faraday",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the size of the emf in stage 1, in volts?",
+   "stimulus": "magnetic-flux-faraday-s1",
+   "why": {
+    "correct": "$\\frac{N\\Delta\\Phi}{\\Delta t} = \\frac{40(6.0 \\times 10^{-3}\\ \\text{Wb})}{0.20\\ \\text{s}} = 1.2$ V. It is steady, since the flux rises in a straight line."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        40,
+        0.006
+       ]
+      },
+      0.2
+     ]
+    },
+    "prob": false,
+    "unit": "V",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.006,
+        0.2
+       ]
+      },
+      "why": "That is the emf of one turn. The coil has 40."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          40,
+          6.0
+         ]
+        },
+        0.2
+       ]
+      },
+      "why": "The flux is in milliwebers. Use 6.0 × 10<sup>−3</sup> Wb."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-magnetic-flux-faraday-3",
+   "unit": "induction-ac",
+   "topic": "magnetic-flux-faraday",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the emf in stage 2, when the flux is largest?",
+   "stimulus": "magnetic-flux-faraday-s1",
+   "options": [
+    "The largest of the three stages",
+    "The same as in stage 1",
+    "Half of the value in stage 1",
+    "Zero, since the flux is steady"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Read the slope, not the height.",
+    "options": [
+     "The emf goes with the slope of the graph, not with its height.",
+     "In stage 1 the flux was rising. Here it stays at 6 mWb.",
+     "A flat line has no slope at all.",
+     "Right: the graph is flat, so its slope is zero."
+    ]
+   }
+  },
+  {
+   "id": "cph-magnetic-flux-faraday-4",
+   "unit": "induction-ac",
+   "topic": "magnetic-flux-faraday",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the size of the emf in stage 3, in volts?",
+   "stimulus": "magnetic-flux-faraday-s1",
+   "why": {
+    "correct": "The flux falls by 6.0 mWb in 0.10 s: $\\frac{40(6.0 \\times 10^{-3}\\ \\text{Wb})}{0.10\\ \\text{s}} = 2.4$ V. The change is the same as in stage 1 but twice as fast."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        40,
+        0.006
+       ]
+      },
+      0.1
+     ]
+    },
+    "prob": false,
+    "unit": "V",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          40,
+          0.006
+         ]
+        },
+        0.6
+       ]
+      },
+      "why": "Use the time that the change takes, from 0.5 s to 0.6 s."
+     },
+     {
+      "value": 1.2,
+      "why": "That is stage 1. The same change now takes half the time."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-magnetic-flux-faraday-5",
+   "unit": "induction-ac",
+   "topic": "magnetic-flux-faraday",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What current flows in stage 3, in amps?",
+   "stimulus": "magnetic-flux-faraday-s1",
+   "why": {
+    "correct": "$I = \\frac{2.4\\ \\text{V}}{8.0\\ \\Omega} = 0.30$ A. It flows the opposite way from the current in stage 1, because the flux falls instead of rising."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          40,
+          0.006
+         ]
+        },
+        0.1
+       ]
+      },
+      8.0
+     ]
+    },
+    "prob": false,
+    "unit": "A",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2.4,
+        8.0
+       ]
+      },
+      "why": "By Ohm’s law, divide the emf by the resistance."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-magnetic-flux-faraday-6",
+   "unit": "induction-ac",
+   "topic": "magnetic-flux-faraday",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the flux through the ring in position 2, in mWb?",
+   "stimulus": "magnetic-flux-faraday-s2",
+   "why": {
+    "correct": "$\\Phi = BA\\cos\\theta = (3.0\\ \\text{T})(3.1 \\times 10^{-4}\\ \\text{m}^2)(0.50) = 4.7 \\times 10^{-4}$ Wb, or 0.47 mWb."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1000,
+          3.0
+         ]
+        },
+        0.00031
+       ]
+      },
+      {
+       "fn": "cos",
+       "args": [
+        60
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mWb",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            1000,
+            3.0
+           ]
+          },
+          0.00031
+         ]
+        },
+        {
+         "fn": "sin",
+         "args": [
+          60
+         ]
+        }
+       ]
+      },
+      "why": "The angle is measured from the normal, so use the cosine."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            1000,
+            3.0
+           ]
+          },
+          0.031
+         ]
+        },
+        {
+         "fn": "cos",
+         "args": [
+          60
+         ]
+        }
+       ]
+      },
+      "why": "1 cm² is 10<sup>−4</sup> m², not 10<sup>−2</sup> m²."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-magnetic-flux-faraday-7",
+   "unit": "induction-ac",
+   "topic": "magnetic-flux-faraday",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The hand turns from position 1 to position 3 in 0.15 s. What is the average emf in the ring, in mV?",
+   "stimulus": "magnetic-flux-faraday-s2",
+   "why": {
+    "correct": "The flux falls from $(3.0\\ \\text{T})(3.1 \\times 10^{-4}\\ \\text{m}^2) = 9.3 \\times 10^{-4}$ Wb to zero. $\\frac{9.3 \\times 10^{-4}\\ \\text{Wb}}{0.15\\ \\text{s}} = 6.2 \\times 10^{-3}$ V."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1000,
+          3.0
+         ]
+        },
+        0.00031
+       ]
+      },
+      0.15
+     ]
+    },
+    "prob": false,
+    "unit": "mV",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            1000,
+            3.0
+           ]
+          },
+          0.00031
+         ]
+        },
+        0.15
+       ]
+      },
+      "why": "The emf is the change <i>divided</i> by the time."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-magnetic-flux-faraday-8",
+   "unit": "induction-ac",
+   "topic": "magnetic-flux-faraday",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The ring has a resistance of 5.0 × 10<sup>−4</sup> Ω. What average current flows around it, in amps?",
+   "stimulus": "magnetic-flux-faraday-s2",
+   "why": {
+    "correct": "$I = \\frac{6.2 \\times 10^{-3}\\ \\text{V}}{5.0 \\times 10^{-4}\\ \\Omega} = 12$ A. The emf is tiny, but a thick ring has almost no resistance."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          3.0,
+          0.00031
+         ]
+        },
+        0.15
+       ]
+      },
+      0.0005
+     ]
+    },
+    "prob": false,
+    "unit": "A",
+    "askUnit": false,
+    "rel": 0.0353,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        6.2,
+        0.0005
+       ]
+      },
+      "why": "The emf is 6.2 <i>milli</i>volts."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-magnetic-flux-faraday-9",
+   "unit": "induction-ac",
+   "topic": "magnetic-flux-faraday",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What makes the current in the ring smaller?",
+   "stimulus": "magnetic-flux-faraday-s2",
+   "options": [
+    "Turning the hand by the same angle, but the other way around",
+    "Holding the hand closer to the scanner while turning it",
+    "Turning the hand more slowly",
+    "Wearing a wider ring of the same thickness"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The emf goes with how fast <i>BA</i> cos θ changes.",
+    "options": [
+     "The flux changes by the same amount in the same time.",
+     "The field is stronger there, so the change is larger.",
+     "Right: the same change of flux takes longer.",
+     "The area grows faster than the resistance does."
+    ]
+   }
+  },
+  {
+   "id": "cph-magnetic-flux-faraday-10",
+   "unit": "induction-ac",
+   "topic": "magnetic-flux-faraday",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "A strong magnet has been lying inside a closed coil for an hour. What current does it induce?",
+   "options": [
+    "A small steady one that slowly drains the magnet",
+    "A large steady one, since the magnet is inside",
+    "None, because nothing changes",
+    "A large one that has faded to a small one"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "If it worked, it would be free energy forever.",
+    "options": [
+     "A steady flux induces nothing, and the magnet does not run down.",
+     "Closeness is not the point. The flux must change.",
+     "Right: the flux is large but steady.",
+     "The current stopped as soon as the magnet came to rest."
+    ]
+   }
+  },
+  {
+   "id": "cph-magnetic-flux-faraday-11",
+   "unit": "induction-ac",
+   "topic": "magnetic-flux-faraday",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The Earth’s field at a desk is 52 μT and dips 61° below the horizontal. What is the flux through the level desk top, 0.60 m by 1.2 m, in μWb?",
+   "why": {
+    "correct": "The normal of the desk is vertical. The field makes an angle of $90^{\\circ} - 61^{\\circ} = 29^{\\circ}$ with it. $\\Phi = (52\\ \\mu\\text{T})(0.72\\ \\text{m}^2)\\cos 29^{\\circ} = 33$ μWb."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          52,
+          0.6
+         ]
+        },
+        1.2
+       ]
+      },
+      {
+       "fn": "sin",
+       "args": [
+        61
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "μWb",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            52,
+            0.6
+           ]
+          },
+          1.2
+         ]
+        },
+        {
+         "fn": "cos",
+         "args": [
+          61
+         ]
+        }
+       ]
+      },
+      "why": "61° is the angle from the desk top. The equation needs the angle from its normal, 29°."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-magnetic-flux-faraday-12",
+   "unit": "induction-ac",
+   "topic": "magnetic-flux-faraday",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 3,
+   "q": "A pulsed coil on the scalp raises the field in a region of the brain by 1.5 T in 1.0 × 10<sup>−4</sup> s. What emf does this induce around a circle of radius 2.0 cm that faces the field, in volts?",
+   "why": {
+    "correct": "$A = \\pi(0.020\\ \\text{m})^2 = 1.26 \\times 10^{-3}$ m². $\\frac{\\Delta\\Phi}{\\Delta t} = \\frac{(1.5\\ \\text{T})(1.26 \\times 10^{-3}\\ \\text{m}^2)}{1.0 \\times 10^{-4}\\ \\text{s}} = 19$ V. The currents that it drives are enough to make nerve cells fire."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1.5,
+          3.141592653589793
+         ]
+        },
+        {
+         "fn": "pow",
+         "args": [
+          0.02,
+          2
+         ]
+        }
+       ]
+      },
+      0.0001
+     ]
+    },
+    "prob": false,
+    "unit": "V",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            1.5,
+            3.141592653589793
+           ]
+          },
+          {
+           "fn": "pow",
+           "args": [
+            0.02,
+            2
+           ]
+          }
+         ]
+        },
+        0.0001
+       ]
+      },
+      "why": "Divide by the time. A fast change gives a large emf."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              1.5,
+              2
+             ]
+            },
+            3.141592653589793
+           ]
+          },
+          0.02
+         ]
+        },
+        0.0001
+       ]
+      },
+      "why": "Flux needs the area of the circle, π<i>r</i><sup>2</sup>, not its circumference."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-magnetic-flux-faraday-13",
+   "unit": "induction-ac",
+   "topic": "magnetic-flux-faraday",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A sensor coil has turns of area 3.0 cm² that face a field. The field changes by 0.80 mT in 2.0 ms. How many turns give an emf of 6.0 mV?",
+   "why": {
+    "correct": "One turn gives $\\frac{(0.80 \\times 10^{-3}\\ \\text{T})(3.0 \\times 10^{-4}\\ \\text{m}^2)}{2.0 \\times 10^{-3}\\ \\text{s}} = 1.2 \\times 10^{-4}$ V. $N = \\frac{6.0 \\times 10^{-3}\\ \\text{V}}{1.2 \\times 10^{-4}\\ \\text{V}} = 50$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.006,
+        0.002
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.0008,
+        0.0003
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.006,
+          0.002
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          0.0008,
+          0.03
+         ]
+        }
+       ]
+      },
+      "why": "3.0 cm² is 3.0 × 10<sup>−4</sup> m²."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-magnetic-flux-faraday-14",
+   "unit": "induction-ac",
+   "topic": "magnetic-flux-faraday",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "The string of an electric guitar is steel and is magnetized by a small magnet under it. Why does its vibration make a signal in a coil around the magnet?",
+   "options": [
+    "The moving string sends charge through the air to the coil",
+    "The string rubs on the coil and charges it",
+    "The steel string becomes warmer and drives a current",
+    "The moving string changes the flux through the coil"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A nylon string would give no signal: it is not ferromagnetic.",
+    "options": [
+     "No charge crosses the gap. The field is the link.",
+     "They do not touch.",
+     "A tiny bit of warmth plays no part here.",
+     "Right: the emf follows the motion of the string."
+    ]
+   }
+  },
+  {
+   "id": "cph-magnetic-flux-faraday-15",
+   "unit": "induction-ac",
+   "topic": "magnetic-flux-faraday",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A flat closed loop faces a uniform field that covers a large area. Which actions induce a current in it? Select all that apply.",
+   "options": [
+    "Turning the loop until it lies along the field",
+    "Sliding the loop sideways within the field",
+    "Pulling on the loop until its area shrinks",
+    "Spinning the loop about its normal, like a wheel"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Check each of the three factors in <i>BA</i> cos θ.",
+    "options": [
+     "Right: cos θ goes from 1 to 0.",
+     "<i>B</i>, <i>A</i> and θ all stay the same.",
+     "Right: <i>A</i> changes.",
+     "The angle between the field and the normal stays 0°."
+    ]
+   }
+  },
+  {
+   "id": "cph-magnetic-flux-faraday-16",
+   "unit": "induction-ac",
+   "topic": "magnetic-flux-faraday",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two loops lie in the same changing field. Loop 2 has twice the radius of loop 1. How do their emfs compare?",
+   "options": [
+    "Loop 2 has twice the emf",
+    "Loop 2 has 4 times the emf",
+    "Both have the same emf",
+    "Loop 2 has half the emf"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "For the same Δ<i>B</i>/Δ<i>t</i>, the emf is proportional to the area.",
+    "options": [
+     "The circumference doubles, but the flux goes with the area.",
+     "Right: flux goes with the area, and the area with the radius squared.",
+     "They share the rate of change of <i>B</i>, but not the area.",
+     "A larger loop catches more flux, not less."
+    ]
+   }
+  },
+  {
+   "id": "cph-magnetic-flux-faraday-17",
+   "unit": "induction-ac",
+   "topic": "magnetic-flux-faraday",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A flat coil of 120 turns, each of area 0.0050 m², faces a field that falls from 0.30 T to 0.10 T in 0.040 s. Write the setup for the size of the emf in volts. Then give the number.",
+   "why": {
+    "correct": "$N\\frac{\\Delta B A}{\\Delta t} = \\frac{120(0.20\\ \\text{T})(0.0050\\ \\text{m}^2)}{0.040\\ \\text{s}} = 3.0$ V."
+   },
+   "setup": {
+    "answer": "120 * (0.30 - 0.10) * 0.0050 / 0.040",
+    "mistakes": [
+     {
+      "expr": "120 * 0.30 * 0.0050 / 0.040",
+      "why": "Use the change of the field, 0.20 T, not its first value."
+     },
+     {
+      "expr": "(0.30 - 0.10) * 0.0050 / 0.040",
+      "why": "That is for one turn. There are 120."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           120,
+           {
+            "fn": "sub",
+            "args": [
+             0.3,
+             0.1
+            ]
+           }
+          ]
+         },
+         0.005
+        ]
+       },
+       0.04
+      ]
+     },
+     "prob": false,
+     "unit": "V",
+     "askUnit": false,
+     "rel": 0.02
+    }
+   }
+  }
+ ]
+}
