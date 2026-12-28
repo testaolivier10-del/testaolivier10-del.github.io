@@ -1,0 +1,292 @@
+{
+ "id": "frq-liquids-solids-camp-stove",
+ "type": "problem",
+ "points": 10,
+ "title": "Fuel for a winter camp",
+ "units": [
+  "liquids-solids"
+ ],
+ "topics": [
+  "vapor-pressure",
+  "intermolecular-forces",
+  "heating-curves",
+  "phase-diagrams"
+ ],
+ "practices": [
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Butane or propane?",
+  "source": "Handbook values, rounded",
+  "text": "A camp stove burns gas from a small tank. In the tank the fuel is a liquid under its own vapor pressure. Gas flows to the burner only if this pressure is higher than the air pressure outside. The climbers plan to melt snow at a camp where the air pressure is 0.60 atm and the night temperature is −20 °C.",
+  "table": {
+   "caption": "Two fuels",
+   "cols": [
+    "Property",
+    "Propane, C<sub>3</sub>H<sub>8</sub>",
+    "Butane, C<sub>4</sub>H<sub>10</sub>"
+   ],
+   "rows": [
+    [
+     "Molar mass (g/mol)",
+     "44.10",
+     "58.12"
+    ],
+    [
+     "Normal boiling point (°C)",
+     "−42.1",
+     "−0.5"
+    ],
+    [
+     "Enthalpy of vaporization (kJ/mol)",
+     "19.0",
+     "22.4"
+    ],
+    [
+     "Critical temperature (K)",
+     "370",
+     "425"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Explain why butane has the higher boiling point. Name the force between the molecules.",
+   "rubric": [
+    {
+     "point": "Both are nonpolar, so London dispersion forces act.",
+     "accept": [
+      "dispersion"
+     ]
+    },
+    {
+     "point": "Butane has more electrons and a longer chain, so its dispersion forces are stronger and more energy is needed to separate the molecules.",
+     "accept": [
+      "larger, more polarizable molecule"
+     ]
+    }
+   ],
+   "sample": "Both molecules are nonpolar, so dispersion forces hold them together. Butane has 34 electrons and propane 26, and its chain is longer. Its electron cloud is easier to distort, so the attractions are stronger and the liquid boils at a higher temperature."
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Calculate the vapor pressure of butane at −20 °C, in atm. (<i>R</i> = 8.314 J/(mol·K))",
+   "rubric": [
+    {
+     "point": "Uses 1.00 atm at 272.65 K and converts −20 °C to 253.15 K.",
+     "accept": [
+      "kelvin and the normal boiling point as the known point"
+     ]
+    },
+    {
+     "point": "Sets up the Clausius-Clapeyron equation with 22,400 J/mol.",
+     "accept": [
+      "ln P = −(22,400/8.314)(1/253.15 − 1/272.65)"
+     ]
+    },
+    {
+     "point": "0.47 atm.",
+     "accept": [
+      "0.45 to 0.49 atm"
+     ]
+    }
+   ],
+   "sample": "At the normal boiling point, 272.65 K, the vapor pressure is 1.00 atm. $\\ln P = -\\frac{22{,}400}{8.314}\\left(\\frac{1}{253.15} - \\frac{1}{272.65}\\right) = -2694 \\times 2.825 \\times 10^{-4} = -0.761$. $P = 0.467\\ \\text{atm}$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "clausius",
+      "args": [
+       1,
+       272.65,
+       253.15,
+       22.4
+      ]
+     },
+     "prob": false,
+     "rel": 0.03,
+     "unit": "atm",
+     "mistakes": [
+      {
+       "from": {
+        "fn": "clausius",
+        "args": [
+         1,
+         253.15,
+         272.65,
+         22.4
+        ]
+       },
+       "why": "At a lower temperature the vapor pressure has to be lower than 1 atm. Check which temperature goes with 1 atm."
+      },
+      {
+       "from": {
+        "fn": "clausius",
+        "args": [
+         1,
+         231.05,
+         253.15,
+         19.0
+        ]
+       },
+       "why": "That is propane. Use the row for butane."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Will each fuel flow to the burner at the camp? Use your result and the boiling point of propane.",
+   "rubric": [
+    {
+     "point": "Butane does not: 0.47 atm is below the air pressure of 0.60 atm.",
+     "accept": [
+      "vapor pressure lower than outside pressure"
+     ]
+    },
+    {
+     "point": "Propane does: −20 °C is above its normal boiling point, so its vapor pressure is above 1 atm.",
+     "accept": [
+      "above 0.60 atm"
+     ]
+    }
+   ],
+   "sample": "Butane reaches just 0.47 atm, less than the 0.60 atm outside, so no gas flows. Propane boils at −42.1 °C at 1 atm. At −20 °C it is well above that temperature, so its vapor pressure is more than 1 atm and it flows."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "How much heat, in kJ, does it take to turn 1.50 kg of snow at −20.0 °C into water at 100.0 °C without boiling it? Use 2.03 J/(g °C) for ice, 334 J/g for melting and 4.18 J/(g °C) for water. (In this part treat the boiling point as 100 °C.)",
+   "rubric": [
+    {
+     "point": "Adds three steps: 60.9 kJ to warm the ice, 501 kJ to melt it and 627 kJ to warm the water.",
+     "accept": [
+      "three separate steps"
+     ]
+    },
+    {
+     "point": "1190 kJ.",
+     "accept": [
+      "1.19 × 10<sup>3</sup> kJ"
+     ]
+    }
+   ],
+   "sample": "Warm the ice: $1500 \\times 2.03 \\times 20.0 = 60{,}900\\ \\text{J}$. Melt it: $1500 \\times 334 = 501{,}000\\ \\text{J}$. Warm the water: $1500 \\times 4.18 \\times 100 = 627{,}000\\ \\text{J}$. Total: $1.19 \\times 10^6\\ \\text{J} = 1190\\ \\text{kJ}$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "add",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           1500,
+           2.03,
+           20
+          ]
+         },
+         {
+          "fn": "mul",
+          "args": [
+           1500,
+           334
+          ]
+         },
+         {
+          "fn": "mul",
+          "args": [
+           1500,
+           4.18,
+           100
+          ]
+         }
+        ]
+       },
+       1000
+      ]
+     },
+     "prob": false,
+     "rel": 0.02,
+     "unit": "kJ",
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           1500,
+           4.18,
+           120
+          ]
+         },
+         1000
+        ]
+       },
+       "why": "The snow melts on the way. Use three steps, with the specific heat of ice for the first."
+      },
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "add",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             1500,
+             2.03,
+             20
+            ]
+           },
+           {
+            "fn": "mul",
+            "args": [
+             1500,
+             4.18,
+             100
+            ]
+           }
+          ]
+         },
+         1000
+        ]
+       },
+       "why": "Add the heat for melting, 501 kJ."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "In fact the water in the pot boils at about 86 °C at this camp. Explain why.",
+   "rubric": [
+    {
+     "point": "A liquid boils when its vapor pressure equals the outside pressure, and water reaches 0.60 atm at about 86 °C, below 100 °C.",
+     "accept": [
+      "lower air pressure, lower boiling point"
+     ]
+    }
+   ],
+   "sample": "Water boils when its vapor pressure equals the pressure of the air. Here that is 0.60 atm instead of 1 atm, and water reaches this vapor pressure at a lower temperature, about 86 °C."
+  }
+ ]
+}
