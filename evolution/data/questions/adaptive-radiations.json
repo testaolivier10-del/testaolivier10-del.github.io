@@ -1,0 +1,715 @@
+{
+ "stimuli": {
+  "adaptive-radiations-s1": {
+   "kind": "quantitative",
+   "title": "Cichlid fishes in two lakes",
+   "text": "Cichlids in two African lakes arose from few founders. Suppose for a first estimate that each group grew from one lineage and that species multiplied at a constant rate. Then the diversification rate is $r = \\frac{\\ln N}{t}$, where <i>N</i> is the number of species and <i>t</i> the time.",
+   "source": "Victoria: Meier and others 2023, Science, and Eawag; Tanganyika: Ronco and others 2021, Nature",
+   "table": {
+    "caption": "Two groups of cichlids",
+    "cols": [
+     "Lake",
+     "Cichlid species",
+     "Time (million years)"
+    ],
+    "rows": [
+     [
+      "Victoria",
+      "about 500",
+      "about 0.016"
+     ],
+     [
+      "Tanganyika",
+      "about 240",
+      "about 9.7"
+     ]
+    ]
+   }
+  },
+  "adaptive-radiations-s2": {
+   "kind": "visual",
+   "title": "Lizards on two islands",
+   "text": "The figure shows a tree of six lizard species from two islands, in the style of the anoles of the Caribbean. On each island one species lives on twigs, one on trunks and one in grass.",
+   "invented": true,
+   "figure": "adaptive-radiations-islands"
+  },
+  "adaptive-radiations-s3": {
+   "kind": "quantitative",
+   "title": "Does a trait bring more species?",
+   "text": "Some spiders have a sticky pad on each foot and can climb smooth leaves. The table compares each clade that has the pad with its sister clade that lacks it.",
+   "invented": true,
+   "table": {
+    "caption": "Five pairs of sister clades (invented data for practice)",
+    "cols": [
+     "Pair",
+     "Species with pad",
+     "Species without pad"
+    ],
+    "rows": [
+     [
+      "1",
+      "420",
+      "60"
+     ],
+     [
+      "2",
+      "95",
+      "19"
+     ],
+     [
+      "3",
+      "36",
+      "40"
+     ],
+     [
+      "4",
+      "210",
+      "30"
+     ],
+     [
+      "5",
+      "64",
+      "8"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-adaptive-radiations-1",
+   "unit": "macroevolution",
+   "topic": "adaptive-radiations",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the diversification rate in Lake Tanganyika, per million years?",
+   "stimulus": "adaptive-radiations-s1",
+   "why": {
+    "correct": "$r = \\frac{\\ln 240}{9.7} = \\frac{5.48}{9.7} = 0.57$ per million years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "ln",
+       "args": [
+        240
+       ]
+      },
+      9.7
+     ]
+    },
+    "prob": false,
+    "tol": 0.012,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        240,
+        9.7
+       ]
+      },
+      "why": "Species multiply, so take the logarithm: ln 240 = 5.48."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "ln",
+         "args": [
+          500
+         ]
+        },
+        9.7
+       ]
+      },
+      "why": "That uses the number of species in Lake Victoria."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-adaptive-radiations-2",
+   "unit": "macroevolution",
+   "topic": "adaptive-radiations",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as fast was diversification in Lake Victoria?",
+   "stimulus": "adaptive-radiations-s1",
+   "why": {
+    "correct": "Victoria: $\\frac{\\ln 500}{0.016} = \\frac{6.21}{0.016} = 388$ per million years. $\\frac{388}{0.565} = 690$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "ln",
+         "args": [
+          500
+         ]
+        },
+        0.016
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "ln",
+         "args": [
+          240
+         ]
+        },
+        9.7
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        9.7,
+        0.016
+       ]
+      },
+      "why": "That compares the times alone. The numbers of species differ too."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        500,
+        240
+       ]
+      },
+      "why": "That compares the species alone. Divide the two rates."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-adaptive-radiations-3",
+   "unit": "macroevolution",
+   "topic": "adaptive-radiations",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Genome studies show that the Victoria group began from a mix of older lineages that had hybridized. What does this change?",
+   "stimulus": "adaptive-radiations-s1",
+   "options": [
+    "Much of the variation was older than the lake, so the speed is less puzzling",
+    "The lake is older than 16,000 years after all, since old alleles take time to form",
+    "The species are not real, since their ancestors were hybrids of other lines",
+    "The rate was lower than in Lake Tanganyika once the hybrids are taken out"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Old variation in new combinations is faster than new mutation.",
+    "options": [
+     "Right: hybridizing had already mixed old alleles. New species could form from new combinations without waiting for mutations.",
+     "The alleles arose elsewhere, in the lineages that mixed.",
+     "Hybrid origin does not stop groups from being separate species today.",
+     "Even with several founding lineages the rate is hundreds of times as high."
+    ]
+   }
+  },
+  {
+   "id": "evo-adaptive-radiations-4",
+   "unit": "macroevolution",
+   "topic": "adaptive-radiations",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What made the spread of cichlids in these lakes adaptive and not just a rise in the number of species?",
+   "stimulus": "adaptive-radiations-s1",
+   "options": [
+    "Species arose in large numbers within a short time in one place",
+    "Species are found just in these lakes and in no other place on Earth",
+    "Species descend from one or a few ancestors that came into the lake",
+    "Species differ in jaws and depth, in line with how they live"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Two parts: many species, and many ways of life.",
+    "options": [
+     "That shows speed. It does not show a fit to ways of life.",
+     "That makes them endemic.",
+     "Any clade does.",
+     "Right: scrapers, crushers and hunters have different mouths and teeth."
+    ]
+   }
+  },
+  {
+   "id": "evo-adaptive-radiations-5",
+   "unit": "macroevolution",
+   "topic": "adaptive-radiations",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which lizard is the closest relative of the twig lizard on the east island?",
+   "stimulus": "adaptive-radiations-s2",
+   "options": [
+    "The twig lizard on the west island",
+    "The trunk lizard on the east island",
+    "The grass lizard on the west island",
+    "The grass lizard on the east island"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Go by branch points and not by legs.",
+    "options": [
+     "They look alike, but their last common ancestor is the oldest one on the tree.",
+     "Right: the two share the most recent branch point on that side of the tree.",
+     "It belongs to the other island group.",
+     "Close, but one more branch point back."
+    ]
+   }
+  },
+  {
+   "id": "evo-adaptive-radiations-6",
+   "unit": "macroevolution",
+   "topic": "adaptive-radiations",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the tree say about the three body forms?",
+   "stimulus": "adaptive-radiations-s2",
+   "options": [
+    "Each form arose separately on each island",
+    "Each form arose once and then spread to both islands",
+    "Each form came from a different ancestor on the mainland",
+    "Each form changes into the others as lizards grow up"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The same open ways of life led to the same solutions.",
+    "options": [
+     "Right: relatives share an island, not a form. The forms evolved by convergence.",
+     "Then the two twig lizards would be sister species.",
+     "The three species on an island share an ancestor of their own.",
+     "They are separate species."
+    ]
+   }
+  },
+  {
+   "id": "evo-adaptive-radiations-7",
+   "unit": "macroevolution",
+   "topic": "adaptive-radiations",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The tree needs one change of form for each new form on an island. If each island started with a trunk lizard, how many changes of form are there in all?",
+   "stimulus": "adaptive-radiations-s2",
+   "why": {
+    "correct": "On each island, twig and grass forms arose from a trunk form: 2 changes. For two islands that makes 4."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "changes",
+    "askUnit": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is for one island."
+     },
+     {
+      "value": 6,
+      "why": "The trunk form was there at the start on each island, so it takes no change."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-adaptive-radiations-8",
+   "unit": "macroevolution",
+   "topic": "adaptive-radiations",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A third, very small island has just one of these lizards. What is a good explanation?",
+   "stimulus": "adaptive-radiations-s2",
+   "options": [
+    "A small island has too few mutations for a lizard to survive there",
+    "A small island lets lizards remain unchanged for good",
+    "A small island offers few ways of life and little room",
+    "A small island is where the oldest species of lizard are kept"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Opportunity depends on space and variety.",
+    "options": [
+     "One species does live there.",
+     "They still evolve. They just do not split.",
+     "Right: on real Caribbean islands, anoles formed new species within an island just on the largest ones.",
+     "Nothing here speaks of age."
+    ]
+   }
+  },
+  {
+   "id": "evo-adaptive-radiations-9",
+   "unit": "macroevolution",
+   "topic": "adaptive-radiations",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why compare sister clades?",
+   "stimulus": "adaptive-radiations-s3",
+   "options": [
+    "They live in the same place, so they had equal food",
+    "They are the same age, so they had equal time to split",
+    "They have the same traits, so just numbers differ",
+    "They have the same number of species at the start and end"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A clade that is twice as old would have more species even with no special trait.",
+    "options": [
+     "Sister clades can live far apart.",
+     "Right: both began at the same branch point.",
+     "They differ in at least one trait, the pad.",
+     "Both began with one lineage. The end is what differs."
+    ]
+   }
+  },
+  {
+   "id": "evo-adaptive-radiations-10",
+   "unit": "macroevolution",
+   "topic": "adaptive-radiations",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the difference in diversification rate for pair 1 if its branch point is 30 million years old? Use $r = \\frac{\\ln N}{t}$ and give the answer per million years.",
+   "stimulus": "adaptive-radiations-s3",
+   "why": {
+    "correct": "$\\frac{\\ln 420 - \\ln 60}{30} = \\frac{6.04 - 4.09}{30} = 0.065$ per million years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "ln",
+         "args": [
+          420
+         ]
+        },
+        {
+         "fn": "ln",
+         "args": [
+          60
+         ]
+        }
+       ]
+      },
+      30
+     ]
+    },
+    "prob": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          420,
+          60
+         ]
+        },
+        30
+       ]
+      },
+      "why": "Take logarithms of the numbers first."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "ln",
+         "args": [
+          420
+         ]
+        },
+        30
+       ]
+      },
+      "why": "That is the rate with the pad. Subtract the rate without it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-adaptive-radiations-11",
+   "unit": "macroevolution",
+   "topic": "adaptive-radiations",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the fairest conclusion from the five pairs?",
+   "stimulus": "adaptive-radiations-s3",
+   "options": [
+    "Pads cause more species in each clade that has them",
+    "Pads have no effect, since pair 3 shows more species without",
+    "Pads lower extinction, since those clades have more species",
+    "Pads go along with more species in most pairs, a hint"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Call it a candidate for a key innovation, and look for more pairs.",
+    "options": [
+     "Pair 3 goes the other way, and a pattern alone does not show a cause.",
+     "One pair against four does not show that.",
+     "More species can come from more splitting or from less extinction.",
+     "Right: with no effect, 4 or more of 5 in this direction would come up by chance 6 times in 32."
+    ]
+   }
+  },
+  {
+   "id": "evo-adaptive-radiations-12",
+   "unit": "macroevolution",
+   "topic": "adaptive-radiations",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is an adaptive radiation?",
+   "options": [
+    "Many species in one place that adapt to one and the same way of life",
+    "Many individuals that spread out from one place to new regions",
+    "Many species with different ways of life, quickly, from one ancestor",
+    "Many mutations that arise in one species under strong radiation"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Radiation as in spokes that spread from a hub.",
+    "options": [
+     "The point is that ways of life differ.",
+     "That is dispersal.",
+     "Right: number, variety and speed all count.",
+     "The word has nothing to do with rays here."
+    ]
+   }
+  },
+  {
+   "id": "evo-adaptive-radiations-13",
+   "unit": "macroevolution",
+   "topic": "adaptive-radiations",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which events can open an ecological opportunity? Select all that apply.",
+   "options": [
+    "A few birds reach a new volcanic island",
+    "A mass extinction removes the main plant eaters",
+    "A lineage evolves a gut that can digest wood",
+    "A lake fills up with many well-adapted competitors"
+   ],
+   "correct": [
+    0,
+    1,
+    2
+   ],
+   "why": {
+    "correct": "New place, empty place or new ability.",
+    "options": [
+     "Right: there are few competitors and many unused foods.",
+     "Right: the survivors find open ways of life.",
+     "Right: a new trait can open a resource that was always there.",
+     "Not an opportunity: the ways of life are taken."
+    ]
+   }
+  },
+  {
+   "id": "evo-adaptive-radiations-14",
+   "unit": "macroevolution",
+   "topic": "adaptive-radiations",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Birds on a new island split at a rate of 0.80 per million years and die out at a rate of 0.30 per million years. Starting from one species, how many species do you expect after 6 million years, if the rates hold?",
+   "why": {
+    "correct": "The diversification rate is $0.80 - 0.30 = 0.50$. $N = e^{0.50 \\times 6} = e^3 = 20$ species."
+   },
+   "numeric": {
+    "from": {
+     "fn": "exp",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        6,
+        0.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "species",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "exp",
+       "args": [
+        4.8
+       ]
+      },
+      "why": "That leaves out extinction. Subtract 0.30 first."
+     },
+     {
+      "value": 3,
+      "why": "That is the exponent. Raise e to it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-adaptive-radiations-15",
+   "unit": "macroevolution",
+   "topic": "adaptive-radiations",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A clade of island plants went from 1 to 33 species in 5.2 million years. Write the setup for the time in which the number of species doubled, on average, in million years. Then give the number.",
+   "why": {
+    "correct": "$33 = 2^{5.04}$, so there were about 5 doublings: $\\frac{5.2 \\times \\ln 2}{\\ln 33} = 1.03$ million years each."
+   },
+   "setup": {
+    "answer": "5.2*ln(2)/ln(33)",
+    "mistakes": [
+     {
+      "expr": "5.2*2/33",
+      "why": "That spreads the time over 33 species. Count doublings: ln 33 / ln 2."
+     },
+     {
+      "expr": "5.2*ln(33)/ln(2)",
+      "why": "Upside down: divide the time by the number of doublings."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         5.2,
+         {
+          "fn": "ln",
+          "args": [
+           2
+          ]
+         }
+        ]
+       },
+       {
+        "fn": "ln",
+        "args": [
+         33
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "million years",
+     "askUnit": false,
+     "tol": 0.02
+    }
+   }
+  },
+  {
+   "id": "evo-adaptive-radiations-16",
+   "unit": "macroevolution",
+   "topic": "adaptive-radiations",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In many radiations, new species form fast at first and more slowly later. What explains this best?",
+   "options": [
+    "Ways of life fill up, so fewer openings are left for new species",
+    "Older clades run out of mutations and can no longer change",
+    "Older species grow tired and stop having enough offspring",
+    "Later species are too well adapted to give rise to others"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Take care with data: fossils and trees can also give this impression for other reasons.",
+    "options": [
+     "Right: the opportunity shrinks as the clade grows.",
+     "Mutation goes on in each generation.",
+     "Species do not age.",
+     "Good adaptation does not block a split by itself. Competition for the remaining places does."
+    ]
+   }
+  },
+  {
+   "id": "evo-adaptive-radiations-17",
+   "unit": "macroevolution",
+   "topic": "adaptive-radiations",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Mammals had lived beside dinosaurs for over 100 million years. After 66 million years ago, large mammals, whales and bats appeared within about 15 million years. What role did the extinction play?",
+   "options": [
+    "It caused the mutations that made mammals larger",
+    "It created mammals from the surviving reptiles",
+    "It removed selection, so that mammals could grow freely",
+    "It opened ways of life that large reptiles had filled"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Extinction for some was opportunity for others.",
+    "options": [
+     "Opportunity acts through selection, not by causing the right mutations.",
+     "Mammals are older than 200 million years.",
+     "Selection went on. It now favored other things.",
+     "Right: the lineages of mammals were there. The openings were new."
+    ]
+   }
+  }
+ ]
+}
