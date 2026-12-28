@@ -1,0 +1,71 @@
+/* Electric Field Lab (collegephysics/assets/tools/electric-field-lab.js). OWNED BY THIS TOOL ONLY.
+   One color per idea: red a + charge, blue a − charge, purple the field, green the force. */
+.fl-stage{display:flex;flex-direction:column;gap:8px;min-height:0;}
+.ls-root .fl-stage{flex:1;}
+.fl-stage [hidden]{display:none !important;}
+.fl-scene{position:relative;flex:1 1 auto;min-height:480px;border-radius:18px;overflow:hidden;background:#D3E0E6;font-family:var(--font-ui);}
+:root[data-theme="dark"] .fl-scene{background:#17242C;}
+.fl-size{transition:none !important;position:absolute;left:0;top:0;pointer-events:none;}
+.fl-cv{position:absolute;left:0;top:0;display:block;pointer-events:none;}
+.fl-bar{position:absolute;top:7px;left:12px;display:flex;gap:8px;z-index:3;}
+.fl-sel,.fl-ib,.fl-chg{box-sizing:border-box;height:44px;border:2px solid #4A5B68;border-radius:999px;background:#fff;color:#22323F;font:900 15px/1 var(--font-ui);box-shadow:0 3px 8px rgba(11,27,51,.2);}
+.fl-sel{padding:0 12px 0 15px;cursor:pointer;color-scheme:light;}
+.fl-ib{display:inline-flex;align-items:center;justify-content:center;min-width:44px;margin:0;padding:0;cursor:pointer;touch-action:manipulation;}
+.fl-ib svg{width:21px;height:21px;}
+.fl-chg{display:flex;align-items:center;overflow:hidden;} .fl-vt{min-width:47px;text-align:center;}
+.fl-vb{width:42px;height:44px;margin:0;padding:0;border:0;background:transparent;color:inherit;font:900 23px/1 var(--font-ui);cursor:pointer;touch-action:manipulation;}
+.fl-vb:hover:not(:disabled),.fl-ib:hover:not(:disabled){background:#E6EEF3;}
+.fl-vb:disabled,.fl-ib:disabled{color:#8C9AA4;cursor:default;}
+.fl-sel:focus-visible,.fl-ib:focus-visible,.fl-sg:focus-visible,.fl-run:focus-visible{outline:3px solid #0B1B33;outline-offset:2px;box-shadow:0 0 0 2px #fff;} .fl-vb:focus-visible{outline:3px solid #0B1B33;outline-offset:-4px;border-radius:999px;}
+.fl-why{flex:none;min-height:43px;} .fl-why .tk2-cz{background:var(--cz);}
+.fl-hs{position:absolute;inset:0;}
+.fl-h{position:absolute;padding:0;border:0;border-radius:50%;background:transparent;cursor:grab;touch-action:none;transition:none !important;} .fl-h.is-on{cursor:grabbing;}
+.fl-h[hidden]{display:none;} .fl-h.is-point{z-index:2;} .fl-h.is-tip{z-index:2;}
+.fl-h:focus-visible{outline:4px solid #0B1B33;outline-offset:0;box-shadow:0 0 0 3px #fff inset;}
+.fl-add{padding:0 14px;white-space:nowrap;}
+.fl-go{position:absolute;left:50%;bottom:9px;transform:translateX(-50%);display:flex;gap:8px;z-index:3;}
+.fl-sg,.fl-run{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:48px;margin:0;padding:0 16px;border:2px solid #4A5B68;border-radius:999px;background:#fff;color:#22323F;font:900 15.5px/1 var(--font-ui);cursor:pointer;box-shadow:0 3px 8px rgba(11,27,51,.25);touch-action:manipulation;white-space:nowrap;}
+.fl-sg b{font-size:23px;line-height:1;} .fl-sg.is-pos{border-color:#C62828;color:#A31D1D;} .fl-sg.is-neg{border-color:#1B5FAE;color:#154C8C;} .fl-sg.is-pos[aria-pressed="true"]{background:#B3231F;color:#fff;} .fl-sg.is-neg[aria-pressed="true"]{background:#1B5FAE;color:#fff;}
+.fl-run{min-width:140px;border-color:#125C2C;background:#1B7A3D;color:#fff;} .fl-run:hover{background:#125C2C;}
+.fl-why .is-pos{--cz:#FDE4E1;--cz-ink:#A31D1D;} .fl-why .is-neg{--cz:#E0EDFB;--cz-ink:#154C8C;} .fl-why .is-sum{--cz:#F0E6FA;--cz-ink:#5B2A86;} .fl-why .is-force{--cz:#DFF3E5;--cz-ink:#125C2C;} .fl-why .is-off{--cz:#EDEFEE;--cz-ink:#3D4643;}
+:root[data-theme="dark"] .fl-why .is-pos{--cz:rgba(255,138,122,.15);--cz-ink:#FFB3A7;} :root[data-theme="dark"] .fl-why .is-neg{--cz:rgba(140,196,255,.15);--cz-ink:#A9D2FF;} :root[data-theme="dark"] .fl-why .is-sum{--cz:rgba(217,187,255,.16);--cz-ink:#DEC5FF;} :root[data-theme="dark"] .fl-why .is-force{--cz:rgba(134,224,163,.14);--cz-ink:#A5E8BB;} :root[data-theme="dark"] .fl-why .is-off{--cz:rgba(255,255,255,.09);--cz-ink:#D5DCDA;}
+.fl-ref sub{line-height:0;}
+/* Test yourself */
+.fl-num{display:flex;flex-direction:column;gap:5px;} .fl-lab{font:800 14px var(--font-ui);color:var(--ink);}
+.fl-in{display:flex;align-items:center;gap:9px;font:800 16px var(--font-ui);color:var(--ink);}
+.fl-in input{width:170px;min-height:46px;box-sizing:border-box;padding:6px 12px;border:2px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);font:800 18px var(--font-ui);}
+.fl-in input:focus-visible{outline:3px solid var(--cink);outline-offset:1px;} .fl-num.is-no input{border-color:var(--bad);} .fl-num.is-ok input{border-color:var(--good);opacity:1;-webkit-text-fill-color:var(--ink);}
+.fl-q,.fl-form,.fl-msg,.fl-act{display:flex;flex-direction:column;gap:12px;}
+.fl-msg:empty,.fl-act:empty,.fl-sol:empty,.fl-q:empty,.fl-below:empty{display:none;}
+.fl-below{display:flex;flex-direction:column;gap:12px;padding:6px 8px 18px;}
+.fl-ops{margin:0;padding:0;border:0;display:flex;flex-direction:column;gap:8px;min-width:0;}
+.fl-op{display:flex;align-items:center;gap:10px;min-height:48px;padding:7px 12px;border:2px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink);font:800 16px/1.3 var(--font-ui);cursor:pointer;}
+.fl-op small{font:700 13px var(--font-ui);color:var(--muted);margin-left:6px;}
+.fl-op:hover{border-color:var(--cink);} .fl-op:has(input:checked){border-color:var(--cink);background:var(--ctint);} .fl-op:has(input:focus-visible){outline:3px solid var(--cink);outline-offset:2px;}
+.fl-op input{flex:none;width:19px;height:19px;margin:0;accent-color:var(--cink);}
+:root[data-theme="dark"] .fl-op input{color-scheme:dark;}
+.fl-op.is-no{border-color:var(--bad);} .fl-op.is-ok{border-color:var(--good);} .fl-op.is-off{opacity:.55;cursor:default;}
+/* on a phone an answered problem keeps its tables; the verdict above them names the answer */
+.fl-below .tk2-ok-t{margin-top:4px;} .fl-below .fl-msg:has(.tk2-ok-t) ~ .fl-form .fl-ops{display:none;}
+.fl-check{align-self:flex-start;min-width:130px;} .fl-check[hidden]{display:none;}
+.fl-msg ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;} .fl-msg .tk2-ok-t{margin:0;}
+.fl-sol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px;font:600 14.5px/1.45 var(--font-ui);color:var(--ink);}
+.fl-act .tk2-btn{align-self:stretch;} .fl-quiet{background:transparent;color:var(--cink);box-shadow:inset 0 0 0 2px var(--cink);}
+.fl-tally{margin:0;font:700 13.5px var(--font-ui);color:var(--muted);text-align:center;}
+.fl-ref p{margin:0 0 10px;} .fl-ref h3{margin:16px 0 8px;}
+.fl-seg{margin:0;padding:0;border:0;min-width:0;} .fl-seg legend{padding:0 0 4px;font:800 14px var(--font-ui);color:var(--ink);}
+.fl-segb{display:flex;border:2px solid var(--line);border-radius:14px;overflow:hidden;background:var(--white);}
+.fl-seg.is-no .fl-segb{border-color:var(--bad);} .fl-seg.is-ok .fl-segb{border-color:var(--good);}
+.fl-so{position:relative;flex:1 1 0;display:flex;align-items:center;justify-content:center;min-height:44px;padding:4px 6px;font:800 14.5px/1.15 var(--font-ui);color:var(--ink);text-align:center;cursor:pointer;}
+.fl-so + .fl-so{border-left:2px solid var(--line);}
+.fl-so input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;}
+.fl-so:hover{background:var(--ctint);}
+.fl-so:has(input:checked){background:var(--cink);color:var(--white);}
+.fl-so:has(input:focus-visible){outline:3px solid var(--cink);outline-offset:-5px;box-shadow:inset 0 0 0 3px var(--white);}
+@media (min-width:1000px){ .ls-root .fl-scene{min-height:430px;} }
+@media (max-width:640px){
+  .fl-scene{border-radius:14px;min-height:0;} .fl-bar{left:6px;gap:5px;} .fl-sel{padding:0 2px 0 9px;font-size:14px;max-width:99px;} .fl-vb{width:34px;} .fl-vt{min-width:50px;font-size:14px;} .fl-add{padding:0 9px;font-size:13.5px;}
+  .fl-go{gap:5px;} .fl-sg{padding:0 12px;} .fl-run{min-width:122px;}
+}
+@media (max-width:379px){ .ls-root .fl-why .tk2-cz{font-size:12.5px;padding-left:6px;padding-right:6px;} .ls-root .fl-why .tk2-cause{gap:4px;} .fl-sel{max-width:78px;} .fl-bar{gap:3px;} .fl-vb{width:28px;} .fl-vt{min-width:46px;font-size:13px;} .fl-add{padding:0 6px;font-size:13px;} }
+@media (max-width:999.98px) and (max-height:540px) and (orientation:landscape){ .ls-root.tk2 .ls-main{display:flex;flex-direction:column;} .ls-root.tk2 .ls-dock{height:auto;} }
