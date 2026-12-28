@@ -1,0 +1,280 @@
+{
+ "id": "frq-geometric-optics-wing-close-up",
+ "type": "problem",
+ "points": 8,
+ "title": "A close-up of a butterfly wing",
+ "units": [
+  "geometric-optics"
+ ],
+ "topics": [
+  "thin-lenses"
+ ],
+ "practices": [
+  "2",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A close-up of a butterfly wing",
+  "invented": true,
+  "text": "A biologist photographs an eyespot on a butterfly wing. The lens has a focal length of +60.0 mm. The camera can move it to any distance from 60.0 mm to 90.0 mm in front of the sensor.",
+  "table": {
+   "caption": "A close-up of a butterfly wing (invented data for practice)",
+   "cols": [
+    "Quantity",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Diameter of the eyespot",
+     "14.0 mm"
+    ],
+    [
+     "Focal length",
+     "+60.0 mm"
+    ],
+    [
+     "Largest distance from lens to sensor",
+     "90.0 mm"
+    ],
+    [
+     "Sensor",
+     "24.0 mm wide, 16.0 mm high"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "What is the shortest distance from wing to lens at which the camera can still focus?",
+   "rubric": [
+    {
+     "point": "Thin lens equation with $d_i = 90.0\\ \\text{mm}$, the largest image distance.",
+     "accept": [
+      "states that a closer object needs a larger image distance"
+     ]
+    },
+    {
+     "point": "$d_o = 180\\ \\text{mm}$.",
+     "accept": [
+      "any value from 178 to 182 mm"
+     ]
+    }
+   ],
+   "sample": "A closer object needs a larger image distance, so the limit is $d_i = 90.0\\ \\text{mm}$. $\\frac{1}{d_o} = \\frac{1}{60.0\\ \\text{mm}} - \\frac{1}{90.0\\ \\text{mm}} = 0.005556\\ \\text{mm}^{-1}$, so $d_o = 180\\ \\text{mm}$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       1,
+       {
+        "fn": "sub",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           1,
+           60.0
+          ]
+         },
+         {
+          "fn": "div",
+          "args": [
+           1,
+           90.0
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "mm",
+     "rel": 0.02,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         1,
+         {
+          "fn": "add",
+          "args": [
+           {
+            "fn": "div",
+            "args": [
+             1,
+             60.0
+            ]
+           },
+           {
+            "fn": "div",
+            "args": [
+             1,
+             90.0
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       "why": "Subtract 1/<i>d</i><sub>i</sub> from 1/<i>f</i>."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Find the diameter of the image of the eyespot at this distance, and say which way up it is.",
+   "rubric": [
+    {
+     "point": "$m = -\\frac{90.0}{180} = -0.500$, so the diameter is 7.00 mm.",
+     "accept": [
+      "7.0 mm"
+     ]
+    },
+    {
+     "point": "Upside down, because $m$ is negative.",
+     "accept": [
+      "inverted"
+     ]
+    }
+   ],
+   "sample": "$m = -\\frac{d_i}{d_o} = -\\frac{90.0\\ \\text{mm}}{180\\ \\text{mm}} = -0.500$. The image is $0.500(14.0\\ \\text{mm}) = 7.00\\ \\text{mm}$ across and upside down.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         14.0,
+         90.0
+        ]
+       },
+       180
+      ]
+     },
+     "prob": false,
+     "unit": "mm",
+     "rel": 0.02,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           14.0,
+           180
+          ]
+         },
+         90.0
+        ]
+       },
+       "why": "Use <i>d</i><sub>i</sub>/<i>d</i><sub>o</sub>, not the other way around."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "An empty tube 30.0 mm long is put between lens and camera, so the lens now sits 90.0 mm to 120 mm from the sensor. How close can the wing be now, and how large is the image of the eyespot?",
+   "rubric": [
+    {
+     "point": "$d_i = 120\\ \\text{mm}$ gives $d_o = 120\\ \\text{mm}$.",
+     "accept": [
+      "object and image both at twice the focal length"
+     ]
+    },
+    {
+     "point": "$m = -1.00$, so the image is 14.0 mm across and still fits on the sensor.",
+     "accept": [
+      "life size"
+     ]
+    }
+   ],
+   "sample": "$\\frac{1}{d_o} = \\frac{1}{60.0\\ \\text{mm}} - \\frac{1}{120\\ \\text{mm}} = \\frac{1}{120\\ \\text{mm}}$, so $d_o = 120\\ \\text{mm}$. $m = -\\frac{120}{120} = -1.00$. The image is 14.0 mm across, as large as the eyespot itself, and fits into the 16.0 mm height of the sensor.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       1,
+       {
+        "fn": "sub",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           1,
+           60.0
+          ]
+         },
+         {
+          "fn": "div",
+          "args": [
+           1,
+           120
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "mm",
+     "rel": 0.02,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         180,
+         1
+        ]
+       },
+       "why": "That is the distance without the tube."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "With the tube on, can the camera still take a sharp picture of a tree 30 m away? Explain with the lens equation.",
+   "rubric": [
+    {
+     "point": "A very distant object needs $d_i = f = 60.0\\ \\text{mm}$, or just above it.",
+     "accept": [
+      "60.1 mm for 30 m"
+     ]
+    },
+    {
+     "point": "No: with the tube the lens is at least 90.0 mm from the sensor.",
+     "accept": [
+      "the farthest sharp object is now at 180 mm"
+     ]
+    }
+   ],
+   "sample": "For the tree 1/<i>d</i><sub>o</sub> is almost zero, so its image forms 60.1 mm behind the lens. With the tube on, the sensor is at least 90.0 mm behind the lens. The rays have met and spread again before they reach it, and the picture is a blur. The farthest object in focus is now 180 mm away."
+  }
+ ]
+}

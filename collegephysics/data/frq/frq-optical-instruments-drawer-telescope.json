@@ -1,0 +1,233 @@
+{
+ "id": "frq-optical-instruments-drawer-telescope",
+ "type": "problem",
+ "points": 8,
+ "title": "A telescope from a drawer of lenses",
+ "units": [
+  "optical-instruments"
+ ],
+ "topics": [
+  "lens-combinations-telescopes",
+  "thin-lenses"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A telescope from a drawer of lenses",
+  "invented": true,
+  "text": "A student finds four lenses, each marked with its power, and wants to build a telescope for a relaxed eye from two of them. The target is a water tower 36.0 m tall at a distance of 2.40 km.",
+  "table": {
+   "caption": "A telescope from a drawer of lenses (invented data for practice)",
+   "cols": [
+    "Lens",
+    "Power"
+   ],
+   "rows": [
+    [
+     "P",
+     "+1.25 D"
+    ],
+    [
+     "Q",
+     "+8.00 D"
+    ],
+    [
+     "R",
+     "+20.0 D"
+    ],
+    [
+     "S",
+     "−12.5 D"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "Which two lenses give the largest magnification? State which one is the objective, and find <i>M</i>.",
+   "rubric": [
+    {
+     "point": "Objective P with $f = 80.0\\ \\text{cm}$, the longest focal length.",
+     "accept": [
+      "lowest positive power"
+     ]
+    },
+    {
+     "point": "Eyepiece R with $f = 5.00\\ \\text{cm}$, the shortest focal length.",
+     "accept": [
+      "highest power"
+     ]
+    },
+    {
+     "point": "$M = -\\frac{80.0}{5.00} = -16.0$.",
+     "accept": [
+      "16 times, upside down"
+     ]
+    }
+   ],
+   "sample": "The focal lengths are 80.0 cm (P), 12.5 cm (Q), 5.00 cm (R) and −8.00 cm (S). $M = -\\frac{f_o}{f_e}$ is largest for the longest objective and the shortest eyepiece: P in front and R at the eye. $M = -\\frac{80.0\\ \\text{cm}}{5.00\\ \\text{cm}} = -16.0$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       -80.0,
+       5.0
+      ]
+     },
+     "prob": false,
+     "rel": 0.02,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         16.0,
+         1
+        ]
+       },
+       "why": "The size is right. With two converging lenses the picture is upside down, so <i>M</i> is negative."
+      },
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         -5.0,
+         80.0
+        ]
+       },
+       "why": "The long focal length belongs to the objective, on top."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "How far apart must the two lenses be, and how tall is the real image of the tower between them?",
+   "rubric": [
+    {
+     "point": "$80.0\\ \\text{cm} + 5.00\\ \\text{cm} = 85.0\\ \\text{cm}$.",
+     "accept": [
+      "shared focal point"
+     ]
+    },
+    {
+     "point": "Image: $(80.0\\ \\text{cm})\\frac{36.0\\ \\text{m}}{2400\\ \\text{m}} = 1.20\\ \\text{cm}$.",
+     "accept": [
+      "12 mm"
+     ]
+    }
+   ],
+   "sample": "The lenses share a focal point, so they are 85.0 cm apart. The tower is very far away, so its image is 80.0 cm behind the objective. Its height is $(80.0\\ \\text{cm})\\frac{36.0\\ \\text{m}}{2400\\ \\text{m}} = 1.20\\ \\text{cm}$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         80.0,
+         36.0
+        ]
+       },
+       2400
+      ]
+     },
+     "prob": false,
+     "unit": "cm",
+     "rel": 0.02,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           5.0,
+           36.0
+          ]
+         },
+         2400
+        ]
+       },
+       "why": "That uses the focal length of the eyepiece. The objective makes this image."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "The student wants the tower upright. Which lens should replace the eyepiece? Find the new magnification and the new length.",
+   "rubric": [
+    {
+     "point": "Lens S, diverging, with $f = -8.00\\ \\text{cm}$.",
+     "accept": [
+      "the lens with negative power"
+     ]
+    },
+    {
+     "point": "$M = -\\frac{80.0}{-8.00} = +10.0$, with the lenses 72.0 cm apart.",
+     "accept": [
+      "80.0 − 8.00 = 72.0 cm"
+     ]
+    }
+   ],
+   "sample": "A diverging eyepiece makes $M$ positive. With S, $M = -\\frac{80.0\\ \\text{cm}}{-8.00\\ \\text{cm}} = +10.0$. The length is $80.0\\ \\text{cm} + (-8.00\\ \\text{cm}) = 72.0\\ \\text{cm}$. The picture is upright, but the magnification is lower.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       80.0,
+       8.0
+      ]
+     },
+     "prob": false,
+     "rel": 0.02,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         -80.0,
+         8.0
+        ]
+       },
+       "why": "The eyepiece has a negative focal length, so the two minus signs cancel."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 1,
+   "prompt": "The student looks through the first telescope from the wrong end. What does the tower look like?",
+   "rubric": [
+    {
+     "point": "It looks 16 times smaller, still upside down.",
+     "accept": [
+      "angular size divided by 16"
+     ]
+    }
+   ],
+   "sample": "Now R is the objective and P the eyepiece: $M = -\\frac{5.00}{80.0} = -0.0625$. The tower fills one sixteenth of its usual angle, upside down."
+  }
+ ]
+}
