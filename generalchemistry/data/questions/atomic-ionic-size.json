@@ -1,0 +1,746 @@
+{
+ "stimuli": {
+  "atomic-ionic-size-s1": {
+   "kind": "quantitative",
+   "title": "Atoms along a row and down a column",
+   "text": "Radii of eight atoms, in picometers. 1 pm = 10<sup>−12</sup> m.",
+   "source": "Covalent radii from Cordero and others, Dalton Transactions, 2008",
+   "table": {
+    "caption": "Atomic radii",
+    "cols": [
+     "Period 3",
+     "Radius (pm)",
+     "Group 1",
+     "Radius (pm) "
+    ],
+    "rows": [
+     [
+      "Na",
+      "166",
+      "Li",
+      "128"
+     ],
+     [
+      "Al",
+      "121",
+      "Na",
+      "166"
+     ],
+     [
+      "P",
+      "107",
+      "K",
+      "203"
+     ],
+     [
+      "Cl",
+      "102",
+      "Rb",
+      "220"
+     ]
+    ]
+   }
+  },
+  "atomic-ionic-size-s2": {
+   "kind": "quantitative",
+   "title": "Five ions with the same electrons",
+   "text": "Each of these ions has 18 electrons.",
+   "source": "Ionic radii from Shannon, Acta Crystallographica A, 1976 (six neighbors)",
+   "table": {
+    "caption": "An isoelectronic series",
+    "cols": [
+     "Ion",
+     "Protons",
+     "Radius (pm)"
+    ],
+    "rows": [
+     [
+      "S<sup>2−</sup>",
+      "16",
+      "184"
+     ],
+     [
+      "Cl<sup>−</sup>",
+      "17",
+      "181"
+     ],
+     [
+      "K<sup>+</sup>",
+      "19",
+      "138"
+     ],
+     [
+      "Ca<sup>2+</sup>",
+      "20",
+      "100"
+     ],
+     [
+      "Sc<sup>3+</sup>",
+      "21",
+      "?"
+     ]
+    ]
+   }
+  },
+  "atomic-ionic-size-s3": {
+   "kind": "quantitative",
+   "title": "Ions in a battery",
+   "text": "Sodium batteries are being built as a cheaper choice than lithium ones. The ion has to slip in and out of a solid with narrow channels. Charge per volume is one way to compare how strongly ions hold on to their surroundings.",
+   "source": "Ionic radii from Shannon, 1976. Atomic radii from Cordero and others, 2008",
+   "table": {
+    "caption": "Ions for batteries",
+    "cols": [
+     "Ion",
+     "Ionic radius (pm)",
+     "Atomic radius of the element (pm)"
+    ],
+    "rows": [
+     [
+      "Li<sup>+</sup>",
+      "76",
+      "128"
+     ],
+     [
+      "Na<sup>+</sup>",
+      "102",
+      "166"
+     ],
+     [
+      "K<sup>+</sup>",
+      "138",
+      "203"
+     ],
+     [
+      "Mg<sup>2+</sup>",
+      "72",
+      "141"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-atomic-ionic-size-1",
+   "unit": "periodic-trends",
+   "topic": "atomic-ionic-size",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "Why does the radius shrink from Na to Cl?",
+   "stimulus": "atomic-ionic-size-s1",
+   "options": [
+    "Each atom has fewer electrons than the one before",
+    "<i>Z</i><sub>eff</sub> grows in the same shell",
+    "The nucleus takes up more of the atom",
+    "The outer electrons move to a lower shell"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Same shell, larger net charge, smaller atom.",
+    "options": [
+     "The number of electrons rises from 11 to 17.",
+     "Right: the outer electrons are pulled closer.",
+     "The nucleus is about 10,000 times smaller than the atom in every case.",
+     "All of them are in shell 3."
+    ]
+   }
+  },
+  {
+   "id": "gch-atomic-ionic-size-2",
+   "unit": "periodic-trends",
+   "topic": "atomic-ionic-size",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "Why does the radius grow from Li to Rb?",
+   "stimulus": "atomic-ionic-size-s1",
+   "options": [
+    "The nuclear charge gets smaller each time",
+    "The outer shell holds more electrons each time",
+    "The core electrons shield less each time",
+    "The outer electron is in a higher shell each time"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A new shell outweighs a small rise in <i>Z</i><sub>eff</sub>.",
+    "options": [
+     "It grows, from 3 to 37.",
+     "Each of these atoms has one outer electron.",
+     "The added core shells shield well. That is part of why the atoms are large.",
+     "Right: <i>n</i> goes from 2 to 5, and larger <i>n</i> means farther out."
+    ]
+   }
+  },
+  {
+   "id": "gch-atomic-ionic-size-3",
+   "unit": "periodic-trends",
+   "topic": "atomic-ionic-size",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent is the radius of Cl smaller than that of Na?",
+   "stimulus": "atomic-ionic-size-s1",
+   "why": {
+    "correct": "$\\frac{166 - 102}{166} \\times 100 = 39\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          166,
+          102
+         ]
+        },
+        166
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          64,
+          102
+         ]
+        }
+       ]
+      },
+      "why": "\"Smaller than Na\" means that Na is the reference. Divide by 166."
+     },
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        102,
+        166
+       ]
+      },
+      "why": "That is what remains, not the decrease."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-atomic-ionic-size-4",
+   "unit": "periodic-trends",
+   "topic": "atomic-ionic-size",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Without a table, which atom should be larger than K and smaller than Cs?",
+   "stimulus": "atomic-ionic-size-s1",
+   "options": [
+    "Ca",
+    "Na",
+    "Rb",
+    "Br"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Down a group atoms grow. Across a period they shrink.",
+    "options": [
+     "It is to the right of K in the same period, so it is smaller than K.",
+     "It is above K, so it is smaller.",
+     "Right: it lies between them in group 1.",
+     "It is far to the right of K in the same period, so it is much smaller."
+    ]
+   }
+  },
+  {
+   "id": "gch-atomic-ionic-size-5",
+   "unit": "periodic-trends",
+   "topic": "atomic-ionic-size",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the radius fall down the table?",
+   "stimulus": "atomic-ionic-size-s2",
+   "options": [
+    "Electrons are removed at each step",
+    "The outer shell changes from 4 to 3",
+    "More protons pull on 18 electrons",
+    "The positive ions have more neutrons"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Same electrons: the ion with the most protons is the smallest.",
+    "options": [
+     "Each ion has 18 electrons.",
+     "All have the argon arrangement, [Ne] 3s<sup>2</sup> 3p<sup>6</sup>.",
+     "Right: the electrons and their shielding do not change, so the extra charge draws them in.",
+     "Neutrons have no effect on size here."
+    ]
+   }
+  },
+  {
+   "id": "gch-atomic-ionic-size-6",
+   "unit": "periodic-trends",
+   "topic": "atomic-ionic-size",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which value fits Sc<sup>3+</sup> best?",
+   "stimulus": "atomic-ionic-size-s2",
+   "options": [
+    "100 pm",
+    "170 pm",
+    "8 pm",
+    "75 pm"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Shannon gives 74.5 pm.",
+    "options": [
+     "One more proton makes it smaller than Ca<sup>2+</sup>.",
+     "That is the size of the neutral atom. The ion has lost its whole outer shell.",
+     "No ion with electrons in shell 3 is that small.",
+     "Right: it has to be below Ca<sup>2+</sup>, and the drop is similar to the earlier ones."
+    ]
+   }
+  },
+  {
+   "id": "gch-atomic-ionic-size-7",
+   "unit": "periodic-trends",
+   "topic": "atomic-ionic-size",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as large is the volume of S<sup>2−</sup> as that of Ca<sup>2+</sup>? Treat both as balls. (The volume of a ball goes as the radius cubed.)",
+   "stimulus": "atomic-ionic-size-s2",
+   "why": {
+    "correct": "$\\left(\\frac{184}{100}\\right)^3 = 6.2$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      1.84,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "value": 1.84,
+      "why": "That is the ratio of the radii. Cube it for volumes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-atomic-ionic-size-8",
+   "unit": "periodic-trends",
+   "topic": "atomic-ionic-size",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as large is the volume of Na<sup>+</sup> as that of Li<sup>+</sup>?",
+   "stimulus": "atomic-ionic-size-s3",
+   "why": {
+    "correct": "$\\left(\\frac{102}{76}\\right)^3 = 2.4$ times. A solid that takes in lithium ions easily may have channels too tight for sodium."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        102,
+        76
+       ]
+      },
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        102,
+        76
+       ]
+      },
+      "why": "That is the ratio of radii. Cube it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-atomic-ionic-size-9",
+   "unit": "periodic-trends",
+   "topic": "atomic-ionic-size",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is each ion so much smaller than its atom?",
+   "stimulus": "atomic-ionic-size-s3",
+   "options": [
+    "The nucleus gained protons when the ion formed",
+    "The electrons that are left shield each other more",
+    "The whole outer shell is gone",
+    "The ion lost some of its neutrons"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "For a main group metal, losing the valence electrons removes a shell.",
+    "options": [
+     "The nucleus does not change.",
+     "With fewer electrons there is less repulsion, not more.",
+     "Right: the electrons that are left are in a lower shell and feel a larger net charge.",
+     "Only electrons leave."
+    ]
+   }
+  },
+  {
+   "id": "gch-atomic-ionic-size-10",
+   "unit": "periodic-trends",
+   "topic": "atomic-ionic-size",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Mg<sup>2+</sup> is about as small as Li<sup>+</sup> but moves much more slowly through many solids. Which reason fits the data?",
+   "stimulus": "atomic-ionic-size-s3",
+   "options": [
+    "Its radius is too large for channels made for lithium",
+    "Its atom is larger than the lithium atom",
+    "It has one electron more than Li<sup>+</sup> to carry along",
+    "Its charge is twice as large in about the same space"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Coulomb's law: twice the charge at the same distance means about twice the attraction.",
+    "options": [
+     "72 pm is slightly smaller than 76 pm.",
+     "The moving particle is the ion, not the atom.",
+     "It has ten electrons and lithium ion has two, but electron count is not what slows it.",
+     "Right: it is attracted much more strongly to the negative ions it passes."
+    ]
+   }
+  },
+  {
+   "id": "gch-atomic-ionic-size-11",
+   "unit": "periodic-trends",
+   "topic": "atomic-ionic-size",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What percent of its volume does a sodium atom lose when it becomes Na<sup>+</sup>? Use the radii in the table.",
+   "stimulus": "atomic-ionic-size-s3",
+   "why": {
+    "correct": "$\\left(\\frac{102}{166}\\right)^3 = 0.232$ is left, so $100 - 23.2 = 76.8\\%$ is lost."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "pow",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            102,
+            166
+           ]
+          },
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          64,
+          166
+         ]
+        }
+       ]
+      },
+      "why": "That is the loss in radius. Volume goes as the cube."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "pow",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            102,
+            166
+           ]
+          },
+          3
+         ]
+        }
+       ]
+      },
+      "why": "That is what is left. Subtract from 100%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-atomic-ionic-size-12",
+   "unit": "periodic-trends",
+   "topic": "atomic-ionic-size",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How is the radius of a chlorine atom found from the Cl<sub>2</sub> molecule?",
+   "options": [
+    "Take the full distance between the two nuclei",
+    "Measure to where the electron cloud ends",
+    "Take half the width of the nucleus",
+    "Take half the distance between the two nuclei"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Atoms have fuzzy edges, so we measure between nuclei.",
+    "options": [
+     "That is the sum of two radii.",
+     "A cloud has no sharp edge, so there is nothing to measure to.",
+     "The nucleus is far smaller than the atom.",
+     "Right: the two atoms are equal, so each gets half."
+    ]
+   }
+  },
+  {
+   "id": "gch-atomic-ionic-size-13",
+   "unit": "periodic-trends",
+   "topic": "atomic-ionic-size",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The nuclei in Br<sub>2</sub> are 228 pm apart and those in Cl<sub>2</sub> are 199 pm apart. Predict the distance, in pm, between the nuclei in BrCl.",
+   "why": {
+    "correct": "The radii are $\\frac{228}{2} = 114$ and $\\frac{199}{2} = 99.5$ pm. Their sum is 213.5 pm, or about 214 pm. The measured value is close to this."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        228,
+        199
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "pm",
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 427,
+      "why": "Halve each distance first to get a radius."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-atomic-ionic-size-14",
+   "unit": "periodic-trends",
+   "topic": "atomic-ionic-size",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In solid NaCl the ions touch along a line. Use 102 pm for Na<sup>+</sup> and 181 pm for Cl<sup>−</sup> to predict the distance between the centers of neighboring ions, in pm.",
+   "why": {
+    "correct": "The two radii add up: $102 + 181 = 283\\ \\text{pm}$. X-ray measurements give 282 pm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      102,
+      181
+     ]
+    },
+    "prob": false,
+    "unit": "pm",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        283,
+        2
+       ]
+      },
+      "why": "Add the radii. There is no need to halve the sum, because each value is already a radius."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-atomic-ionic-size-15",
+   "unit": "periodic-trends",
+   "topic": "atomic-ionic-size",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which lists run from smallest to largest? Select all that apply.",
+   "options": [
+    "K, Ca, Ga",
+    "Cl, Cl<sup>−</sup>, F",
+    "F, C, Li",
+    "Na<sup>+</sup>, F<sup>−</sup>, O<sup>2−</sup>",
+    "Fe<sup>2+</sup>, Fe<sup>3+</sup>, Fe"
+   ],
+   "correct": [
+    2,
+    3
+   ],
+   "why": {
+    "correct": "Compare shells first, then protons, then electrons.",
+    "options": [
+     "Not right: size falls from left to right in period 4, so this list runs the other way.",
+     "Not right: F is the smallest of these three.",
+     "Right: size grows from right to left in period 2.",
+     "Right: all have 10 electrons, with 11, 9 and 8 protons.",
+     "Not right: the 3+ ion is smaller than the 2+ ion, because fewer electrons repel each other."
+    ]
+   }
+  },
+  {
+   "id": "gch-atomic-ionic-size-16",
+   "unit": "periodic-trends",
+   "topic": "atomic-ionic-size",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A bromine atom gains an electron. Complete the statement.",
+   "why": {
+    "correct": "Negative ions are larger than their atoms. Positive ions are smaller."
+   },
+   "specific": {
+    "frame": "The number of protons ___. The electrons repel each other ___, so the ion is ___ than the atom.",
+    "slots": {
+     "a": {
+      "label": "Protons",
+      "options": [
+       "stays the same",
+       "goes up by one"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Forming an ion changes the electrons alone."
+      }
+     },
+     "b": {
+      "label": "Repulsion",
+      "options": [
+       "more",
+       "less"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "There is now one more electron in the same shell."
+      }
+     },
+     "c": {
+      "label": "Size",
+      "options": [
+       "larger",
+       "smaller"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The same nucleus now holds more electrons, and they spread out."
+      }
+     }
+    },
+    "model": "The number of protons stays the same. The electrons repel each other more, so the ion is larger than the atom."
+   }
+  },
+  {
+   "id": "gch-atomic-ionic-size-17",
+   "unit": "periodic-trends",
+   "topic": "atomic-ionic-size",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Zirconium (period 5) and hafnium (period 6) in group 4 have nearly the same radius, 175 pm. What explains it?",
+   "options": [
+    "The shells of hafnium are filled in a different order",
+    "The 14 protons added across the 4f elements",
+    "Hafnium has fewer electrons than expected for its group",
+    "The two elements have the same number of protons"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is called the lanthanide contraction. It makes the two metals very hard to separate.",
+    "options": [
+     "The order of filling does not shrink an atom. The strength of the pull does.",
+     "Right: 4f electrons shield poorly, so these protons pull the outer electrons in and cancel the effect of the new shell.",
+     "It has 72 electrons, as many as protons.",
+     "They have 40 and 72."
+    ]
+   }
+  }
+ ]
+}
