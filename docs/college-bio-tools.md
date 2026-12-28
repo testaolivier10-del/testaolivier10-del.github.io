@@ -30,14 +30,35 @@ picture below are the brief; the builder decides the rest and logs each decision
 | Biochemistry | `fuel-map-lab` | `fed-fasted-states` (`tissue-metabolism`, `hormonal-control`) | Insulin, glucagon and energy need decide which pathways run, and organs trade fuels | Liver, muscle, fat and brain with fuels moving in the blood; after a meal, overnight, days of fasting, sprint, long run; switch an enzyme off | Planned |
 | Microbiology | `unknown-lab` | `biochemical-tests` (`diagnosing-infections`) | Each result splits the list; choose the test that splits it best | A bench where tests are run and the tubes and plates really change color, a list that shrinks; many unknowns from a real result table | Planned |
 | Microbiology | `plate-count-lab` | `counting-cells` | Dilute until colonies can be counted, then multiply back; only the countable plates count | Tubes, pipette and plates; colonies grow; count, pool plates, spot a pipetting error; endless problems. Say in the brief why the 30 to 300 or 25 to 250 range is used, as the course does | Planned |
-| Microbiology | `heat-killing-lab` | `heat-killing-kinetics` (`sterilization-disinfection`) | Heat kills a fixed fraction per minute: D is minutes per tenfold drop, z is degrees per tenfold change in D | An autoclave or canning retort with cells that die, a straight log line, D against temperature; endless D, z, F and survivor problems. Never household canning advice: say follow a tested recipe | Planned |
+| Microbiology | `resistance-lab` | `antibiotic-resistance` (`horizontal-gene-transfer`, `bacterial-mutation`) | The drug does not make resistance; it kills the rest, so the few already resistant take over, and plasmids pass resistance on | A living population on a plate or in a flask where rare resistant cells already sit before the drug; dose, stopping early, mutation rate, a donor with a plasmid meeting another species; the graph of the two groups. Must confront the idea that bacteria change because they need to. Not advice on taking medicine | Planned |
 | Microbiology | `outbreak-lab` | `epidemiology-measures` (`transmission`, `vaccines`) | An outbreak grows while each case makes more than one new case; immunity stops it at 1 - 1/R0 | A town of rendered people who mix, catch it and recover, live epidemic curve; R0, vaccination, isolation; then incidence, prevalence, attack rate problems. Named diseases need sourced R0 ranges | Planned |
 | Microbiology | `antibody-lab` | `immune-memory` (`antibodies`, `vaccines`) | The second response is faster, larger and mostly IgG because memory cells are already there | Lymph node scene: the matching B cell is picked, copies itself, makes antibody; IgM and IgG curves over days; second exposure, booster, new strain; read a patient's titers | Planned |
 | Cell Biology | `replication-fork-lab` | `replication-fork` (`telomeres-telomerase`) | Both strands are built 5' to 3', so one is made in pieces | A fork that opens and is copied, with each protein at work; drag through time; take one protein out and see what piles up; the end of a chromosome | Planned |
 | Cell Biology | `protein-sorting-lab` | `sorting-signals` (`er-translocation`, `nuclear-transport`, `mitochondrial-import`, `membrane-topology`) | A protein goes where its signals send it; with none it stays in the cytosol | A cell the protein travels through; add, delete or move signals; mutant cells; topology of a membrane protein; endless constructs | Planned |
 | Cell Biology | `pcr-lab` | `pcr-qpcr` | Primers mark the ends, and each cycle at most doubles the piece between them | Strands that part, primers that land, polymerase that copies, copies that pile up; design primers on a sequence; temperatures too low or high; qPCR curves and Ct problems. Say exactly when the target length product first appears (cycle 3) | Planned |
-| Cell Biology | `microtubule-lab` | `microtubule-dynamics` (`actin-dynamics`, `mitotic-spindle`) | A GTP cap keeps the end growing; lose it and the end collapses | A tube whose tubulin pieces join, change to GDP and peel away, length over time; tubulin level, cap, taxol, colchicine; how a spindle finds a chromosome; read growth, shrinkage, catastrophe and rescue from a trace | Planned |
+| Cell Biology | `gene-to-protein-lab` | `genetic-code-trna` (`rna-splicing`, `ribosome-cycle`) | A change in DNA matters only through what it does to the RNA and then the protein | A gene copied to RNA, spliced and read by a ribosome in motion; change, add or delete any base, or hit the promoter, a splice site or a stop, and see which molecule changes and which does not; endless genes, code table one tap away. Keep replication, transcription and translation clearly apart | Planned |
 | Cell Biology | `signaling-lab` | `pathway-epistasis` (`rtk-ras-mapk`, `pi3k-akt`) | Break or jam on one step and see what still works downstream: the double mutant tells the order | A cell with the signal running from receptor to nucleus, steps the student turns off or locks on, drugs; then unknown pathways ordered from single and double mutants, endless | Planned |
+
+### Why each passed the two checks (researched 2026-12-27)
+- Peptide charge: students treat pKa as a number to calculate with and miss its meaning, even in biochemistry (Georgia State thesis, scholarworks.gsu.edu dec59071).
+- Backbone: students recognise helices and sheets but their drawings show the hydrogen bonding is not understood (Harle and Towns 2013, BAMBED 41:369).
+- Purification: chromatography rests on interactions students find hard; a good simulator exists to learn from, Protein Purification (1983 on, free online; amser.org/g20243).
+- Electron transport: common misconceptions, and students miss how the parts depend on each other (CourseSource DNP lesson, qubeshub.org id 2594).
+- Fuel map: pathway dynamics and regulation is a named threshold concept (Loertscher 2014, PMC4152212; PMC8715806).
+- Plate count: taught everywhere with contrived sums (PMC3577249); struggle itself is only implied, so the builder must find better evidence or say so.
+- Resistance: documented wrong ideas, bacteria changing because they need to (Richard 2017, PMC5589435); gene transfer unfamiliar (PMC9753655).
+- Outbreak: herd immunity called very challenging to teach (Eade 2025, Am Biol Teach 87:122).
+- Antibody: a learning progression for immunity records many misconceptions (feduc.2025.1648972).
+- Protein sorting: students muddle where a protein is made and what a signal proves (CBE 05-08-0096 appendix 4; Tang 2006).
+- PCR: students unclear on how primers are designed and why they pick out a piece (PMC9753725; PMC2262110).
+- Signaling: students often struggle with epistasis in signaling pathways (Knight 2013, jmbe.v14i2.560).
+- Gene to protein: central dogma problems persist in college, copying confused with expression (Wright 2013, PMC3706170).
+- Replication fork, Unknown: building when the rule came; their builders and reviewers record the evidence.
+
+Swapped out: `heat-killing-lab` (no evidence that students struggle, and it is mostly a calculation the notes and questions cover) and
+`microtubule-lab` (only general evidence that moving cell parts are hard to picture). Either can come back with better evidence.
+
+Each brief starts with rule 10's parts a to d. The cloud browser tools (`mcp__remote-browser__*`, through ToolSearch) open sites the shell cannot.
 
 Lessons from round one's reviews, so they are not repeated: check every worked number and every "why" line by hand; the first cue must fit the
 first screen; dark mode buttons and small laptops (1024 by 768) need a look; no unsourced case or claim; reduced motion must not lag a frame.
@@ -50,7 +71,7 @@ You own only your slug: `assets/tools/<slug>.js/.css`, `assets/tools/math/<slug>
 and one entry in the course's `data/pages.json` (`"premium"`: leave free or paid as Genetics does it, free for the first tool of a course).
 Shared `<px>-tools.js`, `tool-kit2` and `course/*` stay as they are; if one has a bug, report it.
 - Use the exact topic id from the map. Numbers come from a tested model with real, sourced parameters; say on "?" what is simplified.
-- Research the best existing versions by web search first. Take ideas, never art, text or data.
+- Rule 10's parts a to d first: open and use the best 2 or 3 existing tools. Take ideas, never art, text or data.
 - Preview with the course's own preview script in your own folder: `BUILD_ONLY=1 PREVIEW_DIR=/tmp/prev-<slug> scripts/preview-<course>.sh <chapter id>`.
   Never commit generated pages (the chapters are published now; the lead rebuilds every page once at the end).
 - Screenshots at 390, 768 and 1440, light and dark, beside the flagship's. Drive it: drag to both ends, run every mode, reduced motion,

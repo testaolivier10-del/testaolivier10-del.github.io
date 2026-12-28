@@ -6,6 +6,14 @@ stays, and these rules decide what goes inside it. The flagship's brief, with ev
 behind each rule, is `docs/tools-v2-water-pollution-brief.md`. The shared kit is `assets/course/tool-kit2.js` and
 `.css` (opt in per page; its header is the API reference).
 
+## Picking what becomes a tool (owner, 2026-12-27; before any brief)
+A concept becomes a tool only if it passes both checks:
+1. Students really struggle with it, shown by research (exam reports, misconception studies, what students ask), not a guess.
+2. Seeing it or working with it teaches it better than notes, questions or flashcards. Never force a concept into a tool.
+
+Existing tools are a clue, not proof: several good ones suggest the concept suits a tool, not that students struggle with it; none can
+mean a gap or a poor fit.
+
 ## The rules
 
 1. Start from what the student should learn. One main idea per tool; the kind of interaction (drag, draw, build, sort, listen, tap, step through) is chosen to fit that idea.
@@ -17,7 +25,7 @@ behind each rule, is `docs/tools-v2-water-pollution-brief.md`. The shared kit is
 7. Two modes, each with one job: Explore is free play (nothing locked, graded or quizzed); Test yourself holds questions, hints and feedback.
 8. Controls behave predictably: one control never moves another; extremes do something real; undo or reset always there.
 9. The same frame everywhere: the interaction changes per tool, the layout, modes, "?", labels and cues do not.
-10. Research the best existing version first: before rebuilding a tool, look at how the best tools anywhere handle that exact job, take what works and improve on it. Forgiving input always: never make the student enter something in a super specific way.
+10. Research the best existing version first: look at how the best tools anywhere handle that exact job, take what works and improve on it. Every brief lists (owner, 2026-12-27): (a) the best 2 or 3 existing tools for that concept, actually opened and used, not just read about (if fewer exist or one can't be opened, say so); (b) what is smart about each that we should use; (c) what is confusing, missing or annoying in each that we should fix; (d) in one sentence, what ours will do better. Take ideas, never art, text or code. Forgiving input always: never make the student enter something in a super specific way.
 11. Balance: one main idea per screen with one main control. Controls connected to the same idea stay together (a secondary one stays visually quiet; never hide a connected control behind a step). A control gets its own tab or step only when it teaches a different idea. Fix or move anything that does not drive the screen's idea; preset cases that each show something; capped ranges; extras start hidden.
 12. Visual standard: every tool's picture is a drawn scene at the level of the flagship. Material and depth; the real thing drawn as the real thing (a cell looks like a cell, water like water); the full width of the stage with no empty bands; no flat blocks and no bare dot diagrams. Put your shots side by side with the flagship's before calling it done.
 13. Every change of state is animated, so the student sees it happen (grow, shrink, burst, flow, break, form). Nothing important just swaps, on a plain drag as well as in a replay. Motion only while something is really happening. Reduced motion gets a calm equivalent (a short cross fade and a still mark), never nothing.
