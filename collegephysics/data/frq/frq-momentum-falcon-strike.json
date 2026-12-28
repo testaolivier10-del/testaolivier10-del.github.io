@@ -1,0 +1,440 @@
+{
+ "id": "frq-momentum-falcon-strike",
+ "type": "problem",
+ "points": 9,
+ "title": "A falcon strikes in the air",
+ "units": [
+  "momentum"
+ ],
+ "topics": [
+  "collisions-two-dimensions",
+  "inelastic-elastic-collisions",
+  "momentum-impulse"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A falcon strikes in the air",
+  "invented": true,
+  "text": "A falcon dives at a pigeon that flies level. Seen from the side, both move to the right. The falcon grabs the pigeon and they move on together. Let +x be to the right and +y up. The strike is so short that gravity and drag can be ignored during it.",
+  "table": {
+   "caption": "Just before the strike (invented data for practice)",
+   "cols": [
+    "Bird",
+    "Mass (kg)",
+    "Speed (m/s)",
+    "Direction"
+   ],
+   "rows": [
+    [
+     "Falcon",
+     "0.900",
+     "40.0",
+     "60° below +x"
+    ],
+    [
+     "Pigeon",
+     "0.350",
+     "18.0",
+     "along +x"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Find the x and y components of the total momentum just before the strike.",
+   "rubric": [
+    {
+     "point": "$p_x = (0.900)(40.0)\\cos 60° + (0.350)(18.0) = 24.3\\text{ kg·m/s}$.",
+     "accept": [
+      "24 kg·m/s"
+     ]
+    },
+    {
+     "point": "$p_y = -(0.900)(40.0)\\sin 60° = -31.2\\text{ kg·m/s}$.",
+     "accept": [
+      "the minus sign may be given in words: downward"
+     ]
+    }
+   ],
+   "sample": "x: $(0.900\\text{ kg})(40.0\\text{ m/s})\\cos 60° + (0.350\\text{ kg})(18.0\\text{ m/s}) = 18.0 + 6.3 = 24.3\\text{ kg·m/s}$. y: only the falcon has a part, $-(0.900\\text{ kg})(40.0\\text{ m/s})\\sin 60° = -31.2\\text{ kg·m/s}$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       -36,
+       {
+        "fn": "sin",
+        "args": [
+         60
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.02,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         36,
+         {
+          "fn": "sin",
+          "args": [
+           60
+          ]
+         }
+        ]
+       },
+       "why": "The falcon moves down, which is the negative y direction."
+      }
+     ],
+     "unit": "kg·m/s",
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Find the speed and the direction of the two birds just after the strike.",
+   "rubric": [
+    {
+     "point": "Divides both components by 1.250 kg: $v_x = 19.4\\text{ m/s}$ and $v_y = -24.9\\text{ m/s}$.",
+     "accept": [
+      "uses the total mass"
+     ]
+    },
+    {
+     "point": "Speed $31.6\\text{ m/s}$.",
+     "accept": [
+      "any value from 31 to 32 m/s"
+     ]
+    },
+    {
+     "point": "Direction 52° below +x.",
+     "accept": [
+      "any value from 51 to 53°"
+     ]
+    }
+   ],
+   "sample": "The birds move together, so $v_x = \\frac{24.3}{1.250} = 19.4\\text{ m/s}$ and $v_y = \\frac{-31.2}{1.250} = -24.9\\text{ m/s}$. The speed is $\\sqrt{19.4^2 + 24.9^2} = 31.6\\text{ m/s}$. The angle is $\\tan^{-1}\\left(\\frac{24.9}{19.4}\\right) = 52°$ below +x.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "hyp",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "add",
+          "args": [
+           18,
+           6.3
+          ]
+         },
+         1.25
+        ]
+       },
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           36,
+           {
+            "fn": "sin",
+            "args": [
+             60
+            ]
+           }
+          ]
+         },
+         1.25
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.02,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         42.3,
+         1.25
+        ]
+       },
+       "why": "That adds the two momenta as numbers. They point in different directions, so use components."
+      }
+     ],
+     "unit": "m/s",
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "How much kinetic energy is lost in the strike? Where does it go?",
+   "rubric": [
+    {
+     "point": "Before: 777 J. After: 625 J. Lost: about 152 J.",
+     "accept": [
+      "any value from 145 to 160 J"
+     ]
+    },
+    {
+     "point": "It becomes thermal energy and bends feathers and bodies.",
+     "accept": [
+      "the collision is perfectly inelastic, so some must be lost"
+     ]
+    }
+   ],
+   "sample": "Before: $\\frac{1}{2}(0.900)(40.0)^2 + \\frac{1}{2}(0.350)(18.0)^2 = 720 + 57 = 777\\text{ J}$. After: $\\frac{1}{2}(1.250)(31.6)^2 = 625\\text{ J}$. About 152 J is lost. The birds stick together, so the collision is perfectly inelastic, and the energy goes into bending and warming feathers and tissue.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "add",
+        "args": [
+         {
+          "fn": "ke",
+          "args": [
+           0.9,
+           40
+          ]
+         },
+         {
+          "fn": "ke",
+          "args": [
+           0.35,
+           18
+          ]
+         }
+        ]
+       },
+       {
+        "fn": "ke",
+        "args": [
+         1.25,
+         {
+          "fn": "hyp",
+          "args": [
+           {
+            "fn": "div",
+            "args": [
+             {
+              "fn": "add",
+              "args": [
+               18,
+               6.3
+              ]
+             },
+             1.25
+            ]
+           },
+           {
+            "fn": "div",
+            "args": [
+             {
+              "fn": "mul",
+              "args": [
+               36,
+               {
+                "fn": "sin",
+                "args": [
+                 60
+                ]
+               }
+              ]
+             },
+             1.25
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.05,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "ke",
+        "args": [
+         1.25,
+         {
+          "fn": "hyp",
+          "args": [
+           {
+            "fn": "div",
+            "args": [
+             {
+              "fn": "add",
+              "args": [
+               18,
+               6.3
+              ]
+             },
+             1.25
+            ]
+           },
+           {
+            "fn": "div",
+            "args": [
+             {
+              "fn": "mul",
+              "args": [
+               36,
+               {
+                "fn": "sin",
+                "args": [
+                 60
+                ]
+               }
+              ]
+             },
+             1.25
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       "why": "That is the kinetic energy that is left."
+      }
+     ],
+     "unit": "J",
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The strike lasts 40 ms. Find the size of the average force on the pigeon.",
+   "rubric": [
+    {
+     "point": "Impulse on the pigeon: $(0.350\\text{ kg})$ times its change in velocity, $(+1.4, -24.9)\\text{ m/s}$, which is 8.7 N·s.",
+     "accept": [
+      "uses both components"
+     ]
+    },
+    {
+     "point": "$F = \\frac{8.7\\text{ N·s}}{0.040\\text{ s}} = 220\\text{ N}$.",
+     "accept": [
+      "any value from 210 to 225 N"
+     ]
+    }
+   ],
+   "sample": "The velocity of the pigeon changes by $19.4 - 18.0 = +1.4\\text{ m/s}$ in x and $-24.9\\text{ m/s}$ in y. The size of the change is 25.0 m/s, so the impulse is $(0.350\\text{ kg})(25.0\\text{ m/s}) = 8.7\\text{ N·s}$. $F = \\frac{8.7\\text{ N·s}}{0.040\\text{ s}} = 220\\text{ N}$, about 64 times the weight of the pigeon.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         0.35,
+         {
+          "fn": "hyp",
+          "args": [
+           {
+            "fn": "sub",
+            "args": [
+             {
+              "fn": "div",
+              "args": [
+               {
+                "fn": "add",
+                "args": [
+                 18,
+                 6.3
+                ]
+               },
+               1.25
+              ]
+             },
+             18
+            ]
+           },
+           {
+            "fn": "div",
+            "args": [
+             {
+              "fn": "mul",
+              "args": [
+               36,
+               {
+                "fn": "sin",
+                "args": [
+                 60
+                ]
+               }
+              ]
+             },
+             1.25
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       0.04
+      ]
+     },
+     "prob": false,
+     "rel": 0.03,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           0.35,
+           {
+            "fn": "sub",
+            "args": [
+             31.62,
+             18
+            ]
+           }
+          ]
+         },
+         0.04
+        ]
+       },
+       "why": "Speeds do not subtract when the direction changes. Subtract the velocities by components."
+      }
+     ],
+     "unit": "N",
+     "askUnit": false
+    }
+   }
+  }
+ ]
+}

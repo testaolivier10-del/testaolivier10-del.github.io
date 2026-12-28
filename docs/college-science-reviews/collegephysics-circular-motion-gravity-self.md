@@ -4,10 +4,10 @@ Topics: uniform-circular-motion (17 items), centripetal-force (18), universal-gr
 (`frq-circular-motion-gravity-bed-centrifuge`, `frq-circular-motion-gravity-weighing-eris`, 8 points each). Checks clean. Numeric keys were compared
 by script with the hand-worked line in each explanation; notes numbers were worked again in plain Python. Orbit paths and speeds are computed.
 
-## Sources (standard values from memory, pages not opened this session)
+## Sources (standard values from memory unless marked as checked)
 - Earth 5.972 × 10²⁴ kg, 6371 km, 86,164 s; Mars, Titan, Ceres and Moon values: NASA fact sheets and JPL.
-- Saturn's moons: NASA Saturn fact sheet. The four periods and distances agree with Kepler's third law to 0.2%, and they give 5.68 × 10²⁶ kg.
-- Eris: Holler et al. 2021 (orbit of Dysnomia), Sicardy et al. 2011 (radius). A reviewer should open both.
+- Saturn's moons and Titan's mass and radius: NASA Saturnian satellite fact sheet (page checked). The four periods and distances agree with Kepler's third law to 0.2%, and they give 5.68 × 10²⁶ kg.
+- Eris: Holler et al. 2021 (37,273 km and 15.786 days, checked on Wikipedia's Dysnomia page). Radius 1163 km, Sicardy et al. 2011: not opened.
 - Space Station: about 400 km, first module launched in 1998, about two hours of exercise a day.
 
 ## Choices
