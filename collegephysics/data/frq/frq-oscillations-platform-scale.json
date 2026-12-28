@@ -1,0 +1,400 @@
+{
+ "id": "frq-oscillations-platform-scale",
+ "type": "problem",
+ "points": 9,
+ "title": "Weighing by shaking",
+ "units": [
+  "oscillations"
+ ],
+ "topics": [
+  "mass-spring",
+  "simple-harmonic-motion",
+  "damping-resonance"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Weighing by shaking",
+  "invented": true,
+  "text": "A field station weighs young seals on a light platform that rides on springs. The seal lies strapped to the platform, the platform is pushed down a little and let go, and a sensor records the motion. Use g = 9.80 m/s² and ignore the mass of the springs.",
+  "table": {
+   "caption": "Weighing by shaking (invented data for practice)",
+   "cols": [
+    "Load on the platform",
+    "What was recorded"
+   ],
+   "rows": [
+    [
+     "Platform alone, 6.0 kg",
+     "10 cycles in 4.00 s"
+    ],
+    [
+     "Platform with a seal",
+     "10 cycles in 9.00 s"
+    ],
+    [
+     "Platform with the seal, amplitude at the start",
+     "2.0 cm"
+    ],
+    [
+     "Same run, amplitude after 5 cycles",
+     "1.0 cm"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Use the run with the platform alone to find the spring constant of the platform.",
+   "rubric": [
+    {
+     "point": "$T = 0.400\\text{ s}$ for one cycle.",
+     "accept": [
+      "$f = 2.50\\text{ Hz}$"
+     ]
+    },
+    {
+     "point": "$k = \\frac{4\\pi^2 m}{T^2} = 1480\\text{ N/m}$.",
+     "accept": [
+      "any value from 1450 to 1510 N/m"
+     ]
+    }
+   ],
+   "sample": "One cycle takes $T = \\frac{4.00\\text{ s}}{10} = 0.400\\text{ s}$. From $T = 2\\pi\\sqrt{\\frac{m}{k}}$, $k = \\frac{4\\pi^2 m}{T^2} = \\frac{39.48(6.0\\text{ kg})}{(0.400\\text{ s})^2} = 1480\\text{ N/m}$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           4,
+           {
+            "fn": "pow",
+            "args": [
+             3.141592653589793,
+             2
+            ]
+           }
+          ]
+         },
+         6.0
+        ]
+       },
+       {
+        "fn": "pow",
+        "args": [
+         0.4,
+         2
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "N/m",
+     "rel": 0.03,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             4,
+             {
+              "fn": "pow",
+              "args": [
+               3.141592653589793,
+               2
+              ]
+             }
+            ]
+           },
+           6.0
+          ]
+         },
+         {
+          "fn": "pow",
+          "args": [
+           4.0,
+           2
+          ]
+         }
+        ]
+       },
+       "why": "4.00 s is the time for 10 cycles. One period is 0.400 s."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Find the mass of the seal.",
+   "rubric": [
+    {
+     "point": "Total mass $m = \\frac{kT^2}{4\\pi^2} = 30.4\\text{ kg}$, with $T = 0.900\\text{ s}$.",
+     "accept": [
+      "uses the ratio of the periods squared"
+     ]
+    },
+    {
+     "point": "Subtracts the platform: 24.4 kg.",
+     "accept": [
+      "any value from 23.8 to 25.0 kg"
+     ]
+    }
+   ],
+   "sample": "The spring constant is the same, so $m$ goes with $T^2$: $m_{total} = (6.0\\text{ kg})\\left(\\frac{0.900}{0.400}\\right)^2 = 30.4\\text{ kg}$. The platform is 6.0 kg of this, so the seal has a mass of 24.4 kg.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         6.0,
+         {
+          "fn": "pow",
+          "args": [
+           {
+            "fn": "div",
+            "args": [
+             0.9,
+             0.4
+            ]
+           },
+           2
+          ]
+         }
+        ]
+       },
+       6.0
+      ]
+     },
+     "prob": false,
+     "unit": "kg",
+     "rel": 0.03,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         6.0,
+         {
+          "fn": "pow",
+          "args": [
+           {
+            "fn": "div",
+            "args": [
+             0.9,
+             0.4
+            ]
+           },
+           2
+          ]
+         }
+        ]
+       },
+       "why": "That is the mass of the seal and the platform together."
+      },
+      {
+       "from": {
+        "fn": "sub",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             6.0,
+             0.9
+            ]
+           },
+           0.4
+          ]
+         },
+         6.0
+        ]
+       },
+       "why": "The mass goes with the square of the period."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "The seal must not lift off the platform, even without straps. Find the largest acceleration at the start of the run and decide whether it would stay on.",
+   "rubric": [
+    {
+     "point": "$a_{max} = A\\omega^2 = 0.97\\text{ m/s}^2$.",
+     "accept": [
+      "any value from 0.95 to 1.0 m/s²"
+     ]
+    },
+    {
+     "point": "This is less than g, so the seal stays on: the platform never drops away faster than free fall.",
+     "accept": [
+      "the normal force stays above zero"
+     ]
+    }
+   ],
+   "sample": "$\\omega = \\frac{2\\pi}{0.900\\text{ s}} = 6.98\\text{ rad/s}$, so $a_{max} = A\\omega^2 = (0.020\\text{ m})(6.98\\text{ rad/s})^2 = 0.97\\text{ m/s}^2$. The seal would lift off just if the platform fell away with more than 9.80 m/s². It stays on.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       0.02,
+       {
+        "fn": "pow",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             2,
+             3.141592653589793
+            ]
+           },
+           0.9
+          ]
+         },
+         2
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "m/s²",
+     "rel": 0.03,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             0.02,
+             2
+            ]
+           },
+           3.141592653589793
+          ]
+         },
+         0.9
+        ]
+       },
+       "why": "That is the largest speed. The acceleration has ω squared."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 1,
+   "prompt": "What percent of the mechanical energy was lost in the first 5 cycles?",
+   "rubric": [
+    {
+     "point": "Energy goes with the amplitude squared, so $\\left(\\frac{1.0}{2.0}\\right)^2 = 25\\%$ is left and 75% is lost.",
+     "accept": [
+      "75%"
+     ]
+    }
+   ],
+   "sample": "$E = \\frac{1}{2}kA^2$. The amplitude is half as large, so the energy is $\\left(\\frac{1}{2}\\right)^2 = 25\\%$ of what it was. 75% is lost.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       100,
+       {
+        "fn": "sub",
+        "args": [
+         1,
+         {
+          "fn": "pow",
+          "args": [
+           0.5,
+           2
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 1,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         50,
+         1
+        ]
+       },
+       "why": "That is the loss in amplitude. Energy goes with its square."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "A generator beside the station shakes the ground at 1.1 Hz. Explain why this spoils the weighing of this seal more than the weighing of the empty platform, and name one cure.",
+   "rubric": [
+    {
+     "point": "With the seal the natural frequency is $\\frac{1}{0.900\\text{ s}} = 1.1\\text{ Hz}$, which matches the generator: resonance. The empty platform is at 2.5 Hz.",
+     "accept": [
+      "the drive matches the natural frequency"
+     ]
+    },
+    {
+     "point": "Cure: stiffer springs or another mass to move the natural frequency, another generator speed, or more damping.",
+     "accept": [
+      "any one of these"
+     ]
+    }
+   ],
+   "sample": "The loaded platform has a natural frequency of $\\frac{1}{0.900\\text{ s}} = 1.1\\text{ Hz}$, the same as the generator, so a large extra motion builds up. The empty platform oscillates at 2.5 Hz, far from 1.1 Hz. Stiffer springs, a different generator speed or more damping would help."
+  }
+ ]
+}
