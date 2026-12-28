@@ -47,21 +47,18 @@ course: what a microbe is, how it is spread, recognized, treated and prevented, 
 - Cell and Molecular Biology: outline from general knowledge, then compared with three public syllabi (`college-bio-reviews/cellbiology-outline-check.md`).
 No text, figure or question comes from any of them or from a textbook.
 
-## What is checked and what is not
+## What is checked and what is not (closed 2026-12-27)
 
-- Every chapter: a second reader answered every question without the key and recomputed the numbers. One wrong key in the whole set
-  (fixed). Then a last read of the rewrites, except Microbiology 3, 4, 11 and 12, which had no last read.
-- **Originality is only partly searched** (the web search limit ran out). The five `*-final*.md` files and the chapter reports list what
-  was never searched: in Microbiology 111 of 185 data sets. Finish this before launch, or decide that it is enough.
-- **Facts still from memory** are listed in the same files. Health facts first: `microbiology-final.md`, part 3.
-- Rewrites made in the last read had one reader only.
+- Every chapter had a second read (all questions solved without the key) and a last read. One wrong key in the whole set, fixed.
+- Originality: nearly every data set and written problem has had a web search, and every match found was rewritten. Most searches were
+  judged by result titles, and textbook banks behind a login cannot be seen, so this lowers the risk and does not remove it.
+- A short list of facts nobody could confirm is in the `*-final*.md` files (e.g. RNA virus error rate, skin pH, hexokinase Km).
 - Not tested: a real phone, a screen reader, students.
 
-## Next
+## Next: launch, on the owner's word only
 
-1. Finish the originality search and the unconfirmed health facts.
-2. The points for a person in `docs/college-bio-needs-author.md` (figures to refresh before launch among them).
-3. Launch steps on the owner's word: `docs/genetics-architecture.md`, "At launch", plus `paid: true`, passes, `premium.js`, one migration.
+1. Refresh the dated health figures the same day (`docs/college-bio-needs-author.md`).
+2. `docs/genetics-architecture.md`, "At launch", plus `paid: true`, passes, `premium.js`, one migration for all three.
 
 `scripts/college_author.py` is the authoring helper: a topic is one short Python script, and it writes the JSON, HTML and SVG.
 Checks that catch most drafts: correct option longest too often; "always/never/only/every" in wrong options; an option named by
