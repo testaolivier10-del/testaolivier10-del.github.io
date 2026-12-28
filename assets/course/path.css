@@ -179,22 +179,7 @@ body[data-course="biochemistry"]{--lp-ac:#3D3F47;--lp-ct:#EEEFF2;--lp-bg:#33353D
 .lp-selc .act{display:flex;flex-direction:column;gap:12px}
 .lp-selc .act .lp-btn{width:100%;min-height:50px}
 .lp-selc .lnk{display:flex;gap:18px;flex-wrap:wrap}
-.lp-map{padding:18px 18px 16px}
-.lp-map .hd{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
-.lp-map .hd h3,.lp-mine h3{margin:0;font:900 20px/1.15 var(--lp-dp);letter-spacing:-.02em;color:var(--ink)}
-.lp-mine .hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:6px}
 .lp-hside .lp-banner{margin:0}
-.lp-map .hd span{font:700 14px var(--font-ui);color:var(--muted)}
-.lp-map .u{padding-top:11px;margin-top:11px;border-top:1px solid var(--line)}
-.lp-map .u a{display:block;font:800 14px/1.3 var(--font-ui);color:var(--ink);text-decoration:none;margin-bottom:7px}
-.lp-map .u a:hover{color:var(--lp-ac)}
-.lp-map .cs{display:flex;flex-wrap:wrap;gap:5px}
-.lp-map .c{min-width:40px;height:34px;padding:0 6px;border:0;border-radius:9px;cursor:pointer;font:800 12px var(--font-ui);background:#EEF1F5;color:#33404F}
-.lp-map .c.skill{background:transparent;box-shadow:inset 0 0 0 1.5px #B9A3E8;color:#6D28D9}
-.lp-map .c.done{background:var(--lp-ac);color:#fff;box-shadow:none}
-.lp-map .c.now{background:var(--gold);color:#0B1A33;box-shadow:none}
-.lp-map .c.test,.lp-map .c.exam{background:#0B1A33;color:var(--gold)}
-.lp-map .c.sel{outline:2px solid var(--ink);outline-offset:2px}
 .lp-tr{position:relative}
 .lp-tr > svg{position:absolute;left:0;top:0;overflow:visible}
 .lp-tr .ln{fill:none;stroke-linecap:round;stroke-linejoin:round}
@@ -218,7 +203,6 @@ body[data-course="biochemistry"]{--lp-ac:#3D3F47;--lp-ct:#EEEFF2;--lp-bg:#33353D
 .lp-sl.done{color:var(--muted)}
 .lp-tnote{text-align:center;margin:8px 0 0}
 /* home card */
-:root[data-theme="dark"] .lp-map .c:not(.done):not(.now):not(.test):not(.exam){background:rgba(255,255,255,.08);color:var(--ink)}
 :root[data-theme="dark"] .lp-tr .ln.todo{stroke:rgba(255,255,255,.22)}
 :root[data-theme="dark"] .lp-s.topic:not(.done):not(.now) .dot{border-color:rgba(255,255,255,.25);color:var(--ink)}
 :root[data-theme="dark"] .lp-s.skill:not(.done):not(.now) .dot{color:#C4B5FD}
@@ -239,9 +223,16 @@ body[data-course="biochemistry"]{--lp-ac:#3D3F47;--lp-ct:#EEEFF2;--lp-bg:#33353D
 @media print{.lp-secend{display:none}}
 
 /* A unit section's stops (drawn by path.js into .lp-trw when the section is open). */
-.lp-u .lp-trw{max-width:720px;margin:6px auto 0}
-.lp-u .lp-tr{margin-bottom:6px}
-@media (prefers-reduced-motion:reduce){.lp-uh::after{transition:none}}
+#lpUnits .lp-trw{min-height:0}
+.lp-more{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 28px;margin:4px 0 0}
+.lp-more .lp-link{min-height:44px;font-size:16px}
+/* The whole path is long: Show less stays in reach. */
+#lpUnits.full .lp-more{position:sticky;bottom:14px;z-index:3;width:max-content;max-width:100%;margin:8px auto 0;padding:0 20px;border:1px solid var(--line);border-radius:99px;background:var(--white);box-shadow:0 8px 24px rgba(11,26,51,.16)}
+@media (max-width:899px){#lpUnits.full .lp-more{bottom:calc(140px + env(safe-area-inset-bottom))}}
+.lp-umark{position:absolute;left:0;right:0;height:0;border-top:2px solid var(--line);pointer-events:none;z-index:0}
+.lp-umark span{position:absolute;left:50%;top:-14px;transform:translateX(-50%);max-width:calc(100% - 16px);overflow:hidden;text-overflow:ellipsis;background:var(--white);border:1.5px solid var(--line);border-radius:99px;padding:4px 14px;font:800 14px/1.2 var(--font-ui);color:var(--ink);white-space:nowrap}
+#lpUnits .lp-key{justify-content:center;margin:10px 0 0}
+.lp-sin{text-align:center}
 
 /* The cram plan link in Your path (owner 2026-11-06). */
 .lp-cram{margin:8px 0 0;font:800 14px var(--font-ui)}
@@ -250,13 +241,12 @@ body[data-course="biochemistry"]{--lp-ac:#3D3F47;--lp-ct:#EEEFF2;--lp-bg:#33353D
 .lp-banner p a{font-weight:900;color:inherit;text-decoration:underline}
 
 /* Course home round 4 (owner 2026-12-11, docs/guided-path.md) */
-.lp-pathc{padding:16px 18px}.lp-pathc .r{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.lp-pathc b{font:900 18px var(--display,var(--font-ui))}.lp-pathc .lp-link{display:inline-flex;align-items:center;gap:4px;font-weight:800}
-.lp-pathc .pr{margin-top:10px}.lp-pace{font:800 14px var(--font-ui);border-radius:99px;padding:5px 11px;background:#FFF3CF;color:#7A5300}.lp-pace.ok{background:#E3F4EA;color:#1F6B3A}
+.lp-edit{margin-left:10px;letter-spacing:0;font-size:16px;min-height:44px;vertical-align:3px}
+.lp-mine .pr{display:flex;align-items:center;gap:10px}.lp-pace{font:800 14px var(--font-ui);border-radius:99px;padding:5px 11px;background:#FFF3CF;color:#7A5300}.lp-pace.ok{background:#E3F4EA;color:#1F6B3A}
 .lp-pd{font:700 14px var(--font-ui);color:var(--muted);margin:2px 0 0}
-.lp-wk{margin-top:14px;border-top:1px solid #EEF1F5;padding-top:12px;font:800 14px var(--font-ui)}.lp-wk .r{display:flex;justify-content:space-between}
+.lp-mine .lp-pd{margin:0}
+.lp-wk{flex:1 1 240px;font:800 14px var(--font-ui)}.lp-wk .r{display:flex;justify-content:space-between}
 .lp-wk .bar{height:9px;border-radius:99px;background:#EEF1F5;margin-top:8px;overflow:hidden}.lp-wk .bar i{display:block;height:100%;background:var(--gold,#F5C842)}
-.lp-uh .c .mb{display:block;height:8px;border-radius:99px;background:#EEF1F5;overflow:hidden;margin-top:6px;min-width:110px}.lp-uh .c .mb i{display:block;height:100%;background:#2E8B57;border-radius:99px}
 .lp-s .dot{transition:transform .12s ease,box-shadow .12s ease}
 .lp-s:hover .dot{transform:translateY(-2px)}.lp-s:active .dot,.lp-s.go .dot{transform:translateY(4px) scale(.96)}
 .lp-s.nq .dot{background:#7C8796;border-color:#7C8796;color:#fff}
@@ -271,11 +261,10 @@ body[data-course="biochemistry"]{--lp-ac:#3D3F47;--lp-ct:#EEEFF2;--lp-bg:#33353D
 .lp-pop .m{font:700 14px/1.4 var(--font-ui);color:var(--muted);margin:0 0 12px}.lp-pop .lp-btn{display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box}
 @media (max-width:559px){.lp-wkline span{left:auto;right:8px;transform:none}}
 @media (prefers-reduced-motion:reduce){.lp-s .dot{transition:none}.lp-s:hover .dot,.lp-s:active .dot,.lp-s.go .dot{transform:none}}
-@media (max-width:559px){.lp-uh small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lp-uh .c .mb{min-width:70px}}
 /* The phone's sticky Continue shows only while the Up next card is off screen (one place at a time, owner 2026-12-08). */
 .r3-home .sticky-cta.lp-hide{transform:translateY(140%);opacity:0;pointer-events:none}
 .r3-home .sticky-cta{transition:transform .2s ease,opacity .2s ease}
 /* Color key above the path (owner 2026-12-11: show how well each stop is going). */
-.lp-key{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 12px;font:800 12px var(--font-ui);color:var(--muted)}.lp-phead .lp-key{margin:10px 0 0}
+.lp-key{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 12px;font:800 12px var(--font-ui);color:var(--muted)}
 .lp-key span{display:inline-flex;align-items:center;gap:6px}.lp-key i{width:16px;height:16px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff}
 .lp-s.hm .dot{box-shadow:0 4px 10px rgba(11,26,51,.10)}
