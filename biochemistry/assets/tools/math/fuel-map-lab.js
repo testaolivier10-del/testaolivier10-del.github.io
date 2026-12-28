@@ -378,14 +378,14 @@
       todo: 'Read the readings and pick the state.', rows: rows, state: st, practice: '5', level: 'analyze', diff: 2, topic: 'fed-fasted-states',
       options: opts(r, STATES.map(function(x){ return { key: x.id, t: x.label }; })), answer: s.id,
       hints: ['Start with the two that move most: ketone bodies and free fatty acids. Both climb the longer the fast lasts.',
-        q.lactate > 10 ? 'Lactate pouring out of muscle means glycolysis is outrunning the mitochondria, which happens at full power.' : 'Liver glycogen lasts about a day, so an empty store means more than a day has passed.'],
+        q.lactate > 10 ? 'Lactate pouring out of muscle means glycolysis is outrunning the mitochondria, which happens at full power.' : 'Liver glycogen carries most of the blood\u2019s glucose through the first day and is about a third full at the end of it, so a store well under half says more than a day has passed.'],
       solution: stateWhy(s, q) };
   }
   function stateWhy(s, q){
     var out = ['The readings fit ' + s.say + '.'];
     if(s.id === 'meal') out.push('Blood glucose is up at ' + mM(q.bg) + ', insulin is high, fatty acids are low and no ketone bodies have been made. Every tissue is storing.');
     else if(s.id === 'night') out.push('Glucose is back to ' + mM(q.bg) + ' with liver glycogen half gone, fatty acids are rising, and ketone bodies are still near nothing: it takes days for them to rise.');
-    else if(s.id === 'day3') out.push('Liver glycogen is gone, so all of the glucose is made new. β-Hydroxybutyrate is ' + mM(q.bhb) + ' and the brain has started on it.');
+    else if(s.id === 'day3') out.push('Only ' + M.fixed(q.liverGly, 0) + ' g of liver glycogen are left and it is giving out almost nothing, so nearly all of the glucose is made new. β-Hydroxybutyrate is ' + mM(q.bhb) + ' and the brain has started on it.');
     else if(s.id === 'week3') out.push('Ketone bodies are at ' + mM(q.bhb) + ' and give the brain ' + Math.round(q.kb * 100) + '% of its energy, which is what spares protein.');
     else if(s.id === 'sprint') out.push('Lactate is pouring out of muscle: at full power glycolysis makes pyruvate faster than the mitochondria can burn it. Fatty acids are no help in seconds.');
     else out.push('Fatty acids are high and muscle is taking blood glucose as well as its own glycogen, which is what a long run runs on.');
@@ -582,7 +582,7 @@
       why: 'It takes days. The liver only turns fatty acids into ketone bodies once insulin is low and fat is pouring out, and the level has to climb before the brain takes much of it.',
       ok: function(q){ return q.kb >= 0.5; } },
     { id: 'nostore', text: 'Empty the liver\u2019s glycogen while the body is resting.',
-      why: 'Liver glycogen lasts about a day. Leave the meal far enough behind and phosphorylase empties it.',
+      why: 'The store carries the first day and is about a third full at the end of it; the last grams go over the days after that. So leave the meal well behind \u2014 days, not one \u2014 and phosphorylase runs it down to nothing.',
       ok: function(q){ return q.liverGly < 5 && q.work === 'rest'; } },
     { id: 'fullstore', text: 'Keep the liver\u2019s glycogen almost full a day after the last meal.',
       why: 'Either the liver is not told to break it down, or the enzyme that breaks it down is out. Both leave the glycogen where it is.',

@@ -251,8 +251,9 @@ numbers are in the question". The organs, the blood and the names stay, so there
 that the tool's own production-weighted averages over 0–22, 22–36 and 36–54 h come out at **64.4 / 81.8 / 96.0%**
 against his 64 / 82 / 96. The validator and the test check those three averages, not point values. What it does to the
 store, which the reviewer rightly asked for: the liver now holds **33 g at 24 h, 19 g at 36 h, 13 g at 54 h, 9 g at
-72 h** and under a gram within a week, instead of being empty at 28.6 h; 72% of all the glycogen it ever gives out is
-given out in the first day (checked in the validator). The brief and "?" now say what "about a day" means under this
+72 h** and under a gram within a week, instead of being empty at 28.6 h; 62% of all the glycogen it ever gives out is
+given out in the first day (the validator asks only for more than 60%; the brief first said 72%, corrected by the
+reviewer). The brief and "?" now say what "about a day" means under this
 fit, as above, rather than presenting an empty store at 28.6 h as an independent result. The last grams drain with a
 30 h time constant after 60 h, because a share alone would freeze the store at a few grams; Rothman's own 68 h
 measurement is the reason the tail is there at all.

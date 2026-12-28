@@ -256,7 +256,7 @@
     var grew = ' It grew ' + n + ' colonies, and the result was reported as ' + sci(reported) + ' CFU per mL. What was really in the sample?';
     q.text = ({
       tenth: 'One transfer in this series was 0.1 mL into 9 mL instead of 1 mL into 9 mL. The plate marked ' + dilT(k) + ' was spread with ' + vol(mL) + ' from a tube after that step.' + grew,
-      bigTube: 'One step of this series went into a 99 mL bottle, and the tube was still labelled as a 1 in 10 step. The plate marked ' + dilT(k) + ' was spread with ' + vol(mL) + ' from a tube after that step.' + grew,
+      bigTube: 'One step of this series went into a 99 mL bottle, and the tube was still labeled as a 1 in 10 step. The plate marked ' + dilT(k) + ' was spread with ' + vol(mL) + ' from a tube after that step.' + grew,
       whole: 'A whole 1 mL was spread on the plate marked ' + dilT(k) + ', but the answer was worked out as if 0.1 mL had gone on.' + grew,
       skip: 'A tube was skipped and the labels were kept, so the plate marked ' + dilT(k) + ' really came from the tube before it. It was spread with ' + vol(mL) + '.' + grew
     })[id];

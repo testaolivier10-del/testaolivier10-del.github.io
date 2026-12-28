@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Outbreak Lab: R and herd immunity — Microbiology | LevlPrep</title>
+<meta name="description" content="Watch an outbreak spread person to person in a town of 100, change R0, vaccination and isolation, run it 200 times and practice attack rates and herd immunity.">
+<link rel="canonical" href="https://levlprep.com/microbiology/tools/outbreak-lab.html">
+<meta property="og:title" content="Outbreak Lab: R and herd immunity — Microbiology | LevlPrep">
+<meta property="og:description" content="Watch an outbreak spread person to person in a town of 100, change R0, vaccination and isolation, run it 200 times and practice attack rates and herd immunity.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://levlprep.com/microbiology/tools/outbreak-lab.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/microbiology/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/mbi.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://levlprep.com/microbiology/tools/outbreak-lab.html#tool",
+      "name": "Outbreak Lab",
+      "url": "https://levlprep.com/microbiology/tools/outbreak-lab.html",
+      "description": "Watch an outbreak spread person to person in a town of 100, change R0, vaccination and isolation, run it 200 times and practice attack rates and herd immunity.",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any",
+      "isAccessibleForFree": false,
+      "hasPart": {
+        "@type": "WebPageElement",
+        "isAccessibleForFree": false,
+        "cssSelector": ".mbi-app-mount"
+      },
+      "isPartOf": {
+        "@id": "https://levlprep.com/microbiology/#course"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Microbiology",
+          "item": "https://levlprep.com/microbiology/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Tools",
+          "item": "https://levlprep.com/microbiology/tools.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Outbreak Lab",
+          "item": "https://levlprep.com/microbiology/tools/outbreak-lab.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="mbi" data-app="tool-outbreak-lab">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<!-- r3-toolband:start -->
+
+<!-- r3-toolband:end -->
+<main id="main" class="xshell mbi-app">
+  <nav class="mbi-crumb mbi-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Microbiology</a> <span aria-hidden="true">&rsaquo;</span> <a href="../tools.html">Tools</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Outbreak Lab</span></nav>
+  <header class="hero mbi-hero"><div class="eyebrow">Microbiology trainer</div><h1>Outbreak Lab</h1><p class="lede">Follow an infection through a town of 100 people, then find what stops it.</p></header>
+  <div id="app" class="mbi-app-mount" data-slug="outbreak-lab" data-src="../assets/tool-data/outbreak-lab.json" data-premium="tools" data-studio="1"><noscript><p>This tool needs JavaScript. Every notes page works without it.</p></noscript><details class="tool-about"><summary>About this tool</summary><p>A town of 100 people and one visitor who brings an infection. Go round by round, see whom each case meets, and find out how many people have to be protected before an outbreak stops growing.</p><h2 class="tool-about-h">How the tool decides</h2><p><b>One round.</b> Every case meets each other person closely enough to pass it on with the same small chance, so that it meets R<sub>0</sub> people on average. Then it recovers and is immune. This is a classic chain model, called Reed-Frost.</p><p><b>Luck.</b> Every outbreak is drawn at random. “200 outbreaks” repeats the same setting 200 times.</p><p><b>R now.</b> It is R<sub>0</sub> times the share of people who can still catch it, times the share of meetings that isolation does not stop.</p><p class="tool-about-n">Notes for this topic: <a href="../notes/epidemiology-measures.html">Incidence, prevalence and outbreaks</a></p></details></div>
+</main>
+<footer class="mbi-foot xshell">
+  <p class="mbi-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="mbi-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="microbiology" data-report-question="tool:outbreak-lab">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<link rel="stylesheet" href="../assets/tools/mbi-tools.css">
+<link rel="stylesheet" href="../assets/tools/outbreak-lab.css">
+<link rel="stylesheet" href="../../assets/course/tool-studio.css">
+<link rel="stylesheet" href="../../assets/course/tool-kit2.css">
+<link rel="stylesheet" href="../../assets/course/scene-fx.css">
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/tool-studio.js" defer></script>
+<script src="../../assets/course/tool-kit2.js" defer></script>
+<script src="../../assets/course/scene-fx.js" defer></script>
+<script src="../../assets/premium.js" defer></script>
+<script>window.MbiSection = 'tools'; window.MbiBase = '../';</script>
+<script src="../assets/mbi-curriculum.js" defer></script>
+<script src="../assets/mbi-core.js" defer></script>
+<script src="../assets/mbi-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/mbi-expr.js" defer></script>
+<script src="../assets/mbi-math.js" defer></script>
+<script src="../assets/mbi-calc.js" defer></script>
+<script src="../assets/mbi-grade.js" defer></script>
+<script src="../assets/mbi-questions.js" defer></script>
+<script src="../assets/tools/mbi-tool-math.js" defer></script>
+<script src="../assets/tools/math/outbreak-lab.js" defer></script>
+<script src="../assets/tools/mbi-tools.js" defer></script>
+<script src="../assets/tools/mbi-plot.js" defer></script>
+<script src="../assets/tools/outbreak-lab.js" defer></script>
+</body>
+</html>
