@@ -1,0 +1,72 @@
+{
+ "topic": "standard-potentials",
+ "hook": "Aluminum foil, a gold ring and a lithium battery all sit on the same ladder. Once you know how high each half-reaction stands, you can predict the voltage of any pair without building it.",
+ "prereq": [
+  {
+   "q": "In a galvanic cell, where does reduction happen?",
+   "options": [
+    "At the cathode",
+    "At the anode",
+    "In the salt bridge"
+   ],
+   "correct": 0,
+   "why": "Electrons arrive there and are taken up.",
+   "review": "galvanic-cells"
+  },
+  {
+   "q": "Which metal gives electrons more easily, zinc or silver?",
+   "options": [
+    "Zinc",
+    "Silver",
+    "They are the same"
+   ],
+   "correct": 0,
+   "why": "Zinc is higher in the activity series.",
+   "review": "oxidation-numbers-redox"
+  }
+ ],
+ "figure": {
+  "figure": "standard-potentials-ladder",
+  "caption": "The voltage of a cell is the height between two rungs."
+ },
+ "chain": [
+  {
+   "cause": "Each half-reaction pulls on electrons with its own strength",
+   "effect": "each has its own <i>E</i>°"
+  },
+  {
+   "cause": "Two half-cells are joined",
+   "effect": "the one with the higher <i>E</i>° is reduced"
+  },
+  {
+   "cause": "The other is forced to run as an oxidation",
+   "effect": "it is the anode"
+  },
+  {
+   "cause": "Take the difference: cathode minus anode",
+   "effect": "you have the voltage"
+  }
+ ],
+ "ideas": [
+  "<i>E</i>°<sub>cell</sub> = <i>E</i>°(cathode) − <i>E</i>°(anode), both from the table as reductions.",
+  "Higher <i>E</i>°: stronger oxidizing agent on the left of the arrow.",
+  "Lower <i>E</i>°: stronger reducing agent on the right of the arrow.",
+  "Positive <i>E</i>°<sub>cell</sub>: the reaction can go as written.",
+  "Never multiply <i>E</i>° by a coefficient."
+ ],
+ "misconception": {
+  "wrong": "You double <i>E</i>° when you double a half-reaction.",
+  "right": "A volt is a joule for each coulomb. Twice the reaction gives twice the energy and twice the charge, so the volts stay the same."
+ },
+ "check": [
+  "gch-standard-potentials-1",
+  "gch-standard-potentials-2",
+  "gch-standard-potentials-4",
+  "gch-standard-potentials-5",
+  "gch-standard-potentials-8",
+  "gch-standard-potentials-9",
+  "gch-standard-potentials-12",
+  "gch-standard-potentials-15"
+ ],
+ "summary": "Each half-reaction has a standard reduction potential, measured against hydrogen at 0 V. The higher one is the cathode, and the voltage of the cell is cathode minus anode."
+}

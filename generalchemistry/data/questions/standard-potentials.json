@@ -1,0 +1,670 @@
+{
+ "stimuli": {
+  "standard-potentials-s1": {
+   "kind": "quantitative",
+   "title": "Five half-reactions",
+   "text": "All values are for 25 °C and 1 M solutions.",
+   "source": "Standard reduction potentials at 25 °C (CRC Handbook), rounded",
+   "table": {
+    "caption": "Standard reduction potentials",
+    "cols": [
+     "Half-reaction",
+     "<i>E</i>° (V)"
+    ],
+    "rows": [
+     [
+      "Br<sub>2</sub> + 2e<sup>−</sup> → 2Br<sup>−</sup>",
+      "+1.07"
+     ],
+     [
+      "Cu<sup>2+</sup> + 2e<sup>−</sup> → Cu",
+      "+0.34"
+     ],
+     [
+      "Sn<sup>2+</sup> + 2e<sup>−</sup> → Sn",
+      "−0.14"
+     ],
+     [
+      "Cd<sup>2+</sup> + 2e<sup>−</sup> → Cd",
+      "−0.40"
+     ],
+     [
+      "Mn<sup>2+</sup> + 2e<sup>−</sup> → Mn",
+      "−1.19"
+     ]
+    ]
+   }
+  },
+  "standard-potentials-s2": {
+   "kind": "quantitative",
+   "title": "Finding values that are not in your table",
+   "text": "Each metal is paired with a silver half-cell (Ag<sup>+</sup> + e<sup>−</sup> → Ag, <i>E</i>° = +0.80 V). All solutions are 1 M.",
+   "invented": true,
+   "table": {
+    "caption": "Three measured cells (invented data for practice)",
+    "cols": [
+     "Metal",
+     "Voltage",
+     "What happens to the silver strip"
+    ],
+    "rows": [
+     [
+      "Indium, In<sup>3+</sup>/In",
+      "1.14 V",
+      "Gains mass"
+     ],
+     [
+      "Gallium, Ga<sup>3+</sup>/Ga",
+      "1.35 V",
+      "Gains mass"
+     ],
+     [
+      "Palladium, Pd<sup>2+</sup>/Pd",
+      "0.15 V",
+      "Loses mass"
+     ]
+    ]
+   }
+  },
+  "standard-potentials-s3": {
+   "kind": "quantitative",
+   "title": "Who can take electrons from whom?",
+   "text": "Look at which substances could react when they are mixed at 1 M in water.",
+   "source": "Standard reduction potentials at 25 °C (CRC Handbook), rounded",
+   "table": {
+    "caption": "Some oxidizing agents",
+    "cols": [
+     "Half-reaction",
+     "<i>E</i>° (V)"
+    ],
+    "rows": [
+     [
+      "MnO<sub>4</sub><sup>−</sup> + 8H<sup>+</sup> + 5e<sup>−</sup> → Mn<sup>2+</sup> + 4H<sub>2</sub>O",
+      "+1.51"
+     ],
+     [
+      "Cl<sub>2</sub> + 2e<sup>−</sup> → 2Cl<sup>−</sup>",
+      "+1.36"
+     ],
+     [
+      "O<sub>2</sub> + 4H<sup>+</sup> + 4e<sup>−</sup> → 2H<sub>2</sub>O",
+      "+1.23"
+     ],
+     [
+      "Br<sub>2</sub> + 2e<sup>−</sup> → 2Br<sup>−</sup>",
+      "+1.07"
+     ],
+     [
+      "Fe<sup>3+</sup> + e<sup>−</sup> → Fe<sup>2+</sup>",
+      "+0.77"
+     ],
+     [
+      "I<sub>2</sub> + 2e<sup>−</sup> → 2I<sup>−</sup>",
+      "+0.54"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-standard-potentials-1",
+   "unit": "electrochemistry",
+   "topic": "standard-potentials",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which is the strongest reducing agent in the table?",
+   "stimulus": "standard-potentials-s1",
+   "options": [
+    "Mn<sup>2+</sup>",
+    "Br<sub>2</sub>",
+    "Br<sup>−</sup>",
+    "Mn"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Reducing agents are on the right of the arrow. The best one is at the bottom of the table.",
+    "options": [
+     "Mn<sup>2+</sup> is on the side that takes electrons, and it does so poorly. Its atom is the good giver.",
+     "It has the highest <i>E</i>°, so it is the strongest oxidizing agent.",
+     "It can give electrons, but Br<sub>2</sub> holds them harder than any other substance here.",
+     "Right: its half-reaction has the lowest <i>E</i>°, so the reverse, giving electrons, is easiest."
+    ]
+   }
+  },
+  {
+   "id": "gch-standard-potentials-2",
+   "unit": "electrochemistry",
+   "topic": "standard-potentials",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is <i>E</i>°<sub>cell</sub>, in volts, for the cell made from the tin and cadmium half-cells?",
+   "stimulus": "standard-potentials-s1",
+   "why": {
+    "correct": "Tin has the higher value, so it is the cathode. $E°_{\\text{cell}} = -0.14 - (-0.40) = +0.26\\ \\text{V}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      -0.14,
+      -0.4
+     ]
+    },
+    "prob": false,
+    "unit": "V",
+    "tol": 0.012,
+    "mistakes": [
+     {
+      "value": -0.54,
+      "why": "Subtract the anode value. Taking away −0.40 means adding 0.40."
+     },
+     {
+      "value": -0.26,
+      "why": "A galvanic cell has a positive voltage. The higher value is the cathode: tin."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-standard-potentials-3",
+   "unit": "electrochemistry",
+   "topic": "standard-potentials",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is <i>E</i>°<sub>cell</sub>, in volts, for Cd(s) + Br<sub>2</sub>(l) → Cd<sup>2+</sup>(aq) + 2Br<sup>−</sup>(aq)?",
+   "stimulus": "standard-potentials-s1",
+   "why": {
+    "correct": "Bromine is reduced and cadmium is oxidized: $1.07 - (-0.40) = 1.47\\ \\text{V}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1.07,
+      -0.4
+     ]
+    },
+    "prob": false,
+    "unit": "V",
+    "tol": 0.012,
+    "mistakes": [
+     {
+      "value": 0.67,
+      "why": "Two minus signs: $1.07 - (-0.40)$ is a sum."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-standard-potentials-4",
+   "unit": "electrochemistry",
+   "topic": "standard-potentials",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of these metals should dissolve in 1 M H<sup>+</sup> and give off H<sub>2</sub>? Select all that apply.",
+   "stimulus": "standard-potentials-s1",
+   "options": [
+    "Sn",
+    "Ag, with <i>E</i>° of +0.80 V",
+    "Au, with <i>E</i>° of +1.50 V",
+    "Cd",
+    "Mn",
+    "Cu"
+   ],
+   "correct": [
+    0,
+    3,
+    4
+   ],
+   "why": {
+    "correct": "H<sup>+</sup> takes electrons from metals whose <i>E</i>° is below 0.",
+    "options": [
+     "Right: −0.14 V is below 0, the value for hydrogen.",
+     "Not right: it holds its electrons even harder than copper.",
+     "Not right: gold resists acid for the same reason.",
+     "Right: −0.40 V is below 0.",
+     "Right: −1.19 V is far below 0.",
+     "Not right: +0.34 V is above 0, so H<sup>+</sup> cannot take its electrons."
+    ]
+   }
+  },
+  {
+   "id": "gch-standard-potentials-5",
+   "unit": "electrochemistry",
+   "topic": "standard-potentials",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is <i>E</i>°, in volts, for In<sup>3+</sup> + 3e<sup>−</sup> → In?",
+   "stimulus": "standard-potentials-s2",
+   "why": {
+    "correct": "Silver gains mass, so it is the cathode. $1.14 = 0.80 - E°_{\\text{In}}$, so $E°_{\\text{In}} = -0.34\\ \\text{V}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      0.8,
+      1.14
+     ]
+    },
+    "prob": false,
+    "unit": "V",
+    "tol": 0.012,
+    "mistakes": [
+     {
+      "value": 0.34,
+      "why": "The sign: silver minus indium is 1.14, so indium must lie below 0.80 by 1.14."
+     },
+     {
+      "value": 1.94,
+      "why": "Silver is the cathode, so its value is the higher one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-standard-potentials-6",
+   "unit": "electrochemistry",
+   "topic": "standard-potentials",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is <i>E</i>°, in volts, for Pd<sup>2+</sup> + 2e<sup>−</sup> → Pd?",
+   "stimulus": "standard-potentials-s2",
+   "why": {
+    "correct": "Silver loses mass, so it is the anode here. $0.15 = E°_{\\text{Pd}} - 0.80$, so $E°_{\\text{Pd}} = +0.95\\ \\text{V}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      0.8,
+      0.15
+     ]
+    },
+    "prob": false,
+    "unit": "V",
+    "tol": 0.012,
+    "mistakes": [
+     {
+      "value": 0.65,
+      "why": "Silver loses mass, so silver is oxidized. Palladium has the higher value."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-standard-potentials-7",
+   "unit": "electrochemistry",
+   "topic": "standard-potentials",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What voltage, in V, would a cell of gallium and indium give at standard conditions?",
+   "stimulus": "standard-potentials-s2",
+   "why": {
+    "correct": "$E°_{\\text{Ga}} = 0.80 - 1.35 = -0.55\\ \\text{V}$. Indium is the cathode: $-0.34 - (-0.55) = 0.21\\ \\text{V}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1.35,
+      1.14
+     ]
+    },
+    "prob": false,
+    "unit": "V",
+    "tol": 0.012,
+    "mistakes": [
+     {
+      "value": 2.49,
+      "why": "Both metals were measured against silver on the same side, so their voltages subtract."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        3,
+        0.21
+       ]
+      },
+      "why": "Potentials are not multiplied by the number of electrons."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-standard-potentials-8",
+   "unit": "electrochemistry",
+   "topic": "standard-potentials",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The silver half-reaction is taken three times to match the electrons of indium. Why is its potential not tripled?",
+   "stimulus": "standard-potentials-s2",
+   "options": [
+    "The silver strip had the same mass in all three cells",
+    "A volt is energy for each unit of charge, and both triple",
+    "The potential of silver is too small for it to matter",
+    "Tripling applies to the anode, and silver is the cathode"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Like density, potential does not depend on the amount.",
+    "options": [
+     "The mass of the strip has nothing to do with it.",
+     "Right: three times the energy for three times the charge is the same ratio.",
+     "0.80 V is larger than most. The reason is what a volt measures.",
+     "Neither half is multiplied."
+    ]
+   }
+  },
+  {
+   "id": "gch-standard-potentials-9",
+   "unit": "electrochemistry",
+   "topic": "standard-potentials",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which ion can Fe<sup>3+</sup> oxidize?",
+   "stimulus": "standard-potentials-s3",
+   "options": [
+    "Br<sup>−</sup>",
+    "I<sup>−</sup>",
+    "Cl<sup>−</sup>",
+    "Mn<sup>2+</sup>"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "An oxidizing agent on the left can take electrons from anything on the right that is lower in the table.",
+    "options": [
+     "0.77 − 1.07 = −0.30 V, so it does not go.",
+     "Right: 0.77 − 0.54 = +0.23 V.",
+     "0.77 − 1.36 = −0.59 V, so it does not go.",
+     "0.77 − 1.51 = −0.74 V, so it does not go."
+    ]
+   }
+  },
+  {
+   "id": "gch-standard-potentials-10",
+   "unit": "electrochemistry",
+   "topic": "standard-potentials",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is <i>E</i>°<sub>cell</sub>, in volts, when acidic permanganate oxidizes Cl<sup>−</sup> to Cl<sub>2</sub>?",
+   "stimulus": "standard-potentials-s3",
+   "why": {
+    "correct": "$1.51 - 1.36 = +0.15\\ \\text{V}$. It is positive, so the reaction can go. This is one reason why permanganate titrations are done in sulfuric acid and not in hydrochloric acid."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1.51,
+      1.36
+     ]
+    },
+    "prob": false,
+    "unit": "V",
+    "tol": 0.012,
+    "mistakes": [
+     {
+      "value": 2.87,
+      "why": "One of the two runs as an oxidation, so subtract its value."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-standard-potentials-11",
+   "unit": "electrochemistry",
+   "topic": "standard-potentials",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "By its potential, chlorine could oxidize water to O<sub>2</sub>, yet chlorine water keeps for days in the dark. What explains this?",
+   "stimulus": "standard-potentials-s3",
+   "options": [
+    "The value for chlorine is likely to be wrong",
+    "Water has no electrons that it can give",
+    "The cell potential for this reaction is negative",
+    "The reaction is allowed but slow"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A positive voltage means a push toward products. The activation energy decides the speed.",
+    "options": [
+     "1.36 V is well measured.",
+     "The table shows it: O<sub>2</sub>, H<sup>+</sup> and electrons make water, and the reverse gives electrons.",
+     "1.36 − 1.23 = +0.13 V.",
+     "Right: <i>E</i>° says whether a reaction can go, not how fast."
+    ]
+   }
+  },
+  {
+   "id": "gch-standard-potentials-12",
+   "unit": "electrochemistry",
+   "topic": "standard-potentials",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the standard reduction potential of 2H<sup>+</sup> + 2e<sup>−</sup> → H<sub>2</sub>?",
+   "options": [
+    "Exactly 1 V, since the acid is 1 M",
+    "Exactly 0 V, by agreement",
+    "A small positive value that was measured with a meter",
+    "It depends on which half-cell is on the other side"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It works like sea level for heights.",
+    "options": [
+     "The 1 refers to the concentration. The potential was set to 0.",
+     "Right: only differences can be measured, so one half-cell was chosen as zero.",
+     "A meter needs two half-cells. This one is the reference.",
+     "The other half-cell has its own value."
+    ]
+   }
+  },
+  {
+   "id": "gch-standard-potentials-13",
+   "unit": "electrochemistry",
+   "topic": "standard-potentials",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Mix Zn, Zn<sup>2+</sup>, Cr and Cr<sup>3+</sup>, all at standard conditions. <i>E</i>° is −0.76 V for zinc and −0.74 V for chromium. Which reaction is favored?",
+   "options": [
+    "2Cr + 3Zn<sup>2+</sup> → 2Cr<sup>3+</sup> + 3Zn",
+    "3Zn + 2Cr<sup>3+</sup> → 3Zn<sup>2+</sup> + 2Cr",
+    "Zn + Cr → Zn<sup>2+</sup> + Cr<sup>3+</sup> + 5e<sup>−</sup>",
+    "Zn + Cr<sup>3+</sup> → Zn<sup>2+</sup> + Cr"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The higher value, −0.74 V, is the reduction. Then balance the electrons: 6.",
+    "options": [
+     "That gives −0.02 V.",
+     "Right: −0.74 − (−0.76) = +0.02 V.",
+     "Both metals would lose electrons, and no one would take them.",
+     "The right direction, but the charge is 3+ on the left and 2+ on the right."
+    ]
+   }
+  },
+  {
+   "id": "gch-standard-potentials-14",
+   "unit": "electrochemistry",
+   "topic": "standard-potentials",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A cell has a magnesium anode (<i>E</i>° = −2.37 V) and a gold cathode (Au<sup>3+</sup>/Au, <i>E</i>° = +1.50 V). Write the setup for <i>E</i>°<sub>cell</sub>, then give the number in volts.",
+   "why": {
+    "correct": "$1.50 - (-2.37) = 3.87\\ \\text{V}$. No coefficient enters."
+   },
+   "setup": {
+    "answer": "1.50 - (-2.37)",
+    "mistakes": [
+     {
+      "expr": "1.50 + (-2.37)",
+      "why": "Subtract the reduction potential of the anode. Its minus sign then turns into a plus."
+     },
+     {
+      "expr": "2 * 1.50 - 3 * (-2.37)",
+      "why": "Do not multiply potentials by the coefficients."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       1.5,
+       -2.37
+      ]
+     },
+     "prob": false,
+     "unit": "V",
+     "tol": 0.012
+    }
+   }
+  },
+  {
+   "id": "gch-standard-potentials-15",
+   "unit": "electrochemistry",
+   "topic": "standard-potentials",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which conditions belong to a standard cell potential? Select all that apply.",
+   "options": [
+    "Equal numbers of electrons in the two written half-reactions",
+    "Gases at 1 atm",
+    "Dissolved ions at 1 M",
+    "Both electrodes of equal mass",
+    "A current of 1 ampere"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "The usual temperature is 25 °C.",
+    "options": [
+     "Not right: they are matched for the equation, but the potentials do not depend on it.",
+     "Right: that is the standard state of a gas (1 bar in newer tables).",
+     "Right: that is the standard state of a solution.",
+     "Not right: the mass of a solid does not change the voltage.",
+     "Not right: the voltage is measured with almost no current."
+    ]
+   }
+  },
+  {
+   "id": "gch-standard-potentials-16",
+   "unit": "electrochemistry",
+   "topic": "standard-potentials",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Hydrogen peroxide appears twice in the table: H<sub>2</sub>O<sub>2</sub> + 2H<sup>+</sup> + 2e<sup>−</sup> → 2H<sub>2</sub>O, +1.78 V, and O<sub>2</sub> + 2H<sup>+</sup> + 2e<sup>−</sup> → H<sub>2</sub>O<sub>2</sub>, +0.70 V. What is <i>E</i>°<sub>cell</sub>, in volts, for 2H<sub>2</sub>O<sub>2</sub> → 2H<sub>2</sub>O + O<sub>2</sub>?",
+   "why": {
+    "correct": "One H<sub>2</sub>O<sub>2</sub> is reduced to water (+1.78 V). Another is oxidized to O<sub>2</sub>, the reverse of the second line. $1.78 - 0.70 = +1.08\\ \\text{V}$. So peroxide can react with itself, and a bottle of it slowly goes flat."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1.78,
+      0.7
+     ]
+    },
+    "prob": false,
+    "unit": "V",
+    "tol": 0.012,
+    "mistakes": [
+     {
+      "value": 2.48,
+      "why": "The second half-reaction runs backward here, so its value is subtracted."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-standard-potentials-17",
+   "unit": "electrochemistry",
+   "topic": "standard-potentials",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Compare lithium (<i>E</i>° = −3.04 V) with fluorine (<i>E</i>° = +2.87 V). Complete the statement.",
+   "why": {
+    "correct": "The two ends of the table make the largest voltage."
+   },
+   "specific": {
+    "frame": "Lithium metal is a very strong ___ agent, and F<sub>2</sub> is a very strong ___ agent. A cell made of the two would give ___ V.",
+    "slots": {
+     "a": {
+      "label": "Li metal is",
+      "options": [
+       "reducing",
+       "oxidizing"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Li<sup>+</sup> hardly takes electrons, so Li gives them away easily."
+      }
+     },
+     "b": {
+      "label": "F<sub>2</sub> is",
+      "options": [
+       "oxidizing",
+       "reducing"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A high <i>E</i>° means that F<sub>2</sub> takes electrons strongly."
+      }
+     },
+     "c": {
+      "label": "Voltage",
+      "options": [
+       "5.91",
+       "0.17",
+       "−5.91"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Subtract the lower value: 2.87 − (−3.04).",
+       "2": "The reaction that runs has a positive voltage."
+      }
+     }
+    },
+    "model": "Lithium metal is a very strong reducing agent, and F<sub>2</sub> is a very strong oxidizing agent. A cell made of the two would give 5.91 V."
+   }
+  }
+ ]
+}
