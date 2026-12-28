@@ -1,0 +1,71 @@
+{
+ "topic": "charged-particle-circles",
+ "hook": "In the basement of a large hospital, protons race around inside a metal disk no wider than a kitchen table. In less than ten millionths of a second they circle about 150 times and leave at almost a fifth of the speed of light. One simple balance, a magnetic force and a centripetal force, tells you everything about their path.",
+ "prereq": [
+  {
+   "q": "What force keeps an object of mass <i>m</i> on a circle of radius <i>r</i> at speed <i>v</i>?",
+   "options": [
+    "$\\frac{mv^2}{r}$, toward the center",
+    "$\\frac{mv^2}{r}$, away from the center",
+    "$mvr$, along the motion"
+   ],
+   "correct": 0,
+   "why": "Any circle needs a net force toward its center.",
+   "review": "centripetal-force"
+  },
+  {
+   "q": "A proton moves right in a field that points into the page. Which way is it pushed?",
+   "options": [
+    "Toward the top of the page",
+    "Toward the bottom of the page",
+    "Into the page"
+   ],
+   "correct": 0,
+   "why": "Thumb right, fingers into the page, palm up.",
+   "review": "force-moving-charge"
+  }
+ ],
+ "figure": {
+  "figure": "charged-particle-circles-circle",
+  "caption": "At every point the force is at right angles to the velocity, toward the center."
+ },
+ "chain": [
+  {
+   "cause": "A charge moves across a uniform field",
+   "effect": "the magnetic force is always sideways"
+  },
+  {
+   "cause": "The sideways force has a constant size",
+   "effect": "the path is a circle at constant speed"
+  },
+  {
+   "cause": "The momentum is larger",
+   "effect": "the circle is wider: <i>r</i> = <i>mv</i>/(|<i>q</i>|<i>B</i>)"
+  },
+  {
+   "cause": "The speed doubles",
+   "effect": "the circle is twice as long, so the time for one turn stays the same"
+  }
+ ],
+ "ideas": [
+  "Set the magnetic force equal to the centripetal force: $|q|vB = \\frac{mv^2}{r}$, so $r = \\frac{mv}{|q|B}$.",
+  "Time for one circle: $T = \\frac{2\\pi m}{|q|B}$. It does not depend on the speed.",
+  "A mass spectrometer reads mass from the radius. The landing point is one <i>diameter</i> away.",
+  "A velocity at an angle to the field gives a helix."
+ ],
+ "misconception": {
+  "wrong": "The magnetic field speeds the particles up in a cyclotron.",
+  "right": "The magnetic field bends their path. The <i>electric</i> field in the gap speeds them up."
+ },
+ "check": [
+  "cph-charged-particle-circles-2",
+  "cph-charged-particle-circles-3",
+  "cph-charged-particle-circles-4",
+  "cph-charged-particle-circles-5",
+  "cph-charged-particle-circles-14",
+  "cph-charged-particle-circles-15",
+  "cph-charged-particle-circles-16",
+  "cph-charged-particle-circles-19"
+ ],
+ "summary": "A charge that moves across a uniform magnetic field goes around a circle of radius r = mv/(|q|B). Heavy or fast particles make wide circles, and strong fields make tight ones. The time for one turn does not depend on the speed. Mass spectrometers use the radius to weigh ions, and cyclotrons use the steady time to speed up protons."
+}
