@@ -1,0 +1,57 @@
+<p>Three alleles give the same prize. In each case, individuals with two copies leave 5% more offspring than individuals with none. The first goes from 0.01 to 0.50 in 115 generations. The third needs over 2,000. What differs is the heterozygote, and nothing else.</p>
+
+<h2>Put the heterozygote on a scale</h2>
+<p>Write the fitnesses for a harmful allele <i>a</i> like this:</p>
+<table class="compare">
+<thead><tr><th></th><th><i>AA</i></th><th><i>Aa</i></th><th><i>aa</i></th></tr></thead>
+<tbody>
+<tr><th>Fitness</th><td>1</td><td>$1 - hs$</td><td>$1 - s$</td></tr>
+<tr><th>Fully recessive, $h = 0$</th><td>1</td><td>1</td><td>$1 - s$</td></tr>
+<tr><th>Additive, $h = 0.5$</th><td>1</td><td>$1 - s/2$</td><td>$1 - s$</td></tr>
+<tr><th>Fully dominant, $h = 1$</th><td>1</td><td>$1 - s$</td><td>$1 - s$</td></tr>
+</tbody>
+</table>
+<p>The <b>dominance coefficient</b>, $h$, is the share of the full effect that shows with one copy. With $h = 0.5$ it is an <b>additive allele</b>, because each copy adds the same amount. For a helpful allele, use $1 + s$ and $1 + hs$ in the same way.</p>
+<p>This is dominance for <i>fitness</i>. An allele can be recessive for color and still have some effect on fitness in heterozygotes.</p>
+
+<h2>Rare alleles live in heterozygotes</h2>
+<p>At a frequency $q$, a share $q$ of the copies of an allele sit in homozygotes, and $1 - q$ in heterozygotes. At 0.01, that is 99 copies of 100 in heterozygotes. So for a rare allele the heterozygote is nearly the whole story.</p>
+<figure id="fig-three" data-fig="selection-dominance-three-curves"><figcaption>Computed for a homozygote advantage of 10%, starting at 0.02, in a population so large that chance plays no part.</figcaption></figure>
+<ul>
+<li><b>A dominant helpful allele</b> gains from the first copy on. It rises early. Near the end the old allele is rare, recessive and hidden, so the last stretch takes very long.</li>
+<li><b>A recessive helpful allele</b> gains almost nothing while it is rare. Once homozygotes are common, it races to the finish.</li>
+<li><b>An additive allele</b> is seen at both ends and covers the whole distance fastest.</li>
+</ul>
+<p>In a real, finite population, the slow start is dangerous. A rare allele that selection barely sees is likely to be lost by chance. So among helpful alleles that did spread in randomly mating species, those that show in heterozygotes should be overrepresented.</p>
+
+<h2>Removing harmful alleles</h2>
+<p>When a harmful allele is rare, the share of its copies removed each generation is about</p>
+<p>$$hs + sq$$</p>
+<p>The first part is the loss through heterozygotes. The second is the loss through homozygotes, and it shrinks as the allele gets rarer.</p>
+<div class="worked">
+<p><b>Worked problem: which allele goes faster?</b> Allele <i>x</i> is lethal in homozygotes and has no effect in heterozygotes. Allele <i>y</i> lowers fitness by 10% in homozygotes and 5% in heterozygotes. Both are at 0.02.</p>
+<p><b>1.</b> <i>x</i>: $s = 1$, $h = 0$. Loss: $0 + 1 \times 0.02 = 0.02$, or 2% of copies.</p>
+<p><b>2.</b> <i>y</i>: $s = 0.1$, $h = 0.5$. Loss: $0.05 + 0.1 \times 0.02 = 0.052$, or 5.2% of copies.</p>
+<p><b>3. Compare.</b> The mild allele goes more than twice as fast as the lethal one. At 0.002, <i>x</i> loses 0.2% and <i>y</i> still 5%.</p>
+</div>
+<p>Fully recessive alleles are probably rarer than textbooks suggest. In fruit flies, many alleles that are lethal in homozygotes cost heterozygotes a percent or two. That is hard to see in one fly and enough to rule the fate of the allele.</p>
+
+<h2>Using dominance on purpose</h2>
+<p>Some cotton and corn make a protein from <i>Bacillus thuringiensis</i> that kills caterpillars. Resistance alleles exist, and wide planting of such crops favors them strongly. How can growers slow this down?</p>
+<div class="worked">
+<p><b>Worked problem: a high dose makes resistance recessive.</b> <i>R</i> is at 0.02. Resistant <i>RR</i> caterpillars all survive, and 4% of <i>SS</i> do. Compare a low dose, where 40% of <i>RS</i> survive, with a high dose, where 4% do.</p>
+<p><b>1. Shares at birth:</b> 0.0004, 0.0392 and 0.9604.</p>
+<p><b>2. Low dose.</b> After selection: 0.0004, 0.01568 and 0.03842. Sum 0.0545. <i>R</i>: $\frac{0.0004 + 0.00784}{0.0545} = 0.151$.</p>
+<p><b>3. High dose.</b> After selection: 0.0004, 0.00157 and 0.03842. Sum 0.0404. <i>R</i>: $\frac{0.0004 + 0.00078}{0.0404} = 0.029$.</p>
+<p><b>4. Compare.</b> In one generation <i>R</i> goes to 0.15 with the low dose and to 0.03 with the high one.</p>
+</div>
+<p>The second part of the plan is a refuge, which gives the <b>refuge strategy</b> its name: a stretch of ordinary crop nearby. Many susceptible moths grow up there. The few <i>RR</i> survivors mostly meet <i>SS</i> partners, and their <i>RS</i> young die on the high-dose crop.</p>
+<p>In Arizona, refuges, together with releases of sterile moths, kept the pink bollworm susceptible for about two decades. In India, where few farmers planted refuges, resistance to the first such cotton became widespread (reviewed by Fabrick, Tabashnik and colleagues, 2015). The two places differ in other ways as well, but the outcome fits the theory.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Thinking that dominance makes an allele win.</b> The sign of the effect sets the direction. Dominance sets the pace.</li>
+<li><b>Reading $h$ as the heterozygote's fitness.</b> It is a share of the effect. Work out $1 - hs$.</li>
+<li><b>Expecting a lethal allele to vanish quickly.</b> If it is recessive, nearly all copies are out of reach.</li>
+<li><b>Ignoring a 1% cost in heterozygotes.</b> For a rare allele, that is usually the largest term.</li>
+</ul>

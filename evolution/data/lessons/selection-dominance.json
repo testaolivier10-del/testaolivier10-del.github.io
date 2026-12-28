@@ -1,0 +1,71 @@
+{
+ "topic": "selection-dominance",
+ "hook": "Cotton farmers in Arizona planted some of their fields with ordinary cotton, on purpose, for the caterpillars to eat. It looks like a waste. It was a plan built on one fact about dominance, and it kept a pest from becoming resistant for many years.",
+ "prereq": [
+  {
+   "q": "Fitness is 1, 0.8 and 0.4 for <i>CC</i>, <i>Cc</i> and <i>cc</i>. What is the selection coefficient against <i>cc</i>?",
+   "options": [
+    "0.6",
+    "0.4",
+    "0.2"
+   ],
+   "correct": 0,
+   "why": "$1 - 0.4 = 0.6$.",
+   "review": "fitness-selection-coefficients"
+  },
+  {
+   "q": "A recessive allele is at 0.01 with random mating. What share of individuals is homozygous for it?",
+   "options": [
+    "1 in 10,000",
+    "1 in 100",
+    "1 in 50"
+   ],
+   "correct": 0,
+   "why": "$0.01^2 = 0.0001$.",
+   "review": "hardy-weinberg-principle"
+  }
+ ],
+ "figure": {
+  "figure": "selection-dominance-three-curves",
+  "caption": "The homozygote gains 10% in all three cases. The heterozygote makes the difference."
+ },
+ "chain": [
+  {
+   "cause": "An allele is rare",
+   "effect": "nearly all of its copies are in heterozygotes"
+  },
+  {
+   "cause": "The heterozygote shows the effect",
+   "effect": "selection acts on it at once, for or against"
+  },
+  {
+   "cause": "The heterozygote hides the effect",
+   "effect": "selection hardly touches the allele"
+  },
+  {
+   "cause": "The allele becomes common",
+   "effect": "homozygotes are frequent, and now recessive effects count"
+  }
+ ],
+ "ideas": [
+  "Harmful allele: fitnesses 1, $1 - hs$, $1 - s$.",
+  "A dominant helpful allele rises early and finishes slowly. A recessive one starts slowly and finishes fast.",
+  "For a rare harmful allele, about $hs$ of its copies are removed each generation, plus $sq$ through homozygotes.",
+  "Even $h = 0.02$ matters more than death of the homozygotes once the allele is rare."
+ ],
+ "misconception": {
+  "wrong": "Dominant alleles win because they are dominant.",
+  "right": "Dominance decides how fast selection works, not which way. A dominant harmful allele is removed quickly."
+ },
+ "check": [
+  "evo-selection-dominance-1",
+  "evo-selection-dominance-2",
+  "evo-selection-dominance-3",
+  "evo-selection-dominance-4",
+  "evo-selection-dominance-6",
+  "evo-selection-dominance-7",
+  "evo-selection-dominance-8",
+  "evo-selection-dominance-10"
+ ],
+ "summary": "The dominance coefficient h says how much of an allele's effect shows in heterozygotes. Since rare alleles sit almost only in heterozygotes, h sets how fast they rise or fall. Recessive helpful alleles start slowly, dominant ones finish slowly, and harmful recessives linger. Planting refuges uses this to delay pest resistance."
+}

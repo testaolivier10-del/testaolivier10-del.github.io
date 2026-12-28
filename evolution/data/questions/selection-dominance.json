@@ -1,0 +1,677 @@
+{
+ "stimuli": {
+  "selection-dominance-s1": {
+   "kind": "quantitative",
+   "title": "The same advantage, three kinds of dominance",
+   "text": "A helpful allele starts at 0.01 in a very large population. Its homozygote has a fitness of 1.05, against 1 for the old homozygote. The table gives the generations needed, computed with the recursion for one gene. The three cases differ in the heterozygote.",
+   "invented": true,
+   "table": {
+    "caption": "Generations needed (computed for practice) (invented data for practice)",
+    "cols": [
+     "Fitness of the heterozygote",
+     "0.01 to 0.50",
+     "0.50 to 0.99"
+    ],
+    "rows": [
+     [
+      "1.05 (dominant)",
+      "115",
+      "2,150"
+     ],
+     [
+      "1.025 (additive)",
+      "187",
+      "190"
+     ],
+     [
+      "1.00 (recessive)",
+      "2,057",
+      "114"
+     ]
+    ]
+   }
+  },
+  "selection-dominance-s2": {
+   "kind": "quantitative",
+   "title": "Resistance in a cotton pest",
+   "text": "Some cotton makes a protein from the bacterium <i>Bacillus thuringiensis</i> that kills caterpillars. Suppose an allele <i>R</i> for resistance starts at 0.01. In plan 1 the dose is so high that heterozygotes die like the susceptible type. In plan 2 the dose is lower. All fields have the insect-killing cotton.",
+   "invented": true,
+   "table": {
+    "caption": "Survival of caterpillars (invented data for practice)",
+    "cols": [
+     "Genotype",
+     "Survival, plan 1",
+     "Survival, plan 2"
+    ],
+    "rows": [
+     [
+      "<i>RR</i>",
+      "1.00",
+      "1.00"
+     ],
+     [
+      "<i>RS</i>",
+      "0.05",
+      "0.50"
+     ],
+     [
+      "<i>SS</i>",
+      "0.05",
+      "0.05"
+     ]
+    ]
+   }
+  },
+  "selection-dominance-s3": {
+   "kind": "quantitative",
+   "title": "Losing a harmful allele",
+   "text": "Four harmful alleles are each at 0.01 in a large population. When an allele is rare, the share of its copies removed in one generation is about $hs + sq$: the loss through heterozygotes plus the loss through homozygotes.",
+   "invented": true,
+   "table": {
+    "caption": "Four harmful alleles (invented data for practice)",
+    "cols": [
+     "Allele",
+     "s",
+     "h"
+    ],
+    "rows": [
+     [
+      "1",
+      "1.0",
+      "0"
+     ],
+     [
+      "2",
+      "1.0",
+      "0.02"
+     ],
+     [
+      "3",
+      "0.4",
+      "0.5"
+     ],
+     [
+      "4",
+      "0.1",
+      "1.0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-selection-dominance-1",
+   "unit": "selection-models",
+   "topic": "selection-dominance",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Fitnesses are <i>AA</i> 1, <i>Aa</i> 0.9 and <i>aa</i> 0.6. What is the dominance coefficient, $h$, of the harmful allele?",
+   "options": [
+    "0.10, since the heterozygote loses 0.1 of its fitness",
+    "0.25, a quarter of the full effect",
+    "0.40, since <i>aa</i> loses 0.4 of its fitness",
+    "0.90, since that is the fitness of <i>Aa</i>"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Write the three fitnesses as 1, $1 - hs$ and $1 - s$.",
+    "options": [
+     "That is $hs$. Divide it by $s = 0.4$.",
+     "Right: $s = 0.4$ and the heterozygote loses 0.1, so $h = \\frac{0.1}{0.4}$.",
+     "That is $s$.",
+     "$h$ compares losses, not what is left."
+    ]
+   }
+  },
+  {
+   "id": "evo-selection-dominance-2",
+   "unit": "selection-models",
+   "topic": "selection-dominance",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the recessive allele take so long to get started?",
+   "stimulus": "selection-dominance-s1",
+   "options": [
+    "Nearly all copies are in heterozygotes, which gain nothing",
+    "A recessive allele is passed on to fewer offspring",
+    "Its homozygotes have a smaller advantage than in the other cases",
+    "The old allele mutates to stop it"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Selection can act on an allele only where it shows.",
+    "options": [
+     "Right: at 0.01, one individual in 10,000 is homozygous for it.",
+     "Each allele of a heterozygote goes to half of the young.",
+     "The homozygote has 1.05 in each case.",
+     "The table includes no mutation."
+    ]
+   }
+  },
+  {
+   "id": "evo-selection-dominance-3",
+   "unit": "selection-models",
+   "topic": "selection-dominance",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the dominant allele slow down so much after 0.50?",
+   "stimulus": "selection-dominance-s1",
+   "options": [
+    "Its advantage gets smaller as it becomes common",
+    "It has run out of individuals that carry it",
+    "The old allele hides in heterozygotes",
+    "Mutation brings the old allele back in each generation"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A dominant winner leaves a recessive loser, and recessive losers are slow to go.",
+    "options": [
+     "The fitnesses are fixed.",
+     "It is common by then.",
+     "Right: the last copies of the old allele are recessive and sit in individuals with full fitness.",
+     "No mutation is included."
+    ]
+   }
+  },
+  {
+   "id": "evo-selection-dominance-4",
+   "unit": "selection-models",
+   "topic": "selection-dominance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "For the additive allele, how many generations does the whole way from 0.01 to 0.99 take?",
+   "stimulus": "selection-dominance-s1",
+   "why": {
+    "correct": "$187 + 190 = 377$ generations. The additive allele is the fastest over the full distance."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      187,
+      190
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        115,
+        2150
+       ]
+      },
+      "why": "That is the dominant allele."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-selection-dominance-5",
+   "unit": "selection-models",
+   "topic": "selection-dominance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "Check the start of the additive case. From 0.01, what is the frequency after one generation? Fitnesses are 1.05, 1.025 and 1.",
+   "stimulus": "selection-dominance-s1",
+   "why": {
+    "correct": "Top: $0.0001 \\times 1.05 + 0.0099 \\times 1.025 = 0.0102525$. Mean fitness: 1.0005. $p' = 0.010247$, a rise of about 2.5%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "selectNext",
+     "args": [
+      0.01,
+      [
+       1.05,
+       1.025,
+       1
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 4e-05,
+    "mistakes": [
+     {
+      "value": 0.0105,
+      "why": "That uses the full 5%. Most copies are in heterozygotes, which gain 2.5%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-selection-dominance-6",
+   "unit": "selection-models",
+   "topic": "selection-dominance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In plan 2, what is the frequency of <i>R</i> after one generation?",
+   "stimulus": "selection-dominance-s2",
+   "why": {
+    "correct": "Top: $0.0001 \\times 1 + 0.0099 \\times 0.50 = 0.00505$. Mean fitness: $0.0001 + 0.0198 \\times 0.50 + 0.9801 \\times 0.05 = 0.0590$. $\\frac{0.00505}{0.0590} = 0.086$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "selectNext",
+     "args": [
+      0.01,
+      [
+       1,
+       0.5,
+       0.05
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "selectNext",
+       "args": [
+        0.01,
+        [
+         1,
+         0.05,
+         0.05
+        ]
+       ]
+      },
+      "why": "That is plan 1. In plan 2, half of the heterozygotes survive."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-selection-dominance-7",
+   "unit": "selection-models",
+   "topic": "selection-dominance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In plan 1, what is it after one generation?",
+   "stimulus": "selection-dominance-s2",
+   "why": {
+    "correct": "Top: $0.0001 + 0.0099 \\times 0.05 = 0.000595$. Mean fitness: $0.0001 + 0.9999 \\times 0.05 = 0.0501$. $\\frac{0.000595}{0.0501} = 0.0119$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "selectNext",
+     "args": [
+      0.01,
+      [
+       1,
+       0.05,
+       0.05
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.0003,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "selectNext",
+       "args": [
+        0.01,
+        [
+         1,
+         0.5,
+         0.05
+        ]
+       ]
+      },
+      "why": "That is plan 2. With the high dose, heterozygotes die like <i>SS</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-selection-dominance-8",
+   "unit": "selection-models",
+   "topic": "selection-dominance",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Growers now also plant some ordinary cotton nearby, a refuge, where all caterpillars survive. How does this slow resistance under plan 1?",
+   "stimulus": "selection-dominance-s2",
+   "options": [
+    "Caterpillars learn to feed in the refuge",
+    "The few <i>RR</i> survivors mostly mate with <i>SS</i> moths",
+    "The refuge gives <i>RR</i> caterpillars a lower fitness",
+    "The refuge stops new resistance mutations"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The plan works only while resistance is recessive. That is what the high dose is for.",
+    "options": [
+     "No learning is involved, and it would not be inherited.",
+     "Right: their young are <i>RS</i>, and the high dose kills those.",
+     "They survive there like the others.",
+     "Mutation goes on in both places."
+    ]
+   }
+  },
+  {
+   "id": "evo-selection-dominance-9",
+   "unit": "selection-models",
+   "topic": "selection-dominance",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Pink bollworm stayed susceptible for many years in Arizona, where refuges were planted. In India, where refuges were scarce, resistance became widespread. What does this comparison show?",
+   "stimulus": "selection-dominance-s2",
+   "options": [
+    "Refuges prevent resistance in any pest and any crop",
+    "Indian moths have a higher mutation rate than others",
+    "Refuges do not matter, since the pest is the same",
+    "The outcome fits the theory, though other things differed too"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Field comparisons support an idea. They seldom settle it alone.",
+    "options": [
+     "Two places and one pest cannot show that.",
+     "Nothing here measures mutation.",
+     "The outcomes differed where refuges differed.",
+     "Right: Arizona also released sterile moths, for example."
+    ]
+   }
+  },
+  {
+   "id": "evo-selection-dominance-10",
+   "unit": "selection-models",
+   "topic": "selection-dominance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "About what share of the copies of allele 3 is removed per generation?",
+   "stimulus": "selection-dominance-s3",
+   "why": {
+    "correct": "$hs = 0.5 \\times 0.4 = 0.20$ and $sq = 0.4 \\times 0.01 = 0.004$. Together 0.204."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      0.2,
+      0.004
+     ]
+    },
+    "prob": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "value": 0.004,
+      "why": "That is the part through homozygotes. The heterozygotes add far more."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-selection-dominance-11",
+   "unit": "selection-models",
+   "topic": "selection-dominance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "And of allele 1?",
+   "stimulus": "selection-dominance-s3",
+   "why": {
+    "correct": "$hs = 0$, so what is left is $sq = 1.0 \\times 0.01 = 0.01$. A lethal allele, and yet 99% of its copies get through each generation."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1,
+      0.01
+     ]
+    },
+    "prob": false,
+    "tol": 0.0005,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "It kills homozygotes, but 99 of 100 copies are in heterozygotes, which are unharmed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-selection-dominance-12",
+   "unit": "selection-models",
+   "topic": "selection-dominance",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Allele 2 is lethal in homozygotes, and heterozygotes lose just 2%. Where does selection remove most of its copies?",
+   "stimulus": "selection-dominance-s3",
+   "options": [
+    "In heterozygotes, by a factor of two",
+    "In homozygotes, since the allele is lethal there",
+    "In both to the same extent, since one gene is involved",
+    "In neither, since the allele is recessive"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "For rare alleles, a tiny effect in heterozygotes outweighs a lethal effect in homozygotes.",
+    "options": [
+     "Right: $hs = 0.02$ against $sq = 0.01$. As the allele gets rarer, the balance tips further.",
+     "Each homozygote loses two copies, but there is one in 10,000 individuals.",
+     "The two terms are 0.02 and 0.01.",
+     "It is not fully recessive, and homozygotes die as well."
+    ]
+   }
+  },
+  {
+   "id": "evo-selection-dominance-13",
+   "unit": "selection-models",
+   "topic": "selection-dominance",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A new helpful allele appears as one copy in a randomly mating species. Which kind has the best chance of spreading?",
+   "options": [
+    "A recessive one, since it is protected in heterozygotes",
+    "A dominant one, since it helps from the first copy on",
+    "Any kind, since selection sees each of the alleles in a genome",
+    "One that is lethal in homozygotes, since it stays rare"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In species that mostly self-fertilize, homozygotes form quickly, and recessive alleles do better.",
+    "options": [
+     "Protection matters for harmful alleles. A helpful one that does not show gains nothing.",
+     "Right: the first copies are in heterozygotes. An advantage there lowers the risk of early loss by chance.",
+     "Selection acts on the individual. A hidden effect is not seen.",
+     "That does not help it spread."
+    ]
+   }
+  },
+  {
+   "id": "evo-selection-dominance-14",
+   "unit": "selection-models",
+   "topic": "selection-dominance",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Bulls that carry a recessive lethal allele cannot be told apart by looks. A breeder culls each calf that is homozygous. Which statements are right for a large, randomly mating herd? Select all that apply.",
+   "options": [
+    "The allele will fall more slowly the rarer it gets",
+    "The allele will be gone after about ten generations",
+    "Culling the calves speeds up the loss of the allele",
+    "Mating the herd more at random would expose the allele"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "A DNA test finds the heterozygotes, where nearly all copies are.",
+    "options": [
+     "Right: the share of copies in homozygotes is $q$, which shrinks as the allele does.",
+     "From 0.05, it takes 20 generations just to halve.",
+     "They would die anyway, so culling removes no extra copies.",
+     "Mating between relatives would expose it, by making more homozygotes."
+    ]
+   }
+  },
+  {
+   "id": "evo-selection-dominance-15",
+   "unit": "selection-models",
+   "topic": "selection-dominance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Fitnesses are <i>LL</i> 1, <i>Ll</i> 0.97 and <i>ll</i> 0.70. What is $h$?",
+   "why": {
+    "correct": "$s = 0.30$ and the heterozygote loses 0.03. $h = \\frac{0.03}{0.30} = 0.10$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.03,
+      0.3
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.03,
+      "why": "That is $hs$. Divide by $s$."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.97,
+        0.7
+       ]
+      },
+      "why": "Compare the losses, 0.03 and 0.30, not the fitnesses."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-selection-dominance-16",
+   "unit": "selection-models",
+   "topic": "selection-dominance",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A rare allele loses 2% of its copies per generation through heterozygotes. Leave homozygotes and new mutations aside. How many generations does it take for the allele to become half as common?",
+   "why": {
+    "correct": "$0.98^t = 0.5$, so $t = \\frac{\\ln 0.5}{\\ln 0.98} = 34$ generations."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "ln",
+       "args": [
+        0.5
+       ]
+      },
+      {
+       "fn": "ln",
+       "args": [
+        0.98
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "You divided 0.5 by 0.02. Each generation removes 2% of what is left, so use logs."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-selection-dominance-17",
+   "unit": "selection-models",
+   "topic": "selection-dominance",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a large, randomly mating species, two helpful alleles each start at 0.001. One is dominant and one is recessive, and their homozygotes have the same fitness. Complete the statement.",
+   "why": {
+    "correct": "The rarer the allele, the larger the share of its copies in heterozygotes."
+   },
+   "specific": {
+    "frame": "The ___ allele becomes common first. The other one waits because its copies are mostly in ___, where its effect is ___.",
+    "slots": {
+     "a": {
+      "label": "Faster start",
+      "options": [
+       "dominant",
+       "recessive"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A recessive effect does not show until homozygotes are common."
+      }
+     },
+     "b": {
+      "label": "Where the copies are",
+      "options": [
+       "heterozygotes",
+       "homozygotes"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "At 0.001, one individual in a million is homozygous."
+      }
+     },
+     "c": {
+      "label": "Effect there",
+      "options": [
+       "hidden",
+       "reversed",
+       "doubled"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It is absent, not turned around.",
+       "2": "One copy of a recessive allele shows no effect."
+      }
+     }
+    },
+    "model": "The dominant allele becomes common first. The other one waits because its copies are mostly in heterozygotes, where its effect is hidden."
+   }
+  }
+ ]
+}
