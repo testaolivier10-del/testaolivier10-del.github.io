@@ -1,0 +1,15 @@
+{
+ "slug": "protein-sorting-lab",
+ "kind": "simulator",
+ "topic": "sorting-signals",
+ "intro": "<p>Put signals on a protein and watch where they send it. Find a hidden signal with two tests, break a part of the cell to see what goes astray, and weave a protein through a membrane.</p>",
+ "howItWorksTitle": "How the tool decides",
+ "howItWorks": "<p><b>Order.</b> The ER signal is read while the chain is being made, so it comes before all others. The other signals are read in the finished protein, each in the place where its receptor works. Without a signal that is read, a protein stays in the cytosol.</p><p><b>Membranes.</b> Each hydrophobic stretch crosses once. A signal that is cut off leaves the start inside the ER. Otherwise the side of the first stretch with more positive charges stays in the cytosol.</p>",
+ "contexts": [
+  { "id": "where", "types": ["where"], "topic": "sorting-signals" },
+  { "id": "signal", "types": ["signal"], "topic": "sorting-signals" },
+  { "id": "broken", "types": ["broken"], "topic": "er-translocation" },
+  { "id": "membrane", "types": ["membrane"], "topic": "membrane-topology" },
+  { "id": "route", "types": ["route"], "topic": "mitochondrial-import" }
+ ]
+}
