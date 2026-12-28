@@ -227,9 +227,12 @@
       gCv.innerHTML = o;
       paintRead(); paintKey(); [hT, hD, hC].forEach(function(h){ h.place(); }); if(!S.q) paintCause(); aria();
     }
+    // the label at the right edge names the line that ends there, at the height it ends: a group that is gone by
+    // the end of the graph has no line to name, so it has no label (rule 15)
     function ends(){
-      var L = [{ v: cur.S, t: 'ordinary', c: 'is-sus' }, { v: cur.E, t: st.tab === 'plasmid' ? 'has the plasmid' : 'resistant', c: 'is-res' }];
-      if(st.tab === 'plasmid' && st.donors > 0) L.push({ v: cur.O, t: 'donors', c: 'is-don' });
+      var end = st.T;
+      var L = [{ v: val(D.S, end) || 0, t: 'ordinary', c: 'is-sus' }, { v: val(D.E, end) || 0, t: st.tab === 'plasmid' ? 'has the plasmid' : 'resistant', c: 'is-res' }];
+      if(st.tab === 'plasmid' && st.donors > 0) L.push({ v: val(D.O, end) || 0, t: 'donors', c: 'is-don' });
       L = L.filter(function(e){ return e.v >= 1; }).map(function(e){ e.y = yo(e.v); return e; }).sort(function(a, b){ return a.y - b.y; });
       var i, o = '', low = G.y1 - 4;
       for(i = 0; i < L.length; i++) L[i].p = Math.max(L[i].y - 7, i ? L[i - 1].p + 16 : G.y0 + 12);
@@ -375,7 +378,10 @@
     });
 
     /* ---- the cue, the tour, "?" */
-    var cue = K.cue(layer, { key: 'mbi-res-t', text: 'Drag to let time pass', side: 'up', at: function(){ return G && D ? [xo(st.t), yo(topOf(st.t))] : [0, 0]; } });
+    /* The bubble sits above the knob ("above" is the kit's own side, with its arrow pointing down at it), so it
+       never covers the flag that dates the first resistant cell, which is this tool's most important label. */
+    var cue = K.cue(layer, { key: 'mbi-res-t', text: 'Drag to let time pass', side: 'above',
+      at: function(){ return G && D ? [xo(st.t), clamp(yo(topOf(st.t)), G.y0 + 46, G.y1)] : [0, 0]; } });
     var tour = K.tour({ key: 'mbi-res', label: 'Show me how', steps: [
       { id: 'time', text: 'Drag the point along the hours. Watch when the first resistant cell appears, and when the drug goes in.', target: function(){ return hT.knob; } },
       { id: 'drug', text: 'Drag "drug in" to any hour. Nothing before that hour moves: the drug cannot reach back and make a cell resistant.', target: function(){ return hD.knob; } },

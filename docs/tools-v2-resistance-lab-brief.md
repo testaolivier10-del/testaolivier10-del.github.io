@@ -182,13 +182,33 @@ The picture at 1440 stands beside the flagship: a lit drop of rendered rods with
    first-impression problem, not a lasting one; it needs a placement call on the shared cue, so it was not changed
    here.
 
+## Builder follow-up (2026-12-28): the reviewer's two should fixes, both done
+
+1. **The end label now names the line that reaches the right edge, at the height it ends.** `ends()` read the value at
+   the *current* time, so on first load a green "ordinary" tag floated at 10⁵ at the far right where the green line was
+   already dead. It now reads each group at the end of the graph and drops any group that is gone by then, so at every
+   size on first load the only label there is "resistant", beside the orange line that does end there (measured at
+   1440, 844 × 390 light and dark, 390 with reduced motion and 320: labels `["resistant"]`, with S = 0 and
+   E = 1.5 × 10⁹ at 24 h). On the plasmid tab all three lines reach the end and all three keep their names.
+2. **The first-visit cue no longer covers the flag.** Its `side` was `up`, which is not one of the kit's four sides
+   (`above`, `below`, `left`, `right`), so no transform applied and the bubble hung down and right from the knob,
+   straight over "first resistant cell, 1.5 h". It is now `above`, with the anchor kept at least 46 px below the top
+   of the plot so the bubble stays on the paper. Measured overlap with the flag label is 0 px² at 1440, 844 × 390
+   (light and dark), 390 with reduced motion and 320; it was the label being covered at 390 before.
+
+Nothing the reviewer changed was touched, and the stronger claim it put in ("the drug cannot reach back and make a
+cell resistant") is untouched in the cause line, in "?" and in the tour. Reran after the change: the tool's 10 node
+tests pass, `node scripts/check-microbiology-content.mjs` reports 0 failing tools, and the full browser sweep
+(1440, 1024 × 768, 768, 390, 844 × 390, 320, light and dark, reduced motion, every tab and setting, all eight
+question kinds wrong then right) found no console errors and no sideways scroll.
+
 ## Open
 - Not put beside the Water pollution flagship (its preview page is behind Premium, as the MIC Lab's reviewer found);
   compared with the two neighbouring Microbiology tools instead.
 - No real phone, no screen reader program, no students.
 - The model follows a lineage as a smooth number once it has started, so no lineage dies out by chance. Said on "?".
   Reviewed 2026-12-28 and kept: see "Pressed and found sound" above.
-- The two should fixes above.
+- The two should fixes above are done; see "Builder follow-up".
 
 ## Files
 `microbiology/assets/tools/resistance-lab.js`, `.css`, `math/resistance-lab.js` (`MbiMath.resistanceLab`),
