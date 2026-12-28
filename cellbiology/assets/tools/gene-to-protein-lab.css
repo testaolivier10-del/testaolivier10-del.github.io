@@ -30,6 +30,9 @@
 .gp-why{flex:none;min-height:43px;} .gp-why .tk2-cz{background:var(--cz);}
 .gp-why .is-d{--cz:#E3ECF4;--cz-ink:#2B4660;} .gp-why .is-r{--cz:#FCE3EE;--cz-ink:#8B1249;} .gp-why .is-p{--cz:#DDF3F2;--cz-ink:#0B4C50;} .gp-why .is-s{--cz:#E4F3E9;--cz-ink:#17603F;} .gp-why .is-x{--cz:#FBE3E0;--cz-ink:#96190F;}
 :root[data-theme="dark"] .gp-why .is-d{--cz:rgba(170,200,225,.15);--cz-ink:#C4DAEC;} :root[data-theme="dark"] .gp-why .is-r{--cz:rgba(255,150,195,.15);--cz-ink:#FFBBD6;} :root[data-theme="dark"] .gp-why .is-p{--cz:rgba(130,225,225,.14);--cz-ink:#A6E8E6;} :root[data-theme="dark"] .gp-why .is-s{--cz:rgba(130,230,175,.14);--cz-ink:#A5EBC6;} :root[data-theme="dark"] .gp-why .is-x{--cz:rgba(255,140,125,.16);--cz-ink:#FFB9B0;}
+/* a broken splice signal in a gene with more introns */
+.gp-skip{flex:none;display:flex;align-items:center;gap:16px;padding:8px 14px;border:2px solid #C39BAE;border-radius:14px;background:var(--white);color:var(--ink);} .gp-skip p{margin:0;font:600 14px/1.4 var(--font-ui);} .gp-skip svg{flex:none;width:200px;height:auto;}
+.gp-skip .i{stroke:#C39BAE;stroke-width:6;} .gp-skip .x rect{fill:#C42C6D;} .gp-skip .o{fill:var(--white);stroke:#C39BAE;stroke-width:2;stroke-dasharray:4 3;} .gp-skip .b{stroke:#E8720C;stroke-width:4;stroke-linecap:round;} .gp-skip .l{stroke:var(--muted);stroke-width:1.6;stroke-dasharray:3 3;} .gp-skip text{font:900 13px var(--font-ui);text-anchor:middle;fill:#fff;} .gp-skip .k{fill:var(--ink);}
 /* Test yourself */
 .gp-num{display:flex;flex-direction:column;gap:5px;} .gp-lab{font:800 14px var(--font-ui);color:var(--ink);}
 .gp-in{display:flex;align-items:center;gap:9px;font:800 16px var(--font-ui);color:var(--ink);}
@@ -51,10 +54,12 @@
 .gp-ref p{margin:0 0 10px;} .gp-ref h3{margin:16px 0 8px;}
 @media (min-width:641px) and (max-width:1180px){ .gp-chips{gap:5px;} .gp-chip{padding:0 6px;font-size:12.5px;} }
 @media (min-width:1000px){ .ls-root .gp-scene{min-height:400px;} .ls-root .tk2-qs .gp-scene,.ls-root.tk2-qs .gp-scene{min-height:230px;} .ls-root .gp-stage.is-code .gp-scene{min-height:290px;} .gp-cb p{line-height:1.32;justify-content:flex-start;} .gp-cb span{min-width:128px;} }
+@media (min-width:1000px) and (max-height:820px){ .gp-low,.gp-code,.gp-why,.gp-below{order:1;} }
 @media (max-width:640px){
+  .gp-skip{flex-direction:column;align-items:flex-start;gap:8px;}
   .gp-scene{border-radius:14px;min-height:0;} .gp-bar{left:5px;top:5px;} .gp-ebar{gap:4px;} .gp-l.is-w{padding:0 9px;font-size:14px;}
   .gp-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;} .gp-chip{min-width:0;padding:0 3px;font-size:12px;border-radius:14px;}
   .gp-low{gap:5px;} .gp-b{padding:0 11px;font-size:13px;} .gp-code{padding:7px 8px 9px;} .gp-cg{gap:4px 8px;} .gp-cb p{font-size:11px;gap:2px;} .gp-cb i{letter-spacing:0;}
 }
 @media (max-width:379px){ .gp-chip{font-size:11px;} .gp-ebar{gap:3px;} .gp-l.is-w{padding:0 6px;font-size:13px;} .gp-b{padding:0 8px;font-size:12px;} .gp-cb p{font-size:10px;} }
-@media (max-width:999.98px) and (max-height:540px) and (orientation:landscape){ .ls-root.tk2 .ls-main{display:flex;flex-direction:column;} .ls-root.tk2 .ls-dock{height:auto;} .gp-scene{min-height:0;} .gp-chips{flex-wrap:nowrap;} }
+@media (max-width:999.98px) and (max-height:540px) and (orientation:landscape){ .ls-root.tk2 .ls-main{display:flex;flex-direction:column;} .ls-root.tk2 .ls-dock{height:auto;} .gp-scene{min-height:0;} .gp-chips{flex-wrap:nowrap;order:1;} .gp-low{order:1;} .gp-code,.gp-why,.gp-skip,.gp-below{order:2;} }
