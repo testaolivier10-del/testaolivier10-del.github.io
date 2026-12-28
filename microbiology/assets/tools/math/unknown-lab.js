@@ -263,8 +263,8 @@
       }
     }
   };
-  /* the best next test for a list: the one that needs the fewest tests after it */
-  function next(P, tests){ var b = null, bd = Infinity; tests.forEach(function(t){ if(!usable(P, t)) return; var s = split(P, t); if(s.worst >= P.length) return; var w = 0; Object.keys(s.n).forEach(function(o){ var q = {}; q[t] = o; w = Math.max(w, depth(left(P, q), tests)); }); if(w < bd || w === bd && s.worst < split(P, b).worst){ bd = w; b = t; } }); return b; }
+  /* the best next test for a list: the one that needs the fewest tests after it, or where no order is sure to end, the best split */
+  function next(P, tests){ var b = null, bd = Infinity; tests.forEach(function(t){ if(!usable(P, t)) return; var s = split(P, t); if(s.worst >= P.length) return; var w = 0; Object.keys(s.n).forEach(function(o){ var q = {}; q[t] = o; w = Math.max(w, depth(left(P, q), tests)); }); if(!b || w < bd || w === bd && s.worst < split(P, b).worst){ bd = w; b = t; } }); return b; }
   /* two species in one culture: + if one of them is always +, - if both are always -; the rest is left out as unclear */
   function union(two){ var o = {}; RODS.forEach(function(t){ var a = BY[two[0]].r[t], b = BY[two[1]].r[t]; if(a === '+' || b === '+') o[t] = '+'; else if(a === '-' && b === '-') o[t] = '-'; }); return o; }
 

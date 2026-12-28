@@ -49,3 +49,9 @@ test('the page script parses, and the tool is registered on both topics', () => 
   assert.doesNotThrow(() => new Function(read('assets', 'tools', 'unknown-lab.js'))); const t = JSON.parse(read('data', 'pages.json')).tools.find(x => x.slug === 'unknown-lab');
   assert.equal(t.topic, data.topic); assert.ok(t.kit2 && t.studio && t.premium === 'tools'); assert.equal(t.also[0].topic, 'diagnosing-infections');
 });
+
+test('a best next test is found whenever one is sure to shorten the list, also where no order is sure to end', () => {
+  assert.equal(X.depth(ids('rods'), arr(X.RODS)), Infinity); // Citrobacter can look just like Salmonella here
+  for (const k of ['rods', 'cocci']) { const T = arr(X.SETS[k].tests);
+    for (let seed = 1; seed <= 300; seed++) { const u = X.unknown(M.rng(seed), k), res = {}; let L = ids(k); while (L.length > 1) { const rest = T.filter(t => res[t] == null && u.res[t] != null && L.every(id => cell(id, t) !== '.')), sure = rest.filter(t => worst(L, t) < L.length), t = X.next(L, rest); assert.equal(sure.length ? sure.includes(t) : t === null, true, `${k} ${seed}: ${t} for ${L}`); const go = t || rest[0]; res[go] = u.res[go]; L = left(L, res); } assert.equal(L[0], u.id); } }
+});

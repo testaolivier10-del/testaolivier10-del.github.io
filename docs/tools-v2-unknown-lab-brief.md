@@ -1,14 +1,18 @@
 # Tools v2: Microbiology Unknown Lab (brief and build notes)
 
 Status file for `microbiology/tools/unknown-lab.html` (topic biochemical-tests; also listed under diagnosing-infections; Premium).
-Standard: `docs/tools-v2-standard.md`. Built 2026-12-27, waiting for the independent review.
+Standard: `docs/tools-v2-standard.md`. Built 2026-12-27. Independent review 2026-12-28: **PASS** (see Review at the end).
 
 ## The one main idea
 **Each result splits the list of suspects, so choose the test that splits it best.**
 
 Why students struggle: a paper on this very exercise says they often have trouble organizing observations, choosing follow-up tests and
 interpreting results in a logical order (Barnhart 2026, JMBE, PMC13520718). That is an instructor's statement in a published paper, not a
-measured result; no study that measured it was found.
+measured result.
+Better evidence, found by the reviewer: Johnson and Gedney 2001 (PMC3633117) logged and interviewed five students who solved 20 unknowns in a
+simulation. All began at novice level and none reached expert level. The one skill nobody mastered was naming the unknown with few tests,
+which is this tool's idea; reading results was not easily mastered either. **Thin:** five students, one old study, and no control group. It
+also reports that practice on repeated unknowns improved all of this, and credits the window that shows who is excluded.
 
 ## Research (rule 10)
 **(a) Opened and used in the cloud browser, 2026-12-27**
@@ -61,8 +65,9 @@ In 400 seeds each type gives 220 or more different problems (Read a result 110 o
 - By eye: 390, 768, 1024 by 768 and 1440, light and dark (not every screen in both); also 320 and 844 by 390.
 
 ## Open
-- On a phone in Test yourself the question comes above the picture, as in every tool of this frame. Columns are 31 px wide there, and 22 at 320.
-- On a phone on its side the picture is taller than the screen.
+- On a phone in Test yourself the question comes above the picture, as in every tool of this frame. Columns are 30 px wide there and 24 at 320,
+  each a tap target over 170 px tall.
+- On a phone on its side the bench fills the screen, so the student scrolls once to it, and the cause line sits just below.
 - Not put beside the Water pollution flagship. No real phone, screen reader program or students.
 - Real strains that break a rule are only described, never dealt out as unknowns.
 
@@ -70,3 +75,20 @@ In 400 seeds each type gives 220 or more different problems (Read a result 110 o
 `microbiology/assets/tools/unknown-lab.js`, `.css`, `math/unknown-lab.js` (`MbiMath.unknownLab`), `microbiology/data/tools/unknown-lab.json`,
 `scripts/lib/microbiology-tool-checks/unknown-lab.mjs`, `scripts/test/microbiology-tool-unknown-lab.test.mjs`, cover
 `assets/covers/tools/microbiology/unknown-lab.svg`.
+
+## Review (2026-12-28, by someone who did not build it): PASS
+- **Table:** all 80 gut bacteria percentages read again in Farmer 1985, Table 1: no difference. Cocci cells read against SUNY Appendix C, the
+  Wyoming table and LSU: no difference, and each place where they disagree is a v. *Pseudomonas*: oxidase, citrate, motility, methyl red and
+  Voges-Proskauer agree with Wyoming; urease is v because Wyoming prints − and CDC about half. Not opened again: Patterson, Facklam,
+  StatPearls, PMC104706 and CDC 1973.
+- **Answers:** a separate Python solver on a table typed from those pages: 1,500 problems each of Find it yourself (fewest tests), Choose the next
+  test, Who is still possible?, Name the unknown and the mixed cultures. No wrong key.
+- **Colors:** every positive and every negative looked at; all as the real test shows.
+- **Picking checks:** 1 passes on thin evidence (above). 2 passes: choosing and seeing the list shrink cannot be done on a notes page.
+- **Rule 10:** parts a to d are there, and the tool does what (d) says. The MicroID paper itself says it is open whether a list that shrinks by
+  itself helps or replaces the thinking; here the student still picks every test, and Test yourself asks for the list by hand.
+- **Fixed:** "Show me how" crashed at step 2 while *Salmonella* and *Citrobacter* were both left (`next` in the model; now tested). On a phone on
+  its side the picture was 650 px tall; it now fits. At 1024 in Test yourself "Start over" covered the oxidase paper. Columns at 320 went from 22 to
+  24 px. Taller rows at 1024 by 768. "?" now says why *Salmonella* is never the unknown in Explore, and that a small zone can still count as R.
+- **Driven:** 390, 320, 844 by 390, 667 by 375, 1024 and 390 with reduced motion: both racks, wrong orders, double taps, all seven kinds with a
+  blank, a wrong and a right answer: no errors. Not done: a real phone, a screen reader, students, the flagship side by side.
