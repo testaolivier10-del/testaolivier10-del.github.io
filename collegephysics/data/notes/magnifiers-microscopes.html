@@ -1,0 +1,61 @@
+<p>To see a splinter better, you bring your hand closer to your eye. It works until about 25 cm, or 10 cm if you are young. Closer than that, everything blurs. A magnifying glass takes away this limit. To see how, forget the size of things for a moment and think about angles.</p>
+
+<h2>What your eye measures is an angle</h2>
+<p>Rays from the top and the bottom of an object enter your eye at an angle to each other. This angle is the <b>angular size</b> of the object. A larger angle means a larger image on the retina. For small angles, in radians,</p>
+<p>$$\theta = \frac{h}{d}$$</p>
+<p>A thumbnail at arm's length and the wheel of a bus down the street may have the same angular size. For the naked eye, the largest useful angle comes with the object at the near point. We use the reference value $N = 25\ \text{cm}$.</p>
+<p>The <b>angular magnification</b> $M$ of an instrument is the angular size with it, divided by the angular size without it, with the object at 25 cm.</p>
+
+<h2>The simple magnifier</h2>
+<figure id="fig-angles" data-fig="magnifiers-microscopes-angles"><figcaption>Both drawings have the same scale. The lens does not change the object. It lets you look from much closer.</figcaption></figure>
+<p>Put the object at the focal point of a converging lens and your eye right behind the lens. The rays from each point of the object leave the lens parallel, as if they came from far away. A relaxed eye can focus them. The angle is now $\frac{h}{f}$ instead of $\frac{h}{N}$. So for this <b>simple magnifier</b></p>
+<p>$$M = \frac{h/f}{h/N} = \frac{N}{f} = \frac{25\ \text{cm}}{f}$$</p>
+<p>Move the object slightly inside the focal length, and the virtual image comes in from infinity. When it reaches the near point, the magnification is a little larger, $M = \frac{25\ \text{cm}}{f} + 1$. But now the eye has to work. Most people prefer the relaxed way, and it is the one that makers print on the lens.</p>
+<div class="worked">
+<p><b>Worked problem: a jeweler's lens.</b> A jeweler wants to see a scratch 0.040 mm wide at an angle of at least 2.0 mrad (0.0020 rad). What focal length is needed, and what is the magnification?</p>
+<p><b>1. Naked eye.</b> $\theta = \frac{0.040\ \text{mm}}{250\ \text{mm}} = 0.00016\ \text{rad}$.</p>
+<p><b>2. With the lens.</b> $\theta = \frac{h}{f}$, so $f = \frac{0.040\ \text{mm}}{0.0020\ \text{rad}} = 20\ \text{mm}$.</p>
+<p><b>3. Magnification.</b> $M = \frac{250\ \text{mm}}{20\ \text{mm}} = 12.5$. Check: $\frac{0.0020}{0.00016} = 12.5$.</p>
+</div>
+<p>For $M = 100$ the focal length would be 2.5 mm. Such a lens is a tiny ball, and you must hold it almost against your eye. Leeuwenhoek did just that. For everyone else there is a better way.</p>
+
+<h2>The compound microscope</h2>
+<p>A <b>compound microscope</b> works in two steps.</p>
+<ol>
+<li>The <b>objective</b>, a lens with a very short focal length, stands just more than one focal length from the slide. It makes a real, inverted, enlarged image inside the tube.</li>
+<li>The <b>eyepiece</b> is a simple magnifier. You use it to look at that image, not at the slide.</li>
+</ol>
+<figure id="fig-compound" data-fig="magnifiers-microscopes-compound"><figcaption>Three rays from the tip of the object. The focal lengths are far longer than in a real microscope, so that the drawing fits on the page.</figcaption></figure>
+<p>The image of the first lens is the object of the second. So the magnifications multiply:</p>
+<p>$$M = m_o \times M_e = -\frac{d_i}{d_o} \times \frac{25\ \text{cm}}{f_e}$$</p>
+<p>The minus sign says that the final image is upside down. Push the slide to the left, and the image runs to the right.</p>
+<div class="worked">
+<p><b>Worked problem: a student microscope.</b> The objective has $f_o = 16.0\ \text{mm}$ and the eyepiece $f_e = 20.0\ \text{mm}$. The image of the objective is 176 mm behind it, at the focal point of the eyepiece. Find the distance of the slide, the total magnification and the distance between the lenses.</p>
+<p><b>1. Slide.</b> $\frac{1}{d_o} = \frac{1}{16.0\ \text{mm}} - \frac{1}{176\ \text{mm}} = 0.05682\ \text{mm}^{-1}$, so $d_o = 17.6\ \text{mm}$. That is just outside the focal length.</p>
+<p><b>2. Objective.</b> $m_o = -\frac{176}{17.6} = -10.0$.</p>
+<p><b>3. Eyepiece.</b> $M_e = \frac{250\ \text{mm}}{20.0\ \text{mm}} = 12.5$.</p>
+<p><b>4. Total.</b> $M = -10.0 \times 12.5 = -125$.</p>
+<p><b>5. Tube.</b> The lenses are 176 mm + 20.0 mm = 196 mm apart.</p>
+</div>
+
+<p>The eye goes a short way behind the eyepiece, where all the light from the slide passes through one small bright disk. If your eye is too close or too far, you see just part of the view with a dark rim around it. Move your head until the rim is gone.</p>
+
+<h2>What you give up</h2>
+<table class="compare">
+<thead><tr><th>Stronger objective means</th><th>Why</th></tr></thead>
+<tbody>
+<tr><th>a smaller part of the slide in view</th><td>the picture has a fixed width, and the slide is enlarged more</td></tr>
+<tr><th>less room above the slide</th><td>the slide must be close to a short focal length</td></tr>
+<tr><th>a dimmer picture</th><td>light from a small spot is spread over the same area</td></tr>
+<tr><th>a thinner layer in focus</th><td>a tiny change of <i>d</i><sub>o</sub> moves the image a long way</td></tr>
+</tbody>
+</table>
+<p>Magnification is not the same as detail. Beyond about 1000 times, a light microscope shows a larger picture with nothing new in it. The reason is that light is a wave, and it comes up in the topic on diffraction and resolution.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Adding the two magnifications.</b> They multiply.</li>
+<li><b>Mixing millimeters and centimeters</b> in $\frac{25\ \text{cm}}{f}$.</li>
+<li><b>Using $-\frac{d_i}{d_o}$ for a magnifier.</b> With a relaxed eye it is infinite. Use the angles.</li>
+<li><b>Putting the slide inside the focal length of the objective.</b> It stands just outside. The first image must be real.</li>
+</ul>

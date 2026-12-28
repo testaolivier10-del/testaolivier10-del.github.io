@@ -1,0 +1,922 @@
+{
+ "stimuli": {
+  "magnifiers-microscopes-s1": {
+   "kind": "quantitative",
+   "title": "Glands on a leaf",
+   "text": "A botanist looks at an oil gland 0.30 mm wide on a mint leaf, first with the naked eye at 25.0 cm and then through a lens with a focal length of 28.0 mm held close to the eye.",
+   "invented": true,
+   "table": {
+    "caption": "Two ways of looking (invented data for practice)",
+    "cols": [
+     "Way of looking",
+     "Distance from gland to eye or lens",
+     "Angular size (rad)"
+    ],
+    "rows": [
+     [
+      "Naked eye",
+      "250 mm",
+      "?"
+     ],
+     [
+      "Lens, relaxed eye",
+      "28.0 mm",
+      "?"
+     ]
+    ]
+   }
+  },
+  "magnifiers-microscopes-s2": {
+   "kind": "quantitative",
+   "title": "A microscope for blood",
+   "text": "A microscope has an objective with <i>f</i> = 4.00 mm and an eyepiece with <i>f</i> = 25.0 mm. The slide lies 4.10 mm from the objective. The image of the objective falls on the focal point of the eyepiece, so the eye can relax.",
+   "invented": true,
+   "table": {
+    "caption": "The microscope (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Focal length of the objective",
+      "4.00 mm"
+     ],
+     [
+      "Slide to objective",
+      "4.10 mm"
+     ],
+     [
+      "Focal length of the eyepiece",
+      "25.0 mm"
+     ],
+     [
+      "Width of a red blood cell",
+      "7.5 μm"
+     ]
+    ]
+   }
+  },
+  "magnifiers-microscopes-s3": {
+   "kind": "quantitative",
+   "title": "How much of the slide do you see?",
+   "text": "In the eyepiece of a microscope a round opening 18.0 mm wide limits the picture. The image made by the objective lies in this opening.",
+   "invented": true,
+   "table": {
+    "caption": "Three objectives on one microscope (invented data for practice)",
+    "cols": [
+     "Objective",
+     "Magnification of the objective",
+     "Width of the slide in view"
+    ],
+    "rows": [
+     [
+      "Low",
+      "4×",
+      "4.50 mm"
+     ],
+     [
+      "Middle",
+      "10×",
+      "?"
+     ],
+     [
+      "High",
+      "40×",
+      "?"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-magnifiers-microscopes-1",
+   "unit": "optical-instruments",
+   "topic": "magnifiers-microscopes",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "You bring a leaf from 50 cm to 25 cm from your eye. Why do you see more detail?",
+   "options": [
+    "The leaf itself gets larger as it comes closer to your eye",
+    "More light enters the pupil",
+    "Its angular size doubles, and so does its image on the retina",
+    "The eye relaxes at the shorter distance"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Detail depends on the angle. Closer than the near point the image blurs, and a lens is needed.",
+    "options": [
+     "Its size stays the same. What grows is the angle that it fills.",
+     "Brightness is not detail. The image on the retina grows.",
+     "Right: half the distance gives twice the angle.",
+     "The eye works harder up close."
+    ]
+   }
+  },
+  {
+   "id": "cph-magnifiers-microscopes-2",
+   "unit": "optical-instruments",
+   "topic": "magnifiers-microscopes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the angular size of the gland for the naked eye, in milliradians (thousandths of a radian)?",
+   "stimulus": "magnifiers-microscopes-s1",
+   "why": {
+    "correct": "$\\theta = \\frac{h}{d} = \\frac{0.30\\ \\text{mm}}{250\\ \\text{mm}} = 0.0012\\ \\text{rad} = 1.2\\ \\text{mrad}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1000,
+        0.3
+       ]
+      },
+      250
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.3,
+        250
+       ]
+      },
+      "why": "That is in radians. Multiply by 1000."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          0.3,
+          28.0
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "That is the angle with the lens."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-magnifiers-microscopes-3",
+   "unit": "optical-instruments",
+   "topic": "magnifiers-microscopes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the angular magnification of the lens for a relaxed eye?",
+   "stimulus": "magnifiers-microscopes-s1",
+   "why": {
+    "correct": "With the gland at the focal point the rays leave parallel, and the angle is $\\frac{0.30\\ \\text{mm}}{28.0\\ \\text{mm}}$. The ratio of the angles is $M = \\frac{25.0\\ \\text{cm}}{f} = \\frac{250\\ \\text{mm}}{28.0\\ \\text{mm}} = 8.9$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      250,
+      28.0
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "tol": 0.2,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        28.0,
+        250
+       ]
+      },
+      "why": "A magnification below 1 would make things smaller. Turn the fraction over."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          250,
+          28.0
+         ]
+        },
+        1
+       ]
+      },
+      "why": "That is for an image at the near point, with the eye working its hardest."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-magnifiers-microscopes-4",
+   "unit": "optical-instruments",
+   "topic": "magnifiers-microscopes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The botanist moves the leaf a little closer, until its virtual image lies at 25.0 cm, the near point. How far is the leaf from the lens, in mm?",
+   "stimulus": "magnifiers-microscopes-s1",
+   "why": {
+    "correct": "$d_i = -250\\ \\text{mm}$, so $\\frac{1}{d_o} = \\frac{1}{28.0\\ \\text{mm}} + \\frac{1}{250\\ \\text{mm}} = 0.03971\\ \\text{mm}^{-1}$ and $d_o = 25.2\\ \\text{mm}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1,
+          28.0
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          1,
+          250
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        {
+         "fn": "sub",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            1,
+            28.0
+           ]
+          },
+          {
+           "fn": "div",
+           "args": [
+            1,
+            250
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "The image is virtual. With its negative distance the two terms add."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        28.0,
+        1
+       ]
+      },
+      "why": "There the image is infinitely far away. For an image at 25 cm the leaf must be inside the focal length."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-magnifiers-microscopes-5",
+   "unit": "optical-instruments",
+   "topic": "magnifiers-microscopes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the botanist gain and lose by this last step?",
+   "stimulus": "magnifiers-microscopes-s1",
+   "options": [
+    "A bit more magnification, for an eye that has to work",
+    "Twice the magnification, but now for an eye that has to work",
+    "A bit less magnification, for a relaxed eye",
+    "Nothing changes but the brightness"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Magnification printed on a lens is for the relaxed eye.",
+    "options": [
+     "Right: M rises from 8.9 to 9.9, and the eye must accommodate as for a book at 25 cm.",
+     "The gain is 1 on top of 8.9.",
+     "The angle grows as the leaf comes closer.",
+     "The angle and the state of the eye both change."
+    ]
+   }
+  },
+  {
+   "id": "cph-magnifiers-microscopes-6",
+   "unit": "optical-instruments",
+   "topic": "magnifiers-microscopes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How far behind the objective is its image, in mm?",
+   "stimulus": "magnifiers-microscopes-s2",
+   "why": {
+    "correct": "$\\frac{1}{d_i} = \\frac{1}{4.00\\ \\text{mm}} - \\frac{1}{4.10\\ \\text{mm}} = 0.006098\\ \\text{mm}^{-1}$, so $d_i = 164\\ \\text{mm}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1,
+          4.0
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          1,
+          4.1
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "rel": 0.03,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            1,
+            4.0
+           ]
+          },
+          {
+           "fn": "div",
+           "args": [
+            1,
+            4.1
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Subtract 1/<i>d</i><sub>o</sub> from 1/<i>f</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-magnifiers-microscopes-7",
+   "unit": "optical-instruments",
+   "topic": "magnifiers-microscopes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the magnification of the objective? Give its sign.",
+   "stimulus": "magnifiers-microscopes-s2",
+   "why": {
+    "correct": "$m_o = -\\frac{d_i}{d_o} = -\\frac{164\\ \\text{mm}}{4.10\\ \\text{mm}} = -40.0$. The image is real and upside down."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      -164,
+      4.1
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        40.0,
+        1
+       ]
+      },
+      "why": "The size is right. A real image made by one lens is upside down."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        -4.1,
+        164
+       ]
+      },
+      "why": "That would be a smaller image. Use <i>d</i><sub>i</sub>/<i>d</i><sub>o</sub>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-magnifiers-microscopes-8",
+   "unit": "optical-instruments",
+   "topic": "magnifiers-microscopes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the total angular magnification of the microscope, without its sign?",
+   "stimulus": "magnifiers-microscopes-s2",
+   "why": {
+    "correct": "The eyepiece is a magnifier: $M_e = \\frac{250\\ \\text{mm}}{25.0\\ \\text{mm}} = 10.0$. The two multiply: $40.0 \\times 10.0 = 400$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        40.0,
+        250
+       ]
+      },
+      25.0
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "rel": 0.03,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        40.0,
+        10.0
+       ]
+      },
+      "why": "Each lens multiplies what it gets. Do not add."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-magnifiers-microscopes-9",
+   "unit": "optical-instruments",
+   "topic": "magnifiers-microscopes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the angular size of the blood cell as seen in the eyepiece, in milliradians?",
+   "stimulus": "magnifiers-microscopes-s2",
+   "why": {
+    "correct": "The objective makes an image 40.0 × 7.5 μm = 0.300 mm wide. At the focal point of the eyepiece it fills $\\frac{0.300\\ \\text{mm}}{25.0\\ \\text{mm}} = 0.0120\\ \\text{rad} = 12.0\\ \\text{mrad}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1000,
+          0.0075
+         ]
+        },
+        40.0
+       ]
+      },
+      25.0
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1000,
+          0.0075
+         ]
+        },
+        25.0
+       ]
+      },
+      "why": "That leaves out the objective, which makes the image 40 times larger first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-magnifiers-microscopes-10",
+   "unit": "optical-instruments",
+   "topic": "magnifiers-microscopes",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "How wide is the part of the slide in view with the 10× objective, in mm?",
+   "stimulus": "magnifiers-microscopes-s3",
+   "why": {
+    "correct": "The image in the opening is 18.0 mm wide and 10 times larger than the slide: 18.0 mm/10 = 1.80 mm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      18.0,
+      10
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          4.5,
+          10
+         ]
+        },
+        4
+       ]
+      },
+      "why": "A stronger objective shows less of the slide, not more."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-magnifiers-microscopes-11",
+   "unit": "optical-instruments",
+   "topic": "magnifiers-microscopes",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A pond animal spans one third of the view with the 40× objective. How long is it, in μm?",
+   "stimulus": "magnifiers-microscopes-s3",
+   "why": {
+    "correct": "The view is 18.0 mm/40 = 0.450 mm wide. One third is 0.150 mm = 150 μm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1000,
+          18.0
+         ]
+        },
+        40
+       ]
+      },
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "μm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1000,
+          18.0
+         ]
+        },
+        40
+       ]
+      },
+      "why": "That is the whole width of the view. The animal fills a third of it."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1000,
+          4.5
+         ]
+        },
+        3
+       ]
+      },
+      "why": "That is the width for the 4× objective."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-magnifiers-microscopes-12",
+   "unit": "optical-instruments",
+   "topic": "magnifiers-microscopes",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "You change from the 10× to the 40× objective. The animal was near the edge of the view. What happens?",
+   "stimulus": "magnifiers-microscopes-s3",
+   "options": [
+    "It moves to the center",
+    "It leaves the view",
+    "It looks smaller, but more of its surroundings show",
+    "It stays at the edge and gets larger"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Center the object first, then change to the stronger objective.",
+    "options": [
+     "Changing the objective does not move the slide.",
+     "Right: the view is now a quarter as wide, and it shows the center of the old one.",
+     "A stronger objective shows less of the surroundings.",
+     "Its distance from the center grows as well, by the factor 4."
+    ]
+   }
+  },
+  {
+   "id": "cph-magnifiers-microscopes-13",
+   "unit": "optical-instruments",
+   "topic": "magnifiers-microscopes",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A lens is sold as a \"15×\" magnifier, for a relaxed eye and a near point of 25.0 cm. Write the setup for its focal length. Then give it in mm.",
+   "why": {
+    "correct": "$M = \\frac{N}{f}$, so $f = \\frac{N}{M} = \\frac{250\\ \\text{mm}}{15} = 16.7\\ \\text{mm}$."
+   },
+   "setup": {
+    "answer": "250 mm / 15",
+    "mistakes": [
+     {
+      "expr": "250 mm * 15",
+      "why": "A stronger magnifier has a shorter focal length."
+     },
+     {
+      "expr": "250 mm / (15 + 1)",
+      "why": "That would be for an image at the near point with <i>M</i> = 17."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       250,
+       15
+      ]
+     },
+     "prob": false,
+     "unit": "mm",
+     "rel": 0.023,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-magnifiers-microscopes-14",
+   "unit": "optical-instruments",
+   "topic": "magnifiers-microscopes",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A lab wants a total magnification of 250 with an objective that gives 20.0×. What focal length does the eyepiece need, in mm? Take 25.0 cm for the near point.",
+   "why": {
+    "correct": "The eyepiece must give $M_e = \\frac{250}{20.0} = 12.5$. Then $f_e = \\frac{250\\ \\text{mm}}{12.5} = 20.0\\ \\text{mm}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        250,
+        20.0
+       ]
+      },
+      250
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        12.5,
+        1
+       ]
+      },
+      "why": "That is the magnification of the eyepiece. Divide 250 mm by it."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        250,
+        {
+         "fn": "sub",
+         "args": [
+          250,
+          20.0
+         ]
+        }
+       ]
+      },
+      "why": "The magnifications multiply, so divide 250 by 20.0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-magnifiers-microscopes-15",
+   "unit": "optical-instruments",
+   "topic": "magnifiers-microscopes",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A child has a near point of 9.0 cm. The child looks through a \"10×\" lens (<i>f</i> = 2.5 cm) with a relaxed eye. How many times larger does a seed look than it does to the child's naked eye at its near point?",
+   "why": {
+    "correct": "For this eye the comparison is with the seed at 9.0 cm: $\\frac{9.0\\ \\text{cm}}{2.5\\ \\text{cm}} = 3.6$. The printed value assumes 25 cm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      9.0,
+      2.5
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        25,
+        2.5
+       ]
+      },
+      "why": "That is for the reference eye, with a near point of 25 cm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-magnifiers-microscopes-16",
+   "unit": "optical-instruments",
+   "topic": "magnifiers-microscopes",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about a compound microscope are right? Select all that apply.",
+   "options": [
+    "The image made by the objective is real",
+    "The slide lies inside the focal length of the objective",
+    "The eyepiece works as a magnifying glass for the first image",
+    "The final image is upright compared with the slide"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Two steps: enlarge with a real image, then magnify that image.",
+    "options": [
+     "Right: it could be caught on a card inside the tube.",
+     "Then the objective would make a virtual image. The slide lies just outside.",
+     "Right: the first image is its object.",
+     "The objective turns it upside down, and the eyepiece leaves it so."
+    ]
+   }
+  },
+  {
+   "id": "cph-magnifiers-microscopes-17",
+   "unit": "optical-instruments",
+   "topic": "magnifiers-microscopes",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "You exchange the eyepiece of a microscope for one with half the focal length. The slide and the objective stay. Complete the statement.",
+   "why": {
+    "correct": "The eyepiece gives 25 cm/<i>f</i>. Half the focal length means twice the magnification."
+   },
+   "specific": {
+    "frame": "The magnification of the objective ___, and the total magnification ___.",
+    "slots": {
+     "a": {
+      "label": "Objective",
+      "options": [
+       "stays the same",
+       "doubles"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The objective does not know which eyepiece follows it."
+      }
+     },
+     "b": {
+      "label": "Total",
+      "options": [
+       "doubles",
+       "is cut in half",
+       "stays the same"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A shorter focal length makes a stronger magnifier: 25 cm/<i>f</i>.",
+       "2": "The eyepiece is one of the two factors."
+      }
+     }
+    },
+    "model": "The magnification of the objective stays the same, and the total magnification doubles."
+   }
+  }
+ ]
+}
