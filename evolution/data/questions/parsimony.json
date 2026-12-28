@@ -1,0 +1,771 @@
+{
+ "stimuli": {
+  "parsimony-s1": {
+   "kind": "quantitative",
+   "title": "Ten sites in four ferns",
+   "text": "The same stretch of ten DNA bases was read in four ferns.",
+   "invented": true,
+   "table": {
+    "caption": "Ten sites (invented data for practice)",
+    "cols": [
+     "Fern",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10"
+    ],
+    "rows": [
+     [
+      "P",
+      "A",
+      "C",
+      "G",
+      "T",
+      "A",
+      "C",
+      "C",
+      "T",
+      "A",
+      "G"
+     ],
+     [
+      "Q",
+      "A",
+      "C",
+      "G",
+      "T",
+      "G",
+      "C",
+      "C",
+      "C",
+      "A",
+      "T"
+     ],
+     [
+      "R",
+      "G",
+      "C",
+      "A",
+      "T",
+      "A",
+      "T",
+      "C",
+      "C",
+      "A",
+      "C"
+     ],
+     [
+      "S",
+      "G",
+      "C",
+      "A",
+      "C",
+      "G",
+      "T",
+      "C",
+      "T",
+      "G",
+      "A"
+     ]
+    ]
+   }
+  },
+  "parsimony-s2": {
+   "kind": "quantitative",
+   "title": "Whales and their relatives",
+   "text": "Some short DNA elements copy themselves into new places in a genome. Two species almost never get the same element in the same place independently, and a copy is almost never removed cleanly. 1 means that the element is present at that place, and 0 that it is absent.",
+   "source": "M. Nikaido and others, PNAS, 1999 (seven of the loci, simplified)",
+   "table": {
+    "caption": "Seven insertions in five mammals",
+    "cols": [
+     "Place in the genome",
+     "Camel",
+     "Pig",
+     "Cow",
+     "Hippo",
+     "Whale"
+    ],
+    "rows": [
+     [
+      "INO",
+      "0",
+      "1",
+      "1",
+      "1",
+      "1"
+     ],
+     [
+      "HIP5",
+      "0",
+      "0",
+      "1",
+      "1",
+      "1"
+     ],
+     [
+      "KM14",
+      "0",
+      "0",
+      "0",
+      "1",
+      "1"
+     ],
+     [
+      "HIP4",
+      "0",
+      "0",
+      "0",
+      "1",
+      "1"
+     ],
+     [
+      "HIP24",
+      "0",
+      "0",
+      "0",
+      "1",
+      "1"
+     ],
+     [
+      "AF",
+      "0",
+      "0",
+      "0",
+      "1",
+      "1"
+     ],
+     [
+      "M11",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1"
+     ]
+    ]
+   }
+  },
+  "parsimony-s3": {
+   "kind": "quantitative",
+   "title": "How many trees?",
+   "text": "The table gives the number of possible trees that split in two at each branch point.",
+   "source": "Standard formulas: the product of odd numbers up to 2n − 5 (unrooted) and 2n − 3 (rooted)",
+   "table": {
+    "caption": "Number of possible trees",
+    "cols": [
+     "Taxa",
+     "Unrooted trees",
+     "Rooted trees"
+    ],
+    "rows": [
+     [
+      "3",
+      "1",
+      "3"
+     ],
+     [
+      "4",
+      "3",
+      "15"
+     ],
+     [
+      "5",
+      "15",
+      "105"
+     ],
+     [
+      "6",
+      "105",
+      "945"
+     ],
+     [
+      "10",
+      "2,027,025",
+      "34,459,425"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-parsimony-1",
+   "unit": "phylogenetic-trees",
+   "topic": "parsimony",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many of the ten sites are informative under parsimony?",
+   "stimulus": "parsimony-s1",
+   "why": {
+    "correct": "You need two states that each occur at least twice. Sites 1, 3, 5, 6 and 8 qualify. Sites 2 and 7 do not vary, sites 4 and 9 differ in one fern alone, and at site 10 all four differ."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      4,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "That counts every site that varies. A state seen in one fern groups nobody."
+     },
+     {
+      "value": 3,
+      "why": "Those are the sites that support P with Q. Sites that support other groups are informative too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-parsimony-2",
+   "unit": "phylogenetic-trees",
+   "topic": "parsimony",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which grouping does site 5 support?",
+   "stimulus": "parsimony-s1",
+   "options": [
+    "P with Q, and R with S",
+    "P with S, and Q with R",
+    "No grouping, since the site does not vary",
+    "P with R, and Q with S"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "With four taxa there are three possible splits into pairs. Each informative site picks one.",
+    "options": [
+     "P has A and Q has G at this site.",
+     "P has A and S has G at this site.",
+     "It has two As and two Gs.",
+     "Right: P and R have A, and the other two have G."
+    ]
+   }
+  },
+  {
+   "id": "evo-parsimony-3",
+   "unit": "phylogenetic-trees",
+   "topic": "parsimony",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Three informative sites need 1 change each on the tree that pairs P with Q, and 2 changes each on the others. Two informative sites need 2 changes each on this tree. The other sites that vary need 5 changes on any tree. What is the parsimony score of the tree that pairs P with Q?",
+   "stimulus": "parsimony-s1",
+   "why": {
+    "correct": "$3 \\times 1 + 2 \\times 2 + 5 = 12$ changes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        3,
+        1
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        2
+       ]
+      },
+      5
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 7,
+      "why": "You left out the sites that vary without being informative. They add the same 5 changes to every tree."
+     },
+     {
+      "value": 10,
+      "why": "That gives each informative site 1 change. Two of them conflict with this tree."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-parsimony-4",
+   "unit": "phylogenetic-trees",
+   "topic": "parsimony",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the parsimony score of the tree that pairs P with R?",
+   "stimulus": "parsimony-s1",
+   "why": {
+    "correct": "Site 5 needs 1 change on this tree. The other four informative sites need 2 each, and the remaining sites need 5: $1 + 8 + 5 = 14$. The tree with P next to Q needs 12, so it wins."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1,
+        1
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        2
+       ]
+      },
+      5
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "That is the tree that pairs P with Q."
+     },
+     {
+      "value": 16,
+      "why": "You charged 2 changes to site 5 and something extra. Site 5 fits this tree."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-parsimony-5",
+   "unit": "phylogenetic-trees",
+   "topic": "parsimony",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which animal do these data make the closest relative of the whale?",
+   "stimulus": "parsimony-s2",
+   "options": [
+    "The cow",
+    "The hippo",
+    "The pig",
+    "The camel"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The insertions are shared derived traits, since absence is the older state.",
+    "options": [
+     "Cow and whale share two insertions, and the hippo has both of them too.",
+     "Right: four insertions are found in those two and in no other animal here.",
+     "Pig and whale share one insertion, and all but the camel have it.",
+     "It shares none."
+    ]
+   }
+  },
+  {
+   "id": "evo-parsimony-6",
+   "unit": "phylogenetic-trees",
+   "topic": "parsimony",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the parsimony score of the tree (camel,(pig,(cow,(hippo,whale)))) for these seven places?",
+   "stimulus": "parsimony-s2",
+   "why": {
+    "correct": "Each insertion happens once, on one branch, and is passed on: $7 \\times 1 = 7$ changes. No tree can do better, because each place varies."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      7,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "That is the number of animals. Count one change for each place in the genome."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-parsimony-7",
+   "unit": "phylogenetic-trees",
+   "topic": "parsimony",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "On an older tree, pig and hippo are sisters, and so are cow and whale: (camel,((pig,hippo),(cow,whale))). The four places shared by hippo and whale alone then need 2 changes each, and so does HIP5. INO and M11 need 1 each. What is the score?",
+   "stimulus": "parsimony-s2",
+   "why": {
+    "correct": "$4 \\times 2 + 2 + 1 + 1 = 12$, five more than the best tree."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        2
+       ]
+      },
+      2,
+      1,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 7,
+      "why": "That is the lowest score possible. This tree breaks up the pair of hippo and whale."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-parsimony-8",
+   "unit": "phylogenetic-trees",
+   "topic": "parsimony",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is this kind of data so good for parsimony?",
+   "stimulus": "parsimony-s2",
+   "options": [
+    "Homoplasy is rare in it",
+    "Each insertion changes the body of the animal",
+    "Insertions happen at the same steady rate",
+    "Whales have more insertions than others"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Parsimony works best when change is rare.",
+    "options": [
+     "Right: the same insertion hardly ever arises twice or reverses, so few changes really is the likely history.",
+     "Most do nothing visible.",
+     "Parsimony does not use rates.",
+     "A count in one animal does not make the data better."
+    ]
+   }
+  },
+  {
+   "id": "evo-parsimony-9",
+   "unit": "phylogenetic-trees",
+   "topic": "parsimony",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many unrooted trees are there for 7 taxa?",
+   "stimulus": "parsimony-s3",
+   "why": {
+    "correct": "A seventh taxon can be attached to any of the 9 branches of a tree of 6: $105 \\times 9 = 945$. It is also $1 \\times 3 \\times 5 \\times 7 \\times 9$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      105,
+      9
+     ]
+    },
+    "prob": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        105,
+        7
+       ]
+      },
+      "why": "A tree with 6 tips has 2 × 6 − 3 = 9 branches, so there are 9 places to attach the new one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-parsimony-10",
+   "unit": "phylogenetic-trees",
+   "topic": "parsimony",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A program checks 1,000 trees per second. How many hours would it take to check every rooted tree for 10 taxa?",
+   "stimulus": "parsimony-s3",
+   "why": {
+    "correct": "$\\frac{34{,}459{,}425}{1000} = 34{,}459$ s, and $\\frac{34{,}459}{3600} = 9.6$ hours."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        34459425,
+        1000
+       ]
+      },
+      3600
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "askUnit": false,
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          2027025,
+          1000
+         ]
+        },
+        3600
+       ]
+      },
+      "why": "That uses unrooted trees. The question asks for rooted ones."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        34459425,
+        1000
+       ]
+      },
+      "why": "That is in seconds. Divide by 3,600."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-parsimony-11",
+   "unit": "phylogenetic-trees",
+   "topic": "parsimony",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For 60 taxa there are more trees than atoms in the universe. How do programs search for the best tree?",
+   "stimulus": "parsimony-s3",
+   "options": [
+    "They check each tree, using many computers side by side",
+    "They remove taxa until the number of trees is small",
+    "They start from a decent tree, swap branches and keep improvements",
+    "They pick the tree that matches earlier textbooks"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The result is the best tree found, which may not be the best there is.",
+    "options": [
+     "No number of computers is enough for that.",
+     "Leaving out taxa throws away data and can mislead.",
+     "Right: this is a guided search. Good programs repeat it from many starts, because it can get stuck.",
+     "That would defeat the purpose."
+    ]
+   }
+  },
+  {
+   "id": "evo-parsimony-12",
+   "unit": "phylogenetic-trees",
+   "topic": "parsimony",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the principle of parsimony say about trees?",
+   "options": [
+    "Prefer the tree with the fewest species",
+    "Prefer the tree with the fewest changes",
+    "Prefer the tree with the shortest names",
+    "Prefer the tree that puts humans at the end"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It is the same rule we use for any explanation: do not assume more than the data call for.",
+    "options": [
+     "The species are chosen before the search.",
+     "Right: extra changes are extra assumptions.",
+     "No such rule.",
+     "Tip order has no meaning."
+    ]
+   }
+  },
+  {
+   "id": "evo-parsimony-13",
+   "unit": "phylogenetic-trees",
+   "topic": "parsimony",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two lineages that are not close relatives evolve very fast. What can go wrong with parsimony?",
+   "options": [
+    "It may leave them out, because they have too many changes",
+    "It may put them at the root, because fast lineages are the oldest",
+    "Nothing, since the method counts each change that has happened",
+    "It may join them, because chance matches look like shared change"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Parsimony assumes in effect that change is rare. On long branches it is not.",
+    "options": [
+     "Parsimony places every taxon.",
+     "All living lineages are equally old.",
+     "It counts the fewest changes that could explain the data. Hidden ones are missed.",
+     "Right: this is called long-branch attraction. Adding more data makes the wrong answer look firmer."
+    ]
+   }
+  },
+  {
+   "id": "evo-parsimony-14",
+   "unit": "phylogenetic-trees",
+   "topic": "parsimony",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about parsimony are right? Select all that apply.",
+   "options": [
+    "Two or more trees can tie for the lowest score",
+    "The tree with the lowest score is proven to be the true history",
+    "Sites that do not vary do not affect the choice of tree",
+    "A trait found in one species alone helps to place that species"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The method ranks hypotheses. It does not prove one.",
+    "options": [
+     "Right: then you report all of them, or the groups they agree on.",
+     "Not right: evolution does not promise to take the shortest path.",
+     "Right: they need no change on any tree.",
+     "Not right: it needs one change wherever the species is put."
+    ]
+   }
+  },
+  {
+   "id": "evo-parsimony-15",
+   "unit": "phylogenetic-trees",
+   "topic": "parsimony",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "An unrooted tree with <i>n</i> tips has 2<i>n</i> − 3 branches, and an outgroup can be attached to any of them. Write the setup for the number of rooted trees for 6 taxa from the 105 unrooted ones. Then give the number.",
+   "why": {
+    "correct": "Each unrooted tree has $2 \\times 6 - 3 = 9$ branches, and the root can go on any of them: $105 \\times 9 = 945$."
+   },
+   "setup": {
+    "answer": "105 * (2 * 6 - 3)",
+    "mistakes": [
+     {
+      "expr": "105 * 6",
+      "why": "The root goes on a branch, not on a tip. Six tips give nine branches."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       105,
+       9
+      ]
+     },
+     "prob": false,
+     "tol": 0.5
+    }
+   }
+  },
+  {
+   "id": "evo-parsimony-16",
+   "unit": "phylogenetic-trees",
+   "topic": "parsimony",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two trees of eight mosses tie with 41 changes. They agree that mosses 1 to 5 form a clade and disagree about the order inside it. What should be reported?",
+   "options": [
+    "The tree that was found first, since the score is the same",
+    "Neither tree, since a tie shows that the data are useless",
+    "Both trees, or one tree with a polytomy inside that clade",
+    "A new tree with 42 changes that lies between the two"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Report what the best trees agree on. This summary is called a consensus tree.",
+    "options": [
+     "The order of finding says nothing about history.",
+     "They agree about the clade.",
+     "Right: the data support the clade and do not settle the order.",
+     "That tree is worse than both."
+    ]
+   }
+  },
+  {
+   "id": "evo-parsimony-17",
+   "unit": "phylogenetic-trees",
+   "topic": "parsimony",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student builds a tree from 12 body traits of cave beetles. Nine are losses: no eyes, no wings, no pigment and so on. Why be careful?",
+   "options": [
+    "Losses can happen many times in caves, so they may be homoplasies",
+    "Losses do not count as changes when the score is added up",
+    "Twelve traits are too many for a parsimony search by hand",
+    "Body traits are not inherited, so DNA is required for any tree"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Traits shaped by the same selection tell the same story, whether or not it is about ancestry.",
+    "options": [
+     "Right: nine losses under one kind of selection are not nine independent witnesses.",
+     "A loss is a change like any other.",
+     "The number is small.",
+     "Body traits in such tables are inherited."
+    ]
+   }
+  }
+ ]
+}

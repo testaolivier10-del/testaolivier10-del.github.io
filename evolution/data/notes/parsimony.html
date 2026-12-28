@@ -1,0 +1,52 @@
+<p>Four witnesses describe a robbery, and their stories do not quite agree. You look for the account that needs the fewest people to be wrong. Building a tree by <b>parsimony</b> works the same way. Each site in a DNA sequence is a witness, and the best tree is the one that asks for the fewest changes.</p>
+
+<h2>Start with a matrix</h2>
+<p>A <b>character matrix</b> has one row for each taxon and one column for each trait or DNA site. The columns must be homologous: position 57 in one species must descend from the same ancestral position as position 57 in the next. For DNA, lining up the sequences is a step of its own, and a bad alignment ruins the tree.</p>
+
+<h2>Count the changes</h2>
+<p>With four taxa there are three ways to split them into pairs. These are <b>unrooted trees</b>: they say who groups with whom and not where the oldest point is. An outgroup supplies the root later.</p>
+<figure id="fig-site" data-fig="parsimony-one-site"><figcaption>P and Q have A, and R and S have G. The trees on the right are possible too, but they need an extra change.</figcaption></figure><div class="worked">
+<p><b>Worked problem: score three trees.</b> Five sites in taxa P, Q, R and S read: site 1 AACC, site 2 GGGG, site 3 TCTC, site 4 AAAT, site 5 GGTT (in the order P, Q, R, S). Which tree is best?</p>
+<p><b>1. Sort the sites.</b> Site 2 does not vary: 0 changes on any tree. Site 4 varies in S alone: 1 change on any tree.</p>
+<p><b>2. Informative sites:</b> 1 and 5 pair P with Q. Site 3 pairs P with R.</p>
+<p><b>3. Tree with P next to Q:</b> 1 + 0 + 2 + 1 + 1 = 5.</p>
+<p><b>4. Tree with P next to R:</b> 2 + 0 + 1 + 1 + 2 = 6. <b>Tree with P next to S:</b> 2 + 0 + 2 + 1 + 2 = 7.</p>
+<p><b>5. Best:</b> P with Q, with a <b>parsimony score</b> of 5. Site 3 is a homoplasy on this tree.</p>
+</div>
+<p>Notice which sites did the work. An <b>informative site</b> has at least two states that each occur in at least two taxa. The others add the same number of changes to every tree, so they cannot choose.</p>
+
+<h2>A case where it worked</h2>
+<p>For a long time the closest relatives of whales were in dispute. Short DNA elements settled it. They copy themselves into new spots in the genome, almost never hit the same spot twice, and almost never leave without a trace. So sharing one is close to proof of shared descent.</p>
+<figure id="fig-whales" data-fig="parsimony-whales"><figcaption>Real data, simplified from Nikaido and others, 1999. Seven insertions fit the tree with one change each.</figcaption></figure>
+<p>Whales sit deep inside the hoofed mammals, next to hippos. Every other arrangement needs insertions to arise twice or vanish.</p>
+
+<h2>Too many trees</h2>
+<p>Adding a taxon multiplies the number of trees, because it can be attached to any branch. An unrooted tree with <i>n</i> tips has 2<i>n</i> − 3 branches.</p>
+<div class="worked">
+<p><b>Worked problem: count the trees.</b> How many unrooted trees are there for 6 taxa?</p>
+<p><b>1. Three taxa:</b> 1 tree, with 3 branches.</p>
+<p><b>2. Fourth taxon:</b> 3 places, so 3 trees, each with 5 branches.</p>
+<p><b>3. Fifth:</b> 5 places, so 3 × 5 = 15 trees, each with 7 branches.</p>
+<p><b>4. Sixth:</b> 7 places, so 15 × 7 = 105 trees.</p>
+</div>
+<p>For 20 taxa the number passes 10<sup>20</sup>. Programs cannot check them all. They start from a reasonable tree, move branches around, keep each improvement, and repeat from many starting points.</p>
+
+<h2>When fewest is wrong</h2>
+<p>Parsimony does not claim that evolution is thrifty. It says that <i>we</i> should not assume changes without evidence. That works well when changes are rare. It fails when two branches are long. Each collects so many changes that some match by chance, and the method reads those matches as shared descent. This error is called <b>long-branch attraction</b>. Joe Felsenstein showed in 1978 that more data can make it worse. The next topic takes up methods that allow for hidden changes.</p>
+<table class="compare">
+<thead><tr><th>Kind of data</th><th>How often does change repeat?</th><th>Parsimony</th></tr></thead>
+<tbody>
+<tr><th>Insertions of mobile DNA</th><td>Almost never</td><td>Excellent</td></tr>
+<tr><th>Complex body traits</th><td>Seldom gained twice, often lost</td><td>Good, with care about losses</td></tr>
+<tr><th>DNA sites, close relatives</th><td>Seldom</td><td>Good</td></tr>
+<tr><th>DNA sites, distant relatives</th><td>Often</td><td>Risky</td></tr>
+</tbody>
+</table>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Calling every site that varies informative.</b> A state seen in one taxon groups nobody.</li>
+<li><b>Forgetting the uninformative changes in the score.</b> They belong to the total, although they do not alter the ranking.</li>
+<li><b>Reading an unrooted tree from left to right.</b> It has no direction until you add an outgroup.</li>
+<li><b>Hiding ties.</b> If two trees score the same, say so.</li>
+</ul>

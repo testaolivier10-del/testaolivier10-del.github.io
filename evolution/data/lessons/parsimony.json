@@ -1,0 +1,72 @@
+{
+ "topic": "parsimony",
+ "hook": "For ten species there are more than 34 million possible trees. You have one table of DNA. How do you pick?",
+ "prereq": [
+  {
+   "q": "Which kind of trait marks a clade?",
+   "options": [
+    "A shared derived trait",
+    "A shared ancestral trait",
+    "A trait seen in one species"
+   ],
+   "correct": 0,
+   "why": "It is new and it is shared.",
+   "review": "homology-homoplasy"
+  },
+  {
+   "q": "A trait does not fit a tree. How many changes does it need?",
+   "options": [
+    "Two or more",
+    "One",
+    "None"
+   ],
+   "correct": 0,
+   "why": "One change puts a trait in a whole clade. More than one makes a homoplasy.",
+   "review": "homology-homoplasy"
+  }
+ ],
+ "figure": {
+  "figure": "parsimony-one-site",
+  "caption": "The same four bases on three trees. The first tree explains them with one change."
+ },
+ "chain": [
+  {
+   "cause": "Line up the same sites or traits in all taxa",
+   "effect": "you have a character matrix"
+  },
+  {
+   "cause": "Take a tree and count the fewest changes for each site",
+   "effect": "add them up: that is its score"
+  },
+  {
+   "cause": "Do the same for other trees",
+   "effect": "the lowest score is the most parsimonious tree"
+  },
+  {
+   "cause": "Change is common on some branches",
+   "effect": "matches by chance pile up, and the method can be fooled"
+  }
+ ],
+ "ideas": [
+  "Informative site: at least two states, each in at least two taxa.",
+  "Sites that do not vary, or vary in one taxon alone, do not choose among trees.",
+  "A shared derived trait costs one change on the right tree and more on the wrong one.",
+  "The number of trees explodes: 3 unrooted trees for 4 taxa, over 2 million for 10.",
+  "Few changes is a good guess at history when change is rare."
+ ],
+ "misconception": {
+  "wrong": "The most parsimonious tree is the true tree, because evolution takes the simplest path.",
+  "right": "Evolution takes whatever path it takes. Parsimony is a rule for us: do not assume more changes than the data call for. It can be wrong, above all when some lineages change fast."
+ },
+ "check": [
+  "evo-parsimony-1",
+  "evo-parsimony-2",
+  "evo-parsimony-3",
+  "evo-parsimony-5",
+  "evo-parsimony-6",
+  "evo-parsimony-7",
+  "evo-parsimony-12",
+  "evo-parsimony-13"
+ ],
+ "summary": "Parsimony picks the tree that needs the fewest changes. Count the changes for each site on each tree and add them up. Only informative sites can tell trees apart. Because there are so many trees, programs search and do not check them all. The method is reliable when change is rare and can fail when branches are long."
+}
