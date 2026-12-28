@@ -1,0 +1,296 @@
+{
+ "id": "frq-electrochemistry-life-jacket-light",
+ "type": "problem",
+ "points": 9,
+ "title": "A light that seawater switches on",
+ "units": [
+  "electrochemistry"
+ ],
+ "topics": [
+  "cell-potential-free-energy",
+  "standard-potentials",
+  "nernst-equation",
+  "electrolysis"
+ ],
+ "practices": [
+  "1",
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A seawater battery",
+  "invented": true,
+  "text": "The small light on a life jacket has a battery that is stored dry. It has a magnesium plate and a silver plate coated with solid AgCl. When seawater runs in, the light comes on. Use <i>F</i> = 96,485 C/mol, 25 °C and 24.305 g/mol for Mg. The current was invented for practice.",
+  "table": {
+   "caption": "Data for the battery (potentials from the CRC Handbook, rounded; the current is invented)",
+   "cols": [
+    "Quantity",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Mg<sup>2+</sup> + 2e<sup>−</sup> → Mg",
+     "−2.37 V"
+    ],
+    [
+     "AgCl + e<sup>−</sup> → Ag + Cl<sup>−</sup>",
+     "+0.22 V"
+    ],
+    [
+     "Mg<sup>2+</sup> in seawater",
+     "0.053 M"
+    ],
+    [
+     "Cl<sup>−</sup> in seawater",
+     "0.55 M"
+    ],
+    [
+     "Current",
+     "0.35 A"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Write the half-reaction at each plate and the balanced overall equation.",
+   "rubric": [
+    {
+     "point": "Anode: Mg → Mg<sup>2+</sup> + 2e<sup>−</sup>. Cathode: AgCl + e<sup>−</sup> → Ag + Cl<sup>−</sup>.",
+     "accept": [
+      "both halves, each at the right plate"
+     ]
+    },
+    {
+     "point": "Mg + 2AgCl → Mg<sup>2+</sup> + 2Ag + 2Cl<sup>−</sup>",
+     "accept": [
+      "balanced atoms and charge"
+     ]
+    }
+   ],
+   "sample": "Magnesium has the lower potential, so it is oxidized at the anode: Mg → Mg<sup>2+</sup> + 2e<sup>−</sup>. Silver chloride is reduced at the cathode: AgCl + e<sup>−</sup> → Ag + Cl<sup>−</sup>. Two of the second match the electrons: Mg(s) + 2AgCl(s) → Mg<sup>2+</sup>(aq) + 2Ag(s) + 2Cl<sup>−</sup>(aq)."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Calculate <i>E</i>°<sub>cell</sub> and Δ<i>G</i>° for the equation in (a).",
+   "rubric": [
+    {
+     "point": "<i>E</i>°<sub>cell</sub> = 0.22 − (−2.37) = 2.59 V",
+     "accept": [
+      "2.59 V"
+     ]
+    },
+    {
+     "point": "Δ<i>G</i>° = −2 × 96485 × 2.59 = −500 kJ/mol",
+     "accept": [
+      "−500 kJ/mol, from <i>n</i> = 2 and the voltage found"
+     ]
+    }
+   ],
+   "sample": "$E° = 0.22 - (-2.37) = 2.59\\ \\text{V}$. $\\Delta G° = -nFE° = -2 \\times 96485 \\times 2.59 = -5.00 \\times 10^5\\ \\text{J/mol} = -500\\ \\text{kJ/mol}$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "cellG",
+      "args": [
+       2,
+       2.59
+      ]
+     },
+     "prob": false,
+     "unit": "kJ/mol",
+     "rel": 0.02,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "cellG",
+        "args": [
+         1,
+         2.59
+        ]
+       },
+       "why": "The balanced equation moves 2 electrons."
+      },
+      {
+       "from": {
+        "fn": "cellG",
+        "args": [
+         2,
+         2.15
+        ]
+       },
+       "why": "Subtract the potential of magnesium: 0.22 − (−2.37)."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Calculate the voltage in seawater. Say why it is above or below <i>E</i>°<sub>cell</sub>.",
+   "rubric": [
+    {
+     "point": "<i>Q</i> = (0.053)(0.55)<sup>2</sup> = 0.016, with the solids left out",
+     "accept": [
+      "<i>Q</i> = 0.016"
+     ]
+    },
+    {
+     "point": "<i>E</i> = 2.64 V, above <i>E</i>°<sub>cell</sub> because <i>Q</i> is below 1",
+     "accept": [
+      "2.64 V with a reason that uses <i>Q</i> or the low product concentrations"
+     ]
+    }
+   ],
+   "sample": "$Q = [\\text{Mg}^{2+}][\\text{Cl}^-]^2 = 0.053 \\times 0.55^2 = 0.0160$. $E = 2.59 - \\frac{0.0592}{2}\\log 0.0160 = 2.59 + 0.053 = 2.64\\ \\text{V}$. Both products are below 1 M, so <i>Q</i> is below 1 and the voltage is above the standard value.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "nernst",
+      "args": [
+       2.59,
+       2,
+       {
+        "fn": "mul",
+        "args": [
+         0.053,
+         0.55,
+         0.55
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "V",
+     "tol": 0.012,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "nernst",
+        "args": [
+         2.59,
+         2,
+         {
+          "fn": "div",
+          "args": [
+           1,
+           {
+            "fn": "mul",
+            "args": [
+             0.053,
+             0.55,
+             0.55
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       "why": "<i>Q</i> is upside down. Both ions are products."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The light has to shine for 8.0 hours. What mass of magnesium does this use?",
+   "rubric": [
+    {
+     "point": "Charge 0.35 × 28,800 = 1.0 × 10<sup>4</sup> C, which is 0.104 mol of electrons",
+     "accept": [
+      "coulombs divided by <i>F</i>"
+     ]
+    },
+    {
+     "point": "0.0522 mol of Mg, 1.3 g",
+     "accept": [
+      "1.27 g, or a value that follows from the electrons found"
+     ]
+    }
+   ],
+   "sample": "$0.35\\ \\text{C/s} \\times 28800\\ \\text{s} = 1.01 \\times 10^4\\ \\text{C}$, or 0.1045 mol of electrons. Each Mg gives two, so 0.0522 mol, and $0.0522 \\times 24.305 = 1.27\\ \\text{g}$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           0.35,
+           28800
+          ]
+         },
+         {
+          "fn": "mul",
+          "args": [
+           2,
+           96485
+          ]
+         }
+        ]
+       },
+       24.305
+      ]
+     },
+     "prob": false,
+     "unit": "g",
+     "rel": 0.03,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             0.35,
+             28800
+            ]
+           },
+           96485
+          ]
+         },
+         24.305
+        ]
+       },
+       "why": "Each Mg atom gives 2 electrons."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "Why does the battery give no current while it is dry?",
+   "rubric": [
+    {
+     "point": "No ions can move between the plates, so the circuit is open.",
+     "accept": [
+      "no electrolyte",
+      "charge would build up at the plates"
+     ]
+    }
+   ],
+   "sample": "The electrons could take the wire, but nothing carries charge inside the cell. Without ions that move, charge builds up at both plates at once and the flow stops. Seawater is the electrolyte."
+  }
+ ]
+}
