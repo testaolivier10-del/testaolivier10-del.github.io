@@ -11,9 +11,13 @@ points, no living tip called an ancestor or primitive, and the caption or questi
 - Libya HIV case: UC Berkeley, Understanding Evolution page, on de Oliveira and others 2006.
 - Gorilla genome, 30%: Scally and others 2012, PMC3303130.
 
-**From general knowledge, not looked up:** insect order (Misof and others 2014) and wasp, ant and bee order (Peters and others 2017), both
-simplified and named as sources in the sets; antifreeze genes (Chen and others 1997), also named as a source; C4 arose more than 60 times; Felsenstein
-1978 and 1985; Jukes and Cantor 1969; paclitaxel from yews; the sponge and comb jelly dispute. **A reviewer should open the three named sources.**
+- Antifreeze proteins: Chen and others 1997, PMC20524 (separate origin, different codons, trypsinogen in one group only). The row "close
+  relatives without antifreeze" is from general knowledge, not from this paper.
+- Wasps, ants and bees: Peters and others 2017 (order confirmed). Insect orders: Peters and others 2014, PMC4000048, agrees with our tree of
+  wasp, beetle, moth and fly. The set names Misof and others 2014, which was **not opened**, for the whole tree.
+
+**From general knowledge, not looked up:** C4 arose more than 60 times; Felsenstein 1978 and 1985; Jukes and Cantor 1969; paclitaxel from
+yews; the sponge and comb jelly dispute.
 
 **Checked by hand:** site patterns and scores of the 10-site matrix (12, 14, 14), whale scores (7 and 12), tree counts, Jukes-Cantor values,
 the UPGMA example with unequal rates, the gene tree formula, sign test chances.
