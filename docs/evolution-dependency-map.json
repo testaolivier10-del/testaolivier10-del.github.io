@@ -1681,6 +1681,89 @@
    ]
   },
   {
+   "id": "phylogenetic-tree",
+   "term": "phylogenetic tree",
+   "aliases": [
+    "phylogeny",
+    "phylogenies",
+    "phylogenetic"
+   ],
+   "taughtIn": "reading-trees",
+   "dependsOn": [
+    "lineage",
+    "common-ancestor"
+   ]
+  },
+  {
+   "id": "taxon",
+   "term": "taxon",
+   "aliases": [
+    "taxa"
+   ],
+   "taughtIn": "reading-trees",
+   "dependsOn": [
+    "phylogenetic-tree"
+   ]
+  },
+  {
+   "id": "branch-point",
+   "term": "branch point",
+   "aliases": [
+    "node"
+   ],
+   "taughtIn": "reading-trees",
+   "dependsOn": [
+    "phylogenetic-tree"
+   ]
+  },
+  {
+   "id": "mrca",
+   "term": "most recent common ancestor",
+   "aliases": [
+    "MRCA"
+   ],
+   "taughtIn": "reading-trees",
+   "dependsOn": [
+    "branch-point"
+   ]
+  },
+  {
+   "id": "sister-groups",
+   "term": "sister groups",
+   "aliases": [
+    "sister group",
+    "sister species",
+    "sister taxa",
+    "sisters"
+   ],
+   "taughtIn": "reading-trees",
+   "dependsOn": [
+    "mrca"
+   ]
+  },
+  {
+   "id": "polytomy",
+   "term": "polytomy",
+   "aliases": [
+    "polytomies"
+   ],
+   "taughtIn": "reading-trees",
+   "dependsOn": [
+    "branch-point"
+   ]
+  },
+  {
+   "id": "branch-length",
+   "term": "branch length",
+   "aliases": [
+    "branch lengths"
+   ],
+   "taughtIn": "reading-trees",
+   "dependsOn": [
+    "phylogenetic-tree"
+   ]
+  },
+  {
    "id": "point-mutation",
    "term": "point mutation",
    "aliases": [
@@ -2124,6 +2207,70 @@
    "dependsOn": [
     "linkage-disequilibrium"
    ]
+  },
+  {
+   "id": "selection-coefficient",
+   "term": "selection coefficient",
+   "aliases": [
+    "selection coefficients"
+   ],
+   "taughtIn": "fitness-selection-coefficients",
+   "dependsOn": [
+    "relative-fitness"
+   ]
+  },
+  {
+   "id": "marginal-fitness",
+   "term": "marginal fitness",
+   "aliases": [],
+   "taughtIn": "fitness-selection-coefficients",
+   "dependsOn": [
+    "relative-fitness",
+    "allele-frequency"
+   ]
+  },
+  {
+   "id": "viability-selection",
+   "term": "viability selection",
+   "aliases": [],
+   "taughtIn": "fitness-selection-coefficients",
+   "dependsOn": []
+  },
+  {
+   "id": "haploid-selection",
+   "term": "haploid selection",
+   "aliases": [],
+   "taughtIn": "fitness-selection-coefficients",
+   "dependsOn": [
+    "selection-coefficient"
+   ]
+  },
+  {
+   "id": "dominance-coefficient",
+   "term": "dominance coefficient",
+   "aliases": [],
+   "taughtIn": "selection-dominance",
+   "dependsOn": [
+    "selection-coefficient"
+   ]
+  },
+  {
+   "id": "additive-allele",
+   "term": "additive",
+   "aliases": [],
+   "taughtIn": "selection-dominance",
+   "dependsOn": [
+    "dominance-coefficient"
+   ]
+  },
+  {
+   "id": "refuge-strategy",
+   "term": "refuge",
+   "aliases": [
+    "refuges"
+   ],
+   "taughtIn": "selection-dominance",
+   "dependsOn": []
   }
  ],
  "circularDependencies": []

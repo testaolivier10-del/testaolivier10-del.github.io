@@ -1,0 +1,551 @@
+{
+ "stimuli": {
+  "reading-trees-s1": {
+   "kind": "visual",
+   "title": "Six insects",
+   "text": "The tree shows how six insects are related. Letters mark the branch points. Branch lengths carry no meaning here.",
+   "source": "Branching order: Misof and others, Science, 2014, simplified",
+   "figure": "reading-trees-insects"
+  },
+  "reading-trees-s2": {
+   "kind": "visual",
+   "title": "One tree or two?",
+   "text": "Four trees of the same four beetles, W, X, Y and Z, from four papers.",
+   "invented": true,
+   "figure": "reading-trees-same"
+  },
+  "reading-trees-s3": {
+   "kind": "visual",
+   "title": "Time or change?",
+   "text": "Two drawings of the same three viruses. In the left one, branch lengths show time. In the right one, they show the number of changes per 1,000 bases.",
+   "invented": true,
+   "figure": "reading-trees-scales"
+  }
+ },
+ "items": [
+  {
+   "id": "evo-reading-trees-1",
+   "unit": "phylogenetic-trees",
+   "topic": "reading-trees",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which letter marks the most recent common ancestor of the wasp and the fly?",
+   "stimulus": "reading-trees-s1",
+   "options": [
+    "A",
+    "D",
+    "B",
+    "C"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Trace both lines back toward the root and stop at the first meeting point.",
+    "options": [
+     "A is the ancestor of all six. It is shared, but it is not the most recent.",
+     "D is the ancestor of the beetle, the fly and the moth. The wasp line joins earlier.",
+     "B includes the grasshopper too. The lines of wasp and fly meet after it.",
+     "Right: go back from each until the lines meet. That first happens at C."
+    ]
+   }
+  },
+  {
+   "id": "evo-reading-trees-2",
+   "unit": "phylogenetic-trees",
+   "topic": "reading-trees",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Is the beetle more closely related to the wasp or to the moth?",
+   "stimulus": "reading-trees-s1",
+   "options": [
+    "To the wasp, since they are next to each other",
+    "To the moth, since they meet at D",
+    "To both to the same degree",
+    "To the wasp, since both have hard bodies"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Closer relatives share a more recent common ancestor. That is the only rule.",
+    "options": [
+     "Distance on the page says nothing. The wasp line joins at C, further back.",
+     "Right: D is a more recent ancestor than C, where the wasp line joins.",
+     "The two pairs meet at different branch points.",
+     "Read the tree, not the animals."
+    ]
+   }
+  },
+  {
+   "id": "evo-reading-trees-3",
+   "unit": "phylogenetic-trees",
+   "topic": "reading-trees",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the sister group of the beetle on this tree?",
+   "stimulus": "reading-trees-s1",
+   "options": [
+    "The fly and the moth together",
+    "The moth by itself",
+    "The wasp by itself",
+    "The other five insects together"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A sister can be a group. Look at what leaves the same branch point on the other side.",
+    "options": [
+     "Right: D splits into the beetle line and the line to both of them.",
+     "The beetle is equally related to the moth and to the fly.",
+     "The wasp line splits off at C, before D.",
+     "The beetle is not the first line to split off."
+    ]
+   }
+  },
+  {
+   "id": "evo-reading-trees-4",
+   "unit": "phylogenetic-trees",
+   "topic": "reading-trees",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many branch points lie on the way from the first ancestor of all six to the moth, counting A?",
+   "stimulus": "reading-trees-s1",
+   "why": {
+    "correct": "There are five, one at each split on the way. The dragonfly has just one, A. That does not make the moth more evolved. It means that more of its relatives are drawn in this tree."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      4,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "You may have left out the first or the last. Follow the line from the root to the moth."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-reading-trees-5",
+   "unit": "phylogenetic-trees",
+   "topic": "reading-trees",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of the trees 2, 3 and 4 shows different relationships from tree 1?",
+   "stimulus": "reading-trees-s2",
+   "options": [
+    "Tree 2",
+    "Tree 3",
+    "Tree 4",
+    "Trees 2 and 3"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "List the groups in each tree. If the lists match, the trees say the same.",
+    "options": [
+     "Turn it around its branch points and it is tree 1.",
+     "The order of the tips is different, and the groups are the same.",
+     "Right: there X is sister to Y. In the other three, X is sister to W.",
+     "Both group W with X, then Y, then Z."
+    ]
+   }
+  },
+  {
+   "id": "evo-reading-trees-6",
+   "unit": "phylogenetic-trees",
+   "topic": "reading-trees",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In parentheses, tree 1 is written (((W,X),Y),Z). Which one says the same?",
+   "stimulus": "reading-trees-s2",
+   "options": [
+    "((W,X),(Y,Z))",
+    "(Z,(Y,(X,W)))",
+    "(((W,Y),X),Z)",
+    "(W,(X,(Y,Z)))"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Each pair of parentheses is one branch point. Order inside a pair does not matter.",
+    "options": [
+     "This makes Y and Z sisters.",
+     "Right: X and W share a pair of parentheses, then Y joins, then Z.",
+     "This makes W and Y sisters.",
+     "This makes Y and Z sisters and W the first to split off."
+    ]
+   }
+  },
+  {
+   "id": "evo-reading-trees-7",
+   "unit": "phylogenetic-trees",
+   "topic": "reading-trees",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Every branch point with two lines can be flipped. In how many different tip orders can tree 1, with its 3 branch points, be drawn?",
+   "stimulus": "reading-trees-s2",
+   "why": {
+    "correct": "Each of the 3 branch points can be drawn two ways: $2^3 = 8$ orders for one and the same tree."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      2,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "You may have added or multiplied 2 and 3. Each branch point doubles the number."
+     },
+     {
+      "value": 24,
+      "why": "That is the number of ways to order four tips freely. Some of those orders break up the groups."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-reading-trees-8",
+   "unit": "phylogenetic-trees",
+   "topic": "reading-trees",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By the right-hand tree, how many changes per 1,000 bases lie between J and K along the branches?",
+   "stimulus": "reading-trees-s3",
+   "why": {
+    "correct": "Go from J back to the shared branch point and out to K: $12 + 4 = 16$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      12,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "You subtracted. Changes on both lines add up."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        12,
+        4,
+        6
+       ]
+      },
+      "why": "Do not go past the branch point that J and K share."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-reading-trees-9",
+   "unit": "phylogenetic-trees",
+   "topic": "reading-trees",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the two drawings together tell you about J and K?",
+   "stimulus": "reading-trees-s3",
+   "options": [
+    "J is an older virus than K by a factor of three",
+    "J split off from the root before K did",
+    "J is less closely related to L than K is",
+    "J changed three times as fast as K since they split"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Long branch: more change, or more time. The scale decides.",
+    "options": [
+     "Both were sampled today and split at the same time.",
+     "J and K share a branch point.",
+     "J and K share the same ancestor with L, so they are equally related to it.",
+     "Right: they have had the same time, 20 years, and J has 12 changes to 4 in K."
+    ]
+   }
+  },
+  {
+   "id": "evo-reading-trees-10",
+   "unit": "phylogenetic-trees",
+   "topic": "reading-trees",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "By number of changes, K and L are 19 apart, and J and K are 16 apart. If J had changed even faster, say 30 changes, which pair would look most alike?",
+   "stimulus": "reading-trees-s3",
+   "options": [
+    "J and K, because they are sister species",
+    "J and L, because both have long branches",
+    "K and L, although J and K are sisters",
+    "The three pairs would look equally alike"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Being most similar is not the same as being most closely related.",
+    "options": [
+     "They would still be sisters, but 34 changes apart.",
+     "They would be the least alike of the three pairs.",
+     "Right: likeness and kinship part ways when one line changes fast.",
+     "The distances would be 19, 34 and 45."
+    ]
+   }
+  },
+  {
+   "id": "evo-reading-trees-11",
+   "unit": "phylogenetic-trees",
+   "topic": "reading-trees",
+   "type": "single",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a branch point on a phylogenetic tree stand for?",
+   "options": [
+    "An ancestor whose lineage split",
+    "A living species that gave rise to the others",
+    "A place where two species mated",
+    "A fossil that was found and dated"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Tips are what we sampled. Branch points are what we infer.",
+    "options": [
+     "Right: everything beyond it descends from that population.",
+     "Living species are at the tips.",
+     "Lines on most trees split. They do not join.",
+     "Fossils are placed at tips too. Branch points are inferred."
+    ]
+   }
+  },
+  {
+   "id": "evo-reading-trees-12",
+   "unit": "phylogenetic-trees",
+   "topic": "reading-trees",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A museum label reads: \"The lungfish is a primitive animal that turned into the first land animals.\" The tree shows living lungfish as the sister group of all four-limbed animals. What is a better label?",
+   "options": [
+    "Lungfish are the ancestors of the four-limbed animals alive today",
+    "Lungfish stopped evolving once the land animals had split off",
+    "Lungfish are the least evolved of the animals with backbones",
+    "Lungfish and four-limbed animals share an ancestor that lived in water"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A line that splits off early and has few living species is not an ancestor.",
+    "options": [
+     "Living lungfish are cousins, not ancestors.",
+     "They have changed for as long as the land animals have.",
+     "No living species is less evolved than another.",
+     "Right: both lines have changed since that ancestor."
+    ]
+   }
+  },
+  {
+   "id": "evo-reading-trees-13",
+   "unit": "phylogenetic-trees",
+   "topic": "reading-trees",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which facts can you read from a tree whose branch lengths have no meaning? Select all that apply.",
+   "options": [
+    "Which of two taxa is the closer relative of a third",
+    "How many years ago two taxa split",
+    "Which taxon has changed the most since the root",
+    "Which taxa share a given ancestor"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Order of branching is always there. Time and change must be drawn to a scale.",
+    "options": [
+     "Right: the order of the splits is enough.",
+     "Not from this tree: you would need a time scale.",
+     "Not from this tree: you would need branch lengths in units of change.",
+     "Right: everything beyond a branch point descends from it."
+    ]
+   }
+  },
+  {
+   "id": "evo-reading-trees-14",
+   "unit": "phylogenetic-trees",
+   "topic": "reading-trees",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A tree has a branch point with four lines leaving it at once. What does it usually mean?",
+   "options": [
+    "The four species are equally evolved at that point",
+    "The data could not settle the order of the splits",
+    "The four species can still interbreed with each other",
+    "The four species are not related to one another"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Now and then several lineages really do split at almost the same time, as when a species spreads over many islands.",
+    "options": [
+     "All living species have had equal time anyway.",
+     "Right: this polytomy says \"not known\".",
+     "A tree does not show that.",
+     "They share the ancestor at that branch point."
+    ]
+   }
+  },
+  {
+   "id": "evo-reading-trees-15",
+   "unit": "phylogenetic-trees",
+   "topic": "reading-trees",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two students compare a frog with a trout. One tree has 4 branch points between them and another tree, with more species, has 9. What does this say about the kinship of frog and trout?",
+   "options": [
+    "Nothing, since the count depends on which species were included",
+    "They are less closely related in the second tree",
+    "They are more closely related in the second tree",
+    "One of the trees was probably built from poor data"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Judge kinship by the shared ancestor, not by the number of dots on the way.",
+    "options": [
+     "Right: adding species adds branch points. The shared ancestor stays the same age.",
+     "The age of their shared ancestor has not changed.",
+     "More branch points on the way do not bring two species closer.",
+     "Both can be right."
+    ]
+   }
+  },
+  {
+   "id": "evo-reading-trees-16",
+   "unit": "phylogenetic-trees",
+   "topic": "reading-trees",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "On a tree drawn to time, crickets and katydids split 230 million years ago, and both split from cockroaches 370 million years ago. How many million years of separate evolution lie between a living katydid and a living cockroach, along both lines?",
+   "why": {
+    "correct": "Go back 370 million years to the shared ancestor and forward 370 on the other line: $2 \\times 370 = 740$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      370
+     ]
+    },
+    "prob": false,
+    "unit": "million years",
+    "askUnit": false,
+    "tol": 4,
+    "mistakes": [
+     {
+      "value": 370,
+      "why": "That is one line. Count the way back and the way forward."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        230,
+        370
+       ]
+      },
+      "why": "The path from katydid to cockroach goes back to 370, not to 230 and then 370."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-reading-trees-17",
+   "unit": "phylogenetic-trees",
+   "topic": "reading-trees",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Read the tree ((perch,(newt,hawk)),shark).",
+   "why": {
+    "correct": "Work from the innermost parentheses outward."
+   },
+   "specific": {
+    "frame": "The sister group of the hawk is ___. Compared with the shark, the newt is ___ to the perch. The first split separates ___ from the rest.",
+    "slots": {
+     "a": {
+      "label": "Sister of the hawk",
+      "options": [
+       "the newt",
+       "the shark"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The shark is outside the outer parentheses that hold the hawk."
+      }
+     },
+     "b": {
+      "label": "Newt and perch",
+      "options": [
+       "closer",
+       "equally close"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Newt and perch share a pair of parentheses that the shark is not in."
+      }
+     },
+     "c": {
+      "label": "First split",
+      "options": [
+       "the shark",
+       "the perch"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The perch splits off inside the larger group, after the shark."
+      }
+     }
+    },
+    "model": "The sister group of the hawk is the newt. Compared with the shark, the newt is closer to the perch. The first split separates the shark from the rest."
+   }
+  }
+ ]
+}
