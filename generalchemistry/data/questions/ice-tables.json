@@ -9,26 +9,26 @@
   },
   "ice-tables-s2": {
    "kind": "quantitative",
-   "title": "Making ethyl acetate",
-   "text": "The solvent in some nail polish removers is made by warming an acid with an alcohol: CH<sub>3</sub>COOH + C<sub>2</sub>H<sub>5</sub>OH ⇌ CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub> + H<sub>2</sub>O. All four are in one liquid, so water counts, and the volume cancels. <i>K</i><sub>c</sub> is 4.0.",
-   "source": "The constant of about 4 is the accepted value for this reaction. The runs are made up for practice.",
+   "title": "Damp glue",
+   "text": "Methyl acetate is a solvent in some fast drying glues. When water gets in, part of it breaks down: CH<sub>3</sub>COOCH<sub>3</sub> + H<sub>2</sub>O ⇌ CH<sub>3</sub>COOH + CH<sub>3</sub>OH. Acetone in the glue keeps all four in one liquid, so water counts, and the volume cancels. Take <i>K</i><sub>c</sub> = 0.25.",
+   "invented": true,
    "table": {
-    "caption": "Two runs, starting with no product",
+    "caption": "Two cans, starting with no product (invented data for practice)",
     "cols": [
-     "Run",
-     "CH<sub>3</sub>COOH (mol)",
-     "C<sub>2</sub>H<sub>5</sub>OH (mol)"
+     "Can",
+     "CH<sub>3</sub>COOCH<sub>3</sub> (mol)",
+     "H<sub>2</sub>O (mol)"
     ],
     "rows": [
      [
       "1",
-      "1.00",
-      "1.00"
+      "0.500",
+      "0.500"
      ],
      [
       "2",
-      "1.50",
-      "1.00"
+      "0.500",
+      "4.00"
      ]
     ]
    }
@@ -213,30 +213,34 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "How many moles of ethyl acetate form in run 1?",
+   "q": "How many moles of methyl acetate break down in can 1?",
    "stimulus": "ice-tables-s2",
    "why": {
-    "correct": "$\\frac{x^2}{(1.00 - x)^2} = 4.0$. Take the square root of both sides: <i>x</i>/(1.00 − <i>x</i>) = 2.0. So <i>x</i> = 2.0 − 2.0<i>x</i>, and $x = \\frac{2.0}{3.0} = 0.67$ mol."
+    "correct": "$\\frac{x^2}{(0.500 - x)^2} = 0.25$. Take the square root of both sides: <i>x</i>/(0.500 − <i>x</i>) = 0.50. So <i>x</i> = 0.250 − 0.50<i>x</i>, and $x = \\frac{0.250}{1.50} = 0.167$ mol."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
-      2,
-      3
+      0.25,
+      1.5
      ]
     },
     "prob": false,
     "unit": "mol",
-    "tol": 0.01,
+    "tol": 0.004,
     "mistakes": [
      {
-      "value": 0.8,
-      "why": "Take the square root of 4.0 as well as of the left side."
+      "value": 0.1,
+      "why": "Take the square root of 0.25 as well as of the left side."
      },
      {
-      "value": 0.5,
-      "why": "Solve x = 2.0 − 2.0x for x."
+      "value": 0.25,
+      "why": "Solve x = 0.250 − 0.50x for x."
+     },
+     {
+      "value": 0.333,
+      "why": "That is what is left. The question asks how much breaks down."
      }
     ]
    }
@@ -249,37 +253,31 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "How many moles form in run 2?",
+   "q": "How many moles of methyl acetate break down in can 2?",
    "stimulus": "ice-tables-s2",
    "why": {
-    "correct": "<i>x</i><sup>2</sup> = 4.0(1.50 − <i>x</i>)(1.00 − <i>x</i>), so 3<i>x</i><sup>2</sup> − 10<i>x</i> + 6 = 0. $x = \\frac{10 - \\sqrt{100 - 72}}{6} = 0.785$ mol. The other root, 2.55, is more than the 1.00 mol of alcohol, so it has no meaning here."
+    "correct": "<i>x</i><sup>2</sup> = 0.25(0.500 − <i>x</i>)(4.00 − <i>x</i>), so 0.75<i>x</i><sup>2</sup> + 1.125<i>x</i> − 0.500 = 0. $x = \\frac{-1.125 + \\sqrt{1.266 + 1.500}}{1.50} = 0.359$ mol. The other root is negative, so it has no meaning here."
    },
    "numeric": {
     "from": {
-     "fn": "div",
+     "fn": "quad",
      "args": [
-      {
-       "fn": "sub",
-       "args": [
-        10,
-        {
-         "fn": "sqrt",
-         "args": [
-          28
-         ]
-        }
-       ]
-      },
-      6
+      0.75,
+      1.125,
+      -0.5
      ]
     },
     "prob": false,
     "unit": "mol",
-    "tol": 0.01,
+    "tol": 0.007,
     "mistakes": [
      {
-      "value": 2.55,
-      "why": "That root would use up more alcohol than there is. Take the other one."
+      "value": -1.86,
+      "why": "An amount cannot be negative. Take the other root."
+     },
+     {
+      "value": 0.141,
+      "why": "That is what is left. The question asks how much breaks down."
      }
     ]
    }
@@ -292,22 +290,22 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "What did the extra acid in run 2 do?",
+   "q": "What did the extra water in can 2 do?",
    "stimulus": "ice-tables-s2",
    "options": [
     "It raised the equilibrium constant",
-    "It used up the whole of the alcohol",
-    "It made no difference, since the alcohol was still 1.00 mol",
-    "A larger share of the alcohol turned into product"
+    "It broke down all of the methyl acetate",
+    "It made no difference, since there was still 0.500 mol of methyl acetate",
+    "A larger share of the methyl acetate broke down"
    ],
    "correct": 3,
    "why": {
-    "correct": "Chemists often use an excess of the cheaper reactant.",
+    "correct": "Compare the share that reacts in each can.",
     "options": [
-     "<i>K</i><sub>c</sub> is 4.0 in both runs.",
-     "About 0.21 mol of alcohol is left.",
-     "Compare 0.785 mol with 0.667 mol.",
-     "Right: 78% in place of 67%."
+     "<i>K</i><sub>c</sub> is 0.25 in both cans.",
+     "About 0.14 mol of it is left.",
+     "Compare 0.359 mol with 0.167 mol.",
+     "Right: 72% in place of 33%."
     ]
    }
   },

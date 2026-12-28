@@ -23,3 +23,9 @@ Reviewed 2026-12-28 by a reviewer who did not write the chapter. All 68 items an
 
 ## Originality
 Originality was **not** searched: the session's shared web search limit (1,000) ran out before this step. The titanium match was found while reading OpenStax for data, so others may exist.
+
+**Second pass, 2026-12-28** (replaces what is said above about searching). Web searches by setting and numbers, judged from result titles; no page opened.
+- Searched: green cobalt bromide problem, chromium colors, Werner's salts, EDTA and lead, Co(NH3)5BrSO4, a platinum pair (idea dropped: also in print).
+- Changed: `coordination-isomers-s2`: 0.02 mol of the two Co(NH3)5BrSO4 isomers is a known JEE problem. Now a mixed batch of the chloride isomers whose share is found from BaSO4; items 5 to 7 redone.
+- Kept: **For a person:** `crystal-field-theory-s1`. Other questions list the same chromium(III) complexes with nearly the same (real) wavelengths. Ours asks for kJ/mol, color and unpaired electrons; kept. Werner's salts are in most books.
+- Still not searched: period 4 ions, three rows, highest numbers, how many isomers, iron(II), shapes, single items.

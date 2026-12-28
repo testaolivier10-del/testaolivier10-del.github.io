@@ -34,7 +34,7 @@
   "nernst-equation-s2": {
    "kind": "quantitative",
    "title": "Measuring pH with a voltmeter",
-   "text": "A hydrogen half-cell (H<sub>2</sub> at 1 atm) stands in the sample. The other half-cell is Cu<sup>2+</sup> (1 M)/Cu, <i>E</i>° = +0.34 V. Hydrogen is the anode: H<sub>2</sub> + Cu<sup>2+</sup> → 2H<sup>+</sup> + Cu. All at 25 °C.",
+   "text": "A hydrogen half-cell (H<sub>2</sub> at 1 atm) stands in the sample. The other half-cell is a silver wire coated with AgCl in 1 M Cl<sup>−</sup>: AgCl + e<sup>−</sup> → Ag + Cl<sup>−</sup>, <i>E</i>° = +0.22 V. Many pH meters use such a wire. Hydrogen is the anode: H<sub>2</sub> + 2AgCl → 2H<sup>+</sup> + 2Ag + 2Cl<sup>−</sup>. The Cl<sup>−</sup> stays at 1 M. All at 25 °C.",
    "invented": true,
    "table": {
     "caption": "Three readings (invented data for practice)",
@@ -44,16 +44,16 @@
     ],
     "rows": [
      [
-      "Rain",
-      "0.672"
+      "Seawater",
+      "0.699"
      ],
      [
-      "Pickle juice",
-      "0.547"
+      "Orange juice",
+      "0.439"
      ],
      [
-      "Limewater",
-      "1.071"
+      "Soapy water",
+      "0.823"
      ]
     ]
    }
@@ -243,10 +243,10 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "What is the pH of the rain?",
+   "q": "What is the pH of the seawater?",
    "stimulus": "nernst-equation-s2",
    "why": {
-    "correct": "$Q = [\\text{H}^+]^2$, so $E = 0.34 - \\frac{0.0592}{2}\\log[\\text{H}^+]^2 = 0.34 + 0.0592\\,\\text{pH}$. Then $\\text{pH} = \\frac{0.672 - 0.34}{0.0592} = 5.61$."
+    "correct": "$Q = [\\text{H}^+]^2$, so $E = 0.22 - \\frac{0.0592}{2}\\log[\\text{H}^+]^2 = 0.22 + 0.0592\\,\\text{pH}$. Then $\\text{pH} = \\frac{0.699 - 0.22}{0.0592} = 8.09$."
    },
    "numeric": {
     "from": {
@@ -255,8 +255,8 @@
       {
        "fn": "sub",
        "args": [
-        0.672,
-        0.34
+        0.699,
+        0.22
        ]
       },
       0.05916
@@ -269,11 +269,11 @@
       "from": {
        "fn": "div",
        "args": [
-        0.672,
+        0.699,
         0.05916
        ]
       },
-      "why": "Take away the 0.34 V of the copper side first."
+      "why": "Take away the 0.22 V of the silver side first."
      },
      {
       "from": {
@@ -282,8 +282,8 @@
         {
          "fn": "sub",
          "args": [
-          0.672,
-          0.34
+          0.699,
+          0.22
          ]
         },
         0.02958
@@ -302,10 +302,10 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "What is the concentration of H<sup>+</sup> in the pickle juice, in M?",
+   "q": "What is the concentration of H<sup>+</sup> in the orange juice, in M?",
    "stimulus": "nernst-equation-s2",
    "why": {
-    "correct": "$\\text{pH} = \\frac{0.547 - 0.34}{0.0592} = 3.50$. $[\\text{H}^+] = 10^{-3.50} = 3.2 \\times 10^{-4}\\ \\text{M}$."
+    "correct": "$\\text{pH} = \\frac{0.439 - 0.22}{0.0592} = 3.70$. $[\\text{H}^+] = 10^{-3.70} = 2.0 \\times 10^{-4}\\ \\text{M}$."
    },
    "numeric": {
     "from": {
@@ -318,8 +318,8 @@
         {
          "fn": "sub",
          "args": [
-          0.34,
-          0.547
+          0.22,
+          0.439
          ]
         },
         0.05916
@@ -332,8 +332,8 @@
     "rel": 0.06,
     "mistakes": [
      {
-      "value": 3.5,
-      "why": "That is the pH. Raise 10 to the power of −3.50."
+      "value": 3.7,
+      "why": "That is the pH. Raise 10 to the power of −3.70."
      }
     ]
    }
@@ -356,7 +356,7 @@
    ],
    "correct": 3,
    "why": {
-    "correct": "$E = 0.34 + 0.0592\\,\\text{pH}$ is a straight line.",
+    "correct": "$E = 0.22 + 0.0592\\,\\text{pH}$ is a straight line.",
     "options": [
      "There are 2 electrons but also 2 H<sup>+</sup>, and the two factors cancel.",
      "Less H<sup>+</sup> is less product, so the voltage goes up.",

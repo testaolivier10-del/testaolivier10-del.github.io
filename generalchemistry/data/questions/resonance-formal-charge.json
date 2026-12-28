@@ -1,11 +1,43 @@
 {
  "stimuli": {
   "resonance-formal-charge-s1": {
-   "kind": "visual",
-   "title": "Hydrogen azide",
-   "text": "HN<sub>3</sub> has a chain of three nitrogen atoms, labeled a, b and c. The figure shows three resonance structures. In the real molecule the bond from a to b is 124 pm long and the bond from b to c is 113 pm. For comparison: N–N is about 145 pm, N=N about 124 pm and N≡N 110 pm.",
+   "kind": "quantitative",
+   "title": "A link like those in proteins",
+   "text": "Formamide, HCONH<sub>2</sub>, has the same C, N and O link that joins the parts of a protein. Its carbon is bonded to H, O and N, and its nitrogen to two H atoms and the carbon. The table describes three resonance structures. In the real molecule the C–O bond is 122 pm long and the C–N bond 135 pm. For comparison: C–O is about 143 pm, C=O 120 pm, C–N 147 pm and C=N 128 pm.",
    "source": "Measured bond lengths, rounded",
-   "figure": "resonance-formal-charge-azide"
+   "table": {
+    "caption": "Three resonance structures of formamide",
+    "cols": [
+     "Structure",
+     "Bond from C to O",
+     "Bond from C to N",
+     "Lone pairs on O",
+     "Lone pairs on N"
+    ],
+    "rows": [
+     [
+      "1",
+      "double",
+      "single",
+      "2",
+      "1"
+     ],
+     [
+      "2",
+      "single",
+      "double",
+      "3",
+      "0"
+     ],
+     [
+      "3",
+      "single",
+      "single",
+      "3",
+      "1"
+     ]
+    ]
+   }
   },
   "resonance-formal-charge-s2": {
    "kind": "quantitative",
@@ -79,10 +111,10 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "What is the formal charge of nitrogen c in structure 1?",
+   "q": "What is the formal charge of nitrogen in structure 2?",
    "stimulus": "resonance-formal-charge-s1",
    "why": {
-    "correct": "Two lone pairs are 4 dots and there are 2 lines. $5 - 4 - 2 = -1$."
+    "correct": "Nitrogen has no dots and 4 lines: two to H and two to C. $5 - 0 - 4 = +1$."
    },
    "numeric": {
     "from": {
@@ -92,22 +124,26 @@
        "fn": "sub",
        "args": [
         5,
-        4
+        0
        ]
       },
-      2
+      4
      ]
     },
     "prob": false,
     "tol": 0.01,
     "mistakes": [
      {
-      "value": 1,
+      "value": 2,
+      "why": "A double bond counts as two lines."
+     },
+     {
+      "value": -1,
       "why": "Take valence electrons minus dots minus lines, in that order."
      },
      {
-      "value": -3,
-      "why": "Count each line once, not twice: one electron of each bond belongs to N."
+      "value": 0,
+      "why": "That is right for structure 1, where N has a lone pair and 3 lines."
      }
     ]
    }
@@ -120,10 +156,10 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "What is the formal charge of nitrogen c in structure 3?",
+   "q": "What is the formal charge of oxygen in structure 2?",
    "stimulus": "resonance-formal-charge-s1",
    "why": {
-    "correct": "Three lone pairs are 6 dots and there is 1 line. $5 - 6 - 1 = -2$."
+    "correct": "Three lone pairs are 6 dots and there is 1 line. $6 - 6 - 1 = -1$."
    },
    "numeric": {
     "from": {
@@ -132,7 +168,7 @@
       {
        "fn": "sub",
        "args": [
-        5,
+        6,
         6
        ]
       },
@@ -143,12 +179,16 @@
     "tol": 0.01,
     "mistakes": [
      {
-      "value": -1,
+      "value": 0,
       "why": "Do not forget the line. It takes away one more."
      },
      {
-      "value": 2,
+      "value": 1,
       "why": "More electrons than the free atom has gives a negative number."
+     },
+     {
+      "value": 2,
+      "why": "Three lone pairs are 6 dots, not 3."
      }
     ]
    }
@@ -171,12 +211,12 @@
    ],
    "correct": 1,
    "why": {
-    "correct": "Large formal charges, and equal signs side by side, cost energy.",
+    "correct": "Check the octets first, then the formal charges.",
     "options": [
-     "Its formal charges are 0, +1 and −1, which are small.",
-     "Right: it has +1 on two neighboring atoms and −2 on the third.",
-     "Its formal charges are −1, +1 and 0, which are small.",
-     "Structures of equal weight need equal formal charges, as in nitrate."
+     "Every atom but H has an octet, and all formal charges are 0. It contributes most.",
+     "Right: carbon has three single bonds and no lone pair, so just six electrons, and there are charges too.",
+     "It has charges of +1 and −1, but every atom but H has an octet.",
+     "Structures of equal weight need equal formal charges and bonds, as in nitrate."
     ]
    }
   },
@@ -192,18 +232,18 @@
    "stimulus": "resonance-formal-charge-s1",
    "options": [
     "It switches back and forth between structures 1 and 2 many times a second",
-    "It is structure 1 alone, since both bonds would then be 124 pm long",
-    "It is structure 2 alone, since the bond from a to b would be 124 pm",
-    "It is a blend of structures 1 and 2, with a strong bond between b and c"
+    "It is structure 1 alone, since the C–N bond has the length of a single bond",
+    "It is structure 2 alone, since the C–O bond has the length of a single bond",
+    "It is a blend: mostly structure 1, with some of structure 2"
    ],
    "correct": 3,
    "why": {
     "correct": "Compare each measured length with the reference values.",
     "options": [
      "A switching molecule would show each length at times. There is one fixed pair of lengths.",
-     "The bond from b to c is 113 pm, clearly shorter than 124.",
-     "A single bond would be about 145 pm. The measured one is much shorter.",
-     "Right: 113 pm lies between a double and a triple bond."
+     "A single C–N bond would be about 147 pm. The measured one is clearly shorter.",
+     "A single C–O bond would be about 143 pm. The measured one is close to a double bond.",
+     "Right: the C–N bond, 135 pm, lies between single and double, and C–O is just a little longer than a double bond."
     ]
    }
   },

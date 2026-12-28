@@ -16,6 +16,12 @@ no listed mistake does. Setup items, notes, lessons, glossary, both written prob
 Not searched: the shared web search limit ran out first. Start with `rate-laws-initial-rates-s2` (bleach and iodide) and
 `reaction-rates-s3` (peroxide followed by pressure): both are classic designs with our numbers. The author searched the bean set only.
 
+**Second pass, 2026-12-28** (replaces what is said above about searching). Web searches by setting and numbers, judged from result titles; no page opened.
+- Searched: eye drops problem, acetone and iodine problem, bleach and iodide, di-tert-butyl peroxide, mine water, Cl2 with CO, weed killer, cyclohexanone and bromine, CO on platinum.
+- Changed: `frq-reaction-mechanisms-acetone-iodine` (id kept, it no longer describes the problem): the usual four trial table and chain of parts. Now bromine and cyclohexanone, timed to the end of the color, with two mechanisms to test. `rate-laws-initial-rates-s2`: OCl- with I- is in Brown (chapter 14). Now CO on platinum; items 6 to 8 redone.
+- Kept: `reaction-mechanisms-s3`: Tro prints the same phosgene mechanism and asks for the rate law. Ours gives the law and asks other things, so it stays. The peroxide followed by pressure is a classic; numbers and questions are ours.
+- Still not searched: ozone, A to 2 B, trials that change two things, stored bleach, sucrose, alcohol, caffeine, three orders, aspirin, RCl, both energy profiles, all catalysis sets, single items.
+
 ## Could not be confirmed
 - OCl− with I−, 60 per second; the 3/2 order for Cl2 + CO; activation energies of the ozone reactions.
 - The aspirin constants (PMC11823444) and the 75 and 49 kJ/mol for peroxide: the author names sources; not reopened.

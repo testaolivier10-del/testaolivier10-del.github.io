@@ -563,9 +563,9 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "For 2 H<sub>2</sub>S(g) ⇌ 2 H<sub>2</sub>(g) + S<sub>2</sub>(g), <i>K</i><sub>c</sub> = 1.7 × 10<sup>−7</sup> at 800 °C. [H<sub>2</sub>S] starts at 0.150 M. What is [H<sub>2</sub>] at equilibrium, in M?",
+   "q": "For X(g) ⇌ 2 Q(g) + R(g), <i>K</i><sub>c</sub> = 3.2 × 10<sup>−8</sup>. A flask starts with 0.0540 M of X and nothing else. What is [Q] at equilibrium, in M?",
    "why": {
-    "correct": "(2<i>x</i>)<sup>2</sup>(<i>x</i>)/0.150<sup>2</sup> = 1.7 × 10<sup>−7</sup>, so 4<i>x</i><sup>3</sup> = 3.83 × 10<sup>−9</sup> and <i>x</i><sup>3</sup> = 9.56 × 10<sup>−10</sup>. The cube root is 9.85 × 10<sup>−4</sup>. [H<sub>2</sub>] = 2<i>x</i> = 1.97 × 10<sup>−3</sup> M."
+    "correct": "(2<i>x</i>)<sup>2</sup>(<i>x</i>)/0.0540 = 3.2 × 10<sup>−8</sup>, so 4<i>x</i><sup>3</sup> = 1.73 × 10<sup>−9</sup> and <i>x</i><sup>3</sup> = 4.32 × 10<sup>−10</sup>. The cube root is 7.56 × 10<sup>−4</sup>, only 1.4% of 0.0540. [Q] = 2<i>x</i> = 1.51 × 10<sup>−3</sup> M."
    },
    "numeric": {
     "from": {
@@ -581,14 +581,8 @@
           {
            "fn": "mul",
            "args": [
-            1.7e-07,
-            {
-             "fn": "pow",
-             "args": [
-              0.15,
-              2
-             ]
-            }
+            3.2e-08,
+            0.054
            ]
           },
           4
@@ -613,11 +607,11 @@
     ],
     "mistakes": [
      {
-      "value": 0.000985,
-      "why": "That is x. [H<sub>2</sub>] is 2x."
+      "value": 0.000756,
+      "why": "That is x. [Q] is 2x."
      },
      {
-      "value": 6.2e-05,
+      "value": 4.16e-05,
       "why": "x is cubed here, so take the cube root."
      }
     ]

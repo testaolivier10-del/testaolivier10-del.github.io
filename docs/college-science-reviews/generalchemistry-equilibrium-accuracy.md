@@ -26,6 +26,12 @@ listed mistake does. Setup items, notes, lessons, glossary, both written problem
 Not searched: the shared web search limit ran out first. Start with `equilibrium-constant-14` (methanol, 14.5), `ice-tables-s2` (ethyl acetate),
 `ice-tables-s1` and `equilibrium-constant-13` (ammonium carbamate), which are common textbook settings.
 
+**Second pass, 2026-12-28** (replaces what is said above about searching). Web searches by setting and numbers, judged from result titles; no page opened.
+- Searched: carbon monoxide problem (twice), shift reactor problem, BrCl, methanol, ethyl acetate, C with CO2, iodine atoms, H2S, H2 with D2, triiodide, four gases at 1030 K, methyl acetate, Deacon reaction.
+- Changed: `frq-equilibrium-constant-carbon-monoxide` part a: Tro asks for the same ratio from the CO in the air. Ours now runs from a blood test back to the CO pressure. `ice-tables-s2`: ethyl acetate from 1 mol each with 4.0 is standard. Now the breakdown of methyl acetate. `equilibrium-constant-14` (methanol, as in Tro) is now HCl with O2. `small-x-approximation-13` (H2S, as in several books) is now a general equation with new numbers.
+- Kept: C with CO2 and I2 to 2 I are common reactions with other numbers and questions.
+- Still not searched: glucose, two rates, natural gas, blue crystals, NO in an engine and in a flame, one measurement, is it safe, all Le Châtelier sets, the new item 13, other single items.
+
 ## Could not be confirmed
 - Moe's correlation itself; I3− 710; ester 4.0; I2 at 1000 K 3.8 × 10^-5; H2S 1.7 × 10^-7; chromate 4 × 10^14; 7.8 mmHg over the blue crystals.
 - H2 + D2 near 3.3. Glucose and carbon monoxide values: the author names Wikipedia; not reopened.

@@ -25,3 +25,9 @@ No numeric key was wrong. One "select all" had a second defensible answer.
 
 ## Originality
 Originality was **not** searched: the session's shared web search limit (1,000) ran out before this step.
+
+**Second pass, 2026-12-28** (replaces what is said above about searching). Web searches by setting and numbers, judged from result titles; no page opened.
+- Searched: cobalt-60 problem, sewage tank, americium chain, two rock clocks, power plant, iodine-131.
+- Changed: nothing.
+- Kept: Power plant and iodine-131 are common types; numbers are ours.
+- Still not searched: PET isotopes, potassium-40, oxygen isotopes, stable nuclides, light to heavy, wood and bone, three atoms, polonium-210, products and parent, choosing a nuclide, single items.

@@ -24,3 +24,9 @@ computed again in plain Python. No key was wrong.
 Web search was used up for the day (shared limit), so nothing was searched. Compared instead with the OpenStax Chemistry 2e chapter 7 exercises, read
 as a summary: no match besides common question types. **Still to search:** OCS problem, SrCl₂ and KF₂ cycles, hydrazine, the four halogens, NF₃ and OF₂,
 N₄, ethylene + HCl, MgF₂ in the notes, HN₃, CHNO, cyanamide.
+
+**Second pass, 2026-12-28** (replaces what is said above about searching). Web searches by setting and numbers, judged from result titles; no page opened.
+- Searched: carbonyl sulfide problem, SrCl2, KF2, hydrazine, NF3 and OF2, CH4 with four halogens, hydrogen azide, formamide.
+- Changed: `resonance-formal-charge-s1`: HN3 with 124 and 113 pm is also a problem in Petrucci (10.109). Now formamide, given as a table; items 1 to 4 redone.
+- Kept: Hydrazine and the halogens are common bond enthalpy examples; our chain of questions differs.
+- Still not searched: six solids, two energy curves, isoflurane, rule of thumb, cyanamide, count first, how many bonds, C to O bonds, three CHNO molecules, all octet exception sets, single items.

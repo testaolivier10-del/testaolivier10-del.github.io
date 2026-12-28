@@ -48,46 +48,35 @@
   },
   "rate-laws-initial-rates-s2": {
    "kind": "quantitative",
-   "title": "Bleach and iodide",
-   "text": "Bleach reacts with iodide in basic solution: OCl<sup>−</sup>(aq) + I<sup>−</sup>(aq) → OI<sup>−</sup>(aq) + Cl<sup>−</sup>(aq).",
+   "title": "Cold exhaust",
+   "text": "On a hot platinum surface, CO in car exhaust burns to CO<sub>2</sub>: 2 CO(g) + O<sub>2</sub>(g) → 2 CO<sub>2</sub>(g). When there is a lot of CO, its molecules cover the metal and leave little room for O<sub>2</sub>. A lab passes three gas mixtures over the same piece of platinum at one temperature.",
    "invented": true,
    "table": {
-    "caption": "Bleach and iodide at 25 °C (invented data for practice)",
+    "caption": "CO burning on platinum (invented data for practice)",
     "cols": [
      "Trial",
-     "[OCl<sup>−</sup>] (M)",
-     "[I<sup>−</sup>] (M)",
-     "[OH<sup>−</sup>] (M)",
-     "Initial rate (M/s)"
+     "CO pressure (atm)",
+     "O<sub>2</sub> pressure (atm)",
+     "Initial rate (mmol of CO per minute)"
     ],
     "rows": [
      [
       "1",
-      "0.0024",
-      "0.0030",
-      "0.80",
-      "5.4 × 10<sup>−4</sup>"
+      "0.010",
+      "0.010",
+      "6.0"
      ],
      [
       "2",
-      "0.0024",
-      "0.0060",
-      "0.80",
-      "1.08 × 10<sup>−3</sup>"
+      "0.010",
+      "0.025",
+      "15"
      ],
      [
       "3",
-      "0.0036",
-      "0.0030",
-      "0.80",
-      "8.1 × 10<sup>−4</sup>"
-     ],
-     [
-      "4",
-      "0.0024",
-      "0.0030",
-      "0.40",
-      "1.08 × 10<sup>−3</sup>"
+      "0.030",
+      "0.010",
+      "2.0"
      ]
     ]
    }
@@ -323,7 +312,7 @@
    "practice": "5",
    "level": "apply",
    "diff": 2,
-   "q": "What is the order in OCl<sup>−</sup>?",
+   "q": "What is the order in O<sub>2</sub>?",
    "stimulus": "rate-laws-initial-rates-s2",
    "options": [
     "Second",
@@ -333,12 +322,12 @@
    ],
    "correct": 3,
    "why": {
-    "correct": "Trials 1 and 3 differ only in OCl<sup>−</sup>. Compare the two factors.",
+    "correct": "Trials 1 and 2 differ only in O<sub>2</sub>. Compare the two factors.",
     "options": [
-     "Then the rate would be 1.5<sup>2</sup> = 2.25 times as large.",
-     "Then the rate would be only 1.22 times as large.",
-     "The rate does change from trial 1 to trial 3.",
-     "Right: 1.5 times the bleach gives 1.5 times the rate."
+     "Then the rate would be 2.5<sup>2</sup> = 6.25 times as large.",
+     "Then the rate would be only 1.58 times as large.",
+     "The rate does change from trial 1 to trial 2.",
+     "Right: 2.5 times the O<sub>2</sub> gives 2.5 times the rate."
     ]
    }
   },
@@ -350,10 +339,10 @@
    "practice": "5",
    "level": "analyze",
    "diff": 3,
-   "q": "What is the order in OH<sup>−</sup>?",
+   "q": "What is the order in CO?",
    "stimulus": "rate-laws-initial-rates-s2",
    "why": {
-    "correct": "From trial 1 to trial 4, [OH<sup>−</sup>] is halved and the rate doubles: (1/2)<sup><i>n</i></sup> = 2, so <i>n</i> = −1. More OH<sup>−</sup> slows this reaction."
+    "correct": "From trial 1 to trial 3, the CO pressure is tripled and the rate falls to one third: 3<sup><i>n</i></sup> = 1/3, so <i>n</i> = −1. More CO slows this reaction, because CO blocks the surface."
    },
    "numeric": {
     "from": {
@@ -362,8 +351,14 @@
       {
        "fn": "order",
        "args": [
-        2,
-        0.5
+        {
+         "fn": "div",
+         "args": [
+          2,
+          6
+         ]
+        },
+        3
        ]
       },
       0
@@ -374,11 +369,11 @@
     "mistakes": [
      {
       "value": 1,
-      "why": "The rate goes up when OH− goes down, so the power is negative."
+      "why": "The rate goes down when CO goes up, so the power is negative."
      },
      {
-      "value": 2,
-      "why": "That is the change in the rate. Find the power of 1/2 that gives 2."
+      "value": -3,
+      "why": "The rate falls by a factor of 3. Find the power of 3 that gives 1/3."
      }
     ]
    }
@@ -391,10 +386,10 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "Find <i>k</i>. The rate law is rate = <i>k</i>[OCl<sup>−</sup>][I<sup>−</sup>]/[OH<sup>−</sup>].",
+   "q": "Predict the initial rate, in mmol per minute, for 0.020 atm of CO and 0.015 atm of O<sub>2</sub>.",
    "stimulus": "rate-laws-initial-rates-s2",
    "why": {
-    "correct": "From trial 1: $k = \\frac{5.4 \\times 10^{-4} \\times 0.80}{0.0024 \\times 0.0030} = 60 \\text{ s}^{-1}$."
+    "correct": "Start from trial 1. The O<sub>2</sub> pressure is 1.5 times as large, which raises the rate 1.5 times. The CO pressure is twice as large, which cuts the rate in half. $6.0 \\times \\frac{1.5}{2} = 4.5$ mmol per minute."
    },
    "numeric": {
     "from": {
@@ -403,26 +398,44 @@
       {
        "fn": "mul",
        "args": [
-        0.00054,
-        0.8
+        6,
+        {
+         "fn": "div",
+         "args": [
+          0.015,
+          0.01
+         ]
+        }
        ]
       },
       {
-       "fn": "mul",
+       "fn": "div",
        "args": [
-        0.0024,
-        0.003
+        0.02,
+        0.01
        ]
       }
      ]
     },
     "prob": false,
-    "unit": "s⁻¹",
-    "tol": 1,
+    "unit": "mmol/min",
+    "units": [
+     "mmol per minute",
+     "mmol/minute"
+    ],
+    "tol": 0.1,
     "mistakes": [
      {
-      "value": 75,
-      "why": "Put [OH−] on top when you solve for k, since it is on the bottom of the rate law."
+      "value": 18,
+      "why": "CO has order −1. Twice the CO halves the rate."
+     },
+     {
+      "value": 9,
+      "why": "That leaves out the effect of CO, which slows the reaction."
+     },
+     {
+      "value": 3,
+      "why": "That leaves out the effect of the extra O<sub>2</sub>."
      }
     ]
    }

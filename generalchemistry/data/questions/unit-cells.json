@@ -742,61 +742,144 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "Potassium chloride has 4 formula units in a cubic cell with an edge of 6.293 × 10<sup>−8</sup> cm. Its density is 1.988 g/cm³ and its molar mass 74.55 g/mol. What value do these data give for Avogadro's number, in units of 10<sup>23</sup> per mole?",
+   "q": "Galena, the main ore of lead, is PbS (239.3 g/mol). Its cubic cell has an edge of 5.936 × 10<sup>−8</sup> cm and holds 4 formula units. A lump of galena from a mine has tiny gaps inside, and its measured density is 7.20 g/cm³. By what percent is that below the density of a perfect crystal? (6.022 × 10<sup>23</sup> per mole)",
    "why": {
-    "correct": "Volume of the cell: $2.492 \\times 10^{-22}\\ \\text{cm}^3$. Its mass: $1.988 \\times 2.492 \\times 10^{-22} = 4.954 \\times 10^{-22}\\ \\text{g}$. Four formula units have that mass, so one mole has $\\frac{4 \\times 74.55}{4.954 \\times 10^{-22}} = 6.02 \\times 10^{23}$."
+    "correct": "Volume of the cell: $2.092 \\times 10^{-22}\\ \\text{cm}^3$. Its mass: $\\frac{4 \\times 239.3}{6.022 \\times 10^{23}} = 1.590 \\times 10^{-21}\\ \\text{g}$. A perfect crystal has $\\frac{1.590 \\times 10^{-21}}{2.092 \\times 10^{-22}} = 7.60\\ \\text{g/cm}^3$. The lump is lower by $\\frac{7.60 - 7.20}{7.60} \\times 100\\% = 5.3\\%$."
    },
    "numeric": {
     "from": {
-     "fn": "div",
+     "fn": "mul",
      "args": [
+      100,
       {
        "fn": "div",
        "args": [
         {
-         "fn": "mul",
+         "fn": "sub",
          "args": [
-          4,
-          74.55
+          {
+           "fn": "div",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              4,
+              239.3
+             ]
+            },
+            {
+             "fn": "mul",
+             "args": [
+              6.022e+23,
+              {
+               "fn": "pow",
+               "args": [
+                5.936e-08,
+                3
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          7.2
          ]
         },
         {
-         "fn": "mul",
+         "fn": "div",
          "args": [
-          1.988,
           {
-           "fn": "pow",
+           "fn": "mul",
            "args": [
-            6.293e-08,
-            3
+            4,
+            239.3
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            6.022e+23,
+            {
+             "fn": "pow",
+             "args": [
+              5.936e-08,
+              3
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          7.2,
+          {
+           "fn": "div",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              4,
+              239.3
+             ]
+            },
+            {
+             "fn": "mul",
+             "args": [
+              6.022e+23,
+              {
+               "fn": "pow",
+               "args": [
+                5.936e-08,
+                3
+               ]
+              }
+             ]
+            }
            ]
           }
          ]
         }
        ]
       },
-      1e+23
-     ]
-    },
-    "prob": false,
-    "tol": 0.06,
-    "mistakes": [
+      "why": "That is the density as a percent of the perfect one. Take it from 100%."
+     },
      {
       "from": {
-       "fn": "div",
+       "fn": "sub",
        "args": [
         {
          "fn": "div",
          "args": [
-          74.55,
           {
            "fn": "mul",
            "args": [
-            1.988,
+            4,
+            239.3
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            6.022e+23,
             {
              "fn": "pow",
              "args": [
-              6.293e-08,
+              5.936e-08,
               3
              ]
             }
@@ -804,10 +887,10 @@
           }
          ]
         },
-        1e+23
+        7.2
        ]
       },
-      "why": "The cell holds 4 formula units. Multiply the molar mass by 4."
+      "why": "That is the difference in g/cm³. Divide it by the density of the perfect crystal."
      }
     ]
    }

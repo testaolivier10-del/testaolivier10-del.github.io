@@ -37,23 +37,23 @@
   },
   "salt-solutions-s2": {
    "kind": "quantitative",
-   "title": "A preservative on the label",
-   "text": "Potassium sorbate keeps mold out of cheese and dried fruit. It is the salt of KOH and sorbic acid, C<sub>5</sub>H<sub>7</sub>COOH, which has <i>K</i><sub>a</sub> = 1.7 × 10<sup>−5</sup> at 25 °C. A solution is 0.10 M in potassium sorbate.",
+   "title": "Inside a pain pill",
+   "text": "Many pain pills hold sodium naproxen. It is the salt of NaOH and naproxen, a weak acid with one proton to give, written HNap here. <i>K</i><sub>a</sub> of HNap is 7.1 × 10<sup>−5</sup> at 25 °C. HNap itself hardly dissolves in water, but the salt does. A solution is 0.050 M in sodium naproxen.",
    "invented": true,
    "table": {
-    "caption": "Ions from potassium sorbate (invented data for practice)",
+    "caption": "Ions from sodium naproxen (invented data for practice)",
     "cols": [
      "Ion in the solution",
      "Molarity"
     ],
     "rows": [
      [
-      "K<sup>+</sup>",
-      "0.10 M"
+      "Na<sup>+</sup>",
+      "0.050 M"
      ],
      [
-      "C<sub>5</sub>H<sub>7</sub>COO<sup>−</sup> (sorbate)",
-      "0.10 M"
+      "Nap<sup>−</sup>",
+      "0.050 M"
      ]
     ]
    }
@@ -268,19 +268,19 @@
    "q": "Which equation explains the pH of the solution?",
    "stimulus": "salt-solutions-s2",
    "options": [
-    "C<sub>5</sub>H<sub>7</sub>COO<sup>−</sup> + H<sub>2</sub>O ⇌ C<sub>5</sub>H<sub>7</sub>COOH + OH<sup>−</sup>",
-    "K<sup>+</sup> + H<sub>2</sub>O ⇌ KOH + H<sup>+</sup>",
-    "C<sub>5</sub>H<sub>7</sub>COOH + H<sub>2</sub>O ⇌ C<sub>5</sub>H<sub>7</sub>COO<sup>−</sup> + H<sub>3</sub>O<sup>+</sup>",
-    "C<sub>5</sub>H<sub>7</sub>COO<sup>−</sup> + H<sub>2</sub>O ⇌ C<sub>5</sub>H<sub>7</sub>CO<sup>2−</sup> + H<sub>3</sub>O<sup>+</sup>"
+    "Nap<sup>−</sup> + H<sub>2</sub>O ⇌ HNap + OH<sup>−</sup>",
+    "Na<sup>+</sup> + H<sub>2</sub>O ⇌ NaOH + H<sup>+</sup>",
+    "HNap + H<sub>2</sub>O ⇌ Nap<sup>−</sup> + H<sub>3</sub>O<sup>+</sup>",
+    "Nap<sup>−</sup> + OH<sup>−</sup> ⇌ HNap + O<sup>2−</sup>"
    ],
    "correct": 0,
    "why": {
     "correct": "Start with the ion that is really in the solution, and ask what it does with water.",
     "options": [
-     "Right: sorbate is the conjugate base of a weak acid, and it takes a proton from water.",
-     "K<sup>+</sup> comes from a strong base. It does not react with water.",
-     "The salt puts sorbate in the water, not sorbic acid. Start from what is there.",
-     "Sorbate has no easily lost proton left. It acts as a base."
+     "Right: Nap<sup>−</sup> is the conjugate base of a weak acid, and it takes a proton from water.",
+     "Na<sup>+</sup> comes from a strong base. It does not react with water.",
+     "The salt puts Nap<sup>−</sup> in the water, not HNap. Start from what is there.",
+     "OH<sup>−</sup> does not give its proton to so weak a base. Water does, to a small extent."
     ]
    }
   },
@@ -292,16 +292,16 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "Write the setup for <i>K</i><sub>b</sub> of the sorbate ion. Then give the value.",
+   "q": "Write the setup for <i>K</i><sub>b</sub> of the Nap<sup>−</sup> ion. Then give the value.",
    "stimulus": "salt-solutions-s2",
    "why": {
-    "correct": "$K_b = \\frac{1.0 \\times 10^{-14}}{1.7 \\times 10^{-5}} = 5.9 \\times 10^{-10}$."
+    "correct": "$K_b = \\frac{1.0 \\times 10^{-14}}{7.1 \\times 10^{-5}} = 1.4 \\times 10^{-10}$."
    },
    "setup": {
-    "answer": "1.0*10^(-14) / (1.7*10^(-5))",
+    "answer": "1.0*10^(-14) / (7.1*10^(-5))",
     "mistakes": [
      {
-      "expr": "1.7*10^(-5) / (1.0*10^(-14))",
+      "expr": "7.1*10^(-5) / (1.0*10^(-14))",
       "why": "Upside down. <i>K</i><sub>b</sub> of a weak base has to be a small number."
      }
     ],
@@ -309,7 +309,7 @@
      "from": {
       "fn": "kConj",
       "args": [
-       1.7e-05
+       7.1e-05
       ]
      },
      "prob": false,
@@ -328,17 +328,17 @@
    "q": "What is the pH of the solution?",
    "stimulus": "salt-solutions-s2",
    "why": {
-    "correct": "$x = \\sqrt{5.9 \\times 10^{-10} \\times 0.10} = 7.7 \\times 10^{-6}\\ \\text{M}$ of OH<sup>−</sup>. pOH = 5.12 and pH = 8.88."
+    "correct": "$x = \\sqrt{1.41 \\times 10^{-10} \\times 0.050} = 2.65 \\times 10^{-6}\\ \\text{M}$ of OH<sup>−</sup>. pOH = 5.58 and pH = 8.42."
    },
    "numeric": {
     "from": {
      "fn": "basePh",
      "args": [
-      0.1,
+      0.05,
       {
        "fn": "kConj",
        "args": [
-        1.7e-05
+        7.1e-05
        ]
       }
      ]
@@ -350,21 +350,21 @@
       "from": {
        "fn": "acidPh",
        "args": [
-        0.1,
-        1.7e-05
+        0.05,
+        7.1e-05
        ]
       },
-      "why": "That is the pH of sorbic acid. The solution holds its conjugate base."
+      "why": "That is the pH of the acid HNap. The solution holds its conjugate base."
      },
      {
       "from": {
        "fn": "acidPh",
        "args": [
-        0.1,
+        0.05,
         {
          "fn": "kConj",
          "args": [
-          1.7e-05
+          7.1e-05
          ]
         }
        ]
@@ -382,21 +382,21 @@
    "practice": "6",
    "level": "analyze",
    "diff": 3,
-   "q": "Only the uncharged acid form can enter mold cells. In which food would the same amount of potassium sorbate work best?",
+   "q": "In which of these liquids does most of the Nap<sup>−</sup> from a tablet turn into solid HNap?",
    "stimulus": "salt-solutions-s2",
    "options": [
-    "Dried apricots, pH 3.5",
-    "Fresh soft cheese, pH 5.3",
-    "Cooked rice, pH 6.5",
-    "Egg noodles, pH 8.8"
+    "Stomach fluid, pH 1.5",
+    "Fluid of the small intestine, pH 6.5",
+    "Blood, pH 7.4",
+    "Baking soda in water, pH 8.3"
    ],
    "correct": 0,
    "why": {
-    "correct": "The pH of the food decides which form is present. The salt is added because it dissolves well.",
+    "correct": "Compare each pH with the p<i>K</i><sub>a</sub>, which is 4.15.",
     "options": [
-     "Right: below the p<i>K</i><sub>a</sub> of 4.77, most of the sorbate picks up a proton and becomes sorbic acid.",
-     "Above the p<i>K</i><sub>a</sub>, only about a quarter of it is in the acid form.",
-     "About 98% is sorbate ion there.",
+     "Right: far below the p<i>K</i><sub>a</sub>, nearly all of it picks up a proton, and HNap hardly dissolves.",
+     "Two units above the p<i>K</i><sub>a</sub>, less than 1% is in the acid form.",
+     "Less than 0.1% is in the acid form at that pH.",
      "The acid form is almost absent at that pH."
     ]
    }

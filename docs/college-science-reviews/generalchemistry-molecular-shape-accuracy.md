@@ -27,3 +27,9 @@ computed again in plain Python. No key was wrong.
 Web search was used up for the day (shared limit), so the new problem was **not** searched. OpenStax Chemistry 2e chapters 7 and 8, read as a summary, have
 nothing on cyanoacetylene, diacetylene, super glue or vinylacetylene. They do ask about allene (are its H atoms in one plane), close to `hybridization-sigma-pi-16`, which asks why
 they are not; and about O₂ ions, a standard series. **Still to search:** the Titan problem first, then super glue, the hydrogen halides, fluoromethanes and dichloroethenes.
+
+**Second pass, 2026-12-28** (replaces what is said above about searching). Web searches by setting and numbers, judged from result titles; no page opened.
+- Searched: the Titan problem, super glue (twice), hydrogen halides, allyl isothiocyanate.
+- Changed: `hybridization-sigma-pi-s1`: a widely copied textbook problem asks for hybrids and pi bonds of methyl cyanoacrylate. Now allyl isothiocyanate (mustard), given as a table; items 1 to 4 redone.
+- Kept: Hydrogen halides and percent ionic character are standard; the values are real.
+- Still not searched: the three VSEPR sets, fluoromethanes, dichloroethenes, twisting, angles and orbitals, all orbital diagram sets, single items.

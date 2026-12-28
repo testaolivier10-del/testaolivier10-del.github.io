@@ -28,3 +28,9 @@ and compared with the key. No key was wrong as computed. One table value was: se
 ## Originality
 Compared by program (8-word runs, shared numbers) with `biochemistry/data` and `chem/data`: the matches above, nothing else beyond stock phrases.
 **No web search was possible**: the shared search budget was used up. No set or problem of this chapter was searched in this review.
+
+**Second pass, 2026-12-28** (replaces what is said above about searching). Web searches by setting and numbers, judged from result titles; no page opened.
+- Searched: pool problem, three acid and base mixtures, five bottles, potassium sorbate, trimethylamine, sparkling water, naproxen.
+- Changed: `salt-solutions-s2`: potassium sorbate against mold in cheese, with the same Ka and the same pH question, is in print. Now sodium naproxen; items 5 to 8 redone.
+- Kept: Trimethylamine and fish smell: Gilbert asks for one pH near ours (0.0300 M). Ours goes on to the ratio and lemon juice, so it stays.
+- Still not searched: warm and heavy water, stream, milk tank, two waste streams, dilution graphs, propanoic acid, lichen acid, table of pairs, sponge base, wine, sulfuric acid, metal ions, all structure sets, single items.

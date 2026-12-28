@@ -20,3 +20,9 @@ the key. No key was wrong.
 Compared by program with `biochemistry/data` and `chem/data`: no shared data set. The water gas shift reaction appears in AP Chemistry with other numbers and questions.
 **No web search was possible** (shared budget used up). Never searched: tungsten, lime, methanol, copper oxide, the six atoms in two bulbs (a classic design)
 and all single items.
+
+**Second pass, 2026-12-28** (replaces what is said above about searching). Web searches by setting and numbers, judged from result titles; no page opened.
+- Searched: plaster problem, tungsten, methanol, copper oxide, six atoms, Trouton's rule, lime, formic acid, gold and copper.
+- Changed: `gibbs-free-energy-s2`: methanol cell with 726 kJ and 97% is a standing exam problem. Now formic acid; items 5 to 8 redone. `spontaneity-entropy-s1`: Zumdahl has six molecules in two bulbs. Now four gold and four copper atoms (the notes keep the bulbs as an example). `entropy-changes-7`: bromine by Trouton's rule is in print. Now hexane.
+- Kept: Tungsten: Ebbing uses the H2 reaction with other questions.
+- Still not searched: rubber band, before and after, burning sulfur, entropy table, four lines, unknown reaction, making hydrogen, valley, three constants, other single items.

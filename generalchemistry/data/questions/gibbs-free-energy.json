@@ -34,7 +34,7 @@
   "gibbs-free-energy-s2": {
    "kind": "quantitative",
    "title": "Fuels that make electricity",
-   "text": "Some devices react a fuel with oxygen and turn the energy straight into electricity. The table gives standard free energies of formation at 25 °C.",
+   "text": "Some devices react a fuel with oxygen and turn the energy straight into electricity. One small kind runs on formic acid, HCOOH, the acid that some ants spray. The table gives standard free energies of formation at 25 °C.",
    "source": "Published standard thermodynamic data at 25 °C",
    "table": {
     "caption": "Free energies of formation",
@@ -44,8 +44,8 @@
     ],
     "rows": [
      [
-      "CH<sub>3</sub>OH(l)",
-      "−166.6"
+      "HCOOH(l)",
+      "−361.4"
      ],
      [
       "CO<sub>2</sub>(g)",
@@ -250,10 +250,10 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "What is Δ<i>G</i>°, in kJ, for CH<sub>3</sub>OH(l) + 3/2O<sub>2</sub>(g) → CO<sub>2</sub>(g) + 2H<sub>2</sub>O(l)?",
+   "q": "What is Δ<i>G</i>°, in kJ, for HCOOH(l) + 1/2O<sub>2</sub>(g) → CO<sub>2</sub>(g) + H<sub>2</sub>O(l)?",
    "stimulus": "gibbs-free-energy-s2",
    "why": {
-    "correct": "$[-394.4 + 2(-237.1)] - (-166.6) = -868.6 + 166.6 = -702.0\\ \\text{kJ}$."
+    "correct": "$[-394.4 + (-237.1)] - (-361.4) = -631.5 + 361.4 = -270.1\\ \\text{kJ}$."
    },
    "numeric": {
     "from": {
@@ -263,16 +263,10 @@
        "fn": "add",
        "args": [
         -394.4,
-        {
-         "fn": "mul",
-         "args": [
-          2,
-          -237.1
-         ]
-        }
+        -237.1
        ]
       },
-      -166.6
+      -361.4
      ]
     },
     "prob": false,
@@ -286,33 +280,22 @@
       "from": {
        "fn": "sub",
        "args": [
-        {
-         "fn": "add",
-         "args": [
-          -394.4,
-          -237.1
-         ]
-        },
-        -166.6
+        -394.4,
+        -361.4
        ]
       },
-      "why": "Two moles of water form. Double −237.1."
+      "why": "Water is a product too. Add its −237.1."
      },
      {
       "from": {
        "fn": "add",
        "args": [
-        {
-         "fn": "add",
-         "args": [
-          -394.4,
-          -474.2
-         ]
-        },
-        -166.6
+        -394.4,
+        -237.1,
+        -361.4
        ]
       },
-      "why": "Subtract the value for methanol. Minus a negative number adds."
+      "why": "Subtract the value for formic acid. Minus a negative number adds."
      }
     ]
    }
@@ -325,11 +308,11 @@
    "practice": "1",
    "level": "apply",
    "diff": 2,
-   "q": "What does the size of this Δ<i>G</i>°, 702 kJ, tell an engineer?",
+   "q": "What does the size of this Δ<i>G</i>°, 270 kJ, tell an engineer?",
    "stimulus": "gibbs-free-energy-s2",
    "options": [
-    "The heat that 1 mol of liquid methanol gives off when it burns",
-    "The most useful work that 1 mol of methanol can deliver",
+    "The heat that 1 mol of liquid formic acid gives off when it burns",
+    "The most useful work that 1 mol of formic acid can deliver",
     "The energy needed to start the reaction",
     "The useful work that a well built device gets out of 1 mol"
    ],
@@ -337,10 +320,10 @@
    "why": {
     "correct": "Free energy is the part of the energy that is free to do useful work.",
     "options": [
-     "That is −Δ<i>H</i>°, 726 kJ.",
+     "That is −Δ<i>H</i>°, 255 kJ.",
      "Right: a real device gives less, because some is always lost as heat.",
      "That is the activation energy. Δ<i>G</i> says nothing about it.",
-     "702 kJ is the limit. A real device stays below it."
+     "270 kJ is the limit. A real device stays below it."
     ]
    }
   },
@@ -352,44 +335,60 @@
    "practice": "4",
    "level": "analyze",
    "diff": 2,
-   "q": "Δ<i>H</i>° for the reaction is −726.0 kJ. What percent of the heat of burning could at best be turned into work by this route?",
+   "q": "Δ<i>H</i>° for the reaction is −254.6 kJ. What is Δ<i>S</i>°, in J/K, at 298 K?",
    "stimulus": "gibbs-free-energy-s2",
    "why": {
-    "correct": "$\\frac{702.0}{726.0} \\times 100\\% = 96.7\\%$. An engine that burns the fuel first gets far less, often below 40%."
+    "correct": "$\\Delta S° = \\frac{\\Delta H° - \\Delta G°}{T} = \\frac{-254.6 + 270.1}{298} = 0.052\\ \\text{kJ/K} = +52\\ \\text{J/K}$. Half a mole of gas turns into one mole, so the entropy rises. That is why the work can be a little larger than the heat of burning: the device takes in some heat from the room."
    },
    "numeric": {
     "from": {
      "fn": "mul",
      "args": [
-      100,
+      1000,
       {
        "fn": "div",
        "args": [
-        702,
-        726
+        {
+         "fn": "sub",
+         "args": [
+          -254.6,
+          -270.1
+         ]
+        },
+        298
        ]
       }
      ]
     },
     "prob": false,
-    "unit": "%",
-    "tol": 0.5,
+    "unit": "J/K",
+    "tol": 1.5,
     "mistakes": [
      {
       "from": {
        "fn": "mul",
        "args": [
-        100,
+        1000,
         {
          "fn": "div",
          "args": [
-          726,
-          702
+          {
+           "fn": "sub",
+           "args": [
+            -270.1,
+            -254.6
+           ]
+          },
+          298
          ]
         }
        ]
       },
-      "why": "Divide the work by the heat. The result cannot be above 100% here."
+      "why": "Δ<i>G</i>° = Δ<i>H</i>° − <i>T</i>Δ<i>S</i>°, so take Δ<i>G</i>° away from Δ<i>H</i>°."
+     },
+     {
+      "value": 0.052,
+      "why": "That is in kJ/K. Multiply by 1000."
      }
     ]
    }
@@ -402,10 +401,10 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "For H<sub>2</sub>(g) + 1/2O<sub>2</sub>(g) → H<sub>2</sub>O(l), Δ<i>G</i>° = −237.1 kJ. How many times as much work can 1 g of hydrogen (2.016 g/mol) deliver as 1 g of methanol (32.04 g/mol)?",
+   "q": "For H<sub>2</sub>(g) + 1/2O<sub>2</sub>(g) → H<sub>2</sub>O(l), Δ<i>G</i>° = −237.1 kJ. How many times as much work can 1 g of hydrogen (2.016 g/mol) deliver as 1 g of formic acid (46.03 g/mol)?",
    "stimulus": "gibbs-free-energy-s2",
    "why": {
-    "correct": "Hydrogen: $\\frac{237.1}{2.016} = 117.6\\ \\text{kJ/g}$. Methanol: $\\frac{702.0}{32.04} = 21.9\\ \\text{kJ/g}$. The ratio is 5.4."
+    "correct": "Hydrogen: $\\frac{237.1}{2.016} = 117.6\\ \\text{kJ/g}$. Formic acid: $\\frac{270.1}{46.03} = 5.87\\ \\text{kJ/g}$. The ratio is 20. Formic acid is a liquid, though, and far easier to store."
    },
    "numeric": {
     "from": {
@@ -421,8 +420,8 @@
       {
        "fn": "div",
        "args": [
-        702,
-        32.04
+        270.1,
+        46.03
        ]
       }
      ]
@@ -436,7 +435,7 @@
        "fn": "div",
        "args": [
         237.1,
-        702
+        270.1
        ]
       },
       "why": "That compares moles. Divide each value by the molar mass first."

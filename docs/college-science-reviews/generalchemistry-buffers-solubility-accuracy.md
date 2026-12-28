@@ -28,3 +28,9 @@ CRC style values throughout; each salt has one value in all three chapters. Open
 ## Originality
 Compared by program with `biochemistry/data` and `chem/data`. `weak-titrations-s2` has the layout of a Biochemistry titration table, with other data and questions; kept.
 **No web search was possible** (shared budget used up). The author's "not searched" list still stands, the glycolic acid, lithium brine and strontium problems first.
+
+**Second pass, 2026-12-28** (replaces what is said above about searching). Web searches by setting and numbers, judged from result titles; no page opened.
+- Searched: both written problems (the descaler twice), white solid acid, lanthanum iodate, lithium brine, strontium and barium chromate, AgBr on film, PbI2, sulfate scale with EDTA.
+- Changed: `selective-precipitation-s3`: how much thiosulfate dissolves the AgBr on film is asked in many books. Now BaSO4 and SrSO4 scale with EDTA; items 8 to 10 redone.
+- Kept: Ba and Sr with chromate, La(IO3)3 and the molar mass of a solid acid are common types; numbers and questions are ours.
+- Still not searched: etching bath, particle boxes, mixing buffers, silk, hard water buffer, HBrO, all strong titration sets, berry acid, hydrazine, all indicator sets, SrSO4 in a pipe, four silver salts, other single items.

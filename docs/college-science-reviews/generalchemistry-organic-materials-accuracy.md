@@ -13,3 +13,9 @@ Reviewed 2026-12-28 by a reviewer who did not write the chapter. All 51 items an
 
 ## Originality
 Originality was **not** searched: the session's shared web search limit (1,000) ran out before this step. `hydrocarbons-14` (benzene against three double bonds) uses the classic data that most textbooks print; the numbers are real and cannot be changed.
+
+**Second pass, 2026-12-28** (replaces what is said above about searching). Web searches by setting and numbers, judged from result titles; no page opened.
+- Searched: corn cup problem, isobutyl formate, PET bottle.
+- Changed: nothing.
+- Kept: Counting chain ends of a polyester by titration is a standard method; the problem is ours.
+- Still not searched: C5H12, four liquids and hydrogen, longer chains, same size molecules, drug charges, two bags, three amino acids, single items.

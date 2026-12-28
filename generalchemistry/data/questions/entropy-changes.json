@@ -382,10 +382,10 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "Bromine follows the usual pattern, with Δ<i>S</i> of vaporization near 88 J/(mol K). It boils at 332 K. Estimate its Δ<i>H</i> of vaporization, in kJ/mol.",
+   "q": "Hexane, C<sub>6</sub>H<sub>14</sub>, follows the usual pattern, with Δ<i>S</i> of vaporization near 85 J/(mol K). It boils at 342 K. Estimate its Δ<i>H</i> of vaporization, in kJ/mol.",
    "stimulus": "entropy-changes-s2",
    "why": {
-    "correct": "$\\Delta H = T\\Delta S = 332\\ \\text{K} \\times 88\\ \\text{J/(mol K)} = 29{,}200\\ \\text{J/mol}$, or about 29 kJ/mol. The measured value is 30.0."
+    "correct": "$\\Delta H = T\\Delta S = 342\\ \\text{K} \\times 85\\ \\text{J/(mol K)} = 29{,}100\\ \\text{J/mol}$, or about 29 kJ/mol. The measured value is 28.9."
    },
    "numeric": {
     "from": {
@@ -394,8 +394,8 @@
       {
        "fn": "mul",
        "args": [
-        88,
-        332
+        85,
+        342
        ]
       },
       1000
@@ -412,8 +412,8 @@
       "from": {
        "fn": "mul",
        "args": [
-        88,
-        332
+        85,
+        342
        ]
       },
       "why": "That is in joules. Divide by 1000 for kilojoules."

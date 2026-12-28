@@ -22,6 +22,12 @@ and worked by hand. **Wrong keys: none.** One wrong number in a worked problem.
 Not searched: the shared web search limit ran out before the first originality search. All sets and both written problems are open, except the
 violin set, which the author searched.
 
+**Second pass, 2026-12-28** (replaces what is said above about searching). Web searches by setting and numbers, judged from result titles; no page opened.
+- Searched: desalting problem (twice), hop crystals problem, KClO3 with NaCl, road brine, hexane and octane, maple sap, weak acid at -0.217 °C, C5H4 in cyclohexane.
+- Changed: nothing.
+- Kept: Osmotic pressure of seawater is common (Brown, Sydney exams); ours starts from mass percent, then halves the water and freezes it.
+- Still not searched: the three dissolving sets, solubility graph, gases in a lake, arsenic wells, warmed KBr, not ideal liquids, potato strips, three solvents, van 't Hoff table, tree bark, bridge salts, other single items.
+
 ## Could not be confirmed
 - Lattice energy of CaCl2 (2258); enthalpies of solution of LiCl, KBr and CaCl2.
 - Vapor pressures of octane, pentane and heptane; density of 23.3% brine; CaCl2 brine near −50 °C.

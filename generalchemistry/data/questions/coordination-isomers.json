@@ -33,26 +33,26 @@
   },
   "coordination-isomers-s2": {
    "kind": "quantitative",
-   "title": "Violet or red?",
-   "text": "Two salts have the formula Co(NH<sub>3</sub>)<sub>5</sub>BrSO<sub>4</sub>. A chemist dissolves 0.0200 mol of each and tests the solutions.",
-   "source": "Classic experiments by S. M. Jørgensen; amounts are for practice",
+   "title": "A batch with two salts in it",
+   "text": "A supplier made a cobalt salt with the formula Co(NH<sub>3</sub>)<sub>5</sub>ClSO<sub>4</sub>. Two isomers fit this formula, and the batch holds both. A chemist dissolves two equal portions of the batch, 0.0500 mol each, and tests one with each reagent. Only ions that are free in the solution react.",
+   "invented": true,
    "table": {
-    "caption": "Two tests on two salts",
+    "caption": "Two tests on equal portions (invented data for practice)",
     "cols": [
-     "Salt",
-     "With BaCl<sub>2</sub>",
-     "With AgNO<sub>3</sub>"
+     "Added in excess",
+     "Solid that forms",
+     "Mass (g)"
     ],
     "rows": [
      [
-      "Violet",
-      "White solid",
-      "No change"
+      "Ba(NO<sub>3</sub>)<sub>2</sub>",
+      "BaSO<sub>4</sub> (233.39 g/mol)",
+      "7.00"
      ],
      [
-      "Red",
-      "No change",
-      "Pale yellow solid"
+      "AgNO<sub>3</sub>",
+      "AgCl (143.32 g/mol)",
+      "2.87"
      ]
     ]
    }
@@ -217,22 +217,22 @@
    "practice": "3",
    "level": "apply",
    "diff": 2,
-   "q": "What is the formula of the violet salt?",
+   "q": "Which isomer gives the BaSO<sub>4</sub>?",
    "stimulus": "coordination-isomers-s2",
    "options": [
-    "[Co(NH<sub>3</sub>)<sub>5</sub>Br]SO<sub>4</sub>",
-    "[Co(NH<sub>3</sub>)<sub>5</sub>SO<sub>4</sub>]Br",
-    "[Co(NH<sub>3</sub>)<sub>5</sub>]BrSO<sub>4</sub>",
-    "[Co(NH<sub>3</sub>)<sub>5</sub>BrSO<sub>4</sub>]"
+    "[Co(NH<sub>3</sub>)<sub>5</sub>Cl]SO<sub>4</sub>",
+    "[Co(NH<sub>3</sub>)<sub>5</sub>SO<sub>4</sub>]Cl",
+    "Both of them",
+    "Neither: BaSO<sub>4</sub> comes from the reagent alone"
    ],
    "correct": 0,
    "why": {
     "correct": "The ion that reacts is the one outside the brackets.",
     "options": [
-     "Right: sulfate is free, so BaSO<sub>4</sub> precipitates.",
-     "Then bromide would be free, and AgBr would precipitate.",
-     "Then both tests would give a solid.",
-     "Then neither test would give a solid."
+     "Right: here sulfate is free, so it meets the Ba<sup>2+</sup> ions.",
+     "Its sulfate is held by the cobalt. Its chloride is free and gives the AgCl.",
+     "Then each portion would give 0.0500 mol of BaSO<sub>4</sub>, or 11.7 g.",
+     "The reagent brings Ba<sup>2+</sup>, but no sulfate."
     ]
    }
   },
@@ -244,32 +244,42 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "What mass of AgBr (187.77 g/mol), in grams, comes from the red salt?",
+   "q": "What percent of the formula units in the batch are [Co(NH<sub>3</sub>)<sub>5</sub>Cl]SO<sub>4</sub>?",
    "stimulus": "coordination-isomers-s2",
    "why": {
-    "correct": "One free Br<sup>−</sup> for each formula: $0.0200 \\times 187.77 = 3.76\\ \\text{g}$."
+    "correct": "$\\frac{7.00}{233.39} = 0.0300$ mol of BaSO<sub>4</sub>, so 0.0300 mol of the 0.0500 mol has free sulfate: 60.0%. The AgCl agrees: $\\frac{2.87}{143.32} = 0.0200$ mol, the other 40%."
    },
    "numeric": {
     "from": {
      "fn": "mul",
      "args": [
-      0.02,
-      187.774
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          7,
+          233.39
+         ]
+        },
+        0.05
+       ]
+      }
      ]
     },
     "prob": false,
-    "unit": "g",
-    "rel": 0.02,
+    "unit": "%",
+    "tol": 0.8,
     "mistakes": [
      {
-      "from": {
-       "fn": "mul",
-       "args": [
-        0.04,
-        187.774
-       ]
-      },
-      "why": "There is one bromide in each formula, not two."
+      "value": 40,
+      "why": "That is the share with free chloride. Use the BaSO<sub>4</sub>."
+     },
+     {
+      "value": 70.9,
+      "why": "Compare moles, not grams: divide each mass by its molar mass."
      }
     ]
    }
@@ -282,7 +292,7 @@
    "practice": "1",
    "level": "apply",
    "diff": 2,
-   "q": "What kind of isomers are they?",
+   "q": "What kind of isomers are the two salts?",
    "stimulus": "coordination-isomers-s2",
    "options": [
     "Linkage isomers",

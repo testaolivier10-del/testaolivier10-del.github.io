@@ -565,19 +565,19 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "For CO(g) + 2 H<sub>2</sub>(g) ⇌ CH<sub>3</sub>OH(g), an equilibrium mixture has [CO] = 0.0820 M, [H<sub>2</sub>] = 0.150 M and [CH<sub>3</sub>OH] = 0.0268 M. Write the setup for <i>K</i><sub>c</sub>. Then give the number.",
+   "q": "Chlorine can be won back from waste HCl: 4 HCl(g) + O<sub>2</sub>(g) ⇌ 2 Cl<sub>2</sub>(g) + 2 H<sub>2</sub>O(g). An equilibrium mixture has [HCl] = 0.120 M, [O<sub>2</sub>] = 0.0850 M, [Cl<sub>2</sub>] = 0.0520 M and [H<sub>2</sub>O] = 0.0460 M. Write the setup for <i>K</i><sub>c</sub>. Then give the number.",
    "why": {
-    "correct": "$K_c = \\frac{0.0268}{0.0820 \\times (0.150)^{2}} = 14.5$."
+    "correct": "$K_c = \\frac{(0.0520)^{2} \\times (0.0460)^{2}}{(0.120)^{4} \\times 0.0850} = 0.325$."
    },
    "setup": {
-    "answer": "0.0268 / (0.0820 * 0.150^2)",
+    "answer": "0.0520^2 * 0.0460^2 / (0.120^4 * 0.0850)",
     "mistakes": [
      {
-      "expr": "0.0268 / (0.0820 * 0.150)",
-      "why": "The coefficient of H<sub>2</sub> is 2, so square its concentration."
+      "expr": "0.0520 * 0.0460 / (0.120 * 0.0850)",
+      "why": "Raise each concentration to the power of its coefficient."
      },
      {
-      "expr": "0.0820 * 0.150^2 / 0.0268",
+      "expr": "0.120^4 * 0.0850 / (0.0520^2 * 0.0460^2)",
       "why": "The fraction is upside down. Put the products on top."
      }
     ],
@@ -585,18 +585,36 @@
      "from": {
       "fn": "div",
       "args": [
-       0.0268,
        {
         "fn": "mul",
         "args": [
-         0.082,
          {
           "fn": "pow",
           "args": [
-           0.15,
+           0.052,
+           2
+          ]
+         },
+         {
+          "fn": "pow",
+          "args": [
+           0.046,
            2
           ]
          }
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "pow",
+          "args": [
+           0.12,
+           4
+          ]
+         },
+         0.085
         ]
        }
       ]

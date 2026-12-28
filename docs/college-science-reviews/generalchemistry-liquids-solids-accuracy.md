@@ -30,3 +30,9 @@ computed again in plain Python. No key was wrong, but one explanation was.
 Web search was used up for the day (shared limit). Only OpenStax chapter 10 was compared, read as a summary. **Still to search:** camp stove, orchard, anesthetics, substance Z,
 gallium, thorium, the six molecules near 60 g/mol, the four jars, sterling silver, KCl and Avogadro's number.
 The acetone and 1-propanol pair is also in `functional-groups` (chapter 22), outside this review.
+
+**Second pass, 2026-12-28** (replaces what is said above about searching). Web searches by setting and numbers, judged from result titles; no page opened.
+- Searched: camp stove, six molecules near 60 g/mol, anesthetics, substance Z, gallium, orchard, thorium, three metals, alloys, KCl and Avogadro's number, galena.
+- Changed: `unit-cells-14`: Avogadro's number from KCl is a standing exam problem with nearly the same data. Now the density of galena, perfect against measured.
+- Kept: Gallium (Brown asks for its entropy of fusion) and sterling silver (Zumdahl asks for its density) share a material, not the question.
+- Still not searched: noble gases, hydrides graph, the three liquid property sets, boiling up high, all phase diagram sets, four jars, band gaps, two bromides, single items.

@@ -54,26 +54,29 @@
   },
   "selective-precipitation-s3": {
    "kind": "quantitative",
-   "title": "Clearing a photograph",
-   "text": "Film holds crystals of AgBr. After it is developed, the unused crystals have to be washed away. Water cannot do it, but some solutions can, because they bind Ag<sup>+</sup> in a complex ion. <i>K</i><sub>sp</sub> of AgBr is 5.4 × 10<sup>−13</sup>.",
-   "source": "Published formation constants at 25 °C",
+   "title": "Dissolving pipe scale",
+   "text": "Crusts of sulfate block pipes in oil wells. Acid does little to them, but a solution of the ion EDTA<sup>4−</sup> at high pH can clear them. EDTA<sup>4−</sup> is a large ion that wraps around one metal ion and holds it in a complex ion. Assume that all of it is present as EDTA<sup>4−</sup>.",
+   "source": "Published constants at 25 °C, rounded",
    "table": {
-    "caption": "Two complex ions of silver",
+    "caption": "Two solids and the complex ions of their metals",
     "cols": [
-     "Bound with",
+     "Solid",
+     "<i>K</i><sub>sp</sub>",
      "Complex ion",
      "<i>K</i><sub>f</sub>"
     ],
     "rows": [
      [
-      "NH<sub>3</sub>",
-      "Ag(NH<sub>3</sub>)<sub>2</sub><sup>+</sup>",
-      "1.7 × 10<sup>7</sup>"
+      "BaSO<sub>4</sub>",
+      "1.1 × 10<sup>−10</sup>",
+      "Ba(EDTA)<sup>2−</sup>",
+      "7.2 × 10<sup>7</sup>"
      ],
      [
-      "S<sub>2</sub>O<sub>3</sub><sup>2−</sup> (thiosulfate)",
-      "Ag(S<sub>2</sub>O<sub>3</sub>)<sub>2</sub><sup>3−</sup>",
-      "2.9 × 10<sup>13</sup>"
+      "SrSO<sub>4</sub>",
+      "3.4 × 10<sup>−7</sup>",
+      "Sr(EDTA)<sup>2−</sup>",
+      "5.4 × 10<sup>8</sup>"
      ]
     ]
    }
@@ -420,20 +423,20 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "Write the setup for <i>K</i> of AgBr(s) + 2S<sub>2</sub>O<sub>3</sub><sup>2−</sup>(aq) ⇌ Ag(S<sub>2</sub>O<sub>3</sub>)<sub>2</sub><sup>3−</sup>(aq) + Br<sup>−</sup>(aq). Then give the value.",
+   "q": "Write the setup for <i>K</i> of BaSO<sub>4</sub>(s) + EDTA<sup>4−</sup>(aq) ⇌ Ba(EDTA)<sup>2−</sup>(aq) + SO<sub>4</sub><sup>2−</sup>(aq). Then give the value.",
    "stimulus": "selective-precipitation-s3",
    "why": {
-    "correct": "This reaction is the sum of dissolving (<i>K</i><sub>sp</sub>) and forming the complex (<i>K</i><sub>f</sub>). Adding equations multiplies constants: $5.4 \\times 10^{-13} \\times 2.9 \\times 10^{13} = 16$."
+    "correct": "This reaction is the sum of dissolving (<i>K</i><sub>sp</sub>) and forming the complex (<i>K</i><sub>f</sub>). Adding equations multiplies constants: $1.1 \\times 10^{-10} \\times 7.2 \\times 10^{7} = 7.9 \\times 10^{-3}$."
    },
    "setup": {
-    "answer": "5.4*10^(-13) * 2.9*10^13",
+    "answer": "1.1*10^(-10) * 7.2*10^7",
     "mistakes": [
      {
-      "expr": "5.4*10^(-13) / (2.9*10^13)",
+      "expr": "1.1*10^(-10) / (7.2*10^7)",
       "why": "Both steps run forward, so multiply. Dividing would mean that the complex falls apart."
      },
      {
-      "expr": "5.4*10^(-13) + 2.9*10^13",
+      "expr": "1.1*10^(-10) + 7.2*10^7",
       "why": "When equations are added, their constants are multiplied."
      }
     ],
@@ -441,8 +444,8 @@
      "from": {
       "fn": "mul",
       "args": [
-       5.4e-13,
-       29000000000000.0
+       1.1e-10,
+       72000000.0
       ]
      },
      "prob": false,
@@ -458,26 +461,27 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "A film leaves 0.012 mol of AgBr to dissolve in 1.0 L. What total molarity of thiosulfate does the liquid need at the start? Use <i>K</i> = 15.7.",
+   "q": "A short pipe holds 0.015 mol of BaSO<sub>4</sub>. What total molarity of EDTA must 1.0 L of the liquid have at the start to dissolve all of it? Use <i>K</i> = 7.9 × 10<sup>−3</sup>.",
    "stimulus": "selective-precipitation-s3",
    "why": {
-    "correct": "At the end, the complex and Br<sup>−</sup> are both 0.012 M. $\\frac{(0.012)^2}{[S_2O_3^{2-}]^2} = 15.7$, so the free thiosulfate is $\\frac{0.012}{3.96} = 0.0030\\ \\text{M}$. The complex holds another $2 \\times 0.012 = 0.024\\ \\text{M}$. Total: 0.027 M."
+    "correct": "At the end, the complex and SO<sub>4</sub><sup>2−</sup> are both 0.015 M. $\\frac{(0.015)^2}{[\\text{EDTA}^{4-}]} = 7.9 \\times 10^{-3}$, so the free EDTA is $\\frac{2.25 \\times 10^{-4}}{7.9 \\times 10^{-3}} = 0.028\\ \\text{M}$. The complex holds another 0.015 M. Total: 0.043 M."
    },
    "numeric": {
     "from": {
      "fn": "add",
      "args": [
-      0.024,
+      0.015,
       {
        "fn": "div",
        "args": [
-        0.012,
         {
-         "fn": "sqrt",
+         "fn": "pow",
          "args": [
-          15.7
+          0.015,
+          2
          ]
-        }
+        },
+        0.0079
        ]
       }
      ]
@@ -490,20 +494,21 @@
       "from": {
        "fn": "div",
        "args": [
-        0.012,
         {
-         "fn": "sqrt",
+         "fn": "pow",
          "args": [
-          15.7
+          0.015,
+          2
          ]
-        }
+        },
+        0.0079
        ]
       },
-      "why": "That is the thiosulfate that is still free. Add the two for each silver ion in the complex."
+      "why": "That is the EDTA that is still free. Add the EDTA in the complex, one for each barium ion."
      },
      {
-      "value": 0.024,
-      "why": "That is only what the complex holds. Some free thiosulfate must be left to keep the balance."
+      "value": 0.015,
+      "why": "That is only what the complex holds. Some free EDTA must be left to keep the balance."
      }
     ]
    }
@@ -516,22 +521,22 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "Why does ammonia do a much poorer job than thiosulfate?",
+   "q": "The same liquid clears a crust of SrSO<sub>4</sub> far more easily. Why?",
    "stimulus": "selective-precipitation-s3",
    "options": [
-    "Its molecules have no lone pair to share with silver",
-    "It is a base, so it turns the silver ion into a gas",
-    "It makes the <i>K</i><sub>sp</sub> of AgBr smaller",
-    "Its complex with silver is less stable"
+    "SrSO<sub>4</sub> releases more sulfate ions per formula unit",
+    "EDTA<sup>4−</sup> makes the <i>K</i><sub>sp</sub> of SrSO<sub>4</sub> larger",
+    "The complex of strontium falls apart more easily than that of barium",
+    "SrSO<sub>4</sub> is more soluble, and its metal ion is bound more tightly"
    ],
    "correct": 3,
    "why": {
-    "correct": "The more tightly the ion is bound, the more solid is pulled into solution.",
+    "correct": "Multiply the two constants for each solid and compare.",
     "options": [
-     "The lone pair on N is what binds the silver ion.",
-     "No gas forms, and Ag<sup>+</sup> is bound, not changed into another substance.",
+     "Both solids give one sulfate ion for each metal ion.",
      "<i>K</i><sub>sp</sub> depends only on temperature.",
-     "Right: <i>K</i> for the whole reaction is only 5.4 × 10<sup>−13</sup> × 1.7 × 10<sup>7</sup> = 9 × 10<sup>−6</sup>."
+     "Its <i>K</i><sub>f</sub> is larger, so it holds together better.",
+     "Right: both constants are larger, so <i>K</i> is 3.4 × 10<sup>−7</sup> × 5.4 × 10<sup>8</sup> = 180, against 0.0079."
     ]
    }
   },

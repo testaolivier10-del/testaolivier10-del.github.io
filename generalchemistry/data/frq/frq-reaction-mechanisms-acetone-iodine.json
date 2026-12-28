@@ -2,15 +2,14 @@
  "id": "frq-reaction-mechanisms-acetone-iodine",
  "type": "problem",
  "points": 10,
- "title": "A color that fades in a straight line",
+ "title": "Timing the end of a color",
  "units": [
   "kinetics"
  ],
  "topics": [
   "rate-laws-initial-rates",
   "integrated-rate-laws",
-  "reaction-mechanisms",
-  "catalysis"
+  "reaction-mechanisms"
  ],
  "practices": [
   "4",
@@ -19,46 +18,46 @@
  ],
  "stimulus": {
   "kind": "quantitative",
-  "title": "Iodine and acetone",
+  "title": "Bromine and cyclohexanone",
   "invented": true,
-  "text": "In acidic water, brown iodine reacts with acetone, and the color fades: `C3H6O(aq) + I2(aq) -> C3H5IO(aq) + H^+(aq) + I^-(aq)`. A student measures how fast `I2` disappears at 25 °C in four mixtures.",
+  "text": "In acidic water, orange bromine reacts with cyclohexanone, called the ketone here, and the color fades: `C6H10O(aq) + Br2(aq) -> C6H9BrO(aq) + H^+(aq) + Br^-(aq)`. A student mixes four flasks at 25 °C and times how long it takes until the last trace of orange is gone. The ketone and `H^+` are in such excess that they hardly change.",
   "table": {
-   "caption": "Initial rates (invented data for practice)",
+   "caption": "Time until the color is gone (invented data for practice)",
    "cols": [
-    "Trial",
-    "[Acetone] (M)",
+    "Flask",
+    "[Ketone] (M)",
     "[`H^+`] (M)",
-    "[`I2`] (M)",
-    "Rate (M/s)"
+    "[`Br2`] at the start (M)",
+    "Time (s)"
    ],
    "rows": [
     [
      "1",
-     "0.40",
-     "0.050",
-     "0.0020",
-     "5.6 × 10^{-7}"
+     "0.20",
+     "0.10",
+     "0.0015",
+     "300"
     ],
     [
      "2",
-     "0.80",
-     "0.050",
-     "0.0020",
-     "1.12 × 10^{-6}"
+     "0.20",
+     "0.10",
+     "0.0030",
+     "600"
     ],
     [
      "3",
-     "0.40",
-     "0.100",
-     "0.0020",
-     "1.12 × 10^{-6}"
+     "0.50",
+     "0.10",
+     "0.0015",
+     "120"
     ],
     [
      "4",
-     "0.40",
-     "0.050",
-     "0.0040",
-     "5.6 × 10^{-7}"
+     "0.20",
+     "0.25",
+     "0.0030",
+     "240"
     ]
    ]
   }
@@ -67,112 +66,140 @@
   {
    "label": "a",
    "points": 3,
-   "prompt": "Find the rate law. Name the two trials you use for each reactant.",
+   "prompt": "Use flasks 1 and 2 to show that the rate does not depend on [Br<sub>2</sub>]. Then calculate the rate in flask 1, in M/s.",
    "rubric": [
     {
-     "point": "Trials 1 and 2: doubling acetone doubles the rate, so it is first order in acetone.",
+     "point": "Says that twice as much Br<sub>2</sub> takes twice as long, so Br<sub>2</sub> is used up at the same steady rate.",
      "accept": [
-      "order 1 with a reason"
+      "0.0015/300 and 0.0030/600 are equal"
      ]
     },
     {
-     "point": "Trials 1 and 3: doubling H<sup>+</sup> doubles the rate, so it is first order in H<sup>+</sup>.",
+     "point": "States that the reaction is zero order in Br<sub>2</sub>.",
      "accept": [
-      "order 1 with a reason"
+      "order 0"
      ]
     },
     {
-     "point": "Trials 1 and 4: doubling I<sub>2</sub> does not change the rate, so it is zero order in I<sub>2</sub>. States rate = <i>k</i>[acetone][H<sup>+</sup>].",
+     "point": "Gets 0.0015 M ÷ 300 s = 5.0 × 10<sup>−6</sup> M/s.",
      "accept": [
-      "rate law without I<sub>2</sub>"
+      "5.0 × 10<sup>−6</sup>"
      ]
     }
    ],
-   "sample": "Trials 1 and 2 change only acetone. It doubles and the rate doubles: first order. Trials 1 and 3 change only H<sup>+</sup>. It doubles and the rate doubles: first order. Trials 1 and 4 change only I<sub>2</sub>, and the rate stays the same: zero order. rate = <i>k</i>[acetone][H<sup>+</sup>]."
-  },
-  {
-   "label": "b",
-   "points": 2,
-   "prompt": "Calculate the rate constant.",
-   "rubric": [
-    {
-     "point": "Solves the rate law for <i>k</i> with one trial.",
-     "accept": [
-      "5.6 × 10<sup>−7</sup>/(0.40 × 0.050)"
-     ]
-    },
-    {
-     "point": "Gets 2.8 × 10<sup>−5</sup> M<sup>−1</sup> s<sup>−1</sup>, with units.",
-     "accept": [
-      "2.8 × 10<sup>−5</sup>"
-     ]
-    }
-   ],
-   "sample": "$k = \\frac{5.6 \\times 10^{-7}}{0.40 \\times 0.050} = 2.8 \\times 10^{-5}$ M<sup>−1</sup> s<sup>−1</sup>.",
+   "sample": "Flask 2 has twice the Br<sub>2</sub> of flask 1 and takes twice as long. So Br<sub>2</sub> is used up at the same steady rate in both, however much there is: zero order. The rate is $\\frac{0.0015 \\text{ M}}{300 \\text{ s}} = 5.0 \\times 10^{-6}$ M/s.",
    "check": {
     "type": "numeric",
     "numeric": {
      "from": {
       "fn": "div",
       "args": [
-       5.6e-07,
-       {
-        "fn": "mul",
-        "args": [
-         0.4,
-         0.05
-        ]
-       }
+       0.0015,
+       300
       ]
      },
      "prob": false,
-     "unit": "M⁻¹ s⁻¹",
+     "unit": "M/s",
      "rel": 0.02,
      "mistakes": [
       {
-       "value": 0.014,
-       "why": "I<sub>2</sub> is zero order, so leave it out of the rate law."
+       "value": 0.00231,
+       "why": "That is 0.693/300, which is for first order. Divide the concentration by the time."
+      },
+      {
+       "value": 200000,
+       "why": "Upside down. A rate is concentration divided by time."
       }
      ]
     }
    }
   },
   {
-   "label": "c",
+   "label": "b",
    "points": 2,
-   "prompt": "In trial 1, acetone and H<sup>+</sup> hardly change while the iodine is used up. How long, in seconds, does it take for the color to disappear? Describe the graph of [I<sub>2</sub>] against time.",
+   "prompt": "Find the orders in the ketone and in H<sup>+</sup>. Name the flasks you compare.",
    "rubric": [
     {
-     "point": "Uses a steady rate: <i>t</i> = 0.0020 M ÷ 5.6 × 10<sup>−7</sup> M/s, about 3600 s.",
+     "point": "Flasks 1 and 3: 2.5 times the ketone cuts the time from 300 s to 120 s, so the rate is 2.5 times as large. First order in the ketone.",
      "accept": [
-      "3570 s, or about 60 min"
+      "order 1 with a reason"
      ]
     },
     {
-     "point": "Describes a straight line that falls to zero.",
+     "point": "Flasks 2 and 4: 2.5 times the H<sup>+</sup> cuts the time from 600 s to 240 s, so the rate is 2.5 times as large. First order in H<sup>+</sup>.",
      "accept": [
-      "constant slope, −5.6 × 10<sup>−7</sup> M/s"
+      "order 1 with a reason"
      ]
     }
    ],
-   "sample": "The rate stays the same, since I<sub>2</sub> is zero order and the other two are in excess. $\\frac{0.0020 \\text{ M}}{5.6 \\times 10^{-7} \\text{ M/s}} = 3570 \\text{ s}$, about an hour. [I<sub>2</sub>] falls in a straight line until it is zero.",
+   "sample": "Flasks 1 and 3 differ only in the ketone. It is 2.5 times as large, and the same Br<sub>2</sub> is gone in 120 s and not 300 s, so the rate is 2.5 times as large: first order. Flasks 2 and 4 differ only in H<sup>+</sup>. It is 2.5 times as large, and the time falls from 600 s to 240 s, again 2.5 times as fast: first order."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "The student wants 0.0015 M Br<sub>2</sub> to last exactly 100 s with 0.20 M ketone. What [H<sup>+</sup>] is needed, in M?",
+   "rubric": [
+    {
+     "point": "Finds <i>k</i> = 5.0 × 10<sup>−6</sup>/(0.20 × 0.10) = 2.5 × 10<sup>−4</sup> M<sup>−1</sup> s<sup>−1</sup>, or says that the rate has to be 3 times that of flask 1.",
+     "accept": [
+      "the needed rate, 1.5 × 10<sup>−5</sup> M/s"
+     ]
+    },
+    {
+     "point": "Gets 0.30 M.",
+     "accept": [
+      "3 × 0.10 M"
+     ]
+    }
+   ],
+   "sample": "rate = <i>k</i>[ketone][H<sup>+</sup>], and flask 1 gives $k = \\frac{5.0 \\times 10^{-6}}{0.20 \\times 0.10} = 2.5 \\times 10^{-4}$ M<sup>−1</sup> s<sup>−1</sup>. The new rate has to be $\\frac{0.0015}{100} = 1.5 \\times 10^{-5}$ M/s. $[\\text{H}^+] = \\frac{1.5 \\times 10^{-5}}{2.5 \\times 10^{-4} \\times 0.20} = 0.30$ M. That is 3 times flask 1, for one third of the time.",
    "check": {
     "type": "numeric",
     "numeric": {
      "from": {
       "fn": "div",
       "args": [
-       0.002,
-       5.6e-07
+       {
+        "fn": "div",
+        "args": [
+         0.0015,
+         100
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           {
+            "fn": "div",
+            "args": [
+             0.0015,
+             300
+            ]
+           },
+           {
+            "fn": "mul",
+            "args": [
+             0.2,
+             0.1
+            ]
+           }
+          ]
+         },
+         0.2
+        ]
+       }
       ]
      },
      "prob": false,
-     "unit": "s",
-     "tol": 90,
+     "unit": "M",
+     "rel": 0.03,
      "mistakes": [
       {
-       "value": 12400,
-       "why": "I<sub>2</sub> is zero order here. Divide the concentration by the steady rate."
+       "value": 0.0333,
+       "why": "A shorter time needs a faster reaction, so more H+, not less."
       }
      ]
     }
@@ -181,28 +208,28 @@
   {
    "label": "d",
    "points": 3,
-   "prompt": "A proposed mechanism has three steps: (1) acetone + H<sup>+</sup> ⇌ AH<sup>+</sup>, fast both ways; (2) AH<sup>+</sup> → enol + H<sup>+</sup>, slow; (3) enol + I<sub>2</sub> → products, fast. Show that it fits the rate law, and say what role H<sup>+</sup> plays in the first two steps.",
+   "prompt": "Two mechanisms are proposed. Both start with ketone + H<sup>+</sup> ⇌ KH<sup>+</sup>, fast both ways. Mechanism 1 goes on with KH<sup>+</sup> + Br<sub>2</sub> → products, slow. Mechanism 2 goes on with KH<sup>+</sup> → E + H<sup>+</sup>, slow, and then E + Br<sub>2</sub> → products, fast. (E is a second form of the ketone.) Find the rate law of each and decide which one the data rule out.",
    "rubric": [
     {
-     "point": "Writes the slow step as rate = <i>k</i><sub>2</sub>[AH<sup>+</sup>].",
+     "point": "Uses the fast first step to write [KH<sup>+</sup>] = (<i>k</i><sub>1</sub>/<i>k</i><sub>−1</sub>)[ketone][H<sup>+</sup>].",
      "accept": [
-      "rate set by step 2"
+      "equal forward and reverse rates in the first step"
      ]
     },
     {
-     "point": "Uses step 1 to replace [AH<sup>+</sup>] by (<i>k</i><sub>1</sub>/<i>k</i><sub>−1</sub>)[acetone][H<sup>+</sup>], which gives the measured rate law, with I<sub>2</sub> absent because it enters after the slow step.",
+     "point": "Mechanism 1 gives rate = <i>k</i>[ketone][H<sup>+</sup>][Br<sub>2</sub>]. The data rule it out, since the rate does not depend on Br<sub>2</sub>.",
      "accept": [
-      "equal forward and reverse rates in step 1"
+      "first order in Br<sub>2</sub>, which does not fit"
      ]
     },
     {
-     "point": "Says that H<sup>+</sup> is a catalyst: it is used in step 1 and made again in step 2.",
+     "point": "Mechanism 2 gives rate = <i>k</i>[ketone][H<sup>+</sup>], which fits, because Br<sub>2</sub> comes in after the slow step.",
      "accept": [
-      "used, then made again"
+      "fits the rate law"
      ]
     }
    ],
-   "sample": "Step 2 is slow, so rate = <i>k</i><sub>2</sub>[AH<sup>+</sup>]. In step 1 the two directions are equally fast: <i>k</i><sub>1</sub>[acetone][H<sup>+</sup>] = <i>k</i><sub>−1</sub>[AH<sup>+</sup>]. So rate = (<i>k</i><sub>2</sub><i>k</i><sub>1</sub>/<i>k</i><sub>−1</sub>)[acetone][H<sup>+</sup>], which has the form of the measured law. I<sub>2</sub> comes in after the slow step, so it does not appear. H<sup>+</sup> is used in step 1 and set free in step 2, so it is a catalyst."
+   "sample": "In the first step the two directions are equally fast: <i>k</i><sub>1</sub>[ketone][H<sup>+</sup>] = <i>k</i><sub>−1</sub>[KH<sup>+</sup>], so [KH<sup>+</sup>] = (<i>k</i><sub>1</sub>/<i>k</i><sub>−1</sub>)[ketone][H<sup>+</sup>]. In mechanism 1 the slow step has rate = <i>k</i><sub>2</sub>[KH<sup>+</sup>][Br<sub>2</sub>], which becomes <i>k</i>[ketone][H<sup>+</sup>][Br<sub>2</sub>]. That is first order in Br<sub>2</sub>, and the data show zero order, so mechanism 1 is ruled out. In mechanism 2 the slow step has rate = <i>k</i><sub>2</sub>[KH<sup>+</sup>], which becomes <i>k</i>[ketone][H<sup>+</sup>]. That fits: Br<sub>2</sub> comes in after the slow step. The fit does not prove mechanism 2, but it survives the test."
   }
  ]
 }

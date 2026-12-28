@@ -1,11 +1,51 @@
 {
  "stimuli": {
   "hybridization-sigma-pi-s1": {
-   "kind": "visual",
-   "title": "The molecule in super glue",
-   "text": "Methyl cyanoacrylate is the liquid in super glue. Water on your fingers sets off the reaction that hardens it.",
-   "figure": "hybridization-sigma-pi-superglue",
-   "source": "Structure from standard references"
+   "kind": "quantitative",
+   "title": "The sting of mustard",
+   "text": "Allyl isothiocyanate gives mustard, horseradish and wasabi their sting. Plants make it when their cells are crushed. Its formula is CH<sub>2</sub>=CH–CH<sub>2</sub>–N=C=S. Every atom except H has an octet. The table goes along the chain from left to right.",
+   "source": "Structure from standard references",
+   "table": {
+    "caption": "The atoms of the chain",
+    "cols": [
+     "Atom",
+     "Element",
+     "Bonded to",
+     "Lone pairs"
+    ],
+    "rows": [
+     [
+      "a",
+      "C",
+      "two H; b",
+      "0"
+     ],
+     [
+      "b",
+      "C",
+      "one H; a and c",
+      "0"
+     ],
+     [
+      "c",
+      "C",
+      "two H; b and d",
+      "0"
+     ],
+     [
+      "d",
+      "N",
+      "c and e",
+      "1"
+     ],
+     [
+      "e",
+      "C",
+      "d and S",
+      "0"
+     ]
+    ]
+   }
   },
   "hybridization-sigma-pi-s2": {
    "kind": "quantitative",
@@ -87,13 +127,13 @@
    "q": "How many sigma bonds are in the molecule? Count every bond, C–H included.",
    "stimulus": "hybridization-sigma-pi-s1",
    "why": {
-    "correct": "Each link between two atoms has one sigma bond: five C–H, three C–C (one of them the C=C), one C≡N, one C=O and two C–O. That makes 12. Check: 13 atoms in a chain without rings have 12 links."
+    "correct": "Each link between two atoms has one sigma bond: five C–H, two C–C (one of them the C=C), two C–N (one of them the C=N) and one C=S. That makes 10. Check: 11 atoms in a chain without rings have 10 links."
    },
    "numeric": {
     "from": {
      "fn": "sub",
      "args": [
-      13,
+      11,
       1
      ]
     },
@@ -101,12 +141,12 @@
     "tol": 0.01,
     "mistakes": [
      {
-      "value": 16,
+      "value": 13,
       "why": "That counts the pi bonds too. Each link has just one sigma bond."
      },
      {
-      "value": 7,
-      "why": "Do not forget the five C–H bonds."
+      "value": 5,
+      "why": "Count the five C–H bonds as well as the links of the chain."
      }
     ]
    }
@@ -122,14 +162,14 @@
    "q": "How many pi bonds are in the molecule?",
    "stimulus": "hybridization-sigma-pi-s1",
    "why": {
-    "correct": "C=C has 1, C≡N has 2 and C=O has 1: 4 pi bonds."
+    "correct": "There are three double bonds, and each has 1 pi bond: C=C, then N=C, then C=S. That makes 3."
    },
    "numeric": {
     "from": {
      "fn": "add",
      "args": [
       1,
-      2,
+      1,
       1
      ]
     },
@@ -137,19 +177,12 @@
     "tol": 0.01,
     "mistakes": [
      {
-      "value": 3,
-      "why": "A triple bond has two pi bonds, not one."
+      "value": 6,
+      "why": "The first pair of each double bond is a sigma bond."
      },
      {
-      "from": {
-       "fn": "add",
-       "args": [
-        2,
-        3,
-        2
-       ]
-      },
-      "why": "The first pair of each multiple bond is a sigma bond."
+      "value": 2,
+      "why": "Do not miss one: atom e has a double bond on each side."
      }
     ]
    }
@@ -165,19 +198,19 @@
    "q": "Which labeled atoms are sp<sup>2</sup> hybridized?",
    "stimulus": "hybridization-sigma-pi-s1",
    "options": [
-    "a, b and c",
-    "c and e",
-    "a and c",
-    "b and d"
+    "a, b and e",
+    "c and d",
+    "a, b and d",
+    "a and b"
    ],
    "correct": 2,
    "why": {
-    "correct": "Two groups mean sp, three sp<sup>2</sup>, four sp<sup>3</sup>.",
+    "correct": "Count the groups around each atom. Two mean sp, three sp<sup>2</sup>, four sp<sup>3</sup>.",
     "options": [
-     "Atom b has two groups, a single and a triple bond: sp.",
-     "Atom e has four single bonds: sp<sup>3</sup>.",
-     "Right: each has three electron groups.",
-     "Atom b is sp, and d has four groups."
+     "Atom e has two groups, a double bond on each side: sp.",
+     "Atom c has four single bonds: sp<sup>3</sup>.",
+     "Right: each has three electron groups. At d they are a single bond, a double bond and a lone pair.",
+     "Do not forget the lone pair on d. It has three groups too."
     ]
    }
   },
@@ -192,19 +225,19 @@
    "q": "Which orbitals overlap to make the sigma bond between atoms c and d?",
    "stimulus": "hybridization-sigma-pi-s1",
    "options": [
-    "sp<sup>2</sup> on c and sp on d",
+    "sp<sup>2</sup> on c and sp<sup>2</sup> on d",
     "p on c and p on d, side by side",
-    "sp<sup>2</sup> on c and sp<sup>3</sup> on d",
-    "sp<sup>3</sup> on c and sp<sup>3</sup> on d"
+    "sp<sup>3</sup> on c and sp<sup>2</sup> on d",
+    "sp<sup>3</sup> on c and sp on d"
    ],
    "correct": 2,
    "why": {
     "correct": "Find the hybridization at each end, then name both.",
     "options": [
-     "Two lone pairs and two bonds make four groups at d.",
-     "That would be a pi bond. This link is a single bond in the drawing.",
-     "Right: c has three groups and d has four: two bonds and two lone pairs.",
-     "Atom c has a double bond and two single bonds: three groups."
+     "Atom c has four single bonds, so it has four groups.",
+     "That would be a pi bond. This link is a single bond.",
+     "Right: c has four groups, and d has three: two bonds and a lone pair.",
+     "Atom d has a lone pair as well as its two bonds. That makes three groups, not two."
     ]
    }
   },

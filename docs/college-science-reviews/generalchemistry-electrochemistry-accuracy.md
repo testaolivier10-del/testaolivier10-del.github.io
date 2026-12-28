@@ -25,3 +25,9 @@ Reviewed 2026-12-28 by a reviewer who did not write the chapter. All 120 items a
 
 ## Originality
 Originality was **not** searched: the session's shared web search limit (1,000) ran out before this step. The author's own searches showed titles only.
+
+**Second pass, 2026-12-28** (replaces what is said above about searching). Web searches by setting and numbers, judged from result titles; no page opened.
+- Searched: life jacket problem, manganese in well water, chromium and lead, vanadium, pH by voltmeter, silver on both sides, car battery, chlorine plant, magnesium for a tank, AgCl half-cell.
+- Changed: `nernst-equation-s2`: Tro uses the same H2 and Cu cell to find a pH. Now an AgCl half-cell with new samples and readings; items 5 to 7 redone.
+- Kept: The rest showed no close title.
+- Still not searched: nitrate, manganese in steel, five tries, cell notation, all standard potential sets, three cells, silver halides, cadmium and lead, pasture fence, two cells with one current, what comes off (the author searched some), single items.

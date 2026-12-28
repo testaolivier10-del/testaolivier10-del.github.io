@@ -20,7 +20,7 @@
   "kind": "quantitative",
   "title": "Two gases, one place to bind",
   "source": "Constant and half-lives: typical values from the medical literature (about 240; 320 min in air, 80 min in pure oxygen). The person and the air sample are made up for practice.",
-  "text": "Hemoglobin (Hb) carries oxygen in the blood. Carbon monoxide binds at the same place, much more strongly: `HbO2 + CO(g) <-> HbCO + O2(g)`. Take @K = 240, with the pressures of the gases in atm and all of the hemoglobin as either `HbO2` or HbCO. A heater with a blocked chimney fills a cabin with air that holds 0.00020 atm of CO. In the lungs, @P(`O2`) is 0.13 atm.",
+  "text": "Hemoglobin (Hb) carries oxygen in the blood. Carbon monoxide binds at the same place, much more strongly: `HbO2 + CO(g) <-> HbCO + O2(g)`. Take @K = 240, with the pressures of the gases in atm and all of the hemoglobin as either `HbO2` or HbCO. A heater with a blocked chimney fills a cabin with CO. A person who has been inside for hours has a blood test: 27.0% of the hemoglobin holds CO. In the lungs, @P(`O2`) is 0.13 atm. Take the blood as being at equilibrium with the air in the cabin.",
   "table": {
    "caption": "How fast HbCO leaves the blood (first order)",
    "cols": [
@@ -43,7 +43,7 @@
   {
    "label": "a",
    "points": 3,
-   "prompt": "Calculate the ratio [HbCO]/[HbO<sub>2</sub>] at equilibrium in this cabin. What percent of the hemoglobin holds CO?",
+   "prompt": "Use the blood test to find the pressure of CO in the cabin, in atm.",
    "rubric": [
     {
      "point": "Writes <i>K</i> = [HbCO]<i>P</i>(O<sub>2</sub>)/([HbO<sub>2</sub>]<i>P</i>(CO)).",
@@ -52,72 +52,52 @@
      ]
     },
     {
-     "point": "Gets a ratio of about 0.37.",
+     "point": "Turns 27.0% into the ratio [HbCO]/[HbO<sub>2</sub>] = 27.0/73.0 = 0.370.",
      "accept": [
-      "240 × 0.00020/0.13"
+      "0.37"
      ]
     },
     {
-     "point": "Turns the ratio into a share, about 27%.",
+     "point": "Gets <i>P</i>(CO) of about 2.0 × 10<sup>−4</sup> atm.",
      "accept": [
-      "0.369/1.369"
+      "0.370 × 0.13/240"
      ]
     }
    ],
-   "sample": "$K = \\frac{[\\text{HbCO}]P_{\\text{O}_2}}{[\\text{HbO}_2]P_{\\text{CO}}}$, so the ratio is $\\frac{240 \\times 0.00020}{0.13} = 0.369$. The share is $\\frac{0.369}{1 + 0.369} \\times 100 = 27.0 \\%$.",
+   "sample": "$K = \\frac{[\\text{HbCO}]P_{\\text{O}_2}}{[\\text{HbO}_2]P_{\\text{CO}}}$. The rest of the hemoglobin, 73.0%, is HbO<sub>2</sub>, so the ratio is $\\frac{27.0}{73.0} = 0.370$. Then $P_{\\text{CO}} = \\frac{0.370 \\times 0.13}{240} = 2.0 \\times 10^{-4}$ atm.",
    "check": {
     "type": "numeric",
     "numeric": {
      "from": {
-      "fn": "mul",
+      "fn": "div",
       "args": [
-       100,
        {
-        "fn": "div",
+        "fn": "mul",
         "args": [
          {
           "fn": "div",
           "args": [
-           {
-            "fn": "mul",
-            "args": [
-             240,
-             0.0002
-            ]
-           },
-           0.13
+           27,
+           73
           ]
          },
-         {
-          "fn": "add",
-          "args": [
-           1,
-           {
-            "fn": "div",
-            "args": [
-             {
-              "fn": "mul",
-              "args": [
-               240,
-               0.0002
-              ]
-             },
-             0.13
-            ]
-           }
-          ]
-         }
+         0.13
         ]
-       }
+       },
+       240
       ]
      },
      "prob": false,
-     "unit": "%",
-     "tol": 0.8,
+     "unit": "atm",
+     "rel": 0.04,
      "mistakes": [
       {
-       "value": 36.9,
-       "why": "That is the ratio of HbCO to HbO2 in percent. Divide by the total."
+       "value": 0.000146,
+       "why": "Divide 27.0 by the 73.0% that is HbO2, not by 100."
+      },
+      {
+       "value": 0.0015,
+       "why": "The ratio is HbCO over HbO2, 27.0/73.0, not the other way round."
       }
      ]
     }
