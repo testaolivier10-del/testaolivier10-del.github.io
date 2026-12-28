@@ -9,13 +9,13 @@
   },
   "magnetic-flux-faraday-s2": {
    "kind": "quantitative",
-   "title": "A gold ring at the scanner",
-   "text": "A technician wears a gold ring near an MRI scanner, in a field of 3.0 T. The opening of the ring has an area of 3.1 cm². The table gives the angle between the field and the normal of the ring.",
+   "title": "A ring on a rocking tray",
+   "text": "A tray in a blood bank rocks slowly, so that the blood bags stay mixed. To keep the motion soft, a closed copper ring on its axle turns between two magnets, in a field of 0.60 T. The opening of the ring has an area of 5.0 cm². The table gives the angle between the field and the normal of the ring.",
    "invented": true,
    "table": {
-    "caption": "A gold ring at the scanner (invented data for practice)",
+    "caption": "A ring on a rocking tray (invented data for practice)",
     "cols": [
-     "Position",
+     "Position of the tray",
      "Angle"
     ],
     "rows": [
@@ -267,7 +267,7 @@
    "q": "What is the flux through the ring in position 2, in mWb?",
    "stimulus": "magnetic-flux-faraday-s2",
    "why": {
-    "correct": "$\\Phi = BA\\cos\\theta = (3.0\\ \\text{T})(3.1 \\times 10^{-4}\\ \\text{m}^2)(0.50) = 4.7 \\times 10^{-4}$ Wb, or 0.47 mWb."
+    "correct": "$\\Phi = BA\\cos\\theta = (0.60\\ \\text{T})(5.0 \\times 10^{-4}\\ \\text{m}^2)(0.50) = 1.5 \\times 10^{-4}$ Wb, or 0.15 mWb."
    },
    "numeric": {
     "from": {
@@ -280,10 +280,10 @@
          "fn": "mul",
          "args": [
           1000,
-          3.0
+          0.6
          ]
         },
-        0.00031
+        0.0005
        ]
       },
       {
@@ -310,10 +310,10 @@
            "fn": "mul",
            "args": [
             1000,
-            3.0
+            0.6
            ]
           },
-          0.00031
+          0.0005
          ]
         },
         {
@@ -337,10 +337,10 @@
            "fn": "mul",
            "args": [
             1000,
-            3.0
+            0.6
            ]
           },
-          0.031
+          0.05
          ]
         },
         {
@@ -364,10 +364,10 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "The hand turns from position 1 to position 3 in 0.15 s. What is the average emf in the ring, in mV?",
+   "q": "The tray goes from position 1 to position 3 in 0.25 s. What is the average emf in the ring, in mV?",
    "stimulus": "magnetic-flux-faraday-s2",
    "why": {
-    "correct": "The flux falls from $(3.0\\ \\text{T})(3.1 \\times 10^{-4}\\ \\text{m}^2) = 9.3 \\times 10^{-4}$ Wb to zero. $\\frac{9.3 \\times 10^{-4}\\ \\text{Wb}}{0.15\\ \\text{s}} = 6.2 \\times 10^{-3}$ V."
+    "correct": "The flux falls from $(0.60\\ \\text{T})(5.0 \\times 10^{-4}\\ \\text{m}^2) = 3.0 \\times 10^{-4}$ Wb to zero. $\\frac{3.0 \\times 10^{-4}\\ \\text{Wb}}{0.25\\ \\text{s}} = 1.2 \\times 10^{-3}$ V."
    },
    "numeric": {
     "from": {
@@ -380,13 +380,13 @@
          "fn": "mul",
          "args": [
           1000,
-          3.0
+          0.6
          ]
         },
-        0.00031
+        0.0005
        ]
       },
-      0.15
+      0.25
      ]
     },
     "prob": false,
@@ -405,13 +405,13 @@
            "fn": "mul",
            "args": [
             1000,
-            3.0
+            0.6
            ]
           },
-          0.00031
+          0.0005
          ]
         },
-        0.15
+        0.25
        ]
       },
       "why": "The emf is the change <i>divided</i> by the time."
@@ -427,10 +427,10 @@
    "practice": "4",
    "level": "analyze",
    "diff": 2,
-   "q": "The ring has a resistance of 5.0 × 10<sup>−4</sup> Ω. What average current flows around it, in amps?",
+   "q": "The thick ring has a resistance of just 1.2 × 10<sup>−4</sup> Ω. What average current flows around it, in amps?",
    "stimulus": "magnetic-flux-faraday-s2",
    "why": {
-    "correct": "$I = \\frac{6.2 \\times 10^{-3}\\ \\text{V}}{5.0 \\times 10^{-4}\\ \\Omega} = 12$ A. The emf is tiny, but a thick ring has almost no resistance."
+    "correct": "$I = \\frac{1.2 \\times 10^{-3}\\ \\text{V}}{1.2 \\times 10^{-4}\\ \\Omega} = 10$ A. The emf is tiny, but a thick ring has almost no resistance."
    },
    "numeric": {
     "from": {
@@ -442,30 +442,30 @@
         {
          "fn": "mul",
          "args": [
-          3.0,
-          0.00031
+          0.6,
+          0.0005
          ]
         },
-        0.15
+        0.25
        ]
       },
-      0.0005
+      0.00012
      ]
     },
     "prob": false,
     "unit": "A",
     "askUnit": false,
-    "rel": 0.0353,
+    "rel": 0.02,
     "mistakes": [
      {
       "from": {
        "fn": "div",
        "args": [
-        6.2,
-        0.0005
+        1.2,
+        0.00012
        ]
       },
-      "why": "The emf is 6.2 <i>milli</i>volts."
+      "why": "The emf is 1.2 <i>milli</i>volts."
      }
     ]
    }
@@ -481,17 +481,17 @@
    "q": "What makes the current in the ring smaller?",
    "stimulus": "magnetic-flux-faraday-s2",
    "options": [
-    "Turning the hand by the same angle, but the other way around",
-    "Holding the hand closer to the scanner while turning it",
-    "Turning the hand more slowly",
-    "Wearing a wider ring of the same thickness"
+    "Letting the tray start from position 3 and end in position 1",
+    "Moving the magnets closer to the ring",
+    "Letting the tray rock more slowly",
+    "Using a wider ring of the same thickness"
    ],
    "correct": 2,
    "why": {
     "correct": "The emf goes with how fast <i>BA</i> cos θ changes.",
     "options": [
      "The flux changes by the same amount in the same time.",
-     "The field is stronger there, so the change is larger.",
+     "The field gets stronger, so the change is larger.",
      "Right: the same change of flux takes longer.",
      "The area grows faster than the resistance does."
     ]
