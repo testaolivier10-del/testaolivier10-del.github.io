@@ -1,0 +1,748 @@
+{
+ "stimuli": {
+  "gas-density-stoichiometry-s1": {
+   "kind": "quantitative",
+   "title": "Four gases by weight",
+   "text": "The densities of four pure gases were measured at 25 °C and 1.00 atm. Dry air has a density of 1.18 g/L at these conditions.",
+   "invented": true,
+   "table": {
+    "caption": "Densities at 25 °C and 1.00 atm (invented data for practice)",
+    "cols": [
+     "Gas",
+     "Density (g/L)"
+    ],
+    "rows": [
+     [
+      "W",
+      "0.656"
+     ],
+     [
+      "X",
+      "1.145"
+     ],
+     [
+      "Y",
+      "1.799"
+     ],
+     [
+      "Z",
+      "2.618"
+     ]
+    ]
+   }
+  },
+  "gas-density-stoichiometry-s2": {
+   "kind": "quantitative",
+   "title": "What is this liquid?",
+   "text": "A student puts some of an unknown liquid in a flask with a tiny hole and heats it in hot water. The liquid turns into gas, pushes out the air, and just fills the flask. The flask is then cooled and weighed.",
+   "invented": true,
+   "table": {
+    "caption": "One run (invented data for practice)",
+    "cols": [
+     "Measurement",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Volume of the flask",
+      "265 mL"
+     ],
+     [
+      "Temperature of the gas",
+      "99.5 °C"
+     ],
+     [
+      "Air pressure",
+      "745 mmHg"
+     ],
+     [
+      "Mass of the gas in the flask",
+      "0.715 g"
+     ]
+    ]
+   }
+  },
+  "gas-density-stoichiometry-s3": {
+   "kind": "quantitative",
+   "title": "Why bread rises",
+   "text": "Yeast turns sugar into alcohol and carbon dioxide: C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> → 2 C<sub>2</sub>H<sub>5</sub>OH + 2 CO<sub>2</sub>(g). The gas makes the dough rise. Take the dough at 30 °C and 1.00 atm.",
+   "invented": true,
+   "table": {
+    "caption": "Molar masses (invented data for practice)",
+    "cols": [
+     "Substance",
+     "Molar mass (g/mol)"
+    ],
+    "rows": [
+     [
+      "C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>",
+      "180.16"
+     ],
+     [
+      "CO<sub>2</sub>",
+      "44.01"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-gas-density-stoichiometry-1",
+   "unit": "gases",
+   "topic": "gas-density-stoichiometry",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which change makes a gas less dense?",
+   "options": [
+    "Raising its pressure at a fixed temperature",
+    "Swapping it for a gas with a larger molar mass",
+    "Cooling it at a fixed pressure",
+    "Warming it at a fixed pressure"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "$d = \\frac{PM}{RT}$. Temperature is on the bottom.",
+    "options": [
+     "That packs more mass into each liter.",
+     "The same number of heavier molecules has more mass.",
+     "It shrinks, so each liter holds more mass.",
+     "Right: it takes up more room with the same mass."
+    ]
+   }
+  },
+  {
+   "id": "gch-gas-density-stoichiometry-2",
+   "unit": "gases",
+   "topic": "gas-density-stoichiometry",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the molar mass of gas Z? Use <i>R</i> = 0.08206 L·atm/(mol·K).",
+   "stimulus": "gas-density-stoichiometry-s1",
+   "why": {
+    "correct": "$M = \\frac{2.618 \\text{ g/L} \\times 0.08206 \\text{ L·atm/(mol·K)} \\times 298 \\text{ K}}{1.00 \\text{ atm}} = 64.0 \\text{ g/mol}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "gasM",
+     "args": [
+      2.618,
+      298.15,
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "g/mol",
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 58.6,
+      "why": "22.4 L is the molar volume at 0 °C. At 25 °C it is 24.5 L."
+     },
+     {
+      "value": 5.37,
+      "why": "Change 25 °C to 298 K."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-gas-density-stoichiometry-3",
+   "unit": "gases",
+   "topic": "gas-density-stoichiometry",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which two gases could X be, going by its density alone?",
+   "stimulus": "gas-density-stoichiometry-s1",
+   "options": [
+    "N<sub>2</sub> or CO",
+    "O<sub>2</sub> or NO",
+    "CO<sub>2</sub> or N<sub>2</sub>O",
+    "CH<sub>4</sub> or NH<sub>3</sub>"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "1.145 × 24.5 = 28.0 g/mol. Density tells you the molar mass, not the formula.",
+    "options": [
+     "Right: both are 28.0 g/mol, so their densities are the same.",
+     "They are 32.0 and 30.0 g/mol, which is too heavy.",
+     "Both are 44.0 g/mol. That fits Y.",
+     "They are 16.0 and 17.0 g/mol, near W."
+    ]
+   }
+  },
+  {
+   "id": "gch-gas-density-stoichiometry-4",
+   "unit": "gases",
+   "topic": "gas-density-stoichiometry",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the density of gas Y at 100 °C and 1.00 atm, in g/L?",
+   "stimulus": "gas-density-stoichiometry-s1",
+   "why": {
+    "correct": "At a fixed pressure, density goes as 1/<i>T</i>: $1.799 \\text{ g/L} \\times \\frac{298 \\text{ K}}{373 \\text{ K}} = 1.44 \\text{ g/L}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1.799,
+      {
+       "fn": "div",
+       "args": [
+        298.15,
+        373.15
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g/L",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 2.25,
+      "why": "Warming makes a gas less dense. Turn the fraction over."
+     },
+     {
+      "value": 0.45,
+      "why": "Use kelvins, not degrees Celsius."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-gas-density-stoichiometry-5",
+   "unit": "gases",
+   "topic": "gas-density-stoichiometry",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "What is the molar mass of the liquid? Use <i>R</i> = 0.08206 L·atm/(mol·K).",
+   "stimulus": "gas-density-stoichiometry-s2",
+   "why": {
+    "correct": "<i>P</i> is $\\frac{745}{760} = 0.980 \\text{ atm}$ and <i>T</i> is 372.7 K. $n = \\frac{0.980 \\text{ atm} \\times 0.265 \\text{ L}}{0.08206 \\text{ L·atm/(mol·K)} \\times 372.7 \\text{ K}} = 0.00849 \\text{ mol}$. Then $\\frac{0.715 \\text{ g}}{0.00849 \\text{ mol}} = 84.2 \\text{ g/mol}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.715,
+      {
+       "fn": "gasN",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          745,
+          760
+         ]
+        },
+        0.265,
+        372.65
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g/mol",
+    "tol": 1.3,
+    "mistakes": [
+     {
+      "value": 22.5,
+      "why": "Change 99.5 °C to kelvins."
+     },
+     {
+      "value": 0.1107,
+      "why": "Change 745 mmHg to atm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-gas-density-stoichiometry-6",
+   "unit": "gases",
+   "topic": "gas-density-stoichiometry",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Analysis shows that the liquid has the empirical formula CH<sub>2</sub>. What is its molecular formula?",
+   "stimulus": "gas-density-stoichiometry-s2",
+   "options": [
+    "C<sub>7</sub>H<sub>14</sub>",
+    "C<sub>4</sub>H<sub>8</sub>",
+    "C<sub>5</sub>H<sub>10</sub>",
+    "C<sub>6</sub>H<sub>12</sub>"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Divide the molar mass by the mass of the empirical unit, 14.03 g/mol.",
+    "options": [
+     "That is 98.2 g/mol.",
+     "That is 56.1 g/mol.",
+     "That is 70.1 g/mol.",
+     "Right: 84.2/14.03 is 6."
+    ]
+   }
+  },
+  {
+   "id": "gch-gas-density-stoichiometry-7",
+   "unit": "gases",
+   "topic": "gas-density-stoichiometry",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A small drop of the liquid had not turned to gas when the flask was taken out. How does this change the molar mass found?",
+   "stimulus": "gas-density-stoichiometry-s2",
+   "options": [
+    "It comes out too high",
+    "It comes out too low",
+    "It does not change, as the flask was still full of gas",
+    "It does not change, as the drop has the same formula"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "<i>M</i> = mass ÷ moles. The moles come from <i>P</i>, <i>V</i> and <i>T</i>, and the mass is too big.",
+    "options": [
+     "Right: the drop adds mass that is counted as gas.",
+     "The volume, pressure and temperature are read as before, and the mass is too large.",
+     "The gas is right, but the balance also weighed the drop.",
+     "Its mass is still added to the mass of the gas."
+    ]
+   }
+  },
+  {
+   "id": "gch-gas-density-stoichiometry-8",
+   "unit": "gases",
+   "topic": "gas-density-stoichiometry",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What volume of CO<sub>2</sub> forms from 4.00 g of sugar? Use <i>R</i> = 0.08206 L·atm/(mol·K).",
+   "stimulus": "gas-density-stoichiometry-s3",
+   "why": {
+    "correct": "$\\frac{4.00 \\text{ g}}{180.16 \\text{ g/mol}} = 0.0222 \\text{ mol}$, which gives 0.0444 mol of CO<sub>2</sub>. $V = \\frac{0.0444 \\text{ mol} \\times 0.08206 \\text{ L·atm/(mol·K)} \\times 303 \\text{ K}}{1.00 \\text{ atm}} = 1.10 \\text{ L}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "gasV",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        {
+         "fn": "moles",
+         "args": [
+          4,
+          "C6H12O6"
+         ]
+        }
+       ]
+      },
+      303.15,
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "L",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 0.552,
+      "why": "Each sugar gives two CO<sub>2</sub>."
+     },
+     {
+      "value": 0.995,
+      "why": "22.4 L is for 0 °C. The dough is at 30 °C."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-gas-density-stoichiometry-9",
+   "unit": "gases",
+   "topic": "gas-density-stoichiometry",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many grams of sugar must react to make 2.50 L of CO<sub>2</sub> at 30 °C and 1.00 atm?",
+   "stimulus": "gas-density-stoichiometry-s3",
+   "why": {
+    "correct": "$n = \\frac{1.00 \\text{ atm} \\times 2.50 \\text{ L}}{0.08206 \\text{ L·atm/(mol·K)} \\times 303 \\text{ K}} = 0.1005 \\text{ mol CO}_{2}$. Half as much sugar: $0.0503 \\text{ mol} \\times 180.16 \\text{ g/mol} = 9.05 \\text{ g}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "grams",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "gasN",
+         "args": [
+          1,
+          2.5,
+          303.15
+         ]
+        },
+        2
+       ]
+      },
+      "C6H12O6"
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 18.1,
+      "why": "Two CO<sub>2</sub> come from one sugar, so divide by 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-gas-density-stoichiometry-10",
+   "unit": "gases",
+   "topic": "gas-density-stoichiometry",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In the oven the gas in the dough warms from 30 °C to 95 °C at the same pressure. By what percent does its volume grow?",
+   "stimulus": "gas-density-stoichiometry-s3",
+   "why": {
+    "correct": "$\\frac{368 \\text{ K}}{303 \\text{ K}} = 1.214$, a rise of 21.4%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          368.15,
+          303.15
+         ]
+        },
+        1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 217,
+      "why": "Use kelvins, not degrees Celsius."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-gas-density-stoichiometry-11",
+   "unit": "gases",
+   "topic": "gas-density-stoichiometry",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "2 C<sub>2</sub>H<sub>2</sub>(g) + 5 O<sub>2</sub>(g) → 4 CO<sub>2</sub>(g) + 2 H<sub>2</sub>O(g). What volume of O<sub>2</sub> reacts with 6.0 L of C<sub>2</sub>H<sub>2</sub> at the same temperature and pressure?",
+   "why": {
+    "correct": "Volumes follow the coefficients: $6.0 \\text{ L C}_{2}\\text{H}_{2} \\times \\frac{5 \\text{ L O}_{2}}{2 \\text{ L C}_{2}\\text{H}_{2}} = 15 \\text{ L}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      6,
+      {
+       "fn": "div",
+       "args": [
+        5,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "L",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 2.4,
+      "why": "The ratio is upside down. Each C<sub>2</sub>H<sub>2</sub> takes 2.5 O<sub>2</sub>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-gas-density-stoichiometry-12",
+   "unit": "gases",
+   "topic": "gas-density-stoichiometry",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "You mix 3.0 L of N<sub>2</sub> with 6.0 L of H<sub>2</sub>. They react as far as they can by N<sub>2</sub>(g) + 3 H<sub>2</sub>(g) → 2 NH<sub>3</sub>(g), at a fixed temperature and pressure. What is the total volume of gas at the end?",
+   "why": {
+    "correct": "Hydrogen limits: 6.0 L uses 2.0 L of N<sub>2</sub> and makes 4.0 L of NH<sub>3</sub>. Left over: 1.0 L of N<sub>2</sub>. Total: $1.0 \\text{ L} + 4.0 \\text{ L} = 5.0 \\text{ L}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        3,
+        2
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "L",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "Add the nitrogen that is left over."
+     },
+     {
+      "value": 9,
+      "why": "Four volumes of gas become two, so the total shrinks."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-gas-density-stoichiometry-13",
+   "unit": "gases",
+   "topic": "gas-density-stoichiometry",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Limestone is heated: CaCO<sub>3</sub>(s) → CaO(s) + CO<sub>2</sub>(g). Write the setup for the volume of CO<sub>2</sub> from 50.0 g of CaCO<sub>3</sub> (100.09 g/mol) at 1.00 atm and 1100 K. Use 0.08206 for <i>R</i>. Then give the volume.",
+   "why": {
+    "correct": "$\\frac{50.0 \\text{ g}}{100.09 \\text{ g/mol}} = 0.4996 \\text{ mol}$, and $V = \\frac{0.4996 \\text{ mol} \\times 0.08206 \\text{ L·atm/(mol·K)} \\times 1100 \\text{ K}}{1.00 \\text{ atm}} = 45.1 \\text{ L}$."
+   },
+   "setup": {
+    "answer": "50.0 g / (100.09 g/mol) * 0.08206 L*atm/(mol*K) * 1100 K / (1.00 atm)",
+    "mistakes": [
+     {
+      "expr": "50.0 / 100.09 * 22.4",
+      "why": "22.4 L is the molar volume at 0 °C. The gas here is at 1100 K."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "gasV",
+      "args": [
+       {
+        "fn": "moles",
+        "args": [
+         50,
+         "CaCO3"
+        ]
+       },
+       1100,
+       1
+      ]
+     },
+     "prob": false,
+     "unit": "L",
+     "rel": 0.02
+    },
+    "tol": 0.005
+   }
+  },
+  {
+   "id": "gch-gas-density-stoichiometry-14",
+   "unit": "gases",
+   "topic": "gas-density-stoichiometry",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Magnesium burns in air: 2 Mg(s) + O<sub>2</sub>(g) → 2 MgO(s). What volume of O<sub>2</sub>, at 25 °C and 1.00 atm, does 6.08 g of Mg (24.31 g/mol) use? Use <i>R</i> = 0.08206 L·atm/(mol·K).",
+   "why": {
+    "correct": "$\\frac{6.08 \\text{ g}}{24.31 \\text{ g/mol}} = 0.250 \\text{ mol Mg}$, which takes 0.125 mol of O<sub>2</sub>: $V = \\frac{0.125 \\text{ mol} \\times 0.08206 \\text{ L·atm/(mol·K)} \\times 298 \\text{ K}}{1.00 \\text{ atm}} = 3.06 \\text{ L}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "gasV",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "moles",
+         "args": [
+          6.08,
+          "Mg"
+         ]
+        },
+        2
+       ]
+      },
+      298.15,
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "L",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 6.12,
+      "why": "Two Mg take one O<sub>2</sub>, so divide by 2."
+     },
+     {
+      "value": 2.8,
+      "why": "22.4 L is for 0 °C. Here it is 25 °C."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-gas-density-stoichiometry-15",
+   "unit": "gases",
+   "topic": "gas-density-stoichiometry",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A gas has a density of 1.96 g/L at 0 °C and 1.00 atm. It is 27.3% carbon by mass and the rest is oxygen. How many oxygen atoms are in each molecule?",
+   "why": {
+    "correct": "$1.96 \\text{ g/L} \\times 22.4 \\text{ L/mol} = 43.9 \\text{ g/mol}$. Oxygen is 72.7% of that: $0.727 \\times 43.9 \\text{ g/mol} = 31.9 \\text{ g/mol}$, which is 2 atoms at 16.00 g/mol. The gas is CO<sub>2</sub>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "round",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.727,
+          {
+           "fn": "gasM",
+           "args": [
+            1.96,
+            273.15,
+            1
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "molarMass",
+         "args": [
+          "O"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "Find the molar mass first, then the grams of oxygen in one mole of the gas."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-gas-density-stoichiometry-16",
+   "unit": "gases",
+   "topic": "gas-density-stoichiometry",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "2 L of H<sub>2</sub> and 1 L of O<sub>2</sub> react at 150 °C to give 2 L of water vapor. Three liters became two. What was conserved?",
+   "options": [
+    "The volume at each step",
+    "The density of the mixture",
+    "The atoms and the mass",
+    "The number of molecules"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Volume follows the number of molecules, and a reaction can change that.",
+    "options": [
+     "It fell from 3 L to 2 L.",
+     "The same mass in less volume is denser.",
+     "Right: there are fewer molecules, but the same atoms.",
+     "Three molecules became two."
+    ]
+   }
+  },
+  {
+   "id": "gch-gas-density-stoichiometry-17",
+   "unit": "gases",
+   "topic": "gas-density-stoichiometry",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which gases, at room temperature, would sink to the floor in a room with still air? Air has an average molar mass of 29.0 g/mol. Select all that apply.",
+   "options": [
+    "Propane, C<sub>3</sub>H<sub>8</sub>",
+    "Chlorine, Cl<sub>2</sub>",
+    "Methane, CH<sub>4</sub>",
+    "Ammonia, NH<sub>3</sub>",
+    "Neon, Ne"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "At the same <i>P</i> and <i>T</i>, density goes with molar mass.",
+    "options": [
+     "Right: 44.1 g/mol. This is why a leak from a gas bottle collects in low places.",
+     "Right: 70.9 g/mol.",
+     "16.0 g/mol, so it rises.",
+     "17.0 g/mol, so it rises.",
+     "20.2 g/mol, so it rises."
+    ]
+   }
+  }
+ ]
+}
