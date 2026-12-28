@@ -1,0 +1,16 @@
+{
+ "slug": "signaling-lab",
+ "kind": "simulator",
+ "topic": "pathway-epistasis",
+ "intro": "<p>Watch a signal run from the receptor to the genes. Break a step, jam it on, or change two steps at once, and see what still gets through. Then put the steps of unknown pathways in order.</p>",
+ "howItWorksTitle": "How the tool decides",
+ "howItWorks": "<p><b>Switches.</b> Each step of a signaling path is on or off, and it turns the next one on or off. A broken step is always off. A step that is stuck on ignores what comes before it. So when two steps are changed, the later one decides.</p><p><b>Enzymes.</b> A chain of enzymes passes on a molecule. A missing enzyme leaves its material in a pile, and nothing reaches the enzymes after it. So when two are missing, the earlier one decides what piles up.</p>",
+ "contexts": [
+  { "id": "order", "types": ["order"], "topic": "pathway-epistasis" },
+  { "id": "tell", "types": ["tell"], "topic": "pathway-epistasis" },
+  { "id": "double", "types": ["double"], "topic": "pathway-epistasis" },
+  { "id": "settle", "types": ["settle"], "topic": "pathway-epistasis" },
+  { "id": "fault", "types": ["fault"], "topic": "rtk-ras-mapk" },
+  { "id": "make", "types": ["make"], "topic": "pi3k-akt" }
+ ]
+}
