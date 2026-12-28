@@ -1,0 +1,820 @@
+{
+ "stimuli": {
+  "uniform-circular-motion-s1": {
+   "kind": "visual",
+   "title": "A ball on a cord",
+   "text": "A ball moves clockwise at a steady 6.00 m/s around a level circle with a radius of 1.50 m, held by a cord. You look down from above. P is at the top of the page, Q at the right, R at the bottom and S at the left.",
+   "invented": true,
+   "figure": "uniform-circular-motion-from-above"
+  },
+  "uniform-circular-motion-s2": {
+   "kind": "quantitative",
+   "title": "Four things that go around",
+   "text": "Each object moves in a circle at a steady rate.",
+   "source": "Radius and rotation period of the Earth: NASA Earth Fact Sheet. The other rows are typical values chosen for practice",
+   "table": {
+    "caption": "Four circular motions",
+    "cols": [
+     "Object",
+     "Radius of the circle",
+     "Rate"
+    ],
+    "rows": [
+     [
+      "Point on the wall of a washer drum",
+      "0.240 m",
+      "1200 rpm"
+     ],
+     [
+      "Blood sample in a small centrifuge",
+      "0.0850 m",
+      "11,500 rpm"
+     ],
+     [
+      "Foot of a person on a short bed centrifuge",
+      "2.80 m",
+      "18.0 rpm"
+     ],
+     [
+      "Person standing on the equator",
+      "6.378 × 10<sup>6</sup> m",
+      "1 turn in 86,164 s"
+     ]
+    ]
+   }
+  },
+  "uniform-circular-motion-s3": {
+   "kind": "quantitative",
+   "title": "Turning tightly",
+   "text": "Three movers go around part of a level circle at a steady speed.",
+   "invented": true,
+   "table": {
+    "caption": "Three turns (invented data for practice)",
+    "cols": [
+     "Mover",
+     "Speed (m/s)",
+     "Radius of the turn (m)"
+    ],
+    "rows": [
+     [
+      "Sprinter on the bend of a track",
+      "9.50",
+      "36.5"
+     ],
+     [
+      "Swallow chasing an insect",
+      "11.0",
+      "4.00"
+     ],
+     [
+      "Falcon in a dive turn",
+      "40.0",
+      "62.0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-uniform-circular-motion-1",
+   "unit": "circular-motion-gravity",
+   "topic": "uniform-circular-motion",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which way does the velocity point when the ball is at P?",
+   "stimulus": "uniform-circular-motion-s1",
+   "options": [
+    "To the left of the page",
+    "To the right of the page",
+    "Away from the center",
+    "Toward the center"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The velocity is always along the tangent, in the direction of motion.",
+    "options": [
+     "That is the velocity for a ball going the other way around.",
+     "Right: the velocity is along the circle, and the ball moves clockwise.",
+     "Nothing about the ball points outward.",
+     "That is the direction of the acceleration."
+    ]
+   }
+  },
+  {
+   "id": "cph-uniform-circular-motion-2",
+   "unit": "circular-motion-gravity",
+   "topic": "uniform-circular-motion",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which way does the acceleration point when the ball is at Q?",
+   "stimulus": "uniform-circular-motion-s1",
+   "options": [
+    "To the left of the page",
+    "To the right of the page",
+    "Toward the bottom of the page",
+    "Nowhere, because the speed is constant"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "For a steady speed on a circle, the acceleration points to the center at every moment.",
+    "options": [
+     "Right: from Q the center is to the left.",
+     "That is away from the center.",
+     "That is the direction of the velocity at Q.",
+     "The direction of the velocity changes, and that is an acceleration."
+    ]
+   }
+  },
+  {
+   "id": "cph-uniform-circular-motion-3",
+   "unit": "circular-motion-gravity",
+   "topic": "uniform-circular-motion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the size of the ball's acceleration, in m/s²?",
+   "stimulus": "uniform-circular-motion-s1",
+   "why": {
+    "correct": "$a_c = \\frac{v^2}{r} = \\frac{(6.00\\text{ m/s})^2}{1.50\\text{ m}} = 24.0\\text{ m/s}^2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      36,
+      1.5
+     ]
+    },
+    "prob": false,
+    "unit": "m/s²",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "Square the speed before you divide by the radius."
+     },
+     {
+      "value": 0,
+      "why": "The speed is constant, but the direction is not. The velocity changes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-uniform-circular-motion-4",
+   "unit": "circular-motion-gravity",
+   "topic": "uniform-circular-motion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How large is the change in the ball's velocity as it goes from P to Q, in m/s?",
+   "stimulus": "uniform-circular-motion-s1",
+   "why": {
+    "correct": "At P the velocity is 6.00 m/s to the right. At Q it is 6.00 m/s down the page. Subtract the vectors: the change has a part of 6.00 m/s to the left and a part of 6.00 m/s down, so its size is $\\sqrt{6.00^2 + 6.00^2} = 8.49\\text{ m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "hyp",
+     "args": [
+      6,
+      6
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "The speed does not change, but the velocity is a vector and its direction turned by 90°."
+     },
+     {
+      "value": 12,
+      "why": "That is the change over half a turn, when the velocity reverses."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-uniform-circular-motion-5",
+   "unit": "circular-motion-gravity",
+   "topic": "uniform-circular-motion",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The cord breaks just as the ball reaches R. Seen from above, which way does the ball go?",
+   "stimulus": "uniform-circular-motion-s1",
+   "options": [
+    "Down the page, straight away from the center",
+    "To the left of the page, in a straight line",
+    "To the left, still curving around the center",
+    "Up the page, toward the center"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "With no net force across the page, the velocity stays as it was.",
+    "options": [
+     "Nothing pushed it outward. It keeps the velocity it had.",
+     "Right: that is the direction of its velocity at R, and no force turns it any more.",
+     "A curve needs an acceleration, and the cord no longer pulls.",
+     "The pull was toward the center, but it is gone."
+    ]
+   }
+  },
+  {
+   "id": "cph-uniform-circular-motion-6",
+   "unit": "circular-motion-gravity",
+   "topic": "uniform-circular-motion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How fast does the person on the equator move because the Earth turns, in m/s?",
+   "stimulus": "uniform-circular-motion-s2",
+   "why": {
+    "correct": "One trip is $2\\pi r$ and takes one period: $v = \\frac{2\\pi(6.378 \\times 10^6\\text{ m})}{86{,}164\\text{ s}} = 465\\text{ m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        3.141592653589793,
+        6378000.0
+       ]
+      },
+      86164
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          3.141592653589793,
+          6378000.0
+         ]
+        },
+        86164
+       ]
+      },
+      "why": "The distance around is 2πr, not πr."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        6378000.0,
+        86164
+       ]
+      },
+      "why": "The person covers the whole way around, 2πr, in one period."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-uniform-circular-motion-7",
+   "unit": "circular-motion-gravity",
+   "topic": "uniform-circular-motion",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the acceleration of a point on the washer drum, in m/s². Then give the number.",
+   "stimulus": "uniform-circular-motion-s2",
+   "why": {
+    "correct": "The period is $\\frac{60\\text{ s}}{1200} = 0.0500\\text{ s}$. $a_c = \\frac{4\\pi^2 r}{T^2} = \\frac{4\\pi^2(0.240\\text{ m})}{(0.0500\\text{ s})^2} = 3790\\text{ m/s}^2$, almost 400 times g."
+   },
+   "setup": {
+    "answer": "4*pi^2*0.240 / (60/1200)^2",
+    "mistakes": [
+     {
+      "expr": "4*pi^2*0.240 / 1200^2",
+      "why": "1200 rpm is a rate. The period is 60 s divided by 1200."
+     },
+     {
+      "expr": "4*pi^2*0.240 / (60/1200)",
+      "why": "The period is squared."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         4,
+         3.141592653589793,
+         3.141592653589793,
+         0.24
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         0.05,
+         0.05
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "m/s²",
+     "rel": 0.02,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-uniform-circular-motion-8",
+   "unit": "circular-motion-gravity",
+   "topic": "uniform-circular-motion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the acceleration of the blood sample, as a multiple of g?",
+   "stimulus": "uniform-circular-motion-s2",
+   "why": {
+    "correct": "The period is $\\frac{60\\text{ s}}{11{,}500} = 5.22 \\times 10^{-3}\\text{ s}$. $a_c = \\frac{4\\pi^2(0.0850\\text{ m})}{(5.22 \\times 10^{-3}\\text{ s})^2} = 1.23 \\times 10^5\\text{ m/s}^2$. Divide by 9.80 m/s²: $1.26 \\times 10^4$ times g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        3.141592653589793,
+        3.141592653589793,
+        0.085,
+        {
+         "fn": "pow",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            11500,
+            60
+           ]
+          },
+          2
+         ]
+        }
+       ]
+      },
+      9.8
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "unit": "times",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        4,
+        3.141592653589793,
+        3.141592653589793,
+        0.085,
+        {
+         "fn": "pow",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            11500,
+            60
+           ]
+          },
+          2
+         ]
+        }
+       ]
+      },
+      "why": "That is in m/s². Divide by g."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-uniform-circular-motion-9",
+   "unit": "circular-motion-gravity",
+   "topic": "uniform-circular-motion",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The bed centrifuge puts a person's feet at 2.80 m and the head at 1.00 m from the axis. How do the accelerations of the two compare?",
+   "stimulus": "uniform-circular-motion-s2",
+   "options": [
+    "The feet have 2.8 times the acceleration of the head",
+    "The head has 2.8 times the acceleration of the feet",
+    "The feet and the head have the same acceleration",
+    "The feet have 7.8 times the acceleration of the head"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Choose the form that fits. When the period is shared, use $a_c = \\frac{4\\pi^2 r}{T^2}$.",
+    "options": [
+     "Right: every part has the same period, so the acceleration is proportional to the radius.",
+     "v²/r suggests this if v were the same, but the feet move faster.",
+     "They have the same period, but the feet go around a larger circle at a higher speed.",
+     "That is the square of the ratio. With one period, a = 4π²r/T² has r to the first power."
+    ]
+   }
+  },
+  {
+   "id": "cph-uniform-circular-motion-10",
+   "unit": "circular-motion-gravity",
+   "topic": "uniform-circular-motion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the acceleration of the sprinter, in m/s²?",
+   "stimulus": "uniform-circular-motion-s3",
+   "why": {
+    "correct": "$a_c = \\frac{(9.50\\text{ m/s})^2}{36.5\\text{ m}} = 2.47\\text{ m/s}^2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        9.5,
+        9.5
+       ]
+      },
+      36.5
+     ]
+    },
+    "prob": false,
+    "unit": "m/s²",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        9.5,
+        36.5
+       ]
+      },
+      "why": "The speed is squared."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-uniform-circular-motion-11",
+   "unit": "circular-motion-gravity",
+   "topic": "uniform-circular-motion",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which mover has the largest acceleration?",
+   "stimulus": "uniform-circular-motion-s3",
+   "options": [
+    "The falcon and the swallow tie, because both are birds",
+    "The sprinter, because a person is the heaviest",
+    "The swallow, because its turn is so tight",
+    "The falcon, because its speed is the highest"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Speed counts twice and radius once, so you have to calculate.",
+    "options": [
+     "Work out v²/r for each: 25.8 m/s² and 30.3 m/s².",
+     "Mass does not enter the acceleration v²/r.",
+     "Right: 121/4.00 = 30.3 m/s², a little over 3 times g.",
+     "Its acceleration is 1600/62.0 = 25.8 m/s², a little less than that of the swallow."
+    ]
+   }
+  },
+  {
+   "id": "cph-uniform-circular-motion-12",
+   "unit": "circular-motion-gravity",
+   "topic": "uniform-circular-motion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The falcon can stand an acceleration of 5.0 times g. What is the smallest radius it can turn in at 40.0 m/s, in m?",
+   "stimulus": "uniform-circular-motion-s3",
+   "why": {
+    "correct": "$r = \\frac{v^2}{a_c} = \\frac{(40.0\\text{ m/s})^2}{5.0(9.80\\text{ m/s}^2)} = 32.7\\text{ m}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1600,
+      {
+       "fn": "mul",
+       "args": [
+        5,
+        9.8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1600,
+        5
+       ]
+      },
+      "why": "5.0 times g is 49 m/s², not 5.0 m/s²."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        40,
+        49
+       ]
+      },
+      "why": "The speed is squared."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-uniform-circular-motion-13",
+   "unit": "circular-motion-gravity",
+   "topic": "uniform-circular-motion",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "An object moves around a circle at a constant speed. Why does it have an acceleration?",
+   "options": [
+    "Its speed changes a little at each point",
+    "The direction of its velocity keeps changing",
+    "Its distance traveled keeps growing",
+    "It moves farther from the center as it goes"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Velocity has a size and a direction. Changing either one is an acceleration.",
+    "options": [
+     "In uniform circular motion the speed is constant.",
+     "Right: acceleration is any change in the velocity vector.",
+     "Distance grows at constant velocity too, with no acceleration.",
+     "Its distance from the center stays the same."
+    ]
+   }
+  },
+  {
+   "id": "cph-uniform-circular-motion-14",
+   "unit": "circular-motion-gravity",
+   "topic": "uniform-circular-motion",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A driver takes the same bend at twice the speed. How does the centripetal acceleration change?",
+   "options": [
+    "It becomes half as large",
+    "It becomes 2 times larger",
+    "It becomes 4 times larger",
+    "It stays the same"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Twice the velocity to turn, in half the time: $2 \\times 2 = 4$.",
+    "options": [
+     "A shorter time in the bend means the velocity turns faster, not slower.",
+     "That leaves out the square on the speed.",
+     "Right: the radius is the same, and the speed is squared.",
+     "The velocity is larger, and it turns through the same angle in half the time."
+    ]
+   }
+  },
+  {
+   "id": "cph-uniform-circular-motion-15",
+   "unit": "circular-motion-gravity",
+   "topic": "uniform-circular-motion",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A spinning laboratory drum with a radius of 0.450 m has to give samples on its wall an acceleration of 200 m/s². How many revolutions per minute does it need?",
+   "why": {
+    "correct": "$T = 2\\pi\\sqrt{\\frac{r}{a_c}} = 2\\pi\\sqrt{\\frac{0.450\\text{ m}}{200\\text{ m/s}^2}} = 0.298\\text{ s}$. In one minute it makes $\\frac{60\\text{ s}}{0.298\\text{ s}} = 201$ turns."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      60,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sqrt",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            200,
+            0.45
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          3.141592653589793
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "rpm",
+    "units": [
+     "turns/min",
+     "revolutions per minute"
+    ],
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sqrt",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            200,
+            0.45
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          3.141592653589793
+         ]
+        }
+       ]
+      },
+      "why": "That is the number of turns each second. Multiply by 60."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        60,
+        {
+         "fn": "sqrt",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            200,
+            0.45
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Each turn is 2π times the radius. Divide by 2π."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-uniform-circular-motion-16",
+   "unit": "circular-motion-gravity",
+   "topic": "uniform-circular-motion",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which quantities stay constant for an object in uniform circular motion? Select all that apply.",
+   "options": [
+    "The size of its acceleration",
+    "Its speed",
+    "Its velocity",
+    "The direction of its acceleration"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Sizes stay the same and directions turn. So the equations for constant acceleration do not apply.",
+    "options": [
+     "Right: v²/r does not change when v and r do not.",
+     "Right: that is what \"uniform\" means.",
+     "Not right: the direction of the velocity changes all the time.",
+     "Not right: it points to the center, and that direction turns as the object moves."
+    ]
+   }
+  },
+  {
+   "id": "cph-uniform-circular-motion-17",
+   "unit": "circular-motion-gravity",
+   "topic": "uniform-circular-motion",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A fan blade turns steadily. Point X is at the tip and point Y is halfway between the axis and the tip. Complete the comparison.",
+   "why": {
+    "correct": "$v = \\frac{2\\pi r}{T}$ and $a_c = \\frac{4\\pi^2 r}{T^2}$ are both proportional to the radius when the period is shared."
+   },
+   "specific": {
+    "frame": "The period of X is ___ that of Y. The speed of X is ___ that of Y. The acceleration of X is ___ that of Y.",
+    "slots": {
+     "a": {
+      "label": "Period",
+      "options": [
+       "equal to",
+       "2 times"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The blade is rigid, so both points finish a turn together."
+      }
+     },
+     "b": {
+      "label": "Speed",
+      "options": [
+       "2 times",
+       "equal to",
+       "half"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "X goes around a circle twice as long in the same time.",
+       "2": "X goes farther in each turn, not less far."
+      }
+     },
+     "c": {
+      "label": "Acceleration",
+      "options": [
+       "2 times",
+       "4 times",
+       "half"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "v² is 4 times larger, but r is 2 times larger too.",
+       "2": "That would hold if both had the same speed."
+      }
+     }
+    },
+    "model": "The period of X is equal to that of Y. The speed of X is 2 times that of Y. The acceleration of X is 2 times that of Y."
+   }
+  }
+ ]
+}
