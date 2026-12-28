@@ -19,7 +19,7 @@ learn is a set of flows between organs that change together, which a picture can
    Driven: ran the clock, drank the 75 g glucose, switched the person to type 1, read the Graph, Cells and Budget views.
 2. **Interactive Activities for Metabolic Pathways**, University of Saskatchewan (sites.usask.ca/iamp), the Glycogen
    Metabolism exercises. Driven: the cAMP cascade ordering task and the true-or-false set on the regulators.
-3. The site's own nearest neighbours, read in full so this repeats neither: A&P **Pathway tracer**
+3. The site's own nearest neighbors, read in full so this repeats neither: A&P **Pathway tracer**
    (`docs/tools-v2-anp-pathways-brief.md`) and **Feedback loops** (`docs/tools-v2-anp-feedback-loops-brief.md`), and
    Biochemistry's newest, **Electron Transport Lab** (`docs/tools-v2-electron-transport-lab-brief.md`).
 Two more could not be opened and are recorded as such: Princeton's **Competitive Catabolism** multi-nutrient simulator
@@ -125,7 +125,7 @@ in "?" with both numbers.
 2. The kidney is drawn only once it makes a real share of the glucose, so the picture stays at four organs most of the
    time and earns the fifth.
 3. The hormones are shown as two bars, not as blood levels: the course teaches the ratio, not the units.
-4. "No insulin at all" is one of the switches, because the chapter's own diabetes topic rests on it; it is labelled as
+4. "No insulin at all" is one of the switches, because the chapter's own diabetes topic rests on it; it is labeled as
    a switch, not as a disease, and "?" points at the topic.
 5. A sprint is a state chip rather than a second time bar: the time bar stays one idea.
 
