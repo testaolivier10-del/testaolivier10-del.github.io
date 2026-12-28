@@ -1,0 +1,71 @@
+{
+ "topic": "electric-field",
+ "hook": "A shark can find a flatfish buried in sand, with no smell and no sight. The fish’s body makes a weak electric field in the water, and the shark has organs that feel it. The space around a charge is changed, and this topic measures that change.",
+ "prereq": [
+  {
+   "q": "Two charges are moved twice as far apart. What happens to the force between them?",
+   "options": [
+    "It falls to a quarter",
+    "It falls to a half",
+    "It stays the same"
+   ],
+   "correct": 0,
+   "why": "Coulomb’s law has the distance squared below the line.",
+   "review": "coulombs-law"
+  },
+  {
+   "q": "A vector of size 10 points 60° above the horizontal. What is its horizontal part?",
+   "options": [
+    "10 cos 60° = 5.0",
+    "10 sin 60° = 8.7",
+    "10"
+   ],
+   "correct": 0,
+   "why": "The part next to the angle takes the cosine. Fields are added by parts, as forces are.",
+   "review": "vectors-components"
+  }
+ ],
+ "figure": {
+  "figure": "electric-field-point",
+  "caption": "Arrows to scale. The field belongs to the source, not to the charge that feels it."
+ },
+ "chain": [
+  {
+   "cause": "A source charge sits in space",
+   "effect": "it sets up a field at every point around it"
+  },
+  {
+   "cause": "Another charge is put at one of these points",
+   "effect": "it feels a force <b>F</b> = <i>q</i><b>E</b>"
+  },
+  {
+   "cause": "That charge is negative",
+   "effect": "the force is opposite to the field"
+  },
+  {
+   "cause": "There are several sources",
+   "effect": "their fields add as vectors at each point"
+  }
+ ],
+ "ideas": [
+  "$E = \\frac{F}{q}$, in N/C. Its direction is that of the force on a positive charge.",
+  "A point charge makes a field of size $E = \\frac{k|q|}{r^2}$, away from + and toward −.",
+  "Turn it around to get the force: $F = qE$.",
+  "For several sources, find each field, then add the parts."
+ ],
+ "misconception": {
+  "wrong": "There is a field at a point only when a charge is there to feel it.",
+  "right": "The sources make the field at every point. A test charge only shows that it is there."
+ },
+ "check": [
+  "cph-electric-field-1",
+  "cph-electric-field-2",
+  "cph-electric-field-3",
+  "cph-electric-field-5",
+  "cph-electric-field-10",
+  "cph-electric-field-11",
+  "cph-electric-field-12",
+  "cph-electric-field-16"
+ ],
+ "summary": "The electric field is the force on each coulomb at a point. It points away from positive sources and toward negative ones, and it falls with the square of the distance from a point charge. Add fields as vectors, then multiply by a charge to find the force on it."
+}
