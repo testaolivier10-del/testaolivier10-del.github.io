@@ -1,0 +1,71 @@
+{
+ "topic": "free-energy-temperature",
+ "hook": "Iron rails expand, milk sours and wet clothes dry faster on a hot day. For some reactions, heat does more than speed things up. It turns them around.",
+ "prereq": [
+  {
+   "q": "What is Δ<i>G</i> if Δ<i>H</i> = +10 kJ and <i>T</i>Δ<i>S</i> = +12 kJ?",
+   "options": [
+    "−2 kJ",
+    "+22 kJ",
+    "+2 kJ"
+   ],
+   "correct": 0,
+   "why": "Δ<i>G</i> = Δ<i>H</i> − <i>T</i>Δ<i>S</i>.",
+   "review": "gibbs-free-energy"
+  },
+  {
+   "q": "What is the sign of Δ<i>S</i> when a solid gives off a gas?",
+   "options": [
+    "Positive",
+    "Negative",
+    "Zero"
+   ],
+   "correct": 0,
+   "why": "The gas has far more ways to be arranged.",
+   "review": "spontaneity-entropy"
+  }
+ ],
+ "figure": {
+  "figure": "free-energy-temperature-signs",
+  "caption": "Temperature decides only when the two signs are the same."
+ },
+ "chain": [
+  {
+   "cause": "Temperature multiplies Δ<i>S</i>, not Δ<i>H</i>",
+   "effect": "the entropy term grows as it gets hotter"
+  },
+  {
+   "cause": "Δ<i>H</i> and Δ<i>S</i> have opposite signs",
+   "effect": "the temperature cannot change the outcome"
+  },
+  {
+   "cause": "Δ<i>H</i> and Δ<i>S</i> have the same sign",
+   "effect": "at one temperature the two terms are equal and Δ<i>G</i>° = 0"
+  },
+  {
+   "cause": "You cross that temperature",
+   "effect": "the reaction changes direction"
+  }
+ ],
+ "ideas": [
+  "Δ<i>G</i>° at another temperature: use Δ<i>H</i>° − <i>T</i>Δ<i>S</i>° with values from 25 °C.",
+  "Crossover: $T = \\frac{\\Delta H^{\\circ}}{\\Delta S^{\\circ}}$, in matching units.",
+  "Both positive: spontaneous <b>above</b>. Both negative: spontaneous <b>below</b>.",
+  "On a graph of Δ<i>G</i>° against <i>T</i>, the slope is −Δ<i>S</i>° and the value at 0 K is Δ<i>H</i>°."
+ ],
+ "misconception": {
+  "wrong": "Heating makes every reaction more spontaneous.",
+  "right": "Heating makes every reaction faster. It makes Δ<i>G</i> more negative only when Δ<i>S</i> is positive."
+ },
+ "check": [
+  "gch-free-energy-temperature-1",
+  "gch-free-energy-temperature-2",
+  "gch-free-energy-temperature-3",
+  "gch-free-energy-temperature-5",
+  "gch-free-energy-temperature-7",
+  "gch-free-energy-temperature-8",
+  "gch-free-energy-temperature-12",
+  "gch-free-energy-temperature-17"
+ ],
+ "summary": "Temperature sets how much the entropy counts. When Δ<i>H</i> and Δ<i>S</i> have the same sign, there is a crossover at <i>T</i> = Δ<i>H</i>°/Δ<i>S</i>°, and the reaction changes direction there. When the signs differ, temperature cannot change the outcome."
+}

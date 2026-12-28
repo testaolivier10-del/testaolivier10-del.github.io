@@ -1,0 +1,703 @@
+{
+ "stimuli": {
+  "free-energy-temperature-s1": {
+   "kind": "visual",
+   "title": "Four lines",
+   "text": "Each line shows Δ<i>G</i>° of one reaction, with Δ<i>H</i>° and Δ<i>S</i>° taken as constant. The heavy line is Δ<i>G</i>° = 0.",
+   "invented": true,
+   "figure": "free-energy-temperature-lines"
+  },
+  "free-energy-temperature-s2": {
+   "kind": "quantitative",
+   "title": "Refining nickel with a gas",
+   "text": "Nickel is purified by letting it react with carbon monoxide: Ni(s) + 4CO(g) ⇌ Ni(CO)<sub>4</sub>(g). The product is a very poisonous gas, handled only in sealed plants. It leaves the impurities behind and is broken down again elsewhere.",
+   "source": "Calculated from published standard thermodynamic data at 25 °C",
+   "table": {
+    "caption": "Data for the nickel reaction",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Δ<i>H</i>°",
+      "−160.8 kJ"
+     ],
+     [
+      "Δ<i>S</i>°",
+      "−410.1 J/K"
+     ]
+    ]
+   }
+  },
+  "free-energy-temperature-s3": {
+   "kind": "quantitative",
+   "title": "An unknown reaction",
+   "text": "Δ<i>G</i>° of a reaction is measured at four temperatures.",
+   "invented": true,
+   "table": {
+    "caption": "Measured free energy changes (invented data for practice)",
+    "cols": [
+     "Temperature (K)",
+     "Δ<i>G</i>° (kJ)"
+    ],
+    "rows": [
+     [
+      "300",
+      "+42.0"
+     ],
+     [
+      "350",
+      "+34.5"
+     ],
+     [
+      "400",
+      "+27.0"
+     ],
+     [
+      "500",
+      "+12.0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-free-energy-temperature-1",
+   "unit": "free-energy",
+   "topic": "free-energy-temperature",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which line belongs to a reaction with a negative Δ<i>H</i>° and a negative Δ<i>S</i>°?",
+   "stimulus": "free-energy-temperature-s1",
+   "options": [
+    "Q",
+    "P",
+    "R",
+    "S"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Slope = −Δ<i>S</i>°. The value the line would have at 0 K is Δ<i>H</i>°.",
+    "options": [
+     "Right: it is spontaneous at low temperature and rises as <i>T</i> grows, because its slope is −Δ<i>S</i>°.",
+     "It falls, so its Δ<i>S</i>° is positive.",
+     "It starts above zero and falls: both signs are positive.",
+     "It rises, so Δ<i>S</i>° is negative, but it starts far above zero, so Δ<i>H</i>° is positive."
+    ]
+   }
+  },
+  {
+   "id": "gch-free-energy-temperature-2",
+   "unit": "free-energy",
+   "topic": "free-energy-temperature",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which reaction can never be made spontaneous under standard conditions by changing the temperature?",
+   "stimulus": "free-energy-temperature-s1",
+   "options": [
+    "P",
+    "S",
+    "Q",
+    "R"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "S is the forming of ozone from oxygen. It needs energy from outside, such as light or a spark.",
+    "options": [
+     "It is spontaneous at each temperature shown.",
+     "Right: it takes in heat and loses entropy, so both terms work against it.",
+     "It is spontaneous below its crossover at 392 K.",
+     "It is spontaneous above its crossover at 468 K."
+    ]
+   }
+  },
+  {
+   "id": "gch-free-energy-temperature-3",
+   "unit": "free-energy",
+   "topic": "free-energy-temperature",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Line R is 2Ag<sub>2</sub>O(s) → 4Ag(s) + O<sub>2</sub>(g), with Δ<i>H</i>° = +62.1 kJ and Δ<i>S</i>° = +132.8 J/K. At what temperature, in K, does it cross zero?",
+   "stimulus": "free-energy-temperature-s1",
+   "why": {
+    "correct": "$T = \\frac{\\Delta H^{\\circ}}{\\Delta S^{\\circ}} = \\frac{62{,}100\\ \\text{J}}{132.8\\ \\text{J/K}} = 468\\ \\text{K}$, or 195 °C. Gentle heating is enough to turn silver oxide into silver."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      62100,
+      132.8
+     ]
+    },
+    "prob": false,
+    "unit": "K",
+    "tol": 3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        62.1,
+        132.8
+       ]
+      },
+      "why": "Change 62.1 kJ to 62,100 J, so that the units match."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        468,
+        273
+       ]
+      },
+      "why": "That is in degrees Celsius. The question asks for kelvin."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-free-energy-temperature-4",
+   "unit": "free-energy",
+   "topic": "free-energy-temperature",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does line Q have the steepest slope?",
+   "stimulus": "free-energy-temperature-s1",
+   "options": [
+    "Its Δ<i>H</i>° has the largest size",
+    "Its Δ<i>S</i>° has the largest size",
+    "It is the fastest of the four reactions",
+    "It crosses zero at the lowest temperature"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In Δ<i>G</i>° = Δ<i>H</i>° − <i>T</i>Δ<i>S</i>°, Δ<i>S</i>° multiplies <i>T</i>. It is the slope with its sign changed.",
+    "options": [
+     "Δ<i>H</i>° sets where the line would start at 0 K, not how steep it is.",
+     "Right: four moles of gas become one, a fall of 410 J/K.",
+     "A graph of Δ<i>G</i>° says nothing about speed.",
+     "The crossing depends on both Δ<i>H</i>° and Δ<i>S</i>°."
+    ]
+   }
+  },
+  {
+   "id": "gch-free-energy-temperature-5",
+   "unit": "free-energy",
+   "topic": "free-energy-temperature",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is Δ<i>G</i>°, in kJ, at 330 K (57 °C)?",
+   "stimulus": "free-energy-temperature-s2",
+   "why": {
+    "correct": "$-160.8 - 330(-0.4101) = -160.8 + 135.3 = -25.5\\ \\text{kJ}$. The gas forms."
+   },
+   "numeric": {
+    "from": {
+     "fn": "gibbs",
+     "args": [
+      -160.8,
+      -0.4101,
+      330
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "tol": 0.5,
+    "units": [
+     "kilojoules"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        -160.8,
+        135.3
+       ]
+      },
+      "why": "Δ<i>S</i>° is negative, so −<i>T</i>Δ<i>S</i>° is positive. Add 135.3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-free-energy-temperature-6",
+   "unit": "free-energy",
+   "topic": "free-energy-temperature",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is Δ<i>G</i>°, in kJ, at 500 K (227 °C)?",
+   "stimulus": "free-energy-temperature-s2",
+   "why": {
+    "correct": "$-160.8 + 500(0.4101) = -160.8 + 205.1 = +44.3\\ \\text{kJ}$. Now the reverse reaction is favored, and the gas falls apart into nickel and CO."
+   },
+   "numeric": {
+    "from": {
+     "fn": "gibbs",
+     "args": [
+      -160.8,
+      -0.4101,
+      500
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "tol": 0.6,
+    "units": [
+     "kilojoules"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "gibbs",
+       "args": [
+        -160.8,
+        -0.4101,
+        227
+       ]
+      },
+      "why": "That puts 227 °C into the equation. Use kelvin: 500 K."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-free-energy-temperature-7",
+   "unit": "free-energy",
+   "topic": "free-energy-temperature",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the crossover temperature. Then give the value in K.",
+   "stimulus": "free-energy-temperature-s2",
+   "why": {
+    "correct": "$T = \\frac{-160{,}800\\ \\text{J}}{-410.1\\ \\text{J/K}} = 392\\ \\text{K}$, or 119 °C. The two minus signs cancel."
+   },
+   "setup": {
+    "answer": "160.8 * 1000 / 410.1",
+    "mistakes": [
+     {
+      "expr": "410.1 / (160.8 * 1000)",
+      "why": "Upside down. The temperature is Δ<i>H</i>° over Δ<i>S</i>°."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       160800,
+       410.1
+      ]
+     },
+     "prob": false,
+     "unit": "K",
+     "rel": 0.01
+    }
+   }
+  },
+  {
+   "id": "gch-free-energy-temperature-8",
+   "unit": "free-energy",
+   "topic": "free-energy-temperature",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does the plant use this to purify nickel?",
+   "stimulus": "free-energy-temperature-s2",
+   "options": [
+    "Form the gas in a hotter place and break it down in a cooler one",
+    "Keep both steps at 392 K, so that the two reactions balance",
+    "Form the gas in a cooler place and break it down in a hotter one",
+    "Use a catalyst that makes Δ<i>G</i>° negative in both steps"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One reaction, two temperatures, two directions.",
+    "options": [
+     "That has the two sides of the crossover mixed up.",
+     "At balance there would be no strong push in either direction.",
+     "Right: below 392 K the forward reaction is favored, above it the reverse.",
+     "A catalyst cannot change Δ<i>G</i>°, and it cannot be negative in both directions."
+    ]
+   }
+  },
+  {
+   "id": "gch-free-energy-temperature-9",
+   "unit": "free-energy",
+   "topic": "free-energy-temperature",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is Δ<i>S</i>° of the reaction, in J/K?",
+   "stimulus": "free-energy-temperature-s3",
+   "why": {
+    "correct": "The slope is $\\frac{12.0 - 42.0}{500 - 300} = -0.150\\ \\text{kJ/K}$. Δ<i>S</i>° is minus the slope: +150 J/K."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      -1000,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          12,
+          42
+         ]
+        },
+        200
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "J/K",
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": -150,
+      "why": "That is the slope. Change its sign, because Δ<i>G</i>° = Δ<i>H</i>° − <i>T</i>Δ<i>S</i>°."
+     },
+     {
+      "value": 0.15,
+      "why": "That is in kJ/K. Multiply by 1000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-free-energy-temperature-10",
+   "unit": "free-energy",
+   "topic": "free-energy-temperature",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is Δ<i>H</i>°, in kJ?",
+   "stimulus": "free-energy-temperature-s3",
+   "why": {
+    "correct": "$\\Delta H^{\\circ} = \\Delta G^{\\circ} + T\\Delta S^{\\circ} = 42.0 + 300 \\times 0.150 = 87.0\\ \\text{kJ}$. Any other row gives the same."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      42,
+      {
+       "fn": "mul",
+       "args": [
+        300,
+        0.15
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "tol": 0.8,
+    "units": [
+     "kilojoules"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        42,
+        45
+       ]
+      },
+      "why": "Solve for Δ<i>H</i>°: add <i>T</i>Δ<i>S</i>° to Δ<i>G</i>°."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-free-energy-temperature-11",
+   "unit": "free-energy",
+   "topic": "free-energy-temperature",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Above what temperature, in K, does the reaction become spontaneous under standard conditions?",
+   "stimulus": "free-energy-temperature-s3",
+   "why": {
+    "correct": "$T = \\frac{87.0\\ \\text{kJ}}{0.150\\ \\text{kJ/K}} = 580\\ \\text{K}$. You can also carry the table on: 7.5 kJ less for each 50 K."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      87,
+      0.15
+     ]
+    },
+    "prob": false,
+    "unit": "K",
+    "tol": 6,
+    "mistakes": [
+     {
+      "value": 500,
+      "why": "Δ<i>G</i>° is still +12.0 kJ there."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-free-energy-temperature-12",
+   "unit": "free-energy",
+   "topic": "free-energy-temperature",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A reaction has Δ<i>H</i> &lt; 0 and Δ<i>S</i> &gt; 0. When is it spontaneous?",
+   "options": [
+    "Above a certain temperature",
+    "Below a certain temperature",
+    "At any temperature",
+    "At no temperature"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "2N<sub>2</sub>O(g) → 2N<sub>2</sub>(g) + O<sub>2</sub>(g) is an example. It is slow at 25 °C, though.",
+    "options": [
+     "That is the case when both are positive.",
+     "That is the case when both are negative.",
+     "Right: both terms make Δ<i>G</i> negative.",
+     "That is the case for a positive Δ<i>H</i> with a negative Δ<i>S</i>."
+    ]
+   }
+  },
+  {
+   "id": "gch-free-energy-temperature-13",
+   "unit": "free-energy",
+   "topic": "free-energy-temperature",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "For Br<sub>2</sub>(l) → Br<sub>2</sub>(g), Δ<i>H</i>° = +30.9 kJ and Δ<i>S</i>° = +93.3 J/K. Estimate the boiling point of bromine at 1 bar, in K.",
+   "why": {
+    "correct": "At the boiling point, liquid and vapor at 1 bar are in balance: Δ<i>G</i>° = 0. $T = \\frac{30{,}900}{93.3} = 331\\ \\text{K}$. The measured value is 332 K."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      30900,
+      93.3
+     ]
+    },
+    "prob": false,
+    "unit": "K",
+    "tol": 3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        93.3,
+        30.9
+       ]
+      },
+      "why": "Δ<i>H</i>° goes on top, in joules."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-free-energy-temperature-14",
+   "unit": "free-energy",
+   "topic": "free-energy-temperature",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "White tin turns into crumbly gray tin in the cold. For gray to white, Δ<i>H</i>° = +2.1 kJ and Δ<i>S</i>° = +7.1 J/K at 25 °C. This gives a crossover at 296 K, but the measured one is 286 K. What is the best reason for the gap?",
+   "options": [
+    "Small errors in two small numbers make a large one in their ratio",
+    "The change is slow, so it begins at a lower temperature",
+    "The formula works for gases and not for solids",
+    "Δ<i>S</i>° should be taken as zero for a solid turning into a solid"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Data from tables are rounded, and Δ<i>H</i> and Δ<i>S</i> also drift a little with temperature.",
+    "options": [
+     "Right: an error of 0.1 kJ in Δ<i>H</i>° alone shifts the result by 14 K.",
+     "Slowness would not move the point of balance.",
+     "It works for any change, if Δ<i>H</i>° and Δ<i>S</i>° are known well.",
+     "Then there would be no crossover at all."
+    ]
+   }
+  },
+  {
+   "id": "gch-free-energy-temperature-15",
+   "unit": "free-energy",
+   "topic": "free-energy-temperature",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For Cu<sub>2</sub>O(s) + C(s) → 2Cu(s) + CO(g), Δ<i>H</i>° = +58.1 kJ and Δ<i>S</i>° = +165.2 J/K. At what temperature, in K, is Δ<i>G</i>° equal to −50.0 kJ?",
+   "why": {
+    "correct": "$-50.0 = 58.1 - T(0.1652)$, so $T = \\frac{58.1 + 50.0}{0.1652} = 654\\ \\text{K}$, or about 380 °C."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        58.1,
+        50
+       ]
+      },
+      0.1652
+     ]
+    },
+    "prob": false,
+    "unit": "K",
+    "rel": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        58.1,
+        0.1652
+       ]
+      },
+      "why": "That is the crossover, where Δ<i>G</i>° is 0."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          58.1,
+          50
+         ]
+        },
+        0.1652
+       ]
+      },
+      "why": "Move −50.0 to the other side with a plus sign: 58.1 + 50.0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-free-energy-temperature-16",
+   "unit": "free-energy",
+   "topic": "free-energy-temperature",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which changes are entropy-driven? Select all that apply.",
+   "options": [
+    "Iron joining with oxygen to form solid Fe<sub>2</sub>O<sub>3</sub>",
+    "Hydrogen burning to liquid water at 25 °C",
+    "Ice melting at 10 °C",
+    "A salt dissolving by itself while the water gets cold",
+    "Water vapor turning into dew at 5 °C"
+   ],
+   "correct": [
+    2,
+    3
+   ],
+   "why": {
+    "correct": "If a spontaneous change takes in heat, entropy has to be the reason.",
+    "options": [
+     "Not right: gas is used up, so entropy falls. Heat drives it.",
+     "Not right: three moles of gas vanish. The large negative Δ<i>H</i> drives it.",
+     "Right: it takes in heat and still runs by itself.",
+     "Right: Δ<i>H</i> is positive, so Δ<i>S</i> must be doing the work.",
+     "Not right: entropy falls. The heat given off drives it."
+    ]
+   }
+  },
+  {
+   "id": "gch-free-energy-temperature-17",
+   "unit": "free-energy",
+   "topic": "free-energy-temperature",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Quicklime takes up carbon dioxide: CaO(s) + CO<sub>2</sub>(g) → CaCO<sub>3</sub>(s), with Δ<i>H</i>° &lt; 0. Complete the statement.",
+   "why": {
+    "correct": "At high temperature it runs backward. That is how lime is made in a kiln."
+   },
+   "specific": {
+    "frame": "Δ<i>S</i>° is ___. The reaction is spontaneous at ___ temperatures. It is ___-driven.",
+    "slots": {
+     "a": {
+      "label": "Δ<i>S</i>°",
+      "options": [
+       "negative",
+       "positive"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A mole of gas is used up, so entropy falls."
+      }
+     },
+     "b": {
+      "label": "Temperatures",
+      "options": [
+       "low",
+       "high",
+       "all"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "At high <i>T</i> the term −<i>T</i>Δ<i>S</i>°, which is positive, wins.",
+       "2": "That needs a positive Δ<i>S</i>°."
+      }
+     },
+     "c": {
+      "label": "Driven by",
+      "options": [
+       "enthalpy",
+       "entropy"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Entropy works against this reaction."
+      }
+     }
+    },
+    "model": "Δ<i>S</i>° is negative. The reaction is spontaneous at low temperatures. It is enthalpy-driven."
+   }
+  }
+ ]
+}
