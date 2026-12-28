@@ -1,0 +1,50 @@
+<p>All the wolves of southern Scandinavia in the 1980s came from one pair. Year after year, close relatives mated, and heterozygosity fell from 0.70 to 0.49. Then, in 1991, a single male arrived from the east and bred. In the cubs of the next years heterozygosity was back at 0.62. The population, stuck at fewer than ten wolves for a decade, began to grow by 29% a year. One animal had changed the course of a population.</p>
+
+<h2>What counts as gene flow</h2>
+<p><b>Gene flow</b> is the movement of alleles from one population into another. Wolves walk. Pollen, seeds and larvae drift on wind and water. Moving alone is not enough: a goose that winters in the south and breeds at home causes none.</p>
+<p>Its strength is the <b>migration rate</b>, $m$: the share of gene copies in this generation that came from outside. Twenty newcomers among 1,000 parents make $m = 0.02$. Twenty among 40 make $m = 0.5$.</p>
+
+<h2>Closing the gap</h2>
+<p>If the source has an allele frequency of $p_m$, one generation of one-way gene flow gives $p' = (1 - m)p + m p_m$. It is easier to watch the gap between the two. Each generation, a share $m$ of it closes:</p>
+<p>$$p_t = p_m - (p_m - p_0)(1 - m)^t$$</p>
+<figure id="fig-gap" data-fig="gene-flow-approach"><figcaption>Computed from the formula, from 0.10 toward 0.70. Without another force, any steady inflow wins in the end.</figcaption></figure><div class="worked">
+<p><b>Worked problem: a salt marsh.</b> Marsh snails in a closed inlet have an allele at 0.10. Outside it is at 0.70. A new channel lets in 4% newcomers per generation. What is the frequency after 20 generations?</p>
+<p><b>1. Starting gap.</b> $0.70 - 0.10 = 0.60$.</p>
+<p><b>2. Share of the gap left.</b> $0.96^{20} = 0.442$.</p>
+<p><b>3. Gap now.</b> $0.60 \times 0.442 = 0.265$.</p>
+<p><b>4. Frequency.</b> $0.70 - 0.265 = 0.43$. More than half of the way in 20 generations.</p>
+</div>
+<p>If two populations of equal size exchange migrants both ways, both move. Then the gap shrinks by $1 - 2m$ per generation, and they meet in the middle.</p>
+
+<h2>Gene flow against selection</h2>
+<p>Around Lake Erie, water snakes on the mainland are banded, which hides them in vegetation. On islands with pale rock, plain snakes survive better. Yet mainland snakes keep swimming over, about 13 per generation (King and Lawson 1997).</p>
+<figure id="fig-snakes" data-fig="gene-flow-snakes"><figcaption>Gene flow brings banded alleles to the island. Selection takes them out again.</figcaption></figure>
+<p>In each generation, gene flow adds the wrong allele at a rate $m$, and selection removes a share $s$ of its copies. The frequency settles where the two are equal. This is <b>migration-selection balance</b>:</p>
+<p>$$\hat{q} = \frac{m}{s}$$</p>
+<p>The formula is exact for haploids. For diploids it is a good guide if the incoming allele already harms heterozygotes and stays rare. If $m$ is larger than $s$, there is no balance: the local allele is lost.</p>
+<div class="worked">
+<p><b>Worked problem: a patch of pale soil.</b> Pale mice do better on a patch of white sand. Dark alleles arrive at $m = 0.008$ and cost $s = 0.20$. How common is the dark allele at balance? What if a road cuts the inflow in half?</p>
+<p><b>1. Balance.</b> $\frac{0.008}{0.20} = 0.04$.</p>
+<p><b>2. Half the inflow.</b> $\frac{0.004}{0.20} = 0.02$.</p>
+<p><b>3. Compare.</b> Less gene flow, better local fit. The road helps adaptation here. In a small patch it would also speed up drift.</p>
+</div>
+<p>On the real islands banded snakes are more common than this balance predicts. Selection for a recessive allele is slow while it is rare, so the islands may still be on their way.</p>
+
+<h2>Genetic rescue</h2>
+<p>When a small inbred population receives newcomers, harmful recessive alleles are covered up again, and survival can jump. That is <b>genetic rescue</b>. The wolves did it by themselves. In Florida, managers did it on purpose. In the early 1990s about 20 to 25 adult panthers were left, and most young males had a testis that had not descended. In 1995, eight female pumas from Texas were released. By 2003 there were at least 95 adults. More land and road underpasses helped as well. But kittens with Texas ancestry also survived about twice as well as others born in the same place, 52% against 24% (Johnson and colleagues 2010).</p>
+<p>There are limits. In Scandinavia the wolves stayed few, and inbreeding returned. And newcomers from a very different place can bring alleles that fit badly.</p>
+
+<table class="compare">
+<thead><tr><th></th><th>Within a population</th><th>Between populations</th></tr></thead>
+<tbody>
+<tr><th>Drift</th><td>Variation falls</td><td>Differences grow</td></tr>
+<tr><th>Gene flow</th><td>Variation usually rises</td><td>Differences shrink</td></tr>
+<tr><th>Selection for local conditions</th><td>Falls at the genes concerned</td><td>Grows at those genes</td></tr>
+</tbody>
+</table><h2>Slips to watch for</h2>
+<ul>
+<li><b>Using the number of migrants as $m$.</b> Divide by the size of the population that receives them.</li>
+<li><b>Closing the first gap again and again.</b> Each step takes a share of the gap that is left.</li>
+<li><b>Turning $\frac{m}{s}$ over.</b> Stronger selection must give a lower frequency.</li>
+<li><b>Calling seasonal travel gene flow.</b> Alleles have to enter another gene pool.</li>
+</ul>

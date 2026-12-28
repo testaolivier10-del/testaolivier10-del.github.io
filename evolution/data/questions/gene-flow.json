@@ -1,0 +1,683 @@
+{
+ "stimuli": {
+  "gene-flow-s1": {
+   "kind": "quantitative",
+   "title": "One wolf",
+   "text": "The wolves of southern Scandinavia descend from one male and one female. They first bred in 1983. For years there was one family, and close relatives mated. In 1991 a single male from the east began to breed. Heterozygosity was measured at 19 genetic markers.",
+   "source": "Vilà and colleagues 2003, Proceedings of the Royal Society B",
+   "table": {
+    "caption": "Heterozygosity of the wolves",
+    "cols": [
+     "Wolves born in",
+     "Mean heterozygosity"
+    ],
+    "rows": [
+     [
+      "1983",
+      "0.70"
+     ],
+     [
+      "1985 to 1990",
+      "0.49"
+     ],
+     [
+      "1991 to 1995",
+      "0.62"
+     ]
+    ]
+   }
+  },
+  "gene-flow-s2": {
+   "kind": "quantitative",
+   "title": "Snakes on pale rock",
+   "text": "Water snakes on the mainland around Lake Erie are banded. On the islands many have few or no bands, and there young plain snakes survive better on the pale rock. Banding is treated here as dominant and controlled by one gene.",
+   "source": "King and Lawson 1997, BioScience",
+   "table": {
+    "caption": "Estimates for the islands",
+    "cols": [
+     "Quantity",
+     "Estimate"
+    ],
+    "rows": [
+     [
+      "Mainland snakes that join the island breeders, per generation",
+      "12.8"
+     ],
+     [
+      "Island snakes at the time of the study",
+      "1,262"
+     ],
+     [
+      "Island snakes in earlier times",
+      "16,016"
+     ],
+     [
+      "Cost of being banded on an island, $s$",
+      "0.10 to 0.22"
+     ]
+    ]
+   }
+  },
+  "gene-flow-s3": {
+   "kind": "quantitative",
+   "title": "Beetles on dark sand",
+   "text": "Tiger beetles live on a strip of black volcanic sand inside a wide area of pale dunes. A dark allele helps on the black strip. The gene is treated as haploid. Beetles from the dunes carry the pale allele, which costs $s = 0.12$ on black sand.",
+   "invented": true,
+   "table": {
+    "caption": "Newcomers from the pale dunes (invented data for practice)",
+    "cols": [
+     "Strip",
+     "Share of newcomers per generation, $m$"
+    ],
+    "rows": [
+     [
+      "Narrow",
+      "0.150"
+     ],
+     [
+      "Medium",
+      "0.030"
+     ],
+     [
+      "Wide",
+      "0.006"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-gene-flow-1",
+   "unit": "drift-gene-flow",
+   "topic": "gene-flow",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which of these is gene flow?",
+   "options": [
+    "Pollen from one meadow fertilizes plants in another",
+    "A flock spends the winter in Africa and returns to breed at home",
+    "A new allele arises by a copying error in an oak",
+    "A gene is copied and put into a second place in the genome"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Moving is not enough. The newcomer, or its pollen, has to leave offspring.",
+    "options": [
+     "Right: alleles enter a new gene pool.",
+     "The birds moved, but their alleles stayed in the same gene pool.",
+     "That is mutation.",
+     "That is gene duplication, inside one genome."
+    ]
+   }
+  },
+  {
+   "id": "evo-gene-flow-2",
+   "unit": "drift-gene-flow",
+   "topic": "gene-flow",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent had heterozygosity fallen between 1983 and 1985 to 1990?",
+   "stimulus": "gene-flow-s1",
+   "why": {
+    "correct": "$\\frac{0.70 - 0.49}{0.70} = 0.30$, a fall of 30%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          0.7,
+          0.49
+         ]
+        },
+        0.7
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 21,
+      "why": "That is the difference in points. Divide it by the starting value."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          0.21,
+          0.49
+         ]
+        }
+       ]
+      },
+      "why": "Divide by the starting value, 0.70."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-gene-flow-3",
+   "unit": "drift-gene-flow",
+   "topic": "gene-flow",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Drift alone, in a population that began with two wolves, cannot raise heterozygosity again. What did?",
+   "stimulus": "gene-flow-s1",
+   "options": [
+    "Fewer deaths among the wolves after the year 1991",
+    "New mutations in the wolves born after the year 1991",
+    "New alleles brought in by the male from the east",
+    "More cubs in each litter during the years after 1991"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ten alleles not seen before appeared at the 19 markers in his first two litters.",
+    "options": [
+     "Survival of the same alleles does not bring in new ones.",
+     "Mutation is far too slow to act within four years.",
+     "Right: his cubs got one set of chromosomes from outside.",
+     "More copies of the same alleles do not raise heterozygosity."
+    ]
+   }
+  },
+  {
+   "id": "evo-gene-flow-4",
+   "unit": "drift-gene-flow",
+   "topic": "gene-flow",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "After 1991 the number of wolves grew by 29% a year. At that rate, how many years does it take to double?",
+   "stimulus": "gene-flow-s1",
+   "why": {
+    "correct": "$1.29^t = 2$, so $t = \\frac{\\ln 2}{\\ln 1.29} = \\frac{0.693}{0.255} = 2.7$ years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "ln",
+       "args": [
+        2
+       ]
+      },
+      {
+       "fn": "ln",
+       "args": [
+        1.29
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        100,
+        29
+       ]
+      },
+      "why": "Growth builds on growth, so use logs and not $\\frac{100}{29}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-gene-flow-5",
+   "unit": "drift-gene-flow",
+   "topic": "gene-flow",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Of 72 wolves born after 1993, 68 carried at least one allele from the immigrant. In a large population the alleles of one newcomer would stay rare. Why not here?",
+   "stimulus": "gene-flow-s1",
+   "options": [
+    "He came from a larger population than the others did",
+    "He was one of very few parents",
+    "His alleles were dominant over the local ones",
+    "He mutated faster than the local wolves"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The migration rate is a share. One among three or four breeders is a huge $m$.",
+    "options": [
+     "What matters is his share among the parents here.",
+     "Right: with one or two breeding pairs, a single male supplies a large share of the gene pool.",
+     "Dominance does not make an allele spread.",
+     "Nothing suggests that, and mutation is too slow."
+    ]
+   }
+  },
+  {
+   "id": "evo-gene-flow-6",
+   "unit": "drift-gene-flow",
+   "topic": "gene-flow",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the migration rate at the time of the study?",
+   "stimulus": "gene-flow-s2",
+   "why": {
+    "correct": "$m = \\frac{12.8}{1262} = 0.010$, or 1% of the breeders per generation."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      12.8,
+      1262
+     ]
+    },
+    "prob": false,
+    "tol": 0.0003,
+    "mistakes": [
+     {
+      "value": 12.8,
+      "why": "That is the number of snakes. The rate is their share of the island population."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-gene-flow-7",
+   "unit": "drift-gene-flow",
+   "topic": "gene-flow",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "With $s = 0.16$ and $m = 0.010$, what frequency of the banded allele do you expect at balance? Use $\\frac{m}{s}$.",
+   "stimulus": "gene-flow-s2",
+   "why": {
+    "correct": "$\\frac{0.010}{0.16} = 0.063$. Selection should keep the banded allele at about 6%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.01,
+      0.16
+     ]
+    },
+    "prob": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "value": 16,
+      "why": "Divide the migration rate by the cost, not the other way round."
+     },
+     {
+      "value": 0.0016,
+      "why": "Divide, do not multiply. More selection means a lower frequency."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-gene-flow-8",
+   "unit": "drift-gene-flow",
+   "topic": "gene-flow",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Island snakes have fallen from about 16,000 to about 1,300, while just as many mainland snakes arrive as before. What follows?",
+   "stimulus": "gene-flow-s2",
+   "options": [
+    "Gene flow is unchanged, because as many snakes arrive",
+    "Banded alleles become rarer, since fewer snakes are left",
+    "Selection against bands grows in step with gene flow",
+    "Banded alleles make up a larger share of the gene pool"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The same handful of newcomers matters more in a small population.",
+    "options": [
+     "The number is the same. The share is what changes frequencies.",
+     "Fewer residents give each newcomer more weight.",
+     "The cost of bands depends on rock and predators.",
+     "Right: the rate rises from 0.0008 to 0.010, more than ten times."
+    ]
+   }
+  },
+  {
+   "id": "evo-gene-flow-9",
+   "unit": "drift-gene-flow",
+   "topic": "gene-flow",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "On the islands, the plain allele is found at around 50% or a little more, far below what the balance predicts. Which explanation fits the data given?",
+   "stimulus": "gene-flow-s2",
+   "options": [
+    "Selection favors banded snakes on the islands",
+    "No mainland snakes breed on the islands",
+    "The islands have not yet reached the balance",
+    "The plain allele is favored on the mainland"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The formula gives the end point. It does not say when a population gets there. A cost that varies over the years is another possible reason.",
+    "options": [
+     "Banded snakes were found to survive less well there.",
+     "About 13 per generation do. Without them the plain allele would be more common still.",
+     "Right: selection for a recessive allele is slow at first, so thousands of years may be too few.",
+     "That would add plain alleles to the islands, not banded ones."
+    ]
+   }
+  },
+  {
+   "id": "evo-gene-flow-10",
+   "unit": "drift-gene-flow",
+   "topic": "gene-flow",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "At balance, what is the frequency of the pale allele on the medium strip?",
+   "stimulus": "gene-flow-s3",
+   "why": {
+    "correct": "$\\frac{m}{s} = \\frac{0.03}{0.12} = 0.25$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.03,
+      0.12
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "Turn the fraction over: a frequency cannot be above 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-gene-flow-11",
+   "unit": "drift-gene-flow",
+   "topic": "gene-flow",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What will happen on the narrow strip?",
+   "stimulus": "gene-flow-s3",
+   "options": [
+    "The dark allele is lost there",
+    "The pale allele settles at 1.25",
+    "The dark allele is fixed, as it is favored",
+    "Both alleles settle at one half"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Gene flow can prevent a population from adapting to a small patch.",
+    "options": [
+     "Right: $m$ is larger than $s$, so pale alleles arrive faster than selection can remove them.",
+     "$\\frac{0.15}{0.12}$ is above 1, which means that there is no balance.",
+     "Selection for it is weaker than the inflow of pale alleles.",
+     "Nothing pulls the frequency to one half."
+    ]
+   }
+  },
+  {
+   "id": "evo-gene-flow-12",
+   "unit": "drift-gene-flow",
+   "topic": "gene-flow",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many times as common is the pale allele on the medium strip as on the wide one?",
+   "stimulus": "gene-flow-s3",
+   "why": {
+    "correct": "$\\frac{0.25}{0.05} = 5$ times. With equal $s$, the ratio is that of the migration rates."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        0.03,
+        0.12
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        0.006,
+        0.12
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 0.05,
+      "why": "That is the frequency on the wide strip. Divide 0.25 by it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-gene-flow-13",
+   "unit": "drift-gene-flow",
+   "topic": "gene-flow",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "A highway cuts a frog population into two halves that no longer exchange frogs. What do you expect at a neutral gene over many generations?",
+   "options": [
+    "The halves stay alike, since they came from one population",
+    "Both halves gain alleles, since they are now isolated",
+    "Both halves move toward a frequency of one half",
+    "The halves drift apart"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Gene flow had been undoing drift. Without it the differences remain and grow.",
+    "options": [
+     "They start alike, but chance changes each one separately.",
+     "Isolation cuts off a source of alleles.",
+     "Drift has no preferred frequency.",
+     "Right: nothing makes them alike any more, and each draws its own samples."
+    ]
+   }
+  },
+  {
+   "id": "evo-gene-flow-14",
+   "unit": "drift-gene-flow",
+   "topic": "gene-flow",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "An allele has a frequency of 0.10 in a small bay and 0.70 in the open sea. In each generation, 5% of the parents in the bay come from the sea. Type the setup for the frequency in the bay after 12 generations.",
+   "why": {
+    "correct": "The gap shrinks to $0.60 \\times 0.95^{12} = 0.324$. So $0.70 - 0.324 = 0.38$."
+   },
+   "setup": {
+    "answer": "0.70-(0.70-0.10)*0.95^12",
+    "mistakes": [
+     {
+      "expr": "0.10+0.60*0.05*12",
+      "why": "Each step closes 5% of the gap that is left, not of the first gap."
+     },
+     {
+      "expr": "0.70-0.10*0.95^12",
+      "why": "Start from the gap between the two frequencies, 0.60."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       0.7,
+       {
+        "fn": "mul",
+        "args": [
+         0.6,
+         {
+          "fn": "pow",
+          "args": [
+           0.95,
+           12
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.004
+    }
+   }
+  },
+  {
+   "id": "evo-gene-flow-15",
+   "unit": "drift-gene-flow",
+   "topic": "gene-flow",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two ponds have frequencies of 0.20 and 0.80. In each generation, 10% of the parents in each pond come from the other one. How large is the difference after 3 generations?",
+   "why": {
+    "correct": "After one generation the ponds are at 0.26 and 0.74. The gap has gone from 0.60 to 0.48, a factor of $1 - 2m = 0.80$. After three: $0.60 \\times 0.80^3 = 0.31$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.6,
+      {
+       "fn": "pow",
+       "args": [
+        0.8,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.6,
+        {
+         "fn": "pow",
+         "args": [
+          0.9,
+          3
+         ]
+        }
+       ]
+      },
+      "why": "Both ponds move, so the gap closes by $2m$ in each generation."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-gene-flow-16",
+   "unit": "drift-gene-flow",
+   "topic": "gene-flow",
+   "type": "multi",
+   "practice": "6",
+   "level": "recall",
+   "diff": 1,
+   "q": "What can gene flow do to a population that receives it? Select all that apply.",
+   "options": [
+    "Bring back alleles that drift had removed",
+    "Make it more like the population of origin",
+    "Raise the mutation rate of its genes",
+    "Add alleles that fit local conditions poorly",
+    "Raise the difference from its neighbors",
+    "Push allele frequencies toward one half"
+   ],
+   "correct": [
+    0,
+    1,
+    3
+   ],
+   "why": {
+    "correct": "It adds variation within and removes differences between.",
+    "options": [
+     "Right: the other population may still have them.",
+     "Right: frequencies move toward those of the source.",
+     "New alleles arrive from outside. The rate of copying errors is not changed.",
+     "Right: alleles that do well elsewhere may do harm here.",
+     "Exchange makes neighbors alike.",
+     "They move toward the frequency in the source, whatever that is."
+    ]
+   }
+  },
+  {
+   "id": "evo-gene-flow-17",
+   "unit": "drift-gene-flow",
+   "topic": "gene-flow",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "After pumas from Texas were released in Florida, the panthers there grew in number. The panthers also got more land and highway underpasses at that time. Which result speaks best for the genes as a cause?",
+   "options": [
+    "The number of panthers rose after the release",
+    "Kittens with Texas ancestry survived better",
+    "The Texas pumas survived well after the release",
+    "Heterozygosity was higher after the release"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A comparison within the same place and time separates the causes.",
+    "options": [
+     "Land and underpasses could do that too.",
+     "Right: both groups lived in the same years on the same land.",
+     "That shows that adults from Texas can live there.",
+     "This shows that genes came in, not that they raised survival."
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "topic": "gene-flow",
+ "hook": "In 1991 a lone male wolf from the east reached southern Sweden. The wolves there all came from one pair, and their cubs were ever more inbred. He found a mate. Ten years later there were about a hundred wolves, and nearly all of them carried some of his genes.",
+ "prereq": [
+  {
+   "q": "A population passes through a bottleneck. What can bring back the lost alleles, apart from new mutations?",
+   "options": [
+    "Breeding with individuals from another population",
+    "Fast growth in numbers",
+    "Random mating"
+   ],
+   "correct": 0,
+   "why": "Growth and mating shuffle and copy what is there.",
+   "review": "bottlenecks-founders"
+  },
+  {
+   "q": "Why do inbred offspring often survive less well?",
+   "options": [
+    "Harmful recessive alleles come together in two copies",
+    "They have more alleles per gene",
+    "They mutate faster"
+   ],
+   "correct": 0,
+   "why": "Relatives tend to carry the same hidden alleles.",
+   "review": "inbreeding"
+  }
+ ],
+ "figure": {
+  "figure": "gene-flow-snakes",
+  "caption": "What does the arrow do to the island? What does the island do to the newcomers?"
+ },
+ "chain": [
+  {
+   "cause": "Newcomers breed",
+   "effect": "a share m of the gene pool is now from outside"
+  },
+  {
+   "cause": "The frequency moves toward that of the source",
+   "effect": "the gap shrinks by the factor 1 − m in each generation"
+  },
+  {
+   "cause": "If the incoming allele is harmful here",
+   "effect": "selection removes copies, a share s of them"
+  },
+  {
+   "cause": "Inflow and removal are equal",
+   "effect": "a balance near m/s, or loss of the local allele if m is larger than s"
+  }
+ ],
+ "ideas": [
+  "One way: $p_t = p_m - (p_m - p_0)(1 - m)^t$.",
+  "$m$ is a share, not a head count. A few newcomers matter a lot in a small population.",
+  "Balance against a locally harmful allele: about $\\frac{m}{s}$.",
+  "A small inbred population can gain a great deal from a single breeding immigrant."
+ ],
+ "misconception": {
+  "wrong": "Gene flow is good for a population because it adds variation.",
+  "right": "It can rescue an inbred population. It can also swamp local adaptation with alleles that fit somewhere else."
+ },
+ "check": [
+  "evo-gene-flow-1",
+  "evo-gene-flow-2",
+  "evo-gene-flow-3",
+  "evo-gene-flow-6",
+  "evo-gene-flow-7",
+  "evo-gene-flow-10",
+  "evo-gene-flow-13",
+  "evo-gene-flow-14"
+ ],
+ "summary": "Gene flow carries alleles between populations. It closes the gap in allele frequency by a share m in each generation, and it undoes what drift does. It can feed new life into an inbred population, as in the wolves. It can also hold back adaptation to a small patch, and where it meets selection a balance near m/s results."
+}
