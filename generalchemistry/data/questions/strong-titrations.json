@@ -1,0 +1,746 @@
+{
+ "stimuli": {
+  "strong-titrations-s1": {
+   "kind": "visual",
+   "title": "Acid from a metal shop",
+   "text": "A metal shop cleans steel in nitric acid. A 25.0 mL sample of the bath, diluted earlier, is titrated with 0.150 M KOH at 25 °C. The steep rise is centered at 20.0 mL.",
+   "invented": true,
+   "figure": "strong-titrations-curve"
+  },
+  "strong-titrations-s2": {
+   "kind": "quantitative",
+   "title": "Used air filters",
+   "text": "Spacecraft use lithium hydroxide to take carbon dioxide out of the air. To see how much is left in a used filter, a chemist rinses it and titrates 50.0 mL of the rinse with 0.200 M HCl at 25 °C.",
+   "invented": true,
+   "table": {
+    "caption": "Titration of a lithium hydroxide solution (invented data for practice)",
+    "cols": [
+     "HCl added (mL)",
+     "pH"
+    ],
+    "rows": [
+     [
+      "0",
+      "12.90"
+     ],
+     [
+      "15.0",
+      "?"
+     ],
+     [
+      "19.9",
+      "10.46"
+     ],
+     [
+      "20.0",
+      "7.00"
+     ],
+     [
+      "20.1",
+      "3.54"
+     ],
+     [
+      "25.0",
+      "?"
+     ]
+    ]
+   }
+  },
+  "strong-titrations-s3": {
+   "kind": "visual",
+   "title": "Strong and faint",
+   "text": "Two 50.0 mL samples of HCl are titrated. In the first, both the acid and the NaOH are 0.100 M. In the second, both are 0.00100 M.",
+   "invented": true,
+   "figure": "strong-titrations-dilute"
+  }
+ },
+ "items": [
+  {
+   "id": "gch-strong-titrations-1",
+   "unit": "buffers-solubility",
+   "topic": "strong-titrations",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the molarity of HNO<sub>3</sub> in the 25.0 mL sample?",
+   "stimulus": "strong-titrations-s1",
+   "why": {
+    "correct": "At the equivalence point, moles of acid = moles of base: $20.0\\ \\text{mL} \\times 0.150\\ \\text{M} = 3.00\\ \\text{mmol}$. $\\frac{3.00\\ \\text{mmol}}{25.0\\ \\text{mL}} = 0.120\\ \\text{M}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        20,
+        0.15
+       ]
+      },
+      25
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          25,
+          0.15
+         ]
+        },
+        20
+       ]
+      },
+      "why": "The base volume belongs on top and the sample volume on the bottom."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-strong-titrations-2",
+   "unit": "buffers-solubility",
+   "topic": "strong-titrations",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the pH at point B, after 10.0 mL?",
+   "stimulus": "strong-titrations-s1",
+   "why": {
+    "correct": "Acid left: $3.00 - 1.50 = 1.50\\ \\text{mmol}$ in $35.0\\ \\text{mL}$. $\\frac{1.50}{35.0} = 0.0429\\ \\text{M}$, so pH = 1.37."
+   },
+   "numeric": {
+    "from": {
+     "fn": "strongTitration",
+     "args": [
+      0.12,
+      25,
+      0.15,
+      10
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "ph",
+       "args": [
+        0.06
+       ]
+      },
+      "why": "Half of the acid is left, but it is now in 35.0 mL, not 25.0 mL."
+     },
+     {
+      "value": 3.5,
+      "why": "Halfway in volume is not halfway in pH."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-strong-titrations-3",
+   "unit": "buffers-solubility",
+   "topic": "strong-titrations",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the pH at point D, after 30.0 mL?",
+   "stimulus": "strong-titrations-s1",
+   "why": {
+    "correct": "OH<sup>−</sup> in excess: $4.50 - 3.00 = 1.50\\ \\text{mmol}$ in $55.0\\ \\text{mL}$, or 0.0273 M. pOH = 1.56 and pH = 12.44."
+   },
+   "numeric": {
+    "from": {
+     "fn": "strongTitration",
+     "args": [
+      0.12,
+      25,
+      0.15,
+      30
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        14,
+        {
+         "fn": "ph",
+         "args": [
+          0.15
+         ]
+        }
+       ]
+      },
+      "why": "That is the pH of the KOH in the buret. In the flask it is diluted and partly used up."
+     },
+     {
+      "from": {
+       "fn": "ph",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1.5,
+          55
+         ]
+        }
+       ]
+      },
+      "why": "That is the pOH. Subtract it from 14.00."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-strong-titrations-4",
+   "unit": "buffers-solubility",
+   "topic": "strong-titrations",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is the pH at point C exactly 7.00?",
+   "stimulus": "strong-titrations-s1",
+   "options": [
+    "There are no ions left in the flask at that point",
+    "Neither K<sup>+</sup> nor NO<sub>3</sub><sup>−</sup> reacts with water",
+    "Each titration has a pH of 7.00 at this point",
+    "The indicator is chosen to change color at pH 7.00"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ask what is in the flask at the equivalence point. The answer to that gives you the pH.",
+    "options": [
+     "K<sup>+</sup> and NO<sub>3</sub><sup>−</sup> are there, more of them than ever.",
+     "Right: the flask holds only KNO<sub>3</sub> solution, so water sets the pH.",
+     "That holds for a strong acid with a strong base. A weak partner changes it.",
+     "The indicator only reports. It does not set the pH."
+    ]
+   }
+  },
+  {
+   "id": "gch-strong-titrations-5",
+   "unit": "buffers-solubility",
+   "topic": "strong-titrations",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What was the molarity of LiOH in the rinse?",
+   "stimulus": "strong-titrations-s2",
+   "why": {
+    "correct": "$20.0\\ \\text{mL} \\times 0.200\\ \\text{M} = 4.00\\ \\text{mmol}$ of HCl, so 4.00 mmol of LiOH in 50.0 mL: 0.0800 M. The first pH agrees: pOH = 1.10 and pH = 12.90."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        20,
+        0.2
+       ]
+      },
+      50
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          50,
+          0.2
+         ]
+        },
+        20
+       ]
+      },
+      "why": "Swap the volumes. HCl is 20.0 mL and the rinse is 50.0 mL."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-strong-titrations-6",
+   "unit": "buffers-solubility",
+   "topic": "strong-titrations",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for [OH<sup>−</sup>] after 15.0 mL of HCl. Then give the value in M.",
+   "stimulus": "strong-titrations-s2",
+   "why": {
+    "correct": "$\\frac{4.00\\ \\text{mmol} - 3.00\\ \\text{mmol}}{65.0\\ \\text{mL}} = 0.0154\\ \\text{M}$, which is pH 12.19."
+   },
+   "setup": {
+    "answer": "(50.0*0.0800 - 15.0*0.200)/(50.0+15.0)",
+    "mistakes": [
+     {
+      "expr": "(50.0*0.0800 - 15.0*0.200)/50.0",
+      "why": "The acid has added its own volume. Divide by 65.0 mL."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       1,
+       65
+      ]
+     },
+     "prob": false,
+     "unit": "M",
+     "rel": 0.03
+    }
+   }
+  },
+  {
+   "id": "gch-strong-titrations-7",
+   "unit": "buffers-solubility",
+   "topic": "strong-titrations",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the pH after 25.0 mL of HCl?",
+   "stimulus": "strong-titrations-s2",
+   "why": {
+    "correct": "H<sub>3</sub>O<sup>+</sup> in excess: $5.00 - 4.00 = 1.00\\ \\text{mmol}$ in $75.0\\ \\text{mL}$, or 0.0133 M. pH = 1.88."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ph",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1,
+        75
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        14,
+        {
+         "fn": "ph",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            1,
+            75
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Now acid is in excess, so the first log is already the pH."
+     },
+     {
+      "from": {
+       "fn": "ph",
+       "args": [
+        0.2
+       ]
+      },
+      "why": "The HCl is diluted by the liquid in the flask, and most of it has reacted."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-strong-titrations-8",
+   "unit": "buffers-solubility",
+   "topic": "strong-titrations",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Between 19.9 and 20.1 mL the pH falls by almost 7 units. What does this mean in the lab?",
+   "stimulus": "strong-titrations-s2",
+   "options": [
+    "The indicator has to change at pH 7.00, or the result will be badly wrong",
+    "The last 0.2 mL holds more acid than the first 19.9 mL",
+    "An indicator that changes anywhere from pH 4 to 10 gives nearly the same volume",
+    "The volume has to be read to 0.001 mL, or the result is worthless"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The steeper the jump, the less the choice of indicator matters.",
+    "options": [
+     "A color change at pH 5 or 9 is off by less than 0.1 mL.",
+     "Each drop brings the same amount of acid. There is just very little base left to use it up.",
+     "Right: the whole change takes about four drops.",
+     "A buret read to 0.01 mL is fine. The steep part makes the end easy to see."
+    ]
+   }
+  },
+  {
+   "id": "gch-strong-titrations-9",
+   "unit": "buffers-solubility",
+   "topic": "strong-titrations",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the same in the two titrations?",
+   "stimulus": "strong-titrations-s3",
+   "options": [
+    "The pH at the start",
+    "The size of the pH jump",
+    "The volume at the equivalence point",
+    "The moles of NaOH that are used"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Volume depends on the ratio of the molarities, not on how large they are.",
+    "options": [
+     "It is 1.00 in the first and 3.00 in the second.",
+     "The jump is much smaller in the dilute titration.",
+     "Right: the acid and base have equal molarities in each, so 50.0 mL does it both times.",
+     "The first uses 5.00 mmol, the second 0.0500 mmol."
+    ]
+   }
+  },
+  {
+   "id": "gch-strong-titrations-10",
+   "unit": "buffers-solubility",
+   "topic": "strong-titrations",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the first titration, what is the pH when 49.0 mL of NaOH has been added?",
+   "stimulus": "strong-titrations-s3",
+   "why": {
+    "correct": "$5.00 - 4.90 = 0.10\\ \\text{mmol}$ of H<sub>3</sub>O<sup>+</sup> in 99.0 mL: $1.0 \\times 10^{-3}\\ \\text{M}$, so pH = 3.00. With 98% of the acid gone, the pH has moved by only 2 units."
+   },
+   "numeric": {
+    "from": {
+     "fn": "strongTitration",
+     "args": [
+      0.1,
+      50,
+      0.1,
+      49
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "ph",
+       "args": [
+        0.002
+       ]
+      },
+      "why": "The volume has nearly doubled. Divide by 99.0 mL, not by 50.0 mL."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-strong-titrations-11",
+   "unit": "buffers-solubility",
+   "topic": "strong-titrations",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the jump smaller for the dilute acid?",
+   "stimulus": "strong-titrations-s3",
+   "options": [
+    "A dilute strong acid ionizes less than a concentrated one",
+    "Some of the NaOH fails to react when it is dilute",
+    "Its flat parts lie closer to pH 7 on both sides",
+    "The equivalence point moves away from pH 7 on dilution"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Titrating very dilute samples is hard, because the color changes slowly over many drops.",
+    "options": [
+     "HCl ionizes completely in both.",
+     "The reaction goes to the end in both.",
+     "Right: it starts at a higher pH, and weaker NaOH cannot lift the pH as far.",
+     "It is at pH 7.00 in both curves."
+    ]
+   }
+  },
+  {
+   "id": "gch-strong-titrations-12",
+   "unit": "buffers-solubility",
+   "topic": "strong-titrations",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What sets the pH after the equivalence point when NaOH is added to HCl?",
+   "options": [
+    "The NaCl that has formed",
+    "The excess NaOH",
+    "The HCl that is left",
+    "The indicator"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Before: acid left over. At: water. After: base left over.",
+    "options": [
+     "Its ions do not react with water.",
+     "Right: the acid is gone, so extra OH<sup>−</sup> stays in the solution.",
+     "There is none left after the equivalence point.",
+     "There is far too little of it to matter."
+    ]
+   }
+  },
+  {
+   "id": "gch-strong-titrations-13",
+   "unit": "buffers-solubility",
+   "topic": "strong-titrations",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "30.0 mL of 0.0500 M Ba(OH)<sub>2</sub> is titrated with 0.120 M HClO<sub>4</sub>. What volume, in mL, reaches the equivalence point?",
+   "why": {
+    "correct": "$2 \\times 30.0\\ \\text{mL} \\times 0.0500\\ \\text{M} = 3.00\\ \\text{mmol}$ of OH<sup>−</sup>. $\\frac{3.00\\ \\text{mmol}}{0.120\\ \\text{M}} = 25.0\\ \\text{mL}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        30,
+        0.05
+       ]
+      },
+      0.12
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 12.5,
+      "why": "Each Ba(OH)<sub>2</sub> has two hydroxide ions to neutralize."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-strong-titrations-14",
+   "unit": "buffers-solubility",
+   "topic": "strong-titrations",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In that titration, what is the pH after 20.0 mL of the acid?",
+   "why": {
+    "correct": "$3.00 - 20.0 \\times 0.120 = 0.60\\ \\text{mmol}$ of OH<sup>−</sup> in 50.0 mL: 0.012 M. pOH = 1.92 and pH = 12.08."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      14,
+      {
+       "fn": "ph",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          0.6,
+          50
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "ph",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          0.6,
+          50
+         ]
+        }
+       ]
+      },
+      "why": "OH<sup>−</sup> is what is left, so this first log is the pOH."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-strong-titrations-15",
+   "unit": "buffers-solubility",
+   "topic": "strong-titrations",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "40.0 mL of 0.100 M HCl has just reached the equivalence point with 40.0 mL of 0.100 M NaOH. One more drop, 0.050 mL, of the NaOH falls in. What is the pH now?",
+   "why": {
+    "correct": "The drop brings $0.050\\ \\text{mL} \\times 0.100\\ \\text{M} = 0.0050\\ \\text{mmol}$ of OH<sup>−</sup> into 80.05 mL: $6.2 \\times 10^{-5}\\ \\text{M}$. pOH = 4.20 and pH = 9.80. One drop moved it by 2.8 units."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      14,
+      {
+       "fn": "ph",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          0.005,
+          80.05
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "value": 7.0,
+      "why": "There is no acid left to use up the drop, so its OH<sup>−</sup> stays free."
+     },
+     {
+      "value": 13.0,
+      "why": "That is the pH inside the drop. It spreads through 80 mL."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-strong-titrations-16",
+   "unit": "buffers-solubility",
+   "topic": "strong-titrations",
+   "type": "multi",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A curve starts at pH 13, falls, drops steeply at 18.0 mL with its middle at pH 7, and levels off near pH 1.5. What does it show? Select all that apply.",
+   "options": [
+    "A strong base in the flask and a strong acid in the buret",
+    "A weak base in the flask and a strong acid in the buret",
+    "A flask that is empty of ions at 18.0 mL",
+    "A strong acid in the flask and a strong base in the buret"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Read three things: where it starts, where the steep part is centered and where it ends.",
+    "options": [
+     "Right: the pH starts high, ends low, and is 7 in the middle of the drop.",
+     "Not right: then the middle of the drop would be below 7.",
+     "Not right: the ions of the salt are still there.",
+     "Not right: that curve would start low and rise."
+    ]
+   }
+  },
+  {
+   "id": "gch-strong-titrations-17",
+   "unit": "buffers-solubility",
+   "topic": "strong-titrations",
+   "type": "specific",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "You titrate 10 mL of a strong acid with a strong base. Before you start, you add 20 mL of pure water to the flask. Complete the statement.",
+   "why": {
+    "correct": "Moles fix the volume. Concentrations fix the pH."
+   },
+   "specific": {
+    "frame": "The volume of base needed ___. The starting pH ___. The pH at the equivalence point ___.",
+    "slots": {
+     "a": {
+      "label": "Volume of base",
+      "options": [
+       "stays the same",
+       "triples"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The moles of acid did not change."
+      }
+     },
+     "b": {
+      "label": "Starting pH",
+      "options": [
+       "rises",
+       "stays the same",
+       "falls"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The acid is more dilute, so [H<sub>3</sub>O<sup>+</sup>] is lower.",
+       "2": "Diluting an acid raises its pH."
+      }
+     },
+     "c": {
+      "label": "At the equivalence point",
+      "options": [
+       "stays at 7",
+       "rises above 7"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The salt solution is neutral at any concentration."
+      }
+     }
+    },
+    "model": "The volume of base needed stays the same. The starting pH rises. The pH at the equivalence point stays at 7."
+   }
+  }
+ ]
+}

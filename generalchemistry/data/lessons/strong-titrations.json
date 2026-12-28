@@ -1,0 +1,71 @@
+{
+ "topic": "strong-titrations",
+ "hook": "For 19 mL almost nothing happens. Then, within three or four drops, the pH leaps from acid to base. A titration curve shows that sudden moment, and it comes from nothing more than subtraction and a log.",
+ "prereq": [
+  {
+   "q": "20 mL of 0.10 M HCl is mixed with 15 mL of 0.10 M NaOH. What is left over?",
+   "options": [
+    "0.5 mmol of H<sub>3</sub>O<sup>+</sup>",
+    "0.5 mmol of OH<sup>−</sup>",
+    "Nothing"
+   ],
+   "correct": 0,
+   "why": "2.0 mmol of acid minus 1.5 mmol of base.",
+   "review": "acid-base-neutralization"
+  },
+  {
+   "q": "What is the equivalence point?",
+   "options": [
+    "The point where moles of titrant match the sample",
+    "The point where the buret is empty",
+    "The point where the pH starts to change"
+   ],
+   "correct": 0,
+   "why": "It depends on moles, by the balanced equation.",
+   "review": "titration-stoichiometry"
+  }
+ ],
+ "figure": {
+  "figure": "strong-titrations-curve",
+  "caption": "Flat, then steep, then flat again."
+ },
+ "chain": [
+  {
+   "cause": "Base is added to a strong acid",
+   "effect": "H<sub>3</sub>O<sup>+</sup> is used up, mole for mole"
+  },
+  {
+   "cause": "Most of the acid is gone",
+   "effect": "the pH has risen only 1 or 2 units, because pH is a log"
+  },
+  {
+   "cause": "The last trace of acid is used up",
+   "effect": "the pH leaps through 7"
+  },
+  {
+   "cause": "More base is added",
+   "effect": "excess OH<sup>−</sup> sets the pH, and the curve levels off"
+  }
+ ],
+ "ideas": [
+  "<b>Before:</b> moles of acid − moles of base, over the total volume, then −log.",
+  "<b>At:</b> pH 7.00 at 25 °C, for strong with strong.",
+  "<b>After:</b> moles of base − moles of acid, over the total volume, then pOH, then pH.",
+  "Always divide by the total volume in the flask."
+ ],
+ "misconception": {
+  "wrong": "Halfway to the equivalence point, the pH is halfway to 7.",
+  "right": "Half the acid is still there, so [H<sub>3</sub>O<sup>+</sup>] has only fallen to about half or a third. That is a change of less than half a pH unit."
+ },
+ "check": [
+  "gch-strong-titrations-1",
+  "gch-strong-titrations-2",
+  "gch-strong-titrations-4",
+  "gch-strong-titrations-5",
+  "gch-strong-titrations-6",
+  "gch-strong-titrations-9",
+  "gch-strong-titrations-13",
+  "gch-strong-titrations-17"
+ ],
+ "summary": "A strong titration has three stages: acid left over, nothing left over, base left over. In each one, subtract moles, divide by the total volume and take the log. The pH jumps where the leftover amount passes through zero."
+}
