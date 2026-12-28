@@ -1,0 +1,68 @@
+{
+ "topic": "pressure-gas-laws",
+ "hook": "A bag of chips packed at sea level looks ready to burst on a mountain road. Nothing went into the bag. The air outside pushes less, so the air inside takes up more room.",
+ "prereq": [
+  {
+   "q": "What is 25 °C in kelvins?",
+   "options": [
+    "298 K",
+    "248 K",
+    "25 K"
+   ],
+   "correct": 0,
+   "why": "Add 273.15 to degrees Celsius.",
+   "review": "density-temperature"
+  },
+  {
+   "q": "How many moles are in 14.0 g of N<sub>2</sub> (28.01 g/mol)?",
+   "options": [
+    "0.500 mol",
+    "1.00 mol",
+    "2.00 mol"
+   ],
+   "correct": 0,
+   "why": "Divide grams by the molar mass.",
+   "review": "mole-molar-mass"
+  }
+ ],
+ "figure": {
+  "figure": "pressure-gas-laws-boyle",
+  "caption": "The same eight particles in less room hit the walls more often."
+ },
+ "chain": [
+  {
+   "cause": "Particles hit the walls",
+   "effect": "they push on them, and that is pressure"
+  },
+  {
+   "cause": "Less room",
+   "effect": "more hits on each patch of wall each second, so the pressure rises"
+  },
+  {
+   "cause": "A hotter gas",
+   "effect": "faster particles that hit harder and more often, so pressure or volume rises"
+  }
+ ],
+ "ideas": [
+  "<b>Boyle:</b> $P_1V_1 = P_2V_2$. Up with one, down with the other.",
+  "<b>Charles:</b> $\\frac{V_1}{T_1} = \\frac{V_2}{T_2}$. Kelvins only.",
+  "<b>Avogadro:</b> twice the moles, twice the volume.",
+  "<b>Combined:</b> $\\frac{P_1V_1}{T_1} = \\frac{P_2V_2}{T_2}$ for a fixed amount of gas.",
+  "1 atm = 760 mmHg = 760 torr = 101.325 kPa."
+ ],
+ "misconception": {
+  "wrong": "If the temperature goes from 20 °C to 40 °C, the volume doubles.",
+  "right": "In kelvins that is 293 K to 313 K, a rise of only 7%. Gas laws need kelvins, because 0 °C is just the point where water freezes."
+ },
+ "check": [
+  "gch-pressure-gas-laws-1",
+  "gch-pressure-gas-laws-2",
+  "gch-pressure-gas-laws-3",
+  "gch-pressure-gas-laws-5",
+  "gch-pressure-gas-laws-6",
+  "gch-pressure-gas-laws-8",
+  "gch-pressure-gas-laws-9",
+  "gch-pressure-gas-laws-12"
+ ],
+ "summary": "Gas pressure comes from particles hitting the walls. Squeeze a gas and its pressure rises. Warm it and its pressure or volume rises, in step with kelvins. Add more gas and it takes more room. The combined law puts these together."
+}
