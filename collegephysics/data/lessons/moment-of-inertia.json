@@ -1,0 +1,72 @@
+{
+ "topic": "moment-of-inertia",
+ "hook": "A sprinter folds the back leg until the heel almost touches the hip, then swings it forward. It looks like style. It is physics: a folded leg takes less than half the torque to swing as a straight one, though it has not lost a gram.",
+ "prereq": [
+  {
+   "q": "A net force of 12 N acts on a 3.0 kg cart. What is its acceleration?",
+   "options": [
+    "4.0 m/s²",
+    "36 m/s²",
+    "0.25 m/s²"
+   ],
+   "correct": 0,
+   "why": "a = F/m.",
+   "review": "newtons-second-law"
+  },
+  {
+   "q": "A 20 N force acts at a right angle to a lever, 0.30 m from the axis. What is the torque?",
+   "options": [
+    "6.0 N·m",
+    "67 N·m",
+    "20 N·m"
+   ],
+   "correct": 0,
+   "why": "τ = rF.",
+   "review": "torque"
+  }
+ ],
+ "figure": {
+  "figure": "moment-of-inertia-leg",
+  "caption": "Folding the knee brings 3.5 kg closer to the axis. Nothing else changes."
+ },
+ "chain": [
+  {
+   "cause": "Mass lies far from the axis",
+   "effect": "it has to move fast for a given ω, so it is hard to speed up"
+  },
+  {
+   "cause": "Mass moves closer to the axis",
+   "effect": "the moment of inertia Σmr² falls"
+  },
+  {
+   "cause": "A net torque acts",
+   "effect": "the object gets an angular acceleration α = τ/I"
+  },
+  {
+   "cause": "A cord links a drum to a load",
+   "effect": "a = Rα ties the two motions together"
+  }
+ ],
+ "ideas": [
+  "<b>Point masses:</b> $I = \\Sigma mr^2$. Distances are measured from the axis.",
+  "<b>Second law for turning:</b> $\\Sigma\\tau = I\\alpha$, with α in rad/s².",
+  "<b>Same mass and radius:</b> a ring has $MR^2$, a solid disk $\\frac{1}{2}MR^2$, a solid ball $\\frac{2}{5}MR^2$.",
+  "<b>The axis matters:</b> a rod is four times harder to turn about its end than about its center.",
+  "<b>Load on a drum:</b> write $\\Sigma F = ma$ for the load, $\\Sigma\\tau = I\\alpha$ for the drum, and link them with $a = R\\alpha$."
+ ],
+ "misconception": {
+  "wrong": "Two objects with the same mass are equally hard to start turning.",
+  "right": "It depends on where the mass is. Mass at twice the distance from the axis counts four times as much."
+ },
+ "check": [
+  "cph-moment-of-inertia-1",
+  "cph-moment-of-inertia-2",
+  "cph-moment-of-inertia-3",
+  "cph-moment-of-inertia-4",
+  "cph-moment-of-inertia-6",
+  "cph-moment-of-inertia-7",
+  "cph-moment-of-inertia-10",
+  "cph-moment-of-inertia-16"
+ ],
+ "summary": "Moment of inertia plays the part of mass for turning. Each bit of mass counts with the square of its distance from the axis. The net torque equals I times α. For a load on a cord, write one equation for the load, one for the drum, and link them with a = Rα."
+}

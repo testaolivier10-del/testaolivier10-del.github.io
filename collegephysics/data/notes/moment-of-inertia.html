@@ -1,0 +1,65 @@
+<p>Swing one leg from the hip, first with the knee locked and then with the knee folded. The folded leg moves more easily. It has the same mass and the same muscles pull on it. But its mass is closer to the hip, and for turning, that is what counts.</p>
+
+<h2>Mass, and where it is</h2>
+<p>Take a <b>point mass</b> $m$ on a light arm at a distance $r$ from an axis. Push it with a force $F$ along its circle. Then $F = ma_t = mr\alpha$. Multiply both sides by $r$ to get the torque:</p>
+<p>$$\tau = rF = (mr^2)\alpha$$</p>
+<p>The quantity $mr^2$ stands where the mass stood in $F = ma$. For an object made of many parts, add them up. The sum is the <b>moment of inertia</b>:</p>
+<p>$$I = \Sigma m r^2$$</p>
+<p>Its unit is kg·m². The distance is squared, so mass far from the axis dominates. Two kilograms at 0.10 m count for 0.020 kg·m². Move them to 0.30 m and they count for 0.18 kg·m², nine times as much.</p>
+<figure id="fig-leg" data-fig="moment-of-inertia-leg"><figcaption>Folding the knee brings the lower leg closer to the hip. The moment of inertia falls from 1.49 to 0.56 kg·m².</figcaption></figure>
+
+<h2>Common shapes</h2>
+<p>For solid objects the sum has been worked out. You will be given these formulas or a table of them. What you need to know is how to read them.</p>
+<table class="compare">
+<thead><tr><th>Object of mass M</th><th>Axis</th><th>I</th></tr></thead>
+<tbody>
+<tr><th>Thin ring, radius R</th><td>Through the center, like an axle</td><td>MR²</td></tr>
+<tr><th>Solid disk or cylinder</th><td>Along its axle</td><td>½MR²</td></tr>
+<tr><th>Solid ball</th><td>Through the center</td><td>(2/5)MR²</td></tr>
+<tr><th>Thin hollow ball</th><td>Through the center</td><td>(2/3)MR²</td></tr>
+<tr><th>Thin rod, length L</th><td>Across it, at the center</td><td>(1/12)ML²</td></tr>
+<tr><th>Thin rod, length L</th><td>Across it, at one end</td><td>(1/3)ML²</td></tr>
+</tbody>
+</table>
+<p>The fraction tells you how far out the mass lies on average. The ring has all of it at the full radius, so its fraction is 1. The solid ball has much of it near the axis. The rod shows that one object has many moments of inertia, one for each axis.</p>
+<p>If an object has parts, add their moments of inertia about the same axis.</p>
+<p>Animals that run fast show the same pattern. The heavy muscles of a deer or a horse sit near the hip and the shoulder. Long, thin tendons carry their pull down to a light lower leg. The leg can be long, for a long stride, and still have a small moment of inertia, for a quick swing.</p>
+
+<h2>Newton's second law for rotation</h2>
+<p>$$\Sigma\tau = I\alpha$$</p>
+<p>The net torque sets the angular acceleration. The object's moment of inertia says how much of it you get. Every term must be taken about the same axis, and α must be in rad/s².</p>
+<div class="worked">
+<p><b>Worked problem: a spinning globe.</b> A hollow globe has a mass of 0.65 kg and a radius of 0.150 m. A child pulls along its equator with 1.2 N. Friction in the stand gives a torque of 0.030 N·m the other way. Find the angular acceleration.</p>
+<p><b>1. Moment of inertia.</b> $I = \frac{2}{3}MR^2 = \frac{2}{3}(0.65\text{ kg})(0.150\text{ m})^2 = 0.00975\text{ kg·m}^2$.</p>
+<p><b>2. Net torque.</b> $\tau_{net} = (0.150\text{ m})(1.2\text{ N}) - 0.030\text{ N·m} = 0.150\text{ N·m}$.</p>
+<p><b>3. Second law.</b> $\alpha = \frac{0.150\text{ N·m}}{0.00975\text{ kg·m}^2} = 15.4\text{ rad/s}^2$.</p>
+<p><b>4. After the pull ends.</b> Friction alone acts: $\alpha = \frac{-0.030}{0.00975} = -3.1\text{ rad/s}^2$, so the globe slows gently.</p>
+</div>
+
+<h2>A load on a cord</h2>
+<p>The method for a turning object is the one you know. Choose the object, draw the forces where they act, choose an axis and a positive direction, and write the second law. When something else moves with it, do this twice.</p>
+<p>In an earlier chapter, pulleys were light and the tension was the same on both sides. A heavy drum or pulley needs a net torque to speed up, so the tension has to do extra work on it. Two objects move, so you need two laws and a link between them.</p>
+<figure id="fig-drum" data-fig="moment-of-inertia-drum"><figcaption>The weight beats the tension, so the bucket speeds up. The tension turns the drum.</figcaption></figure>
+<ol>
+<li><b>The load:</b> $\Sigma F = ma$, with the direction of motion positive.</li>
+<li><b>The drum:</b> $\Sigma\tau = I\alpha$, with the matching direction positive.</li>
+<li><b>The link:</b> $a = R\alpha$, because the cord does not slip.</li>
+</ol>
+<div class="worked">
+<p><b>Worked problem: weighing a pulley by its motion.</b> A 0.400 kg weight hangs from a cord wound on a wheel of radius 0.0500 m. Let go from rest, it falls 1.00 m in 1.60 s. Find the moment of inertia of the wheel. Ignore friction.</p>
+<p><b>1. Acceleration.</b> $a = \frac{2\Delta y}{t^2} = \frac{2(1.00\text{ m})}{(1.60\text{ s})^2} = 0.781\text{ m/s}^2$.</p>
+<p><b>2. The load.</b> $F_T = m(g - a) = (0.400\text{ kg})(9.80 - 0.781)\text{ m/s}^2 = 3.61\text{ N}$.</p>
+<p><b>3. The wheel.</b> $\alpha = \frac{a}{R} = \frac{0.781\text{ m/s}^2}{0.0500\text{ m}} = 15.6\text{ rad/s}^2$, and $\tau = RF_T = 0.180\text{ N·m}$.</p>
+<p><b>4. Result.</b> $I = \frac{\tau}{\alpha} = \frac{0.180\text{ N·m}}{15.6\text{ rad/s}^2} = 0.0115\text{ kg·m}^2$.</p>
+</div>
+<p>A method like this works for things that have no formula, such as an artificial leg or a tennis racket.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Forgetting to square the distance.</b></li>
+<li><b>Measuring r from the wrong place.</b> It runs from the axis to the mass, not from the end of the object.</li>
+<li><b>Setting the tension equal to the weight</b> while the load accelerates.</li>
+<li><b>Using $\Sigma\tau = I\alpha$ with two different axes</b> for the torque and for I.</li>
+<li><b>Taking the formula of a disk for a ring.</b> Ask where the mass is.</li>
+<li><b>Expecting mass to cancel.</b> With one torque on two disks of the same size, the heavier disk speeds up more slowly.</li>
+</ul>
