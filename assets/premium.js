@@ -1432,7 +1432,7 @@
       '<span class="premium-card__tag">Premium</span>' +
       '<b>' + esc(lockTitle(feature)) + '</b>' +
       progressLine(course, feature) +
-      '<p>' + esc(c.premium.slice(0, 3).join(' · ')) + '.</p>' +
+      '<p>' + esc(lockLines(c, feature).join(' · ')) + '.</p>' +
       '<span class="premium-card__price">From ' + fromPrice(c) + ' for ' + passLength(c) + ', one-time. No subscription.</span>' +
       yearLine(c) +
       (c.guarantee ? '<p class="premium-card__guarantee">Includes Pass-or-extend: don’t pass the NREMT, and you can claim a free extension (conditions apply).</p>' : '') +
@@ -1502,6 +1502,20 @@
     if (!low.until) return '';
     return '<p class="premium-card__year">It runs through ' + untilText(low.until) +
       ' whenever you buy it, so the sooner you start, the more of this school year it covers.</p>';
+  }
+
+  /* The three lines on a lock card. The feature the student just hit comes
+     first, so someone locked out of a tool is told tools are included
+     (every course lists tools after the first three). */
+  var FEATURE_WORD = { tools: 'tool', lesson: 'lesson', lessons: 'lesson', exam: 'exam', cat: 'exam',
+    'question-bank': 'question', frq: 'written', dashboard: 'dashboard', cards: 'flashcard' };
+  function lockLines(c, feature) {
+    var all = c.premium || [], word = FEATURE_WORD[feature];
+    if (!word) return all.slice(0, 3);
+    var hit = -1, i;
+    for (i = 0; i < all.length; i++) if (all[i].toLowerCase().indexOf(word) >= 0) { hit = i; break; }
+    if (hit < 0 || hit < 3) return all.slice(0, 3);
+    return [all[hit]].concat(all.slice(0, 2));
   }
 
   function lockTitle(feature) {

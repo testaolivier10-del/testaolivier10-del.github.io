@@ -332,3 +332,16 @@ test('every free-response page asks for the free one before it shows the card', 
     assert.ok(free > 0 && free < card, `${c} shows the card first`);
   }
 });
+
+test('a lock card names the feature the student just hit', () => {
+  // A student stopped at a tool used to see lessons, questions and exams, never tools.
+  const { premium } = fresh();
+  for (const course of Object.keys(premium.COURSES)) {
+    const lines = premium.COURSES[course].premium || [];
+    if (!lines.some((l) => /tool|simulator/i.test(l))) continue;
+    const card = premium.gate(course, 'tools', 'test');
+    if (!card) continue;
+    const shown = (card.match(/<p>([^<]*)<\/p>/) || [])[1] || '';
+    assert.match(shown, /tool|simulator/i, `${course}: the tool lock card never mentions tools`);
+  }
+});
