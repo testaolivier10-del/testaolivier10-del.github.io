@@ -113,7 +113,7 @@
     var g = st.rungs, out = [], k = g.length - 1, far = rOf(st, rungOf(g[k])).concat(rOf(st, lineTo(g, k))), X = sum(far);
     if(!k){ out.push(far.length > 1 ? 'One path, so the resistances add: ' + add(far) + '.' : 'One path with ' + add(far) + ' in it.'); return { text: out, R: X }; }
     if(far.length > 1) out.push('The far branch is in series: ' + add(far) + '.');
-    for(k = k - 1; k >= 0; k--){ var b = rOf(st, rungOf(g[k])), B = sum(b), t = rOf(st, lineTo(g, k)), P = 1 / (1 / X + 1 / B); if(b.length > 1) out.push('The branch next to it: ' + add(b) + '.'); out.push('Those two are in parallel: 1/' + M.fmt(X, 3) + ' + 1/' + M.fmt(B, 3) + ' = 1/' + M.fmt(P, 3) + ', so ' + ohm(P) + '.'); X = P; if(t.length){ out.push('Add what is in line with them: ' + [M.fmt(P, 3)].concat(t).join(' + ') + ' = ' + ohm(P + sum(t)) + '.'); X = P + sum(t); } }
+    for(k = k - 1; k >= 0; k--){ var b = rOf(st, rungOf(g[k])), B = sum(b), t = rOf(st, lineTo(g, k)), P = 1 / (1 / X + 1 / B); var one = k === g.length - 2; if(b.length > 1) out.push((one ? far.length > 1 ? 'The branch next to it' : 'One branch' : 'The next branch back') + ' is in series: ' + add(b) + '.'); out.push((one ? 'The two branches are in parallel: 1/' : 'That and the next branch back are in parallel: 1/') + M.fmt(X, 3) + ' + 1/' + M.fmt(B, 3) + ' = 1/' + M.fmt(P, 3) + ', so ' + ohm(P) + '.'); X = P; if(t.length){ out.push('Add what is in line with them: ' + [M.fmt(P, 3)].concat(t).join(' + ') + ' = ' + ohm(P + sum(t)) + '.'); X = P + sum(t); } }
     return { text: out, R: X };
   }
 
@@ -147,7 +147,7 @@
         push(order(st, function(e){ return -power(st, s, e); }), 'That is the wrong way round. More current through the same kind of bulb makes it brighter.');
         var g = 0; while(opts.length < 4 && g++ < 60){ var o2 = {}; b.forEach(function(e){ o2[e] = r.int(1, b.length); }); push(order(st, function(e){ return o2[e]; }), 'Follow the current from the battery. Bulbs on the same path with no junction between them carry the same current.'); }
         if(opts.length < 4) continue; var w = steps(st);
-        return base('rank', T1, { st: st, answer: key, options: M.shuffle(r, opts), practice: '2', level: 'analyze', diff: b.length > 3 ? 3 : 2, text: 'The bulbs are identical. Rank them from brightest to dimmest.', todo: '“1 > 2 = 3” means bulb 1 is brightest, and bulbs 2 and 3 are equal.',
+        return base('rank', T1, { st: st, answer: key, options: M.shuffle(r, opts), practice: '2', level: 'analyze', diff: b.length > 3 ? 3 : 2, text: 'The bulbs are identical. Rank them from brightest to dimmest.', todo: '“>” means brighter than. “=” means equally bright.',
           hints: ['A bulb is brighter when more current goes through it. Trace the path from + to −. Where does the current split?', st.rungs.length > 1 ? 'At a junction, compare the resistance of the ways on. The way with less resistance takes more current.' : 'There is no junction, so there is only one current.'],
           solution: (st.rungs.length > 1 ? ['Take each bulb as 10 Ω. ' + w.text[0]].concat(w.text.slice(1)) : ['There is one path and no junction.']).concat('The currents: ' + b.map(function(e, i){ return 'bulb ' + (i + 1) + ' ' + amps(Math.abs(s.i[e])); }).join(', ') + '.', 'Same bulbs, so more current means brighter: ' + key + '.') });
       }
@@ -169,7 +169,7 @@
         return base('change', T1, { st: a, after: b, act: kind, changed: e || BAT, mark: t, answer: key, before: ia, now: ib, practice: '6', level: 'analyze', diff: 2, text: act + ' What happens to ' + who + '?', todo: 'Each bulb is 10 Ω. The battery keeps its voltage.',
           options: bat ? [{ key: 'up', t: 'It rises' }, { key: 'down', t: 'It falls' }, { key: 'same', t: 'It stays the same' }, { key: 'zero', t: 'It drops to zero' }] : [{ key: 'up', t: ia < EPS ? 'It lights up' : 'It gets brighter' }, { key: 'down', t: 'It gets dimmer' }, { key: 'same', t: 'It stays the same' }, { key: 'zero', t: 'It goes out' }],
           hints: ['Go in order: the total resistance first, then the current from the battery, then the part you are asked about.', 'Total resistance: ' + R(sa) + ' before, ' + R(sb) + ' after.'],
-          solution: ['The total resistance goes from ' + R(sa) + ' to ' + R(sb) + '.', 'The battery holds ' + (a.V === b.V ? a.V + ' V' : b.V + ' V now') + ', so its current goes from ' + amps(sa.I) + ' to ' + amps(sb.I) + '.'].concat(bat ? [] : [(key === 'same' ? 'Bulb ' + (B.indexOf(t) + 1) + ' still has the same voltage across it, so its current stays ' + amps(ia) + '.' : 'The current in ' + who + ' goes from ' + amps(ia) + ' to ' + amps(ib) + '.')]) });
+          solution: [R(sa) === R(sb) ? 'The total resistance stays ' + R(sa) + '.' : 'The total resistance goes from ' + R(sa) + ' to ' + R(sb) + '.', 'The battery holds ' + (a.V === b.V ? a.V + ' V' : b.V + ' V now') + ', so its current goes from ' + amps(sa.I) + ' to ' + amps(sb.I) + '.'].concat(bat ? [] : [(key === 'same' ? 'Bulb ' + (B.indexOf(t) + 1) + ' still has the same voltage across it, so its current stays ' + amps(ia) + '.' : 'The current in ' + who + ' goes from ' + amps(ia) + ' to ' + amps(ib) + '.')]) });
       }
     },
     junction: function(r){
@@ -219,7 +219,7 @@
       if(r() < 0.6){ fix = r.pick(loads(way)); way.parts[fix] = { k: 'res', R: r.pick(OHMS) }; if(!bulbs(way).length) fix = null; }
       n = bulbs(way).length; var s = solve(way), st = { V: way.V, parts: { v00: { k: 'wire' }, h02: { k: 'wire' } } }; if(way.parts.h02.k !== 'wire') st.parts = { v00: { k: 'wire' } }; if(fix) st.parts[fix] = { k: 'res', R: way.parts[fix].R };
       var target = +M.fixed(s.I, 2), one = solve({ V: way.V, parts: START.one.st.parts }).I;
-      return base('build', T1, { st: st, way: way, n: n, fix: fix, target: target, key: target, practice: '3', level: 'analyze', diff: 3, text: 'Build a circuit with exactly ' + n + (n > 1 ? ' bulbs' : ' bulb') + (fix ? ' and the ' + way.parts[fix].R + ' Ω resistor' : '') + ' that takes ' + amps(target) + ' from the battery.', todo: 'Everything must carry current. Each bulb is 10 Ω. Then press Check.',
+      return base('build', T1, { st: st, way: way, n: n, fix: fix, target: target, key: target, practice: '3', level: 'analyze', diff: 3, text: 'Build a circuit with exactly ' + n + (n > 1 ? ' bulbs' : ' bulb') + (fix ? ' and the ' + way.parts[fix].R + '\u00a0Ω resistor' : '') + ' that takes ' + amps(target) + ' from the battery.', todo: 'Everything must carry current. Each bulb is 10 Ω. Then press Check.',
         hints: ['One bulb alone would take ' + amps(one) + ' from this battery. Do you need more current than that, or less?', 'You need a total of ' + M.fixed(way.V, way.V % 1 ? 1 : 0) + ' V / ' + amps(target) + ' = ' + ohm(way.V / target) + '. A part in series adds resistance. A new branch lowers it.'], solution: steps(way).text.concat('Then ' + way.V + ' V / ' + ohm(s.Req) + ' = ' + amps(target) + '.') });
     }
   };

@@ -1,7 +1,7 @@
 # Tools v2: College Physics Electric Field Lab (brief and build notes)
 
 Status file for `collegephysics/tools/electric-field-lab.html` (Chapter 16, topic electric-field). Premium. Standard:
-`docs/tools-v2-standard.md`. Built 2026-12-28; waits for its independent review.
+`docs/tools-v2-standard.md`. Built 2026-12-28. Independent review 2026-12-28: **PASS** (last section).
 
 ## The one main idea
 **Fields add as vectors, and the total tells a charge which way to go.**
@@ -30,7 +30,7 @@ let go in that field.
 - Up to four balls, −5 to +5 nC. Behind "?": a table with each ball's field and its parts, the rules, how to read the picture, what is simplified.
 
 ## Test yourself (seeded, no limit; different problems in 1000 seeds)
-Draw the total (1000, by turning an arrow), Find the zero spot (about 970, by dragging the point), What changes the field? (416, nine kinds),
+Draw the total (1000, by turning an arrow), Find the zero spot (about 970, by dragging the point), What changes the field? (about 405, nine kinds),
 One charge (630), Two on a line (1000), Two at an angle (790), Force on a charge (950). In the first two the seeds lie at random
 until the answer is in, since they would give it away; then they turn. `?seed=4242&type=arrow` opens one.
 
@@ -55,9 +55,21 @@ until the answer is in, since they would give it away; then they turn. `?seed=42
 - Frames during a drag with the CPU slowed 4 times: median 17 ms at 390 and 1440, 95th percentile 17 and 50 ms.
 
 ## Open
-- At 360 a few problems (7 of 98) have a number touching a ball or another label.
 - A bead can circle for a long time; its run stops after 12 seconds.
 - No real phone, screen reader program or students.
+
+## Independent review, 2026-12-28: PASS
+- **Physics recomputed** in SI units: 500 random set-ups, 400 problems of each type, 12 bead runs against a separate integrator (within 0.004 cm).
+- **Fixed, wrong words:** a path that clearly bent was called "a straight path, the force never turned". It now says what the bead did: straight,
+  bends, back and forth on one line, or not a field line.
+- **Fixed, numbers that disagreed:** in What changes the field? the picture could show 173,000 beside the answer 172,000; such problems are no
+  longer made. A sum that looks one off in Two on a line now says it was worked before rounding.
+- **Fixed, picture:** labels find a free place (280 problems at 360, 390 and 1024: none touch a ball or each other). The first cue no longer covers a
+  ball, and the opening pair sits lower. On wide screens the bead's buttons are in the top row, so both tabs are the same size. On a small
+  screen, balls that had to move up for tab 2 go back. On a phone on its side the picture fits the screen.
+- **Rule 10, a to d, honest:** both rivals opened again; their opening screens are as described. The study's percentages (35, 14, 14, 7, 26) were not
+  checked again: its page was refused to the reviewer. They rest on the builder's reading.
+- Beside the flagship at 390 and 1440 (Premium opened in the preview copy only): same level. No real phone, screen reader or student.
 
 ## Files
 `collegephysics/assets/tools/electric-field-lab.js`, `.css`, `math/electric-field-lab.js` (`CphMath.electricFieldLab`),

@@ -93,7 +93,8 @@
     /* ================================================================ layout and projection */
     function fitHeight(){
       var vw = window.innerWidth || 1024, vh = window.innerHeight || 800; if(vw >= 1000){ scene.style.height = ''; return; }
-      var ph = vw < 600; if(S.q){ scene.style.height = (editable() ? ph ? 520 : 540 : ph ? 400 : 440) + 'px'; return; }
+      var ph = vw < 600; if(!ph && vh <= 540){ scene.style.height = clamp(vh - 16, 340, 440) + 'px'; return; } // a phone on its side: the whole picture fits the screen
+      if(S.q){ scene.style.height = (editable() ? ph ? 520 : 540 : ph ? 400 : 440) + 'px'; return; }
       var top = scene.getBoundingClientRect().top + (window.scrollY || 0); scene.style.height = clamp(Math.round(vh - Math.min(top, vh * 0.36) - (ph ? 92 : 104)), ph ? 490 : 540, ph ? 590 : 760) + 'px';
     }
     function layout(force){
@@ -103,8 +104,9 @@
       P = C[dark() ? 'dark' : 'light']; font = getComputedStyle(scene).fontFamily || 'sans-serif'; dpr = Math.min(2.5, (window.devicePixelRatio || 1) * z);
       cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); cv.style.width = w + 'px'; cv.style.height = h + 'px'; size.setAttribute('viewBox', '0 0 ' + w + ' ' + h); size.setAttribute('width', w); size.setAttribute('height', h);
       var g = { W: w, H: h, nar: w < 620 }, full = S.q && window.innerWidth >= 1000; g.tr = g.nar; g.z = g.nar ? 0.8 : clamp(Math.min(w / 1100, h / 560), 0.82, 1.2);
-      var top = S.q ? (full ? 26 : 14) : 58, bot = tray.hidden ? 14 : g.nar ? 76 : 88, L = g.nar ? 82 : 128, R = g.nar ? 56 : 86, T0 = g.nar ? 40 : S.q || h < 480 ? 60 : 78, B0 = g.nar ? 40 : 34;
-      g.bx = g.nar ? 6 : Math.max(16, (w - 1180) / 2); g.by = top; g.bw = w - 2 * g.bx; g.bh = h - top - bot; g.gw = g.bw - L - R; g.gh = g.bh - T0 - B0; g.ox = g.bx + L; g.oy = top + T0;
+      var top = S.q ? (full ? 26 : 14) : 58, side = !tray.hidden && !g.nar && h < 500, bot = tray.hidden || side ? 14 : g.nar ? 76 : 88, bw = side ? w - 98 : w, L = g.nar ? 82 : 128, R = g.nar ? 56 : 86, T0 = g.nar ? 40 : S.q || h < 480 ? 60 : 78, B0 = g.nar ? 40 : 34;
+      tray.classList.toggle('is-side', side); // a low picture keeps its height for the board
+      g.bx = g.nar ? 6 : Math.max(16, (bw - 1180) / 2); g.by = top; g.bw = bw - 2 * g.bx; g.bh = h - top - bot; g.gw = g.bw - L - R; g.gh = g.bh - T0 - B0; g.ox = g.bx + L; g.oy = top + T0;
       g.cw = g.gw / (g.tr ? 2 : 3); g.ch = g.gh / (g.tr ? 3 : 2); g.k = g.tr ? 0.66 : 0.6; g.sh = g.tr ? 0.1 : 0.26; g.zk = g.gh * (1 - g.k) * (g.nar ? 1.05 : 1.25); g.sz = Math.min(g.z, g.cw / 130, g.ch / 84);
       G = g; bg = null; SPR = {}; place(); W.place(); snapIfNew(); paint();
     }
@@ -202,6 +204,11 @@
       var t = q.p.type; if(!q.done && !q.show){ if(q.p.mark === id && t !== 'change') return '?'; if(q.p.given && q.p.given[id] != null) return t === 'loop' ? X.volts(q.p.given[id]) : X.amps(q.p.given[id]); return ''; }
       if(t === 'loop') return id === BAT ? X.volts(S.st.V) : X.isLoad(p) ? X.volts(X.drop(S.st, { i: A.i }, id)) : ''; if(t === 'junction' && q.p.mark === id) return X.amps(q.p.key); if(t === 'solve' && q.p.mark === id && q.p.ask === 'volt') return M.fmt(q.p.key, 3) + ' V'; return X.amps(Math.abs(A.i[id]));
     }
+    function room(c, x, y, t, n){ // the nearest height at which this tag covers no earlier one
+      var fs = G.nar ? 12.5 : 14.5, h = fs + 11, i, w; c.font = '900 ' + fs + 'px ' + font; w = c.measureText(t).width + 15; x = clamp(x, w / 2 + 3, G.W - w / 2 - 3); var x0 = x - w / 2 - (n ? 21 : 0), x1 = x + w / 2, D = [0, 8, -8, 16, -16, 24, -24, 32, -32, 40, -40];
+      for(i = 0; i < D.length; i++) if(!A.tags.some(function(q){ var b = q.box; return x0 < b[0] + b[2] && x1 > b[0] && Math.abs(y + D[i] - b[1] - b[3] / 2) < (h + b[3]) / 2; })) return D[i];
+      return 0;
+    }
     function tags(c){
       A.tags = []; var B = X.bulbs(S.st); X.IDS.forEach(function(id){
         var p = S.st.parts[id], load = X.isLoad(p), q = S.q, mark = q && q.p.mark === id, giv = q && q.p.given && q.p.given[id] != null; if(id !== BAT && !load && !mark && !giv) return; if(!p && id !== BAT) return;
@@ -210,7 +217,7 @@
         else if(h || up > 0.5){ x = m[0]; y = m[1] + (load ? p.k === 'res' ? 27 : 23 : 25) * Math.max(0.9, s0); if(!h && up > 0.5){ x = m[0] - (p.k === 'res' ? 58 : 50) * Math.max(0.9, s0); y = m[1] - 2; } }
         else { x = m[0] - (load && p.k === 'res' ? 50 : 47) * Math.max(0.9, s0) - (n ? 6 : 0); y = m[1]; }
         if(!t && !n) return; var full = t, hot = big || mark; c.globalAlpha = A.pop[id] == null ? 1 : A.pop[id];
-        var b = tagBox(c, n && t ? x + 11 : x, y, t || ' ', big ? '#5B2A86' : P.tag, big ? '#fff' : t && /V/.test(t) ? (dark() ? '#FFB59C' : '#A32A0A') : P.ink, hot ? '#5B2A86' : P.tl);
+        y += room(c, n && t ? x + 11 : x, y, t || ' ', n); var b = tagBox(c, n && t ? x + 11 : x, y, t || ' ', big ? '#5B2A86' : P.tag, big ? '#fff' : t && /V/.test(t) ? (dark() ? '#FFB59C' : '#A32A0A') : P.ink, hot ? '#5B2A86' : P.tl);
         if(n){ c.beginPath(); c.arc(t ? b[0] - 8 : x, y, G.nar ? 11 : 12.5, 0, 7); c.fillStyle = '#22323F'; c.fill(); c.lineWidth = 1.8; c.strokeStyle = '#fff'; c.stroke(); txt(c, t ? b[0] - 8 : x, y, String(n), { s: G.nar ? 13 : 15, w: 900, fg: '#fff' }); b = [b[0] - 21, b[1], b[2] + 21, b[3]]; } c.globalAlpha = 1;
         A.tags.push({ id: id, t: full, box: b });
         if(id === BAT && was != null && tab === 'flow'){ txt(c, h ? x : x, y + (h ? 64 : 24), 'was ' + X.amps(was), { s: G.nar ? 11.5 : 13, w: 800, halo: P.b0 }); }
@@ -265,8 +272,8 @@
     function seeTop(){ if(!narrow()) return; requestAnimationFrame(function(){ var d = scene.getBoundingClientRect().top - 64; if(d < 0) window.scrollBy({ top: d, behavior: K.reduced() ? 'auto' : 'smooth' }); }); }
 
     /* ---- cues, tour, "?" */
-    var cue = K.cue(layer, { key: 'cph-cl-put', text: 'Tap a + to add a bulb', side: 'below', at: function(){ var m = mid('h11'); return [m[0], m[1] + 16]; } });
-    var cue2 = K.cue(layer, { key: 'cph-cl-walk', text: 'Drag me around', side: 'above', at: function(){ var p = along(walk); return [p[0], p[1] - 52]; } });
+    var cue = K.cue(layer, { key: 'cph-cl-put', text: 'Tap a + to add a bulb', side: 'below', at: function(){ var m = mid('h01'); return [m[0], m[1] - 8]; } }); // a place that completes a path, so the first bulb lights
+    var cue2 = K.cue(layer, { key: 'cph-cl-walk', text: 'Drag me around', get side(){ return G && along(walk)[0] > G.W / 2 ? 'left' : 'right'; }, at: function(){ return along(walk); } });
     var tour = K.tour({ key: 'cph-cl', label: 'Show me how', steps: [
       { id: 'put', text: 'Choose a part, then tap a + on the board. Tap a part again to unscrew a bulb or change a resistor.', target: function(){ return tab === 'flow' ? TB.bulb : tabs.el.querySelector('[data-v="flow"]'); } },
       { id: 'walk', text: 'Now the voltage. The board tips and the circuit rises. Drag the knob around it and watch each part take its share.', target: function(){ return tab === 'walk' ? W.knob : tabs.el.querySelector('[data-v="walk"]'); } }], onClose: function(had){ if(had) try{ head.how && head.how.focus(); }catch(e){} } });

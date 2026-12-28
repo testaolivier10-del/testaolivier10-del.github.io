@@ -1,7 +1,7 @@
 # Tools v2: College Physics Circuit Lab (brief and build notes)
 
 Status file for `collegephysics/tools/circuit-lab.html` (Chapter 18, topic series-parallel; two problem types belong to
-kirchhoffs-rules). Free: the course's first tool. Standard: `docs/tools-v2-standard.md`. Built 2026-12-28; waits for its independent review.
+kirchhoffs-rules). Free: the course's first tool. Standard: `docs/tools-v2-standard.md`. Built 2026-12-28. Independent review 2026-12-28: **PASS** (last section).
 
 ## The one main idea
 **Charge is conserved at a junction, and energy around a loop.**
@@ -55,13 +55,24 @@ Build it (560, on the picture). Lights and numbers that give the answer away are
 - 6,000 random boards against a separate solver in exact fractions, and against both rules, Ohm's law and energy; 300 problems of each
   type solved again; the notes' worked numbers.
 - Playwright: mouse, touch, keys, dragging a part from the tray, dragging the knob all the way round, short, undo, reduced motion; 84
-  problems at 360 and at 1024 (tags apart, except two touching at 360 after a loop answer). Widths 320 to 1920 and 844 by 390: no sideways
+  problems at 360 and at 1024. Widths 320 to 1920 and 844 by 390: no sideways
   scroll, no console errors. By eye at 390, 768, 1024 and 1440, light and dark.
 - Frames: 17 ms at 390 and 1440. With the CPU slowed 4 times: 50 ms at 390 and 33 at 1440, on a busy machine without a graphics chip.
 
 ## Open
-- At 1280 by 720 the board is low and wide. On a phone on its side the picture is taller than the screen.
+- On a phone, a bulb's tag can cover the tip of a bulb in the next column.
 - No real phone, screen reader program or students.
+
+## Independent review, 2026-12-28: PASS
+- **Physics recomputed** with the reviewer's own solver: 1,500 random boards and 400 problems of each type, no wrong answer.
+- **Fixed:** the first cue pointed at a place where a new bulb stays dark; it now points at one that lights it and raises the battery's current.
+  On a low picture (under 500 px) the parts stand at the right, so the circuit is about 40% taller. On a phone on its side the picture fits the
+  screen. Tags move apart (240 problems at 360, 390 and 1024: none touch). The "Drag me around" cue no longer covers the battery.
+- **Wording fixed:** "Those two are in parallel" with no two named before; "goes from 20 Ω to 20 Ω"; the ranking example that was often the answer.
+- **Rule 10, a to d, honest:** PhET opened again, as described (empty page, parts list, values off). The test's 52% and 44% and the constant current idea were
+  checked on the arXiv page of the test. Not checked again: Physics Classroom's circuit builder and the McDermott lecture's 15%. Neither rival
+  was really worked, as (a) says, so (c) speaks only of what their opening screens show.
+- Beside the flagship at 390 and 1440 (Premium opened in the preview copy only): same level. No real phone, screen reader or student.
 
 ## Files
 `collegephysics/assets/tools/circuit-lab.js`, `.css`, `math/circuit-lab.js` (`CphMath.circuitLab`), `collegephysics/data/tools/circuit-lab.json`,
