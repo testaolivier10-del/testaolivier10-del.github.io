@@ -33,11 +33,11 @@
   },
   "atoms-lasers-s2": {
    "kind": "quantitative",
-   "title": "A laser for the cornea",
-   "text": "A laser that reshapes the front of the eye sends out short pulses of ultraviolet light at 193 nm. Each pulse removes a very thin layer. Use <i>hc</i> = 1240 eV·nm.",
+   "title": "A laser against kidney stones",
+   "text": "A thin glass fiber carries pulses of infrared light at 2100 nm to a kidney stone. Water in and around the stone absorbs the light, gets hot at once and breaks the stone up. Use <i>hc</i> = 1240 eV·nm.",
    "invented": true,
    "table": {
-    "caption": "A laser for the cornea (invented data for practice)",
+    "caption": "A laser against kidney stones (invented data for practice)",
     "cols": [
      "Quantity",
      "Value"
@@ -45,19 +45,19 @@
     "rows": [
      [
       "Energy of a pulse",
-      "0.90 mJ"
+      "0.80 J"
      ],
      [
       "Length of a pulse",
-      "15 ns"
+      "350 μs"
      ],
      [
       "Pulses each second",
-      "500"
+      "15"
      ],
      [
-      "Depth removed by a pulse",
-      "0.25 μm"
+      "Energy needed to break up this stone",
+      "2.4 kJ"
      ]
     ]
    }
@@ -261,14 +261,14 @@
    "q": "What is the energy of one photon, in eV?",
    "stimulus": "atoms-lasers-s2",
    "why": {
-    "correct": "$E = \\frac{1240}{193} = 6.42$ eV. This is more than the energy of a carbon–carbon bond, about 3.6 eV. The light breaks molecules apart and hardly heats the tissue beside them."
+    "correct": "$E = \\frac{1240}{2100} = 0.590$ eV. This is far too little to break a chemical bond, which takes several electron volts. This laser works by heat."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
       1240,
-      193
+      2100
      ]
     },
     "prob": false,
@@ -280,7 +280,7 @@
       "from": {
        "fn": "div",
        "args": [
-        193,
+        2100,
         1240
        ]
       },
@@ -297,10 +297,10 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "How many photons are in one pulse, in units of 10<sup>14</sup>?",
+   "q": "How many photons are in one pulse, in units of 10<sup>18</sup>?",
    "stimulus": "atoms-lasers-s2",
    "why": {
-    "correct": "One photon has $6.42(1.60 \\times 10^{-19}) = 1.03 \\times 10^{-18}$ J. $\\frac{9.0 \\times 10^{-4}\\ \\text{J}}{1.03 \\times 10^{-18}\\ \\text{J}} = 8.7 \\times 10^{14}$ photons."
+    "correct": "One photon has $0.590(1.60 \\times 10^{-19}) = 9.45 \\times 10^{-20}$ J. $\\frac{0.80\\ \\text{J}}{9.45 \\times 10^{-20}\\ \\text{J}} = 8.5 \\times 10^{18}$ photons."
    },
    "numeric": {
     "from": {
@@ -309,7 +309,7 @@
       {
        "fn": "div",
        "args": [
-        0.0009,
+        0.8,
         {
          "fn": "mul",
          "args": [
@@ -317,7 +317,7 @@
            "fn": "div",
            "args": [
             1240,
-            193
+            2100
            ]
           },
           1.602e-19
@@ -325,7 +325,7 @@
         }
        ]
       },
-      100000000000000.0
+      1e+18
      ]
     },
     "prob": false,
@@ -335,20 +335,14 @@
       "from": {
        "fn": "div",
        "args": [
+        0.8,
         {
          "fn": "div",
          "args": [
-          0.0009,
-          {
-           "fn": "div",
-           "args": [
-            1240,
-            193
-           ]
-          }
+          1240,
+          2100
          ]
-        },
-        100000000000000.0
+        }
        ]
       },
       "why": "Change electron volts to joules first."
@@ -367,7 +361,7 @@
    "q": "What is the power during a pulse, in kW?",
    "stimulus": "atoms-lasers-s2",
    "why": {
-    "correct": "$P = \\frac{9.0 \\times 10^{-4}\\ \\text{J}}{15 \\times 10^{-9}\\ \\text{s}} = 6.0 \\times 10^{4}$ W, or 60 kW, for a few billionths of a second."
+    "correct": "$P = \\frac{0.80\\ \\text{J}}{350 \\times 10^{-6}\\ \\text{s}} = 2.3 \\times 10^{3}$ W, or 2.3 kW, for a third of a millisecond."
    },
    "numeric": {
     "from": {
@@ -376,8 +370,8 @@
       {
        "fn": "div",
        "args": [
-        0.0009,
-        1.5e-08
+        0.8,
+        0.00035
        ]
       },
       1000
@@ -385,7 +379,7 @@
     },
     "prob": false,
     "unit": "kW",
-    "rel": 0.02,
+    "rel": 0.03,
     "askUnit": false,
     "mistakes": [
      {
@@ -395,14 +389,14 @@
         {
          "fn": "mul",
          "args": [
-          0.0009,
-          500
+          0.8,
+          15
          ]
         },
         1000
        ]
       },
-      "why": "That is the average power over a whole second, 0.45 W."
+      "why": "That is the average power over a whole second, 12 W."
      }
     ]
    }
@@ -415,33 +409,39 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "The surgeon has to remove 45 μm of the cornea at one spot. How many pulses must hit that spot?",
+   "q": "For how many seconds must the laser run to break up this stone?",
    "stimulus": "atoms-lasers-s2",
    "why": {
-    "correct": "$\\frac{45\\ \\text{μm}}{0.25\\ \\text{μm}} = 180$ pulses."
+    "correct": "$\\frac{2400\\ \\text{J}}{0.80\\ \\text{J}} = 3000$ pulses. At 15 each second that takes $\\frac{3000}{15} = 200$ s."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
-      45,
-      0.25
+      {
+       "fn": "div",
+       "args": [
+        2400,
+        0.8
+       ]
+      },
+      15
      ]
     },
     "prob": false,
-    "unit": "pulses",
+    "unit": "s",
     "rel": 0.02,
     "askUnit": false,
     "mistakes": [
      {
       "from": {
-       "fn": "mul",
+       "fn": "div",
        "args": [
-        45,
-        0.25
+        2400,
+        0.8
        ]
       },
-      "why": "Divide the total depth by the depth of one pulse."
+      "why": "That is the number of pulses. Divide by the pulses in each second."
      }
     ]
    }
