@@ -1,0 +1,699 @@
+{
+ "stimuli": {
+  "force-moving-charge-s1": {
+   "kind": "visual",
+   "title": "Four moving charges",
+   "text": "Each panel shows one charged particle, its velocity (blue) and a uniform magnetic field (brown). Panels 1, 3 and 4 have a positive charge. Panel 2 has a negative charge.",
+   "invented": true,
+   "figure": "force-moving-charge-cases"
+  },
+  "force-moving-charge-s2": {
+   "kind": "quantitative",
+   "title": "A velocity selector",
+   "text": "Ions enter a gap from the left. In the gap an electric field points down the page, and a magnetic field of 0.25 T points into the page. Ions that go straight leave through a small hole. The gravitational force is far too small to matter.",
+   "invented": true,
+   "table": {
+    "caption": "A velocity selector (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Electric field",
+      "5.0 × 10<sup>4</sup> N/C, down"
+     ],
+     [
+      "Magnetic field",
+      "0.25 T, into the page"
+     ],
+     [
+      "Charge of most ions",
+      "+<i>e</i>"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-force-moving-charge-1",
+   "unit": "magnetism",
+   "topic": "force-moving-charge",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A proton is held at rest between the poles of a strong magnet and let go. What does the magnetic field do to it?",
+   "options": [
+    "It pushes the proton toward the south pole",
+    "It pushes the proton toward the north pole",
+    "It pushes the proton at right angles to the field",
+    "Nothing, because it is not moving"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "No motion, no magnetic force.",
+    "options": [
+     "A magnetic field does not push along its own lines.",
+     "Poles attract other poles, not charges at rest.",
+     "That direction needs a velocity. At rest there is no force.",
+     "Right: the force is proportional to the speed, and the speed is zero."
+    ]
+   }
+  },
+  {
+   "id": "cph-force-moving-charge-2",
+   "unit": "magnetism",
+   "topic": "force-moving-charge",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which way is the charge in panel 1 pushed?",
+   "stimulus": "force-moving-charge-s1",
+   "options": [
+    "Toward the bottom of the page",
+    "Into the page, along the lines of the field",
+    "Toward the top of the page",
+    "To the right, along the velocity"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Right hand: thumb along <i>v</i>, fingers along <i>B</i>, palm toward <i>F</i>.",
+    "options": [
+     "That is the force on a negative charge, or what a left hand gives.",
+     "The force is always at right angles to the field.",
+     "Right: thumb to the right, fingers into the page, and the palm faces up.",
+     "The force is always at right angles to the velocity."
+    ]
+   }
+  },
+  {
+   "id": "cph-force-moving-charge-3",
+   "unit": "magnetism",
+   "topic": "force-moving-charge",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which way is the charge in panel 2 pushed?",
+   "stimulus": "force-moving-charge-s1",
+   "options": [
+    "Toward the top of the page",
+    "Out of the page",
+    "Toward the bottom of the page",
+    "To the left"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Use the hand as if the charge were positive, then reverse the answer.",
+    "options": [
+     "That is right for a positive charge. Turn it around for a negative one.",
+     "The force cannot lie along the line of the field.",
+     "Right: the hand gives up, and a negative charge is pushed the opposite way.",
+     "That would slow the charge down. A magnetic force never does that."
+    ]
+   }
+  },
+  {
+   "id": "cph-force-moving-charge-4",
+   "unit": "magnetism",
+   "topic": "force-moving-charge",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which way is the charge in panel 3 pushed?",
+   "stimulus": "force-moving-charge-s1",
+   "options": [
+    "To the left",
+    "To the right",
+    "Out of the page",
+    "Toward the top of the page"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Lay the thumb up the page and point the fingers toward your face. The palm then faces right.",
+    "options": [
+     "That would be right for a field into the page, or for a negative charge.",
+     "Right: thumb up, fingers toward you, and the palm faces right.",
+     "That is the direction of the field.",
+     "That is the direction of the velocity."
+    ]
+   }
+  },
+  {
+   "id": "cph-force-moving-charge-5",
+   "unit": "magnetism",
+   "topic": "force-moving-charge",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What happens to the charge in panel 4?",
+   "stimulus": "force-moving-charge-s1",
+   "options": [
+    "It speeds up along the field",
+    "It goes straight on at the same speed",
+    "It is pushed toward the top of the page",
+    "It slows down and stops"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Motion along the field lines gives no magnetic force.",
+    "options": [
+     "That is what an electric field would do.",
+     "Right: the angle between <i>v</i> and <i>B</i> is 0°, and sin 0° = 0.",
+     "For a force there must be a part of the velocity across the field.",
+     "No force acts on it, so its velocity stays the same."
+    ]
+   }
+  },
+  {
+   "id": "cph-force-moving-charge-6",
+   "unit": "magnetism",
+   "topic": "force-moving-charge",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What speed must an ion have to leave through the hole, in m/s?",
+   "stimulus": "force-moving-charge-s2",
+   "why": {
+    "correct": "For a positive ion the electric force is down and the magnetic force is up. They balance when $qE = qvB$, so $v = \\frac{E}{B} = \\frac{5.0 \\times 10^4\\ \\text{N/C}}{0.25\\ \\text{T}} = 2.0 \\times 10^5$ m/s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      50000.0,
+      0.25
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        50000.0,
+        0.25
+       ]
+      },
+      "why": "Set <i>qE</i> equal to <i>qvB</i> and solve for <i>v</i>: divide by <i>B</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-force-moving-charge-7",
+   "unit": "magnetism",
+   "topic": "force-moving-charge",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which way does a positive ion bend if it enters faster than that?",
+   "stimulus": "force-moving-charge-s2",
+   "options": [
+    "Up, because the magnetic force is now the larger one",
+    "Down, because the electric force is now the larger one",
+    "It goes straight, because both forces grow with the speed",
+    "Up, because the electric force falls as the speed grows"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Compare the two forces: one depends on speed and one does not.",
+    "options": [
+     "Right: <i>qvB</i> grows with speed and <i>qE</i> does not.",
+     "That happens to ions that are too slow.",
+     "The electric force does not depend on the speed.",
+     "The electric force stays at <i>qE</i>. The magnetic force is the one that changes."
+    ]
+   }
+  },
+  {
+   "id": "cph-force-moving-charge-8",
+   "unit": "magnetism",
+   "topic": "force-moving-charge",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "An ion with charge −<i>e</i> enters at exactly the selected speed. What does it do?",
+   "stimulus": "force-moving-charge-s2",
+   "options": [
+    "It bends up, toward the field’s source",
+    "It bends down, since the magnetic force reverses",
+    "It turns back the way it came",
+    "It goes straight through"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The charge cancels in <i>qE</i> = <i>qvB</i>, along with its sign.",
+    "options": [
+     "The electric force is up on it, but the magnetic force is now down and equal.",
+     "The electric force reverses as well.",
+     "Neither force has a part along its velocity.",
+     "Right: both forces turn around, and they still cancel."
+    ]
+   }
+  },
+  {
+   "id": "cph-force-moving-charge-9",
+   "unit": "magnetism",
+   "topic": "force-moving-charge",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What electric field would select ions of 3.0 × 10<sup>5</sup> m/s in the same magnetic field, in N/C?",
+   "stimulus": "force-moving-charge-s2",
+   "why": {
+    "correct": "$E = vB = (3.0 \\times 10^5\\ \\text{m/s})(0.25\\ \\text{T}) = 7.5 \\times 10^4$ N/C."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      300000.0,
+      0.25
+     ]
+    },
+    "prob": false,
+    "unit": "N/C",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        300000.0,
+        0.25
+       ]
+      },
+      "why": "From <i>qE</i> = <i>qvB</i>, the field is <i>v</i> times <i>B</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-force-moving-charge-10",
+   "unit": "magnetism",
+   "topic": "force-moving-charge",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A proton from the Sun moves at 4.0 × 10<sup>5</sup> m/s at right angles to a field of 45 μT. What magnetic force acts on it, in newtons? Use <i>e</i> = 1.60 × 10<sup>−19</sup> C.",
+   "why": {
+    "correct": "$F = qvB = (1.60 \\times 10^{-19}\\ \\text{C})(4.0 \\times 10^5\\ \\text{m/s})(45 \\times 10^{-6}\\ \\text{T}) = 2.9 \\times 10^{-18}$ N."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1.6e-19,
+        400000.0
+       ]
+      },
+      4.5e-05
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1.6e-19,
+          400000.0
+         ]
+        },
+        45
+       ]
+      },
+      "why": "The field is 45 <i>micro</i>tesla: 45 × 10<sup>−6</sup> T."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-force-moving-charge-11",
+   "unit": "magnetism",
+   "topic": "force-moving-charge",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In an MRI scanner with a field of 3.0 T, blood carries a sodium ion (charge +<i>e</i>) at 0.35 m/s, at 70° to the field. What magnetic force acts on the ion, in newtons? Use <i>e</i> = 1.60 × 10<sup>−19</sup> C.",
+   "why": {
+    "correct": "$F = qvB\\sin\\theta = (1.60 \\times 10^{-19}\\ \\text{C})(0.35\\ \\text{m/s})(3.0\\ \\text{T})(0.940) = 1.6 \\times 10^{-19}$ N."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1.6e-19,
+          0.35
+         ]
+        },
+        3.0
+       ]
+      },
+      {
+       "fn": "sin",
+       "args": [
+        70
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.03,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            1.6e-19,
+            0.35
+           ]
+          },
+          3.0
+         ]
+        },
+        {
+         "fn": "cos",
+         "args": [
+          70
+         ]
+        }
+       ]
+      },
+      "why": "The part of the velocity <i>across</i> the field counts. That is <i>v</i> sin θ."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-force-moving-charge-12",
+   "unit": "magnetism",
+   "topic": "force-moving-charge",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Protons cross a field at right angles at 2.0 × 10<sup>6</sup> m/s. Each feels a force of 6.4 × 10<sup>−14</sup> N. What is the field, in T? Use <i>e</i> = 1.60 × 10<sup>−19</sup> C.",
+   "why": {
+    "correct": "$B = \\frac{F}{qv} = \\frac{6.4 \\times 10^{-14}\\ \\text{N}}{(1.60 \\times 10^{-19}\\ \\text{C})(2.0 \\times 10^6\\ \\text{m/s})} = 0.20$ T."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      6.4e-14,
+      {
+       "fn": "mul",
+       "args": [
+        1.6e-19,
+        2000000.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "T",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1.6e-19,
+          2000000.0
+         ]
+        },
+        6.4e-14
+       ]
+      },
+      "why": "Solve <i>F</i> = <i>qvB</i> for <i>B</i>: the force goes on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-force-moving-charge-13",
+   "unit": "magnetism",
+   "topic": "force-moving-charge",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An electron (mass 9.11 × 10<sup>−31</sup> kg, charge 1.60 × 10<sup>−19</sup> C in size) moves at 2.0 × 10<sup>6</sup> m/s at right angles to a weak field of 0.50 mT. What is its acceleration, in m/s²?",
+   "why": {
+    "correct": "$a = \\frac{qvB}{m} = \\frac{(1.60 \\times 10^{-19}\\ \\text{C})(2.0 \\times 10^6\\ \\text{m/s})(5.0 \\times 10^{-4}\\ \\text{T})}{9.11 \\times 10^{-31}\\ \\text{kg}} = 1.8 \\times 10^{14}$ m/s². The force is tiny, but so is the mass."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1.6e-19,
+          2000000.0
+         ]
+        },
+        0.0005
+       ]
+      },
+      9.11e-31
+     ]
+    },
+    "prob": false,
+    "unit": "m/s²",
+    "askUnit": false,
+    "rel": 0.0279,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            1.6e-19,
+            2000000.0
+           ]
+          },
+          0.5
+         ]
+        },
+        9.11e-31
+       ]
+      },
+      "why": "0.50 mT is 5.0 × 10<sup>−4</sup> T."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-force-moving-charge-14",
+   "unit": "magnetism",
+   "topic": "force-moving-charge",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A magnetic force acts on an electron for a full minute. How has the electron’s kinetic energy changed because of it?",
+   "options": [
+    "It has grown, since a force has acted for a long time",
+    "Not at all, since the force is at right angles to the motion",
+    "It has dropped, since a field takes energy from moving charges",
+    "It has grown and then dropped back to its first value"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "<i>W</i> = <i>Fd</i> cos 90° = 0. A magnetic field steers. It does not speed up.",
+    "options": [
+     "A force does work just when it has a part along the motion.",
+     "Right: such a force does no work. It turns the velocity and leaves the speed alone.",
+     "That would need a force against the motion.",
+     "The speed does not change at any moment."
+    ]
+   }
+  },
+  {
+   "id": "cph-force-moving-charge-15",
+   "unit": "magnetism",
+   "topic": "force-moving-charge",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Near the equator the Earth’s field points north and is level. A proton from space comes straight down. Which way is it pushed?",
+   "options": [
+    "East",
+    "West",
+    "North",
+    "Up"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Try it with your hand. For this reason more positive cosmic particles reach the ground from the west than from the east.",
+    "options": [
+     "Right: thumb down, fingers north, and the palm faces east.",
+     "That is the push on a negative particle.",
+     "The force is never along the field.",
+     "The force is never along the line of motion."
+    ]
+   }
+  },
+  {
+   "id": "cph-force-moving-charge-16",
+   "unit": "magnetism",
+   "topic": "force-moving-charge",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Salty blood flows through a vessel that lies across a magnetic field. What happens to its Na<sup>+</sup> and Cl<sup>−</sup> ions?",
+   "options": [
+    "They are pushed toward opposite walls",
+    "They are pushed toward the same wall",
+    "They are pushed along the flow, and the blood speeds up",
+    "Na<sup>+</sup> is pushed and Cl<sup>−</sup> is not"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The charge that piles up on the two walls makes a small voltage. Some flow meters measure it.",
+    "options": [
+     "Right: same velocity and field, opposite charge.",
+     "The force reverses with the sign of the charge.",
+     "The force is at right angles to the flow.",
+     "Both are charged and both move."
+    ]
+   }
+  },
+  {
+   "id": "cph-force-moving-charge-17",
+   "unit": "magnetism",
+   "topic": "force-moving-charge",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which changes double the magnetic force on a charge that moves at 30° to a field? Select all that apply.",
+   "options": [
+    "Doubling its speed",
+    "Doubling the angle to 60°",
+    "Turning its velocity to 90° to the field",
+    "Doubling its mass"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Go through <i>F</i> = |<i>q</i>|<i>vB</i> sin θ one symbol at a time.",
+    "options": [
+     "Right: the force is proportional to <i>v</i>.",
+     "sin 60° is 0.87 and sin 30° is 0.50. That is 1.7 times, not twice.",
+     "Right: sin 90° is twice sin 30°.",
+     "The mass affects the acceleration, not the force."
+    ]
+   }
+  },
+  {
+   "id": "cph-force-moving-charge-18",
+   "unit": "magnetism",
+   "topic": "force-moving-charge",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 3,
+   "q": "A proton moves at 3.0 × 10<sup>5</sup> m/s in a field of 0.20 T and feels a force of 4.8 × 10<sup>−15</sup> N. Write the setup for the angle between its velocity and the field, in degrees (below 90°). Then give the number. Use <i>e</i> = 1.60 × 10<sup>−19</sup> C.",
+   "why": {
+    "correct": "$\\sin\\theta = \\frac{F}{qvB} = \\frac{4.8 \\times 10^{-15}\\ \\text{N}}{9.6 \\times 10^{-15}\\ \\text{N}} = 0.50$, so θ = 30°."
+   },
+   "setup": {
+    "answer": "asin(4.8e-15/(1.60e-19*3.0e5*0.20))",
+    "mistakes": [
+     {
+      "expr": "acos(4.8e-15/(1.60e-19*3.0e5*0.20))",
+      "why": "The force goes with the sine of the angle, not the cosine."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "asin",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         4.8e-15,
+         {
+          "fn": "mul",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             1.6e-19,
+             300000.0
+            ]
+           },
+           0.2
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "°",
+     "askUnit": false,
+     "rel": 0.02
+    }
+   }
+  }
+ ]
+}
