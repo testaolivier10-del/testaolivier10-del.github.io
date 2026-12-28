@@ -8,6 +8,7 @@ The status file for all three. A fresh session reads this, `CLAUDE.md`, `docs/co
 - Told and agreed: Part 1 and Part 2 inside each two semester course; the path setup asks which part a student is in; more than 3 tools per
   course from the start; new notes and questions, never copies of the AP® courses; the other college courses' prices ($29 a semester, $49 a
   year); kept out of the sitemap at first.
+- Tools: he said the tool standard had changed that day. The first plan (24 tools picked without evidence) was redone by the new picking rule: 19 kept.
 - Not asked yet: going live and Premium on sale. The outlines, names, colors and covers are Claude's and he has not seen them.
 
 ## Status
