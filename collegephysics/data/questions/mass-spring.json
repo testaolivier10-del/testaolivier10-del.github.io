@@ -1,0 +1,1093 @@
+{
+ "stimuli": {
+  "mass-spring-s1": {
+   "kind": "quantitative",
+   "title": "A feeder in the garden",
+   "text": "A bird feeder hangs from a spring. When a bird leaves, the feeder bobs up and down. Ignore the mass of the spring and use g = 9.80 m/s².",
+   "invented": true,
+   "table": {
+    "caption": "The feeder (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Mass of the full feeder",
+      "1.20 kg"
+     ],
+     [
+      "Stretch of the spring with the full feeder at rest",
+      "0.160 m"
+     ],
+     [
+      "Mass when half of the seed is gone",
+      "0.80 kg"
+     ]
+    ]
+   }
+  },
+  "mass-spring-s2": {
+   "kind": "quantitative",
+   "title": "A scale with no gravity",
+   "text": "In a laboratory in orbit, a sample is strapped to a tray on a spring. A timer measures the period <i>T</i>. The graph shows <i>T</i>² for known masses.",
+   "invented": true,
+   "table": {
+    "caption": "Test of the scale (invented data for practice)",
+    "cols": [
+     "Mass added (kg)",
+     "<i>T</i>² (s²)"
+    ],
+    "rows": [
+     [
+      "0",
+      "0.158"
+     ],
+     [
+      "0.50",
+      "0.257"
+     ],
+     [
+      "1.00",
+      "0.355"
+     ],
+     [
+      "1.50",
+      "0.454"
+     ],
+     [
+      "2.00",
+      "0.553"
+     ]
+    ]
+   },
+   "figure": "spring-period-squared"
+  },
+  "mass-spring-s3": {
+   "kind": "quantitative",
+   "title": "A cart on a spring",
+   "text": "A cart on a track with very little friction is tied to a spring. It is pulled 0.150 m from equilibrium and let go.",
+   "invented": true,
+   "table": {
+    "caption": "The cart (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Mass of the cart",
+      "0.500 kg"
+     ],
+     [
+      "Spring constant",
+      "80.0 N/m"
+     ],
+     [
+      "Amplitude",
+      "0.150 m"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-mass-spring-1",
+   "unit": "oscillations",
+   "topic": "mass-spring",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What sets the period of an object that oscillates on an ideal spring?",
+   "options": [
+    "Its mass, the spring constant and the amplitude",
+    "The spring constant and the value of g",
+    "Its mass and the spring constant",
+    "Its weight and the amplitude"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "$T = 2\\pi\\sqrt{\\frac{m}{k}}$: more inertia makes it slower, a stiffer spring makes it faster.",
+    "options": [
+     "The amplitude drops out: a longer path is covered at a higher speed.",
+     "Gravity shifts the equilibrium of a hanging spring. It does not change the period.",
+     "Right: T = 2π√(m/k), and nothing else enters.",
+     "Neither one enters. The mass does, and it is the same on the Moon."
+    ]
+   }
+  },
+  {
+   "id": "cph-mass-spring-2",
+   "unit": "oscillations",
+   "topic": "mass-spring",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the spring constant, in N/m?",
+   "stimulus": "mass-spring-s1",
+   "why": {
+    "correct": "At rest the spring force balances the weight: $k = \\frac{mg}{x} = \\frac{(1.20\\text{ kg})(9.80\\text{ m/s}^2)}{0.160\\text{ m}} = 73.5\\text{ N/m}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1.2,
+        9.8
+       ]
+      },
+      0.16
+     ]
+    },
+    "prob": false,
+    "unit": "N/m",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1.2,
+        0.16
+       ]
+      },
+      "why": "The spring balances the weight mg, not the mass."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            1.2
+           ]
+          },
+          9.8
+         ]
+        },
+        0.16
+       ]
+      },
+      "why": "You used energy as if the feeder had been dropped. At rest the forces balance."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-mass-spring-3",
+   "unit": "oscillations",
+   "topic": "mass-spring",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the period of the full feeder, in s?",
+   "stimulus": "mass-spring-s1",
+   "why": {
+    "correct": "$T = 2\\pi\\sqrt{\\frac{m}{k}} = 2\\pi\\sqrt{\\frac{1.20\\text{ kg}}{73.5\\text{ N/m}}} = 0.803\\text{ s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        3.141592653589793
+       ]
+      },
+      {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1.2,
+          73.5
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          3.141592653589793
+         ]
+        },
+        {
+         "fn": "sqrt",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            73.5,
+            1.2
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "The mass goes on top. A heavier object is slower."
+     },
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1.2,
+          73.5
+         ]
+        }
+       ]
+      },
+      "why": "The factor 2π is missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-mass-spring-4",
+   "unit": "oscillations",
+   "topic": "mass-spring",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the period when the feeder has a mass of 0.80 kg, in s?",
+   "stimulus": "mass-spring-s1",
+   "why": {
+    "correct": "The spring is the same, so $k = 73.5\\text{ N/m}$. $T = 2\\pi\\sqrt{\\frac{0.80\\text{ kg}}{73.5\\text{ N/m}}} = 0.656\\text{ s}$. You can also scale: $0.803\\text{ s} \\times \\sqrt{\\frac{0.80}{1.20}}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        3.141592653589793
+       ]
+      },
+      {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          0.8,
+          73.5
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.803,
+          0.8
+         ]
+        },
+        1.2
+       ]
+      },
+      "why": "The period goes as the square root of the mass, not as the mass."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-mass-spring-5",
+   "unit": "oscillations",
+   "topic": "mass-spring",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A gust sets the full feeder bobbing with three times its usual amplitude. What changes, as long as the spring still obeys Hooke's law?",
+   "stimulus": "mass-spring-s1",
+   "options": [
+    "The period is three times as long",
+    "The top speed is three times as large",
+    "The energy is three times as large",
+    "The equilibrium position is lower"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Amplitude changes speed and energy, but not timing.",
+    "options": [
+     "The feeder goes three times as far, but three times as fast.",
+     "Right: v<sub>max</sub> = Aω, and ω depends just on k and m.",
+     "Energy goes with the square of the amplitude, so it is nine times as large.",
+     "It is set by the weight and the spring, and neither has changed."
+    ]
+   }
+  },
+  {
+   "id": "cph-mass-spring-6",
+   "unit": "oscillations",
+   "topic": "mass-spring",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Use the slope of the line to find the spring constant, in N/m.",
+   "stimulus": "mass-spring-s2",
+   "why": {
+    "correct": "$T^2 = \\frac{4\\pi^2}{k}m$, so the slope is $\\frac{4\\pi^2}{k}$. The slope is $\\frac{0.553 - 0.158}{2.00} = 0.198\\text{ s}^2/\\text{kg}$, and $k = \\frac{4\\pi^2}{0.198} = 200\\text{ N/m}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        {
+         "fn": "pow",
+         "args": [
+          3.141592653589793,
+          2
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          0.553,
+          0.158
+         ]
+        },
+        2.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "N/m",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            0.553,
+            0.158
+           ]
+          },
+          2.0
+         ]
+        }
+       ]
+      },
+      "why": "The slope holds the factor 4π². Do not drop it."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            4,
+            {
+             "fn": "pow",
+             "args": [
+              3.141592653589793,
+              2
+             ]
+            }
+           ]
+          },
+          2.0
+         ]
+        },
+        0.553
+       ]
+      },
+      "why": "That uses a single point. The line does not start at zero, so take the slope between two points."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-mass-spring-7",
+   "unit": "oscillations",
+   "topic": "mass-spring",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the line not pass through zero at zero added mass?",
+   "stimulus": "mass-spring-s2",
+   "options": [
+    "The timer starts a little late in each run",
+    "The spring pulls even when it is not stretched",
+    "There is still some gravity in the laboratory",
+    "The tray has mass too and moves with the sample"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "$T^2 = \\frac{4\\pi^2}{k}(m + m_{tray})$. The intercept on the mass axis gives $m_{tray} = 0.80\\text{ kg}$.",
+    "options": [
+     "That would shift the periods, but it would not give a straight line that fits a mass.",
+     "A spring force at rest length is zero, and it would not add to the period.",
+     "The period of a mass on a spring does not depend on gravity.",
+     "Right: the total mass is the added mass plus that of the tray. The line reaches zero at −0.80 kg."
+    ]
+   }
+  },
+  {
+   "id": "cph-mass-spring-8",
+   "unit": "oscillations",
+   "topic": "mass-spring",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A rock sample gives a period of 0.650 s. What is its mass, in kg? The tray has a mass of 0.80 kg and k = 200 N/m.",
+   "stimulus": "mass-spring-s2",
+   "why": {
+    "correct": "The total mass is $\\frac{kT^2}{4\\pi^2} = \\frac{(200\\text{ N/m})(0.650\\text{ s})^2}{39.48} = 2.14\\text{ kg}$. Take off the tray: $2.14\\text{ kg} - 0.80\\text{ kg} = 1.34\\text{ kg}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          200,
+          {
+           "fn": "pow",
+           "args": [
+            0.65,
+            2
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          4,
+          {
+           "fn": "pow",
+           "args": [
+            3.141592653589793,
+            2
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      0.8
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "rel": 0.03,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          200,
+          {
+           "fn": "pow",
+           "args": [
+            0.65,
+            2
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          4,
+          {
+           "fn": "pow",
+           "args": [
+            3.141592653589793,
+            2
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is the total mass. The tray is 0.80 kg of it."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          200,
+          0.65
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          4,
+          {
+           "fn": "pow",
+           "args": [
+            3.141592653589793,
+            2
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Square the period first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-mass-spring-9",
+   "unit": "oscillations",
+   "topic": "mass-spring",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the total mechanical energy of the cart and spring, in J?",
+   "stimulus": "mass-spring-s3",
+   "why": {
+    "correct": "At the turning point all of the energy is in the spring: $E = \\frac{1}{2}kA^2 = \\frac{1}{2}(80.0\\text{ N/m})(0.150\\text{ m})^2 = 0.900\\text{ J}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.5,
+        80
+       ]
+      },
+      {
+       "fn": "pow",
+       "args": [
+        0.15,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "J",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        80,
+        {
+         "fn": "pow",
+         "args": [
+          0.15,
+          2
+         ]
+        }
+       ]
+      },
+      "why": "The factor ½ is missing."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        80,
+        0.15
+       ]
+      },
+      "why": "That is the force at the turning point, in newtons."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-mass-spring-10",
+   "unit": "oscillations",
+   "topic": "mass-spring",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "How fast is the cart when it is 0.090 m from equilibrium, in m/s?",
+   "stimulus": "mass-spring-s3",
+   "why": {
+    "correct": "Energy: $\\frac{1}{2}mv^2 = \\frac{1}{2}k(A^2 - x^2)$. $v = \\sqrt{\\frac{80.0\\text{ N/m}}{0.500\\text{ kg}}\\left[(0.150\\text{ m})^2 - (0.090\\text{ m})^2\\right]} = 1.52\\text{ m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          80,
+          {
+           "fn": "sub",
+           "args": [
+            {
+             "fn": "pow",
+             "args": [
+              0.15,
+              2
+             ]
+            },
+            {
+             "fn": "pow",
+             "args": [
+              0.09,
+              2
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        0.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            80,
+            {
+             "fn": "pow",
+             "args": [
+              0.15,
+              2
+             ]
+            }
+           ]
+          },
+          0.5
+         ]
+        }
+       ]
+      },
+      "why": "That is the speed at equilibrium. At 0.090 m, some energy is in the spring."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "sqrt",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            80,
+            0.5
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "sub",
+         "args": [
+          0.15,
+          0.09
+         ]
+        }
+       ]
+      },
+      "why": "Subtract the squares of the distances, not the distances."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-mass-spring-11",
+   "unit": "oscillations",
+   "topic": "mass-spring",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "When the cart is halfway out, at 0.075 m, what share of the energy is kinetic?",
+   "stimulus": "mass-spring-s3",
+   "options": [
+    "75%",
+    "50%",
+    "25%",
+    "0%"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "$\\frac{U}{E} = \\frac{x^2}{A^2} = \\frac{1}{4}$.",
+    "options": [
+     "Right: the spring holds (½)² = 25% of the energy, and the rest is kinetic.",
+     "Spring energy goes with x², so half the distance does not mean half the energy.",
+     "That is the share stored in the spring.",
+     "The kinetic energy is zero at the turning point, not on the way there."
+    ]
+   }
+  },
+  {
+   "id": "cph-mass-spring-12",
+   "unit": "oscillations",
+   "topic": "mass-spring",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "An ambulance cot rests on four identical springs side by side, each with k = 9000 N/m. Cot and patient have a mass of 130 kg. Write the setup for the frequency at which they bob. Then give the number in Hz.",
+   "why": {
+    "correct": "Four springs side by side act like one with $k = 4(9000\\text{ N/m}) = 36{,}000\\text{ N/m}$. $f = \\frac{1}{2\\pi}\\sqrt{\\frac{k}{m}} = \\frac{1}{2\\pi}\\sqrt{\\frac{36{,}000\\text{ N/m}}{130\\text{ kg}}} = 2.65\\text{ Hz}$."
+   },
+   "setup": {
+    "answer": "sqrt(4*9000/130)/(2*pi)",
+    "mistakes": [
+     {
+      "expr": "sqrt(9000/130)/(2*pi)",
+      "why": "That uses one spring. Four springs share the load, so their constants add."
+     },
+     {
+      "expr": "sqrt(4*9000/130)",
+      "why": "That is the angular frequency. Divide by 2π."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "sqrt",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             4,
+             9000
+            ]
+           },
+           130
+          ]
+         }
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         2,
+         3.141592653589793
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "Hz",
+     "rel": 0.0213,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-mass-spring-13",
+   "unit": "oscillations",
+   "topic": "mass-spring",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "A block on a spring has a period of 0.60 s. What period do you get with four times the mass on the same spring?",
+   "options": [
+    "0.30 s",
+    "1.2 s",
+    "2.4 s",
+    "0.60 s"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The period goes as the square root of the mass, and √4 = 2.",
+    "options": [
+     "A larger mass is harder to speed up, so the motion is slower.",
+     "Right: √4 = 2, so the period doubles.",
+     "The period goes as the square root of the mass.",
+     "The mass does matter for a spring."
+    ]
+   }
+  },
+  {
+   "id": "cph-mass-spring-14",
+   "unit": "oscillations",
+   "topic": "mass-spring",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A mass hangs from a spring and oscillates up and down. Which statements are right? Select all that apply.",
+   "options": [
+    "Its period would be longer on the Moon",
+    "It oscillates around the point where it would hang at rest",
+    "The spring has its natural length at the center of the motion",
+    "The net force is zero at the lowest point"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Measured from the hanging position, the net force is again $-kx$. Gravity just moves the center.",
+    "options": [
+     "Not right: weaker gravity stretches the spring less, but the period depends just on m and k.",
+     "Right: there the spring force and the weight cancel.",
+     "Not right: at the center it is stretched by mg/k.",
+     "Not right: there the net force points up and is at its largest."
+    ]
+   }
+  },
+  {
+   "id": "cph-mass-spring-15",
+   "unit": "oscillations",
+   "topic": "mass-spring",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A camera of mass 0.40 kg must bob at 1.5 Hz on its spring mount. By how much does the spring stretch when the camera hangs at rest, in cm? Use g = 9.80 m/s².",
+   "why": {
+    "correct": "$\\frac{k}{m} = (2\\pi f)^2 = (9.42\\text{ rad/s})^2 = 88.8\\text{ s}^{-2}$. At rest $x = \\frac{mg}{k} = \\frac{9.80\\text{ m/s}^2}{88.8\\text{ s}^{-2}} = 0.110\\text{ m} = 11.0\\text{ cm}$. The mass cancels."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        100,
+        9.8
+       ]
+      },
+      {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            3.141592653589793
+           ]
+          },
+          1.5
+         ]
+        },
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          100,
+          9.8
+         ]
+        },
+        {
+         "fn": "pow",
+         "args": [
+          1.5,
+          2
+         ]
+        }
+       ]
+      },
+      "why": "Use the angular frequency 2πf in place of f."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        9.8,
+        {
+         "fn": "pow",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              2,
+              3.141592653589793
+             ]
+            },
+            1.5
+           ]
+          },
+          2
+         ]
+        }
+       ]
+      },
+      "why": "That is in meters. Multiply by 100."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-mass-spring-16",
+   "unit": "oscillations",
+   "topic": "mass-spring",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A spring is cut in half, and the same block is hung from one of the halves. How does the block oscillate now?",
+   "options": [
+    "More slowly, since there is less spring",
+    "Just as before, since the steel is the same",
+    "Faster, since the half spring is stiffer",
+    "Faster, since the half spring is lighter"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "For a given force, each coil stretches by the same amount. Half the coils give half the stretch, so k doubles.",
+    "options": [
+     "Half a spring is stiffer. The same force stretches half as many coils.",
+     "The stiffness depends on the length of the spring too.",
+     "Right: k doubles, so the period falls by a factor of √2.",
+     "The mass of the spring is ignored here. It is k that changes."
+    ]
+   }
+  },
+  {
+   "id": "cph-mass-spring-17",
+   "unit": "oscillations",
+   "topic": "mass-spring",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two blocks of equal mass sit on two springs. Spring X has nine times the spring constant of spring Y. Both have the same amplitude. How do their largest speeds compare?",
+   "options": [
+    "They are equal",
+    "X is nine times as fast",
+    "Y is three times as fast",
+    "X is three times as fast"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "$v_{max} = A\\omega = A\\sqrt{\\frac{k}{m}}$.",
+    "options": [
+     "Equal amplitudes do not give equal speeds. The stiffer spring moves its block faster.",
+     "The speed goes as the square root of k.",
+     "A softer spring gives smaller forces and a slower motion.",
+     "Right: v<sub>max</sub> = A√(k/m), and √9 = 3."
+    ]
+   }
+  }
+ ]
+}
