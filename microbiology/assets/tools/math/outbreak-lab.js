@@ -22,7 +22,7 @@
     { id: 'flu', n: 'Seasonal flu', v: 1.3, range: 'about 1.2 to 1.4', what: 'middle half of the published estimates for seasonal flu; the median is 1.28. These were made where some people were already immune', src: 'Biggerstaff and others, 2014', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4169819/' },
     { id: 'cov', n: 'COVID-19, early 2020', v: 2.8, range: '1.4 to 6.5', what: 'twelve early estimates, mostly from China; the median is 2.79. Later variants spread more easily', src: 'Liu and others, 2020', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7074654/' },
     { id: 'pox', n: 'Smallpox', v: 5, range: '3.5 to 6', what: 'populations before 1900 and European outbreaks of the 1900s; gone since 1980', src: 'Gani and Leach, 2001', url: 'https://pubmed.ncbi.nlm.nih.gov/11742399/' },
-    { id: 'mea', n: 'Measles', v: 15, range: '12 to 18', what: 'the usual teaching range; a review of studies found under 4 to over 200 in different places', src: 'Guerra and others, 2017', url: 'https://pubmed.ncbi.nlm.nih.gov/28757186/' }];
+    { id: 'mea', n: 'Measles', v: 15, range: '12 to 18', what: 'the range usually taught, but it comes from the United States in 1912 to 1928 and England and Wales in 1944 to 1979. A review of 18 studies, 58 estimates in all, put workable values at 3.7 to 203 and concluded that measles varies more than 12 to 18', src: 'Guerra and others, 2017', url: 'https://pubmed.ncbi.nlm.nih.gov/28757186/' }];
   var R0S = [0.5, 0.8, 1, 1.3, 1.5, 2, 2.5, 2.8, 3, 4, 5, 6, 8, 10, 12, 15, 18], EFF = [100, 95, 80, 50], ISO = [0, 0.25, 0.5, 0.75];
 
   /* ---------------------------------------------------- the town */
