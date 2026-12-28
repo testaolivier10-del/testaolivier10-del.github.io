@@ -37,3 +37,9 @@
 - `breeders-equation`: the finch values come from a university teaching text, not from the papers. Check them against Boag and Grant.
 - `correlated-traits-qtl`: check the unit of the monkeyflower visits (per 1,000 flowers per hour) in Table 1 of Bradshaw and Schemske 2003.
 - `polygenic-variation` and `correlated-traits-qtl`: read the paragraphs on human height for tone.
+
+## Evolution: coevolution, macroevolution, human-evolution (2026-12-28)
+- `evolution-virulence`: the rabbit and myxoma case is left out, because a safety check stopped the look-up of its data. Keep it out, or add it by hand?
+- `human-variation` and `recent-human-evolution`: read both for tone (race as a social category, polygenic scores, skin color).
+- `recent-human-evolution`: TYK2 frequencies come from the 2024 preprint. Check them against Akbari and others, Nature 2026.
+- `archaic-admixture`: check the 2026 claims (unknown African group) again before each school year. This field moves fast.
