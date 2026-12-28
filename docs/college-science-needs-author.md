@@ -26,19 +26,23 @@
   die of cancer" and the 4 Gy half-lethal dose against ACS and CDC pages, which the reviewer could not open.
 - Both chapters: no originality search was done in the review (search budget used up). Written problems first.
 
-## Evolution: sex-sexual-selection, social-life-history, speciation (2026-12-28)
-- `competition-for-mates`: ape testes and body mass (Harcourt et al. 1981) were typed from memory. Check them against the paper.
-- `game-theory-ess`: the order of lizard colors by year (Sinervo and Lively 1996) was typed from memory. Check it.
-- `sexual-selection-theory`: read the lines about people for tone.
+## Evolution: sex-sexual-selection, social-life-history, speciation (reviewed 2026-12-28)
+- `competition-for-mates` (ape testes) and `game-theory-ess` (lizard colors): the numbers and years could not be checked, so both tables are now marked
+  invented and keep only the published pattern. With the papers in hand (Harcourt 1981, Sinervo and Lively 1996), real values could go back in.
+- Keys that rest on published numbers the reviewer could not open: `reproductive-isolation-s1`, `life-history-tradeoffs-s1`, `cooperation-reciprocity-s1`,
+  `hybrid-zones-s2`, `genetics-speciation-s2`. Check them against the papers.
+- No originality search was made for these three chapters by the reviewer (the shared search limit ran out). Do it before launch, written problems first.
 
 ## General Chemistry: solutions, kinetics, equilibrium (2026-12-28)
 - Values typed from memory are listed under "Sources" in the three self reports. Check first: lattice energies in `dissolving-energy`, the Fe(II)
   rate law in `rate-laws-initial-rates`, and the hot gas constants in `equilibrium-constant` and `reaction-quotient`.
 
 ## Evolution: drift-gene-flow, quantitative-traits, molecular-evolution (2026-12-28)
-- `breeders-equation`: the finch values come from a university teaching text, not from the papers. Check them against Boag and Grant.
-- `correlated-traits-qtl`: check the unit of the monkeyflower visits (per 1,000 flowers per hour) in Table 1 of Bradshaw and Schemske 2003.
-- `polygenic-variation` and `correlated-traits-qtl`: read the paragraphs on human height for tone.
+- Reviewed 2026-12-28. The monkeyflower unit and the malaria citation are right, and the lines on height were read for tone.
+- `breeders-equation`: the finch values (9.31, 9.84, 9.70 mm) are from a teaching text. Boag and Grant 1981 could not be opened; other summaries give 9.42 and 9.96, or 9.2 and 9.9. Check the paper.
+- `heritability`: Smith and Dhondt 1980 is confirmed as a citation only. Read the paper for the result and the trait (bills).
+- `bottlenecks-founders`: 38% hatching in 1990 is from the 1998 news release; a class page says 53%. Check Westemeier 1998.
+- All three chapters: no originality search was made in the review, because the web search limit ran out.
 
 ## Evolution: coevolution, macroevolution, human-evolution (2026-12-28)
 - `evolution-virulence`: the rabbit and myxoma case is left out, because a safety check stopped the look-up of its data. Keep it out, or add it by hand?
