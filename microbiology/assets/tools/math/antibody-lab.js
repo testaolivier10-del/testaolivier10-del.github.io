@@ -20,7 +20,7 @@
      dMem/dt= cM * (Bn + Bm) - dMem*Mem
      dGm/dt = sM*Pm - ln2/5 * Gm        dGg/dt = sG*(Pg + L) - ln2/21 * Gg
 
-   gate_n ramps 4 days after an exposure and gate_m 1 day after it: a naive cell has to be found, helped and
+   gate_n ramps 4 days after an exposure and gate_m 1.5 days after it: a naive cell has to be found, helped and
    switched on, a memory cell is already waiting. Each exposure seeds Bm with match x Mem, so a strain that
    shares only some of its epitopes gets only some of the memory.
 
@@ -29,11 +29,11 @@
      IgG is detectable 7 to 10 days in and peaks about two weeks in           CDC, Manual for the Surveillance of
                                                                              Vaccine-Preventable Diseases, ch. 7
      a repeat exposure gives a fourfold rise in IgG by day 7 (an anamnestic
-     response), and IgG can start rising 6 days after the exposure           Kabuga and others, Vaccines 2026;13(1):4;
+     response), and IgG can start rising 6 days after the exposure           Kabuga and others, Vaccines 2025;13(1):4;
                                                                              CDC ch. 7
      the second peak is 10 to 100 times the first                            the course notes, Memory and the
                                                                              secondary response
-     serum half-life: IgM about 5 days, IgG about 21 days                     Baldwin and Ochando 2019 (PMC6591018);
+     serum half-life: IgM about 5 days, IgG about 21 days                     Baldwin, Valujskikh and Fairchild 2019 (PMC6591018);
                                                                              Bohlaender and others 2026 (PMC13614601)
      the plateau that is left decays over years (tetanus 11 years)           Amanna, Carlson and Slifka, N Engl J Med
                                                                              2007;357:1903
@@ -51,7 +51,7 @@
   var P = {
     gA: 2.0, Amax: 1e6, kA: 0.5, kN: 0.25,              // antigen: grows in an infection, cleared by antibody that binds it
     rB: LN2 / 0.5, dB: 0.40, Bn0: 200, W: 6,            // one division every 12 hours, for a burst of W days; 200 cells fit at the start
-    Ln: 4, Lm: 1.5, Ls: 3.5, ramp: 0.6,                 // days before naive and memory cells get going, and before class switching
+    Ln: 4, Lm: 1.5, Ls: 3.5, ramp: 0.6,                 // days before naive (4) and memory (1.5) cells get going, and before class switching
     cP: 0.55, dP: 1.0,                                  // short-lived plasma cells
     cL: 0.0017, dL: LN2 / (11 * 365),                   // long-lived plasma cells: an 11 year plateau
     cM: 0.05, dMem: LN2 / (30 * 365),
@@ -114,7 +114,7 @@
     var A = y[0], Bn = y[1], Bm = y[2], Pm = y[3], Pg = y[4], L = y[5], Mem = y[6], Gm = y[7], Gg = y[8], Gp = y[9] || 0;
     var last = null, j;
     for(j = 0; j < ex.length; j++) if(t >= ex[j].t - 1e-9) last = ex[j];
-    // an: a naive cell is switched on 4 days after the exposure, am: a memory cell after 1 day; each then divides
+    // an: a naive cell is switched on 4 days after the exposure, am: a memory cell after 1.5 days; each then divides
     // for a burst of W days (dn, dm) and keeps making plasma cells after it. sw: the clone has switched class.
     var an = 0, am = 0, dn = 0, dm = 0, sw = 0, grow = 0, mt = 1;
     if(last){
@@ -209,7 +209,7 @@
     var g1 = kind === 'first' ? 10 * Math.pow(2, r.int(0, 2)) : kind === 'repeat' ? 10 * Math.pow(2, r.int(4, 6)) : kind === 'old' ? 10 * Math.pow(2, r.int(1, 3)) : 0;
     var g2 = kind === 'first' ? g1 * Math.pow(2, r.int(3, 5)) : kind === 'repeat' ? g1 * Math.pow(2, r.int(2, 4)) : g1;
     if(kind === 'none'){ g1 = 0; g2 = 0; }
-    q.bug = bug.n; q.kind = kind; q.igm = m; q.g1 = g1; q.g2 = g2; q.gap = r.pick([10, 12, 14, 16, 21]);
+    q.bug = bug.n; q.kind = kind; q.igm = m; q.g1 = g1; q.g2 = g2; q.gap = r.pick([14, 16, 18, 21, 28]);                  // CDC ch. 7: the second serum at least two weeks after the first
     q.text = who + ' with ' + bug.w + ' has two blood samples taken ' + q.gap + ' days apart and tested for ' + bug.n + '. ' +
       'IgM: ' + (m > 0 ? tt(m) + ' in both samples' : 'none found in either sample') + '. IgG: ' +
       (g1 === 0 && g2 === 0 ? 'none found in either sample' : tt(g1) + ', then ' + tt(g2)) + '. What does this say?';
@@ -269,7 +269,7 @@
     var q = base('fourfold', 'immune-memory', '4', 'apply'), bug = r.pick(BUGS);
     var a = 10 * Math.pow(2, r.int(0, 5)), steps = r.pick([0, 1, 2, 3, 4, 5]), b = a * Math.pow(2, steps);
     q.bug = bug.n; q.a = a; q.b = b; q.key = b / a; q.steps = steps; q.unit = 'times';
-    q.gap = r.pick([10, 14, 17, 21]);
+    q.gap = r.pick([14, 17, 21, 28]);                      // the paired samples are at least two weeks apart
     q.text = 'Two blood samples taken ' + q.gap + ' days apart, tested for ' + bug.n + ' IgG. The first gives a titer of ' +
       tt(a) + ', the second ' + tt(b) + '. How many times higher is the second?';
     q.todo = 'Type how many times higher the second titer is.';

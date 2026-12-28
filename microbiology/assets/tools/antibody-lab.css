@@ -89,6 +89,9 @@
 .ab-act .tk2-btn{align-self:stretch;} .ab-tally{margin:0;font:700 13.5px var(--font-ui);color:var(--muted);text-align:center;}
 .ab-ref p{margin:8px 0 10px;} .ab-ref h3{margin:16px 0 8px;} .ab-ref sup{line-height:0;font-size:.7em;}
 @media (min-width:1000px){ .ls-root .ab-scene{min-height:440px;} }
+/* a phone on its side: fitHeight() shortens the picture so that all of it is on the screen, so the 300 px floor
+   (and the 440 px one on a wide short window) has to give way, or the day knob lands below the fold */
+@media (max-height:620px) and (orientation:landscape){ .ls-root .ab-scene,.ab-scene{min-height:0;} }
 .ab-scene.is-narrow{border-radius:14px;}
 .is-narrow .ab-tk,.is-narrow .ab-tt,.is-narrow .ab-en{font-size:12.5px;}
 .is-narrow .ab-read{min-width:0;width:146px;padding:7px 7px;font-size:12.5px;} .is-narrow .ab-read b{font-size:17px;}

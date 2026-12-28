@@ -15,6 +15,19 @@
   function ease(t){ t = clamp(t, 0, 1); return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
   function el(tag, cls, html){ var e = document.createElement(tag); if(cls) e.className = cls; if(html != null) e.innerHTML = html; return e; }
   function frac(x){ return x - Math.floor(x); }
+  /* The shared reader takes a power of ten. A clone is a power of two, and this tool says so on the box, so
+     "2^18" and "500 x 2^18" are worked out here before the number is read. Base ten is left to the reader. */
+  function pow2(s){
+    var N = '(\\d[\\d,]*(?:\\.\\d+)?)', X2 = '\\s*(?:[x\\u00d7*]|\\btimes\\b)\\s*', PW = N + '\\s*(?:\\^|\\*\\*)\\s*\\(?\\s*(-?\\d+)\\s*\\)?';
+    var t = String(s == null ? '' : s).replace(/[\u2212\u2013\u2014]/g, '-');
+    var m = new RegExp('^\\s*' + PW + X2 + N + '\\s*(.*)$', 'i').exec(t), mul, base, ex, rest;
+    if(m){ base = m[1]; ex = m[2]; mul = m[3]; rest = m[4]; }
+    else { m = new RegExp('^\\s*(?:' + N + X2 + ')?' + PW + '\\s*(.*)$', 'i').exec(t);
+      if(m){ mul = m[1]; base = m[2]; ex = m[3]; rest = m[4]; } }
+    if(!m || base === '10') return s;
+    var v = (mul ? parseFloat(mul.replace(/,/g, '')) : 1) * Math.pow(parseFloat(base.replace(/,/g, '')), +ex);
+    return isFinite(v) ? v + (rest ? ' ' + rest : '') : s;
+  }
   function rnd(i, s){ return frac(Math.sin(i * 127.1 + s * 311.7) * 43758.5453); }
   function d0(t){ return String(Math.round(t)); }
   var NS = 320;                                  // samples along the drawn curves
@@ -333,7 +346,7 @@
     function aria(){
       var t, k = qKind();
       if(S.q && /^firstrepeat|^howlong|^fourfold/.test(k)) t = 'Rows of tubes from a dilution series, with the last tube that still shows antibody marked.';
-      else if(S.q && /^class/.test(k)) t = 'The five classes of antibody drawn and labelled.';
+      else if(S.q && /^class/.test(k)) t = 'The five classes of antibody drawn and labeled.';
       else if(S.q && /^clone/.test(k)) t = 'A few B cells that fit the antigen, dividing round by round into a clone.';
       else if(S.q && /^newstrain:epitope/.test(k)) t = 'A microbe surface with its patches, and the ones a new strain still carries.';
       else if(S.q && /^newstrain|^vaccine/.test(k)) t = 'Three antibody curves on one pair of axes: a first meeting, a half-matching strain and a full repeat.';
@@ -472,8 +485,9 @@
     function refLater(){ clearTimeout(refT); refT = setTimeout(refHtml, 150); }
     function refHtml(){
       ref.innerHTML = (S.q ? '' : '<p><button type="button" class="tk2-link" data-how>Show me how</button></p>') +
-        '<h3 class="ls-title-l">What the picture shows</h3><p>On the left, one lymph node cut open. Grey cells are B cells that do not fit this antigen, green ones are the cell that does and its clone, orange ones are plasma cells pouring out antibody, teal ones are memory cells. Violet diamonds are the antigen. On the right, the antibody titer in the blood on log paper, with IgM in blue and IgG in orange.</p>' +
+        '<h3 class="ls-title-l">What the picture shows</h3><p>On the left, one lymph node cut open. Gray cells are B cells that do not fit this antigen, green ones are the cell that does and its clone, orange ones are plasma cells pouring out antibody, teal ones are memory cells. Violet diamonds are the antigen. On the right, the antibody titer in the blood on log paper, with IgM in blue and IgG in orange.</p>' +
         '<p>A titer is the last tube of a two-fold dilution series that still shows antibody, so each line up the scale is twice as much, and a rise of four times is two lines. Below 1:10 nothing is found, and the curve stops there.</p>' +
+        '<p>The two curves are two separate tests, each against this one antigen, so they are read down their own ladder and not against each other. In the first week the IgM line sits above the IgG line: that means the IgM test still shows antibody in a tube where the IgG test does not, not that there is more IgM than IgG in the blood. Counting every antigen a person has ever met, IgG is about three quarters of the antibody in blood.</p>' +
         '<p>The node holds thirty cells whatever the real numbers are, and it shows one green cell as soon as a single cell has been selected, so a rare cell can be seen. The real counts are in the box beside the node and on the graph.</p>' +
         '<h3 class="ls-title-l">The two responses</h3>' +
         T.dataTable(['', 'First meeting', 'Second meeting'], [
@@ -482,18 +496,18 @@
           ['Class', 'IgM first, then IgG as the clone switches', 'IgG from the start: the memory cells have already switched'],
           ['Peak', 'the lower one', '10 to 100 times higher'],
           ['What is left after', 'memory cells, and a plateau of IgG', 'more memory cells, and a higher plateau']], 'The two responses') +
-        '<h3 class="ls-title-l">The model</h3><p>Nine compartments stepped every 0.02 days: the antigen, the responding cells that came from naive cells and from memory cells, the plasma cells making IgM and IgG, the long-lived plasma cells, the memory cells and the two antibody levels. A naive cell is switched on about 4 days after the antigen arrives and a memory cell after about 1, because nothing has to be found first; each then divides every 12 hours for about a week. IgM runs down with a half-life of 5 days and IgG with 21 days, and the plateau left behind falls with a half-life of 11 years.</p>' +
+        '<h3 class="ls-title-l">The model</h3><p>Nine compartments stepped every 0.02 days: the antigen, the responding cells that came from naive cells and from memory cells, the plasma cells making IgM and IgG, the long-lived plasma cells, the memory cells and the two antibody levels. A naive cell is switched on about 4 days after the antigen arrives and a memory cell after a day and a half, because nothing has to be found first; each then divides every 12 hours for about a week. IgM runs down with a half-life of 5 days and IgG with 21 days, and the plateau left behind falls with a half-life of 11 years.</p>' +
         '<p>A strain that shares only part of its patches calls up only that part of the memory, and the antibody already in the blood neutralizes it only in proportion to the match. Antibody that is already there also hides some of the antigen from naive cells, which is why a repeat makes little new IgM.</p>' +
         '<h3 class="ls-title-l">What is simplified</h3><p>One antigen, one lymph node and one titer for each class, with no T cells drawn and no affinity maturation: the antibody here gets more plentiful, not better. The antigen is one number for the whole body. Real people differ widely, and the day a person falls ill depends on far more than the antibody level. Nothing here is about one patient, one infection or one vaccine, and none of it is advice: what a person should be given, and when, is a question for a doctor.</p>' +
         '<h3 class="ls-title-l">Where the numbers come from</h3><ul class="ls-ul">' +
         '<li>IgM appears in the first days of a first infection, peaks in the first week and can still be found 6 to 8 weeks later; IgG is detectable 7 to 10 days in and peaks about two weeks in: CDC, Manual for the Surveillance of Vaccine-Preventable Diseases, chapter 7 (measles), 2024. The days there are counted from the rash, and here from the exposure, so the model runs a few days behind them.</li>' +
-        '<li>A repeat meeting gives a fourfold rise in IgG within the first week (the definition of an anamnestic response), and in a person who is already immune IgG can start rising 6 days after the exposure: Kabuga and others, Vaccines 2026;13(1):4 (tetanus booster, Kenya); CDC, chapter 7.</li>' +
+        '<li>A repeat meeting gives a fourfold rise in IgG within the first week (the definition of an anamnestic response), and in a person who is already immune IgG can start rising 6 days after the exposure: Kabuga and others, Vaccines 2025;13(1):4 (tetanus booster, Kenya); CDC, chapter 7.</li>' +
         '<li>A fourfold rise between paired samples is the line laboratories use for a real rise: CDC, Serologic tests for dengue virus, and the arboviral case definition.</li>' +
         '<li>The second peak is 10 to 100 times the first, and the second response starts in 1 to 3 days against a week or more: the course notes, Memory and the secondary response.</li>' +
-        '<li>Serum half-lives: IgG1, IgG2 and IgG4 about 21 to 22 days and IgG3 about 7; IgM and IgA about 5 to 7 days. Bohlaender and others, 2026 (PMC13614601); Baldwin and Ochando, 2019 (PMC6591018). The model uses 21 days for IgG and 5 for IgM.</li>' +
+        '<li>Serum half-lives: IgG1, IgG2 and IgG4 about 21 to 22 days and IgG3 about 7; IgM and IgA about 5 to 7 days. The IgG subclasses from Bohlaender and others, 2026 (PMC13614601), IgM and IgA from Baldwin, Valujskikh and Fairchild, 2019 (PMC6591018). The model uses 21 days for IgG and 5 for IgM.</li>' +
         '<li>The plateau that is left falls over years, and how fast depends on the antigen: measles and mumps antibody showed half-lives of more than 200 years, varicella about 50, diphtheria 19 and tetanus 11. Amanna, Carlson and Slifka, New England Journal of Medicine 2007;357:1903. The model uses 11 years, the fastest of those.</li>' +
         '<li>About 200 B cells in the body fit a brand new antigen, and a selected cell divides about every 12 hours: the course notes, Antigens and lymphocytes.</li>' +
-        '<li>Chosen for this tool, not measured: how many cells answer per unit of antigen, how much antibody one plasma cell makes, and the level of antigen that counts as an illness. They set the height of the picture, not its shape.</li></ul>';
+        '<li>Chosen for this tool, not measured: how many cells answer per unit of antigen, how much antibody one plasma cell makes, and the level of antigen that counts as an illness. They set the height of the picture, not its shape, and the amount one plasma cell makes is chosen for each class, so how far the IgM line sits above the IgG line in the first week is chosen too. Nothing a question asks is read off those three numbers.</li></ul>';
     }
     ref.addEventListener('click', function(e){ if(e.target.closest('[data-how]')){ s.close(); setTimeout(startTour, 280); } });
 
@@ -700,7 +714,7 @@
       }
       form.addEventListener('submit', function(e){
         e.preventDefault(); if(q.done || !inp) return;
-        var r = inp.value.trim() ? window.MbiGrade.readNumber(inp.value) : null; answer(r ? { v: r.value, unit: r.unit } : null);
+        var r = inp.value.trim() ? window.MbiGrade.readNumber(pow2(inp.value)) : null; answer(r ? { v: r.value, unit: r.unit } : null);
       });
       function keyText(){ return p.key >= 1000 ? X.com(p.key) : X.num(p.key, p.key < 1 ? 3 : p.key % 1 ? 1 : 0); }
       function finish(sh){

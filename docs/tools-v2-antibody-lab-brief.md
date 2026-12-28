@@ -143,3 +143,104 @@ a drawn picture, a question and either four answers or a box; and that a wrong a
 focus. It unlocks only its own throwaway copy of `premium.js`, never the repo's.
 
 Last run: no problems at any of the ten combinations.
+
+## Independent review, 2026-12-28: **PASS**
+
+Reviewed by someone who did not build it, against the full standard. Nothing blocks. Ten fixes were made by the
+reviewer in this tool's own files; the two findings that are not this tool's are reported at the end.
+
+**The model, recomputed from scratch.** The system was re-derived by hand from the equations in the model file's
+header and solved with a separate RK4 solver (Python, step 0.005 d, a quarter of the tool's). Every row of the table
+in section "The model" came back to the digit: IgM first found day 4.91, peak day 9.50 at 1:640, last found day
+44.7; IgG first found day 9.4, peak day 17.87 at 1:160; a second meeting on day 120 rises fourfold in 5.31 days and
+peaks 15.33 days later at 1:5120, 32 times the first, with IgM at 1:160 against 1:640; a half-matching strain peaks
+at 1:2560 and rises fourfold in 5.98 days; a strain that shares nothing gives a first response again and 2.9 days of
+illness. The IgM tail runs at a half-life of 5.00 days, the IgG tail at 21, and the plateau settles to 11.00 years,
+as the long-lived plasma cells do. The repo's own validator re-solves with `X.der`, so it is independent of the
+stepper but not of the equations; this check was independent of both.
+
+**The sources, opened.** CDC, Manual for the Surveillance of Vaccine-Preventable Diseases, chapter 7 (measles):
+IgM 1 to 4 days after rash onset, peaking in the first week, detectable 6 to 8 weeks; IgG detectable by 7 to 10 days
+and peaking about two weeks in; a fourfold rise between acute and convalescent sera, the second serum taken at least
+two weeks after the first. All of it as the tool states, and the tool is right to say its days run from the exposure.
+Amanna, Carlson and Slifka (NEJM 2007;357:1903) carries the plateau half-lives. PMC13614601 (Bohländer and others,
+PLoS One 2026) gives IgG1, IgG2 and IgG4 at 21 to 22 days and IgG3 at 7, and gives no IgM half-life; PMC6591018
+gives IgM and IgA at 5 to 7 days, so the two citations were split to the claim each one carries. That paper's
+authors are Baldwin, Valujskikh and Fairchild, not "Baldwin and Ochando": corrected. The Kabuga article could not be
+opened, and Vaccines volume 13 is 2025, not 2026, so the year was corrected; the claim it is cited for (a fourfold
+rise within the first week, IgG moving from day 6) is also carried by CDC chapter 7, which was verified.
+
+**The eight kinds, re-solved.** 400 seeds of each kind were generated and answered again with separate code: the
+ladder arithmetic, the clone arithmetic, the peaks and fourfold day read off a fresh run of the model, and an
+independent reading of the one-sample and two-sample serology against the keyed answer. 0 disagreements, exactly one
+correct option in every multiple choice, and no bad token in any problem. Distinct problems in 400 seeds:
+firstrepeat 389, vaccine 368, fourfold 363, clone 227, howlong 207, newstrain 175, class 57, readcurve 31. The
+brief's "at least 31" is right, and `readcurve` is the thin one.
+
+**The three things this review was asked to press.**
+1. *The IgM peak sits above the first IgG peak, beside "IgG is most of the antibody".* Both statements are true, of
+   different quantities: the curves are two class-specific tests against this one antigen, and the notes' three
+   quarters is total immunoglobulin across every antigen a person has met. The picture invited the wrong reading,
+   and nothing said otherwise. A paragraph was added to "?" saying the two curves are read down their own ladder and
+   not against each other, that IgM above IgG means the IgM test goes one tube further and not that there is more of
+   it, and what the three quarters actually counts.
+2. *Three constants are invented and named as such.* Naming them is honest, and no problem leans on them: the
+   illness threshold is used only by the drawn band and the validator, never by a key, and every keyed fold change
+   is a ratio in which the chosen secretion rates cancel. But the "?" line claimed they set "the height of the
+   picture, not its shape", while how far the IgM line sits above the IgG line in the first week is set by the two
+   chosen per-class secretion rates, and that is a shape claim. The line now says so, and says that nothing a
+   question asks is read off those three numbers.
+3. *The node's thirty cells.* Declared in "?", in the readout and in decision 2, with the real counts beside the
+   picture and on the graph. Nothing to change.
+
+**Vaccines.** No brand, no dose, no schedule, nothing anywhere saying what anyone should be given; "?" says once
+that this is a question for a doctor, and a test enforces all of it. Checked by hand as well as by the test: nothing
+to change.
+
+**Rule 10.** Parts (a) to (d) are all there, and (d)'s four claims hold: the lymph node is drawn beside the curve,
+IgM and IgG are drawn separately on a reported-titer ladder, both the day of the second meeting and how much of the
+strain still matches are chosen by the student, and three of the eight kinds put real patient titers on a drawn
+dilution series.
+
+**A student who reads almost nothing, on a phone.** Upright at 390x844 the whole tool is on one screen, nothing
+scrolls sideways, and the cue sits on the knob. On its side it was not: `.ab-scene{min-height:300px}` overrode
+`fitHeight()`'s 230 to 240 px, so the picture stayed 300 px tall and the day knob and the cue fell below the fold at
+667x375 and 800x360, clearing 844x390 (the only landscape size the sweep tries) by three pixels. A landscape media
+query was added, and the knob and the cue now sit above the fold at 667x375, 800x360, 844x390, 852x393 and 932x430.
+The readout and the cause line still need a scroll on a phone on its side; so do Plate Count Lab's and Growth Curve
+Lab's, which both passed, because about 218 px of frame chrome sits above a 360 to 430 px viewport. That is the
+frame's, not this tool's, and it is reported rather than blocked.
+
+Driven at 390x844, 844x390, 768x1024, 1024x768 and 1440x900, light and in real dark mode (`nremt_theme`): no console
+error anywhere, no sideways scroll, every tab opens and names what changed, the day knob reaches both ends with a
+readable titer and a cause line that agrees with the readout at each end, and all eight kinds open with a drawn
+picture and either four answers or a box, with nothing below the fold in Test yourself at any of the three sizes.
+
+**The ten fixes made by the reviewer** (all in this tool's own files):
+1. `.ab-scene` min-height gives way on a short landscape viewport, so the day knob and the cue are on the first
+   screen on a phone on its side.
+2. The "?" sheet says what the two curves are and are not, so IgM above IgG cannot be read as more IgM than IgG.
+3. The "?" line on the three chosen constants no longer claims they touch only the height.
+4. "Baldwin and Ochando" is now Baldwin, Valujskikh and Fairchild, and the two half-life sources are split to the
+   claims they carry.
+5. Vaccines 2026;13(1):4 is now 2025 (volume 13 is 2025), in the brief, the "?" sheet and the model header.
+6. Paired samples are now 14 to 28 days apart, never 10 or 12, because the tool cites CDC's "at least two weeks".
+7. The box takes a power of two. The message and the clone task both promise "a power of two or of ten is fine",
+   but the shared reader `MbiGrade.readNumber` knows only powers of ten, so "2^10" was refused. A small `pow2()` in
+   this tool works out `2^18`, `250 x 2^18` and `2^18 x 250` before the number is read; base ten is still the shared
+   reader's. The shared reader was not touched.
+8. The page's meta description is 137 characters, under the 160 `check-site.mjs` asks for.
+9. The model header said a memory cell starts 1 day after the exposure where `Lm` is 1.5; the "?" sheet said "about
+   1". Both now say a day and a half.
+10. The uncommitted American spellings another agent had left in the working tree ("Gray", "labeled") are right and
+    were kept.
+
+Checks after the fixes: all 11 tests in `scripts/test/microbiology-tool-antibody-lab.test.mjs` pass, the 400-seed
+re-solve still shows 0 disagreements and the same distinct counts, `node scripts/check-microbiology-content.mjs`
+reports 0 failing, and `node scripts/check-site.mjs` no longer reports anything for this tool.
+
+**Not this tool, for whoever owns them.** `node scripts/check-site.mjs` still fails on Plate Count Lab:
+`microbiology/assets/tools/math/plate-count-lab.js:259` has "labelled", and `microbiology/tools/plate-count-lab.html`
+has a 215-character meta description. And in this container the installed Playwright browser is build 1243 while the
+pinned package wants 1148, so `scripts/tools-v2/antibody-lab-sweep.mjs` cannot launch as written; the page was driven
+with the reviewer's own script and an explicit `executablePath`, over more sizes than the sweep tries.
