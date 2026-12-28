@@ -48,8 +48,8 @@
   },
   "functional-groups-s2": {
    "kind": "quantitative",
-   "title": "Making the smell of pineapple",
-   "text": "Ethyl butanoate smells of pineapple. It forms from an acid and an alcohol, with a little strong acid as a catalyst: CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>COOH + CH<sub>3</sub>CH<sub>2</sub>OH ⇌ CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>COOCH<sub>2</sub>CH<sub>3</sub> + H<sub>2</sub>O. The equilibrium constant is about 4.0, with water included in <i>Q</i>.",
+   "title": "Making the smell of raspberries",
+   "text": "Isobutyl formate is part of the smell of raspberries. It forms from an acid and an alcohol, with a little strong acid as a catalyst: HCOOH + (CH<sub>3</sub>)<sub>2</sub>CHCH<sub>2</sub>OH ⇌ HCOOCH<sub>2</sub>CH(CH<sub>3</sub>)<sub>2</sub> + H<sub>2</sub>O. Take 4.0 for the equilibrium constant, with water included in <i>Q</i>.",
    "invented": true,
    "table": {
     "caption": "One preparation (invented data for practice)",
@@ -59,16 +59,16 @@
     ],
     "rows": [
      [
-      "Butanoic acid (88.11 g/mol)",
-      "8.81 g"
+      "Formic acid (46.03 g/mol)",
+      "4.60 g"
      ],
      [
-      "Ethanol (46.07 g/mol)",
-      "6.91 g"
+      "Isobutyl alcohol (74.12 g/mol)",
+      "11.1 g"
      ],
      [
-      "Ethyl butanoate (116.16 g/mol)",
-      "7.90 g obtained"
+      "Isobutyl formate (102.13 g/mol)",
+      "6.95 g obtained"
      ]
     ]
    }
@@ -193,24 +193,24 @@
    "q": "What is the percent yield?",
    "stimulus": "functional-groups-s2",
    "why": {
-    "correct": "Acid: 0.100 mol. Ethanol: 0.150 mol, so the acid is limiting. The most you could get is $0.100 \\times 116.16 = 11.6\\ \\text{g}$. $\\frac{7.90}{11.6} \\times 100 = 68\\%$."
+    "correct": "Acid: 0.100 mol. Alcohol: 0.150 mol, so the acid is limiting. The most you could get is $0.100 \\times 102.13 = 10.2\\ \\text{g}$. $\\frac{6.95}{10.2} \\times 100 = 68\\%$."
    },
    "numeric": {
     "from": {
      "fn": "pct",
      "args": [
-      7.9,
+      6.95,
       {
        "fn": "mul",
        "args": [
         {
          "fn": "div",
          "args": [
-          8.81,
-          88.106
+          4.6,
+          46.025
          ]
         },
-        116.16
+        102.13
        ]
       }
      ]
@@ -223,17 +223,17 @@
       "from": {
        "fn": "pct",
        "args": [
-        7.9,
+        6.95,
         {
          "fn": "mul",
          "args": [
           0.15,
-          116.16
+          102.13
          ]
         }
        ]
       },
-      "why": "Ethanol is in excess. The acid limits the yield."
+      "why": "The alcohol is in excess. The acid limits the yield."
      }
     ]
    }
@@ -295,7 +295,7 @@
     "mistakes": [
      {
       "value": 66.7,
-      "why": "That is for equal amounts of acid and alcohol. The extra ethanol pushes the reaction further."
+      "why": "That is for equal amounts of acid and alcohol. The extra alcohol pushes the reaction further."
      }
     ]
    }
@@ -313,7 +313,7 @@
    "options": [
     "Adding more of the catalyst",
     "Adding water at the start",
-    "Using less ethanol",
+    "Using less of the alcohol",
     "Removing the water as it forms"
    ],
    "correct": 3,
@@ -338,19 +338,19 @@
    "q": "You boil the ester with NaOH solution. What do you get?",
    "stimulus": "functional-groups-s2",
    "options": [
-    "CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>COO<sup>−</sup> and CH<sub>3</sub>CH<sub>2</sub>OH",
-    "CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>COOH and CH<sub>3</sub>CH<sub>2</sub>O<sup>−</sup>",
-    "CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>2</sub>OH and CH<sub>3</sub>COO<sup>−</sup>",
-    "CH<sub>3</sub>CH<sub>2</sub>CH<sub>3</sub> and CO<sub>2</sub>"
+    "HCOO<sup>−</sup> and (CH<sub>3</sub>)<sub>2</sub>CHCH<sub>2</sub>OH",
+    "HCOOH and (CH<sub>3</sub>)<sub>2</sub>CHCH<sub>2</sub>O<sup>−</sup>",
+    "CH<sub>3</sub>OH and (CH<sub>3</sub>)<sub>2</sub>CHCOO<sup>−</sup>",
+    "(CH<sub>3</sub>)<sub>3</sub>CH and CO<sub>2</sub>"
    ],
    "correct": 0,
    "why": {
     "correct": "Fats are split by base in the same way. The products are glycerol and soap.",
     "options": [
      "Right: the ester splits, and base turns the acid into its ion.",
-     "In base the acid loses its proton. Ethanol is a far weaker acid than water needs to be.",
-     "The bond breaks between C=O and O, so the four carbons of the acid stay as the acid.",
-     "No C–C bond breaks here."
+     "In base the acid loses its proton. The alcohol, a far weaker acid, keeps its own.",
+     "The bond breaks between C=O and O, so the one carbon of the acid stays in the acid.",
+     "The oxygen of the alcohol stays on its carbon."
     ]
    }
   },
