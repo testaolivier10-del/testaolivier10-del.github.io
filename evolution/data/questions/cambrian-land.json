@@ -1,0 +1,668 @@
+{
+ "stimuli": {
+  "cambrian-land-s1": {
+   "kind": "quantitative",
+   "title": "Around the start of the Cambrian",
+   "text": "The Cambrian period began 538.8 million years ago. The table lists finds that show what lived when.",
+   "source": "ICS chart 2026; Jiangchuan: Science, April 2026, as reported by the Associated Press; other ages: general geological consensus",
+   "table": {
+    "caption": "Finds before and during the early Cambrian",
+    "cols": [
+     "Find",
+     "Million years ago",
+     "What is there"
+    ],
+    "rows": [
+     [
+      "Jiangchuan, China (reported in 2026)",
+      "about 554 to 539",
+      "over 700 fossils, some of animals with a head and two like sides"
+     ],
+     [
+      "First treptichnid burrows",
+      "538.8",
+      "branching tunnels of a worm-like animal"
+     ],
+     [
+      "First trilobites",
+      "about 521",
+      "hard armor and complex eyes"
+     ],
+     [
+      "Chengjiang, China",
+      "about 518",
+      "soft bodies of many animal groups"
+     ],
+     [
+      "Burgess Shale, Canada",
+      "about 508",
+      "soft bodies of many animal groups"
+     ]
+    ]
+   }
+  },
+  "cambrian-land-s2": {
+   "kind": "quantitative",
+   "title": "From fins to feet",
+   "text": "Paleontologists compare fossils from the time when vertebrates came ashore.",
+   "source": "General paleontological consensus, ages rounded",
+   "table": {
+    "caption": "Some fossils from the Devonian period",
+    "cols": [
+     "Fossil",
+     "Million years ago",
+     "Fin rays",
+     "Neck that moves",
+     "Fingers and toes"
+    ],
+    "rows": [
+     [
+      "Fish with sturdy fins (Eusthenopteron)",
+      "385",
+      "yes",
+      "no",
+      "no"
+     ],
+     [
+      "Tiktaalik",
+      "375",
+      "yes",
+      "yes",
+      "no"
+     ],
+     [
+      "Acanthostega",
+      "365",
+      "no",
+      "yes",
+      "yes, eight on each hand"
+     ],
+     [
+      "Footprints at Zachełmie, Poland",
+      "390",
+      "no body found",
+      "no body found",
+      "yes"
+     ]
+    ]
+   }
+  },
+  "cambrian-land-s3": {
+   "kind": "quantitative",
+   "title": "Keeping water in",
+   "text": "Plants came ashore from fresh water. A botanist compares the loss of water from two mosses in dry air. One has a thicker waxy layer. Each piece holds 60 mg of water and dies after losing 80% of it.",
+   "invented": true,
+   "table": {
+    "caption": "Water loss in dry air (invented data for practice)",
+    "cols": [
+     "Moss",
+     "Water lost per hour (mg)"
+    ],
+    "rows": [
+     [
+      "Thin wax",
+      "12"
+     ],
+     [
+      "Thick wax",
+      "3"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-cambrian-land-1",
+   "unit": "macroevolution",
+   "topic": "cambrian-land",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many million years passed from the start of the Cambrian to the Chengjiang animals?",
+   "stimulus": "cambrian-land-s1",
+   "why": {
+    "correct": "$538.8 - 518 = 20.8$ million years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      538.8,
+      518
+     ]
+    },
+    "prob": false,
+    "unit": "million years",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        521,
+        518
+       ]
+      },
+      "why": "That counts from the first trilobites. Start at 538.8."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-cambrian-land-2",
+   "unit": "macroevolution",
+   "topic": "cambrian-land",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the Jiangchuan fossils change?",
+   "stimulus": "cambrian-land-s1",
+   "options": [
+    "Complex animals lived before the Cambrian, so its start was less sudden",
+    "The Cambrian explosion did not take place, since animals are older than that",
+    "The Cambrian began earlier than geologists thought, at about 554 million years",
+    "The Burgess Shale animals are the descendants of these very fossils"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "New finds stretch the fuse of the explosion.",
+    "options": [
+     "Right: some of the groups were there already. The explosion was partly an explosion of fossils.",
+     "Most groups still first show up between 539 and 508 million years ago.",
+     "The start is set by a marker in the rock, not by the oldest animal.",
+     "Older does not mean ancestral."
+    ]
+   }
+  },
+  {
+   "id": "evo-cambrian-land-3",
+   "unit": "macroevolution",
+   "topic": "cambrian-land",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Gene clocks place the common ancestor of all animals well before 600 million years ago. Why might there be no agreed fossils of it?",
+   "stimulus": "cambrian-land-s1",
+   "options": [
+    "Early animals left fossils that wind and rain have since turned to dust",
+    "Genes change at a perfectly steady rate, so the fossils must be missing",
+    "Animals had no ancestors before the time of their first fossils",
+    "Early animals were small and soft, and few such bodies are preserved"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Both sides have error: clocks can be off, and fossils always come late.",
+    "options": [
+     "Rocks of that age exist. The trouble is what they can preserve.",
+     "Clocks have wide margins, and they may be off as well.",
+     "Each group has ancestors. A record starts later than its group.",
+     "Right: hard parts became common just in the Cambrian."
+    ]
+   }
+  },
+  {
+   "id": "evo-cambrian-land-4",
+   "unit": "macroevolution",
+   "topic": "cambrian-land",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why are Chengjiang and the Burgess Shale worth more than thousands of ordinary shell beds?",
+   "stimulus": "cambrian-land-s1",
+   "options": [
+    "They hold the oldest animals that have ever been found",
+    "They show animals without hard parts, which most rocks miss",
+    "They hold just the ancestors of the animals that live today",
+    "They formed over a much longer time than other beds did"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A rare window tells you what the usual view leaves out.",
+    "options": [
+     "Older ones are known, some of them in the same table.",
+     "Right: this is exceptional preservation. Most Cambrian animals had soft bodies.",
+     "Many belong to side branches that died out.",
+     "Quick burial made them. Long exposure would have destroyed the bodies."
+    ]
+   }
+  },
+  {
+   "id": "evo-cambrian-land-5",
+   "unit": "macroevolution",
+   "topic": "cambrian-land",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The footprints are older than Tiktaalik. What follows?",
+   "stimulus": "cambrian-land-s2",
+   "options": [
+    "Tiktaalik shows what the ancestors looked like but is not one",
+    "Tiktaalik is a fake, since a transitional form has to be older",
+    "Fingers arose first, and fin rays then came back in Tiktaalik",
+    "The order of the rock layers in Poland is probably upside down"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A transitional form shows a combination of traits. Its date does not have to fall in the gap.",
+    "options": [
+     "Right: its kind lived on beside the first four-limbed animals. It is a cousin that kept the older form.",
+     "A side branch can last long after the split.",
+     "That takes extra changes. A side branch needs none.",
+     "No sign of that. Both ages can be correct."
+    ]
+   }
+  },
+  {
+   "id": "evo-cambrian-land-6",
+   "unit": "macroevolution",
+   "topic": "cambrian-land",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "If the footprints were made by a tetrapod, how many million years of tetrapod history before Acanthostega have left almost no bones?",
+   "stimulus": "cambrian-land-s2",
+   "why": {
+    "correct": "$390 - 365 = 25$ million years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      390,
+      365
+     ]
+    },
+    "prob": false,
+    "unit": "million years",
+    "askUnit": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        390,
+        375
+       ]
+      },
+      "why": "That goes to Tiktaalik. Go to Acanthostega, the oldest in this table with fingers."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-cambrian-land-7",
+   "unit": "macroevolution",
+   "topic": "cambrian-land",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Acanthostega had eight fingers, gills and a tail fin. What does this suggest about limbs with fingers?",
+   "stimulus": "cambrian-land-s2",
+   "options": [
+    "They arose on dry land in animals that no longer swam",
+    "They had five fingers from the start and then gained three",
+    "They arose in animals that still lived mostly in water",
+    "They were formed so that the animal could later leave the water"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Limbs with fingers are an exaptation for walking.",
+    "options": [
+     "A tail fin and gills do not fit that.",
+     "The oldest known hands have more than five. Five came later.",
+     "Right: weak limbs, gills and a tail fin fit a swimmer. Limbs were later used for walking on land.",
+     "Selection cannot look ahead."
+    ]
+   }
+  },
+  {
+   "id": "evo-cambrian-land-8",
+   "unit": "macroevolution",
+   "topic": "cambrian-land",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "For how many hours does the moss with thick wax survive in dry air?",
+   "stimulus": "cambrian-land-s3",
+   "why": {
+    "correct": "It can lose $0.80 \\times 60 = 48$ mg. $\\frac{48}{3} = 16$ hours. With thin wax it is 4 hours."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        60,
+        0.8
+       ]
+      },
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "hours",
+    "askUnit": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        60,
+        3
+       ]
+      },
+      "why": "It dies before all the water is gone. Use 80% of 60 mg."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          60,
+          0.8
+         ]
+        },
+        12
+       ]
+      },
+      "why": "That is the moss with thin wax."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-cambrian-land-9",
+   "unit": "macroevolution",
+   "topic": "cambrian-land",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A waxy layer also slows the entry of carbon dioxide. Which feature of land plants deals with this trade-off?",
+   "stimulus": "cambrian-land-s3",
+   "options": [
+    "Roots that hold the plant upright",
+    "Pores that open and close",
+    "Seeds with a store of food",
+    "Flowers that attract insects"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One surface has two jobs that conflict. An opening that can shut serves both.",
+    "options": [
+     "Roots supply water. They do not let carbon dioxide into leaves.",
+     "Right: they let gas in when water is at hand and shut when it is dry.",
+     "Seeds help the next generation to start.",
+     "They appeared hundreds of millions of years later."
+    ]
+   }
+  },
+  {
+   "id": "evo-cambrian-land-10",
+   "unit": "macroevolution",
+   "topic": "cambrian-land",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which problems did both plants and vertebrates have to solve on land?",
+   "stimulus": "cambrian-land-s3",
+   "options": [
+    "Finding light, taking in oxygen, and keeping out of deep water",
+    "Growing eyes, growing limbs, and learning to hunt for food",
+    "Heat from the sun, lack of any food, and too much oxygen",
+    "Drying out, weight without support by water, and reproduction"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Different lineages, same physics, different solutions.",
+    "options": [
+     "Light is stronger on land and oxygen is easier to get.",
+     "Plants did none of these.",
+     "Animals followed plants, so there was food.",
+     "Right: wax and skin, wood and bones, spores or seeds and eggs with membranes."
+    ]
+   }
+  },
+  {
+   "id": "evo-cambrian-land-11",
+   "unit": "macroevolution",
+   "topic": "cambrian-land",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the Cambrian explosion?",
+   "options": [
+    "The impact of an asteroid that ended the age of the dinosaurs for good",
+    "The origin of life on Earth in the oldest rocks that have been found",
+    "The spread of most major animal body plans within roughly 20 million years",
+    "The eruption of volcanoes that caused the largest extinction on record"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "\"Explosion\" compares it with the three billion years before.",
+    "options": [
+     "That was 66 million years ago.",
+     "Life was over 3 billion years old by then.",
+     "Right: on the scale of life's history that is fast. It is still a very long time.",
+     "That was at the end of the Permian."
+    ]
+   }
+  },
+  {
+   "id": "evo-cambrian-land-12",
+   "unit": "macroevolution",
+   "topic": "cambrian-land",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which ideas about why the Cambrian explosion happened when it did are taken seriously? Select all that apply.",
+   "options": [
+    "More oxygen in the sea allowed larger and more active animals",
+    "Predators appeared and set off arms races",
+    "Gene networks for building bodies were already in place",
+    "Animals began to want harder shells"
+   ],
+   "correct": [
+    0,
+    1,
+    2
+   ],
+   "why": {
+    "correct": "These ideas do not exclude one another. A trigger, a toolkit and a feedback may all have mattered.",
+    "options": [
+     "Right: moving and hunting take a lot of oxygen. How much it rose is debated.",
+     "Right: bite marks, spines and shells appear at about the same time.",
+     "Right: they are shared by all animals with two like sides, so they are older.",
+     "Not an explanation: wanting does not change what is inherited."
+    ]
+   }
+  },
+  {
+   "id": "evo-cambrian-land-13",
+   "unit": "macroevolution",
+   "topic": "cambrian-land",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A Cambrian animal has a hard outer skin and jointed grasping arms at the head, but soft flaps in place of jointed legs. Which place on the tree fits best?",
+   "options": [
+    "A side branch near the base of the arthropods",
+    "Inside the group of living crabs and shrimps",
+    "The direct ancestor of all insects and spiders",
+    "No place at all, since it looks like nothing alive"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Odd Cambrian animals were once called failed experiments. Many are now placed on the stems of living groups.",
+    "options": [
+     "Right: it has some arthropod traits and lacks others. Such animals show the order in which the traits arose.",
+     "Crabs have jointed legs along the body. This animal lacks them.",
+     "A single fossil species is unlikely to be the ancestor, and nothing here shows that it is.",
+     "It shares derived traits with arthropods, and shared derived traits give a place."
+    ]
+   }
+  },
+  {
+   "id": "evo-cambrian-land-14",
+   "unit": "macroevolution",
+   "topic": "cambrian-land",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Oxygen reaches the middle of a flat worm by spreading through its body. In sea water with 20% of today's oxygen, the thickest possible worm is 0.45 mm. The limit goes up with the square root of the oxygen level. How thick can the worm be at 80% of today's oxygen, in mm?",
+   "why": {
+    "correct": "Oxygen goes up 4 times, and $\\sqrt{4} = 2$. So $0.45 \\times 2 = 0.90$ mm. Larger bodies take gills and blood as well."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.45,
+      {
+       "fn": "sqrt",
+       "args": [
+        4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 1.8,
+      "why": "The limit goes with the square root of the oxygen level, not with the level itself."
+     },
+     {
+      "value": 0.45,
+      "why": "Four times the oxygen does change the limit."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-cambrian-land-15",
+   "unit": "macroevolution",
+   "topic": "cambrian-land",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In 2025 researchers described tracks with claw marks from Australia, about 356 million years old. The oldest amniote bones and tracks known before were about 318 million years old. Write the setup for how much this lengthens the known history of amniotes, in percent of the 318 million years. Then give the number.",
+   "why": {
+    "correct": "$100 \\times \\frac{356 - 318}{318} = 12\\%$, or 38 million years."
+   },
+   "setup": {
+    "answer": "100*(356-318)/318",
+    "mistakes": [
+     {
+      "expr": "356-318",
+      "why": "That is the number of million years. Turn it into a percent of 318."
+     },
+     {
+      "expr": "100*(356-318)/356",
+      "why": "Divide by the old value, 318."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       100,
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "sub",
+          "args": [
+           356,
+           318
+          ]
+         },
+         318
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.4
+    }
+   }
+  },
+  {
+   "id": "evo-cambrian-land-16",
+   "unit": "macroevolution",
+   "topic": "cambrian-land",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What did the amniotic egg make possible?",
+   "options": [
+    "Breathing with lungs in place of gills",
+    "Walking on four limbs with fingers and toes",
+    "Keeping the body warm in cold weather",
+    "Reproduction far from open water"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Frogs still go back to water or damp places to breed. Lizards do not.",
+    "options": [
+     "Lungs are much older. Some fish have them.",
+     "Limbs came tens of millions of years before.",
+     "Most amniotes are not warm-blooded.",
+     "Right: the embryo grows in its own pool, inside membranes and a shell or in the mother."
+    ]
+   }
+  },
+  {
+   "id": "evo-cambrian-land-17",
+   "unit": "macroevolution",
+   "topic": "cambrian-land",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "On the tree of vertebrates, which is the closest living relative of a salmon among a lungfish, a shark and a lamprey?",
+   "options": [
+    "The shark",
+    "The lungfish",
+    "The lamprey",
+    "The three are equally close, since each is a fish"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Read branch points, not body shapes.",
+    "options": [
+     "Sharks split off before bony fish divided.",
+     "Right: salmon and lungfish share a bony ancestor. The lungfish is still closer to you than to the salmon.",
+     "Lampreys split off first of the three.",
+     "\"Fish\" is not a clade, and the splits happened at different times."
+    ]
+   }
+  }
+ ]
+}
