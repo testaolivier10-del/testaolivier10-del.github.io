@@ -1,0 +1,805 @@
+{
+ "stimuli": {
+  "conservation-of-energy-s1": {
+   "kind": "visual",
+   "title": "A swing on a vine",
+   "text": "A gibbon with a mass of 8.00 kg lets go of a branch at A, at rest, and swings on a light vine that is 4.00 m long. A is 2.80 m above the lowest point B, and C is 1.30 m above B. Ignore the drag of the air. Take U = 0 at B.",
+   "invented": true,
+   "figure": "conservation-of-energy-swing"
+  },
+  "conservation-of-energy-s2": {
+   "kind": "quantitative",
+   "title": "A jumping toy",
+   "text": "A small spring toy with a mass of 15.0 g is squeezed by 2.00 cm and let go. It jumps straight up. Its spring has k = 600 N/m. Ignore the drag of the air and the small gain in height while the spring opens.",
+   "invented": true,
+   "table": {
+    "caption": "Energy of the toy (invented data for practice)",
+    "cols": [
+     "Moment",
+     "Spring energy (J)",
+     "Kinetic energy (J)",
+     "Gravitational energy (J)"
+    ],
+    "rows": [
+     [
+      "Squeezed, at rest",
+      "0.120",
+      "0",
+      "0"
+     ],
+     [
+      "Leaving the ground",
+      "0",
+      "?",
+      "0"
+     ],
+     [
+      "Halfway up",
+      "0",
+      "?",
+      "0.060"
+     ],
+     [
+      "Highest point",
+      "0",
+      "0",
+      "0.120"
+     ]
+    ]
+   }
+  },
+  "conservation-of-energy-s3": {
+   "kind": "quantitative",
+   "title": "Landing on a trampoline",
+   "text": "A gymnast with a mass of 45.0 kg drops from rest, 1.60 m above a trampoline. Treat the bed as an ideal spring with k = 7500 N/m, and ignore its mass.",
+   "invented": true,
+   "table": {
+    "caption": "The drop (invented data for practice)",
+    "cols": [
+     "Moment",
+     "Height above the resting bed (m)"
+    ],
+    "rows": [
+     [
+      "Start",
+      "1.60"
+     ],
+     [
+      "Touching the bed",
+      "0"
+     ],
+     [
+      "Lowest point",
+      "−x"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-conservation-of-energy-1",
+   "unit": "work-energy",
+   "topic": "conservation-of-energy",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "When does the mechanical energy of a system stay constant?",
+   "options": [
+    "When the speed of the object stays constant",
+    "When the object returns to where it started",
+    "When no forces act on the object",
+    "When only gravity and springs do work"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Other forces may act too, as long as they do no work, as the normal force does on a fixed slope.",
+    "options": [
+     "A box dragged up a slope at constant speed gains mechanical energy.",
+     "With friction it comes back with less energy than before.",
+     "Gravity and springs may act. They just move energy between its two forms.",
+     "Right: they are conservative, so they move energy between forms without losing any."
+    ]
+   }
+  },
+  {
+   "id": "cph-conservation-of-energy-2",
+   "unit": "work-energy",
+   "topic": "conservation-of-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How fast does the gibbon move at B, in m/s?",
+   "stimulus": "conservation-of-energy-s1",
+   "why": {
+    "correct": "$mgh_A = \\frac{1}{2}mv_B^2$, so $v_B = \\sqrt{2gh_A} = \\sqrt{2(9.80\\text{ m/s}^2)(2.80\\text{ m})} = 7.41\\text{ m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        9.8,
+        2.8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2,
+        9.8,
+        2.8
+       ]
+      },
+      "why": "That is the speed squared."
+     },
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          9.8,
+          2.8
+         ]
+        }
+       ]
+      },
+      "why": "The ½ in the kinetic energy puts a 2 under the root."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-conservation-of-energy-3",
+   "unit": "work-energy",
+   "topic": "conservation-of-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How fast does it move at C, in m/s?",
+   "stimulus": "conservation-of-energy-s1",
+   "why": {
+    "correct": "$mgh_A = \\frac{1}{2}mv_C^2 + mgh_C$, so $v_C = \\sqrt{2g(h_A - h_C)} = \\sqrt{2(9.80\\text{ m/s}^2)(1.50\\text{ m})} = 5.42\\text{ m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        9.8,
+        1.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          9.8,
+          1.3
+         ]
+        }
+       ]
+      },
+      "why": "Use the drop from A to C, 1.50 m. The height of C itself is energy it still has as U."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "sqrt",
+         "args": [
+          54.88
+         ]
+        },
+        {
+         "fn": "sqrt",
+         "args": [
+          25.48
+         ]
+        }
+       ]
+      },
+      "why": "Energies subtract, not speeds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-conservation-of-energy-4",
+   "unit": "work-energy",
+   "topic": "conservation-of-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How hard does the vine pull on the gibbon at B, in N?",
+   "stimulus": "conservation-of-energy-s1",
+   "why": {
+    "correct": "Energy gives $v_B^2 = 54.9\\text{ m}^2/\\text{s}^2$. Then the circle: $F_T - mg = \\frac{mv_B^2}{r}$. $F_T = (8.00\\text{ kg})\\left(9.80\\text{ m/s}^2 + \\frac{54.9\\text{ m}^2/\\text{s}^2}{4.00\\text{ m}}\\right) = 188\\text{ N}$, 2.4 times its weight."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      8,
+      {
+       "fn": "add",
+       "args": [
+        9.8,
+        {
+         "fn": "div",
+         "args": [
+          54.88,
+          4
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 78.4,
+      "why": "That is the weight. At B the gibbon moves on a circle, so the vine must pull harder."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        8,
+        {
+         "fn": "div",
+         "args": [
+          54.88,
+          4
+         ]
+        }
+       ]
+      },
+      "why": "That is the net force. The vine also balances the weight."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-conservation-of-energy-5",
+   "unit": "work-energy",
+   "topic": "conservation-of-energy",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A gibbon with twice the mass swings from A on a vine of the same length. Which value at B changes?",
+   "stimulus": "conservation-of-energy-s1",
+   "options": [
+    "The pull of the vine",
+    "The acceleration",
+    "The speed",
+    "The share of its energy that is kinetic"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The energy itself also doubles, but the speed does not depend on the mass.",
+    "options": [
+     "Right: it is m(g + v²/r), so it doubles with the mass.",
+     "It is v²/r, and neither v nor r changes.",
+     "Mass cancels in mgh = ½mv².",
+     "At B it is all kinetic for both."
+    ]
+   }
+  },
+  {
+   "id": "cph-conservation-of-energy-6",
+   "unit": "work-energy",
+   "topic": "conservation-of-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How fast does the toy leave the ground, in m/s?",
+   "stimulus": "conservation-of-energy-s2",
+   "why": {
+    "correct": "The spring energy becomes kinetic energy: $\\frac{1}{2}mv^2 = 0.120\\text{ J}$. $v = \\sqrt{\\frac{2(0.120\\text{ J})}{0.0150\\text{ kg}}} = 4.00\\text{ m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        0.24,
+        0.015
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          0.12,
+          0.015
+         ]
+        }
+       ]
+      },
+      "why": "Solve ½mv² for v: the 2 goes on top."
+     },
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          0.24,
+          15
+         ]
+        }
+       ]
+      },
+      "why": "The mass must be in kilograms."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-conservation-of-energy-7",
+   "unit": "work-energy",
+   "topic": "conservation-of-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How high does it jump, in m?",
+   "stimulus": "conservation-of-energy-s2",
+   "why": {
+    "correct": "At the top all the energy is $mgh$: $h = \\frac{0.120\\text{ J}}{(0.0150\\text{ kg})(9.80\\text{ m/s}^2)} = 0.816\\text{ m}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.12,
+      {
+       "fn": "mul",
+       "args": [
+        0.015,
+        9.8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "Divide by the weight, mg, not by the mass."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-conservation-of-energy-8",
+   "unit": "work-energy",
+   "topic": "conservation-of-energy",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The toy is squeezed by 4.00 cm instead. How many times higher does it jump?",
+   "stimulus": "conservation-of-energy-s2",
+   "why": {
+    "correct": "The spring energy goes as $x^2$, so it becomes 4 times larger, and the height goes in step with the energy: 4 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      2,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "The spring energy goes as the square of the squeeze."
+     },
+     {
+      "value": 8,
+      "why": "The square of 2 is 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-conservation-of-energy-9",
+   "unit": "work-energy",
+   "topic": "conservation-of-energy",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the kinetic energy halfway up, and how does the speed there compare with the speed at the ground?",
+   "stimulus": "conservation-of-energy-s2",
+   "options": [
+    "0.060 J, and about 71% of the speed",
+    "0.030 J, and 50% of the speed",
+    "0.120 J, and 100% of the speed",
+    "0.060 J, and 50% of the speed"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Fill in the row so that the total is 0.120 J. Then turn energy into speed.",
+    "options": [
+     "Right: half the energy means a speed smaller by √2.",
+     "The total has to stay 0.120 J, and 0.060 J is gravitational.",
+     "Then the toy would not have slowed at all on the way up.",
+     "The speed goes as the square root of the kinetic energy."
+    ]
+   }
+  },
+  {
+   "id": "cph-conservation-of-energy-10",
+   "unit": "work-energy",
+   "topic": "conservation-of-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How fast is the gymnast moving when the feet touch the bed, in m/s?",
+   "stimulus": "conservation-of-energy-s3",
+   "why": {
+    "correct": "$v = \\sqrt{2gh} = \\sqrt{2(9.80\\text{ m/s}^2)(1.60\\text{ m})} = 5.60\\text{ m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        19.6,
+        1.6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        19.6,
+        1.6
+       ]
+      },
+      "why": "That is the speed squared."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-conservation-of-energy-11",
+   "unit": "work-energy",
+   "topic": "conservation-of-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How far does the bed sink at the lowest point, in m? (You will need the quadratic formula.)",
+   "stimulus": "conservation-of-energy-s3",
+   "why": {
+    "correct": "Take U = 0 at the lowest point. The drop is $1.60 + x$: $mg(1.60 + x) = \\frac{1}{2}kx^2$. This gives $3750x^2 - 441x - 706 = 0$ in SI units, so $x = 0.497\\text{ m}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "quad",
+     "args": [
+      3750,
+      -441,
+      -705.6
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "tol": 0.006,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          705.6,
+          3750
+         ]
+        }
+       ]
+      },
+      "why": "That leaves out the extra drop x while the bed sinks."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-conservation-of-energy-12",
+   "unit": "work-energy",
+   "topic": "conservation-of-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How hard does the bed push up at the lowest point, in N?",
+   "stimulus": "conservation-of-energy-s3",
+   "why": {
+    "correct": "$F = kx = (7500\\text{ N/m})(0.4966\\text{ m}) = 3720\\text{ N}$, more than 8 times the weight of 441 N."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      7500,
+      {
+       "fn": "quad",
+       "args": [
+        3750,
+        -441,
+        -705.6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 441,
+      "why": "At the lowest point the gymnast is at rest for an instant, but the forces do not balance. The bed throws the gymnast back up."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-conservation-of-energy-13",
+   "unit": "work-energy",
+   "topic": "conservation-of-energy",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Where is the gymnast moving fastest?",
+   "stimulus": "conservation-of-energy-s3",
+   "options": [
+    "At the lowest point",
+    "Just as the feet touch the bed",
+    "A little below the resting level of the bed",
+    "Halfway to the lowest point"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The speed is largest where the net force is zero.",
+    "options": [
+     "The speed there is zero.",
+     "The bed pushes only weakly at first, so the weight still wins for a moment.",
+     "Right: the speed grows until the push of the bed equals the weight, at x = mg/k = 0.059 m.",
+     "By then the push is far larger than the weight, and the gymnast is slowing."
+    ]
+   }
+  },
+  {
+   "id": "cph-conservation-of-energy-14",
+   "unit": "work-energy",
+   "topic": "conservation-of-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A pole vaulter runs at 9.20 m/s. If all of the kinetic energy became height, how far would the body rise, in m?",
+   "why": {
+    "correct": "$\\frac{1}{2}mv^2 = mgh$, so $h = \\frac{v^2}{2g} = \\frac{(9.20\\text{ m/s})^2}{2(9.80\\text{ m/s}^2)} = 4.32\\text{ m}$. The hips start about 1 m up, and the arms add a push at the end."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        9.2,
+        9.2
+       ]
+      },
+      19.6
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          9.2,
+          9.2
+         ]
+        },
+        9.8
+       ]
+      },
+      "why": "The ½ in the kinetic energy puts a 2 below."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-conservation-of-energy-15",
+   "unit": "work-energy",
+   "topic": "conservation-of-energy",
+   "type": "setup",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A skier passes the top of a smooth slope at 3.00 m/s and glides down through a height of 14.0 m, with no friction. Write the setup for the speed at the bottom, in m/s. Use g = 9.80 m/s². Then give the number.",
+   "why": {
+    "correct": "$\\frac{1}{2}mv_0^2 + mgh = \\frac{1}{2}mv^2$, so $v = \\sqrt{v_0^2 + 2gh} = \\sqrt{(3.00\\text{ m/s})^2 + 2(9.80\\text{ m/s}^2)(14.0\\text{ m})} = 16.8\\text{ m/s}$."
+   },
+   "setup": {
+    "answer": "sqrt(3.00^2 + 2*9.80*14.0)",
+    "mistakes": [
+     {
+      "expr": "3.00 + sqrt(2*9.80*14.0)",
+      "why": "Speeds do not add. Add the energies first."
+     },
+     {
+      "expr": "sqrt(2*9.80*14.0)",
+      "why": "The skier already has kinetic energy at the top."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sqrt",
+      "args": [
+       {
+        "fn": "add",
+        "args": [
+         9,
+         {
+          "fn": "mul",
+          "args": [
+           19.6,
+           14
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "m/s",
+     "rel": 0.02,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-conservation-of-energy-16",
+   "unit": "work-energy",
+   "topic": "conservation-of-energy",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "From a cliff, three stones are thrown at the same speed: one straight up, one level, one straight down. There is no drag. Which hits the water fastest?",
+   "options": [
+    "The one thrown level",
+    "The one thrown straight up",
+    "They all hit at one speed",
+    "The one thrown straight down"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Energy gives the speed and not the time or the direction.",
+    "options": [
+     "Its velocity has a different direction at the water, but the same size.",
+     "It falls from higher, but it came back past the start with just its starting speed.",
+     "Right: they start with the same K and lose the same U.",
+     "It arrives first, but not faster."
+    ]
+   }
+  },
+  {
+   "id": "cph-conservation-of-energy-17",
+   "unit": "work-energy",
+   "topic": "conservation-of-energy",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "In which cases is the mechanical energy of the moving object and the Earth conserved, to a good approximation? Select all that apply.",
+   "options": [
+    "A steel ball dropped 2 m in air",
+    "A parachutist falling at terminal speed",
+    "A box pulled up a slope by a motor",
+    "A bead sliding down a smooth, curved wire"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Ask whether any force other than gravity or a spring does work.",
+    "options": [
+     "Right: drag on it is tiny at these speeds.",
+     "Not right: U falls while K stays the same. Drag takes the energy away.",
+     "Not right: the motor does work and adds energy.",
+     "Right: the normal force is perpendicular to the motion and does no work."
+    ]
+   }
+  }
+ ]
+}

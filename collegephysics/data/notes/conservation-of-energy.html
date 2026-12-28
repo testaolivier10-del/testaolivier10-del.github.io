@@ -1,0 +1,63 @@
+<p>A gibbon lets go of a branch and swings on a vine. The direction of its motion changes all the time, and so does the pull of the vine. Newton's laws still hold, but the algebra is awful. There is an easier way. The vine pulls at a right angle to the motion, so it does no work. Only gravity does. And gravity keeps accounts.</p>
+
+<h2>What gravity takes, it gives back</h2>
+<p>Start from two facts. The net work equals the change in kinetic energy: $W_{net} = \Delta K$. The work of a conservative force is minus the change in potential energy: $W = -\Delta U$. If only conservative forces do work, then $\Delta K = -\Delta U$. Whatever U loses, K gains:</p>
+<p>$$K_1 + U_1 = K_2 + U_2$$</p>
+<p>The sum $K + U$ is the <b>mechanical energy</b>. The statement that it stays the same is the <b>conservation of mechanical energy</b>.</p>
+<figure id="fig-ball" data-fig="conservation-of-energy-falling-ball"><figcaption>A 1.00 kg ball dropped from 2.5 m. At each height the two energies add up to 24.5 J.</figcaption></figure>
+
+<h2>The method</h2>
+<ol>
+<li><b>Choose two moments.</b> At one you know everything. At the other you want something.</li>
+<li><b>Check the forces.</b> Does anything except gravity or a spring do work? If so, wait for the next topic.</li>
+<li><b>Choose the zero of height.</b> The lowest point is often best.</li>
+<li><b>Write K and U at both moments.</b> Cross out the zeros. Something at rest has K = 0.</li>
+<li><b>Solve</b> with symbols first. The mass often cancels.</li>
+</ol>
+<p>A quick sketch helps: an <b>energy bar chart</b>, with one bar for each form of energy.</p>
+<figure id="fig-swing" data-fig="conservation-of-energy-swing"><figcaption>The gibbon at three moments. At C, 1.30 m up, some of the energy is still potential.</figcaption></figure>
+
+<div class="worked">
+<p><b>Worked problem: a skate bowl.</b> A skater of 64.0 kg rolls over the edge of a smooth bowl at 1.50 m/s. The bottom is 2.70 m below the edge. How fast is the skater at the bottom, and at a point 1.00 m above the bottom on the other side?</p>
+<p><b>1. Moments.</b> The edge (1), the bottom (2) and the far side (3). Take $h = 0$ at the bottom.</p>
+<p><b>2. Edge to bottom.</b> $\frac{1}{2}mv_1^2 + mgh_1 = \frac{1}{2}mv_2^2$. The mass cancels: $v_2 = \sqrt{(1.50\text{ m/s})^2 + 2(9.80\text{ m/s}^2)(2.70\text{ m})} = 7.43\text{ m/s}$.</p>
+<p><b>3. Edge to far side.</b> The drop is $2.70 - 1.00 = 1.70$ m: $v_3 = \sqrt{(1.50\text{ m/s})^2 + 2(9.80\text{ m/s}^2)(1.70\text{ m})} = 5.96\text{ m/s}$.</p>
+<p><b>4. Notice.</b> The shape of the bowl never came up.</p>
+</div>
+
+<h2>Springs join in</h2>
+<p>A spring adds $\frac{1}{2}kx^2$ to the potential energy. The rule does not change: the total at one moment equals the total at any other.</p>
+<div class="worked">
+<p><b>Worked problem: a dart gun.</b> A 9.00 g foam dart sits on a spring with $k = 420$ N/m, squeezed by 3.50 cm. The gun points straight up. How fast does the dart leave, and how high does it go above the squeezed position? Ignore drag.</p>
+<p><b>1. Energy stored.</b> $\frac{1}{2}(420\text{ N/m})(0.0350\text{ m})^2 = 0.257\text{ J}$.</p>
+<p><b>2. Leaving.</b> The dart has risen by 0.0350 m, which takes $mgh = 0.0031\text{ J}$, about 1% of the total. $\frac{1}{2}mv^2 = 0.254\text{ J}$, so $v = 7.51\text{ m/s}$.</p>
+<p><b>3. Highest point.</b> All of it is $mgh$: $h = \frac{0.257\text{ J}}{(0.00900\text{ kg})(9.80\text{ m/s}^2)} = 2.92\text{ m}$.</p>
+<p><b>4. Reality check.</b> A light foam dart feels a lot of drag, so a real one goes much less high.</p>
+</div>
+<p>Step 3 went from the squeezed spring to the top in one move. You do not have to stop at each stage.</p>
+
+<h2>Why a flea and a horse jump to similar heights</h2>
+<p>Muscle can deliver about the same work for each kilogram, whatever the animal. Suppose a jump uses $E = cm$, with the same number $c$ for all. At the top, $cm = mgh$, so $h = \frac{c}{g}$. The mass cancels. A flea, a dog and a horse raise their bodies by heights that differ far less than their sizes: tenths of a meter for the flea, and about one or two meters for the dog and the horse. The flea comes out lowest, in part because drag matters so much for a tiny body.</p>
+<p>This is the power of an energy argument. We never asked how the legs are built or how long the push lasts. We compared two moments, and the answer followed.</p>
+
+<h2>What energy can and cannot tell you</h2>
+<table class="compare">
+<thead><tr><th>Question</th><th>Use energy?</th></tr></thead>
+<tbody>
+<tr><th>How fast at that height?</th><td>Yes</td></tr>
+<tr><th>How high will it go?</th><td>Yes, if you know the speed at the top</td></tr>
+<tr><th>How long does it take?</th><td>No. Energy has no time in it.</td></tr>
+<tr><th>Which way is it moving?</th><td>No. Energy has no direction.</td></tr>
+<tr><th>How hard does the vine pull?</th><td>First energy for v, then forces for the circle</td></tr>
+</tbody>
+</table>
+<p>Watch the top of a flight. A ball thrown at an angle still moves sideways at its highest point, so K is not zero there. A ball thrown straight up does stop.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using it where friction or a motor does work.</b></li>
+<li><b>Adding or subtracting speeds.</b> Energies add. Speeds do not.</li>
+<li><b>Using two different zero levels</b> in one equation.</li>
+<li><b>Forgetting K at the start</b> when the object is already moving.</li>
+<li><b>Setting the forces equal at the lowest point of a bounce.</b> The speed is zero there. The net force is not.</li>
+</ul>

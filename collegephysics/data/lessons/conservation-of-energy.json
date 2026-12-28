@@ -1,0 +1,72 @@
+{
+ "topic": "conservation-of-energy",
+ "hook": "A gibbon lets go of a branch, swings through the bottom at more than 7 m/s and grabs a tree on the far side. To find its speed with forces, you would need the changing angle of the vine at every instant. With energy, you need two heights.",
+ "prereq": [
+  {
+   "q": "A 2.0 kg object moves at 3.0 m/s. What is its kinetic energy?",
+   "options": [
+    "9.0 J",
+    "6.0 J",
+    "18 J"
+   ],
+   "correct": 0,
+   "why": "½(2.0 kg)(3.0 m/s)² = 9.0 J.",
+   "review": "kinetic-energy-theorem"
+  },
+  {
+   "q": "What decides how much work gravity does on an object that moves from one place to another?",
+   "options": [
+    "The change in height",
+    "The length of the path",
+    "The time it takes"
+   ],
+   "correct": 0,
+   "why": "Gravity is conservative.",
+   "review": "potential-energy"
+  }
+ ],
+ "figure": {
+  "figure": "conservation-of-energy-swing",
+  "caption": "The bars change shape. Their total does not."
+ },
+ "chain": [
+  {
+   "cause": "An object loses height",
+   "effect": "potential energy turns into kinetic energy"
+  },
+  {
+   "cause": "It climbs again",
+   "effect": "kinetic energy turns back into potential energy"
+  },
+  {
+   "cause": "Only gravity and springs do work",
+   "effect": "the total stays the same at every point"
+  },
+  {
+   "cause": "You know the total at one point",
+   "effect": "you can find the speed at any other height"
+  }
+ ],
+ "ideas": [
+  "<b>The equation:</b> $K_1 + U_1 = K_2 + U_2$.",
+  "<b>Two snapshots.</b> Pick a start and an end. The path between them does not matter.",
+  "<b>From rest, down through h:</b> $v = \\sqrt{2gh}$, on any smooth path.",
+  "With a spring, add $\\frac{1}{2}kx^2$ to U.",
+  "Energy gives the size of the velocity. It does not give the time or the direction."
+ ],
+ "misconception": {
+  "wrong": "A heavier object reaches the bottom of a smooth slope faster.",
+  "right": "It has more energy, but also more mass to move. In mgh = ½mv² the mass cancels."
+ },
+ "check": [
+  "cph-conservation-of-energy-1",
+  "cph-conservation-of-energy-2",
+  "cph-conservation-of-energy-3",
+  "cph-conservation-of-energy-4",
+  "cph-conservation-of-energy-6",
+  "cph-conservation-of-energy-7",
+  "cph-conservation-of-energy-14",
+  "cph-conservation-of-energy-16"
+ ],
+ "summary": "Mechanical energy is K + U. When only gravity and springs do work, it stays the same. Choose two moments, write the energies at each, and set the totals equal. The method skips the path, the time and the changing forces."
+}
