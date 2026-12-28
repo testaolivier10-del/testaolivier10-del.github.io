@@ -276,6 +276,50 @@ glycogen curve integrated again at a tenth of the step), `check-biochemistry-con
 sweep at 390, 768, 1440, 844×390 and 390×844 with motion off, light and dark, in eight states and all six question
 kinds. No console errors, no sideways scroll, nothing clipped.
 
-Status: **Built 2026-12-28; reviewed 2026-12-28: BLOCK, all three must fixes made 2026-12-28** (and all four should
-fixes, the third in part), waiting for the recheck.
+## The reviewer's recheck (2026-12-28): **PASS**
+
+Each claim verified against my own code and my own eyes, not against the builder's report.
+
+**Must fix 1, the phone held sideways: fixed.** Measured at 844×390, 740×360 and 896×414: the state chips, the time
+bar with its reading, all six switches, the cue and the cause line are on the first screen at every one, with no
+sideways scroll. At 844×390 the last switch ends at 319 px and the cause line is fully on at 326, inside the 390.
+(Nit: on landscape the cue sits over the picture, not under the time bar as the note says. It is transient.)
+
+**Must fix 2, rule 14 in Work the numbers: fixed.** With a budget problem open the picture carries no store bars, no
+per-organ rates, no blood readings and no hormone bars; the blood's card reads "The numbers are in the question".
+The organs, the blood and the names stay. Nothing on the stage contradicts the problem.
+
+**Must fix 3, the shares: fixed, and honestly.** Reweighting the tool's own curve by its own glucose production, at
+two step sizes of my own choosing, gives **64.4 / 81.8 / 96.0%** over 0–22, 22–36 and 36–54 h against Rothman's
+64 / 82 / 96 — and the first 22 h now take **36%** of the glucose made from glycogen, which is his figure exactly.
+The store reads 85 g at 4 h, 59 at 12, 33 at 24, 18 at 36, 13 at 54, 9 at 72, under a gram at 137 h; half gone at
+19 h. The "?" wording ("a day is how long it carries the work, not the hour the last gram goes") is a fair
+description of that curve.
+
+**Should fixes verified.** With no insulin the fasted body now reads 9.4 mM at 12 h, 10.5 at a day and 15.5 from
+three days on, while a healthy body stays inside 1.7–8.2 mM over every time and work, so the switch is a clear
+signal. "Glucose and ketone bodies both high" is reachable in **2,130 of 38,592** swept settings, 11,228 of them
+with the meal over, against 22 before. The kidney carries its own rate. State chips are 34 px everywhere; only the
+six switches are 32 px at 844×390, flagged openly.
+
+**Nothing broke.** All six problem kinds re-solved against my own code over 400 seeds each: 0 disagreements on the
+phosphate rule, every switch direction and all six Work-the-numbers sub-kinds. All 600 Read-the-body problems still
+pick out exactly one state. All seven goals still reachable. Nine tests, the 300-seed validator,
+`check-biochemistry-content.mjs` (0 failing) and `check-site.mjs` (OK) all pass. No console errors, no sideways
+scroll and no undersized chips at 390, 768, 1024×768, 1440 and 844×390, light and dark, with motion off, driving
+every state.
+
+**Four stale texts the refit left behind, fixed by me in the recheck** (text only; no answer key changed):
+- The Read-the-body hint still said "an empty store means more than a day has passed". Under the new curve the store
+  is a third full at a day and never empty within days. It now says a store well under half means more than a day.
+- The Read-the-body solution for three days still said "Liver glycogen is **gone**, so **all** of the glucose is made
+  new", while the picture beside it reads 9 g and glycogenolysis is still 0.29 g/h. It now gives the grams left and
+  says nearly all. This was the same rule 14 clash the review blocked on, reintroduced by the refit.
+- The "empty the store" goal still said "Liver glycogen lasts about a day", but the goal first passes at 90 h, so a
+  student following the hint would set a day and find 33 g left. It now says days, not one.
+- The brief said 72% of the glycogen ever given out goes in the first day. Integrating it myself two ways gives
+  **62%** (the validator only asks for more than 60%). Corrected above.
+
+Status: **Built 2026-12-28; review BLOCK 2026-12-28, all three must fixes made the same day; recheck 1 PASS
+2026-12-28** (four stale texts from the refit fixed by the reviewer).
 
