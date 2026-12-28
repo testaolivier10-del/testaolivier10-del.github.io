@@ -1,0 +1,413 @@
+{
+ "id": "frq-statics-elasticity-hip-cane",
+ "type": "problem",
+ "points": 9,
+ "title": "Why a cane belongs in the other hand",
+ "units": [
+  "statics-elasticity"
+ ],
+ "topics": [
+  "levers-in-body",
+  "static-equilibrium"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Why a cane belongs in the other hand",
+  "invented": true,
+  "text": "A person of 700 N stands still on the right leg. Everything above the right hip, with the lifted left leg, weighs 590 N. This weight acts to the left of the hip joint. The hip muscles pull straight down on the outer side of the pelvis, to the right of the joint. In the second case the person also holds a cane in the left hand, and the ground pushes up on it. Treat all forces as vertical. The object is the body without the right leg.",
+  "table": {
+   "caption": "Why a cane belongs in the other hand (invented data for practice)",
+   "cols": [
+    "Force on the body",
+    "Size (N)",
+    "Distance from the hip joint (cm)"
+   ],
+   "rows": [
+    [
+     "Weight, to the left",
+     "590",
+     "10.8"
+    ],
+    [
+     "Hip muscles, to the right",
+     "?",
+     "5.8"
+    ],
+    [
+     "Cane in the left hand, to the left",
+     "100",
+     "36.0"
+    ],
+    [
+     "Head of the thigh bone, at the joint",
+     "?",
+     "0"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "No cane. Find the force of the hip muscles. Name the axis you use and say why.",
+   "rubric": [
+    {
+     "point": "Axis at the hip joint, because the unknown force of the thigh bone has no lever arm there.",
+     "accept": [
+      "the joint force drops out"
+     ]
+    },
+    {
+     "point": "$F_m = \\frac{(590\\text{ N})(10.8\\text{ cm})}{5.8\\text{ cm}} = 1100\\text{ N}$.",
+     "accept": [
+      "any value from 1080 to 1120 N"
+     ]
+    }
+   ],
+   "sample": "Take torques about the hip joint, so that the unknown push of the thigh bone drops out. $F_m(5.8\\text{ cm}) = (590\\text{ N})(10.8\\text{ cm})$, so $F_m = 1100\\text{ N}$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         590,
+         10.8
+        ]
+       },
+       5.8
+      ]
+     },
+     "prob": false,
+     "unit": "N",
+     "rel": 0.02,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           590,
+           5.8
+          ]
+         },
+         10.8
+        ]
+       },
+       "why": "The muscles have the shorter lever arm, so their force is larger than the weight."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "No cane. Find the force of the thigh bone on the body at the joint, with its direction.",
+   "rubric": [
+    {
+     "point": "$F_J = 1100\\text{ N} + 590\\text{ N} = 1690\\text{ N}$.",
+     "accept": [
+      "any value from 1660 to 1720 N"
+     ]
+    },
+    {
+     "point": "It points up.",
+     "accept": [
+      "the thigh bone pushes the pelvis up"
+     ]
+    }
+   ],
+   "sample": "Up equals down. The muscles and the weight both act downward, so the bone pushes up with $1099\\text{ N} + 590\\text{ N} = 1690\\text{ N}$. That is 2.4 times the weight of the whole person.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "add",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           590,
+           10.8
+          ]
+         },
+         5.8
+        ]
+       },
+       590
+      ]
+     },
+     "prob": false,
+     "unit": "N",
+     "rel": 0.02,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "sub",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             590,
+             10.8
+            ]
+           },
+           5.8
+          ]
+         },
+         590
+        ]
+       },
+       "why": "The muscles pull down on the pelvis, just as the weight does. The two add."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "With the cane. Find the force of the hip muscles.",
+   "rubric": [
+    {
+     "point": "The torque of the cane is subtracted from the torque of the weight: 6372 − 3600 = 2772 N·cm.",
+     "accept": [
+      "the cane turns the body the same way as the muscles"
+     ]
+    },
+    {
+     "point": "$F_m = 478\\text{ N}$.",
+     "accept": [
+      "any value from 465 to 490 N"
+     ]
+    }
+   ],
+   "sample": "The cane pushes up on the left side, so it helps the muscles: $F_m(5.8\\text{ cm}) + (100\\text{ N})(36.0\\text{ cm}) = (590\\text{ N})(10.8\\text{ cm})$. $F_m = \\frac{6372 - 3600}{5.8}\\text{ N} = 478\\text{ N}$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           590,
+           10.8
+          ]
+         },
+         {
+          "fn": "mul",
+          "args": [
+           100,
+           36.0
+          ]
+         }
+        ]
+       },
+       5.8
+      ]
+     },
+     "prob": false,
+     "unit": "N",
+     "rel": 0.02,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "add",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             590,
+             10.8
+            ]
+           },
+           {
+            "fn": "mul",
+            "args": [
+             100,
+             36.0
+            ]
+           }
+          ]
+         },
+         5.8
+        ]
+       },
+       "why": "The cane pushes up, against the turning effect of the weight."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 1,
+   "prompt": "With the cane. By what percent does the cane reduce the force on the joint?",
+   "rubric": [
+    {
+     "point": "New joint force: $478 + 590 - 100 = 968\\text{ N}$, which is 43% less.",
+     "accept": [
+      "any value from 41 to 45%"
+     ]
+    }
+   ],
+   "sample": "Up equals down: $F_J + 100\\text{ N} = 478\\text{ N} + 590\\text{ N}$, so $F_J = 968\\text{ N}$. The drop is $\\frac{1689 - 968}{1689} = 43\\%$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       100,
+       {
+        "fn": "sub",
+        "args": [
+         1,
+         {
+          "fn": "div",
+          "args": [
+           {
+            "fn": "add",
+            "args": [
+             {
+              "fn": "div",
+              "args": [
+               {
+                "fn": "sub",
+                "args": [
+                 {
+                  "fn": "mul",
+                  "args": [
+                   590,
+                   10.8
+                  ]
+                 },
+                 3600
+                ]
+               },
+               5.8
+              ]
+             },
+             490
+            ]
+           },
+           {
+            "fn": "add",
+            "args": [
+             {
+              "fn": "div",
+              "args": [
+               {
+                "fn": "mul",
+                "args": [
+                 590,
+                 10.8
+                ]
+               },
+               5.8
+              ]
+             },
+             590
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "rel": 0.03,
+     "askUnit": false,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           100,
+           100
+          ]
+         },
+         {
+          "fn": "add",
+          "args": [
+           {
+            "fn": "div",
+            "args": [
+             {
+              "fn": "mul",
+              "args": [
+               590,
+               10.8
+              ]
+             },
+             5.8
+            ]
+           },
+           590
+          ]
+         }
+        ]
+       },
+       "why": "The 100 N of the cane is a small part of it. Most of the gain is in the force of the muscles."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "A push of just 100 N takes over 700 N off the joint. Explain how. Then say why the cane helps much less in the right hand, 25 cm to the right of the joint.",
+   "rubric": [
+    {
+     "point": "The cane has a long lever arm, 36 cm against 5.8 cm, so it replaces a muscle force about six times as large.",
+     "accept": [
+      "36/5.8 = 6.2 N of muscle for each newton on the cane"
+     ]
+    },
+    {
+     "point": "On the right side an upward push turns the body the same way as the weight does, so the muscles would have to pull harder.",
+     "accept": [
+      "its torque adds to that of the weight"
+     ]
+    }
+   ],
+   "sample": "The cane acts 36 cm from the joint and the muscles just 5.8 cm. So each newton on the cane saves 6.2 N of muscle force, and the joint feels the pull of the muscles. In the right hand, the cane would push up on the right side of the joint. Its torque would then add to that of the weight, and the muscles would have to pull harder. People with a sore right hip should hold the cane in the left hand."
+  }
+ ]
+}
