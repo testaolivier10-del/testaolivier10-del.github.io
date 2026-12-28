@@ -16,8 +16,8 @@ independent accuracy review.
 - From general knowledge, not looked up: sodium pump moves 3 Na+ out each cycle; ECG voltages near 1 mV; defibrillator size of energy and voltage.
 
 ## Open points
-- Electric potential energy is written <i>U</i>; the notes say that some books write PE. Check that it fits Part 1, and the first law's internal
-  energy, which often has the same letter.
+- Electric potential energy is written <i>U</i>; the notes say that some books write PE. Part 1's energy topics also
+  use <i>U</i>. The first law's internal energy often has the same letter.
 - <i>V</i> means the potential at a point in `electric-potential-voltage` and the voltage across a part from capacitors on. Both are stated.
 - Membrane core κ = 3.0 is a model value given in the question.
 - The searches for matching published problems were not done for this chapter.

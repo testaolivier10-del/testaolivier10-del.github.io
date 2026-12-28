@@ -8,5 +8,5 @@
 - `mutation-selection-balance`: read the achondroplasia set for tone (relative fitness as a count of children).
 - College Physics, electric circuits: `CphGrade.normUnit` reads the unit "A" (ampere) as "per", so a key in A is refused. Worked around with
   "amps"; the engine needs a small fix (also for A/m² and A·h).
-- College Physics: electric potential energy is <i>U</i> in Part 2. Decide on one letter with Part 1 (PE or <i>U</i>), since internal energy also uses <i>U</i>.
+- College Physics: potential energy is <i>U</i> in Part 1 and Part 2. The first law chapter needs to keep internal energy apart from it.
 - College Physics, nerve-electricity-safety: first aid lines for electric shock should be read by a person.
