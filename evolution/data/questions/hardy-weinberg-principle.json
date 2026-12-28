@@ -1,0 +1,656 @@
+{
+ "stimuli": {
+  "hardy-weinberg-principle-s1": {
+   "kind": "quantitative",
+   "title": "Beetles released on an island",
+   "text": "A team releases 60 <i>TT</i> and 40 <i>tt</i> flour beetles, equal numbers of each sex, on an island with none. The gene has no effect on survival, reproduction or mating. The beetles mate at random, and thousands of offspring grow up.",
+   "invented": true,
+   "table": {
+    "caption": "The founding beetles (invented data for practice)",
+    "cols": [
+     "Genotype",
+     "Released"
+    ],
+    "rows": [
+     [
+      "<i>TT</i>",
+      "60"
+     ],
+     [
+      "<i>Tt</i>",
+      "0"
+     ],
+     [
+      "<i>tt</i>",
+      "40"
+     ]
+    ]
+   }
+  },
+  "hardy-weinberg-principle-s2": {
+   "kind": "quantitative",
+   "title": "When the sexes start out different",
+   "text": "Fishery staff stock a lake with males from one hatchery and females from another. An allele <i>K</i> has a frequency of 0.80 in the males and 0.40 in the females. The fish mate at random.",
+   "invented": true,
+   "table": {
+    "caption": "The stocked fish (invented data for practice)",
+    "cols": [
+     "Sex",
+     "Frequency of <i>K</i>",
+     "Frequency of <i>k</i>"
+    ],
+    "rows": [
+     [
+      "Males",
+      "0.80",
+      "0.20"
+     ],
+     [
+      "Females",
+      "0.40",
+      "0.60"
+     ]
+    ]
+   }
+  },
+  "hardy-weinberg-principle-s3": {
+   "kind": "quantitative",
+   "title": "White foxgloves",
+   "text": "In a large wild foxglove population, plants with white flowers are homozygous for a recessive allele <i>w</i>. The other plants are purple. The heterozygotes cannot be told apart by eye. Assume Hardy-Weinberg proportions.",
+   "invented": true,
+   "table": {
+    "caption": "Foxgloves counted in one summer (invented data for practice)",
+    "cols": [
+     "Flower color",
+     "Plants"
+    ],
+    "rows": [
+     [
+      "Purple",
+      "8,990"
+     ],
+     [
+      "White",
+      "10"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-hardy-weinberg-principle-1",
+   "unit": "hardy-weinberg",
+   "topic": "hardy-weinberg-principle",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the Hardy-Weinberg principle predict if all its conditions hold?",
+   "options": [
+    "Allele frequencies stay the same over generations",
+    "Dominant alleles slowly become more common",
+    "Heterozygotes make up half of the population",
+    "Rare alleles are lost within a few generations"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Inheritance by itself does not change a population. Something else has to act.",
+    "options": [
+     "Right: and with random mating the genotypes sit at $p^2$, $2pq$ and $q^2$.",
+     "Dominance does not change frequencies.",
+     "That is true when both alleles are at 0.5, and not otherwise.",
+     "Without selection or chance, a rare allele stays as rare as it is."
+    ]
+   }
+  },
+  {
+   "id": "evo-hardy-weinberg-principle-2",
+   "unit": "hardy-weinberg",
+   "topic": "hardy-weinberg-principle",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What fraction of the first generation of offspring is heterozygous?",
+   "stimulus": "hardy-weinberg-principle-s1",
+   "why": {
+    "correct": "The allele frequencies are 0.6 and 0.4. $2pq = 2 \\times 0.6 \\times 0.4 = 0.48$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "hw",
+     "args": [
+      0.6
+     ],
+     "pick": "Aa"
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.6,
+        0.4
+       ]
+      },
+      "why": "That is one of two ways: <i>T</i> from the mother and <i>t</i> from the father. The reverse adds the same again."
+     },
+     {
+      "value": 0,
+      "why": "The parents include no heterozygotes, but a <i>TT</i> and a <i>tt</i> parent have <i>Tt</i> young."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-hardy-weinberg-principle-3",
+   "unit": "hardy-weinberg",
+   "topic": "hardy-weinberg-principle",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What fraction of the first generation is <i>tt</i>?",
+   "stimulus": "hardy-weinberg-principle-s1",
+   "why": {
+    "correct": "$q^2 = 0.4^2 = 0.16$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "hw",
+     "args": [
+      0.6
+     ],
+     "pick": "aa"
+    },
+    "prob": false,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "value": 0.4,
+      "why": "That is the share among the founders, and the frequency of <i>t</i>. An offspring needs <i>t</i> from both parents."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-hardy-weinberg-principle-4",
+   "unit": "hardy-weinberg",
+   "topic": "hardy-weinberg-principle",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What fraction is heterozygous in the third generation?",
+   "stimulus": "hardy-weinberg-principle-s1",
+   "why": {
+    "correct": "The allele frequencies have not changed, so it is still $2 \\times 0.6 \\times 0.4 = 0.48$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "hw",
+     "args": [
+      0.6
+     ],
+     "pick": "Aa"
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.12,
+      "why": "You halved the heterozygotes each generation. That happens with self-fertilization, not with random mating."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-hardy-weinberg-principle-5",
+   "unit": "hardy-weinberg",
+   "topic": "hardy-weinberg-principle",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many generations of random mating did the beetles need to reach Hardy-Weinberg proportions?",
+   "stimulus": "hardy-weinberg-principle-s1",
+   "options": [
+    "Zero, since the founders were already there",
+    "One, since one round of random mating is enough",
+    "Two, since heterozygotes have to mate with each other first",
+    "Many, since the proportions are approached a little at a time"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "So genotype proportions carry little memory. They tell you about the last round of mating.",
+    "options": [
+     "The founders had no heterozygotes. The proportions call for 48%.",
+     "Right: each offspring is two draws from the same pool, whatever the parents looked like.",
+     "<i>Tt</i> young already come from <i>TT</i> and <i>tt</i> parents.",
+     "Genotypes jump there in one step when both sexes have the same frequencies."
+    ]
+   }
+  },
+  {
+   "id": "evo-hardy-weinberg-principle-6",
+   "unit": "hardy-weinberg",
+   "topic": "hardy-weinberg-principle",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What fraction of the offspring is <i>KK</i>?",
+   "stimulus": "hardy-weinberg-principle-s2",
+   "why": {
+    "correct": "One <i>K</i> has to come from the father and one from the mother: $0.80 \\times 0.40 = 0.32$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.8,
+      0.4
+     ]
+    },
+    "prob": false,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "value": 0.36,
+      "why": "You averaged to 0.60 and squared. In this generation, eggs and sperm come from different pools."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-hardy-weinberg-principle-7",
+   "unit": "hardy-weinberg",
+   "topic": "hardy-weinberg-principle",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "Write the setup for the fraction of heterozygous offspring. Then give the number.",
+   "stimulus": "hardy-weinberg-principle-s2",
+   "why": {
+    "correct": "<i>K</i> from the father and <i>k</i> from the mother, or the reverse: $0.80 \\times 0.60 + 0.20 \\times 0.40 = 0.48 + 0.08 = 0.56$."
+   },
+   "setup": {
+    "answer": "0.8*0.6 + 0.2*0.4",
+    "mistakes": [
+     {
+      "expr": "2*0.6*0.4",
+      "why": "That uses the average frequency for both sexes. Here the two ways of making a heterozygote have different chances."
+     },
+     {
+      "expr": "0.8*0.6",
+      "why": "That is one way. The mother can give <i>K</i> and the father <i>k</i> as well."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         0.8,
+         0.6
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         0.2,
+         0.4
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.005
+    }
+   }
+  },
+  {
+   "id": "evo-hardy-weinberg-principle-8",
+   "unit": "hardy-weinberg",
+   "topic": "hardy-weinberg-principle",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "These offspring now mate at random with each other. What fraction of the next generation is <i>KK</i>?",
+   "stimulus": "hardy-weinberg-principle-s2",
+   "why": {
+    "correct": "Among the offspring, <i>K</i> has a frequency of 0.60 in both sexes. So $0.60^2 = 0.36$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      0.6,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "value": 0.32,
+      "why": "That was the first generation. Now both sexes have the same frequency, the average."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-hardy-weinberg-principle-9",
+   "unit": "hardy-weinberg",
+   "topic": "hardy-weinberg-principle",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "So how many generations did this lake need to reach Hardy-Weinberg proportions?",
+   "stimulus": "hardy-weinberg-principle-s2",
+   "options": [
+    "One, as is true for any population that mates at random",
+    "It stays away from them, since the founders were not alike",
+    "Two: one to make the sexes alike and one more to mix",
+    "Four, one for each combination of sex and allele"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Compare the cases: 0.56 is more than $2pq = 0.48$. Unequal sexes give extra heterozygotes for one generation.",
+    "options": [
+     "That holds when the two sexes start with equal frequencies.",
+     "The difference between the sexes is gone after one generation.",
+     "Right: the first generation had 0.56 heterozygotes, the next 0.48.",
+     "The number of combinations does not set the time."
+    ]
+   }
+  },
+  {
+   "id": "evo-hardy-weinberg-principle-10",
+   "unit": "hardy-weinberg",
+   "topic": "hardy-weinberg-principle",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Estimate the frequency of <i>w</i>.",
+   "stimulus": "hardy-weinberg-principle-s3",
+   "why": {
+    "correct": "White plants are $q^2 = \\frac{10}{9000} = 0.00111$, so $q = \\sqrt{0.00111} = 0.0333$, or 1 in 30."
+   },
+   "numeric": {
+    "from": {
+     "fn": "hwQ",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        10,
+        9000
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.0008,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        10,
+        9000
+       ]
+      },
+      "why": "That is $q^2$, the share of white plants. Take the square root."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-hardy-weinberg-principle-11",
+   "unit": "hardy-weinberg",
+   "topic": "hardy-weinberg-principle",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "About how many of the 9,000 plants would you expect to carry one copy of <i>w</i>?",
+   "stimulus": "hardy-weinberg-principle-s3",
+   "why": {
+    "correct": "$2pq = 2 \\times 0.9667 \\times 0.0333 = 0.0644$, and $0.0644 \\times 9000 = 580$ plants."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      9000,
+      {
+       "fn": "hwCarrier",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          10,
+          9000
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        9000,
+        {
+         "fn": "hwQ",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            10,
+            9000
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "You multiplied by $q$. The heterozygotes are $2pq$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-hardy-weinberg-principle-12",
+   "unit": "hardy-weinberg",
+   "topic": "hardy-weinberg-principle",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Of all copies of <i>w</i> in these foxgloves, about what share is in white plants?",
+   "stimulus": "hardy-weinberg-principle-s3",
+   "options": [
+    "About 3%",
+    "About 50%",
+    "About 97%",
+    "100%"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "White plants hold $2 \\times 10 = 20$ copies and heterozygotes about 580. A rare recessive allele is almost entirely out of sight.",
+    "options": [
+     "Right: 20 copies of about 600. The share equals $q$.",
+     "That would need many more white plants.",
+     "That is the share hidden in purple plants.",
+     "Purple heterozygotes hold copies too."
+    ]
+   }
+  },
+  {
+   "id": "evo-hardy-weinberg-principle-13",
+   "unit": "hardy-weinberg",
+   "topic": "hardy-weinberg-principle",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A gene has three alleles at 0.5, 0.3 and 0.2. The population mates at random. What fraction of individuals is heterozygous?",
+   "why": {
+    "correct": "Homozygotes are $0.25 + 0.09 + 0.04 = 0.38$. The rest, 0.62, are heterozygous. Check: $2(0.15 + 0.10 + 0.06) = 0.62$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1,
+      {
+       "fn": "add",
+       "args": [
+        0.25,
+        0.09,
+        0.04
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2,
+        0.5,
+        0.3
+       ]
+      },
+      "why": "That is one of three kinds of heterozygote. Add the other two, or use 1 minus the homozygotes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-hardy-weinberg-principle-14",
+   "unit": "hardy-weinberg",
+   "topic": "hardy-weinberg-principle",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of these would change allele frequencies in a population, and not only its genotype proportions? Select all that apply.",
+   "options": [
+    "Survival that differs among the genotypes",
+    "One generation of mating between relatives, with no selection",
+    "Newcomers from a population with other frequencies",
+    "One allele being dominant to the other"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Selection, mutation, movement between populations and chance change allele frequencies. Mating patterns by themselves do not.",
+    "options": [
+     "Right: the alleles of the survivors differ from those of the newborn.",
+     "It changes how alleles are paired, not how common they are.",
+     "Right: they bring in alleles in different shares.",
+     "Dominance affects how individuals look."
+    ]
+   }
+  },
+  {
+   "id": "evo-hardy-weinberg-principle-15",
+   "unit": "hardy-weinberg",
+   "topic": "hardy-weinberg-principle",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "No real population meets all the conditions exactly. Why is the principle still useful?",
+   "options": [
+    "Real populations meet the conditions on average over time",
+    "It shows that evolution is too slow to be measured",
+    "It gives the correct frequencies even if selection is strong",
+    "It says what to expect if nothing acts, so departures stand out"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Physicists use motion without friction in the same way. The baseline makes the friction visible.",
+    "options": [
+     "They do not. That is not why the model helps.",
+     "Evolution has been measured in many wild populations.",
+     "Strong selection makes its predictions wrong, and that is informative.",
+     "Right: it is a null model, a baseline to compare with."
+    ]
+   }
+  },
+  {
+   "id": "evo-hardy-weinberg-principle-16",
+   "unit": "hardy-weinberg",
+   "topic": "hardy-weinberg-principle",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Before 1900, many biologists thought that traits blend, like paint. What does the Hardy-Weinberg principle show about variation?",
+   "options": [
+    "Variation is halved in each generation of random mating",
+    "Variation is kept when alleles are passed on whole",
+    "Variation rises in each generation of random mating",
+    "Variation is lost unless one of the alleles is dominant"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Blending was a serious problem for Darwin. Mendelian inheritance solved it.",
+    "options": [
+     "That is what blending would do.",
+     "Right: $2pq$ is the same generation after generation, so selection keeps having something to act on.",
+     "Mating makes no new alleles, and the frequencies do not change.",
+     "Dominance has no part in it."
+    ]
+   }
+  },
+  {
+   "id": "evo-hardy-weinberg-principle-17",
+   "unit": "hardy-weinberg",
+   "topic": "hardy-weinberg-principle",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A gene with no effect on survival sits in Hardy-Weinberg proportions, with a dominant allele at 0.05. The population stays very large and mates at random, and nothing else acts. What do you expect after 200 generations?",
+   "options": [
+    "The dominant allele near 0.95, since it masks the other one",
+    "The dominant allele still at 0.05, as at the start",
+    "Three quarters of individuals with the dominant trait",
+    "The dominant allele lost, since it is so rare"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A 3:1 ratio belongs to one kind of family. A population has its own frequencies.",
+    "options": [
+     "Masking changes how heterozygotes look, not how many copies are passed on.",
+     "Right: nothing in the conditions moves the frequency.",
+     "That is a cross between two heterozygotes, not a population.",
+     "Rare alleles are lost by chance in small populations. This one is very large."
+    ]
+   }
+  }
+ ]
+}

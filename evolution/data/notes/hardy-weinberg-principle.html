@@ -1,0 +1,63 @@
+<p>Release 60 <i>TT</i> and 40 <i>tt</i> beetles on an island and let them mate at random. There is not one heterozygote among them. What will their offspring look like? You might list the matings: <i>TT</i> with <i>TT</i>, <i>TT</i> with <i>tt</i>, and so on. There is a much shorter way.</p>
+
+<h2>Draw two alleles from the pool</h2>
+<p>Mating at random, for this gene, means that partners pair up without regard to their genotype. Then it does not matter which parent an allele came from. Each offspring is two independent draws from the gene pool.</p>
+<p>In the beetle pool, <i>T</i> has a frequency of $p = 0.6$ and <i>t</i> of $q = 0.4$.</p>
+<ul>
+<li><i>TT</i>: two draws of <i>T</i>. $p \times p = 0.36$.</li>
+<li><i>Tt</i>: <i>T</i> then <i>t</i>, or <i>t</i> then <i>T</i>. $2 \times p \times q = 0.48$.</li>
+<li><i>tt</i>: $q \times q = 0.16$.</li>
+</ul>
+<p>Now count the alleles in the offspring. The frequency of <i>T</i> is $0.36 + \frac{0.48}{2} = 0.60$. It has not changed. So the next generation starts from the same pool, and gets the same proportions. In general:</p>
+<p>$$p^2 + 2pq + q^2 = 1$$</p>
+<p>This is the <b>Hardy-Weinberg principle</b>, published by G. H. Hardy and by Wilhelm Weinberg in 1908.</p>
+<figure id="fig-arch" data-fig="hardy-weinberg-principle-arch"><figcaption>Each point is a possible population. The arch marks Hardy-Weinberg proportions. Random mating moves a population straight up or down to the arch. It does not move it sideways.</figcaption></figure>
+<p>The figure holds the whole idea. Sideways movement is a change in allele frequency, which is evolution. Random mating gives none. It only sets the height.</p>
+
+<h2>What has to be true</h2>
+<table class="compare">
+<thead><tr><th>Condition</th><th>If it fails</th></tr></thead>
+<tbody>
+<tr><th>Mating is random for this gene</th><td>Genotype proportions change. Allele frequencies, by this alone, do not.</td></tr>
+<tr><th>No selection</th><td>Alleles of the fitter genotypes become more common</td></tr>
+<tr><th>No mutation</th><td>Alleles slowly turn into one another</td></tr>
+<tr><th>Nobody moves in or out</th><td>Newcomers shift the frequencies toward those of their home</td></tr>
+<tr><th>Very large population</th><td>Frequencies wander by chance</td></tr>
+</tbody>
+</table>
+<p>No population meets these exactly. Many come close enough for a single gene that the proportions fit well. The value of the principle is that it is a <b>null model</b>. It says what to expect when nothing is going on, so that you can notice when something is.</p>
+
+<h2>How long does it take?</h2>
+<p>One generation of random mating is enough, if the allele frequency is the same in males and females. If it is not, it takes two.</p>
+<div class="worked">
+<p><b>Worked problem: sexes that differ.</b> A sanctuary receives male deer with <i>D</i> at 0.9 and females with <i>D</i> at 0.5. They mate at random. Follow the genotypes for two generations.</p>
+<p><b>1. First generation.</b> <i>DD</i> needs <i>D</i> from both: $0.9 \times 0.5 = 0.45$. <i>dd</i>: $0.1 \times 0.5 = 0.05$. <i>Dd</i>: $0.9 \times 0.5 + 0.1 \times 0.5 = 0.50$.</p>
+<p><b>2. New frequency of</b> <i>D</i>: $0.45 + \frac{0.50}{2} = 0.70$, the average of the sexes. It is now the same in sons and daughters.</p>
+<p><b>3. Compare with the arch.</b> At 0.70, $2pq = 0.42$. The first generation had 0.50, too many heterozygotes.</p>
+<p><b>4. Second generation:</b> 0.49, 0.42 and 0.09. Now the proportions hold.</p>
+</div>
+<p>For a gene on the X chromosome it takes longer. A son gets his X from his mother, so the male frequency is always one generation behind the female one. The two close in on each other step by step.</p>
+
+<h2>Three or more alleles</h2>
+<p>Homozygotes are the squares. Each heterozygote is twice the product of its two frequencies. The total share of heterozygotes is 1 minus the sum of the squares. That is the heterozygosity you met as a measure of variation. Under random mating, the chance that two random copies differ is also the share of heterozygous individuals.</p>
+
+<h2>Using it to find hidden alleles</h2>
+<p>If heterozygotes look like one of the homozygotes, you cannot count alleles. If you are willing to assume Hardy-Weinberg proportions, you can work backward from the recessive group, which is $q^2$.</p>
+<div class="worked">
+<p><b>Worked problem: a hidden allele.</b> In a moth, 9 of 14,400 are wingless, a recessive trait. Assume Hardy-Weinberg proportions. How many heterozygotes are there for each wingless moth?</p>
+<p><b>1. Recessive share:</b> $q^2 = \frac{9}{14400} = 0.000625$, so $q = 0.025$ and $p = 0.975$.</p>
+<p><b>2. Heterozygotes:</b> $2pq = 2 \times 0.975 \times 0.025 = 0.0488$.</p>
+<p><b>3. Ratio:</b> $\frac{2pq}{q^2} = \frac{2p}{q} = \frac{1.95}{0.025} = 78$ for each wingless moth.</p>
+<p><b>4. How safe is this?</b> If wingless moths often die before they are counted, or if relatives mate, the square root gives a wrong $q$. State the assumption with the answer.</p>
+</div>
+
+<h2>Why it mattered</h2>
+<p>The principle settled an old worry. If parental traits blended like paint, variation would be cut in half each generation, and selection would soon have nothing to work on. Alleles do not blend. A heterozygote passes each allele on whole. Variation is kept until something removes it.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Forgetting the 2 in</b> $2pq$. There are two ways to be a heterozygote. Check that the three numbers add to 1.</li>
+<li><b>Thinking that dominant means increasing.</b> Nothing in the derivation mentions dominance.</li>
+<li><b>Taking the square root when you can count.</b> If all three genotypes are visible, count the alleles. Then you can test the proportions.</li>
+<li><b>Saying a population "is" in Hardy-Weinberg.</b> It is a statement about one gene. Another gene in the same animals may not fit.</li>
+</ul>
