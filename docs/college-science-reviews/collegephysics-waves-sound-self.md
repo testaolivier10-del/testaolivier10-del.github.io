@@ -22,4 +22,4 @@ runs and was read against its worked line. Notes numbers were recomputed in plai
 ## Open points
 - The whale problem uses decibel differences only, so the different reference level for water does not matter.
 - The helium voice item says that the pitch hardly changes. That is the standard account; small changes in the vocal folds are ignored.
-- Items were not searched one by one on the web for originality.
+- Originality: the written problem and the climbing rope set were searched, with no match. The other items were not searched one by one.

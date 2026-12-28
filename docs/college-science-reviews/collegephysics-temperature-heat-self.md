@@ -21,4 +21,4 @@ speeds, phase diagram, wall temperatures) are drawn from their equations.
 ## Open points
 - The scuba tank is treated as an ideal gas at 205 atm, and the item says so. The real amount differs by a few percent.
 - Lead boils at 1750 °C in the OpenStax table and nearer 1749 °C elsewhere; the table value is kept.
-- Items were not searched one by one on the web for originality.
+- Originality: the written problem was searched, with no match. The other items were not searched one by one.

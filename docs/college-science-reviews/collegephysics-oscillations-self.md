@@ -16,4 +16,4 @@ and CphCalc) and was read against its worked line. Notes numbers were recomputed
 ## Open points
 - The physical pendulum uses τ = Iα and I = ⅓mL² from Chapter 9.
 - "Weighing by oscillation" appears twice with different settings: a tray in orbit (mass-spring set) and a seal scale (written problem). The idea is standard.
-- Items were not searched one by one on the web for originality.
+- Originality: the written problem was searched by setting and numbers, with no match. The prosthetic leg set came close to a published leg pendulum problem and was replaced by a canoe paddle. The other items were not searched one by one.
