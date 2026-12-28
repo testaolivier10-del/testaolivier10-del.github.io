@@ -1,0 +1,54 @@
+<p>In the Yellowstone region, grizzly bears have recovered from a low point around 1980. A count gives the number of bears. A study of their DNA gave another number: in the 1980s the population lost variation like an ideal population of about 100, and by the 2000s like one of about 450. In both periods more bears than that were alive. Which number matters? For drift, it is the second kind.</p>
+
+<h2>An ideal population to compare with</h2>
+<p>The formulas of the last two topics assume a lot. The size is constant. All adults have the same chance of leaving offspring. The sexes are equal in number. Real populations break each of these rules.</p>
+<p>The <b>effective population size</b>, $N_e$, is the size of an ideal population that would drift as fast as the real one. The <b>census size</b> is the number you count. Once you have $N_e$, use it in place of $N$: heterozygosity falls by $\frac{1}{2N_e}$ per generation, and two copies meet $2N_e$ generations back.</p>
+
+<h2>Reason 1: few of one sex</h2>
+<p>Each offspring gets half of its genes from a father and half from a mother. If there are few fathers, half of the gene pool goes through a narrow door:</p>
+<p>$$N_e = \frac{4 N_m N_f}{N_m + N_f}$$</p>
+<figure id="fig-sexes" data-fig="effective-population-size-sexes"><figcaption>Blue squares: males. Orange circles: females. Ten breeders both times.</figcaption></figure>
+<p>Adding more of the common sex hardly helps. With 1 male and a million females, $N_e$ is 4.</p>
+
+<h2>Reason 2: numbers go up and down</h2>
+<p>Variation lost in a bad year does not come back when numbers do. So the bad years weigh most. The right average is the <b>harmonic mean</b>:</p>
+<p>$$\frac{1}{N_e} = \frac{1}{t}(\frac{1}{N_1} + \frac{1}{N_2} + \dots + \frac{1}{N_t})$$</p>
+<figure id="fig-pond" data-fig="effective-population-size-pond"><figcaption>Invented counts. The effective size lies near the two worst years.</figcaption></figure><div class="worked">
+<p><b>Worked problem: one bad year.</b> An island fox has 500 breeders in each of four years and 20 in one year. One year is a generation. Find $N_e$.</p>
+<p><b>1. Add the values of 1/N.</b> $4 \times \frac{1}{500} + \frac{1}{20} = 0.008 + 0.050 = 0.058$.</p>
+<p><b>2. Divide the number of years by it.</b> $\frac{5}{0.058} = 86$.</p>
+<p><b>3. Compare.</b> The ordinary average is 404. One bad year in five has cut the effective size to about a fifth of that.</p>
+</div>
+
+<h2>Reason 3: unequal families</h2>
+<p>If all parents have the same chances, luck alone still makes some families larger. The <b>variance in family size</b> is then about 2, for an average of two offspring. In nature it is usually larger. Some parents have better territories, better genes or better luck.</p>
+<p>$$N_e = \frac{4N - 2}{V + 2}$$</p>
+<p>With $V = 2$ this is about $N$. With $V = 10$ it is about a third of $N$. With $V = 0$, when each parent leaves exactly two offspring, it is almost $2N$.</p>
+<div class="worked">
+<p><b>Worked problem: a breeding plan.</b> Thirty parrots breed at a center. The number of surviving chicks per bird varies with $V = 8$. What does the center gain if it evens out the families completely?</p>
+<p><b>1. Now.</b> $N_e = \frac{4 \times 30 - 2}{8 + 2} = \frac{118}{10} = 11.8$.</p>
+<p><b>2. After.</b> $N_e = \frac{118}{0 + 2} = 59$.</p>
+<p><b>3. Loss of heterozygosity per generation.</b> Now $\frac{1}{2 \times 11.8} = 4.2\%$. After, $\frac{1}{2 \times 59} = 0.85\%$.</p>
+<p><b>4. Read it.</b> Same birds, same cages, one fifth of the loss. This is why zoos plan who breeds with whom.</p>
+</div>
+
+<h2>How much smaller?</h2>
+<table class="compare">
+<thead><tr><th>Study</th><th>What was found</th></tr></thead>
+<tbody>
+<tr><th>Frankham 1995, a review of 192 estimates in 102 species</th><td>When all three reasons were included, $N_e$ was about 0.10 of the census size on average</td></tr>
+<tr><th>Kamath and colleagues 2015, Yellowstone grizzlies</th><td>0.42 to 0.66 of the census size</td></tr>
+<tr><th>Buri 1956, fruit flies in bottles</th><td>About 9 for 16 parents (0.56)</td></tr>
+</tbody>
+</table>
+<p>So there is no fixed ratio. It depends on how the species lives. In sea fishes that release millions of eggs, some studies report ratios below 1 in 1,000. How reliable those are is debated, because very large effective sizes are hard to measure.</p>
+<p>Also ask: over what time? The variation a species holds today reflects $N_e$ over very many past generations. A DNA study of parents and their young tells about right now. The two can differ by thousands of times. Humans are an example. We count over eight billion, but our genetic variation fits a long-term effective size of roughly ten thousand, because we were few for most of our past.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using the ordinary average for changing numbers.</b> Add up $\frac{1}{N}$.</li>
+<li><b>Counting adults that do not breed.</b> They pass on no genes.</li>
+<li><b>Taking a high count as safety.</b> A population of thousands may drift like one of dozens.</li>
+<li><b>Believing that recovery repairs the loss.</b> The harmonic mean keeps the bad years in it.</li>
+<li><b>Reading $N_e$ as a real group of animals.</b> It is a number that describes the speed of drift.</li>
+</ul>

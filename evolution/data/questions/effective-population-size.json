@@ -1,0 +1,758 @@
+{
+ "stimuli": {
+  "effective-population-size-s1": {
+   "kind": "quantitative",
+   "title": "Grizzly bears of Yellowstone",
+   "text": "Kamath and colleagues studied the DNA of hundreds of grizzly bears from the Yellowstone region. The bears had been cut off from other grizzlies for about a century.",
+   "source": "Kamath and colleagues 2015, Molecular Ecology",
+   "table": {
+    "caption": "Results of the bear study",
+    "cols": [
+     "Quantity",
+     "Estimate"
+    ],
+    "rows": [
+     [
+      "Effective size in the 1980s",
+      "about 100"
+     ],
+     [
+      "Effective size in the 2000s",
+      "about 450"
+     ],
+     [
+      "Harmonic mean of the effective size over the period",
+      "about 213"
+     ],
+     [
+      "Effective size divided by census size",
+      "0.42 to 0.66"
+     ]
+    ]
+   }
+  },
+  "effective-population-size-s2": {
+   "kind": "quantitative",
+   "title": "A pond that nearly dries out",
+   "text": "The number of breeding toads at one pond was counted in six years. Take one year as one generation, and assume that sexes and breeding success are equal, so that each count is the effective size of its year.",
+   "invented": true,
+   "table": {
+    "caption": "Breeding toads at the pond (invented data for practice)",
+    "cols": [
+     "Year",
+     "Breeding toads"
+    ],
+    "rows": [
+     [
+      "1",
+      "600"
+     ],
+     [
+      "2",
+      "500"
+     ],
+     [
+      "3",
+      "25"
+     ],
+     [
+      "4",
+      "40"
+     ],
+     [
+      "5",
+      "300"
+     ],
+     [
+      "6",
+      "600"
+     ]
+    ]
+   }
+  },
+  "effective-population-size-s3": {
+   "kind": "quantitative",
+   "title": "Nine fathers",
+   "text": "Fruit bats sleep in groups in a cave. DNA tests of the young show which adults became parents this year. Mothers and fathers each pass on half of the genes, however few of them there are.",
+   "invented": true,
+   "table": {
+    "caption": "Adults and parents (invented data for practice)",
+    "cols": [
+     "Group of adults",
+     "Number"
+    ],
+    "rows": [
+     [
+      "Adult females",
+      "96"
+     ],
+     [
+      "Adult males",
+      "104"
+     ],
+     [
+      "Females that bred",
+      "90"
+     ],
+     [
+      "Males that bred",
+      "9"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-effective-population-size-1",
+   "unit": "drift-gene-flow",
+   "topic": "effective-population-size",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A population has 400 adults and an effective size of 60. What does the 60 mean?",
+   "options": [
+    "It drifts as fast as an ideal population of 60",
+    "Exactly 60 of its adults have offspring that survive",
+    "It will settle at 60 adults in the long run",
+    "It has 60 adults with a fitness above the average of the rest"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It answers one question: how large would a well-behaved population be that loses variation at this rate?",
+    "options": [
+     "Right: effective size is a measure of the speed of drift.",
+     "The number of breeders is one influence, but it is not the definition.",
+     "The effective size is no forecast of numbers.",
+     "Fitness is not part of the definition, although unequal success lowers the effective size."
+    ]
+   }
+  },
+  {
+   "id": "evo-effective-population-size-2",
+   "unit": "drift-gene-flow",
+   "topic": "effective-population-size",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What share of its heterozygosity did the population lose per generation in the 1980s? Give a percent.",
+   "stimulus": "effective-population-size-s1",
+   "why": {
+    "correct": "$\\frac{1}{2N_e} = \\frac{1}{200} = 0.5\\%$ per generation."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        1,
+        200
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "Divide by $2N_e$, since each bear has two copies."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-effective-population-size-3",
+   "unit": "drift-gene-flow",
+   "topic": "effective-population-size",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the harmonic mean, 213, so much closer to 100 than to 450?",
+   "stimulus": "effective-population-size-s1",
+   "options": [
+    "Most of the bears that were sampled lived in the 1980s",
+    "The size stayed near 100 and jumped to 450 in the last year",
+    "The high values are less certain, so they were left out",
+    "Generations with a small size count more"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The harmonic mean adds up $\\frac{1}{N}$, and that is large when $N$ is small.",
+    "options": [
+     "The mean is taken over time, not over the bears that were sampled.",
+     "Nothing says so, and the harmonic mean would lean low either way.",
+     "They were not left out. They add little to the sum of $\\frac{1}{N}$.",
+     "Right: drift in the small years is strong, and later growth does not undo it."
+    ]
+   }
+  },
+  {
+   "id": "evo-effective-population-size-4",
+   "unit": "drift-gene-flow",
+   "topic": "effective-population-size",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Suppose that 700 adult bears live in the region, with an effective size of 0.55 times that number. At this constant size, what share of heterozygosity is left after 20 generations?",
+   "stimulus": "effective-population-size-s1",
+   "why": {
+    "correct": "$N_e = 0.55 \\times 700 = 385$. $(1 - \\frac{1}{770})^{20} = 0.974$. About 97% is left."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          1,
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            0.55,
+            700
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      20
+     ]
+    },
+    "prob": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          1,
+          {
+           "fn": "div",
+           "args": [
+            1,
+            1400
+           ]
+          }
+         ]
+        },
+        20
+       ]
+      },
+      "why": "Use the effective size, 385, and not the count of 700."
+     },
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          1,
+          {
+           "fn": "div",
+           "args": [
+            1,
+            385
+           ]
+          }
+         ]
+        },
+        20
+       ]
+      },
+      "why": "Use $2N_e = 770$ in the bottom."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-effective-population-size-5",
+   "unit": "drift-gene-flow",
+   "topic": "effective-population-size",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the ordinary average of the six counts?",
+   "stimulus": "effective-population-size-s2",
+   "why": {
+    "correct": "$\\frac{600 + 500 + 25 + 40 + 300 + 600}{6} = \\frac{2065}{6} = 344$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mean",
+     "args": [
+      [
+       600,
+       500,
+       25,
+       40,
+       300,
+       600
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 2065,
+      "why": "Divide the sum by the number of years."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-effective-population-size-6",
+   "unit": "drift-gene-flow",
+   "topic": "effective-population-size",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the effective size over the six years?",
+   "stimulus": "effective-population-size-s2",
+   "why": {
+    "correct": "$\\frac{1}{600} + \\frac{1}{500} + \\frac{1}{25} + \\frac{1}{40} + \\frac{1}{300} + \\frac{1}{600} = 0.0737$. $\\frac{6}{0.0737} = 81$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "harmonicN",
+     "args": [
+      600,
+      500,
+      25,
+      40,
+      300,
+      600
+     ]
+    },
+    "prob": false,
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        0.0737
+       ]
+      },
+      "why": "Put the number of years, 6, on top."
+     },
+     {
+      "from": {
+       "fn": "mean",
+       "args": [
+        [
+         600,
+         500,
+         25,
+         40,
+         300,
+         600
+        ]
+       ]
+      },
+      "why": "That is the ordinary average. Average the values of $\\frac{1}{N}$ instead."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-effective-population-size-7",
+   "unit": "drift-gene-flow",
+   "topic": "effective-population-size",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A pump would have kept 200 toads breeding in years 3 and 4. What would the effective size have been then?",
+   "stimulus": "effective-population-size-s2",
+   "why": {
+    "correct": "The sum becomes $0.00167 + 0.002 + 0.005 + 0.005 + 0.00333 + 0.00167 = 0.0187$. $\\frac{6}{0.0187} = 321$. Fixing two bad years raises the effective size about four times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "harmonicN",
+     "args": [
+      600,
+      500,
+      200,
+      200,
+      300,
+      600
+     ]
+    },
+    "prob": false,
+    "tol": 4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mean",
+       "args": [
+        [
+         600,
+         500,
+         200,
+         200,
+         300,
+         600
+        ]
+       ]
+      },
+      "why": "Use the harmonic mean again."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-effective-population-size-8",
+   "unit": "drift-gene-flow",
+   "topic": "effective-population-size",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which change would raise the effective size the most?",
+   "stimulus": "effective-population-size-s2",
+   "options": [
+    "600 more toads in year 1",
+    "25 more toads in year 3",
+    "300 more toads in year 5",
+    "500 more toads in year 2"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Look for the largest $\\frac{1}{N}$. That is the term to shrink.",
+    "options": [
+     "$\\frac{1}{600}$ is already tiny. The effective size rises by about 1.",
+     "Right: $\\frac{1}{25}$ drops to $\\frac{1}{50}$, and the effective size rises from 81 to about 112.",
+     "The sum falls by 0.0017, and the effective size rises by about 2.",
+     "The sum falls by 0.001, which hardly shows."
+    ]
+   }
+  },
+  {
+   "id": "evo-effective-population-size-9",
+   "unit": "drift-gene-flow",
+   "topic": "effective-population-size",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the effective size of the breeding group, from the numbers of breeding males and females?",
+   "stimulus": "effective-population-size-s3",
+   "why": {
+    "correct": "$\\frac{4 \\times 9 \\times 90}{9 + 90} = \\frac{3240}{99} = 32.7$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "effectiveN",
+     "args": [
+      9,
+      90
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 99,
+      "why": "That is the count of breeders. With unequal sexes, the rarer sex limits the effective size."
+     },
+     {
+      "from": {
+       "fn": "effectiveN",
+       "args": [
+        104,
+        96
+       ]
+      },
+      "why": "Use the bats that bred."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-effective-population-size-10",
+   "unit": "drift-gene-flow",
+   "topic": "effective-population-size",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Next year 180 females breed with the same 9 males. What happens to the effective size?",
+   "stimulus": "effective-population-size-s3",
+   "options": [
+    "It hardly rises, from 33 to 34",
+    "It doubles, since twice as many females take part",
+    "It falls by half, since the sexes are more unequal",
+    "It rises to 189, the number of breeding bats"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "With $N_m$ males and endless females, $N_e$ approaches $4N_m$.",
+    "options": [
+     "Right: half of all genes still come through 9 males, so it cannot pass 36.",
+     "The females were not the limit.",
+     "More breeders do not lower it when the number of males is the same.",
+     "That would need equal numbers and equal success."
+    ]
+   }
+  },
+  {
+   "id": "evo-effective-population-size-11",
+   "unit": "drift-gene-flow",
+   "topic": "effective-population-size",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the ratio of effective size to census size this year?",
+   "stimulus": "effective-population-size-s3",
+   "why": {
+    "correct": "$\\frac{32.7}{200} = 0.16$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "effectiveN",
+       "args": [
+        9,
+        90
+       ]
+      },
+      200
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        32.727,
+        99
+       ]
+      },
+      "why": "The census size counts all adults, 200, and not just the ones that bred."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-effective-population-size-12",
+   "unit": "drift-gene-flow",
+   "topic": "effective-population-size",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "In a constant population of $N$ breeders, $N_e = \\frac{4N - 2}{V + 2}$, where $V$ is the variance in family size. Forty captive cranes breed, and $V = 6$. Type the setup for $N_e$.",
+   "why": {
+    "correct": "$\\frac{4 \\times 40 - 2}{6 + 2} = \\frac{158}{8} = 19.8$. Unequal families cut the effective size in half."
+   },
+   "setup": {
+    "answer": "(4*40-2)/(6+2)",
+    "mistakes": [
+     {
+      "expr": "(4*40-2)/6",
+      "why": "The bottom of the fraction is $V + 2$."
+     },
+     {
+      "expr": "(40-2)/(6+2)",
+      "why": "Multiply the number of breeders by 4 first."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       158,
+       8
+      ]
+     },
+     "prob": false,
+     "tol": 0.2
+    }
+   }
+  },
+  {
+   "id": "evo-effective-population-size-13",
+   "unit": "drift-gene-flow",
+   "topic": "effective-population-size",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The keepers now let each of the 40 cranes leave exactly two offspring. What is the effective size?",
+   "why": {
+    "correct": "With no differences between families, $V = 0$ and $N_e = \\frac{158}{2} = 79$. It is nearly twice the number of birds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      158,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 40,
+      "why": "With purely random success $V$ is about 2, and $N_e$ is about 40. Equal families do better than random."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        158,
+        8
+       ]
+      },
+      "why": "That is the value before, with $V = 6$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-effective-population-size-14",
+   "unit": "drift-gene-flow",
+   "topic": "effective-population-size",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Mitochondrial DNA is passed on by mothers, as one kind of copy each. How does its effective number of copies compare with that of an ordinary gene, if both sexes breed equally?",
+   "options": [
+    "One half, since just one of the two sexes passes it on",
+    "The same, since each individual of both sexes carries it",
+    "One quarter, since females alone pass on one copy each",
+    "Four times as many, since each cell holds many copies"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "So mitochondrial variation is lost faster, and lines coalesce sooner.",
+    "options": [
+     "That counts the sex but forgets that an ordinary gene has two copies in each individual.",
+     "Males carry it, but their copies are a dead end.",
+     "Right: $N$ breeders hold $2N$ copies of an ordinary gene and $\\frac{N}{2}$ of this one.",
+     "The many copies in one mother are nearly all alike. They count as one."
+    ]
+   }
+  },
+  {
+   "id": "evo-effective-population-size-15",
+   "unit": "drift-gene-flow",
+   "topic": "effective-population-size",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A moth has 40,000 adults and an effective size of 2,500. An allele has an advantage of $s = 0.0006$. Find $4N_e s$, which tells whether drift or selection has the upper hand.",
+   "why": {
+    "correct": "$4 \\times 2500 \\times 0.0006 = 6$. Selection counts, but drift is still a strong rival. With the census size you would get 96 and think that selection rules."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      4,
+      2500,
+      0.0006
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 96,
+      "why": "Use the effective size, 2,500, in place of the count."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-effective-population-size-16",
+   "unit": "drift-gene-flow",
+   "topic": "effective-population-size",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which changes would raise the effective size of a zoo population of 60 antelopes while the count stays at 60? Select all that apply.",
+   "options": [
+    "Letting more males breed",
+    "Letting the best father sire more of the calves",
+    "Evening out the number of calves per mother",
+    "Weighing the animals more often",
+    "Moving the herd to a larger field"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Ask what each change does to the breeding sex ratio and to the spread of family sizes.",
+    "options": [
+     "Right: the rarer sex among the breeders limits the effective size.",
+     "That makes families more unequal.",
+     "Right: it lowers the variance in family size.",
+     "That has no influence on who breeds.",
+     "Space alone changes neither the breeders nor their families."
+    ]
+   }
+  },
+  {
+   "id": "evo-effective-population-size-17",
+   "unit": "drift-gene-flow",
+   "topic": "effective-population-size",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A cod stock is counted at 20 million adults. DNA suggests an effective size of a few thousand. What is a likely reason?",
+   "options": [
+    "The DNA test counts the fish that were sampled for it",
+    "A few spawnings have great luck, and most leave no young",
+    "Cod have so many alleles that the effective size is low",
+    "Fish of the sea do not drift, since the population is so large"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "How far such ratios fall in sea fishes is still debated, but unequal success is a clear cause.",
+    "options": [
+     "The estimate is about the population. It does not equal the sample size.",
+     "Right: when each fish releases millions of eggs, the spread of family sizes is huge.",
+     "Many alleles go with a large effective size.",
+     "They do. The effective size tells how fast."
+    ]
+   }
+  }
+ ]
+}
