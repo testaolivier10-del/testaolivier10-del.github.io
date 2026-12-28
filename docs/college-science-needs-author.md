@@ -43,3 +43,9 @@
 - `human-variation` and `recent-human-evolution`: read both for tone (race as a social category, polygenic scores, skin color).
 - `recent-human-evolution`: TYK2 frequencies come from the 2024 preprint. Check them against Akbari and others, Nature 2026.
 - `archaic-admixture`: check the 2026 claims (unknown African group) again before each school year. This field moves fast.
+
+## General Chemistry: acids and bases, buffers, free energy (2026-12-28)
+- Values typed from memory are listed under "Sources" in the three self reports. Check first: `Kf` of the silver thiosulfate complex, Ksp of
+  AgIO3, La(IO3)3 and PbCO3, Kb of morpholine, and the lime data in `free-energy-temperature`.
+- Tables disagree on several constants (H2SO3, HClO, PbI2, SrF2). Pick one source for the whole course if you want keys and tables to match exactly.
+- No item was solved independently by a second reader. One wrong key turned up on reading back, so a cold solve is worth the time.

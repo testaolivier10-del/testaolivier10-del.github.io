@@ -2,11 +2,11 @@
  "stimuli": {
   "gibbs-free-energy-s1": {
    "kind": "quantitative",
-   "title": "Getting tin out of its ore",
-   "text": "Tin ore is mostly SnO<sub>2</sub>. Three things could take the oxygen away. The values are for 1 mol of SnO<sub>2</sub> at 298 K.",
+   "title": "Making tungsten powder",
+   "text": "Drill tips and furnace parts begin as tungsten powder, made from the oxide WO<sub>3</sub>. Three things could take the oxygen away. The values are for 1 mol of WO<sub>3</sub> at 298 K.",
    "source": "Calculated from published standard thermodynamic data at 25 °C",
    "table": {
-    "caption": "Three ways to make tin",
+    "caption": "Three ways to make tungsten",
     "cols": [
      "Reaction",
      "Δ<i>H</i>° (kJ)",
@@ -14,19 +14,19 @@
     ],
     "rows": [
      [
-      "SnO<sub>2</sub>(s) + 2C(s) → Sn(s) + 2CO(g)",
-      "+356.6",
-      "+386.1"
+      "WO<sub>3</sub>(s) + 3C(s) → W(s) + 3CO(g)",
+      "+511.4",
+      "+532.6"
      ],
      [
-      "SnO<sub>2</sub>(s) + 2H<sub>2</sub>(g) → Sn(s) + 2H<sub>2</sub>O(g)",
-      "+94.0",
-      "+118.4"
+      "WO<sub>3</sub>(s) + 3H<sub>2</sub>(g) → W(s) + 3H<sub>2</sub>O(g)",
+      "+117.5",
+      "+131.0"
      ],
      [
-      "SnO<sub>2</sub>(s) + 2CO(g) → Sn(s) + 2CO<sub>2</sub>(g)",
-      "+11.6",
-      "+34.4"
+      "WO<sub>3</sub>(s) + 3CO(g) → W(s) + 3CO<sub>2</sub>(g)",
+      "−6.1",
+      "+5.0"
      ]
     ]
    }
@@ -98,14 +98,14 @@
    "q": "What is Δ<i>G</i>°, in kJ, for the reaction with carbon at 298 K?",
    "stimulus": "gibbs-free-energy-s1",
    "why": {
-    "correct": "$T\\Delta S = 298\\ \\text{K} \\times 0.3861\\ \\text{kJ/K} = 115.1\\ \\text{kJ}$. $\\Delta G^{\\circ} = 356.6 - 115.1 = +241.5\\ \\text{kJ}$."
+    "correct": "$T\\Delta S = 298\\ \\text{K} \\times 0.5326\\ \\text{kJ/K} = 158.7\\ \\text{kJ}$. $\\Delta G^{\\circ} = 511.4 - 158.7 = +352.7\\ \\text{kJ}$."
    },
    "numeric": {
     "from": {
      "fn": "gibbs",
      "args": [
-      356.6,
-      0.3861,
+      511.4,
+      0.5326,
       298.15
      ]
     },
@@ -120,24 +120,24 @@
       "from": {
        "fn": "sub",
        "args": [
-        356.6,
+        511.4,
         {
          "fn": "mul",
          "args": [
           298.15,
-          386.1
+          532.6
          ]
         }
        ]
       },
-      "why": "Change 386.1 J/K to 0.3861 kJ/K before you multiply."
+      "why": "Change 532.6 J/K to 0.5326 kJ/K before you multiply."
      },
      {
       "from": {
        "fn": "add",
        "args": [
-        356.6,
-        115.1
+        511.4,
+        158.7
        ]
       },
       "why": "The formula has a minus sign: Δ<i>H</i> − <i>T</i>Δ<i>S</i>."
@@ -156,14 +156,14 @@
    "q": "What is Δ<i>G</i>°, in kJ, for the reaction with hydrogen at 298 K?",
    "stimulus": "gibbs-free-energy-s1",
    "why": {
-    "correct": "$94.0 - 298 \\times 0.1184 = 94.0 - 35.3 = +58.7\\ \\text{kJ}$."
+    "correct": "$117.5 - 298 \\times 0.1310 = 117.5 - 39.0 = +78.5\\ \\text{kJ}$."
    },
    "numeric": {
     "from": {
      "fn": "gibbs",
      "args": [
-      94.0,
-      0.1184,
+      117.5,
+      0.131,
       298.15
      ]
     },
@@ -178,8 +178,8 @@
       "from": {
        "fn": "gibbs",
        "args": [
-        94.0,
-        0.1184,
+        117.5,
+        0.131,
         25
        ]
       },
@@ -199,19 +199,19 @@
    "q": "Which of the three reactions is spontaneous at 298 K under standard conditions?",
    "stimulus": "gibbs-free-energy-s1",
    "options": [
-    "None of the three",
-    "The one with carbon",
     "The one with CO",
-    "Each of them, since Δ<i>S</i>° is positive in each"
+    "The one with carbon",
+    "The one with hydrogen",
+    "Each of them, since oxygen likes to leave a metal"
    ],
    "correct": 0,
    "why": {
-    "correct": "Work out Δ<i>G</i>° for each. The sign of one part alone is not enough.",
+    "correct": "Work out Δ<i>G</i>° for each. A large Δ<i>S</i>° alone is not enough.",
     "options": [
-     "Right: even the one with CO has Δ<i>G</i>° = 11.6 − 10.3 = +1.3 kJ, just above zero.",
+     "Right: Δ<i>G</i>° = −6.1 − 1.5 = −7.6 kJ, just below zero.",
      "It has the largest Δ<i>S</i>°, but its Δ<i>H</i>° is far larger still.",
-     "It comes closest. Its Δ<i>G</i>° is still slightly positive.",
-     "A positive Δ<i>S</i>° helps, but here Δ<i>H</i>° is positive too and wins at 298 K."
+     "Its Δ<i>G</i>° is +78.5 kJ at this temperature.",
+     "Tungsten holds its oxygen firmly. Look at the sign of each Δ<i>G</i>°."
     ]
    }
   },
@@ -223,22 +223,22 @@
    "practice": "6",
    "level": "analyze",
    "diff": 3,
-   "q": "Tin has been made with charcoal for over 3000 years. How does the fire make that possible?",
+   "q": "Factories use hydrogen, in furnaces near 1000 K. Why does the reaction with hydrogen run there and not at 298 K?",
    "stimulus": "gibbs-free-energy-s1",
    "options": [
-    "A fire makes Δ<i>H</i>° of the reaction strongly negative",
-    "A fire lowers the activation energy of the reaction",
-    "A fire turns the ore into a gas, and the gas falls apart by itself",
-    "A high temperature makes the <i>T</i>Δ<i>S</i> term large enough to win"
+    "The heat makes Δ<i>H</i>° of the reaction strongly negative",
+    "The heat lowers the activation energy of the reaction",
+    "The heat turns the WO<sub>3</sub> into tungsten and oxygen gas",
+    "The <i>T</i>Δ<i>S</i>° term has grown larger than Δ<i>H</i>°"
    ],
    "correct": 3,
    "why": {
-    "correct": "The next topic works out how hot the fire has to be.",
+    "correct": "CO would do it at 298 K on paper, but the reaction is far too slow, and carbon spoils the metal.",
     "options": [
-     "The reaction stays endothermic. The fire supplies the heat.",
-     "Heat gives more particles enough energy. It does not lower the barrier.",
-     "SnO<sub>2</sub> stays solid. The gas that forms is CO.",
-     "Right: Δ<i>S</i>° is large and positive, so Δ<i>G</i> falls as <i>T</i> rises."
+     "The reaction stays endothermic. The furnace supplies the heat.",
+     "More particles get over the barrier, but its height is the same.",
+     "WO<sub>3</sub> is far too stable for that. Hydrogen takes the oxygen.",
+     "Right: at 1000 K it is 131 kJ, against a Δ<i>H</i>° of 117.5 kJ."
     ]
    }
   },

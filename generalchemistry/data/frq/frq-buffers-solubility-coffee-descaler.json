@@ -1,8 +1,8 @@
 {
- "id": "frq-buffers-solubility-feed-preservative",
+ "id": "frq-buffers-solubility-coffee-descaler",
  "type": "problem",
  "points": 10,
- "title": "Checking a feed preservative",
+ "title": "Checking a coffee machine descaler",
  "units": [
   "buffers-solubility"
  ],
@@ -18,9 +18,9 @@
  ],
  "stimulus": {
   "kind": "quantitative",
-  "title": "A titration in a feed mill",
+  "title": "A titration in a product test",
   "invented": true,
-  "text": "A feed mill sprays grain with a preservative made from propanoic acid, C<sub>2</sub>H<sub>5</sub>COOH (p<i>K</i><sub>a</sub> 4.87). A technician dilutes it and titrates a 20.0 mL sample of the diluted liquid with 0.0950 M KOH at 25 °C.",
+  "text": "A liquid that removes lime scale from coffee machines contains glycolic acid, HOCH<sub>2</sub>COOH (p<i>K</i><sub>a</sub> 3.83). It has one proton to give. A technician dilutes the liquid and titrates a 20.0 mL sample of the diluted liquid with 0.0950 M NaOH at 25 °C.",
   "table": {
    "caption": "Titration data (invented data for practice)",
    "cols": [
@@ -33,11 +33,11 @@
      "20.0 mL"
     ],
     [
-     "KOH",
+     "NaOH",
      "0.0950 M"
     ],
     [
-     "KOH at the equivalence point",
+     "NaOH at the equivalence point",
      "31.60 mL"
     ]
    ]
@@ -50,7 +50,7 @@
    "prompt": "Write the net ionic equation for the titration, and calculate the molarity of the acid in the sample.",
    "rubric": [
     {
-     "point": "C<sub>2</sub>H<sub>5</sub>COOH + OH<sup>−</sup> → C<sub>2</sub>H<sub>5</sub>COO<sup>−</sup> + H<sub>2</sub>O",
+     "point": "HOCH<sub>2</sub>COOH + OH<sup>−</sup> → HOCH<sub>2</sub>COO<sup>−</sup> + H<sub>2</sub>O",
      "accept": [
       "HA + OH− → A− + H2O with HA defined"
      ]
@@ -60,7 +60,7 @@
      "accept": []
     }
    ],
-   "sample": "C<sub>2</sub>H<sub>5</sub>COOH + OH<sup>−</sup> → C<sub>2</sub>H<sub>5</sub>COO<sup>−</sup> + H<sub>2</sub>O. The acid is weak, so it is written whole. $\\frac{0.03160\\ \\text{L} \\times 0.0950\\ \\text{M}}{0.0200\\ \\text{L}} = 0.150\\ \\text{M}$.",
+   "sample": "HOCH<sub>2</sub>COOH + OH<sup>−</sup> → HOCH<sub>2</sub>COO<sup>−</sup> + H<sub>2</sub>O. The acid is weak, so it is written whole. $\\frac{0.03160\\ \\text{L} \\times 0.0950\\ \\text{M}}{0.0200\\ \\text{L}} = 0.150\\ \\text{M}$.",
    "check": {
     "type": "numeric",
     "numeric": {
@@ -95,7 +95,7 @@
          31.6
         ]
        },
-       "why": "The volumes are swapped. KOH delivered 31.60 mL, and the sample is 20.0 mL."
+       "why": "The volumes are swapped. NaOH delivered 31.60 mL, and the sample is 20.0 mL."
       }
      ]
     }
@@ -104,29 +104,29 @@
   {
    "label": "b",
    "points": 2,
-   "prompt": "Calculate the pH after 10.00 mL of KOH.",
+   "prompt": "Calculate the pH after 10.00 mL of NaOH.",
    "rubric": [
     {
-     "point": "0.950 mmol of C<sub>2</sub>H<sub>5</sub>COO<sup>−</sup> has formed and 2.05 mmol of C<sub>2</sub>H<sub>5</sub>COOH is left.",
+     "point": "0.950 mmol of HOCH<sub>2</sub>COO<sup>−</sup> has formed and 2.05 mmol of HOCH<sub>2</sub>COOH is left.",
      "accept": [
       "Moles in place of millimoles"
      ]
     },
     {
-     "point": "pH = 4.87 + log(0.950/2.05) = 4.54",
+     "point": "pH = 3.83 + log(0.950/2.05) = 3.50",
      "accept": [
-      "4.52 to 4.56"
+      "3.48 to 3.52"
      ]
     }
    ],
-   "sample": "$10.00 \\times 0.0950 = 0.950\\ \\text{mmol}$ of base makes as much propanoate and leaves $3.002 - 0.950 = 2.052\\ \\text{mmol}$ of acid. $pH = 4.87 + \\log\\frac{0.950}{2.052} = 4.54$.",
+   "sample": "$10.00 \\times 0.0950 = 0.950\\ \\text{mmol}$ of base makes as much glycolate and leaves $3.002 - 0.950 = 2.052\\ \\text{mmol}$ of acid. $pH = 3.83 + \\log\\frac{0.950}{2.052} = 3.50$.",
    "check": {
     "type": "numeric",
     "numeric": {
      "from": {
       "fn": "hh",
       "args": [
-       4.87,
+       3.83,
        0.95,
        {
         "fn": "sub",
@@ -150,7 +150,7 @@
        "from": {
         "fn": "hh",
         "args": [
-         4.87,
+         3.83,
          0.95,
          {
           "fn": "mul",
@@ -167,7 +167,7 @@
        "from": {
         "fn": "hh",
         "args": [
-         4.87,
+         3.83,
          {
           "fn": "sub",
           "args": [
@@ -196,23 +196,23 @@
    "prompt": "Calculate the pH at the equivalence point.",
    "rubric": [
     {
-     "point": "Only C<sub>2</sub>H<sub>5</sub>COO<sup>−</sup> is present: 3.002 mmol in 51.60 mL, or 0.0582 M.",
+     "point": "Only HOCH<sub>2</sub>COO<sup>−</sup> is present: 3.002 mmol in 51.60 mL, or 0.0582 M.",
      "accept": []
     },
     {
-     "point": "<i>K</i><sub>b</sub> = 1.0 × 10<sup>−14</sup>/1.35 × 10<sup>−5</sup> = 7.4 × 10<sup>−10</sup>",
+     "point": "<i>K</i><sub>b</sub> = 1.0 × 10<sup>−14</sup>/1.5 × 10<sup>−4</sup> = 6.8 × 10<sup>−11</sup>",
      "accept": [
-      "pKb = 9.13"
+      "pKb = 10.17"
      ]
     },
     {
-     "point": "[OH<sup>−</sup>] = 6.6 × 10<sup>−6</sup> M, so pH = 8.82",
+     "point": "[OH<sup>−</sup>] = 2.0 × 10<sup>−6</sup> M, so pH = 8.30",
      "accept": [
-      "8.80 to 8.84"
+      "8.28 to 8.32"
      ]
     }
    ],
-   "sample": "$[C_2H_5COO^-] = \\frac{3.002}{51.60} = 0.0582\\ \\text{M}$. $K_b = \\frac{1.0 \\times 10^{-14}}{1.35 \\times 10^{-5}} = 7.4 \\times 10^{-10}$. $[OH^-] = \\sqrt{7.4 \\times 10^{-10} \\times 0.0582} = 6.6 \\times 10^{-6}\\ \\text{M}$. pOH = 5.18 and pH = 8.82.",
+   "sample": "$[A^-] = \\frac{3.002}{51.60} = 0.0582\\ \\text{M}$. $K_b = \\frac{1.0 \\times 10^{-14}}{1.48 \\times 10^{-4}} = 6.8 \\times 10^{-11}$. $[OH^-] = \\sqrt{6.8 \\times 10^{-11} \\times 0.0582} = 2.0 \\times 10^{-6}\\ \\text{M}$. pOH = 5.70 and pH = 8.30.",
    "check": {
     "type": "numeric",
     "numeric": {
@@ -238,7 +238,7 @@
          {
           "fn": "hFromPh",
           "args": [
-           4.87
+           3.83
           ]
          }
         ]
@@ -250,7 +250,7 @@
      "mistakes": [
       {
        "value": 7,
-       "why": "The flask holds propanoate, a weak base, so the pH is above 7."
+       "why": "The flask holds glycolate, a weak base, so the pH is above 7."
       },
       {
        "from": {
@@ -275,14 +275,14 @@
            {
             "fn": "hFromPh",
             "args": [
-             4.87
+             3.83
             ]
            }
           ]
          }
         ]
        },
-       "why": "The propanoate is spread through 51.60 mL, not 20.0 mL."
+       "why": "The glycolate is spread through 51.60 mL, not 20.0 mL."
       }
      ]
     }
@@ -294,31 +294,31 @@
    "prompt": "The technician can choose methyl red (4.4 to 6.2) or phenolphthalein (8.2 to 10.0). Which should it be, and why?",
    "rubric": [
     {
-     "point": "Phenolphthalein, because its range includes the pH at the equivalence point (8.82), where the curve is steep. Methyl red changes in the buffer region.",
+     "point": "Phenolphthalein, because its range includes the pH at the equivalence point (8.30), where the curve is steep. Methyl red changes in the buffer region.",
      "accept": [
       "A correct reason based on either indicator"
      ]
     }
    ],
-   "sample": "Phenolphthalein. Its range takes in 8.82 and lies on the steep part of the curve. Methyl red would change while propanoic acid is still being neutralized, spread over many milliliters."
+   "sample": "Phenolphthalein. Its range takes in 8.30 and lies on the steep part of the curve. Methyl red would change while glycolic acid is still being neutralized, spread over many milliliters."
   },
   {
    "label": "e",
    "points": 2,
-   "prompt": "A second technician adds 40 mL of pure water to the 20.0 mL sample before titrating. How does this affect the volume of KOH at the equivalence point, and the pH there?",
+   "prompt": "A second technician adds 40 mL of pure water to the 20.0 mL sample before titrating. How does this affect the volume of NaOH at the equivalence point, and the pH there?",
    "rubric": [
     {
      "point": "The volume does not change, because the moles of acid are the same.",
      "accept": []
     },
     {
-     "point": "The pH is slightly lower, because the propanoate is more dilute and makes less OH<sup>−</sup>.",
+     "point": "The pH is slightly lower, because the glycolate is more dilute and makes less OH<sup>−</sup>.",
      "accept": [
-      "pH of about 8.7"
+      "pH of about 8.2"
      ]
     }
    ],
-   "sample": "The volume stays at 31.60 mL, since water adds no acid. At the equivalence point the propanoate is now in 91.6 mL, 0.0328 M. A more dilute weak base has a lower pH: about 8.69."
+   "sample": "The volume stays at 31.60 mL, since water adds no acid. At the equivalence point the glycolate is now in 91.6 mL, 0.0328 M. A more dilute weak base has a lower pH: about 8.17."
   }
  ]
 }
