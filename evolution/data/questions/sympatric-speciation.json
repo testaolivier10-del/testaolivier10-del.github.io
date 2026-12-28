@@ -1,0 +1,617 @@
+{
+ "stimuli": {
+  "sympatric-speciation-s1": {
+   "kind": "quantitative",
+   "title": "Flies on hawthorn and apple",
+   "text": "In North America, <i>Rhagoletis</i> flies laid eggs in hawthorn fruit. Apple trees came with settlers, and in the mid-1800s some flies began to use apples. Both kinds of tree now stand side by side. Flies mate on the fruit of the kind in which they grew up.",
+   "source": "Reviews and studies by J. L. Feder and colleagues (summary; one generation a year)",
+   "table": {
+    "caption": "Two host races",
+    "cols": [
+     "Fact",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Apples ripen before hawthorn fruit by",
+      "3 to 4 weeks"
+     ],
+     [
+      "Apple flies become adults earlier by",
+      "about 10 days"
+     ],
+     [
+      "Flies that move to the other host, per generation",
+      "4 to 6%"
+     ],
+     [
+      "Time since the shift",
+      "about 170 generations"
+     ]
+    ]
+   }
+  },
+  "sympatric-speciation-s2": {
+   "kind": "quantitative",
+   "title": "A new flower by a Scottish stream",
+   "text": "Two American monkeyflowers were brought to British gardens and escaped. Their hybrid is common along streams and sterile. In 2011 a fertile plant with twice as many chromosomes was found in Scotland and named as a new species.",
+   "source": "M. Vallejo-Marín, PhytoKeys, 2012",
+   "table": {
+    "caption": "Chromosome numbers",
+    "cols": [
+     "Plant",
+     "Chromosomes in body cells",
+     "Seeds"
+    ],
+    "rows": [
+     [
+      "<i>Mimulus guttatus</i>",
+      "28",
+      "fertile"
+     ],
+     [
+      "<i>M. luteus</i>",
+      "60 to 62",
+      "fertile"
+     ],
+     [
+      "Hybrid",
+      "44 to 46",
+      "sterile"
+     ],
+     [
+      "<i>M. peregrinus</i>",
+      "92",
+      "fertile"
+     ]
+    ]
+   }
+  },
+  "sympatric-speciation-s3": {
+   "kind": "quantitative",
+   "title": "Two palms on one island",
+   "text": "Lord Howe Island is a small remnant of a volcano, far out in the Pacific, about 6.9 million years old. Two palms, <i>Howea belmoreana</i> and <i>H. forsteriana</i>, are found there and nowhere else in the wild. They are sister species. One grows on volcanic soil. The other grows also on chalky soil and flowers several weeks earlier.",
+   "source": "V. Savolainen and others, Nature, 2006; H. Hipperson and others, Journal of Ecology, 2016",
+   "table": {
+    "caption": "Two palms",
+    "cols": [
+     "Observation",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Isolation by flowering time, <i>H. belmoreana</i>",
+      "0.97"
+     ],
+     [
+      "Isolation by flowering time, <i>H. forsteriana</i>",
+      "0.80"
+     ],
+     [
+      "Share of hybrids among seedlings at two sites",
+      "about 7%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-sympatric-speciation-1",
+   "unit": "speciation",
+   "topic": "sympatric-speciation",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does choosing another fruit also reduce mating between the groups?",
+   "stimulus": "sympatric-speciation-s1",
+   "options": [
+    "The flies on apples lose the ability to mate",
+    "The apples kill larvae that come from hawthorn flies",
+    "The flies mate on the fruit they choose",
+    "The hawthorn trees are far away from the apple trees"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "When one trait serves both food and mating, divergence is easier.",
+    "options": [
+     "They mate on apples.",
+     "The point is where adults meet, before there are larvae.",
+     "Right: a change in host changes the place and the time of mating as well.",
+     "They stand side by side."
+    ]
+   }
+  },
+  {
+   "id": "evo-sympatric-speciation-2",
+   "unit": "speciation",
+   "topic": "sympatric-speciation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Say 4% of the flies on each host move to the other in each generation, and nothing else acts. The difference in allele frequency shrinks by a factor of $1 - 2 \\times 0.04$ per generation. What part of a difference is left after 50 generations?",
+   "stimulus": "sympatric-speciation-s1",
+   "why": {
+    "correct": "$0.92^{50} = 0.015$. After 50 generations 98% of any difference would be gone."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      0.92,
+      50
+     ]
+    },
+    "prob": false,
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        0.96,
+        50
+       ]
+      },
+      "why": "Both groups move toward each other, so the factor is 1 − 0.08."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "mul",
+         "args": [
+          50,
+          0.08
+         ]
+        }
+       ]
+      },
+      "why": "The loss is not the same amount each time. Multiply 50 times by 0.92."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-sympatric-speciation-3",
+   "unit": "speciation",
+   "topic": "sympatric-speciation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The groups still differ at many genes. What does the last result imply?",
+   "stimulus": "sympatric-speciation-s1",
+   "options": [
+    "Selection on each host keeps them apart",
+    "Mutation makes the difference anew in each generation",
+    "Drift is strong, since there are few flies",
+    "No gene flow takes place between the groups"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Differences that last in the face of gene flow need a cause.",
+    "options": [
+     "Right: without it, this much movement would have mixed them long ago. Timing is one target, since fruit is there for a few weeks.",
+     "Mutation is far too slow for that.",
+     "Drift does not hold up against 4% migration, and the flies are numerous.",
+     "A measured 4 to 6% of flies move."
+    ]
+   }
+  },
+  {
+   "id": "evo-sympatric-speciation-4",
+   "unit": "speciation",
+   "topic": "sympatric-speciation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Are the apple flies a new species?",
+   "stimulus": "sympatric-speciation-s1",
+   "options": [
+    "Yes, since they live on a different plant",
+    "Yes, since they arose without a barrier in space",
+    "No, and they show no sign of isolation",
+    "Not yet, but they are partly isolated"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Speciation is a process, and here we see its early part.",
+    "options": [
+     "Many insects use several plants within one species.",
+     "How they arose does not decide how isolated they are.",
+     "Movement of 4 to 6% is far below the 50% of free mixing.",
+     "Right: that is what \"host race\" means. They show how a split without a barrier can start."
+    ]
+   }
+  },
+  {
+   "id": "evo-sympatric-speciation-5",
+   "unit": "speciation",
+   "topic": "sympatric-speciation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many chromosomes do you expect in the hybrid, if the second parent has 62?",
+   "stimulus": "sympatric-speciation-s2",
+   "why": {
+    "correct": "Each parent gives half: $14 + 31 = 45$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        28,
+        62
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 90,
+      "why": "That adds full sets of both parents. Gametes carry half."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-sympatric-speciation-6",
+   "unit": "speciation",
+   "topic": "sympatric-speciation",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the plant with 92 chromosomes fertile, and the hybrid not?",
+   "stimulus": "sympatric-speciation-s2",
+   "options": [
+    "Each chromosome now has a new gene for seeds",
+    "Each chromosome now has a partner to pair with",
+    "It has more DNA, so it makes more flowers and seeds",
+    "It lost the chromosomes that did not fit together"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The hybrid has one copy of each chromosome, and meiosis fails.",
+    "options": [
+     "Doubling copies genes and adds no new kind.",
+     "Right: after doubling there are two copies of each, one for each gamete.",
+     "More flowers without working gametes would not help.",
+     "It has twice as many as the hybrid, not fewer."
+    ]
+   }
+  },
+  {
+   "id": "evo-sympatric-speciation-7",
+   "unit": "speciation",
+   "topic": "sympatric-speciation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The new plant is crossed with <i>M. guttatus</i>. How many chromosomes do the offspring have?",
+   "stimulus": "sympatric-speciation-s2",
+   "why": {
+    "correct": "$\\frac{92}{2} + \\frac{28}{2} = 46 + 14 = 60$. The sets do not match, so these plants would be mostly sterile. The new plant is isolated from its parents from the start."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      46,
+      14
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 120,
+      "why": "That adds the body cell numbers. Each gamete has half."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-sympatric-speciation-8",
+   "unit": "speciation",
+   "topic": "sympatric-speciation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A single new polyploid plant is surrounded by thousands of the parent species. What helps it most to get started?",
+   "stimulus": "sympatric-speciation-s2",
+   "options": [
+    "It can fertilize itself or spread by runners",
+    "It has larger flowers that attract more insects",
+    "It grows among the plants of its parent species",
+    "It has pollen that also works on the parents"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Many plant polyploids are perennials that spread or can self.",
+    "options": [
+     "Right: a rare type gets mostly pollen from others, which gives sterile young. Selfing or growing without seed avoids this.",
+     "More visits would bring mostly the wrong pollen.",
+     "There it receives their pollen, which is a problem.",
+     "Such crosses waste its gametes."
+    ]
+   }
+  },
+  {
+   "id": "evo-sympatric-speciation-9",
+   "unit": "speciation",
+   "topic": "sympatric-speciation",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does it matter that the two are sister species found on this island alone?",
+   "stimulus": "sympatric-speciation-s3",
+   "options": [
+    "It makes it likely that they are unable to interbreed",
+    "It makes it likely that they are as old as the island",
+    "It makes it likely that they split there",
+    "It makes it likely that they arrived by sea"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The tree is the first test of a claim of sympatric speciation.",
+    "options": [
+     "Hybrids are found.",
+     "They split long after the island formed.",
+     "Right: if one were closer to a palm elsewhere, two arrivals would explain them better.",
+     "That is about the ancestor and not about the split."
+    ]
+   }
+  },
+  {
+   "id": "evo-sympatric-speciation-10",
+   "unit": "speciation",
+   "topic": "sympatric-speciation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A critic doubts that the split was sympatric. Which argument would carry the most weight?",
+   "stimulus": "sympatric-speciation-s3",
+   "options": [
+    "The two palms still produce some hybrids in places",
+    "The island was larger in the past and may have had separate parts",
+    "The two palms grow on different soils on the island today",
+    "The two palms are pollinated by wind and not by insects"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Claims of sympatry have to rule out a hidden time apart.",
+    "options": [
+     "Some mixing fits a split without a barrier.",
+     "Right: then the two could have diverged in separate places after all. Later work tests such histories with genomes.",
+     "This is a likely cause of the split in the sympatric story.",
+     "Wind makes a split in one place harder, but it does not point to a barrier."
+    ]
+   }
+  },
+  {
+   "id": "evo-sympatric-speciation-11",
+   "unit": "speciation",
+   "topic": "sympatric-speciation",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How could a shift to chalky soil have led to isolation by time?",
+   "stimulus": "sympatric-speciation-s3",
+   "options": [
+    "Soil kills the pollen that arrives from plants on the other soil",
+    "Soil makes a palm choose a partner with the same kind of leaves",
+    "Soil changes the number of chromosomes of a palm",
+    "Soil affects when a palm flowers, so plants on one soil flower together"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "As in the flies, one change links habitat with mating.",
+    "options": [
+     "Pollen does not travel through soil.",
+     "Palms do not choose. Wind carries their pollen.",
+     "Nothing suggests that.",
+     "Right: the change in place shifts the time of mating as a side effect."
+    ]
+   }
+  },
+  {
+   "id": "evo-sympatric-speciation-12",
+   "unit": "speciation",
+   "topic": "sympatric-speciation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the main obstacle to sympatric speciation?",
+   "options": [
+    "Selection is absent when a population lives in one place",
+    "Mutation is slower in a population that is not divided",
+    "Gene flow and recombination mix the diverging groups",
+    "Drift is too strong in a large population that is not divided"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A barrier in space solves this problem at once.",
+    "options": [
+     "Selection can favor different types within one place.",
+     "The mutation rate does not depend on that.",
+     "Right: mating within one area breaks up combinations of alleles as they form.",
+     "Drift is weak in large populations."
+    ]
+   }
+  },
+  {
+   "id": "evo-sympatric-speciation-13",
+   "unit": "speciation",
+   "topic": "sympatric-speciation",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A wild cotton with 26 chromosomes and another species with 26 form a hybrid. All its chromosomes then double. Write the setup for the chromosome number of the new species. Then give the number.",
+   "why": {
+    "correct": "The hybrid gets 13 from each parent, 26 in all. Doubling gives 52. Cotton grown for its fiber has this number."
+   },
+   "setup": {
+    "answer": "2 * (26/2 + 26/2)",
+    "mistakes": [
+     {
+      "expr": "26/2 + 26/2",
+      "why": "That is the hybrid before doubling."
+     },
+     {
+      "expr": "2 * (26 + 26)",
+      "why": "Gametes carry half of the number of the parent."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       2,
+       26
+      ]
+     },
+     "prob": false,
+     "tol": 0.1
+    }
+   }
+  },
+  {
+   "id": "evo-sympatric-speciation-14",
+   "unit": "speciation",
+   "topic": "sympatric-speciation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At a mine border, a grass on the heap and a grass in the pasture differ in the frequency of a tolerance allele by 0.72. Each season 10% of the pollen and seed on each side comes from the other side. What difference is left after one season, before selection acts?",
+   "why": {
+    "correct": "Both sides move toward each other: $0.72 \\times (1 - 2 \\times 0.10) = 0.72 \\times 0.80 = 0.58$. Selection has to restore the lost 0.14 each year."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.72,
+      0.8
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.72,
+        0.9
+       ]
+      },
+      "why": "You let one side change. Both receive genes from the other, so the factor is 0.80."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-sympatric-speciation-15",
+   "unit": "speciation",
+   "topic": "sympatric-speciation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Do hawthorn flies prefer the smell of the fruit in which they grew up because they learned it or because they inherited it? Which test decides?",
+   "options": [
+    "Raise young of both groups on the same fruit, then test what they choose",
+    "Test wild flies from both kinds of tree in a wind tunnel",
+    "Count how many flies of each group sit on each kind of tree",
+    "Paint apples red and hawthorn fruit green, then watch the flies"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It is the common garden idea once more.",
+    "options": [
+     "Right: if they still differ, the preference is inherited.",
+     "Wild flies differ in what they grew up on, so both answers fit.",
+     "That shows the choice and not where it comes from.",
+     "That tests color."
+    ]
+   }
+  },
+  {
+   "id": "evo-sympatric-speciation-16",
+   "unit": "speciation",
+   "topic": "sympatric-speciation",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which facts would support the claim that two fishes of a small crater lake split inside it? Select all that apply.",
+   "options": [
+    "They are each other's closest relatives",
+    "The lake has had no connection to rivers since it formed",
+    "They eat the same food in the same part of the lake",
+    "Each is also found in rivers nearby"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Sister species, one closed place and a cause for divergence make a strong case.",
+    "options": [
+     "Right: this speaks against two separate arrivals.",
+     "Right: this makes repeated arrival unlikely.",
+     "Not right: then it is hard to see what drove them apart.",
+     "Not right: then both could have come in from outside."
+    ]
+   }
+  },
+  {
+   "id": "evo-sympatric-speciation-17",
+   "unit": "speciation",
+   "topic": "sympatric-speciation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "On a mine heap with toxic metals, a grass has evolved tolerance. The pasture beside it is clean. The two flower at slightly different times, and genes flow across the border by wind. What is this a case of?",
+   "options": [
+    "Divergence in separate places without gene flow, as in allopatric speciation",
+    "A new species that arose through doubled chromosomes",
+    "A new species that arose from a cross of two others",
+    "Divergence between neighbors with some gene flow, as in parapatric speciation"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Studies of sweet vernal grass at old mines in Wales found this pattern.",
+    "options": [
+     "The two stand next to each other, and pollen crosses.",
+     "Nothing in the case says so.",
+     "There is one species of grass here.",
+     "Right: strong selection on each side can hold differences across a few meters."
+    ]
+   }
+  }
+ ]
+}
