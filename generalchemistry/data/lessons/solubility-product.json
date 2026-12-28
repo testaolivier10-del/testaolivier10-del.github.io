@@ -1,0 +1,71 @@
+{
+ "topic": "solubility-product",
+ "hook": "Before a stomach X-ray, patients drink a thick white liquid full of barium sulfate. Dissolved barium ions are poisonous. The drink is safe because of a single very small number.",
+ "prereq": [
+  {
+   "q": "What is left out of an equilibrium expression?",
+   "options": [
+    "Pure solids and pure liquids",
+    "Ions in solution",
+    "Gases"
+   ],
+   "correct": 0,
+   "why": "Their concentrations do not change.",
+   "review": "equilibrium-constant"
+  },
+  {
+   "q": "NaF is added to a solution of HF. What happens to the equilibrium?",
+   "options": [
+    "It shifts back toward HF",
+    "It shifts toward H<sub>3</sub>O<sup>+</sup> and F<sup>−</sup>",
+    "Nothing"
+   ],
+   "correct": 0,
+   "why": "F<sup>−</sup> is the common ion.",
+   "review": "common-ion-buffers"
+  }
+ ],
+ "figure": {
+  "figure": "solubility-product-saturated",
+  "caption": "Two iodide ions for each lead ion, in the crystal and in the water."
+ },
+ "chain": [
+  {
+   "cause": "An ionic solid sits in water",
+   "effect": "ions leave it until the solution is saturated"
+  },
+  {
+   "cause": "Ions leave and return at the same rate",
+   "effect": "the product of their concentrations, with powers, equals <i>K</i><sub>sp</sub>"
+  },
+  {
+   "cause": "You write each concentration with <i>s</i>",
+   "effect": "<i>K</i><sub>sp</sub> gives you the molar solubility"
+  },
+  {
+   "cause": "One of the ions is already in the water",
+   "effect": "less of the solid dissolves"
+  }
+ ],
+ "ideas": [
+  "<i>K</i><sub>sp</sub> has only ions in it, each raised to its coefficient. No solid, no fraction.",
+  "One of each ion: <i>K</i><sub>sp</sub> = <i>s</i><sup>2</sup>. Two of one: 4<i>s</i><sup>3</sup>. Three of one: 27<i>s</i><sup>4</sup>.",
+  "Common ion: put its concentration in first, then solve for <i>s</i>.",
+  "Compare <i>K</i><sub>sp</sub> values directly only for salts with the same number of ions."
+ ],
+ "misconception": {
+  "wrong": "The salt with the larger <i>K</i><sub>sp</sub> is always the more soluble one.",
+  "right": "That is safe only when the salts split into the same number of ions. Otherwise work out <i>s</i> for each."
+ },
+ "check": [
+  "gch-solubility-product-1",
+  "gch-solubility-product-3",
+  "gch-solubility-product-5",
+  "gch-solubility-product-6",
+  "gch-solubility-product-7",
+  "gch-solubility-product-9",
+  "gch-solubility-product-13",
+  "gch-solubility-product-16"
+ ],
+ "summary": "<i>K</i><sub>sp</sub> is an equilibrium constant with no denominator. Write the ions in terms of <i>s</i>, solve, and you have the molar solubility. An ion that is already in the water makes <i>s</i> smaller."
+}

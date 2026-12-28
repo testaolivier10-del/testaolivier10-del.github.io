@@ -1,0 +1,847 @@
+{
+ "stimuli": {
+  "solubility-product-s1": {
+   "kind": "quantitative",
+   "title": "Scale in a pipe",
+   "text": "Water from deep oil wells can leave a hard crust of sulfates inside the pipes. The table gives two of them at 25 °C.",
+   "source": "Published constants at 25 °C",
+   "table": {
+    "caption": "Two scale-forming solids",
+    "cols": [
+     "Solid",
+     "<i>K</i><sub>sp</sub>",
+     "Molar mass (g/mol)"
+    ],
+    "rows": [
+     [
+      "SrSO<sub>4</sub>",
+      "3.4 × 10<sup>−7</sup>",
+      "183.7"
+     ],
+     [
+      "BaSO<sub>4</sub>",
+      "1.1 × 10<sup>−10</sup>",
+      "233.4"
+     ]
+    ]
+   }
+  },
+  "solubility-product-s2": {
+   "kind": "quantitative",
+   "title": "Four silver salts",
+   "text": "All four values are for 25 °C.",
+   "source": "Published constants at 25 °C",
+   "table": {
+    "caption": "Silver salts",
+    "cols": [
+     "Salt",
+     "<i>K</i><sub>sp</sub>"
+    ],
+    "rows": [
+     [
+      "AgIO<sub>3</sub>",
+      "3.2 × 10<sup>−8</sup>"
+     ],
+     [
+      "Ag<sub>2</sub>CrO<sub>4</sub>",
+      "1.1 × 10<sup>−12</sup>"
+     ],
+     [
+      "Ag<sub>3</sub>PO<sub>4</sub>",
+      "8.9 × 10<sup>−17</sup>"
+     ],
+     [
+      "Ag<sub>2</sub>SO<sub>4</sub>",
+      "1.2 × 10<sup>−5</sup>"
+     ]
+    ]
+   }
+  },
+  "solubility-product-s3": {
+   "kind": "quantitative",
+   "title": "Measuring a solubility",
+   "text": "Solid lanthanum iodate, La(IO<sub>3</sub>)<sub>3</sub> (663.6 g/mol), is shaken with water at 25 °C for two days and filtered. A titration of the clear liquid gives [IO<sub>3</sub><sup>−</sup>] = 2.18 × 10<sup>−3</sup> M.",
+   "invented": true,
+   "table": {
+    "caption": "Saturated lanthanum iodate (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "[IO<sub>3</sub><sup>−</sup>] in the saturated solution",
+      "2.18 × 10<sup>−3</sup> M"
+     ],
+     [
+      "Molar mass of La(IO<sub>3</sub>)<sub>3</sub>",
+      "663.6 g/mol"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-solubility-product-1",
+   "unit": "buffers-solubility",
+   "topic": "solubility-product",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the molar solubility of SrSO<sub>4</sub> in pure water?",
+   "stimulus": "solubility-product-s1",
+   "why": {
+    "correct": "SrSO<sub>4</sub> gives one Sr<sup>2+</sup> and one SO<sub>4</sub><sup>2−</sup>, so $s^2 = 3.4 \\times 10^{-7}$ and $s = 5.8 \\times 10^{-4}\\ \\text{M}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "solubility",
+     "args": [
+      3.4e-07,
+      1,
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3.4e-07,
+        2
+       ]
+      },
+      "why": "<i>K</i><sub>sp</sub> is <i>s</i> × <i>s</i>. Take the square root, not half."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-solubility-product-2",
+   "unit": "buffers-solubility",
+   "topic": "solubility-product",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many milligrams of SrSO<sub>4</sub> dissolve in 1.00 L of water?",
+   "stimulus": "solubility-product-s1",
+   "why": {
+    "correct": "$5.8 \\times 10^{-4}\\ \\text{mol/L} \\times 183.7\\ \\text{g/mol} = 0.107\\ \\text{g}$, or 107 mg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      183.7,
+      {
+       "fn": "solubility",
+       "args": [
+        3.4e-07,
+        1,
+        1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        183.7,
+        {
+         "fn": "solubility",
+         "args": [
+          3.4e-07,
+          1,
+          1
+         ]
+        }
+       ]
+      },
+      "why": "That is in grams. Multiply by 1000 for milligrams."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-solubility-product-3",
+   "unit": "buffers-solubility",
+   "topic": "solubility-product",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Well water already holds 0.020 M SO<sub>4</sub><sup>2−</sup>. What is the molar solubility of SrSO<sub>4</sub> in it?",
+   "stimulus": "solubility-product-s1",
+   "why": {
+    "correct": "$s(0.020 + s) = 3.4 \\times 10^{-7}$. <i>s</i> is tiny next to 0.020, so $s = \\frac{3.4 \\times 10^{-7}}{0.020} = 1.7 \\times 10^{-5}\\ \\text{M}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "quad",
+     "args": [
+      1,
+      0.02,
+      -3.4e-07
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "solubility",
+       "args": [
+        3.4e-07,
+        1,
+        1
+       ]
+      },
+      "why": "That is for pure water. The sulfate that is already there holds the solid back."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        0.02,
+        {
+         "fn": "solubility",
+         "args": [
+          3.4e-07,
+          1,
+          1
+         ]
+        }
+       ]
+      },
+      "why": "Do not subtract. Divide <i>K</i><sub>sp</sub> by the sulfate concentration."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-solubility-product-4",
+   "unit": "buffers-solubility",
+   "topic": "solubility-product",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A pipe carries water that is saturated with both solids. Then sulfate is added. What happens?",
+   "stimulus": "solubility-product-s1",
+   "options": [
+    "Both solids dissolve a little more",
+    "BaSO<sub>4</sub> forms more crust and SrSO<sub>4</sub> dissolves",
+    "Nothing, because solids are not in the <i>K</i><sub>sp</sub> expression",
+    "Both solids form more crust"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is the common ion effect again. It works for any equilibrium.",
+    "options": [
+     "That would need sulfate to be removed.",
+     "SrSO<sub>4</sub> is saturated too, so its equilibrium shifts the same way.",
+     "The solid is left out of the expression, but its ions are in it.",
+     "Right: extra SO<sub>4</sub><sup>2−</sup> pushes both equilibria back toward the solid."
+    ]
+   }
+  },
+  {
+   "id": "gch-solubility-product-5",
+   "unit": "buffers-solubility",
+   "topic": "solubility-product",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which expression is right for Ag<sub>3</sub>PO<sub>4</sub>?",
+   "stimulus": "solubility-product-s2",
+   "options": [
+    "$K_{sp} = 3[Ag^+][PO_4^{3-}]$",
+    "$K_{sp} = [Ag^+]^3[PO_4^{3-}]$",
+    "$K_{sp} = \\frac{[Ag^+]^3[PO_4^{3-}]}{[Ag_3PO_4]}$",
+    "$K_{sp} = [Ag^+][PO_4^{3-}]^3$"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ag<sub>3</sub>PO<sub>4</sub>(s) ⇌ 3Ag<sup>+</sup>(aq) + PO<sub>4</sub><sup>3−</sup>(aq).",
+    "options": [
+     "A coefficient becomes a power, not a factor in front.",
+     "Right: three silver ions form for each phosphate, so the 3 becomes a power.",
+     "A pure solid is left out of an equilibrium constant.",
+     "The 3 belongs to silver."
+    ]
+   }
+  },
+  {
+   "id": "gch-solubility-product-6",
+   "unit": "buffers-solubility",
+   "topic": "solubility-product",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the molar solubility of Ag<sub>2</sub>CrO<sub>4</sub> in water?",
+   "stimulus": "solubility-product-s2",
+   "why": {
+    "correct": "[Ag<sup>+</sup>] = 2<i>s</i> and [CrO<sub>4</sub><sup>2−</sup>] = <i>s</i>, so $(2s)^2(s) = 4s^3 = 1.1 \\times 10^{-12}$. $s = \\sqrt[3]{2.75 \\times 10^{-13}} = 6.5 \\times 10^{-5}\\ \\text{M}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "solubility",
+     "args": [
+      1.1e-12,
+      2,
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        1.1e-12
+       ]
+      },
+      "why": "That is for a salt with one of each ion. Here $4s^3 = K_{sp}$."
+     },
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        1.1e-12,
+        {
+         "fn": "div",
+         "args": [
+          1,
+          3
+         ]
+        }
+       ]
+      },
+      "why": "[Ag<sup>+</sup>] is 2<i>s</i>, and it is squared. Divide by 4 before the cube root."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-solubility-product-7",
+   "unit": "buffers-solubility",
+   "topic": "solubility-product",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "AgIO<sub>3</sub> has a much larger <i>K</i><sub>sp</sub> than Ag<sub>2</sub>CrO<sub>4</sub>, by a factor of 29,000. How do their molar solubilities compare?",
+   "stimulus": "solubility-product-s2",
+   "options": [
+    "AgIO<sub>3</sub> dissolves only about 3 times as much",
+    "AgIO<sub>3</sub> dissolves 29,000 times as much",
+    "AgIO<sub>3</sub> dissolves about 170 times as much",
+    "Ag<sub>2</sub>CrO<sub>4</sub> dissolves about 3 times as much"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Compare <i>K</i><sub>sp</sub> values directly only for salts with the same number of ions. Otherwise work out <i>s</i>.",
+    "options": [
+     "Right: 1.8 × 10<sup>−4</sup> M against 6.5 × 10<sup>−5</sup> M.",
+     "The two salts split into different numbers of ions, so <i>K</i><sub>sp</sub> values cannot be compared like this.",
+     "That takes a square root for both. Ag<sub>2</sub>CrO<sub>4</sub> needs a cube root.",
+     "AgIO<sub>3</sub> is the more soluble one: $\\sqrt{3.2 \\times 10^{-8}} = 1.8 \\times 10^{-4}$."
+    ]
+   }
+  },
+  {
+   "id": "gch-solubility-product-8",
+   "unit": "buffers-solubility",
+   "topic": "solubility-product",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many times as soluble is Ag<sub>2</sub>SO<sub>4</sub> as Ag<sub>2</sub>CrO<sub>4</sub>, in mol/L?",
+   "stimulus": "solubility-product-s2",
+   "why": {
+    "correct": "Both follow $4s^3 = K_{sp}$, so the ratio is $\\sqrt[3]{\\frac{1.2 \\times 10^{-5}}{1.1 \\times 10^{-12}}} = \\sqrt[3]{1.1 \\times 10^{7}} = 220$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1.2e-05,
+        1.1e-12
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        1,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1.2e-05,
+        1.1e-12
+       ]
+      },
+      "why": "That is the ratio of the constants. Take the cube root."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-solubility-product-9",
+   "unit": "buffers-solubility",
+   "topic": "solubility-product",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the molar solubility of La(IO<sub>3</sub>)<sub>3</sub>?",
+   "stimulus": "solubility-product-s3",
+   "why": {
+    "correct": "Each formula unit gives 3 IO<sub>3</sub><sup>−</sup>: $\\frac{2.18 \\times 10^{-3}}{3} = 7.27 \\times 10^{-4}\\ \\text{M}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.00218,
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 0.00218,
+      "why": "That is the iodate concentration. Three iodate ions come from each formula unit."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        3,
+        0.00218
+       ]
+      },
+      "why": "Divide by 3. There are fewer formula units than iodate ions."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-solubility-product-10",
+   "unit": "buffers-solubility",
+   "topic": "solubility-product",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for <i>K</i><sub>sp</sub>. Then give the value.",
+   "stimulus": "solubility-product-s3",
+   "why": {
+    "correct": "$K_{sp} = [La^{3+}][IO_3^-]^3 = (7.27 \\times 10^{-4})(2.18 \\times 10^{-3})^3 = 7.5 \\times 10^{-12}$."
+   },
+   "setup": {
+    "answer": "(2.18*10^(-3)/3) * (2.18*10^(-3))^3",
+    "mistakes": [
+     {
+      "expr": "(2.18*10^(-3)/3) * (3*2.18*10^(-3))^3",
+      "why": "2.18 × 10<sup>−3</sup> M is already the iodate concentration. Do not multiply it by 3 again."
+     },
+     {
+      "expr": "(2.18*10^(-3)/3) * (2.18*10^(-3))",
+      "why": "Iodate has a coefficient of 3, so its concentration is cubed."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         0.00218,
+         3
+        ]
+       },
+       {
+        "fn": "pow",
+        "args": [
+         0.00218,
+         3
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.04
+    }
+   }
+  },
+  {
+   "id": "gch-solubility-product-11",
+   "unit": "buffers-solubility",
+   "topic": "solubility-product",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What would the molar solubility be in 0.10 M NaIO<sub>3</sub>? Use <i>K</i><sub>sp</sub> = 7.5 × 10<sup>−12</sup>.",
+   "stimulus": "solubility-product-s3",
+   "why": {
+    "correct": "$s \\times (0.10)^3 = 7.5 \\times 10^{-12}$, so $s = 7.5 \\times 10^{-9}\\ \\text{M}$. That is 100,000 times less than in pure water, because the common ion is cubed."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      7.5e-12,
+      {
+       "fn": "pow",
+       "args": [
+        0.1,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "value": 7.5e-11,
+      "why": "Iodate appears to the third power. Divide by 0.10<sup>3</sup>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-solubility-product-12",
+   "unit": "buffers-solubility",
+   "topic": "solubility-product",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "When is a solution of PbCl<sub>2</sub> at equilibrium with its solid?",
+   "options": [
+    "When the last bit of solid has dissolved",
+    "When it is saturated and some solid remains",
+    "When no more ions leave the solid",
+    "When [Pb<sup>2+</sup>] equals [Cl<sup>−</sup>]"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "<i>K</i><sub>sp</sub> describes this balance. It holds only when the solution is saturated.",
+    "options": [
+     "Then the solution may still be able to take more.",
+     "Right: ions leave and rejoin the crystal at the same rate.",
+     "They keep leaving. Others return at the same rate.",
+     "In water there are two Cl<sup>−</sup> for each Pb<sup>2+</sup>."
+    ]
+   }
+  },
+  {
+   "id": "gch-solubility-product-13",
+   "unit": "buffers-solubility",
+   "topic": "solubility-product",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A saturated solution of a metal hydroxide M(OH)<sub>2</sub> has a pH of 9.70 at 25 °C. What is its <i>K</i><sub>sp</sub>?",
+   "why": {
+    "correct": "pOH = 4.30, so $[OH^-] = 5.0 \\times 10^{-5}\\ \\text{M}$ and $[M^{2+}] = 2.5 \\times 10^{-5}\\ \\text{M}$. $K_{sp} = (2.5 \\times 10^{-5})(5.0 \\times 10^{-5})^2 = 6.3 \\times 10^{-14}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "hFromPh",
+         "args": [
+          4.3
+         ]
+        },
+        2
+       ]
+      },
+      {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "hFromPh",
+         "args": [
+          4.3
+         ]
+        },
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "hFromPh",
+         "args": [
+          4.3
+         ]
+        },
+        3
+       ]
+      },
+      "why": "[M<sup>2+</sup>] is half of [OH<sup>−</sup>]. There are two OH<sup>−</sup> for each metal ion."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        4,
+        {
+         "fn": "pow",
+         "args": [
+          {
+           "fn": "hFromPh",
+           "args": [
+            4.3
+           ]
+          },
+          3
+         ]
+        }
+       ]
+      },
+      "why": "That uses [OH<sup>−</sup>] as <i>s</i>. The solubility <i>s</i> equals [M<sup>2+</sup>], half of it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-solubility-product-14",
+   "unit": "buffers-solubility",
+   "topic": "solubility-product",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "You stir 0.250 g of PbI<sub>2</sub> (461.0 g/mol, <i>K</i><sub>sp</sub> = 9.8 × 10<sup>−9</sup>) with 100.0 mL of water at 25 °C until nothing more changes. What percent of it dissolves?",
+   "why": {
+    "correct": "$4s^3 = 9.8 \\times 10^{-9}$ gives $s = 1.35 \\times 10^{-3}\\ \\text{M}$. In 0.1000 L that is $1.35 \\times 10^{-4}\\ \\text{mol}$, or 0.0621 g. $\\frac{0.0621}{0.250} \\times 100\\% = 25\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "solubility",
+           "args": [
+            9.8e-09,
+            1,
+            2
+           ]
+          },
+          0.1,
+          461
+         ]
+        },
+        0.25
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "solubility",
+             "args": [
+              9.8e-09,
+              1,
+              2
+             ]
+            },
+            461
+           ]
+          },
+          0.25
+         ]
+        }
+       ]
+      },
+      "why": "More than 100% cannot dissolve. The volume is 0.1000 L, not 1 L."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-solubility-product-15",
+   "unit": "buffers-solubility",
+   "topic": "solubility-product",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The measured solubility of SrCO<sub>3</sub> in pure water is higher than the square root of its <i>K</i><sub>sp</sub>. What is the best reason?",
+   "options": [
+    "Some CO<sub>3</sub><sup>2−</sup> reacts with water and becomes HCO<sub>3</sub><sup>−</sup>",
+    "The solid also counts in the <i>K</i><sub>sp</sub> expression",
+    "Some Sr<sup>2+</sup> joins with CO<sub>3</sub><sup>2−</sup> and falls out as solid",
+    "Water adds a common ion that holds the solid back"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "<i>K</i><sub>sp</sub> still holds for the ions that are free. The side reaction pulls more solid into solution.",
+    "options": [
+     "Right: that removes a product, so more solid dissolves.",
+     "A pure solid is left out.",
+     "That is the reverse reaction. It is already part of the equilibrium.",
+     "That would make the solubility lower."
+    ]
+   }
+  },
+  {
+   "id": "gch-solubility-product-16",
+   "unit": "buffers-solubility",
+   "topic": "solubility-product",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "In which liquid does BaSO<sub>4</sub> dissolve less than in pure water? Select all that apply.",
+   "options": [
+    "0.1 M Na<sub>2</sub>SO<sub>4</sub>",
+    "0.1 M BaCl<sub>2</sub>",
+    "0.1 M NaNO<sub>3</sub>",
+    "A larger volume of pure water"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Look for an ion in common.",
+    "options": [
+     "Right: it already contains sulfate.",
+     "Right: it already contains barium ions.",
+     "Not right: it shares no ion with BaSO<sub>4</sub>.",
+     "Not right: more dissolves in total, and the molar solubility is the same."
+    ]
+   }
+  },
+  {
+   "id": "gch-solubility-product-17",
+   "unit": "buffers-solubility",
+   "topic": "solubility-product",
+   "type": "specific",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "You find the solubility of CaF<sub>2</sub> from its <i>K</i><sub>sp</sub>. Complete the statement.",
+   "why": {
+    "correct": "The 2 is used twice: once because there are two fluoride ions, and once as the power. They are separate steps."
+   },
+   "specific": {
+    "frame": "If s mol dissolves in 1 L, [Ca<sup>2+</sup>] is ___ and [F<sup>−</sup>] is ___. Then <i>K</i><sub>sp</sub> equals ___.",
+    "slots": {
+     "a": {
+      "label": "Calcium",
+      "options": [
+       "s",
+       "2s"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "One Ca<sup>2+</sup> forms from each formula unit."
+      }
+     },
+     "b": {
+      "label": "Fluoride",
+      "options": [
+       "2s",
+       "s",
+       "s<sup>2</sup>"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Two F<sup>−</sup> form from each formula unit.",
+       "2": "The square comes later, in the <i>K</i><sub>sp</sub> expression."
+      }
+     },
+     "c": {
+      "label": "<i>K</i><sub>sp</sub>",
+      "options": [
+       "4s<sup>3</sup>",
+       "2s<sup>3</sup>",
+       "s<sup>2</sup>"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The whole 2s is squared, which gives 4s<sup>2</sup>.",
+       "2": "That is for a salt with one ion of each kind."
+      }
+     }
+    },
+    "model": "If s mol dissolves in 1 L, [Ca<sup>2+</sup>] is s and [F<sup>−</sup>] is 2s. Then <i>K</i><sub>sp</sub> equals 4s<sup>3</sup>."
+   }
+  }
+ ]
+}
