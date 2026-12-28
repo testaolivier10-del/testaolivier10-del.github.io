@@ -1,0 +1,67 @@
+{
+ "topic": "fission-fusion",
+ "hook": "One kilogram of uranium-235 holds as much usable energy as about 2800 tons of coal. The Sun does better still, and it has run on hydrogen for 4.6 billion years. Both live off the same small difference in mass.",
+ "prereq": [
+  {
+   "q": "Where on the curve of binding energy per nucleon is the highest point?",
+   "options": [
+    "Near iron",
+    "At uranium",
+    "At helium-4"
+   ],
+   "correct": 0,
+   "why": "About 8.8 MeV. Both reactions of this topic move toward it.",
+   "review": "nucleus-binding-energy"
+  },
+  {
+   "q": "A ball hits an equal ball at rest head on, with no loss of energy. What does the first ball do?",
+   "options": [
+    "It stops",
+    "It bounces back with the same speed",
+    "It goes on with the same speed"
+   ],
+   "correct": 0,
+   "why": "It hands over all of its energy. This is why light atoms are good at slowing neutrons.",
+   "review": "inelastic-elastic-collisions"
+  }
+ ],
+ "figure": {
+  "figure": "fission-fusion-chain",
+  "caption": "Of the neutrons from each fission, one goes on."
+ },
+ "chain": [
+  {
+   "cause": "A neutron makes a uranium-235 nucleus split",
+   "effect": "the pieces are more tightly bound, and 200 MeV is set free"
+  },
+  {
+   "cause": "Two or three new neutrons fly out",
+   "effect": "if one of them splits another nucleus, the power stays steady"
+  },
+  {
+   "cause": "Light nuclei are brought within a few femtometers",
+   "effect": "they join, and energy is set free because the product is more tightly bound"
+  }
+ ],
+ "ideas": [
+  "<b>Fission:</b> about 200 MeV for each uranium nucleus, close to 1 MeV per nucleon.",
+  "<b>Chain reaction:</b> steady when one neutron per fission goes on to cause another. Control rods absorb the extra ones.",
+  "<b>Moderator:</b> light atoms slow the neutrons, since uranium-235 captures slow ones best.",
+  "<b>Fusion:</b> hydrogen-2 + hydrogen-3 gives 17.6 MeV, about 3.5 MeV per nucleon. It needs enormous temperatures."
+ ],
+ "misconception": {
+  "wrong": "Fission and fusion are opposites, so if one sets energy free, the other must use it up.",
+  "right": "They start from opposite ends of the curve. Splitting heavy nuclei and joining light ones both lead toward iron, and both set energy free. Splitting helium or joining lead would cost energy."
+ },
+ "check": [
+  "cph-fission-fusion-1",
+  "cph-fission-fusion-2",
+  "cph-fission-fusion-3",
+  "cph-fission-fusion-4",
+  "cph-fission-fusion-6",
+  "cph-fission-fusion-10",
+  "cph-fission-fusion-12",
+  "cph-fission-fusion-17"
+ ],
+ "summary": "Nuclei near iron are the most tightly bound. Splitting uranium or joining hydrogen moves nucleons toward that point, and the lost mass becomes energy. A reactor keeps a chain reaction steady with slow neutrons and control rods. Fusion powers the stars. On Earth it works for moments, and people are still trying to make it a source of power."
+}
