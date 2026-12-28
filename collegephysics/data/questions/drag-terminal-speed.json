@@ -1,0 +1,913 @@
+{
+ "stimuli": {
+  "drag-terminal-speed-s1": {
+   "kind": "quantitative",
+   "title": "Falling animals",
+   "text": "Rough values for three animals falling with their limbs spread. Take a drag coefficient of 1.0 for each. One cubic meter of air has a mass of 1.20 kg.",
+   "invented": true,
+   "table": {
+    "caption": "Three falling animals (invented data for practice)",
+    "cols": [
+     "Animal",
+     "Mass (kg)",
+     "Area facing the air (m²)"
+    ],
+    "rows": [
+     [
+      "Mouse",
+      "0.020",
+      "0.0025"
+     ],
+     [
+      "Cat",
+      "4.0",
+      "0.080"
+     ],
+     [
+      "Person",
+      "70",
+      "0.70"
+     ]
+    ]
+   }
+  },
+  "drag-terminal-speed-s2": {
+   "kind": "visual",
+   "title": "A jump with a parachute",
+   "text": "A skydiver and gear have a mass of 80.0 kg. The graph is worked out from the drag equation, with 1.20 kg of air in each cubic meter. The parachute opens at 20 s. Before that, C = 1.0 and A = 0.70 m². After it, C = 1.4.",
+   "invented": true,
+   "figure": "drag-terminal-speed-jump"
+  },
+  "drag-terminal-speed-s3": {
+   "kind": "quantitative",
+   "title": "How long do droplets stay in the air?",
+   "text": "A cough or a spoken word sends tiny drops of water into the air. For drops this small, drag follows Stokes's law, F = 6πηrv. The table gives the speed at which each drop settles in still air. (Real drops also shrink as they dry.)",
+   "source": "Calculated by LevlPrep from Stokes's law, with η = 1.81 × 10⁻⁵ kg/(m·s) for air at 20 °C",
+   "table": {
+    "caption": "Settling speed of water drops in still air",
+    "cols": [
+     "Radius (μm)",
+     "Settling speed (mm/s)"
+    ],
+    "rows": [
+     [
+      "1.0",
+      "0.12"
+     ],
+     [
+      "5.0",
+      "3.0"
+     ],
+     [
+      "10",
+      "?"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-drag-terminal-speed-1",
+   "unit": "using-newtons-laws",
+   "topic": "drag-terminal-speed",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A skydiver falls straight down at terminal speed. What is true?",
+   "options": [
+    "The drag is larger than the weight, which holds the speed down",
+    "The weight has dropped to zero",
+    "The acceleration is 9.80 m/s², and the speed is constant",
+    "The drag equals the weight, and the acceleration is zero"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Terminal speed is a balance of forces, reached because drag grows with speed.",
+    "options": [
+     "Then the net force would point up and the skydiver would slow.",
+     "The Earth still pulls just as hard.",
+     "A constant velocity means an acceleration of zero.",
+     "Right: balanced forces mean a constant velocity."
+    ]
+   }
+  },
+  {
+   "id": "cph-drag-terminal-speed-2",
+   "unit": "using-newtons-laws",
+   "topic": "drag-terminal-speed",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the terminal speed of the mouse, in m/s?",
+   "stimulus": "drag-terminal-speed-s1",
+   "why": {
+    "correct": "Set drag equal to weight: $\\frac{1}{2}C\\rho A v^2 = mg$. $v = \\sqrt{\\frac{2mg}{C\\rho A}} = \\sqrt{\\frac{2(0.020\\text{ kg})(9.80\\text{ m/s}^2)}{(1.0)(1.20\\text{ kg/m}^3)(0.0025\\text{ m}^2)}} = 11.4\\text{ m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          0.02,
+          9.8
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          1.0,
+          1.2,
+          0.0025
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          0.02,
+          9.8
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          1.2,
+          0.0025
+         ]
+        }
+       ]
+      },
+      "why": "That is the speed squared. Take the square root."
+     },
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.02,
+            9.8
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            1.2,
+            0.0025
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "The ½ in the drag equation becomes a 2 on top when you solve for v²."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-drag-terminal-speed-3",
+   "unit": "using-newtons-laws",
+   "topic": "drag-terminal-speed",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many times larger is the terminal speed of the person than that of the cat?",
+   "stimulus": "drag-terminal-speed-s1",
+   "why": {
+    "correct": "Terminal speed goes as $\\sqrt{m/A}$. The person has $\\frac{70}{0.70} = 100$ kg for each square meter and the cat has 50. $\\sqrt{\\frac{100}{50}} = 1.41$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            70,
+            9.8
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            1.0,
+            1.2,
+            0.7
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            4,
+            9.8
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            1.0,
+            1.2,
+            0.08
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is the ratio of mass to area. The speed goes as its square root."
+     },
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          70,
+          4
+         ]
+        }
+       ]
+      },
+      "why": "The person also has more area, which adds drag. Compare mass divided by area."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-drag-terminal-speed-4",
+   "unit": "using-newtons-laws",
+   "topic": "drag-terminal-speed",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the acceleration of the person at the moment the falling speed is 20.0 m/s, in m/s²? Take down as positive.",
+   "stimulus": "drag-terminal-speed-s1",
+   "why": {
+    "correct": "Drag: $\\frac{1}{2}(1.0)(1.20\\text{ kg/m}^3)(0.70\\text{ m}^2)(20.0\\text{ m/s})^2 = 168\\text{ N}$, up. Weight: 686 N, down. $a = \\frac{686\\text{ N} - 168\\text{ N}}{70\\text{ kg}} = 7.40\\text{ m/s}^2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        686,
+        168
+       ]
+      },
+      70
+     ]
+    },
+    "prob": false,
+    "unit": "m/s²",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 9.8,
+      "why": "That is the value at the start, before there is any drag."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          686,
+          336
+         ]
+        },
+        70
+       ]
+      },
+      "why": "The drag equation has a ½ in front."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-drag-terminal-speed-5",
+   "unit": "using-newtons-laws",
+   "topic": "drag-terminal-speed",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Imagine an animal with exactly the shape of the mouse but 10 times as long, wide and tall, made of the same tissue. How many times larger is its terminal speed?",
+   "stimulus": "drag-terminal-speed-s1",
+   "why": {
+    "correct": "Its mass is $10^3 = 1000$ times larger and its area $10^2 = 100$ times larger. The speed goes as $\\sqrt{\\frac{m}{A}} = \\sqrt{\\frac{1000}{100}} = 3.16$. Small animals fall slowly, and that is why a mouse can survive a fall that would kill a person."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      10
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "That is the ratio of mass to area. Take the square root."
+     },
+     {
+      "value": 1,
+      "why": "The mass grows faster than the area, so the larger animal falls faster."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-drag-terminal-speed-6",
+   "unit": "using-newtons-laws",
+   "topic": "drag-terminal-speed",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "At which labeled point is the acceleration closest to 9.80 m/s² downward?",
+   "stimulus": "drag-terminal-speed-s2",
+   "options": [
+    "D",
+    "A",
+    "B",
+    "C"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The slope of a speed graph is the acceleration. Drag is small while the speed is small.",
+    "options": [
+     "The speed is steady again, so the acceleration is about zero.",
+     "Right: the curve is still close to the dashed line, whose slope is 9.80 m/s².",
+     "The curve is flat there, so the acceleration is about zero.",
+     "The speed is dropping, so the acceleration points up."
+    ]
+   }
+  },
+  {
+   "id": "cph-drag-terminal-speed-7",
+   "unit": "using-newtons-laws",
+   "topic": "drag-terminal-speed",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is true at point C?",
+   "stimulus": "drag-terminal-speed-s2",
+   "options": [
+    "The skydiver moves down with no acceleration",
+    "The skydiver moves down and accelerates down",
+    "The skydiver moves up and accelerates up",
+    "The skydiver moves down and accelerates up"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Slowing down while moving down means an upward acceleration.",
+    "options": [
+     "The graph is steep there, so the velocity is changing fast.",
+     "Then the speed would grow. The graph shows it falling.",
+     "The speed falls, but it never changes direction. The skydiver keeps going down.",
+     "Right: the drag on the open parachute is larger than the weight, so the net force points up while the motion is still down."
+    ]
+   }
+  },
+  {
+   "id": "cph-drag-terminal-speed-8",
+   "unit": "using-newtons-laws",
+   "topic": "drag-terminal-speed",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does the drag at point D compare with the drag at point B?",
+   "stimulus": "drag-terminal-speed-s2",
+   "options": [
+    "They are equal",
+    "It is larger at D, because the parachute is so big",
+    "It is about 7 times smaller at D, like the speed",
+    "It is larger at B, because the speed is higher"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "At any steady speed, drag equals the weight. The parachute changes the speed at which that happens.",
+    "options": [
+     "Right: at both points the speed is steady, so drag equals the same weight, 784 N.",
+     "The parachute gives the same drag at a much lower speed.",
+     "The speed is about 7 times smaller, while CA is 50 times larger.",
+     "The speed is higher, but the area is far smaller."
+    ]
+   }
+  },
+  {
+   "id": "cph-drag-terminal-speed-9",
+   "unit": "using-newtons-laws",
+   "topic": "drag-terminal-speed",
+   "type": "setup",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What parachute area would give a landing speed of 5.50 m/s, in m²? Use C = 1.4 and g = 9.80 m/s². Write the setup, then the number.",
+   "stimulus": "drag-terminal-speed-s2",
+   "why": {
+    "correct": "Drag equals weight: $\\frac{1}{2}C\\rho A v^2 = mg$, so $A = \\frac{2mg}{C\\rho v^2} = \\frac{2(80.0\\text{ kg})(9.80\\text{ m/s}^2)}{(1.4)(1.20\\text{ kg/m}^3)(5.50\\text{ m/s})^2} = 30.9\\text{ m}^2$."
+   },
+   "setup": {
+    "answer": "2*80.0*9.80 / (1.4*1.20*5.50^2)",
+    "mistakes": [
+     {
+      "expr": "80.0*9.80 / (1.4*1.20*5.50^2)",
+      "why": "The ½ in the drag equation becomes a 2 on top."
+     },
+     {
+      "expr": "2*80.0*9.80 / (1.4*1.20*5.50)",
+      "why": "The speed is squared in this drag equation."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         2,
+         80,
+         9.8
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         1.4,
+         1.2,
+         5.5,
+         5.5
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "m²",
+     "rel": 0.02,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-drag-terminal-speed-10",
+   "unit": "using-newtons-laws",
+   "topic": "drag-terminal-speed",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The weight of a drop goes as r³ and the Stokes drag goes as rv. What is the settling speed of the 10 μm drop, in mm/s?",
+   "stimulus": "drag-terminal-speed-s3",
+   "why": {
+    "correct": "Set $6\\pi\\eta r v$ equal to a weight that goes as $r^3$. Then $v$ goes as $r^2$. Twice the radius gives 4 times the speed: $4(3.0\\text{ mm/s}) = 12\\text{ mm/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3.0,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "mm/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "Doubling the radius does not double the speed. Weight grows as r³ and drag as r, which leaves r²."
+     },
+     {
+      "value": 24,
+      "why": "That is the factor for the weight, 2³. The drag also grows with the radius."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-drag-terminal-speed-11",
+   "unit": "using-newtons-laws",
+   "topic": "drag-terminal-speed",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How long does the 5.0 μm drop take to settle 1.5 m in still air, in minutes?",
+   "stimulus": "drag-terminal-speed-s3",
+   "why": {
+    "correct": "At a steady speed, $t = \\frac{1.5\\text{ m}}{3.0 \\times 10^{-3}\\text{ m/s}} = 500\\text{ s}$, which is 8.3 minutes. The time to reach that speed is far too short to matter."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1.5,
+        0.003
+       ]
+      },
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 500,
+      "why": "That is in seconds. Divide by 60."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1.5,
+          0.00012
+         ]
+        },
+        60
+       ]
+      },
+      "why": "That uses the settling speed of the 1.0 μm drop."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-drag-terminal-speed-12",
+   "unit": "using-newtons-laws",
+   "topic": "drag-terminal-speed",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "What is the drag on the 5.0 μm drop while it settles at 3.0 mm/s, in N? You may type it like 1.2e-9.",
+   "stimulus": "drag-terminal-speed-s3",
+   "why": {
+    "correct": "$F = 6\\pi\\eta r v = 6\\pi(1.81 \\times 10^{-5}\\text{ kg/(m·s)})(5.0 \\times 10^{-6}\\text{ m})(3.0 \\times 10^{-3}\\text{ m/s}) = 5.1 \\times 10^{-12}\\text{ N}$. This equals the weight of the drop."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      6,
+      3.141592653589793,
+      1.81e-05,
+      5e-06,
+      0.003
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.03,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        6,
+        3.141592653589793,
+        1.81e-05,
+        5e-06,
+        3.0
+       ]
+      },
+      "why": "The speed is 3.0 mm/s, which is 3.0 × 10⁻³ m/s."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        6,
+        3.141592653589793,
+        1.81e-05,
+        1e-05,
+        0.003
+       ]
+      },
+      "why": "You used the diameter. The equation has the radius."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-drag-terminal-speed-13",
+   "unit": "using-newtons-laws",
+   "topic": "drag-terminal-speed",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do the 1.0 μm drops matter most for the air in a poorly ventilated room?",
+   "stimulus": "drag-terminal-speed-s3",
+   "options": [
+    "They fall faster than the large drops and bounce",
+    "They are too light for gravity to pull on",
+    "They have the smallest drag for their weight, so they fly farther",
+    "They settle so slowly that small air currents keep them up"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Settling speed goes as the square of the radius.",
+    "options": [
+     "They fall 25 times more slowly than the 5.0 μm drops.",
+     "Gravity pulls on them. Drag balances it at a very low speed.",
+     "Compared with their weight, their drag at a given speed is the largest.",
+     "Right: 0.12 mm/s means hours to fall 1.5 m, and moving air is much faster than that."
+    ]
+   }
+  },
+  {
+   "id": "cph-drag-terminal-speed-14",
+   "unit": "using-newtons-laws",
+   "topic": "drag-terminal-speed",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "A cyclist goes from 5 m/s to 10 m/s in still air. What happens to the air drag?",
+   "options": [
+    "It becomes 4 times larger",
+    "It stays the same, like kinetic friction",
+    "It becomes 2 times larger",
+    "It becomes 8 times larger"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "$F_D = \\frac{1}{2}C\\rho A v^2$.",
+    "options": [
+     "Right: at these speeds drag goes as the square of the speed.",
+     "Kinetic friction does not depend on speed, but drag does.",
+     "That would be true if drag were proportional to speed, as it is for tiny, slow objects.",
+     "That is a cube. The drag equation has the speed squared."
+    ]
+   }
+  },
+  {
+   "id": "cph-drag-terminal-speed-15",
+   "unit": "using-newtons-laws",
+   "topic": "drag-terminal-speed",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A cyclist rides at 8.0 m/s over the ground, straight into a wind of 4.0 m/s. How many times larger is the drag than on a still day at the same ground speed?",
+   "why": {
+    "correct": "Drag depends on the speed through the air, which is $8.0 + 4.0 = 12.0$ m/s. The ratio is $\\left(\\frac{12.0}{8.0}\\right)^2 = 2.25$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      144,
+      64
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 1.5,
+      "why": "That is the ratio of the air speeds. Square it."
+     },
+     {
+      "value": 1,
+      "why": "The ground speed is the same, but the air meets the rider faster."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        16,
+        64
+       ]
+      },
+      "why": "You subtracted the wind. A headwind adds to the speed through the air."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-drag-terminal-speed-16",
+   "unit": "using-newtons-laws",
+   "topic": "drag-terminal-speed",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A table tennis ball has a mass of 2.70 g and a diameter of 40.0 mm. In a test it falls at a steady 9.00 m/s through air with a mass of 1.20 kg in each cubic meter. What is its drag coefficient?",
+   "why": {
+    "correct": "The area facing the air is $\\pi r^2 = \\pi(0.0200\\text{ m})^2 = 1.26 \\times 10^{-3}\\text{ m}^2$. $C = \\frac{2mg}{\\rho A v^2} = \\frac{2(2.70 \\times 10^{-3}\\text{ kg})(9.80\\text{ m/s}^2)}{(1.20\\text{ kg/m}^3)(1.26 \\times 10^{-3}\\text{ m}^2)(9.00\\text{ m/s})^2} = 0.433$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        0.0027,
+        9.8
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        1.2,
+        3.141592653589793,
+        0.0004,
+        81
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.025,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          0.0027,
+          9.8
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          1.2,
+          3.141592653589793,
+          0.0016,
+          81
+         ]
+        }
+       ]
+      },
+      "why": "You used the diameter in πr². The radius is 20.0 mm."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.0027,
+          9.8
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          1.2,
+          3.141592653589793,
+          0.0004,
+          81
+         ]
+        }
+       ]
+      },
+      "why": "The ½ in the drag equation puts a 2 on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-drag-terminal-speed-17",
+   "unit": "using-newtons-laws",
+   "topic": "drag-terminal-speed",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two balls have the same size and surface. One is hollow and light, and one is solid and heavy. They are dropped together from a tall tower in still air. Which lands first, and why?",
+   "options": [
+    "The light one, because it feels less drag",
+    "The heavy one, because it needs more speed before drag equals its weight",
+    "They land together, because the mass cancels",
+    "The heavy one, because gravity gives heavier objects a larger acceleration"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "$a = g - \\frac{F_D}{m}$. The same drag takes away more acceleration from the smaller mass.",
+    "options": [
+     "At the same speed both feel the same drag. It slows the light ball more.",
+     "Right: at any one speed the drag is equal, but it is a smaller share of the weight of the heavy ball.",
+     "It cancels with no air. With drag, the net force is no longer proportional to the mass.",
+     "With no drag both would accelerate at 9.80 m/s². The difference comes from drag."
+    ]
+   }
+  },
+  {
+   "id": "cph-drag-terminal-speed-18",
+   "unit": "using-newtons-laws",
+   "topic": "drag-terminal-speed",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about drag are right? Select all that apply.",
+   "options": [
+    "It vanishes when an object reaches terminal speed",
+    "It depends on the weight of the object",
+    "It keeps the same size as the speed changes, like kinetic friction",
+    "It points against the motion of the object through the air"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "The weight decides the terminal speed. It does not enter the drag itself.",
+    "options": [
+     "Not right: it is largest then, equal to the weight of the falling object.",
+     "Not right: shape, size, speed and the gas or liquid set the drag.",
+     "Not right: drag grows with speed.",
+     "Right: with a wind, that can differ from its motion over the ground."
+    ]
+   }
+  }
+ ]
+}

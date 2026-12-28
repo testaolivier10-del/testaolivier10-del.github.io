@@ -1,0 +1,62 @@
+<p>Free fall problems ignore the air. For a dropped key that is fine. For a skydiver it is badly wrong: with no air, a person falling for 20 s would reach 196 m/s. A real one levels off near 45 m/s. The missing force is <b>drag</b>.</p>
+
+<h2>Drag grows with speed</h2>
+<p>A moving object pushes air or water out of its way, and the fluid pushes back. This <b>drag force</b> points against the motion of the object through the fluid. Unlike kinetic friction, it depends strongly on speed. For cars, people, balls and birds, it is close to</p>
+<p>$$F_D = \frac{1}{2}C\rho A v^2$$</p>
+<ul>
+<li>$A$ is the area the object shows to the oncoming air.</li>
+<li>$\rho$ (rho) is the mass of each cubic meter of the fluid: about 1.20 kg/m³ for air at 20 °C and 1000 kg/m³ for water.</li>
+<li>$C$ is the <b>drag coefficient</b>, a number for the shape. It is found by experiment.</li>
+<li>$v$ is the speed through the fluid. In a headwind it is larger than the speed over the ground.</li>
+</ul>
+<p>Twice the speed means four times the drag. That is why a small gain in speed costs a cyclist so much.</p>
+
+<h2>Terminal speed is a balance</h2>
+<p>Let go of an object. At first it has no speed and no drag, and it accelerates at $g$. As it speeds up, drag grows and the net force shrinks. The acceleration gets smaller and smaller. When drag equals the weight, the net force is zero. From then on the speed is constant. This is the <b>terminal speed</b>.</p>
+<figure id="fig-forces" data-fig="drag-terminal-speed-forces"><figcaption>A 70 kg person with C = 1.0 and A = 0.70 m². Drag at 40 m/s is four times the drag at 20 m/s, and it matches the weight.</figcaption></figure>
+<p>Set the two forces equal and solve:</p>
+<p>$$\frac{1}{2}C\rho A v^2 = mg \quad \Rightarrow \quad v_t = \sqrt{\frac{2mg}{C\rho A}}$$</p>
+<div class="worked">
+<p><b>Worked problem: a hailstone.</b> A round hailstone has a radius of 1.0 cm, a mass of 3.8 g and a drag coefficient of 0.60. What is its terminal speed, and what is its acceleration at half that speed?</p>
+<p><b>1. Area.</b> It shows a circle to the air: $A = \pi r^2 = \pi(0.010\text{ m})^2 = 3.14 \times 10^{-4}\text{ m}^2$.</p>
+<p><b>2. Balance.</b> $v_t = \sqrt{\frac{2(3.8 \times 10^{-3}\text{ kg})(9.80\text{ m/s}^2)}{(0.60)(1.20\text{ kg/m}^3)(3.14 \times 10^{-4}\text{ m}^2)}} = 18\text{ m/s}$.</p>
+<p><b>3. Half the speed.</b> Drag goes as $v^2$, so it is one quarter of its final value: one quarter of the weight.</p>
+<p><b>4. Second law, down positive.</b> $ma = mg - \frac{1}{4}mg$, so $a = \frac{3}{4}g = 7.35\text{ m/s}^2$.</p>
+</div>
+<p>Step 3 is a useful trick. At a fraction $f$ of terminal speed, drag is $f^2$ of the weight. No other numbers are needed.</p>
+
+<h2>Reading a speed graph</h2>
+<figure id="fig-jump" data-fig="drag-terminal-speed-jump"><figcaption>An 80.0 kg skydiver. The curve starts along the line for a fall without drag, then bends over. Opening the parachute sets a new, lower terminal speed.</figcaption></figure>
+<p>When the parachute opens, the area jumps while the speed is still high. Drag is suddenly much larger than the weight. The skydiver still moves down but accelerates <i>up</i>. The speed falls until drag has shrunk back to the weight.</p>
+
+<h2>Why small things fall slowly</h2>
+<p>Terminal speed goes as $\sqrt{m/A}$. Shrink an animal to one tenth of its length. Its area becomes 1/100 and its mass 1/1000. So $m/A$ falls to one tenth, and the terminal speed falls by $\sqrt{10}$, about 3. Drag is a small worry for an elephant and a parachute for a beetle.</p>
+
+<h2>Tiny and slow: a different rule</h2>
+<p>For a pollen grain, a fog drop or a cell, the fluid slides smoothly around the object. Drag is then proportional to the speed, not to its square. For a small sphere it follows <b>Stokes's law</b>:</p>
+<p>$$F = 6\pi\eta r v$$</p>
+<p>Here $\eta$ (eta) says how thick the fluid is, in kg/(m·s). It is $1.81 \times 10^{-5}$ for air at 20 °C, about $1.0 \times 10^{-3}$ for water, and over a thousand times more for honey.</p>
+<table class="compare">
+<thead><tr><th></th><th>Everyday sizes</th><th>Tiny and slow</th></tr></thead>
+<tbody>
+<tr><th>Examples</th><td>Skydiver, car, ball, fish</td><td>Pollen, fog drop, bacterium</td></tr>
+<tr><th>Drag</th><td>½CρAv²</td><td>6πηrv</td></tr>
+<tr><th>Twice the speed</th><td>4 times the drag</td><td>2 times the drag</td></tr>
+<tr><th>Terminal speed of a sphere of a given material</th><td>Goes as √r</td><td>Goes as r²</td></tr>
+</tbody>
+</table>
+<div class="worked">
+<p><b>Worked problem: a pollen grain.</b> A pollen grain is a sphere with a radius of 12 μm and a mass of $6.5 \times 10^{-12}$ kg. How fast does it settle in still air?</p>
+<p><b>1. Balance.</b> $6\pi\eta r v = mg$.</p>
+<p><b>2. Solve.</b> $v = \frac{mg}{6\pi\eta r} = \frac{(6.5 \times 10^{-12}\text{ kg})(9.80\text{ m/s}^2)}{6\pi(1.81 \times 10^{-5}\text{ kg/(m·s)})(12 \times 10^{-6}\text{ m})} = 0.0156\text{ m/s}$.</p>
+<p><b>3. Make sense of it.</b> That is 1.6 cm each second. From the top of a 10 m tree it takes over 10 minutes to come down, and even a light wind carries it far.</p>
+</div>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Saying that no force acts at terminal speed.</b> Two forces act, and they cancel.</li>
+<li><b>Forgetting the square.</b> Doubling $v$ makes drag four times larger for everyday objects.</li>
+<li><b>Using the surface area of a ball.</b> $A$ is the circle it shows to the air, $\pi r^2$.</li>
+<li><b>Using the diameter for r.</b> Both rules are written with the radius.</li>
+<li><b>Using the constant acceleration equations.</b> With drag, the acceleration changes all the way down.</li>
+</ul>

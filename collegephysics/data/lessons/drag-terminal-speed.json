@@ -1,0 +1,72 @@
+{
+ "topic": "drag-terminal-speed",
+ "hook": "A mouse that falls out of a tenth floor window will often run off. A person who falls that far will rarely live. Both accelerate at the same rate at first. The difference is how soon the air can push back as hard as gravity pulls.",
+ "prereq": [
+  {
+   "q": "What is the acceleration of an object while its velocity is constant?",
+   "options": [
+    "Zero",
+    "9.80 m/s²",
+    "It depends on the mass"
+   ],
+   "correct": 0,
+   "why": "Acceleration is the rate of change of velocity, and nothing changes.",
+   "review": "acceleration"
+  },
+  {
+   "q": "Every length of a solid object is doubled. What happens to its area and its volume?",
+   "options": [
+    "Area ×4, volume ×8",
+    "Area ×2, volume ×2",
+    "Area ×8, volume ×4"
+   ],
+   "correct": 0,
+   "why": "Area goes as length squared and volume as length cubed.",
+   "review": "physics-scaling"
+  }
+ ],
+ "figure": {
+  "figure": "drag-terminal-speed-forces",
+  "caption": "The weight stays the same. Drag grows with speed until the two match."
+ },
+ "chain": [
+  {
+   "cause": "An object starts to fall",
+   "effect": "its speed grows"
+  },
+  {
+   "cause": "Speed grows",
+   "effect": "drag grows faster, as v² for everyday sizes"
+  },
+  {
+   "cause": "Drag grows",
+   "effect": "the net force shrinks, and so does the acceleration"
+  },
+  {
+   "cause": "Drag equals the weight",
+   "effect": "the speed stops changing: terminal speed"
+  }
+ ],
+ "ideas": [
+  "<b>Everyday sizes:</b> $F_D = \\frac{1}{2}C\\rho A v^2$, with ρ the mass of each cubic meter of the fluid.",
+  "<b>Tiny and slow:</b> $F = 6\\pi\\eta r v$ (Stokes's law).",
+  "<b>Terminal speed:</b> set drag equal to $mg$ and solve for $v$.",
+  "More mass for each square meter of area means a higher terminal speed.",
+  "Use the speed through the air, not over the ground."
+ ],
+ "misconception": {
+  "wrong": "At terminal speed an object has stopped falling, or no force acts on it.",
+  "right": "It falls at a steady speed. Two forces still act on it, equal and opposite."
+ },
+ "check": [
+  "cph-drag-terminal-speed-2",
+  "cph-drag-terminal-speed-3",
+  "cph-drag-terminal-speed-4",
+  "cph-drag-terminal-speed-6",
+  "cph-drag-terminal-speed-7",
+  "cph-drag-terminal-speed-8",
+  "cph-drag-terminal-speed-9",
+  "cph-drag-terminal-speed-14"
+ ],
+ "summary": "Drag points against the motion through a gas or liquid and grows with speed. A falling object speeds up until drag equals its weight. For everyday sizes drag goes as v², and for tiny, slow objects it goes as v. In both cases, small things have low terminal speeds."
+}
