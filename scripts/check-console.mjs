@@ -691,7 +691,7 @@ results.push(await anpFlow('/anatomy-physiology/exams.html (flow)', async (page,
 {
   results.push(await anpFlow('/biochemistry/practice.html (flow)', async (page, bank, problems) => {
     await page.goto(ORIGIN + '/biochemistry/practice.html?topic=buffers', { waitUntil: 'load', timeout: 30000 });
-    await page.waitForFunction(() => /[?&]topic=/.test(document.getElementById('ppGo')?.getAttribute('href') || ''), null, { timeout: 15000 });
+    await page.waitForSelector('#ppGo[href*="topic="]', { timeout: 15000 }); // a selector, because a polled function needs eval, which the page's security policy refuses
     await page.click('#ppGo');
     await page.waitForSelector('.bch-pr-stage .bch-q', { timeout: 15000 });
     if (bank.some((f) => f.endsWith('-why.json'))) problems.push(`explanations fetched before an answer: ${bank.join(', ')}`);
@@ -703,7 +703,7 @@ results.push(await anpFlow('/anatomy-physiology/exams.html (flow)', async (page,
 {
   results.push(await anpFlow('/microbiology/practice.html (flow)', async (page, bank, problems) => {
     await page.goto(ORIGIN + '/microbiology/practice.html?topic=generation-time', { waitUntil: 'load', timeout: 30000 });
-    await page.waitForFunction(() => /[?&]topic=/.test(document.getElementById('ppGo')?.getAttribute('href') || ''), null, { timeout: 15000 });
+    await page.waitForSelector('#ppGo[href*="topic="]', { timeout: 15000 }); // a selector, because a polled function needs eval, which the page's security policy refuses
     await page.click('#ppGo');
     await page.waitForSelector('.mbi-pr-stage .mbi-q', { timeout: 15000 });
     if (bank.some((f) => f.endsWith('-why.json'))) problems.push(`explanations fetched before an answer: ${bank.join(', ')}`);
@@ -715,7 +715,7 @@ results.push(await anpFlow('/anatomy-physiology/exams.html (flow)', async (page,
 {
   results.push(await anpFlow('/cellbiology/practice.html (flow)', async (page, bank, problems) => {
     await page.goto(ORIGIN + '/cellbiology/practice.html?topic=cell-size', { waitUntil: 'load', timeout: 30000 });
-    await page.waitForFunction(() => /[?&]topic=/.test(document.getElementById('ppGo')?.getAttribute('href') || ''), null, { timeout: 15000 });
+    await page.waitForSelector('#ppGo[href*="topic="]', { timeout: 15000 }); // a selector, because a polled function needs eval, which the page's security policy refuses
     await page.click('#ppGo');
     await page.waitForSelector('.cel-pr-stage .cel-q', { timeout: 15000 });
     if (bank.some((f) => f.endsWith('-why.json'))) problems.push(`explanations fetched before an answer: ${bank.join(', ')}`);

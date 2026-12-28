@@ -140,7 +140,7 @@ for p in ['scripts/lib/r3-reading.mjs', 'scripts/lib/videos.mjs']:
     m = re.search(r"genetics: 'gen(-nav-ref)?'", load(p)); obj_entry(p, m.group(0), f"{key}: '{px}{m.group(1) or ''}'")
 line_after('scripts/vault/rules.mjs', r"^  genetics: 'genetics'")
 s = load('scripts/lib/practice-panel.mjs')
-block_after('scripts/lib/practice-panel.mjs', "  if (key === 'genetics') return {", "  };\n", swap)
+block_after('scripts/lib/practice-panel.mjs', "  if (key === 'genetics') return {", "  };\n", lambda t: swap(t).replace("glob: 'Gen'", f"glob: '{G}'"))
 sub('scripts/build-paths.mjs', "c.key === 'genetics' ? buildGenetics(c)", f"c.key === 'genetics' || c.key === '{key}' ? buildCollege(c)") if 'buildGenetics' in load('scripts/build-paths.mjs') else sub('scripts/build-paths.mjs', " ? buildCollege(c)", f" || c.key === '{key}' ? buildCollege(c)")
 s = load('scripts/build-paths.mjs')
 if 'function buildGenetics' in s:

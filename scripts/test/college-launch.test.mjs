@@ -27,3 +27,15 @@ for (const [key, chapters, topics] of [['biochemistry', 18, 99], ['microbiology'
     assert.equal(premiumCourse('genetics/lessons/t.html', page), 'genetics', 'a course on sale is still vaulted');
   });
 }
+
+test('every practice panel reads its own course: the curriculum it names is defined by a script on the page', () => {
+  // The three college courses launched with the panel pointed at Genetics' data: no chapters, and ?topic= ignored.
+  for (const dir of ['bio', 'chem', 'physics', 'calculus', 'calculus-bc', 'statistics', 'environmental-science', 'psychology',
+    'precalculus', 'macroeconomics', 'microeconomics', 'human-geography', 'genetics', 'biochemistry', 'microbiology', 'cellbiology']) {
+    const html = readFileSync(`${dir}/practice.html`, 'utf8');
+    const { glob } = JSON.parse(html.match(/id="ppConfig">([\s\S]*?)<\/script>/)[1]);
+    const scripts = [...html.matchAll(/<script[^>]* src="([^"?]+)/g)].map((m) => m[1]).filter((u) => !/^https?:/.test(u));
+    const named = scripts.some((u) => readFileSync(new URL(u, `file://${process.cwd()}/${dir}/`), 'utf8').includes(`window.${glob}Curriculum`));
+    assert.ok(named, `${dir}: no script on practice.html defines ${glob}Curriculum`);
+  }
+});

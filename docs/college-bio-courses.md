@@ -63,6 +63,8 @@ No text, figure or question comes from any of them or from a textbook.
 - Premium: $29 a semester (150 days), $49 a year (365), as Genetics. Six Polar products; their ids ship in
   `LIVE_PRODUCTS` in `worker/src/premium.js` because the Cloudflare dashboard was signed out. An id in `POLAR_PRODUCTS` wins.
 - Free: Chapters 1 and 2, all notes, 15 questions a day, one exam, two tools (one in Cell and Molecular Biology).
+- Found and fixed right after launch by the browser check: the practice panel of all three read Genetics' data (`glob: 'Gen'`),
+  so it listed no chapters and ignored `?topic=`. `college-launch.test.mjs` now checks this for every course.
 - Still held back: the sitemap (`scripts/sitemap-hold.json`, as Genetics) and the ChatGPT app (`build-chatgpt-app.mjs`).
 
 `scripts/college_author.py` is the authoring helper: a topic is one short Python script, and it writes the JSON, HTML and SVG.

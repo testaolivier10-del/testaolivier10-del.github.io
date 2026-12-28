@@ -132,7 +132,7 @@ export function panelConfig(key) {
     frqN: countOf('genetics', 'frq/index.json', d => d),
   };
   if (key === 'cellbiology') return {
-    course: 'cellbiology', family: 'ap', glob: 'Gen', note: 'Chapters 1 and 2 are unlimited.', dir: 'cellbiology', ex3: true,
+    course: 'cellbiology', family: 'ap', glob: 'Cel', note: 'Chapters 1 and 2 are unlimited.', dir: 'cellbiology', ex3: true,
     formats: [...fmt(['q', 'exam', 'cards']), ['frq', 'Written problems']], unitWord: 'Chapters', practice: 'Skill', pace: 108,
     from: ['new', 'due', 'missed', 'weak', 'studied'], counts: [5, 10, 20, 40, 0],
     examKinds: [['chapter', 'Chapter test'], ['midterm', 'Midterm'], ['final', 'Cumulative final']],
@@ -143,7 +143,7 @@ export function panelConfig(key) {
     frqN: countOf('cellbiology', 'frq/index.json', d => d),
   };
   if (key === 'microbiology') return {
-    course: 'microbiology', family: 'ap', glob: 'Gen', note: 'Chapters 1 and 2 are unlimited.', dir: 'microbiology', ex3: true,
+    course: 'microbiology', family: 'ap', glob: 'Mbi', note: 'Chapters 1 and 2 are unlimited.', dir: 'microbiology', ex3: true,
     formats: [...fmt(['q', 'exam', 'cards']), ['frq', 'Written problems']], unitWord: 'Chapters', practice: 'Skill', pace: 108,
     from: ['new', 'due', 'missed', 'weak', 'studied'], counts: [5, 10, 20, 40, 0],
     examKinds: [['chapter', 'Chapter test'], ['midterm', 'Midterm'], ['final', 'Cumulative final']],
@@ -154,7 +154,7 @@ export function panelConfig(key) {
     frqN: countOf('microbiology', 'frq/index.json', d => d),
   };
   if (key === 'biochemistry') return {
-    course: 'biochemistry', family: 'ap', glob: 'Gen', note: 'Chapters 1 and 2 are unlimited.', dir: 'biochemistry', ex3: true,
+    course: 'biochemistry', family: 'ap', glob: 'Bch', note: 'Chapters 1 and 2 are unlimited.', dir: 'biochemistry', ex3: true,
     formats: [...fmt(['q', 'exam', 'cards']), ['frq', 'Written problems']], unitWord: 'Chapters', practice: 'Skill', pace: 108,
     from: ['new', 'due', 'missed', 'weak', 'studied'], counts: [5, 10, 20, 40, 0],
     examKinds: [['chapter', 'Chapter test'], ['midterm', 'Midterm'], ['final', 'Cumulative final']],
