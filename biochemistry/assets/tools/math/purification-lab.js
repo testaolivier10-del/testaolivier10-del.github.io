@@ -32,7 +32,7 @@
     myo: { name: 'Myoglobin', from: 'horse heart', kDa: 17.0, native: 17.0, pI: 7.2, as: 72 },
     con: { name: 'Conalbumin', from: 'hen egg white', kDa: 77.0, native: 77.0, pI: 6.3, as: 52 },
     car: { name: 'Carbonic anhydrase', from: 'bovine', kDa: 29.0, native: 29.0, pI: 5.9, as: 60 },
-    ald: { name: 'Aldolase', from: 'rabbit muscle', kDa: 39.0, native: 158.0, pI: 6.1, as: 44 },
+    ald: { name: 'Aldolase', from: 'rabbit muscle', kDa: 39.0, native: 158.0, pI: 8.3, as: 44 },
     adh: { name: 'Alcohol dehydrogenase', from: "baker's yeast", kDa: 36.0, native: 141.0, pI: 5.4, as: 40 },
     ova: { name: 'Ovalbumin', from: 'hen egg white', kDa: 44.3, native: 44.3, pI: 4.6, as: 56 },
     bsa: { name: 'Serum albumin', from: 'bovine', kDa: 66.4, native: 66.4, pI: 4.7, as: 48 },
@@ -40,7 +40,7 @@
     bga: { name: 'β-galactosidase', from: 'E. coli', kDa: 116.0, native: 465.0, pI: 4.6, as: 32 }
   };
   Object.keys(PROT).forEach(function(k){ PROT[k].id = k; });
-  var SRC = 'Masses and pI values are the ones sold with gel filtration and isoelectric focusing calibration kits (Cytiva and Bio-Rad standards). A reported pI moves by a few tenths between methods, so treat it as a guide, not a constant.';
+  var SRC = 'Masses and pI values are the ones sold with gel filtration and isoelectric focusing calibration kits (Cytiva, Bio-Rad and Sigma standards); aldolase, which no pI kit carries, is 8.3 from the measured 8.2 to 8.6 for rabbit muscle aldolase A. A reported pI moves by a few tenths between methods, so treat it as a guide, not a constant.';
 
   var MIXES = [
     { id: 'adh', name: 'Yeast extract', short: 'Yeast', target: 'adh', tag: false, units: 2400,

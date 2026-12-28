@@ -131,13 +131,16 @@
     function fitHeight(){
       var vw = window.innerWidth || 1024, vh = window.innerHeight || 800;
       if(vw >= 1000){ scene.style.height = ''; return; }
-      if(flat()){ scene.style.height = clamp(vh - 16, 300, 420) + 'px'; return; }
+      /* A phone on its side. The picture took vh - 16, so on a 390 px screen it was 374 px tall and the pooling
+         bracket and the cause line both started below the fold (review, must fix). It now leaves room for the
+         purpose line and the cause line, and the chips stand beside it (the landscape rule in the CSS). */
+      if(flat()){ scene.style.height = clamp(vh - 190, 160, 240) + 'px'; return; }
       var ph = vw < 600; scene.style.height = (S.q ? (ph ? (S.q.p.type === 'pool' ? 440 : 360) : 560) : ph ? 470 : 600) + 'px';
     }
     function layout(force){
       if(stage.hidden || !scene.isConnected) return; fitHeight();
       var z = parseFloat(getComputedStyle(scene).getPropertyValue('--ls-zoom')) || 1, W = Math.round(scene.clientWidth), H = Math.round(scene.clientHeight);
-      if(W < 240 || H < 200) return;
+      if(W < 240 || H < 150) return;
       if(!force && G && G.W === W && G.H === H && G.tab === tab) return;
       P = C[dark() ? 'dark' : 'light']; font = getComputedStyle(scene).fontFamily || 'sans-serif'; dpr = Math.min(2.5, (window.devicePixelRatio || 1) * z);
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px';
@@ -152,7 +155,8 @@
       g.kY = g.gy + g.gh - (nar ? 34 : 42); g.y1 = g.kY - (nar ? 32 : 38);
       // the bench on the left: the column stands on it, the tubes sit under the tip
       g.bench = nar ? 22 : clamp(g.fh * 0.09, 30, 46); g.by = g.fh - g.bench;
-      g.phY = nar ? 15 : 19; g.lx0 = nar ? 26 : 44; g.lx1 = g.fw - (nar ? 26 : 44);
+      // 36, not 26: "pH 4" is drawn to the left of the track and ran off the picture on a phone (review fix)
+      g.phY = nar ? 15 : 19; g.lx0 = nar ? 36 : 44; g.lx1 = g.fw - (nar ? 26 : 44);
       G = g; place(); paint();
     }
     function xOf(i){ return mix(G.x0 + G.sw / 2, G.x1 - G.sw / 2, (N - 1) ? i / (N - 1) : 0); }
@@ -654,7 +658,9 @@
       });
       return T.dataTable(cols, rows, 'Purification table');
     }
-    function drawTable(){ tbl.innerHTML = S.q ? '' : tableHtml(); }
+    /* The enzyme keeps all of its activity here, so yield is only the share of it that was kept. Saying so under
+       the table stops a student leaving with "yield is just recovery" (review, should fix); "?" has the long form. */
+    function drawTable(){ tbl.innerHTML = S.q ? '' : tableHtml() + '<p class="pl-tnote">Here the enzyme never unfolds, so yield is just the share of it you kept. A real step also loses units while the protein stays.</p>'; }
 
     /* ---- words */
     function words(){

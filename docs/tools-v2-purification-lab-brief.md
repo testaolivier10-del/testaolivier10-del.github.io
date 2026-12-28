@@ -140,7 +140,51 @@ the gel loads the same mass of protein in every lane.
 - The pI values of conalbumin (6.0–6.6 across sources) and carbonic anhydrase are quoted to one decimal from the
   calibration-kit tables; a reviewer who prefers another table should change `PROT` and rerun the test, which pins
   six of them.
+- β-galactosidase is kept at 4.6, the figure the kit tables carry, although that figure belongs to the
+  *Aspergillus niger* enzyme; E. coli LacZ computes to 5.0 (ECMDB, P00722). Both are acidic, so nothing in the tool
+  turns on it, and "?" already says a pI moves between methods.
+
+## 7. The independent review (2026-12-28)
+
+**PASS**, after two must fixes the reviewer made.
+
+Recomputed with the reviewer's own code, written from section 3 and not from the tool: every step's 24 slices over
+all three extracts and all 54 settings (31,050 slice, peak and elution-order comparisons), the ion-exchange sign and
+the |pI − pH| order, the size column's order against native mass, mass balance per protein, specific activity,
+yield and fold over 7,380 pooling routes a student can really take, monotone pooling over every window, the gel and
+size-column line in both directions, and 400 generated problems of each of the eight kinds solved a second way
+(3,200 in all), with every right answer accepted and far answers refused. **0 disagreements.** Reachability: each
+extract reaches its theoretical maximum fold (33, 40 and 50) in two steps at about 43% yield, so the trade is real
+and the goal is reachable.
+
+Must fixes, both made by the reviewer:
+1. **Aldolase's pI was 6.1.** Rabbit muscle aldolase A is basic: 8.1 calculated (Arakaki 2004, PMC2287316) and 8.2
+   to 8.6 measured (Sugahara 1999, *Enzyme Microb. Technol.* 25:233); no pI calibration kit carries aldolase, so the
+   figure had no source. It flipped the enzyme's sign at every pH from 6.1 to 8.1, so in the Tagged aldolase extract
+   the target bound the wrong exchanger, and *Choose the column* asked about it. Now 8.3, and `SRC` says where that
+   comes from. The best two-step route for that extract is now a cation exchanger at pH 7, as it should be.
+2. **A phone on its side put the whole picture below the fold.** At 844 by 390, after a step was picked, the column,
+   the tubes, the trace, the pooling bracket and the cause line all started at y = 650 in a 390 px window: nothing
+   but the chips was on the first screen. `flat()` sized the picture at `vh − 16` (374 px of a 390 px screen). The
+   landscape rule now stands the chips and the two tabs in a column beside the picture (as Fuel map does), the
+   picture takes `vh − 190` clamped to 160–240, and the chips pair up. The bracket now sits at y = 286 and the cause
+   line at 352, both on the first screen.
+
+Smaller fixes by the reviewer: "pH 4" was drawn off the left edge of the picture on a phone and in landscape
+(`lx0` 26 → 36); the purification table now carries one line saying the enzyme never unfolds here, so a student does
+not leave with "yield is just recovery" (the builder's own flagged risk — "?" had the long form, behind a button).
+
+On the builder's other two flags: the salt-cut midpoints and the per-step recoveries stay invented, because "?" says
+so in those words, no Test yourself kind asks a student to recall either, and dropping the step would cost the
+course's salting-out content. Conalbumin's 6.3 is the middle of the 6.0–6.6 sources and "?" warns that a reported pI
+moves by a few tenths, so it stands.
+
+Checked at 390×844, 844×390, 768×1024, 1024×768 and 1440×900, light and dark: no console errors, no overflow, the
+eight Test yourself figures all fit their stage, reduced motion still draws a complete first frame. `node
+scripts/check-site.mjs` passes on every file of this tool.
+
+Left for the owner: nothing.
 
 ## Status
 
-Built 2026-12-28. Waiting for the independent review.
+Built 2026-12-28. Reviewed 2026-12-28: **PASS** (two must fixes made by the reviewer).
