@@ -1,0 +1,653 @@
+{
+ "stimuli": {
+  "mutualism-mimicry-s1": {
+   "kind": "quantitative",
+   "title": "Snakes of clay",
+   "text": "Harmless kingsnakes in the southern United States have rings like those of venomous coral snakes. Researchers set out clay snakes in threes: one ringed, one striped and one plain. Then they counted bite marks by predators. If predators had no preference, a third of the attacked snakes would be ringed.",
+   "source": "Pfennig, Harcombe and Pfennig 2001, Nature 410:323",
+   "table": {
+    "caption": "Attacks on ringed clay snakes, rounded",
+    "cols": [
+     "Region",
+     "Coral snakes live there",
+     "Share of attacks on ringed snakes"
+    ],
+    "rows": [
+     [
+      "Carolinas",
+      "yes",
+      "8%"
+     ],
+     [
+      "Carolinas",
+      "no",
+      "65%"
+     ],
+     [
+      "Arizona",
+      "yes",
+      "14%"
+     ],
+     [
+      "Arizona",
+      "no",
+      "50%"
+     ]
+    ]
+   }
+  },
+  "mutualism-mimicry-s2": {
+   "kind": "quantitative",
+   "title": "A moth that pollinates and lays",
+   "text": "A moth pollinates a desert lily and lays eggs in the same flower. Each larva eats 20 of the 200 seeds in a fruit. The plant drops some fruits early, and it drops more of those that hold many eggs. Larvae in a dropped fruit die.",
+   "invented": true,
+   "table": {
+    "caption": "Eggs and dropped fruits (invented data for practice)",
+    "cols": [
+     "Eggs in the flower",
+     "Fruits dropped by the plant (%)"
+    ],
+    "rows": [
+     [
+      "2",
+      "10"
+     ],
+     [
+      "4",
+      "25"
+     ],
+     [
+      "8",
+      "80"
+     ]
+    ]
+   }
+  },
+  "mutualism-mimicry-s3": {
+   "kind": "quantitative",
+   "title": "Sharing a signal",
+   "text": "Two foul-tasting butterflies live in a valley: 800 of species A and 200 of species B. Young birds learn to avoid a wing pattern by tasting. In a season they kill 100 butterflies of each pattern before they have learned it.",
+   "invented": true,
+   "table": {
+    "caption": "Butterflies killed by birds that are learning (invented data for practice)",
+    "cols": [
+     "Case",
+     "Killed of species A (800)",
+     "Killed of species B (200)"
+    ],
+    "rows": [
+     [
+      "Two different patterns",
+      "100",
+      "100"
+     ],
+     [
+      "One shared pattern",
+      "80",
+      "20"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-mutualism-mimicry-1",
+   "unit": "coevolution",
+   "topic": "mutualism-mimicry",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the data show?",
+   "stimulus": "mutualism-mimicry-s1",
+   "options": [
+    "Rings protect wherever they occur, since they are bright",
+    "Rings attract predators wherever they occur, since they stand out",
+    "Rings protect where the venomous model lives, and not elsewhere",
+    "Rings make no difference, since clay snakes do not move"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The signal works because of what predators there have to fear.",
+    "options": [
+     "Where coral snakes are missing, half or more of the attacks were on ringed snakes.",
+     "Where coral snakes live, just 8% and 14% of the attacks hit ringed snakes.",
+     "Right: with coral snakes around, ringed clay snakes were attacked far less than a third of the time.",
+     "All clay snakes were still, and the attacks were far from even."
+    ]
+   }
+  },
+  {
+   "id": "evo-mutualism-mimicry-2",
+   "unit": "coevolution",
+   "topic": "mutualism-mimicry",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In the Carolinas, how many times as large was the share of attacks on ringed snakes where coral snakes were missing?",
+   "stimulus": "mutualism-mimicry-s1",
+   "why": {
+    "correct": "$\\frac{65}{8} = 8.1$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      65,
+      8
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        8,
+        65
+       ]
+      },
+      "why": "Upside down: the region without coral snakes goes on top."
+     },
+     {
+      "value": 57,
+      "why": "That is the difference in percentage points. The question asks how many times."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-mutualism-mimicry-3",
+   "unit": "coevolution",
+   "topic": "mutualism-mimicry",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Kingsnakes with rings also live north of the range of coral snakes. What should selection do there?",
+   "stimulus": "mutualism-mimicry-s1",
+   "options": [
+    "Work against the bright rings",
+    "Make the rings a better match",
+    "Turn the kingsnakes venomous",
+    "Have no effect on the pattern"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A trait can be an asset in one place and a burden in another.",
+    "options": [
+     "Right: a bright pattern with no dangerous model behind it draws attacks. Gene flow from the south may keep it going.",
+     "With no model in the region, a better match brings nothing.",
+     "Selection sorts what mutation offers. A bright pattern does not bring venom with it.",
+     "Half or more of the attacks hit ringed snakes there, so the pattern does matter."
+    ]
+   }
+  },
+  {
+   "id": "evo-mutualism-mimicry-4",
+   "unit": "coevolution",
+   "topic": "mutualism-mimicry",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why did the researchers use clay snakes in three patterns at each spot and not just ringed ones?",
+   "stimulus": "mutualism-mimicry-s1",
+   "options": [
+    "Striped and plain snakes teach the predators what to avoid",
+    "Three snakes per spot make sure that each one is attacked",
+    "Predators stay in the area if there are several snakes to eat",
+    "Striped and plain snakes show how often predators attack"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Compare within the same place and the same nights.",
+    "options": [
+     "Clay snakes of any pattern are harmless, so they teach nothing.",
+     "Many were left alone. The point is the comparison.",
+     "Clay is not food.",
+     "Right: they are the control. Few bites on ringed snakes could otherwise mean few predators."
+    ]
+   }
+  },
+  {
+   "id": "evo-mutualism-mimicry-5",
+   "unit": "coevolution",
+   "topic": "mutualism-mimicry",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many larvae survive on average from a flower with 4 eggs?",
+   "stimulus": "mutualism-mimicry-s2",
+   "why": {
+    "correct": "75% of such fruits stay on the plant: $4 \\times 0.75 = 3.0$ larvae."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      4,
+      0.75
+     ]
+    },
+    "prob": false,
+    "unit": "larvae",
+    "askUnit": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "That counts the larvae that die: 4 × 0.25. The survivors are in the fruits that stay."
+     },
+     {
+      "value": 4,
+      "why": "A quarter of the fruits are dropped, and their larvae die."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-mutualism-mimicry-6",
+   "unit": "coevolution",
+   "topic": "mutualism-mimicry",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which number of eggs gives the moth the most surviving larvae per flower?",
+   "stimulus": "mutualism-mimicry-s2",
+   "options": [
+    "Two",
+    "Four",
+    "Eight",
+    "Two and eight are tied for the best"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Multiply eggs by the chance that the fruit stays.",
+    "options": [
+     "Few fruits are dropped, but 2 × 0.90 is just 1.8 larvae.",
+     "Right: 3.0, against 1.8 for two eggs and 1.6 for eight.",
+     "Most of these fruits are dropped: 8 × 0.20 = 1.6 larvae.",
+     "1.8 and 1.6 are close, and both are below 3.0."
+    ]
+   }
+  },
+  {
+   "id": "evo-mutualism-mimicry-7",
+   "unit": "coevolution",
+   "topic": "mutualism-mimicry",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many seeds are left, on average, in a fruit that had 4 eggs and stayed on the plant?",
+   "stimulus": "mutualism-mimicry-s2",
+   "why": {
+    "correct": "Four larvae eat $4 \\times 20 = 80$ seeds. $200 - 80 = 120$ are left."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      200,
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        20
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "seeds",
+    "askUnit": false,
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        4,
+        20
+       ]
+      },
+      "why": "That is the number eaten. Subtract it from 200."
+     },
+     {
+      "value": 180,
+      "why": "That is for one larva. There are four."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-mutualism-mimicry-8",
+   "unit": "coevolution",
+   "topic": "mutualism-mimicry",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does dropping fruits do for the mutualism?",
+   "stimulus": "mutualism-mimicry-s2",
+   "options": [
+    "It makes greed costly for the moth, so moderate moths leave more young",
+    "It shows that the plant knows which moths have been helpful",
+    "It harms the plant, so selection is about to remove it for good",
+    "It proves that the moth would do better with a different plant"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Mutualism lasts when cheating does not pay.",
+    "options": [
+     "Right: the plant's response turns overuse into a loss.",
+     "The plant reacts to damage. No knowledge is involved.",
+     "The plant loses a fruit with few seeds left and can put the resources into others.",
+     "The table has no data on other plants."
+    ]
+   }
+  },
+  {
+   "id": "evo-mutualism-mimicry-9",
+   "unit": "coevolution",
+   "topic": "mutualism-mimicry",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of species B is killed if the patterns differ?",
+   "stimulus": "mutualism-mimicry-s3",
+   "why": {
+    "correct": "$\\frac{100}{200} = 50\\%$. With one shared pattern it is $\\frac{20}{200} = 10\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        100,
+        200
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          20,
+          200
+         ]
+        }
+       ]
+      },
+      "why": "That is with a shared pattern."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-mutualism-mimicry-10",
+   "unit": "coevolution",
+   "topic": "mutualism-mimicry",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How is the gain from sharing divided?",
+   "stimulus": "mutualism-mimicry-s3",
+   "options": [
+    "Both species gain by the same percent of their numbers",
+    "The rare one gains, and the common one loses butterflies",
+    "Both species gain, and the rare one gains more per head",
+    "The common one gains more, since it saves more butterflies"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Divide by the size of each species before you compare.",
+    "options": [
+     "B falls by 40 points and A by 2.5.",
+     "A loses 80 with sharing and 100 without, so it gains too.",
+     "Right: deaths fall from 50% to 10% in B and from 12.5% to 10% in A.",
+     "A saves 20 and B saves 80."
+    ]
+   }
+  },
+  {
+   "id": "evo-mutualism-mimicry-11",
+   "unit": "coevolution",
+   "topic": "mutualism-mimicry",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is this shared pattern called?",
+   "stimulus": "mutualism-mimicry-s3",
+   "options": [
+    "Batesian mimicry",
+    "Müllerian mimicry",
+    "Camouflage",
+    "Character displacement"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ask whether a predator that eats the look-alike has a bad time. If so, the mimicry is Müllerian.",
+    "options": [
+     "That takes a harmless species. Both butterflies here taste bad.",
+     "Right: both species are foul-tasting, so the signal is honest in both.",
+     "These patterns are meant to be seen.",
+     "That is divergence of competitors. These species become more alike."
+    ]
+   }
+  },
+  {
+   "id": "evo-mutualism-mimicry-12",
+   "unit": "coevolution",
+   "topic": "mutualism-mimicry",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes an interaction a mutualism?",
+   "options": [
+    "Each species tries to help the other to survive and reproduce",
+    "Each species lives inside or on the body of the other",
+    "Each species has lost the ability to live on its own",
+    "Each species has higher fitness with the other than without it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Define it by the effect on fitness, not by intentions.",
+    "options": [
+     "Neither has the other's good in mind. Each gains as a side effect of what the other does.",
+     "That is a close association. It can harm one side.",
+     "That holds for some mutualisms and not for most.",
+     "Right: both gain, for whatever reason."
+    ]
+   }
+  },
+  {
+   "id": "evo-mutualism-mimicry-13",
+   "unit": "coevolution",
+   "topic": "mutualism-mimicry",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A harmless fly looks like a stinging wasp. The fly becomes ten times as common as the wasp. What happens to the protection?",
+   "options": [
+    "It gets stronger, since predators see the pattern more often",
+    "It stays the same, since the wasps still sting as before",
+    "It weakens, since most striped insects are now a safe meal",
+    "It weakens at first and then turns the flies into stinging insects"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is negative frequency dependence: the mimic does well while it is rare.",
+    "options": [
+     "More often, and mostly with no bad result.",
+     "The sting is the same. What changed is the chance of meeting it.",
+     "Right: predators learn from what they catch. Batesian mimicry works best when the mimic is rare.",
+     "Losing protection does not create a sting."
+    ]
+   }
+  },
+  {
+   "id": "evo-mutualism-mimicry-14",
+   "unit": "coevolution",
+   "topic": "mutualism-mimicry",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "How does a Batesian mimic affect the fitness of its model?",
+   "options": [
+    "It harms the model by making the signal less reliable",
+    "It helps the model by spreading the signal more widely",
+    "It has no effect, since the two are different species",
+    "It replaces the model, since mimics do better"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "So Batesian mimics chase, and models run. Müllerian partners meet in the middle.",
+    "options": [
+     "Right: predators that ate a harmless mimic attack the pattern again. The model may be selected to look different.",
+     "That is what a Müllerian partner does.",
+     "They share the same predators, and predators respond to the pattern.",
+     "Without the model the pattern protects nobody."
+    ]
+   }
+  },
+  {
+   "id": "evo-mutualism-mimicry-15",
+   "unit": "coevolution",
+   "topic": "mutualism-mimicry",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What tends to keep a mutualism stable over many generations? Select all that apply.",
+   "options": [
+    "A partner that cheats is dropped or gets less",
+    "The partners are passed on together to the offspring",
+    "The help is a cheap by-product of what each does anyway",
+    "Each species puts the good of the pair above its own"
+   ],
+   "correct": [
+    0,
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Selection favors what pays each partner. The question is why cooperation pays.",
+    "options": [
+     "Right: penalties and choice make cooperation pay.",
+     "Right: then the success of one is tied to the success of the other.",
+     "Right: there is little to gain by holding it back.",
+     "Not a mechanism. A variant that took more and gave less would spread."
+    ]
+   }
+  },
+  {
+   "id": "evo-mutualism-mimicry-16",
+   "unit": "coevolution",
+   "topic": "mutualism-mimicry",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Biting a harmless mimic costs a bird nothing and feeds it. Say a meal is worth +1, and a bite of the harmful model costs −9. Above what percent of mimics among all look-alikes does it pay a bird to attack?",
+   "why": {
+    "correct": "Let <i>m</i> be the share of mimics. The average result is $1 \\times m - 9(1 - m)$. It is zero when $10m = 9$, so $m = 90\\%$. A very nasty model can protect many mimics."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        9,
+        10
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "That is the share of models at the break-even point. The question asks for mimics."
+     },
+     {
+      "value": 50,
+      "why": "One bad bite outweighs one meal nine times over, so equal numbers are far from break-even."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-mutualism-mimicry-17",
+   "unit": "coevolution",
+   "topic": "mutualism-mimicry",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A plant lets fungi into its roots. The fungi bring phosphate that raises seed output from 150 to 210. They also take sugar worth 15% of the seeds it would then make. Write the setup for the seeds left with fungi, divided by the seeds without them. Then give the number.",
+   "why": {
+    "correct": "$\\frac{210 \\times 0.85}{150} = \\frac{178.5}{150} = 1.19$. The plant gains 19% on balance."
+   },
+   "setup": {
+    "answer": "210*0.85/150",
+    "mistakes": [
+     {
+      "expr": "210*0.15/150",
+      "why": "15% is the part that is lost. Keep the other 85%."
+     },
+     {
+      "expr": "(210 - 15)/150.0",
+      "why": "15% of 210 is 31.5 seeds, not 15."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         210,
+         0.85
+        ]
+       },
+       150
+      ]
+     },
+     "prob": false,
+     "tol": 0.01
+    }
+   }
+  }
+ ]
+}
