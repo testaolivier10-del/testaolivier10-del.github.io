@@ -1,0 +1,71 @@
+{
+ "topic": "polygenic-variation",
+ "hook": "Cross two bean lines that are both 40 cm tall. The first generation is 40 cm too. Self it, and out come plants of 25, 31, 49 and even 58 cm. Nothing was added. The parents had been hiding something behind their equal heights.",
+ "prereq": [
+  {
+   "q": "A gene has two alleles that add up without dominance. The heterozygote is",
+   "options": [
+    "halfway between the two homozygotes",
+    "like the taller homozygote",
+    "taller than both homozygotes"
+   ],
+   "correct": 0,
+   "why": "Each copy adds the same amount.",
+   "review": "selection-dominance"
+  },
+  {
+   "q": "At which allele frequency is $2p(1-p)$ highest?",
+   "options": [
+    "at one half",
+    "near 0",
+    "near 1"
+   ],
+   "correct": 0,
+   "why": "Then heterozygotes are most common.",
+   "review": "hardy-weinberg-principle"
+  }
+ ],
+ "figure": {
+  "figure": "polygenic-variation-steps",
+  "caption": "Count the classes in each row. What happens to the size of the steps?"
+ },
+ "chain": [
+  {
+   "cause": "Many genes each add a little",
+   "effect": "most individuals get a mix and few get extremes"
+  },
+  {
+   "cause": "Conditions differ as well",
+   "effect": "the steps between genotypes blur into a curve"
+  },
+  {
+   "cause": "The spread is measured as a variance",
+   "effect": "it can be split into a genetic and an environmental part"
+  },
+  {
+   "cause": "A gene adds variance only if its alleles vary",
+   "effect": "2p(1 − p)a² is zero once an allele is fixed"
+  }
+ ],
+ "ideas": [
+  "$V_P = V_G + V_E$. Identical genotypes in the same conditions give you $V_E$.",
+  "One additive gene adds $2p(1-p)a^2$. Add up the genes.",
+  "A gene with a large effect adds nothing if all individuals share its allele.",
+  "Equal looks can hide different alleles. Recombination brings them out."
+ ],
+ "misconception": {
+  "wrong": "A trait with a smooth spread does not follow Mendel's rules.",
+  "right": "Each of its genes does. There are many of them, and the environment blurs the steps."
+ },
+ "check": [
+  "evo-polygenic-variation-1",
+  "evo-polygenic-variation-2",
+  "evo-polygenic-variation-4",
+  "evo-polygenic-variation-6",
+  "evo-polygenic-variation-7",
+  "evo-polygenic-variation-9",
+  "evo-polygenic-variation-10",
+  "evo-polygenic-variation-13"
+ ],
+ "summary": "Most traits are shaped by many genes with small effects and by the environment. The spread is measured as a variance, which can be split. What counts for the genetic part is how large the effects are and how common the alleles are. Variation can sit hidden behind equal looks until recombination releases it."
+}

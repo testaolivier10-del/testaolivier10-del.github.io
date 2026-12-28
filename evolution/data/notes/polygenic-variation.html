@@ -1,0 +1,54 @@
+<p>Two pure lines of beans are both 40 cm tall. Their offspring are 40 cm tall as well. Then these plants are selfed, and the next generation ranges from under 30 to over 50 cm. The soil was the same for all. The two lines were tall for different reasons: each had plus alleles where the other had none. Shuffled together, they make plants that beat both parents, and plants that fall short of both.</p>
+
+<h2>Many genes, one curve</h2>
+<p>A <b>quantitative trait</b> is measured on a scale. Mass, height, running speed and the day of flowering are examples. Most are <b>polygenic</b>: many genes have an influence, each a small one.</p>
+<figure id="fig-steps" data-fig="polygenic-variation-steps"><figcaption>Computed for genes with two equally common alleles and equal effects. Each bar is one class.</figcaption></figure>
+<p>With a single gene you see three classes. With twelve, the classes are so close that small differences in conditions hide them. The genes are still inherited one by one.</p>
+<p>How many genes can it be? In 2022 a study of 5.4 million people found more than 12,000 DNA variants linked to height (Yengo and colleagues). Together they explained about 40% of the variance among people of European ancestry. In other groups, which made up a small part of the study, the same variants explained about 10% to 20%. The markers work less well there. That says nothing about how much genes matter in those groups.</p>
+
+<h2>Splitting the variance</h2>
+<p>The spread you measure is the <b>phenotypic variance</b>, $V_P$. It has two sources:</p>
+<p>$$V_P = V_G + V_E$$</p>
+<p>The <b>genetic variance</b>, $V_G$, comes from differences between genotypes. The <b>environmental variance</b>, $V_E$, comes from everything else: food, weather, position in the nest, accidents. If you can grow copies of one genotype, their spread shows $V_E$ alone.</p>
+<div class="worked">
+<p><b>Worked problem: water fleas in jars.</b> Water fleas can breed without sex, so a mother's daughters are her copies. Body length has a variance of 0.050 mm² in a mix of many clones and of 0.032 mm² within a single clone, in the same kind of jars. Split the variance.</p>
+<p><b>1. Environment.</b> Within a clone all have one genotype, so $V_E = 0.032$.</p>
+<p><b>2. Genes.</b> $V_G = 0.050 - 0.032 = 0.018$ mm².</p>
+<p><b>3. Share.</b> $\frac{0.018}{0.050} = 0.36$. About a third of the variance is genetic, in these jars.</p>
+<p><b>4. Limit.</b> In a pond with warm and cold corners, $V_E$ would be larger and the share smaller.</p>
+</div>
+
+<h2>What one gene adds</h2>
+<p>Take a gene whose plus allele adds an amount $a$ per copy and has a frequency $p$. Under random mating it adds</p>
+<p>$$2p(1-p)a^2$$</p>
+<p>to the variance. Summed over all genes, this is the <b>additive genetic variance</b>, $V_A$. (Dominance and interactions between genes can add more genetic variance. $V_A$ is the part that parents hand on in a predictable way, and the next topics need it.)</p>
+<figure id="fig-arch" data-fig="polygenic-variation-frequency"><figcaption>Computed for an effect of 1 per copy.</figcaption></figure><div class="worked">
+<p><b>Worked problem: strong gene, weak gene.</b> In a mussel, gene 1 adds 4 mm per copy and its plus allele is at 0.98. Gene 2 adds 1.5 mm per copy at a frequency of 0.40. Which gene explains more of the variance in length?</p>
+<p><b>1. Gene 1.</b> $2 \times 0.98 \times 0.02 \times 16 = 0.63$ mm².</p>
+<p><b>2. Gene 2.</b> $2 \times 0.40 \times 0.60 \times 2.25 = 1.08$ mm².</p>
+<p><b>3. Answer.</b> Gene 2, although its effect is less than half as large.</p>
+<p><b>4. Why.</b> Nearly all mussels have the same genotype at gene 1. A difference that is hardly there explains little.</p>
+</div>
+<p>So "how strong is this gene" and "how much of the variation does it explain" are two questions. As drift or selection takes an allele toward fixation, its share of the variance goes to zero.</p>
+
+<h2>Hidden variation</h2>
+<p>The bean lines show another point. Two groups can be alike in looks and carry different alleles. Within a population, too, plus and minus alleles on the same chromosome cancel out. Recombination sets this variation free, bit by bit. That is why a population can move far beyond its first range, as you will see in topic 8.3.</p>
+
+<h2>Yes or no, but many genes</h2>
+<p>Some traits have two states and still depend on many genes. Picture a hidden scale on which all influences add up. Individuals above a limit have the trait, and those below do not. This is a <b>threshold trait</b>. It tends to run in families without the ratios of a single gene. Two parents without the trait can have offspring with it, if the offspring receive more of the plus alleles than either parent had.</p>
+
+<table class="compare">
+<thead><tr><th>Question</th><th>Look at</th></tr></thead>
+<tbody>
+<tr><th>How variable is the trait?</th><td>$V_P$</td></tr>
+<tr><th>How much would remain if all had one genotype?</th><td>$V_E$</td></tr>
+<tr><th>How much do single alleles contribute?</th><td>$V_A$, the sum of $2p(1-p)a^2$</td></tr>
+<tr><th>Does one gene matter for the trait at all?</th><td>Its effect $a$, not its share of the variance</td></tr>
+</tbody>
+</table><h2>Slips to watch for</h2>
+<ul>
+<li><b>Subtracting standard deviations.</b> Variances add up. Standard deviations do not.</li>
+<li><b>Reading a small share of variance as a weak gene.</b> The allele may just be very common or very rare.</li>
+<li><b>Forgetting to square $a$.</b> Variance is in squared units.</li>
+<li><b>Treating $V_E$ as a constant.</b> It changes with the conditions.</li>
+</ul>

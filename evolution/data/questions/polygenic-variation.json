@@ -1,0 +1,728 @@
+{
+ "stimuli": {
+  "polygenic-variation-s1": {
+   "kind": "quantitative",
+   "title": "Four genes and a wing",
+   "text": "Four genes affect wing length in a damselfly. Effects add up, and each plus allele adds $a$ millimeters. In a randomly mating population, a gene with plus allele frequency $p$ adds $2p(1-p)a^2$ to the variance.",
+   "invented": true,
+   "table": {
+    "caption": "Genes for wing length (invented data for practice)",
+    "cols": [
+     "Gene",
+     "Frequency of the plus allele, $p$",
+     "Effect of one copy, $a$ (mm)"
+    ],
+    "rows": [
+     [
+      "1",
+      "0.50",
+      "0.30"
+     ],
+     [
+      "2",
+      "0.90",
+      "0.60"
+     ],
+     [
+      "3",
+      "0.02",
+      "1.50"
+     ],
+     [
+      "4",
+      "1.00",
+      "0.80"
+     ]
+    ]
+   }
+  },
+  "polygenic-variation-s2": {
+   "kind": "quantitative",
+   "title": "Aspen cuttings",
+   "text": "Aspens can be multiplied from cuttings, and all cuttings of a tree have the same genotype. In one garden, cuttings from 50 wild trees and many cuttings from one single tree were grown under the same conditions. The length of a leaf was measured on each.",
+   "invented": true,
+   "table": {
+    "caption": "Leaf length in the garden (invented data for practice)",
+    "cols": [
+     "Group",
+     "Variance of leaf length (mm²)"
+    ],
+    "rows": [
+     [
+      "Cuttings from 50 different trees",
+      "36"
+     ],
+     [
+      "Cuttings from one tree",
+      "15"
+     ]
+    ]
+   }
+  },
+  "polygenic-variation-s3": {
+   "kind": "quantitative",
+   "title": "Two bean lines of the same height",
+   "text": "Two pure bean lines both grow 40 cm tall. Six unlinked genes affect height. A plant with no plus allele is 22 cm tall, and each plus allele adds 3 cm. The environment is kept even.",
+   "invented": true,
+   "table": {
+    "caption": "Genotypes of the two lines (invented data for practice)",
+    "cols": [
+     "Gene",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "rows": [
+     [
+      "Line X",
+      "+ +",
+      "+ +",
+      "+ +",
+      "− −",
+      "− −",
+      "− −"
+     ],
+     [
+      "Line Y",
+      "− −",
+      "− −",
+      "− −",
+      "+ +",
+      "+ +",
+      "+ +"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-polygenic-variation-1",
+   "unit": "quantitative-traits",
+   "topic": "polygenic-variation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why do most traits with many genes show a smooth, bell-shaped spread?",
+   "options": [
+    "Small effects add up, and conditions blur the steps",
+    "The genes involved blend into one another in the offspring",
+    "Selection removes the individuals between two classes",
+    "Such genes have a very large number of alleles each"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Mendelian genes in large numbers give a smooth curve.",
+    "options": [
+     "Right: few individuals get nearly all of the plus alleles, and most get a mix.",
+     "Alleles stay separate and are passed on whole. The effects add up, not the genes.",
+     "Selection against the middle would leave two groups.",
+     "Two alleles per gene are enough, if there are many genes."
+    ]
+   }
+  },
+  {
+   "id": "evo-polygenic-variation-2",
+   "unit": "quantitative-traits",
+   "topic": "polygenic-variation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much variance does gene 2 add, in mm²?",
+   "stimulus": "polygenic-variation-s1",
+   "why": {
+    "correct": "$2 \\times 0.90 \\times 0.10 \\times 0.60^2 = 0.18 \\times 0.36 = 0.065$ mm²."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      0.9,
+      0.1,
+      0.36
+     ]
+    },
+    "prob": false,
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.18,
+        0.6
+       ]
+      },
+      "why": "Square the effect: $0.60^2 = 0.36$."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.09,
+        0.36
+       ]
+      },
+      "why": "Do not forget the 2 in $2p(1-p)$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-polygenic-variation-3",
+   "unit": "quantitative-traits",
+   "topic": "polygenic-variation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "What is the total additive variance of the four genes, in mm²?",
+   "stimulus": "polygenic-variation-s1",
+   "why": {
+    "correct": "Gene 1: 0.045. Gene 2: 0.065. Gene 3: $2 \\times 0.02 \\times 0.98 \\times 2.25 = 0.088$. Gene 4: 0. Total 0.198 mm²."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.5,
+        0.09
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.18,
+        0.36
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.0392,
+        2.25
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.003,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.5,
+        0.09
+       ]
+      },
+      "why": "That is gene 1 alone. Add up all four."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-polygenic-variation-4",
+   "unit": "quantitative-traits",
+   "topic": "polygenic-variation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Gene 4 has a strong effect on wings. Why does it add nothing to the variance?",
+   "stimulus": "polygenic-variation-s1",
+   "options": [
+    "Its effect is hidden by the other three genes",
+    "Its effect depends on the environment alone",
+    "All individuals have one genotype",
+    "It has been switched off in this population"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Variance is about differences. A gene can be vital for a trait and still explain none of its variation.",
+    "options": [
+     "Effects add up here. Nothing is hidden.",
+     "It adds 0.80 mm per copy whatever the conditions.",
+     "Right: with $p = 1$ there is no difference to see, so $2p(1-p) = 0$.",
+     "It works in each damselfly. That is why it makes no difference between them."
+    ]
+   }
+  },
+  {
+   "id": "evo-polygenic-variation-5",
+   "unit": "quantitative-traits",
+   "topic": "polygenic-variation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "By chance the plus allele of gene 3 is lost. What happens?",
+   "stimulus": "polygenic-variation-s1",
+   "options": [
+    "The variance and the mean stay almost as they were",
+    "The variance falls by nearly half",
+    "The mean falls by 3 mm, since each copy adds 1.5 mm",
+    "The variance rises, since there are fewer alleles left"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A rare allele hardly moves the average but can matter for the spread.",
+    "options": [
+     "Rare alleles with a large effect can carry much of the variance.",
+     "Right: 0.088 of 0.198 mm² is gone, and the mean falls by $2 \\times 0.02 \\times 1.50 = 0.06$ mm.",
+     "Few damselflies had the allele, so the average hardly moves.",
+     "Losing an allele can only take variation away."
+    ]
+   }
+  },
+  {
+   "id": "evo-polygenic-variation-6",
+   "unit": "quantitative-traits",
+   "topic": "polygenic-variation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the genetic variance, in mm²?",
+   "stimulus": "polygenic-variation-s2",
+   "why": {
+    "correct": "Cuttings from one tree differ just in conditions: $V_E = 15$. So $V_G = 36 - 15 = 21$ mm²."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      36,
+      15
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 15,
+      "why": "That is the environmental variance."
+     },
+     {
+      "value": 51,
+      "why": "The mixed group holds both parts already. Subtract."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-polygenic-variation-7",
+   "unit": "quantitative-traits",
+   "topic": "polygenic-variation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the phenotypic variance in this garden is genetic?",
+   "stimulus": "polygenic-variation-s2",
+   "why": {
+    "correct": "$\\frac{21}{36} = 0.58$, so 58%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        21,
+        36
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          15,
+          36
+         ]
+        }
+       ]
+      },
+      "why": "That is the environmental share."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          21,
+          15
+         ]
+        }
+       ]
+      },
+      "why": "Divide by the whole, 36."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-polygenic-variation-8",
+   "unit": "quantitative-traits",
+   "topic": "polygenic-variation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The experiment is repeated on a hillside with wet and dry spots. How will the numbers change?",
+   "stimulus": "polygenic-variation-s2",
+   "options": [
+    "Just the variance of the 50 trees rises, since they differ",
+    "Neither changes, since the genotypes are still the same",
+    "Both variances fall, since plants grow less when dry",
+    "Both variances rise, as uneven soil adds to each group"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "$V_E$ is a property of the conditions.",
+    "options": [
+     "The clone is planted on the same uneven soil.",
+     "The environmental part belongs to the place, not to the trees.",
+     "Lower growth is about the mean. Uneven conditions raise the spread.",
+     "Right: even cuttings of one tree now meet different conditions."
+    ]
+   }
+  },
+  {
+   "id": "evo-polygenic-variation-9",
+   "unit": "quantitative-traits",
+   "topic": "polygenic-variation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The lines are crossed, and the first generation is selfed. How tall can the tallest plants of the second generation be, in cm?",
+   "stimulus": "polygenic-variation-s3",
+   "why": {
+    "correct": "A plant with plus alleles only has 12 of them: $22 + 12 \\times 3 = 58$ cm. The shortest have none, 22 cm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      22,
+      {
+       "fn": "mul",
+       "args": [
+        12,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 40,
+      "why": "That is the height of the parents and of the first generation. In the second, the alleles are dealt anew, and each of the six genes can have two plus alleles."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-polygenic-variation-10",
+   "unit": "quantitative-traits",
+   "topic": "polygenic-variation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Among 20,480 plants of the second generation, how many are expected to reach the full 58 cm?",
+   "stimulus": "polygenic-variation-s3",
+   "why": {
+    "correct": "Each gene is + + with a chance of $\\frac{1}{4}$. $(\\frac{1}{4})^6 = \\frac{1}{4096}$, and $\\frac{20480}{4096} = 5$ plants."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      20480,
+      {
+       "fn": "extremeFraction",
+       "args": [
+        6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 320,
+      "why": "$(\\frac{1}{2})^6$ is the share of gametes with six plus alleles. The plant needs two such gametes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-polygenic-variation-11",
+   "unit": "quantitative-traits",
+   "topic": "polygenic-variation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does this cross teach about natural populations?",
+   "stimulus": "polygenic-variation-s3",
+   "options": [
+    "Groups that look alike have the same alleles",
+    "Crossing makes new mutations that affect height",
+    "Groups that look alike can hold different alleles",
+    "Height in the second generation is due to conditions"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Recombination can bring out types beyond both parents.",
+    "options": [
+     "These lines differed at all six genes.",
+     "No new alleles were needed. The old ones were recombined.",
+     "Right: the lines had the same height and shared none of their plus alleles.",
+     "The environment was kept even."
+    ]
+   }
+  },
+  {
+   "id": "evo-polygenic-variation-12",
+   "unit": "quantitative-traits",
+   "topic": "polygenic-variation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a wild oat, $V_A = 5$, the rest of the genetic variance is 3 and $V_E = 12$ (all in days squared, for flowering time). What percent of the phenotypic variance is genetic?",
+   "why": {
+    "correct": "$V_G = 5 + 3 = 8$ and $V_P = 8 + 12 = 20$. $\\frac{8}{20} = 40\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        8,
+        20
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "That is the additive part alone. The genetic variance also includes the other 3."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          8,
+          12
+         ]
+        }
+       ]
+      },
+      "why": "Divide by the whole variance, 20."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-polygenic-variation-13",
+   "unit": "quantitative-traits",
+   "topic": "polygenic-variation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A 2022 study read the DNA of 5.4 million people and found over 12,000 DNA variants linked to height. In people of European ancestry they explained about 40% of the variance, and in people of other ancestries about 10% to 20%. What is the most careful reading?",
+   "options": [
+    "Height is highly polygenic, and the markers work less well in some groups",
+    "Height is less strongly influenced by genes in people of other ancestries",
+    "Each of the 12,000 variants has a large effect on height",
+    "The other 60% of the variance is due to food, illness and other conditions"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The gap between groups tells about the data at hand, not about the people.",
+    "options": [
+     "Right: most people in the study had European ancestry, and markers and allele frequencies differ between groups.",
+     "The figure is about how well the markers work, not about how genetic the trait is.",
+     "With so many variants, single effects are tiny, mostly a millimeter or so.",
+     "Rare variants and weak effects that were not found also belong to it."
+    ]
+   }
+  },
+  {
+   "id": "evo-polygenic-variation-14",
+   "unit": "quantitative-traits",
+   "topic": "polygenic-variation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Body mass in a vole population has a mean of 30 g and a phenotypic variance of 16 g². If the spread is bell-shaped, about 95% of voles lie within two standard deviations. What is the upper end of this range, in g?",
+   "why": {
+    "correct": "The standard deviation is $\\sqrt{16} = 4$ g. $30 + 2 \\times 4 = 38$ g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      30,
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        {
+         "fn": "sqrt",
+         "args": [
+          16
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 62,
+      "why": "Take the square root of the variance first."
+     },
+     {
+      "value": 34,
+      "why": "That is one standard deviation above the mean."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-polygenic-variation-15",
+   "unit": "quantitative-traits",
+   "topic": "polygenic-variation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a fish, having or lacking a pelvic spine depends on many genes and on calcium in the water. A spine forms if enough influences add up. Two spineless parents have a few young with spines. How can that be?",
+   "options": [
+    "The trait is recessive, and both of the parents are carriers of it",
+    "The genes for spines mutated in the eggs of these two parents",
+    "The young with spines have a different father than the others",
+    "Some young got more plus alleles than either parent"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is a threshold trait: smooth underneath, two states on the surface.",
+    "options": [
+     "One gene would give a fixed ratio. Here many genes and the water count.",
+     "Reshuffling of alleles they already carry is enough.",
+     "Nothing is needed beyond the parents' own alleles.",
+     "Right: the young draw a new mix, and some end up above the limit."
+    ]
+   }
+  },
+  {
+   "id": "evo-polygenic-variation-16",
+   "unit": "quantitative-traits",
+   "topic": "polygenic-variation",
+   "type": "multi",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which of these belong to the environmental variance of seed mass in a field of poppies? Select all that apply.",
+   "options": [
+    "Patches of richer soil",
+    "Alleles that differ between plants",
+    "Recombination during meiosis",
+    "Dominance at one of the genes"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "All that makes plants of one and the same genotype differ is environmental variance.",
+    "options": [
+     "Right: some plants get more food.",
+     "That is the genetic part.",
+     "It makes genotypes differ, so it adds to the genetic part.",
+     "That is a part of the genetic variance."
+    ]
+   }
+  },
+  {
+   "id": "evo-polygenic-variation-17",
+   "unit": "quantitative-traits",
+   "topic": "polygenic-variation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A plus allele adds 2 g per copy to the mass of a crab. At what does the additive variance of this gene peak, in g², over all allele frequencies?",
+   "why": {
+    "correct": "$2p(1-p)$ is largest at $p = 0.5$, where it is 0.5. $0.5 \\times 2^2 = 2$ g²."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      0.5,
+      0.5,
+      4
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "At $p = 0.5$, $2p(1-p)$ is 0.5 and not 1."
+     }
+    ]
+   }
+  }
+ ]
+}
