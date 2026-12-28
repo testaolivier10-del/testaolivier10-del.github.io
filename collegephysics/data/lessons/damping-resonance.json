@@ -1,0 +1,71 @@
+{
+ "topic": "damping-resonance",
+ "hook": "In June 2000 a new footbridge opened in London. Within minutes it swayed sideways under the crowd, and it was closed two days later. The bridge was strong enough. The trouble was timing, and the cure was a set of shock absorbers.",
+ "prereq": [
+  {
+   "q": "A mass on a spring has twice the amplitude. How much more energy does it have?",
+   "options": [
+    "4 times as much",
+    "2 times as much",
+    "The same amount"
+   ],
+   "correct": 0,
+   "why": "The energy is ½kA².",
+   "review": "mass-spring"
+  },
+  {
+   "q": "Which force always takes mechanical energy away from a sliding block?",
+   "options": [
+    "Kinetic friction",
+    "Gravity",
+    "The normal force"
+   ],
+   "correct": 0,
+   "why": "Friction turns it into thermal energy.",
+   "review": "energy-friction"
+  }
+ ],
+ "figure": {
+  "figure": "resonance-floor",
+  "caption": "The floor answers strongly to a push near 6 Hz and weakly to others."
+ },
+ "chain": [
+  {
+   "cause": "Friction or drag acts on an oscillator",
+   "effect": "it loses the same share of its energy in each cycle"
+  },
+  {
+   "cause": "A repeating push arrives",
+   "effect": "the oscillator settles into the frequency of the push"
+  },
+  {
+   "cause": "The push matches the natural frequency",
+   "effect": "each push adds energy, and the amplitude grows"
+  },
+  {
+   "cause": "The losses in a cycle equal the energy put in",
+   "effect": "the amplitude stops growing. More damping means a lower peak"
+  }
+ ],
+ "ideas": [
+  "<b>Light damping:</b> the amplitude shrinks by the same factor in each cycle.",
+  "<b>Critical damping:</b> the fastest return without an overshoot. Door closers and car suspensions aim close to it.",
+  "<b>Resonance:</b> a large amplitude when the drive matches the natural frequency.",
+  "<b>Three cures:</b> change the drive, change mass or stiffness, or add damping."
+ ],
+ "misconception": {
+  "wrong": "Resonance needs a strong push.",
+  "right": "A gentle push will do if it comes at the right moment each time. The timing matters more than the strength."
+ },
+ "check": [
+  "cph-damping-resonance-1",
+  "cph-damping-resonance-2",
+  "cph-damping-resonance-4",
+  "cph-damping-resonance-6",
+  "cph-damping-resonance-8",
+  "cph-damping-resonance-10",
+  "cph-damping-resonance-13",
+  "cph-damping-resonance-16"
+ ],
+ "summary": "Damping drains the energy of an oscillator, so its amplitude shrinks. A repeating force can replace the loss. When it repeats at the natural frequency, the amplitude becomes large: that is resonance. Damping keeps the peak low, and so does shifting the natural frequency away from the drive."
+}

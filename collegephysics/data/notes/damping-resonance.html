@@ -1,0 +1,55 @@
+<p>Give a playground swing one push and it swings lower and lower until it stops. Give it a small push on every pass and it goes high. Two ideas are at work here: energy leaks out, and well timed pushes put it back.</p>
+
+<h2>Damping: the energy leaks out</h2>
+<p>Real oscillators lose mechanical energy to friction and drag. This loss is called <b>damping</b>. If the damping is light, the frequency hardly changes, but each swing is smaller than the one before. Often the amplitude shrinks by the <i>same factor</i> in each cycle. Then after $n$ cycles</p>
+<p>$$A_n = A_0 r^n$$</p>
+<p>where $r$ is the factor for one cycle. The energy goes with $A^2$, so it shrinks by $r^2$ in each cycle.</p>
+<div class="worked">
+<p><b>Worked problem: a tapped wine glass.</b> A glass rings at 440 Hz. In each cycle the amplitude of the rim falls to 0.995 of its value. What fraction of the amplitude is left after 1.0 s? What fraction of the energy?</p>
+<p><b>1. Count the cycles.</b> $n = (440\text{ Hz})(1.0\text{ s}) = 440$.</p>
+<p><b>2. Amplitude.</b> $0.995^{440} = 0.110$, or 11%.</p>
+<p><b>3. Energy.</b> $0.110^2 = 0.012$, or 1.2%.</p>
+<p><b>4. Make sense of it.</b> A loss of 0.5% sounds tiny. There are 440 of them in a second, so the ringing dies out fast.</p>
+</div>
+
+<h2>How much damping do you want?</h2>
+<p>That depends on the job. Pull three objects aside and let them go.</p>
+<figure id="fig-three" data-fig="damping-three-cases"><figcaption>The same oscillator with three amounts of damping. The critically damped one is back first and stays there.</figcaption></figure>
+<table class="compare">
+<thead><tr><th>Damping</th><th>What it does</th><th>Where you want it</th></tr></thead>
+<tbody>
+<tr><th>Underdamped</th><td>swings back and forth while it dies out</td><td>bells, swings, guitar strings</td></tr>
+<tr><th>Critically damped</th><td>returns fastest, with no overshoot</td><td>door closers, the needle of a scale</td></tr>
+<tr><th>Overdamped</th><td>creeps back slowly</td><td>slow closing lids and drawers</td></tr>
+</tbody>
+</table>
+<p>A car's shock absorbers sit a little on the light side of critical. If you push down on the bumper of a sound car, it comes up, passes its level once by a little, and stops. If it bobs three or four times, the shocks are worn out.</p>
+
+<h2>Driving: the energy comes back in</h2>
+<p>Every oscillator has a <b>natural frequency</b>, the one it picks when left alone. For a mass on a spring it is $\frac{1}{2\pi}\sqrt{\frac{k}{m}}$. Now let an outside force push it over and over at some other frequency. This is a <b>driven oscillation</b>. After a short time, the object moves at the frequency of the <i>drive</i>.</p>
+<p>How far it moves depends on the match between the two frequencies. If they agree, each push acts along the motion, so each push does positive work. Energy piles up and the amplitude grows. This is <b>resonance</b>. If they do not agree, some pushes help, others hinder, and little builds up.</p>
+<figure id="fig-floor" data-fig="resonance-floor"><figcaption>The same push at different frequencies. The peak marks the natural frequency, 6 Hz. Dampers flatten it.</figcaption></figure>
+<p>The amplitude does not grow without limit. A larger swing loses more energy in each cycle. The growth stops when the loss equals the gain. So light damping gives a tall narrow peak, and strong damping a low wide one.</p>
+
+<p>Below resonance, the object just follows the push. Far above it, the push reverses before the object can get going, so it hardly moves. Soft mounts use this. A microscope table on soft springs has a natural frequency near 1 or 2 Hz, and the 6 Hz shaking of a floor barely reaches it.</p>
+
+<h2>Resonance around you</h2>
+<ul>
+<li><b>Your body.</b> A seated person's trunk has a natural frequency of about 4 to 8 Hz for up and down shaking. Seats for truck drivers are built to pass on little motion in that range.</li>
+<li><b>Bridges and floors.</b> London's Millennium Bridge swayed sideways near 1 Hz when crowds walked on it in 2000. It reopened in 2002 with added dampers.</li>
+<li><b>Hearing.</b> Different places along a membrane in the inner ear respond to different frequencies.</li>
+</ul>
+<div class="worked">
+<p><b>Worked problem: a monitor on a bedside arm.</b> A 3.6 kg monitor on a flexible arm bobs at 4.0 Hz when tapped. An air pump nearby shakes the wall at 4.0 Hz, and the screen becomes unreadable. A technician adds a 2.0 kg plate to the monitor. What is its new natural frequency?</p>
+<p><b>1. Spring constant of the arm.</b> $k = m(2\pi f)^2 = (3.6\text{ kg})(25.1\text{ rad/s})^2 = 2270\text{ N/m}$.</p>
+<p><b>2. New frequency.</b> $f = \frac{1}{2\pi}\sqrt{\frac{2270\text{ N/m}}{5.6\text{ kg}}} = 3.2\text{ Hz}$. Scaling gives the same: $(4.0\text{ Hz})\sqrt{\frac{3.6}{5.6}}$.</p>
+<p><b>3. Is it enough?</b> With light damping the peak is narrow, so a shift of 20% helps a lot. If the damping were heavy, the peak would be wide, but then it would also be low.</p>
+</div>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Subtracting instead of multiplying.</b> Damping takes the same <i>factor</i> per cycle, not the same number of centimeters.</li>
+<li><b>Mixing amplitude and energy.</b> A drop to 0.8 in amplitude is a drop to 0.64 in energy.</li>
+<li><b>Saying that the object is driven "at its natural frequency" in every case.</b> It moves at the frequency of the drive.</li>
+<li><b>Treating resonance as harmful.</b> Musical instruments, clocks and radios depend on it.</li>
+</ul>
