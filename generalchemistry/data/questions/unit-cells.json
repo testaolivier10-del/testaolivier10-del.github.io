@@ -37,27 +37,27 @@
   },
   "unit-cells-s2": {
    "kind": "quantitative",
-   "title": "What metal is it?",
-   "text": "A metal used in the capacitors of phones has a body-centered cubic cell with an edge of 330.1 pm. Its density is 16.7 g/cm³.",
+   "title": "How are the atoms stacked?",
+   "text": "Rhodium cleans the exhaust of cars. You know its density and the edge of its cubic unit cell, but not the type of cell.",
    "source": "Handbook values",
    "table": {
-    "caption": "Data for the metal",
+    "caption": "Data for rhodium",
     "cols": [
      "Quantity",
      "Value"
     ],
     "rows": [
      [
-      "Unit cell",
-      "body-centered cubic"
-     ],
-     [
-      "Edge",
-      "330.1 pm"
+      "Edge of the cubic cell",
+      "380.3 pm"
      ],
      [
       "Density",
-      "16.7 g/cm³"
+      "12.4 g/cm³"
+     ],
+     [
+      "Molar mass",
+      "102.9 g/mol"
      ]
     ]
    }
@@ -345,7 +345,7 @@
    "q": "What is the volume of the unit cell, in units of 10<sup>−23</sup> cm³?",
    "stimulus": "unit-cells-s2",
    "why": {
-    "correct": "$330.1\\ \\text{pm} = 3.301 \\times 10^{-8}\\ \\text{cm}$. $(3.301 \\times 10^{-8})^3 = 3.597 \\times 10^{-23}\\ \\text{cm}^3$."
+    "correct": "$380.3\\ \\text{pm} = 3.803 \\times 10^{-8}\\ \\text{cm}$. $(3.803 \\times 10^{-8})^3 = 5.500 \\times 10^{-23}\\ \\text{cm}^3$."
    },
    "numeric": {
     "from": {
@@ -354,7 +354,7 @@
       {
        "fn": "pow",
        "args": [
-        3.301,
+        3.803,
         3
        ]
       },
@@ -362,20 +362,20 @@
      ]
     },
     "prob": false,
-    "tol": 0.05,
+    "tol": 0.08,
     "mistakes": [
      {
       "from": {
        "fn": "pow",
        "args": [
-        3.301,
+        3.803,
         3
        ]
       },
-      "why": "$(10^{-8})^3 = 10^{-24}$, so 35.97 × 10<sup>−24</sup> is 3.597 × 10<sup>−23</sup>."
+      "why": "$(10^{-8})^3 = 10^{-24}$, so 55.0 × 10<sup>−24</sup> is 5.50 × 10<sup>−23</sup>."
      },
      {
-      "value": 3.301,
+      "value": 3.803,
       "why": "Cube the edge to get a volume."
      }
     ]
@@ -389,55 +389,47 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "What is the molar mass of the metal, in g/mol?",
+   "q": "How many atoms does the unit cell hold? Calculate the number, then round it to a whole number.",
    "stimulus": "unit-cells-s2",
    "why": {
-    "correct": "Mass of a cell: $16.7 \\times 3.597 \\times 10^{-23} = 6.007 \\times 10^{-22}\\ \\text{g}$. It holds 2 atoms, so one atom has $3.003 \\times 10^{-22}\\ \\text{g}$. Times $6.022 \\times 10^{23}$: $181\\ \\text{g/mol}$."
+    "correct": "Mass of a cell: $12.4 \\times 5.500 \\times 10^{-23} = 6.820 \\times 10^{-22}\\ \\text{g}$. Mass of an atom: $\\frac{102.9}{6.022 \\times 10^{23}} = 1.709 \\times 10^{-22}\\ \\text{g}$. Ratio: 3.99, so 4 atoms."
    },
    "numeric": {
     "from": {
-     "fn": "div",
+     "fn": "round",
      "args": [
       {
-       "fn": "mul",
+       "fn": "div",
        "args": [
-        16.7,
         {
-         "fn": "pow",
+         "fn": "mul",
          "args": [
-          3.301e-08,
-          3
+          12.4,
+          {
+           "fn": "pow",
+           "args": [
+            3.803e-08,
+            3
+           ]
+          },
+          6.022e+23
          ]
         },
-        6.022e+23
+        102.9
        ]
-      },
-      2
+      }
      ]
     },
     "prob": false,
-    "unit": "g/mol",
-    "rel": 0.02,
-    "units": [
-     "g/mole"
-    ],
+    "tol": 0.05,
     "mistakes": [
      {
-      "from": {
-       "fn": "mul",
-       "args": [
-        16.7,
-        {
-         "fn": "pow",
-         "args": [
-          3.301e-08,
-          3
-         ]
-        },
-        6.022e+23
-       ]
-      },
-      "why": "That is for two moles of atoms. A body-centered cell has 2 atoms."
+      "value": 2,
+      "why": "Check the volume of the cell: cube the edge in centimeters."
+     },
+     {
+      "value": 14,
+      "why": "That counts every atom drawn in a face-centered cell. Work from the mass."
      }
     ]
    }
@@ -450,22 +442,22 @@
    "practice": "5",
    "level": "apply",
    "diff": 2,
-   "q": "Which metal is it?",
+   "q": "What follows from this number about the crystal?",
    "stimulus": "unit-cells-s2",
    "options": [
-    "Tantalum, Ta",
-    "Tungsten, W",
-    "Hafnium, Hf",
-    "Iridium, Ir"
+    "It is face-centered cubic, and each atom touches 12 others",
+    "It is body-centered cubic, and each atom touches 8 others",
+    "It is simple cubic, and each atom touches 6 other atoms",
+    "It cannot be told, because the radius of the atom is missing"
    ],
    "correct": 0,
    "why": {
-    "correct": "181 g/mol fits tantalum within the error of the data.",
+    "correct": "1, 2 or 4 atoms: simple, body-centered or face-centered.",
     "options": [
-     "Right: 180.95 g/mol.",
-     "183.84 g/mol, and its density is 19.3 g/cm³.",
-     "178.49 g/mol. Its crystal is not cubic.",
-     "192.2 g/mol, with a face-centered cell."
+     "Right: four atoms in a cubic cell fit this type.",
+     "That cell holds 2 atoms, and the density would be half as large.",
+     "That cell holds 1 atom.",
+     "The number of atoms in the cell is enough to tell the three types apart."
     ]
    }
   },
