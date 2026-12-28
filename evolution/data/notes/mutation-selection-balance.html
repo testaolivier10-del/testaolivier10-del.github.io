@@ -1,0 +1,59 @@
+<p>About 4 of 5 children with achondroplasia, a dominant form of short stature, have two parents of average height. The allele was not there before. It arose in one gamete. If alleles that reduce the number of children keep arising like this, how common should they be? The answer is a tug of war between two weak forces, and it can be worked out on one line.</p>
+
+<h2>Gain equals loss</h2>
+<p>Let mutation turn working copies into harmful ones at a rate $\mu$ per gamete. For a rare allele, that adds about $\mu$ to its frequency each generation. Selection takes some away. The more copies there are, the more it removes. At some frequency the two match. That is <b>mutation-selection balance</b>.</p>
+<figure id="fig-lines" data-fig="mutation-selection-balance-lines"><figcaption>Computed for a mutation rate of 1 per million. Strong selection against heterozygotes gives a steep line and a low balance.</figcaption></figure>
+
+<h2>Two formulas, depending on the heterozygote</h2>
+<p><b>If heterozygotes are affected</b> ($h$ above 0), nearly all copies of the rare allele are in them, and a share $hs$ is lost each generation. Set gain equal to loss: $\mu = hsq$. So</p>
+<p>$$q = \frac{\mu}{hs}$$</p>
+<p><b>If the allele is fully recessive</b>, only homozygotes lose, and they are $q^2$ of the population. $\mu = sq^2$. So</p>
+<p>$$q = \sqrt{\frac{\mu}{s}}$$</p>
+<div class="worked">
+<p><b>Worked problem: the same mutation rate, two kinds of allele.</b> In a large deer population, $\mu = 4 \times 10^{-6}$. Allele <i>d</i> is lethal and fully recessive. Allele <i>g</i> is lethal in homozygotes and costs heterozygotes 4%. Compare their balances.</p>
+<p><b>1.</b> <i>d</i>: $q = \sqrt{4 \times 10^{-6}} = 0.002$, or 1 in 500.</p>
+<p><b>2.</b> <i>g</i>: $q = \frac{4 \times 10^{-6}}{0.04} = 0.0001$, or 1 in 10,000.</p>
+<p><b>3. Is the second formula fair to use?</b> Loss through heterozygotes is $hs = 0.04$. Through homozygotes it is $sq = 0.0001$. Yes, the second can be ignored.</p>
+<p><b>4. Read it.</b> A cost of 4% in heterozygotes makes the allele 20 times rarer.</p>
+</div>
+<table class="compare">
+<thead><tr><th></th><th>Heterozygotes affected</th><th>Fully recessive</th></tr></thead>
+<tbody>
+<tr><th>Balance</th><td>$\frac{\mu}{hs}$</td><td>$\sqrt{\mu / s}$</td></tr>
+<tr><th>If $\mu$ doubles</th><td>Frequency doubles</td><td>Rises 1.41 times</td></tr>
+<tr><th>Affected at birth</th><td>About $2q$ carry it</td><td>$q^2 = \frac{\mu}{s}$</td></tr>
+<tr><th>Time to reach balance</th><td>Tens to hundreds of generations</td><td>Often thousands</td></tr>
+</tbody>
+</table>
+
+<h2>Using the balance to find a mutation rate</h2>
+<p>Before genomes could be sequenced, this was one of the few ways to estimate human mutation rates. J. B. S. Haldane did it for hemophilia in 1935.</p>
+<div class="worked">
+<p><b>Worked problem: Haldane's argument for the X.</b> Suppose 1 male in 12,000 has a recessive X-linked condition and, without treatment, has no children. What is the mutation rate?</p>
+<p><b>1. Allele frequency.</b> A male has one X, so $q = \frac{1}{12000} = 8.3 \times 10^{-5}$.</p>
+<p><b>2. Loss.</b> Males hold one third of all X chromosomes. The copies in males are lost each generation: $\frac{q}{3}$.</p>
+<p><b>3. Gain equals loss:</b> $\mu = \frac{q}{3} = 2.8 \times 10^{-5}$ per gamete.</p>
+<p><b>4. A bonus.</b> A third of the copies are lost and replaced each generation. So about one affected male in three has a new mutation, and his mother is not a carrier.</p>
+</div>
+<p>For a dominant allele the reasoning is even shorter. At balance, the share of cases that are new equals $s$. If 80% of people with achondroplasia have a new mutation, $s$ is about 0.8. Remember what that number is. It counts children, on average, under past conditions. Partners, medical care and social barriers all shape it. It does not measure health or worth.</p>
+
+<h2>When an allele is too common</h2>
+<p>The formulas give a baseline. Suppose a recessive lethal condition affects 1 newborn in 3,600, and the gene mutates at $2 \times 10^{-6}$. Balance predicts $\frac{\mu}{s}$, or 1 in 500,000. The gap is over a hundredfold. Something else has been at work:</p>
+<ul>
+<li>a few founders who happened to carry the allele,</li>
+<li>other chance changes in a small population,</li>
+<li>an advantage to people with one copy, now or in the past.</li>
+</ul>
+<p>The gap alone does not say which. And small effects are enough: a gain of about 1.7% in heterozygotes would hold a lethal recessive at $q = \frac{1}{60}$.</p>
+
+<h2>The price a population pays</h2>
+<p>Harmful alleles at balance lower mean fitness. This is the <b>mutation load</b>. For one fully recessive gene the loss is $sq^2 = \mu$. Look closely: $s$ has dropped out. A mildly harmful allele does as much total damage as a lethal one, because it becomes more common before it balances. For alleles that show in heterozygotes, the loss is about $2\mu$ per gene.</p>
+<p>Each gene adds very little. A genome has thousands of genes, so the total may matter. How large the load is in people, and whether it is changing, is debated. The answer depends on how many new mutations are harmful and on how their effects combine.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using the square root when heterozygotes are affected.</b> Even 1% in heterozygotes usually makes $\frac{\mu}{hs}$ the right formula.</li>
+<li><b>Mixing up $q$ and</b> $q^2$. For a recessive condition, $\frac{\mu}{s}$ is the share of affected newborns.</li>
+<li><b>Assuming balance.</b> Small or recently changed populations may be far from it.</li>
+<li><b>Expecting fast change.</b> If selection stops, a recessive allele rises by about $\mu$ per generation. That is too slow to notice in a lifetime.</li>
+</ul>

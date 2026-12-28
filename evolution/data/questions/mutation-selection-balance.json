@@ -1,0 +1,666 @@
+{
+ "stimuli": {
+  "mutation-selection-balance-s1": {
+   "kind": "quantitative",
+   "title": "Three harmful alleles",
+   "text": "In a very large, randomly mating population, three genes each mutate to a harmful allele at a rate of $\\mu = 1 \\times 10^{-6}$ per gamete. For a fully recessive allele, $q = \\sqrt{\\mu / s}$. If heterozygotes are affected, $q = \\frac{\\mu}{hs}$.",
+   "invented": true,
+   "table": {
+    "caption": "Three alleles with the same mutation rate (invented data for practice)",
+    "cols": [
+     "Allele",
+     "s",
+     "h"
+    ],
+    "rows": [
+     [
+      "1",
+      "1.0",
+      "0"
+     ],
+     [
+      "2",
+      "1.0",
+      "0.05"
+     ],
+     [
+      "3",
+      "0.2",
+      "0.5"
+     ]
+    ]
+   }
+  },
+  "mutation-selection-balance-s2": {
+   "kind": "quantitative",
+   "title": "Achondroplasia",
+   "text": "Achondroplasia is a dominant form of short stature. A 2020 analysis put it at 4.73 per 100,000 births. About 80% of people with it are born to two parents of average height, so the change in the gene is new. Treat the numbers as a population at balance.",
+   "source": "Reviewed in StatPearls, \"Achondroplasia\" (NCBI Bookshelf)",
+   "table": {
+    "caption": "Figures used here",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Births with achondroplasia",
+      "4.73 per 100,000"
+     ],
+     [
+      "Share due to a new mutation",
+      "0.80"
+     ]
+    ]
+   }
+  },
+  "mutation-selection-balance-s3": {
+   "kind": "quantitative",
+   "title": "Too common to be explained?",
+   "text": "In an island population, 1 child in 3,600 is born with a recessive condition that used to be fatal in childhood. The mutation rate of the gene has been measured in families.",
+   "invented": true,
+   "table": {
+    "caption": "A recessive condition on an island (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Affected newborns",
+      "1 in 3,600"
+     ],
+     [
+      "Measured mutation rate",
+      "2 × 10<sup>−6</sup> per gamete"
+     ],
+     [
+      "Selection coefficient in the past",
+      "1"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-mutation-selection-balance-1",
+   "unit": "selection-models",
+   "topic": "mutation-selection-balance",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is balanced at mutation-selection balance?",
+   "options": [
+    "Harmful and helpful mutations, in equal numbers",
+    "The fitness of heterozygotes and of homozygotes",
+    "New copies from mutation and copies lost to selection",
+    "The two alleles, with a frequency of one half each"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Think of a slowly dripping tap over a leaky bucket. The level stops where drip and leak match.",
+    "options": [
+     "Harmful ones are far more common. The balance is about one harmful allele.",
+     "They usually differ.",
+     "Right: inflow equals outflow, so the frequency stays steady.",
+     "Harmful alleles usually settle at very low frequencies."
+    ]
+   }
+  },
+  {
+   "id": "evo-mutation-selection-balance-2",
+   "unit": "selection-models",
+   "topic": "mutation-selection-balance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "At balance, what is the frequency of allele 1?",
+   "stimulus": "mutation-selection-balance-s1",
+   "why": {
+    "correct": "$\\sqrt{\\frac{10^{-6}}{1}} = 0.001$, or 1 in 1,000."
+   },
+   "numeric": {
+    "from": {
+     "fn": "balanceRecessive",
+     "args": [
+      1e-06,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 2e-05,
+    "mistakes": [
+     {
+      "value": 1e-06,
+      "why": "Take the square root. This allele is seen by selection only in homozygotes, at $q^2$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-mutation-selection-balance-3",
+   "unit": "selection-models",
+   "topic": "mutation-selection-balance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "And of allele 2? You may type it as 2e-5.",
+   "stimulus": "mutation-selection-balance-s1",
+   "why": {
+    "correct": "$\\frac{10^{-6}}{0.05 \\times 1.0} = 2 \\times 10^{-5}$, or 1 in 50,000."
+   },
+   "numeric": {
+    "from": {
+     "fn": "balanceDominant",
+     "args": [
+      1e-06,
+      0.05
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "balanceRecessive",
+       "args": [
+        1e-06,
+        1
+       ]
+      },
+      "why": "That formula ignores heterozygotes. Here they lose 5%, and nearly all copies are in them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-mutation-selection-balance-4",
+   "unit": "selection-models",
+   "topic": "mutation-selection-balance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many times as common is allele 1 as allele 2?",
+   "stimulus": "mutation-selection-balance-s1",
+   "why": {
+    "correct": "$\\frac{0.001}{0.00002} = 50$. Both kill homozygotes. A cost of 5% in heterozygotes makes the second one 50 times rarer."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.001,
+      2e-05
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That is $\\frac{1}{h}$. Compare the two frequencies themselves."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-mutation-selection-balance-5",
+   "unit": "selection-models",
+   "topic": "mutation-selection-balance",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A change in the environment doubles the mutation rate of all three genes. What happens at the new balance?",
+   "stimulus": "mutation-selection-balance-s1",
+   "options": [
+    "Allele 1 rises 1.4 times, and alleles 2 and 3 double",
+    "The three alleles double, since each depends on $\\mu$",
+    "The three alleles stay as they are, since selection holds them",
+    "Allele 1 rises four times, and alleles 2 and 3 double"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "For alleles that show in heterozygotes, the frequency responds in direct proportion to the mutation rate.",
+    "options": [
+     "Right: the square root of 2 is 1.41, while the other two are in proportion to $\\mu$.",
+     "Allele 1 depends on the square root of $\\mu$.",
+     "Selection removes a share. With more inflow, the level rises until the losses match.",
+     "That squares the change. The formula has a square root."
+    ]
+   }
+  },
+  {
+   "id": "evo-mutation-selection-balance-6",
+   "unit": "selection-models",
+   "topic": "mutation-selection-balance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What fraction of all births has achondroplasia from a new mutation? You may type it as 1.2e-5.",
+   "stimulus": "mutation-selection-balance-s2",
+   "why": {
+    "correct": "$4.73 \\times 10^{-5} \\times 0.80 = 3.8 \\times 10^{-5}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      4.73e-05,
+      0.8
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "value": 4.73e-05,
+      "why": "That includes children who inherited the allele."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-mutation-selection-balance-7",
+   "unit": "selection-models",
+   "topic": "mutation-selection-balance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "Each child comes from two gametes. What is the mutation rate per gamete?",
+   "stimulus": "mutation-selection-balance-s2",
+   "why": {
+    "correct": "$\\frac{3.78 \\times 10^{-5}}{2} = 1.9 \\times 10^{-5}$. That is very high for a change at a single base."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        4.73e-05,
+        0.8
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        4.73e-05,
+        0.8
+       ]
+      },
+      "why": "That is per birth. Either gamete can carry the new change, so divide by 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-mutation-selection-balance-8",
+   "unit": "selection-models",
+   "topic": "mutation-selection-balance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At balance, the share of cases that are new equals $s$ for a dominant allele. By this reading, how many children do people with achondroplasia have, relative to others?",
+   "stimulus": "mutation-selection-balance-s2",
+   "why": {
+    "correct": "$s = 0.80$, so the relative fitness is $1 - 0.80 = 0.20$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1,
+      0.8
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0.8,
+      "why": "That is $s$. Fitness is $1 - s$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-mutation-selection-balance-9",
+   "unit": "selection-models",
+   "topic": "mutation-selection-balance",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What does a relative fitness of 0.20 mean in this setting?",
+   "stimulus": "mutation-selection-balance-s2",
+   "options": [
+    "It shows that the health of most people with achondroplasia is poor",
+    "It is an average number of children, shaped by society as well",
+    "It is fixed by the gene and will be the same in the future",
+    "It measures how much value the population puts on people"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Fitness in genetics is a narrow technical word. Keep it apart from health and from worth.",
+    "options": [
+     "Fitness here counts children. It says nothing direct about health.",
+     "Right: partners, medical care and social barriers all enter, and they change over time.",
+     "If circumstances change, so does the number.",
+     "Fitness is a count of offspring. It is not a measure of worth."
+    ]
+   }
+  },
+  {
+   "id": "evo-mutation-selection-balance-10",
+   "unit": "selection-models",
+   "topic": "mutation-selection-balance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the frequency of the allele, assuming Hardy-Weinberg proportions?",
+   "stimulus": "mutation-selection-balance-s3",
+   "why": {
+    "correct": "$\\sqrt{\\frac{1}{3600}} = \\frac{1}{60} = 0.0167$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "hwQ",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1,
+        3600
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.0003,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        3600
+       ]
+      },
+      "why": "That is $q^2$. Take the square root."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-mutation-selection-balance-11",
+   "unit": "selection-models",
+   "topic": "mutation-selection-balance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "What share of newborns would be affected if mutation and selection alone set the frequency? You may type it as 3e-7.",
+   "stimulus": "mutation-selection-balance-s3",
+   "why": {
+    "correct": "At balance, $q^2 = \\frac{\\mu}{s} = 2 \\times 10^{-6}$, or 1 in 500,000. The real share is about 140 times as high."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      2e-06,
+      1
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "balanceRecessive",
+       "args": [
+        2e-06,
+        1
+       ]
+      },
+      "why": "That is $q$, the allele frequency. Affected newborns are $q^2$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-mutation-selection-balance-12",
+   "unit": "selection-models",
+   "topic": "mutation-selection-balance",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which of these could explain why the allele is so common? Select all that apply.",
+   "stimulus": "mutation-selection-balance-s3",
+   "options": [
+    "Selection against the allele is stronger than was thought",
+    "A few founders of the island happened to carry it",
+    "Affected children were counted more carefully than elsewhere",
+    "People with one copy had more surviving children in the past"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "The formula is a baseline. A large gap tells you to look for another cause, and not which one.",
+    "options": [
+     "It is already 1, the maximum.",
+     "Right: chance in a small founding group can raise an allele far above balance.",
+     "Careful counting does not raise the number 140 times.",
+     "Right: even a gain of under 2% would hold it at this level."
+    ]
+   }
+  },
+  {
+   "id": "evo-mutation-selection-balance-13",
+   "unit": "selection-models",
+   "topic": "mutation-selection-balance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For a recessive allele on the X that prevents males from having children, a third of all copies are in males, and those are lost each generation. So $\\mu = \\frac{q}{3}$ at balance. If 1 male in 9,000 is affected, what is $\\mu$? You may type it as 1e-6.",
+   "why": {
+    "correct": "A male has one X, so $q = \\frac{1}{9000} = 1.11 \\times 10^{-4}$. $\\mu = \\frac{q}{3} = 3.7 \\times 10^{-5}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1,
+        9000
+       ]
+      },
+      3
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        9000
+       ]
+      },
+      "why": "That is $q$. A third of the copies are lost and have to be replaced."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sqrt",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            1,
+            9000
+           ]
+          }
+         ]
+        },
+        3
+       ]
+      },
+      "why": "Males show the allele with one copy, so no square root is needed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-mutation-selection-balance-14",
+   "unit": "selection-models",
+   "topic": "mutation-selection-balance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose that the average newborn of a species carries 0.5 new harmful mutations, all with some effect in heterozygotes, and that their effects multiply. Theory puts the mean fitness at balance near $e^{-U}$, where $U$ is that number. What is it?",
+   "why": {
+    "correct": "$e^{-0.5} = 0.61$, compared with 1 for a genome with no harmful mutations."
+   },
+   "numeric": {
+    "from": {
+     "fn": "exp",
+     "args": [
+      -0.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.008,
+    "mistakes": [
+     {
+      "value": 0.5,
+      "why": "Use the exponential: $e^{-0.5}$, not $1 - 0.5$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-mutation-selection-balance-15",
+   "unit": "selection-models",
+   "topic": "mutation-selection-balance",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A treatment now lets people with a once fatal recessive condition have as many children as others. What happens to the allele frequency?",
+   "options": [
+    "It doubles within two or three generations",
+    "It falls, since fewer people are ill",
+    "It jumps to a new balance at once",
+    "It creeps up very slowly through new mutations"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "For a recessive allele, worry about a rapid rise after treatment is misplaced.",
+    "options": [
+     "The inflow is one mutation in a hundred thousand gametes or fewer.",
+     "Treatment does not remove copies.",
+     "Balances of this kind take a very long time to reach.",
+     "Right: with no selection, the gain per generation is about $\\mu$."
+    ]
+   }
+  },
+  {
+   "id": "evo-mutation-selection-balance-16",
+   "unit": "selection-models",
+   "topic": "mutation-selection-balance",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the strength of selection matter so little for the total harm done by recessive lethal and mildly harmful recessive alleles?",
+   "options": [
+    "A milder allele becomes more common before it balances",
+    "A milder allele mutates back to the working form sooner",
+    "A lethal allele is found in a larger number of people",
+    "Selection stops acting once the balance has been reached"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Each new harmful copy has to be removed in the end, whether by one hard blow or many small ones. J. B. S. Haldane pointed this out in 1937.",
+    "options": [
+     "Right: at balance $s q^2 = \\mu$, so the loss of mean fitness is $\\mu$ whatever $s$ is.",
+     "Back mutation is not what sets this balance.",
+     "It is found in fewer.",
+     "It acts in each generation, and mutation makes up for it."
+    ]
+   }
+  },
+  {
+   "id": "evo-mutation-selection-balance-17",
+   "unit": "selection-models",
+   "topic": "mutation-selection-balance",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A harmful allele in a large carp population holds steady at $2 \\times 10^{-4}$. The gene mutates at $4 \\times 10^{-6}$ per gamete. If the allele is at balance and shows in heterozygotes, what is $hs$, the cost to a heterozygote?",
+   "why": {
+    "correct": "$q = \\frac{\\mu}{hs}$, so $hs = \\frac{\\mu}{q} = \\frac{4 \\times 10^{-6}}{2 \\times 10^{-4}} = 0.02$. A cost of 2% is enough."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      4e-06,
+      0.0002
+     ]
+    },
+    "prob": false,
+    "tol": 0.0006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        4e-06,
+        {
+         "fn": "pow",
+         "args": [
+          0.0002,
+          2
+         ]
+        }
+       ]
+      },
+      "why": "That squares $q$, as for a fully recessive allele. Here the loss is through heterozygotes."
+     }
+    ]
+   }
+  }
+ ]
+}

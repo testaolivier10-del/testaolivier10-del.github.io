@@ -1,0 +1,71 @@
+{
+ "topic": "mutation-selection-balance",
+ "hook": "Selection has had hundreds of millions of years to remove harmful alleles. Every one of us still carries many. The reason is simple. They keep arriving, one mutation at a time, and selection can only bail as fast as the boat fills.",
+ "prereq": [
+  {
+   "q": "A mutation rate of $10^{-6}$ per gamete means that",
+   "options": [
+    "one gamete in a million carries a new copy",
+    "one person in a million has the allele",
+    "the allele is at $10^{-6}$"
+   ],
+   "correct": 0,
+   "why": "A rate counts new copies. A frequency counts all copies.",
+   "review": "mutation-rates"
+  },
+  {
+   "q": "For a rare allele with an effect in heterozygotes, the share of copies removed per generation is about",
+   "options": [
+    "$hs$",
+    "$q^2$",
+    "$1 - s$"
+   ],
+   "correct": 0,
+   "why": "Nearly all copies are in heterozygotes, and each loses $hs$.",
+   "review": "selection-dominance"
+  }
+ ],
+ "figure": {
+  "figure": "mutation-selection-balance-lines",
+  "caption": "The blue line is the inflow. The other lines are the losses. Each crossing is a balance."
+ },
+ "chain": [
+  {
+   "cause": "Mutation adds harmful copies at a steady rate",
+   "effect": "their frequency rises"
+  },
+  {
+   "cause": "The more copies there are, the more selection removes",
+   "effect": "the loss grows with the frequency"
+  },
+  {
+   "cause": "Loss catches up with gain",
+   "effect": "the frequency stops changing"
+  },
+  {
+   "cause": "The allele hides in heterozygotes",
+   "effect": "selection is weak, and the balance sits higher"
+  }
+ ],
+ "ideas": [
+  "If heterozygotes are affected: $q = \\frac{\\mu}{hs}$.",
+  "If fully recessive: $q = \\sqrt{\\mu / s}$, so affected newborns are $q^2 = \\frac{\\mu}{s}$.",
+  "For a dominant allele at balance, the share of new cases is $s$.",
+  "A harmful allele far above its balance needs another explanation."
+ ],
+ "misconception": {
+  "wrong": "Given enough time, selection removes all harmful alleles.",
+  "right": "Mutation replaces them. Selection sets how common they are, not whether they exist."
+ },
+ "check": [
+  "evo-mutation-selection-balance-1",
+  "evo-mutation-selection-balance-2",
+  "evo-mutation-selection-balance-3",
+  "evo-mutation-selection-balance-5",
+  "evo-mutation-selection-balance-6",
+  "evo-mutation-selection-balance-7",
+  "evo-mutation-selection-balance-11",
+  "evo-mutation-selection-balance-15"
+ ],
+ "summary": "Harmful alleles persist because mutation keeps adding them. The balance is at μ/(hs) when heterozygotes are affected and at the square root of μ/s when they are not. The formulas estimate mutation rates and flag alleles that are too common, which points to founders, chance or an advantage in heterozygotes. Together, such alleles lower mean fitness a little: the mutation load."
+}
