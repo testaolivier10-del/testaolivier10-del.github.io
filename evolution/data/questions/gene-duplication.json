@@ -1,0 +1,638 @@
+{
+ "stimuli": {
+  "gene-duplication-s1": {
+   "kind": "quantitative",
+   "title": "Starch and dogs",
+   "text": "The gene AMY2B makes amylase, which breaks down starch. Researchers counted its copies per animal in wolves and in dogs from regions with and without a long history of farming.",
+   "source": "Arendt and colleagues 2016, Heredity",
+   "table": {
+    "caption": "AMY2B copies per animal",
+    "cols": [
+     "Group",
+     "Animals",
+     "Median copies",
+     "Range"
+    ],
+    "rows": [
+     [
+      "Wolves",
+      "51",
+      "2",
+      "1 to 3"
+     ],
+     [
+      "Dogs, farming regions",
+      "311",
+      "11",
+      "2 to 22"
+     ],
+     [
+      "Dogs, regions without farming",
+      "81",
+      "3",
+      "1 to 16"
+     ]
+    ]
+   }
+  },
+  "gene-duplication-s2": {
+   "kind": "quantitative",
+   "title": "Two genes in three animals",
+   "text": "The genes <i>red</i> and <i>blue</i> are similar. A toad, a gecko and a hedgehog each have both. The table gives the percentage of amino acids that differ.",
+   "invented": true,
+   "table": {
+    "caption": "Differences between proteins (invented data for practice)",
+    "cols": [
+     "Comparison",
+     "Amino acids that differ"
+    ],
+    "rows": [
+     [
+      "<i>red</i>, gecko and hedgehog",
+      "21%"
+     ],
+     [
+      "<i>blue</i>, gecko and hedgehog",
+      "19%"
+     ],
+     [
+      "<i>red</i>, toad and hedgehog",
+      "25%"
+     ],
+     [
+      "<i>red</i> and <i>blue</i>, both in the hedgehog",
+      "46%"
+     ],
+     [
+      "<i>red</i> in the toad and <i>blue</i> in the gecko",
+      "47%"
+     ]
+    ]
+   }
+  },
+  "gene-duplication-s3": {
+   "kind": "quantitative",
+   "title": "Where three genes are switched on",
+   "text": "A gene <i>P</i> in an ancestral fish was used in the eye, the gill and the fin. In a descendant, <i>P</i> was duplicated. The table shows where each gene is used today in three descendant species.",
+   "invented": true,
+   "table": {
+    "caption": "Use of the two copies (invented data for practice)",
+    "cols": [
+     "Species",
+     "Copy 1 used in",
+     "Copy 2 used in"
+    ],
+    "rows": [
+     [
+      "Species 1",
+      "eye",
+      "gill, fin"
+     ],
+     [
+      "Species 2",
+      "eye, gill, fin",
+      "not used, has a stop near its start"
+     ],
+     [
+      "Species 3",
+      "eye, gill, fin",
+      "electric organ, not used in eye, gill or fin"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-gene-duplication-1",
+   "unit": "genetic-variation",
+   "topic": "gene-duplication",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes two genes paralogs?",
+   "options": [
+    "They sit next to each other on one chromosome",
+    "They have the same function in two different species",
+    "They split when one species became two",
+    "They split when one gene was duplicated"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ask what event separated the two genes: a duplication or a split between species.",
+    "options": [
+     "Many paralogs do, but position is not the test.",
+     "Function is not the test, and paralogs can have different ones.",
+     "That makes them orthologs.",
+     "Right: a duplication is the last event that separated them."
+    ]
+   }
+  },
+  {
+   "id": "evo-gene-duplication-2",
+   "unit": "genetic-variation",
+   "topic": "gene-duplication",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as many copies does the median dog from a farming region have as the median wolf?",
+   "stimulus": "gene-duplication-s1",
+   "why": {
+    "correct": "$\\frac{11}{2} = 5.5$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      11,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        11,
+        2
+       ]
+      },
+      "why": "That is the difference in copies. The question asks for the ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-gene-duplication-3",
+   "unit": "genetic-variation",
+   "topic": "gene-duplication",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A wolf has 2 copies per animal. What does that say about its chromosomes?",
+   "stimulus": "gene-duplication-s1",
+   "options": [
+    "Each chromosome 6 has two copies side by side",
+    "Each copy of the chromosome has one gene",
+    "One chromosome has both copies and the other has no copy",
+    "The gene has been lost from most of the wolf genome"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Copies per animal count both chromosomes. Two is where duplication starts.",
+    "options": [
+     "That would give 4 copies per animal.",
+     "Right: one from each parent gives 2 per animal.",
+     "Possible in one animal, but not the usual state in 49 of 51 wolves.",
+     "Two per animal is the usual number for a gene that has not been duplicated."
+    ]
+   }
+  },
+  {
+   "id": "evo-gene-duplication-4",
+   "unit": "genetic-variation",
+   "topic": "gene-duplication",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which reading of the table is best supported?",
+   "stimulus": "gene-duplication-s1",
+   "options": [
+    "Eating starch made the gene copy itself in each dog",
+    "Duplications arise more often in dogs than in wolves",
+    "Dogs with more copies left more young where starch was common",
+    "Dogs from regions without farming have lost most of their copies"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The pattern fits the idea well. Direct tests look for other marks of selection near the gene.",
+    "options": [
+     "Diet does not direct mutations. Copy number is inherited.",
+     "The table shows how common the extra copies are now, not how often they arise.",
+     "Right: this fits selection on inherited differences in copy number, though other causes must be tested.",
+     "Their median, 3, is close to that of wolves. Few gained many."
+    ]
+   }
+  },
+  {
+   "id": "evo-gene-duplication-5",
+   "unit": "genetic-variation",
+   "topic": "gene-duplication",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which finding would add the most support for the idea that extra copies help dogs digest starch?",
+   "stimulus": "gene-duplication-s1",
+   "options": [
+    "Dogs with more copies have more amylase activity in the blood",
+    "Dogs with more copies tend to come from larger litters in kennels",
+    "Wolves and dogs have the same number of chromosomes",
+    "Other genes in dogs also differ in copy number"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Studies did find such a link: activity rises with the number of copies.",
+    "options": [
+     "Right: it links copy number to the trait on which selection would act.",
+     "Litter size in kennels depends on many things that have nothing to do with starch.",
+     "That holds whether or not the idea is right.",
+     "That does not test this gene."
+    ]
+   }
+  },
+  {
+   "id": "evo-gene-duplication-6",
+   "unit": "genetic-variation",
+   "topic": "gene-duplication",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "When did the duplication that made <i>red</i> and <i>blue</i> happen?",
+   "stimulus": "gene-duplication-s2",
+   "options": [
+    "Before the three animals had split from one another",
+    "In the hedgehog, after its line split from that of the gecko",
+    "Three times, once in each of the three animals",
+    "After the toad split off, but before the gecko and hedgehog did"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The deepest split in the family of genes is the duplication. The splits between species come later.",
+    "options": [
+     "Right: <i>red</i> and <i>blue</i> in one animal differ more than <i>red</i> does between any two of the animals.",
+     "Then hedgehog <i>red</i> would be closer to hedgehog <i>blue</i> than to gecko <i>red</i>.",
+     "Then the two genes within each animal would be the most similar pair.",
+     "Then the toad would not have a separate <i>red</i> and <i>blue</i> that match the others."
+    ]
+   }
+  },
+  {
+   "id": "evo-gene-duplication-7",
+   "unit": "genetic-variation",
+   "topic": "gene-duplication",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "<i>red</i> in the toad and <i>blue</i> in the gecko are",
+   "stimulus": "gene-duplication-s2",
+   "options": [
+    "orthologs, because they are in different species",
+    "paralogs, because a duplication separated them",
+    "the same gene, because the animals are related",
+    "unrelated genes that became similar by chance"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Paralogs can sit in two different species. The event that separated them is what counts.",
+    "options": [
+     "Being in different species is not enough. Their last common ancestor is a duplication.",
+     "Right: go back in time from both, and they meet at the duplication.",
+     "They differ at 47% of amino acids and come from two gene lines.",
+     "More than half of the amino acids match. That points to common descent."
+    ]
+   }
+  },
+  {
+   "id": "evo-gene-duplication-8",
+   "unit": "genetic-variation",
+   "topic": "gene-duplication",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose that these proteins change at a steady rate, and that the gecko and hedgehog lines split 320 million years ago. Use the average of the two gecko and hedgehog values and the 46% within the hedgehog to estimate the age of the duplication, in millions of years.",
+   "stimulus": "gene-duplication-s2",
+   "why": {
+    "correct": "The average is $\\frac{21 + 19}{2} = 20$%. Then $\\frac{46}{20} \\times 320 = 736$ million years. The true age is likely to be greater, because old differences include sites that changed more than once."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        46,
+        320
+       ]
+      },
+      20
+     ]
+    },
+    "prob": false,
+    "unit": "million years",
+    "askUnit": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          20,
+          320
+         ]
+        },
+        46
+       ]
+      },
+      "why": "That is younger than the split between the animals. The larger difference needs the longer time."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-gene-duplication-9",
+   "unit": "genetic-variation",
+   "topic": "gene-duplication",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which fate does species 1 show?",
+   "stimulus": "gene-duplication-s3",
+   "options": [
+    "Neofunctionalization, since the two copies now differ",
+    "Loss of one copy, since each has fewer uses than before",
+    "Subfunctionalization, since the old uses are divided",
+    "No change, since the fish still uses the gene in three places"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Now both copies are needed. Losing either one would harm the fish.",
+    "options": [
+     "No copy has a job that the ancestor lacked.",
+     "Both copies still work.",
+     "Right: eye on one side, gill and fin on the other.",
+     "The fish as a whole looks the same, but each copy has lost some uses."
+    ]
+   }
+  },
+  {
+   "id": "evo-gene-duplication-10",
+   "unit": "genetic-variation",
+   "topic": "gene-duplication",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is copy 2 in species 2?",
+   "stimulus": "gene-duplication-s3",
+   "options": [
+    "A pseudogene",
+    "An ortholog of copy 1",
+    "A gene with a new function",
+    "The gene from which copy 1 was made"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is the most common fate. While one copy does the job, mutations that break the other do little harm.",
+    "options": [
+     "Right: an early stop means that no working protein is made.",
+     "The copies came from a duplication, so they are paralogs.",
+     "It is not used anywhere.",
+     "Duplication gives two copies. Neither is the parent of the other in a useful sense."
+    ]
+   }
+  },
+  {
+   "id": "evo-gene-duplication-11",
+   "unit": "genetic-variation",
+   "topic": "gene-duplication",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In species 1, a mutation deletes copy 1. In species 2, a mutation deletes copy 2. What is the most likely result?",
+   "stimulus": "gene-duplication-s3",
+   "options": [
+    "Neither fish is harmed, since each still has one copy left",
+    "Species 1 is harmed in the eye, and species 2 is not harmed",
+    "Both fish are harmed in the eye, since the gene is needed there",
+    "Species 2 is harmed more, since it has fewer working copies"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A spare part can become an essential part. That is what dividing the work does.",
+    "options": [
+     "In species 1 the copy that is left is not used in the eye.",
+     "Right: copy 1 is the one used in the eye of species 1. Copy 2 of species 2 was already broken.",
+     "In species 2, copy 1 still works in the eye.",
+     "It has one that does the whole job. Losing a broken copy changes nothing."
+    ]
+   }
+  },
+  {
+   "id": "evo-gene-duplication-12",
+   "unit": "genetic-variation",
+   "topic": "gene-duplication",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Two chromosomes each carry 4 copies of a gene in a row. They pair out of step, and one crossover gives a chromosome with 6 copies. How many copies does the other product have?",
+   "why": {
+    "correct": "Crossing over only moves DNA: $4 + 4 = 8$ copies in all, so the other product has $8 - 6 = 2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      8,
+      6
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "The total stays at 8. If one product gains two copies, the other loses two."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-gene-duplication-13",
+   "unit": "genetic-variation",
+   "topic": "gene-duplication",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "One estimate for animals, fungi and plants is that each gene is duplicated about 0.01 times per million years (Lynch and Conery, 2000). In a genome with 14,000 genes, how many duplications is that per million years?",
+   "why": {
+    "correct": "$14{,}000 \\times 0.01 = 140$ per million years, or about one every 7,000 years."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      14000,
+      0.01
+     ]
+    },
+    "prob": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        14000,
+        0.01
+       ]
+      },
+      "why": "Multiply the rate per gene by the number of genes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-gene-duplication-14",
+   "unit": "genetic-variation",
+   "topic": "gene-duplication",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why can a second copy of a gene change in ways that a single copy rarely does? Select all that apply.",
+   "options": [
+    "Duplicated genes are copied with more errors than single genes",
+    "The other copy still does the job, so a change does less harm",
+    "Selection saves the second copy for a future use",
+    "The second copy begins as a gene with a different function"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Weaker selection cuts both ways: it lets a few copies gain something new, and lets most decay.",
+    "options": [
+     "The copying machinery treats both alike.",
+     "Right: selection against changes in one copy is weaker while the other works.",
+     "Selection has no foresight. Most second copies are lost.",
+     "A complete duplicate starts out the same as the original."
+    ]
+   }
+  },
+  {
+   "id": "evo-gene-duplication-15",
+   "unit": "genetic-variation",
+   "topic": "gene-duplication",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In leaf-eating colobine monkeys such as the douc langur, a digestive enzyme gene was duplicated about 4 million years ago. One copy kept its old best pH, 7.4. The other changed at nine amino acids and works best near pH 6, like the monkey's gut. Which statements fit? Select all that apply.",
+   "options": [
+    "One copy kept the old job while the other changed",
+    "The two copies are orthologs of each other",
+    "The changed copy is an example of a new or altered function",
+    "The duplication happened because the monkeys ate leaves"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The order matters: duplication by chance, then changes, then selection on the results.",
+    "options": [
+     "Right: both kinds of enzyme are still made.",
+     "They are in one genome and came from a duplication, so they are paralogs.",
+     "Right: its new best pH fits digestion in a more acidic gut (Zhang and colleagues, 2002).",
+     "The diet made some later changes useful. It did not cause the duplication."
+    ]
+   }
+  },
+  {
+   "id": "evo-gene-duplication-16",
+   "unit": "genetic-variation",
+   "topic": "gene-duplication",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "You want a tree of six bird species from one gene family. Which sequences should you compare?",
+   "options": [
+    "Different members of the family, one from each species",
+    "The ortholog of one member in each of the six species",
+    "The two paralogs that differ the most within one species",
+    "The members with the highest number of copies per genome"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A tree of paralogs is a true tree too, but it is a tree of duplications.",
+    "options": [
+     "The tree would mix duplications with splits between species.",
+     "Right: orthologs were separated by the splits between species, which is what the tree should show.",
+     "That dates a duplication inside one genome.",
+     "Copy number does not say how the species are related."
+    ]
+   }
+  },
+  {
+   "id": "evo-gene-duplication-17",
+   "unit": "genetic-variation",
+   "topic": "gene-duplication",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A plant has two copies of a gene for a petal pigment. One copy still makes pigment. The other has lost a base early in its coding region and makes nothing. Complete the statement.",
+   "why": {
+    "correct": "The working copy covers the loss, so selection does little to stop the decay."
+   },
+   "specific": {
+    "frame": "The two copies are ___. The second is now a ___. The plant ___.",
+    "slots": {
+     "a": {
+      "label": "Relation",
+      "options": [
+       "paralogs",
+       "orthologs"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They were separated by a duplication, not by a split between species."
+      }
+     },
+     "b": {
+      "label": "Second copy",
+      "options": [
+       "pseudogene",
+       "new gene family"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A family is a set of related genes. This is one broken copy."
+      }
+     },
+     "c": {
+      "label": "Effect",
+      "options": [
+       "still has colored petals",
+       "has white petals"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The first copy still makes the pigment."
+      }
+     }
+    },
+    "model": "The two copies are paralogs. The second is now a pseudogene. The plant still has colored petals."
+   }
+  }
+ ]
+}
