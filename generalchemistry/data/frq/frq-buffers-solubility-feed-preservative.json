@@ -1,0 +1,324 @@
+{
+ "id": "frq-buffers-solubility-feed-preservative",
+ "type": "problem",
+ "points": 10,
+ "title": "Checking a feed preservative",
+ "units": [
+  "buffers-solubility"
+ ],
+ "topics": [
+  "weak-titrations",
+  "henderson-hasselbalch",
+  "indicators-buffer-capacity"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A titration in a feed mill",
+  "invented": true,
+  "text": "A feed mill sprays grain with a preservative made from propanoic acid, C<sub>2</sub>H<sub>5</sub>COOH (p<i>K</i><sub>a</sub> 4.87). A technician dilutes it and titrates a 20.0 mL sample of the diluted liquid with 0.0950 M KOH at 25 °C.",
+  "table": {
+   "caption": "Titration data (invented data for practice)",
+   "cols": [
+    "Quantity",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Sample",
+     "20.0 mL"
+    ],
+    [
+     "KOH",
+     "0.0950 M"
+    ],
+    [
+     "KOH at the equivalence point",
+     "31.60 mL"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Write the net ionic equation for the titration, and calculate the molarity of the acid in the sample.",
+   "rubric": [
+    {
+     "point": "C<sub>2</sub>H<sub>5</sub>COOH + OH<sup>−</sup> → C<sub>2</sub>H<sub>5</sub>COO<sup>−</sup> + H<sub>2</sub>O",
+     "accept": [
+      "HA + OH− → A− + H2O with HA defined"
+     ]
+    },
+    {
+     "point": "0.03160 L × 0.0950 M = 0.003002 mol, so the acid is 0.150 M.",
+     "accept": []
+    }
+   ],
+   "sample": "C<sub>2</sub>H<sub>5</sub>COOH + OH<sup>−</sup> → C<sub>2</sub>H<sub>5</sub>COO<sup>−</sup> + H<sub>2</sub>O. The acid is weak, so it is written whole. $\\frac{0.03160\\ \\text{L} \\times 0.0950\\ \\text{M}}{0.0200\\ \\text{L}} = 0.150\\ \\text{M}$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         31.6,
+         0.095
+        ]
+       },
+       20
+      ]
+     },
+     "prob": false,
+     "unit": "M",
+     "rel": 0.01,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           20,
+           0.095
+          ]
+         },
+         31.6
+        ]
+       },
+       "why": "The volumes are swapped. KOH delivered 31.60 mL, and the sample is 20.0 mL."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Calculate the pH after 10.00 mL of KOH.",
+   "rubric": [
+    {
+     "point": "0.950 mmol of C<sub>2</sub>H<sub>5</sub>COO<sup>−</sup> has formed and 2.05 mmol of C<sub>2</sub>H<sub>5</sub>COOH is left.",
+     "accept": [
+      "Moles in place of millimoles"
+     ]
+    },
+    {
+     "point": "pH = 4.87 + log(0.950/2.05) = 4.54",
+     "accept": [
+      "4.52 to 4.56"
+     ]
+    }
+   ],
+   "sample": "$10.00 \\times 0.0950 = 0.950\\ \\text{mmol}$ of base makes as much propanoate and leaves $3.002 - 0.950 = 2.052\\ \\text{mmol}$ of acid. $pH = 4.87 + \\log\\frac{0.950}{2.052} = 4.54$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "hh",
+      "args": [
+       4.87,
+       0.95,
+       {
+        "fn": "sub",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           31.6,
+           0.095
+          ]
+         },
+         0.95
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.02,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "hh",
+        "args": [
+         4.87,
+         0.95,
+         {
+          "fn": "mul",
+          "args": [
+           31.6,
+           0.095
+          ]
+         }
+        ]
+       },
+       "why": "The base has used up 0.950 mmol of the acid. Subtract it."
+      },
+      {
+       "from": {
+        "fn": "hh",
+        "args": [
+         4.87,
+         {
+          "fn": "sub",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             31.6,
+             0.095
+            ]
+           },
+           0.95
+          ]
+         },
+         0.95
+        ]
+       },
+       "why": "The ratio is upside down. Base goes on top."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "Calculate the pH at the equivalence point.",
+   "rubric": [
+    {
+     "point": "Only C<sub>2</sub>H<sub>5</sub>COO<sup>−</sup> is present: 3.002 mmol in 51.60 mL, or 0.0582 M.",
+     "accept": []
+    },
+    {
+     "point": "<i>K</i><sub>b</sub> = 1.0 × 10<sup>−14</sup>/1.35 × 10<sup>−5</sup> = 7.4 × 10<sup>−10</sup>",
+     "accept": [
+      "pKb = 9.13"
+     ]
+    },
+    {
+     "point": "[OH<sup>−</sup>] = 6.6 × 10<sup>−6</sup> M, so pH = 8.82",
+     "accept": [
+      "8.80 to 8.84"
+     ]
+    }
+   ],
+   "sample": "$[C_2H_5COO^-] = \\frac{3.002}{51.60} = 0.0582\\ \\text{M}$. $K_b = \\frac{1.0 \\times 10^{-14}}{1.35 \\times 10^{-5}} = 7.4 \\times 10^{-10}$. $[OH^-] = \\sqrt{7.4 \\times 10^{-10} \\times 0.0582} = 6.6 \\times 10^{-6}\\ \\text{M}$. pOH = 5.18 and pH = 8.82.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "basePh",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           31.6,
+           0.095
+          ]
+         },
+         51.6
+        ]
+       },
+       {
+        "fn": "kConj",
+        "args": [
+         {
+          "fn": "hFromPh",
+          "args": [
+           4.87
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.04,
+     "mistakes": [
+      {
+       "value": 7,
+       "why": "The flask holds propanoate, a weak base, so the pH is above 7."
+      },
+      {
+       "from": {
+        "fn": "basePh",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             31.6,
+             0.095
+            ]
+           },
+           20
+          ]
+         },
+         {
+          "fn": "kConj",
+          "args": [
+           {
+            "fn": "hFromPh",
+            "args": [
+             4.87
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       "why": "The propanoate is spread through 51.60 mL, not 20.0 mL."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 1,
+   "prompt": "The technician can choose methyl red (4.4 to 6.2) or phenolphthalein (8.2 to 10.0). Which should it be, and why?",
+   "rubric": [
+    {
+     "point": "Phenolphthalein, because its range includes the pH at the equivalence point (8.82), where the curve is steep. Methyl red changes in the buffer region.",
+     "accept": [
+      "A correct reason based on either indicator"
+     ]
+    }
+   ],
+   "sample": "Phenolphthalein. Its range takes in 8.82 and lies on the steep part of the curve. Methyl red would change while propanoic acid is still being neutralized, spread over many milliliters."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "A second technician adds 40 mL of pure water to the 20.0 mL sample before titrating. How does this affect the volume of KOH at the equivalence point, and the pH there?",
+   "rubric": [
+    {
+     "point": "The volume does not change, because the moles of acid are the same.",
+     "accept": []
+    },
+    {
+     "point": "The pH is slightly lower, because the propanoate is more dilute and makes less OH<sup>−</sup>.",
+     "accept": [
+      "pH of about 8.7"
+     ]
+    }
+   ],
+   "sample": "The volume stays at 31.60 mL, since water adds no acid. At the equivalence point the propanoate is now in 91.6 mL, 0.0328 M. A more dilute weak base has a lower pH: about 8.69."
+  }
+ ]
+}

@@ -1,0 +1,208 @@
+{
+ "id": "frq-buffers-solubility-lead-water",
+ "type": "problem",
+ "points": 8,
+ "title": "Taking lead out of water",
+ "units": [
+  "buffers-solubility"
+ ],
+ "topics": [
+  "solubility-product",
+  "selective-precipitation"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Rinse water from a battery recycler",
+  "invented": true,
+  "text": "Rinse water from a battery recycling plant holds 2.0 × 10<sup>−4</sup> M Pb<sup>2+</sup>. The plant may release water with no more than 15 micrograms of lead per liter. It can add either sulfate or carbonate to turn the lead into a solid that is filtered off.",
+  "table": {
+   "caption": "Constants at 25 °C and the starting water (invented data for practice)",
+   "cols": [
+    "Quantity",
+    "Value"
+   ],
+   "rows": [
+    [
+     "[Pb<sup>2+</sup>] at the start",
+     "2.0 × 10<sup>−4</sup> M"
+    ],
+    [
+     "<i>K</i><sub>sp</sub> of PbSO<sub>4</sub>",
+     "1.8 × 10<sup>−8</sup>"
+    ],
+    [
+     "<i>K</i><sub>sp</sub> of PbCO<sub>3</sub>",
+     "7.4 × 10<sup>−14</sup>"
+    ],
+    [
+     "Molar mass of Pb",
+     "207.2 g/mol"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Write the equation for PbSO<sub>4</sub> dissolving with its <i>K</i><sub>sp</sub> expression, and find the sulfate concentration at which it begins to form in this water.",
+   "rubric": [
+    {
+     "point": "PbSO<sub>4</sub>(s) ⇌ Pb<sup>2+</sup>(aq) + SO<sub>4</sub><sup>2−</sup>(aq), <i>K</i><sub>sp</sub> = [Pb<sup>2+</sup>][SO<sub>4</sub><sup>2−</sup>]",
+     "accept": []
+    },
+    {
+     "point": "[SO<sub>4</sub><sup>2−</sup>] = 1.8 × 10<sup>−8</sup>/2.0 × 10<sup>−4</sup> = 9.0 × 10<sup>−5</sup> M",
+     "accept": []
+    }
+   ],
+   "sample": "PbSO<sub>4</sub>(s) ⇌ Pb<sup>2+</sup>(aq) + SO<sub>4</sub><sup>2−</sup>(aq) and $K_{sp} = [Pb^{2+}][SO_4^{2-}]$. $[SO_4^{2-}] = \\frac{1.8 \\times 10^{-8}}{2.0 \\times 10^{-4}} = 9.0 \\times 10^{-5}\\ \\text{M}$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       1.8e-08,
+       0.0002
+      ]
+     },
+     "prob": false,
+     "unit": "M",
+     "rel": 0.02,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "sqrt",
+        "args": [
+         1.8e-08
+        ]
+       },
+       "why": "That is for pure water. Here [Pb<sup>2+</sup>] is given."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Sulfate is added until [SO<sub>4</sub><sup>2−</sup>] is 0.010 M. How many micrograms of lead per liter stay dissolved? Is the limit met?",
+   "rubric": [
+    {
+     "point": "[Pb<sup>2+</sup>] = 1.8 × 10<sup>−8</sup>/0.010 = 1.8 × 10<sup>−6</sup> M",
+     "accept": []
+    },
+    {
+     "point": "That is 370 micrograms per liter, about 25 times the limit, so the limit is not met.",
+     "accept": [
+      "Any correct comparison with 15 micrograms per liter"
+     ]
+    }
+   ],
+   "sample": "$[Pb^{2+}] = \\frac{1.8 \\times 10^{-8}}{0.010} = 1.8 \\times 10^{-6}\\ \\text{M}$. $1.8 \\times 10^{-6}\\ \\text{mol/L} \\times 207.2\\ \\text{g/mol} = 3.7 \\times 10^{-4}\\ \\text{g/L}$, or 370 micrograms per liter. That is far above 15.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       1.8e-06,
+       207.2,
+       1000000.0
+      ]
+     },
+     "prob": false,
+     "rel": 0.03,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         0.0002,
+         207.2,
+         1000000.0
+        ]
+       },
+       "why": "That is the lead in the untreated water."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "What carbonate concentration brings the lead down to the limit?",
+   "rubric": [
+    {
+     "point": "15 micrograms per liter is 7.2 × 10<sup>−8</sup> M Pb<sup>2+</sup>.",
+     "accept": []
+    },
+    {
+     "point": "[CO<sub>3</sub><sup>2−</sup>] = 7.4 × 10<sup>−14</sup>/7.2 × 10<sup>−8</sup> = 1.0 × 10<sup>−6</sup> M",
+     "accept": []
+    }
+   ],
+   "sample": "$\\frac{15 \\times 10^{-6}\\ \\text{g/L}}{207.2\\ \\text{g/mol}} = 7.2 \\times 10^{-8}\\ \\text{M}$. $[CO_3^{2-}] = \\frac{7.4 \\times 10^{-14}}{7.2 \\times 10^{-8}} = 1.0 \\times 10^{-6}\\ \\text{M}$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       7.4e-14,
+       {
+        "fn": "div",
+        "args": [
+         1.5e-05,
+         207.2
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "M",
+     "rel": 0.04,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         7.4e-14,
+         0.0002
+        ]
+       },
+       "why": "That is where PbCO<sub>3</sub> begins to form. Use the lead concentration at the limit."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The treated water is held at pH 9 or higher when carbonate is used, but the pH hardly matters when sulfate is used. Explain both facts.",
+   "rubric": [
+    {
+     "point": "CO<sub>3</sub><sup>2−</sup> is a fairly strong base. At lower pH it takes protons and becomes HCO<sub>3</sub><sup>−</sup>, so [CO<sub>3</sub><sup>2−</sup>] falls and PbCO<sub>3</sub> dissolves.",
+     "accept": [
+      "An argument with Le Châtelier"
+     ]
+    },
+    {
+     "point": "SO<sub>4</sub><sup>2−</sup> is a very weak base (its acid, HSO<sub>4</sub><sup>−</sup>, has <i>K</i><sub>a</sub> near 0.01), so it keeps its form except in quite acidic water.",
+     "accept": [
+      "Sulfate is the conjugate base of a fairly strong acid"
+     ]
+    }
+   ],
+   "sample": "CO<sub>3</sub><sup>2−</sup> is the conjugate base of the weak acid HCO<sub>3</sub><sup>−</sup>. In less basic water it picks up protons. That lowers [CO<sub>3</sub><sup>2−</sup>], and lead carbonate goes back into solution. SO<sub>4</sub><sup>2−</sup> hardly takes protons unless the water is strongly acidic, so the pH does not change its concentration."
+  }
+ ]
+}
