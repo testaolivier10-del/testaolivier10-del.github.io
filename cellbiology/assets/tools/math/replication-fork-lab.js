@@ -123,16 +123,16 @@
     return o;
   }
   function chainEnd(s, telo){
-    if(s < 30) return [{ t: 'The fork runs to the end', role: 'o' }, { t: 'the leading copy can reach the last letter', role: 'g' }];
+    if(s < 30) return [{ t: 'The fork runs to the end', role: 'o' }, { t: 'the leading copy can reach the last letter', role: 'n' }];
     if(s < 38) return [{ t: 'The last piece needs a primer too', role: 'o' }, { t: 'it lies at the very end', role: 'r' }];
-    if(s < 56) return [{ t: 'DNA grows from the last primer', role: 'n' }, { t: 'back to the piece before', role: 'n' }];
-    if(s < 64) return [{ t: 'The earlier primer comes out', role: 'r' }, { t: 'the piece behind it fills the gap', role: 'n' }];
+    if(s < 56) return [{ t: 'DNA grows from the last primer', role: 'g' }, { t: 'back to the piece before', role: 'g' }];
+    if(s < 64) return [{ t: 'The earlier primer comes out', role: 'r' }, { t: 'the piece behind it fills the gap', role: 'g' }];
     if(s < 69) return [{ t: 'The last primer comes out', role: 'r' }, { t: 'no piece lies behind it', role: 'o' }];
     if(!telo || s <= SG) return [{ t: 'The last primer is gone', role: 'r' }, { t: 'no 3′ end to build on', role: 'o' }, { t: 'this copy is shorter', role: 'b' }];
     if(s < 78) return [{ t: 'Telomerase brings its own RNA', role: 't' }, { t: 'it pairs with the 3′ end', role: 't' }];
-    if(s < 107) return [{ t: 'It copies its RNA into DNA', role: 't' }, { t: 'GGTTAG, again and again', role: 'g' }, { t: 'the long strand gets longer', role: 'g' }];
-    if(s < 119) return [{ t: 'Now there is room for a primer', role: 'r' }, { t: 'polymerase fills in the other strand', role: 'n' }];
-    return [{ t: 'A bit still hangs over', role: 'o' }, { t: 'but nothing was lost', role: 'g' }];
+    if(s < 107) return [{ t: 'It copies its RNA into DNA', role: 't' }, { t: 'GGTTAG, again and again', role: 't' }, { t: 'the long strand gets longer', role: 't' }];
+    if(s < 119) return [{ t: 'Now there is room for a primer', role: 'r' }, { t: 'polymerase fills in the other strand', role: 'g' }];
+    return [{ t: 'A bit still hangs over', role: 'o' }, { t: 'but nothing was lost', role: 'n' }];
   }
   var AGE = { start: 7500, loss: 70, stop: 5000, max: 36 };
   function telomere(n, on){ return on ? AGE.start : AGE.start - AGE.loss * n; }

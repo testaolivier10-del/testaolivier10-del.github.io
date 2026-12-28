@@ -100,7 +100,8 @@
     /* ================================================================ layout */
     function fitHeight(){
       var vw = window.innerWidth || 1024, vh = window.innerHeight || 800; if(vw >= 1000){ scene.style.height = ''; return; }
-      var ph = vw < 600, seqv = S.view === 'seq'; if(S.q){ scene.style.height = (seqv ? ph ? 210 : 280 : ph ? 480 : 520) + 'px'; return; }
+      var ph = vw < 600, seqv = S.view === 'seq'; if(vh <= 540 && vw > vh){ scene.style.height = (S.q ? seqv ? 280 : 350 : clamp(vh - 14, tab === 'copy' ? 340 : 376, 480)) + 'px'; return; } // a phone on its side: the whole picture fits the screen
+      if(S.q){ scene.style.height = (seqv ? ph ? 210 : 280 : ph ? 480 : 520) + 'px'; return; }
       var top = scene.getBoundingClientRect().top + (window.scrollY || 0), rest = tab === 'end' ? 130 : 64; scene.style.height = clamp(Math.round(vh - Math.min(top, vh * 0.4) - (ph ? 20 : rest)), ph ? 520 : 480, ph ? 600 : 640) + 'px';
     }
     function layout(force){
@@ -158,7 +159,7 @@
       if(u1 - u0 < 1) return; var tw = V.tw, per = (G.ver ? G.per : G.per) / (1 + 1.5 * tw) / V.k, wr = function(u){ return V.tw ? V.tw * (G.ver ? 9 : 17) * Math.sin((u - u0) * V.k / (G.ver ? 17 : 26)) * smooth((u - u0) * V.k / 40) : 0; }, ph = function(u){ return 2 * PI * (u - u0) / per; }, w = G.sm ? 4.6 : 6.5;
       function vof(u, side){ return side * V.a * Math.cos(ph(u)) + wr(u); }
       var half = per / 2, i, n = Math.ceil((u1 - u0) / half);
-      function strand(side, near){ for(i = 0; i < n; i++){ var front = side < 0 ? i % 2 === 0 : i % 2 === 1; if(front !== near) continue; var a = u0 + i * half, b = Math.min(u1, a + half); tube(c, line(function(u){ return vof(u, side); }, a, b, 3), w, COL.old, 'round'); } }
+      function strand(side, near){ for(i = 0; i < n; i++){ var front = (side < 0) === (V.sx * V.sv > 0) ? i % 2 === 0 : i % 2 === 1; if(front !== near) continue; var a = u0 + i * half, b = Math.min(u1, a + half); tube(c, line(function(u){ return vof(u, side); }, a, b, 3), w, COL.old, 'round'); } }
       strand(-1, false); strand(1, false);
       var st = (G.sm ? 6 : 8.5) / V.k, j = 0; for(var u = u0 + st / 2; u < u1; u += st, j++){ var a = vof(u, -1), b = vof(u, 1), m = (a + b) / 2, p = at(u, a), q = at(u, b), o = at(u, m), nn = S.view === 'end' ? X.gBase(Math.floor(u)) : baseAt(Math.floor(u / st)); c.lineWidth = G.sm ? 2.2 : 3.2; c.lineCap = 'butt'; c.beginPath(); c.moveTo(p[0], p[1]); c.lineTo(o[0], o[1]); c.strokeStyle = BASE[X.COMP[nn]]; c.stroke(); c.beginPath(); c.moveTo(o[0], o[1]); c.lineTo(q[0], q[1]); c.strokeStyle = BASE[nn]; c.stroke(); }
       strand(-1, true); strand(1, true);
@@ -184,7 +185,7 @@
     }
 
     /* ================================================================ labels: names in lanes beside the DNA, slid apart so none touch */
-    var labs = {}, hits = [], names = [];
+    var labs = {}, hits = [], names = [], beads = [];
     function name(id, t, u, v, o){ o = o || {}; names.push({ id: id, t: t, p: at(u, v), side: (o.side || (v < 0 ? -1 : 1)) * V.sv, col: o.col, bad: o.bad, pri: o.pri || 1, prot: o.prot, inn: !!o.inn }); }
     function drawNames(c, dt){
       var fs = G.ver ? 12 : G.sm ? 13 : 14.5, h = G.ver ? 21 : 27, ver = G.ver; hits = hits.filter(function(x){ return x.keep; });
@@ -213,10 +214,12 @@
     function tag(c, u, v, t, col){ var p = at(u, v), r = G.sm ? 9.5 : 12; c.beginPath(); c.arc(p[0], p[1], r, 0, 7); c.fillStyle = P.pill; c.fill(); c.lineWidth = 1.8; c.strokeStyle = col ? col[1] : P.pillS; c.stroke(); txt(c, p[0] + 0.5, p[1] + 0.5, t, { s: G.sm ? 11 : 13.5, w: 900 }); }
 
     /* ================================================================ the fork */
+    // how far the names below move down for what hangs there, as far as the rail allows
+    function hang(want, clear){ return G.q ? want : clamp(G.rail - clear - 59 - G.mid - G.S, 0, want); }
     function goneOf(st, id){ return st.broken && st.out === id ? clamp((st.t - st.at) / 380, 0, 1) : 0; }
     function drawFork(c, dt, still){
       var fig = S.fig, st = X.state(A.t, outId(), outAt()), full = !fig || !fig.plain || S.q && S.q.done && fig.show !== false, prot = !fig || !fig.plain && !fig.bareOnly || S.q && S.q.done && !fig.out && !fig.bareOnly;
-      V.U = Q.U; V.k = G.L / Q.U; V.f = st.f; V.open = 0; V.w = G.w; V.S = G.S; V.h = G.h; V.a = G.a; V.tw = clamp(st.turns / 67, 0, 1); V.out = st.fold * (G.ver ? 12 : 24); var k = V.k, wd = G.sm ? 5 : 7, f = st.f, nk = (G.sm ? 2.6 : 3.6) / k, pw = c0(st), bareOnly = fig && fig.bareOnly;
+      V.U = Q.U; V.k = G.L / Q.U; V.f = st.f; V.open = 0; V.w = G.w; V.S = G.S; V.h = G.h; V.a = G.a; V.tw = clamp(st.turns / 67, 0, 1); V.out = st.fold * (G.ver ? 12 : hang(24, 14)); var k = V.k, wd = G.sm ? 5 : 7, f = st.f, nk = (G.sm ? 2.6 : 3.6) / k, pw = c0(st), bareOnly = fig && fig.bareOnly;
       var newest = st.frags[st.frags.length - 1], c2 = st.cycle, tip = st.lead.tip, gone = function(id){ return goneOf(st, id); };
       // how far a protein that has stopped has floated off
       function lift(id){ return gone(id) * 58 * G.z; } function al(id){ return prot ? 1 - gone(id) : 0; }
@@ -253,7 +256,7 @@
       }
       // single-strand binding protein, bead by bead on fixed places
       if(prot || full && !bareOnly && prot){
-        var sp = (G.sm ? 13 : 21) / k, sa = al('ssb'); if(sa > 0.01) bare.concat([[Math.max(tip + 40 / k * G.z, 0), f - 60 * G.z / k, -1]]).forEach(function(b){ var sd = b[2] || 1; for(var i = Math.ceil((b[0] + sp * 0.35) / sp); i * sp < Math.min(b[1], f - 58 * G.z / k); i++){ var u = i * sp; if(u < 0) continue; if(sd > 0 && Math.abs(u - pw) * k < 17 * G.z) continue; var w = K.reduced() ? 0 : Math.sin(clock * 2.1 + i * 1.7) * 1.1, age2 = clamp((f - 58 * G.z / k - u) / 60, 0, 1), p = at(u, old(u, sd) + w - sd * V.h * 0.16 + sd * lift('ssb') * (0.6 + rnd(i, 2))); fade(c, sa * age2, function(){ ball(c, p[0], p[1], (G.sm ? 6.4 : 10.5), COL.ssb); }); } });
+        beads = []; var sp = (G.sm ? 13 : 21) / k, sa = al('ssb'); if(sa > 0.01) bare.concat([[Math.max(tip + 40 / k * G.z, 0), f - 60 * G.z / k, -1]]).forEach(function(b){ var sd = b[2] || 1; for(var i = Math.ceil((b[0] + sp * 0.35) / sp); i * sp < Math.min(b[1], f - 58 * G.z / k); i++){ var u = i * sp; if(u < 0) continue; if(sd > 0 && (Math.abs(u - pw) * k < 17 * G.z || lagOn && c2.lag.on && al('pol3') > 0.5 && Math.abs(u - lagU) * k < 34 * G.z)) continue; if(sd > 0) beads.push(u); var w = K.reduced() ? 0 : Math.sin(clock * 2.1 + i * 1.7) * 1.1, age2 = clamp((f - 58 * G.z / k - u) / 60, 0, 1), p = at(u, old(u, sd) + w - sd * V.h * 0.16 + sd * lift('ssb') * (0.6 + rnd(i, 2))); fade(c, sa * age2, function(){ ball(c, p[0], p[1], (G.sm ? 6.4 : 10.5), COL.ssb); }); } });
       }
       if(prot){
         fade(c, al('primase'), function(){ body(c, pw, nu(pw, 1) + 6 * G.z + lift('primase'), 1, -1, scale(BLOB, 0.82 * G.z), COL.primase); });
@@ -284,7 +287,7 @@
     function nucleotide(c, x, y, r, b, a){ c.save(); c.globalAlpha *= a; c.lineWidth = 1.4; c.strokeStyle = '#6C8193'; c.beginPath(); c.moveTo(x, y); c.lineTo(x - r * 2.9, y - r * 1.0); c.stroke(); for(var i = 0; i < 3; i++){ c.beginPath(); c.arc(x - r * (1.2 + i * 0.88), y - r * (0.42 + i * 0.3), r * 0.44, 0, 7); c.fillStyle = '#F0B429'; c.fill(); } c.beginPath(); for(i = 0; i < 5; i++){ var t = -PI / 2 + i * 2 * PI / 5; c[i ? 'lineTo' : 'moveTo'](x + Math.cos(t) * r, y + Math.sin(t) * r); } c.closePath(); c.fillStyle = BASE[b]; c.fill(); c.strokeStyle = 'rgba(60,80,95,.65)'; c.stroke(); c.restore(); }
     // without binding protein, the bare template folds back on itself
     function folded(c, st, wd){
-      var pts = [], ks = [], i, k = V.k, big = G.ver ? 26 : 46, need = (G.ver ? 34 : 62) / k; st.bare.forEach(function(b){ var lo = Math.max(b[0], 0), hi = b[1] - 50 / k * G.z, n = Math.floor((hi - lo) / need); for(i = 0; i < n; i++) ks.push(lo + (hi - lo) * (i + 0.5) / n); });
+      var pts = [], ks = [], i, k = V.k, big = G.ver ? 26 : Math.min(46, (16 + hang(24, 14)) / 0.72), need = (G.ver ? 34 : 62) / k; st.bare.forEach(function(b){ var lo = Math.max(b[0], 0), hi = b[1] - 50 / k * G.z, n = Math.floor((hi - lo) / need); for(i = 0; i < n; i++) ks.push(lo + (hi - lo) * (i + 0.5) / n); });
       var u = 0, f = st.f, H = big * st.fold; function add(u2){ line(function(x){ return old(x, 1); }, u, u2).forEach(function(p){ pts.push(p); }); u = u2; }
       ks.forEach(function(m){ var g = (G.ver ? 4.5 : 6.5) / k; add(m - g); var b = at(m, old(m, 1)), w = G.ver ? 4.5 : 6.5, j; if(H > 3){ pts.push(off(b, -w, H * 0.62)); for(j = 0; j <= 8; j++){ var a = PI - PI * j / 8 * 1; pts.push(off(b, Math.cos(a) * w * 1.7, H * 0.72 + Math.sin(a) * w * 1.9)); } pts.push(off(b, w, H * 0.62)); for(j = 1; j < 6; j++){ var y = H * 0.62 * j / 6, p = off(b, -w, y), q = off(b, w, y); c.lineWidth = 2.6; c.beginPath(); c.moveTo(p[0], p[1]); c.lineTo(q[0], q[1]); c.strokeStyle = BASE[letters[j & 3]]; c.stroke(); } } u = m + g; }); add(f); tube(c, pts, wd, COL.old);
     }
@@ -295,7 +298,7 @@
       pr('pol3', sh ? 'Polymerase III' : 'DNA polymerase III', o.tip, old(o.tip, -1) - 8, -1, 4); pr('clamp', sh ? 'Clamp' : 'Sliding clamp', o.tip - 46 * G.z / k, old(o.tip - 46 * G.z / k, -1) - 12 * G.z, -1, 2); if(!(ver && cue.active()) && o.topoA > 0.6) pr('topo', 'Topoisomerase', o.tu, -20 * G.z, -1, 3);
       pr('helicase', 'Helicase', o.hu, old(o.hu, 1) + 26 * G.z, 1, 5); pr('primase', 'Primase', o.pw, nu(o.pw, 1) + 14 * G.z, 1, c2.primase.on ? 5 : 3); if(o.lagU > 60 && o.rest > 0.5) pr('pol3', sh ? 'Polymerase III' : 'DNA polymerase III', o.lagU, V.S + o.hop + 12 * G.z, 1, 4);
       if(c2.pol1) pr('pol1', sh ? 'Polymerase I' : 'DNA polymerase I', c2.pol1.x, (c2.pol1.lead ? -1 : 1) * V.S, 0, 4); if(c2.ligase && c2.ligase.on > 0.15) pr('ligase', 'Ligase', c2.ligase.x, (c2.ligase.lead ? -1 : 1) * V.S, 0, 4);
-      var b = st.bare[0]; if(b && al('ssb') > 0.6){ var bu = mix(b[0], Math.min(b[1], f - 260), 0.5); if(bu - b[0] > 90) pr('ssb', sh ? 'Binding protein' : 'Single-strand binding protein', bu, V.S + 6, 1, 2); }
+      if(beads.length > 1 && al('ssb') > 0.6){ var bu = beads[beads.length >> 1]; pr('ssb', sh ? 'Binding protein' : 'Single-strand binding protein', bu, V.S + 6, 1, 2); }
       if(q && q.laid >= 1 && q.rna > 30 && !(br === 'pol1')) name('rna', 'RNA primer', q.x - 80, nu(q.x - 80, 1) + 3, { col: COL.rna, pri: 5, side: 1, inn: true });
       // what goes wrong
       if(br && st.t - st.at > 420){ var J = st.joins, B = { helicase: ['The fork does not move', f - 20 / k, old(f, -1), -1], topo: ['Twist piles up: ' + Math.round(st.turns) + ' turns', f + 170 / k * G.z, -V.a - 8, -1], ssb: ['Bare DNA has folded', st.bare[0] ? mix(st.bare[0][0], st.bare[0][1], 0.45) : 0, V.S + 26, 1], primase: ['No new pieces', mix(900, f, 0.5), V.S, 1], pol3: ['Both strands stopped', o.tip, -V.S + V.h, -1], clamp: ['Polymerase falls off', o.tip, -V.S, -1], pol1: J.length ? ['RNA still there', J[J.length - 1].x - 80, V.S - V.h, 1] : null, ligase: J.filter(function(j){ return j.open; }).length ? ['Break stays open', J.filter(function(j){ return j.open; }).pop().at, V.S - V.h, 1] : null }[br]; if(B) name('bad', B[0], B[1], B[2], { bad: true, pri: 9, side: B[3] }); }
@@ -303,7 +306,7 @@
 
     /* ================================================================ the end of a chromosome, letter by letter */
     function drawEnd(c, dt, still){
-      var fig = S.fig, o = X.endState(A.s, S.q ? !!(fig && fig.telo) : EX.end.telo), plain = fig && fig.plain && !(S.q && S.q.done), prot = !plain; V.U = Q.EU; V.k = G.L / Q.EU; V.f = o.f; V.open = smooth(o.off); V.w = G.w; V.S = G.S; V.h = G.ver ? G.h * 1.35 : clamp(G.S * 0.4, 30, 40); V.a = G.a; V.tw = 0; V.out = o.te ? o.te.a * (G.ver ? 14 : 22) : 0;
+      var fig = S.fig, o = X.endState(A.s, S.q ? !!(fig && fig.telo) : EX.end.telo), plain = fig && fig.plain && !(S.q && S.q.done), prot = !plain; V.U = Q.EU; V.k = G.L / Q.EU; V.f = o.f; V.open = smooth(o.off); V.w = G.w; V.S = G.S; V.h = G.ver ? G.h * 1.35 : clamp(G.S * 0.4, 30, 40); V.a = G.a; V.tw = 0; V.out = o.te ? o.te.a * (G.ver ? 14 : hang(22, 21)) : 0;
       var k = V.k, wd = G.sm ? 5 : 7, f = o.f, E = Q.E, tip = o.leadTip, L = o.last, hs = 1 - o.off, hu = f - 40 * G.z / k;
       // in our cells the helicase rides the leading template
       if(prot && hs > 0) helicase(c, hu + o.off * 14, -1, A.s * 0.5, false, hs, 30 * o.off);
@@ -324,7 +327,7 @@
       if(prot && tip > 1 && A.s < 34) pol(c, tip, -1, 1, COL.pol3, { a: 0.9 * hs, lift: 40 * o.off, front: true }); if(prot && up != null) pol(c, up, 1, -1, COL.pol3, { a: 0.9, lift: 0, front: true });
       if(o.te && prot) telom(c, o, true);
       // the gap: nothing to build on
-      var gapNow = o.gap && !(o.fill && o.fill.rnaLaid > 0) && !(o.te && o.te.a > 0.3); if(gapNow && !plain){ var a = at(E - Q.RP + 0.4, nu(E, 1)), b = at(E, nu(E, 1)); c.save(); c.setLineDash([5, 5]); c.lineWidth = wd * 0.7; c.lineCap = 'butt'; c.strokeStyle = P.bad; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); c.restore(); }
+      var gapNow = o.gap && o.end <= E && !(o.fill && o.fill.rnaLaid > 0) && !(o.te && o.te.a > 0.3); if(gapNow && !plain){ var a = at(E - Q.RP + 0.4, nu(E, 1)), b = at(E, nu(E, 1)); c.save(); c.setLineDash([5, 5]); c.lineWidth = wd * 0.7; c.lineCap = 'butt'; c.strokeStyle = P.bad; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); c.restore(); }
       if(!plain){ var g = 13 / k; tag(c, -8 / k, -V.S, '3′'); tag(c, -8 / k, V.S, '5′'); if(f < E){ tag(c, E + g, -14, '5′'); tag(c, E + g, 14, '3′'); } else { tag(c, E + g, -V.S, '5′'); tag(c, o.end + g, V.S, '3′'); if(tip >= E) tag(c, E + g, nu(E, -1) + (G.ver ? 0 : 4), '3′', COL.lead); if(L.laid >= 1) tag(c, o.lagEnd + g, nu(E, 1) - (G.ver ? 0 : 4), '5′', L.rna > 0.2 || o.fill && o.fill.rna > 0.2 && o.fill.rnaLaid ? COL.rna : COL.lag); } }
       names = []; hits = []; if(!plain){
         if(tip > 14) name('lead', 'Leading copy', 8, nu(8, -1), { col: COL.lead, pri: 6, inn: true }); name('lag', 'Lagging copy', 7, nu(7, 1), { col: COL.lag, pri: 6, inn: true });
@@ -339,7 +342,7 @@
       var t = o.te, u = t.at + 3, lift = (1 - t.a) * 60, sc = G.ver ? 0.62 : clamp(V.k / 11.5, 0.85, 1.15); fade(c, t.a, function(){
         if(!front){ body(c, u, old(Q.E, 1) + lift, 1, 1, scale(TB, sc), COL.te); return; }
         body(c, u, old(Q.E, 1) + lift, 1, 1, scale(TF, sc), COL.te, { flat: true });
-        var r = 'CAAUCCCAAUC', x = V.S - V.h + lift; tube(c, line(function(){ return x; }, t.at, t.at + 11), G.sm ? 4 : 6, COL.rna, 'butt'); for(var i = 0; i < 11; i++){ var a = at(t.at + i + 0.5, x), b = at(t.at + i + 0.5, x + V.h * 0.5); c.lineWidth = Math.max(3, V.k * 0.62); c.lineCap = 'butt'; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.strokeStyle = BASE[r[i]]; c.stroke(); if(V.k >= 9.5){ var m = at(t.at + i + 0.5, x + V.h * 0.3); txt(c, m[0], m[1] + 0.5, r[i], { s: Math.min(13, V.k * 0.95), w: 900, fg: '#22323F' }); } }
+        var r = 'CAAUCCCAAUC' /* 3' to 5'; Feng 1995, Science 269:1236: 5'-CUAACCCUAAC */, x = V.S - V.h + lift; tube(c, line(function(){ return x; }, t.at, t.at + 11), G.sm ? 4 : 6, COL.rna, 'butt'); for(var i = 0; i < 11; i++){ var a = at(t.at + i + 0.5, x), b = at(t.at + i + 0.5, x + V.h * 0.5); c.lineWidth = Math.max(3, V.k * 0.62); c.lineCap = 'butt'; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.strokeStyle = BASE[r[i]]; c.stroke(); if(V.k >= 9.5){ var m = at(t.at + i + 0.5, x + V.h * 0.3); txt(c, m[0], m[1] + 0.5, r[i], { s: Math.min(13, V.k * 0.95), w: 900, fg: '#22323F' }); } }
       });
     }
 
@@ -363,7 +366,7 @@
     function rail(c){
       if(S.q || !G) return; var r = range(), a = railAt(r[0]), b = railAt(r[1]), end = railAt(tab === 'end' ? Q.S1 : Q.T1); c.lineCap = 'round'; c.lineWidth = 6; c.strokeStyle = P.rail; c.globalAlpha = 0.35; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(end[0], end[1]); c.stroke(); c.globalAlpha = 1; var v = railAt(tab === 'end' ? A.s : A.t); c.strokeStyle = COL.helicase[1]; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(v[0], v[1]); c.stroke();
       if(tab === 'end' && !EX.end.telo){ c.beginPath(); if(G.ver){ c.moveTo(b[0] - 9, b[1] + 3); c.lineTo(b[0] + 9, b[1] + 3); } else { c.moveTo(b[0] + 3, b[1] - 9); c.lineTo(b[0] + 3, b[1] + 9); } c.lineWidth = 4; c.strokeStyle = P.rail; c.stroke(); if(!G.ver) txt(c, (b[0] + end[0]) / 2, b[1] - 15, 'only with telomerase', { s: 13, w: 800 }); }
-      if(tab === 'out' && EX.out.id){ var m = railAt(Q.OUT); c.beginPath(); if(G.ver){ c.moveTo(m[0] - 11, m[1]); c.lineTo(m[0] + 11, m[1]); } else { c.moveTo(m[0], m[1] - 11); c.lineTo(m[0], m[1] + 11); } c.lineWidth = 5; c.strokeStyle = P.bad; c.stroke(); if(!G.ver) txt(c, m[0] - 8, m[1] - 18, 'stops here', { s: 13, w: 900, fg: P.bad, al: 'right' }); }
+      if(tab === 'out' && EX.out.id){ var m = railAt(Q.OUT); c.beginPath(); if(G.ver){ c.moveTo(m[0] - 11, m[1]); c.lineTo(m[0] + 11, m[1]); } else { c.moveTo(m[0], m[1] - 11); c.lineTo(m[0], m[1] + 11); } c.lineWidth = 5; c.strokeStyle = P.bad; c.stroke(); if(!G.ver) txt(c, m[0] - 10, m[1] + 16, 'stops here', { s: 13, w: 900, fg: P.bad, al: 'right' }); }
       if(tab !== 'end' && !G.ver){ // the knob belongs to the fork: a thin line joins them
         var p = at(tab === 'copy' ? A.t : A.t, 0), q = railAt(A.t); if(tab === 'copy'){ c.save(); c.setLineDash([2, 7]); c.lineWidth = 2.5; c.strokeStyle = P.pillS; c.beginPath(); c.moveTo(q[0], q[1] - 22); c.lineTo(p[0], p[1] + 34 * G.z); c.stroke(); c.restore(); } }
     }
@@ -415,7 +418,7 @@
       ref.innerHTML = '<p><button type="button" class="tk2-link" data-how>Show me how</button></p><h3 class="ls-title-l">Who does what (<i>E. coli</i>)</h3>' + T.dataTable(['Protein', 'Job', 'Without it'], X.PROTEINS.map(function(p){ return [p.name, p.job, p.gone]; }), 'Proteins at the fork') +
         '<h3 class="ls-title-l">Telling the two sides apart</h3><p>1. Find which way the fork moves. 2. New DNA grows 5′ to 3′ and runs opposite to its old strand. 3. If that takes it toward the fork, it is the leading strand. If it takes it away, it is the lagging strand, in Okazaki fragments.</p>' +
         '<h3 class="ls-title-l">Two cells, two sets of proteins</h3><p>The fork shows <i>E. coli</i>: about 1,000 bp a second and pieces of 1,000 to 2,000 nucleotides. Its helicase rides the lagging template. The chromosome end is human. There the pieces are only 100 to 200 nucleotides, the fork is far slower, and the helicase rides the leading template. Other enzymes take the primers out, not polymerase I.</p>' +
-        '<h3 class="ls-title-l">What is simplified</h3><p>Behind the fork the DNA is drawn flat, so that you can follow each strand. Really it winds into a helix again. Primers are drawn longer than they are (about 10 nucleotides). Behind the first primers, DNA comes from the other fork, off the picture.</p><p>In the cell the polymerases stay together at the fork, and the lagging template loops out so that both can work side by side. Here the loop is left out, and the lagging polymerase is seen going to each new primer.</p><p>One protein stops at once and the rest carry on. How far a fork gets after that is an example, not a measurement. The one measured value is the crawl: without polymerase, <i>E. coli</i> helicase opens only about 35 bp a second. In living cells the breaks and leftover RNA would soon cause more harm.</p><p>At the chromosome end, the primer is drawn at the last letter and the copy ends up 12 letters short. Real ends lose 50 to 200 bp at each division, because the last primer often lies farther in and because enzymes trim the ends. The counter uses the lesson’s numbers: 7.5 kb at the start, 70 bp lost each time, a stop near 5.0 kb. With telomerase it holds the length steady. Real lengths rise and fall a little.</p><p>The repeat is usually written TTAGGG. Telomerase copies its RNA from another starting letter, so each round reads GGTTAG. The strand is the same.</p>';
+        '<h3 class="ls-title-l">What is simplified</h3><p>Behind the fork the DNA is drawn flat, so that you can follow each strand. Really it winds into a helix again. Primers are drawn longer than they are (about 10 nucleotides). Behind the first primers, DNA comes from the other fork, off the picture.</p><p>In the cell the polymerases stay together at the fork, and the lagging template loops out so that both can work side by side. Here the loop is left out, and the lagging polymerase is seen going to each new primer.</p><p>One protein stops at once and the rest carry on. How far a fork gets after that is an example, not a measurement. The one measured value is the crawl: without polymerase, <i>E. coli</i> helicase opens only about 35 bp a second. In living cells the breaks and leftover RNA would soon cause more harm.</p><p>In the label problems half of the new DNA starts in short pieces. In real cells more of it does, because repair cuts the leading strand too.</p><p>At the chromosome end, the primer is drawn at the last letter and the copy ends up 12 letters short. Real ends lose 50 to 200 bp at each division, because the last primer often lies farther in and because enzymes trim the ends. The counter uses the lesson’s numbers: 7.5 kb at the start, 70 bp lost each time, a stop near 5.0 kb. With telomerase it holds the length steady. Real lengths rise and fall a little.</p><p>The repeat is usually written TTAGGG. Telomerase copies its RNA from another starting letter, so each round reads GGTTAG. The strand is the same.</p>';
     }
     ref.addEventListener('click', function(e){ if(e.target.closest('[data-how]')){ s.close(); setTimeout(function(){ if(S.mode !== 'explore') go2('explore', true); startTour(); }, 280); } });
 
