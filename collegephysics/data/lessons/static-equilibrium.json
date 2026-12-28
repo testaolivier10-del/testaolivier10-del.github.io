@@ -1,0 +1,72 @@
+{
+ "topic": "static-equilibrium",
+ "hook": "A ladder feels safe on the first rungs. Near the top, the same ladder on the same floor can shoot out from under you. Your weight did not change on the way up. To see what did, you have to check two things at once: the forces, and the torques.",
+ "prereq": [
+  {
+   "q": "A 100 N weight hangs from a level beam, 1.5 m from the axis. What is its torque about the axis?",
+   "options": [
+    "150 N·m",
+    "67 N·m",
+    "100 N·m"
+   ],
+   "correct": 0,
+   "why": "The lever arm is 1.5 m.",
+   "review": "torque"
+  },
+  {
+   "q": "A book rests on a table. How do the forces on it compare?",
+   "options": [
+    "The normal force and the weight are equal",
+    "The normal force is larger",
+    "The weight is larger"
+   ],
+   "correct": 0,
+   "why": "The net force on an object at rest is zero.",
+   "review": "equilibrium-of-forces"
+  }
+ ],
+ "figure": {
+  "figure": "static-equilibrium-ladder",
+  "caption": "Up equals down, left equals right, and the torques about any point cancel."
+ },
+ "chain": [
+  {
+   "cause": "The net force is zero",
+   "effect": "the object does not start to move off"
+  },
+  {
+   "cause": "The net torque is zero as well",
+   "effect": "it does not start to turn either"
+  },
+  {
+   "cause": "You choose the axis at an unknown force",
+   "effect": "that force drops out of the torque equation"
+  },
+  {
+   "cause": "The line of the weight leaves the base",
+   "effect": "nothing can balance its torque, and the object tips"
+  }
+ ],
+ "ideas": [
+  "<b>Three conditions:</b> $\\Sigma F_x = 0$, $\\Sigma F_y = 0$, $\\Sigma\\tau = 0$.",
+  "<b>Any axis works</b> for an object in equilibrium. Pick the one that removes the most unknowns.",
+  "<b>Weight</b> acts at the center of gravity. For a uniform object that is the middle.",
+  "<b>Tipping:</b> it starts when the center of gravity is straight above the edge of the base: $\\tan\\theta = \\frac{\\text{half width}}{\\text{height}}$.",
+  "<b>Check</b> with torques about a second point."
+ ],
+ "misconception": {
+  "wrong": "If the forces on an object cancel, it stays at rest.",
+  "right": "The torques must cancel too. Two equal and opposite forces on different lines leave no net force, and they still turn an object."
+ },
+ "check": [
+  "cph-static-equilibrium-1",
+  "cph-static-equilibrium-2",
+  "cph-static-equilibrium-3",
+  "cph-static-equilibrium-6",
+  "cph-static-equilibrium-7",
+  "cph-static-equilibrium-10",
+  "cph-static-equilibrium-13",
+  "cph-static-equilibrium-14"
+ ],
+ "summary": "An object at rest stays at rest when the forces add to zero and the torques add to zero. Draw every force where it acts, choose the axis at a force you do not know, and write the torque equation first. An object stands as long as its center of gravity is above its base."
+}
