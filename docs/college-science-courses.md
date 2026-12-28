@@ -8,18 +8,27 @@ The status file for all three. A fresh session reads this, `CLAUDE.md`, `docs/co
 - Told and agreed: Part 1 and Part 2 inside each two semester course; the path setup asks which part a student is in; more than 3 tools per
   course from the start; new notes and questions, never copies of the AP® courses; the other college courses' prices ($29 a semester, $49 a
   year); kept out of the sitemap at first.
-- Tools: he said the tool standard had changed that day. The first plan (24 tools picked without evidence) was redone by the new picking rule: 19 kept.
+- Tools: he said the tool standard had changed that day. The first plan (24 tools picked without evidence) was redone by the new picking rule: 18 built.
 - Not asked yet: going live and Premium on sale. The outlines, names, colors and covers are Claude's and he has not seen them.
 
-## Status
+## Status (2026-12-28)
 | Course | Key and folder | Prefix | Chapters, topics | Written | Second read | Lookalike search | Tools |
 |---|---|---|---|---|---|---|---|
-| General Chemistry | `generalchemistry` | `gch`, `Gch` | 22, 120 | all | all | chapters 1-9 only | `docs/college-science-tools.md` |
-| College Physics | `collegephysics` | `cph`, `Cph` | 26, 127 | all | all | chapters 1-8, 16-18; written problems of 9-11, 22-24 | same |
-| Evolution | `evolution` | `evo`, `Evo` | 15, 83 | all | all | chapters 1-6 only | same |
+| General Chemistry | `generalchemistry` | `gch`, `Gch` | 22, 120 | all | all | see below | 8, all reviewed |
+| College Physics | `collegephysics` | `cph`, `Cph` | 26, 127 | all | all | see below | 6, all reviewed |
+| Evolution | `evolution` | `evo`, `Evo` | 15, 83 | all | all | see below | 4, all reviewed |
 
-**Must be done before launch:** the lookalike search for every chapter not named above. The session's 1,000 web searches ran out on
-2026-12-28. Each `docs/college-science-reviews/*-accuracy.md` lists what was never searched and what to search first.
+**Lookalike search:** every written problem was searched, and the data sets of each chapter in part; what was too close was rewritten and read
+again. The 2026-12-28 pass (General Chemistry 10 to 22, College Physics 9 to 15 and 19 to 26, Evolution 7 to 15) saw page titles and links only, so
+"no match" there is a weak check. Most single questions were never searched. Lists: the accuracy reports and `evolution-originality.md`.
+
+**Trial build:** all chapters published in a separate copy (`data/published.json` on this branch stays empty until launch, so the courses' pages here are
+not the full ones). To repeat: put every chapter of the map in `published.json`, run every `build-*` of `scripts/ci-local.sh` twice, then the checks.
+Study path: `parts` in `assets/path/<key>.json` (from the map) gives "Part 2" as a starting point; the chapters before it are covered, not done.
+
+**Before launch:** his word; merge main; the open points for a person; decide if Part 2 gets a free chapter (both free chapters are in Part 1); then the
+launch record's list (migration, Polar products, `premium.js` and `LIVE_PRODUCTS`, live flags, hub, 404, search and llms.txt lists, a11y pages,
+`college-launch.test.mjs`, `premium-data.mjs` counts, sitemap hold).
 
 Branch `claude/college-science-courses`. Forked and registered hidden and unpaid as `docs/college-bio-courses.md` ("How a course is
 started") says. Outlines: `docs/<key>-dependency-map.json`. Briefs: `docs/college-science-author.md`, `docs/college-science-tools.md`.
@@ -33,7 +42,7 @@ PHYS 2020, CUNY PHYS 20400, CMU OLI College Physics 2, CSULB, Michigan, Oregon a
 1. General Chemistry: ch 1-3, 4-6, 7-9 (started 2026-12-27), then 10-12, 13-15, 16-17, 18-19, 20-22.
 2. College Physics: ch 1-4, 5-8, 16-18 (started 2026-12-27), then 9-11, 12-15, 19-21, 22-24, 25-26.
 3. Evolution: ch 1-3, 4-6 (started 2026-12-27), then 7-9, 10-12, 13-15.
-After writing: a second read of every chapter by someone who did not write it (`docs/college-bio-reviewer.md`), the 19 tools, then the lead
+After writing: a second read of every chapter by someone who did not write it (`docs/college-bio-reviewer.md`), the tools (18 built), then the lead
 publishes the chapters on this branch, builds every page, asks "are you in 1 or 2?" in the path setup of the two part courses, runs
 `scripts/ci-local.sh` with `BROWSER=1`, and shows the owner. Launch needs his word: database migration, Polar products, `premium.js`, the live
 flags and lists in `docs/college-bio-courses.md` ("Launch record"). Merge main first; the college biology tools branch changes the same docs.
