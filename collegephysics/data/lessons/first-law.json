@@ -1,0 +1,71 @@
+{
+ "topic": "first-law",
+ "hook": "Hold a rubber band against your lip and stretch it fast. It feels warm. Nothing hot touched it. You did work on it, and that energy had to go somewhere. The first law keeps track of it.",
+ "prereq": [
+  {
+   "q": "A force of 50 N pushes a cart 2.0 m along its direction. How much work does it do?",
+   "options": [
+    "100 J",
+    "25 J",
+    "52 J"
+   ],
+   "correct": 0,
+   "why": "W = Fd.",
+   "review": "work-by-force"
+  },
+  {
+   "q": "What does the thermal energy of an ideal gas of single atoms depend on?",
+   "options": [
+    "Its amount and its temperature",
+    "Its pressure alone",
+    "The shape of its container"
+   ],
+   "correct": 0,
+   "why": "(3/2)nRT.",
+   "review": "ideal-gas-kinetic-theory"
+  }
+ ],
+ "figure": {
+  "figure": "first-law-bookkeeping",
+  "caption": "What enters minus what leaves is what stays."
+ },
+ "chain": [
+  {
+   "cause": "Heat Q enters a gas",
+   "effect": "its internal energy rises"
+  },
+  {
+   "cause": "The gas expands and pushes a piston",
+   "effect": "it does work W, and its internal energy falls"
+  },
+  {
+   "cause": "Both happen together",
+   "effect": "ΔU = Q − W"
+  },
+  {
+   "cause": "The gas is squeezed with no time for heat to leave",
+   "effect": "W is negative, U rises, and the gas gets hot"
+  }
+ ],
+ "ideas": [
+  "<b>First law:</b> $\\Delta U = Q - W$.",
+  "<b>Signs:</b> <i>Q</i> is positive when heat enters. <i>W</i> is positive when the system does work.",
+  "<b>Work at constant pressure:</b> $W = P\\Delta V$, in Pa and m³.",
+  "<b>Ideal gas of single atoms:</b> $\\Delta U = \\frac{3}{2}nR\\Delta T$."
+ ],
+ "misconception": {
+  "wrong": "Adding heat always raises the temperature.",
+  "right": "A gas can take in heat and spend all of it on work, or even more. Then its temperature stays the same or falls."
+ },
+ "check": [
+  "cph-first-law-1",
+  "cph-first-law-2",
+  "cph-first-law-4",
+  "cph-first-law-6",
+  "cph-first-law-7",
+  "cph-first-law-8",
+  "cph-first-law-13",
+  "cph-first-law-15"
+ ],
+ "summary": "The first law is conservation of energy: the internal energy of a system changes by the heat that enters minus the work the system does. A gas does work PΔV when it expands at constant pressure. Q and W depend on the path, but ΔU depends just on the start and the end."
+}

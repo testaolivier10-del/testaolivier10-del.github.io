@@ -1,0 +1,849 @@
+{
+ "stimuli": {
+  "first-law-s1": {
+   "kind": "quantitative",
+   "title": "Four short processes",
+   "text": "A gas goes through four processes. Some of the numbers have been left out.",
+   "invented": true,
+   "table": {
+    "caption": "Energy bookkeeping (invented data for practice)",
+    "cols": [
+     "Process",
+     "Q (J)",
+     "W (J)",
+     "ΔU (J)"
+    ],
+    "rows": [
+     [
+      "1",
+      "+500",
+      "+200",
+      "?"
+     ],
+     [
+      "2",
+      "−150",
+      "?",
+      "0"
+     ],
+     [
+      "3",
+      "0",
+      "−320",
+      "?"
+     ],
+     [
+      "4",
+      "?",
+      "0",
+      "−90"
+     ]
+    ]
+   }
+  },
+  "first-law-s2": {
+   "kind": "quantitative",
+   "title": "Gas under a piston",
+   "text": "Gas in an upright cylinder is warmed slowly. It lifts a piston while its pressure stays constant.",
+   "invented": true,
+   "table": {
+    "caption": "The cylinder (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Pressure of the gas",
+      "1.20 × 10<sup>5</sup> Pa"
+     ],
+     [
+      "Area of the piston",
+      "0.0120 m²"
+     ],
+     [
+      "Distance the piston rises",
+      "0.0800 m"
+     ],
+     [
+      "Heat added to the gas",
+      "350 J"
+     ]
+    ]
+   }
+  },
+  "first-law-s3": {
+   "kind": "quantitative",
+   "title": "A long bike ride",
+   "text": "Take a cyclist as the system. During a ride of two hours the cyclist gives off heat (evaporated sweat included) and does work on the pedals. Leave out food, water and breath. 1 kcal = 4186 J.",
+   "invented": true,
+   "table": {
+    "caption": "The ride (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Heat given off",
+      "3.10 × 10<sup>6</sup> J"
+     ],
+     [
+      "Work done on the pedals",
+      "8.6 × 10<sup>5</sup> J"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-first-law-1",
+   "unit": "thermodynamics",
+   "topic": "first-law",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "In this course ΔU = Q − W. What does a negative W mean?",
+   "options": [
+    "The system gives off heat",
+    "The surroundings do work on the system",
+    "The system expands and pushes its surroundings back",
+    "The internal energy of the system falls"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Q is positive when heat enters. W is positive when the system does work.",
+    "options": [
+     "That is a negative Q.",
+     "Right: W counts work done <i>by</i> the system, so work done on it is negative.",
+     "Then the system does work, and W is positive.",
+     "A negative W adds to U. Whether U falls also depends on Q."
+    ]
+   }
+  },
+  {
+   "id": "cph-first-law-2",
+   "unit": "thermodynamics",
+   "topic": "first-law",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is ΔU in process 1, in J?",
+   "stimulus": "first-law-s1",
+   "why": {
+    "correct": "$\\Delta U = Q - W = 500\\text{ J} - 200\\text{ J} = +300\\text{ J}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      500,
+      200
+     ]
+    },
+    "prob": false,
+    "unit": "J",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 700,
+      "why": "Work done by the gas takes energy out, so it is subtracted."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-first-law-3",
+   "unit": "thermodynamics",
+   "topic": "first-law",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is W in process 2, in J?",
+   "stimulus": "first-law-s1",
+   "why": {
+    "correct": "$W = Q - \\Delta U = -150\\text{ J} - 0 = -150\\text{ J}$. The gas is squeezed, and all of the work leaves as heat."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      -150,
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "J",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 150,
+      "why": "Check the sign: heat left the gas, and U did not change, so work was done on the gas."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-first-law-4",
+   "unit": "thermodynamics",
+   "topic": "first-law",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is ΔU in process 3, in J?",
+   "stimulus": "first-law-s1",
+   "why": {
+    "correct": "$\\Delta U = Q - W = 0 - (-320\\text{ J}) = +320\\text{ J}$. Squeezing the gas quickly warms it."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      0,
+      320
+     ]
+    },
+    "prob": false,
+    "unit": "J",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": -320,
+      "why": "Subtracting a negative number adds: 0 − (−320) = +320."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-first-law-5",
+   "unit": "thermodynamics",
+   "topic": "first-law",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What could process 4 be?",
+   "stimulus": "first-law-s1",
+   "options": [
+    "A gas that expands in a cylinder with thick insulation",
+    "A gas that is squeezed while it stays at one temperature",
+    "A gas that is warmed in a closed steel tank",
+    "A gas that cools in a closed steel tank"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "W = 0 points to a fixed volume. ΔU < 0 with W = 0 means that Q = −90 J.",
+    "options": [
+     "Then Q would be zero and W positive.",
+     "Then W would be negative and not zero.",
+     "The volume fits, but U would rise.",
+     "Right: no change in volume, so no work, and heat leaves."
+    ]
+   }
+  },
+  {
+   "id": "cph-first-law-6",
+   "unit": "thermodynamics",
+   "topic": "first-law",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much work does the gas do, in J?",
+   "stimulus": "first-law-s2",
+   "why": {
+    "correct": "$W = P\\Delta V = PA\\Delta x = (1.20 \\times 10^5\\text{ Pa})(0.0120\\text{ m}^2)(0.0800\\text{ m}) = 115\\text{ J}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        120000.0,
+        0.012
+       ]
+      },
+      0.08
+     ]
+    },
+    "prob": false,
+    "unit": "J",
+    "rel": 0.0447,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        120000.0,
+        0.012
+       ]
+      },
+      "why": "That is the force on the piston, in newtons. Multiply by the distance."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        120000.0,
+        0.08
+       ]
+      },
+      "why": "The area is missing: the volume grows by the area times the distance."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-first-law-7",
+   "unit": "thermodynamics",
+   "topic": "first-law",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By how much does the internal energy of the gas change, in J?",
+   "stimulus": "first-law-s2",
+   "why": {
+    "correct": "$\\Delta U = Q - W = 350\\text{ J} - 115\\text{ J} = +235\\text{ J}$. The gas gets warmer."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      350,
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          120000.0,
+          0.012
+         ]
+        },
+        0.08
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "J",
+    "rel": 0.0234,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        350,
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            120000.0,
+            0.012
+           ]
+          },
+          0.08
+         ]
+        }
+       ]
+      },
+      "why": "The gas spends energy on lifting the piston. Subtract the work."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        350,
+        1
+       ]
+      },
+      "why": "That would be right for a piston that is held fast."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-first-law-8",
+   "unit": "thermodynamics",
+   "topic": "first-law",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The piston is now locked in place, and the same 350 J is added from the same start. How does the rise in temperature compare?",
+   "stimulus": "first-law-s2",
+   "options": [
+    "It is larger",
+    "It is the same, since the heat is the same",
+    "It is smaller, since the pressure rises",
+    "It is zero, since the volume is fixed"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is why a gas has two specific heats, a larger one at constant pressure and a smaller one at constant volume.",
+    "options": [
+     "Right: no work is done, so all 350 J goes into internal energy.",
+     "Before, 115 J of the 350 J went into lifting the piston.",
+     "A higher pressure is a result of the higher temperature. It does not use up energy.",
+     "A fixed volume means no work. The heat still raises U."
+    ]
+   }
+  },
+  {
+   "id": "cph-first-law-9",
+   "unit": "thermodynamics",
+   "topic": "first-law",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the change in the internal energy of the cyclist, in units of 10<sup>6</sup> J? Give the sign.",
+   "stimulus": "first-law-s3",
+   "why": {
+    "correct": "Heat leaves, so $Q = -3.10 \\times 10^6\\text{ J}$. The cyclist does work, so $W = +0.86 \\times 10^6\\text{ J}$. $\\Delta U = Q - W = -3.96 \\times 10^6\\text{ J}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      -3.1,
+      0.86
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        -3.1,
+        0.86
+       ]
+      },
+      "why": "The work also costs energy. With W = +0.86, subtract it."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        3.1,
+        0.86
+       ]
+      },
+      "why": "Both flows take energy out of the body, so U falls."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-first-law-10",
+   "unit": "thermodynamics",
+   "topic": "first-law",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Body fat releases about 9.0 kcal per gram. How many grams would cover this, if fat were the sole fuel?",
+   "stimulus": "first-law-s3",
+   "why": {
+    "correct": "$\\frac{3.96 \\times 10^6\\text{ J}}{4186\\text{ J/kcal}} = 946\\text{ kcal}$, and $\\frac{946\\text{ kcal}}{9.0\\text{ kcal/g}} = 105\\text{ g}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        3960000.0,
+        4186
+       ]
+      },
+      9.0
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "rel": 0.0495,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          860000.0,
+          4186
+         ]
+        },
+        9.0
+       ]
+      },
+      "why": "The heat given off has to come from the fuel too."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3960000.0,
+        4186
+       ]
+      },
+      "why": "That is the energy in kcal. Divide by 9.0 kcal/g."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-first-law-11",
+   "unit": "thermodynamics",
+   "topic": "first-law",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The temperature of the cyclist is the same before and after the ride. How can the internal energy have changed?",
+   "stimulus": "first-law-s3",
+   "options": [
+    "It has not, since the temperature is the same",
+    "The work was done by the bike, not by the body",
+    "Fuel and oxygen turned into products with less energy in their bonds",
+    "Internal energy left the body as temperature"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Internal energy counts bonds as well as motion.",
+    "options": [
+     "That holds for an ideal gas, not for a body full of fuel.",
+     "The legs push the pedals through a distance, so the body does the work.",
+     "Right: internal energy includes the energy in chemical bonds.",
+     "Temperature is not a form of energy that can leave."
+    ]
+   }
+  },
+  {
+   "id": "cph-first-law-12",
+   "unit": "thermodynamics",
+   "topic": "first-law",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A sealed steel tank holds 2.00 mol of argon, a gas of single atoms. How much heat raises its temperature by 45.0 K, in J? Use R = 8.31 J/(mol·K).",
+   "why": {
+    "correct": "The volume is fixed, so $W = 0$ and $Q = \\Delta U = \\frac{3}{2}nR\\Delta T = 1.5(2.00\\text{ mol})(8.31\\text{ J/(mol·K)})(45.0\\text{ K}) = 1120\\text{ J}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1.5,
+          2.0
+         ]
+        },
+        8.31
+       ]
+      },
+      45.0
+     ]
+    },
+    "prob": false,
+    "unit": "J",
+    "rel": 0.0225,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2.5,
+            2.0
+           ]
+          },
+          8.31
+         ]
+        },
+        45.0
+       ]
+      },
+      "why": "The factor 5/2 belongs to constant pressure, where the gas also does work."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2.0,
+          8.31
+         ]
+        },
+        45.0
+       ]
+      },
+      "why": "The factor 3/2 is missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-first-law-13",
+   "unit": "thermodynamics",
+   "topic": "first-law",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A 60.0 W mixer runs for 90.0 s in a bowl of batter while 1500 J of heat leaks into the room. Take the batter as the system. Write the setup for the change in its internal energy. Then give the number in J.",
+   "why": {
+    "correct": "Heat leaves: $Q = -1500\\text{ J}$. The mixer does work <i>on</i> the batter: $W = -(60.0\\text{ W})(90.0\\text{ s}) = -5400\\text{ J}$. $\\Delta U = Q - W = -1500\\text{ J} + 5400\\text{ J} = +3900\\text{ J}$."
+   },
+   "setup": {
+    "answer": "-1500 + 60.0*90.0",
+    "mistakes": [
+     {
+      "expr": "-1500 - 60.0*90.0",
+      "why": "Work done on the batter adds energy. W is negative, so −W is positive."
+     },
+     {
+      "expr": "1500 + 60.0*90.0",
+      "why": "The heat leaves the batter, so Q is negative."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       -1500,
+       {
+        "fn": "mul",
+        "args": [
+         60.0,
+         90.0
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "J",
+     "rel": 0.02,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-first-law-14",
+   "unit": "thermodynamics",
+   "topic": "first-law",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "You pump up a bicycle tire fast, and the barrel of the pump gets hot. What is the main reason?",
+   "options": [
+    "Friction of the piston against the barrel",
+    "You do work on the air when you squeeze it",
+    "Air molecules rub against each other when crowded",
+    "The air draws heat from your hand"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Q is close to zero and W is negative, so ΔU = Q − W is positive.",
+    "options": [
+     "It adds a little. An almost frictionless pump gets hot as well.",
+     "Right: there is little time for heat to leave, so the work raises the internal energy of the air.",
+     "Molecules have no friction between them. They gain speed when the moving piston hits them.",
+     "The air is hotter than your hand, so heat flows the other way."
+    ]
+   }
+  },
+  {
+   "id": "cph-first-law-15",
+   "unit": "thermodynamics",
+   "topic": "first-law",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A gas goes from state X to state Y along two different paths. What must be the same for both paths? Select all that apply.",
+   "options": [
+    "The heat that enters",
+    "The change in internal energy",
+    "Q − W",
+    "The work done by the gas"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Q and W describe a process. U, P, V and T describe a state.",
+    "options": [
+     "Not the same in general: it depends on the path.",
+     "Right: U is fixed by the state.",
+     "Right: it equals ΔU.",
+     "Not the same in general: it depends on how the pressure changed on the way."
+    ]
+   }
+  },
+  {
+   "id": "cph-first-law-16",
+   "unit": "thermodynamics",
+   "topic": "first-law",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In an engine test, 1.80 mol of an ideal gas of single atoms cools by 30.0 K while it does 410 J of work. How much heat enters the gas, in J? Give the sign. Use R = 8.31 J/(mol·K).",
+   "why": {
+    "correct": "$\\Delta U = \\frac{3}{2}(1.80)(8.31)(-30.0)\\text{ J} = -673\\text{ J}$. $Q = \\Delta U + W = -673\\text{ J} + 410\\text{ J} = -263\\text{ J}$. Heat leaves the gas."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            1.5,
+            1.8
+           ]
+          },
+          8.31
+         ]
+        },
+        -30.0
+       ]
+      },
+      410
+     ]
+    },
+    "prob": false,
+    "unit": "J",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              1.5,
+              1.8
+             ]
+            },
+            8.31
+           ]
+          },
+          30.0
+         ]
+        },
+        410
+       ]
+      },
+      "why": "The gas cools, so ΔU is negative."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              1.5,
+              1.8
+             ]
+            },
+            8.31
+           ]
+          },
+          -30.0
+         ]
+        },
+        410
+       ]
+      },
+      "why": "Solve ΔU = Q − W for Q: add the work."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-first-law-17",
+   "unit": "thermodynamics",
+   "topic": "first-law",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Gas in a cylinder takes in 200 J of heat, and its temperature falls. What must be true of the work it does?",
+   "options": [
+    "It is negative",
+    "It is between 0 and 200 J",
+    "It is more than 200 J",
+    "It is exactly 200 J"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "For an ideal gas, a falling temperature means a falling U.",
+    "options": [
+     "Then work would be done on the gas, and U would rise by more than 200 J.",
+     "Then U would rise, and the gas would get warmer.",
+     "Right: ΔU = 200 J − W is negative just if W is above 200 J.",
+     "Then U and the temperature would stay the same."
+    ]
+   }
+  }
+ ]
+}

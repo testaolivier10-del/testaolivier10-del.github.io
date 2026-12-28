@@ -1,0 +1,56 @@
+<p>There are two ways to warm your hands. You can hold them near a fire, or you can rub them together. The first uses heat, the second uses work. Afterward your hands cannot tell the difference. The <b>first law of thermodynamics</b> puts both ways into one equation.</p>
+
+<h2>Choose a system</h2>
+<p>First decide what you are keeping the books for: the gas in a cylinder, a cup of tea, a whole body. That is the <b>system</b>. All the rest is the surroundings.</p>
+<p>The <b>internal energy</b> $U$ of the system is the energy of all its molecules, both their motion and the bonds between them. For an ideal gas of single atoms, the last chapter gives</p>
+<p>$$U = \frac{3}{2}nRT$$</p>
+<p>so for a fixed amount of ideal gas, $U$ depends on temperature alone.</p>
+
+<h2>The first law, and our signs</h2>
+<p>Energy can enter or leave as heat, and it can enter or leave as work. Nothing gets lost, so</p>
+<p>$$\Delta U = Q - W$$</p>
+<table class="compare">
+<thead><tr><th></th><th>Positive</th><th>Negative</th></tr></thead>
+<tbody>
+<tr><th><i>Q</i></th><td>heat enters the system</td><td>heat leaves the system</td></tr>
+<tr><th><i>W</i></th><td>the system does work on its surroundings</td><td>the surroundings do work on the system</td></tr>
+</tbody>
+</table>
+<p><b>We use these signs in the whole chapter.</b> $W$ is always the work done <i>by</i> the system. Chemistry courses often write $\Delta U = q + w$, where $w$ is the work done <i>on</i> the system. The physics is the same. Just the sign of the work is turned around. Check which form your course uses, and stay with it.</p>
+<figure id="fig-books" data-fig="first-law-bookkeeping"><figcaption>350 J comes in as heat, 115 J goes out as work, 235 J stays. The arrows are to scale.</figcaption></figure>
+
+<h2>Work done by a gas</h2>
+<p>A gas pushes on a piston of area $A$ with a force $F = PA$. If the piston moves out by $\Delta x$ at constant pressure, the work is $F\Delta x = PA\Delta x$. But $A\Delta x$ is the added volume, so</p>
+<p>$$W = P\Delta V$$</p>
+<figure id="fig-piston" data-fig="first-law-piston"><figcaption>The gas takes in heat, expands and lifts the piston with its load.</figcaption></figure>
+<p>When the gas expands, $W$ is positive. When it is squeezed, $\Delta V$ is negative and so is $W$. If the volume does not change, no work is done, however high the pressure gets. The units fit: $1\text{ Pa} \times 1\text{ m}^3 = 1\text{ J}$. A handy shortcut: 1 kPa times 1 L is also 1 J.</p>
+<div class="worked">
+<p><b>Worked problem: warming air in a balloon.</b> A party balloon holds 0.160 mol of helium at 1.05 × 10<sup>5</sup> Pa. It is carried from a cold garage at 5 °C into a room at 25 °C. The pressure hardly changes. How much heat enters?</p>
+<p><b>1. Internal energy.</b> Helium is a gas of single atoms: $\Delta U = \frac{3}{2}(0.160\text{ mol})(8.31\text{ J/(mol·K)})(20\text{ K}) = 39.9\text{ J}$.</p>
+<p><b>2. Work.</b> At constant pressure $P\Delta V = nR\Delta T = (0.160)(8.31)(20)\text{ J} = 26.6\text{ J}$. It is positive, since the balloon grows.</p>
+<p><b>3. Heat.</b> $Q = \Delta U + W = 39.9\text{ J} + 26.6\text{ J} = 66.5\text{ J}$.</p>
+<p><b>4. Make sense of it.</b> 40% of the heat went into pushing back the air of the room. In a rigid tank, 39.9 J would have been enough for the same warming.</p>
+</div>
+
+<p>If the pressure changes during the process, $P\Delta V$ no longer works in one step. The next topic shows how to read the work from a graph. If a gas expands into an empty space, it pushes against nothing. Then $W = 0$, even though the volume grows.</p>
+
+<h2>States and paths</h2>
+<p>$P$, $V$, $T$ and $U$ describe the <i>state</i> of a gas. They are <b>state variables</b>. $Q$ and $W$ do not belong to a state. They tell what crossed the border on the way from one state to another. A bank account is a good picture. The balance is like $U$. Checks and cash are two ways to change it, like $W$ and $Q$. From the balance alone you cannot tell which was used.</p>
+<p>So two paths between the same two states have the same $\Delta U$, but usually different $Q$ and different $W$. After a full cycle, back at the start, $\Delta U = 0$ and the net heat equals the net work.</p>
+
+<h2>The first law and your body</h2>
+<p>A body gives off heat and does work, so both terms lower its internal energy. The loss comes from bonds: food and oxygen turn into carbon dioxide and water, with less energy in them.</p>
+<div class="worked">
+<p><b>Worked problem: shoveling snow.</b> In half an hour a person does 1.5 × 10<sup>5</sup> J of work on the snow and gives off 6.6 × 10<sup>5</sup> J of heat. Find the change in internal energy, in food calories.</p>
+<p><b>1. Signs.</b> $Q = -6.6 \times 10^5\text{ J}$ and $W = +1.5 \times 10^5\text{ J}$.</p>
+<p><b>2. First law.</b> $\Delta U = -6.6 \times 10^5 - 1.5 \times 10^5 = -8.1 \times 10^5\text{ J}$.</p>
+<p><b>3. Units.</b> $\frac{8.1 \times 10^5\text{ J}}{4186\text{ J/kcal}} = 194\text{ kcal}$ of stored fuel used.</p>
+</div>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Losing a sign.</b> Write $Q$ and $W$ with their signs first, and then put them into the equation.</li>
+<li><b>Taking heat for a change in temperature.</b> Ice at 0 °C takes in heat and stays at 0 °C.</li>
+<li><b>Using gauge pressure in $P\Delta V$.</b> The gas pushes with its absolute pressure.</li>
+<li><b>Saying that a system "has" work or heat.</b> It has internal energy.</li>
+</ul>
