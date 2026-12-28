@@ -1,0 +1,79 @@
+/* Purification Lab (biochemistry/assets/tools/purification-lab.js). OWNED BY THIS TOOL ONLY.
+   One color per idea: green is your enzyme, slate is every other protein, amber is what you pooled. */
+.pl-stage{display:flex;flex-direction:column;gap:8px;min-height:0;}
+.ls-root .pl-stage{flex:1;}
+.pl-stage [hidden]{display:none !important;}
+.pl-row{display:flex;gap:8px;align-items:stretch;}
+.pl-chips{display:flex;flex-wrap:wrap;flex:1;gap:8px;min-width:0;}
+.pl-chip{flex:1 1 0;min-width:0;min-height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 6px;margin:0;border:2px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink);font:900 15px/1.15 var(--font-ui);cursor:pointer;touch-action:manipulation;text-align:center;}
+.pl-chip small{font:800 12px/1.15 var(--font-ui);color:var(--muted);}
+.pl-chip:hover{border-color:#17794E;}
+.pl-chip[aria-pressed="true"]{border-color:#17794E;background:#E4F3EA;color:#115C3B;}
+.pl-chip[aria-pressed="true"] small{color:#115C3B;}
+:root[data-theme="dark"] .pl-chip[aria-pressed="true"]{background:rgba(103,211,155,.16);border-color:#67D39B;color:#CFF0DE;}
+:root[data-theme="dark"] .pl-chip[aria-pressed="true"] small{color:#CFF0DE;}
+.pl-chip.pl-note{flex-basis:100%;font-size:14px;color:var(--muted);border-style:dashed;}
+.pl-sub{flex:1 1 100%;display:flex;gap:8px;min-width:0;}
+.pl-sub .pl-chip{flex:1 1 0;}
+.pl-r[aria-pressed="true"]{border-color:#B06A09;background:#FBEFD9;color:#8A5207;}
+.pl-r[aria-pressed="true"] small{color:#8A5207;}
+:root[data-theme="dark"] .pl-r[aria-pressed="true"]{background:rgba(240,180,60,.16);border-color:#F0B43C;color:#F7DFAE;}
+:root[data-theme="dark"] .pl-r[aria-pressed="true"] small{color:#F7DFAE;}
+.pl-b{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:46px;min-width:46px;padding:0 14px;margin:0;border:2px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink);font:900 15px/1 var(--font-ui);white-space:nowrap;cursor:pointer;touch-action:manipulation;}
+.pl-b:hover{background:var(--ctint);} .pl-b .tk2-i{width:18px;height:18px;}
+.pl-b:disabled{opacity:.42;cursor:default;}
+.pl-keep{border-color:#17794E;color:#115C3B;}
+.pl-keep:disabled{border-color:var(--line);color:var(--ink);}
+:root[data-theme="dark"] .pl-keep{border-color:#67D39B;color:#9BE7C0;}
+:root[data-theme="dark"] .pl-keep:disabled{border-color:var(--line);color:var(--ink);}
+.pl-chip:focus-visible,.pl-b:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.pl-scene{position:relative;flex:1 1 auto;min-height:430px;border-radius:18px;overflow:hidden;background:#EBF1F1;font-family:var(--font-ui);}
+:root[data-theme="dark"] .pl-scene{background:#1C2A31;}
+.pl-size{transition:none !important;/* with reduced motion the site shortens every transition, and the knobs read this width at once */position:absolute;left:0;top:0;pointer-events:none;}
+.pl-cv{position:absolute;left:0;top:0;display:block;pointer-events:none;}
+.pl-hit{position:absolute;touch-action:pan-y;cursor:ew-resize;}
+/* the knobs keep a light face in both themes */
+.pl-scene .tk2-drag,.pl-scene .tk2-handle{--white:#fff;--card:#fff;--cink:#B06A09;}
+:root[data-theme="dark"] .pl-scene .tk2-dot{background:#fff;}
+:root[data-theme="dark"] .pl-scene .tk2-groove::before{background:repeating-linear-gradient(90deg,rgba(255,255,255,.62) 0 6px,transparent 6px 10px);}
+/* why */
+.pl-why{flex:none;min-height:43px;}
+.pl-why .tk2-cz{background:var(--cz);}
+.pl-why .is-step{--cz:#E7EDF2;--cz-ink:#3C4D5C;} .pl-why .is-ok{--cz:#E4F3EA;--cz-ink:#115C3B;} .pl-why .is-warn{--cz:#FBEFD9;--cz-ink:#8A5207;} .pl-why .is-bad{--cz:#FBE3DB;--cz-ink:#A83417;} .pl-why .is-pure{--cz:#EDE8F7;--cz-ink:#4A2678;}
+:root[data-theme="dark"] .pl-why .is-step{--cz:rgba(160,185,205,.15);--cz-ink:#BFD0DC;} :root[data-theme="dark"] .pl-why .is-ok{--cz:rgba(103,211,155,.15);--cz-ink:#9BE7C0;} :root[data-theme="dark"] .pl-why .is-warn{--cz:rgba(240,180,60,.15);--cz-ink:#F2CC80;} :root[data-theme="dark"] .pl-why .is-bad{--cz:rgba(245,160,135,.15);--cz-ink:#F7AC95;} :root[data-theme="dark"] .pl-why .is-pure{--cz:rgba(200,170,245,.15);--cz-ink:#DCC9F8;}
+/* the purification table under the picture */
+.pl-tbl{flex:none;} .pl-tbl:empty{display:none;}
+.pl-tbl table{font-size:13.5px;} .pl-tbl th,.pl-tbl td{padding:5px 8px;}
+.pl-tbl small{display:block;font:700 11.5px var(--font-ui);color:var(--muted);}
+.pl-tbl caption{font:800 12.5px var(--font-ui);color:var(--muted);text-align:left;padding-bottom:4px;}
+/* Test yourself */
+.pl-num{display:flex;flex-direction:column;gap:5px;} .pl-lab{font:800 14px var(--font-ui);color:var(--ink);}
+.pl-in{display:flex;align-items:center;gap:9px;font:800 16px var(--font-ui);color:var(--ink);}
+.pl-in input{width:140px;min-height:46px;box-sizing:border-box;padding:6px 12px;border:2px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink);font:800 18px var(--font-ui);}
+.pl-in input:focus-visible{outline:3px solid var(--cink);outline-offset:1px;}
+.pl-num.is-no input{border-color:var(--bad);} .pl-num.is-ok input{border-color:var(--good);opacity:1;-webkit-text-fill-color:var(--ink);}
+.pl-q,.pl-form,.pl-msg,.pl-act{display:flex;flex-direction:column;gap:12px;}
+.pl-msg:empty,.pl-act:empty,.pl-sol:empty,.pl-q:empty,.pl-below:empty{display:none;}
+.pl-below{display:flex;flex-direction:column;gap:12px;padding:6px 8px 18px;}
+.pl-ops{margin:0;padding:0;border:0;display:flex;flex-direction:column;gap:8px;min-width:0;}
+.pl-op{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 12px;border:2px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink);font:800 15px/1.35 var(--font-ui);cursor:pointer;}
+.pl-op:hover{border-color:var(--cink);} .pl-op:has(input:checked){border-color:var(--cink);background:var(--ctint);} .pl-op:has(input:focus-visible){outline:3px solid var(--cink);outline-offset:2px;}
+.pl-op input{flex:none;width:19px;height:19px;margin:0;accent-color:var(--cink);}
+:root[data-theme="dark"] .pl-op input{color-scheme:dark;}
+.pl-op.is-no{border-color:var(--bad);} .pl-op.is-ok{border-color:var(--good);} .pl-op.is-off{opacity:.55;cursor:default;}
+.pl-below .tk2-ok-t{margin-top:4px;} .pl-below .pl-msg:has(.tk2-ok-t) ~ .pl-form .pl-ops{display:none;}
+.pl-check{align-self:flex-start;min-width:130px;} .pl-check[hidden]{display:none;}
+.pl-msg .tk2-ok-t{margin:0;}
+.pl-act .tk2-btn{align-self:stretch;} .pl-quiet{background:transparent;color:var(--cink);box-shadow:inset 0 0 0 2px var(--cink);}
+.pl-tally{margin:0;font:700 13.5px var(--font-ui);color:var(--muted);text-align:center;}
+.pl-ref p{margin:0 0 10px;} .pl-ref h3{margin:16px 0 8px;}
+@media (min-width:1000px){ .ls-root .pl-scene{min-height:400px;} }
+@media (min-width:1000px) and (max-height:800px){ .ls-root .pl-scene{min-height:330px;} .pl-stage{gap:6px;} }
+@media (max-width:1100px){ .pl-chip{font-size:13.5px;} .pl-chip small{font-size:11px;} }
+@media (max-width:640px){
+  .pl-scene{border-radius:14px;min-height:0;} .pl-row,.pl-chips{gap:5px;} .pl-chip{flex:1 1 40%;padding:4px 3px;font-size:12.5px;border-radius:11px;} .pl-chip small{font-size:10.5px;}
+  .pl-chip{min-height:40px;} .pl-b{padding:0 9px;} .pl-b>span{display:none;} .pl-l{display:none;} .pl-s{display:inline;} .pl-tbl table{font-size:12.5px;} .pl-tbl th,.pl-tbl td{padding:4px 6px;}
+}
+@media (min-width:641px){ .pl-s{display:none;} }
+@media (max-width:379px){ .pl-chip{font-size:11.5px;} .pl-chip small{display:none;} .ls-root .pl-why .tk2-cz{font-size:12.5px;padding-left:6px;padding-right:6px;} .ls-root .pl-why .tk2-cause{gap:4px;} }
+@media (max-width:999.98px) and (max-height:540px) and (orientation:landscape){ .pl-scene{min-height:0;} .ls-root.tk2 .ls-main{display:flex;flex-direction:column;} .ls-root.tk2 .ls-dock{height:auto;} .pl-tbl{display:none;} }

@@ -1,0 +1,18 @@
+{
+ "slug": "purification-lab",
+ "kind": "simulator",
+ "topic": "purification-tables",
+ "intro": "<p>Run a crude extract down the column you choose, pool the fractions yourself, and watch the purification table and the gel fill in. Each step keeps a property your enzyme has and the others lack, and every one of them costs you enzyme.</p>",
+ "howItWorksTitle": "How the tool decides",
+ "howItWorks": "<p><b>Where each protein comes off.</b> An ion exchanger sorts on net charge: a protein with the wrong sign washes straight through, and the rest come off in order of how hard they are held. A size-exclusion column sorts on the size of the folded protein, large first. A nickel column holds only a His tag. A salt cut takes proteins out of solution one after another as the saturation rises.</p><p><b>The three numbers.</b> Specific activity is units ÷ mg, yield is units now ÷ units at the start, and fold purification is specific activity now ÷ specific activity at the start, exactly as in the notes. The enzyme keeps all of its activity here, so its units follow its protein.</p><p><b>What is simplified.</b> The masses and pI values come from published calibration standards; the saturation at which a protein falls out of solution, and the share that leaves the column at all, are chosen for this tool. \"?\" says which is which.</p>",
+ "contexts": [
+  { "id": "table", "types": ["table"], "topic": "purification-tables" },
+  { "id": "units", "types": ["units"], "topic": "purification-tables" },
+  { "id": "read", "types": ["read"], "topic": "purification-tables" },
+  { "id": "beads", "types": ["beads"], "topic": "protein-chromatography" },
+  { "id": "sec", "types": ["sec"], "topic": "protein-chromatography" },
+  { "id": "gel", "types": ["gel"], "topic": "protein-electrophoresis" },
+  { "id": "pool", "types": ["pool"], "topic": "protein-chromatography" },
+  { "id": "plan", "types": ["plan"], "topic": "protein-chromatography" }
+ ]
+}
