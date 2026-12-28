@@ -1,0 +1,998 @@
+{
+ "stimuli": {
+  "buoyancy-s1": {
+   "kind": "quantitative",
+   "title": "Weighing a person under water",
+   "text": "To find body fat, a lab weighs a person of 74.0 kg on a chair that hangs in warm water. The person breathes out and sits still under water. Even then, some air stays in the lungs. The weight of the chair has been subtracted.",
+   "invented": true,
+   "table": {
+    "caption": "Underwater weighing (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Weight in air",
+      "725 N"
+     ],
+     [
+      "Reading under water",
+      "33.0 N"
+     ],
+     [
+      "Density of the warm water",
+      "996 kg/m³"
+     ],
+     [
+      "Air left in the lungs",
+      "1.30 L"
+     ]
+    ]
+   }
+  },
+  "buoyancy-s2": {
+   "kind": "visual",
+   "title": "How many people can a raft carry?",
+   "text": "A raft of pine wood is 3.00 m long, 2.00 m wide and 0.250 m thick. The wood has a density of 520 kg/m³. The raft floats level in a freshwater lake.",
+   "invented": true,
+   "figure": "buoyancy-raft"
+  },
+  "buoyancy-s3": {
+   "kind": "quantitative",
+   "title": "What lifts a balloon?",
+   "text": "The table gives the density of four gases at the pressure at sea level.",
+   "source": "Calculated from the ideal gas law at 101.3 kPa",
+   "table": {
+    "caption": "Densities of gases",
+    "cols": [
+     "Gas",
+     "Density (kg/m³)"
+    ],
+    "rows": [
+     [
+      "Air, 20 °C",
+      "1.20"
+     ],
+     [
+      "Air, 100 °C",
+      "0.95"
+     ],
+     [
+      "Helium, 20 °C",
+      "0.166"
+     ],
+     [
+      "Hydrogen, 20 °C",
+      "0.084"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-buoyancy-1",
+   "unit": "fluids",
+   "topic": "buoyancy",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "An object is fully under water. What sets the size of the buoyant force on it?",
+   "options": [
+    "The weight of the object itself",
+    "How deep below the surface it is",
+    "The weight of the water above it",
+    "The weight of the water it displaces"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "$F_B = \\rho_{fluid}V_{displaced}\\,g$.",
+    "options": [
+     "A steel ball and a wax ball of one size feel the same buoyant force.",
+     "Pressure grows with depth on the top and on the bottom alike. The difference stays the same.",
+     "That water also pushes on the bottom, through the water around the object.",
+     "Right: that is the principle of Archimedes."
+    ]
+   }
+  },
+  {
+   "id": "cph-buoyancy-2",
+   "unit": "fluids",
+   "topic": "buoyancy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the buoyant force on the person, in N?",
+   "stimulus": "buoyancy-s1",
+   "why": {
+    "correct": "The person is at rest: the scale and the buoyant force together hold up the weight. $F_B = 725\\text{ N} - 33\\text{ N} = 692\\text{ N}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      725,
+      33.0
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        33.0,
+        1
+       ]
+      },
+      "why": "That is what is left of the weight. The water carries the rest."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        725,
+        33
+       ]
+      },
+      "why": "Both the scale and the water push or pull up."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-buoyancy-3",
+   "unit": "fluids",
+   "topic": "buoyancy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the volume of the water that is displaced, in L?",
+   "stimulus": "buoyancy-s1",
+   "why": {
+    "correct": "$V = \\frac{F_B}{\\rho g} = \\frac{692\\text{ N}}{(996\\text{ kg/m}^3)(9.80\\text{ m/s}^2)} = 0.0709\\text{ m}^3 = 70.9\\text{ L}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        692,
+        {
+         "fn": "mul",
+         "args": [
+          996,
+          9.8
+         ]
+        }
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "L",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          725,
+          {
+           "fn": "mul",
+           "args": [
+            996,
+            9.8
+           ]
+          }
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "Use the buoyant force, not the weight."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          692,
+          996
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "Divide by g too: the buoyant force is a weight."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-buoyancy-4",
+   "unit": "fluids",
+   "topic": "buoyancy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Subtract the air in the lungs. What is the density of the body itself, in kg/m³?",
+   "stimulus": "buoyancy-s1",
+   "why": {
+    "correct": "The body takes up $70.9\\text{ L} - 1.3\\text{ L} = 69.6\\text{ L} = 0.0696\\text{ m}^3$. $\\rho = \\frac{74.0\\text{ kg}}{0.0696\\text{ m}^3} = 1063\\text{ kg/m}^3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      74.0,
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          692,
+          {
+           "fn": "mul",
+           "args": [
+            996,
+            9.8
+           ]
+          }
+         ]
+        },
+        0.0013
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kg/m³",
+    "rel": 0.005,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        74.0,
+        {
+         "fn": "div",
+         "args": [
+          692,
+          {
+           "fn": "mul",
+           "args": [
+            996,
+            9.8
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "The air in the lungs also displaces water. Take its 1.30 L away."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-buoyancy-5",
+   "unit": "fluids",
+   "topic": "buoyancy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A common formula gives the percent of body fat as 495/<i>D</i> − 450, where <i>D</i> is the density of the body in g/cm³. What percent does it give here?",
+   "stimulus": "buoyancy-s1",
+   "why": {
+    "correct": "$D = 1.063\\text{ g/cm}^3$. $\\frac{495}{1.063} - 450 = 465.7 - 450 = 15.7$. The result is about 16%. An error of just 0.5% in the density would change it by over 2 percentage points."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        495,
+        {
+         "fn": "div",
+         "args": [
+          0.074,
+          {
+           "fn": "sub",
+           "args": [
+            {
+             "fn": "div",
+             "args": [
+              692,
+              {
+               "fn": "mul",
+               "args": [
+                996,
+                9.8
+               ]
+              }
+             ]
+            },
+            0.0013
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      450
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          495,
+          {
+           "fn": "div",
+           "args": [
+            0.074,
+            {
+             "fn": "div",
+             "args": [
+              692,
+              {
+               "fn": "mul",
+               "args": [
+                996,
+                9.8
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        450
+       ]
+      },
+      "why": "That uses the density with the air in the lungs, which gives far too much fat."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-buoyancy-6",
+   "unit": "fluids",
+   "topic": "buoyancy",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Another person is tested but does not breathe out fully, and the lab does not know. How will the result be wrong?",
+   "stimulus": "buoyancy-s1",
+   "options": [
+    "The body seems denser, so body fat seems lower",
+    "The body seems less dense, so body fat seems higher",
+    "The body seems less dense, so body fat seems lower",
+    "The result is right, because air has almost no weight"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Volume is the whole point of the test.",
+    "options": [
+     "Extra air makes the body float better, which looks like more fat.",
+     "Right: the extra air displaces water and lowers the reading.",
+     "Fat is the light part of the body. A low density means more fat.",
+     "It has almost no weight, but it takes up space, and that is what counts here."
+    ]
+   }
+  },
+  {
+   "id": "cph-buoyancy-7",
+   "unit": "fluids",
+   "topic": "buoyancy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How deep is the raft in the water when it is empty, in m?",
+   "stimulus": "buoyancy-s2",
+   "why": {
+    "correct": "It floats, so its weight equals the weight of the displaced water: $\\rho_{wood}V g = \\rho_{water}V_{below}\\,g$. The fraction below is $\\frac{520}{1000} = 0.52$. Depth: $(0.52)(0.250\\text{ m}) = 0.130\\text{ m}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.25,
+        520
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.25,
+          480
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "That is the part above the water."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-buoyancy-8",
+   "unit": "fluids",
+   "topic": "buoyancy",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the largest mass the raft can carry before water washes over its top, in kg. Then give the number.",
+   "stimulus": "buoyancy-s2",
+   "why": {
+    "correct": "At the limit the whole raft is under water: $\\rho_{water}V = \\rho_{wood}V + m$. $m = (1000 - 520)(1.50) = 720\\text{ kg}$."
+   },
+   "setup": {
+    "answer": "(1000 - 520) * 3.00*2.00*0.250",
+    "mistakes": [
+     {
+      "expr": "1000 * 3.00*2.00*0.250",
+      "why": "That is the mass of the displaced water. The raft itself uses up 780 kg of it."
+     },
+     {
+      "expr": "520 * 3.00*2.00*0.250",
+      "why": "That is the mass of the raft."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           {
+            "fn": "sub",
+            "args": [
+             1000,
+             520
+            ]
+           },
+           3.0
+          ]
+         },
+         2.0
+        ]
+       },
+       0.25
+      ]
+     },
+     "prob": false,
+     "unit": "kg",
+     "rel": 0.02,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-buoyancy-9",
+   "unit": "fluids",
+   "topic": "buoyancy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Six people with a total mass of 420 kg step on. How far does the raft sink further, in cm?",
+   "stimulus": "buoyancy-s2",
+   "why": {
+    "correct": "It has to displace another 420 kg of water: $V = 0.420\\text{ m}^3$. Over an area of 6.00 m² that is $\\frac{0.420\\text{ m}^3}{6.00\\text{ m}^2} = 0.070\\text{ m} = 7.0\\text{ cm}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        420,
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            1000,
+            3.0
+           ]
+          },
+          2.0
+         ]
+        }
+       ]
+      },
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          420,
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              520,
+              3.0
+             ]
+            },
+            2.0
+           ]
+          }
+         ]
+        },
+        100
+       ]
+      },
+      "why": "The raft displaces water, not wood."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-buoyancy-10",
+   "unit": "fluids",
+   "topic": "buoyancy",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The raft drifts down the river into the sea. What changes while it floats there?",
+   "stimulus": "buoyancy-s2",
+   "options": [
+    "It rides higher, and the buoyant force is larger",
+    "It sinks deeper, and the buoyant force is larger",
+    "It rides higher, and the buoyant force is the same",
+    "It rides at the same depth, with a larger buoyant force"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "For anything that floats at rest, the buoyant force equals its weight.",
+    "options": [
+     "If the force were larger than the weight, the raft would accelerate upward.",
+     "Denser water holds the same weight with less volume below the surface.",
+     "Right: the force still equals the weight, and denser seawater needs less volume for it.",
+     "Floating at rest means that the two forces are equal."
+    ]
+   }
+  },
+  {
+   "id": "cph-buoyancy-11",
+   "unit": "fluids",
+   "topic": "buoyancy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A weather balloon holds 4.00 m³ of helium. Its skin and its instruments have a mass of 1.90 kg. What is the net upward force on it in air at 20 °C, in N?",
+   "stimulus": "buoyancy-s3",
+   "why": {
+    "correct": "$F_B = (1.20)(4.00)(9.80) = 47.0\\text{ N}$. The helium weighs $(0.166)(4.00)(9.80) = 6.5\\text{ N}$, and the rest 18.6 N. Net: $47.0 - 6.5 - 18.6 = 21.9\\text{ N}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            1.2,
+            0.166
+           ]
+          },
+          4.0
+         ]
+        },
+        1.9
+       ]
+      },
+      9.8
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            1.2,
+            0.166
+           ]
+          },
+          4.0
+         ]
+        },
+        9.8
+       ]
+      },
+      "why": "The skin and the instruments have weight as well, 18.6 N."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            1.2,
+            4.0
+           ]
+          },
+          1.9
+         ]
+        },
+        9.8
+       ]
+      },
+      "why": "The helium has weight too, 6.5 N."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-buoyancy-12",
+   "unit": "fluids",
+   "topic": "buoyancy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What volume of air at 100 °C does a hot air balloon need to lift itself, its basket and its crew, 420 kg in all without the air inside, in m³?",
+   "stimulus": "buoyancy-s3",
+   "why": {
+    "correct": "Displaced cold air must have the mass of the hot air plus the load: $1.20V = 0.95V + 420\\text{ kg}$. $V = \\frac{420\\text{ kg}}{0.25\\text{ kg/m}^3} = 1680\\text{ m}^3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      420,
+      {
+       "fn": "sub",
+       "args": [
+        1.2,
+        0.95
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m³",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        420,
+        1.2
+       ]
+      },
+      "why": "The hot air in the balloon has mass too."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        420,
+        0.95
+       ]
+      },
+      "why": "What counts is the difference of the two densities."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-buoyancy-13",
+   "unit": "fluids",
+   "topic": "buoyancy",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Hydrogen has half the density of helium. How much more can a balloon of the same size lift with hydrogen?",
+   "stimulus": "buoyancy-s3",
+   "options": [
+    "About twice as much",
+    "About 8% more",
+    "About 50% more",
+    "The same amount, since the volume is the same"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The small gain is not worth the danger of fire.",
+    "options": [
+     "The lift comes from the air pushed aside. Both gases weigh little next to it.",
+     "Right: the lift goes as 1.20 minus the density of the gas: 1.116 against 1.034.",
+     "Work out the two differences from 1.20 kg/m³.",
+     "The buoyant force is the same, but the gas inside weighs a little less."
+    ]
+   }
+  },
+  {
+   "id": "cph-buoyancy-14",
+   "unit": "fluids",
+   "topic": "buoyancy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Divers tie a rope to a bronze statue of 90.0 kg on the seabed. What force must the rope give to lift it slowly through the water, in N? Bronze has 8800 kg/m³ and seawater 1025 kg/m³.",
+   "why": {
+    "correct": "$V = \\frac{90.0\\text{ kg}}{8800\\text{ kg/m}^3} = 0.01023\\text{ m}^3$. $F_B = (1025)(0.01023)(9.80) = 103\\text{ N}$. The rope gives $882\\text{ N} - 103\\text{ N} = 779\\text{ N}$. At the surface the pull jumps to 882 N."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        90.0,
+        9.8
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          1025,
+          8800
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        90.0,
+        9.8
+       ]
+      },
+      "why": "That is the pull in air. In water the buoyant force helps."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            90.0,
+            9.8
+           ]
+          },
+          1025
+         ]
+        },
+        8800
+       ]
+      },
+      "why": "That is the buoyant force. The rope has to give the rest."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-buoyancy-15",
+   "unit": "fluids",
+   "topic": "buoyancy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A beaker of water stands on a kitchen scale that is set to zero. You dip in a finger without touching the glass. The part under water has a volume of 9.0 cm³. What does the scale show, in g?",
+   "why": {
+    "correct": "The water pushes up on the finger with the weight of 9.0 cm³ of water. By the third law of Newton, the finger pushes down on the water as hard. The scale shows 9.0 g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1.0,
+      9.0
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0,
+        1
+       ]
+      },
+      "why": "The finger pushes down on the water, though it does not touch the glass."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-buoyancy-16",
+   "unit": "fluids",
+   "topic": "buoyancy",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A brass ball and a glass ball of the same size hang fully under water on two strings. Which is the same for both? Select all that apply.",
+   "options": [
+    "The acceleration if both strings are cut",
+    "The buoyant force",
+    "The pull of the string",
+    "The fraction of the weight that the water carries"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "The water does not know what the ball is made of. It feels just the shape.",
+    "options": [
+     "Not right: the net force and the mass are different for the two.",
+     "Right: they displace equal volumes of water.",
+     "Not right: the brass ball weighs more, so its string pulls harder.",
+     "Not right: the force is the same, but the weights differ."
+    ]
+   }
+  },
+  {
+   "id": "cph-buoyancy-17",
+   "unit": "fluids",
+   "topic": "buoyancy",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A fish hangs still in the water. It then lets some gas out of its swim bladder. Complete the statement.",
+   "why": {
+    "correct": "As it sinks, the higher pressure squeezes the bladder even more, so the fish has to add gas to stop."
+   },
+   "specific": {
+    "frame": "At first the buoyant force is ___ its weight. When the bladder shrinks, the fish displaces ___ water. The fish starts to ___.",
+    "slots": {
+     "a": {
+      "label": "At first",
+      "options": [
+       "equal to",
+       "larger than"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Then it would accelerate upward."
+      }
+     },
+     "b": {
+      "label": "Water displaced",
+      "options": [
+       "less",
+       "more"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A smaller bladder means a smaller fish."
+      }
+     },
+     "c": {
+      "label": "Motion",
+      "options": [
+       "sink",
+       "rise"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The buoyant force is now smaller than the weight."
+      }
+     }
+    },
+    "model": "At first the buoyant force is equal to its weight. When the bladder shrinks, the fish displaces less water. The fish starts to sink."
+   }
+  }
+ ]
+}
