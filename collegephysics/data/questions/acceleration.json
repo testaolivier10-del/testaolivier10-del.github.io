@@ -1,0 +1,726 @@
+{
+ "stimuli": {
+  "acceleration-s1": {
+   "kind": "quantitative",
+   "title": "Between two subway stations",
+   "text": "A subway train runs along a straight tunnel from one station to the next. +<i>x</i> points from the first to the second.",
+   "invented": true,
+   "table": {
+    "caption": "Velocity of the train (invented data for practice)",
+    "cols": [
+     "Time (s)",
+     "Velocity (m/s)"
+    ],
+    "rows": [
+     [
+      "0",
+      "0"
+     ],
+     [
+      "10",
+      "+14"
+     ],
+     [
+      "40",
+      "+14"
+     ],
+     [
+      "54",
+      "0"
+     ]
+    ]
+   }
+  },
+  "acceleration-s2": {
+   "kind": "quantitative",
+   "title": "Three jumpers",
+   "text": "Three jumpers push off from the ground from rest. The values are typical sizes, rounded for practice.",
+   "invented": true,
+   "table": {
+    "caption": "Jumps from rest (invented data for practice)",
+    "cols": [
+     "Jumper",
+     "Speed at takeoff",
+     "Time of the push"
+    ],
+    "rows": [
+     [
+      "Small insect",
+      "3.0 m/s",
+      "0.0012 s"
+     ],
+     [
+      "Frog",
+      "2.4 m/s",
+      "0.10 s"
+     ],
+     [
+      "Person",
+      "2.7 m/s",
+      "0.30 s"
+     ]
+    ]
+   }
+  },
+  "acceleration-s3": {
+   "kind": "quantitative",
+   "title": "Four carts",
+   "text": "Four carts roll along straight tracks. Each has a constant acceleration. Right is positive.",
+   "invented": true,
+   "table": {
+    "caption": "Velocities (invented data for practice)",
+    "cols": [
+     "Cart",
+     "Velocity at 0 s",
+     "Velocity at 2.0 s"
+    ],
+    "rows": [
+     [
+      "1",
+      "+6 m/s",
+      "+2 m/s"
+     ],
+     [
+      "2",
+      "−6 m/s",
+      "−2 m/s"
+     ],
+     [
+      "3",
+      "−2 m/s",
+      "−6 m/s"
+     ],
+     [
+      "4",
+      "+3 m/s",
+      "−3 m/s"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-acceleration-1",
+   "unit": "motion-one-dimension",
+   "topic": "acceleration",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A cart has a constant acceleration of +2 m/s<sup>2</sup>. What does that mean?",
+   "options": [
+    "It moves 2 m farther in each second",
+    "Its velocity changes by +2 m/s in each second",
+    "It needs 2 seconds to gain 1 m/s",
+    "Its speed doubles in each second"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Read the unit aloud: \"meters per second, in each second\".",
+    "options": [
+     "That would be a constant velocity of 2 m/s.",
+     "Right: m/s<sup>2</sup> is short for (m/s)/s.",
+     "That would be an acceleration of 0.5 m/s<sup>2</sup>.",
+     "Doubling is a multiplication. A constant acceleration adds the same amount each second."
+    ]
+   }
+  },
+  {
+   "id": "cph-acceleration-2",
+   "unit": "motion-one-dimension",
+   "topic": "acceleration",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the average acceleration in the first 10 s, in m/s²?",
+   "stimulus": "acceleration-s1",
+   "why": {
+    "correct": "$\\frac{\\Delta v}{\\Delta t} = \\frac{14\\ \\text{m/s} - 0}{10\\ \\text{s}} = +1.4\\ \\text{m/s}^2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      14,
+      10
+     ]
+    },
+    "prob": false,
+    "unit": "m/s²",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 140,
+      "why": "You multiplied. An acceleration is a change in velocity divided by a time."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-acceleration-3",
+   "unit": "motion-one-dimension",
+   "topic": "acceleration",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the average acceleration from 40 s to 54 s, in m/s²?",
+   "stimulus": "acceleration-s1",
+   "why": {
+    "correct": "$\\frac{0 - 14\\ \\text{m/s}}{54\\ \\text{s} - 40\\ \\text{s}} = -1.0\\ \\text{m/s}^2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        0,
+        14
+       ]
+      },
+      14
+     ]
+    },
+    "prob": false,
+    "unit": "m/s²",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1,
+        1
+       ]
+      },
+      "why": "The size is right. End minus start is 0 − 14, which is negative."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        0,
+        {
+         "fn": "div",
+         "args": [
+          14,
+          54
+         ]
+        }
+       ]
+      },
+      "why": "Divide by the length of the interval, 14 s, not by the clock reading."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-acceleration-4",
+   "unit": "motion-one-dimension",
+   "topic": "acceleration",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is true at <i>t</i> = 25 s?",
+   "stimulus": "acceleration-s1",
+   "options": [
+    "The train is at rest, because its acceleration is zero",
+    "The acceleration is +0.56 m/s<sup>2</sup>, which is 14/25",
+    "The acceleration is +1.4 m/s<sup>2</sup>, as at the start",
+    "The train is moving and its acceleration is zero"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Velocity and acceleration are separate facts. One can be zero while the other is not.",
+    "options": [
+     "Zero acceleration means a steady velocity. Here it is 14 m/s.",
+     "Divide a change in velocity by a time. Around 25 s the velocity does not change.",
+     "That held while the train gained speed.",
+     "Right: it moves at a steady +14 m/s."
+    ]
+   }
+  },
+  {
+   "id": "cph-acceleration-5",
+   "unit": "motion-one-dimension",
+   "topic": "acceleration",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the average acceleration of the insect, in m/s²?",
+   "stimulus": "acceleration-s2",
+   "why": {
+    "correct": "$\\frac{3.0\\ \\text{m/s}}{0.0012\\ \\text{s}} = 2500\\ \\text{m/s}^2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3.0,
+      0.0012
+     ]
+    },
+    "prob": false,
+    "unit": "m/s²",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        3.0,
+        0.0012
+       ]
+      },
+      "why": "You multiplied. Divide the change in velocity by the time."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-acceleration-6",
+   "unit": "motion-one-dimension",
+   "topic": "acceleration",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many times as large as the person's average acceleration is the frog's?",
+   "stimulus": "acceleration-s2",
+   "why": {
+    "correct": "Frog: $\\frac{2.4}{0.10} = 24\\ \\text{m/s}^2$. Person: $\\frac{2.7}{0.30} = 9.0\\ \\text{m/s}^2$. The ratio is 2.7."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        2.4,
+        0.1
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        2.7,
+        0.3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2.4,
+        2.7
+       ]
+      },
+      "why": "That compares takeoff speeds. The frog also gets there in a third of the time."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-acceleration-7",
+   "unit": "motion-one-dimension",
+   "topic": "acceleration",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "All three leave the ground at about the same speed. Why does the insect's acceleration tower over the others?",
+   "stimulus": "acceleration-s2",
+   "options": [
+    "It reaches that speed in far less time",
+    "It reaches a much higher speed than the others",
+    "It pushes against the ground for much longer",
+    "It is much lighter than a frog or a person"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A huge acceleration does not need a huge speed. A short time will do.",
+    "options": [
+     "Right: nearly the same Δ<i>v</i> is divided by a time hundreds of times shorter.",
+     "Its speed, 3.0 m/s, is about the same as theirs.",
+     "Its push is by far the shortest.",
+     "Mass does not enter Δ<i>v</i>/Δ<i>t</i>."
+    ]
+   }
+  },
+  {
+   "id": "cph-acceleration-8",
+   "unit": "motion-one-dimension",
+   "topic": "acceleration",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the acceleration of cart 4, in m/s²?",
+   "stimulus": "acceleration-s3",
+   "why": {
+    "correct": "$\\frac{(-3\\ \\text{m/s}) - (+3\\ \\text{m/s})}{2.0\\ \\text{s}} = -3\\ \\text{m/s}^2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        -3,
+        3
+       ]
+      },
+      2.0
+     ]
+    },
+    "prob": false,
+    "unit": "m/s²",
+    "tol": 0.05,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "The speed is 3 m/s both times, but the direction is reversed. That is a change of −6 m/s."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-acceleration-9",
+   "unit": "motion-one-dimension",
+   "topic": "acceleration",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which carts have a positive acceleration? Select all that apply.",
+   "stimulus": "acceleration-s3",
+   "options": [
+    "Cart 1",
+    "Cart 2",
+    "Cart 3",
+    "Cart 4"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Subtract with the signs kept. Whether a cart speeds up is a separate question.",
+    "options": [
+     "Its velocity falls from +6 to +2 m/s, so the change is −4 m/s.",
+     "Right: −2 − (−6) = +4 m/s. It moves left and slows down.",
+     "−6 − (−2) = −4 m/s, so the acceleration is negative.",
+     "−3 − 3 = −6 m/s, so the acceleration is negative."
+    ]
+   }
+  },
+  {
+   "id": "cph-acceleration-10",
+   "unit": "motion-one-dimension",
+   "topic": "acceleration",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Cart 3 has a negative acceleration. What is it doing?",
+   "stimulus": "acceleration-s3",
+   "options": [
+    "Slowing down while it moves left",
+    "Slowing down while it moves right",
+    "Speeding up while it moves left",
+    "Speeding up while it moves right"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Same signs: speeding up. Opposite signs: slowing down.",
+    "options": [
+     "Its speed grows from 2 m/s to 6 m/s.",
+     "Its velocity is negative, so it moves left.",
+     "Right: velocity and acceleration are both negative, so the speed grows.",
+     "Its velocity is negative, so it moves left."
+    ]
+   }
+  },
+  {
+   "id": "cph-acceleration-11",
+   "unit": "motion-one-dimension",
+   "topic": "acceleration",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A car goes from 0 to 100 km/h in 7.5 s. What is its average acceleration, in m/s²?",
+   "why": {
+    "correct": "$100\\ \\text{km/h} = \\frac{100}{3.6}\\ \\text{m/s} = 27.8\\ \\text{m/s}$, and $\\frac{27.8\\ \\text{m/s}}{7.5\\ \\text{s}} = 3.7\\ \\text{m/s}^2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        100,
+        3.6
+       ]
+      },
+      7.5
+     ]
+    },
+    "prob": false,
+    "unit": "m/s²",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        100,
+        7.5
+       ]
+      },
+      "why": "That is in km/h per second. Divide 100 by 3.6 first to get m/s."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-acceleration-12",
+   "unit": "motion-one-dimension",
+   "topic": "acceleration",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cyclist rides at 9.0 m/s and brakes with an acceleration of −1.5 m/s² for 4.0 s. Write the setup for the velocity afterward. Then give it in m/s.",
+   "why": {
+    "correct": "$v = v_0 + a\\,\\Delta t = 9.0\\ \\text{m/s} - (1.5\\ \\text{m/s}^2)(4.0\\ \\text{s}) = 3.0\\ \\text{m/s}$."
+   },
+   "setup": {
+    "answer": "9.0 m/s - (1.5 m/s^2) * (4.0 s)",
+    "mistakes": [
+     {
+      "expr": "9.0 + 1.5 * 4.0",
+      "why": "The acceleration is negative, so the velocity falls."
+     },
+     {
+      "expr": "1.5 * 4.0",
+      "why": "That is the size of the change. Start from 9.0 m/s and take it away."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       9.0,
+       {
+        "fn": "mul",
+        "args": [
+         1.5,
+         4.0
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "m/s",
+     "rel": 0.02,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-acceleration-13",
+   "unit": "motion-one-dimension",
+   "topic": "acceleration",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cat drops onto a cushion at −3.6 m/s (up is positive) and comes to rest in 0.060 s. What is its average acceleration, in m/s²?",
+   "why": {
+    "correct": "$\\frac{0 - (-3.6\\ \\text{m/s})}{0.060\\ \\text{s}} = +60\\ \\text{m/s}^2$. It points up, against the motion, so the cat slows down."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        0,
+        3.6
+       ]
+      },
+      0.06
+     ]
+    },
+    "prob": false,
+    "unit": "m/s²",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        -3.6,
+        0.06
+       ]
+      },
+      "why": "End minus start is 0 − (−3.6), which is positive."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-acceleration-14",
+   "unit": "motion-one-dimension",
+   "topic": "acceleration",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A ball rolls up a slope, stops for an instant and rolls back. What is its acceleration at the instant it stops?",
+   "options": [
+    "Zero, because its velocity is zero",
+    "Not zero, and it points down the slope",
+    "Not zero, and it points up the slope",
+    "It switches from uphill to downhill at that instant"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "If the acceleration were zero too, the ball would stay where it is.",
+    "options": [
+     "A zero velocity can still be changing. Just before it was uphill, just after it is downhill.",
+     "Right: the velocity changes from uphill to downhill, so its change points downhill.",
+     "Then the ball would speed up toward the top.",
+     "The velocity switches. The acceleration points down the slope the whole time."
+    ]
+   }
+  },
+  {
+   "id": "cph-acceleration-15",
+   "unit": "motion-one-dimension",
+   "topic": "acceleration",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which of these is accelerating?",
+   "options": [
+    "A bus that rounds a corner at a steady 6 m/s",
+    "A train on a straight track at a steady 60 m/s",
+    "An elevator that rises at a steady 2 m/s",
+    "A parked truck with its engine running fast"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Speeding up, slowing down and turning are all accelerations.",
+    "options": [
+     "Right: its velocity changes direction, and that is a change.",
+     "Its velocity does not change at all, however large it is.",
+     "Neither the size nor the direction of its velocity changes.",
+     "The truck's velocity stays zero."
+    ]
+   }
+  },
+  {
+   "id": "cph-acceleration-16",
+   "unit": "motion-one-dimension",
+   "topic": "acceleration",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two motorcycles on a straight road both accelerate at 3.0 m/s<sup>2</sup> for 4.0 s. One starts at 5 m/s and the other at 20 m/s. What is true?",
+   "options": [
+    "The faster one gains more velocity, since it starts higher",
+    "The slower one gains more velocity, since it has more to gain",
+    "Both gain 12 m/s, but the faster one covers more ground",
+    "Both gain 12 m/s and both cover the same ground"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Equal accelerations for equal times give equal changes in velocity.",
+    "options": [
+     "The gain is <i>a</i>Δ<i>t</i>. The starting velocity is not in it.",
+     "The gain is <i>a</i>Δ<i>t</i> = 12 m/s for each of them.",
+     "Right: the gains are equal, and the second is 15 m/s faster at each moment.",
+     "The second is 15 m/s faster at each moment, so it gets 60 m farther."
+    ]
+   }
+  },
+  {
+   "id": "cph-acceleration-17",
+   "unit": "motion-one-dimension",
+   "topic": "acceleration",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "North is positive. A truck moves south and brakes. Complete the statement.",
+   "why": {
+    "correct": "The acceleration points against the motion, toward the north."
+   },
+   "specific": {
+    "frame": "Its velocity is ___, its acceleration is ___, and its speed is ___.",
+    "slots": {
+     "a": {
+      "label": "Velocity",
+      "options": [
+       "negative",
+       "positive"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "North is positive and the truck moves south."
+      }
+     },
+     "b": {
+      "label": "Acceleration",
+      "options": [
+       "positive",
+       "negative",
+       "zero"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Braking means that the acceleration points against the velocity, so to the north.",
+       "2": "The velocity is changing, so the acceleration is not zero."
+      }
+     },
+     "c": {
+      "label": "Speed",
+      "options": [
+       "falling",
+       "rising"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Opposite signs of velocity and acceleration mean slowing down."
+      }
+     }
+    },
+    "model": "Its velocity is negative, its acceleration is positive, and its speed is falling."
+   }
+  }
+ ]
+}
