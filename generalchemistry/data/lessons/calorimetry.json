@@ -1,0 +1,71 @@
+{
+ "topic": "calorimetry",
+ "hook": "The Calories on a food label began as a flame. Someone burned a dried sample inside a steel container, watched the water around it warm by a few degrees, and did one multiplication.",
+ "prereq": [
+  {
+   "q": "A reaction in an open cup has <i>q</i> = −5 kJ. What is Δ<i>H</i> for the amounts used?",
+   "options": [
+    "−5 kJ",
+    "+5 kJ",
+    "It cannot be found from heat"
+   ],
+   "correct": 0,
+   "why": "At constant pressure the heat is Δ<i>H</i>.",
+   "review": "enthalpy-reactions"
+  },
+  {
+   "q": "How many moles of solute are in 50.0 mL of a 0.40 M solution?",
+   "options": [
+    "0.020 mol",
+    "20 mol",
+    "0.0080 mol"
+   ],
+   "correct": 0,
+   "why": "0.0500 L × 0.40 mol/L = 0.020 mol.",
+   "review": "molarity-dilution"
+  }
+ ],
+ "figure": {
+  "figure": "calorimetry-two-calorimeters",
+  "caption": "Both devices turn heat into a change in temperature. They differ in what is held constant."
+ },
+ "chain": [
+  {
+   "cause": "A reaction gives off heat inside an insulated container",
+   "effect": "the heat goes into the solution and the container"
+  },
+  {
+   "cause": "The solution and container have a known heat capacity",
+   "effect": "their rise in temperature tells you how much heat they gained"
+  },
+  {
+   "cause": "Energy is conserved",
+   "effect": "the reaction lost exactly what they gained: <i>q</i><sub>rxn</sub> = −<i>q</i><sub>gained</sub>"
+  },
+  {
+   "cause": "You divide by the moles that reacted",
+   "effect": "the result is Δ<i>H</i> (open cup) or Δ<i>U</i> (steel container) per mole"
+  }
+ ],
+ "ideas": [
+  "<i>q</i> = <i>mc</i>Δ<i>T</i> for a substance. <i>q</i> = <i>C</i>Δ<i>T</i> for a whole object.",
+  "Hot meets cold: heat lost by one = heat gained by the other. Each has its own Δ<i>T</i>.",
+  "<i>q</i><sub>rxn</sub> = −(<i>q</i><sub>solution</sub> + <i>q</i><sub>calorimeter</sub>).",
+  "Foam cup: constant pressure, Δ<i>H</i>. Bomb calorimeter: constant volume, Δ<i>U</i>."
+ ],
+ "misconception": {
+  "wrong": "If the thermometer goes up, Δ<i>H</i> is positive.",
+  "right": "The thermometer sits in the surroundings of the reaction. If they warm up, the reaction lost heat, so Δ<i>H</i> is negative."
+ },
+ "check": [
+  "gch-calorimetry-1",
+  "gch-calorimetry-2",
+  "gch-calorimetry-5",
+  "gch-calorimetry-6",
+  "gch-calorimetry-7",
+  "gch-calorimetry-12",
+  "gch-calorimetry-13",
+  "gch-calorimetry-17"
+ ],
+ "summary": "A calorimeter catches the heat of a reaction in something whose heat capacity you know. Find the heat gained from the rise in temperature, change the sign for the reaction, and divide by the moles. A foam cup gives Δ<i>H</i> and a sealed steel one gives Δ<i>U</i>."
+}
