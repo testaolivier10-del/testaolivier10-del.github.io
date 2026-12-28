@@ -1,0 +1,730 @@
+{
+ "stimuli": {
+  "le-chatelier-s1": {
+   "kind": "visual",
+   "title": "A reactant is added",
+   "text": "For A(aq) + B(aq) ⇌ C(aq), the graph shows a mixture at equilibrium. At 20 s more A is added. The volume and the temperature stay the same.",
+   "invented": true,
+   "figure": "le-chatelier-added-reactant"
+  },
+  "le-chatelier-s2": {
+   "kind": "quantitative",
+   "title": "Real numbers for ammonia",
+   "text": "N<sub>2</sub>(g) + 3 H<sub>2</sub>(g) ⇌ 2 NH<sub>3</sub>(g) feeds much of the world by way of fertilizer. Its constant has been measured many times.",
+   "source": "Equilibrium constants as tabulated in the Wikipedia article on the Haber process",
+   "table": {
+    "caption": "Ammonia at four temperatures",
+    "cols": [
+     "Temperature",
+     "<i>K</i><sub>p</sub>"
+    ],
+    "rows": [
+     [
+      "300 °C (573 K)",
+      "4.34 × 10<sup>−3</sup>"
+     ],
+     [
+      "400 °C (673 K)",
+      "1.64 × 10<sup>−4</sup>"
+     ],
+     [
+      "500 °C (773 K)",
+      "1.45 × 10<sup>−5</sup>"
+     ],
+     [
+      "600 °C (873 K)",
+      "2.25 × 10<sup>−6</sup>"
+     ]
+    ]
+   }
+  },
+  "le-chatelier-s3": {
+   "kind": "quantitative",
+   "title": "Yellow and orange",
+   "text": "Chromate ions are yellow and dichromate ions are orange: 2 CrO<sub>4</sub><sup>2−</sup>(aq) + 2 H<sup>+</sup>(aq) ⇌ Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup>(aq) + H<sub>2</sub>O(l). A student starts with a yellow-orange mixture in four tubes and adds one thing to each.",
+   "invented": true,
+   "table": {
+    "caption": "Four tubes of chromate (invented data for practice)",
+    "cols": [
+     "Tube",
+     "Added",
+     "What is seen"
+    ],
+    "rows": [
+     [
+      "1",
+      "Nothing",
+      "Yellow-orange"
+     ],
+     [
+      "2",
+      "A few drops of strong acid",
+      "Orange"
+     ],
+     [
+      "3",
+      "A few drops of NaOH",
+      "Yellow"
+     ],
+     [
+      "4",
+      "Ba(NO<sub>3</sub>)<sub>2</sub>, which forms solid BaCrO<sub>4</sub>",
+      "A yellow solid, and the liquid turns pale"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-le-chatelier-1",
+   "unit": "equilibrium",
+   "topic": "le-chatelier",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does Le Châtelier's principle say?",
+   "options": [
+    "A disturbed mixture tends to make more product",
+    "A disturbed mixture changes its constant to fit the new amounts",
+    "A disturbed mixture goes back to exactly the amounts it had",
+    "A disturbed mixture reacts so as to partly undo the change"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "It is a quick way to predict what comparing <i>Q</i> with <i>K</i> would tell you.",
+    "options": [
+     "The direction depends on the change.",
+     "Only a new temperature changes <i>K</i>.",
+     "It undoes the change only in part.",
+     "Right: add a reactant and some of it is used up."
+    ]
+   }
+  },
+  {
+   "id": "gch-le-chatelier-2",
+   "unit": "equilibrium",
+   "topic": "le-chatelier",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is <i>K</i><sub>c</sub>? Use the values before 20 s.",
+   "stimulus": "le-chatelier-s1",
+   "why": {
+    "correct": "$\\frac{1.00}{0.50 \\times 0.50} = 4.0$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      {
+       "fn": "mul",
+       "args": [
+        0.5,
+        0.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "Divide by both [A] and [B]."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-le-chatelier-3",
+   "unit": "equilibrium",
+   "topic": "le-chatelier",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is <i>Q</i><sub>c</sub> just after A is added?",
+   "stimulus": "le-chatelier-s1",
+   "why": {
+    "correct": "[A] is now 1.00 M, while [B] and [C] have had no time to change: $\\frac{1.00}{1.00 \\times 0.50} = 2.0$. This is below 4.0, so the reaction goes forward."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      {
+       "fn": "mul",
+       "args": [
+        1,
+        0.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "That is K. The mixture is no longer at equilibrium right after the addition."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-le-chatelier-4",
+   "unit": "equilibrium",
+   "topic": "le-chatelier",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At the new equilibrium, how does [A] compare with its value before 20 s?",
+   "stimulus": "le-chatelier-s1",
+   "options": [
+    "It stays at 1.00 M",
+    "It is back at 0.50 M",
+    "It is lower than 0.50 M",
+    "It is higher than 0.50 M"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Partly undone: 0.50 → 1.00 → 0.84.",
+    "options": [
+     "Some of it reacts with B.",
+     "The change is only partly undone.",
+     "[B] is lower than before. [A] is not.",
+     "Right: 0.84 M. Some of the added A is left."
+    ]
+   }
+  },
+  {
+   "id": "gch-le-chatelier-5",
+   "unit": "equilibrium",
+   "topic": "le-chatelier",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the table say about the forward reaction?",
+   "stimulus": "le-chatelier-s2",
+   "options": [
+    "It takes in heat",
+    "It is slow at 300 °C",
+    "It stops above 600 °C",
+    "It gives out heat"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "<i>K</i> falls as <i>T</i> rises: exothermic.",
+    "options": [
+     "Then <i>K</i> would grow with temperature.",
+     "It is, but a table of constants does not show it.",
+     "<i>K</i> is small there, but not zero.",
+     "Right: warming lowers <i>K</i>, so heat acts like a product."
+    ]
+   }
+  },
+  {
+   "id": "gch-le-chatelier-6",
+   "unit": "equilibrium",
+   "topic": "le-chatelier",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Use the values at 573 K and 773 K to estimate Δ<i>H</i> for the reaction, in kJ/mol. <i>R</i> = 8.314 J/(mol·K).",
+   "stimulus": "le-chatelier-s2",
+   "why": {
+    "correct": "$\\ln\\left(\\frac{1.45 \\times 10^{-5}}{4.34 \\times 10^{-3}}\\right) = -5.70$. $\\frac{1}{573} - \\frac{1}{773} = 4.51 \\times 10^{-4}$ K<sup>−1</sup>. $\\frac{8.314 \\times -5.70}{4.51 \\times 10^{-4}} = -105000$ J/mol, or −105 kJ/mol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "arrheniusEa",
+     "args": [
+      0.00434,
+      573.15,
+      1.45e-05,
+      773.15
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "tol": 2.5,
+    "mistakes": [
+     {
+      "value": 105,
+      "why": "K falls as T rises, so the reaction gives out heat. The sign is negative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-le-chatelier-7",
+   "unit": "equilibrium",
+   "topic": "le-chatelier",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Factories run this reaction at 400 to 500 °C, where <i>K</i> is small. Why not at 25 °C, where <i>K</i> is huge?",
+   "stimulus": "le-chatelier-s2",
+   "options": [
+    "At 25 °C the reaction is far too slow",
+    "At 25 °C the reaction runs backward",
+    "At 25 °C the catalyst makes less ammonia at equilibrium",
+    "At 25 °C NH<sub>3</sub> is a liquid, and that blocks the reaction"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Heat costs yield and buys speed. High pressure and removing the NH<sub>3</sub> win back some of the yield.",
+    "options": [
+     "Right: a good constant is no use if you never get there, and even the catalyst does too little.",
+     "A huge <i>K</i> favors the products.",
+     "A catalyst does not move the equilibrium.",
+     "Ammonia boils at −33 °C at 1 atm."
+    ]
+   }
+  },
+  {
+   "id": "gch-le-chatelier-8",
+   "unit": "equilibrium",
+   "topic": "le-chatelier",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does NaOH turn tube 3 yellow? It does not react with either of the chromium ions here.",
+   "stimulus": "le-chatelier-s3",
+   "options": [
+    "OH<sup>−</sup> is yellow itself",
+    "OH<sup>−</sup> adds water, which dilutes the orange",
+    "OH<sup>−</sup> takes up H<sup>+</sup>, a reactant",
+    "OH<sup>−</sup> raises the constant of the reaction"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "You can shift an equilibrium with something that is not in the equation, if it reacts with something that is.",
+    "options": [
+     "A NaOH solution has no color.",
+     "A few drops dilute the tube only a little.",
+     "Right: the equilibrium goes back to the left, and chromate forms.",
+     "The temperature has not changed."
+    ]
+   }
+  },
+  {
+   "id": "gch-le-chatelier-9",
+   "unit": "equilibrium",
+   "topic": "le-chatelier",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In tube 4, what happens to the amount of dichromate in the liquid?",
+   "stimulus": "le-chatelier-s3",
+   "options": [
+    "It stays the same, since barium reacts with chromate",
+    "It goes up, since chromate is lost from the left side",
+    "It goes down, since it turns into chromate",
+    "It drops to zero as soon as the solid appears"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Take away a reactant and the mixture makes more of it.",
+    "options": [
+     "Chromate is part of the equilibrium, so dichromate feels the loss.",
+     "Losing a reactant pulls the equilibrium to the left.",
+     "Right: the orange fades as well.",
+     "A little is left at equilibrium."
+    ]
+   }
+  },
+  {
+   "id": "gch-le-chatelier-10",
+   "unit": "equilibrium",
+   "topic": "le-chatelier",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In one tube, [CrO<sub>4</sub><sup>2−</sup>] = 0.010 M, [Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup>] = 0.020 M and <i>K</i><sub>c</sub> = 4.0 × 10<sup>14</sup>. What is [H<sup>+</sup>], in M?",
+   "stimulus": "le-chatelier-s3",
+   "why": {
+    "correct": "<i>K</i><sub>c</sub> = [Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup>]/([CrO<sub>4</sub><sup>2−</sup>]<sup>2</sup>[H<sup>+</sup>]<sup>2</sup>). So [H<sup>+</sup>]<sup>2</sup> = 0.020/(4.0 × 10<sup>14</sup> × 1.0 × 10<sup>−4</sup>) = 5.0 × 10<sup>−13</sup>. $\\sqrt{5.0 \\times 10^{-13}} = 7.1 \\times 10^{-7}$ M."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        0.02,
+        {
+         "fn": "mul",
+         "args": [
+          400000000000000.0,
+          {
+           "fn": "pow",
+           "args": [
+            0.01,
+            2
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "rel": 0.03,
+    "units": [
+     "mol/L"
+    ],
+    "mistakes": [
+     {
+      "value": 5e-13,
+      "why": "That is [H+] squared. Take the square root."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-le-chatelier-11",
+   "unit": "equilibrium",
+   "topic": "le-chatelier",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "2 SO<sub>3</sub>(g) ⇌ 2 SO<sub>2</sub>(g) + O<sub>2</sub>(g) takes in heat. Which changes give more SO<sub>2</sub> at equilibrium? Select all that apply.",
+   "options": [
+    "Adding a catalyst",
+    "Raising the temperature",
+    "Making the container larger",
+    "Pumping argon into the rigid container"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Heat up an endothermic reaction, or give it room if it makes more gas.",
+    "options": [
+     "It speeds up both directions.",
+     "Right: the forward reaction takes in heat, so <i>K</i> grows.",
+     "Right: that favors the side with more gas molecules, 3 against 2.",
+     "The partial pressures of the three gases stay the same."
+    ]
+   }
+  },
+  {
+   "id": "gch-le-chatelier-12",
+   "unit": "equilibrium",
+   "topic": "le-chatelier",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For 2 X(g) ⇌ X<sub>2</sub>(g), a cylinder at equilibrium holds 0.80 M X and 0.20 M X<sub>2</sub>. The volume is suddenly halved. What is <i>Q</i><sub>c</sub> right after?",
+   "why": {
+    "correct": "Both concentrations double: 1.60 M and 0.40 M. $\\frac{0.40}{(1.60)^{2}} = 0.156$. <i>K</i><sub>c</sub> is $\\frac{0.20}{(0.80)^{2}} = 0.313$. <i>Q</i> is half of <i>K</i>, so the reaction goes to the side with fewer molecules."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.4,
+      {
+       "fn": "pow",
+       "args": [
+        1.6,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.3125,
+      "why": "That is K. Halving the volume doubles each concentration, and [X] is squared."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-le-chatelier-13",
+   "unit": "equilibrium",
+   "topic": "le-chatelier",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For A(aq) ⇌ B(aq), <i>K</i><sub>c</sub> is 3.0. A beaker at equilibrium holds 1.00 M A and 3.00 M B. Half of the B is taken out, with no change in volume. What is [B] once equilibrium is back, in M?",
+   "why": {
+    "correct": "1.00 M A and 1.50 M B are left, 2.50 M in all. At equilibrium B is 3 parts out of 4: $2.50 \\times \\frac{3}{4} = 1.875$ M. That is more than 1.50 M and less than 3.00 M, as the principle says."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2.5,
+      {
+       "fn": "div",
+       "args": [
+        3,
+        4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "tol": 0.02,
+    "units": [
+     "mol/L"
+    ],
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "The change is only partly undone. There is less material in the beaker now."
+     },
+     {
+      "value": 1.5,
+      "why": "That is the amount just after half was taken out. Some A turns into B after that."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-le-chatelier-14",
+   "unit": "equilibrium",
+   "topic": "le-chatelier",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "An endothermic reaction has Δ<i>H</i> = +50.0 kJ/mol. By what factor does its <i>K</i> grow from 298 K to 308 K? Use <i>R</i> = 8.314 J/(mol·K).",
+   "why": {
+    "correct": "$\\frac{50000}{8.314} \\times ( \\frac{1}{298} - \\frac{1}{308} ) = 0.655$, and $e^{0.655} = 1.93$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "exp",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          50000,
+          8.314
+         ]
+        },
+        {
+         "fn": "sub",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            1,
+            298
+           ]
+          },
+          {
+           "fn": "div",
+           "args": [
+            1,
+            308
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "value": 0.52,
+      "why": "An endothermic reaction gets a larger K on warming. Check the order of the two temperatures."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-le-chatelier-15",
+   "unit": "equilibrium",
+   "topic": "le-chatelier",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A reaction has Δ<i>H</i> = +58.0 kJ/mol and <i>K</i> = 0.150 at 298 K. Write the setup for <i>K</i> at 350 K with the van 't Hoff equation and <i>R</i> = 8.314 J/(mol·K). Then give the number.",
+   "why": {
+    "correct": "$\\frac{58000}{8.314} \\times ( \\frac{1}{298} - \\frac{1}{350} ) = 3.48$, and $0.150 \\times e^{3.478} = 4.86$. The reaction takes in heat, so <i>K</i> grows."
+   },
+   "setup": {
+    "answer": "0.150 * exp(58000 / 8.314 * (1/298 - 1/350))",
+    "mistakes": [
+     {
+      "expr": "0.150 * exp(58.0 / 8.314 * (1/298 - 1/350))",
+      "why": "Change kJ to J, since R is in J."
+     },
+     {
+      "expr": "0.150 * exp(58000 / 8.314 * (1/350 - 1/298))",
+      "why": "That makes K smaller on heating. An endothermic reaction gets a larger K."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       0.15,
+       {
+        "fn": "exp",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           {
+            "fn": "div",
+            "args": [
+             58000,
+             8.314
+            ]
+           },
+           {
+            "fn": "sub",
+            "args": [
+             {
+              "fn": "div",
+              "args": [
+               1,
+               298
+              ]
+             },
+             {
+              "fn": "div",
+              "args": [
+               1,
+               350
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.04
+    },
+    "tol": 0.005
+   }
+  },
+  {
+   "id": "gch-le-chatelier-16",
+   "unit": "equilibrium",
+   "topic": "le-chatelier",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "C(s) + H<sub>2</sub>O(g) ⇌ CO(g) + H<sub>2</sub>(g) is at equilibrium in a closed vessel. More carbon is added. What happens? Select all that apply.",
+   "options": [
+    "Nothing to the pressures of the gases",
+    "More CO and H<sub>2</sub> form",
+    "The mixture shifts to use up the carbon",
+    "<i>K</i> gets larger"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Solids do not shift an equilibrium, as long as some is there.",
+    "options": [
+     "Right: carbon is a pure solid and is not in the expression.",
+     "That would need a change in <i>Q</i>.",
+     "The principle works through concentrations and pressures, and those of a solid are fixed.",
+     "The temperature is the same."
+    ]
+   }
+  },
+  {
+   "id": "gch-le-chatelier-17",
+   "unit": "equilibrium",
+   "topic": "le-chatelier",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "N<sub>2</sub>(g) + O<sub>2</sub>(g) ⇌ 2 NO(g) takes in heat. Complete the statement.",
+   "why": {
+    "correct": "Only the first change makes <i>Q</i> differ from <i>K</i>."
+   },
+   "specific": {
+    "frame": "Heating gives ___ NO at equilibrium. Halving the volume gives ___ moles of NO. A catalyst gives ___ moles of NO.",
+    "slots": {
+     "a": {
+      "label": "Heating",
+      "options": [
+       "more",
+       "less",
+       "the same amount of"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The forward reaction takes in heat, so <i>K</i> grows.",
+       "2": "<i>K</i> changes with temperature."
+      }
+     },
+     "b": {
+      "label": "Halving the volume",
+      "options": [
+       "the same",
+       "more",
+       "fewer"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "There are 2 gas molecules on each side, so neither is favored.",
+       "2": "There are 2 gas molecules on each side."
+      }
+     },
+     "c": {
+      "label": "Catalyst",
+      "options": [
+       "the same",
+       "more",
+       "fewer"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It speeds up both directions.",
+       "2": "It speeds up both directions."
+      }
+     }
+    },
+    "model": "Heating gives more NO at equilibrium. Halving the volume gives the same moles of NO. A catalyst gives the same moles of NO."
+   }
+  }
+ ]
+}

@@ -1,0 +1,221 @@
+{
+ "id": "frq-equilibrium-constant-carbon-monoxide",
+ "type": "problem",
+ "points": 9,
+ "title": "Carbon monoxide in the blood",
+ "units": [
+  "equilibrium"
+ ],
+ "topics": [
+  "equilibrium-constant",
+  "reaction-quotient",
+  "le-chatelier",
+  "half-life-kinetics"
+ ],
+ "practices": [
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Two gases, one place to bind",
+  "source": "Constant and half-lives: typical values from the medical literature (about 240; 320 min in air, 80 min in pure oxygen). The person and the air sample are made up for practice.",
+  "text": "Hemoglobin (Hb) carries oxygen in the blood. Carbon monoxide binds at the same place, much more strongly: `HbO2 + CO(g) <-> HbCO + O2(g)`. Take @K = 240, with the pressures of the gases in atm and all of the hemoglobin as either `HbO2` or HbCO. A heater with a blocked chimney fills a cabin with air that holds 0.00020 atm of CO. In the lungs, @P(`O2`) is 0.13 atm.",
+  "table": {
+   "caption": "How fast HbCO leaves the blood (first order)",
+   "cols": [
+    "The person breathes",
+    "Half-life of HbCO"
+   ],
+   "rows": [
+    [
+     "Clean air",
+     "320 min"
+    ],
+    [
+     "Pure oxygen",
+     "80 min"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "Calculate the ratio [HbCO]/[HbO<sub>2</sub>] at equilibrium in this cabin. What percent of the hemoglobin holds CO?",
+   "rubric": [
+    {
+     "point": "Writes <i>K</i> = [HbCO]<i>P</i>(O<sub>2</sub>)/([HbO<sub>2</sub>]<i>P</i>(CO)).",
+     "accept": [
+      "a correct expression"
+     ]
+    },
+    {
+     "point": "Gets a ratio of about 0.37.",
+     "accept": [
+      "240 × 0.00020/0.13"
+     ]
+    },
+    {
+     "point": "Turns the ratio into a share, about 27%.",
+     "accept": [
+      "0.369/1.369"
+     ]
+    }
+   ],
+   "sample": "$K = \\frac{[\\text{HbCO}]P_{\\text{O}_2}}{[\\text{HbO}_2]P_{\\text{CO}}}$, so the ratio is $\\frac{240 \\times 0.00020}{0.13} = 0.369$. The share is $\\frac{0.369}{1 + 0.369} \\times 100 = 27.0 \\%$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       100,
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             240,
+             0.0002
+            ]
+           },
+           0.13
+          ]
+         },
+         {
+          "fn": "add",
+          "args": [
+           1,
+           {
+            "fn": "div",
+            "args": [
+             {
+              "fn": "mul",
+              "args": [
+               240,
+               0.0002
+              ]
+             },
+             0.13
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.8,
+     "mistakes": [
+      {
+       "value": 36.9,
+       "why": "That is the ratio of HbCO to HbO2 in percent. Divide by the total."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "The person is carried outside, where there is no CO in the air. Compare <i>Q</i> with <i>K</i> right then, and give the direction of the reaction.",
+   "rubric": [
+    {
+     "point": "Says that <i>P</i>(CO) is close to zero, so <i>Q</i> is far larger than <i>K</i>.",
+     "accept": [
+      "the bottom of the fraction is nearly zero"
+     ]
+    },
+    {
+     "point": "Says that the reaction goes backward and HbCO gives up its CO.",
+     "accept": [
+      "toward HbO2"
+     ]
+    }
+   ],
+   "sample": "Outside, <i>P</i>(CO) is nearly zero. It is on the bottom of the fraction, so <i>Q</i> is far above <i>K</i>. The reaction goes backward: O<sub>2</sub> takes the place of CO, and the CO is breathed out."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "How many minutes does it take for the share of HbCO to fall from 27.0% to 5.0% if the person breathes pure oxygen?",
+   "rubric": [
+    {
+     "point": "Finds <i>k</i> = 0.693/80 min = 0.00866 min<sup>−1</sup>, or counts half-lives.",
+     "accept": [
+      "2.43 half-lives"
+     ]
+    },
+    {
+     "point": "Uses <i>t</i> = ln(27.0/5.0)/<i>k</i> and gets about 195 min.",
+     "accept": [
+      "190 to 200 min"
+     ]
+    }
+   ],
+   "sample": "$k = \\frac{0.693}{80 \\text{ min}} = 0.00866 \\text{ min}^{-1}$. $\\frac{\\ln\\left(\\frac{27.0}{5.0}\\right)}{0.00866} = 195$ min.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "ln",
+        "args": [
+         5.4
+        ]
+       },
+       {
+        "fn": "kFromHalf",
+        "args": [
+         80
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "min",
+     "units": [
+      "minutes"
+     ],
+     "tol": 4,
+     "mistakes": [
+      {
+       "value": 779,
+       "why": "That is for clean air. Use the half-life in pure oxygen."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Use Le Châtelier's principle to explain why pure oxygen works better than clean air. Then explain why it is not enough to say that \"K is large, so CO never lets go\".",
+   "rubric": [
+    {
+     "point": "More O<sub>2</sub>, a product of the reaction as written, pushes it to the left, so more HbCO turns into HbO<sub>2</sub>.",
+     "accept": [
+      "higher P(O<sub>2</sub>), shift left"
+     ]
+    },
+    {
+     "point": "Says that a large <i>K</i> fixes a ratio at equilibrium. If CO is removed all the time, <i>Q</i> stays above <i>K</i>, and the reverse reaction goes on.",
+     "accept": [
+      "removing CO keeps the mixture away from equilibrium"
+     ]
+    }
+   ],
+   "sample": "O<sub>2</sub> is on the right side of the equation. Raising its pressure shifts the equilibrium to the left, and HbCO turns into HbO<sub>2</sub>. A large <i>K</i> says only that, at equal pressures, CO wins by far. With each breath the CO that has come off is carried away. <i>Q</i> stays above <i>K</i>, so the reverse reaction keeps going until hardly any HbCO is left."
+  }
+ ]
+}

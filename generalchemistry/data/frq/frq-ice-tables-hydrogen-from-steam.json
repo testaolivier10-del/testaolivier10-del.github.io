@@ -1,0 +1,244 @@
+{
+ "id": "frq-ice-tables-hydrogen-from-steam",
+ "type": "problem",
+ "points": 10,
+ "title": "Getting more hydrogen out of steam",
+ "units": [
+  "equilibrium"
+ ],
+ "topics": [
+  "equilibrium-constant",
+  "ice-tables",
+  "le-chatelier"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "The shift reactor",
+  "source": "Constants from a standard engineering correlation (Moe) for this reaction, rounded. The mixtures are made up for practice.",
+  "text": "Hydrogen plants pass carbon monoxide and steam over a catalyst: `CO(g) + H2O(g) <-> CO2(g) + H2(g)`. The product gas is used to make ammonia, and any CO left in it ruins the next catalyst.",
+  "table": {
+   "caption": "The constant at two temperatures",
+   "cols": [
+    "Temperature",
+    "@Kp"
+   ],
+   "rows": [
+    [
+     "700 K",
+     "9.1"
+    ],
+    [
+     "1000 K",
+     "1.28"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Is the forward reaction exothermic or endothermic? Explain with the table. Then say whether raising the total pressure by making the reactor smaller would give more hydrogen.",
+   "rubric": [
+    {
+     "point": "Says exothermic, since <i>K</i> falls as the temperature rises.",
+     "accept": [
+      "heat acts like a product"
+     ]
+    },
+    {
+     "point": "Says that pressure makes no difference, since there are 2 moles of gas on each side.",
+     "accept": [
+      "<i>Q</i> does not change"
+     ]
+    }
+   ],
+   "sample": "<i>K</i><sub>p</sub> falls from 9.1 to 1.28 on heating, so heat acts like a product: the reaction is exothermic. There are two gas molecules on each side. Squeezing raises all four pressures by the same factor, and <i>Q</i> stays the same. Nothing shifts."
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "A reactor at 700 K starts with 1.00 atm of CO and 1.00 atm of steam. What percent of the CO has reacted at equilibrium?",
+   "rubric": [
+    {
+     "point": "Sets up <i>x</i><sup>2</sup>/(1.00 − <i>x</i>)<sup>2</sup> = 9.1.",
+     "accept": [
+      "a correct last row and expression"
+     ]
+    },
+    {
+     "point": "Takes the square root or uses the quadratic formula: <i>x</i> = 0.751.",
+     "accept": [
+      "3.02 = x/(1.00 − x)"
+     ]
+    },
+    {
+     "point": "Gives about 75%.",
+     "accept": [
+      "75%"
+     ]
+    }
+   ],
+   "sample": "$\\frac{x^2}{(1.00 - x)^2} = 9.1$. The root is <i>x</i>/(1.00 − <i>x</i>) = 3.017. $x = \\frac{3.017}{4.017} = 0.751$. So 75.1% of the CO has reacted.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       100,
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "sqrt",
+          "args": [
+           9.1
+          ]
+         },
+         {
+          "fn": "add",
+          "args": [
+           1,
+           {
+            "fn": "sqrt",
+            "args": [
+             9.1
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.8,
+     "mistakes": [
+      {
+       "value": 90.1,
+       "why": "Take the square root of 9.1 as well as of the left side."
+      },
+      {
+       "value": 24.9,
+       "why": "That is the part of the CO that is left."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "In practice the plant uses extra steam. The reactor starts with 1.00 atm of CO and 3.00 atm of steam at 700 K. What percent of the CO reacts now?",
+   "rubric": [
+    {
+     "point": "Sets up <i>x</i><sup>2</sup> = 9.1(1.00 − <i>x</i>)(3.00 − <i>x</i>).",
+     "accept": [
+      "8.1x² − 36.4x + 27.3 = 0"
+     ]
+    },
+    {
+     "point": "Solves and keeps the root below 1.00: <i>x</i> = 0.951.",
+     "accept": [
+      "throws out 3.54"
+     ]
+    },
+    {
+     "point": "Gives about 95%.",
+     "accept": [
+      "95%"
+     ]
+    }
+   ],
+   "sample": "8.1@x<sup>2</sup> − 36.4@x + 27.3 = 0. $x = \\frac{36.4 - \\sqrt{(36.4)^{2} - 4 \\times 8.1 \\times 27.3}}{16.2} = 0.951$. The other root, 3.54, is more than the CO there is. So 95.1% of the CO has reacted.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       100,
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "sub",
+          "args": [
+           36.4,
+           {
+            "fn": "sqrt",
+            "args": [
+             {
+              "fn": "sub",
+              "args": [
+               {
+                "fn": "mul",
+                "args": [
+                 36.4,
+                 36.4
+                ]
+               },
+               {
+                "fn": "mul",
+                "args": [
+                 4,
+                 8.1,
+                 27.3
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         16.2
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.8,
+     "mistakes": [
+      {
+       "value": 75.1,
+       "why": "That is for equal pressures. Use 3.00 atm for the steam."
+      },
+      {
+       "value": 354,
+       "why": "That root would use more CO than there is. Take the other one."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Plants run a hot reactor first and a cooler one after it. What does each one do well? Use the ideas of rate and of equilibrium.",
+   "rubric": [
+    {
+     "point": "The hot reactor is fast, since more collisions have enough energy.",
+     "accept": [
+      "larger rate constant at high temperature"
+     ]
+    },
+    {
+     "point": "The cooler reactor has a larger <i>K</i>, so it turns most of the CO that is left into product.",
+     "accept": [
+      "equilibrium favors products when cool"
+     ]
+    }
+   ],
+   "sample": "The hot reactor works fast, because the rate constant is large, but it stops with a good deal of CO left. The cooler one is slower and has a larger <i>K</i>. It has only a little CO to deal with, and it brings that down much further."
+  }
+ ]
+}
