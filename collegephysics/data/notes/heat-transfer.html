@@ -1,0 +1,60 @@
+<p>On a cold morning you step out of bed with one foot on the rug and one on the tile. The tile feels icy, the rug does not. Both are at 18 °C. The difference is how fast each of them takes heat out of your foot.</p>
+<p>Heat has three ways to travel: conduction, convection and radiation. Most real cases mix them, so it helps to ask about each one in turn.</p>
+<figure id="fig-ways" data-fig="heat-three-ways"><figcaption>One stove, three ways for heat to move.</figcaption></figure>
+
+<h2>Conduction: passed along by neighbors</h2>
+<p>In a hot spoon, the molecules at the hot end jiggle hard. They bump their neighbors, which bump theirs. Energy travels while the matter stays in place. This is <b>conduction</b>. For a slab of thickness $d$ and area $A$ with a temperature difference $\Delta T$ between its faces, the heat per second is</p>
+<p>$$P = \frac{Q}{t} = \frac{kA\Delta T}{d}$$</p>
+<p>The <b>thermal conductivity</b> $k$ belongs to the material.</p>
+<table class="compare">
+<thead><tr><th>Material</th><th><i>k</i> in W/(m·K)</th></tr></thead>
+<tbody>
+<tr><th>Copper</th><td>390</td></tr>
+<tr><th>Aluminum</th><td>220</td></tr>
+<tr><th>Stainless steel</th><td>14</td></tr>
+<tr><th>Glass, brick</th><td>0.84</td></tr>
+<tr><th>Water</th><td>0.6</td></tr>
+<tr><th>Body fat</th><td>0.2</td></tr>
+<tr><th>Glass wool, wool</th><td>0.04</td></tr>
+<tr><th>Still air</th><td>0.023</td></tr>
+</tbody>
+</table>
+<p>Look at the last rows. Still air is one of the best insulators there is. Wool, fur, down and foam work because they hold air in place.</p>
+
+<h2>Layers</h2>
+<p>For several layers one behind the other, use the <b>thermal resistance</b> of each, $R = \frac{d}{k}$. The same heat has to pass through every layer, so the resistances add:</p>
+<p>$$P = \frac{A\Delta T}{R_1 + R_2 + \ldots}$$</p>
+<figure id="fig-wall" data-fig="heat-wall-layers"><figcaption>The same power passes through both layers. Nearly all of the drop in temperature is in the glass wool.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: a double window.</b> A window of 1.2 m² has two panes of glass, each 4.0 mm thick, with 12 mm of still air between them. The outer faces are at 15 °C and −3 °C. Find the heat loss. Compare it with a single pane whose faces had the same temperatures.</p>
+<p><b>1. Resistances.</b> Each pane: $\frac{0.0040}{0.84} = 0.0048$. Air: $\frac{0.012}{0.023} = 0.522$. Sum: $0.531\text{ m}^2\text{·K/W}$.</p>
+<p><b>2. Loss.</b> $P = \frac{(1.2\text{ m}^2)(18\text{ K})}{0.531\text{ m}^2\text{·K/W}} = 41\text{ W}$.</p>
+<p><b>3. Single pane.</b> $P = \frac{(1.2)(18)}{0.0048}\text{ W} = 4500\text{ W}$. No room could keep that up. In truth the faces of a single pane come close to the same temperature, and thin layers of air on both sides do most of the insulating.</p>
+</div>
+
+<h2>Convection: carried by a flow</h2>
+<p>When a fluid is warmed from below, it expands, gets less dense and rises. Cooler fluid sinks in its place. This loop is natural <b>convection</b>. It heats rooms, drives the sea breeze and stirs a pot of soup. A fan, a pump or a heart can also drive the flow. Your blood carries heat from the core of the body to the skin this way. There is no simple formula, since the flow is complicated, but two rules help: more flow and a larger temperature difference both mean more heat.</p>
+<p>In most cases at home, a room loses heat by all three ways at once, and stopping a draft is the cheapest repair. Wind chill is convection too. Moving air strips off the thin warm layer near your skin. Wind does not cool a dry object below the temperature of the air. It just gets it there faster.</p>
+
+<h2>Radiation: waves from everything</h2>
+<p>Hold your hand beside a hot stove, not above it. You feel warmth, though the air between is cool. Every object sends out energy as waves, of the same family as light, and hotter objects send far more. This <b>thermal radiation</b> needs no matter to travel through. The <b>Stefan-Boltzmann law</b> gives the power:</p>
+<p>$$P = e\sigma AT^4 \qquad \sigma = 5.67 \times 10^{-8}\text{ W/(m}^2\text{·K}^4\text{)}$$</p>
+<p>Here $T$ is in <b>kelvins</b>, and the <b>emissivity</b> $e$ runs from 0 for a perfect mirror to 1 for a perfect radiator. A good radiator is also a good absorber. Human skin of any color has $e \approx 0.97$ for the waves it gives off.</p>
+<p>The surroundings radiate back. The <i>net</i> loss is</p>
+<p>$$P_{net} = e\sigma A(T^4 - T_0^4)$$</p>
+<div class="worked">
+<p><b>Worked problem: a sleeping dog.</b> A dog's coat has an outer temperature of 22 °C, an emissivity of 0.95 and an area of 0.60 m². The dog sleeps outdoors under a clear night sky that acts like a surface at −20 °C. Find the net loss by radiation if half of the coat faces the sky.</p>
+<p><b>1. Kelvins.</b> $T = 295\text{ K}$, $T_0 = 253\text{ K}$, $A = 0.30\text{ m}^2$.</p>
+<p><b>2. Fourth powers.</b> $295^4 = 7.57 \times 10^9$ and $253^4 = 4.10 \times 10^9$. The difference is $3.47 \times 10^9\text{ K}^4$.</p>
+<p><b>3. Power.</b> $P = (0.95)(5.67 \times 10^{-8})(0.30)(3.47 \times 10^9)\text{ W} = 56\text{ W}$.</p>
+<p><b>4. A roof helps.</b> Under a roof at 5 °C the difference shrinks to $1.6 \times 10^9$, and the loss is cut by more than half. That is why frost forms in the open but not under a tree.</p>
+</div>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Celsius in $T^4$.</b> Always kelvins. In conduction, a difference in °C is fine.</li>
+<li><b>Writing $(T - T_0)^4$.</b> It is $T^4 - T_0^4$.</li>
+<li><b>Forgetting that the surroundings radiate back.</b></li>
+<li><b>Adding conductivities of layers.</b> Add $\frac{d}{k}$.</li>
+<li><b>Leaving the thickness in cm or mm.</b></li>
+</ul>

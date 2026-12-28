@@ -1,0 +1,71 @@
+{
+ "topic": "heat-transfer",
+ "hook": "A penguin stands on ice at −30 °C and stays warm at 38 °C inside. It has no heater, just a very good coat. To see how the coat works, you need to know the three ways in which heat escapes.",
+ "prereq": [
+  {
+   "q": "In which direction does heat flow by itself?",
+   "options": [
+    "From higher to lower temperature",
+    "From the larger to the smaller object",
+    "From the denser to the lighter object"
+   ],
+   "correct": 0,
+   "why": "Temperature sets the direction.",
+   "review": "specific-heat-calorimetry"
+  },
+  {
+   "q": "Why does warm air rise in cool air?",
+   "options": [
+    "It is less dense, so it is pushed up",
+    "It has more mass",
+    "Its pressure is much lower"
+   ],
+   "correct": 0,
+   "why": "Buoyancy lifts what is less dense.",
+   "review": "buoyancy"
+  }
+ ],
+ "figure": {
+  "figure": "heat-three-ways",
+  "caption": "All three happen at once. Which one matters most depends on the case."
+ },
+ "chain": [
+  {
+   "cause": "One end of a solid is hot",
+   "effect": "fast molecules pass energy on to their neighbors: conduction"
+  },
+  {
+   "cause": "A fluid is warmed from below",
+   "effect": "it expands, rises and carries the energy along: convection"
+  },
+  {
+   "cause": "An object has a temperature above 0 K",
+   "effect": "it sends out radiation, much more when it is hotter"
+  },
+  {
+   "cause": "Air is trapped in small pockets",
+   "effect": "it cannot flow and hardly conducts: good insulation"
+  }
+ ],
+ "ideas": [
+  "<b>Conduction:</b> $P = \\frac{kA\\Delta T}{d}$. For layers, add the values of $\\frac{d}{k}$.",
+  "<b>Convection:</b> heat carried by a flow, natural or driven by a fan or a heart.",
+  "<b>Radiation:</b> $P_{net} = e\\sigma A(T^4 - T_0^4)$, in kelvins.",
+  "Insulation is mostly trapped air."
+ ],
+ "misconception": {
+  "wrong": "Metal is colder than wood in the same room.",
+  "right": "They have the same temperature. Metal conducts heat away from your fingers faster, and your skin senses the loss."
+ },
+ "check": [
+  "cph-heat-transfer-1",
+  "cph-heat-transfer-2",
+  "cph-heat-transfer-4",
+  "cph-heat-transfer-6",
+  "cph-heat-transfer-8",
+  "cph-heat-transfer-9",
+  "cph-heat-transfer-12",
+  "cph-heat-transfer-13"
+ ],
+ "summary": "Heat travels by conduction through matter, by convection with a moving fluid, and by radiation through anything, even a vacuum. Conduction grows with area and temperature difference and falls with thickness. Radiation goes as the fourth power of the absolute temperature."
+}

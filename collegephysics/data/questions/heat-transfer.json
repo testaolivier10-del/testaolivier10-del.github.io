@@ -1,0 +1,1034 @@
+{
+ "stimuli": {
+  "heat-transfer-s1": {
+   "kind": "quantitative",
+   "title": "A down jacket",
+   "text": "A hiker wears a down jacket. The skin under it is at 33 °C and the air outside at −5 °C. Treat the outside of the jacket as being at the air temperature.",
+   "invented": true,
+   "table": {
+    "caption": "The jacket (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Area covered",
+      "1.50 m²"
+     ],
+     [
+      "Thickness of the down",
+      "2.00 cm"
+     ],
+     [
+      "Thermal conductivity of down",
+      "0.025 W/(m·K)"
+     ],
+     [
+      "Thermal conductivity of water",
+      "0.60 W/(m·K)"
+     ]
+    ]
+   }
+  },
+  "heat-transfer-s2": {
+   "kind": "quantitative",
+   "title": "A wall in two layers",
+   "text": "A wall of 20.0 m² has a wooden layer and a layer of glass wool. The two sides differ by 25.0 K.",
+   "invented": true,
+   "table": {
+    "caption": "The wall (invented data for practice)",
+    "cols": [
+     "Layer",
+     "Thickness (m)",
+     "k (W/(m·K))"
+    ],
+    "rows": [
+     [
+      "Wood",
+      "0.0200",
+      "0.12"
+     ],
+     [
+      "Glass wool",
+      "0.0900",
+      "0.042"
+     ]
+    ]
+   }
+  },
+  "heat-transfer-s3": {
+   "kind": "quantitative",
+   "title": "Losing heat to the walls",
+   "text": "A person stands in a room in light clothing. Air and walls are at 18 °C. Each surface has an area of 1.50 m². Use σ = 5.67 × 10<sup>−8</sup> W/(m²·K⁴).",
+   "invented": true,
+   "table": {
+    "caption": "Three outer surfaces (invented data for practice)",
+    "cols": [
+     "Surface",
+     "Temperature (°C)",
+     "Emissivity"
+    ],
+    "rows": [
+     [
+      "Bare skin",
+      "33",
+      "0.97"
+     ],
+     [
+      "Outside of a sweater",
+      "24",
+      "0.95"
+     ],
+     [
+      "Thin metal foil blanket",
+      "24",
+      "0.05"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-heat-transfer-1",
+   "unit": "temperature-heat",
+   "topic": "heat-transfer",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How does energy from the Sun reach the Earth?",
+   "options": [
+    "By conduction through space",
+    "By convection of hot gas",
+    "By radiation",
+    "By the three ways in equal parts"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Radiation is the one way that needs no matter.",
+    "options": [
+     "Conduction needs matter from end to end.",
+     "No gas flows from the Sun to our air in any useful amount.",
+     "Right: waves carry it through empty space.",
+     "Just radiation works across a vacuum."
+    ]
+   }
+  },
+  {
+   "id": "cph-heat-transfer-2",
+   "unit": "temperature-heat",
+   "topic": "heat-transfer",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At what rate does heat pass through the jacket, in W?",
+   "stimulus": "heat-transfer-s1",
+   "why": {
+    "correct": "$P = \\frac{kA\\Delta T}{d} = \\frac{(0.025\\text{ W/(m·K)})(1.50\\text{ m}^2)(38\\text{ K})}{0.0200\\text{ m}} = 71.3\\text{ W}$. A resting body makes more than that, so the hiker stays warm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.025,
+          1.5
+         ]
+        },
+        38
+       ]
+      },
+      0.02
+     ]
+    },
+    "prob": false,
+    "unit": "W",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.025,
+            1.5
+           ]
+          },
+          28
+         ]
+        },
+        0.02
+       ]
+      },
+      "why": "From −5 to 33 °C is 38 degrees."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.025,
+            1.5
+           ]
+          },
+          38
+         ]
+        },
+        2.0
+       ]
+      },
+      "why": "Change the thickness to meters: 2.00 cm is 0.0200 m."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-heat-transfer-3",
+   "unit": "temperature-heat",
+   "topic": "heat-transfer",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A heavy pack presses the down to a quarter of its thickness over the whole area. What is the rate now, in W? Suppose k stays the same.",
+   "stimulus": "heat-transfer-s1",
+   "why": {
+    "correct": "The rate goes as $\\frac{1}{d}$, so it is four times as large: $4(71.3\\text{ W}) = 285\\text{ W}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            4,
+            0.025
+           ]
+          },
+          1.5
+         ]
+        },
+        38
+       ]
+      },
+      0.02
+     ]
+    },
+    "prob": false,
+    "unit": "W",
+    "rel": 0.0205,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              0.025,
+              1.5
+             ]
+            },
+            38
+           ]
+          },
+          0.02
+         ]
+        },
+        4
+       ]
+      },
+      "why": "A thinner layer lets more heat through, not less."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-heat-transfer-4",
+   "unit": "temperature-heat",
+   "topic": "heat-transfer",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Down feathers conduct heat about as badly as still air. What is the job of the feathers?",
+   "stimulus": "heat-transfer-s1",
+   "options": [
+    "They make heat of their own",
+    "They keep the air from moving",
+    "They push the air out of the jacket",
+    "They reflect the cold back outside"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Good insulation is trapped air: down, wool, foam, double windows.",
+    "options": [
+     "Nothing in a feather releases energy. It slows down the loss of yours.",
+     "Right: air is a very poor conductor, as long as it cannot carry heat by convection.",
+     "Then the jacket would be flat and cold.",
+     "Cold is not a substance that can flow in. Heat flows out."
+    ]
+   }
+  },
+  {
+   "id": "cph-heat-transfer-5",
+   "unit": "temperature-heat",
+   "topic": "heat-transfer",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The down gets soaked, and water fills the space of the air. About how much faster is heat lost?",
+   "stimulus": "heat-transfer-s1",
+   "options": [
+    "About twice as fast",
+    "About 6 times as fast",
+    "Just as fast, since the thickness is the same",
+    "About 24 times as fast"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Wet clothing is dangerous in the cold, even before evaporation is counted.",
+    "options": [
+     "Water conducts far better than that, compared with air.",
+     "Compare the two values of k by division.",
+     "The conductivity has changed.",
+     "Right: 0.60/0.025 = 24, if nothing else changes."
+    ]
+   }
+  },
+  {
+   "id": "cph-heat-transfer-6",
+   "unit": "temperature-heat",
+   "topic": "heat-transfer",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "What is the rate of heat loss through the wall, in W?",
+   "stimulus": "heat-transfer-s2",
+   "why": {
+    "correct": "Add the resistances $\\frac{d}{k}$: $\\frac{0.0200}{0.12} + \\frac{0.0900}{0.042} = 0.167 + 2.143 = 2.31\\text{ m}^2\\text{·K/W}$. $P = \\frac{A\\Delta T}{R} = \\frac{(20.0\\text{ m}^2)(25.0\\text{ K})}{2.31\\text{ m}^2\\text{·K/W}} = 216\\text{ W}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        20.0,
+        25.0
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          0.02,
+          0.12
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          0.09,
+          0.042
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "W",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          20.0,
+          25.0
+         ]
+        },
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            0.12,
+            0.02
+           ]
+          },
+          {
+           "fn": "div",
+           "args": [
+            0.042,
+            0.09
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "The heat must pass both layers in turn. Add d/k, not k/d."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          20.0,
+          25.0
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          0.09,
+          0.042
+         ]
+        }
+       ]
+      },
+      "why": "That leaves out the wood."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-heat-transfer-7",
+   "unit": "temperature-heat",
+   "topic": "heat-transfer",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many times larger would the loss be without the glass wool?",
+   "stimulus": "heat-transfer-s2",
+   "why": {
+    "correct": "The loss goes as $\\frac{1}{R}$: $\\frac{2.31}{0.167} = 13.9$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          0.02,
+          0.12
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          0.09,
+          0.042
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        0.02,
+        0.12
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "rel": 0.03,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2.143,
+        0.1667
+       ]
+      },
+      "why": "Compare the whole wall with the wood alone: put the sum on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-heat-transfer-8",
+   "unit": "temperature-heat",
+   "topic": "heat-transfer",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Across which layer is the larger part of the 25.0 K drop in temperature?",
+   "stimulus": "heat-transfer-s2",
+   "options": [
+    "The glass wool, about 23 K",
+    "The wood, about 23 K",
+    "Half across each layer",
+    "The wood, since it is the better conductor"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In a steady state each layer passes the same power. The better insulator takes the larger drop.",
+    "options": [
+     "Right: the same heat flows through both, so the drop goes with the resistance, 2.143 of 2.31.",
+     "Wood has just 7% of the resistance.",
+     "That would need equal resistances.",
+     "A good conductor needs just a small drop to pass the heat on."
+    ]
+   }
+  },
+  {
+   "id": "cph-heat-transfer-9",
+   "unit": "temperature-heat",
+   "topic": "heat-transfer",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "What is the net power that bare skin loses by radiation, in W?",
+   "stimulus": "heat-transfer-s3",
+   "why": {
+    "correct": "$P = e\\sigma A(T^4 - T_0^4)$ with $T = 306\\text{ K}$ and $T_0 = 291\\text{ K}$: $P = (0.97)(5.67 \\times 10^{-8})(1.50)(306^4 - 291^4)\\text{ W} = 132\\text{ W}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.97,
+          5.67e-08
+         ]
+        },
+        1.5
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "pow",
+         "args": [
+          306.15,
+          4
+         ]
+        },
+        {
+         "fn": "pow",
+         "args": [
+          291.15,
+          4
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "W",
+    "rel": 0.04,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.97,
+            5.67e-08
+           ]
+          },
+          1.5
+         ]
+        },
+        {
+         "fn": "pow",
+         "args": [
+          306.15,
+          4
+         ]
+        }
+       ]
+      },
+      "why": "The walls radiate back. Subtract what the skin takes in."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.97,
+            5.67e-08
+           ]
+          },
+          1.5
+         ]
+        },
+        {
+         "fn": "pow",
+         "args": [
+          15,
+          4
+         ]
+        }
+       ]
+      },
+      "why": "Raise each temperature to the fourth power first, and then subtract."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-heat-transfer-10",
+   "unit": "temperature-heat",
+   "topic": "heat-transfer",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the net loss from the outside of the sweater, in W?",
+   "stimulus": "heat-transfer-s3",
+   "why": {
+    "correct": "$P = (0.95)(5.67 \\times 10^{-8})(1.50)(297^4 - 291^4)\\text{ W} = 49.4\\text{ W}$. A cooler outer surface radiates much less."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.95,
+          5.67e-08
+         ]
+        },
+        1.5
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "pow",
+         "args": [
+          297.15,
+          4
+         ]
+        },
+        {
+         "fn": "pow",
+         "args": [
+          291.15,
+          4
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "W",
+    "rel": 0.05,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.95,
+            5.67e-08
+           ]
+          },
+          1.5
+         ]
+        },
+        {
+         "fn": "sub",
+         "args": [
+          {
+           "fn": "pow",
+           "args": [
+            24,
+            4
+           ]
+          },
+          {
+           "fn": "pow",
+           "args": [
+            18,
+            4
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Use kelvins. The law counts from absolute zero."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-heat-transfer-11",
+   "unit": "temperature-heat",
+   "topic": "heat-transfer",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do rescue teams wrap injured people in shiny foil?",
+   "stimulus": "heat-transfer-s3",
+   "options": [
+    "Foil is a thick layer that stops conduction",
+    "Foil has a low emissivity, so it radiates little",
+    "Foil makes heat when it is bent",
+    "Foil has a high emissivity, so it sends heat back"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A surface that reflects well radiates badly.",
+    "options": [
+     "It is thinner than a hair and metal conducts well.",
+     "Right: 0.05 in place of 0.95 cuts the radiation about 19 times. It also stops wind and evaporation.",
+     "It has no source of energy.",
+     "A good radiator would lose more. It is the poor radiator that reflects."
+    ]
+   }
+  },
+  {
+   "id": "cph-heat-transfer-12",
+   "unit": "temperature-heat",
+   "topic": "heat-transfer",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A copper bar 0.450 m long with a cross section of 1.2 × 10<sup>−4</sup> m² joins boiling water at 100 °C to melting ice at 0 °C. For copper, k = 390 W/(m·K). Write the setup for the heat that flows each second. Then give the number in W.",
+   "why": {
+    "correct": "$P = \\frac{kA\\Delta T}{d} = \\frac{(390\\text{ W/(m·K)})(1.2 \\times 10^{-4}\\text{ m}^2)(100\\text{ K})}{0.450\\text{ m}} = 10.4\\text{ W}$. That melts 0.031 g of ice each second."
+   },
+   "setup": {
+    "answer": "390*1.2e-4*100/0.450",
+    "mistakes": [
+     {
+      "expr": "390*1.2e-4*100*0.450",
+      "why": "A longer bar passes less heat, so divide by the length."
+     },
+     {
+      "expr": "390*1.2e-4*373/0.450",
+      "why": "Use the difference between the two ends, 100 K."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           390,
+           0.00012
+          ]
+         },
+         100
+        ]
+       },
+       0.45
+      ]
+     },
+     "prob": false,
+     "unit": "W",
+     "rel": 0.0415,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-heat-transfer-13",
+   "unit": "temperature-heat",
+   "topic": "heat-transfer",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The filament of a lamp goes from 1500 K to 3000 K. By what factor does its radiated power grow?",
+   "options": [
+    "2",
+    "4",
+    "8",
+    "16"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "$P = e\\sigma AT^4$.",
+    "options": [
+     "The power does not go with T itself.",
+     "That would be T squared.",
+     "That would be T cubed.",
+     "Right: 2⁴ = 16."
+    ]
+   }
+  },
+  {
+   "id": "cph-heat-transfer-14",
+   "unit": "temperature-heat",
+   "topic": "heat-transfer",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "On a clear day at the coast, why does the wind near the ground usually blow from sea to land?",
+   "options": [
+    "The sea is warmer and pushes its air to the land",
+    "Land conducts heat better than water",
+    "Air over the warm land rises, and cool sea air takes its place",
+    "The Sun radiates more strongly onto the sea"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Unequal warming makes unequal density, and that sets air in motion.",
+    "options": [
+     "By day the sea is the cooler side.",
+     "Conduction into the ground is not what moves the air.",
+     "Right: this is convection. At night it turns around.",
+     "Both get about the same. Land just warms more, since its specific heat is lower."
+    ]
+   }
+  },
+  {
+   "id": "cph-heat-transfer-15",
+   "unit": "temperature-heat",
+   "topic": "heat-transfer",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A vacuum flask has two glass walls with a vacuum between them, silver on the glass and a plastic stopper. Which statements are right? Select all that apply.",
+   "options": [
+    "The vacuum stops conduction and convection through the walls",
+    "The vacuum stops radiation",
+    "The silver layer cuts down radiation",
+    "The flask keeps drinks hot but not cold"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Each part of the flask blocks one way for heat to travel.",
+    "options": [
+     "Right: both need matter.",
+     "Not right: radiation crosses a vacuum. The silver deals with it.",
+     "Right: a shiny surface has a low emissivity.",
+     "Not right: it slows heat in both directions."
+    ]
+   }
+  },
+  {
+   "id": "cph-heat-transfer-16",
+   "unit": "temperature-heat",
+   "topic": "heat-transfer",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A lizard basks on a rock. It takes in 4.2 W of sunlight and loses 2.6 W by radiation and 0.9 W by convection. Its body has mc = 160 J/K. How long does it take to warm by 5.0 K, in minutes?",
+   "why": {
+    "correct": "The net gain is $4.2 - 2.6 - 0.9 = 0.7\\text{ W}$. $t = \\frac{mc\\Delta T}{P} = \\frac{(160\\text{ J/K})(5.0\\text{ K})}{0.7\\text{ W}} = 1140\\text{ s} = 19\\text{ min}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          160,
+          5.0
+         ]
+        },
+        {
+         "fn": "sub",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            4.2,
+            2.6
+           ]
+          },
+          0.9
+         ]
+        }
+       ]
+      },
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "min",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            160,
+            5.0
+           ]
+          },
+          4.2
+         ]
+        },
+        60
+       ]
+      },
+      "why": "Take off the losses first. Just the net gain warms the body."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          160,
+          5.0
+         ]
+        },
+        {
+         "fn": "sub",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            4.2,
+            2.6
+           ]
+          },
+          0.9
+         ]
+        }
+       ]
+      },
+      "why": "That is in seconds. Divide by 60."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-heat-transfer-17",
+   "unit": "temperature-heat",
+   "topic": "heat-transfer",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two huts have the same walls and the same temperatures. Hut B is twice as long, wide and high as hut A. How do their heat losses through the walls and roof compare?",
+   "options": [
+    "B loses 2 times as much",
+    "B loses 4 times as much",
+    "B loses 8 times as much",
+    "Both lose the same"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Loss goes with area. Large bodies lose less heat for each kilogram, and this is one reason why large animals do well in the cold.",
+    "options": [
+     "The area grows with the square of the length.",
+     "Right: the area is 2² = 4 times as large. But B holds 8 times the volume.",
+     "That is the ratio of the volumes. Heat leaves through the surface.",
+     "Equal walls mean equal loss for each square meter, and B has more of them."
+    ]
+   }
+  }
+ ]
+}
