@@ -1,0 +1,71 @@
+{
+ "topic": "ideal-gas-kinetic-theory",
+ "hook": "The air in your room is not at rest. Each molecule races along at about the speed of a rifle bullet, hits another within a ten thousandth of a millimeter, and flies off in a new direction. All you notice is a steady pressure.",
+ "prereq": [
+  {
+   "q": "What is 25 °C in kelvins?",
+   "options": [
+    "298 K",
+    "25 K",
+    "248 K"
+   ],
+   "correct": 0,
+   "why": "Add 273.",
+   "review": "temperature-expansion"
+  },
+  {
+   "q": "A ball bounces straight back off a wall at the same speed. What is the size of its change in momentum?",
+   "options": [
+    "2mv",
+    "mv",
+    "0"
+   ],
+   "correct": 0,
+   "why": "From +mv to −mv.",
+   "review": "momentum-impulse"
+  }
+ ],
+ "figure": {
+  "figure": "gas-molecules-boxes",
+  "caption": "Dots of equal number in equal boxes. The arrows show how fast each one moves."
+ },
+ "chain": [
+  {
+   "cause": "Molecules hit a wall and bounce",
+   "effect": "each hit gives the wall a push, and together they make the pressure"
+  },
+  {
+   "cause": "The gas is squeezed into half the volume",
+   "effect": "twice as many hits each second, so twice the pressure"
+  },
+  {
+   "cause": "The gas is warmed in a closed box",
+   "effect": "faster molecules hit harder and more often"
+  },
+  {
+   "cause": "Two gases have the same temperature",
+   "effect": "equal average kinetic energy, so the lighter molecules are faster"
+  }
+ ],
+ "ideas": [
+  "<b>Gas law:</b> $PV = nRT = NkT$, with <i>P</i> in Pa, <i>V</i> in m³ and <i>T</i> in K.",
+  "<b>Two states of the same gas:</b> $\\frac{P_1V_1}{T_1} = \\frac{P_2V_2}{T_2}$.",
+  "<b>Energy:</b> each molecule has $\\frac{3}{2}kT$ of kinetic energy on average, for its motion through space.",
+  "<b>Speed:</b> $v_{rms} = \\sqrt{\\frac{3RT}{M}}$, with <i>M</i> in kg/mol."
+ ],
+ "misconception": {
+  "wrong": "Heavier gases have more energy at the same temperature.",
+  "right": "The average kinetic energy is the same for all gases at one temperature. Heavier molecules are slower, and that makes up for their mass."
+ },
+ "check": [
+  "cph-ideal-gas-kinetic-theory-1",
+  "cph-ideal-gas-kinetic-theory-2",
+  "cph-ideal-gas-kinetic-theory-4",
+  "cph-ideal-gas-kinetic-theory-6",
+  "cph-ideal-gas-kinetic-theory-7",
+  "cph-ideal-gas-kinetic-theory-8",
+  "cph-ideal-gas-kinetic-theory-13",
+  "cph-ideal-gas-kinetic-theory-14"
+ ],
+ "summary": "The pressure of a gas comes from the hits of its molecules. Pressure, volume, amount and temperature are tied together by PV = nRT. Temperature measures the average kinetic energy of the molecules, (3/2)kT for each one. Lighter molecules are faster at the same temperature."
+}

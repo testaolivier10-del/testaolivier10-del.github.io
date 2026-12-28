@@ -1,0 +1,62 @@
+<p>Squeeze a bicycle pump with your thumb over the end. It pushes back, harder and harder. There is nothing in it but air, and air is mostly empty space. What pushes?</p>
+
+<h2>The gas law</h2>
+<p>Experiments with thin gases led to one simple rule, the <b>ideal gas law</b>:</p>
+<p>$$PV = nRT$$</p>
+<p>Here $P$ is the absolute pressure in pascals, not the gauge pressure. $V$ is the volume in m³, $n$ the amount in moles, and $T$ the temperature in <b>kelvins</b>. The gas constant is $R = 8.31\text{ J/(mol·K)}$.</p>
+<p>One mole holds $N_A = 6.02 \times 10^{23}$ molecules, <b>Avogadro's number</b>. If you count molecules instead of moles, the law reads</p>
+<p>$$PV = NkT \qquad k = \frac{R}{N_A} = 1.38 \times 10^{-23}\text{ J/K}$$</p>
+<p>The <b>Boltzmann constant</b> $k$ is the gas constant for one molecule.</p>
+<p>If the same gas goes from one state to another, $nR$ does not change, and you can compare the two states:</p>
+<p>$$\frac{P_1V_1}{T_1} = \frac{P_2V_2}{T_2}$$</p>
+<div class="worked">
+<p><b>Worked problem: tires in the cold.</b> A car tire is filled at 25 °C to a gauge pressure of 220 kPa. The air pressure is 101 kPa. Overnight it cools to −10 °C. What does the gauge read in the morning, if the volume hardly changes?</p>
+<p><b>1. Absolute pressure.</b> $P_1 = 220 + 101 = 321\text{ kPa}$.</p>
+<p><b>2. Kelvins.</b> $T_1 = 298\text{ K}$, $T_2 = 263\text{ K}$.</p>
+<p><b>3. Same volume, same amount.</b> $P_2 = (321\text{ kPa})\frac{263}{298} = 283\text{ kPa}$.</p>
+<p><b>4. Back to gauge pressure.</b> $283 - 101 = 182\text{ kPa}$. No air has leaked, but the tire is 38 kPa low.</p>
+</div>
+
+<h2>Molecules at the wall</h2>
+<p>The <b>kinetic theory</b> explains the law. A gas is a crowd of tiny molecules in fast random motion. When one of mass $m$ bounces off a wall, its momentum changes, so it gives the wall a push. Count all the pushes. Faster molecules hit harder <i>and</i> more often, so the pressure goes with $v^2$. The full count gives</p>
+<p>$$PV = \frac{1}{3}Nm\overline{v^2}$$</p>
+<p>The bar means the average over all molecules. The factor $\frac{1}{3}$ is there because motion is shared among three directions.</p>
+
+<h2>What temperature really is</h2>
+<p>Now compare this with $PV = NkT$. The two agree if</p>
+<p>$$\frac{1}{2}m\overline{v^2} = \frac{3}{2}kT$$</p>
+<p>This is the main result. <b>Temperature measures the average kinetic energy of the molecules</b> as they move through space. It does not matter which gas it is. At absolute zero this energy would vanish, in this model.</p>
+<figure id="fig-boxes" data-fig="gas-molecules-boxes"><figcaption>The hotter gas has faster molecules. In both boxes there are slow and fast ones.</figcaption></figure>
+<p>Molecules can also spin and wobble, and that takes energy too. The rule above counts just the motion from place to place. For a gas of single atoms, such as helium or argon, that is all there is, and the whole thermal energy of the gas is $\frac{3}{2}NkT = \frac{3}{2}nRT$. We will need this in the next chapter.</p>
+<p>Solve for the speed to get the <b>rms speed</b>, the square root of the average of $v^2$:</p>
+<p>$$v_{rms} = \sqrt{\frac{3kT}{m}} = \sqrt{\frac{3RT}{M}}$$</p>
+<p>$M$ is the molar mass in <b>kilograms</b> per mole.</p>
+<figure id="fig-spread" data-fig="gas-speed-spread"><figcaption>Not all molecules move at the same speed. The dashed lines mark the rms speeds, a little above the peaks.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: why the Moon has no air.</b> Find the rms speed of oxygen molecules (32.0 g/mol) at 390 K, a warm lunar day. An object leaves the Moon for good at 2380 m/s. What does the result suggest?</p>
+<p><b>1. Units.</b> $M = 0.0320\text{ kg/mol}$.</p>
+<p><b>2. Speed.</b> $v_{rms} = \sqrt{\frac{3(8.31\text{ J/(mol·K)})(390\text{ K})}{0.0320\text{ kg/mol}}} = 551\text{ m/s}$.</p>
+<p><b>3. Compare.</b> This is a quarter of the escape speed. But the speeds are spread out. In each hour a small share of the molecules is fast enough to leave, and over billions of years the gas is lost. The same molecule would need 11,200 m/s to leave the Earth.</p>
+</div>
+
+<h2>Mixtures</h2>
+<p>In an ideal gas the molecules ignore each other. So each gas in a mixture presses on the walls as if it were alone. Its share is the <b>partial pressure</b>, and the shares add up to the total. Air is 21% oxygen, so at 101 kPa the partial pressure of oxygen is 21 kPa. On a high mountain the share is still 21%, but the total is lower, and so is the push that drives oxygen into the blood.</p>
+<table class="compare">
+<thead><tr><th>At the same temperature</th><th>Light gas</th><th>Heavy gas</th></tr></thead>
+<tbody>
+<tr><th>Average kinetic energy</th><td>equal</td><td>equal</td></tr>
+<tr><th>Typical speed</th><td>larger</td><td>smaller</td></tr>
+<tr><th>Volume of a mole at the same pressure</th><td>equal</td><td>equal</td></tr>
+</tbody>
+</table>
+
+<h2>When the model fails</h2>
+<p>The law assumes that molecules are points and do not attract each other. That is fine for air at everyday pressures. At very high pressure, or just before a gas turns into a liquid, the molecules are too close and too slow, and the law is off.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Celsius in a gas law.</b> From 10 °C to 20 °C is not a doubling.</li>
+<li><b>Gauge pressure in a gas law.</b> Add the air pressure first.</li>
+<li><b>Liters with pascals.</b> 1 L = 0.001 m³.</li>
+<li><b>Grams per mole in the speed formula.</b> Use kg/mol, or your molecules will crawl.</li>
+</ul>

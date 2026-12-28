@@ -1,0 +1,947 @@
+{
+ "stimuli": {
+  "ideal-gas-kinetic-theory-s1": {
+   "kind": "quantitative",
+   "title": "A diver's tank",
+   "text": "A scuba tank with a fixed volume of 11.0 L is filled with air. Treat it as an ideal gas. Use R = 8.31 J/(mol·K).",
+   "invented": true,
+   "table": {
+    "caption": "The tank (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Volume",
+      "11.0 L"
+     ],
+     [
+      "Pressure at 22 °C",
+      "2.05 × 10<sup>7</sup> Pa"
+     ],
+     [
+      "Average molar mass of air",
+      "29.0 g/mol"
+     ]
+    ]
+   }
+  },
+  "ideal-gas-kinetic-theory-s2": {
+   "kind": "quantitative",
+   "title": "Three gases in one room",
+   "text": "A room at 20 °C holds a mixture of gases. The molecules keep bumping into each other, so all of the gases have the same temperature. Use k = 1.38 × 10<sup>−23</sup> J/K.",
+   "source": "Standard molar masses, rounded",
+   "table": {
+    "caption": "Gases and their molar masses",
+    "cols": [
+     "Gas",
+     "Molar mass (g/mol)"
+    ],
+    "rows": [
+     [
+      "Helium",
+      "4.00"
+     ],
+     [
+      "Nitrogen",
+      "28.0"
+     ],
+     [
+      "Carbon dioxide",
+      "44.0"
+     ]
+    ]
+   }
+  },
+  "ideal-gas-kinetic-theory-s3": {
+   "kind": "quantitative",
+   "title": "Breathing at altitude",
+   "text": "Air is 21% oxygen by number of molecules at any of these heights. The partial pressure of oxygen decides how fast it enters the blood.",
+   "invented": true,
+   "table": {
+    "caption": "Typical air pressure (invented data for practice)",
+    "cols": [
+     "Place",
+     "Air pressure (kPa)"
+    ],
+    "rows": [
+     [
+      "Sea level",
+      "101"
+     ],
+     [
+      "A mountain town, 3000 m",
+      "70"
+     ],
+     [
+      "A high base camp, 5300 m",
+      "53"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-ideal-gas-kinetic-theory-1",
+   "unit": "temperature-heat",
+   "topic": "ideal-gas-kinetic-theory",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "In the kinetic theory, what makes a gas press on the walls of its container?",
+   "options": [
+    "The weight of the gas above each spot",
+    "Countless hits by moving molecules",
+    "Molecules that push one another apart",
+    "The attempt of the molecules to rise"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Each bounce changes a momentum. The average of all those pushes is the pressure.",
+    "options": [
+     "In a small container the weight hardly matters, and the gas presses on the top as well.",
+     "Right: each molecule that bounces off gives the wall a tiny push.",
+     "In an ideal gas the molecules hardly act on each other between hits.",
+     "Molecules move in all directions equally."
+    ]
+   }
+  },
+  {
+   "id": "cph-ideal-gas-kinetic-theory-2",
+   "unit": "temperature-heat",
+   "topic": "ideal-gas-kinetic-theory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many moles of air are in the tank?",
+   "stimulus": "ideal-gas-kinetic-theory-s1",
+   "why": {
+    "correct": "$n = \\frac{PV}{RT} = \\frac{(2.05 \\times 10^7\\text{ Pa})(0.0110\\text{ m}^3)}{(8.31\\text{ J/(mol·K)})(295\\text{ K})} = 91.9\\text{ mol}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        20500000.0,
+        0.011
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        8.31,
+        295.15
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mol",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          20500000.0,
+          0.011
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          8.31,
+          22
+         ]
+        }
+       ]
+      },
+      "why": "The temperature must be in kelvins: 22 + 273 = 295 K."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          20500000.0,
+          11.0
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          8.31,
+          295.15
+         ]
+        }
+       ]
+      },
+      "why": "The volume must be in cubic meters: 11.0 L is 0.0110 m³."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-ideal-gas-kinetic-theory-3",
+   "unit": "temperature-heat",
+   "topic": "ideal-gas-kinetic-theory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the mass of this air, in kg?",
+   "stimulus": "ideal-gas-kinetic-theory-s1",
+   "why": {
+    "correct": "$m = nM = (91.9\\text{ mol})(0.0290\\text{ kg/mol}) = 2.67\\text{ kg}$. A full tank is clearly heavier than an empty one."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          20500000.0,
+          0.011
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          8.31,
+          295.15
+         ]
+        }
+       ]
+      },
+      0.029
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            20500000.0,
+            0.011
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            8.31,
+            295.15
+           ]
+          }
+         ]
+        },
+        29.0
+       ]
+      },
+      "why": "That is in grams. Divide by 1000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-ideal-gas-kinetic-theory-4",
+   "unit": "temperature-heat",
+   "topic": "ideal-gas-kinetic-theory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The tank lies in the sun and warms to 58 °C. What is the pressure now, in Pa? You may type it as 2.1e7.",
+   "stimulus": "ideal-gas-kinetic-theory-s1",
+   "why": {
+    "correct": "Volume and amount are fixed, so the pressure goes with $T$ in kelvins: $P = (2.05 \\times 10^7\\text{ Pa})\\frac{331\\text{ K}}{295\\text{ K}} = 2.30 \\times 10^7\\text{ Pa}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        20500000.0,
+        331.15
+       ]
+      },
+      295.15
+     ]
+    },
+    "prob": false,
+    "unit": "Pa",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          20500000.0,
+          58
+         ]
+        },
+        22
+       ]
+      },
+      "why": "Ratios of temperatures need kelvins. The zero of the Celsius scale is arbitrary."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          20500000.0,
+          295.15
+         ]
+        },
+        331.15
+       ]
+      },
+      "why": "A warmer gas in the same volume has a higher pressure."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-ideal-gas-kinetic-theory-5",
+   "unit": "temperature-heat",
+   "topic": "ideal-gas-kinetic-theory",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At a depth of 18 m the diver breathes air at a pressure of 2.8 × 10⁵ Pa and 22 °C. How many liters of air at that pressure does the full tank at 22 °C give? Ignore the air that stays in the tank.",
+   "stimulus": "ideal-gas-kinetic-theory-s1",
+   "why": {
+    "correct": "Same amount, same temperature, so $PV$ is constant: $V = \\frac{(2.05 \\times 10^7\\text{ Pa})(11.0\\text{ L})}{2.8 \\times 10^5\\text{ Pa}} = 805\\text{ L}$. At the surface the same air would fill about 2200 L."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        20500000.0,
+        11.0
+       ]
+      },
+      280000.0
+     ]
+    },
+    "prob": false,
+    "unit": "L",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          20500000.0,
+          11.0
+         ]
+        },
+        101300.0
+       ]
+      },
+      "why": "That is the volume at the surface. At 18 m the pressure is higher and the volume smaller."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-ideal-gas-kinetic-theory-6",
+   "unit": "temperature-heat",
+   "topic": "ideal-gas-kinetic-theory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the average kinetic energy of one nitrogen molecule as it moves through the room, in J? You may type it as 5.0e-21.",
+   "stimulus": "ideal-gas-kinetic-theory-s2",
+   "why": {
+    "correct": "$\\frac{3}{2}kT = 1.5(1.38 \\times 10^{-23}\\text{ J/K})(293\\text{ K}) = 6.07 \\times 10^{-21}\\text{ J}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1.5,
+        1.38e-23
+       ]
+      },
+      293.15
+     ]
+    },
+    "prob": false,
+    "unit": "J",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1.5,
+          1.38e-23
+         ]
+        },
+        20
+       ]
+      },
+      "why": "Use kelvins: 20 °C is 293 K."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1.38e-23,
+        293.15
+       ]
+      },
+      "why": "The factor 3/2 is missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-ideal-gas-kinetic-theory-7",
+   "unit": "temperature-heat",
+   "topic": "ideal-gas-kinetic-theory",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does the average kinetic energy of a helium atom in the room compare with that of a carbon dioxide molecule?",
+   "stimulus": "ideal-gas-kinetic-theory-s2",
+   "options": [
+    "It is 11 times as large",
+    "It is 11 times as small",
+    "It is the same",
+    "It is 3.3 times as large"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Equal temperature means equal average kinetic energy of motion through space.",
+    "options": [
+     "Helium is faster, but its mass is smaller. The two effects cancel.",
+     "Carbon dioxide is heavier but slower.",
+     "Right: the energy of moving from place to place is (3/2)kT, whatever the mass.",
+     "That is the ratio of the speeds, √11."
+    ]
+   }
+  },
+  {
+   "id": "cph-ideal-gas-kinetic-theory-8",
+   "unit": "temperature-heat",
+   "topic": "ideal-gas-kinetic-theory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the rms speed of nitrogen molecules in the room, in m/s? Use R = 8.31 J/(mol·K).",
+   "stimulus": "ideal-gas-kinetic-theory-s2",
+   "why": {
+    "correct": "$v_{rms} = \\sqrt{\\frac{3RT}{M}} = \\sqrt{\\frac{3(8.31)(293)}{0.0280}}\\text{ m/s} = 511\\text{ m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            3,
+            8.31
+           ]
+          },
+          293.15
+         ]
+        },
+        0.028
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              3,
+              8.31
+             ]
+            },
+            293.15
+           ]
+          },
+          28.0
+         ]
+        }
+       ]
+      },
+      "why": "The molar mass must be in kg/mol: 0.0280."
+     },
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              3,
+              8.31
+             ]
+            },
+            20
+           ]
+          },
+          0.028
+         ]
+        }
+       ]
+      },
+      "why": "The temperature must be in kelvins."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-ideal-gas-kinetic-theory-9",
+   "unit": "temperature-heat",
+   "topic": "ideal-gas-kinetic-theory",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many times faster are the helium atoms than the carbon dioxide molecules, comparing rms speeds?",
+   "stimulus": "ideal-gas-kinetic-theory-s2",
+   "why": {
+    "correct": "At one temperature $v_{rms}$ goes as $\\frac{1}{\\sqrt{M}}$: $\\sqrt{\\frac{44.0}{4.00}} = 3.32$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        44.0,
+        4.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        44.0,
+        4.0
+       ]
+      },
+      "why": "Take the square root. The energies are equal, not the momenta."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-ideal-gas-kinetic-theory-10",
+   "unit": "temperature-heat",
+   "topic": "ideal-gas-kinetic-theory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the partial pressure of oxygen at the base camp, in kPa?",
+   "stimulus": "ideal-gas-kinetic-theory-s3",
+   "why": {
+    "correct": "$0.21 \\times 53\\text{ kPa} = 11\\text{ kPa}$, about half of the 21 kPa at sea level."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.21,
+      53
+     ]
+    },
+    "prob": false,
+    "unit": "kPa",
+    "tol": 0.4,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.21,
+        101
+       ]
+      },
+      "why": "That is the value at sea level."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.79,
+        53
+       ]
+      },
+      "why": "That is for the other gases, mostly nitrogen."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-ideal-gas-kinetic-theory-11",
+   "unit": "temperature-heat",
+   "topic": "ideal-gas-kinetic-theory",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What percent of oxygen would a mask have to supply in the mountain town to give the sea level value of 21 kPa?",
+   "stimulus": "ideal-gas-kinetic-theory-s3",
+   "why": {
+    "correct": "The partial pressure is the fraction times the total: $\\frac{21.2\\text{ kPa}}{70\\text{ kPa}} = 0.30$, so 30% oxygen."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          100,
+          0.21
+         ]
+        },
+        101
+       ]
+      },
+      70
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          21,
+          70
+         ]
+        },
+        101
+       ]
+      },
+      "why": "A lower total pressure calls for a larger share of oxygen, not a smaller one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-ideal-gas-kinetic-theory-12",
+   "unit": "temperature-heat",
+   "topic": "ideal-gas-kinetic-theory",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A climber says, \"There is less oxygen in the air up here.\" What is the best way to put it?",
+   "stimulus": "ideal-gas-kinetic-theory-s3",
+   "options": [
+    "The share of oxygen in the air falls with height",
+    "Each liter of air holds fewer molecules, oxygen included",
+    "Oxygen sinks, since its molecules are heavier than nitrogen",
+    "The cold turns part of the oxygen into a liquid"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "At a given temperature, n/V = P/RT. Half the pressure means half the molecules in each breath.",
+    "options": [
+     "The share is 21% at sea level and at base camp.",
+     "Right: the pressure is lower, so there are fewer molecules in each liter.",
+     "Winds mix the air thoroughly at these heights.",
+     "That takes about −183 °C."
+    ]
+   }
+  },
+  {
+   "id": "cph-ideal-gas-kinetic-theory-13",
+   "unit": "temperature-heat",
+   "topic": "ideal-gas-kinetic-theory",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The temperature of a gas is raised from 27 °C to 327 °C. What happens to the rms speed of its molecules?",
+   "options": [
+    "It grows by a factor of 1.41",
+    "It grows by a factor of 2",
+    "It grows by a factor of 3.5",
+    "It grows by a factor of 4"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "$v_{rms}$ goes as $\\sqrt{T}$, with T in kelvins.",
+    "options": [
+     "Right: 300 K becomes 600 K, and √2 = 1.41.",
+     "The kinetic energy doubles. The speed goes with its square root.",
+     "That is √12, from Celsius values. Use kelvins.",
+     "Doubling T doubles the energy, not the speed."
+    ]
+   }
+  },
+  {
+   "id": "cph-ideal-gas-kinetic-theory-14",
+   "unit": "temperature-heat",
+   "topic": "ideal-gas-kinetic-theory",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A weather balloon holds 3.00 m³ of helium at 1.00 × 10⁵ Pa and 290 K. High up, the pressure is 2.00 × 10⁴ Pa and the temperature 220 K. Write the setup for its volume there. Then give the number in m³.",
+   "why": {
+    "correct": "The amount is fixed, so $\\frac{PV}{T}$ is constant: $V = (3.00\\text{ m}^3)\\frac{1.00 \\times 10^5}{2.00 \\times 10^4} \\times \\frac{220}{290} = 11.4\\text{ m}^3$."
+   },
+   "setup": {
+    "answer": "3.00 * (1.00e5/2.00e4) * (220/290)",
+    "mistakes": [
+     {
+      "expr": "3.00 * (2.00e4/1.00e5) * (220/290)",
+      "why": "A lower pressure lets the balloon grow, so the pressure ratio must be above 1."
+     },
+     {
+      "expr": "3.00 * (1.00e5/2.00e4) * (290/220)",
+      "why": "Cooling makes the gas shrink, so the temperature ratio must be below 1."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         3.0,
+         {
+          "fn": "div",
+          "args": [
+           100000.0,
+           20000.0
+          ]
+         }
+        ]
+       },
+       {
+        "fn": "div",
+        "args": [
+         220,
+         290
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "m³",
+     "rel": 0.0363,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-ideal-gas-kinetic-theory-15",
+   "unit": "temperature-heat",
+   "topic": "ideal-gas-kinetic-theory",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Under which conditions does a real gas behave least like an ideal gas? Select all that apply.",
+   "options": [
+    "Very high pressure and a temperature just above its boiling point",
+    "Low pressure at room temperature",
+    "Normal air pressure at 500 °C",
+    "A small sample at low pressure"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "The ideal gas model treats molecules as points that do not attract each other.",
+    "options": [
+     "Right: the molecules are close together and slow, so their size and their attraction matter.",
+     "Not here: the molecules are far apart, as the model assumes.",
+     "Not here: fast molecules hardly feel each other.",
+     "Not here: what counts is how crowded the molecules are, not how many there are in all."
+    ]
+   }
+  },
+  {
+   "id": "cph-ideal-gas-kinetic-theory-16",
+   "unit": "temperature-heat",
+   "topic": "ideal-gas-kinetic-theory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A good laboratory pump lowers the pressure in a chamber to 1.0 × 10<sup>−6</sup> Pa at 295 K. How many molecules are left in each cubic centimeter? You may type it as 2.0e8. Use k = 1.38 × 10<sup>−23</sup> J/K.",
+   "why": {
+    "correct": "$N = \\frac{PV}{kT} = \\frac{(1.0 \\times 10^{-6}\\text{ Pa})(1.0 \\times 10^{-6}\\text{ m}^3)}{(1.38 \\times 10^{-23}\\text{ J/K})(295\\text{ K})} = 2.5 \\times 10^8$. Even a good vacuum is full of molecules."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1e-06,
+        1e-06
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        1.38e-23,
+        295
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1e-06,
+        {
+         "fn": "mul",
+         "args": [
+          1.38e-23,
+          295
+         ]
+        }
+       ]
+      },
+      "why": "That is the number in a cubic meter. One cm³ is 10⁻⁶ m³."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-ideal-gas-kinetic-theory-17",
+   "unit": "temperature-heat",
+   "topic": "ideal-gas-kinetic-theory",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A gas is squeezed slowly into half its volume, and its temperature is kept the same. Why does the pressure double?",
+   "options": [
+    "The molecules hit the walls twice as hard",
+    "There are twice as many molecules in the box",
+    "The molecules push each other apart more strongly",
+    "The walls get twice as many hits each second"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Pressure counts how hard the hits are and how many there are. Here just the number changes.",
+    "options": [
+     "At the same temperature they have the same speeds, so each hit is just as hard.",
+     "The number is the same. They are more crowded.",
+     "In an ideal gas they do not act on each other at a distance.",
+     "Right: the same molecules are twice as crowded, with the same speeds."
+    ]
+   }
+  }
+ ]
+}
