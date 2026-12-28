@@ -1,0 +1,819 @@
+{
+ "stimuli": {
+  "ionic-bonds-lattice-energy-s1": {
+   "kind": "quantitative",
+   "title": "Six salts with the same arrangement",
+   "text": "All six solids have the same crystal pattern as table salt. The distance runs from the center of a cation to the center of the nearest anion.",
+   "source": "Standard tables of lattice energies and crystal dimensions, rounded",
+   "table": {
+    "caption": "Lattice energies and ion distances",
+    "cols": [
+     "Solid",
+     "Ion charges",
+     "Distance (pm)",
+     "Lattice energy (kJ/mol)"
+    ],
+    "rows": [
+     [
+      "LiF",
+      "1+, 1−",
+      "201",
+      "1030"
+     ],
+     [
+      "NaBr",
+      "1+, 1−",
+      "299",
+      "747"
+     ],
+     [
+      "NaI",
+      "1+, 1−",
+      "324",
+      "704"
+     ],
+     [
+      "MgO",
+      "2+, 2−",
+      "211",
+      "3795"
+     ],
+     [
+      "CaO",
+      "2+, 2−",
+      "241",
+      "3414"
+     ],
+     [
+      "SrO",
+      "2+, 2−",
+      "258",
+      "3217"
+     ]
+    ]
+   }
+  },
+  "ionic-bonds-lattice-energy-s2": {
+   "kind": "quantitative",
+   "title": "Strontium chloride, step by step",
+   "text": "Strontium salts give fireworks their red color. These are the steps that take the elements to separate ions in the gas state, and the enthalpy of formation of the solid.",
+   "source": "Standard thermochemical tables, rounded",
+   "table": {
+    "caption": "Data for strontium chloride",
+    "cols": [
+     "Step",
+     "Enthalpy change (kJ/mol)"
+    ],
+    "rows": [
+     [
+      "Sr(s) → Sr(g)",
+      "+164"
+     ],
+     [
+      "Sr(g) → Sr<sup>+</sup>(g) + e<sup>−</sup>",
+      "+550"
+     ],
+     [
+      "Sr<sup>+</sup>(g) → Sr<sup>2+</sup>(g) + e<sup>−</sup>",
+      "+1064"
+     ],
+     [
+      "½Cl<sub>2</sub>(g) → Cl(g)",
+      "+121"
+     ],
+     [
+      "Cl(g) + e<sup>−</sup> → Cl<sup>−</sup>(g)",
+      "−349"
+     ],
+     [
+      "Sr(s) + Cl<sub>2</sub>(g) → SrCl<sub>2</sub>(s)",
+      "−829"
+     ]
+    ]
+   }
+  },
+  "ionic-bonds-lattice-energy-s3": {
+   "kind": "quantitative",
+   "title": "A salt nobody has made",
+   "text": "Potassium fluoride is KF. Suppose you tried to make KF<sub>2</sub>, with K<sup>2+</sup> ions. Its lattice energy would be close to that of its neighbor CaF<sub>2</sub>.",
+   "source": "Standard tables; the value for the imaginary KF<sub>2</sub> is taken from CaF<sub>2</sub>",
+   "table": {
+    "caption": "Energies for potassium and fluorine",
+    "cols": [
+     "Quantity",
+     "Value (kJ/mol)"
+    ],
+    "rows": [
+     [
+      "K(s) → K(g)",
+      "+89"
+     ],
+     [
+      "First ionization energy of K",
+      "+419"
+     ],
+     [
+      "Second ionization energy of K",
+      "+3052"
+     ],
+     [
+      "½F<sub>2</sub>(g) → F(g)",
+      "+79"
+     ],
+     [
+      "Electron affinity of F",
+      "−328"
+     ],
+     [
+      "Lattice energy, estimated for KF<sub>2</sub>",
+      "2630"
+     ],
+     [
+      "Lattice energy, KF",
+      "821"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-ionic-bonds-lattice-energy-1",
+   "unit": "chemical-bonding",
+   "topic": "ionic-bonds-lattice-energy",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which two solids make the fairest test of the effect of ion charge alone?",
+   "stimulus": "ionic-bonds-lattice-energy-s1",
+   "options": [
+    "NaBr and NaI",
+    "LiF and MgO",
+    "CaO and SrO",
+    "NaI and MgO"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Change one thing and hold the other nearly steady.",
+    "options": [
+     "These have the same charges, so they test distance.",
+     "Right: their distances differ by only 10 pm, and the charges double.",
+     "These have the same charges, so they test distance.",
+     "Charge and distance both change here, so you cannot tell which one matters."
+    ]
+   }
+  },
+  {
+   "id": "gch-ionic-bonds-lattice-energy-2",
+   "unit": "chemical-bonding",
+   "topic": "ionic-bonds-lattice-energy",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times as large is the lattice energy of MgO as that of LiF?",
+   "stimulus": "ionic-bonds-lattice-energy-s1",
+   "why": {
+    "correct": "$\\frac{3795}{1030} = 3.68$. Coulomb's law predicts close to $2 \\times 2 = 4$ from the charges, a little less because MgO has the slightly longer distance."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3795,
+      1030
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1030,
+        3795
+       ]
+      },
+      "why": "That is LiF compared with MgO. Put MgO on top."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-ionic-bonds-lattice-energy-3",
+   "unit": "chemical-bonding",
+   "topic": "ionic-bonds-lattice-energy",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "BaO has the same crystal pattern, and Ba<sup>2+</sup> is larger than Sr<sup>2+</sup>. Which lattice energy is most reasonable for BaO?",
+   "stimulus": "ionic-bonds-lattice-energy-s1",
+   "options": [
+    "About 3300 kJ/mol",
+    "About 1500 kJ/mol",
+    "About 6400 kJ/mol",
+    "About 3030 kJ/mol"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "From CaO to SrO the value falls by about 200. Expect another step of that size.",
+    "options": [
+     "That lies between CaO and SrO, but the barium ion is larger than both cations.",
+     "That is half. The charges are still 2+ and 2−, so the drop is small.",
+     "Doubling would need larger charges, and barium still forms a 2+ ion.",
+     "Right: a longer distance lowers the value a little below that of SrO."
+    ]
+   }
+  },
+  {
+   "id": "gch-ionic-bonds-lattice-energy-4",
+   "unit": "chemical-bonding",
+   "topic": "ionic-bonds-lattice-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For one mole of separate ion pairs, Coulomb's law gives $E = \\frac{138{,}900\\ Q_1 Q_2}{d}$, with <i>d</i> in pm and <i>E</i> in kJ/mol. Find <i>E</i> for Na<sup>+</sup> and Br<sup>−</sup> at the distance in the table.",
+   "stimulus": "ionic-bonds-lattice-energy-s1",
+   "why": {
+    "correct": "$E = \\frac{138{,}900 \\times (+1)(-1)}{299} = -465\\ \\text{kJ/mol}$. The minus sign means the pair is lower in energy than the ions far apart."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      -138900,
+      299
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "rel": 0.02,
+    "units": [
+     "kJ/mole"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        138900,
+        299
+       ]
+      },
+      "why": "The charges have opposite signs, so their product is negative."
+     },
+     {
+      "value": -747,
+      "why": "That is the size of the lattice energy. The formula here is for a single pair of neighbors."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-ionic-bonds-lattice-energy-5",
+   "unit": "chemical-bonding",
+   "topic": "ionic-bonds-lattice-energy",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The lattice energy of NaBr is 747 kJ/mol, much more than the 465 kJ/mol for separate pairs of ions at the same distance. Why?",
+   "stimulus": "ionic-bonds-lattice-energy-s1",
+   "options": [
+    "In the solid each ion attracts six neighbors, not one",
+    "In the solid the ions carry larger charges than in a pair",
+    "In the solid the electrons are shared among the ions",
+    "In the solid the ions are closer than they are in the pair"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "An ionic bond is not a link between two partners. It acts in every direction.",
+    "options": [
+     "Right: the extra attractions outweigh the repulsions from ions farther out.",
+     "The ions are 1+ and 1− in both cases.",
+     "NaBr is built of ions held by attraction between charges.",
+     "The calculation used the distance in the solid."
+    ]
+   }
+  },
+  {
+   "id": "gch-ionic-bonds-lattice-energy-6",
+   "unit": "chemical-bonding",
+   "topic": "ionic-bonds-lattice-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the total enthalpy change, in kJ, for making 2 mol of Cl<sup>−</sup>(g) from Cl<sub>2</sub>(g)?",
+   "stimulus": "ionic-bonds-lattice-energy-s2",
+   "why": {
+    "correct": "Make two atoms: $2 \\times 121 = 242$. Add two electrons: $2 \\times (-349) = -698$. Total: $242 - 698 = -456\\ \\text{kJ}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "add",
+       "args": [
+        121,
+        -349
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "rel": 0.02,
+    "units": [
+     "kilojoules"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        121,
+        -349
+       ]
+      },
+      "why": "The formula has two chloride ions, so both steps happen twice."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        121,
+        -698
+       ]
+      },
+      "why": "Two Cl atoms are needed, so the first step also counts twice."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-ionic-bonds-lattice-energy-7",
+   "unit": "chemical-bonding",
+   "topic": "ionic-bonds-lattice-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the enthalpy change, in kJ/mol, for Sr(s) → Sr<sup>2+</sup>(g) + 2e<sup>−</sup>?",
+   "stimulus": "ionic-bonds-lattice-energy-s2",
+   "why": {
+    "correct": "$164 + 550 + 1064 = 1778\\ \\text{kJ/mol}$. Turn the solid into gas atoms, then remove the electrons one at a time."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      164,
+      550,
+      1064
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "rel": 0.02,
+    "units": [
+     "kJ/mole"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        550,
+        1064
+       ]
+      },
+      "why": "Start from the solid. Making gas atoms costs 164 kJ/mol first."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        164,
+        1064
+       ]
+      },
+      "why": "The first electron has to leave before the second one can."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-ionic-bonds-lattice-energy-8",
+   "unit": "chemical-bonding",
+   "topic": "ionic-bonds-lattice-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the lattice energy of SrCl<sub>2</sub>, in kJ/mol?",
+   "stimulus": "ionic-bonds-lattice-energy-s2",
+   "why": {
+    "correct": "Going from the solid to the gas ions: undo the formation ($+829$), then make the ions ($+1778 - 456 = +1322$). $829 + 1322 = 2151\\ \\text{kJ/mol}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      829,
+      1778,
+      -456
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "rel": 0.02,
+    "units": [
+     "kJ/mole"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1322,
+        829
+       ]
+      },
+      "why": "To take the solid apart you reverse its formation, so −829 becomes +829."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        829,
+        1778,
+        -228
+       ]
+      },
+      "why": "There are two chlorines. Count both chlorine steps twice."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-ionic-bonds-lattice-energy-9",
+   "unit": "chemical-bonding",
+   "topic": "ionic-bonds-lattice-energy",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student uses 242 kJ for ½Cl<sub>2</sub>(g) → Cl(g), then doubles it because the formula has two chlorines. What happens to the lattice energy?",
+   "stimulus": "ionic-bonds-lattice-energy-s2",
+   "options": [
+    "It comes out 121 kJ/mol too high",
+    "It comes out 242 kJ/mol too low",
+    "It comes out 242 kJ/mol too high",
+    "It does not change, because the steps cancel"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "242 kJ breaks one mole of Cl<sub>2</sub>, which already gives both chlorine atoms.",
+    "options": [
+     "The error is made for each of two atoms, so it is twice as large.",
+     "Too much energy was put in on the way to the ions, so the total rises.",
+     "Right: the student counts 484 kJ where only 242 kJ is needed.",
+     "Nothing cancels it. This step appears once in the cycle."
+    ]
+   }
+  },
+  {
+   "id": "gch-ionic-bonds-lattice-energy-10",
+   "unit": "chemical-bonding",
+   "topic": "ionic-bonds-lattice-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Estimate the enthalpy of formation of KF<sub>2</sub>, in kJ/mol.",
+   "stimulus": "ionic-bonds-lattice-energy-s3",
+   "why": {
+    "correct": "Make the ions: $89 + 419 + 3052 + 2(79) + 2(-328) = 3062$. Then bring them together: $3062 - 2630 = +432\\ \\text{kJ/mol}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      89,
+      419,
+      3052,
+      158,
+      -656,
+      -2630
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "tol": 8,
+    "units": [
+     "kJ/mole"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        89,
+        419,
+        3052,
+        79,
+        -328,
+        -2630
+       ]
+      },
+      "why": "The formula has two fluorines. Double both fluorine steps."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        3062,
+        2630
+       ]
+      },
+      "why": "Forming the solid from gas ions releases the lattice energy, so subtract it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-ionic-bonds-lattice-energy-11",
+   "unit": "chemical-bonding",
+   "topic": "ionic-bonds-lattice-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Now find the enthalpy of formation of KF, in kJ/mol.",
+   "stimulus": "ionic-bonds-lattice-energy-s3",
+   "why": {
+    "correct": "$89 + 419 + 79 - 328 = 259$ to make the ions. $259 - 821 = -562\\ \\text{kJ/mol}$. The measured value is −567."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      89,
+      419,
+      79,
+      -328,
+      -821
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "tol": 8,
+    "units": [
+     "kJ/mole"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        259,
+        821
+       ]
+      },
+      "why": "The ions release energy as they come together, so the lattice energy is subtracted here."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        89,
+        419,
+        79,
+        328,
+        -821
+       ]
+      },
+      "why": "The electron affinity of fluorine is −328. Energy is released in that step."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-ionic-bonds-lattice-energy-12",
+   "unit": "chemical-bonding",
+   "topic": "ionic-bonds-lattice-energy",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What makes KF<sub>2</sub> so much less favorable than KF?",
+   "stimulus": "ionic-bonds-lattice-energy-s3",
+   "options": [
+    "The second electron of potassium comes from its core",
+    "The lattice energy of KF<sub>2</sub> is smaller than that of KF",
+    "The two fluoride ions release less energy than one does",
+    "The solid would have a net negative charge overall"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The larger lattice energy pays back 1800 kJ/mol more, and removing a core electron costs 3052.",
+    "options": [
+     "Right: that step costs 3052 kJ/mol, more than the larger lattice energy returns.",
+     "It is about three times as large, since the cation has twice the charge.",
+     "Two ions release twice as much energy as one.",
+     "One 2+ ion balances two 1− ions, so the formula is neutral."
+    ]
+   }
+  },
+  {
+   "id": "gch-ionic-bonds-lattice-energy-13",
+   "unit": "chemical-bonding",
+   "topic": "ionic-bonds-lattice-energy",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does lattice energy measure, as this course defines it?",
+   "options": [
+    "The energy to turn 1 mol of the solid into atoms in the gas state",
+    "The energy to melt 1 mol of the solid at its melting point",
+    "The energy to make 1 mol of the solid from its elements",
+    "The energy to turn 1 mol of the solid into ions in the gas state"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Solid in, separate gas ions out.",
+    "options": [
+     "The products are ions, not neutral atoms.",
+     "In the melt the ions are still close together.",
+     "That is the enthalpy of formation.",
+     "Right: a large value means the ions are strongly held."
+    ]
+   }
+  },
+  {
+   "id": "gch-ionic-bonds-lattice-energy-14",
+   "unit": "chemical-bonding",
+   "topic": "ionic-bonds-lattice-energy",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which solids should have a higher lattice energy than KCl? Select all that apply.",
+   "options": [
+    "CaS",
+    "KBr",
+    "LiCl",
+    "CsCl",
+    "RbI",
+    "KF"
+   ],
+   "correct": [
+    0,
+    2,
+    5
+   ],
+   "why": {
+    "correct": "Compare charges first, then sizes.",
+    "options": [
+     "Right: the ions carry 2+ and 2−, so the attraction is far stronger.",
+     "Not right: the bromide ion is larger, so the distance grows.",
+     "Right: the lithium ion is much smaller than the potassium ion.",
+     "Not right: the cesium ion is larger, so the distance grows.",
+     "Not right: both ions are larger, so the attraction is weaker.",
+     "Right: the fluoride ion is smaller than the chloride ion."
+    ]
+   }
+  },
+  {
+   "id": "gch-ionic-bonds-lattice-energy-15",
+   "unit": "chemical-bonding",
+   "topic": "ionic-bonds-lattice-energy",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What explains why solid NaCl does not conduct electricity, but melted NaCl does? Select all that apply.",
+   "options": [
+    "The ions are locked in place until the solid melts",
+    "Melting turns the ions into neutral atoms",
+    "The solid has no charged particles in it",
+    "Melting sets free a sea of loose electrons"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Charges have to be present and free to move.",
+    "options": [
+     "Right: moving ions are needed to carry charge.",
+     "Not right: the melt still contains sodium and chloride ions.",
+     "Not right: it is made of ions. They cannot move from place to place.",
+     "Not right: the current in the melt is carried by ions."
+    ]
+   }
+  },
+  {
+   "id": "gch-ionic-bonds-lattice-energy-16",
+   "unit": "chemical-bonding",
+   "topic": "ionic-bonds-lattice-energy",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "CaS and KCl have nearly the same distance between ions: 285 pm and 315 pm. Use Coulomb's law to write the setup for the ratio of the lattice energy of CaS to that of KCl. Then give the number.",
+   "why": {
+    "correct": "$\\frac{2 \\times 2 / 285}{1 \\times 1 / 315} = 4.42$. The charges give a factor of 4 and the shorter distance a factor of 1.11."
+   },
+   "setup": {
+    "answer": "(2 * 2 / 285) / (1 * 1 / 315)",
+    "mistakes": [
+     {
+      "expr": "(2 / 285) / (1 / 315)",
+      "why": "Multiply the charges of both ions: 2 × 2, not 2 alone."
+     },
+     {
+      "expr": "(2 * 2 * 285) / (1 * 1 * 315)",
+      "why": "Energy falls as distance grows, so the distances go in the denominators."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         4,
+         315
+        ]
+       },
+       285
+      ]
+     },
+     "prob": false,
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "gch-ionic-bonds-lattice-energy-17",
+   "unit": "chemical-bonding",
+   "topic": "ionic-bonds-lattice-energy",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Hit a salt crystal with a hammer and it splits along a flat face. Complete the explanation.",
+   "why": {
+    "correct": "Ionic solids are hard but brittle."
+   },
+   "specific": {
+    "frame": "The blow shifts one layer of ions by ___. Now ions of ___ face each other, and the layers ___.",
+    "slots": {
+     "a": {
+      "label": "Shift",
+      "options": [
+       "one ion",
+       "two ions"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "After a shift by two ions, each ion faces an opposite charge again."
+      }
+     },
+     "b": {
+      "label": "Charges",
+      "options": [
+       "like charge",
+       "opposite charge"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Opposite charges facing each other would hold the layers together."
+      }
+     },
+     "c": {
+      "label": "Result",
+      "options": [
+       "push apart",
+       "slide smoothly"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Layers of metal atoms can slide like that. Layers of ions cannot."
+      }
+     }
+    },
+    "model": "The blow shifts one layer of ions by one ion. Now ions of like charge face each other, and the layers push apart."
+   }
+  }
+ ]
+}
