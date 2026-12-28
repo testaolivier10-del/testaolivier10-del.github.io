@@ -1,0 +1,742 @@
+{
+ "stimuli": {
+  "adaptation-s1": {
+   "kind": "quantitative",
+   "title": "A moth that looks at its killer",
+   "text": "Metalmark moths of the genus <i>Brenthia</i> hold their banded wings up and move in jerks. To human eyes they look like jumping spiders. Jessica Rota and David Wagner put single moths into an arena with a jumping spider for up to five minutes. Control moths were of similar size and neither looked nor moved like spiders.",
+   "source": "J. Rota and D. L. Wagner, PLoS ONE, 2006",
+   "table": {
+    "caption": "Moths meeting jumping spiders",
+    "cols": [
+     "Trials",
+     "Moths",
+     "Caught",
+     "Spiders that signaled as if to another spider"
+    ],
+    "rows": [
+     [
+      "2003, one spider species",
+      "39 <i>Brenthia</i>",
+      "10",
+      "0"
+     ],
+     [
+      "2003, one spider species",
+      "39 controls",
+      "29",
+      "0"
+     ],
+     [
+      "2005, twelve spider species",
+      "77 <i>Brenthia</i>",
+      "5",
+      "28"
+     ],
+     [
+      "2005, twelve spider species",
+      "69 controls",
+      "43",
+      "0"
+     ]
+    ]
+   }
+  },
+  "adaptation-s2": {
+   "kind": "quantitative",
+   "title": "White hairs on a desert plant",
+   "text": "Leaves of a desert shrub are covered in white hairs. Two ideas are on the table. Shade: the hairs reflect light and keep leaves cool. Defense: the hairs keep leaf beetles off. Researchers shaved some leaves and put cages around some plants to keep beetles out.",
+   "invented": true,
+   "table": {
+    "caption": "Hairs, beetles and heat (invented data for practice)",
+    "cols": [
+     "Leaves",
+     "Cage?",
+     "Leaf temperature at noon (°C)",
+     "Leaf area eaten (%)",
+     "Seeds per plant"
+    ],
+    "rows": [
+     [
+      "Hairy",
+      "No",
+      "36",
+      "4",
+      "310"
+     ],
+     [
+      "Shaved",
+      "No",
+      "42",
+      "5",
+      "190"
+     ],
+     [
+      "Hairy",
+      "Yes",
+      "36",
+      "0",
+      "325"
+     ],
+     [
+      "Shaved",
+      "Yes",
+      "42",
+      "0",
+      "200"
+     ]
+    ]
+   }
+  },
+  "adaptation-s3": {
+   "kind": "quantitative",
+   "title": "Feathers before flight",
+   "text": "The table lists features seen in fossils of dinosaurs related to birds. Ages are rounded.",
+   "source": "Published descriptions, 1996 to 2012; ages rounded",
+   "table": {
+    "caption": "Feathers in four fossil groups",
+    "cols": [
+     "Fossil group",
+     "Age (million years)",
+     "Body covering",
+     "Could it fly?"
+    ],
+    "rows": [
+     [
+      "<i>Sinosauropteryx</i>",
+      "125",
+      "Short, hairlike filaments",
+      "No"
+     ],
+     [
+      "<i>Caudipteryx</i>",
+      "125",
+      "Feathers with a stiff shaft on arms and tail",
+      "No, arms too short"
+     ],
+     [
+      "<i>Archaeopteryx</i>",
+      "150",
+      "Wings with flight feathers",
+      "Probably a little"
+     ],
+     [
+      "Large tyrannosaur <i>Yutyrannus</i>",
+      "125",
+      "Long filaments",
+      "No, over 1,000 kg"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-adaptation-1",
+   "unit": "natural-selection",
+   "topic": "adaptation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In 2005, what percent of the control moths were caught?",
+   "stimulus": "adaptation-s1",
+   "why": {
+    "correct": "$\\frac{43}{69} = 62\\%$. For <i>Brenthia</i> it was $\\frac{5}{77} = 6.5\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        43,
+        69
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          43,
+          48
+         ]
+        }
+       ]
+      },
+      "why": "That is the share of controls among the moths caught. Divide by the control moths tested."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-adaptation-2",
+   "unit": "natural-selection",
+   "topic": "adaptation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In 2005, what is the survival of control moths relative to <i>Brenthia</i>?",
+   "stimulus": "adaptation-s1",
+   "why": {
+    "correct": "Controls survive in $1 - 0.623 = 0.377$ of the trials and <i>Brenthia</i> in $1 - 0.065 = 0.935$. The ratio is $\\frac{0.377}{0.935} = 0.40$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          43,
+          69
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          5,
+          77
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          5,
+          77
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          43,
+          69
+         ]
+        }
+       ]
+      },
+      "why": "That compares the shares caught. Use the shares that survived."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-adaptation-3",
+   "unit": "natural-selection",
+   "topic": "adaptation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which result supports most directly the idea that spiders take these moths for spiders?",
+   "stimulus": "adaptation-s1",
+   "options": [
+    "Spiders caught 29 of the 39 control moths in 2003",
+    "Spiders caught fewer <i>Brenthia</i> than controls in both years",
+    "Spiders signaled to 28 <i>Brenthia</i> and to no control moth",
+    "Spiders of twelve species were used in 2005 and one in 2003"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A good test makes a prediction that rival explanations do not make.",
+    "options": [
+     "That shows that the spiders were hungry and able.",
+     "True, but fast flight or a bad taste would give the same result.",
+     "Right: signals are for other spiders. Being caught less could have other causes, such as a bad taste.",
+     "That makes the result more general. It does not show why it happens."
+    ]
+   }
+  },
+  {
+   "id": "evo-adaptation-4",
+   "unit": "natural-selection",
+   "topic": "adaptation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "<i>Brenthia</i> differs from the controls in more than its wings and its jerky walk. Which further test would isolate the wing bands?",
+   "stimulus": "adaptation-s1",
+   "options": [
+    "Test more species of control moths with the same spiders as before",
+    "Paint over the bands on some, and paint others off the bands",
+    "Test <i>Brenthia</i> with a larger number of spiders",
+    "Compare painted <i>Brenthia</i> with control moths that are not painted"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "To test a trait, change that trait and nothing else.",
+    "options": [
+     "More controls still differ from <i>Brenthia</i> in many ways.",
+     "Right: both groups are the same species and both are painted. The bands are the one difference.",
+     "That makes the result firmer and leaves the traits mixed.",
+     "Then species and paint differ along with the bands."
+    ]
+   }
+  },
+  {
+   "id": "evo-adaptation-5",
+   "unit": "natural-selection",
+   "topic": "adaptation",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which idea do the data support?",
+   "stimulus": "adaptation-s2",
+   "options": [
+    "Defense",
+    "Both to the same extent",
+    "Neither of them",
+    "Shade"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The two ideas predict different results in the cages. Defense predicts that shaving costs nothing there.",
+    "options": [
+     "Shaved leaves are eaten no more than hairy ones, 5% against 4%.",
+     "Take the beetles away, and the cost of shaving stays.",
+     "Shaving clearly lowers the number of seeds.",
+     "Right: shaving raises leaf temperature and costs seeds, with beetles or without them."
+    ]
+   }
+  },
+  {
+   "id": "evo-adaptation-6",
+   "unit": "natural-selection",
+   "topic": "adaptation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In plants without a cage, by what percent does shaving lower the number of seeds?",
+   "stimulus": "adaptation-s2",
+   "why": {
+    "correct": "$\\frac{310 - 190}{310} = 39\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          310,
+          190
+         ]
+        },
+        310
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          190,
+          310
+         ]
+        }
+       ]
+      },
+      "why": "That is what is left. The question asks for the drop."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            310,
+            190
+           ]
+          },
+          190
+         ]
+        }
+       ]
+      },
+      "why": "Divide by the hairy plants, which are the starting point."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-adaptation-7",
+   "unit": "natural-selection",
+   "topic": "adaptation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Shaving itself might hurt a leaf. Which extra group deals with this?",
+   "stimulus": "adaptation-s2",
+   "options": [
+    "Shaved leaves that are watered twice as often",
+    "Leaves of a related shrub that has no hairs",
+    "Hairy leaves touched with the razor but not cut",
+    "Hairy leaves in a cage of half the size"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A sham treatment separates the effect of the trait from the effect of being handled.",
+    "options": [
+     "Extra water adds a second difference.",
+     "They differ in many other ways.",
+     "Right: they get the handling and keep the hairs.",
+     "That tests the cage."
+    ]
+   }
+  },
+  {
+   "id": "evo-adaptation-8",
+   "unit": "natural-selection",
+   "topic": "adaptation",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do these data leave open?",
+   "stimulus": "adaptation-s2",
+   "options": [
+    "Whether hairs spread because of heat",
+    "Whether shaved plants make fewer seeds",
+    "Whether hairs keep the leaves cooler",
+    "Whether beetles prefer shaved leaves"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Use today and origin in the past are separate questions.",
+    "options": [
+     "Right: the test shows what hairs do now. For the history you need fossils or related species.",
+     "The table shows it: 190 against 310.",
+     "The table shows it: 36 against 42 °C.",
+     "The table shows that they eat about the same."
+    ]
+   }
+  },
+  {
+   "id": "evo-adaptation-9",
+   "unit": "natural-selection",
+   "topic": "adaptation",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do these fossils say about the first use of feathers?",
+   "stimulus": "adaptation-s3",
+   "options": [
+    "Feathers appeared once animals had begun to fly",
+    "Feathers kept dinosaurs warm, as the fossils prove",
+    "Feathers grew longer in order to make flight possible",
+    "Feathers were not first an adaptation for flight"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The group with a feature is larger than the group that flies, so the feature is older than flight.",
+    "options": [
+     "Groups that could not fly had them, and they did not descend from fliers as far as we know.",
+     "Warmth is a good hypothesis. The table does not test it.",
+     "Nothing evolves for a future use.",
+     "Right: several groups that could not fly had them, with simple filaments spread widely across the family."
+    ]
+   }
+  },
+  {
+   "id": "evo-adaptation-10",
+   "unit": "natural-selection",
+   "topic": "adaptation",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What term fits feathers in relation to flight?",
+   "stimulus": "adaptation-s3",
+   "options": [
+    "Vestigial structure",
+    "Exaptation",
+    "Analogous structure",
+    "Artificial selection"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "After feathers were used for flight, selection went on to reshape them for it. So flight feathers are also adaptations.",
+    "options": [
+     "Feathers are not reduced. They took on a further job.",
+     "Right: they arose for another use, and flight came later.",
+     "That compares two lineages with separate origins.",
+     "No breeder was involved."
+    ]
+   }
+  },
+  {
+   "id": "evo-adaptation-11",
+   "unit": "natural-selection",
+   "topic": "adaptation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "<i>Archaeopteryx</i> is older than the other three. How can they still tell us what came before it?",
+   "stimulus": "adaptation-s3",
+   "options": [
+    "They sit on earlier side branches with older features",
+    "They are its direct ancestors, and their ages are wrong",
+    "They are its descendants, which lost the power of flight",
+    "They tell us nothing about it, since they lived too late"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Think of branches, not of a line.",
+    "options": [
+     "Right: a cousin can live later and still show an ancestral state.",
+     "Ages are well supported. Cousins need not be older.",
+     "Their filaments and skeletons place them on branches that split off before birds.",
+     "Living crocodiles tell us about bird origins too."
+    ]
+   }
+  },
+  {
+   "id": "evo-adaptation-12",
+   "unit": "natural-selection",
+   "topic": "adaptation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes a trait an adaptation?",
+   "options": [
+    "It is useful to the animal that has it today",
+    "It developed in one individual to suit its surroundings",
+    "It is heritable and spread because of what it does",
+    "It is found in each member of the species"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Two parts: inherited, and shaped by selection for an effect.",
+    "options": [
+     "A nose holds up glasses. It did not evolve for that.",
+     "Calluses and tans are responses within one life.",
+     "Right: that includes a history of selection, not just present use.",
+     "Common traits can be by-products or can have spread by chance."
+    ]
+   }
+  },
+  {
+   "id": "evo-adaptation-13",
+   "unit": "natural-selection",
+   "topic": "adaptation",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Bones are white. Why is this not an adaptation?",
+   "options": [
+    "The color is not passed on from parent to offspring",
+    "The color comes from the minerals that make bones hard",
+    "The color helps an animal to hide its skeleton",
+    "The color changed after animals had moved onto land"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ask what was selected and what came along with it.",
+    "options": [
+     "It is. All vertebrates have pale bones.",
+     "Right: hardness was selected, and the color came along.",
+     "Nobody sees bones inside a body.",
+     "Fish have white bones too."
+    ]
+   }
+  },
+  {
+   "id": "evo-adaptation-14",
+   "unit": "natural-selection",
+   "topic": "adaptation",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements are proper adaptive hypotheses about the long claws of a bird that walks on lily pads? Select all that apply.",
+   "options": [
+    "Long claws spread the weight, so shortening them should make a bird sink more often",
+    "Long claws exist because the bird needed them in order to live on lakes",
+    "Long claws are perfect for life on lily pads, as anyone can see",
+    "Long claws are surely useful, or the bird would lack them"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "A hypothesis says what the trait does and what you would see if it were changed.",
+    "options": [
+     "Right: it names an effect and predicts a result.",
+     "Not one: need is not a cause, and nothing can be tested.",
+     "Not one: it admires the fit and predicts nothing.",
+     "Not one: useless and by-product traits exist."
+    ]
+   }
+  },
+  {
+   "id": "evo-adaptation-15",
+   "unit": "natural-selection",
+   "topic": "adaptation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Mountain sheep on ten separate ranges were compared. In the six windy ranges the sheep have dense coats, and in the four calm ranges they have thin coats. The ten populations are close relatives. What is the main weakness of this evidence?",
+   "options": [
+    "Ten populations are more than can be compared",
+    "Sheep do not pass on the density of their coat",
+    "Comparisons of this kind tell you nothing about adaptation",
+    "Windy ranges may share something else, such as cold"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Comparisons cover many places and long times. Experiments isolate a cause. Use both.",
+    "options": [
+     "More is better.",
+     "You could test that. Nothing here says so.",
+     "They are one of the main tools, best used along with experiments.",
+     "Right: comparisons show that things go together, not which one matters."
+    ]
+   }
+  },
+  {
+   "id": "evo-adaptation-16",
+   "unit": "natural-selection",
+   "topic": "adaptation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Bird chicks beg with a red mouth. In 60 nests, researchers paint the mouths of half the chicks pale. Red-mouthed chicks gain 4.8 g a day and pale ones 3.6 g. What is the growth of pale chicks relative to red ones?",
+   "why": {
+    "correct": "$\\frac{3.6}{4.8} = 0.75$. Pale chicks grow a quarter more slowly, as expected if red mouths draw more food."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3.6,
+      4.8
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        4.8,
+        3.6
+       ]
+      },
+      "why": "Upside down: the question asks for pale relative to red."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-adaptation-17",
+   "unit": "natural-selection",
+   "topic": "adaptation",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Snails with spines lose 12 of 80 to crabs. Snails with their spines filed off lose 36 of 80. Write the setup for the survival of filed snails relative to snails with spines. Then give the number.",
+   "why": {
+    "correct": "Filed: $80 - 36 = 44$ live. With spines: $80 - 12 = 68$ live. $\\frac{44/80}{68/80} = 0.65$."
+   },
+   "setup": {
+    "answer": "(44/80) / (68/80)",
+    "mistakes": [
+     {
+      "expr": "(36/80) / (12/80)",
+      "why": "That compares deaths. Relative survival uses those that lived."
+     },
+     {
+      "expr": "(68/80) / (44/80)",
+      "why": "Upside down: the filed snails go on top."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         44,
+         80
+        ]
+       },
+       {
+        "fn": "div",
+        "args": [
+         68,
+         80
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.01
+    }
+   }
+  }
+ ]
+}
