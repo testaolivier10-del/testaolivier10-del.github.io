@@ -1,0 +1,1080 @@
+{
+ "stimuli": {
+  "levers-in-body-s1": {
+   "kind": "quantitative",
+   "title": "Holding a jug of water",
+   "text": "A person holds a jug level with the elbow bent at 90°. The biceps pulls straight up on the forearm. The table lists the forces on the forearm and the hand and their distances from the elbow.",
+   "invented": true,
+   "table": {
+    "caption": "A forearm held level (invented data for practice)",
+    "cols": [
+     "Force on the forearm",
+     "Size (N)",
+     "Distance from the elbow (cm)"
+    ],
+    "rows": [
+     [
+      "Pull of the biceps",
+      "?",
+      "4.2"
+     ],
+     [
+      "Weight of forearm and hand",
+      "17",
+      "15"
+     ],
+     [
+      "Weight of the jug",
+      "25",
+      "33"
+     ],
+     [
+      "Push of the upper arm bone",
+      "?",
+      "0"
+     ]
+    ]
+   },
+   "figure": "levers-in-body-forearm"
+  },
+  "levers-in-body-s2": {
+   "kind": "visual",
+   "title": "Looking down at a screen",
+   "text": "Treat the head and neck as one object of 52 N that turns about a joint at the base of the neck. Its center of gravity is 17 cm from that joint. The muscles at the back of the neck pull with a lever arm of 5.0 cm at every angle. The angle is the forward tilt from the vertical.",
+   "invented": true,
+   "figure": "levers-in-body-neck"
+  },
+  "levers-in-body-s3": {
+   "kind": "quantitative",
+   "title": "Two ways to lift a box",
+   "text": "A worker lifts a 220 N box off the ground. The back muscles hold up the trunk and the box. They pull along the spine with a lever arm of 5.0 cm about the lowest joint of the spine. The upper body weighs 400 N. The table gives horizontal distances from that joint.",
+   "invented": true,
+   "table": {
+    "caption": "Horizontal distances to the two weights (invented data for practice)",
+    "cols": [
+     "Way of lifting",
+     "Upper body (cm)",
+     "Box (cm)"
+    ],
+    "rows": [
+     [
+      "Bent back, box far out",
+      "25",
+      "45"
+     ],
+     [
+      "Bent knees, box close in",
+      "12",
+      "25"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-levers-in-body-1",
+   "unit": "statics-elasticity",
+   "topic": "levers-in-body",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Most muscles attach close to the joint they move. What follows for the muscle?",
+   "options": [
+    "It can pull with a force much smaller than the load",
+    "It has to shorten by more than the distance the load moves",
+    "It pulls at a right angle to the bone in each position",
+    "It has to pull with a force much larger than the load"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A short lever arm costs force and gains distance and speed.",
+    "options": [
+     "That would need a lever arm longer than that of the load.",
+     "It shortens little, and the hand or foot moves far.",
+     "The angle varies as the joint bends.",
+     "Right: its lever arm is short, so it needs a large force for the same torque."
+    ]
+   }
+  },
+  {
+   "id": "cph-levers-in-body-2",
+   "unit": "statics-elasticity",
+   "topic": "levers-in-body",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the pull of the biceps, in N. Then give the number.",
+   "stimulus": "levers-in-body-s1",
+   "why": {
+    "correct": "Torques about the elbow: $F_m(4.2\\text{ cm}) = (17\\text{ N})(15\\text{ cm}) + (25\\text{ N})(33\\text{ cm})$. $F_m = \\frac{255 + 825}{4.2}\\text{ N} = 257\\text{ N}$. Centimeters may stay, because they cancel."
+   },
+   "setup": {
+    "answer": "(17*15 + 25*33) / 4.2",
+    "mistakes": [
+     {
+      "expr": "25*33 / 4.2",
+      "why": "The forearm and the hand have weight too, 17 N at 15 cm."
+     },
+     {
+      "expr": "17 + 25",
+      "why": "That balances the forces and forgets that the elbow pushes as well. Use torques."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "add",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           17,
+           15
+          ]
+         },
+         {
+          "fn": "mul",
+          "args": [
+           25,
+           33
+          ]
+         }
+        ]
+       },
+       4.2
+      ]
+     },
+     "prob": false,
+     "unit": "N",
+     "rel": 0.02,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-levers-in-body-3",
+   "unit": "statics-elasticity",
+   "topic": "levers-in-body",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "With what force does the upper arm bone push down on the forearm at the elbow, in N?",
+   "stimulus": "levers-in-body-s1",
+   "why": {
+    "correct": "Forces balance: the biceps pulls up with 257 N, and the weights take 42 N of it. The bone must push down with $257 - 17 - 25 = 215\\text{ N}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "add",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              17,
+              15
+             ]
+            },
+            {
+             "fn": "mul",
+             "args": [
+              25,
+              33
+             ]
+            }
+           ]
+          },
+          4.2
+         ]
+        },
+        17
+       ]
+      },
+      25
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.0256,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "add",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              17,
+              15
+             ]
+            },
+            {
+             "fn": "mul",
+             "args": [
+              25,
+              33
+             ]
+            }
+           ]
+          },
+          4.2
+         ]
+        },
+        42
+       ]
+      },
+      "why": "The biceps is the one force up. The other three together match it."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        42,
+        1
+       ]
+      },
+      "why": "That is the total load. The muscle pulls far harder than the load."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-levers-in-body-4",
+   "unit": "statics-elasticity",
+   "topic": "levers-in-body",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The person moves the jug in until it is 20 cm from the elbow. What happens to the two unknown forces?",
+   "stimulus": "levers-in-body-s1",
+   "options": [
+    "Both the muscle force and the joint force fall",
+    "The muscle force falls, the joint force rises",
+    "Both of them stay the same, as the jug weighs the same",
+    "The muscle force stays the same, the joint force falls"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Now $F_m = \\frac{255 + 500}{4.2} = 180\\text{ N}$ and the joint force is 138 N.",
+    "options": [
+     "Right: the torque of the jug is smaller, so the muscle pulls less, and the bone has less to push against.",
+     "The joint force is the muscle force minus 42 N. It falls as well.",
+     "The weight is the same, but its lever arm is shorter.",
+     "The biceps has to balance the torque of the jug, and that changed."
+    ]
+   }
+  },
+  {
+   "id": "cph-levers-in-body-5",
+   "unit": "statics-elasticity",
+   "topic": "levers-in-body",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The biceps shortens by 1.0 cm. About how far does the jug move, in cm?",
+   "stimulus": "levers-in-body-s1",
+   "why": {
+    "correct": "Forearm, muscle attachment and jug turn through the same small angle, so the distances go as the distance from the elbow: $\\frac{33\\text{ cm}}{4.2\\text{ cm}} \\times 1.0\\text{ cm} = 7.9\\text{ cm}$. The hand is also 7.9 times faster than the end of the muscle."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      33,
+      4.2
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        4.2,
+        33
+       ]
+      },
+      "why": "The jug is farther from the elbow, so it moves farther than the muscle."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-levers-in-body-6",
+   "unit": "statics-elasticity",
+   "topic": "levers-in-body",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What force must the neck muscles give at a tilt of 10°, in N?",
+   "stimulus": "levers-in-body-s2",
+   "why": {
+    "correct": "The lever arm of the weight is horizontal: $(17\\text{ cm})\\sin 10° = 2.95\\text{ cm}$. $F_m = \\frac{(52\\text{ N})(2.95\\text{ cm})}{5.0\\text{ cm}} = 30.7\\text{ N}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          52,
+          17
+         ]
+        },
+        {
+         "fn": "sin",
+         "args": [
+          10
+         ]
+        }
+       ]
+      },
+      5.0
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            52,
+            17
+           ]
+          },
+          {
+           "fn": "cos",
+           "args": [
+            10
+           ]
+          }
+         ]
+        },
+        5.0
+       ]
+      },
+      "why": "The angle is measured from the vertical, so the horizontal distance takes the sine."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          52,
+          17
+         ]
+        },
+        5.0
+       ]
+      },
+      "why": "That would be a head held level, at 90°."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-levers-in-body-7",
+   "unit": "statics-elasticity",
+   "topic": "levers-in-body",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What force must they give at 45°, in N?",
+   "stimulus": "levers-in-body-s2",
+   "why": {
+    "correct": "$F_m = \\frac{(52\\text{ N})(17\\text{ cm})\\sin 45°}{5.0\\text{ cm}} = 125\\text{ N}$, about four times the force at 10° and more than twice the weight of the head."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          52,
+          17
+         ]
+        },
+        {
+         "fn": "sin",
+         "args": [
+          45
+         ]
+        }
+       ]
+      },
+      5.0
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.0429,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              52,
+              17
+             ]
+            },
+            {
+             "fn": "sin",
+             "args": [
+              10
+             ]
+            }
+           ]
+          },
+          5.0
+         ]
+        },
+        4.5
+       ]
+      },
+      "why": "The force grows with the sine of the angle, not with the angle."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-levers-in-body-8",
+   "unit": "statics-elasticity",
+   "topic": "levers-in-body",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Someone reads with the head at 45° for an hour. Which change lowers the force of the neck muscles most?",
+   "stimulus": "levers-in-body-s2",
+   "options": [
+    "Moving the screen closer at the same height",
+    "Raising the screen, so the head tilts just 10°",
+    "Taking off a pair of glasses that weigh 0.3 N",
+    "Leaning the trunk back while the head stays at 45°"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "You cannot change the weight of a head. You can change its lever arm.",
+    "options": [
+     "The tilt of the head stays, and so does the torque.",
+     "Right: this cuts the lever arm of the weight to about one quarter.",
+     "The weight of the head falls by less than 1%.",
+     "The tilt of the head from the vertical is what counts."
+    ]
+   }
+  },
+  {
+   "id": "cph-levers-in-body-9",
+   "unit": "statics-elasticity",
+   "topic": "levers-in-body",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the force of the back muscles with a bent back and the box far out, in N?",
+   "stimulus": "levers-in-body-s3",
+   "why": {
+    "correct": "$F_m(5.0\\text{ cm}) = (400\\text{ N})(25\\text{ cm}) + (220\\text{ N})(45\\text{ cm}) = 19{,}900\\text{ N·cm}$. $F_m = 3980\\text{ N}$, over six times the combined weight."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          400,
+          25
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          220,
+          45
+         ]
+        }
+       ]
+      },
+      5.0
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          220,
+          45
+         ]
+        },
+        5.0
+       ]
+      },
+      "why": "The upper body has weight too, and here it gives half of the torque."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        400,
+        220
+       ]
+      },
+      "why": "The muscles balance torques, with a lever arm of just 5.0 cm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-levers-in-body-10",
+   "unit": "statics-elasticity",
+   "topic": "levers-in-body",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what percent is the muscle force lower with bent knees and the box close in?",
+   "stimulus": "levers-in-body-s3",
+   "why": {
+    "correct": "$F_m = \\frac{(400)(12) + (220)(25)}{5.0}\\text{ N} = 2060\\text{ N}$. The drop is $\\frac{3980 - 2060}{3980} = 48\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "add",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              400,
+              12
+             ]
+            },
+            {
+             "fn": "mul",
+             "args": [
+              220,
+              25
+             ]
+            }
+           ]
+          },
+          {
+           "fn": "add",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              400,
+              25
+             ]
+            },
+            {
+             "fn": "mul",
+             "args": [
+              220,
+              45
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "rel": 0.03,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          100,
+          {
+           "fn": "add",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              400,
+              12
+             ]
+            },
+            {
+             "fn": "mul",
+             "args": [
+              220,
+              25
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            400,
+            25
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            220,
+            45
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is the part that is left. The question asks for the drop."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-levers-in-body-11",
+   "unit": "statics-elasticity",
+   "topic": "levers-in-body",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is a joint of the lower spine pressed together with thousands of newtons in the first lift?",
+   "stimulus": "levers-in-body-s3",
+   "options": [
+    "The weight of the box becomes larger when it is held far out",
+    "The ground pushes up with the same thousands of newtons",
+    "The muscles pull along the spine, and that pull squeezes the joint",
+    "The spine has to supply the torque that lifts the box"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In the body, most of the load on a joint comes from the muscles that cross it.",
+    "options": [
+     "The box weighs 220 N everywhere. Its torque grows.",
+     "The ground carries just the weight of worker and box.",
+     "Right: the bones must push back against the muscles as well as against the weights.",
+     "The muscles supply the torque. The joint supplies a push."
+    ]
+   }
+  },
+  {
+   "id": "cph-levers-in-body-12",
+   "unit": "statics-elasticity",
+   "topic": "levers-in-body",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A dancer of 540 N stands on the toes of one foot. The ground pushes up on the ball of the foot, 13 cm in front of the ankle joint. The calf muscle pulls up on the heel, 4.5 cm behind the joint. Ignore the weight of the foot. What is the pull of the muscle, in N?",
+   "why": {
+    "correct": "About the ankle: $F_m(4.5\\text{ cm}) = (540\\text{ N})(13\\text{ cm})$. $F_m = 1560\\text{ N}$, almost three times the weight of the dancer."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        540,
+        13
+       ]
+      },
+      4.5
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.0286,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          540,
+          4.5
+         ]
+        },
+        13
+       ]
+      },
+      "why": "The muscle has the shorter lever arm, so its force is the larger one."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          540,
+          13
+         ]
+        },
+        17.5
+       ]
+      },
+      "why": "Measure both distances from the ankle joint."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-levers-in-body-13",
+   "unit": "statics-elasticity",
+   "topic": "levers-in-body",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A pair of nail clippers squeezes a nail 0.60 cm from the pivot. The fingers push 4.8 cm from the pivot, on the same lever, with 9.0 N. How hard is the nail squeezed, in N?",
+   "why": {
+    "correct": "$F(0.60\\text{ cm}) = (9.0\\text{ N})(4.8\\text{ cm})$, so $F = 72\\text{ N}$: eight times the push of the fingers."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        9.0,
+        4.8
+       ]
+      },
+      0.6
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          9.0,
+          0.6
+         ]
+        },
+        4.8
+       ]
+      },
+      "why": "The load is closer to the pivot, so the force there is larger."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-levers-in-body-14",
+   "unit": "statics-elasticity",
+   "topic": "levers-in-body",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person kicks a ball by straightening the knee. The tendon below the kneecap pulls on the shin a few centimeters from the knee, and the ball is at the foot. Which arrangement is this?",
+   "options": [
+    "First class: the fulcrum is between the effort and the load",
+    "Second class: the load is between the fulcrum and the effort",
+    "No class, because a leg is not stiff enough to be a lever",
+    "Third class: the effort is between the fulcrum and the load"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Third class levers always need an effort larger than the load. In return the load moves fast.",
+    "options": [
+     "That is the head on the spine, with neck muscles behind and the face in front.",
+     "That is a wheelbarrow, with the wheel at one end and the hands at the other.",
+     "The shin bone is stiff, and it turns about the knee.",
+     "Right: the knee is at one end, the ball at the other, and the tendon pulls in between."
+    ]
+   }
+  },
+  {
+   "id": "cph-levers-in-body-15",
+   "unit": "statics-elasticity",
+   "topic": "levers-in-body",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The muscle in one animal attaches twice as far from the elbow as in another animal of the same size. What does this change for the same muscle force? Select all that apply.",
+   "options": [
+    "The hand moves faster for each speed of shortening",
+    "The muscle does more work for each centimeter it shortens",
+    "The hand can hold a larger load",
+    "The hand moves a shorter distance for each centimeter the muscle shortens"
+   ],
+   "correct": [
+    2,
+    3
+   ],
+   "why": {
+    "correct": "Diggers such as moles and badgers have such arms. Fast runners have muscles that attach close to the joint.",
+    "options": [
+     "Not right: the hand moves more slowly. Force is gained and speed is lost.",
+     "Not right: work is force times distance, and both are the same.",
+     "Right: twice the lever arm gives twice the torque.",
+     "Right: the same shortening turns the arm through half the angle."
+    ]
+   }
+  },
+  {
+   "id": "cph-levers-in-body-16",
+   "unit": "statics-elasticity",
+   "topic": "levers-in-body",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "When a person bites, a jaw muscle pulls up on the lower jaw with 420 N, 3.2 cm from the jaw joint. How much larger is the bite force on a nut held by the back teeth, 5.5 cm from the joint, than by the front teeth, 9.0 cm from the joint? Give the difference in N.",
+   "why": {
+    "correct": "The torque of the muscle is $(420\\text{ N})(3.2\\text{ cm}) = 1344\\text{ N·cm}$. Back teeth: $\\frac{1344}{5.5}\\text{ N} = 244\\text{ N}$. Front teeth: $\\frac{1344}{9.0}\\text{ N} = 149\\text{ N}$. The difference is 95 N."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          420,
+          3.2
+         ]
+        },
+        5.5
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          420,
+          3.2
+         ]
+        },
+        9.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.03,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          420,
+          3.2
+         ]
+        },
+        5.5
+       ]
+      },
+      "why": "That is the force at the back teeth. Subtract the force at the front teeth."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            420,
+            5.5
+           ]
+          },
+          3.2
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            420,
+            9.0
+           ]
+          },
+          3.2
+         ]
+        }
+       ]
+      },
+      "why": "The teeth are farther from the joint than the muscle, so the bite is weaker than the pull."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-levers-in-body-17",
+   "unit": "statics-elasticity",
+   "topic": "levers-in-body",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "You close a stiff pair of tongs around a hot potato. The tongs are joined at one end, your fingers press in the middle, and the potato is held at the other end. Complete the statement.",
+   "why": {
+    "correct": "A gentle grip and a wide opening are what you want here. The forearm is built on the same plan."
+   },
+   "specific": {
+    "frame": "The tongs are a ___ lever. The force on the potato is ___ the push of your fingers. The tips of the tongs move ___ your fingers.",
+    "slots": {
+     "a": {
+      "label": "Class",
+      "options": [
+       "third class",
+       "first class",
+       "second class"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The fulcrum is at one end, not between effort and load.",
+       "2": "The load is at the far end, not in the middle."
+      }
+     },
+     "b": {
+      "label": "Force",
+      "options": [
+       "smaller than",
+       "larger than"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The potato is farther from the fulcrum than your fingers."
+      }
+     },
+     "c": {
+      "label": "Distance moved",
+      "options": [
+       "farther than",
+       "less far than"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "What is lost in force is gained in distance."
+      }
+     }
+    },
+    "model": "The tongs are a third class lever. The force on the potato is smaller than the push of your fingers. The tips of the tongs move farther than your fingers."
+   }
+  }
+ ]
+}
