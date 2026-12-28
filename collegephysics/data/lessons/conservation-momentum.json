@@ -1,0 +1,72 @@
+{
+ "topic": "conservation-momentum",
+ "hook": "Your heart throws a small amount of blood toward your head with every beat. Your whole body moves the other way, by about the width of a hair. Doctors once put patients on floating tables to measure it. The rule behind it also flies rockets and squid.",
+ "prereq": [
+  {
+   "q": "A pushes B with 40 N to the right. What does B do to A?",
+   "options": [
+    "Pushes A with 40 N to the left",
+    "Pushes A with less than 40 N to the left",
+    "Nothing, unless B moves"
+   ],
+   "correct": 0,
+   "why": "The two forces are equal and opposite.",
+   "review": "newtons-third-law"
+  },
+  {
+   "q": "A net force of 5 N acts for 2 s. By how much does the momentum change?",
+   "options": [
+    "10 kg·m/s",
+    "2.5 kg·m/s",
+    "7 kg·m/s"
+   ],
+   "correct": 0,
+   "why": "The impulse is FΔt = 10 N·s.",
+   "review": "momentum-impulse"
+  }
+ ],
+ "figure": {
+  "figure": "conservation-momentum-gliders",
+  "caption": "The gliders trade momentum. The total is 0.360 kg·m/s before and after."
+ },
+ "chain": [
+  {
+   "cause": "Two objects push on each other",
+   "effect": "the forces are equal and opposite"
+  },
+  {
+   "cause": "The forces act for the same time",
+   "effect": "the impulses are equal and opposite"
+  },
+  {
+   "cause": "One gains what the other loses",
+   "effect": "the total momentum does not change"
+  },
+  {
+   "cause": "A net outside force acts",
+   "effect": "the total changes by its impulse"
+  }
+ ],
+ "ideas": [
+  "<b>The rule:</b> $m_1v_1 + m_2v_2$ before equals the same sum after.",
+  "<b>Condition:</b> the net outside force is zero, or its impulse is too small to matter.",
+  "<b>Signs:</b> choose a positive direction and keep it.",
+  "<b>Start from rest:</b> the momenta afterward are equal and opposite, and the lighter object is faster.",
+  "Things that move together count with their total mass."
+ ],
+ "misconception": {
+  "wrong": "In a push, the heavier object pushes harder and gets more momentum.",
+  "right": "The forces, the times and so the momenta are equal in size. The lighter object ends up with the larger speed."
+ },
+ "check": [
+  "cph-conservation-momentum-1",
+  "cph-conservation-momentum-2",
+  "cph-conservation-momentum-3",
+  "cph-conservation-momentum-4",
+  "cph-conservation-momentum-6",
+  "cph-conservation-momentum-7",
+  "cph-conservation-momentum-14",
+  "cph-conservation-momentum-16"
+ ],
+ "summary": "Objects in a system push on each other with equal and opposite forces for the same time. So one gains the momentum the other loses. If no net force acts from outside, the total stays constant. Choose the system, choose a direction, and set the totals before and after equal."
+}

@@ -1,0 +1,752 @@
+{
+ "stimuli": {
+  "conservation-momentum-s1": {
+   "kind": "quantitative",
+   "title": "A tool bag in space",
+   "text": "An astronaut floats at rest beside a space station, just out of reach. With the suit, the astronaut has a mass of 142 kg, not counting a 6.50 kg tool bag. The astronaut throws the bag straight away from the station.",
+   "invented": true,
+   "table": {
+    "caption": "After the throw (invented data for practice)",
+    "cols": [
+     "Object",
+     "Mass (kg)",
+     "Velocity after the throw (m/s)"
+    ],
+    "rows": [
+     [
+      "Tool bag",
+      "6.50",
+      "+4.80 (away from the station)"
+     ],
+     [
+      "Astronaut",
+      "142",
+      "?"
+     ]
+    ]
+   }
+  },
+  "conservation-momentum-s2": {
+   "kind": "quantitative",
+   "title": "Squid jets",
+   "text": "A squid fills its body with water and squirts it out backward. Velocities are measured from the still water around it. Forward is positive. Ignore drag during the short squirt.",
+   "invented": true,
+   "table": {
+    "caption": "Two squirts (invented data for practice)",
+    "cols": [
+     "Squid",
+     "Mass without the water (kg)",
+     "Water squirted (kg)",
+     "Velocity before (m/s)",
+     "Velocity of the water after (m/s)"
+    ],
+    "rows": [
+     [
+      "P",
+      "1.00",
+      "0.200",
+      "0",
+      "−4.50"
+     ],
+     [
+      "Q",
+      "1.00",
+      "0.200",
+      "+0.50",
+      "−4.00"
+     ]
+    ]
+   }
+  },
+  "conservation-momentum-s3": {
+   "kind": "quantitative",
+   "title": "Checking a video",
+   "text": "A class films pairs of disks that slide on a table with a cushion of air. In each trial the disks bump along one line. Disk 1 has a mass of 0.200 kg and disk 2 a mass of 0.350 kg.",
+   "invented": true,
+   "table": {
+    "caption": "Velocities from the video (invented data for practice)",
+    "cols": [
+     "Trial",
+     "v<sub>1</sub> before (m/s)",
+     "v<sub>2</sub> before (m/s)",
+     "v<sub>1</sub> after (m/s)",
+     "v<sub>2</sub> after (m/s)"
+    ],
+    "rows": [
+     [
+      "1",
+      "+0.90",
+      "0",
+      "+0.10",
+      "+0.457"
+     ],
+     [
+      "2",
+      "+0.80",
+      "−0.40",
+      "−0.55",
+      "?"
+     ],
+     [
+      "3",
+      "+0.70",
+      "0",
+      "+0.05",
+      "+0.24"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-conservation-momentum-1",
+   "unit": "momentum",
+   "topic": "conservation-momentum",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "When does the total momentum of a system stay constant?",
+   "options": [
+    "When the net force from outside the system is zero",
+    "When the objects in the system do not touch",
+    "When each object keeps its own momentum",
+    "When no kinetic energy is lost inside the system"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Choose the system first. Then ask what pushes on it from outside.",
+    "options": [
+     "Right: the forces inside come in pairs that cancel.",
+     "They may push on each other as hard as they like.",
+     "The objects can trade momentum. Their total is what stays.",
+     "Momentum stays constant even if kinetic energy is lost."
+    ]
+   }
+  },
+  {
+   "id": "cph-conservation-momentum-2",
+   "unit": "momentum",
+   "topic": "conservation-momentum",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the total momentum of the astronaut and the bag after the throw, in kg·m/s?",
+   "stimulus": "conservation-momentum-s1",
+   "why": {
+    "correct": "Both were at rest before the throw, and no outside force acts. The total stays 0."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      31.2,
+      31.2
+     ]
+    },
+    "prob": false,
+    "unit": "kg·m/s",
+    "tol": 0.05,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 31.2,
+      "why": "That is the momentum of the bag alone. The astronaut has the opposite momentum."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-conservation-momentum-3",
+   "unit": "momentum",
+   "topic": "conservation-momentum",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the velocity of the astronaut after the throw, in m/s? Include the sign.",
+   "stimulus": "conservation-momentum-s1",
+   "why": {
+    "correct": "$0 = (6.50\\text{ kg})(4.80\\text{ m/s}) + (142\\text{ kg})v$, so $v = -\\frac{31.2\\text{ kg·m/s}}{142\\text{ kg}} = -0.220\\text{ m/s}$, toward the station."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      -31.2,
+      142
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        31.2,
+        142
+       ]
+      },
+      "why": "The size is right. The astronaut moves the other way from the bag, so the sign is negative."
+     },
+     {
+      "value": -4.8,
+      "why": "The momenta are equal in size, not the speeds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-conservation-momentum-4",
+   "unit": "momentum",
+   "topic": "conservation-momentum",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The station is 8.00 m away. How long does the astronaut take to reach it, in s?",
+   "stimulus": "conservation-momentum-s1",
+   "why": {
+    "correct": "Nothing slows the astronaut: $t = \\frac{8.00\\text{ m}}{0.2197\\text{ m/s}} = 36.4\\text{ s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      8,
+      {
+       "fn": "div",
+       "args": [
+        31.2,
+        142
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        8,
+        4.8
+       ]
+      },
+      "why": "That uses the speed of the bag."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-conservation-momentum-5",
+   "unit": "momentum",
+   "topic": "conservation-momentum",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Who ends up with more kinetic energy, and by how much?",
+   "stimulus": "conservation-momentum-s1",
+   "options": [
+    "The bag, about 22 times as much",
+    "Neither, because the two momenta are equal",
+    "The astronaut, about 22 times as much",
+    "The bag, about 480 times as much"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The bag has 74.9 J and the astronaut 3.43 J. The energy came from the arm muscles.",
+    "options": [
+     "Right: at equal momentum K goes as 1/m, and 142/6.50 = 21.8.",
+     "Equal momenta do not mean equal kinetic energies.",
+     "K = p²/(2m): the larger mass has less energy at the same momentum.",
+     "That is the square of the mass ratio. The speed ratio is squared, but the mass takes one factor back."
+    ]
+   }
+  },
+  {
+   "id": "cph-conservation-momentum-6",
+   "unit": "momentum",
+   "topic": "conservation-momentum",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the velocity of squid P after the squirt, in m/s?",
+   "stimulus": "conservation-momentum-s2",
+   "why": {
+    "correct": "Before: 0. After: $(1.00\\text{ kg})v + (0.200\\text{ kg})(-4.50\\text{ m/s}) = 0$. $v = +0.900\\text{ m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.2,
+      4.5
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": -0.9,
+      "why": "The water goes backward, so the squid goes forward."
+     },
+     {
+      "value": 4.5,
+      "why": "The momenta are equal in size, not the speeds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-conservation-momentum-7",
+   "unit": "momentum",
+   "topic": "conservation-momentum",
+   "type": "setup",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Write the setup for the velocity of squid Q after the squirt, in m/s. Then give the number.",
+   "stimulus": "conservation-momentum-s2",
+   "why": {
+    "correct": "Before, the squid and its water move together: $(1.20\\text{ kg})(0.50\\text{ m/s}) = 0.60\\text{ kg·m/s}$. After: $(1.00\\text{ kg})v + (0.200\\text{ kg})(-4.00\\text{ m/s}) = 0.60\\text{ kg·m/s}$. $v = \\frac{0.60 + 0.80}{1.00} = 1.40\\text{ m/s}$."
+   },
+   "setup": {
+    "answer": "(1.20*0.50 + 0.200*4.00) / 1.00",
+    "mistakes": [
+     {
+      "expr": "(1.00*0.50 + 0.200*4.00) / 1.00",
+      "why": "Before the squirt the water moves with the squid, so the moving mass is 1.20 kg."
+     },
+     {
+      "expr": "(1.20*0.50 - 0.200*4.00) / 1.00",
+      "why": "The momentum of the water is negative. Moving it to the other side makes it positive."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       0.6,
+       0.8
+      ]
+     },
+     "prob": false,
+     "unit": "m/s",
+     "rel": 0.02,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-conservation-momentum-8",
+   "unit": "momentum",
+   "topic": "conservation-momentum",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The squirt of squid P lasts 0.30 s. What is the average force on the squid, in N?",
+   "stimulus": "conservation-momentum-s2",
+   "why": {
+    "correct": "The momentum of the squid changes by $(1.00\\text{ kg})(0.900\\text{ m/s}) = 0.900\\text{ kg·m/s}$. $F = \\frac{0.900\\text{ N·s}}{0.30\\text{ s}} = 3.0\\text{ N}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.9,
+      0.3
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.9,
+        0.3
+       ]
+      },
+      "why": "Divide the change in momentum by the time."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-conservation-momentum-9",
+   "unit": "momentum",
+   "topic": "conservation-momentum",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What pushes the squid forward?",
+   "stimulus": "conservation-momentum-s2",
+   "options": [
+    "The water that it squirts out",
+    "The momentum that its muscles make",
+    "The still water behind it, which the jet hits",
+    "The water in front, which pulls it along"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It is the same as the astronaut and the bag. Rockets work this way too.",
+    "options": [
+     "Right: the squid pushes the water back, and the water pushes the squid forward.",
+     "Muscles push. Momentum is not made: the total stays constant.",
+     "A jet works in empty space too, where there is nothing behind.",
+     "The water in front only gets in the way."
+    ]
+   }
+  },
+  {
+   "id": "cph-conservation-momentum-10",
+   "unit": "momentum",
+   "topic": "conservation-momentum",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the velocity of disk 2 after trial 2, in m/s?",
+   "stimulus": "conservation-momentum-s3",
+   "why": {
+    "correct": "Before: $(0.200)(0.80) + (0.350)(-0.40) = 0.020\\text{ kg·m/s}$. After: $(0.200)(-0.55) + (0.350)v_2 = 0.020$. $v_2 = \\frac{0.130\\text{ kg·m/s}}{0.350\\text{ kg}} = +0.371\\text{ m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          0.16,
+          -0.14
+         ]
+        },
+        -0.11
+       ]
+      },
+      0.35
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          0.3,
+          -0.11
+         ]
+        },
+        0.35
+       ]
+      },
+      "why": "Disk 2 moves the other way before the bump, so its momentum is negative."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        -0.09,
+        0.35
+       ]
+      },
+      "why": "Disk 1 has a negative momentum after the bump. Subtracting it adds 0.110."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-conservation-momentum-11",
+   "unit": "momentum",
+   "topic": "conservation-momentum",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How much momentum is missing in trial 3, in kg·m/s?",
+   "stimulus": "conservation-momentum-s3",
+   "why": {
+    "correct": "Before: $(0.200)(0.70) = 0.140$. After: $(0.200)(0.05) + (0.350)(0.24) = 0.094$. The difference is 0.046 kg·m/s, a third of the total."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      0.14,
+      {
+       "fn": "add",
+       "args": [
+        0.01,
+        0.084
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kg·m/s",
+    "rel": 0.03,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        0.7,
+        0.29
+       ]
+      },
+      "why": "That subtracts velocities. Multiply each by its mass first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-conservation-momentum-12",
+   "unit": "momentum",
+   "topic": "conservation-momentum",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What could explain trial 3?",
+   "stimulus": "conservation-momentum-s3",
+   "options": [
+    "Disk 1 pushed harder on disk 2 than disk 2 on disk 1",
+    "The heavier disk took more than its share",
+    "The air was off, and friction pushed on the disks",
+    "The disks were soft and lost kinetic energy"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Missing momentum points to an outside force, or to an error in the measurement.",
+    "options": [
+     "The two forces are always equal and opposite.",
+     "The disks can share the total in many ways, but the total stays.",
+     "Right: friction from the table is an outside force, so the total momentum falls.",
+     "Forces between the disks cannot change the total, whatever they do to the energy."
+    ]
+   }
+  },
+  {
+   "id": "cph-conservation-momentum-13",
+   "unit": "momentum",
+   "topic": "conservation-momentum",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A 58.0 kg skater stands still on smooth ice and catches a 7.00 kg pack thrown at 5.20 m/s. How fast do the skater and the pack move together, in m/s?",
+   "why": {
+    "correct": "$(7.00\\text{ kg})(5.20\\text{ m/s}) = (65.0\\text{ kg})v$, so $v = 0.560\\text{ m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      36.4,
+      65
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        36.4,
+        58
+       ]
+      },
+      "why": "The skater and the pack move together, so the mass is 65.0 kg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-conservation-momentum-14",
+   "unit": "momentum",
+   "topic": "conservation-momentum",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "With each beat the heart throws about 0.070 kg of blood toward the head at about 0.50 m/s. A person of 70 kg lies on a very light table that floats on air. How fast do the body and the table recoil, in mm/s? (Take the moving body as 70 kg.)",
+   "why": {
+    "correct": "$(0.070\\text{ kg})(0.50\\text{ m/s}) = (70\\text{ kg})v$, so $v = 5.0 \\times 10^{-4}\\text{ m/s} = 0.50\\text{ mm/s}$. Sensitive tables can record this motion."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      {
+       "fn": "div",
+       "args": [
+        0.035,
+        70
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mm/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.035,
+        70
+       ]
+      },
+      "why": "That is in m/s. Multiply by 1000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-conservation-momentum-15",
+   "unit": "momentum",
+   "topic": "conservation-momentum",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "You jump up from the ground. Your momentum changes from zero to a large upward value. Is momentum conserved?",
+   "options": [
+    "Yes, for you alone, once you leave the ground",
+    "No, because you started from rest",
+    "No, because your legs made the momentum",
+    "Yes, for you and the Earth together"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "For you alone the ground is an outside force. Widen the system and it becomes an inside force.",
+    "options": [
+     "In the air gravity still changes your momentum.",
+     "A start from rest does not break the rule. The rest of the momentum is in the Earth.",
+     "Legs push. The ground pushes back, and both sides change by equal amounts.",
+     "Right: the Earth gets an equal momentum downward, and its speed is far too small to notice."
+    ]
+   }
+  },
+  {
+   "id": "cph-conservation-momentum-16",
+   "unit": "momentum",
+   "topic": "conservation-momentum",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "For which system is the total momentum conserved, to a good approximation, during the event? Select all that apply.",
+   "options": [
+    "A falling apple alone",
+    "A ball alone, while it bounces off a floor",
+    "Two ice skaters who push off from each other",
+    "Two cars, during the few milliseconds of a crash"
+   ],
+   "correct": [
+    2,
+    3
+   ],
+   "why": {
+    "correct": "\"Isolated\" often means \"for a short time\". An outside force needs time to give an impulse.",
+    "options": [
+     "Not right: gravity from the Earth is an outside force.",
+     "Not right: the floor is outside the system and gives a large impulse.",
+     "Right: the ice is smooth, and the weight is balanced by the ice.",
+     "Right: friction from the road is small next to the crash forces and has little time to act."
+    ]
+   }
+  },
+  {
+   "id": "cph-conservation-momentum-17",
+   "unit": "momentum",
+   "topic": "conservation-momentum",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A 40 kg child and an 80 kg adult stand on smooth ice and push off from each other. Complete the comparison of the child with the adult.",
+   "why": {
+    "correct": "Equal forces for equal times give equal momenta. Then $v = \\frac{p}{m}$."
+   },
+   "specific": {
+    "frame": "The force on the child is ___ the force on the adult. The momentum of the child is ___ that of the adult. The speed of the child is ___ that of the adult.",
+    "slots": {
+     "a": {
+      "label": "Force",
+      "options": [
+       "equal in size to",
+       "twice",
+       "half"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The two forces are a third law pair.",
+       "2": "The two forces are a third law pair."
+      }
+     },
+     "b": {
+      "label": "Momentum",
+      "options": [
+       "equal in size to",
+       "half"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The mass is half, but the speed is larger."
+      }
+     },
+     "c": {
+      "label": "Speed",
+      "options": [
+       "twice",
+       "equal to",
+       "4 times"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Equal momenta with different masses need different speeds.",
+       "2": "That is a square. Speed goes as 1/m at equal momentum."
+      }
+     }
+    },
+    "model": "The force on the child is equal in size to the force on the adult. The momentum of the child is equal in size to that of the adult. The speed of the child is twice that of the adult."
+   }
+  }
+ ]
+}
