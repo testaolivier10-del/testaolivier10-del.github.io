@@ -1,0 +1,752 @@
+{
+ "stimuli": {
+  "recent-human-evolution-s1": {
+   "kind": "text",
+   "title": "Milk in adults",
+   "source": "LevlPrep summary of Evershed and others 2022, Nature 608:336, and Tishkoff and others 2007, Nature Genetics 39:31",
+   "passage": "<p>Most adults in the world stop making lactase after childhood. About a third keep making it. The gene for lactase is the same in both groups. The difference lies in an enhancer nearby. In people of European descent one base in it is changed. In herders of East Africa and of Arabia other bases in the same enhancer are changed. A study of 2022 used fat traces on thousands of pottery pieces and DNA from over 1,700 ancient people. People in Europe used milk for thousands of years before the variant was common. It was first seen around 4700 BC and became common around 1000 BC. How much milk was used did not predict selection. Signs of famine and of disease did.</p>",
+   "text": "Read the passage, then answer."
+  },
+  "recent-human-evolution-s2": {
+   "kind": "quantitative",
+   "title": "Following an allele through time",
+   "text": "DNA from ancient burials in one region gives the frequency of an allele at three dates. For an allele whose copies add up in their effect, the selection coefficient is about $s = \\frac{\\ln\\frac{p_2}{1-p_2} - \\ln\\frac{p_1}{1-p_1}}{t}$, with <i>t</i> in generations. Take 28 years per generation.",
+   "invented": true,
+   "table": {
+    "caption": "An allele at three dates (invented data for practice)",
+    "cols": [
+     "Years ago",
+     "Frequency of the allele",
+     "People sampled"
+    ],
+    "rows": [
+     [
+      "7,000",
+      "0.05",
+      "240"
+     ],
+     [
+      "4,200",
+      "0.20",
+      "410"
+     ],
+     [
+      "1,400",
+      "0.55",
+      "650"
+     ]
+    ]
+   }
+  },
+  "recent-human-evolution-s3": {
+   "kind": "quantitative",
+   "title": "Up and then down",
+   "text": "A study of 2026 followed variants in nearly 16,000 ancient people from western Eurasia over 10,000 years. One variant of the gene <i>TYK2</i> raises the risk of tuberculosis today. The rounded values are from an early version of the study.",
+   "source": "Akbari and others 2026, Nature; values from the 2024 preprint, bioRxiv",
+   "table": {
+    "caption": "A variant that rose and fell",
+    "cols": [
+     "Years ago",
+     "Frequency of the variant"
+    ],
+    "rows": [
+     [
+      "about 5,500",
+      "2%"
+     ],
+     [
+      "about 3,000",
+      "9%"
+     ],
+     [
+      "today",
+      "3%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-recent-human-evolution-1",
+   "unit": "human-evolution",
+   "topic": "recent-human-evolution",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the separate mutations in Europe, East Africa and Arabia show?",
+   "stimulus": "recent-human-evolution-s1",
+   "options": [
+    "The trait evolved several times where people kept dairy animals",
+    "The trait spread from Europe to other regions with herders",
+    "The trait is older than our species and was lost in most people",
+    "The trait arose because people drank milk as adults"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Different changes with one effect point to repeated selection.",
+    "options": [
+     "Right: the same enhancer was changed at different bases. This is convergence within a species.",
+     "Then the same base would be changed everywhere.",
+     "The variants are a few thousand years old.",
+     "Drinking milk favored the variants. It did not cause the mutations."
+    ]
+   }
+  },
+  {
+   "id": "evo-recent-human-evolution-2",
+   "unit": "human-evolution",
+   "topic": "recent-human-evolution",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why might famine and disease make the variant matter more?",
+   "stimulus": "recent-human-evolution-s1",
+   "options": [
+    "Famine causes mutations in the lactase gene of the hungry",
+    "Sick people drink more milk, so they learn to digest it",
+    "Milk is the one food that is left when crops and animals fail",
+    "Without lactase milk causes diarrhea, which can kill the weak"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Strong selection can act in bad years alone.",
+    "options": [
+     "Famine selects. It does not direct mutations.",
+     "The trait is inherited, not learned.",
+     "If animals fail, there is no milk either. The point is the cost of diarrhea.",
+     "Right: a healthy adult gets a stomachache. A starving or sick one can die of the loss of water."
+    ]
+   }
+  },
+  {
+   "id": "evo-recent-human-evolution-3",
+   "unit": "human-evolution",
+   "topic": "recent-human-evolution",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "People used milk for thousands of years while nearly all adults lacked the variant. How is this possible?",
+   "stimulus": "recent-human-evolution-s1",
+   "options": [
+    "The ancient milk had no sugar in it, unlike the milk of today",
+    "Cheese holds less milk sugar, and small amounts do little harm",
+    "The pottery traces come from animal skin and not from milk",
+    "The adults made lactase after all, and lost the ability later"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Culture often changes first. Genes may follow.",
+    "options": [
+     "Milk of all these animals has lactose.",
+     "Right: customs solved much of the problem before genes changed.",
+     "The study used traces that are typical of milk.",
+     "The variant was rare in ancient DNA of that time."
+    ]
+   }
+  },
+  {
+   "id": "evo-recent-human-evolution-4",
+   "unit": "human-evolution",
+   "topic": "recent-human-evolution",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many generations lie between the first and the second date?",
+   "stimulus": "recent-human-evolution-s2",
+   "why": {
+    "correct": "$\\frac{7{,}000 - 4{,}200}{28} = 100$ generations."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        7000,
+        4200
+       ]
+      },
+      28
+     ]
+    },
+    "prob": false,
+    "unit": "generations",
+    "askUnit": false,
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        7000,
+        28
+       ]
+      },
+      "why": "Take the difference between the dates first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-recent-human-evolution-5",
+   "unit": "human-evolution",
+   "topic": "recent-human-evolution",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "Estimate <i>s</i> between the first and the second date.",
+   "stimulus": "recent-human-evolution-s2",
+   "why": {
+    "correct": "$\\ln\\frac{0.20}{0.80} = -1.386$ and $\\ln\\frac{0.05}{0.95} = -2.944$. The difference is 1.558. $s = \\frac{1.558}{100} = 0.016$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "ln",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            0.2,
+            {
+             "fn": "sub",
+             "args": [
+              1,
+              0.2
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "ln",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            0.05,
+            {
+             "fn": "sub",
+             "args": [
+              1,
+              0.05
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      100
+     ]
+    },
+    "prob": false,
+    "tol": 0.0006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.15,
+        100
+       ]
+      },
+      "why": "That is the change in frequency per generation. Use the logarithms from the formula."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          {
+           "fn": "ln",
+           "args": [
+            0.2
+           ]
+          },
+          {
+           "fn": "ln",
+           "args": [
+            0.05
+           ]
+          }
+         ]
+        },
+        100
+       ]
+      },
+      "why": "Divide each frequency by its counterpart first: 0.20/0.80 and 0.05/0.95."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-recent-human-evolution-6",
+   "unit": "human-evolution",
+   "topic": "recent-human-evolution",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What else could raise the frequency from 0.05 to 0.55, apart from selection?",
+   "stimulus": "recent-human-evolution-s2",
+   "options": [
+    "People with a high frequency moved in from another region",
+    "Sampling error, since just 650 people were typed last",
+    "Mutation that turned the other allele into this one",
+    "The aging of the DNA, which changes old bases into new ones"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "To claim selection, first rule out movement and drift.",
+    "options": [
+     "Right: gene flow can change frequencies fast. Researchers compare with thousands of other sites to correct for it.",
+     "That is 1,300 copies. The error is about 0.01 to 0.02.",
+     "Mutation is far too slow for that.",
+     "Damage is known and corrected. It would not grow toward the present."
+    ]
+   }
+  },
+  {
+   "id": "evo-recent-human-evolution-7",
+   "unit": "human-evolution",
+   "topic": "recent-human-evolution",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the best reading of this pattern?",
+   "stimulus": "recent-human-evolution-s3",
+   "options": [
+    "The variant was harmful during the whole time",
+    "The variant was neutral, and chance alone moved it",
+    "Selection on the variant changed direction",
+    "The variant mutated back into the old form"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Fitness depends on the surroundings, and these include germs.",
+    "options": [
+     "Then it would not have risen from 2 to 9%.",
+     "Changes this large in so large a population are unlikely by drift.",
+     "Right: it was favored at first and later worked against, perhaps because tuberculosis spread.",
+     "Mutation is far too slow for that."
+    ]
+   }
+  },
+  {
+   "id": "evo-recent-human-evolution-8",
+   "unit": "human-evolution",
+   "topic": "recent-human-evolution",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what factor did the odds of the variant, $\\frac{p}{1-p}$, change from 3,000 years ago until today?",
+   "stimulus": "recent-human-evolution-s3",
+   "why": {
+    "correct": "$\\frac{0.03/0.97}{0.09/0.91} = \\frac{0.0309}{0.0989} = 0.31$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        0.03,
+        0.97
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        0.09,
+        0.91
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.008,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.03,
+        0.09
+       ]
+      },
+      "why": "That is the ratio of frequencies. Turn each into odds first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-recent-human-evolution-9",
+   "unit": "human-evolution",
+   "topic": "recent-human-evolution",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The same study found shifts in scores that are linked today to body fat, to skin color and even to years of schooling. What do the authors warn against?",
+   "stimulus": "recent-human-evolution-s3",
+   "options": [
+    "Using DNA from more than a few hundred people",
+    "Reading today's trait back into the past",
+    "Comparing ancient people with living people",
+    "Believing that human populations still evolve"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A score is a sum of statistical links made in one place and time.",
+    "options": [
+     "Large numbers are what made the study possible.",
+     "Right: there were no schools then. The variants have many effects, and we do not know which of them mattered.",
+     "This comparison is the core of the method.",
+     "The study gives evidence that they have."
+    ]
+   }
+  },
+  {
+   "id": "evo-recent-human-evolution-10",
+   "unit": "human-evolution",
+   "topic": "recent-human-evolution",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is lactase persistence?",
+   "options": [
+    "Being allergic to the proteins in cow's milk",
+    "Drinking milk each day over many years",
+    "Making milk for longer than usual after a birth",
+    "Making the enzyme for milk sugar as an adult"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Persistent means that the childhood state goes on.",
+    "options": [
+     "An allergy is a reaction of the immune system.",
+     "That is a habit. It does not switch the gene on.",
+     "The trait is about digesting milk.",
+     "Right: in most mammals and most people it stops after weaning."
+    ]
+   }
+  },
+  {
+   "id": "evo-recent-human-evolution-11",
+   "unit": "human-evolution",
+   "topic": "recent-human-evolution",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Bajau people of Southeast Asia have dived for food for over a thousand years. Their spleens are about 50% larger than those of a neighboring farming people. How could you tell inherited change from the effect of training?",
+   "options": [
+    "Compare Bajau divers before and after a dive",
+    "Compare Bajau who dive with those who dive more",
+    "Compare Bajau who never dive with the neighbors",
+    "Compare the diving gear of the two peoples"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Hold the training constant and vary the ancestry.",
+    "options": [
+     "That shows what a spleen does during a dive.",
+     "That tests training alone.",
+     "Right: the study did, and their spleens were large too. A variant near the gene <i>PDE10A</i> goes along with it.",
+     "Gear does not separate genes from training."
+    ]
+   }
+  },
+  {
+   "id": "evo-recent-human-evolution-12",
+   "unit": "human-evolution",
+   "topic": "recent-human-evolution",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Has human evolution stopped? Which statements are correct? Select all that apply.",
+   "options": [
+    "Allele frequencies still change by drift and by movement of people",
+    "Selection still acts wherever inherited differences affect the number of children",
+    "Medicine has ended selection, since everyone survives",
+    "Each new generation carries new mutations"
+   ],
+   "correct": [
+    0,
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Look at the definition: change in heritable traits of a population over generations.",
+    "options": [
+     "Right: evolution does not take natural selection.",
+     "Right: this includes differences in fertility, not just in survival.",
+     "Not right: not everyone does, and people still differ in how many children they have.",
+     "Right: about 60 to 70 new ones in each child."
+    ]
+   }
+  },
+  {
+   "id": "evo-recent-human-evolution-13",
+   "unit": "human-evolution",
+   "topic": "recent-human-evolution",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A herding people has a frequency of 0.60 for a dominant lactase variant. Mating is random. What percent of the adults can digest milk sugar?",
+   "why": {
+    "correct": "Adults with at least one copy: $1 - 0.40^2 = 0.84$, or 84%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "mul",
+         "args": [
+          0.4,
+          0.4
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "That is the frequency of the allele. Adults with one copy count too."
+     },
+     {
+      "value": 36,
+      "why": "That counts just those with two copies."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-recent-human-evolution-14",
+   "unit": "human-evolution",
+   "topic": "recent-human-evolution",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Newcomers with a frequency of 0.70 for an allele make up 30% of a population. The locals had 0.20. What frequency do you expect from the mixing alone?",
+   "why": {
+    "correct": "$0.30 \\times 0.70 + 0.70 \\times 0.20 = 0.21 + 0.14 = 0.35$. A value well above this would call for another cause."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.3,
+        0.7
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.7,
+        0.2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "value": 0.45,
+      "why": "That is the plain mean of the two. Weight them 30 to 70."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.7,
+          0.7
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          0.3,
+          0.2
+         ]
+        }
+       ]
+      },
+      "why": "The weights are swapped. Newcomers are 30%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-recent-human-evolution-15",
+   "unit": "human-evolution",
+   "topic": "recent-human-evolution",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A polygenic score for height was built from people in one country. It predicts height poorly in another part of the world. What is the most likely reason?",
+   "options": [
+    "The sites used are markers, and their links to the causes differ between populations",
+    "Height is inherited in one part of the world and learned in the other part",
+    "The genes for height are entirely different in the two parts of the world",
+    "The people in the other part of the world have stopped evolving in height"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A score is a tool made for one place. Moving it takes testing.",
+    "options": [
+     "Right: linkage and allele frequencies differ, and so do living conditions.",
+     "Height is influenced by genes and surroundings everywhere.",
+     "Mostly the same genes are involved. The markers near them differ.",
+     "Nothing here points to that."
+    ]
+   }
+  },
+  {
+   "id": "evo-recent-human-evolution-16",
+   "unit": "human-evolution",
+   "topic": "recent-human-evolution",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "An allele rises from 0.10 to 0.60 in 150 generations. Write the setup for <i>s</i> with the formula $s = \\frac{\\ln\\frac{p_2}{1-p_2} - \\ln\\frac{p_1}{1-p_1}}{t}$. Then give the number.",
+   "why": {
+    "correct": "$\\frac{\\ln 1.5 - \\ln 0.111}{150} = \\frac{0.405 + 2.197}{150} = 0.017$."
+   },
+   "setup": {
+    "answer": "(ln(0.60/0.40) - ln(0.10/0.90))/150",
+    "mistakes": [
+     {
+      "expr": "(0.60 - 0.10)/150",
+      "why": "That is the change per generation. Use the logarithms of the odds."
+     },
+     {
+      "expr": "(ln(0.60) - ln(0.10))/150",
+      "why": "Use the odds: 0.60/0.40 and 0.10/0.90."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         {
+          "fn": "ln",
+          "args": [
+           {
+            "fn": "div",
+            "args": [
+             0.6,
+             {
+              "fn": "sub",
+              "args": [
+               1,
+               0.6
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "fn": "ln",
+          "args": [
+           {
+            "fn": "div",
+            "args": [
+             0.1,
+             {
+              "fn": "sub",
+              "args": [
+               1,
+               0.1
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       150
+      ]
+     },
+     "prob": false,
+     "tol": 0.0006
+    }
+   }
+  },
+  {
+   "id": "evo-recent-human-evolution-17",
+   "unit": "human-evolution",
+   "topic": "recent-human-evolution",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is an example of gene-culture coevolution?",
+   "options": [
+    "Writing spread to most peoples of the world within a few thousand years",
+    "Tall parents tend to have tall children in rich and poor societies",
+    "People learned to cook and passed the skill on to their children",
+    "Dairying favored lactase variants, which made milk a better food"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Two inheritance systems, one feedback.",
+    "options": [
+     "That is cultural change. No genetic change is involved.",
+     "That is heritability.",
+     "That is learning. It becomes gene-culture coevolution if genes change in response.",
+     "Right: the custom changed selection, and the genes changed the value of the custom."
+    ]
+   }
+  }
+ ]
+}
