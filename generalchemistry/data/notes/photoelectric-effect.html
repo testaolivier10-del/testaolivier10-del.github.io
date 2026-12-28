@@ -1,0 +1,61 @@
+<p>Imagine a vending machine that takes one coin at a time and gives no credit. A drink costs two dollars. A single two dollar coin works at once. A bucket of one dollar coins gets you nothing, however fast you push them in. Metals treat light like this.</p>
+
+<h2>What happens</h2>
+<p>Shine light on a clean metal in a vacuum, and electrons may fly off. This is the <b>photoelectric effect</b>. The freed electrons are called <b>photoelectrons</b>. They are ordinary electrons, and the name only says how they got out. Experiments around 1900 found four things:</p>
+<ul>
+<li>Below a certain frequency no electrons leave, however bright the light.</li>
+<li>Above it, electrons leave at once, even in very dim light.</li>
+<li>Brighter light of the same color frees more electrons, but they are no faster.</li>
+<li>Light of higher frequency frees faster electrons.</li>
+</ul>
+<p>A wave could not do this. A wave pours in energy smoothly, so a bright red one should free electrons if you wait. It never does.</p>
+
+<h2>Einstein's explanation</h2>
+<p>Each electron absorbs one whole photon. Getting out of the metal costs at least a fixed amount, the <b>work function</b>, Φ (phi). Whatever is left becomes kinetic energy:</p>
+<p>$$h\nu = \Phi + E_k \qquad E_k = h\nu - \Phi$$</p>
+<figure id="fig-plate" data-fig="photoelectric-effect-plate"><figcaption>Three red photons bring more energy in total than one violet photon, but no single red photon reaches 2.29 eV.</figcaption></figure>
+<p>This <i>E</i><sub>k</sub> is the greatest kinetic energy. Electrons from deeper in the metal lose some energy on the way and come out slower.</p>
+<p>The smallest photon that works has just enough energy to pay Φ. Its frequency is the <b>threshold frequency</b>, ν<sub>0</sub>:</p>
+<p>$$\nu_0 = \frac{\Phi}{h} \qquad \lambda_0 = \frac{hc}{\Phi}$$</p>
+<p>Light with a wavelength <i>longer</i> than λ<sub>0</sub> does nothing.</p>
+
+<h2>A unit that fits: the electronvolt</h2>
+<p>Joules are clumsy for one electron. The <b>electronvolt</b> is 1.602 × 10<sup>−19</sup> J. Visible photons run from about 1.8 eV (red) to 3.1 eV (violet). Work functions run from about 2 eV for cesium to more than 5 eV for platinum.</p>
+<div class="worked">
+<p><b>Worked problem: does it work, and how fast?</b> Light of 350 nm shines on sodium, with Φ = 3.78 × 10<sup>−19</sup> J (2.36 eV). Do electrons leave? If so, find their greatest kinetic energy and speed.</p>
+<p><b>1. Energy of one photon.</b> $E = \frac{1.986 \times 10^{-25}\ \text{J m}}{3.50 \times 10^{-7}\ \text{m}} = 5.68 \times 10^{-19}\ \text{J}$.</p>
+<p><b>2. Compare with Φ.</b> 5.68 is more than 3.78, so electrons leave.</p>
+<p><b>3. Subtract.</b> $E_k = 5.68 \times 10^{-19} - 3.78 \times 10^{-19} = 1.90 \times 10^{-19}\ \text{J}$, or 1.18 eV.</p>
+<p><b>4. Speed.</b> $v = \sqrt{\frac{2E_k}{m}} = \sqrt{\frac{2(1.90 \times 10^{-19}\ \text{J})}{9.109 \times 10^{-31}\ \text{kg}}} = 6.5 \times 10^5\ \text{m/s}$.</p>
+</div>
+<div class="worked">
+<p><b>Worked problem: work function from data.</b> Light of 9.50 × 10<sup>14</sup> Hz frees electrons with up to 1.05 × 10<sup>−19</sup> J. Find Φ and the threshold wavelength.</p>
+<p><b>1. Photon energy.</b> $h\nu = (6.626 \times 10^{-34}\ \text{J s})(9.50 \times 10^{14}\ \text{1/s}) = 6.29 \times 10^{-19}\ \text{J}$.</p>
+<p><b>2. Work function.</b> $\Phi = 6.29 \times 10^{-19} - 1.05 \times 10^{-19} = 5.24 \times 10^{-19}\ \text{J}$.</p>
+<p><b>3. Threshold.</b> $\lambda_0 = \frac{1.986 \times 10^{-25}}{5.24 \times 10^{-19}} = 3.79 \times 10^{-7}\ \text{m} = 379\ \text{nm}$.</p>
+<p><b>4. Check.</b> The light used has λ = 316 nm. That is shorter than 379 nm, so it should free electrons. It did.</p>
+</div>
+
+<h2>The graph that gives Planck's constant</h2>
+<p>Plot the greatest kinetic energy against frequency. The equation $E_k = h\nu - \Phi$ is a straight line. Its slope is <i>h</i>, and it meets the frequency axis at ν<sub>0</sub>.</p>
+<figure id="fig-graph" data-fig="photoelectric-effect-graph"><figcaption>Each metal has its own starting point. The slopes are the same, because Planck's constant does not depend on the metal.</figcaption></figure>
+<p>Robert Millikan spent about ten years measuring such lines. He hoped to prove Einstein wrong. His results, published in 1916, agreed with the equation and gave an excellent value of <i>h</i>.</p>
+
+<h2>How many and how fast</h2>
+<table class="compare">
+<thead><tr><th>Change in the light</th><th>Electrons per second</th><th>Greatest kinetic energy</th></tr></thead>
+<tbody>
+<tr><th>Brighter, same color (above threshold)</th><td>More</td><td>Same</td></tr>
+<tr><th>Higher frequency, same photon count</th><td>About the same</td><td>More</td></tr>
+<tr><th>Brighter, below threshold</th><td>None</td><td>None</td></tr>
+</tbody>
+</table>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Comparing total energy with Φ.</b> Compare one photon with Φ.</li>
+<li><b>Mixing up the threshold rules.</b> You need a frequency <i>above</i> ν<sub>0</sub>, or a wavelength <i>below</i> λ<sub>0</sub>.</li>
+<li><b>Mixing eV and J.</b> Put everything in one unit before you subtract.</li>
+<li><b>Giving a negative kinetic energy.</b> If <i>h</i>ν − Φ is negative, the answer is that no electrons leave.</li>
+<li><b>Taking Φ from the light.</b> The work function belongs to the metal.</li>
+</ul>

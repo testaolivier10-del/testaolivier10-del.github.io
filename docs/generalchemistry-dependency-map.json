@@ -2255,6 +2255,67 @@
    ]
   },
   {
+   "id": "ionic-compound",
+   "term": "ionic compound",
+   "aliases": [],
+   "taughtIn": "naming-ionic",
+   "dependsOn": [
+    "cation",
+    "anion",
+    "compound"
+   ]
+  },
+  {
+   "id": "formula-unit",
+   "term": "formula unit",
+   "aliases": [],
+   "taughtIn": "naming-ionic",
+   "dependsOn": [
+    "ionic-compound"
+   ]
+  },
+  {
+   "id": "polyatomic-ion",
+   "term": "polyatomic ion",
+   "aliases": [],
+   "taughtIn": "naming-ionic",
+   "dependsOn": [
+    "ion-basic"
+   ]
+  },
+  {
+   "id": "oxyanion",
+   "term": "oxyanion",
+   "aliases": [
+    "oxoanion"
+   ],
+   "taughtIn": "naming-ionic",
+   "dependsOn": [
+    "polyatomic-ion"
+   ]
+  },
+  {
+   "id": "roman-numeral-names",
+   "term": "Roman numeral (in a name)",
+   "aliases": [],
+   "taughtIn": "naming-ionic",
+   "dependsOn": [
+    "transition-metal",
+    "cation"
+   ]
+  },
+  {
+   "id": "hydrate",
+   "term": "hydrate",
+   "aliases": [
+    "water of hydration"
+   ],
+   "taughtIn": "naming-ionic",
+   "dependsOn": [
+    "ionic-compound"
+   ]
+  },
+  {
    "id": "chemical-equation",
    "term": "chemical equation",
    "aliases": [
@@ -3005,6 +3066,75 @@
    ],
    "taughtIn": "photoelectric-effect",
    "dependsOn": []
+  },
+  {
+   "id": "line-spectrum",
+   "term": "line spectrum",
+   "aliases": [
+    "line spectra",
+    "emission spectrum",
+    "emission spectra",
+    "spectral lines"
+   ],
+   "taughtIn": "bohr-line-spectra",
+   "dependsOn": [
+    "photon"
+   ]
+  },
+  {
+   "id": "absorption-spectrum",
+   "term": "absorption spectrum",
+   "aliases": [
+    "absorption spectra",
+    "absorption line",
+    "absorption lines"
+   ],
+   "taughtIn": "bohr-line-spectra",
+   "dependsOn": [
+    "line-spectrum"
+   ]
+  },
+  {
+   "id": "energy-level",
+   "term": "energy level",
+   "aliases": [
+    "energy levels"
+   ],
+   "taughtIn": "bohr-line-spectra",
+   "dependsOn": [
+    "line-spectrum"
+   ]
+  },
+  {
+   "id": "bohr-model",
+   "term": "Bohr model",
+   "aliases": [
+    "Bohr's model"
+   ],
+   "taughtIn": "bohr-line-spectra",
+   "dependsOn": [
+    "energy-level"
+   ]
+  },
+  {
+   "id": "ground-state",
+   "term": "ground state",
+   "aliases": [],
+   "taughtIn": "bohr-line-spectra",
+   "dependsOn": [
+    "energy-level"
+   ]
+  },
+  {
+   "id": "excited-state",
+   "term": "excited state",
+   "aliases": [
+    "excited states"
+   ],
+   "taughtIn": "bohr-line-spectra",
+   "dependsOn": [
+    "ground-state"
+   ]
   }
  ],
  "circularDependencies": []
