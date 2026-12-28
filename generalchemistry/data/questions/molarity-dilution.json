@@ -1,0 +1,798 @@
+{
+ "stimuli": {
+  "molarity-dilution-s1": {
+   "kind": "quantitative",
+   "title": "Bottles in the stockroom",
+   "text": "Concentrated acids and ammonia are sold as strong solutions. Labs dilute them.",
+   "source": "Typical values on suppliers' labels, rounded",
+   "table": {
+    "caption": "Usual strengths of concentrated solutions",
+    "cols": [
+     "Stock solution",
+     "Molarity (M)"
+    ],
+    "rows": [
+     [
+      "Hydrochloric acid, HCl",
+      "12.1"
+     ],
+     [
+      "Nitric acid, HNO<sub>3</sub>",
+      "15.8"
+     ],
+     [
+      "Sulfuric acid, H<sub>2</sub>SO<sub>4</sub>",
+      "18.0"
+     ],
+     [
+      "Ammonia, NH<sub>3</sub>",
+      "14.8"
+     ]
+    ]
+   }
+  },
+  "molarity-dilution-s2": {
+   "kind": "quantitative",
+   "title": "A row of tubes",
+   "text": "A dye solution is 0.500 M. A student puts 1.00 mL of it into 9.00 mL of water in tube 1 and mixes. Then 1.00 mL from tube 1 goes into 9.00 mL of water in tube 2, and so on.",
+   "invented": true,
+   "table": {
+    "caption": "Plan of the dilutions (invented data for practice)",
+    "cols": [
+     "Tube",
+     "What goes in"
+    ],
+    "rows": [
+     [
+      "1",
+      "1.00 mL of 0.500 M dye + 9.00 mL of water"
+     ],
+     [
+      "2",
+      "1.00 mL from tube 1 + 9.00 mL of water"
+     ],
+     [
+      "3",
+      "1.00 mL from tube 2 + 9.00 mL of water"
+     ],
+     [
+      "4",
+      "1.00 mL from tube 3 + 9.00 mL of water"
+     ]
+    ]
+   }
+  },
+  "molarity-dilution-s3": {
+   "kind": "quantitative",
+   "title": "Two salts, one beaker",
+   "text": "A technician mixes two solutions. Assume that the volumes add up.",
+   "invented": true,
+   "table": {
+    "caption": "Before mixing (invented data for practice)",
+    "cols": [
+     "Solution",
+     "Volume (mL)",
+     "Molarity (M)"
+    ],
+    "rows": [
+     [
+      "NaCl",
+      "100.0",
+      "0.200"
+     ],
+     [
+      "CaCl<sub>2</sub>",
+      "150.0",
+      "0.100"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-molarity-dilution-1",
+   "unit": "aqueous-reactions",
+   "topic": "molarity-dilution",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does \"0.50 M glucose\" mean?",
+   "options": [
+    "0.50 mol of glucose in the whole container",
+    "0.50 mol of glucose in each liter of solution",
+    "0.50 mol of glucose in each liter of water",
+    "0.50 g of glucose in each liter of solution"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Molarity = moles of solute ÷ liters of solution.",
+    "options": [
+     "It is an amount per liter. A cupful holds less.",
+     "Right: the liter counts everything, glucose and water together.",
+     "The volume is that of the finished solution, not of the water you add.",
+     "M counts moles, not grams."
+    ]
+   }
+  },
+  {
+   "id": "gch-molarity-dilution-2",
+   "unit": "aqueous-reactions",
+   "topic": "molarity-dilution",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "You want 1.00 L of 1.00 M salt water. Why not add 1.00 mol of salt to 1.00 L of water?",
+   "options": [
+    "Some of the salt would turn into another substance",
+    "The mixture would hold less than 1.00 mol of salt",
+    "The mixture would not take up exactly 1.00 L",
+    "The salt would not dissolve in that much water"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Dissolve first, then add water until the total is 1.00 L.",
+    "options": [
+     "It separates into ions, and none is lost.",
+     "It would hold exactly 1.00 mol. The volume is what is off.",
+     "Right: the salt adds to the volume, so you fill up to a mark instead.",
+     "58 g dissolves easily in a liter."
+    ]
+   }
+  },
+  {
+   "id": "gch-molarity-dilution-3",
+   "unit": "aqueous-reactions",
+   "topic": "molarity-dilution",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What volume of the nitric acid stock, in mL, do you need to make 2.00 L of 0.250 M HNO<sub>3</sub>?",
+   "stimulus": "molarity-dilution-s1",
+   "why": {
+    "correct": "$V_1 = \\frac{0.250 \\text{ M} \\times 2000 \\text{ mL}}{15.8 \\text{ M}} = 31.6 \\text{ mL}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.25,
+        2000
+       ]
+      },
+      15.8
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 126400,
+      "why": "That is upside down. The stock is stronger, so you need less than 2000 mL."
+     },
+     {
+      "value": 0.0316,
+      "why": "That is the volume in liters. Multiply by 1000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-molarity-dilution-4",
+   "unit": "aqueous-reactions",
+   "topic": "molarity-dilution",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A student dilutes 25.0 mL of the sulfuric acid stock to 500.0 mL. What is the new molarity?",
+   "stimulus": "molarity-dilution-s1",
+   "why": {
+    "correct": "$M_2 = \\frac{18.0 \\text{ M} \\times 25.0 \\text{ mL}}{500.0 \\text{ mL}} = 0.900 \\text{ M}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        18,
+        25
+       ]
+      },
+      500
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "units": [
+     "mol/L"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 0.857,
+      "why": "500.0 mL is the final volume. Do not add the 25.0 mL to it."
+     },
+     {
+      "value": 360,
+      "why": "A dilution makes the number smaller. The volumes are swapped."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-molarity-dilution-5",
+   "unit": "aqueous-reactions",
+   "topic": "molarity-dilution",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "You need 0.0740 mol of NH<sub>3</sub>. Write the setup for the volume of ammonia stock in mL. Then give the volume.",
+   "stimulus": "molarity-dilution-s1",
+   "why": {
+    "correct": "$\\frac{0.0740 \\text{ mol}}{14.8 \\text{ mol/L}} = 0.00500 \\text{ L}$, which is 5.00 mL."
+   },
+   "setup": {
+    "answer": "0.0740 mol / (14.8 mol/L) * 1000 mL/L",
+    "mistakes": [
+     {
+      "expr": "0.0740 * 14.8 * 1000",
+      "why": "Volume is moles divided by molarity, not multiplied by it."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       1000,
+       {
+        "fn": "div",
+        "args": [
+         0.074,
+         14.8
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "mL",
+     "rel": 0.02
+    },
+    "tol": 0.005
+   }
+  },
+  {
+   "id": "gch-molarity-dilution-6",
+   "unit": "aqueous-reactions",
+   "topic": "molarity-dilution",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the molarity of the dye in tube 3?",
+   "stimulus": "molarity-dilution-s2",
+   "why": {
+    "correct": "Each step makes 10.00 mL from 1.00 mL, so it divides by 10. Three steps: $\\frac{0.500 \\text{ M}}{1000} = 5.00 \\times 10^{-4} \\text{ M}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.5,
+      {
+       "fn": "pow",
+       "args": [
+        10,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "units": [
+     "mol/L"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.5,
+        {
+         "fn": "pow",
+         "args": [
+          9,
+          3
+         ]
+        }
+       ]
+      },
+      "why": "Each step goes from 1.00 mL to 10.00 mL in total, so it is a factor of 10, not 9."
+     },
+     {
+      "value": 0.0167,
+      "why": "The three steps multiply: 10 × 10 × 10."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-molarity-dilution-7",
+   "unit": "aqueous-reactions",
+   "topic": "molarity-dilution",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Another student puts 10.00 mL of water in each tube by mistake. What is the molarity in this student's tube 2?",
+   "stimulus": "molarity-dilution-s2",
+   "why": {
+    "correct": "Now 1.00 mL becomes 11.00 mL, a factor of 11. Two steps: $\\frac{0.500 \\text{ M}}{11 \\times 11} = 0.00413 \\text{ M}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.5,
+      {
+       "fn": "pow",
+       "args": [
+        11,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "units": [
+     "mol/L"
+    ],
+    "tol": 6e-05,
+    "mistakes": [
+     {
+      "value": 0.005,
+      "why": "That is for a factor of 10. Now the total volume in each tube is 11.00 mL."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-molarity-dilution-8",
+   "unit": "aqueous-reactions",
+   "topic": "molarity-dilution",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why not make tube 4 in one step from the 0.500 M dye?",
+   "stimulus": "molarity-dilution-s2",
+   "options": [
+    "The dye would not mix with that much water",
+    "A factor of 10,000 is not possible in one step",
+    "The moles of dye would change during the step",
+    "It would take a volume too small to measure well"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Several easy steps are more exact than one extreme one.",
+    "options": [
+     "It mixes at any strength used here.",
+     "It is, with 1 mL in 10 L. It is hard to do well.",
+     "Moles of solute stay the same in any dilution.",
+     "Right: 10 mL of solution would need just 0.001 mL of dye."
+    ]
+   }
+  },
+  {
+   "id": "gch-molarity-dilution-9",
+   "unit": "aqueous-reactions",
+   "topic": "molarity-dilution",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the molarity of Na<sup>+</sup> after mixing?",
+   "stimulus": "molarity-dilution-s3",
+   "why": {
+    "correct": "$0.1000 \\text{ L} \\times 0.200 \\text{ mol/L} = 0.0200 \\text{ mol}$ of Na<sup>+</sup>, now in 250.0 mL: $\\frac{0.0200 \\text{ mol}}{0.2500 \\text{ L}} = 0.0800 \\text{ M}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.1,
+        0.2
+       ]
+      },
+      0.25
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "units": [
+     "mol/L"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 0.2,
+      "why": "The sodium is now spread through 250.0 mL, so its concentration falls."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-molarity-dilution-10",
+   "unit": "aqueous-reactions",
+   "topic": "molarity-dilution",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the molarity of Cl<sup>−</sup> after mixing?",
+   "stimulus": "molarity-dilution-s3",
+   "why": {
+    "correct": "NaCl brings 0.0200 mol. CaCl<sub>2</sub> brings $2 \\times 0.1500 \\text{ L} \\times 0.100 \\text{ mol/L} = 0.0300 \\text{ mol}$. Together: $\\frac{0.0500 \\text{ mol}}{0.2500 \\text{ L}} = 0.200 \\text{ M}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.1,
+          0.2
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          0.15,
+          0.1
+         ]
+        }
+       ]
+      },
+      0.25
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "units": [
+     "mol/L"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 0.14,
+      "why": "Each CaCl<sub>2</sub> gives two chloride ions."
+     },
+     {
+      "value": 0.4,
+      "why": "You added the concentrations. Add the moles, then divide by the total volume."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-molarity-dilution-11",
+   "unit": "aqueous-reactions",
+   "topic": "molarity-dilution",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You add 250.0 mL more water to the mixture. What happens to Na<sup>+</sup>?",
+   "stimulus": "molarity-dilution-s3",
+   "options": [
+    "Its molarity halves and its moles double",
+    "Its molarity halves and its moles stay the same",
+    "Its molarity and its moles both halve",
+    "Its molarity stays the same and its moles double"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Dilution changes the volume. Molarity is moles over volume, so it falls.",
+    "options": [
+     "The moles do not change, because nothing with sodium is added.",
+     "Right: the same ions are in twice the volume.",
+     "No ions leave when you add water.",
+     "Water brings no sodium."
+    ]
+   }
+  },
+  {
+   "id": "gch-molarity-dilution-12",
+   "unit": "aqueous-reactions",
+   "topic": "molarity-dilution",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "You dissolve 6.24 g of CuSO<sub>4</sub>·5H<sub>2</sub>O in water and fill up to 500.0 mL. What is the molarity of the solution?",
+   "why": {
+    "correct": "$\\frac{6.24 \\text{ g}}{249.68 \\text{ g/mol}} = 0.02499 \\text{ mol}$, and $\\frac{0.02499 \\text{ mol}}{0.5000 \\text{ L}} = 0.0500 \\text{ M}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "moles",
+       "args": [
+        6.24,
+        "CuSO4.5H2O"
+       ]
+      },
+      0.5
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "units": [
+     "mol/L"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 0.0782,
+      "why": "The five waters are part of the crystal you weighed. Use 249.68 g/mol."
+     },
+     {
+      "value": 0.02499,
+      "why": "That is the moles. Divide by the volume in liters."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-molarity-dilution-13",
+   "unit": "aqueous-reactions",
+   "topic": "molarity-dilution",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What mass of KNO<sub>3</sub> do you need for 750.0 mL of a 0.160 M solution?",
+   "why": {
+    "correct": "$0.7500 \\text{ L} \\times 0.160 \\text{ mol/L} = 0.120 \\text{ mol}$, and $0.120 \\text{ mol} \\times 101.10 \\text{ g/mol} = 12.1 \\text{ g}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "grams",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.75,
+        0.16
+       ]
+      },
+      "KNO3"
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 12132,
+      "why": "The volume must be in liters: 750.0 mL is 0.7500 L."
+     },
+     {
+      "value": 21.57,
+      "why": "Moles are molarity times volume, not molarity divided by volume."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-molarity-dilution-14",
+   "unit": "aqueous-reactions",
+   "topic": "molarity-dilution",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Concentrated acetic acid has 99.7 g of CH<sub>3</sub>COOH (60.05 g/mol) in every 100.0 g. Its density is 1.05 g/mL. What is its molarity?",
+   "why": {
+    "correct": "One liter has a mass of 1050 g. Of that, $1050 \\text{ g} \\times 0.997 = 1047 \\text{ g}$ is acid: $\\frac{1047 \\text{ g}}{60.05 \\text{ g/mol}} = 17.4 \\text{ mol}$ in 1 L, or 17.4 M."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "moles",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1050,
+          0.997
+         ]
+        },
+        "CH3COOH"
+       ]
+      },
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "units": [
+     "mol/L"
+    ],
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 16.6,
+      "why": "A liter of this liquid is 1050 g, not 1000 g. Use the density."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-molarity-dilution-15",
+   "unit": "aqueous-reactions",
+   "topic": "molarity-dilution",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A 300.0 mL sample of 0.120 M sugar water is boiled until 180.0 mL is left. No sugar is lost. What is the molarity now?",
+   "why": {
+    "correct": "The moles stay the same: $\\frac{0.120 \\text{ M} \\times 300.0 \\text{ mL}}{180.0 \\text{ mL}} = 0.200 \\text{ M}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.12,
+        300
+       ]
+      },
+      180
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "units": [
+     "mol/L"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 0.072,
+      "why": "Taking water away makes the solution stronger, not weaker."
+     },
+     {
+      "value": 0.3,
+      "why": "180.0 mL is what is left, not what boiled away."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-molarity-dilution-16",
+   "unit": "aqueous-reactions",
+   "topic": "molarity-dilution",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How much water, in mL, do you add to 35.0 mL of 1.20 M KBr to make it 0.300 M? Assume that the volumes add up.",
+   "why": {
+    "correct": "$V_2 = \\frac{1.20 \\text{ M} \\times 35.0 \\text{ mL}}{0.300 \\text{ M}} = 140 \\text{ mL}$. You already have 35.0 mL, so add $140 \\text{ mL} - 35 \\text{ mL} = 105 \\text{ mL}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1.2,
+          35
+         ]
+        },
+        0.3
+       ]
+      },
+      35
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 140,
+      "why": "That is the final volume. Subtract the 35.0 mL you started with."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-molarity-dilution-17",
+   "unit": "aqueous-reactions",
+   "topic": "molarity-dilution",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which solution has the highest concentration of chloride ions?",
+   "options": [
+    "0.15 M CaCl<sub>2</sub>",
+    "0.12 M AlCl<sub>3</sub>",
+    "0.34 M NaClO<sub>3</sub>",
+    "0.25 M KCl"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Multiply the molarity by the number of Cl<sup>−</sup> in each formula: 0.25, 0.30 and 0.36 M.",
+    "options": [
+     "Two chlorides each: 0.30 M.",
+     "Right: three chlorides each, so 0.36 M.",
+     "Chlorate, ClO<sub>3</sub><sup>−</sup>, is a different ion. This solution has 0 M chloride.",
+     "One chloride each: 0.25 M."
+    ]
+   }
+  },
+  {
+   "id": "gch-molarity-dilution-18",
+   "unit": "aqueous-reactions",
+   "topic": "molarity-dilution",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "You pour out half of a 0.40 M solution. What is true of the half that is left? Select all that apply.",
+   "options": [
+    "It is still 0.40 M",
+    "It is 0.20 M",
+    "It holds as many moles as before",
+    "Adding water back to the first volume makes it 0.40 M"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Pouring does not change molarity. Adding solvent does.",
+    "options": [
+     "Right: every drop has the same ratio of moles to volume.",
+     "The volume halved, but the moles halved with it.",
+     "Half of the moles went out with the liquid.",
+     "That gives 0.20 M, because half of the solute is gone."
+    ]
+   }
+  }
+ ]
+}

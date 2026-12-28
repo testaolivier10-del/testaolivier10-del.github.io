@@ -1,0 +1,68 @@
+{
+ "topic": "molarity-dilution",
+ "hook": "A nurse gives a drug from a vial that is ten times stronger than the patient needs. The label must be read, a volume drawn up, and water added to the right mark. The whole job is one line of math, and it has to be right.",
+ "prereq": [
+  {
+   "q": "How many moles are in 11.7 g of NaCl (58.44 g/mol)?",
+   "options": [
+    "0.200 mol",
+    "5.00 mol",
+    "684 mol"
+   ],
+   "correct": 0,
+   "why": "Divide grams by the molar mass.",
+   "review": "mole-molar-mass"
+  },
+  {
+   "q": "How many Cl<sup>−</sup> ions come from one CaCl<sub>2</sub> in water?",
+   "options": [
+    "2",
+    "1",
+    "3"
+   ],
+   "correct": 0,
+   "why": "The formula holds two chloride ions, and both come free.",
+   "review": "electrolytes-solutions"
+  }
+ ],
+ "figure": {
+  "figure": "molarity-dilution-particles",
+  "caption": "Water was added and no solute was. The same particles are now farther apart."
+ },
+ "chain": [
+  {
+   "cause": "Molarity is moles divided by liters",
+   "effect": "moles = molarity × liters"
+  },
+  {
+   "cause": "Adding water adds no solute",
+   "effect": "the moles stay the same"
+  },
+  {
+   "cause": "The moles are the same before and after",
+   "effect": "$M_1V_1 = M_2V_2$"
+  }
+ ],
+ "ideas": [
+  "<b>Molarity</b> = moles of solute ÷ liters of <b>solution</b>.",
+  "To find moles from a volume, multiply: 0.250 L × 0.10 mol/L = 0.025 mol.",
+  "For a dilution: $M_1V_1 = M_2V_2$. Any volume unit works if both are the same.",
+  "$V_2$ is the <b>final</b> volume, not the water added.",
+  "An ion's molarity = the compound's molarity × number of that ion in the formula."
+ ],
+ "misconception": {
+  "wrong": "Diluting a solution lowers the number of moles in it.",
+  "right": "Water spreads the solute out. The moles stay the same, and the moles in each liter go down."
+ },
+ "check": [
+  "gch-molarity-dilution-1",
+  "gch-molarity-dilution-2",
+  "gch-molarity-dilution-3",
+  "gch-molarity-dilution-4",
+  "gch-molarity-dilution-6",
+  "gch-molarity-dilution-7",
+  "gch-molarity-dilution-12",
+  "gch-molarity-dilution-14"
+ ],
+ "summary": "Molarity is moles of solute in each liter of solution. It turns volumes into moles, which is what an equation needs. When you dilute, the moles stay the same, so molarity times volume is the same before and after."
+}
