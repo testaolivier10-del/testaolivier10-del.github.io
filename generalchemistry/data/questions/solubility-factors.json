@@ -1,0 +1,649 @@
+{
+ "stimuli": {
+  "solubility-factors-s1": {
+   "kind": "visual",
+   "title": "Four salts, one graph",
+   "text": "The graph shows how much of each salt dissolves in 100 g of water.",
+   "invented": true,
+   "figure": "solubility-factors-curves"
+  },
+  "solubility-factors-s2": {
+   "kind": "quantitative",
+   "title": "Cleaning up a salt",
+   "text": "A chemist has 60.0 g of solid: 52.0 g of KClO<sub>3</sub> and 8.0 g of NaCl. She dissolves it all in 100 g of water at 100 °C and cools the solution to 10 °C. Assume that each salt dissolves as if the other were not there.",
+   "source": "Solubility values from standard tables. The sample is invented.",
+   "table": {
+    "caption": "Solubility in g per 100 g of water",
+    "cols": [
+     "Salt",
+     "10 °C",
+     "100 °C"
+    ],
+    "rows": [
+     [
+      "KClO<sub>3</sub>",
+      "5.2",
+      "56.3"
+     ],
+     [
+      "NaCl",
+      "35.7",
+      "39.0"
+     ]
+    ]
+   }
+  },
+  "solubility-factors-s3": {
+   "kind": "quantitative",
+   "title": "Gases in a lake",
+   "text": "The amount of a gas that dissolves is [gas] = <i>k</i><sub>H</sub>@P, where <i>P</i> is the partial pressure of that gas above the water.",
+   "source": "Henry's law constants at 25 °C from standard tables. CO<sub>2</sub> in air was close to 430 ppm in 2025.",
+   "table": {
+    "caption": "Three gases of the air at 25 °C",
+    "cols": [
+     "Gas",
+     "<i>k</i><sub>H</sub> (M/atm)",
+     "Partial pressure in air at sea level (atm)"
+    ],
+    "rows": [
+     [
+      "O<sub>2</sub>",
+      "1.3 × 10<sup>−3</sup>",
+      "0.21"
+     ],
+     [
+      "N<sub>2</sub>",
+      "6.1 × 10<sup>−4</sup>",
+      "0.78"
+     ],
+     [
+      "CO<sub>2</sub>",
+      "3.4 × 10<sup>−2</sup>",
+      "4.3 × 10<sup>−4</sup>"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-solubility-factors-1",
+   "unit": "solutions-colligative",
+   "topic": "solubility-factors",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A solution of a salt is saturated at 25 °C. What does that mean?",
+   "options": [
+    "It holds as much dissolved salt as it can at 25 °C",
+    "It has a high concentration of salt",
+    "It has some solid salt sitting on the bottom of the beaker",
+    "It holds more salt than it should be able to"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Saturated is about the limit, not about how strong the solution is.",
+    "options": [
+     "Right: more salt added now would stay solid.",
+     "A saturated solution of AgCl is extremely dilute.",
+     "Solid on the bottom is a sign of it, but the clear liquid alone is saturated too.",
+     "That is a supersaturated solution."
+    ]
+   }
+  },
+  {
+   "id": "gch-solubility-factors-2",
+   "unit": "solutions-colligative",
+   "topic": "solubility-factors",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which salt becomes less soluble as the water warms?",
+   "stimulus": "solubility-factors-s1",
+   "options": [
+    "Ce<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub>",
+    "NaNO<sub>3</sub>",
+    "KNO<sub>3</sub>",
+    "NaCl"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Most salts dissolve better in hot water, but not all.",
+    "options": [
+     "Right: its curve falls.",
+     "Its curve rises over the whole range.",
+     "Its curve rises the most steeply.",
+     "Its curve is nearly flat and rises slightly."
+    ]
+   }
+  },
+  {
+   "id": "gch-solubility-factors-3",
+   "unit": "solutions-colligative",
+   "topic": "solubility-factors",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "100 g of water at 80 °C holds 120 g of dissolved KNO<sub>3</sub>. It is cooled. At about what temperature, in °C, do crystals first appear?",
+   "stimulus": "solubility-factors-s1",
+   "why": {
+    "correct": "Follow the line at 120 g across to the KNO<sub>3</sub> curve. It meets it near 63 °C. Below that, the water cannot hold all 120 g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      60,
+      {
+       "fn": "mul",
+       "args": [
+        10,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            120,
+            110
+           ]
+          },
+          {
+           "fn": "sub",
+           "args": [
+            138,
+            110
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "tol": 3,
+    "units": [
+     "C",
+     "deg C"
+    ],
+    "mistakes": [
+     {
+      "value": 80,
+      "why": "At 80 °C the limit is 169 g, so 120 g is still unsaturated."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-solubility-factors-4",
+   "unit": "solutions-colligative",
+   "topic": "solubility-factors",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "100 g of water is saturated with NaNO<sub>3</sub> at 80 °C and then cooled to 20 °C. About how many grams of NaNO<sub>3</sub> come out?",
+   "stimulus": "solubility-factors-s1",
+   "why": {
+    "correct": "Read both temperatures: about 148 g at 80 °C and 88 g at 20 °C. $148 \\text{ g} - 88 \\text{ g} = 60 \\text{ g}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      148,
+      87.6
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "tol": 5,
+    "mistakes": [
+     {
+      "value": 88,
+      "why": "That is what stays dissolved at 20 °C."
+     },
+     {
+      "value": 148,
+      "why": "That is what was dissolved at the start."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-solubility-factors-5",
+   "unit": "solutions-colligative",
+   "topic": "solubility-factors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many grams of KClO<sub>3</sub> crystallize?",
+   "stimulus": "solubility-factors-s2",
+   "why": {
+    "correct": "At 10 °C the water keeps 5.2 g: $52.0 \\text{ g} - 5.2 \\text{ g} = 46.8 \\text{ g}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      52,
+      5.2
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 51.1,
+      "why": "Start from the 52.0 g that is there, not from the 56.3 g that could dissolve."
+     },
+     {
+      "value": 5.2,
+      "why": "That part stays in solution."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-solubility-factors-6",
+   "unit": "solutions-colligative",
+   "topic": "solubility-factors",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much NaCl crystallizes with it?",
+   "stimulus": "solubility-factors-s2",
+   "options": [
+    "The whole 8.0 g, since cooling lowers its solubility",
+    "About 1.0 g, in proportion to the KClO<sub>3</sub>",
+    "None, since 8.0 g is below the limit of 35.7 g",
+    "About 3.3 g, the difference between 39.0 g and 35.7 g"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Compare what is dissolved with the limit at the final temperature.",
+    "options": [
+     "The limit falls only to 35.7 g.",
+     "Each salt follows its own limit.",
+     "Right: it stays dissolved at both temperatures.",
+     "That would come out of a saturated solution. This one is far from the limit."
+    ]
+   }
+  },
+  {
+   "id": "gch-solubility-factors-7",
+   "unit": "solutions-colligative",
+   "topic": "solubility-factors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What percent of the KClO<sub>3</sub> is recovered?",
+   "stimulus": "solubility-factors-s2",
+   "why": {
+    "correct": "$\\frac{46.8 \\text{ g}}{52.0 \\text{ g}} \\times 100 = 90.0 \\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      46.8,
+      52
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.7,
+    "mistakes": [
+     {
+      "value": 78,
+      "why": "Divide by the KClO<sub>3</sub> at the start, not by the whole 60.0 g."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-solubility-factors-8",
+   "unit": "solutions-colligative",
+   "topic": "solubility-factors",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "She wants to lose less KClO<sub>3</sub>, and the crystals still have to be free of NaCl. Which change works best?",
+   "stimulus": "solubility-factors-s2",
+   "options": [
+    "Cool the solution to 0 °C in place of 10 °C",
+    "Stop the cooling at 30 °C to save time",
+    "Boil the cold solution to dryness and keep the solid",
+    "Use 200 g of hot water in place of 100 g"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The loss is what stays in the cold water. Make that small.",
+    "options": [
+     "Right: only 3.3 g stays dissolved, and the NaCl is still far below its limit.",
+     "At 30 °C the water keeps 10.1 g.",
+     "That brings back all the NaCl as well.",
+     "Twice the water keeps twice as much KClO<sub>3</sub> in solution."
+    ]
+   }
+  },
+  {
+   "id": "gch-solubility-factors-9",
+   "unit": "solutions-colligative",
+   "topic": "solubility-factors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What mass of O<sub>2</sub>, in mg, is dissolved in 1.00 L of lake water at 25 °C?",
+   "stimulus": "solubility-factors-s3",
+   "why": {
+    "correct": "$1.3 \\times 10^{-3} \\text{ M/atm} \\times 0.21 \\text{ atm} = 2.73 \\times 10^{-4} \\text{ M}$. In 1.00 L: $2.73 \\times 10^{-4} \\text{ mol} \\times 32.00 \\text{ g/mol} = 8.74 \\times 10^{-3} \\text{ g}$, or 8.7 mg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      {
+       "fn": "grams",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.0013,
+          0.21
+         ]
+        },
+        "O2"
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 41.6,
+      "why": "Use the partial pressure of oxygen, 0.21 atm, not the full 1 atm."
+     },
+     {
+      "value": 0.273,
+      "why": "That is in millimoles. Multiply by 32.00 g/mol."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-solubility-factors-10",
+   "unit": "solutions-colligative",
+   "topic": "solubility-factors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the ratio of dissolved N<sub>2</sub> to dissolved O<sub>2</sub>, in moles?",
+   "stimulus": "solubility-factors-s3",
+   "why": {
+    "correct": "N<sub>2</sub>: $6.1 \\times 10^{-4} \\times 0.78 = 4.76 \\times 10^{-4} \\text{ M}$. O<sub>2</sub>: $1.3 \\times 10^{-3} \\times 0.21 = 2.73 \\times 10^{-4} \\text{ M}$. Ratio: $\\frac{4.76 \\times 10^{-4}}{2.73 \\times 10^{-4}} = 1.74$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.00061,
+        0.78
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.0013,
+        0.21
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 3.71,
+      "why": "That is the ratio in the air. Oxygen dissolves about twice as well as nitrogen."
+     },
+     {
+      "value": 0.47,
+      "why": "That compares the constants alone. The pressures count too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-solubility-factors-11",
+   "unit": "solutions-colligative",
+   "topic": "solubility-factors",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A lake high in the mountains lies where the air pressure is 0.60 atm. Its water is also at 25 °C. How much dissolved O<sub>2</sub> does it hold, compared with a lake at sea level?",
+   "stimulus": "solubility-factors-s3",
+   "options": [
+    "The same, since air is 21% oxygen up there too",
+    "0.60 times as much",
+    "0.21 times as much",
+    "1.67 times as much"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Dissolved gas follows partial pressure in direct proportion.",
+    "options": [
+     "The percent is the same. The partial pressure is not.",
+     "Right: the partial pressure of oxygen is 0.60 times as large.",
+     "0.21 is the mole fraction, and it applies to both lakes.",
+     "Less pressure above the water means less dissolved gas."
+    ]
+   }
+  },
+  {
+   "id": "gch-solubility-factors-12",
+   "unit": "solutions-colligative",
+   "topic": "solubility-factors",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does a glass of cold tap water fill with small bubbles when it stands in a warm room?",
+   "options": [
+    "Warm water pulls in more air from the room",
+    "Gas is less soluble in warm water, so air comes out",
+    "The water starts to boil where it touches the warm glass wall",
+    "Oxygen forms as water molecules break apart"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Dissolving most gases in water releases heat. Warming works against it.",
+    "options": [
+     "Warm water holds less gas, not more.",
+     "Right: dissolved air leaves as the water warms.",
+     "Room temperature is far below the boiling point.",
+     "Water does not come apart at room temperature."
+    ]
+   }
+  },
+  {
+   "id": "gch-solubility-factors-13",
+   "unit": "solutions-colligative",
+   "topic": "solubility-factors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A diver breathes air at a depth where the total pressure is 5.0 atm. How many times as much N<sub>2</sub> dissolves in the blood as at the surface, at 1.0 atm, once the blood has caught up?",
+   "why": {
+    "correct": "The partial pressure of nitrogen is $0.78 \\times 5.0 \\text{ atm} = 3.9 \\text{ atm}$, against 0.78 atm. $\\frac{3.9}{0.78} = 5.0$. If the diver comes up too fast, the extra gas forms bubbles."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      5,
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 3.9,
+      "why": "That is the partial pressure in atm. Divide by the value at the surface."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-solubility-factors-14",
+   "unit": "solutions-colligative",
+   "topic": "solubility-factors",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A bottle of sparkling water is filled at 25 °C under 3.0 atm of CO<sub>2</sub>. Its Henry's law constant is 0.034 M/atm. Write the setup for the grams of CO<sub>2</sub> (44.01 g/mol) in 0.750 L. Then give the mass.",
+   "why": {
+    "correct": "$0.034 \\text{ M/atm} \\times 3.0 \\text{ atm} = 0.102 \\text{ M}$. $0.102 \\text{ mol/L} \\times 0.750 \\text{ L} \\times 44.01 \\text{ g/mol} = 3.37 \\text{ g}$."
+   },
+   "setup": {
+    "answer": "0.034 M/atm * 3.0 atm * 0.750 L * 44.01 g/mol",
+    "mistakes": [
+     {
+      "expr": "0.034 / 3.0 * 0.750 * 44.01",
+      "why": "Concentration is the constant times the pressure."
+     },
+     {
+      "expr": "0.034 * 3.0 * 0.750 / 44.01",
+      "why": "Multiply by the molar mass to get grams."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "grams",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         0.034,
+         3,
+         0.75
+        ]
+       },
+       "CO2"
+      ]
+     },
+     "prob": false,
+     "rel": 0.02
+    },
+    "tol": 0.005
+   }
+  },
+  {
+   "id": "gch-solubility-factors-15",
+   "unit": "solutions-colligative",
+   "topic": "solubility-factors",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "You drop one small crystal of sodium acetate into a clear solution of it. Within seconds the whole beaker is full of crystals. What was the solution like before?",
+   "options": [
+    "Unsaturated",
+    "Saturated",
+    "Supersaturated",
+    "Too dilute to form a solid"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "What a small added crystal does tells you which of the three you have.",
+    "options": [
+     "The crystal would have dissolved.",
+     "The crystal would have stayed as it was, with no sudden growth.",
+     "Right: it held more than its limit, and the crystal gave the extra ions a place to settle.",
+     "There would be too little solute to fill the beaker."
+    ]
+   }
+  },
+  {
+   "id": "gch-solubility-factors-16",
+   "unit": "solutions-colligative",
+   "topic": "solubility-factors",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which changes make more CO<sub>2</sub> dissolve in a closed bottle of water? Select all that apply.",
+   "options": [
+    "Shaking the bottle once the water is saturated",
+    "Adding helium until the total pressure doubles",
+    "Raising the pressure of CO<sub>2</sub> above the water",
+    "Cooling the bottle"
+   ],
+   "correct": [
+    2,
+    3
+   ],
+   "why": {
+    "correct": "Only the temperature and the partial pressure of that gas move the limit.",
+    "options": [
+     "Shaking gets it to the limit faster. It does not move the limit.",
+     "The partial pressure of CO<sub>2</sub> stays the same.",
+     "Right: this is Henry's law.",
+     "Right: gases dissolve better in cold water."
+    ]
+   }
+  },
+  {
+   "id": "gch-solubility-factors-17",
+   "unit": "solutions-colligative",
+   "topic": "solubility-factors",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "At 40 °C, a solution holds 50 g of KNO<sub>3</sub> in 100 g of water. The solubility there is 63.9 g. Which statement is true? Select all that apply.",
+   "options": [
+    "Crystals will form if it is warmed to 60 °C",
+    "It would be saturated if it were poured into two beakers",
+    "It is saturated",
+    "More KNO<sub>3</sub> can dissolve in it"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Compare what is dissolved with the solubility at that temperature.",
+    "options": [
+     "Warming raises the limit to 110 g.",
+     "Dividing a solution does not change its concentration.",
+     "It holds 13.9 g less than its limit.",
+     "Right: up to 13.9 g more."
+    ]
+   }
+  }
+ ]
+}

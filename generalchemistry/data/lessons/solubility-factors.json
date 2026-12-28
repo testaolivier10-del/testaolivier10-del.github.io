@@ -1,0 +1,72 @@
+{
+ "topic": "solubility-factors",
+ "hook": "Open a cold bottle of soda and it hisses. Open a warm one and it soaks your shirt. The same gas is in both bottles. What changed is how much of it the water can hold on to.",
+ "prereq": [
+  {
+   "q": "How do you find the partial pressure of a gas in air?",
+   "options": [
+    "Mole fraction × total pressure",
+    "Total pressure ÷ mole fraction",
+    "Total pressure ÷ number of gases"
+   ],
+   "correct": 0,
+   "why": "Each gas has its share of the total.",
+   "review": "partial-pressures"
+  },
+  {
+   "q": "Dissolving a solid takes in heat. What happens to the water?",
+   "options": [
+    "It cools",
+    "It warms",
+    "Its temperature stays the same"
+   ],
+   "correct": 0,
+   "why": "The heat comes from the water.",
+   "review": "dissolving-energy"
+  }
+ ],
+ "figure": {
+  "figure": "solubility-factors-curves",
+  "caption": "Each curve is a limit. Points below it are unsaturated."
+ },
+ "chain": [
+  {
+   "cause": "Water holds a limited amount of each solute",
+   "effect": "at the limit the solution is saturated"
+  },
+  {
+   "cause": "Hot water holds more of most solids",
+   "effect": "cooling a hot saturated solution brings out crystals"
+  },
+  {
+   "cause": "Gas molecules escape more easily from warm water",
+   "effect": "gases are less soluble when hot"
+  },
+  {
+   "cause": "More gas molecules hit the surface at higher pressure",
+   "effect": "more gas dissolves, in proportion"
+  }
+ ],
+ "ideas": [
+  "<b>Solubility:</b> the limit, in g per 100 g of water, at one temperature.",
+  "<b>Below the curve:</b> unsaturated. <b>On it:</b> saturated. <b>Above it:</b> supersaturated, and ready to drop crystals.",
+  "<b>Crystals on cooling</b> = dissolved at the start − solubility at the end.",
+  "<b>Henry's law:</b> [gas] = <i>k</i><sub>H</sub>@P, with the partial pressure of that gas.",
+  "Pressure hardly matters for solids and liquids."
+ ],
+ "misconception": {
+  "wrong": "A saturated solution is a concentrated one.",
+  "right": "Saturated means at the limit. If the solubility is tiny, a saturated solution is very dilute. A concentrated sugar solution can still be unsaturated."
+ },
+ "check": [
+  "gch-solubility-factors-1",
+  "gch-solubility-factors-2",
+  "gch-solubility-factors-4",
+  "gch-solubility-factors-5",
+  "gch-solubility-factors-8",
+  "gch-solubility-factors-9",
+  "gch-solubility-factors-11",
+  "gch-solubility-factors-14"
+ ],
+ "summary": "Every solute has a limit that depends on temperature. Most solids dissolve better in hot water, so cooling brings out crystals. Gases do the opposite, and their limit also grows in proportion to their partial pressure."
+}
