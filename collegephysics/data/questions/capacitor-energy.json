@@ -1,0 +1,646 @@
+{
+ "stimuli": {
+  "capacitor-energy-s1": {
+   "kind": "quantitative",
+   "title": "A defibrillator",
+   "text": "A defibrillator charges a 150 μF capacitor and then sends its charge through the chest.",
+   "invented": true,
+   "table": {
+    "caption": "A defibrillator (invented data for practice)",
+    "cols": [
+     "Voltage (V)",
+     "Energy stored (J)"
+    ],
+    "rows": [
+     [
+      "1000",
+      "75"
+     ],
+     [
+      "1500",
+      "169"
+     ]
+    ]
+   }
+  },
+  "capacitor-energy-s2": {
+   "kind": "visual",
+   "title": "Three capacitors and a battery",
+   "text": "All three capacitors start with no charge. Then the 12 V battery is connected.",
+   "invented": true,
+   "figure": "capacitor-energy-network"
+  }
+ },
+ "items": [
+  {
+   "id": "cph-capacitor-energy-1",
+   "unit": "electric-potential",
+   "topic": "capacitor-energy",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Two capacitors are joined in parallel to a battery. What do they have in common?",
+   "options": [
+    "The voltage across them",
+    "The charge on them",
+    "The energy stored in them",
+    "The electric field between their plates"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Parallel means the same two end points, and so the same voltage.",
+    "options": [
+     "Right: both are connected to the same two points.",
+     "The larger one takes more charge at the same voltage.",
+     "Energy is ½<i>CV</i><sup>2</sup>, so the larger one stores more.",
+     "That depends on the gap of each one as well."
+    ]
+   }
+  },
+  {
+   "id": "cph-capacitor-energy-2",
+   "unit": "electric-potential",
+   "topic": "capacitor-energy",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much energy does it store at 2000 V?",
+   "stimulus": "capacitor-energy-s1",
+   "why": {
+    "correct": "$U = \\frac{1}{2}CV^2 = \\frac{1}{2}(150 \\times 10^{-6}\\ \\text{F})(2000\\ \\text{V})^2 = 300$ J. Twice the voltage of the first row, four times the energy."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.5,
+      0.00015,
+      {
+       "fn": "pow",
+       "args": [
+        2000,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "J",
+    "units": [
+     "joules"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 150,
+      "why": "Energy goes with the square of the voltage. Doubling it gives 4 times the energy."
+     },
+     {
+      "value": 600,
+      "why": "The equation has a factor of ½."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-capacitor-energy-3",
+   "unit": "electric-potential",
+   "topic": "capacitor-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What voltage is needed to store 200 J?",
+   "stimulus": "capacitor-energy-s1",
+   "why": {
+    "correct": "$V = \\sqrt{\\frac{2U}{C}} = \\sqrt{\\frac{2(200\\ \\text{J})}{150 \\times 10^{-6}\\ \\text{F}}} = 1630$ V."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        400,
+        0.00015
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "V",
+    "units": [
+     "volts"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          200,
+          0.00015
+         ]
+        }
+       ]
+      },
+      "why": "From <i>U</i> = ½<i>CV</i><sup>2</sup>, <i>V</i><sup>2</sup> = 2<i>U</i>/<i>C</i>. The 2 is missing."
+     },
+     {
+      "value": 2667,
+      "why": "Energy is not in proportion to the voltage. Use the square."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-capacitor-energy-4",
+   "unit": "electric-potential",
+   "topic": "capacitor-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "All of the 200 J is delivered in 5.0 ms. What is the average power, in kW?",
+   "stimulus": "capacitor-energy-s1",
+   "why": {
+    "correct": "$P = \\frac{U}{t} = \\frac{200\\ \\text{J}}{5.0 \\times 10^{-3}\\ \\text{s}} = 4.0 \\times 10^4$ W, or 40 kW. A battery could not supply that. The capacitor collects energy slowly and gives it back quickly."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      200,
+      5
+     ]
+    },
+    "prob": false,
+    "unit": "kW",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "Power is energy <i>divided</i> by time."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-capacitor-energy-5",
+   "unit": "electric-potential",
+   "topic": "capacitor-energy",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A new design uses half the voltage and must store the same energy. What capacitance does it need?",
+   "stimulus": "capacitor-energy-s1",
+   "options": [
+    "300 μF",
+    "150 μF",
+    "600 μF",
+    "37.5 μF"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Keep <i>CV</i><sup>2</sup> the same: 4 × ¼ = 1.",
+    "options": [
+     "That makes up for half the voltage only once. The voltage is squared.",
+     "With the same capacitance and half the voltage, a quarter of the energy is stored.",
+     "Right: (½)<sup>2</sup> = ¼, so the capacitance must be 4 times as large.",
+     "A smaller capacitance would store even less."
+    ]
+   }
+  },
+  {
+   "id": "cph-capacitor-energy-6",
+   "unit": "electric-potential",
+   "topic": "capacitor-energy",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the equivalent capacitance of the three, in μF?",
+   "stimulus": "capacitor-energy-s2",
+   "why": {
+    "correct": "$C_2$ and $C_3$ are in parallel: $2.0 + 1.0 = 3.0$ μF. That is in series with $C_1$: $\\frac{1}{C} = \\frac{1}{6.0} + \\frac{1}{3.0} = \\frac{1}{2.0}$, so $C = 2.0$ μF."
+   },
+   "numeric": {
+    "from": {
+     "fn": "parallel",
+     "args": [
+      6,
+      {
+       "fn": "add",
+       "args": [
+        2,
+        1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "μF",
+    "units": [
+     "uF"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "That adds all three. C<sub>1</sub> is in series, so its reciprocal is added."
+     },
+     {
+      "value": 0.5,
+      "why": "That is 1/<i>C</i>. Turn it over."
+     },
+     {
+      "from": {
+       "fn": "parallel",
+       "args": [
+        6,
+        2,
+        1
+       ]
+      },
+      "why": "Just C<sub>1</sub> is in series. C<sub>2</sub> and C<sub>3</sub> share the same two end points, so they add."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-capacitor-energy-7",
+   "unit": "electric-potential",
+   "topic": "capacitor-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the voltage across C<sub>1</sub>?",
+   "stimulus": "capacitor-energy-s2",
+   "why": {
+    "correct": "The battery moves $Q = CV = (2.0\\ \\mu\\text{F})(12\\ \\text{V}) = 24$ μC, and all of it is on $C_1$. $V_1 = \\frac{24\\ \\mu\\text{C}}{6.0\\ \\mu\\text{F}} = 4.0$ V."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        12
+       ]
+      },
+      6
+     ]
+    },
+    "prob": false,
+    "unit": "V",
+    "units": [
+     "volts"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "The battery’s 12 V is shared between C<sub>1</sub> and the parallel pair."
+     },
+     {
+      "value": 8,
+      "why": "That is the voltage across the parallel pair. In series, the larger capacitance gets the smaller voltage."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-capacitor-energy-8",
+   "unit": "electric-potential",
+   "topic": "capacitor-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the charge on C<sub>2</sub>, in μC?",
+   "stimulus": "capacitor-energy-s2",
+   "why": {
+    "correct": "The parallel pair has $12 - 4.0 = 8.0$ V. $Q_2 = (2.0\\ \\mu\\text{F})(8.0\\ \\text{V}) = 16$ μC. $C_3$ has 8.0 μC, and together they make the 24 μC on $C_1$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      8
+     ]
+    },
+    "prob": false,
+    "unit": "μC",
+    "units": [
+     "uC"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 24,
+      "why": "That is the charge on C<sub>1</sub>. It splits between the two in parallel."
+     },
+     {
+      "value": 12,
+      "why": "The charge splits in proportion to the capacitance, not equally."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-capacitor-energy-9",
+   "unit": "electric-potential",
+   "topic": "capacitor-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much energy do the three capacitors store together, in μJ?",
+   "stimulus": "capacitor-energy-s2",
+   "why": {
+    "correct": "Use the equivalent capacitance: $U = \\frac{1}{2}CV^2 = \\frac{1}{2}(2.0\\ \\mu\\text{F})(12\\ \\text{V})^2 = 144$ μJ."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.5,
+      2,
+      144
+     ]
+    },
+    "prob": false,
+    "unit": "μJ",
+    "units": [
+     "uJ"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 288,
+      "why": "The equation has a factor of ½."
+     },
+     {
+      "value": 12,
+      "why": "Square the voltage."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-capacitor-energy-10",
+   "unit": "electric-potential",
+   "topic": "capacitor-energy",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "C<sub>3</sub> is taken out, leaving a gap in its branch. What happens to the voltages across C<sub>1</sub> and C<sub>2</sub> if the experiment is repeated from the start?",
+   "stimulus": "capacitor-energy-s2",
+   "options": [
+    "C<sub>1</sub> gets more and C<sub>2</sub> gets less",
+    "Both stay the same, since the battery is the same",
+    "C<sub>1</sub> gets less and C<sub>2</sub> gets more",
+    "C<sub>2</sub> gets the full 12 V"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In series the smaller capacitance takes the larger share of the voltage.",
+    "options": [
+     "The charge on C<sub>1</sub> falls from 24 to 18 μC, so its voltage falls.",
+     "The total is still 12 V. The way it is shared changes.",
+     "Right: now it is 6.0 μF in series with 2.0 μF, which gives 3.0 V and 9.0 V.",
+     "C<sub>1</sub> is still in series with it and takes a part."
+    ]
+   }
+  },
+  {
+   "id": "cph-capacitor-energy-11",
+   "unit": "electric-potential",
+   "topic": "capacitor-energy",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Capacitors of 4.0 μF, 6.0 μF and 12 μF are joined in series. Write the setup for the equivalent capacitance in μF. Then give the number.",
+   "why": {
+    "correct": "$\\frac{1}{C} = \\frac{1}{4.0} + \\frac{1}{6.0} + \\frac{1}{12} = 0.50$, so $C = 2.0$ μF. It is smaller than the smallest one."
+   },
+   "setup": {
+    "answer": "1 / (1/4.0 + 1/6.0 + 1/12)",
+    "mistakes": [
+     {
+      "expr": "1/4.0 + 1/6.0 + 1/12",
+      "why": "That is 1/<i>C</i>. Turn it over at the end."
+     },
+     {
+      "expr": "4.0 + 6.0 + 12",
+      "why": "That is the rule for a parallel group."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "parallel",
+      "args": [
+       4,
+       6,
+       12
+      ]
+     },
+     "prob": false,
+     "unit": "μF",
+     "rel": 0.02
+    },
+    "units": [
+     "uF"
+    ]
+   }
+  },
+  {
+   "id": "cph-capacitor-energy-12",
+   "unit": "electric-potential",
+   "topic": "capacitor-energy",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A 4.0 μF capacitor is charged to 50 V and removed from the battery. It is then joined, plus to plus, to an uncharged 1.0 μF capacitor. What voltage do they end up with?",
+   "why": {
+    "correct": "Charge is conserved: $Q = (4.0\\ \\mu\\text{F})(50\\ \\text{V}) = 200$ μC. They now share one voltage, so they act as $5.0$ μF: $V = \\frac{200\\ \\mu\\text{C}}{5.0\\ \\mu\\text{F}} = 40$ V."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      200,
+      5
+     ]
+    },
+    "prob": false,
+    "unit": "V",
+    "units": [
+     "volts"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "The battery is gone. Some charge moves to the second capacitor, so the voltage falls."
+     },
+     {
+      "value": 25,
+      "why": "The voltage would be halved if the two capacitors were equal."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-capacitor-energy-13",
+   "unit": "electric-potential",
+   "topic": "capacitor-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In that same experiment, how much stored energy is lost while the charge spreads out, in mJ? (4.0 μF at 50 V becomes 5.0 μF at 40 V.)",
+   "why": {
+    "correct": "Before: $\\frac{1}{2}(4.0 \\times 10^{-6})(50)^2 = 5.0$ mJ. After: $\\frac{1}{2}(5.0 \\times 10^{-6})(40)^2 = 4.0$ mJ. The missing 1.0 mJ warmed the wires or made a spark."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      5,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "mJ",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "Charge is conserved here. The stored energy is not: some of it becomes heat."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-capacitor-energy-14",
+   "unit": "electric-potential",
+   "topic": "capacitor-energy",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A charged capacitor is disconnected, and its plates are pulled to twice the distance. What happens to its stored energy, and why?",
+   "options": [
+    "It is halved, because the capacitance is halved",
+    "It doubles, because you do work to pull the plates apart",
+    "It stays the same, because no charge has moved between the plates",
+    "It becomes four times as large, because the voltage doubles"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Choose the form of the equation that contains the quantity that stays fixed.",
+    "options": [
+     "That would hold at a fixed voltage. Here the charge is fixed.",
+     "Right: with <i>Q</i> fixed, <i>U</i> = <i>Q</i><sup>2</sup>/(2<i>C</i>), and <i>C</i> is halved.",
+     "The voltage doubles, so the same charge has more energy.",
+     "½<i>CV</i><sup>2</sup>: the voltage squared gives 4, and the halved capacitance brings it to 2."
+    ]
+   }
+  },
+  {
+   "id": "cph-capacitor-energy-15",
+   "unit": "electric-potential",
+   "topic": "capacitor-energy",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "You have two equal capacitors and one battery. Joined in parallel, they store how many times as much energy as in series?",
+   "options": [
+    "4",
+    "2",
+    "1",
+    "16"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "<i>U</i> = ½<i>CV</i><sup>2</sup> with the same <i>V</i>: compare 2<i>C</i> with ½<i>C</i>.",
+    "options": [
+     "Right: 2<i>C</i> against <i>C</i>/2, at the same battery voltage.",
+     "The parallel pair has 2<i>C</i>, and the series pair has just half of <i>C</i>.",
+     "The battery is the same. The equivalent capacitance is not.",
+     "The voltage is the same in both cases, so nothing gets squared."
+    ]
+   }
+  },
+  {
+   "id": "cph-capacitor-energy-16",
+   "unit": "electric-potential",
+   "topic": "capacitor-energy",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You have several 100 μF capacitors that can each take 50 V, and you need to connect to 90 V safely. What works, and what capacitance do you get?",
+   "options": [
+    "Two in parallel, which gives 200 μF",
+    "Two in series, which gives 50 μF",
+    "Two in series, which gives 200 μF",
+    "One alone, which gives 100 μF"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Series shares the voltage. The price is a smaller capacitance.",
+    "options": [
+     "In parallel each one would get the full 90 V and could break down.",
+     "Right: each gets half of the 90 V, 45 V.",
+     "The voltages are safe, but reciprocals add in series, so it is 50 μF.",
+     "A single one would have 90 V across it, above its limit of 50 V."
+    ]
+   }
+  },
+  {
+   "id": "cph-capacitor-energy-17",
+   "unit": "electric-potential",
+   "topic": "capacitor-energy",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A 2 μF and a 6 μF capacitor are joined in series to a battery. Which statements are right? Select all that apply.",
+   "options": [
+    "They have the same charge",
+    "They have the same voltage",
+    "Their equivalent capacitance is 8 μF",
+    "The 6 μF capacitor stores more of the energy"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Series: same charge, and the voltages add.",
+    "options": [
+     "Right: the charge pushed off one plate lands on the next.",
+     "The 2 μF capacitor has 3 times the voltage.",
+     "That is the parallel rule. In series it is 1.5 μF.",
+     "With equal charge, <i>U</i> = <i>Q</i><sup>2</sup>/(2<i>C</i>), so the smaller one stores more."
+    ]
+   }
+  }
+ ]
+}
