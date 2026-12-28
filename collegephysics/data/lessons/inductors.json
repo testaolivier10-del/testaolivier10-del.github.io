@@ -1,0 +1,71 @@
+{
+ "topic": "inductors",
+ "hook": "Drive over a wire loop cut into the road, and the traffic light turns green. Walk through the frame at an airport with keys in your pocket, and it beeps. In both cases a coil has noticed that its own magnetic field got a little easier or harder to change.",
+ "prereq": [
+  {
+   "q": "The current in a coil grows. What does its own changing flux do in the same coil?",
+   "options": [
+    "It induces an emf that works against the growth",
+    "It induces an emf that helps the growth",
+    "Nothing, since a coil cannot act on itself"
+   ],
+   "correct": 0,
+   "why": "Lenz’s law holds for a coil’s own flux too.",
+   "review": "lenz-law"
+  },
+  {
+   "q": "A capacitor charges through a resistor with a time constant of 2 s. How full is it after 2 s?",
+   "options": [
+    "63%",
+    "100%",
+    "50%"
+   ],
+   "correct": 0,
+   "why": "The same curve is about to come back, for a current.",
+   "review": "rc-circuits"
+  }
+ ],
+ "figure": {
+  "figure": "inductors-graph",
+  "caption": "A current that rises like the charge on a capacitor."
+ },
+ "chain": [
+  {
+   "cause": "The current in a coil starts to rise",
+   "effect": "its own flux grows, and an emf works against the rise"
+  },
+  {
+   "cause": "The rise slows down",
+   "effect": "the emf shrinks, and more of the voltage is left for the resistor"
+  },
+  {
+   "cause": "The current levels off",
+   "effect": "the flux is steady, and the coil acts like a plain wire"
+  },
+  {
+   "cause": "The switch opens and the current drops fast",
+   "effect": "the emf is large and can throw a spark"
+  }
+ ],
+ "ideas": [
+  "Emf of a coil: $L\\frac{\\Delta I}{\\Delta t}$, against the change. Unit of <i>L</i>: henry (H).",
+  "Energy in its field: $\\frac{1}{2}LI^2$.",
+  "RL circuit: $I = \\frac{V}{R}(1 - e^{-t/\\tau})$ with $\\tau = \\frac{L}{R}$. A larger <i>R</i> makes it <i>faster</i>.",
+  "First moment: like a gap. Long after: like a wire."
+ ],
+ "misconception": {
+  "wrong": "An inductor blocks current the way a resistor does.",
+  "right": "It just slows <i>changes</i> of the current. A steady current passes through an ideal inductor with no voltage at all."
+ },
+ "check": [
+  "cph-inductors-2",
+  "cph-inductors-3",
+  "cph-inductors-4",
+  "cph-inductors-5",
+  "cph-inductors-10",
+  "cph-inductors-11",
+  "cph-inductors-14",
+  "cph-inductors-17"
+ ],
+ "summary": "A coil works against changes of its own current. The emf is L ΔI/Δt, and the energy in its magnetic field is ½LI². With a resistor, the current rises and falls along the same curve as in an RC circuit, with the time constant L/R. Cut the current off suddenly, and a very large voltage appears."
+}

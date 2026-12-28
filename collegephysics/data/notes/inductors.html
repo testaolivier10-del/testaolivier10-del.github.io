@@ -1,0 +1,61 @@
+<p>You cannot set a heavy cart in motion at once, and you cannot stop it at once. A coil does the same to a current. It takes time to get the current going. If you try to stop it suddenly, something gives: usually a spark jumps.</p>
+
+<h2>A coil acts on itself</h2>
+<p>A current in a coil makes a flux through that same coil. If the current changes, the flux changes, and an emf appears in the coil itself. By Lenz's law this emf works against the change. Its size is</p>
+<p>$$\text{emf} = L\frac{\Delta I}{\Delta t}$$</p>
+<p><i>L</i> is the <b>self-inductance</b>, or simply the inductance. Its unit is the <b>henry</b>: $1\ \text{H} = 1\ \text{V·s/A}$. A coil that is used for this effect is an <b>inductor</b>. In a circuit drawing it looks like a row of loops.</p>
+<p>For a long solenoid with <i>N</i> turns, length ℓ and cross section <i>A</i>,</p>
+<p>$$L = \frac{\mu_0N^2A}{\ell}$$</p>
+<p>The turns count twice. Twice as many make twice the field, and twice as many feel its change. An iron core raises <i>L</i> a great deal. That is how the loop in the road notices a car: the metal changes its inductance.</p>
+<div class="worked">
+<p><b>Worked problem: a spark from a small coil.</b> A coil of 0.080 H carries 3.0 A. A switch opens, and the current falls to zero in 0.50 ms. What is the average emf?</p>
+<p><b>1. Rate of change.</b> $\frac{\Delta I}{\Delta t} = \frac{3.0\ \text{A}}{5.0 \times 10^{-4}\ \text{s}} = 6000\ \text{A/s}$.</p>
+<p><b>2. Emf.</b> $(0.080\ \text{H})(6000\ \text{A/s}) = 480\ \text{V}$, even if the battery had just 12 V.</p>
+</div>
+
+<h2>Energy in the field</h2>
+<p>To raise the current you do work against the emf. This work is not lost. It is stored in the magnetic field:</p>
+<p>$$U = \frac{1}{2}LI^2$$</p>
+<p>Compare $\frac{1}{2}mv^2$ and $\frac{1}{2}CV^2$. The pattern is the same. When the current falls, the energy comes back out.</p>
+
+<h2>The RL circuit</h2>
+<figure id="fig-circuit" data-fig="inductors-circuit"><figcaption>An RL circuit just after the switch closes, and much later.</figcaption></figure>
+<p>Close the switch on a battery, a resistor and an inductor in series: an <b>RL circuit</b>. The loop rule says that the battery's voltage is shared: $V = IR + L\frac{\Delta I}{\Delta t}$.</p>
+<ul>
+<li><b>First moment:</b> the current is zero, so the coil has the full voltage and the current rises fastest.</li>
+<li><b>Later:</b> the resistor takes more and more, and the rise slows down.</li>
+<li><b>In the end:</b> the current is steady at $\frac{V}{R}$, and the coil has no voltage.</li>
+</ul>
+<p>The result is the curve you know from charging a capacitor:</p>
+<p>$$I = \frac{V}{R}(1 - e^{-t/\tau}) \quad \text{with} \quad \tau = \frac{L}{R}$$</p>
+<p>τ is the <b>inductive time constant</b>. After one τ the current has reached 63% of its final value. If the battery is then replaced by a wire, the current falls as $I_0e^{-t/\tau}$, to 37% after one τ.</p>
+<div class="worked">
+<p><b>Worked problem: how long until the valve opens?</b> The coil of a valve in a dialysis machine has 0.15 H and 30 Ω. It is switched on at 12 V. The valve opens when the current reaches 0.30 A. How long does that take?</p>
+<p><b>1. Final current.</b> $\frac{V}{R} = \frac{12\ \text{V}}{30\ \Omega} = 0.40\ \text{A}$.</p>
+<p><b>2. Time constant.</b> $\tau = \frac{0.15\ \text{H}}{30\ \Omega} = 5.0 \times 10^{-3}\ \text{s} = 5.0\ \text{ms}$.</p>
+<p><b>3. Fraction needed.</b> $\frac{0.30}{0.40} = 0.75$, so $e^{-t/\tau} = 0.25$.</p>
+<p><b>4. Solve.</b> $t = -\tau\ln(0.25) = (5.0\ \text{ms})(1.39) = 6.9\ \text{ms}$.</p>
+</div>
+
+<h2>Where you meet it</h2>
+<p>In a car with a gasoline engine, the current in a coil is cut off thousands of times a minute. Each cut makes tens of thousands of volts, enough for a spark in the cylinder. Many circuits have the opposite problem. A motor or a relay is switched off, and the emf of its coil could ruin the switch. So a small part is added that gives the current another path, where it can die down gently. In an MRI scanner the picture is made with extra coils that are switched on and off fast. The forces on them make the loud knocking that patients hear.</p>
+
+<h2>Coil against capacitor</h2>
+<table class="compare">
+<thead><tr><th></th><th>Capacitor</th><th>Inductor</th></tr></thead>
+<tbody>
+<tr><th>Cannot change at once</th><td>Its voltage</td><td>Its current</td></tr>
+<tr><th>First moment, empty</th><td>Like a wire</td><td>Like a gap</td></tr>
+<tr><th>After a long time</th><td>Like a gap</td><td>Like a wire</td></tr>
+<tr><th>Time constant</th><td><i>RC</i></td><td><i>L</i>/<i>R</i></td></tr>
+<tr><th>Energy</th><td>½<i>CV</i><sup>2</sup></td><td>½<i>LI</i><sup>2</sup></td></tr>
+</tbody>
+</table>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Writing τ = <i>LR</i>.</b> It is <i>L</i> divided by <i>R</i>.</li>
+<li><b>Large current, large emf.</b> The <i>rate of change</i> counts, not the current.</li>
+<li><b>Forgetting the square</b> in ½<i>LI</i><sup>2</sup> or in <i>N</i><sup>2</sup>.</li>
+<li><b>Mixing up the letter <i>L</i>.</b> Here it is inductance. It is not a length.</li>
+</ul>
