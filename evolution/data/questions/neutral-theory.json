@@ -1,0 +1,649 @@
+{
+ "stimuli": {
+  "neutral-theory-s1": {
+   "kind": "quantitative",
+   "title": "Four stretches of DNA",
+   "text": "Two species of clover were compared. All stretches have the same mutation rate. The broken copy is a pseudogene that lost its function before the species split.",
+   "invented": true,
+   "table": {
+    "caption": "Differences between the two species (invented data for practice)",
+    "cols": [
+     "Stretch",
+     "Sites that differ"
+    ],
+    "rows": [
+     [
+      "Sites where a change would alter an amino acid",
+      "0.6%"
+     ],
+     [
+      "Sites where no change alters an amino acid",
+      "5.0%"
+     ],
+     [
+      "Middle of an intron",
+      "5.2%"
+     ],
+     [
+      "Broken copy of the gene",
+      "5.2%"
+     ]
+    ]
+   }
+  },
+  "neutral-theory-s2": {
+   "kind": "quantitative",
+   "title": "Variation and population size",
+   "text": "At balance between mutation and drift, the neutral heterozygosity of a gene is expected to be $H = \\frac{4N_e \\mu}{4N_e \\mu + 1}$. Take a neutral mutation rate of $\\mu = 10^{-6}$ per gene copy and generation.",
+   "invented": true,
+   "table": {
+    "caption": "Expected neutral heterozygosity (invented data for practice)",
+    "cols": [
+     "Species",
+     "$N_e$",
+     "Expected $H$"
+    ],
+    "rows": [
+     [
+      "Cave shrimp",
+      "2,000",
+      "0.008"
+     ],
+     [
+      "Field cricket",
+      "100,000",
+      "?"
+     ],
+     [
+      "Sea copepod",
+      "20,000,000",
+      "0.99"
+     ]
+    ]
+   }
+  },
+  "neutral-theory-s3": {
+   "kind": "quantitative",
+   "title": "A slightly harmful mutation",
+   "text": "A mutation lowers fitness by $s = 0.00001$ in heterozygotes and twice that in homozygotes. The table gives its chance of fixation relative to that of a neutral mutation.",
+   "invented": true,
+   "table": {
+    "caption": "Fate of a slightly harmful mutation (invented data for practice)",
+    "cols": [
+     "Effective size",
+     "$4N_e s$",
+     "Chance relative to a neutral mutation"
+    ],
+    "rows": [
+     [
+      "5,000",
+      "0.2",
+      "0.90"
+     ],
+     [
+      "100,000",
+      "4",
+      "0.07"
+     ],
+     [
+      "1,000,000",
+      "40",
+      "practically 0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-neutral-theory-1",
+   "unit": "molecular-evolution",
+   "topic": "neutral-theory",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the neutral theory claim?",
+   "options": [
+    "Most of the mutations that arise in a population are neutral",
+    "Most sequence differences are neutral and due to drift",
+    "Traits such as wings and eyes have evolved by drift",
+    "Selection has no influence on the evolution of DNA"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Harmful mutations vanish, helpful ones are rare, and neutral ones make up most of what is left to see.",
+    "options": [
+     "It allows for very many harmful ones. They are removed and leave no trace.",
+     "Right: it is about the changes that remain, at the level of DNA and proteins.",
+     "It says nothing against selection on such traits.",
+     "It gives selection a large role: removing harmful mutations."
+    ]
+   }
+  },
+  {
+   "id": "evo-neutral-theory-2",
+   "unit": "molecular-evolution",
+   "topic": "neutral-theory",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the broken copy differ as much as the intron?",
+   "stimulus": "neutral-theory-s1",
+   "options": [
+    "Changes in it no longer do harm, so nothing slows it down",
+    "Broken genes have a higher rate of mutation than other DNA",
+    "Selection favors changes that keep the copy from working",
+    "Introns and broken genes have a shared origin in the genome"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "With no job to do, a sequence changes at the rate of mutation.",
+    "options": [
+     "Right: both stretches are close to free of constraint.",
+     "All stretches here have the same mutation rate.",
+     "Once broken, further changes make no difference to fitness.",
+     "No such link is needed for the same rate."
+    ]
+   }
+  },
+  {
+   "id": "evo-neutral-theory-3",
+   "unit": "molecular-evolution",
+   "topic": "neutral-theory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Take the intron as free of constraint. What share of mutations at the amino acid sites is neutral, if helpful ones are ignored?",
+   "stimulus": "neutral-theory-s1",
+   "why": {
+    "correct": "$\\frac{0.6}{5.2} = 0.115$. About 12% of the changes there are harmless enough to be fixed by drift."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.6,
+      5.2
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        5.2,
+        0.6
+       ]
+      },
+      "why": "Turn the fraction over. A share is below 1."
+     },
+     {
+      "value": 0.8846153846153846,
+      "why": "That is the share removed by selection."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-neutral-theory-4",
+   "unit": "molecular-evolution",
+   "topic": "neutral-theory",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A second gene has a job for which almost any protein of the right length will do. What do you expect for its amino acid sites?",
+   "stimulus": "neutral-theory-s1",
+   "options": [
+    "A value far below 0.6%",
+    "A value of 5% times 0.6%",
+    "A value between 0.6% and 5%, nearer to 5%",
+    "A value of 0%"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The less a sequence is bound by its job, the closer it comes to the neutral rate.",
+    "options": [
+     "That would be a gene with very strict demands.",
+     "The two figures are not chances to be multiplied.",
+     "Right: weak constraint lets most changes through.",
+     "That would mean that no change at all is tolerated."
+    ]
+   }
+  },
+  {
+   "id": "evo-neutral-theory-5",
+   "unit": "molecular-evolution",
+   "topic": "neutral-theory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What heterozygosity is expected for the field cricket?",
+   "stimulus": "neutral-theory-s2",
+   "why": {
+    "correct": "$4 N_e \\mu = 4 \\times 10^5 \\times 10^{-6} = 0.4$. $\\frac{0.4}{1.4} = 0.29$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "neutralHet",
+     "args": [
+      100000,
+      1e-06
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.4,
+      "why": "That is $4N_e\\mu$. Divide it by itself plus 1."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.1,
+        1.1
+       ]
+      },
+      "why": "The formula has a 4 in it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-neutral-theory-6",
+   "unit": "molecular-evolution",
+   "topic": "neutral-theory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A beetle with the same mutation rate has a neutral heterozygosity of 0.20 at balance. What is its effective size?",
+   "stimulus": "neutral-theory-s2",
+   "why": {
+    "correct": "$4N_e\\mu = \\frac{H}{1 - H} = \\frac{0.20}{0.80} = 0.25$. $N_e = \\frac{0.25}{4 \\times 10^{-6}} = 62{,}500$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        0.2,
+        0.8
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        1e-06
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 50000,
+      "why": "Use $\\frac{H}{1-H}$, not $H$ itself."
+     },
+     {
+      "value": 250000,
+      "why": "Divide by 4 as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-neutral-theory-7",
+   "unit": "molecular-evolution",
+   "topic": "neutral-theory",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Species with huge populations, such as sea copepods, show much less variation than this formula predicts. Which is a reasonable explanation?",
+   "stimulus": "neutral-theory-s2",
+   "options": [
+    "They have no neutral mutations, because they are so many",
+    "Their numbers were far lower at times in the past",
+    "Drift is stronger in large populations than in small ones",
+    "Heterozygosity is hard to measure in small animals"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This puzzle has been known since the 1970s, and it is not fully solved.",
+    "options": [
+     "The size of a population does not change what a mutation does.",
+     "Right: the effective size over long times follows the low points. Selection on linked genes may reduce variation too.",
+     "It is weaker.",
+     "DNA can be read from animals of any size."
+    ]
+   }
+  },
+  {
+   "id": "evo-neutral-theory-8",
+   "unit": "molecular-evolution",
+   "topic": "neutral-theory",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "In which population does this mutation behave almost as if it were neutral?",
+   "stimulus": "neutral-theory-s3",
+   "options": [
+    "In the one with 100,000",
+    "In the one with 1,000,000",
+    "In no population, since it is harmful",
+    "In the one with 5,000"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "\"Neutral\" is not a property of the mutation alone. It also depends on the population.",
+    "options": [
+     "Its chance is down to 7%.",
+     "Selection removes it with near certainty.",
+     "It is harmful in each. Whether selection can act on the harm depends on size.",
+     "Right: its chance is 90% of that of a neutral one, since $4N_e s$ is well below 1."
+    ]
+   }
+  },
+  {
+   "id": "evo-neutral-theory-9",
+   "unit": "molecular-evolution",
+   "topic": "neutral-theory",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Whales have small effective sizes and mice large ones. How should amino acid changes that are slightly harmful differ between them, according to the nearly neutral theory?",
+   "stimulus": "neutral-theory-s3",
+   "options": [
+    "More of them are fixed in mice",
+    "The same number is fixed in both",
+    "More of them are fixed in whales",
+    "Such changes are fixed in neither of the two"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Tomoko Ohta proposed this in 1973. Data from many mammals fit it well.",
+    "options": [
+     "Large populations sort out slightly harmful changes more reliably.",
+     "That holds for strictly neutral changes.",
+     "Right: drift overrides weak selection in small populations.",
+     "In small populations many slip through."
+    ]
+   }
+  },
+  {
+   "id": "evo-neutral-theory-10",
+   "unit": "molecular-evolution",
+   "topic": "neutral-theory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Relative to a neutral mutation, the chance is $\\frac{S}{e^S - 1}$ with $S = 4N_e s$. Find it for an effective size of 25,000.",
+   "stimulus": "neutral-theory-s3",
+   "why": {
+    "correct": "$S = 4 \\times 25000 \\times 0.00001 = 1$. $\\frac{1}{e^1 - 1} = \\frac{1}{1.718} = 0.58$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "exp",
+         "args": [
+          1
+         ]
+        },
+        1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "$S$ is 1. Put it into the formula."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        {
+         "fn": "exp",
+         "args": [
+          1
+         ]
+        }
+       ]
+      },
+      "why": "Subtract 1 in the bottom."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-neutral-theory-11",
+   "unit": "molecular-evolution",
+   "topic": "neutral-theory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A gene has 1,200 sites at which changes are neutral. The mutation rate is $2 \\times 10^{-9}$ per site and generation. How many substitutions do you expect at these sites in one line of descent over 5 million generations?",
+   "why": {
+    "correct": "$1200 \\times 2 \\times 10^{-9} \\times 5 \\times 10^6 = 12$. You do not need the size of the population."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1200,
+      2e-09,
+      5000000
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 24,
+      "why": "That would be the difference between two lines. The question is about one."
+     },
+     {
+      "value": 0.01,
+      "why": "That is the number per site. Multiply by 1,200 sites."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-neutral-theory-12",
+   "unit": "molecular-evolution",
+   "topic": "neutral-theory",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Alleles at a neutral gene differ within a species, and other differences are fixed between species. How does the neutral theory see the two?",
+   "options": [
+    "As two views of one process",
+    "As the results of drift and of selection, in this order",
+    "As the results of selection and of drift, in this order",
+    "As two processes with different rates of mutation"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Kimura and Ohta called variation a phase of evolution at the level of molecules. This link makes strong tests possible.",
+    "options": [
+     "Right: variation within a species is made of alleles on their way to loss or, rarely, to fixation.",
+     "Both come from mutation and drift in this theory.",
+     "Neither needs selection if the changes are neutral.",
+     "The mutation rate is the same."
+    ]
+   }
+  },
+  {
+   "id": "evo-neutral-theory-13",
+   "unit": "molecular-evolution",
+   "topic": "neutral-theory",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a population of 4,000 diploids, neutral mutations arise in a gene at $3 \\times 10^{-6}$ per copy and generation. How many new neutral mutations of this gene appear per generation in the whole population?",
+   "why": {
+    "correct": "$2N\\mu = 8000 \\times 3 \\times 10^{-6} = 0.024$. That is one in about 42 generations."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      8000,
+      3e-06
+     ]
+    },
+    "prob": false,
+    "tol": 0.0005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        4000,
+        3e-06
+       ]
+      },
+      "why": "Each individual carries two copies."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-neutral-theory-14",
+   "unit": "molecular-evolution",
+   "topic": "neutral-theory",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The population of the last question doubles. What happens to the rate at which neutral mutations become fixed in the long run?",
+   "options": [
+    "It doubles, since twice as many mutations arise",
+    "It halves, since drift is weaker in a larger population",
+    "It falls to zero, since selection takes over",
+    "It stays the same"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "$2N\\mu \\times \\frac{1}{2N} = \\mu$. The population size cancels.",
+    "options": [
+     "Each new copy now has a chance of just $\\frac{1}{4N}$ in terms of the old size.",
+     "More mutations arise, and this makes up for it.",
+     "Selection cannot act on neutral mutations.",
+     "Right: twice as many arise, but each has half the chance."
+    ]
+   }
+  },
+  {
+   "id": "evo-neutral-theory-15",
+   "unit": "molecular-evolution",
+   "topic": "neutral-theory",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Histone H4 of a cow and of a pea differ at 2 of 102 amino acids. What does this tell you?",
+   "options": [
+    "Cows and peas split from each other quite recently",
+    "Nearly all changes to this protein are harmful",
+    "The histone gene has almost no mutations",
+    "The protein has no important function in the cell"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Slow evolution is a sign of an important job, strictly defined.",
+    "options": [
+     "Their lines parted more than a billion years ago, as other genes show.",
+     "Right: it wraps DNA, and its shape has to fit exactly. Harmful changes were removed for over a billion years.",
+     "Its DNA has changed at sites that do not alter the protein.",
+     "Useless sequences change fast."
+    ]
+   }
+  },
+  {
+   "id": "evo-neutral-theory-16",
+   "unit": "molecular-evolution",
+   "topic": "neutral-theory",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which findings fit the neutral theory? Select all that apply.",
+   "options": [
+    "Parts of a protein that matter less change faster",
+    "Useless copies of genes evolve slowly",
+    "Population size sets the rate of neutral change",
+    "Each amino acid change has made a protein better"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Harm slows evolution at the level of sequences. Lack of a job speeds it up.",
+    "options": [
+     "Right: fewer changes there are harmful.",
+     "They evolve fast, close to the mutation rate.",
+     "The size cancels out of the rate.",
+     "The theory says that most made no difference."
+    ]
+   }
+  },
+  {
+   "id": "evo-neutral-theory-17",
+   "unit": "molecular-evolution",
+   "topic": "neutral-theory",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Many biologists use the neutral theory even for genes under selection. Why?",
+   "options": [
+    "It gives a null model that shows when something else is going on",
+    "It has proved that selection on DNA is too rare to be of interest",
+    "It predicts which genes are under selection in a species",
+    "It is needed to work out the mutation rate of helpful alleles"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Like Hardy-Weinberg, its value lies in the comparison.",
+    "options": [
+     "Right: it predicts rates and amounts of variation. A gene that departs from them deserves a closer look.",
+     "Selection on DNA is common enough. In some flies a large share of protein changes was helpful.",
+     "It predicts what happens without helpful mutations. The departures point to selection.",
+     "The theory leaves helpful mutations out."
+    ]
+   }
+  }
+ ]
+}

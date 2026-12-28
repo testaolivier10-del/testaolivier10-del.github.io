@@ -1,0 +1,71 @@
+{
+ "topic": "neutral-theory",
+ "hook": "In the 1960s biologists could at last compare proteins from many species. There were far more differences than anyone had expected, and they had piled up at a steady pace. Had selection really made all these choices, one amino acid at a time? Motoo Kimura had a bold idea: mostly, nobody chose.",
+ "prereq": [
+  {
+   "q": "What is the probability of fixation of a new neutral mutation in a diploid population?",
+   "options": [
+    "$\\frac{1}{2N}$",
+    "$2s$",
+    "$\\frac{1}{2}$"
+   ],
+   "correct": 0,
+   "why": "It is one of $2N$ copies, all equal.",
+   "review": "fixation-loss"
+  },
+  {
+   "q": "A synonymous mutation",
+   "options": [
+    "leaves the amino acid as it was",
+    "always stops the protein",
+    "changes the amino acid"
+   ],
+   "correct": 0,
+   "why": "Several codons stand for the same amino acid.",
+   "review": "mutation-types"
+  }
+ ],
+ "figure": {
+  "figure": "neutral-theory-cancel",
+  "caption": "Compare how many alleles arise and how many are fixed in each row."
+ },
+ "chain": [
+  {
+   "cause": "Neutral mutations arise",
+   "effect": "2Nμ of them per generation"
+  },
+  {
+   "cause": "Each is fixed with a chance of 1/(2N)",
+   "effect": "most are lost soon"
+  },
+  {
+   "cause": "Multiply the two",
+   "effect": "the substitution rate is μ, whatever the population size"
+  },
+  {
+   "cause": "Harmful mutations are removed",
+   "effect": "so a sequence with an exact job changes more slowly"
+  }
+ ],
+ "ideas": [
+  "Neutral substitution rate = neutral mutation rate. $N$ cancels.",
+  "Share of neutral mutations at a site: its rate divided by that of free DNA.",
+  "Standing variation does depend on size: $H = \\frac{4N_e\\mu}{4N_e\\mu + 1}$.",
+  "Slightly harmful mutations pass as neutral if $4N_e s$ is well below 1."
+ ],
+ "misconception": {
+  "wrong": "The neutral theory denies natural selection.",
+  "right": "It relies on selection to remove harmful mutations, and it leaves adaptation of bodies and behavior to selection. Its claim is about the bulk of sequence changes."
+ },
+ "check": [
+  "evo-neutral-theory-1",
+  "evo-neutral-theory-2",
+  "evo-neutral-theory-3",
+  "evo-neutral-theory-5",
+  "evo-neutral-theory-8",
+  "evo-neutral-theory-9",
+  "evo-neutral-theory-12",
+  "evo-neutral-theory-13"
+ ],
+ "summary": "Neutral mutations are fixed at the rate at which they arise, whatever the size of the population. Sequences with a strict job change slowly because most changes to them do harm. So the neutral theory predicts where change is fast and where it is slow. Its descendant, the nearly neutral theory, adds that small populations let slightly harmful changes through. Both serve as null models in the search for adaptation."
+}

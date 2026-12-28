@@ -1,0 +1,58 @@
+<p>Histone H4 is a small protein that DNA winds around. The version in a cow and the version in a pea differ at 2 of 102 amino acids, although their lines parted more than a billion years ago. Other proteins, such as the piece that is cut off when blood clots, differ a lot between cow and sheep. Broken genes change fastest of all. If each change were an improvement, useless DNA should change least. It is the other way round. Why?</p>
+
+<h2>Kimura's idea</h2>
+<p>In 1968 Motoo Kimura proposed the <b>neutral theory</b>. Sort new mutations into three groups:</p>
+<ul>
+<li><b>Harmful.</b> There are many. Selection removes them, so you hardly ever see them.</li>
+<li><b>Helpful.</b> There are few.</li>
+<li><b>Neutral.</b> They make no difference to fitness. Drift decides.</li>
+</ul>
+<p>What we see when we compare sequences is what is left. By this theory, most of it is neutral.</p>
+<figure id="fig-sim" data-fig="neutral-theory-comings"><figcaption>Simulated in a population of 25 (50 copies). Each line is a new neutral allele. Three of them replaced all others.</figcaption></figure>
+<p>The replacement of one allele by a new one is a substitution. The <b>substitution rate</b> is how often that happens.</p>
+
+<h2>A result without N</h2>
+<p>How fast do neutral substitutions build up? In each generation, $2N\mu$ new neutral mutations arise, where $\mu$ is the neutral mutation rate per copy. Each is fixed with a chance of $\frac{1}{2N}$. Multiply:</p>
+<p>$$k = 2N\mu \times \frac{1}{2N} = \mu$$</p>
+<figure id="fig-cancel" data-fig="neutral-theory-cancel"><figcaption>Large populations have more new alleles, and each has a smaller chance.</figcaption></figure><div class="worked">
+<p><b>Worked problem: two populations.</b> Neutral mutations arise at $2 \times 10^{-6}$ per gene copy and generation. How many are fixed per million generations in a population of 500, and in one of 50,000?</p>
+<p><b>1. Population of 500.</b> New per generation: $1000 \times 2 \times 10^{-6} = 0.002$. Chance each: $\frac{1}{1000}$. Fixed per generation: $2 \times 10^{-6}$.</p>
+<p><b>2. Population of 50,000.</b> New: $0.2$. Chance each: $\frac{1}{100000}$. Fixed: $2 \times 10^{-6}$.</p>
+<p><b>3. Per million generations.</b> 2 in both.</p>
+<p><b>4. Mind the difference.</b> The rate of change is the same. The amount of variation at any one time is not.</p>
+</div>
+
+<h2>Constraint slows a sequence down</h2>
+<p>If a share $f$ of all mutations at a site is neutral and the rest is harmful, the site changes at $f$ times the total mutation rate. The stricter the job, the smaller $f$. This is <b>functional constraint</b>. Histones have almost no freedom. A broken copy of a gene has all of it.</p>
+<div class="worked">
+<p><b>Worked problem: how free is a site?.</b> Between two ferns, 4.8% of sites differ in DNA without a function. In the first positions of the codons of a gene, 0.9% differ. What share of mutations there is neutral?</p>
+<p><b>1. Neutral standard.</b> Free DNA shows what mutation alone would do: 4.8%.</p>
+<p><b>2. Divide.</b> $\frac{0.9}{4.8} = 0.19$.</p>
+<p><b>3. Read it.</b> About 19% of changes are harmless. Selection removed the other 81%.</p>
+<p><b>4. Assumption.</b> Helpful changes are too rare to matter. If they were common, this estimate would be too high.</p>
+</div>
+
+<h2>How much variation at any time?</h2>
+<p>Mutation adds neutral alleles and drift removes them. The steady level, <b>mutation-drift balance</b>, does depend on size:</p>
+<p>$$H = \frac{4N_e\mu}{4N_e\mu + 1}$$</p>
+<p>Small populations should have little neutral variation and large ones a lot. The direction is right, but real differences between species are much smaller than the formula says. Past crashes and selection at linked genes are part of the answer. Biologists are still working on the rest.</p>
+
+<h2>Nearly neutral</h2>
+<p>Few mutations are exactly neutral. Tomoko Ohta pointed out in 1973 that many are slightly harmful. Whether selection can act on them depends on $4N_e s$. This <b>nearly neutral theory</b> makes a prediction: species with small populations, such as whales and apes, should fix more slightly harmful changes than mice or flies. Comparisons of proteins fit this.</p>
+
+<h2>What is settled and what is not</h2>
+<table class="compare">
+<thead><tr><th>Statement</th><th>Status</th></tr></thead>
+<tbody>
+<tr><th>Many mutations are neutral or nearly so, and drift fixes some of them</th><td>Settled</td></tr>
+<tr><th>Important sequences change slowly</th><td>Settled</td></tr>
+<tr><th>Neutral models are the starting point for tests of selection</th><td>Settled</td></tr>
+<tr><th>Most amino acid changes between species were neutral</th><td>Debated. In some fruit flies perhaps half were helpful, in people far fewer</td></tr>
+</tbody>
+</table><h2>Slips to watch for</h2>
+<ul>
+<li><b>Mixing up mutation and substitution.</b> A mutation is a new copy. A substitution has replaced all others.</li>
+<li><b>Saying that large populations evolve faster at neutral sites.</b> The rate is $\mu$ in all sizes.</li>
+<li><b>Taking a fast rate as a sign of adaptation.</b> First compare it with DNA that has no job.</li>
+<li><b>Reading "neutral" as "without function".</b> The gene has a function. This particular change makes no difference to it.</li>
+</ul>
