@@ -1,0 +1,628 @@
+{
+ "stimuli": {
+  "nerve-electricity-safety-s1": {
+   "kind": "visual",
+   "title": "One nerve pulse",
+   "text": "The curve comes from a standard model of a nerve cell, in which the resting potential is −65 mV. The membrane has a capacitance of 0.90 μF for each cm². <i>e</i> = 1.60 × 10<sup>−19</sup> C.",
+   "invented": true,
+   "figure": "nerve-electricity-safety-pulse"
+  },
+  "nerve-electricity-safety-s2": {
+   "kind": "quantitative",
+   "title": "How much current?",
+   "text": "A person touches a 120 V wire with one hand and a grounded pipe with the other. The table gives typical effects of a current from a wall outlet that passes through the body for about a second. Dry skin can give a total resistance of 100,000 Ω, and wet skin about 1000 Ω.",
+   "source": "Electrical Safety: Safety and Health for Electrical Trades (NIOSH student manual), values rounded",
+   "table": {
+    "caption": "How much current?",
+    "cols": [
+     "Current (mA)",
+     "Typical effect"
+    ],
+    "rows": [
+     [
+      "1",
+      "Faint tingle"
+     ],
+     [
+      "5",
+      "Slight shock; most people can let go"
+     ],
+     [
+      "6 to 30",
+      "Painful; muscles may lock, so the person cannot let go"
+     ],
+     [
+      "50 to 150",
+      "Extreme pain; breathing may stop; death is possible"
+     ],
+     [
+      "Above about 75",
+      "The heart may go into ventricular fibrillation"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-nerve-electricity-safety-1",
+   "unit": "electric-circuits",
+   "topic": "nerve-electricity-safety",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a resting potential of −70 mV mean?",
+   "options": [
+    "The outside of the cell is 70 mV below the inside",
+    "The inside of the cell is 70 mV below the outside",
+    "The inside holds 70 mC more negative charge",
+    "The cell has lost 70 mV of its energy"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Membrane voltage = inside minus outside.",
+    "options": [
+     "The sign tells about the inside, compared with the outside.",
+     "Right: the outside is taken as zero.",
+     "It is a voltage, not a charge. The extra charge is tiny.",
+     "A voltage is energy for each coulomb, not an amount of energy."
+    ]
+   }
+  },
+  {
+   "id": "cph-nerve-electricity-safety-2",
+   "unit": "electric-circuits",
+   "topic": "nerve-electricity-safety",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "By how many millivolts does the membrane voltage rise, from rest to the peak?",
+   "stimulus": "nerve-electricity-safety-s1",
+   "why": {
+    "correct": "$+40\\ \\text{mV} - (-65\\ \\text{mV}) = 105$ mV, about a tenth of a volt."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      40,
+      -65
+     ]
+    },
+    "prob": false,
+    "tol": 5,
+    "unit": "mV",
+    "mistakes": [
+     {
+      "value": -25,
+      "why": "Subtract the negative number: 40 − (−65)."
+     },
+     {
+      "value": 40,
+      "why": "That is the peak. Measure from the resting value, −65 mV."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-nerve-electricity-safety-3",
+   "unit": "electric-circuits",
+   "topic": "nerve-electricity-safety",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much charge must cross each cm² of membrane to make that change, in nC?",
+   "stimulus": "nerve-electricity-safety-s1",
+   "why": {
+    "correct": "$\\Delta Q = C\\Delta V = (0.90 \\times 10^{-6}\\ \\text{F})(0.105\\ \\text{V}) = 9.5 \\times 10^{-8}$ C, or 95 nC for each cm²."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      9e-07,
+      0.105,
+      1000000000.0
+     ]
+    },
+    "prob": false,
+    "rel": 0.05,
+    "unit": "nC",
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        9e-07,
+        0.04,
+        1000000000.0
+       ]
+      },
+      "why": "Use the full change in voltage, 105 mV, not the value at the peak."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-nerve-electricity-safety-4",
+   "unit": "electric-circuits",
+   "topic": "nerve-electricity-safety",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many ions of charge +<i>e</i> is that for each square micrometer? (1 cm² is 10<sup>8</sup> μm².)",
+   "stimulus": "nerve-electricity-safety-s1",
+   "why": {
+    "correct": "$\\frac{9.45 \\times 10^{-8}\\ \\text{C}}{10^8} = 9.45 \\times 10^{-16}$ C for each μm². $\\frac{9.45 \\times 10^{-16}}{1.60 \\times 10^{-19}} = 5.9 \\times 10^3$ ions. So few ions move that the concentrations in the cell hardly change."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          9e-07,
+          0.105
+         ]
+        },
+        100000000.0
+       ]
+      },
+      1.6e-19
+     ]
+    },
+    "prob": false,
+    "rel": 0.06,
+    "unit": "ions",
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            9e-07,
+            0.105
+           ]
+          },
+          10000.0
+         ]
+        },
+        1.6e-19
+       ]
+      },
+      "why": "1 cm is 10<sup>4</sup> μm, so 1 cm² is 10<sup>8</sup> μm²."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-nerve-electricity-safety-5",
+   "unit": "electric-circuits",
+   "topic": "nerve-electricity-safety",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "During the steep rise the channels for Na<sup>+</sup> are open. Why does Na<sup>+</sup> move inward at first?",
+   "stimulus": "nerve-electricity-safety-s1",
+   "options": [
+    "The inside is positive at rest, and it attracts Na<sup>+</sup>",
+    "A pump forces it in against its natural direction",
+    "The inside is negative, and there is less Na<sup>+</sup> inside",
+    "K<sup>+</sup> leaves first and makes room for it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Two pushes act on an ion: the field and the difference in concentration.",
+    "options": [
+     "At rest the inside is negative. A positive inside would repel Na<sup>+</sup>.",
+     "The pump moves Na<sup>+</sup> out, slowly. The rush in is downhill.",
+     "Right: both the electric force and the concentrations push it in.",
+     "No room is needed. K<sup>+</sup> flows out later, during the fall."
+    ]
+   }
+  },
+  {
+   "id": "cph-nerve-electricity-safety-6",
+   "unit": "electric-circuits",
+   "topic": "nerve-electricity-safety",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What current flows if the person’s skin is dry, in mA?",
+   "stimulus": "nerve-electricity-safety-s2",
+   "why": {
+    "correct": "$I = \\frac{120\\ \\text{V}}{1.0 \\times 10^5\\ \\Omega} = 1.2 \\times 10^{-3}$ A, or 1.2 mA: a tingle."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      {
+       "fn": "div",
+       "args": [
+        120,
+        100000.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mA",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 0.0012,
+      "why": "That is in amps. Multiply by 1000 for milliamps."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-nerve-electricity-safety-7",
+   "unit": "electric-circuits",
+   "topic": "nerve-electricity-safety",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "The same person has wet hands. What current flows, and what can it do?",
+   "stimulus": "nerve-electricity-safety-s2",
+   "options": [
+    "12 mA, which can lock the muscles of the hand",
+    "1.2 mA, which causes a tingle",
+    "0.12 mA, which is too weak to feel",
+    "120 mA, which can stop the heart"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The voltage is the same. A hundredth of the resistance lets a hundred times the current through.",
+    "options": [
+     "Divide 120 V by 1000 Ω, not by 10,000 Ω.",
+     "That is the value for dry skin.",
+     "0.12 is the current in amps. In milliamps it is 120.",
+     "Right: 120/1000 = 0.12 A, in the most dangerous range."
+    ]
+   }
+  },
+  {
+   "id": "cph-nerve-electricity-safety-8",
+   "unit": "electric-circuits",
+   "topic": "nerve-electricity-safety",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What total resistance keeps the current at or below 5.0 mA, in kΩ?",
+   "stimulus": "nerve-electricity-safety-s2",
+   "why": {
+    "correct": "$R = \\frac{V}{I} = \\frac{120\\ \\text{V}}{5.0 \\times 10^{-3}\\ \\text{A}} = 2.4 \\times 10^4$ Ω, or 24 kΩ. Rubber soles and dry gloves add far more than that, in series."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        120,
+        0.005
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "kΩ",
+    "units": [
+     "kohm",
+     "kohms",
+     "kilohm",
+     "kilohms"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 0.6,
+      "why": "Divide the voltage by the current."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-nerve-electricity-safety-9",
+   "unit": "electric-circuits",
+   "topic": "nerve-electricity-safety",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The circuit has a breaker that opens above 20 A. Does it protect this person?",
+   "stimulus": "nerve-electricity-safety-s2",
+   "options": [
+    "Yes: it opens as soon as a person is touched by the current",
+    "No: a breaker works for direct contact with metal, not for this",
+    "Yes: the current through a wet person is above 20 A",
+    "No: a deadly current is far below 20 A"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Breakers and fuses protect wires from fire. Other devices protect people.",
+    "options": [
+     "It cannot tell a person from a lamp. It just feels a large total current.",
+     "What matters is the size of the current, not how it started.",
+     "It is 0.12 A.",
+     "Right: 0.1 A can kill, and the breaker does not notice it."
+    ]
+   }
+  },
+  {
+   "id": "cph-nerve-electricity-safety-10",
+   "unit": "electric-circuits",
+   "topic": "nerve-electricity-safety",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A device sends 8.412 A out to a hair dryer and measures 8.405 A coming back. What is the leak, in mA, that a ground fault circuit interrupter would find?",
+   "why": {
+    "correct": "$8.412 - 8.405 = 0.007$ A, or 7 mA. That is above its limit of about 5 mA, so it opens the circuit, in as little as 1/40 of a second. The missing current is taking another way to the ground, perhaps through a person."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      {
+       "fn": "sub",
+       "args": [
+        8.412,
+        8.405
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.2,
+    "unit": "mA",
+    "mistakes": [
+     {
+      "value": 0.007,
+      "why": "That is in amps. Multiply by 1000."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-nerve-electricity-safety-11",
+   "unit": "electric-circuits",
+   "topic": "nerve-electricity-safety",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A current goes in at one hand, which has 1500 Ω of skin, through 500 Ω of body, and out through shoes of 8000 Ω, from 120 V. Write the setup for the current in milliamps. Then give the number.",
+   "why": {
+    "correct": "The parts are in series: $1500 + 500 + 8000 = 10{,}000$ Ω. $I = \\frac{120}{10{,}000} = 0.012$ A, or 12 mA. That is enough to lock the muscles of the hand."
+   },
+   "setup": {
+    "answer": "120 / (1500 + 500 + 8000) * 1000",
+    "mistakes": [
+     {
+      "expr": "120 / (1500 + 500) * 1000",
+      "why": "The shoes are in the path too. Add their 8000 Ω."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       1000,
+       {
+        "fn": "div",
+        "args": [
+         120,
+         10000
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "mA",
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "cph-nerve-electricity-safety-12",
+   "unit": "electric-circuits",
+   "topic": "nerve-electricity-safety",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A bird sits on a bare power line that carries 300 A at 7200 V. The wire has 1.0 × 10<sup>−4</sup> Ω for each meter, and the bird’s feet are 5.0 cm apart. What is the voltage between its feet, in mV?",
+   "why": {
+    "correct": "The piece of wire between the feet has $(1.0 \\times 10^{-4}\\ \\Omega/\\text{m})(0.050\\ \\text{m}) = 5.0 \\times 10^{-6}$ Ω. $V = IR = (300\\ \\text{A})(5.0 \\times 10^{-6}\\ \\Omega) = 1.5 \\times 10^{-3}$ V, or 1.5 mV. The bird is safe until it also touches a second wire or the ground."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      300,
+      0.0001,
+      0.05,
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "mV",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 7200000.0,
+      "why": "The 7200 V is between the wire and the ground. Both feet are on the same wire."
+     },
+     {
+      "value": 150,
+      "why": "Change 5.0 cm to 0.050 m."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-nerve-electricity-safety-13",
+   "unit": "electric-circuits",
+   "topic": "nerve-electricity-safety",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Myelin raises the resistance of a nerve fiber’s wall and lowers its capacitance. Why does that speed up signals?",
+   "options": [
+    "More charge is stored in the wall, so the pulse is stronger",
+    "The fluid inside the fiber becomes a better conductor",
+    "Electrons can travel in the myelin as they do in a metal",
+    "Less charge leaks out, and less is needed to change the voltage"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Think of a leaky garden hose: fewer leaks and stiffer walls get the pressure to the end sooner.",
+    "options": [
+     "A lower capacitance stores less charge for each volt.",
+     "Myelin is on the outside. The fluid inside is the same.",
+     "Myelin is an insulator, and the signal is carried by ions.",
+     "Right: more of the current goes on along the fiber."
+    ]
+   }
+  },
+  {
+   "id": "cph-nerve-electricity-safety-14",
+   "unit": "electric-circuits",
+   "topic": "nerve-electricity-safety",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Many tools have a third wire that joins the metal case to the ground. A loose hot wire touches the case. What does the third wire do?",
+   "options": [
+    "It stops the current from reaching the case",
+    "It gives the current an easy path, so the breaker opens",
+    "It stores the charge until the tool is switched off",
+    "It raises the resistance of the person who holds the tool"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Low resistance in parallel with a person: nearly all of the current takes the wire.",
+    "options": [
+     "The case is live for a moment. The large current then trips the breaker.",
+     "Right: a very low resistance means a very large current.",
+     "A wire is not a store. Charge flows through it.",
+     "It does not change the person. It offers a far better path beside them."
+    ]
+   }
+  },
+  {
+   "id": "cph-nerve-electricity-safety-15",
+   "unit": "electric-circuits",
+   "topic": "nerve-electricity-safety",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "To test a nerve in the arm, a clinic gives a small pulse at the wrist and then at the elbow, 0.24 m higher up. The muscle in the hand answers after 3.8 ms and after 8.0 ms. How fast does the nerve carry signals?",
+   "why": {
+    "correct": "The extra 0.24 m costs $8.0 - 3.8 = 4.2$ ms: $v = \\frac{0.24\\ \\text{m}}{4.2 \\times 10^{-3}\\ \\text{s}} = 57$ m/s. Taking the difference removes the delay in the muscle itself."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.24,
+      0.0042
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 30,
+      "why": "The 8.0 ms include the way from the wrist to the hand and the delay in the muscle. Use the difference, 4.2 ms."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-nerve-electricity-safety-16",
+   "unit": "electric-circuits",
+   "topic": "nerve-electricity-safety",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The same 80 mA can take one of these paths through a body for one second. Which is the most likely to be fatal?",
+   "options": [
+    "From one finger to the next on one hand",
+    "From the left foot to the right foot",
+    "From the knee to the foot of one leg",
+    "From the left hand to the right foot"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "What counts is the current through the heart. This is why some electricians keep one hand away from live parts.",
+    "options": [
+     "It burns, but it stays far from the heart.",
+     "Most of it passes through the legs and the hips.",
+     "It stays in the leg.",
+     "Right: it crosses the chest, and the heart with it."
+    ]
+   }
+  },
+  {
+   "id": "cph-nerve-electricity-safety-17",
+   "unit": "electric-circuits",
+   "topic": "nerve-electricity-safety",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Someone is stuck to a live wire. What is right to do? Select all that apply.",
+   "options": [
+    "Switch off the power at the plug or the breaker first",
+    "Pull the person away with your bare hands",
+    "Call for emergency help, and start CPR if there is no normal breathing once the power is off",
+    "Pour water on the wire to cool it"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Cut the power, then help.",
+    "options": [
+     "Right: that ends the danger for everyone.",
+     "You would become part of the circuit.",
+     "Right: a heart in fibrillation needs help within minutes.",
+     "Water lowers the resistance of skin and floors."
+    ]
+   }
+  }
+ ]
+}

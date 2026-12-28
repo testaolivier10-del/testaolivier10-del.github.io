@@ -1,0 +1,82 @@
+{
+ "topic": "nerve-electricity-safety",
+ "hook": "Your nerves run on a tenth of a volt. That is why a current from outside can take over your muscles, and why it can stop your heart. The circuits of this chapter explain both the signal and the danger.",
+ "prereq": [
+  {
+   "q": "A membrane has a high resistance and a capacitance. What sets how fast its voltage can change?",
+   "options": [
+    "The product <i>RC</i>",
+    "The sum <i>R</i> + <i>C</i>",
+    "The resistance alone"
+   ],
+   "correct": 0,
+   "why": "The time constant is <i>RC</i>.",
+   "review": "rc-circuits"
+  },
+  {
+   "q": "A 100 V source is joined to 2 kΩ and 3 kΩ in series. What is the current?",
+   "options": [
+    "20 mA",
+    "50 mA",
+    "500 mA"
+   ],
+   "correct": 0,
+   "why": "100/5000 = 0.020 A. Skin, body and shoes add up in series like this.",
+   "review": "series-parallel"
+  },
+  {
+   "q": "What makes the two sides of a cell membrane act as a capacitor?",
+   "options": [
+    "Two conducting liquids with a thin insulator between them",
+    "Two metal plates in the membrane",
+    "The motion of the lipids"
+   ],
+   "correct": 0,
+   "why": "Charge collects on both sides of the oily core.",
+   "review": "capacitors-dielectrics"
+  }
+ ],
+ "figure": {
+  "figure": "nerve-electricity-safety-ground",
+  "caption": "A path of low resistance beside the person takes almost all of the current."
+ },
+ "chain": [
+  {
+   "cause": "Pumps and channels keep ions apart",
+   "effect": "the inside of a cell rests at about −70 mV"
+  },
+  {
+   "cause": "Channels for Na<sup>+</sup> open",
+   "effect": "positive charge rushes in and the voltage shoots up: an action potential"
+  },
+  {
+   "cause": "The pulse shifts the voltage of the next piece of membrane",
+   "effect": "the signal travels along the fiber"
+  },
+  {
+   "cause": "A current from outside crosses the body",
+   "effect": "it sets off nerves, muscles and the heart in the same way"
+  }
+ ],
+ "ideas": [
+  "A nerve pulse is a change of about 0.1 V that lasts a millisecond or two.",
+  "Thick fibers and myelin make signals faster: less resistance along the core, less leak and less capacitance in the wall.",
+  "<b>Current is what harms</b>, and $I = \\frac{V}{R}$. Wet skin can lower <i>R</i> a hundred times.",
+  "A breaker protects wires. A GFCI protects people: it opens at a leak of about 5 mA."
+ ],
+ "misconception": {
+  "wrong": "It is the volts that kill, so 120 V is not very dangerous.",
+  "right": "The current through the body does the harm. With wet skin, 120 V can drive over 100 mA, enough to stop the heart from pumping."
+ },
+ "check": [
+  "cph-nerve-electricity-safety-1",
+  "cph-nerve-electricity-safety-2",
+  "cph-nerve-electricity-safety-3",
+  "cph-nerve-electricity-safety-6",
+  "cph-nerve-electricity-safety-7",
+  "cph-nerve-electricity-safety-9",
+  "cph-nerve-electricity-safety-13",
+  "cph-nerve-electricity-safety-14"
+ ],
+ "summary": "A nerve signal is a short change in the voltage across a membrane, made by ions that cross it, and it moves faster in thick or myelinated fibers. Currents from outside can take over nerves, muscles and the heart. The danger depends on the current, so on voltage and resistance together. Grounding, breakers and GFCIs each guard against a different fault."
+}
