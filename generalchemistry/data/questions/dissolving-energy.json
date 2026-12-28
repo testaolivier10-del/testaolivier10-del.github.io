@@ -1,0 +1,715 @@
+{
+ "stimuli": {
+  "dissolving-energy-s1": {
+   "kind": "visual",
+   "title": "Two solutes, three steps",
+   "text": "The diagram shows the enthalpy steps when one mole of solute X or solute Y dissolves in water. Red arrows go up and blue arrows go down.",
+   "invented": true,
+   "figure": "dissolving-energy-steps"
+  },
+  "dissolving-energy-s2": {
+   "kind": "quantitative",
+   "title": "Three salts in water",
+   "text": "For a salt, the first cost is the lattice energy. The table counts the other two steps together as the enthalpy of hydration of the ions.",
+   "source": "Rounded values from standard data tables. Lattice energies differ by several kJ/mol between tables.",
+   "table": {
+    "caption": "Energy steps for three salts at 25 °C",
+    "cols": [
+     "Salt",
+     "Lattice energy (kJ/mol)",
+     "Enthalpy of hydration of the ions (kJ/mol)",
+     "Enthalpy of solution (kJ/mol)"
+    ],
+    "rows": [
+     [
+      "LiCl",
+      "+853",
+      "?",
+      "−37.0"
+     ],
+     [
+      "NaCl",
+      "+787",
+      "−783",
+      "+4"
+     ],
+     [
+      "KBr",
+      "+671",
+      "−651",
+      "?"
+     ]
+    ]
+   }
+  },
+  "dissolving-energy-s3": {
+   "kind": "quantitative",
+   "title": "Moving a dye out of water",
+   "text": "A student has 50.0 mL of water with 60.0 mg of a yellow dye. She shakes it with 50.0 mL of hexane, a nonpolar liquid that floats on water, and lets the layers settle. Then she measures the dye in each layer.",
+   "invented": true,
+   "table": {
+    "caption": "Dye in each layer after one shake (invented data for practice)",
+    "cols": [
+     "Layer",
+     "Dye (mg)"
+    ],
+    "rows": [
+     [
+      "Hexane",
+      "57.0"
+     ],
+     [
+      "Water",
+      "3.0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-dissolving-energy-1",
+   "unit": "solutions-colligative",
+   "topic": "dissolving-energy",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which step of dissolving a salt in water gives out heat?",
+   "options": [
+    "Breaking the O–H bonds inside the water",
+    "Water molecules surrounding the separate ions",
+    "Pulling the ions of the solid apart",
+    "Pushing water molecules apart to make room"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Two steps cost energy and one pays it back.",
+    "options": [
+     "These bonds do not break when a salt dissolves.",
+     "Right: attractions form, and forming an attraction releases energy.",
+     "This step takes in energy, often a great deal.",
+     "Water molecules attract each other, so this step also takes in energy."
+    ]
+   }
+  },
+  {
+   "id": "gch-dissolving-energy-2",
+   "unit": "solutions-colligative",
+   "topic": "dissolving-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the enthalpy of solution of X, in kJ/mol?",
+   "stimulus": "dissolving-energy-s1",
+   "why": {
+    "correct": "$40 \\text{ kJ/mol} + 15 \\text{ kJ/mol} - 70 \\text{ kJ/mol} = -15 \\text{ kJ/mol}$. It ends 15 kJ below the start."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      40,
+      15,
+      -70
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 15,
+      "why": "The end is below the start, so the sign is negative."
+     },
+     {
+      "value": 125,
+      "why": "The last step goes down. Subtract its size."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-dissolving-energy-3",
+   "unit": "solutions-colligative",
+   "topic": "dissolving-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "0.250 mol of Y dissolves in 200.0 g of water in a foam cup, starting at 22.0 °C. What is the final temperature, in °C? Use 4.18 J/(g·°C) and count only the mass of the water.",
+   "stimulus": "dissolving-energy-s1",
+   "why": {
+    "correct": "Y takes in $60 + 15 - 50 = 25 \\text{ kJ/mol}$, so $0.250 \\text{ mol} \\times 25000 \\text{ J/mol} = 6250 \\text{ J}$ comes from the water. $\\frac{6250 \\text{ J}}{200.0 \\text{ g} \\times 4.18 \\text{ J/(g·°C)}} = 7.48 \\text{ °C}$. The water cools: $22.0 - 7.5 = 14.5 \\text{ °C}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      22,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.25,
+          25000
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          200,
+          4.18
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "tol": 0.4,
+    "units": [
+     "C",
+     "deg C"
+    ],
+    "mistakes": [
+     {
+      "value": 29.5,
+      "why": "Dissolving Y takes in heat, so the water cools."
+     },
+     {
+      "value": 7.5,
+      "why": "That is the size of the change. Subtract it from 22.0 °C."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-dissolving-energy-4",
+   "unit": "solutions-colligative",
+   "topic": "dissolving-energy",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A second solvent attracts X much less strongly than water does. Its own molecules hold together as tightly as water molecules do. How does the diagram for X change?",
+   "stimulus": "dissolving-energy-s1",
+   "options": [
+    "The three arrows get shorter, so the end level stays put",
+    "The down arrow gets shorter, so the end level rises",
+    "The first up arrow gets taller, so the end level rises",
+    "The second up arrow gets shorter, so the end level falls"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Each arrow belongs to one attraction: solute with solute, solvent with solvent, solute with solvent.",
+    "options": [
+     "The first two arrows do not change.",
+     "Right: the first two steps cost the same and less is paid back.",
+     "The first step is about the solute alone. The solvent does not matter there.",
+     "That step depends on how the solvent holds together, which is unchanged."
+    ]
+   }
+  },
+  {
+   "id": "gch-dissolving-energy-5",
+   "unit": "solutions-colligative",
+   "topic": "dissolving-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the enthalpy of hydration of the ions of LiCl, in kJ/mol?",
+   "stimulus": "dissolving-energy-s2",
+   "why": {
+    "correct": "The two steps add up to the enthalpy of solution: hydration = $-37.0 \\text{ kJ/mol} - 853 \\text{ kJ/mol} = -890 \\text{ kJ/mol}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      -37,
+      853
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "tol": 3,
+    "mistakes": [
+     {
+      "value": -816,
+      "why": "Subtract the lattice energy. Adding it back gives a sum that is not −37.0."
+     },
+     {
+      "value": 890,
+      "why": "Hydration always releases heat, so the sign is negative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-dissolving-energy-6",
+   "unit": "solutions-colligative",
+   "topic": "dissolving-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much heat, in kJ, is taken in when 25.0 g of KBr (119.0 g/mol) dissolves?",
+   "stimulus": "dissolving-energy-s2",
+   "why": {
+    "correct": "Enthalpy of solution: $671 - 651 = 20 \\text{ kJ/mol}$. Moles: $\\frac{25.0 \\text{ g}}{119.0 \\text{ g/mol}} = 0.210 \\text{ mol}$. Heat: $0.210 \\text{ mol} \\times 20 \\text{ kJ/mol} = 4.2 \\text{ kJ}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        25,
+        119
+       ]
+      },
+      20
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That is for one whole mole. You have 0.210 mol."
+     },
+     {
+      "value": 500,
+      "why": "Change grams to moles before you multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-dissolving-energy-7",
+   "unit": "solutions-colligative",
+   "topic": "dissolving-energy",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Dissolving NaCl takes in a little heat. Why does NaCl dissolve anyway?",
+   "stimulus": "dissolving-energy-s2",
+   "options": [
+    "Salts dissolve when their enthalpy of solution is above zero",
+    "The lattice energy drops to zero as soon as the salt gets wet",
+    "The ions spread out through the water, which favors mixing",
+    "The attraction of water for the ions is larger than the lattice energy"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A small energy cost can be outweighed by the spreading out of the particles. A large one cannot.",
+    "options": [
+     "LiCl dissolves very well with a negative value.",
+     "The ions still have to be pulled apart, and water pays for it.",
+     "Right: two things decide, the energy and the spreading out.",
+     "The numbers say the reverse: 783 is a little less than 787."
+    ]
+   }
+  },
+  {
+   "id": "gch-dissolving-energy-8",
+   "unit": "solutions-colligative",
+   "topic": "dissolving-energy",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "LiCl has a larger lattice energy than NaCl, yet LiCl warms the water. What does this tell you?",
+   "stimulus": "dissolving-energy-s2",
+   "options": [
+    "LiCl dissolves without having to pull its ions apart",
+    "Water molecules attract Na<sup>+</sup> more strongly than Li<sup>+</sup>",
+    "Hydration pays back even more for LiCl than its lattice costs",
+    "A larger lattice energy means that a salt gives out more heat"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The enthalpy of solution is a small difference between two large numbers. Compare both.",
+    "options": [
+     "Every salt that dissolves pays its lattice energy.",
+     "Then NaCl would be the one that warms the water.",
+     "Right: Li<sup>+</sup> is small, so water gets close and is held tightly.",
+     "A larger lattice energy costs more. It pushes the other way."
+    ]
+   }
+  },
+  {
+   "id": "gch-dissolving-energy-9",
+   "unit": "solutions-colligative",
+   "topic": "dissolving-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the dye moved into the hexane?",
+   "stimulus": "dissolving-energy-s3",
+   "why": {
+    "correct": "$\\frac{57.0 \\text{ mg}}{60.0 \\text{ mg}} \\times 100 = 95.0 \\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      57,
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "That is the part that stayed in the water."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-dissolving-energy-10",
+   "unit": "solutions-colligative",
+   "topic": "dissolving-energy",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the numbers say about the dye molecules?",
+   "stimulus": "dissolving-energy-s3",
+   "options": [
+    "They are mostly nonpolar",
+    "They are small and very polar",
+    "They react with hexane",
+    "They are ions with a large charge"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Like dissolves like: the dye goes where the attractions suit it.",
+    "options": [
+     "Right: they are far more at home in a nonpolar liquid.",
+     "Such molecules would stay in the water.",
+     "Nothing here shows a new substance. The dye was only shared out.",
+     "Ions stay in water. Hexane cannot hold them well."
+    ]
+   }
+  },
+  {
+   "id": "gch-dissolving-energy-11",
+   "unit": "solutions-colligative",
+   "topic": "dissolving-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "She removes the hexane and shakes the water with 50.0 mL of fresh hexane. The dye shares itself between the layers in the same ratio. How much dye, in mg, is left in the water?",
+   "stimulus": "dissolving-energy-s3",
+   "why": {
+    "correct": "Each shake leaves $\\frac{3.0}{60.0} = 0.050$ of the dye in the water. $3.0 \\text{ mg} \\times 0.050 = 0.15 \\text{ mg}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3,
+      {
+       "fn": "div",
+       "args": [
+        3,
+        60
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mg",
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "The ratio is the same each time, so a small part always stays."
+     },
+     {
+      "value": 2.85,
+      "why": "That is what moves into the fresh hexane."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-dissolving-energy-12",
+   "unit": "solutions-colligative",
+   "topic": "dissolving-energy",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which substances dissolve better in water than in hexane, C<sub>6</sub>H<sub>14</sub>? Select all that apply.",
+   "options": [
+    "Potassium iodide, KI",
+    "Candle wax, C<sub>25</sub>H<sub>52</sub>",
+    "Ethylene glycol, HOCH<sub>2</sub>CH<sub>2</sub>OH",
+    "Iodine, I<sub>2</sub>"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Look for ions, or for O–H and N–H groups on a small molecule.",
+    "options": [
+     "Right: ions are held well by polar water.",
+     "It is nonpolar, so it dissolves in hexane.",
+     "Right: its two OH groups form hydrogen bonds with water.",
+     "A nonpolar molecule dissolves much better in hexane."
+    ]
+   }
+  },
+  {
+   "id": "gch-dissolving-energy-13",
+   "unit": "solutions-colligative",
+   "topic": "dissolving-energy",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Hexane and water do not mix. What is the best reason?",
+   "options": [
+    "Hexane is less dense, so it has to float on top of the water",
+    "Hexane molecules are too large to fit between water molecules",
+    "Water molecules attract each other much more than they attract hexane",
+    "Hexane molecules and water molecules push each other apart"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Weak attraction is not repulsion. The water simply holds on to itself.",
+    "options": [
+     "Density decides which layer is on top. It does not decide whether they mix.",
+     "Sugar molecules are larger and dissolve very well.",
+     "Right: making room for hexane costs energy that is hardly paid back.",
+     "They attract each other, only weakly."
+    ]
+   }
+  },
+  {
+   "id": "gch-dissolving-energy-14",
+   "unit": "solutions-colligative",
+   "topic": "dissolving-energy",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cold pack holds 40.0 g of NH<sub>4</sub>NO<sub>3</sub> (80.04 g/mol), with an enthalpy of solution of +25.7 kJ/mol. Write the setup for the heat it takes in, in kJ. Then give the number.",
+   "why": {
+    "correct": "$\\frac{40.0 \\text{ g}}{80.04 \\text{ g/mol}} \\times 25.7 \\text{ kJ/mol} = 12.8 \\text{ kJ}$."
+   },
+   "setup": {
+    "answer": "40.0 g / (80.04 g/mol) * 25.7 kJ/mol",
+    "mistakes": [
+     {
+      "expr": "40.0 * 25.7",
+      "why": "The enthalpy is for one mole. Change grams to moles first."
+     },
+     {
+      "expr": "40.0 * 80.04 * 25.7",
+      "why": "Divide by the molar mass to get moles."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "moles",
+        "args": [
+         40,
+         "NH4NO3"
+        ]
+       },
+       25.69
+      ]
+     },
+     "prob": false,
+     "unit": "kJ",
+     "rel": 0.02
+    },
+    "tol": 0.005
+   }
+  },
+  {
+   "id": "gch-dissolving-energy-15",
+   "unit": "solutions-colligative",
+   "topic": "dissolving-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "That pack mixes 40.0 g of NH<sub>4</sub>NO<sub>3</sub> with 100.0 g of water at 24.0 °C. Take 4.18 J/(g·°C) for the 140.0 g of solution and assume that no heat comes in from outside. By how many °C does it cool?",
+   "why": {
+    "correct": "$\\frac{12840 \\text{ J}}{140.0 \\text{ g} \\times 4.18 \\text{ J/(g·°C)}} = 21.9 \\text{ °C}$. In use it ends warmer than 2 °C, because heat flows in from the hand and the air."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "moles",
+         "args": [
+          40,
+          "NH4NO3"
+         ]
+        },
+        25690
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        140,
+        4.18
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°C",
+    "tol": 0.5,
+    "units": [
+     "C",
+     "deg C"
+    ],
+    "mistakes": [
+     {
+      "value": 30.7,
+      "why": "The salt is part of the solution too. Use 140.0 g."
+     },
+     {
+      "value": 2.1,
+      "why": "That is the final temperature. The question asks for the change."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-dissolving-energy-16",
+   "unit": "solutions-colligative",
+   "topic": "dissolving-energy",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Compare MgCl<sub>2</sub> with NaCl.",
+   "why": {
+    "correct": "The pull on water grows with charge and shrinks with distance."
+   },
+   "specific": {
+    "frame": "Mg<sup>2+</sup> has a ___ charge than Na<sup>+</sup> and is ___. Its enthalpy of hydration is therefore ___ negative.",
+    "slots": {
+     "a": {
+      "label": "Charge",
+      "options": [
+       "larger",
+       "smaller"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "2+ is larger than 1+."
+      }
+     },
+     "b": {
+      "label": "Size",
+      "options": [
+       "smaller",
+       "larger"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It has one more proton pulling on the same number of electrons."
+      }
+     },
+     "c": {
+      "label": "Hydration",
+      "options": [
+       "more",
+       "less"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A small ion with a large charge holds water tightly, which releases more heat."
+      }
+     }
+    },
+    "model": "Mg<sup>2+</sup> has a larger charge than Na<sup>+</sup> and is smaller. Its enthalpy of hydration is therefore more negative."
+   }
+  },
+  {
+   "id": "gch-dissolving-energy-17",
+   "unit": "solutions-colligative",
+   "topic": "dissolving-energy",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "In a drawing of a dissolved Ca<sup>2+</sup> ion, how should the nearest water molecules face?",
+   "options": [
+    "With their H atoms toward the ion",
+    "With one O and one H toward the ion",
+    "In random directions around the ion",
+    "With their O atoms toward the ion"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Opposite charges face each other.",
+    "options": [
+     "The H atoms are partly positive, so they turn away from a cation.",
+     "O is attracted and H is repelled.",
+     "The charge of the ion turns them.",
+     "Right: O carries the partial negative charge."
+    ]
+   }
+  },
+  {
+   "id": "gch-dissolving-energy-18",
+   "unit": "solutions-colligative",
+   "topic": "dissolving-energy",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A drug has to travel in blood, which is mostly water. Its molecule is a long nonpolar chain. Which change would help it to dissolve? Select all that apply.",
+   "options": [
+    "Adding a group that carries a charge",
+    "Making the chain two carbon atoms longer",
+    "Replacing an OH group by a CH<sub>3</sub> group",
+    "Swapping hydrogen atoms for fluorine along the chain"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Add charge or O–H and N–H groups, or shorten the nonpolar part.",
+    "options": [
+     "Right: water holds ions well. Many drugs are sold as salts for this reason.",
+     "A longer nonpolar chain dissolves less in water.",
+     "That takes away a group that forms hydrogen bonds.",
+     "Chains with many C–F bonds are poor partners for water."
+    ]
+   }
+  }
+ ]
+}
