@@ -1,0 +1,781 @@
+{
+ "stimuli": {
+  "measuring-variation-s1": {
+   "kind": "quantitative",
+   "title": "Four sequences from one marsh",
+   "text": "The same 20 bases were read from four chromosomes of a marsh wren. All pairs of sequences are to be compared.",
+   "invented": true,
+   "table": {
+    "caption": "Aligned bases (bold: differs from sequence 1) (invented data for practice)",
+    "cols": [
+     "Sequence",
+     "Bases 1 to 20"
+    ],
+    "rows": [
+     [
+      "1",
+      "ATGCTAGGCATTACGGATCA"
+     ],
+     [
+      "2",
+      "ATGCTAGGCATTACGGATCA"
+     ],
+     [
+      "3",
+      "ATG<b>T</b>TAGGCATTACG<b>A</b>ATCA"
+     ],
+     [
+      "4",
+      "ATG<b>T</b>TAGGC<b>G</b>TTACG<b>A</b>ATCA"
+     ]
+    ]
+   }
+  },
+  "measuring-variation-s2": {
+   "kind": "quantitative",
+   "title": "Five genes in a lake fish",
+   "text": "Allele frequencies at five genes of a whitefish, from 90 fish.",
+   "invented": true,
+   "table": {
+    "caption": "Allele frequencies (invented data for practice)",
+    "cols": [
+     "Gene",
+     "Allele 1",
+     "Allele 2",
+     "Allele 3"
+    ],
+    "rows": [
+     [
+      "G1",
+      "0.50",
+      "0.30",
+      "0.20"
+     ],
+     [
+      "G2",
+      "0.90",
+      "0.10",
+      "0"
+     ],
+     [
+      "G3",
+      "1.00",
+      "0",
+      "0"
+     ],
+     [
+      "G4",
+      "0.60",
+      "0.40",
+      "0"
+     ],
+     [
+      "G5",
+      "0.97",
+      "0.03",
+      "0"
+     ]
+    ]
+   }
+  },
+  "measuring-variation-s3": {
+   "kind": "quantitative",
+   "title": "Great apes, genome by genome",
+   "text": "A 2013 study sequenced the genomes of 79 great apes. For each individual, it counted the sites where its two genome copies differ.",
+   "source": "Prado-Martinez and colleagues 2013, Nature",
+   "table": {
+    "caption": "Heterozygous sites per 1,000 bases",
+    "cols": [
+     "Group",
+     "Differences per 1,000 bases"
+    ],
+    "rows": [
+     [
+      "People from outside Africa",
+      "about 0.8"
+     ],
+     [
+      "Bonobos",
+      "about 0.8"
+     ],
+     [
+      "Western chimpanzees",
+      "about 0.8"
+     ],
+     [
+      "Central chimpanzees, western lowland gorillas, orangutans",
+      "1.6 to 2.4"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-measuring-variation-1",
+   "unit": "genetic-variation",
+   "topic": "measuring-variation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A gene in a population has a heterozygosity of 0.30. What does that say?",
+   "options": [
+    "30% of the genes in the population have two or more alleles",
+    "Two copies drawn at random differ with a chance of 0.30",
+    "The rarer allele has a frequency of 0.30 in this population",
+    "30% of the bases in the gene differ between two individuals"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It measures how evenly and into how many alleles the copies are split.",
+    "options": [
+     "That is the share of polymorphic genes, a different measure.",
+     "Right: it is 1 minus the chance that they match.",
+     "With two alleles at 0.3 and 0.7, heterozygosity would be 0.42.",
+     "That would be nucleotide diversity, and a very large one."
+    ]
+   }
+  },
+  {
+   "id": "evo-measuring-variation-2",
+   "unit": "genetic-variation",
+   "topic": "measuring-variation",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many segregating sites are there?",
+   "stimulus": "measuring-variation-s1",
+   "why": {
+    "correct": "Sites 4, 10 and 16 vary. That is 3, however many sequences carry the change."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      1,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "You counted the bold letters. Count each position once."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-measuring-variation-3",
+   "unit": "genetic-variation",
+   "topic": "measuring-variation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Four sequences make six pairs. What is the average number of differences per pair?",
+   "stimulus": "measuring-variation-s1",
+   "why": {
+    "correct": "Pairs: 1 with 2: 0. 1 with 3: 2. 1 with 4: 3. 2 with 3: 2. 2 with 4: 3. 3 with 4: 1. The sum is 11, and $\\frac{11}{6} = 1.83$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        0,
+        2,
+        3,
+        2,
+        3,
+        1
+       ]
+      },
+      6
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          2,
+          3,
+          2,
+          3,
+          1
+         ]
+        },
+        5
+       ]
+      },
+      "why": "You left out the pair with no differences. It counts too, so divide by 6."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-measuring-variation-4",
+   "unit": "genetic-variation",
+   "topic": "measuring-variation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the nucleotide diversity, π, of this stretch?",
+   "stimulus": "measuring-variation-s1",
+   "why": {
+    "correct": "Divide the average number of differences by the length: $\\frac{1.83}{20} = 0.092$ per site."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        11,
+        6
+       ]
+      },
+      20
+     ]
+    },
+    "prob": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3,
+        20
+       ]
+      },
+      "why": "That is the share of sites that vary. π uses the average difference between two sequences."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-measuring-variation-5",
+   "unit": "genetic-variation",
+   "topic": "measuring-variation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Six more sequences are read, and all six match sequence 1. What happens to the number of segregating sites and to π?",
+   "stimulus": "measuring-variation-s1",
+   "options": [
+    "Both go up, because the sample is larger than before",
+    "Both stay the same, because no new base was found",
+    "The number of sites stays the same, and π goes down",
+    "The number of sites goes down, and π stays the same"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Segregating sites count variants, common or rare. π gives more weight to variants at middling frequencies.",
+    "options": [
+     "No new variable site was found, so the count of sites stays at 3.",
+     "Most pairs now match, so the average difference changes.",
+     "Right: the rare variants still exist, but two random sequences now differ less often.",
+     "A site that varied in the sample still varies."
+    ]
+   }
+  },
+  {
+   "id": "evo-measuring-variation-6",
+   "unit": "genetic-variation",
+   "topic": "measuring-variation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the heterozygosity at G1?",
+   "stimulus": "measuring-variation-s2",
+   "why": {
+    "correct": "$1 - (0.50^2 + 0.30^2 + 0.20^2) = 1 - (0.25 + 0.09 + 0.04) = 0.62$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1,
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "pow",
+         "args": [
+          0.5,
+          2
+         ]
+        },
+        {
+         "fn": "pow",
+         "args": [
+          0.3,
+          2
+         ]
+        },
+        {
+         "fn": "pow",
+         "args": [
+          0.2,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "pow",
+         "args": [
+          0.5,
+          2
+         ]
+        },
+        {
+         "fn": "pow",
+         "args": [
+          0.3,
+          2
+         ]
+        },
+        {
+         "fn": "pow",
+         "args": [
+          0.2,
+          2
+         ]
+        }
+       ]
+      },
+      "why": "That is the chance that two copies are the same allele. Subtract it from 1."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2,
+        0.5,
+        0.3
+       ]
+      },
+      "why": "With three alleles there are three ways to differ. Use 1 minus the sum of squares."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-measuring-variation-7",
+   "unit": "genetic-variation",
+   "topic": "measuring-variation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "What is the average heterozygosity over the five genes?",
+   "stimulus": "measuring-variation-s2",
+   "why": {
+    "correct": "The values are 0.62, 0.18, 0, 0.48 and 0.058. The sum is 1.338, and $\\frac{1.338}{5} = 0.27$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        0.62,
+        0.18,
+        0,
+        0.48,
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          0.97,
+          0.03
+         ]
+        }
+       ]
+      },
+      5
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          0.62,
+          0.18,
+          0.48,
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            0.97,
+            0.03
+           ]
+          }
+         ]
+        },
+        4
+       ]
+      },
+      "why": "You left out G3. A gene with no variation counts as 0."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-measuring-variation-8",
+   "unit": "genetic-variation",
+   "topic": "measuring-variation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Call a gene polymorphic if its most common allele is below 0.95. What fraction of the five genes is polymorphic?",
+   "stimulus": "measuring-variation-s2",
+   "why": {
+    "correct": "G1, G2 and G4 qualify: $\\frac{3}{5} = 0.6$. G5 has a second allele, but its common allele is at 0.97."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3,
+      5
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        4,
+        5
+       ]
+      },
+      "why": "G5 has two alleles, but its common one is above the cutoff of 0.95."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-measuring-variation-9",
+   "unit": "genetic-variation",
+   "topic": "measuring-variation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Another team uses a cutoff of 0.99 on the same data and reports a higher share of polymorphic genes. Who is right?",
+   "stimulus": "measuring-variation-s2",
+   "options": [
+    "Both, since the share depends on the stated cutoff",
+    "The first team, since rare alleles are not real variation",
+    "The second team, since a looser cutoff is the correct one",
+    "Neither, since 90 fish are too few for this kind of count"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Heterozygosity avoids this problem, because a rare allele adds only a little to it.",
+    "options": [
+     "Right: at 0.99, G5 also counts, so the share is 4 of 5. Compare studies only if their cutoffs match.",
+     "Rare alleles are real. A cutoff leaves them out for convenience.",
+     "Neither value is the correct one. Both are in use.",
+     "The disagreement comes from the definition, not from the sample."
+    ]
+   }
+  },
+  {
+   "id": "evo-measuring-variation-10",
+   "unit": "genetic-variation",
+   "topic": "measuring-variation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "One copy of the genome has about 3 × 10<sup>9</sup> bases. At 0.8 per 1,000, at about how many sites do the two copies differ within one person?",
+   "stimulus": "measuring-variation-s3",
+   "why": {
+    "correct": "$3 \\times 10^9 \\times \\frac{0.8}{1000} = 2.4 \\times 10^6$, or 2.4 million sites."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3000000000.0,
+      0.0008
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        3000000000.0,
+        0.8
+       ]
+      },
+      "why": "The value is per 1,000 bases. Divide by 1,000 first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-measuring-variation-11",
+   "unit": "genetic-variation",
+   "topic": "measuring-variation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "There are about 8 billion people, and far fewer than a million orangutans. What does the table suggest?",
+   "stimulus": "measuring-variation-s3",
+   "options": [
+    "Orangutans mutate at a rate many thousands of times higher than people",
+    "People have more variation per genome because there are more of them",
+    "Orangutan numbers have been rising quickly in recent centuries",
+    "The number alive today is a poor guide to variation"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Variation builds up over hundreds of thousands of years. Human numbers exploded only recently.",
+    "options": [
+     "Nothing in the table measures mutation rates, and such a gap is not known.",
+     "The table shows less, not more.",
+     "They have fallen. The table does not show population size.",
+     "Right: variation reflects population sizes over a very long past."
+    ]
+   }
+  },
+  {
+   "id": "evo-measuring-variation-12",
+   "unit": "genetic-variation",
+   "topic": "measuring-variation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does a value of 0.8 per 1,000 bases mean for two people picked at random?",
+   "stimulus": "measuring-variation-s3",
+   "options": [
+    "They have the same alleles at 0.8% of their genes",
+    "Their DNA matches at over 99.9% of these sites",
+    "They differ at 0.8% of the bases they were compared at",
+    "They share an ancestor who lived 0.8 thousand years ago"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Two copies within one person and copies from two people differ by about the same amount when parents are unrelated.",
+    "options": [
+     "The value is per base, not per gene.",
+     "Right: 0.8 differences in 1,000 bases leaves 999.2 the same.",
+     "That is ten times too many: 0.8 per 1,000 is 0.08%.",
+     "The number is a share of sites, not a date."
+    ]
+   }
+  },
+  {
+   "id": "evo-measuring-variation-13",
+   "unit": "genetic-variation",
+   "topic": "measuring-variation",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "In 1966, Lewontin and Hubby found that about 30% of the protein genes they tested in a fruit fly were polymorphic, and that an average fly was heterozygous at about 12%. Why did this change the field?",
+   "options": [
+    "It showed far more variation than many had expected",
+    "It showed that flies have more genes than was believed",
+    "It showed that most new mutations help the fly",
+    "It showed that proteins do not vary between individuals"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The question then became why so much variation exists. That question is still being worked on.",
+    "options": [
+     "Right: one common view was that selection leaves one best allele at nearly each gene.",
+     "The study did not count genes.",
+     "Finding variants says nothing about whether they help.",
+     "It showed the opposite."
+    ]
+   }
+  },
+  {
+   "id": "evo-measuring-variation-14",
+   "unit": "genetic-variation",
+   "topic": "measuring-variation",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Population X has 9 alleles at a gene, one at 0.92 and the rest rare. Population Y has 2 alleles at 0.5 each. The samples are equally large. Which statements are right? Select all that apply.",
+   "options": [
+    "X has the higher allelic richness",
+    "X has the higher heterozygosity",
+    "Y has the higher heterozygosity",
+    "X and Y have equal amounts of variation by both measures"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Richness counts alleles. Heterozygosity weighs them by how common they are.",
+    "options": [
+     "Right: 9 alleles against 2.",
+     "In X, two random copies are usually both the common allele. In Y they differ half of the time.",
+     "Right: 0.5, against less than 0.16 in X.",
+     "The two measures rank them in opposite orders."
+    ]
+   }
+  },
+  {
+   "id": "evo-measuring-variation-15",
+   "unit": "genetic-variation",
+   "topic": "measuring-variation",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A survey finds 12 alleles in 400 snails from a lake and 7 alleles in 40 snails from a pond. What should be done before saying that the lake has more allelic richness? Select all that apply.",
+   "options": [
+    "Convert the counts into alleles per snail",
+    "Compare the lake at a sample size of 40 snails",
+    "Leave out the common alleles in both places",
+    "Test whether snails in the lake are larger"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "A larger net catches more rare alleles, even if the two populations are alike.",
+    "options": [
+     "Alleles do not grow in proportion to the number of snails.",
+     "Right: bigger samples find more rare alleles, so match the sizes, for example by drawing many random sets of 40.",
+     "Those are the most reliable part of the data.",
+     "Body size does not bear on the count."
+    ]
+   }
+  },
+  {
+   "id": "evo-measuring-variation-16",
+   "unit": "genetic-variation",
+   "topic": "measuring-variation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the highest heterozygosity that a gene with 4 alleles can have?",
+   "why": {
+    "correct": "It is highest when the alleles are equally common, at 0.25 each: $1 - 4 \\times 0.25^2 = 1 - 0.25 = 0.75$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1,
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        {
+         "fn": "pow",
+         "args": [
+          0.25,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.5,
+      "why": "That is the most for two alleles. With four, two random copies match less often."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        4,
+        {
+         "fn": "pow",
+         "args": [
+          0.25,
+          2
+         ]
+        }
+       ]
+      },
+      "why": "That is the chance that two copies match. Subtract it from 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-measuring-variation-17",
+   "unit": "genetic-variation",
+   "topic": "measuring-variation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A gel separates proteins by charge and size. A lab finds no variation at a gene with gels, then sequences the DNA and finds five variable sites. How can both results be right?",
+   "options": [
+    "The DNA mutated between the two experiments in the lab",
+    "Gels show more variation than DNA does, so the gel had errors",
+    "The variants do not change the charge or size of the protein",
+    "Sequencing counts alleles, and a gel counts individuals"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Every method sees some of the variation. DNA sequences come closest to seeing all of it.",
+    "options": [
+     "Five new changes at one gene in a short time is not believable.",
+     "It is the other way round: gels show less.",
+     "Right: synonymous changes, and swaps between similar amino acids, look the same on a gel.",
+     "Both methods can be used to find alleles."
+    ]
+   }
+  }
+ ]
+}

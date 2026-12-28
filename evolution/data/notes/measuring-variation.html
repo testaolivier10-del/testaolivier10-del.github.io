@@ -1,0 +1,56 @@
+<p>Two lakes hold the same species of whitefish. A manager can protect one of them, and wants to choose the one with more genetic variation. What exactly should be counted? The number of alleles? The share of fish that are heterozygous? The number of bases that differ? Each is a real measure, and they can disagree.</p>
+
+<h2>Gene by gene</h2>
+<p>A gene is <b>polymorphic</b> if the population has more than one allele of it. Almost every gene has some very rare variant if you look at enough individuals, so studies set a cutoff. A common one: call a gene polymorphic if its most common allele is below 0.95 (some use 0.99). The share of polymorphic genes is easy to grasp, but it changes with the cutoff.</p>
+<p><b>Heterozygosity</b>, $H$, avoids the cutoff. Draw two copies of the gene at random from the population. What is the chance that they are different alleles? The chance that both are allele 1 is $p_1^2$, that both are allele 2 is $p_2^2$, and so on. So:</p>
+<p>$$H = 1 - (p_1^2 + p_2^2 + p_3^2 + \dots)$$</p>
+<p>This is also called gene diversity. It is a statement about the population's alleles. The share of individuals that really are heterozygous can be different, and later topics put that difference to use.</p>
+<div class="worked">
+<p><b>Worked problem: average heterozygosity.</b> At four genes in a toad, the allele frequencies are: gene 1, 0.7 and 0.3; gene 2, 0.4, 0.4 and 0.2; gene 3, 1.0; gene 4, 0.95 and 0.05. Find the average heterozygosity.</p>
+<p><b>1. Gene 1:</b> $1 - (0.49 + 0.09) = 0.42$.</p>
+<p><b>2. Gene 2:</b> $1 - (0.16 + 0.16 + 0.04) = 0.64$.</p>
+<p><b>3. Gene 3:</b> $1 - 1 = 0$. <b>Gene 4:</b> $1 - (0.9025 + 0.0025) = 0.095$.</p>
+<p><b>4. Average over all four:</b> $\frac{0.42 + 0.64 + 0 + 0.095}{4} = 0.29$.</p>
+<p>Gene 3 stays in the average. Dropping the genes with no variation would make the toad look more variable than it is.</p>
+</div>
+<p>Allele numbers and frequencies both raise $H$. With $k$ equally common alleles it is $1 - \frac{1}{k}$: 0.5 for two, 0.8 for five. One allele at 0.92 with eight rare ones gives less than 0.16.</p>
+
+<h2>Base by base</h2>
+<p>With DNA sequences you can compare every site. Line up the copies. A <b>segregating site</b> is a column where they do not all have the same base. Counting such sites is quick, but the count grows as you add more sequences, because each new one may carry a rare variant.</p>
+<p><b>Nucleotide diversity</b>, written π, is steadier. It is the average share of sites that differ between two sequences drawn at random.</p>
+<figure id="fig-align" data-fig="measuring-variation-alignment"><figcaption>Five copies of a 16-base stretch (invented). The shaded columns are the segregating sites.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: π for the sequences in the figure.</b></p>
+<p><b>1. Count the pairs.</b> Five sequences make $\frac{5 \times 4}{2} = 10$ pairs.</p>
+<p><b>2. Add the differences site by site.</b> At a site where 2 copies have one base and 3 have the other, $2 \times 3 = 6$ pairs differ. Where 1 copy differs from the other 4, $1 \times 4 = 4$ pairs differ. The figure has one site of the first kind and two of the second: $6 + 4 + 4 = 14$.</p>
+<p><b>3. Average:</b> $\frac{14}{10} = 1.4$ differences per pair.</p>
+<p><b>4. Per site:</b> $\frac{1.4}{16} = 0.088$.</p>
+<p>The site by site shortcut gives the same answer as comparing the pairs one at a time, and it is much faster for large samples.</p>
+</div>
+<p>Real values are far smaller than in this made-up stretch. In people, two copies of the genome differ at roughly 1 base in 1,000.</p>
+
+<h2>Which measure for which question?</h2>
+<table class="compare">
+<thead><tr><th>Measure</th><th>What it counts</th><th>Watch out for</th></tr></thead>
+<tbody>
+<tr><th>Share of polymorphic genes</th><td>Genes with a second allele above a cutoff</td><td>Changes with the cutoff</td></tr>
+<tr><th>Allelic richness</th><td>Number of alleles</td><td>Grows with sample size</td></tr>
+<tr><th>Heterozygosity</th><td>Chance that two copies differ</td><td>Hardly notices rare alleles</td></tr>
+<tr><th>Segregating sites</th><td>Variable columns in an alignment</td><td>Grows with sample size</td></tr>
+<tr><th>Nucleotide diversity, π</th><td>Average difference per site</td><td>Differs between regions of a genome</td></tr>
+</tbody>
+</table>
+<p><b>Allelic richness</b> matters to a manager because a rare allele may be the one that is useful later. To compare two places, use the same number of individuals from each.</p>
+
+<h2>What surveys have found</h2>
+<p>In 1966, Richard Lewontin and John Hubby used gels to look at the proteins of 18 genes in the fruit fly <i>Drosophila pseudoobscura</i>. About 30% of the genes were polymorphic in an average population, and the average heterozygosity was about 0.12. Many biologists had expected most genes to have one best allele. Later DNA studies found even more variation, because gels miss changes that do not alter how a protein moves.</p>
+<p>Species differ a great deal. A 2013 study of 79 great ape genomes found about 0.8 heterozygous sites per 1,000 bases in people from outside Africa, bonobos and western chimpanzees, and two to three times as many in central chimpanzees, western lowland gorillas and orangutans. There are billions of people and few orangutans. So today's numbers do not predict variation. Population sizes far back in time matter more.</p>
+<p>Even so, why diversity differs so little between very large and fairly small species is not fully explained. Biologists still work on it.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Counting copies, not columns.</b> A segregating site is one position, no matter how many sequences carry the variant.</li>
+<li><b>Dropping zeros.</b> Genes and pairs with no differences belong in the averages.</li>
+<li><b>Using</b> $2pq$ <b>with three alleles.</b> Use 1 minus the sum of squares.</li>
+<li><b>Dividing π by the number of variable sites.</b> Divide by the full length of the sequence.</li>
+</ul>

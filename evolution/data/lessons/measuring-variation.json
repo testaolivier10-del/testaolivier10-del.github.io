@@ -1,0 +1,71 @@
+{
+ "topic": "measuring-variation",
+ "hook": "In 1966, two biologists ground up fruit flies, ran their proteins through a gel and found that about a third of the genes came in more than one version. Few had expected so much. To say \"so much\", they first needed a way to count variation.",
+ "prereq": [
+  {
+   "q": "Two copies of a gene are drawn from a population where one allele has frequency 1. What is the chance they differ?",
+   "options": [
+    "0",
+    "1",
+    "0.5"
+   ],
+   "correct": 0,
+   "why": "With a single allele, all copies match.",
+   "review": "mutation-types"
+  },
+  {
+   "q": "What adds brand new alleles to a population?",
+   "options": [
+    "Mutation",
+    "Independent assortment",
+    "Fertilization"
+   ],
+   "correct": 0,
+   "why": "The other two rearrange alleles that exist.",
+   "review": "recombination-sex-variation"
+  }
+ ],
+ "figure": {
+  "figure": "measuring-variation-alignment",
+  "caption": "Three sites vary. Most pairs of copies differ at one or two of them."
+ },
+ "chain": [
+  {
+   "cause": "Mutations create new alleles",
+   "effect": "more sites and genes become variable"
+  },
+  {
+   "cause": "Alleles are lost by selection or by chance",
+   "effect": "variation falls"
+  },
+  {
+   "cause": "Many alleles at similar frequencies",
+   "effect": "heterozygosity is high"
+  },
+  {
+   "cause": "One allele near 100%",
+   "effect": "heterozygosity is low, however many rare alleles exist"
+  }
+ ],
+ "ideas": [
+  "Heterozygosity: $H = 1 - \\sum p_i^2$. With two alleles it is $2p(1-p)$, at most 0.5.",
+  "Nucleotide diversity: average differences per pair, divided by the length.",
+  "Segregating sites: count the columns that vary.",
+  "Average over all the genes you studied, including those with no variation."
+ ],
+ "misconception": {
+  "wrong": "A species with billions of members has more genetic variation than a rare one.",
+  "right": "Variation reflects population size over a long past. Two human genomes differ less than two orangutan genomes do."
+ },
+ "check": [
+  "evo-measuring-variation-1",
+  "evo-measuring-variation-2",
+  "evo-measuring-variation-3",
+  "evo-measuring-variation-4",
+  "evo-measuring-variation-6",
+  "evo-measuring-variation-8",
+  "evo-measuring-variation-11",
+  "evo-measuring-variation-12"
+ ],
+ "summary": "Genetic variation can be measured gene by gene or base by base. Heterozygosity is the chance that two random copies differ. Nucleotide diversity is the same idea per base. The share of polymorphic genes and the number of alleles depend on cutoffs and sample size, so compare like with like."
+}
