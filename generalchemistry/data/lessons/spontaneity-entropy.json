@@ -1,0 +1,71 @@
+{
+ "topic": "spontaneity-entropy",
+ "hook": "Drop some food coloring into a glass of water and walk away. An hour later the color is everywhere. You could wait a lifetime and never see it gather back into a drop. Nothing about energy forbids it. So what does?",
+ "prereq": [
+  {
+   "q": "What does the first law of thermodynamics say?",
+   "options": [
+    "Energy is neither made nor lost",
+    "Heat flows from hot to cold",
+    "Every reaction gives off heat"
+   ],
+   "correct": 0,
+   "why": "It keeps the accounts. It does not say in which direction things go.",
+   "review": "energy-heat-work"
+  },
+  {
+   "q": "What does a high activation energy do to a reaction?",
+   "options": [
+    "It makes it slow",
+    "It makes it impossible",
+    "It makes it endothermic"
+   ],
+   "correct": 0,
+   "why": "Fewer collisions have enough energy.",
+   "review": "arrhenius-activation"
+  }
+ ],
+ "figure": {
+  "figure": "spontaneity-entropy-bulbs",
+  "caption": "The even split wins because there are more ways to get it."
+ },
+ "chain": [
+  {
+   "cause": "Particles move at random",
+   "effect": "every single arrangement is equally likely"
+  },
+  {
+   "cause": "Spread out states can be reached in more ways",
+   "effect": "they are what you nearly always see"
+  },
+  {
+   "cause": "More ways means more entropy",
+   "effect": "<i>S</i> = <i>k</i> ln <i>W</i>"
+  },
+  {
+   "cause": "A change runs by itself",
+   "effect": "the entropy of system and surroundings together has gone up"
+  }
+ ],
+ "ideas": [
+  "<b>Spontaneous</b> means able to go by itself. It does not mean fast, and it does not mean exothermic.",
+  "<b>Entropy</b> counts arrangements: <i>S</i> = <i>k</i> ln <i>W</i>.",
+  "<i>S</i> rises: solid to liquid to gas, more gas particles, more volume, higher temperature, most solids dissolving.",
+  "<b>Second law:</b> in a spontaneous process, Δ<i>S</i><sub>univ</sub> &gt; 0."
+ ],
+ "misconception": {
+  "wrong": "Entropy is mess, so the entropy of a system can never fall.",
+  "right": "Water freezes and crystals grow, and their entropy falls. The surroundings gain more than the system loses."
+ },
+ "check": [
+  "gch-spontaneity-entropy-1",
+  "gch-spontaneity-entropy-2",
+  "gch-spontaneity-entropy-4",
+  "gch-spontaneity-entropy-5",
+  "gch-spontaneity-entropy-6",
+  "gch-spontaneity-entropy-8",
+  "gch-spontaneity-entropy-11",
+  "gch-spontaneity-entropy-12"
+ ],
+ "summary": "Changes run toward states that can be reached in more ways. Entropy measures that number of ways. A system may lose entropy, as long as the surroundings gain more: the total for the universe goes up in every spontaneous change."
+}
