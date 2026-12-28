@@ -1,0 +1,684 @@
+{
+ "stimuli": {
+  "heritability-s1": {
+   "kind": "quantitative",
+   "title": "Beetle families",
+   "text": "Dung beetles were paired at random. For each pair, the horn length of the father and mother was averaged, and so was that of their grown offspring. All young were raised alike, each on a dung ball of the same size.",
+   "invented": true,
+   "table": {
+    "caption": "Horn length in five families (invented data for practice)",
+    "cols": [
+     "Family",
+     "Average of the parents (mm)",
+     "Average of the offspring (mm)"
+    ],
+    "rows": [
+     [
+      "1",
+      "18",
+      "19.0"
+     ],
+     [
+      "2",
+      "19",
+      "19.5"
+     ],
+     [
+      "3",
+      "20",
+      "19.9"
+     ],
+     [
+      "4",
+      "21",
+      "20.6"
+     ],
+     [
+      "5",
+      "22",
+      "21.0"
+     ]
+    ]
+   }
+  },
+  "heritability-s2": {
+   "kind": "quantitative",
+   "title": "Swapped wagtail nests",
+   "text": "In one half of a wagtail study, chicks grew up with their own parents. In the other half, eggs were swapped between nests just after laying. Adult wing length was measured, and slopes were fitted against the average of two parents.",
+   "invented": true,
+   "table": {
+    "caption": "Slopes for wing length (invented data for practice)",
+    "cols": [
+     "Comparison",
+     "Slope"
+    ],
+    "rows": [
+     [
+      "Chicks against own parents that also raised them",
+      "0.55"
+     ],
+     [
+      "Swapped chicks against their genetic parents",
+      "0.42"
+     ],
+     [
+      "Swapped chicks against their foster parents",
+      "0.13"
+     ]
+    ]
+   }
+  },
+  "heritability-s3": {
+   "kind": "quantitative",
+   "title": "Three traits of a deer",
+   "text": "Red deer on an island were followed for their whole lives, and their family tree is known. Additive and phenotypic variance were estimated for three traits of females.",
+   "invented": true,
+   "table": {
+    "caption": "Variance in three traits (invented data for practice)",
+    "cols": [
+     "Trait",
+     "Additive variance",
+     "Phenotypic variance"
+    ],
+    "rows": [
+     [
+      "Leg length (cm²)",
+      "1.9",
+      "3.8"
+     ],
+     [
+      "Body mass (kg²)",
+      "9.0",
+      "30.0"
+     ],
+     [
+      "Calves in a lifetime",
+      "0.4",
+      "8.0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-heritability-1",
+   "unit": "quantitative-traits",
+   "topic": "heritability",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a narrow-sense heritability of 0.40 for body mass in a population of hares mean?",
+   "options": [
+    "40% of the mass of each hare is due to its genes",
+    "40% of the hares inherit their body mass from their parents",
+    "40% of the genes of a hare have an influence on its mass",
+    "40% of the variance in mass is additive genetic variance"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "$h^2 = \\frac{V_A}{V_P}$. Both are variances within a population.",
+    "options": [
+     "It is a share of variance. It cannot be read as a share of one hare's mass.",
+     "Each hare gets genes from both parents. It is no count of hares.",
+     "It says nothing on the number of genes.",
+     "Right: it is a share of the differences among the hares of this population."
+    ]
+   }
+  },
+  {
+   "id": "evo-heritability-2",
+   "unit": "quantitative-traits",
+   "topic": "heritability",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "Find the slope of offspring on parents. Use $\\frac{\\sum (x - \\bar{x})(y - \\bar{y})}{\\sum (x - \\bar{x})^2}$. Both averages are 20.0.",
+   "stimulus": "heritability-s1",
+   "why": {
+    "correct": "Top: $(-2)(-1.0) + (-1)(-0.5) + 0 + (1)(0.6) + (2)(1.0) = 5.1$. Bottom: $4 + 1 + 0 + 1 + 4 = 10$. The slope is 0.51."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          1
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          1,
+          0.5
+         ]
+        },
+        0,
+        {
+         "fn": "mul",
+         "args": [
+          1,
+          0.6
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          1
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        4,
+        1,
+        0,
+        1,
+        4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 5.1,
+      "why": "Divide by the sum of the squares of the parent deviations, 10."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        10,
+        5.1
+       ]
+      },
+      "why": "Put the parent deviations squared in the bottom."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-heritability-3",
+   "unit": "quantitative-traits",
+   "topic": "heritability",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does this slope estimate?",
+   "stimulus": "heritability-s1",
+   "options": [
+    "Half of the narrow-sense heritability",
+    "The narrow-sense heritability of horn length",
+    "The share of beetles that resemble their parents",
+    "The chance that a son gets his father's horns"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A slope near 1 would mean that offspring match their parents' average, and 0 that they ignore it.",
+    "options": [
+     "That would be true for a plot against one parent.",
+     "Right: the average of both parents was used, and all young had the same conditions.",
+     "A slope is about differences in length, not about a count of beetles.",
+     "No single event is described. The slope is a trend over families."
+    ]
+   }
+  },
+  {
+   "id": "evo-heritability-4",
+   "unit": "quantitative-traits",
+   "topic": "heritability",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A sixth pair averages 23.0 mm. What average do you predict for their offspring, in mm? Use the slope 0.51.",
+   "stimulus": "heritability-s1",
+   "why": {
+    "correct": "The parents are 3.0 mm above the average. Their offspring should be $0.51 \\times 3.0 = 1.53$ mm above it: 21.5 mm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      20,
+      {
+       "fn": "mul",
+       "args": [
+        0.51,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "tol": 0.08,
+    "mistakes": [
+     {
+      "value": 23,
+      "why": "Offspring go just part of the way, a share given by the slope."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.51,
+        23
+       ]
+      },
+      "why": "Multiply the deviation from the average, 3.0, and not the full length."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-heritability-5",
+   "unit": "quantitative-traits",
+   "topic": "heritability",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why was it important that all dung balls had the same size?",
+   "stimulus": "heritability-s1",
+   "options": [
+    "Large parents might give their young more food",
+    "Beetles raised on equal food grow up to one and the same size",
+    "Equal food makes the environmental variance equal to zero",
+    "Small dung balls would raise the mutation rate in the larvae"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The slope measures resemblance. It is genetic only if the shared conditions are taken out.",
+    "options": [
+     "Right: shared conditions would make families alike and push up the slope.",
+     "They did not. Genetic differences remained.",
+     "Other conditions still vary, but not in step with the parents.",
+     "Food does not work that way, and new mutations are rare."
+    ]
+   }
+  },
+  {
+   "id": "evo-heritability-6",
+   "unit": "quantitative-traits",
+   "topic": "heritability",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which value is the best estimate of the narrow-sense heritability?",
+   "stimulus": "heritability-s2",
+   "options": [
+    "0.55",
+    "0.13",
+    "0.42",
+    "0.97"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Swapping the eggs breaks the link between genes and home.",
+    "options": [
+     "Genes and nest are mixed here.",
+     "Foster parents and chicks share a nest, not genes.",
+     "Right: these chicks share genes with those parents but not the nest.",
+     "A sum of the first two slopes counts the genes twice."
+    ]
+   }
+  },
+  {
+   "id": "evo-heritability-7",
+   "unit": "quantitative-traits",
+   "topic": "heritability",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the slope of 0.13 tell you?",
+   "stimulus": "heritability-s2",
+   "options": [
+    "Foster parents passed on some of their alleles",
+    "Nest conditions add a little to the likeness",
+    "Wing length has a broad-sense heritability of 0.13",
+    "Eggs were often put back into the nests they came from"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Together the two parts, 0.42 and 0.13, give the 0.55 seen in ordinary families.",
+    "options": [
+     "They passed on care and food, but no genes.",
+     "Right: long-winged pairs raise slightly longer-winged chicks even when the chicks are not theirs.",
+     "No genes are shared in this comparison.",
+     "Nothing suggests such an error, and it would not give a slope for swapped chicks."
+    ]
+   }
+  },
+  {
+   "id": "evo-heritability-8",
+   "unit": "quantitative-traits",
+   "topic": "heritability",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In house sparrows, sons have throat patches as large as their fathers'. When nestlings were swapped, sons came to resemble their foster fathers instead (Griffith and colleagues, 1999). What follows for that population?",
+   "stimulus": "heritability-s2",
+   "options": [
+    "The size of the patch has no genetic basis in any bird",
+    "The likeness came from genes that are switched on after hatching",
+    "Fathers choose foster sons with patches like their own",
+    "Conditions after hatching caused most of the likeness"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Family likeness is a question, not an answer. The swap gives the answer.",
+    "options": [
+     "The study says that genes did little for the differences in this population.",
+     "Then sons would still match their genetic fathers.",
+     "The researchers chose the nests, and nestlings have no patch yet.",
+     "Right: without the swap, it would have passed for a genetic effect."
+    ]
+   }
+  },
+  {
+   "id": "evo-heritability-9",
+   "unit": "quantitative-traits",
+   "topic": "heritability",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the narrow-sense heritability of body mass?",
+   "stimulus": "heritability-s3",
+   "why": {
+    "correct": "$\\frac{9.0}{30.0} = 0.30$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "narrowH",
+     "args": [
+      9,
+      30
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        9,
+        39
+       ]
+      },
+      "why": "The phenotypic variance, 30, already contains the additive part."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-heritability-10",
+   "unit": "quantitative-traits",
+   "topic": "heritability",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the narrow-sense heritability of the number of calves?",
+   "stimulus": "heritability-s3",
+   "why": {
+    "correct": "$\\frac{0.4}{8.0} = 0.05$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "narrowH",
+     "args": [
+      0.4,
+      8
+     ]
+    },
+    "prob": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "Turn the fraction over. Heritability cannot be above 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-heritability-11",
+   "unit": "quantitative-traits",
+   "topic": "heritability",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Traits close to fitness, such as the number of calves, often have a low heritability. Which reason fits?",
+   "stimulus": "heritability-s3",
+   "options": [
+    "Few genes affect them, so there is little to inherit",
+    "They are measured less exactly than legs are in the field",
+    "Luck, weather and other traits add to their variance",
+    "Selection acts less on the number of calves than on leg length"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A small share is not the same as a small amount. Look at $V_A$ and $V_P$ separately.",
+    "options": [
+     "They are affected by nearly all genes that influence growth, health or behavior.",
+     "Calves can be counted quite exactly.",
+     "Right: a large $V_P$ makes the share small. Selection may also have used up some of $V_A$.",
+     "They are the traits that selection acts on most directly."
+    ]
+   }
+  },
+  {
+   "id": "evo-heritability-12",
+   "unit": "quantitative-traits",
+   "topic": "heritability",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In an oyster, shell width has $V_A = 6$, $V_D = 2$ and $V_E = 12$ (mm²), where $V_D$ comes from dominance. Type the setup for the narrow-sense heritability.",
+   "why": {
+    "correct": "$h^2 = \\frac{V_A}{V_P} = \\frac{6}{6 + 2 + 12} = 0.30$. The broad-sense value is $\\frac{8}{20} = 0.40$."
+   },
+   "setup": {
+    "answer": "6/(6+2+12)",
+    "mistakes": [
+     {
+      "expr": "(6+2)/(6+2+12)",
+      "why": "That is the broad-sense heritability. Take the additive part alone."
+     },
+     {
+      "expr": "6/(2+12)",
+      "why": "Divide by the whole phenotypic variance, with the additive part in it."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       6,
+       20
+      ]
+     },
+     "prob": false,
+     "tol": 0.005
+    }
+   }
+  },
+  {
+   "id": "evo-heritability-13",
+   "unit": "quantitative-traits",
+   "topic": "heritability",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a clone of strawberry plants, all plants have one genotype. What is the heritability of fruit size within this clone?",
+   "options": [
+    "Zero",
+    "One, since the plants share their genes for fruit size",
+    "One half, since genes and conditions both matter for fruit",
+    "It is undefined, since the plants have no two parents"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Genes build the fruit, yet they explain none of the differences here.",
+    "options": [
+     "Right: there are no genetic differences, so all of the variance is environmental.",
+     "Same genes means no genetic variance, which is the top of the fraction.",
+     "Both matter for the size of a fruit. Within the clone just conditions make a difference.",
+     "The fraction $\\frac{V_G}{V_P}$ is defined and equals 0."
+    ]
+   }
+  },
+  {
+   "id": "evo-heritability-14",
+   "unit": "quantitative-traits",
+   "topic": "heritability",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A population of moths has $V_A = 4$ and $V_P = 10$ for wing length. It moves to a place with less even conditions, where $V_E$ is higher by 6. What is the narrow-sense heritability there?",
+   "why": {
+    "correct": "$V_P$ rises to $10 + 6 = 16$. $h^2 = \\frac{4}{16} = 0.25$, down from 0.40, with the same genes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      4,
+      16
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.4,
+      "why": "That is the old value. The bottom of the fraction has grown."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        10,
+        16
+       ]
+      },
+      "why": "The additive variance has not changed. It is still 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-heritability-15",
+   "unit": "quantitative-traits",
+   "topic": "heritability",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two groups of tadpoles come from the same pond and have the same gene pool. One is raised in warm water, one in cold. In each group, heritability of size is 0.60. The warm group is larger. How much of the difference between the groups is genetic?",
+   "options": [
+    "60% of it",
+    "40% of it",
+    "36% of it",
+    "None of it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Heritability within groups cannot explain a gap between groups. For that you need to compare them under the same conditions.",
+    "options": [
+     "That figure is about differences within each group.",
+     "This too takes a value from within groups and uses it between groups.",
+     "No combination of the two values answers the question.",
+     "Right: the groups have the same gene pool, so the water made the difference."
+    ]
+   }
+  },
+  {
+   "id": "evo-heritability-16",
+   "unit": "quantitative-traits",
+   "topic": "heritability",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Weight of offspring is plotted against the weight of the mother alone, and the slope is 0.18. There are no maternal effects. What is the narrow-sense heritability?",
+   "why": {
+    "correct": "A mother gives half of the genes, so the slope is $\\frac{1}{2}h^2$. $h^2 = 2 \\times 0.18 = 0.36$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      0.18
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.18,
+      "why": "With one parent the slope shows half of the heritability."
+     },
+     {
+      "value": 0.09,
+      "why": "Multiply by 2, do not divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-heritability-17",
+   "unit": "quantitative-traits",
+   "topic": "heritability",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which changes would lower the heritability of height in a population of thistles? Select all that apply.",
+   "options": [
+    "Growing them on more uneven soil",
+    "Fixing alleles at several of the height genes",
+    "Moving the plants to one even greenhouse bench",
+    "Measuring twice as many plants"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Heritability is a fraction. Ask what happens to the top and to the bottom.",
+    "options": [
+     "Right: $V_E$ rises, so the genetic share falls.",
+     "Right: genetic variance falls.",
+     "That lowers $V_E$, so the share rises.",
+     "A larger sample gives a more exact estimate, not a lower value."
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+<p>Male house sparrows have a black patch on the throat. Large patches run in families: fathers with large ones have sons with large ones. Genes? Simon Griffith and colleagues swapped nestlings between nests. The sons grew patches like those of the males that had raised them, and not like those of their genetic fathers (1999). In that population the likeness came mainly from conditions in the nest. A family likeness is where the question starts.</p>
+
+<h2>A share of the variance</h2>
+<p><b>Heritability</b> is the part of the phenotypic variance that is genetic. There are two versions:</p>
+<table class="compare">
+<thead><tr><th></th><th>Formula</th><th>Use</th></tr></thead>
+<tbody>
+<tr><th><b>Broad-sense heritability</b></th><td>$H^2 = \frac{V_G}{V_P}$</td><td>How much do genetic differences of all kinds matter?</td></tr>
+<tr><th><b>Narrow-sense heritability</b></th><td>$h^2 = \frac{V_A}{V_P}$</td><td>How closely do offspring follow their parents? How will a population respond to selection?</td></tr>
+</tbody>
+</table>
+<p>The narrow version is the one evolution needs. A parent hands on single alleles. It cannot hand on its pairs of alleles, so effects of dominance are broken up in every generation.</p>
+<div class="worked">
+<p><b>Worked problem: from variances.</b> Shell height in a whelk has $V_A = 0.9$, $V_D = 0.3$ and $V_E = 1.8$ (mm²). Find both heritabilities.</p>
+<p><b>1. Phenotypic variance.</b> $V_P = 0.9 + 0.3 + 1.8 = 3.0$.</p>
+<p><b>2. Broad sense.</b> $H^2 = \frac{0.9 + 0.3}{3.0} = 0.40$.</p>
+<p><b>3. Narrow sense.</b> $h^2 = \frac{0.9}{3.0} = 0.30$.</p>
+<p><b>4. Check.</b> The narrow value can never be above the broad one.</p>
+</div>
+
+<h2>Reading it from families</h2>
+<p>In wild animals nobody hands you $V_A$. But you can measure parents and offspring. Plot the average of the offspring against the average of the two parents. This is a <b>parent-offspring regression</b>, and the slope of the line estimates $h^2$.</p>
+<figure id="fig-slopes" data-fig="heritability-slopes"><figcaption>Invented data. Each dot is a family. The steeper the line, the more closely offspring follow their parents.</figcaption></figure><div class="worked">
+<p><b>Worked problem: a slope from three families.</b> In three families of a shrew, parents average 9, 10 and 11 g. Their offspring average 9.6, 10.1 and 10.3 g. Estimate $h^2$.</p>
+<p><b>1. Averages.</b> Parents 10.0. Offspring $\frac{9.6 + 10.1 + 10.3}{3} = 10.0$.</p>
+<p><b>2. Products of deviations.</b> $(-1)(-0.4) + (0)(0.1) + (1)(0.3) = 0.7$.</p>
+<p><b>3. Squares of the parent deviations.</b> $1 + 0 + 1 = 2$.</p>
+<p><b>4. Slope.</b> $\frac{0.7}{2} = 0.35$, so $h^2$ is about 0.35.</p>
+<p><b>5. Use it.</b> Parents 2 g above average should have offspring about 0.7 g above average.</p>
+</div>
+<p>If you know just one parent, the slope shows $\frac{1}{2}h^2$, because the other half of the genes comes from a parent you did not measure.</p>
+
+<h2>Genes or a shared home?</h2>
+<p>Relatives share more than genes. Good territories feed large parents and their large chicks. That raises the slope with no help from genes. In <b>cross-fostering</b>, young are moved to other parents, so genes and home come apart.</p>
+<figure id="fig-swap" data-fig="heritability-swap"><figcaption>After the swap, each pair raises young that carry the other pair's genes.</figcaption></figure>
+<p>James Smith and André Dhondt did this with song sparrows on a small Canadian island in 1980. There the outcome was the opposite of the patch in house sparrows. Swapped chicks grew bills like those of their genetic parents and did not match the foster parents. The same test, two traits, two answers.</p>
+<p>Plants and small animals can be raised side by side under the same conditions. That does the same job.</p>
+
+<h2>What heritability is not</h2>
+<ul>
+<li><b>Not about one individual.</b> It splits differences among many. For a single whelk, asking how many millimeters come from genes has no meaning.</li>
+<li><b>Not fixed.</b> In uneven conditions $V_E$ grows and heritability falls. If alleles are lost, it falls as well.</li>
+<li><b>Not a limit to change.</b> Height in people has a high heritability within many populations. Still, average height rose by many centimeters in a century as food and health improved. Everyone moved together.</li>
+<li><b>Not an explanation for a gap between groups.</b> Take tadpoles from one pond and raise half in warm and half in cold water. Within each tank, size may be highly heritable. The difference between the tanks is due to the water.</li>
+</ul>
+
+<h2>Traits near fitness</h2>
+<p>Legs, bills and body size often have heritabilities of 0.3 to 0.6 in wild animals. Lifetime number of offspring is often below 0.1. One reason is that selection uses up additive variance in traits that matter most. Another is that such traits collect influences from everything: weather, disease, mates and luck. That makes $V_P$ very large. A low share can go with a good deal of $V_A$.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using $V_G$ for $h^2$.</b> The narrow version has just $V_A$ on top.</li>
+<li><b>Forgetting to double the slope for one parent.</b> One parent gives half of the genes.</li>
+<li><b>Multiplying the full value by the slope.</b> Use the deviation from the population average.</li>
+<li><b>Saying "the trait is 60% genetic".</b> Say "60% of the variance in this population is genetic".</li>
+<li><b>Trusting likeness in families.</b> Ask what else relatives share.</li>
+</ul>
