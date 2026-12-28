@@ -1,0 +1,662 @@
+{
+ "stimuli": {
+  "quantum-numbers-orbitals-s1": {
+   "kind": "quantitative",
+   "title": "Four proposed electrons",
+   "text": "A student writes a set of quantum numbers for each of four electrons. Some of the sets are not possible.",
+   "invented": true,
+   "table": {
+    "caption": "Proposed quantum numbers (invented data for practice)",
+    "cols": [
+     "Electron",
+     "<i>n</i>",
+     "<i>ℓ</i>",
+     "<i>m</i><sub>ℓ</sub>",
+     "<i>m</i><sub>s</sub>"
+    ],
+    "rows": [
+     [
+      "1",
+      "3",
+      "2",
+      "−1",
+      "+½"
+     ],
+     [
+      "2",
+      "2",
+      "2",
+      "0",
+      "−½"
+     ],
+     [
+      "3",
+      "4",
+      "1",
+      "−2",
+      "+½"
+     ],
+     [
+      "4",
+      "3",
+      "0",
+      "0",
+      "−½"
+     ]
+    ]
+   }
+  },
+  "quantum-numbers-orbitals-s2": {
+   "kind": "visual",
+   "title": "Three s orbitals of hydrogen",
+   "text": "Each curve shows how likely the electron is to be found at each distance from the nucleus. One unit on the axis is 0.0529 nm. Each curve is scaled to the same height.",
+   "invented": true,
+   "figure": "quantum-numbers-orbitals-radial"
+  },
+  "quantum-numbers-orbitals-s3": {
+   "kind": "quantitative",
+   "title": "Counting places for electrons",
+   "text": "Each row describes one subshell or shell.",
+   "invented": true,
+   "table": {
+    "caption": "Two subshells and one shell (invented data for practice)",
+    "cols": [
+     "Label",
+     "<i>n</i>",
+     "<i>ℓ</i>"
+    ],
+    "rows": [
+     [
+      "Subshell P",
+      "4",
+      "2"
+     ],
+     [
+      "Subshell Q",
+      "5",
+      "1"
+     ],
+     [
+      "Shell R",
+      "4",
+      "any allowed value"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-quantum-numbers-orbitals-1",
+   "unit": "quantum-atom",
+   "topic": "quantum-numbers-orbitals",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "In which subshell is electron 1?",
+   "stimulus": "quantum-numbers-orbitals-s1",
+   "options": [
+    "3d",
+    "3p",
+    "2d",
+    "3f"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Write <i>n</i> as the number, then turn <i>ℓ</i> into a letter: 0 s, 1 p, 2 d, 3 f.",
+    "options": [
+     "Right: <i>n</i> = 3 gives the 3, and <i>ℓ</i> = 2 is the letter d.",
+     "A p subshell has <i>ℓ</i> = 1.",
+     "The number in front is <i>n</i>, which is 3.",
+     "An f subshell has <i>ℓ</i> = 3, which needs <i>n</i> of at least 4."
+    ]
+   }
+  },
+  {
+   "id": "gch-quantum-numbers-orbitals-2",
+   "unit": "quantum-atom",
+   "topic": "quantum-numbers-orbitals",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is wrong with electron 2?",
+   "stimulus": "quantum-numbers-orbitals-s1",
+   "options": [
+    "<i>m</i><sub>ℓ</sub> has to be larger than zero",
+    "<i>m</i><sub>s</sub> has to be a whole number",
+    "<i>n</i> has to be an odd number",
+    "<i>ℓ</i> must be smaller than <i>n</i>"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "There is no 2d subshell. This is why.",
+    "options": [
+     "<i>m</i><sub>ℓ</sub> can be 0. It runs from −<i>ℓ</i> to +<i>ℓ</i>.",
+     "<i>m</i><sub>s</sub> is always +½ or −½ for an electron.",
+     "<i>n</i> can be any whole number from 1 up.",
+     "Right: with <i>n</i> = 2, <i>ℓ</i> can be 0 or 1."
+    ]
+   }
+  },
+  {
+   "id": "gch-quantum-numbers-orbitals-3",
+   "unit": "quantum-atom",
+   "topic": "quantum-numbers-orbitals",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which single change makes electron 3 possible?",
+   "stimulus": "quantum-numbers-orbitals-s1",
+   "options": [
+    "Change the spin <i>m</i><sub>s</sub> to −½",
+    "Change <i>m</i><sub>ℓ</sub> to −1",
+    "Change <i>ℓ</i> to 0",
+    "Change <i>n</i> to 5"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "<i>m</i><sub>ℓ</sub> can never be larger in size than <i>ℓ</i>.",
+    "options": [
+     "The spin is fine as it is. The problem is <i>m</i><sub>ℓ</sub>.",
+     "Right: with <i>ℓ</i> = 1, <i>m</i><sub>ℓ</sub> can be −1, 0 or +1.",
+     "Then <i>m</i><sub>ℓ</sub> would have to be 0, not −2.",
+     "A larger <i>n</i> does not widen the range of <i>m</i><sub>ℓ</sub>. That depends on <i>ℓ</i>."
+    ]
+   }
+  },
+  {
+   "id": "gch-quantum-numbers-orbitals-4",
+   "unit": "quantum-atom",
+   "topic": "quantum-numbers-orbitals",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Electron 4 is one of two electrons in its orbital. What are the quantum numbers of the other?",
+   "stimulus": "quantum-numbers-orbitals-s1",
+   "options": [
+    "3, 0, 0, −½",
+    "3, 0, 0, +½",
+    "3, 1, 0, −½",
+    "3, 0, +1, +½"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One orbital means the same <i>n</i>, <i>ℓ</i> and <i>m</i><sub>ℓ</sub>. Only the spin can differ.",
+    "options": [
+     "No two electrons in an atom can have the same four numbers.",
+     "Right: it shares the first three numbers and has the opposite spin.",
+     "This electron is in a 3p orbital, not in the same 3s orbital.",
+     "With <i>ℓ</i> = 0, <i>m</i><sub>ℓ</sub> has to be 0."
+    ]
+   }
+  },
+  {
+   "id": "gch-quantum-numbers-orbitals-5",
+   "unit": "quantum-atom",
+   "topic": "quantum-numbers-orbitals",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the main difference between the three orbitals?",
+   "stimulus": "quantum-numbers-orbitals-s2",
+   "options": [
+    "The most likely distance grows with <i>n</i>",
+    "The shape changes from round to two lobes",
+    "The 3s electron is the most likely to be at the nucleus",
+    "The number of electrons rises from one to three"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A larger <i>n</i> means a larger orbital.",
+    "options": [
+     "Right: the largest peak moves from 1 unit to about 5 and then about 13.",
+     "All s orbitals are round. Two lobes belong to p orbitals.",
+     "The 3s electron spends most of its time farthest out.",
+     "Each curve is for a single electron."
+    ]
+   }
+  },
+  {
+   "id": "gch-quantum-numbers-orbitals-6",
+   "unit": "quantum-atom",
+   "topic": "quantum-numbers-orbitals",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "At what distance, in nm, is a 2s electron of hydrogen never found, apart from the nucleus itself?",
+   "stimulus": "quantum-numbers-orbitals-s2",
+   "why": {
+    "correct": "The 2s curve touches zero at 2 units. $2 \\times 0.0529\\ \\text{nm} = 0.106\\ \\text{nm}$. This is its node."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      0.0529
+     ]
+    },
+    "prob": false,
+    "unit": "nm",
+    "rel": 0.04,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is in units of the graph. Multiply by 0.0529 nm."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        5.2,
+        0.0529
+       ]
+      },
+      "why": "That is the most likely distance, the top of the large peak."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-quantum-numbers-orbitals-7",
+   "unit": "quantum-atom",
+   "topic": "quantum-numbers-orbitals",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many nodes would the same kind of curve show for a 5s orbital?",
+   "stimulus": "quantum-numbers-orbitals-s2",
+   "why": {
+    "correct": "The curves show 0, 1 and 2 nodes for 1s, 2s and 3s. An s orbital has <i>n</i> − 1 nodes, so 5s has 4."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      5,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "The pattern is one less than <i>n</i>: 1s has none."
+     },
+     {
+      "value": 3,
+      "why": "That is 4s. Count on one more."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-quantum-numbers-orbitals-8",
+   "unit": "quantum-atom",
+   "topic": "quantum-numbers-orbitals",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A small part of the 3s curve lies very close to the nucleus. What does this mean?",
+   "stimulus": "quantum-numbers-orbitals-s2",
+   "options": [
+    "A 3s electron is sometimes found inside the region where a 1s electron usually is",
+    "A 3s electron splits into three pieces, with one near the nucleus",
+    "A 3s electron moves inward as it gives off light",
+    "A 3s orbital holds a 1s electron as well as its own electrons"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This reaching in will matter soon: it helps to explain why 3s is lower in energy than 3p in larger atoms.",
+    "options": [
+     "Right: the small inner peaks are real chances of being close in.",
+     "The electron is always found whole. The curve gives chances.",
+     "The curve describes one steady state. No light is involved.",
+     "Each curve is for one orbital. The inner peak belongs to the 3s wave itself."
+    ]
+   }
+  },
+  {
+   "id": "gch-quantum-numbers-orbitals-9",
+   "unit": "quantum-atom",
+   "topic": "quantum-numbers-orbitals",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many electrons can subshell P hold?",
+   "stimulus": "quantum-numbers-orbitals-s3",
+   "why": {
+    "correct": "<i>ℓ</i> = 2 allows <i>m</i><sub>ℓ</sub> = −2, −1, 0, +1, +2: five orbitals. Two electrons in each gives 10."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          2
+         ]
+        },
+        1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "That is the number of orbitals. Each one holds two electrons."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-quantum-numbers-orbitals-10",
+   "unit": "quantum-atom",
+   "topic": "quantum-numbers-orbitals",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many electrons can shell R hold in all?",
+   "stimulus": "quantum-numbers-orbitals-s3",
+   "why": {
+    "correct": "4s holds 2, 4p holds 6, 4d holds 10 and 4f holds 14: $2 + 6 + 10 + 14 = 32$. The short form is $2n^2 = 2(16) = 32$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "pow",
+       "args": [
+        4,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 16,
+      "why": "That is the number of orbitals, <i>n</i> squared. Each holds two electrons."
+     },
+     {
+      "value": 18,
+      "why": "That leaves out 4f. With <i>n</i> = 4, <i>ℓ</i> runs up to 3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-quantum-numbers-orbitals-11",
+   "unit": "quantum-atom",
+   "topic": "quantum-numbers-orbitals",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In shell R, how many electrons can have <i>m</i><sub>ℓ</sub> = +1?",
+   "stimulus": "quantum-numbers-orbitals-s3",
+   "why": {
+    "correct": "<i>ℓ</i> must be at least 1 for <i>m</i><sub>ℓ</sub> = +1. So 4p, 4d and 4f each have one such orbital. That is 3 orbitals and 6 electrons."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That counts the orbitals. Two electrons fit in each."
+     },
+     {
+      "value": 8,
+      "why": "4s has <i>ℓ</i> = 0, so it has no orbital with <i>m</i><sub>ℓ</sub> = +1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-quantum-numbers-orbitals-12",
+   "unit": "quantum-atom",
+   "topic": "quantum-numbers-orbitals",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many radial nodes does an orbital in subshell Q have?",
+   "stimulus": "quantum-numbers-orbitals-s3",
+   "why": {
+    "correct": "The total number of nodes is $n - 1 = 4$. The number of flat (angular) nodes is <i>ℓ</i> = 1. That leaves $4 - 1 = 3$ radial nodes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        5,
+        1
+       ]
+      },
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "That is the total. One of them is the flat node of a p orbital."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-quantum-numbers-orbitals-13",
+   "unit": "quantum-atom",
+   "topic": "quantum-numbers-orbitals",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does an orbital tell you?",
+   "options": [
+    "The path an electron takes around the nucleus",
+    "Where an electron is likely to be found",
+    "The place where an electron sits still",
+    "The surface that an electron slides along"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The drawn shape marks the region where the electron is found about 90% of the time.",
+    "options": [
+     "An electron in an atom has no path that could be drawn.",
+     "Right: it is a map of probability, not a path.",
+     "The electron is not at rest at one point.",
+     "The drawn surface is a boundary that holds about 90% of the probability."
+    ]
+   }
+  },
+  {
+   "id": "gch-quantum-numbers-orbitals-14",
+   "unit": "quantum-atom",
+   "topic": "quantum-numbers-orbitals",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which subshells exist? Select all that apply.",
+   "options": [
+    "2d",
+    "5f",
+    "4p",
+    "1p",
+    "3f"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "<i>ℓ</i> goes from 0 up to <i>n</i> − 1. The first p is 2p, the first d is 3d and the first f is 4f.",
+    "options": [
+     "Not right: with <i>n</i> = 2, the largest <i>ℓ</i> is 1.",
+     "Right: <i>ℓ</i> = 3 is allowed when <i>n</i> is 4 or more.",
+     "Right: <i>ℓ</i> = 1 is allowed when <i>n</i> is 2 or more.",
+     "Not right: with <i>n</i> = 1, <i>ℓ</i> can be 0 and nothing else.",
+     "Not right: with <i>n</i> = 3, the largest <i>ℓ</i> is 2."
+    ]
+   }
+  },
+  {
+   "id": "gch-quantum-numbers-orbitals-15",
+   "unit": "quantum-atom",
+   "topic": "quantum-numbers-orbitals",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement about a 2p orbital is right? Select all that apply.",
+   "options": [
+    "It has a flat node that passes through the nucleus",
+    "It is larger than a 3p orbital",
+    "It holds up to six electrons",
+    "Each of its two lobes holds one electron"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Keep orbital and subshell apart. One 2p orbital, three 2p orbitals in the subshell.",
+    "options": [
+     "Right: the two lobes are separated by a plane where the chance is zero.",
+     "Not right: size grows with <i>n</i>, so 3p is larger.",
+     "Not right: one orbital holds two. The whole 2p subshell of three orbitals holds six.",
+     "Not right: an electron in the orbital belongs to both lobes at once."
+    ]
+   }
+  },
+  {
+   "id": "gch-quantum-numbers-orbitals-16",
+   "unit": "quantum-atom",
+   "topic": "quantum-numbers-orbitals",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the total number of electrons that can fit in shells 1, 2 and 3 together, using 2<i>n</i>² for each. Then give the number.",
+   "why": {
+    "correct": "$2(1) + 2(4) + 2(9) = 2 + 8 + 18 = 28$."
+   },
+   "setup": {
+    "answer": "2*1^2 + 2*2^2 + 2*3^2",
+    "mistakes": [
+     {
+      "expr": "2*(1+2+3)^2",
+      "why": "Square each <i>n</i> first, then add."
+     },
+     {
+      "expr": "1^2 + 2^2 + 3^2",
+      "why": "That counts orbitals. Multiply by 2 for electrons."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       2,
+       8,
+       18
+      ]
+     },
+     "prob": false,
+     "tol": 0.01
+    }
+   }
+  },
+  {
+   "id": "gch-quantum-numbers-orbitals-17",
+   "unit": "quantum-atom",
+   "topic": "quantum-numbers-orbitals",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "An electron has <i>n</i> = 4, <i>ℓ</i> = 0. Complete the statement.",
+   "why": {
+    "correct": "<i>ℓ</i> = 0 means s: one round orbital."
+   },
+   "specific": {
+    "frame": "It is in a ___ orbital. Its <i>m</i><sub>ℓ</sub> is ___, and the orbital has the shape of ___.",
+    "slots": {
+     "a": {
+      "label": "Orbital",
+      "options": [
+       "4s",
+       "4p",
+       "0s"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The letter p means <i>ℓ</i> = 1.",
+       "2": "The number is <i>n</i>, which is 4."
+      }
+     },
+     "b": {
+      "label": "Magnetic number",
+      "options": [
+       "0",
+       "4"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "<i>m</i><sub>ℓ</sub> runs from −<i>ℓ</i> to +<i>ℓ</i>, and <i>ℓ</i> is 0."
+      }
+     },
+     "c": {
+      "label": "Shape",
+      "options": [
+       "a ball",
+       "two lobes"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Two lobes go with <i>ℓ</i> = 1."
+      }
+     }
+    },
+    "model": "It is in a 4s orbital. Its magnetic number is 0, and the orbital has the shape of a ball."
+   }
+  }
+ ]
+}
