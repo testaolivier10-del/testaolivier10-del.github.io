@@ -1,0 +1,72 @@
+{
+ "topic": "vapor-pressure-lowering",
+ "hook": "Put a glass of pure water and a glass of very sweet water under one sealed dome. Come back in a few weeks. The pure water has gone down and the sweet water has gone up, and nobody touched either glass.",
+ "prereq": [
+  {
+   "q": "What is the vapor pressure of a liquid?",
+   "options": [
+    "The pressure of its vapor once evaporation and condensation balance",
+    "The pressure of the air on its surface",
+    "The pressure needed to turn it solid"
+   ],
+   "correct": 0,
+   "why": "It depends on the liquid and the temperature.",
+   "review": "vapor-pressure"
+  },
+  {
+   "q": "A box holds 3 mol of water vapor and 1 mol of nitrogen. What is the mole fraction of water?",
+   "options": [
+    "0.75",
+    "3.0",
+    "0.33"
+   ],
+   "correct": 0,
+   "why": "Moles of one part over total moles.",
+   "review": "partial-pressures"
+  }
+ ],
+ "figure": {
+  "figure": "vapor-pressure-lowering-surface",
+  "caption": "One place in three is taken by the solute. One third of the vapor is gone."
+ },
+ "chain": [
+  {
+   "cause": "A solute takes some of the places in the liquid",
+   "effect": "a smaller share of the molecules can evaporate"
+  },
+  {
+   "cause": "Fewer molecules evaporate each second",
+   "effect": "less vapor is needed for condensation to match"
+  },
+  {
+   "cause": "Balance comes at a lower pressure",
+   "effect": "the vapor pressure of the solution is lower"
+  },
+  {
+   "cause": "In a mixture of two liquids each one follows the rule",
+   "effect": "the vapor is richer in the one that evaporates more easily"
+  }
+ ],
+ "ideas": [
+  "<b>Raoult's law:</b> $P_{\\text{solvent}} = X_{\\text{solvent}}P^{\\circ}_{\\text{solvent}}$",
+  "<b>Lowering:</b> $\\Delta P = X_{\\text{solute}}P^{\\circ}_{\\text{solvent}}$",
+  "<b>Two volatile liquids:</b> $P_{\\text{total}} = X_AP^{\\circ}_A + X_BP^{\\circ}_B$",
+  "<b>In the vapor:</b> share of the moles = share of the pressure.",
+  "<b>Deviations:</b> below the line, unlike molecules attract more. Above it, they attract less."
+ ],
+ "misconception": {
+  "wrong": "A solute lowers the vapor pressure by holding on to the water.",
+  "right": "In an ideal solution the solute does not have to hold the water any more tightly than water holds itself. It simply takes up a share of the liquid, so fewer water molecules can leave."
+ },
+ "check": [
+  "gch-vapor-pressure-lowering-1",
+  "gch-vapor-pressure-lowering-2",
+  "gch-vapor-pressure-lowering-4",
+  "gch-vapor-pressure-lowering-5",
+  "gch-vapor-pressure-lowering-6",
+  "gch-vapor-pressure-lowering-8",
+  "gch-vapor-pressure-lowering-13",
+  "gch-vapor-pressure-lowering-15"
+ ],
+ "summary": "A solute that does not evaporate lowers the vapor pressure of its solvent in proportion to its mole fraction. When both liquids evaporate, each adds its share, and the vapor is richer in the one that evaporates more easily. Real pairs drift from the rule when unlike molecules attract each other more or less than their own kind."
+}
