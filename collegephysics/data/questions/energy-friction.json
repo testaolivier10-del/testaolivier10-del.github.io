@@ -1,0 +1,928 @@
+{
+ "stimuli": {
+  "energy-friction-s1": {
+   "kind": "visual",
+   "title": "A playground slide",
+   "text": "A child with a mass of 22.0 kg starts at rest at the top of a slide, 2.40 m above the bottom. The slide is 4.50 m long. The child reaches the bottom at 3.80 m/s.",
+   "invented": true,
+   "figure": "energy-friction-slide"
+  },
+  "energy-friction-s2": {
+   "kind": "quantitative",
+   "title": "A stone on ice",
+   "text": "A curling stone has a mass of 19.0 kg. It is let go at 2.30 m/s and slides to a stop on level ice. In the second run, teammates sweep the ice in front of it.",
+   "invented": true,
+   "table": {
+    "caption": "Two runs (invented data for practice)",
+    "cols": [
+     "Run",
+     "Speed at the start (m/s)",
+     "Distance to stop (m)"
+    ],
+    "rows": [
+     [
+      "No sweeping",
+      "2.30",
+      "28.5"
+     ],
+     [
+      "Sweeping cuts friction by 12%",
+      "2.30",
+      "?"
+     ]
+    ]
+   }
+  },
+  "energy-friction-s3": {
+   "kind": "visual",
+   "title": "A bouncing ball",
+   "text": "A ball with a mass of 58.0 g is dropped from 1.80 m. The graph shows its height over time. Ignore the drag of the air.",
+   "invented": true,
+   "figure": "energy-friction-bounces"
+  }
+ },
+ "items": [
+  {
+   "id": "cph-energy-friction-1",
+   "unit": "work-energy",
+   "topic": "energy-friction",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A book slides across a table and stops. What happened to its kinetic energy?",
+   "options": [
+    "It turned into the force of friction",
+    "It was stored in the book as potential energy",
+    "It became thermal energy in the book and the table",
+    "It was destroyed by the friction of the table"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The energy is still there, spread over a huge number of particles.",
+    "options": [
+     "A force is not a form of energy.",
+     "The table is level, so U did not change. The book will not start again by itself.",
+     "Right: both surfaces are now very slightly warmer.",
+     "Energy is not destroyed. It changed form."
+    ]
+   }
+  },
+  {
+   "id": "cph-energy-friction-2",
+   "unit": "work-energy",
+   "topic": "energy-friction",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much mechanical energy turns into thermal energy, in J?",
+   "stimulus": "energy-friction-s1",
+   "why": {
+    "correct": "Before: $mgh = (22.0\\text{ kg})(9.80\\text{ m/s}^2)(2.40\\text{ m}) = 517\\text{ J}$. After: $\\frac{1}{2}(22.0\\text{ kg})(3.80\\text{ m/s})^2 = 159\\text{ J}$. The difference is 359 J."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "pe",
+       "args": [
+        22,
+        2.4
+       ]
+      },
+      {
+       "fn": "ke",
+       "args": [
+        22,
+        3.8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "J",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pe",
+       "args": [
+        22,
+        2.4
+       ]
+      },
+      "why": "That is all the energy at the start. Some of it is still there as motion."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "pe",
+         "args": [
+          22,
+          2.4
+         ]
+        },
+        {
+         "fn": "ke",
+         "args": [
+          22,
+          3.8
+         ]
+        }
+       ]
+      },
+      "why": "The kinetic energy at the bottom came out of the potential energy. Subtract it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-energy-friction-3",
+   "unit": "work-energy",
+   "topic": "energy-friction",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the average friction force on the child, in N?",
+   "stimulus": "energy-friction-s1",
+   "why": {
+    "correct": "The thermal energy equals the friction force times the distance along the slide: $f = \\frac{358.6\\text{ J}}{4.50\\text{ m}} = 79.7\\text{ N}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "pe",
+         "args": [
+          22,
+          2.4
+         ]
+        },
+        {
+         "fn": "ke",
+         "args": [
+          22,
+          3.8
+         ]
+        }
+       ]
+      },
+      4.5
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          {
+           "fn": "pe",
+           "args": [
+            22,
+            2.4
+           ]
+          },
+          {
+           "fn": "ke",
+           "args": [
+            22,
+            3.8
+           ]
+          }
+         ]
+        },
+        2.4
+       ]
+      },
+      "why": "Friction acts all along the slide. Use its length, not its height."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-energy-friction-4",
+   "unit": "work-energy",
+   "topic": "energy-friction",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The child comes down again on a mat that cuts the friction in half. How fast does the child reach the bottom, in m/s?",
+   "stimulus": "energy-friction-s1",
+   "why": {
+    "correct": "Now 179 J becomes thermal energy, so $\\frac{1}{2}mv^2 = 517\\text{ J} - 179\\text{ J} = 338\\text{ J}$. $v = \\sqrt{\\frac{2(338\\text{ J})}{22.0\\text{ kg}}} = 5.54\\text{ m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          {
+           "fn": "sub",
+           "args": [
+            517.44,
+            179.3
+           ]
+          }
+         ]
+        },
+        22
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 7.6,
+      "why": "Half the friction does not double the speed. Work with the energies."
+     },
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          19.6,
+          2.4
+         ]
+        }
+       ]
+      },
+      "why": "That is the speed with no friction at all."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-energy-friction-5",
+   "unit": "work-energy",
+   "topic": "energy-friction",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A heavier child slides down with the same coefficient of friction. In the usual model, how does the speed at the bottom compare?",
+   "stimulus": "energy-friction-s1",
+   "options": [
+    "It is lower, because friction is larger",
+    "It is the same",
+    "It depends on how long the slide is",
+    "It is higher, because there is more energy"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Every term has a factor m: $mgh - \\mu_k F_N d = \\frac{1}{2}mv^2$, with $F_N$ proportional to m.",
+    "options": [
+     "Friction is larger in step with the mass, and so is everything else.",
+     "Right: the friction, the potential energy and the kinetic energy all grow with the mass.",
+     "The length is the same for both children.",
+     "There is more energy at the start, and also more mass to move and more friction."
+    ]
+   }
+  },
+  {
+   "id": "cph-energy-friction-6",
+   "unit": "work-energy",
+   "topic": "energy-friction",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the friction force without sweeping, in N?",
+   "stimulus": "energy-friction-s2",
+   "why": {
+    "correct": "All of the kinetic energy becomes thermal: $fd = \\frac{1}{2}mv^2$. $f = \\frac{\\frac{1}{2}(19.0\\text{ kg})(2.30\\text{ m/s})^2}{28.5\\text{ m}} = \\frac{50.3\\text{ J}}{28.5\\text{ m}} = 1.76\\text{ N}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "ke",
+       "args": [
+        19,
+        2.3
+       ]
+      },
+      28.5
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "ke",
+       "args": [
+        19,
+        2.3
+       ]
+      },
+      "why": "That is the energy in joules. Divide by the distance."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-energy-friction-7",
+   "unit": "work-energy",
+   "topic": "energy-friction",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the coefficient of kinetic friction without sweeping?",
+   "stimulus": "energy-friction-s2",
+   "why": {
+    "correct": "$\\mu_k = \\frac{f}{mg} = \\frac{1.763\\text{ N}}{(19.0\\text{ kg})(9.80\\text{ m/s}^2)} = 0.00947$. Ice under a curling stone is very slippery."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "ke",
+         "args": [
+          19,
+          2.3
+         ]
+        },
+        28.5
+       ]
+      },
+      {
+       "fn": "weight",
+       "args": [
+        19
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.025,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1.763,
+        19
+       ]
+      },
+      "why": "Divide by the normal force, mg, not by the mass."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-energy-friction-8",
+   "unit": "work-energy",
+   "topic": "energy-friction",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How far does the stone go with sweeping, in m?",
+   "stimulus": "energy-friction-s2",
+   "why": {
+    "correct": "The energy to lose is the same, and the friction is 0.88 of what it was. $d = \\frac{28.5\\text{ m}}{0.88} = 32.4\\text{ m}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      28.5,
+      0.88
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "tol": 0.3,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        28.5,
+        0.88
+       ]
+      },
+      "why": "Less friction means a longer slide. Divide by 0.88."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        28.5,
+        1.12
+       ]
+      },
+      "why": "The distance goes as 1 over the friction: 1/0.88 is 1.136, not 1.12."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-energy-friction-9",
+   "unit": "work-energy",
+   "topic": "energy-friction",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Compare the thermal energy produced in the two runs, from start to stop.",
+   "stimulus": "energy-friction-s2",
+   "options": [
+    "It is zero without sweeping",
+    "It is 12% smaller with sweeping",
+    "It is the same in both runs",
+    "It is larger with sweeping, because the slide is longer"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The stone starts with the same kinetic energy and ends with none.",
+    "options": [
+     "The stone stops in both runs, so its kinetic energy must go somewhere.",
+     "The force is 12% smaller, but it acts over a longer distance.",
+     "Right: each time the stone loses all of its 50.3 J.",
+     "The distance is longer and the force is smaller. The product is the same."
+    ]
+   }
+  },
+  {
+   "id": "cph-energy-friction-10",
+   "unit": "work-energy",
+   "topic": "energy-friction",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of its mechanical energy does the ball lose at the first bounce?",
+   "stimulus": "energy-friction-s3",
+   "why": {
+    "correct": "The energy at each top is $mgh$, so it goes in step with the height: $\\frac{1.80 - 1.26}{1.80} = 0.30 = 30\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          1.8,
+          1.26
+         ]
+        },
+        1.8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 70,
+      "why": "That is the share it keeps."
+     },
+     {
+      "value": 54,
+      "why": "The heights differ by 0.54 m. Divide by the starting height."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-energy-friction-11",
+   "unit": "work-energy",
+   "topic": "energy-friction",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The ball loses the same percent at each bounce. How high does it rise after the third bounce, in m?",
+   "stimulus": "energy-friction-s3",
+   "why": {
+    "correct": "Each bounce keeps 70%: $(0.70)(0.882\\text{ m}) = 0.617\\text{ m}$. The same as $1.80(0.70)^3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1.8,
+      {
+       "fn": "pow",
+       "args": [
+        0.7,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1.8,
+        0.1
+       ]
+      },
+      "why": "Three losses of 30% do not add up to 90% of the start. Each is 30% of what is left."
+     },
+     {
+      "value": 0.504,
+      "why": "The drop in height gets smaller each time. Multiply by 0.70."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-energy-friction-12",
+   "unit": "work-energy",
+   "topic": "energy-friction",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How fast is the ball moving just after the first bounce, in m/s?",
+   "stimulus": "energy-friction-s3",
+   "why": {
+    "correct": "It rises to 1.26 m: $v = \\sqrt{2gh} = \\sqrt{2(9.80\\text{ m/s}^2)(1.26\\text{ m})} = 4.97\\text{ m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        19.6,
+        1.26
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          19.6,
+          1.8
+         ]
+        }
+       ]
+      },
+      "why": "That is the speed just before the bounce."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.7,
+        {
+         "fn": "sqrt",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            19.6,
+            1.8
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "It keeps 70% of the energy. The speed goes as the square root, so it keeps 84% of the speed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-energy-friction-13",
+   "unit": "work-energy",
+   "topic": "energy-friction",
+   "type": "setup",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A cyclist and bike of 85.0 kg coast from rest down a hill 18.0 m high. Friction and drag take away 6200 J on the way. Write the setup for the speed at the bottom, in m/s. Use g = 9.80 m/s². Then give the number.",
+   "why": {
+    "correct": "$mgh - 6200\\text{ J} = \\frac{1}{2}mv^2$. $v = \\sqrt{\\frac{2(14{,}994\\text{ J} - 6200\\text{ J})}{85.0\\text{ kg}}} = 14.4\\text{ m/s}$."
+   },
+   "setup": {
+    "answer": "sqrt(2*(85.0*9.80*18.0 - 6200)/85.0)",
+    "mistakes": [
+     {
+      "expr": "sqrt(2*85.0*9.80*18.0/85.0)",
+      "why": "That leaves out the 6200 J."
+     },
+     {
+      "expr": "sqrt(2*(85.0*9.80*18.0 + 6200)/85.0)",
+      "why": "Friction and drag take energy away, so subtract."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sqrt",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           2,
+           {
+            "fn": "sub",
+            "args": [
+             {
+              "fn": "pe",
+              "args": [
+               85,
+               18
+              ]
+             },
+             6200
+            ]
+           }
+          ]
+         },
+         85
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "m/s",
+     "rel": 0.02,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-energy-friction-14",
+   "unit": "work-energy",
+   "topic": "energy-friction",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A sled is kicked up a 15° slope at 6.00 m/s. The coefficient of kinetic friction is 0.10. It stops, then slides back. How fast is it moving when it is back at the start, in m/s?",
+   "why": {
+    "correct": "Up: $\\frac{1}{2}v_0^2 = gd(\\sin 15° + 0.10\\cos 15°)$, so $d = \\frac{18.0}{(9.80)(0.3554)} = 5.17\\text{ m}$. Down: $\\frac{1}{2}v^2 = gd(\\sin 15° - 0.10\\cos 15°) = (9.80)(5.17)(0.1622)$, so $v = 4.05\\text{ m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      6,
+      {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            {
+             "fn": "sin",
+             "args": [
+              15
+             ]
+            },
+            {
+             "fn": "mul",
+             "args": [
+              0.1,
+              {
+               "fn": "cos",
+               "args": [
+                15
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "fn": "add",
+           "args": [
+            {
+             "fn": "sin",
+             "args": [
+              15
+             ]
+            },
+            {
+             "fn": "mul",
+             "args": [
+              0.1,
+              {
+               "fn": "cos",
+               "args": [
+                15
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "That would be true without friction. Friction takes energy both ways."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        6,
+        {
+         "fn": "div",
+         "args": [
+          0.1622,
+          0.3554
+         ]
+        }
+       ]
+      },
+      "why": "The energies have this ratio. The speeds have its square root."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-energy-friction-15",
+   "unit": "work-energy",
+   "topic": "energy-friction",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements are right when kinetic friction acts on a sliding object? Select all that apply.",
+   "options": [
+    "The total energy of the object and its surroundings goes down",
+    "The mechanical energy lost depends on the height difference alone",
+    "The thermal energy produced is the friction force times the distance slid",
+    "A round trip gives the lost energy back to the object"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Friction moves energy from the motion of the whole object to the motion of its particles.",
+    "options": [
+     "Not right: the mechanical energy goes down. The total stays the same.",
+     "Not right: that is gravity. For friction the length of the path counts.",
+     "Right: f times d along the path.",
+     "Not right: friction takes energy on the way back too."
+    ]
+   }
+  },
+  {
+   "id": "cph-energy-friction-16",
+   "unit": "work-energy",
+   "topic": "energy-friction",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "An elevator motor raises a load at a constant speed. Which statement about the energy of the load is right?",
+   "options": [
+    "Its potential energy rises while its kinetic energy falls",
+    "Its kinetic energy turns into potential energy",
+    "Its mechanical energy is constant, because its speed is",
+    "Its mechanical energy rises by the work of the cable"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Nonconservative work can be positive too. Motors and muscles add mechanical energy.",
+    "options": [
+     "The speed is constant, so K stays the same.",
+     "K does not change. The energy comes from the motor.",
+     "K is constant, but U grows.",
+     "Right: the cable is a nonconservative force that adds energy."
+    ]
+   }
+  },
+  {
+   "id": "cph-energy-friction-17",
+   "unit": "work-energy",
+   "topic": "energy-friction",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the energy equation in words for a skier who slides down a rough hill and is still moving at the bottom.",
+   "why": {
+    "correct": "$mgh = \\frac{1}{2}mv^2 + f_k d$."
+   },
+   "specific": {
+    "frame": "The potential energy at the top equals the ___ at the bottom plus the ___. The second part equals friction times the ___.",
+    "slots": {
+     "a": {
+      "label": "At the bottom",
+      "options": [
+       "kinetic energy",
+       "net force"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A force is not an energy."
+      }
+     },
+     "b": {
+      "label": "Second part",
+      "options": [
+       "thermal energy",
+       "potential energy"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The bottom is the zero of height here."
+      }
+     },
+     "c": {
+      "label": "Times what",
+      "options": [
+       "length of the slope",
+       "height of the hill",
+       "time it takes"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That goes with the weight. Friction acts along the slope.",
+       "2": "Work is force times distance."
+      }
+     }
+    },
+    "model": "The potential energy at the top equals the kinetic energy at the bottom plus the thermal energy. The second part equals friction times the length of the slope."
+   }
+  }
+ ]
+}

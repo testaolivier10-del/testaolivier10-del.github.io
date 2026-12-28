@@ -1,0 +1,72 @@
+{
+ "topic": "energy-friction",
+ "hook": "Rub your hands together hard for ten seconds. They get warm. You did work, nothing speeds up and nothing is lifted, and yet the energy is not gone. You can feel where it went.",
+ "prereq": [
+  {
+   "q": "What does conservation of mechanical energy need?",
+   "options": [
+    "That only gravity and springs do work",
+    "That the speed is constant",
+    "That the path is straight"
+   ],
+   "correct": 0,
+   "why": "Other forces, such as friction, would change K + U.",
+   "review": "conservation-of-energy"
+  },
+  {
+   "q": "A 5.0 N friction force acts on a box that slides 3.0 m. How much work does friction do?",
+   "options": [
+    "−15 J",
+    "15 J",
+    "0 J"
+   ],
+   "correct": 0,
+   "why": "It points against the motion.",
+   "review": "work-by-force"
+  }
+ ],
+ "figure": {
+  "figure": "energy-friction-slide",
+  "caption": "The bars at the bottom add up to the bar at the top. One of them is thermal energy."
+ },
+ "chain": [
+  {
+   "cause": "Surfaces rub",
+   "effect": "particles in both are shaken and move faster"
+  },
+  {
+   "cause": "Friction acts through a distance d",
+   "effect": "f times d of mechanical energy becomes thermal energy"
+  },
+  {
+   "cause": "K + U goes down",
+   "effect": "the total, with the thermal energy, stays the same"
+  },
+  {
+   "cause": "A motor or a muscle does work",
+   "effect": "K + U goes up"
+  }
+ ],
+ "ideas": [
+  "<b>The equation:</b> $K_1 + U_1 = K_2 + U_2 + f_k d$.",
+  "<b>In general:</b> $K_1 + U_1 + W_{nc} = K_2 + U_2$, where $W_{nc}$ is the work of nonconservative forces, with its sign.",
+  "$d$ is the length of the path, not the height.",
+  "On a slope $f_k = \\mu_k mg\\cos\\theta$.",
+  "Thermal energy does not flow back into motion by itself."
+ ],
+ "misconception": {
+  "wrong": "Friction destroys energy.",
+  "right": "Friction changes its form. The missing mechanical energy is thermal energy, spread through the surfaces and the air."
+ },
+ "check": [
+  "cph-energy-friction-1",
+  "cph-energy-friction-2",
+  "cph-energy-friction-3",
+  "cph-energy-friction-4",
+  "cph-energy-friction-6",
+  "cph-energy-friction-7",
+  "cph-energy-friction-14",
+  "cph-energy-friction-17"
+ ],
+ "summary": "With friction, mechanical energy goes down by f times d, and thermal energy goes up by the same amount. The total stays constant. Forces such as a motor can add mechanical energy. Write the energies at two moments, include the nonconservative work, and solve."
+}
