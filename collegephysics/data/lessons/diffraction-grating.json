@@ -1,0 +1,72 @@
+{
+ "topic": "diffraction-grating",
+ "hook": "Tilt a CD under a lamp and a band of colors slides across it. There is no paint on the disc and no prism in it. There are only grooves, more than 600 of them in each millimeter, and each one adds its own small wave.",
+ "prereq": [
+  {
+   "q": "Two slits are 0.10 mm apart. The path difference is 2λ at some angle. What is there?",
+   "options": [
+    "A bright fringe of order 2",
+    "A dark fringe",
+    "The center of the pattern"
+   ],
+   "correct": 0,
+   "why": "A whole number of wavelengths puts the waves in step.",
+   "review": "double-slit"
+  },
+  {
+   "q": "What happens to the angle of the first bright fringe if the slits are moved closer together?",
+   "options": [
+    "It gets larger",
+    "It gets smaller",
+    "It stays the same"
+   ],
+   "correct": 0,
+   "why": "sin θ = λ/d, so a smaller d gives a larger angle.",
+   "review": "double-slit"
+  }
+ ],
+ "figure": {
+  "figure": "diffraction-grating-sharper",
+  "caption": "With more slits the maxima stay in place and get sharper."
+ },
+ "chain": [
+  {
+   "cause": "Light passes many evenly spaced slits",
+   "effect": "each slit sends out a wave"
+  },
+  {
+   "cause": "At the angle of one wavelength of path difference",
+   "effect": "each wave is in step with its neighbors, and all of them add up"
+  },
+  {
+   "cause": "At a slightly different angle",
+   "effect": "slits far from each other are out of step, and the sum is almost zero"
+  },
+  {
+   "cause": "Each wavelength has its own angle",
+   "effect": "the light is sorted into a spectrum"
+  }
+ ],
+ "ideas": [
+  "<b>Bright lines:</b> $d\\sin\\theta = m\\lambda$, as for two slits.",
+  "<b>Spacing:</b> $d = \\frac{1}{\\text{lines per unit of length}}$. 500 lines per mm means $d$ = 2.00 μm.",
+  "<b>Angles are large.</b> Use the sine. The short formula $\\frac{m\\lambda L}{d}$ is usually wrong here.",
+  "<b>Highest order:</b> the largest whole number below $\\frac{d}{\\lambda}$.",
+  "<b>Red is farthest out,</b> the opposite of a prism."
+ ],
+ "misconception": {
+  "wrong": "More slits move the bright lines to other angles.",
+  "right": "The angles depend on the spacing alone. More slits make the lines narrower and brighter, in the same places."
+ },
+ "check": [
+  "cph-diffraction-grating-1",
+  "cph-diffraction-grating-2",
+  "cph-diffraction-grating-3",
+  "cph-diffraction-grating-4",
+  "cph-diffraction-grating-8",
+  "cph-diffraction-grating-9",
+  "cph-diffraction-grating-14",
+  "cph-diffraction-grating-17"
+ ],
+ "summary": "A diffraction grating is a row of very many evenly spaced slits. Each wavelength comes out in sharp beams where d sin θ = mλ. The spacing d is 1 over the number of lines per length, usually a few wavelengths, so the angles are large. Because the lines are sharp, a grating can tell close wavelengths apart, and that makes it the heart of most spectrometers."
+}

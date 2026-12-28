@@ -1,0 +1,951 @@
+{
+ "stimuli": {
+  "diffraction-grating-s1": {
+   "kind": "quantitative",
+   "title": "The lines of a mercury lamp",
+   "text": "Light from a mercury lamp falls straight onto a grating with 600 lines per millimeter. The lamp gives off a few sharp colors.",
+   "source": "Wavelengths in air from the NIST atomic spectra handbook; angles calculated",
+   "table": {
+    "caption": "Lines of mercury",
+    "cols": [
+     "Line",
+     "Wavelength (nm)",
+     "Angle in the first order"
+    ],
+    "rows": [
+     [
+      "Violet",
+      "?",
+      "14.05°"
+     ],
+     [
+      "Blue",
+      "435.8",
+      "15.16°"
+     ],
+     [
+      "Green",
+      "546.1",
+      "?"
+     ],
+     [
+      "Yellow, two lines",
+      "577.0 and 579.1",
+      "20.25° and 20.33°"
+     ]
+    ]
+   }
+  },
+  "diffraction-grating-s2": {
+   "kind": "quantitative",
+   "title": "A disc as a grating",
+   "text": "The data on an optical disc lie on a fine spiral track. Neighboring turns are like the lines of a grating, and they send light back in sharp beams. Laser light of 532 nm falls straight onto each disc.",
+   "source": "Track distances from the format standards; angles calculated",
+   "table": {
+    "caption": "Three discs",
+    "cols": [
+     "Disc",
+     "Distance between tracks (μm)",
+     "First order at"
+    ],
+    "rows": [
+     [
+      "CD",
+      "1.60",
+      "?"
+     ],
+     [
+      "Disc X",
+      "?",
+      "46.0°"
+     ],
+     [
+      "Blu-ray",
+      "0.32",
+      "no beam besides the straight one"
+     ]
+    ]
+   }
+  },
+  "diffraction-grating-s3": {
+   "kind": "quantitative",
+   "title": "A pocket meter for blood",
+   "text": "Blood that carries oxygen takes in light most strongly near 542 nm and 577 nm. A small spectrometer sends white light through a blood sample and then straight onto a grating with 300 lines per millimeter. A flat detector stands 120 mm behind the grating, parallel to it.",
+   "source": "Well known absorption peaks of oxyhemoglobin, rounded; the instrument is invented",
+   "table": {
+    "caption": "Two dark bands of oxygen-rich blood",
+    "cols": [
+     "Dark band",
+     "Wavelength (nm)"
+    ],
+    "rows": [
+     [
+      "1",
+      "542"
+     ],
+     [
+      "2",
+      "577"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-diffraction-grating-1",
+   "unit": "wave-optics",
+   "topic": "diffraction-grating",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A grating has the same spacing <i>d</i> as a pair of slits. How do its bright lines differ from those of the pair?",
+   "options": [
+    "They are at larger angles",
+    "They are closer together",
+    "They are wider and dimmer",
+    "They are narrower and brighter"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Same places, sharper lines. That is why a grating is good for measuring wavelengths.",
+    "options": [
+     "The angles come from <i>d</i> sin θ = <i>m</i>λ in both cases.",
+     "The spacing is the same, so the angles are the same.",
+     "More slits make them narrower and brighter.",
+     "Right: many slits cancel each other at once if the angle is slightly off."
+    ]
+   }
+  },
+  {
+   "id": "cph-diffraction-grating-2",
+   "unit": "wave-optics",
+   "topic": "diffraction-grating",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the spacing <i>d</i> of the grating, in μm?",
+   "stimulus": "diffraction-grating-s1",
+   "why": {
+    "correct": "$d = \\frac{1\\ \\text{mm}}{600} = 1.667 \\times 10^{-3}\\ \\text{mm} = 1.667\\ \\text{μm}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1000,
+      600
+     ]
+    },
+    "prob": false,
+    "unit": "μm",
+    "rel": 0.023,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        600,
+        1000
+       ]
+      },
+      "why": "That is the number of lines in one μm. The spacing is 1 over it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-diffraction-grating-3",
+   "unit": "wave-optics",
+   "topic": "diffraction-grating",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At what angle is the green line in the first order, in degrees?",
+   "stimulus": "diffraction-grating-s1",
+   "why": {
+    "correct": "$\\sin\\theta = \\frac{m\\lambda}{d} = \\frac{546.1 \\times 10^{-9}\\ \\text{m}}{1.667 \\times 10^{-6}\\ \\text{m}} = 0.3277$, so $\\theta = 19.13°$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "asin",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        5.461e-07,
+        600000.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "asin",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            5.461e-07
+           ]
+          },
+          600000.0
+         ]
+        }
+       ]
+      },
+      "why": "That is the second order."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-diffraction-grating-4",
+   "unit": "wave-optics",
+   "topic": "diffraction-grating",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the wavelength of the violet line, in nm?",
+   "stimulus": "diffraction-grating-s1",
+   "why": {
+    "correct": "$\\lambda = \\frac{d\\sin\\theta}{m} = (1667\\ \\text{nm})\\sin 14.05° = 404.6\\ \\text{nm}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "sin",
+         "args": [
+          14.05
+         ]
+        },
+        1000000.0
+       ]
+      },
+      600
+     ]
+    },
+    "prob": false,
+    "unit": "nm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "sin",
+             "args": [
+              14.05
+             ]
+            },
+            1000000.0
+           ]
+          },
+          600
+         ]
+        },
+        2
+       ]
+      },
+      "why": "That would be right for the second order."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-diffraction-grating-5",
+   "unit": "wave-optics",
+   "topic": "diffraction-grating",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the highest order in which the green line appears?",
+   "stimulus": "diffraction-grating-s1",
+   "why": {
+    "correct": "$m \\le \\frac{d}{\\lambda} = \\frac{1667\\ \\text{nm}}{546.1\\ \\text{nm}} = 3.05$, so the highest order is 3. It lies at $\\sin^{-1}(0.983) = 79°$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        4,
+        1
+       ]
+      },
+      "why": "That would need a sine of 1.31."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2,
+        1
+       ]
+      },
+      "why": "Order 3 still fits: its sine is 0.983."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-diffraction-grating-6",
+   "unit": "wave-optics",
+   "topic": "diffraction-grating",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In the second order, how far apart are the two yellow lines, in degrees?",
+   "stimulus": "diffraction-grating-s1",
+   "why": {
+    "correct": "$\\sin^{-1}\\frac{2(579.1)}{1666.7} = 44.02°$ and $\\sin^{-1}\\frac{2(577.0)}{1666.7} = 43.82°$. The lines are 0.20° apart. In the first order it was 0.08°."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "asin",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            5.791e-07
+           ]
+          },
+          600000.0
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "asin",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            5.77e-07
+           ]
+          },
+          600000.0
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°",
+    "tol": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "asin",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            5.791e-07,
+            600000.0
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "asin",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            5.77e-07,
+            600000.0
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is the first order. Put <i>m</i> = 2 into both."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-diffraction-grating-7",
+   "unit": "wave-optics",
+   "topic": "diffraction-grating",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "At what angle does the CD send the first order, in degrees?",
+   "stimulus": "diffraction-grating-s2",
+   "why": {
+    "correct": "$\\sin\\theta = \\frac{\\lambda}{d} = \\frac{0.532\\ \\text{μm}}{1.60\\ \\text{μm}} = 0.3325$, so $\\theta = 19.4°$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "asin",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        0.532,
+        1.6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°",
+    "rel": 0.0247,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "asin",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            0.532
+           ]
+          },
+          1.6
+         ]
+        }
+       ]
+      },
+      "why": "That is the second order."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-diffraction-grating-8",
+   "unit": "wave-optics",
+   "topic": "diffraction-grating",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the distance between the tracks of disc X, in μm?",
+   "stimulus": "diffraction-grating-s2",
+   "why": {
+    "correct": "$d = \\frac{m\\lambda}{\\sin\\theta} = \\frac{0.532\\ \\text{μm}}{\\sin 46.0°} = 0.740\\ \\text{μm}$. That is a DVD."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.532,
+      {
+       "fn": "sin",
+       "args": [
+        46.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "μm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.532,
+        {
+         "fn": "sin",
+         "args": [
+          46.0
+         ]
+        }
+       ]
+      },
+      "why": "Solve <i>d</i> sin θ = λ for <i>d</i>: divide by the sine."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-diffraction-grating-9",
+   "unit": "wave-optics",
+   "topic": "diffraction-grating",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the Blu-ray disc send out no first order for this light?",
+   "stimulus": "diffraction-grating-s2",
+   "options": [
+    "Its tracks are too far apart",
+    "Its tracks are closer together than one wavelength",
+    "Its surface takes in green light and reflects the other colors",
+    "Its beams are there but too dim to see"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A grating needs a spacing of at least one wavelength to make a first order.",
+    "options": [
+     "They are the closest of the three.",
+     "Right: sin θ = 0.532/0.32 = 1.66, and no angle has such a sine.",
+     "Its straight reflection is there, so it does reflect green light.",
+     "No direction has a path difference of one wavelength."
+    ]
+   }
+  },
+  {
+   "id": "cph-diffraction-grating-10",
+   "unit": "wave-optics",
+   "topic": "diffraction-grating",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At what angle does the light of 542 nm leave in the first order, in degrees?",
+   "stimulus": "diffraction-grating-s3",
+   "why": {
+    "correct": "$\\sin\\theta = \\lambda \\times \\frac{1}{d} = (542 \\times 10^{-9}\\ \\text{m})(300 \\times 10^3\\ \\text{m}^{-1}) = 0.1626$, so $\\theta = 9.36°$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "asin",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        5.42e-07,
+        300000.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "asin",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            5.42e-07,
+            300000.0
+           ]
+          },
+          2
+         ]
+        }
+       ]
+      },
+      "why": "That is the second order."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-diffraction-grating-11",
+   "unit": "wave-optics",
+   "topic": "diffraction-grating",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How far apart are the two dark bands on the detector, in mm?",
+   "stimulus": "diffraction-grating-s3",
+   "why": {
+    "correct": "Place on the detector: $y = L\\tan\\theta$. For 577 nm, $\\theta = 9.97°$ and $y = 21.09\\ \\text{mm}$. For 542 nm, $\\theta = 9.36°$ and $y = 19.78\\ \\text{mm}$. The bands are 1.31 mm apart."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      120,
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "tan",
+         "args": [
+          {
+           "fn": "asin",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              5.77e-07,
+              300000.0
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "tan",
+         "args": [
+          {
+           "fn": "asin",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              5.42e-07,
+              300000.0
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "tol": 0.06,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        120,
+        {
+         "fn": "tan",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "asin",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                3.5e-08,
+                300000.0
+               ]
+              }
+             ]
+            },
+            2
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Find the place of each band first, then subtract."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-diffraction-grating-12",
+   "unit": "wave-optics",
+   "topic": "diffraction-grating",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The engineers want the bands farther apart on the same detector distance. What helps?",
+   "stimulus": "diffraction-grating-s3",
+   "options": [
+    "A grating with more lines per millimeter",
+    "A grating with fewer lines per millimeter",
+    "A wider beam on the same grating",
+    "A brighter lamp behind the blood sample"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The place depends on λ, <i>d</i>, <i>m</i> and <i>L</i>.",
+    "options": [
+     "Right: a smaller <i>d</i> gives larger angles, and the difference grows as well.",
+     "A larger <i>d</i> gives smaller angles.",
+     "That makes the lines sharper, but it leaves them where they are.",
+     "Brightness does not change the angles."
+    ]
+   }
+  },
+  {
+   "id": "cph-diffraction-grating-13",
+   "unit": "wave-optics",
+   "topic": "diffraction-grating",
+   "type": "setup",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Light of 632.8 nm passes straight through a grating. The second order appears at 31.2° from the center line. Write the setup for the grating spacing. Then give it in μm.",
+   "why": {
+    "correct": "$d\\sin\\theta = m\\lambda$, so $d = \\frac{2(0.6328\\ \\text{μm})}{\\sin 31.2°} = 2.44\\ \\text{μm}$. That is 409 lines per millimeter."
+   },
+   "setup": {
+    "answer": "2 * 0.6328 / sin(31.2)",
+    "mistakes": [
+     {
+      "expr": "0.6328 / sin(31.2)",
+      "why": "The beam is the second order, so <i>m</i> = 2."
+     },
+     {
+      "expr": "2 * 0.6328 * sin(31.2)",
+      "why": "Solve d sin θ = mλ for d. You must divide by the sine."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         2,
+         0.6328
+        ]
+       },
+       {
+        "fn": "sin",
+        "args": [
+         31.2
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "μm",
+     "rel": 0.0206,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-diffraction-grating-14",
+   "unit": "wave-optics",
+   "topic": "diffraction-grating",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A grating is 25.0 mm wide and has 12,500 lines on it. In the second order a certain light appears at 36.9°. What is its wavelength, in nm?",
+   "why": {
+    "correct": "$d = \\frac{25.0\\ \\text{mm}}{12{,}500} = 2.00 \\times 10^{-3}\\ \\text{mm} = 2000\\ \\text{nm}$. $\\lambda = \\frac{d\\sin\\theta}{m} = \\frac{(2000\\ \\text{nm})\\sin 36.9°}{2} = 600\\ \\text{nm}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          25000000.0,
+          12500
+         ]
+        },
+        {
+         "fn": "sin",
+         "args": [
+          36.9
+         ]
+        }
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "nm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          25000000.0,
+          12500
+         ]
+        },
+        {
+         "fn": "sin",
+         "args": [
+          36.9
+         ]
+        }
+       ]
+      },
+      "why": "That leaves out <i>m</i> = 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-diffraction-grating-15",
+   "unit": "wave-optics",
+   "topic": "diffraction-grating",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "White light passes through a grating. Which statements are right? Select all that apply.",
+   "options": [
+    "In the straight direction the light stays white",
+    "In the first order violet is farther from the center than red",
+    "The grating bends light because glass slows violet more",
+    "The third order starts before the second one has ended"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "A prism bends violet most. A grating sends red farthest out.",
+    "options": [
+     "Right: the path difference is zero for each color there.",
+     "Violet has the shorter wavelength, so its angle is smaller.",
+     "That is how a prism works. A grating uses path differences.",
+     "Right: violet light of 400 nm in the third order has the angle of 600 nm in the second."
+    ]
+   }
+  },
+  {
+   "id": "cph-diffraction-grating-16",
+   "unit": "wave-optics",
+   "topic": "diffraction-grating",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two gratings have the same number of lines per millimeter. On one the beam covers 200 lines, on the other 20,000. What do you see with the second one?",
+   "options": [
+    "The same lines at larger angles",
+    "More orders of each color",
+    "Lines at the same angles, but far sharper",
+    "Lines at the same angles, but wider"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Sharp lines let you tell two close wavelengths apart.",
+    "options": [
+     "The angles depend on the spacing, which is the same.",
+     "The highest order is set by <i>d</i>/λ.",
+     "Right: with more slits, a smaller change in angle is enough to cancel the light.",
+     "More slits make the lines narrower."
+    ]
+   }
+  },
+  {
+   "id": "cph-diffraction-grating-17",
+   "unit": "wave-optics",
+   "topic": "diffraction-grating",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "You see an unknown line in the first order, farther from the center than a known green line. Complete the conclusion.",
+   "why": {
+    "correct": "In the same order, sin θ is proportional to the wavelength."
+   },
+   "specific": {
+    "frame": "The wavelength of the unknown line is ___ than that of the green one. Its color could be ___.",
+    "slots": {
+     "a": {
+      "label": "Wavelength",
+      "options": [
+       "longer",
+       "shorter"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A larger angle means a larger path difference."
+      }
+     },
+     "b": {
+      "label": "Color",
+      "options": [
+       "red",
+       "violet",
+       "blue"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Violet has a shorter wavelength than green and lies closer to the center.",
+       "2": "Blue has a shorter wavelength than green and lies closer to the center."
+      }
+     }
+    },
+    "model": "The wavelength of the unknown line is longer than that of the green one. Its color could be red."
+   }
+  }
+ ]
+}
