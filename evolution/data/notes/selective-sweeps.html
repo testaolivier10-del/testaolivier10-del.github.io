@@ -1,0 +1,60 @@
+<p>When chloroquine was used against malaria on a large scale, resistant parasites spread through Asia and Africa. In Thailand, nearly all parasites now carry a resistance allele of the gene <i>pfcrt</i>. Look at the DNA around that gene, and you find something odd. For about 200,000 bases, parasites that elsewhere differ from one another are almost alike. Selection acted on one gene. Why has the whole neighborhood lost its variation?</p>
+
+<h2>Neighbors come along</h2>
+<p>A new allele arises on one chromosome, with one set of neighbors. If it is favored and rises fast, there is little time for recombination. The neighbors rise as well, whether they help or not. This is <b>genetic hitchhiking</b>. The other versions of the region disappear. The whole event is a <b>selective sweep</b>.</p>
+<figure id="fig-hap" data-fig="selective-sweeps-haplotypes"><figcaption>Invented chromosomes. Colors are different versions of the DNA.</figcaption></figure>
+<p>Farther from the favored allele, recombination has had more chances. There, other neighbors were brought in, and variation survives. So a sweep leaves a valley.</p>
+<div class="worked">
+<p><b>Worked problem: how far does a neighbor ride along?.</b> A favored allele took 150 generations to spread. A neutral site is 100 kb away. In this species, 100 kb means a recombination rate of 0.001. What share of the favored copies still has the first neighbor?</p>
+<p><b>1. Share that stays together per generation.</b> $1 - 0.001 = 0.999$.</p>
+<p><b>2. Over 150 generations.</b> $0.999^{150} = 0.86$.</p>
+<p><b>3. Farther out.</b> At 1,000 kb, $r = 0.01$ and $0.99^{150} = 0.22$.</p>
+<p><b>4. Read it.</b> At 100 kb most of the variation is gone. At 1,000 kb most of it is still there.</p>
+</div>
+
+<h2>Reading the valley</h2>
+<figure id="fig-valley" data-fig="selective-sweeps-valley"><figcaption>Simplified curves. Both sweeps removed all variation at the favored allele itself.</figcaption></figure>
+<ul>
+<li><b>Place.</b> The lowest point is near the selected site. In maize, variation is gone over the control region upstream of the gene <i>tb1</i>, for about 60 to 90 kb, but not in the coding region. Farmers in Mexico had selected how the gene is used, not its protein.</li>
+<li><b>Width.</b> A fast rise or little recombination makes a wide valley.</li>
+<li><b>Depth.</b> New mutations slowly fill it. After a very long time the sweep cannot be seen.</li>
+</ul>
+<p>The association with neighbors is also a clock.</p>
+<div class="worked">
+<p><b>Worked problem: how old is the allele?.</b> In a rat, 75% of the copies of a resistance allele still carry the marker allele next to which it arose. The recombination rate is 0.005. Rats have about 3 generations a year. When did it arise?</p>
+<p><b>1. Set up.</b> $(1 - 0.005)^t = 0.75$.</p>
+<p><b>2. Take logs.</b> $t = \frac{\ln 0.75}{\ln 0.995} = \frac{-0.288}{-0.00501} = 57$ generations.</p>
+<p><b>3. In years.</b> $\frac{57}{3} = 19$ years.</p>
+<p><b>4. Check.</b> The poison came into use a few decades ago. The result is reasonable.</p>
+</div>
+
+<h2>Hard and soft</h2>
+<table class="compare">
+<thead><tr><th></th><th>Hard sweep</th><th>Soft sweep</th></tr></thead>
+<tbody>
+<tr><th>Start</th><td>One copy of the allele</td><td>Several copies on different haplotypes</td></tr>
+<tr><th>How</th><td>A new mutation</td><td>The allele was present before it was favored, arose several times or came with migrants</td></tr>
+<tr><th>Haplotypes around the allele</th><td>One</td><td>Several</td></tr>
+<tr><th>Valley</th><td>Deep</td><td>Shallow and easy to miss</td></tr>
+</tbody>
+</table>
+<p>Large populations tend to have soft sweeps, because many mutations arise in them. If a trait depends on thousands of genes, selection may just shift many frequencies a little. Then there is no valley at all. How common each kind is in nature is debated.</p>
+
+<h2>Searching a whole genome</h2>
+<p>You do not need to know in advance which gene was favored. Sequence many individuals and measure variation along all chromosomes. Then look for places where three signs come together: little variation, long shared haplotypes, and allele frequencies that differ strongly from those of a related population. In sticklebacks, dogs, crops and people, such scans have turned up genes that nobody had suspected.</p>
+<p>A scan always finds some extreme places, even if no selection took place. Among 20,000 genes, the lowest 20 are the lowest 20 by definition. So a scan gives candidates. An experiment, or the same signal in a second population, makes the case.</p>
+
+<h2>What else lowers variation?</h2>
+<ul>
+<li><b>A bottleneck</b> lowers it across the genome. A valley that stands out from the rest is not explained by that. But bottlenecks also make variation patchy, so careful studies model the history of the population first.</li>
+<li><b>Background selection.</b> Harmful mutations arise all the time in genes. Selection removes them, together with the neutral variation beside them. Where recombination is low, this lowers variation steadily.</li>
+</ul>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Taking each common allele as favored.</b> It may be a hitchhiker.</li>
+<li><b>Expecting a wide valley from a slow rise.</b> Slow means more recombination and a narrow valley.</li>
+<li><b>Subtracting $r$ for each generation.</b> Multiply: $(1 - r)^t$.</li>
+<li><b>Naming the gene from the valley alone.</b> A valley may cover many genes. Tests of function have to follow.</li>
+<li><b>Looking at one place without the rest of the genome.</b> You need the usual level to see a drop.</li>
+</ul>
