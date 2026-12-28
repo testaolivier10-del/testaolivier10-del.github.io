@@ -52,7 +52,7 @@ test('qPCR: the crossings of the notes, and the glow meets the line there', () =
 
 test('typed answers are read forgivingly', () => {
   for (const [s, v] of [["5'-ACGT-3'", 'ACGT'], ['a c g t', 'ACGT'], ['3′-TGCA-5′', 'ACGT'], ['A–C–G', 'ACG']]) assert.equal(X.readBases(s), v, s); assert.equal(X.readBases(' '), null); assert.ok(Number.isNaN(X.readBases('hello')));
-  for (const [s, v] of [['4.2e9', 4.2e9], ['4.2 x 10^9', 4.2e9], ['4.2×10⁹', 4.2e9], ['4.2 billion', 4.2e9], ['4,200,000', 4.2e6], ['39 thousand', 39000], ['1/2', 0.5], ['2^10', 1024], ['about 250 bp', 250], ['cycle 21.9', 21.9], ['.5', 0.5], ['50 °C', 50]]) near(X.readNum(s), v, v * 1e-9, s); assert.equal(X.readNum(''), null);
+  for (const [s, v] of [['4.2e9', 4.2e9], ['4.2 x 10^9', 4.2e9], ['4.2×10⁹', 4.2e9], ['4.2 billion', 4.2e9], ['4,200,000', 4.2e6], ['39 thousand', 39000], ['1/2', 0.5], ['2^10', 1024], ['about 250 bp', 250], ['cycle 21.9', 21.9], ['.5', 0.5], ['1,9', 1.9], ['1,900', 1900], ['50 °C', 50]]) near(X.readNum(s), v, v * 1e-9, s); assert.equal(X.readNum(''), null);
 });
 
 test('the shipped data passes: seeded problems of every type, each solved again', () => { assert.deepEqual(check(data, loadMap()), []); });

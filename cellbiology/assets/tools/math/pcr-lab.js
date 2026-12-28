@@ -115,7 +115,7 @@
   function glow(n0, c){ var x = n0 * Math.pow(2, c) / LINE; return x / (1 + x / TOP); } // 1 is about the line; levels off at 10
   function glowAt(c0, c, f){ if(c0 == null) return 0; var x = Math.pow(f || 2, c - c0); return x / (1 + x / TOP); } // the same, from the crossing cycle
   var GLINE = 1 / (1 + 1 / TOP);
-  function chainCt(a, b){ var d = Math.abs(a - b), k = Math.pow(2, d), hi = a < b ? 'A' : 'B'; if(d < 0.05) return [{ t: 'Both cross at cycle ' + M.fixed(a, 1), role: 'o' }, { t: 'the same amount at the start', role: 't' }]; return [{ t: hi + ' crosses ' + M.fixed(d, 1) + ' cycles sooner', role: hi === 'A' ? 'a' : 'c' }, { t: '2 to the power ' + M.fixed(d, 1) + ' is ' + times(k), role: 'o' }, { t: hi + ' began with ' + times(k) + ' times as much', role: 't' }]; }
+  function chainCt(a, b){ var d = Math.abs(a - b), n = M.fixed(d, 1).replace(/\.0$/, ''), k = Math.pow(2, d), hi = a < b ? 'A' : 'B'; if(d < 0.05) return [{ t: 'Both cross at cycle ' + M.fixed(a, 1), role: 'o' }, { t: 'the same amount at the start', role: 't' }]; return [{ t: hi + ' crosses ' + n + (n === '1' ? ' cycle' : ' cycles') + ' sooner', role: hi === 'A' ? 'a' : 'c' }, { t: '2 to the power ' + n + ' is ' + times(k), role: 'o' }, { t: hi + ' began with ' + times(k) + ' times as much', role: 't' }]; }
   function times(k){ return k < 10 ? M.fmt(k, 2) : k < 1000 ? M.fmt(k, 2) : comma(+k.toPrecision(2)); }
 
   /* ================================================================ problems */
@@ -315,7 +315,7 @@
   function readBases(a){ var t = String(a == null ? '' : a).toUpperCase().replace(/[’′‘`´]/g, "'"); if(!t.trim()) return null; var back = /^\s*3\s*'?/.test(t) || /5\s*'?\s*$/.test(t), b = t.replace(/[35]\s*'?/g, '').replace(/[\s,;.\-–—−|]+/g, ''); if(!b || /[^ACGTU]/.test(b)) return NaN; return back ? rev(b) : b; }
   var SUP = { '⁰': 0, '¹': 1, '²': 2, '³': 3, '⁴': 4, '⁵': 5, '⁶': 6, '⁷': 7, '⁸': 8, '⁹': 9 };
   function readNum(a, unit){
-    var t = String(a == null ? '' : a).toLowerCase().replace(/[−–]/g, '-').replace(/[⁰¹²³⁴-⁹]+/g, function(s){ return '^' + s.split('').map(function(c){ return SUP[c]; }).join(''); }).trim(); if(!t) return null;
+    var t = String(a == null ? '' : a).toLowerCase().replace(/[−–]/g, '-').replace(/[⁰¹²³⁴-⁹]+/g, function(s){ return '^' + s.split('').map(function(c){ return SUP[c]; }).join(''); }).trim().replace(/^(\D*\d+),(\d{1,2})(?!\d)/, '$1.$2'); if(!t) return null; // 1,9 is 1.9 and 1,900 is 1900
     var num = '(-?(?:\\d{1,3}(?:[ ,]\\d{3})+(?:\\.\\d+)?|\\d*\\.?\\d+))', n = function(x){ return parseFloat(x.replace(/[ ,]/g, '')); }, m;
     if(m = new RegExp('^\\D*?' + num + '\\s*(?:x|×|\\*|·)\\s*(10|2)\\s*(?:\\^|\\*\\*)\\s*(-?\\d+(?:\\.\\d+)?)').exec(t)) return n(m[1]) * Math.pow(+m[2], +m[3]); if(m = new RegExp('^[^\\d-]*?' + num + '\\s*(?:\\^|\\*\\*)\\s*\\(?(-?\\d+(?:\\.\\d+)?)').exec(t)) return Math.pow(n(m[1]), +m[2]); if(m = /(-?\d*\.?\d+)e([+-]?\d+)/.exec(t)) return parseFloat(m[0]); if(m = new RegExp(num + '\\s*/\\s*' + num).exec(t)) return n(m[1]) / n(m[2]);
     m = new RegExp(num + '\\s*(billion|bn|b(?![a-z])|million|m(?![a-z])|thousand|k(?![a-z])|kb|%)?').exec(t); if(!m) return NaN; var u = m[2] || ''; return n(m[1]) * (/^b/.test(u) ? 1e9 : /^m/.test(u) ? 1e6 : /^(t|k)/.test(u) ? 1e3 : 1);
@@ -335,7 +335,7 @@
     if(p.rel > 0.003 && Math.abs(x - p.key) <= 2.5 * Math.max(p.rel * Math.abs(p.key), p.abs || 0)) return { ok: false, why: ['Close. Round only at the end.'] }; if(p.key > 200 && [10, 100, 1000].some(function(k){ return near(x * k, p.key, p) || near(x / k, p.key, p); })) return { ok: false, why: ['The digits are right. Count the zeros again.'] };
     return { ok: false, why: ['Not yet. ' + p.hints[0]] };
   }
-  function show(p){ var k = p.key; return p.sub === 'std' ? comma(+k.toPrecision(2)) : p.unit === 'copies' && k > 1e5 ? comma(+k.toPrecision(3)) : p.unit === 'times' ? M.fmt(k, 3) : p.sub === 'dilute' ? c1(k) : comma(k); }
+  function show(p){ var k = p.key; return p.sub === 'std' ? comma(+k.toPrecision(2)) : p.unit === 'times' ? M.fmt(k, 3) : p.sub === 'dilute' ? c1(k) : comma(k); }
   function answerText(p){ if(p.options){ var o = p.options.filter(function(x){ return x.key === p.answer; })[0]; return p.mono ? five(o.t) : o.t; } if(p.dna) return five(p.key); return p.sub === 'dilute' ? 'cycle ' + show(p) : show(p) + ' ' + (p.key === 1 ? p.unit.replace(/s$/, '') : p.unit); }
 
   M.register('pcrLab', { GENES: GENES, W: W, K: { CYC: CYC, PILE: PILE, END: END, LAST: LAST, PH: PH, N: N, MIN: MIN, MAX: MAX, GAP: GAP, OFF: OFF, T0: T0, T1: T1, LINE: LINE, TOP: TOP, GLINE: GLINE, CMAX: CMAX }, comp: comp, rev: rev, rc: rc, tm: tm, gc: gc, kind: kind, copy: copy, tree: tree, census: census, phase: phase, grown: grown, run: run, chain: chain, start: start, primer: primer, fits: fits, outcome: outcome, limits: limits, chainPrimers: chainPrimers, ct: ct, startOf: startOf, glow: glow, glowAt: glowAt, chainCt: chainCt, times: times, comma: comma, five: five, TYPES: TYPES, SUBS: SETS, generate: generate, check: check, readBases: readBases, readNum: readNum, answerText: answerText });

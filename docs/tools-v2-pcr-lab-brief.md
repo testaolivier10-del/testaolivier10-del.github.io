@@ -1,7 +1,7 @@
 # Tools v2: Cell and Molecular Biology PCR Lab (brief and build notes)
 
 Status file for `cellbiology/tools/pcr-lab.html` (Chapter 8, topic pcr-qpcr, Premium). Standard: `docs/tools-v2-standard.md`.
-Built 2026-12-28. Independent review: not done yet.
+Built 2026-12-28. Independent review 2026-12-28: PASS (below).
 
 ## The one main idea
 **Two primers mark the ends of a piece of DNA, and each cycle at most doubles what lies between them.**
@@ -52,9 +52,25 @@ reference gene, ΔΔCt). Every problem has a picture of its own numbers. `?seed=
 - Node tests: 11 pass. Every copy starts at a primer, runs opposite to its template and grows only at its 3′ end; strands part only when hot,
   primers land only when cool. 300 problems of each type solved again by a separate checker, planted mistakes caught.
 - Chromium at 320, 360, 390, 768, 844 by 390, 1024, 1440, 1920 in reduced motion: 1,856 moments, every kind of problem answered wrong then
-  right. No page errors, no sideways scroll, names never touch. Left: at 320 px wide two answer marks and two knobs touch by a few pixels.
+  right. No page errors, no sideways scroll, names never touch.
 - With motion on at 1440: knob dragged past both ends, keys, Play, a primer dragged into the other, turned round, 33 and 70 °C. Median frame 17 ms.
 - Dark looked at by eye at 390 and 1440. Seen beside Gel Lab at 1440: same level. Not put beside the water pollution flagship.
+
+## Independent review (2026-12-28): PASS
+- **Science, solved again with the reviewer's own code:** strands and double strands for cycles 1 to 10 copied letter by letter on made up DNA, all
+  equal to `census`. All five sequences equal NCBI's coding records letter for letter; the globins differ in 32 of 444. 20,000 random primer pairs on
+  both genes (strand, direction, melting temperature, wrong letters, landing, growing, length): no difference. Two of each of the 29 kinds read by hand.
+- **5 °C per wrong letter:** no answer key uses it. The twin problem goes by the number of wrong letters and the 3′ end, and says so. In Explore it only sets when
+  a poor match lets go. The one idea it could blur, that the place of a wrong letter does not matter, is met by the 3′ end rule and by "?". Kept.
+- **Is it too much?** Three tabs, one idea and one main control each, and the first needs one drag. Nothing cut. Quieter now: a session never opens
+  with one of the hard kinds, and "5 cycles sooner", not "5.0".
+- **Fixed:** at 320 px the strand count ran off the picture from about cycle 14 (now short numbers, and the 2 old strands leave the row); the knob's
+  "cycle 14" tag was cut off on phones; the knob sat on the temperature labels; answer marks touched at 320; the reading "2,620,000" stood above a worked
+  2,621,440; "1,9" is now read as 1.9; a primer's letters no longer break over two lines in the solution.
+- **Tried to break it:** knobs dragged far past both ends, nine quick turns, both temperature ends, tabs, theme and width changed together, odd answers. No errors.
+  Sweep run again after the fixes: 1,856 moments at eight sizes, no page errors. Left: two qPCR knobs touch at 320 when set almost equal or
+  next to the cycle line; both can still be dragged and keyed.
+- Rule 10's parts a to d are there, and the tool does what (d) says.
 
 ## Open
 - No real phone, screen reader program or students.
