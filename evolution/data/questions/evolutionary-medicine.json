@@ -2,25 +2,25 @@
  "stimuli": {
   "evolutionary-medicine-s1": {
    "kind": "quantitative",
-   "title": "Alarm bells",
-   "text": "Vomiting is a defense. It costs energy, water and a meal. Suppose that a false alarm costs 200 kcal. Not vomiting when food is poisonous costs the equivalent of 20,000 kcal on average. Vomiting avoids this loss.",
+   "title": "Spitting out a bitter leaf",
+   "text": "A monkey tastes something bitter. It can spit the leaf out and lose a meal, or swallow it. Spitting out costs 90 kcal, whether or not the leaf is poisonous. A poisonous leaf that is swallowed costs the equivalent of 3,600 kcal on average. A harmless one costs nothing.",
    "invented": true,
    "table": {
     "caption": "Costs in kcal (invented data for practice)",
     "cols": [
      "Case",
-     "Vomit",
-     "Do not vomit"
+     "Spit out",
+     "Swallow"
     ],
     "rows": [
      [
-      "Food is poisonous",
-      "200",
-      "20,000"
+      "Leaf is poisonous",
+      "90",
+      "3,600"
      ],
      [
-      "Food is safe",
-      "200",
+      "Leaf is harmless",
+      "90",
       "0"
      ]
     ]
@@ -103,10 +103,10 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "Above what chance of poison, in percent, is vomiting the cheaper choice?",
+   "q": "Above what chance of poison, in percent, is spitting out the cheaper choice?",
    "stimulus": "evolutionary-medicine-s1",
    "why": {
-    "correct": "Vomiting costs 200 in any case. Not vomiting costs $20{,}000p$. They are equal at $p = \\frac{200}{20{,}000} = 1\\%$."
+    "correct": "Spitting out costs 90 in any case. Swallowing costs $3{,}600p$ on average. They are equal at $p = \\frac{90}{3{,}600} = 2.5\\%$."
    },
    "numeric": {
     "from": {
@@ -116,23 +116,23 @@
       {
        "fn": "div",
        "args": [
-        200,
-        20000
+        90,
+        3600
        ]
       }
      ]
     },
     "prob": false,
     "unit": "%",
-    "tol": 0.05,
+    "tol": 0.1,
     "mistakes": [
      {
       "value": 50,
-      "why": "The costs are not equal. Set 200 equal to 20,000<i>p</i>."
+      "why": "The costs are not equal. Set 90 equal to 3,600<i>p</i>."
      },
      {
-      "value": 100,
-      "why": "Divide 200 by 20,000 and turn it into a percent."
+      "value": 40,
+      "why": "Divide 90 by 3,600 and turn it into a percent."
      }
     ]
    }
@@ -145,27 +145,27 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "A defense goes off each time when the chance of poison is 5%. In 200 such meals, how many of the alarms are false?",
+   "q": "A taste signals a chance of poison of 8%. The monkey spits out 150 such leaves. How many of them were harmless?",
    "stimulus": "evolutionary-medicine-s1",
    "why": {
-    "correct": "5% of 200 meals are poisonous, which is 10. The other $200 \\times 0.95 = 190$ alarms are false. And the defense still pays: it costs $200 \\times 200 = 40{,}000$ and saves $10 \\times 20{,}000 = 200{,}000$ kcal."
+    "correct": "8% of 150 leaves are poisonous, which is 12. The other $150 \\times 0.92 = 138$ were harmless. And the habit still pays: it costs $150 \\times 90 = 13{,}500$ and saves $12 \\times 3{,}600 = 43{,}200$ kcal."
    },
    "numeric": {
     "from": {
      "fn": "mul",
      "args": [
-      200,
-      0.95
+      150,
+      0.92
      ]
     },
     "prob": false,
-    "unit": "alarms",
+    "unit": "leaves",
     "askUnit": false,
     "tol": 0.5,
     "mistakes": [
      {
-      "value": 10,
-      "why": "Those are the true alarms."
+      "value": 12,
+      "why": "Those are the poisonous leaves."
      }
     ]
    }
