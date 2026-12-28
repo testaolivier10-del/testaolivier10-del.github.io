@@ -13,7 +13,7 @@ by script with the hand-worked line in each explanation; notes numbers were work
 ## Choices
 - "Frequency" is left to the waves chapter: rates of turning are given in rpm.
 - Tension is F_T here, because T is the period. The generic words period and apparent weight are not scanned as terms.
-- Escape speed and potential energy far from a planet are not in the outline and are not taught.
+- Escape speed and potential energy far from a planet are taught in conservation-of-energy (chapter 7).
 
 ## Open points
 - "Relative centrifugal force" is the laboratory name; the notes say that no outward force acts as seen from the ground.

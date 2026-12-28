@@ -74,6 +74,32 @@
      ]
     ]
    }
+  },
+  "conservation-of-energy-s4": {
+   "kind": "quantitative",
+   "title": "Leaving two airless moons",
+   "text": "Two moons with almost no air. Use G = 6.674 × 10<sup>−11</sup> N·m²/kg², and ignore the pull of all other bodies.",
+   "source": "NASA planetary fact sheets, rounded",
+   "table": {
+    "caption": "Two moons",
+    "cols": [
+     "Moon",
+     "Mass (kg)",
+     "Radius (m)"
+    ],
+    "rows": [
+     [
+      "Enceladus, a moon of Saturn",
+      "1.08 × 10<sup>20</sup>",
+      "2.52 × 10<sup>5</sup>"
+     ],
+     [
+      "Our Moon",
+      "7.35 × 10<sup>22</sup>",
+      "1.737 × 10<sup>6</sup>"
+     ]
+    ]
+   }
   }
  },
  "items": [
@@ -798,6 +824,180 @@
      "Not right: U falls while K stays the same. Drag takes the energy away.",
      "Not right: the motor does work and adds energy.",
      "Right: the normal force is perpendicular to the motion and does no work."
+    ]
+   }
+  },
+  {
+   "id": "cph-conservation-of-energy-18",
+   "unit": "work-energy",
+   "topic": "conservation-of-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Jets of water ice shoot out of the surface of Enceladus. What is the smallest speed at which a grain can leave the moon for good, in m/s?",
+   "stimulus": "conservation-of-energy-s4",
+   "why": {
+    "correct": "The grain just escapes if its total energy is zero: $\\frac{1}{2}mv^2 - \\frac{GMm}{R} = 0$. $v = \\sqrt{\\frac{2GM}{R}} = \\sqrt{\\frac{2(6.674 \\times 10^{-11}\\text{ N·m}^2/\\text{kg}^2)(1.08 \\times 10^{20}\\text{ kg})}{2.52 \\times 10^5\\text{ m}}} = 239\\text{ m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          6.6743e-11,
+          1.08e+20
+         ]
+        },
+        252000.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "orbitV",
+       "args": [
+        1.08e+20,
+        252000.0
+       ]
+      },
+      "why": "That is the speed of a circular orbit at the surface. Escape needs √2 times more."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          6.6743e-11,
+          1.08e+20
+         ]
+        },
+        252000.0
+       ]
+      },
+      "why": "That is the speed squared. Take the square root."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-conservation-of-energy-19",
+   "unit": "work-energy",
+   "topic": "conservation-of-energy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A rock is thrown up from our Moon at 2600 m/s by an impact. How fast is it still moving when it is very far away, in m/s?",
+   "stimulus": "conservation-of-energy-s4",
+   "why": {
+    "correct": "Far away U is zero: $\\frac{1}{2}mv_0^2 - \\frac{GMm}{R} = \\frac{1}{2}mv^2$. $v = \\sqrt{v_0^2 - \\frac{2GM}{R}} = \\sqrt{6.76 \\times 10^6 - 5.65 \\times 10^6}\\text{ m/s} = 1050\\text{ m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        6760000.0,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            6.6743e-11,
+            7.35e+22
+           ]
+          },
+          1737000.0
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.03,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        2600,
+        {
+         "fn": "sqrt",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              2,
+              6.6743e-11,
+              7.35e+22
+             ]
+            },
+            1737000.0
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Speeds do not subtract. Subtract their squares, which go with the energies."
+     },
+     {
+      "value": 0,
+      "why": "It would be left with no speed if it started at exactly the escape speed, 2380 m/s."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-conservation-of-energy-20",
+   "unit": "work-energy",
+   "topic": "conservation-of-energy",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A probe is to be launched from our Moon. Which change lowers the launch speed it needs to escape?",
+   "stimulus": "conservation-of-energy-s4",
+   "options": [
+    "Starting from a tall tower",
+    "Launching it level, not straight up",
+    "Doubling its mass",
+    "Cutting its mass in half"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "$v = \\sqrt{\\frac{2GM}{r}}$ contains the mass of the Moon and the distance from its center.",
+    "options": [
+     "Right: farther from the center, U is less negative, so less kinetic energy is needed.",
+     "Energy has no direction. The same speed is enough if nothing is in the way.",
+     "The mass cancels in ½mv² = GMm/r.",
+     "The mass cancels. A lighter probe needs less energy, but the same speed."
     ]
    }
   }
