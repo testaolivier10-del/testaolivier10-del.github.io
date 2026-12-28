@@ -1,0 +1,71 @@
+{
+ "topic": "clades-groups",
+ "hook": "Is a trout closer kin to a lungfish than a bear is? Both are fish, after all. The answer is no. A lungfish is closer kin to you than to a trout, and the word \"fish\" hides it.",
+ "prereq": [
+  {
+   "q": "What makes two taxa closer relatives than a third?",
+   "options": [
+    "A more recent common ancestor",
+    "A shorter distance on the page",
+    "A more similar way of life"
+   ],
+   "correct": 0,
+   "why": "Trace both lines back to where they meet.",
+   "review": "reading-trees"
+  },
+  {
+   "q": "In ((X,Y),Z), what is the sister of Z?",
+   "options": [
+    "The pair of X and Y",
+    "X alone",
+    "Y alone"
+   ],
+   "correct": 0,
+   "why": "Z shares its branch point with the pair.",
+   "review": "reading-trees"
+  }
+ ],
+ "figure": {
+  "figure": "clades-groups-kinds",
+  "caption": "The same tree three times. Ask each time: is anything missing, and is there one shared ancestor in the group?"
+ },
+ "chain": [
+  {
+   "cause": "Pick a set of species",
+   "effect": "find their most recent common ancestor"
+  },
+  {
+   "cause": "Follow every line that leaves that ancestor",
+   "effect": "you have the full list of descendants"
+  },
+  {
+   "cause": "Compare the list with your set",
+   "effect": "nothing missing: it is a clade"
+  },
+  {
+   "cause": "Something is missing, or the likeness arose more than once",
+   "effect": "the group is paraphyletic or polyphyletic"
+  }
+ ],
+ "ideas": [
+  "Clade: an ancestor and all of its descendants. One snip removes it.",
+  "Paraphyletic: a clade with a branch left out.",
+  "Polyphyletic: tips joined by a likeness that arose separately.",
+  "Clades nest. Two clades are one inside the other, or separate."
+ ],
+ "misconception": {
+  "wrong": "Species with the same everyday name, such as fish or wasps, make up a natural group.",
+  "right": "Everyday names often follow looks. Fish leave out the four-limbed animals and wasps leave out ants and bees, so neither is a clade."
+ },
+ "check": [
+  "evo-clades-groups-1",
+  "evo-clades-groups-2",
+  "evo-clades-groups-4",
+  "evo-clades-groups-5",
+  "evo-clades-groups-6",
+  "evo-clades-groups-11",
+  "evo-clades-groups-12",
+  "evo-clades-groups-14"
+ ],
+ "summary": "A clade is an ancestor with all of its descendants. Check any group by finding the most recent common ancestor and listing everything that comes from it. If a branch is missing the group is paraphyletic. If a separately evolved likeness holds it together it is polyphyletic. Clades are useful because their members share inherited features."
+}
