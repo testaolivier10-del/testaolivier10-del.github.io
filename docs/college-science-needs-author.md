@@ -10,7 +10,7 @@
 - Reviewed 2026-12-28. The bears were replaced by the Bunnersjöarna trout and the achondroplasia set was reworded; nothing is waiting for a person.
 - College Physics, electric circuits: `CphGrade.normUnit` reads the unit "A" (ampere) as "per", so a key in A is refused. Worked around with
   "amps"; the engine needs a small fix (also for A/m² and A·h).
-- College Physics: potential energy is <i>U</i> in Part 1 and Part 2. The first law chapter needs to keep internal energy apart from it.
+- College Physics: potential energy is <i>U</i> in Part 1 and Part 2. The first law notes now say that U is internal energy in that chapter (2026-12-28).
 - College Physics, nerve-electricity-safety: first aid lines (question 17, notes) were checked 2026-12-28 against AHA, ESFI and UMass Memorial pages. A person with first aid training should still read them once.
 - General Chemistry, `electrolytes-solutions-s1`: conductivity of 0.10 M CaCl2 ("about 19 mS/cm") is an estimate; check it against CRC. No key uses it.
 - General Chemistry, `frq-reaction-yield-chromium-furnace`: chromium from Cr2O3 and Si is a common textbook reaction. Numbers and parts are ours; keep it or change the metal?
@@ -67,3 +67,11 @@
 
 ## College Physics: optics, chapters 22 to 24 (review, 2026-12-28)
 - The shared web search limit ran out. The 36 question sets were never searched for matches (OpenStax problem lists were read); see the three accuracy reports.
+
+## College Physics: oscillations, waves-sound, temperature-heat, thermodynamics (review, 2026-12-28)
+- Web search ran out for the day, so no originality search was done. OpenStax problem lists were compared instead. The accuracy files list what is left to search.
+
+## College Physics: rotation, statics-elasticity, fluids (review, 2026-12-28)
+- Web searches ran out during this review. Most data sets of the three chapters were never searched for originality; the lists are in the three accuracy reports.
+- `viscosity-poiseuille` set 3: 85 mmHg where the smallest arteries begin is credited to Guyton but was not seen there. Check the figure in the book. No key changes.
+- `frq-statics-elasticity-hip-cane` (rewritten) and `levers-in-body` on lifting: a person with clinical training should read them once.

@@ -757,27 +757,33 @@
    "practice": "4",
    "level": "analyze",
    "diff": 2,
-   "q": "A dancer of 540 N stands on the toes of one foot. The ground pushes up on the ball of the foot, 13 cm in front of the ankle joint. The calf muscle pulls up on the heel, 4.5 cm behind the joint. Ignore the weight of the foot. What is the pull of the muscle, in N?",
+   "q": "A dancer of 540 N stands on the toes of one foot and lifts a partner's bag. The ground pushes up on the ball of the foot, 12.5 cm in front of the ankle joint. The calf muscle pulls up on the heel, 4.8 cm behind the joint, with at most 2100 N. Ignore the weight of the foot. What is the heaviest bag the dancer can hold in this position, in N?",
    "why": {
-    "correct": "About the ankle: $F_m(4.5\\text{ cm}) = (540\\text{ N})(13\\text{ cm})$. $F_m = 1560\\text{ N}$, almost three times the weight of the dancer."
+    "correct": "About the ankle: $F_N(12.5\\text{ cm}) = (2100\\text{ N})(4.8\\text{ cm})$, so the ground can push with at most $F_N = 806\\text{ N}$. That has to carry dancer and bag: $806\\text{ N} - 540\\text{ N} = 266\\text{ N}$."
    },
    "numeric": {
     "from": {
-     "fn": "div",
+     "fn": "sub",
      "args": [
       {
-       "fn": "mul",
+       "fn": "div",
        "args": [
-        540,
-        13
+        {
+         "fn": "mul",
+         "args": [
+          2100,
+          4.8
+         ]
+        },
+        12.5
        ]
       },
-      4.5
+      540
      ]
     },
     "prob": false,
     "unit": "N",
-    "rel": 0.0286,
+    "rel": 0.03,
     "askUnit": false,
     "mistakes": [
      {
@@ -787,30 +793,24 @@
         {
          "fn": "mul",
          "args": [
-          540,
-          4.5
+          2100,
+          4.8
          ]
         },
-        13
+        12.5
        ]
       },
-      "why": "The muscle has the shorter lever arm, so its force is the larger one."
+      "why": "That is the whole push of the ground. The dancer's own 540 N is part of it."
      },
      {
       "from": {
-       "fn": "div",
+       "fn": "sub",
        "args": [
-        {
-         "fn": "mul",
-         "args": [
-          540,
-          13
-         ]
-        },
-        17.5
+        2100,
+        540
        ]
       },
-      "why": "Measure both distances from the ankle joint."
+      "why": "The muscle and the ground act at different distances from the ankle. Balance the torques first."
      }
     ]
    }
