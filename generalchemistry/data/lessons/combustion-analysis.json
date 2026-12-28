@@ -1,0 +1,72 @@
+{
+ "topic": "combustion-analysis",
+ "hook": "In 1831 Justus von Liebig built a small set of glass bulbs that could catch and weigh the CO<sub>2</sub> from a burning sample. It made finding the formula of a natural compound a day's work. The American Chemical Society still has the bulbs on its logo.",
+ "prereq": [
+  {
+   "q": "You have 0.0200 mol of C and 0.00750 mol of O. What is the ratio of C to O?",
+   "options": [
+    "8 to 3",
+    "3 to 1",
+    "2 to 1"
+   ],
+   "correct": 0,
+   "why": "0.0200 / 0.00750 is 2.67, which is 8/3.",
+   "review": "empirical-molecular-formulas"
+  },
+  {
+   "q": "What is the mass percent of carbon in CO<sub>2</sub>?",
+   "options": [
+    "27.3%",
+    "33.3%",
+    "12.0%"
+   ],
+   "correct": 0,
+   "why": "12.011 / 44.009 = 0.273.",
+   "review": "percent-composition"
+  }
+ ],
+ "figure": {
+  "figure": "combustion-analysis-atoms",
+  "caption": "Count the dark C atoms on both sides, then the H atoms."
+ },
+ "chain": [
+  {
+   "cause": "The sample burns in plenty of oxygen",
+   "effect": "all its carbon becomes CO<sub>2</sub> and all its hydrogen becomes H<sub>2</sub>O"
+  },
+  {
+   "cause": "Two absorbers catch the gases one after the other",
+   "effect": "their gains in mass are the CO<sub>2</sub> and the H<sub>2</sub>O"
+  },
+  {
+   "cause": "One C in each CO<sub>2</sub> and two H in each H<sub>2</sub>O",
+   "effect": "you get the moles of C and H in the sample"
+  },
+  {
+   "cause": "The sample weighs more than its C and H",
+   "effect": "what is missing is oxygen"
+  }
+ ],
+ "ideas": [
+  "mol C = mol CO<sub>2</sub>.",
+  "mol H = 2 × mol H<sub>2</sub>O.",
+  "Mass of O = sample − mass of C − mass of H. Use masses here, never moles.",
+  "Then divide by the smallest, as for any empirical formula.",
+  "An error in C or H lands in the element found by difference."
+ ],
+ "misconception": {
+  "wrong": "The oxygen in the sample can be found from the oxygen in the CO<sub>2</sub> and H<sub>2</sub>O.",
+  "right": "Most of that oxygen came from the gas used for burning. Find the sample's own oxygen by subtracting C and H from its mass."
+ },
+ "check": [
+  "gch-combustion-analysis-1",
+  "gch-combustion-analysis-2",
+  "gch-combustion-analysis-3",
+  "gch-combustion-analysis-4",
+  "gch-combustion-analysis-5",
+  "gch-combustion-analysis-6",
+  "gch-combustion-analysis-7",
+  "gch-combustion-analysis-14"
+ ],
+ "summary": "Combustion analysis burns a weighed sample. The CO<sub>2</sub> gives the carbon and the H<sub>2</sub>O gives the hydrogen, two atoms for each molecule. Any other single element, usually oxygen, is found by subtracting from the mass of the sample. The moles then give the empirical formula as before."
+}

@@ -1,0 +1,877 @@
+{
+ "stimuli": {
+  "combustion-analysis-s1": {
+   "kind": "quantitative",
+   "title": "The flavor of vanilla",
+   "text": "A 0.3804 g sample of vanillin, which contains just C, H and O, is burned completely.",
+   "invented": true,
+   "table": {
+    "caption": "Burning vanillin (invented data for practice)",
+    "cols": [
+     "Substance",
+     "Mass (g)"
+    ],
+    "rows": [
+     [
+      "Vanillin burned",
+      "0.3804"
+     ],
+     [
+      "CO<sub>2</sub> collected",
+      "0.8802"
+     ],
+     [
+      "H<sub>2</sub>O collected",
+      "0.1801"
+     ]
+    ]
+   }
+  },
+  "combustion-analysis-s2": {
+   "kind": "quantitative",
+   "title": "Testing the apparatus",
+   "text": "Before an unknown is run, a lab tests its apparatus with benzoic acid, C<sub>7</sub>H<sub>6</sub>O<sub>2</sub>, which should be 68.85% C and 4.95% H. A 0.2000 g portion is used each time. The picture shows the tube. The first absorber takes up water. The second takes up CO<sub>2</sub>, and it would take up water as well.",
+   "invented": true,
+   "table": {
+    "caption": "Three test runs (invented data for practice)",
+    "cols": [
+     "Run",
+     "CO<sub>2</sub> (g)",
+     "Carbon found (%)",
+     "Hydrogen found (%)"
+    ],
+    "rows": [
+     [
+      "1",
+      "0.5045",
+      "?",
+      "4.96"
+     ],
+     [
+      "2",
+      "0.5043",
+      "68.8",
+      "6.1"
+     ],
+     [
+      "3",
+      "0.4480",
+      "61.1",
+      "4.94"
+     ]
+    ]
+   },
+   "figure": "combustion-analysis-apparatus"
+  },
+  "combustion-analysis-s3": {
+   "kind": "quantitative",
+   "title": "A compound with nitrogen",
+   "text": "Histamine, which your body releases in an allergy, contains just C, H and N. A 0.2223 g sample gives 0.4401 g of CO<sub>2</sub> and 0.1621 g of H<sub>2</sub>O. Nitrogen leaves as N<sub>2</sub> gas, which is not collected.",
+   "invented": true,
+   "table": {
+    "caption": "Burning histamine (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Sample",
+      "0.2223 g"
+     ],
+     [
+      "CO<sub>2</sub>",
+      "0.4401 g"
+     ],
+     [
+      "H<sub>2</sub>O",
+      "0.1621 g"
+     ],
+     [
+      "Molar mass",
+      "about 111 g/mol"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-combustion-analysis-1",
+   "unit": "moles-composition",
+   "topic": "combustion-analysis",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "In combustion analysis, where does the hydrogen of the sample end up?",
+   "options": [
+    "In the carbon dioxide",
+    "In hydrogen gas that leaves the tube",
+    "In the ash that stays behind",
+    "In the water"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Carbon goes to CO<sub>2</sub> and hydrogen goes to H<sub>2</sub>O. Weigh those and work backward.",
+    "options": [
+     "CO<sub>2</sub> holds no hydrogen. It collects the carbon.",
+     "With plenty of oxygen, the hydrogen burns.",
+     "A compound of C, H and O leaves no ash.",
+     "Right: each water molecule carries two hydrogen atoms from the sample."
+    ]
+   }
+  },
+  {
+   "id": "gch-combustion-analysis-2",
+   "unit": "moles-composition",
+   "topic": "combustion-analysis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many grams of carbon were in the sample?",
+   "stimulus": "combustion-analysis-s1",
+   "why": {
+    "correct": "$0.8802\\ \\text{g CO}_2 \\times \\frac{1\\ \\text{mol}}{44.009\\ \\text{g}} = 0.02000$ mol of CO<sub>2</sub>, so 0.02000 mol of C, which is $0.02000 \\times 12.011 = 0.2402$ g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "moles",
+       "args": [
+        0.8802,
+        "CO2"
+       ]
+      },
+      12.011
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "tol": 0.003,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 0.8802,
+      "why": "That is the CO₂. Most of its mass is oxygen."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.8802,
+        0.3333
+       ]
+      },
+      "why": "One atom in three is carbon, but by mass carbon is 27.3% of CO₂."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-combustion-analysis-3",
+   "unit": "moles-composition",
+   "topic": "combustion-analysis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many moles of hydrogen atoms were in the sample?",
+   "stimulus": "combustion-analysis-s1",
+   "why": {
+    "correct": "$\\frac{0.1801\\ \\text{g}}{18.015\\ \\text{g/mol}} = 0.009997$ mol of water. Each holds 2 H: $0.01999$ mol of H."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "moles",
+       "args": [
+        0.1801,
+        "H2O"
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mol",
+    "tol": 0.0004,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "moles",
+       "args": [
+        0.1801,
+        "H2O"
+       ]
+      },
+      "why": "That is the moles of water. Each molecule has two hydrogen atoms."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-combustion-analysis-4",
+   "unit": "moles-composition",
+   "topic": "combustion-analysis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many grams of oxygen were in the sample?",
+   "stimulus": "combustion-analysis-s1",
+   "why": {
+    "correct": "Carbon is 0.2402 g and hydrogen is $0.01999 \\times 1.008 = 0.0202$ g. The rest is oxygen: $0.3804 - 0.2402 - 0.0202 = 0.1200$ g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        0.3804,
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "moles",
+           "args": [
+            0.8802,
+            "CO2"
+           ]
+          },
+          12.011
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          {
+           "fn": "moles",
+           "args": [
+            0.1801,
+            "H2O"
+           ]
+          }
+         ]
+        },
+        1.008
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "tol": 0.003,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        0.3804,
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "moles",
+           "args": [
+            0.8802,
+            "CO2"
+           ]
+          },
+          12.011
+         ]
+        }
+       ]
+      },
+      "why": "You left out the hydrogen. Subtract it too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-combustion-analysis-5",
+   "unit": "moles-composition",
+   "topic": "combustion-analysis",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the empirical formula of vanillin?",
+   "stimulus": "combustion-analysis-s1",
+   "options": [
+    "C<sub>3</sub>H<sub>3</sub>O",
+    "C<sub>5</sub>H<sub>5</sub>O<sub>2</sub>",
+    "C<sub>8</sub>H<sub>8</sub>O<sub>3</sub>",
+    "C<sub>8</sub>H<sub>4</sub>O<sub>3</sub>"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Moles: 0.02000 C, 0.01999 H and 0.00750 O. Divide by 0.00750, then multiply by 3.",
+    "options": [
+     "The ratio is 2.67 to 2.67 to 1. That is too far from 3 to round.",
+     "That ratio would be 2.5 to 1, not 2.67.",
+     "Right: 2.67 is 8/3, so multiply by 3.",
+     "This counts one hydrogen for each water. There are two."
+    ]
+   }
+  },
+  {
+   "id": "gch-combustion-analysis-6",
+   "unit": "moles-composition",
+   "topic": "combustion-analysis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent carbon does run 1 give?",
+   "stimulus": "combustion-analysis-s2",
+   "why": {
+    "correct": "$0.5045 \\times \\frac{12.011}{44.009} = 0.1377$ g of carbon, and $\\frac{0.1377}{0.2000} \\times 100\\% = 68.8\\%$. The apparatus works."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "moles",
+         "args": [
+          0.5045,
+          "CO2"
+         ]
+        },
+        12.011
+       ]
+      },
+      0.2
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "moles",
+           "args": [
+            0.5045,
+            "CO2"
+           ]
+          },
+          12.011
+         ]
+        },
+        0.5045
+       ]
+      },
+      "why": "That is the percent of carbon in CO₂. Divide by the mass of the sample."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-combustion-analysis-7",
+   "unit": "moles-composition",
+   "topic": "combustion-analysis",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the most likely cause of the result in run 2?",
+   "stimulus": "combustion-analysis-s2",
+   "options": [
+    "The sample or the tube was damp",
+    "Some CO<sub>2</sub> leaked out before the absorber",
+    "The sample burned in part",
+    "Too little of the sample was weighed out"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Carbon is right and hydrogen is high, so look for water that did not come from the reaction.",
+    "options": [
+     "Right: extra water is counted as hydrogen, and the carbon is not affected.",
+     "That would lower the carbon.",
+     "That would lower the carbon too.",
+     "Then both percents would shift in the same direction."
+    ]
+   }
+  },
+  {
+   "id": "gch-combustion-analysis-8",
+   "unit": "moles-composition",
+   "topic": "combustion-analysis",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In run 3 some of the carbon left the tube as carbon monoxide, CO. If the sample had been an unknown, what would happen to its oxygen, found by subtraction?",
+   "stimulus": "combustion-analysis-s2",
+   "options": [
+    "It would not change, because oxygen is not measured",
+    "It would come out too high",
+    "It would come out too low",
+    "It would come out as zero"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Whatever is lost turns up in the element found by difference.",
+    "options": [
+     "It is worked out from the other results, so it takes on their errors.",
+     "Right: the missing carbon is counted as oxygen.",
+     "The carbon came out too low. What is left over is then too large.",
+     "The lost carbon adds to the oxygen. It does not remove it."
+    ]
+   }
+  },
+  {
+   "id": "gch-combustion-analysis-9",
+   "unit": "moles-composition",
+   "topic": "combustion-analysis",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why must the water absorber come before the CO<sub>2</sub> absorber?",
+   "stimulus": "combustion-analysis-s2",
+   "options": [
+    "Water moves through the tube faster than CO<sub>2</sub>",
+    "Water has to form before CO<sub>2</sub> can form",
+    "The CO<sub>2</sub> absorber would take up the water as well",
+    "The CO<sub>2</sub> absorber works better when it is wet"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Each absorber must gain mass from just one substance.",
+    "options": [
+     "The gases travel together in the stream of oxygen.",
+     "Both form in the same flame.",
+     "Right: then its gain in mass would mix the two, and no water would reach the other.",
+     "The order is about keeping the two masses apart."
+    ]
+   }
+  },
+  {
+   "id": "gch-combustion-analysis-10",
+   "unit": "moles-composition",
+   "topic": "combustion-analysis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many grams of nitrogen were in the sample?",
+   "stimulus": "combustion-analysis-s3",
+   "why": {
+    "correct": "C: $\\frac{0.4401}{44.009} \\times 12.011 = 0.1201$ g. H: $\\frac{2(0.1621)}{18.015} \\times 1.008 = 0.0181$ g. N: $0.2223 - 0.1201 - 0.0181 = 0.0841$ g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        0.2223,
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "moles",
+           "args": [
+            0.4401,
+            "CO2"
+           ]
+          },
+          12.011
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          {
+           "fn": "moles",
+           "args": [
+            0.1621,
+            "H2O"
+           ]
+          }
+         ]
+        },
+        1.008
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "tol": 0.0025,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        0.2223,
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "moles",
+           "args": [
+            0.4401,
+            "CO2"
+           ]
+          },
+          12.011
+         ]
+        }
+       ]
+      },
+      "why": "Take away the hydrogen as well as the carbon."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-combustion-analysis-11",
+   "unit": "moles-composition",
+   "topic": "combustion-analysis",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many nitrogen atoms are in one molecule of histamine?",
+   "stimulus": "combustion-analysis-s3",
+   "why": {
+    "correct": "Moles: C 0.0100, H 0.0180, N 0.00600. The ratio is 5 to 9 to 3, so C<sub>5</sub>H<sub>9</sub>N<sub>3</sub>. Its mass is 111.15 g/mol, which matches, so there are 3."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        111,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            {
+             "fn": "sub",
+             "args": [
+              0.2223,
+              {
+               "fn": "mul",
+               "args": [
+                {
+                 "fn": "moles",
+                 "args": [
+                  0.4401,
+                  "CO2"
+                 ]
+                },
+                12.011
+               ]
+              }
+             ]
+            },
+            {
+             "fn": "mul",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                2,
+                {
+                 "fn": "moles",
+                 "args": [
+                  0.1621,
+                  "H2O"
+                 ]
+                }
+               ]
+              },
+              1.008
+             ]
+            }
+           ]
+          },
+          0.2223
+         ]
+        }
+       ]
+      },
+      14.007
+     ]
+    },
+    "prob": false,
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "Look at the ratio 0.0100 to 0.0180 to 0.00600 and divide by 0.00200."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-combustion-analysis-12",
+   "unit": "moles-composition",
+   "topic": "combustion-analysis",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What would you check before trusting that histamine contains no oxygen?",
+   "stimulus": "combustion-analysis-s3",
+   "options": [
+    "That the CO<sub>2</sub> collected contains oxygen",
+    "That the sample was burned in air and not in oxygen",
+    "That the molar mass is a whole number",
+    "That a separate nitrogen test gives about 37.8%"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Only one element can be found by difference. With two unknown elements, you need one more measurement.",
+    "options": [
+     "It always does, and most of it comes from the oxygen gas used for burning.",
+     "This does not tell you what was in the sample.",
+     "Molar masses need not be whole, and it says nothing about oxygen.",
+     "Right: then C, H and N add up to 100%, and nothing is left for oxygen."
+    ]
+   }
+  },
+  {
+   "id": "gch-combustion-analysis-13",
+   "unit": "moles-composition",
+   "topic": "combustion-analysis",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A liquid fuel of just carbon and hydrogen burns to give 0.600 mol of CO<sub>2</sub> and 0.700 mol of H<sub>2</sub>O. In its empirical formula, how many hydrogen atoms go with 3 carbon atoms?",
+   "why": {
+    "correct": "C: 0.600 mol. H: $2 \\times 0.700 = 1.400$ mol. The ratio is $\\frac{1.400}{0.600} = 2.333$, or 7 to 3: C<sub>3</sub>H<sub>7</sub>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          0.7
+         ]
+        },
+        0.6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 3.5,
+      "why": "Each water molecule holds two hydrogen atoms. Double the 0.700."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-combustion-analysis-14",
+   "unit": "moles-composition",
+   "topic": "combustion-analysis",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which masses do you need to find the empirical formula of a compound of C, H and O by combustion? Select all that apply.",
+   "options": [
+    "The mass of the sample",
+    "The mass of the oxygen gas used",
+    "The mass of CO<sub>2</sub> formed",
+    "The mass of H<sub>2</sub>O formed",
+    "The mass of one mole of the compound",
+    "The mass of the empty tube"
+   ],
+   "correct": [
+    0,
+    2,
+    3
+   ],
+   "why": {
+    "correct": "Three weighings are enough for three elements.",
+    "options": [
+     "Needed: oxygen is found by taking C and H away from it.",
+     "Not needed. It is supplied in plenty and is not measured.",
+     "Needed: it gives the carbon.",
+     "Needed: it gives the hydrogen.",
+     "Not needed for the empirical formula, just for the molecular one.",
+     "Not needed. The gains of the absorbers are weighed."
+    ]
+   }
+  },
+  {
+   "id": "gch-combustion-analysis-15",
+   "unit": "moles-composition",
+   "topic": "combustion-analysis",
+   "type": "specific",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the plan for a compound of C, H and O.",
+   "why": {
+    "correct": "Oxygen is always found last."
+   },
+   "specific": {
+    "frame": "From the CO<sub>2</sub>, find the moles of ___. From the H<sub>2</sub>O, find the moles of water and ___. Find the mass of oxygen ___.",
+    "slots": {
+     "a": {
+      "label": "From CO<sub>2</sub>",
+      "options": [
+       "carbon",
+       "oxygen"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Much of the oxygen in CO<sub>2</sub> came from the gas supply, not from the sample."
+      }
+     },
+     "b": {
+      "label": "From H<sub>2</sub>O",
+      "options": [
+       "multiply by 2",
+       "divide by 2"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Each water molecule has two hydrogen atoms, so there are more H than H<sub>2</sub>O."
+      }
+     },
+     "c": {
+      "label": "Oxygen",
+      "options": [
+       "by subtracting C and H from the sample",
+       "from the oxygen in the CO<sub>2</sub> and H<sub>2</sub>O"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That counts oxygen from the gas supply too."
+      }
+     }
+    },
+    "model": "From the CO<sub>2</sub>, find the moles of carbon. From the H<sub>2</sub>O, find the moles of water and multiply by 2. Find the mass of oxygen by subtracting C and H from the sample."
+   }
+  },
+  {
+   "id": "gch-combustion-analysis-16",
+   "unit": "moles-composition",
+   "topic": "combustion-analysis",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A burned sample gives 0.3150 g of water (18.015 g/mol). Write the setup for the grams of hydrogen in it, using 1.008 g/mol for H. Then give the number.",
+   "why": {
+    "correct": "$0.3150\\ \\text{g H}_2\\text{O} \\times \\frac{1\\ \\text{mol H}_2\\text{O}}{18.015\\ \\text{g}} \\times \\frac{2\\ \\text{mol H}}{1\\ \\text{mol H}_2\\text{O}} \\times \\frac{1.008\\ \\text{g}}{1\\ \\text{mol H}} = 0.0353$ g"
+   },
+   "setup": {
+    "answer": "0.3150 g * 1 mol / 18.015 g * 2 * 1.008 g / 1 mol",
+    "mistakes": [
+     {
+      "expr": "0.3150 g * 1 mol / 18.015 g * 1.008 g / 1 mol",
+      "why": "Each water molecule has two hydrogen atoms. Put in the factor of 2."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         2,
+         {
+          "fn": "moles",
+          "args": [
+           0.315,
+           "H2O"
+          ]
+         }
+        ]
+       },
+       1.008
+      ]
+     },
+     "prob": false,
+     "unit": "g",
+     "tol": 0.0006,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "gch-combustion-analysis-17",
+   "unit": "moles-composition",
+   "topic": "combustion-analysis",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A compound of just carbon and hydrogen burns and gives more moles of H<sub>2</sub>O than of CO<sub>2</sub>. What must be true of its formula?",
+   "options": [
+    "It has more carbon atoms than hydrogen atoms",
+    "It has more than two hydrogen atoms for each carbon",
+    "It has the same number of atoms of both elements",
+    "It also contains some oxygen, which makes the extra water"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Methane, CH<sub>4</sub>, is an example: two H<sub>2</sub>O for each CO<sub>2</sub>.",
+    "options": [
+     "Then there would be fewer moles of water than of CO<sub>2</sub>.",
+     "Right: at exactly two, the moles of H<sub>2</sub>O and CO<sub>2</sub> would be equal.",
+     "CH would give half as many moles of water as of CO<sub>2</sub>.",
+     "The question says that there is just carbon and hydrogen."
+    ]
+   }
+  }
+ ]
+}
