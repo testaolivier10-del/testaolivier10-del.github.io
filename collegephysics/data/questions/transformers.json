@@ -1,0 +1,752 @@
+{
+ "stimuli": {
+  "transformers-s1": {
+   "kind": "quantitative",
+   "title": "From a wind farm to a town",
+   "text": "A wind farm sends 6.0 MW to a town over a line whose wires have a total resistance of 4.0 Ω. The engineers compare three line voltages.",
+   "invented": true,
+   "table": {
+    "caption": "From a wind farm to a town (invented data for practice)",
+    "cols": [
+     "Plan",
+     "Line voltage"
+    ],
+    "rows": [
+     [
+      "A",
+      "12 kV"
+     ],
+     [
+      "B",
+      "60 kV"
+     ],
+     [
+      "C",
+      "120 kV"
+     ]
+    ]
+   }
+  },
+  "transformers-s2": {
+   "kind": "quantitative",
+   "title": "A transformer with three outputs",
+   "text": "A small transformer has a primary of 600 turns on 120 V AC. Its secondary can be tapped at three places. Treat it as ideal, with no losses.",
+   "invented": true,
+   "table": {
+    "caption": "A transformer with three outputs (invented data for practice)",
+    "cols": [
+     "Output",
+     "Turns of the secondary in use"
+    ],
+    "rows": [
+     [
+      "A",
+      "25"
+     ],
+     [
+      "B",
+      "60"
+     ],
+     [
+      "C",
+      "120"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-transformers-1",
+   "unit": "induction-ac",
+   "topic": "transformers",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How does energy get from the primary coil of a transformer to the secondary coil?",
+   "options": [
+    "Through a current that flows across the iron core",
+    "Through sparks that jump between the two coils",
+    "Through a changing magnetic flux in the core",
+    "Through heat that spreads from coil to coil"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It is electromagnetic induction between two coils.",
+    "options": [
+     "The coils are insulated from the core. No current passes between them.",
+     "There are no sparks. The field makes the link.",
+     "Right: the flux of one coil passes through the other and induces an emf.",
+     "Heat is a loss here, not the means."
+    ]
+   }
+  },
+  {
+   "id": "cph-transformers-2",
+   "unit": "induction-ac",
+   "topic": "transformers",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What current does the line carry in plan A, in amps?",
+   "stimulus": "transformers-s1",
+   "why": {
+    "correct": "$I = \\frac{P}{V} = \\frac{6.0 \\times 10^6\\ \\text{W}}{12 \\times 10^3\\ \\text{V}} = 500$ A."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      6000000.0,
+      12000.0
+     ]
+    },
+    "prob": false,
+    "unit": "A",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        12000.0,
+        4.0
+       ]
+      },
+      "why": "The 12 kV is not across the resistance of the wires. Use the power that is sent: <i>I</i> = <i>P</i>/<i>V</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-transformers-3",
+   "unit": "induction-ac",
+   "topic": "transformers",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the power is lost as heat in the wires in plan A?",
+   "stimulus": "transformers-s1",
+   "why": {
+    "correct": "$I^2R = (500\\ \\text{A})^2(4.0\\ \\Omega) = 1.0 \\times 10^6$ W. That is $\\frac{1.0\\ \\text{MW}}{6.0\\ \\text{MW}} = 17\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          100,
+          {
+           "fn": "pow",
+           "args": [
+            500,
+            2
+           ]
+          }
+         ]
+        },
+        4.0
+       ]
+      },
+      6000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "rel": 0.03,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            100,
+            {
+             "fn": "pow",
+             "args": [
+              12000.0,
+              2
+             ]
+            }
+           ]
+          },
+          4.0
+         ]
+        },
+        6000000.0
+       ]
+      },
+      "why": "<i>V</i><sup>2</sup>/<i>R</i> needs the voltage across the wires themselves, not the line voltage."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-transformers-4",
+   "unit": "induction-ac",
+   "topic": "transformers",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many times as large is the loss in plan A as in plan C?",
+   "stimulus": "transformers-s1",
+   "why": {
+    "correct": "In plan C the voltage is 10 times as high, so the current is 50 A, a tenth. The loss goes with $I^2$: $(50\\ \\text{A})^2(4.0\\ \\Omega) = 10$ kW, a hundredth of 1.0 MW."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        120,
+        12
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "That is the ratio of the currents. The heat goes with the current squared."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-transformers-5",
+   "unit": "induction-ac",
+   "topic": "transformers",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The wind farm makes the power at 0.69 kV. What turns ratio (secondary to primary) does its transformer need for plan C?",
+   "stimulus": "transformers-s1",
+   "why": {
+    "correct": "$\\frac{N_s}{N_p} = \\frac{V_s}{V_p} = \\frac{120\\ \\text{kV}}{0.69\\ \\text{kV}} = 170$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      120,
+      0.69
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.69,
+        120
+       ]
+      },
+      "why": "That is primary to secondary. To raise the voltage, the secondary needs more turns."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-transformers-6",
+   "unit": "induction-ac",
+   "topic": "transformers",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A resident asks: \"Higher voltage pushes harder through the wires, so should it not lose more?\" What is the best answer?",
+   "stimulus": "transformers-s1",
+   "options": [
+    "At a higher voltage, the wires have a lower resistance",
+    "At the same power, a higher voltage means a smaller current",
+    "At a higher voltage, the electrons move too fast to heat the wire",
+    "At the same power, the voltage does not matter for the loss"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "<i>P</i> = <i>IV</i> is fixed. Raise <i>V</i>, and <i>I</i> falls.",
+    "options": [
+     "The resistance depends on the metal, the length and the thickness.",
+     "Right: and the heat in the wires is <i>I</i><sup>2</sup><i>R</i>.",
+     "The heat comes from the current, which is smaller.",
+     "It matters a lot: ten times the voltage cuts the loss to a hundredth."
+    ]
+   }
+  },
+  {
+   "id": "cph-transformers-7",
+   "unit": "induction-ac",
+   "topic": "transformers",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the voltage at output B, in volts?",
+   "stimulus": "transformers-s2",
+   "why": {
+    "correct": "$V_s = V_p\\frac{N_s}{N_p} = (120\\ \\text{V})\\frac{60}{600} = 12$ V."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        120,
+        60
+       ]
+      },
+      600
+     ]
+    },
+    "prob": false,
+    "unit": "V",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          120,
+          600
+         ]
+        },
+        60
+       ]
+      },
+      "why": "Fewer turns give a lower voltage. The ratio is upside down."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-transformers-8",
+   "unit": "induction-ac",
+   "topic": "transformers",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A lamp at output B draws 2.5 A. What current does the primary draw from the outlet, in amps?",
+   "stimulus": "transformers-s2",
+   "why": {
+    "correct": "The power is the same on both sides: $I_p = \\frac{(12\\ \\text{V})(2.5\\ \\text{A})}{120\\ \\text{V}} = 0.25$ A."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2.5,
+        12
+       ]
+      },
+      120
+     ]
+    },
+    "prob": false,
+    "unit": "A",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2.5,
+        10
+       ]
+      },
+      "why": "The side with the higher voltage has the <i>smaller</i> current."
+     },
+     {
+      "value": 2.5,
+      "why": "The currents are not equal. The powers are."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-transformers-9",
+   "unit": "induction-ac",
+   "topic": "transformers",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many turns would give 9.0 V?",
+   "stimulus": "transformers-s2",
+   "why": {
+    "correct": "$N_s = N_p\\frac{V_s}{V_p} = 600\\left(\\frac{9.0\\ \\text{V}}{120\\ \\text{V}}\\right) = 45$ turns."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        600,
+        9.0
+       ]
+      },
+      120
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          600,
+          120
+         ]
+        },
+        9.0
+       ]
+      },
+      "why": "The lower voltage belongs to the smaller number of turns."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-transformers-10",
+   "unit": "induction-ac",
+   "topic": "transformers",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "By mistake someone connects output C, with nothing else changed, to a 120 V outlet and uses the 600-turn coil as the output. What voltage appears there?",
+   "stimulus": "transformers-s2",
+   "options": [
+    "24 V",
+    "120 V",
+    "0 V",
+    "600 V"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A step-down transformer connected backward is a step-up transformer. That can be deadly.",
+    "options": [
+     "That is the normal way around: 600 turns in, 120 turns out.",
+     "The voltages are equal just when the turns are.",
+     "It works in both directions, as long as the current alternates.",
+     "Right: 120 turns take 120 V, which is 1 V for each turn, and 600 turns give 600 V."
+    ]
+   }
+  },
+  {
+   "id": "cph-transformers-11",
+   "unit": "induction-ac",
+   "topic": "transformers",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A steady 12 V from a car battery is connected to the primary of a transformer. What does the secondary give after the first moment?",
+   "options": [
+    "12 V times the turns ratio, as with any other source",
+    "12 V, because the two coils share one core",
+    "A slowly falling voltage, as the battery drains",
+    "0 V, because the flux no longer changes"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Transformers need AC. The steady current can also burn out the primary.",
+    "options": [
+     "The ratio holds for a changing voltage.",
+     "Sharing a core helps when the flux changes. Here it is steady.",
+     "No emf at all appears without a change of flux.",
+     "Right: a steady current makes a steady flux, and that induces nothing."
+    ]
+   }
+  },
+  {
+   "id": "cph-transformers-12",
+   "unit": "induction-ac",
+   "topic": "transformers",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The transformer on a pole lowers 7200 V to 240 V. The homes behind it draw 150 A at 240 V. What current flows in the 7200 V wire, in amps? Ignore losses.",
+   "why": {
+    "correct": "$I_p = \\frac{V_sI_s}{V_p} = \\frac{(240\\ \\text{V})(150\\ \\text{A})}{7200\\ \\text{V}} = 5.0$ A."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        150,
+        240
+       ]
+      },
+      7200
+     ]
+    },
+    "prob": false,
+    "unit": "A",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          150,
+          7200
+         ]
+        },
+        240
+       ]
+      },
+      "why": "The current is smaller where the voltage is higher."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-transformers-13",
+   "unit": "induction-ac",
+   "topic": "transformers",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A spot welder has a primary of 300 turns on 240 V and a secondary of just 2 thick turns. The primary draws 16 A. What current flows through the metal that is being welded, in amps? Treat it as ideal.",
+   "why": {
+    "correct": "The secondary gives $(240\\ \\text{V})\\frac{2}{300} = 1.6$ V. The power is $(240\\ \\text{V})(16\\ \\text{A}) = 3840$ W on both sides, so $I_s = \\frac{3840\\ \\text{W}}{1.6\\ \\text{V}} = 2400$ A."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        16,
+        300
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "A",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          16,
+          2
+         ]
+        },
+        300
+       ]
+      },
+      "why": "The side with few turns has the large current."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-transformers-14",
+   "unit": "induction-ac",
+   "topic": "transformers",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A transformer in a substation delivers 5.00 MW and is 99.2% efficient. How much power does it turn into heat, in kW?",
+   "why": {
+    "correct": "It takes in $\\frac{5.00\\ \\text{MW}}{0.992} = 5.04$ MW. The difference, 0.040 MW or 40 kW, becomes heat. That is why such transformers have cooling fins."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        5000.0,
+        0.992
+       ]
+      },
+      5000.0
+     ]
+    },
+    "prob": false,
+    "unit": "kW",
+    "tol": 1,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        5000.0,
+        0.992
+       ]
+      },
+      "why": "That is 99.2% of the output. Find the input first, then subtract the output."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-transformers-15",
+   "unit": "induction-ac",
+   "topic": "transformers",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is the core of a transformer made of many thin sheets with insulation between them?",
+   "options": [
+    "To make the core light and cheap to carry",
+    "To stop the flux from reaching the secondary",
+    "To keep the eddy currents in the iron small",
+    "To let the current pass from coil to coil"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The changing flux induces currents in the iron too. The sheets cut their paths.",
+    "options": [
+     "It is still nearly solid iron, and just as heavy.",
+     "The flux should reach it. That is what the core is for.",
+     "Right: large loops of current would waste energy as heat.",
+     "No current passes between the coils."
+    ]
+   }
+  },
+  {
+   "id": "cph-transformers-16",
+   "unit": "induction-ac",
+   "topic": "transformers",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about an ideal transformer are right? Select all that apply.",
+   "options": [
+    "Each turn, on either coil, has the same voltage",
+    "The coil with more turns carries more current",
+    "A step-up transformer gives out more power than it takes in",
+    "It works with any battery"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Same flux, same volts per turn. Same power in and out.",
+    "options": [
+     "Right: the same flux changes through every turn.",
+     "It carries less. Its voltage is higher, and the powers are equal.",
+     "It raises the voltage and lowers the current by the same factor.",
+     "A battery gives a steady current. The flux has to change."
+    ]
+   }
+  },
+  {
+   "id": "cph-transformers-17",
+   "unit": "induction-ac",
+   "topic": "transformers",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A line carries 300 kW at 7.5 kV through wires with a total resistance of 6.0 Ω. Write the setup for the power lost in the wires, in watts. Then give the number.",
+   "why": {
+    "correct": "$I = \\frac{300 \\times 10^3\\ \\text{W}}{7.5 \\times 10^3\\ \\text{V}} = 40$ A. $I^2R = (40\\ \\text{A})^2(6.0\\ \\Omega) = 9600$ W, about 3% of the power."
+   },
+   "setup": {
+    "answer": "(300000/7500)^2 * 6.0",
+    "mistakes": [
+     {
+      "expr": "7500^2 / 6.0",
+      "why": "The 7500 V is not across the wires. Find the current first."
+     },
+     {
+      "expr": "(300000/7500) * 6.0",
+      "why": "That is the voltage lost in the wires. Square the current for the power."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "pow",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           300000,
+           7500
+          ]
+         },
+         2
+        ]
+       },
+       6.0
+      ]
+     },
+     "prob": false,
+     "unit": "W",
+     "askUnit": false,
+     "rel": 0.02
+    }
+   }
+  }
+ ]
+}
