@@ -1,0 +1,71 @@
+{
+ "topic": "constant-acceleration",
+ "hook": "A car at 96 km/h needs three times as much road to stop as a car at 48 km/h. The driver is no slower and the brakes are no weaker. Four short equations explain why.",
+ "prereq": [
+  {
+   "q": "The area under a velocity-time graph gives what?",
+   "options": [
+    "the displacement",
+    "the acceleration",
+    "the average velocity"
+   ],
+   "correct": 0,
+   "why": "Velocity times time is a displacement, strip by strip.",
+   "review": "motion-graphs-reading"
+  },
+  {
+   "q": "A bike goes from 2 m/s to 8 m/s in 3 s. What is its average acceleration?",
+   "options": [
+    "2 m/s<sup>2</sup>",
+    "2.7 m/s<sup>2</sup>",
+    "18 m/s<sup>2</sup>"
+   ],
+   "correct": 0,
+   "why": "(8 m/s − 2 m/s) / 3 s = 2 m/s<sup>2</sup>.",
+   "review": "acceleration"
+  }
+ ],
+ "figure": {
+  "figure": "constant-acceleration-area",
+  "caption": "The displacement is the area: a rectangle plus a triangle."
+ },
+ "chain": [
+  {
+   "cause": "The acceleration is constant",
+   "effect": "the velocity-time graph is a straight line"
+  },
+  {
+   "cause": "The area under a straight line is a rectangle plus a triangle",
+   "effect": "Δ<i>x</i> = <i>v</i><sub>0</sub><i>t</i> + ½<i>at</i><sup>2</sup>"
+  },
+  {
+   "cause": "You get rid of <i>t</i>",
+   "effect": "<i>v</i><sup>2</sup> = <i>v</i><sub>0</sub><sup>2</sup> + 2<i>a</i>Δ<i>x</i>"
+  },
+  {
+   "cause": "The acceleration changes partway",
+   "effect": "you solve each part by itself, and the end of one is the start of the next"
+  }
+ ],
+ "ideas": [
+  "List five things: Δ<i>x</i>, <i>v</i><sub>0</sub>, <i>v</i>, <i>a</i>, <i>t</i>. Three known, and you can find the rest.",
+  "Choose the equation that leaves out what you neither know nor want.",
+  "\"From rest\" means <i>v</i><sub>0</sub> = 0. \"Stops\" means <i>v</i> = 0.",
+  "Braking distance goes as the square of the speed."
+ ],
+ "misconception": {
+  "wrong": "A car that brakes from twice the speed needs twice the distance.",
+  "right": "It needs 4 times the distance: twice the time, at twice the average speed."
+ },
+ "check": [
+  "cph-constant-acceleration-1",
+  "cph-constant-acceleration-2",
+  "cph-constant-acceleration-3",
+  "cph-constant-acceleration-4",
+  "cph-constant-acceleration-9",
+  "cph-constant-acceleration-10",
+  "cph-constant-acceleration-11",
+  "cph-constant-acceleration-14"
+ ],
+ "summary": "With constant acceleration, four equations link displacement, time, both velocities and the acceleration. List what you know with signs, pick the equation without the quantity you do not need, solve in symbols and then put in numbers. Cut a motion into parts wherever the acceleration changes."
+}

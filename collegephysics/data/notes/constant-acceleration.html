@@ -1,0 +1,66 @@
+<p>A dog runs into the road. The driver takes a second to react and then brakes hard. Will the car stop in time? The question has a number for an answer, and you can now find it. All it takes is a steady acceleration and a tidy list of what you know.</p>
+
+<h2>Where the equations come from</h2>
+<p>Suppose the <b>acceleration is constant</b>. The clock starts at zero, the velocity then is <i>v</i><sub>0</sub>, and after a time <i>t</i> it is <i>v</i>. The definition of acceleration gives the first equation:</p>
+<p>$$v = v_0 + at$$</p>
+<p>The velocity-time graph is a straight line, and the area under it is the displacement.</p>
+<figure id="fig-area" data-fig="constant-acceleration-area"><figcaption>The rectangle is what the object would cover without any acceleration. The triangle is the extra.</figcaption></figure>
+<p>$$\Delta x = v_0t + \frac{1}{2}at^2$$</p>
+<p>The same area is also the average height times the width. On a straight line the average height lies halfway between the ends:</p>
+<p>$$\Delta x = \frac{1}{2}(v_0 + v)t$$</p>
+<p>Solve the first equation for <i>t</i>, put it into the last one, and the time drops out:</p>
+<p>$$v^2 = v_0^2 + 2a\,\Delta x$$</p>
+<p>These four are often called the <b>kinematic equations</b>. They fail if the acceleration changes.</p>
+
+<h2>Which one to use</h2>
+<p>There are five quantities. Each equation leaves one of them out.</p>
+<table class="compare">
+<thead><tr><th>Equation</th><th>Leaves out</th></tr></thead>
+<tbody>
+<tr><th>$v = v_0 + at$</th><td>Δ<i>x</i></td></tr>
+<tr><th>$\Delta x = v_0t + \frac{1}{2}at^2$</th><td><i>v</i></td></tr>
+<tr><th>$\Delta x = \frac{1}{2}(v_0 + v)t$</th><td><i>a</i></td></tr>
+<tr><th>$v^2 = v_0^2 + 2a\,\Delta x$</th><td><i>t</i></td></tr>
+</tbody>
+</table>
+<ol>
+<li>Sketch the motion. Choose the positive direction.</li>
+<li>List all five quantities, with signs and units. Mark the one you want.</li>
+<li>Find the quantity you neither know nor want. Use the equation without it.</li>
+<li>Solve in symbols, then put in numbers with units.</li>
+<li>Ask whether the size and the sign make sense.</li>
+</ol>
+<div class="worked">
+<p><b>Worked problem: a train slows for a curve.</b> A train at 38 m/s must be down to 22 m/s before a curve that is 800 m ahead. What constant acceleration does it need, and how long does it take?</p>
+<p><b>1. List,</b> with the motion as positive: $v_0 = 38\ \text{m/s}$, $v = 22\ \text{m/s}$, $\Delta x = 800\ \text{m}$, <i>a</i> wanted, <i>t</i> unknown.</p>
+<p><b>2. No <i>t</i></b>, so $v^2 = v_0^2 + 2a\,\Delta x$:</p>
+<p>$$a = \frac{v^2 - v_0^2}{2\Delta x} = \frac{(22\ \text{m/s})^2 - (38\ \text{m/s})^2}{2(800\ \text{m})} = -0.60\ \text{m/s}^2$$</p>
+<p><b>3. The time</b> from the average velocity: $t = \frac{\Delta x}{\frac{1}{2}(v_0 + v)} = \frac{800\ \text{m}}{30\ \text{m/s}} = 27\ \text{s}$.</p>
+<p><b>4. Check:</b> $-0.60\ \text{m/s}^2 \times 27\ \text{s} = -16\ \text{m/s}$, and 38 − 16 = 22. Good.</p>
+</div>
+
+<h2>Motion in stages</h2>
+<p>Stopping a car has two stages. While the driver reacts, the car keeps its speed. Then it brakes. The two stages have different accelerations, so no single equation covers both. The total is the <b>stopping distance</b>.</p>
+<div class="worked">
+<p><b>Worked problem: will it stop?</b> A car moves at 20 m/s. The driver sees a dog 46 m ahead, reacts for 1.0 s and then brakes at −7.0 m/s². Does the car stop in time?</p>
+<p><b>Stage 1, steady speed:</b> $\Delta x_1 = (20\ \text{m/s})(1.0\ \text{s}) = 20\ \text{m}$.</p>
+<p><b>Stage 2, braking to <i>v</i> = 0:</b> $\Delta x_2 = \frac{0 - (20\ \text{m/s})^2}{2(-7.0\ \text{m/s}^2)} = 28.6\ \text{m}$.</p>
+<p><b>Total:</b> 48.6 m. The car passes the dog's place, still moving. How fast? Only 26 m were left for braking: $v = \sqrt{(20\ \text{m/s})^2 - 2(7.0\ \text{m/s}^2)(26\ \text{m})} = 6.0\ \text{m/s}$, about 22 km/h.</p>
+</div>
+<figure id="fig-stopping" data-fig="constant-acceleration-stopping"><figcaption>Stopping distances to scale, for a reaction time of 1.0 s and braking at −7.0 m/s². Twice the speed doubles the blue part and makes the red part 4 times as long.</figcaption></figure>
+<p>The braking part goes as the square of the speed. The reaction part grows only in proportion to it. A tired or distracted driver adds to the reaction part, at every speed.</p>
+
+<h2>Two objects</h2>
+<p>When one object chases another, write the position of each at time <i>t</i>, from the same zero point and the same start of the clock. "Catches up" means equal positions. It does not mean equal velocities.</p>
+
+<h2>When you get two answers</h2>
+<p>$\Delta x = v_0t + \frac{1}{2}at^2$ is quadratic in <i>t</i>. It can give two times, and you must decide what each means. A negative time lies before your clock started, so it usually does not belong to the story. Two positive times can both be real: the object passes the place once on the way out and once on the way back.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Mixing stages.</b> The <i>v</i> of one stage is the <i>v</i><sub>0</sub> of the next.</li>
+<li><b>Using Δ<i>x</i> = <i>vt</i> while the velocity changes.</b> That needs the average velocity.</li>
+<li><b>Losing the minus sign of a braking acceleration.</b> If 2<i>a</i>Δ<i>x</i> does not lower <i>v</i><sup>2</sup>, a sign is wrong.</li>
+<li><b>Squaring only the number.</b> (20 m/s)<sup>2</sup> = 400 m<sup>2</sup>/s<sup>2</sup>. Carry the units along.</li>
+<li><b>Forgetting hidden zeros.</b> "From rest", "stops" and "turns around" each give you a velocity.</li>
+</ul>

@@ -16,7 +16,7 @@ INK, MUTE, SOFT, PAPER = '#1F2A28', '#4A5652', '#D5DAD7', '#F7F5EF'
 POS, VEL, ACC, FOR, OBJ, OBJ2 = '#2B6A2F', '#1D5FA8', '#B23A12', '#6A2C91', '#E9DCC6', '#CFE0EA'
 _D = math.pi / 180
 ENV = dict(sin=lambda a: math.sin(a * _D), cos=lambda a: math.cos(a * _D), tan=lambda a: math.tan(a * _D), asin=lambda x: math.asin(x) / _D, acos=lambda x: math.acos(x) / _D,
-    atan=lambda x: math.atan(x) / _D, sqrt=math.sqrt, abs=abs, hyp=math.hypot, pi=math.pi, log10=math.log10)
+    atan=lambda x: math.atan(x) / _D, sqrt=math.sqrt, abs=abs, quad=lambda a, b, c: (-b + math.sqrt(b * b - 4 * a * c)) / (2 * a), hyp=math.hypot, pi=math.pi, log10=math.log10)
 def E(s):
     """'0.5*9.80*2**2' -> a nested recipe."""
     def go(n):

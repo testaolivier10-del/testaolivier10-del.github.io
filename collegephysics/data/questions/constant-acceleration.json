@@ -1,0 +1,1046 @@
+{
+ "stimuli": {
+  "constant-acceleration-s1": {
+   "kind": "quantitative",
+   "title": "A tram driver sees a truck",
+   "text": "A tram moves at 12 m/s when its driver sees a truck on the track. The driver needs a moment to react, and then brakes evenly until the tram stops.",
+   "invented": true,
+   "table": {
+    "caption": "The tram (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Speed at first",
+      "12 m/s"
+     ],
+     [
+      "Reaction time",
+      "0.80 s"
+     ],
+     [
+      "Acceleration while braking",
+      "−1.6 m/s<sup>2</sup>"
+     ]
+    ]
+   }
+  },
+  "constant-acceleration-s2": {
+   "kind": "quantitative",
+   "title": "An air ambulance takes off",
+   "text": "A small medical plane must reach 52 m/s to lift off. It starts from rest. At a mountain airport the thin air lowers its acceleration.",
+   "invented": true,
+   "table": {
+    "caption": "Two runways (invented data for practice)",
+    "cols": [
+     "Airport",
+     "Acceleration on the runway"
+    ],
+    "rows": [
+     [
+      "At the coast",
+      "2.6 m/s<sup>2</sup>"
+     ],
+     [
+      "In the mountains",
+      "2.0 m/s<sup>2</sup>"
+     ]
+    ]
+   }
+  },
+  "constant-acceleration-s3": {
+   "kind": "quantitative",
+   "title": "A camera drone chases a skier",
+   "text": "A skier glides at a steady 14 m/s and passes a drone that hovers beside the trail. At that moment the drone takes off after the skier, from rest, with a constant acceleration of 3.5 m/s<sup>2</sup>.",
+   "invented": true,
+   "table": {
+    "caption": "The chase (invented data for practice)",
+    "cols": [
+     "",
+     "Velocity at <i>t</i> = 0",
+     "Acceleration"
+    ],
+    "rows": [
+     [
+      "Skier",
+      "14 m/s",
+      "0"
+     ],
+     [
+      "Drone",
+      "0",
+      "3.5 m/s<sup>2</sup>"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-constant-acceleration-1",
+   "unit": "motion-one-dimension",
+   "topic": "constant-acceleration",
+   "type": "single",
+   "practice": "3",
+   "level": "recall",
+   "diff": 1,
+   "q": "When may you use <i>v</i> = <i>v</i><sub>0</sub> + <i>at</i> for a whole motion?",
+   "options": [
+    "When the object starts from rest",
+    "When the acceleration stays the same throughout",
+    "When the velocity stays the same throughout",
+    "When the object does not turn around"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "If the acceleration changes partway, cut the motion into parts and treat each part by itself.",
+    "options": [
+     "The equation has <i>v</i><sub>0</sub> in it, so any starting velocity will do.",
+     "Right: the equation adds the same <i>a</i> in each second.",
+     "That is the special case <i>a</i> = 0. The equation covers more.",
+     "Turning around is fine. The velocity just passes through zero."
+    ]
+   }
+  },
+  {
+   "id": "cph-constant-acceleration-2",
+   "unit": "motion-one-dimension",
+   "topic": "constant-acceleration",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How far does the tram go before the brakes act, in meters?",
+   "stimulus": "constant-acceleration-s1",
+   "why": {
+    "correct": "The velocity is still constant: $\\Delta x = (12\\ \\text{m/s})(0.80\\ \\text{s}) = 9.6\\ \\text{m}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      12,
+      0.8
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          12,
+          0.8
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.5,
+            1.6
+           ]
+          },
+          {
+           "fn": "pow",
+           "args": [
+            0.8,
+            2
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "The brakes are not on yet. During the reaction time the acceleration is zero."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-constant-acceleration-3",
+   "unit": "motion-one-dimension",
+   "topic": "constant-acceleration",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the distance covered while braking. Then give it in meters.",
+   "stimulus": "constant-acceleration-s1",
+   "why": {
+    "correct": "$v^2 = v_0^2 + 2a\\,\\Delta x$ with $v = 0$: $\\Delta x = \\frac{0 - (12\\ \\text{m/s})^2}{2(-1.6\\ \\text{m/s}^2)} = 45\\ \\text{m}$."
+   },
+   "setup": {
+    "answer": "(12 m/s)^2 / (2 * 1.6 m/s^2)",
+    "mistakes": [
+     {
+      "expr": "12^2 / 1.6",
+      "why": "The equation has 2<i>a</i> in it. Divide by twice the acceleration."
+     },
+     {
+      "expr": "12 / (2 * 1.6)",
+      "why": "The velocity is squared in this equation."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "pow",
+        "args": [
+         12,
+         2
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         2,
+         1.6
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "m",
+     "rel": 0.02,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-constant-acceleration-4",
+   "unit": "motion-one-dimension",
+   "topic": "constant-acceleration",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What if the tram had been going twice as fast, at 24 m/s?",
+   "stimulus": "constant-acceleration-s1",
+   "options": [
+    "Both distances would double",
+    "Both distances would be 4 times as long",
+    "The reaction distance would double, the braking distance would be 4 times as long",
+    "The reaction distance would stay the same, the braking distance would double"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The total would grow from 55 m to about 199 m. That is why small gains in speed cost a lot of road.",
+    "options": [
+     "The braking distance goes as the square of the speed.",
+     "The distance during the reaction is just speed times time, so it doubles.",
+     "Right: 19.2 m and 180 m.",
+     "The tram covers twice the ground in the same 0.80 s."
+    ]
+   }
+  },
+  {
+   "id": "cph-constant-acceleration-5",
+   "unit": "motion-one-dimension",
+   "topic": "constant-acceleration",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The track is clear for 40 m. What is the greatest speed from which the tram can still stop in time, in m/s?",
+   "stimulus": "constant-acceleration-s1",
+   "why": {
+    "correct": "$0.80v + \\frac{v^2}{3.2} = 40$, that is $0.3125v^2 + 0.80v - 40 = 0$. The positive root is $v = \\frac{-0.80 + \\sqrt{0.64 + 50}}{0.625} = 10\\ \\text{m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "quad",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1,
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          1.6
+         ]
+        }
+       ]
+      },
+      0.8,
+      -40
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "tol": 0.12,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            1.6
+           ]
+          },
+          40
+         ]
+        }
+       ]
+      },
+      "why": "That leaves no road for the reaction time. Include 0.80 s at speed <i>v</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-constant-acceleration-6",
+   "unit": "motion-one-dimension",
+   "topic": "constant-acceleration",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How long does the takeoff run last at the coast, in seconds?",
+   "stimulus": "constant-acceleration-s2",
+   "why": {
+    "correct": "$t = \\frac{v - v_0}{a} = \\frac{52\\ \\text{m/s}}{2.6\\ \\text{m/s}^2} = 20\\ \\text{s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      52,
+      2.6
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        52,
+        2.6
+       ]
+      },
+      "why": "You multiplied. m/s divided by m/s<sup>2</sup> gives seconds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-constant-acceleration-7",
+   "unit": "motion-one-dimension",
+   "topic": "constant-acceleration",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How long a runway does it use at the coast, in meters?",
+   "stimulus": "constant-acceleration-s2",
+   "why": {
+    "correct": "$\\Delta x = \\frac{v^2 - v_0^2}{2a} = \\frac{(52\\ \\text{m/s})^2}{2(2.6\\ \\text{m/s}^2)} = 520\\ \\text{m}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "pow",
+       "args": [
+        52,
+        2
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        2.6
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        52,
+        20
+       ]
+      },
+      "why": "It does not move at 52 m/s the whole time. The average velocity is half of that."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "pow",
+         "args": [
+          52,
+          2
+         ]
+        },
+        2.6
+       ]
+      },
+      "why": "You left out the 2 in 2<i>a</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-constant-acceleration-8",
+   "unit": "motion-one-dimension",
+   "topic": "constant-acceleration",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many times as much runway does it need in the mountains?",
+   "stimulus": "constant-acceleration-s2",
+   "why": {
+    "correct": "The liftoff speed is the same, so $\\Delta x = \\frac{v^2}{2a}$ is inversely proportional to <i>a</i>: $\\frac{2.6}{2.0} = 1.3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      2.6,
+      2.0
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          2.6,
+          2.0
+         ]
+        },
+        2
+       ]
+      },
+      "why": "The acceleration is not squared in $\\Delta x = v^2/(2a)$."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2.0,
+        2.6
+       ]
+      },
+      "why": "A smaller acceleration needs a longer runway, not a shorter one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-constant-acceleration-9",
+   "unit": "motion-one-dimension",
+   "topic": "constant-acceleration",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "After how many seconds does the drone catch up?",
+   "stimulus": "constant-acceleration-s3",
+   "why": {
+    "correct": "Equal displacements: $14t = \\frac{1}{2}(3.5)t^2$, so $t = \\frac{2(14\\ \\text{m/s})}{3.5\\ \\text{m/s}^2} = 8.0\\ \\text{s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        14
+       ]
+      },
+      3.5
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        14,
+        3.5
+       ]
+      },
+      "why": "That is when the drone reaches the skier's speed. It is still behind then."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-constant-acceleration-10",
+   "unit": "motion-one-dimension",
+   "topic": "constant-acceleration",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How far from the hovering point does that happen, in meters?",
+   "stimulus": "constant-acceleration-s3",
+   "why": {
+    "correct": "The skier moves at a steady speed: $(14\\ \\text{m/s})(8.0\\ \\text{s}) = 112\\ \\text{m}$. The drone gives the same: $\\frac{1}{2}(3.5\\ \\text{m/s}^2)(8.0\\ \\text{s})^2 = 112\\ \\text{m}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      14,
+      8.0
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "rel": 0.0209,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.5,
+          14
+         ]
+        },
+        8
+       ]
+      },
+      "why": "The skier has a steady speed, so there is no factor of one half."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-constant-acceleration-11",
+   "unit": "motion-one-dimension",
+   "topic": "constant-acceleration",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How fast is the drone when it draws level, and why?",
+   "stimulus": "constant-acceleration-s3",
+   "options": [
+    "14 m/s, since it is beside the skier",
+    "14 m/s, since both covered the same distance",
+    "It depends on the acceleration, so more data are needed",
+    "28 m/s, since its average must match the skier's 14 m/s"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "With constant acceleration from rest, the average velocity is half the final velocity.",
+    "options": [
+     "Being beside the skier means equal positions, not equal velocities.",
+     "The drone started slowly, so it must be faster at the end to make up for that.",
+     "A larger acceleration gives an earlier meeting, and the speed there comes out the same.",
+     "Right: starting from zero, an average of 14 m/s needs a final 28 m/s."
+    ]
+   }
+  },
+  {
+   "id": "cph-constant-acceleration-12",
+   "unit": "motion-one-dimension",
+   "topic": "constant-acceleration",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "As the heart beats, blood in the aorta speeds up from 0.10 m/s to 1.10 m/s over a distance of 4.0 cm. Take the acceleration as constant. What is it, in m/s²?",
+   "why": {
+    "correct": "$a = \\frac{v^2 - v_0^2}{2\\Delta x} = \\frac{(1.10\\ \\text{m/s})^2 - (0.10\\ \\text{m/s})^2}{2(0.040\\ \\text{m})} = 15\\ \\text{m/s}^2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "pow",
+         "args": [
+          1.1,
+          2
+         ]
+        },
+        {
+         "fn": "pow",
+         "args": [
+          0.1,
+          2
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        0.04
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m/s²",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "pow",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            1.1,
+            0.1
+           ]
+          },
+          2
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          0.04
+         ]
+        }
+       ]
+      },
+      "why": "Square each velocity first, then subtract."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          {
+           "fn": "pow",
+           "args": [
+            1.1,
+            2
+           ]
+          },
+          {
+           "fn": "pow",
+           "args": [
+            0.1,
+            2
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          4.0
+         ]
+        }
+       ]
+      },
+      "why": "Change 4.0 cm to 0.040 m."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-constant-acceleration-13",
+   "unit": "motion-one-dimension",
+   "topic": "constant-acceleration",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A truck moving at 8.0 m/s speeds up at 0.50 m/s² for 12 s. How many meters does it cover in that time?",
+   "why": {
+    "correct": "$\\Delta x = (8.0\\ \\text{m/s})(12\\ \\text{s}) + \\frac{1}{2}(0.50\\ \\text{m/s}^2)(12\\ \\text{s})^2 = 96\\ \\text{m} + 36\\ \\text{m} = 132\\ \\text{m}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        8.0,
+        12
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.5,
+          0.5
+         ]
+        },
+        {
+         "fn": "pow",
+         "args": [
+          12,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.5,
+          0.5
+         ]
+        },
+        {
+         "fn": "pow",
+         "args": [
+          12,
+          2
+         ]
+        }
+       ]
+      },
+      "why": "That is the extra distance from speeding up. Add what it covers at 8.0 m/s."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          8.0,
+          12
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          0.5,
+          {
+           "fn": "pow",
+           "args": [
+            12,
+            2
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "The second term has a factor of one half."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-constant-acceleration-14",
+   "unit": "motion-one-dimension",
+   "topic": "constant-acceleration",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "You know <i>v</i><sub>0</sub>, <i>v</i> and Δ<i>x</i>, and you want <i>a</i>. The time is neither given nor asked. Which equation gets you there in one step?",
+   "options": [
+    "<i>v</i><sup>2</sup> = <i>v</i><sub>0</sub><sup>2</sup> + 2<i>a</i>Δ<i>x</i>",
+    "<i>v</i> = <i>v</i><sub>0</sub> + <i>at</i>",
+    "Δ<i>x</i> = <i>v</i><sub>0</sub><i>t</i> + ½<i>at</i><sup>2</sup>",
+    "Δ<i>x</i> = ½(<i>v</i><sub>0</sub> + <i>v</i>)<i>t</i>"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ask which of the five quantities you neither know nor want. Then take the equation without it.",
+    "options": [
+     "Right: it is the one without the time.",
+     "It contains <i>t</i>, which you do not know.",
+     "It contains <i>t</i>, which you do not know.",
+     "It has no <i>a</i>, and it contains <i>t</i>."
+    ]
+   }
+  },
+  {
+   "id": "cph-constant-acceleration-15",
+   "unit": "motion-one-dimension",
+   "topic": "constant-acceleration",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A subway train starts from rest at 1.2 m/s² for 15 s, runs at steady speed for 40 s and then brakes evenly at −1.5 m/s² until it stops. How many meters lie between the two stations?",
+   "why": {
+    "correct": "It reaches 1.2 m/s² × 15 s = 18 m/s. The three parts are ½(1.2 m/s²)(15 s)<sup>2</sup> = 135 m, 18 m/s × 40 s = 720 m and $\\frac{(18\\ \\text{m/s})^2}{2(1.5\\ \\text{m/s}^2)} = 108\\ \\text{m}$. Together: 963 m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.5,
+            1.2
+           ]
+          },
+          {
+           "fn": "pow",
+           "args": [
+            15,
+            2
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            1.2,
+            15
+           ]
+          },
+          40
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "pow",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            1.2,
+            15
+           ]
+          },
+          2
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          1.5
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.5,
+            1.2
+           ]
+          },
+          {
+           "fn": "pow",
+           "args": [
+            15,
+            2
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            1.2,
+            15
+           ]
+          },
+          40
+         ]
+        }
+       ]
+      },
+      "why": "You left out the 108 m that it covers while braking."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-constant-acceleration-16",
+   "unit": "motion-one-dimension",
+   "topic": "constant-acceleration",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A sled starts from rest with a constant acceleration and covers 2 m in the first second. Which statements are right? Select all that apply.",
+   "options": [
+    "It covers 2 m in the next second too",
+    "It covers 6 m in the next second",
+    "Its acceleration is 4 m/s<sup>2</sup>",
+    "Its velocity after the first second is 2 m/s"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "From rest, distance goes as time squared: 2 m, 8 m, 18 m after 1, 2, 3 seconds.",
+    "options": [
+     "It is moving faster by then.",
+     "Right: after 2 s it has gone 4 times as far, 8 m, so 6 m of that came in the second one.",
+     "Right: 2 m = ½<i>a</i>(1 s)<sup>2</sup>.",
+     "2 m/s is its average in that second. It ends the second at 4 m/s."
+    ]
+   }
+  },
+  {
+   "id": "cph-constant-acceleration-17",
+   "unit": "motion-one-dimension",
+   "topic": "constant-acceleration",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A skater at +5.0 m/s glides onto a slope with an acceleration of −2.0 m/s², up and then back down. Complete the statement.",
+   "why": {
+    "correct": "With one constant acceleration for the whole trip, the speed at a given place is the same both ways."
+   },
+   "specific": {
+    "frame": "The skater turns around after ___, at a point ___ up the slope, and passes the starting point again at ___.",
+    "slots": {
+     "a": {
+      "label": "Time",
+      "options": [
+       "2.5 s",
+       "5.0 s",
+       "10 s"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the time for the round trip.",
+       "2": "Divide 5.0 m/s by 2.0 m/s², do not multiply."
+      }
+     },
+     "b": {
+      "label": "Distance",
+      "options": [
+       "6.25 m",
+       "12.5 m",
+       "5.0 m"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The average velocity on the way up is 2.5 m/s, not 5.0 m/s.",
+       "2": "Use Δ<i>x</i> = <i>v</i><sub>0</sub><sup>2</sup>/(2 × 2.0 m/s²)."
+      }
+     },
+     "c": {
+      "label": "Velocity",
+      "options": [
+       "−5.0 m/s",
+       "0",
+       "+5.0 m/s"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The velocity is zero at the turning point, not at the start.",
+       "2": "The skater is moving back down, so the sign is reversed."
+      }
+     }
+    },
+    "model": "The skater turns around after 2.5 s, at a point 6.25 m up the slope, and passes the starting point again at −5.0 m/s."
+   }
+  }
+ ]
+}
