@@ -1507,13 +1507,16 @@
   /* The three lines on a lock card. The feature the student just hit comes
      first, so someone locked out of a tool is told tools are included
      (every course lists tools after the first three). */
-  var FEATURE_WORD = { tools: 'tool', lesson: 'lesson', lessons: 'lesson', exam: 'exam', cat: 'exam',
-    'question-bank': 'question', frq: 'written', dashboard: 'dashboard', cards: 'flashcard' };
+  var FEATURE_WORDS = { tools: ['tool', 'simulator'], lesson: ['lesson'], lessons: ['lesson'],
+    exam: ['exam'], cat: ['exam', 'adaptive'], 'question-bank': ['question'], frq: ['written', 'free-response'],
+    dashboard: ['dashboard'], cards: ['flashcard', 'spaced'] };
   function lockLines(c, feature) {
-    var all = c.premium || [], word = FEATURE_WORD[feature];
-    if (!word) return all.slice(0, 3);
-    var hit = -1, i;
-    for (i = 0; i < all.length; i++) if (all[i].toLowerCase().indexOf(word) >= 0) { hit = i; break; }
+    var all = c.premium || [], words = FEATURE_WORDS[feature];
+    if (!words) return all.slice(0, 3);
+    var hit = -1, i, j;
+    for (i = 0; i < all.length && hit < 0; i++) {
+      for (j = 0; j < words.length; j++) if (all[i].toLowerCase().indexOf(words[j]) >= 0) { hit = i; break; }
+    }
     if (hit < 0 || hit < 3) return all.slice(0, 3);
     return [all[hit]].concat(all.slice(0, 2));
   }
