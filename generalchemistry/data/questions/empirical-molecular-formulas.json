@@ -1,0 +1,749 @@
+{
+ "stimuli": {
+  "empirical-molecular-formulas-s1": {
+   "kind": "quantitative",
+   "title": "The smell of goats",
+   "text": "Caproic acid gives goats part of their smell. An analysis gives the percents by mass. In a separate experiment its molar mass is found to be about 116 g/mol.",
+   "source": "Calculated from the known formula with IUPAC atomic masses",
+   "table": {
+    "caption": "Analysis of caproic acid",
+    "cols": [
+     "Element",
+     "Percent by mass"
+    ],
+    "rows": [
+     [
+      "C",
+      "62.04"
+     ],
+     [
+      "H",
+      "10.41"
+     ],
+     [
+      "O",
+      "27.55"
+     ]
+    ]
+   }
+  },
+  "empirical-molecular-formulas-s2": {
+   "kind": "quantitative",
+   "title": "Gypsum loses its water",
+   "text": "Gypsum is a hydrate of calcium sulfate, CaSO<sub>4</sub> (136.13 g/mol). A 5.000 g sample is warmed gently until its mass is steady, then heated strongly until the mass is steady again and all the water is gone.",
+   "invented": true,
+   "table": {
+    "caption": "Mass of the solid (invented data for practice)",
+    "cols": [
+     "Stage",
+     "Mass (g)"
+    ],
+    "rows": [
+     [
+      "Start",
+      "5.000"
+     ],
+     [
+      "After gentle warming",
+      "4.215"
+     ],
+     [
+      "After strong heating (pure CaSO<sub>4</sub>)",
+      "3.954"
+     ]
+    ]
+   }
+  },
+  "empirical-molecular-formulas-s3": {
+   "kind": "quantitative",
+   "title": "One empirical formula, three compounds",
+   "text": "Each of these compounds contains just carbon and hydrogen, and each is 92.26% carbon by mass.",
+   "source": "Calculated from IUPAC atomic masses",
+   "table": {
+    "caption": "Three compounds",
+    "cols": [
+     "Compound",
+     "Molar mass (g/mol)"
+    ],
+    "rows": [
+     [
+      "Acetylene, a gas for welding torches",
+      "26.04"
+     ],
+     [
+      "Benzene, a liquid",
+      "78.11"
+     ],
+     [
+      "Styrene, a liquid used for making plastic",
+      "104.15"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-empirical-molecular-formulas-1",
+   "unit": "moles-composition",
+   "topic": "empirical-molecular-formulas",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does an empirical formula tell you?",
+   "options": [
+    "The simplest whole-number ratio of the atoms",
+    "The number of atoms in one molecule",
+    "The way in which the atoms are connected",
+    "The mass of each element in one gram"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Hydrogen peroxide is H<sub>2</sub>O<sub>2</sub>. Its empirical formula is HO.",
+    "options": [
+     "Right: it does not say how many atoms are in one molecule.",
+     "That is the molecular formula.",
+     "That takes a structural drawing.",
+     "That would be the mass fractions."
+    ]
+   }
+  },
+  {
+   "id": "gch-empirical-molecular-formulas-2",
+   "unit": "moles-composition",
+   "topic": "empirical-molecular-formulas",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many moles of carbon atoms are in 100. g of the acid?",
+   "stimulus": "empirical-molecular-formulas-s1",
+   "why": {
+    "correct": "100. g holds 62.04 g of carbon: $62.04\\ \\text{g} \\times \\frac{1\\ \\text{mol}}{12.011\\ \\text{g}} = 5.165$ mol"
+   },
+   "numeric": {
+    "from": {
+     "fn": "moles",
+     "args": [
+      62.04,
+      "C"
+     ]
+    },
+    "prob": false,
+    "unit": "mol",
+    "tol": 0.05,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        62.04,
+        6
+       ]
+      },
+      "why": "Divide by the molar mass of carbon, 12.011 g/mol, not by its atomic number."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-empirical-molecular-formulas-3",
+   "unit": "moles-composition",
+   "topic": "empirical-molecular-formulas",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the empirical formula?",
+   "stimulus": "empirical-molecular-formulas-s1",
+   "options": [
+    "C<sub>2</sub>H<sub>10</sub>O",
+    "C<sub>3</sub>H<sub>6</sub>O",
+    "C<sub>6</sub>H<sub>12</sub>O<sub>2</sub>",
+    "CH<sub>2</sub>O"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Percent to grams, grams to moles, divide by the smallest.",
+    "options": [
+     "These numbers come from dividing the percents by the smallest percent. Divide by atomic masses first.",
+     "Right: 5.165, 10.33 and 1.722 mol, divided by 1.722, give 3.00, 6.00 and 1.00.",
+     "This has the right ratio, but it is not the simplest one.",
+     "The three amounts are not in the ratio 1 to 2 to 1. Divide each by the smallest, 1.722."
+    ]
+   }
+  },
+  {
+   "id": "gch-empirical-molecular-formulas-4",
+   "unit": "moles-composition",
+   "topic": "empirical-molecular-formulas",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "By what whole number must the empirical formula be multiplied to give the molecular formula?",
+   "stimulus": "empirical-molecular-formulas-s1",
+   "why": {
+    "correct": "C<sub>3</sub>H<sub>6</sub>O has a mass of $58.08$ g/mol. $\\frac{116}{58.08} = 2.00$, so the molecule is C<sub>6</sub>H<sub>12</sub>O<sub>2</sub>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      116,
+      {
+       "fn": "molarMass",
+       "args": [
+        "C3H6O"
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "molarMass",
+         "args": [
+          "C3H6O"
+         ]
+        },
+        116
+       ]
+      },
+      "why": "This is upside down. The molecule is the larger one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-empirical-molecular-formulas-5",
+   "unit": "moles-composition",
+   "topic": "empirical-molecular-formulas",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many moles of water did the original 5.000 g hold?",
+   "stimulus": "empirical-molecular-formulas-s2",
+   "why": {
+    "correct": "Water lost: $5.000 - 3.954 = 1.046$ g. Then $\\frac{1.046\\ \\text{g}}{18.015\\ \\text{g/mol}} = 0.0581$ mol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "moles",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        5,
+        3.954
+       ]
+      },
+      "H2O"
+     ]
+    },
+    "prob": false,
+    "unit": "mol",
+    "tol": 0.0008,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "moles",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          5,
+          4.215
+         ]
+        },
+        "H2O"
+       ]
+      },
+      "why": "That is the water lost in the first stage alone. Use the mass after strong heating."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-empirical-molecular-formulas-6",
+   "unit": "moles-composition",
+   "topic": "empirical-molecular-formulas",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many water molecules does gypsum have for each formula unit of CaSO<sub>4</sub>?",
+   "stimulus": "empirical-molecular-formulas-s2",
+   "why": {
+    "correct": "$\\frac{3.954\\ \\text{g}}{136.13\\ \\text{g/mol}} = 0.02904$ mol of CaSO<sub>4</sub>. The ratio is $\\frac{0.0581}{0.02904} = 2.00$: CaSO<sub>4</sub>·2H<sub>2</sub>O."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "moles",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          5,
+          3.954
+         ]
+        },
+        "H2O"
+       ]
+      },
+      {
+       "fn": "moles",
+       "args": [
+        3.954,
+        "CaSO4"
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1.046,
+        3.954
+       ]
+      },
+      "why": "That compares grams with grams. Compare moles."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-empirical-molecular-formulas-7",
+   "unit": "moles-composition",
+   "topic": "empirical-molecular-formulas",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The powder after gentle warming is plaster of Paris. What is its formula?",
+   "stimulus": "empirical-molecular-formulas-s2",
+   "options": [
+    "CaSO<sub>4</sub>·H<sub>2</sub>O",
+    "CaSO<sub>4</sub>",
+    "CaSO<sub>4</sub>·½H<sub>2</sub>O",
+    "CaSO<sub>4</sub>·3H<sub>2</sub>O"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One water for each two CaSO<sub>4</sub>. Mix the powder with water and it turns back into hard gypsum. That is how a plaster cast sets.",
+    "options": [
+     "That would hold 0.52 g of water. Only 0.261 g is left.",
+     "There is still water in it, since strong heating removed 0.261 g more.",
+     "Right: 0.261 g is 0.0145 mol of water, half of 0.0290 mol.",
+     "Warming takes water away, so there must be less than in gypsum."
+    ]
+   }
+  },
+  {
+   "id": "gch-empirical-molecular-formulas-8",
+   "unit": "moles-composition",
+   "topic": "empirical-molecular-formulas",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the empirical formula of all three?",
+   "stimulus": "empirical-molecular-formulas-s3",
+   "options": [
+    "CH",
+    "CH<sub>2</sub>",
+    "C<sub>12</sub>H",
+    "C<sub>2</sub>H<sub>2</sub>"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Equal percents mean equal ratios of atoms.",
+    "options": [
+     "Right: 92.26/12.011 = 7.68 and 7.74/1.008 = 7.68, one to one.",
+     "That would be 85.6% carbon.",
+     "That treats the percents as numbers of atoms. Hydrogen atoms are 12 times lighter.",
+     "This is the molecular formula of acetylene. It can be made simpler."
+    ]
+   }
+  },
+  {
+   "id": "gch-empirical-molecular-formulas-9",
+   "unit": "moles-composition",
+   "topic": "empirical-molecular-formulas",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many carbon atoms are in one molecule of styrene?",
+   "stimulus": "empirical-molecular-formulas-s3",
+   "why": {
+    "correct": "CH has a mass of 13.019 g/mol. $\\frac{104.15}{13.019} = 8.00$, so styrene is C<sub>8</sub>H<sub>8</sub>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      104.15,
+      {
+       "fn": "molarMass",
+       "args": [
+        "CH"
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        104.15,
+        12.011
+       ]
+      },
+      "why": "Each unit is CH, which includes a hydrogen atom. Divide by 13.019."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-empirical-molecular-formulas-10",
+   "unit": "moles-composition",
+   "topic": "empirical-molecular-formulas",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A lab measures the percent of carbon in an unlabeled bottle and gets 92.3%. What may the chemist conclude?",
+   "stimulus": "empirical-molecular-formulas-s3",
+   "options": [
+    "It is benzene, because benzene is a liquid at room temperature",
+    "It is a mixture of the three, because they share one value",
+    "It is acetylene, because that has the simplest formula",
+    "It fits an empirical formula of CH, and more data are needed"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Percents give the ratio. The size of the molecule must come from another experiment.",
+    "options": [
+     "Styrene is also a liquid with the same percent.",
+     "One pure compound would give this value just as well.",
+     "The simplest formula is no more likely than the others.",
+     "Right: a molar mass would tell the three apart."
+    ]
+   }
+  },
+  {
+   "id": "gch-empirical-molecular-formulas-11",
+   "unit": "moles-composition",
+   "topic": "empirical-molecular-formulas",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "An oxide of manganese is 72.03% Mn by mass. In its empirical formula, how many oxygen atoms go with 3 manganese atoms?",
+   "why": {
+    "correct": "In 100 g: $\\frac{72.03}{54.938} = 1.311$ mol Mn and $\\frac{27.97}{15.999} = 1.748$ mol O. The ratio is 1.333 O for each Mn, which is 4 for 3: Mn<sub>3</sub>O<sub>4</sub>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "moles",
+         "args": [
+          27.97,
+          "O"
+         ]
+        },
+        {
+         "fn": "moles",
+         "args": [
+          72.03,
+          "Mn"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "1.333 is not close enough to 1 to round. Multiply by 3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-empirical-molecular-formulas-12",
+   "unit": "moles-composition",
+   "topic": "empirical-molecular-formulas",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A 1.187 g piece of tin reacts completely with iodine to make 6.263 g of a tin iodide. How many iodine atoms are there for each tin atom?",
+   "why": {
+    "correct": "Iodine: $6.263 - 1.187 = 5.076$ g, or $\\frac{5.076}{126.90} = 0.0400$ mol. Tin: $\\frac{1.187}{118.71} = 0.0100$ mol. The ratio is 4: SnI<sub>4</sub>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "moles",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          6.263,
+          1.187
+         ]
+        },
+        "I"
+       ]
+      },
+      {
+       "fn": "moles",
+       "args": [
+        1.187,
+        "Sn"
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "moles",
+         "args": [
+          6.263,
+          "I"
+         ]
+        },
+        {
+         "fn": "moles",
+         "args": [
+          1.187,
+          "Sn"
+         ]
+        }
+       ]
+      },
+      "why": "6.263 g is the compound. Take away the tin to get the iodine."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-empirical-molecular-formulas-13",
+   "unit": "moles-composition",
+   "topic": "empirical-molecular-formulas",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student finds 0.0200 mol of phosphorus and 0.0500 mol of oxygen, divides to get 1 to 2.5, and writes PO<sub>3</sub>. What should the formula be?",
+   "options": [
+    "PO<sub>2</sub>",
+    "P<sub>2</sub>O<sub>5</sub>",
+    "PO<sub>2.5</sub>",
+    "P<sub>5</sub>O<sub>2</sub>"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Round when a number lies within about 0.05 of a whole number. Otherwise multiply all of them by 2, 3, 4 or 5.",
+    "options": [
+     "Rounding down is no better. 2.5 is a real half.",
+     "Right: double both numbers to clear the half.",
+     "The ratio is right, but formulas use whole numbers.",
+     "The numbers are swapped. There is more oxygen than phosphorus."
+    ]
+   }
+  },
+  {
+   "id": "gch-empirical-molecular-formulas-14",
+   "unit": "moles-composition",
+   "topic": "empirical-molecular-formulas",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do you do with each ratio?",
+   "why": {
+    "correct": "Learn the decimals of the simple fractions: 0.20, 0.25, 0.33, 0.50, 0.67 and 0.75."
+   },
+   "specific": {
+    "frame": "For 1 to 1.33, multiply by ___. For 1 to 1.25, multiply by ___. For 1 to 1.98, ___.",
+    "slots": {
+     "a": {
+      "label": "1.33",
+      "options": [
+       "3",
+       "2",
+       "4"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "2 × 1.33 is 2.67, still not whole.",
+       "2": "4 × 1.33 is 5.33, still not whole."
+      }
+     },
+     "b": {
+      "label": "1.25",
+      "options": [
+       "4",
+       "2",
+       "3"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "2 × 1.25 is 2.5, still not whole.",
+       "2": "3 × 1.25 is 3.75, still not whole."
+      }
+     },
+     "c": {
+      "label": "1.98",
+      "options": [
+       "round to 2",
+       "multiply by 50"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The small gap comes from measurement, not from a strange formula."
+      }
+     }
+    },
+    "model": "For 1 to 1.33, multiply by 3. For 1 to 1.25, multiply by 4. For 1 to 1.98, round to 2."
+   }
+  },
+  {
+   "id": "gch-empirical-molecular-formulas-15",
+   "unit": "moles-composition",
+   "topic": "empirical-molecular-formulas",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which molecular formulas have the empirical formula C<sub>2</sub>H<sub>4</sub>O? Select all that apply.",
+   "options": [
+    "C<sub>2</sub>H<sub>4</sub>O<sub>2</sub>",
+    "C<sub>4</sub>H<sub>8</sub>O<sub>2</sub>",
+    "C<sub>4</sub>H<sub>8</sub>O",
+    "C<sub>6</sub>H<sub>12</sub>O<sub>3</sub>",
+    "C<sub>4</sub>H<sub>10</sub>O<sub>2</sub>"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Each number must be multiplied by the same whole number.",
+    "options": [
+     "No: this simplifies to CH<sub>2</sub>O.",
+     "Yes: 2 × C<sub>2</sub>H<sub>4</sub>O.",
+     "No: the oxygen was not doubled.",
+     "Yes: 3 × C<sub>2</sub>H<sub>4</sub>O.",
+     "No: 10 hydrogen atoms is not 2 × 4."
+    ]
+   }
+  },
+  {
+   "id": "gch-empirical-molecular-formulas-16",
+   "unit": "moles-composition",
+   "topic": "empirical-molecular-formulas",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A gas is 25.24% sulfur and 74.76% fluorine by mass. Its molar mass is about 254 g/mol. How many fluorine atoms are in one molecule?",
+   "why": {
+    "correct": "In 100 g: $\\frac{25.24}{32.06} = 0.7873$ mol S and $\\frac{74.76}{18.998} = 3.935$ mol F, a ratio of 1 to 5. SF<sub>5</sub> has a mass of 127.05, and $\\frac{254}{127.05} = 2$. The molecule is S<sub>2</sub>F<sub>10</sub>, with 10 fluorine atoms."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        254,
+        0.7476
+       ]
+      },
+      {
+       "fn": "molarMass",
+       "args": [
+        "F"
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "That is the empirical formula, SF5. Compare its mass with 254 g/mol."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-empirical-molecular-formulas-17",
+   "unit": "moles-composition",
+   "topic": "empirical-molecular-formulas",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student heats a hydrate for only two minutes, so some water stays in the solid. How does this change the result?",
+   "options": [
+    "Too many water molecules, because the solid is too heavy",
+    "No change, because the ratio is a whole number",
+    "Too few water molecules for each formula unit",
+    "Too few formula units of the dry compound"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Heat, cool, weigh, and repeat until two weighings agree.",
+    "options": [
+     "A heavy solid at the end means that too little mass was lost.",
+     "The true ratio is whole. The measured one can be anything.",
+     "Right: the lost water is too low, and the dry mass is too high. Both push the ratio down.",
+     "The water left behind is counted as dry compound, so that number comes out too high."
+    ]
+   }
+  }
+ ]
+}
