@@ -1,0 +1,798 @@
+{
+ "stimuli": {
+  "relative-velocity-s1": {
+   "kind": "quantitative",
+   "title": "A salmon swims upstream",
+   "text": "A salmon can swim at 2.60 m/s relative to the water. The river flows at 1.10 m/s relative to the ground. A stretch of river between two marks on the bank is 840 m long.",
+   "invented": true,
+   "table": {
+    "caption": "The river (invented data for practice)",
+    "cols": [
+     "Velocity",
+     "Size"
+    ],
+    "rows": [
+     [
+      "Fish relative to the water",
+      "2.60 m/s"
+     ],
+     [
+      "Water relative to the ground",
+      "1.10 m/s"
+     ]
+    ]
+   }
+  },
+  "relative-velocity-s2": {
+   "kind": "quantitative",
+   "title": "A rescue helicopter in a crosswind",
+   "text": "A helicopter flies at 62.0 m/s relative to the air. The wind blows toward the east at 15.0 m/s relative to the ground. A hospital lies 45.0 km due north. East is +<i>x</i> and north is +<i>y</i>.",
+   "invented": true,
+   "table": {
+    "caption": "The flight (invented data for practice)",
+    "cols": [
+     "Velocity",
+     "Size",
+     "Direction"
+    ],
+    "rows": [
+     [
+      "Helicopter relative to the air",
+      "62.0 m/s",
+      "chosen by the pilot"
+     ],
+     [
+      "Air relative to the ground",
+      "15.0 m/s",
+      "toward the east"
+     ]
+    ]
+   }
+  },
+  "relative-velocity-s3": {
+   "kind": "quantitative",
+   "title": "Rain on a cyclist",
+   "text": "Raindrops fall straight down at 8.0 m/s relative to the ground. There is no wind. A cyclist rides level at 5.5 m/s.",
+   "invented": true,
+   "table": {
+    "caption": "Rain and cyclist (invented data for practice)",
+    "cols": [
+     "Velocity relative to the ground",
+     "Size",
+     "Direction"
+    ],
+    "rows": [
+     [
+      "Raindrop",
+      "8.0 m/s",
+      "down"
+     ],
+     [
+      "Cyclist",
+      "5.5 m/s",
+      "forward"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-relative-velocity-1",
+   "unit": "motion-two-dimensions",
+   "topic": "relative-velocity",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does \"the velocity of the fish relative to the water\" mean?",
+   "options": [
+    "The velocity measured by someone who drifts with the water",
+    "The velocity measured by someone who stands on the bank",
+    "The velocity of the water minus the velocity of the fish",
+    "The velocity of the fish plus the velocity of the water"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A velocity is always measured from something. Name that something.",
+    "options": [
+     "Right: for that person the water stands still.",
+     "That is the velocity relative to the ground.",
+     "That is the water as seen from the fish, the other way around.",
+     "If the fish's part is relative to the water, that sum gives its velocity relative to the ground."
+    ]
+   }
+  },
+  {
+   "id": "cph-relative-velocity-2",
+   "unit": "motion-two-dimensions",
+   "topic": "relative-velocity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How fast does the salmon move relative to the ground when it swims upstream, in m/s?",
+   "stimulus": "relative-velocity-s1",
+   "why": {
+    "correct": "Take upstream as positive: $v_{FG} = v_{FW} + v_{WG} = 2.60\\ \\text{m/s} + (-1.10\\ \\text{m/s}) = 1.50\\ \\text{m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      2.6,
+      1.1
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        2.6,
+        1.1
+       ]
+      },
+      "why": "That is its ground speed downstream. Upstream the water carries it back."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-relative-velocity-3",
+   "unit": "motion-two-dimensions",
+   "topic": "relative-velocity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many seconds longer does the stretch take upstream than downstream?",
+   "stimulus": "relative-velocity-s1",
+   "why": {
+    "correct": "Upstream $\\frac{840\\ \\text{m}}{1.50\\ \\text{m/s}} = 560\\ \\text{s}$, downstream $\\frac{840\\ \\text{m}}{3.70\\ \\text{m/s}} = 227\\ \\text{s}$. The difference is 333 s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        840,
+        1.5
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        840,
+        3.7
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        840,
+        1.5
+       ]
+      },
+      "why": "That is the whole time upstream. Subtract the time downstream."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-relative-velocity-4",
+   "unit": "motion-two-dimensions",
+   "topic": "relative-velocity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Compare a round trip in this river with a round trip of the same length in still water.",
+   "stimulus": "relative-velocity-s1",
+   "options": [
+    "Both take the same time, since the current helps as much as it hurts",
+    "The river trip is shorter in time, since the downstream part is so fast",
+    "The river trip takes longer, since the fish spends more time on the slow part",
+    "The answer depends on which way the fish swims first"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "An average speed is weighted by time, and the slow leg lasts longest.",
+    "options": [
+     "It helps and hurts by the same speed, but not for the same time.",
+     "The slow part takes much longer than the fast part saves.",
+     "Right: 787 s against 646 s in still water.",
+     "The two times add up to the same total in either order."
+    ]
+   }
+  },
+  {
+   "id": "cph-relative-velocity-5",
+   "unit": "motion-two-dimensions",
+   "topic": "relative-velocity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The pilot points the helicopter due north. At what angle east of north does it move over the ground, in degrees?",
+   "stimulus": "relative-velocity-s2",
+   "why": {
+    "correct": "The two velocities are at right angles: 62.0 m/s north and 15.0 m/s east. $\\theta = \\arctan\\frac{15.0}{62.0} = 13.6^\\circ$ east of north."
+   },
+   "numeric": {
+    "from": {
+     "fn": "atan",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        15.0,
+        62.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°",
+    "tol": 0.3,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "atan",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          62.0,
+          15.0
+         ]
+        }
+       ]
+      },
+      "why": "That is the angle north of east. \"East of north\" starts from north."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-relative-velocity-6",
+   "unit": "motion-two-dimensions",
+   "topic": "relative-velocity",
+   "type": "setup",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "To fly straight north, the pilot must point the nose west of north. Write the setup for that angle. Then give it in degrees.",
+   "stimulus": "relative-velocity-s2",
+   "why": {
+    "correct": "The westward part of the 62.0 m/s must cancel the wind: $(62.0\\ \\text{m/s})\\sin\\theta = 15.0\\ \\text{m/s}$, so $\\theta = \\arcsin\\frac{15.0}{62.0} = 14.0^\\circ$."
+   },
+   "setup": {
+    "answer": "asin(15.0 / 62.0)",
+    "mistakes": [
+     {
+      "expr": "atan(15.0 / 62.0)",
+      "why": "Here 62.0 m/s is the hypotenuse of the triangle, so 15.0/62.0 is a sine."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "asin",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         15.0,
+         62.0
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "°",
+     "tol": 0.2,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-relative-velocity-7",
+   "unit": "motion-two-dimensions",
+   "topic": "relative-velocity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "With the nose turned like that, how long does the flight take, in seconds?",
+   "stimulus": "relative-velocity-s2",
+   "why": {
+    "correct": "The northward part is $\\sqrt{(62.0\\ \\text{m/s})^2 - (15.0\\ \\text{m/s})^2} = 60.2\\ \\text{m/s}$. Then $\\frac{45{,}000\\ \\text{m}}{60.2\\ \\text{m/s}} = 748\\ \\text{s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      45000,
+      {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          {
+           "fn": "pow",
+           "args": [
+            62.0,
+            2
+           ]
+          },
+          {
+           "fn": "pow",
+           "args": [
+            15.0,
+            2
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "tol": 5,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        45000,
+        62.0
+       ]
+      },
+      "why": "Part of the 62.0 m/s is used up to fight the wind."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        45000,
+        {
+         "fn": "hyp",
+         "args": [
+          62,
+          15
+         ]
+        }
+       ]
+      },
+      "why": "That is the ground speed when the nose points north. Here 62.0 m/s is the longest side."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-relative-velocity-8",
+   "unit": "motion-two-dimensions",
+   "topic": "relative-velocity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The wind grows to 65 m/s toward the east. What can the pilot do?",
+   "stimulus": "relative-velocity-s2",
+   "options": [
+    "Point due west to stay on the line to the north",
+    "Point farther west of north than before and arrive later",
+    "Fly faster over the ground, since the wind adds speed",
+    "Nothing: no heading keeps it on the line to the north"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A crosswind can be canceled just as long as it is slower than the aircraft's airspeed.",
+    "options": [
+     "Even then the helicopter drifts east at 3 m/s.",
+     "No angle gives a westward part of 65 m/s out of 62 m/s.",
+     "It adds speed toward the east, not toward the hospital.",
+     "Right: the sine of the angle would have to be larger than 1."
+    ]
+   }
+  },
+  {
+   "id": "cph-relative-velocity-9",
+   "unit": "motion-two-dimensions",
+   "topic": "relative-velocity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How fast do the drops move relative to the cyclist, in m/s?",
+   "stimulus": "relative-velocity-s3",
+   "why": {
+    "correct": "Rain minus cyclist: 5.5 m/s backward and 8.0 m/s down. $\\sqrt{(5.5\\ \\text{m/s})^2 + (8.0\\ \\text{m/s})^2} = 9.7\\ \\text{m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "hyp",
+     "args": [
+      8.0,
+      5.5
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        8.0,
+        5.5
+       ]
+      },
+      "why": "The two velocities are at right angles, so subtract them as vectors."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-relative-velocity-10",
+   "unit": "motion-two-dimensions",
+   "topic": "relative-velocity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At what angle from the vertical does the rain seem to come, in degrees?",
+   "stimulus": "relative-velocity-s3",
+   "why": {
+    "correct": "The horizontal side is opposite the angle from the vertical: $\\arctan\\frac{5.5}{8.0} = 35^\\circ$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "atan",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        5.5,
+        8.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°",
+    "tol": 1,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "atan",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          8.0,
+          5.5
+         ]
+        }
+       ]
+      },
+      "why": "That is the angle from the horizontal."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-relative-velocity-11",
+   "unit": "motion-two-dimensions",
+   "topic": "relative-velocity",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "How should the cyclist hold an umbrella?",
+   "stimulus": "relative-velocity-s3",
+   "options": [
+    "Straight up, since the rain falls straight down",
+    "Tilted forward",
+    "Tilted backward",
+    "Tilted to one side"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Subtracting the cyclist's velocity adds a backward part to every drop.",
+    "options": [
+     "It falls straight down for someone who stands still.",
+     "Right: in the cyclist's frame the rain comes from the front and above.",
+     "In the cyclist's frame the drops move backward, so they come from the front.",
+     "There is no sideways part in either velocity."
+    ]
+   }
+  },
+  {
+   "id": "cph-relative-velocity-12",
+   "unit": "motion-two-dimensions",
+   "topic": "relative-velocity",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Two trains approach each other on parallel tracks, at 34 m/s and 26 m/s relative to the ground. How many seconds does it take a 180 m long train to pass a passenger in the other one?",
+   "why": {
+    "correct": "Relative to the passenger the train moves at $34\\ \\text{m/s} + 26\\ \\text{m/s} = 60\\ \\text{m/s}$, so it passes in $\\frac{180\\ \\text{m}}{60\\ \\text{m/s}} = 3.0\\ \\text{s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      180,
+      {
+       "fn": "add",
+       "args": [
+        34,
+        26
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        180,
+        {
+         "fn": "sub",
+         "args": [
+          34,
+          26
+         ]
+        }
+       ]
+      },
+      "why": "That is right for trains that move the same way."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-relative-velocity-13",
+   "unit": "motion-two-dimensions",
+   "topic": "relative-velocity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "An escalator carries people up at 0.65 m/s. A child runs down it at 1.40 m/s relative to the steps. The escalator is 12.0 m long. How many seconds does the child need to get from top to bottom?",
+   "why": {
+    "correct": "With down as positive, the child moves at 1.40 m/s − 0.65 m/s = 0.75 m/s relative to the building. $\\frac{12.0\\ \\text{m}}{0.75\\ \\text{m/s}} = 16\\ \\text{s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      12.0,
+      {
+       "fn": "sub",
+       "args": [
+        1.4,
+        0.65
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        12.0,
+        1.4
+       ]
+      },
+      "why": "The steps carry the child back up while they run."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        12.0,
+        2.05
+       ]
+      },
+      "why": "The steps move against the child, so subtract."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-relative-velocity-14",
+   "unit": "motion-two-dimensions",
+   "topic": "relative-velocity",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A person in a train that moves steadily on a straight track drops a key. Which quantities are the same for the person and for someone on the platform? Ignore the air. Select all that apply.",
+   "options": [
+    "The time the key takes to fall",
+    "The path of the key",
+    "The acceleration of the key",
+    "The horizontal velocity of the key"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Frames that move steadily relative to each other disagree about velocities and agree about accelerations.",
+    "options": [
+     "Right: the vertical motion is the same in both frames.",
+     "It is a straight line for the person and a parabola for someone on the platform.",
+     "Right: both see <i>g</i> downward, since the velocity of the train is constant.",
+     "It is zero for the person. On the platform it is the velocity of the train."
+    ]
+   }
+  },
+  {
+   "id": "cph-relative-velocity-15",
+   "unit": "motion-two-dimensions",
+   "topic": "relative-velocity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A bee flies at 7.0 m/s relative to the air, pointing due east. The wind blows toward the south at 2.4 m/s. How far does the bee get from its hive in 50 s, in meters?",
+   "why": {
+    "correct": "The ground velocity has parts 7.0 m/s east and 2.4 m/s south: $\\sqrt{7.0^2 + 2.4^2}\\ \\text{m/s} = 7.4\\ \\text{m/s}$. In 50 s: 370 m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      50,
+      {
+       "fn": "hyp",
+       "args": [
+        7.0,
+        2.4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        50,
+        7.0
+       ]
+      },
+      "why": "The wind also carries it 120 m to the south."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        50,
+        {
+         "fn": "add",
+         "args": [
+          7.0,
+          2.4
+         ]
+        }
+       ]
+      },
+      "why": "The two velocities are at right angles, so do not simply add them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-relative-velocity-16",
+   "unit": "motion-two-dimensions",
+   "topic": "relative-velocity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A swimmer wants to cross a river in the shortest time and does not care where they land. The current is steady everywhere. Where should they point?",
+   "options": [
+    "Upstream, so that they cross in a straight line",
+    "Downstream, so that the current helps",
+    "Straight at the other bank",
+    "It makes no difference, since the current sets the time"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The current changes the landing point, not the crossing time.",
+    "options": [
+     "Part of their speed then goes into fighting the current, and the crossing takes longer.",
+     "The current runs along the river. It does not move them toward the other bank.",
+     "Right: all their speed relative to the water then goes into crossing.",
+     "The time is the width divided by the crossing part of their velocity."
+    ]
+   }
+  },
+  {
+   "id": "cph-relative-velocity-17",
+   "unit": "motion-two-dimensions",
+   "topic": "relative-velocity",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Car 1 moves east at 30 m/s and car 2 moves east at 22 m/s, both relative to the road. Complete the statement.",
+   "why": {
+    "correct": "Swap the two objects and the relative velocity changes its sign."
+   },
+   "specific": {
+    "frame": "Relative to car 2, car 1 moves ___. Relative to car 1, car 2 moves ___.",
+    "slots": {
+     "a": {
+      "label": "Car 1",
+      "options": [
+       "8 m/s east",
+       "8 m/s west",
+       "52 m/s east"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "30 − 22 = +8, and east is positive here.",
+       "2": "That would be right for cars that move in opposite directions."
+      }
+     },
+     "b": {
+      "label": "Car 2",
+      "options": [
+       "8 m/s west",
+       "8 m/s east",
+       "22 m/s east"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "From the faster car, the slower one falls behind.",
+       "2": "That is relative to the road."
+      }
+     }
+    },
+    "model": "Relative to car 2, car 1 moves 8 m/s east. Relative to car 1, car 2 moves 8 m/s west."
+   }
+  }
+ ]
+}

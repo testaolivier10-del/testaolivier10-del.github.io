@@ -1,0 +1,54 @@
+<p>A salmon swims hard and hardly moves past the trees on the bank. A leaf beside it does nothing and rushes past them. Which one is faster? Relative to the water, the salmon. Relative to the ground, the leaf. A velocity makes sense only when you say what it is measured from.</p>
+
+<h2>Name the frame</h2>
+<p>The object or surface you measure from is your <b>reference frame</b>. The ground, a train and a drifting raft are all good frames. A velocity measured from a particular object is a <b>relative velocity</b>. We write two labels: <i>v</i><sub>FW</sub> is the velocity of the fish (F) relative to the water (W). The first label is what moves, and the second is where you measure from.</p>
+
+<h2>Changing frames: add the velocities</h2>
+<p>In one second, the fish gets 2.6 m ahead through the water. In the same second the water slides back 1.1 m past the bank. So past the bank the fish gains 1.5 m. As an equation, with G for the ground:</p>
+<p>$$v_{FG} = v_{FW} + v_{WG}$$</p>
+<p>Look at the labels. The inner ones match (W, W) and disappear. The outer ones (F, G) remain. If your labels do not chain like that, turn one velocity around: $v_{GW} = -v_{WG}$.</p>
+<div class="worked">
+<p><b>Worked problem: one line.</b> A ferry deck moves at 6.0 m/s relative to the water. The water flows against the ferry at 1.5 m/s relative to the ground. A passenger walks toward the back of the deck at 1.2 m/s. How fast does the passenger move relative to the ground?</p>
+<p><b>1. Positive direction:</b> forward, the way the ferry points.</p>
+<p><b>2. Chain the labels</b> (P passenger, D deck, W water, G ground): $v_{PG} = v_{PD} + v_{DW} + v_{WG}$.</p>
+<p><b>3. Numbers with signs:</b> $-1.2\ \text{m/s} + 6.0\ \text{m/s} + (-1.5\ \text{m/s}) = +3.3\ \text{m/s}$, still forward.</p>
+</div>
+
+<h2>In two dimensions</h2>
+<p>The rule stays the same, but now the sum is a sum of vectors: draw the arrows tip to tail. For an aircraft the velocity through the air is its <b>airspeed</b> with a direction. The wind is the velocity of the air over the ground. Their sum is the velocity over the ground, and its size is the <b>ground speed</b>.</p>
+<figure id="fig-wind" data-fig="relative-velocity-crosswind"><figcaption>A helicopter with an airspeed of 62.0 m/s in a 15.0 m/s wind toward the east. Arrows are to scale.</figcaption></figure>
+<p>There are two kinds of question, and they need different triangles.</p>
+<ul>
+<li><b>"It points north. Where does it go?"</b> The airspeed and the wind meet at a right angle. The ground velocity is the longest side.</li>
+<li><b>"It must go north. Where does it point?"</b> Now the ground velocity and the wind meet at a right angle. The airspeed is the longest side, so the ground speed is <i>less</i> than the airspeed.</li>
+</ul>
+<div class="worked">
+<p><b>Worked problem: a goose heads home.</b> A goose flies at 18 m/s through the air and wants to go due south. A wind of 7.0 m/s blows toward the west. Where must it point, and how long does it take for 100 km?</p>
+<p><b>1. Sketch.</b> Ground velocity: due south. Wind: west. So the goose must point somewhat east of south, and its 18 m/s is the hypotenuse.</p>
+<p><b>2. Cancel the wind:</b> $(18\ \text{m/s})\sin\theta = 7.0\ \text{m/s}$, so $\theta = \arcsin\frac{7.0}{18} = 23^\circ$ east of south.</p>
+<p><b>3. What is left for going south:</b> $\sqrt{(18\ \text{m/s})^2 - (7.0\ \text{m/s})^2} = 16.6\ \text{m/s}$.</p>
+<p><b>4. Time:</b> $\frac{100{,}000\ \text{m}}{16.6\ \text{m/s}} = 6.0 \times 10^3\ \text{s}$, about 1.7 hours.</p>
+</div>
+
+<h2>What a moving observer sees</h2>
+<p>To find the velocity of an object 1 relative to an observer 2, subtract the observer's velocity: $v_{12} = v_{1G} - v_{2G}$. Two cars that move the same way at 30 m/s and 22 m/s have a relative velocity of just 8 m/s. If they approach each other, it is 52 m/s.</p>
+<p>Run through rain that falls straight down, and the drops gain a backward part in your frame. They seem to come at you from the front. That is why your front gets wetter than your back.</p>
+
+<h2>What frames agree on</h2>
+<table class="compare">
+<thead><tr><th>Two frames in steady relative motion</th><th>Same in both?</th></tr></thead>
+<tbody>
+<tr><th>Position, velocity, path</th><td>No</td></tr>
+<tr><th>Time between two events</th><td>Yes, at everyday speeds</td></tr>
+<tr><th>Acceleration</th><td>Yes</td></tr>
+</tbody>
+</table>
+<p>The last line matters. A steady velocity added to every reading does not change a <i>change</i> in velocity. So the laws of motion in the next chapter work as well in a smooth train as in a laboratory.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Adding sizes when the velocities are not along one line.</b></li>
+<li><b>Making the ground speed the hypotenuse every time.</b> Sketch first.</li>
+<li><b>Reading "a north wind".</b> Weather reports name where a wind comes <i>from</i>. A north wind blows toward the south. In this course we say "toward".</li>
+<li><b>Thinking that a sideways current changes the crossing time.</b> It does not, if you point straight across.</li>
+</ul>
