@@ -1,0 +1,781 @@
+{
+ "stimuli": {
+  "collisions-two-dimensions-s1": {
+   "kind": "visual",
+   "title": "A crash at a crossing",
+   "text": "A 1200 kg car driving east and an 1800 kg van driving north crash at a crossing and lock together. Police find that the wreck slid 7.29 m, 50° north of east. The coefficient of kinetic friction is 0.70. Let east be +x and north be +y.",
+   "invented": true,
+   "figure": "collisions-two-dimensions-crash"
+  },
+  "collisions-two-dimensions-s2": {
+   "kind": "visual",
+   "title": "A glancing hit",
+   "text": "On an air table, disk A moves at 3.00 m/s along +x and hits disk B, which is at rest. Both have a mass of 0.150 kg. Afterward A moves at 2.60 m/s, 30° above +x. The collision is elastic.",
+   "invented": true,
+   "figure": "collisions-two-dimensions-glancing"
+  },
+  "collisions-two-dimensions-s3": {
+   "kind": "quantitative",
+   "title": "The center of mass of an arm",
+   "text": "The table describes a model arm held straight out. Distances are from the shoulder to the center of each part.",
+   "invented": true,
+   "table": {
+    "caption": "A straight arm (invented data for practice)",
+    "cols": [
+     "Part",
+     "Mass (kg)",
+     "Distance from the shoulder (m)"
+    ],
+    "rows": [
+     [
+      "Upper arm",
+      "2.10",
+      "0.150"
+     ],
+     [
+      "Forearm",
+      "1.20",
+      "0.420"
+     ],
+     [
+      "Hand",
+      "0.450",
+      "0.640"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-collisions-two-dimensions-1",
+   "unit": "momentum",
+   "topic": "collisions-two-dimensions",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Two disks collide on smooth ice and fly off at angles. What does conservation of momentum give you?",
+   "options": [
+    "One equation for the speeds of the two disks",
+    "Equal angles for the two disks after the hit",
+    "An equal momentum for each disk after the hit",
+    "One equation for x and a separate one for y"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Two dimensions, two equations.",
+    "options": [
+     "Speeds have no direction. Momentum needs components.",
+     "The angles depend on the masses and on how they hit.",
+     "The total is fixed. The shares are not.",
+     "Right: momentum is a vector, so each component of the total is conserved."
+    ]
+   }
+  },
+  {
+   "id": "cph-collisions-two-dimensions-2",
+   "unit": "momentum",
+   "topic": "collisions-two-dimensions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Use the length of the slide to find the speed of the wreck just after the crash, in m/s.",
+   "stimulus": "collisions-two-dimensions-s1",
+   "why": {
+    "correct": "Friction takes all the kinetic energy: $\\frac{1}{2}mv^2 = \\mu_k mgd$. $v = \\sqrt{2(0.70)(9.80\\text{ m/s}^2)(7.29\\text{ m})} = 10.0\\text{ m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        0.7,
+        9.8,
+        7.29
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.7,
+          9.8,
+          7.29
+         ]
+        }
+       ]
+      },
+      "why": "The ½ in the kinetic energy puts a 2 under the root."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-collisions-two-dimensions-3",
+   "unit": "momentum",
+   "topic": "collisions-two-dimensions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How fast was the car going before the crash, in m/s?",
+   "stimulus": "collisions-two-dimensions-s1",
+   "why": {
+    "correct": "Only the car had momentum to the east: $(1200\\text{ kg})v = (3000\\text{ kg})(10.0\\text{ m/s})\\cos 50°$. $v = \\frac{19{,}280\\text{ kg·m/s}}{1200\\text{ kg}} = 16.1\\text{ m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        3000,
+        10,
+        {
+         "fn": "cos",
+         "args": [
+          50
+         ]
+        }
+       ]
+      },
+      1200
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          3000,
+          10,
+          {
+           "fn": "sin",
+           "args": [
+            50
+           ]
+          }
+         ]
+        },
+        1200
+       ]
+      },
+      "why": "The angle is measured from east, so the east part takes the cosine."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        30000,
+        1200
+       ]
+      },
+      "why": "That gives the car all of the momentum. The north part came from the van."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-collisions-two-dimensions-4",
+   "unit": "momentum",
+   "topic": "collisions-two-dimensions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How fast was the van going before the crash, in m/s?",
+   "stimulus": "collisions-two-dimensions-s1",
+   "why": {
+    "correct": "North: $(1800\\text{ kg})v = (3000\\text{ kg})(10.0\\text{ m/s})\\sin 50°$. $v = \\frac{22{,}980\\text{ kg·m/s}}{1800\\text{ kg}} = 12.8\\text{ m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        3000,
+        10,
+        {
+         "fn": "sin",
+         "args": [
+          50
+         ]
+        }
+       ]
+      },
+      1800
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          3000,
+          10,
+          {
+           "fn": "cos",
+           "args": [
+            50
+           ]
+          }
+         ]
+        },
+        1800
+       ]
+      },
+      "why": "The north part takes the sine of the angle from east."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-collisions-two-dimensions-5",
+   "unit": "momentum",
+   "topic": "collisions-two-dimensions",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Suppose the car had been faster and the van just the same. How would the marks on the road differ?",
+   "stimulus": "collisions-two-dimensions-s1",
+   "options": [
+    "A slide of the same length, closer to due east",
+    "A longer slide, closer to due east",
+    "A longer slide in the same direction",
+    "A longer slide, closer to due north"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The direction gives the ratio of the two momenta. The length gives the speed.",
+    "options": [
+     "The total momentum is larger, so the wreck starts faster and slides farther.",
+     "Right: the east part of the momentum grows and the north part does not.",
+     "The direction depends on the ratio of the two parts, and that has changed.",
+     "More east momentum turns the path toward the east."
+    ]
+   }
+  },
+  {
+   "id": "cph-collisions-two-dimensions-6",
+   "unit": "momentum",
+   "topic": "collisions-two-dimensions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the y component of the momentum of disk B after the hit, in kg·m/s? Include the sign.",
+   "stimulus": "collisions-two-dimensions-s2",
+   "why": {
+    "correct": "The total y momentum was 0 before the hit, so it is 0 after: $p_{By} = -(0.150\\text{ kg})(2.60\\text{ m/s})\\sin 30° = -0.195\\text{ kg·m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      -0.15,
+      2.6,
+      {
+       "fn": "sin",
+       "args": [
+        30
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kg·m/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.15,
+        2.6,
+        {
+         "fn": "sin",
+         "args": [
+          30
+         ]
+        }
+       ]
+      },
+      "why": "That is the y momentum of A. B has the opposite one."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        -0.15,
+        2.6,
+        {
+         "fn": "cos",
+         "args": [
+          30
+         ]
+        }
+       ]
+      },
+      "why": "The y component takes the sine of the angle from the x axis."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-collisions-two-dimensions-7",
+   "unit": "momentum",
+   "topic": "collisions-two-dimensions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How fast does disk B move after the hit, in m/s?",
+   "stimulus": "collisions-two-dimensions-s2",
+   "why": {
+    "correct": "The masses are equal and the hit is elastic, so $v^2$ adds up: $v_B^2 = 3.00^2 - 2.60^2 = 2.24$, and $v_B = 1.50\\text{ m/s}$. Momentum gives the same: $v_{Bx} = 3.00 - 2.60\\cos 30° = 0.75$ and $v_{By} = -1.30\\text{ m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        9,
+        6.75
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.03,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 0.4,
+      "why": "Speeds do not subtract. Use components, or the squares for the energy."
+     },
+     {
+      "value": 1.3,
+      "why": "That is just the y component. There is an x component of 0.75 m/s as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-collisions-two-dimensions-8",
+   "unit": "momentum",
+   "topic": "collisions-two-dimensions",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The two disks leave at an angle of 90° to each other. What does that depend on?",
+   "stimulus": "collisions-two-dimensions-s2",
+   "options": [
+    "Conservation of momentum on its own",
+    "The speed at which disk A arrives",
+    "The angle at which disk A arrives",
+    "Equal masses, an elastic hit and a target at rest"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Pool players know this rule. Spin and friction change it a little.",
+    "options": [
+     "Momentum alone allows other angles. The elastic condition picks 90°.",
+     "A faster disk gives longer arrows and the same angles.",
+     "The angle between them is 90° for any glancing hit of this kind.",
+     "Right: then the squares of the speeds add as in a right triangle."
+    ]
+   }
+  },
+  {
+   "id": "cph-collisions-two-dimensions-9",
+   "unit": "momentum",
+   "topic": "collisions-two-dimensions",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the distance of the center of mass from the shoulder, in m. Then give the number.",
+   "stimulus": "collisions-two-dimensions-s3",
+   "why": {
+    "correct": "$x = \\frac{\\Sigma m_i x_i}{\\Sigma m_i} = \\frac{0.315 + 0.504 + 0.288}{3.75}\\text{ m} = 0.295\\text{ m}$."
+   },
+   "setup": {
+    "answer": "(2.10*0.150 + 1.20*0.420 + 0.450*0.640) / (2.10 + 1.20 + 0.450)",
+    "mistakes": [
+     {
+      "expr": "(0.150 + 0.420 + 0.640) / 3",
+      "why": "That is the plain average. The heavy upper arm has to count more."
+     },
+     {
+      "expr": "2.10*0.150 + 1.20*0.420 + 0.450*0.640",
+      "why": "Divide by the total mass."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "add",
+        "args": [
+         0.315,
+         0.504,
+         0.288
+        ]
+       },
+       3.75
+      ]
+     },
+     "prob": false,
+     "unit": "m",
+     "rel": 0.02,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-collisions-two-dimensions-10",
+   "unit": "momentum",
+   "topic": "collisions-two-dimensions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The person bends the elbow so that the forearm and hand point straight up. The elbow is 0.300 m from the shoulder. How far out from the shoulder, measured level, is the center of mass now, in m?",
+   "stimulus": "collisions-two-dimensions-s3",
+   "why": {
+    "correct": "The forearm and the hand are now both at $x = 0.300\\text{ m}$: $x = \\frac{(2.10)(0.150) + (1.20)(0.300) + (0.450)(0.300)}{3.75}\\text{ m} = 0.216\\text{ m}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        0.315,
+        0.36,
+        0.135
+       ]
+      },
+      3.75
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1.107,
+        3.75
+       ]
+      },
+      "why": "That is for the straight arm. The forearm and hand have moved in toward the body."
+     },
+     {
+      "value": 0.3,
+      "why": "That is the position of the elbow. The upper arm pulls the average toward the shoulder."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-collisions-two-dimensions-11",
+   "unit": "momentum",
+   "topic": "collisions-two-dimensions",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The hand now holds a 1.00 kg cup, with the arm straight. Where does the center of mass move?",
+   "stimulus": "collisions-two-dimensions-s3",
+   "options": [
+    "To the hand itself",
+    "Inward, toward the shoulder",
+    "It stays where it was, because the arm has not moved",
+    "Outward, toward the hand"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "$\\frac{1.107 + 0.640}{4.75} = 0.368\\text{ m}$.",
+    "options": [
+     "The 3.75 kg of the arm still count. The new value is 0.368 m.",
+     "The average moves toward the mass that you add.",
+     "The arm has not moved, but the mass is shared out differently.",
+     "Right: mass was added at 0.640 m, beyond the old center of mass."
+    ]
+   }
+  },
+  {
+   "id": "cph-collisions-two-dimensions-12",
+   "unit": "momentum",
+   "topic": "collisions-two-dimensions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A 0.170 kg puck slides at 8.00 m/s along +x. A stick gives it an impulse of 1.02 N·s along +y. How fast does the puck move afterward, in m/s?",
+   "why": {
+    "correct": "The impulse changes just the y component: $v_y = \\frac{1.02\\text{ N·s}}{0.170\\text{ kg}} = 6.00\\text{ m/s}$. The speed is $\\sqrt{8.00^2 + 6.00^2} = 10.0\\text{ m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "hyp",
+     "args": [
+      8,
+      {
+       "fn": "div",
+       "args": [
+        1.02,
+        0.17
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 14,
+      "why": "The two components are at right angles. Combine them with the Pythagorean theorem."
+     },
+     {
+      "value": 6,
+      "why": "That is the y component alone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-collisions-two-dimensions-13",
+   "unit": "momentum",
+   "topic": "collisions-two-dimensions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two skaters stand 6.00 m apart on smooth ice and hold a rope. One has a mass of 50.0 kg and the other 75.0 kg. They pull until they meet. How far does the lighter one move, in m?",
+   "why": {
+    "correct": "No outside force acts along the ice, so the center of mass stays put. It is $\\frac{(75.0)(6.00\\text{ m})}{125} = 3.60\\text{ m}$ from the lighter skater. They meet there."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      6,
+      0.6
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "They meet at the center of mass, not in the middle."
+     },
+     {
+      "value": 2.4,
+      "why": "That is how far the heavier one moves."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-collisions-two-dimensions-14",
+   "unit": "momentum",
+   "topic": "collisions-two-dimensions",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A firework shell bursts high in the air. Ignore drag. What does the center of mass of all the pieces do, until the first piece lands?",
+   "options": [
+    "It follows the path the whole shell would have taken",
+    "It rises, because the pieces fly up",
+    "It stops at the point of the burst",
+    "It falls straight down from the point of the burst"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Forces inside a system cannot move its center of mass.",
+    "options": [
+     "Right: the burst has just inside forces, and gravity is the same as before.",
+     "Other pieces fly down with an equal and opposite share.",
+     "The pieces share the momentum that the shell had.",
+     "It keeps the sideways velocity of the shell."
+    ]
+   }
+  },
+  {
+   "id": "cph-collisions-two-dimensions-15",
+   "unit": "momentum",
+   "topic": "collisions-two-dimensions",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about the center of mass are right? Select all that apply.",
+   "options": [
+    "It moves at a constant velocity when the net outside force is zero",
+    "It can lie outside the material of an object",
+    "It stays at the same place in a body that bends",
+    "It lies halfway between any two objects"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "A high jumper who arches over the bar can send the center of mass just under it.",
+    "options": [
+     "Right: the total momentum is Mv of the center of mass.",
+     "Right: a ring has its center of mass in the hole.",
+     "Not right: moving a part moves the average.",
+     "Not right: it is nearer to the heavier one."
+    ]
+   }
+  },
+  {
+   "id": "cph-collisions-two-dimensions-16",
+   "unit": "momentum",
+   "topic": "collisions-two-dimensions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A dropped plate breaks into three pieces that slide away on a smooth floor. A 0.200 kg piece goes along +x at 2.00 m/s, and a 0.150 kg piece goes along +y at 2.00 m/s. How fast does the third piece, 0.250 kg, move, in m/s?",
+   "why": {
+    "correct": "The plate had no sideways momentum, so the three add to zero along the floor. The third piece has $p_x = -0.400$ and $p_y = -0.300\\text{ kg·m/s}$: a total of 0.500 kg·m/s. $v = \\frac{0.500\\text{ kg·m/s}}{0.250\\text{ kg}} = 2.00\\text{ m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "hyp",
+       "args": [
+        0.4,
+        0.3
+       ]
+      },
+      0.25
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 2.8,
+      "why": "The two momenta are at right angles. Combine them as vectors before you divide."
+     },
+     {
+      "value": 4,
+      "why": "Momentum has to balance, not speed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-collisions-two-dimensions-17",
+   "unit": "momentum",
+   "topic": "collisions-two-dimensions",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A ball moving along +x hits an equal ball at rest, off center. Complete the statement about the total momentum.",
+   "why": {
+    "correct": "Each axis keeps its own account."
+   },
+   "specific": {
+    "frame": "Before the hit, the total y momentum is ___. After the hit, the y momenta of the two balls are ___. The x momenta after the hit ___.",
+    "slots": {
+     "a": {
+      "label": "Total y momentum before",
+      "options": [
+       "zero",
+       "equal to the x momentum"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The first ball moves along x, so it has no y part."
+      }
+     },
+     "b": {
+      "label": "y momenta after",
+      "options": [
+       "equal and opposite",
+       "both zero",
+       "equal, in the same direction"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "They leave at angles, so each has a y part.",
+       "2": "Then the total would not be zero."
+      }
+     },
+     "c": {
+      "label": "x momenta after",
+      "options": [
+       "add up to the momentum of the first ball before",
+       "are equal and opposite"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the rule for y. Along x there was momentum from the start."
+      }
+     }
+    },
+    "model": "Before the hit, the total y momentum is zero. After the hit, the y momenta of the two balls are equal and opposite. The x momenta after the hit add up to the momentum of the first ball before."
+   }
+  }
+ ]
+}

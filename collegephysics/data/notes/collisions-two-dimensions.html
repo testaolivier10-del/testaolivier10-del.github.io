@@ -1,0 +1,60 @@
+<p>An 1800 kg van and a 1200 kg car crash at a crossing. They lock together and slide 7.29 m, 50° north of east. From two marks on the road and the weight of the cars, an investigator can say how fast each driver was going. The method is conservation of momentum, once for each direction.</p>
+
+<h2>Two directions, two equations</h2>
+<p>Momentum is a vector. If the total does not change, then neither does its x component or its y component:</p>
+<p>$$m_1v_{1x} + m_2v_{2x} = m_1v_{1x}' + m_2v_{2x}'$$</p>
+<p>$$m_1v_{1y} + m_2v_{2y} = m_1v_{1y}' + m_2v_{2y}'$$</p>
+<p>The two never mix. The steps are:</p>
+<ol>
+<li>Draw the velocities before and after, with angles.</li>
+<li>Choose axes. Put x along the motion of the first object if you can.</li>
+<li>Split every momentum into components, with signs.</li>
+<li>Write one equation for x and one for y, and solve.</li>
+<li>If you need a speed at the end, use $v = \sqrt{v_x^2 + v_y^2}$.</li>
+</ol>
+<figure id="fig-crash" data-fig="collisions-two-dimensions-crash"><figcaption>The momentum of the wreck is the vector sum of the two momenta before the crash.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: a tackle from the side.</b> A 95.0 kg player runs along +x at 5.00 m/s. A 110 kg player runs along +y at 4.00 m/s and tackles the first. They move on together. Find their velocity.</p>
+<p><b>1. x.</b> $(95.0\text{ kg})(5.00\text{ m/s}) = (205\text{ kg})v_x$, so $v_x = 2.32\text{ m/s}$.</p>
+<p><b>2. y.</b> $(110\text{ kg})(4.00\text{ m/s}) = (205\text{ kg})v_y$, so $v_y = 2.15\text{ m/s}$.</p>
+<p><b>3. Speed.</b> $\sqrt{2.32^2 + 2.15^2}\text{ m/s} = 3.16\text{ m/s}$.</p>
+<p><b>4. Direction.</b> $\tan^{-1}\left(\frac{2.15}{2.32}\right) = 42.8°$ from +x toward +y.</p>
+</div>
+
+<h2>Glancing hits</h2>
+<p>In a <b>glancing collision</b> the objects do not meet head on, and they leave at angles. If only one was moving at first, along x, the total y momentum was zero. So afterward the two y momenta are equal and opposite.</p>
+<figure id="fig-glance" data-fig="collisions-two-dimensions-glancing"><figcaption>Disk A pushes B down the page and is pushed up by the same impulse.</figcaption></figure>
+<p>If the hit is elastic, kinetic energy gives a third equation. It uses whole speeds, not components. For equal masses and a target at rest, it leads to a neat result: the two paths are at 90° to each other.</p>
+
+<h2>The center of mass</h2>
+<p>There is one point of a system that moves simply, whatever the parts do. It is the <b>center of mass</b>, the average position of the mass:</p>
+<p>$$x_{cm} = \frac{m_1x_1 + m_2x_2 + \ldots}{m_1 + m_2 + \ldots}$$</p>
+<p>Do the same for y. Each position counts in proportion to its mass, so the point lies nearer to the heavy parts.</p>
+<div class="worked">
+<p><b>Worked problem: a lifter and a barbell.</b> Seen from the side, a lifter of 80.0 kg has a center of mass 0.05 m in front of the ankles. A 60.0 kg barbell is held 0.22 m in front of the ankles. Where is the center of mass of both together?</p>
+<p><b>1. Weigh the positions.</b> $x_{cm} = \frac{(80.0\text{ kg})(0.05\text{ m}) + (60.0\text{ kg})(0.22\text{ m})}{140\text{ kg}}$.</p>
+<p><b>2. Calculate.</b> $x_{cm} = \frac{4.0 + 13.2}{140}\text{ m} = 0.123\text{ m}$.</p>
+<p><b>3. Make sense of it.</b> The point has moved toward the toes. To stay balanced, the lifter keeps the bar close and leans back a little.</p>
+</div>
+<figure id="fig-arm" data-fig="collisions-two-dimensions-arm"><figcaption>Bending the arm moves its center of mass. In the bent arm the point lies in the air.</figcaption></figure>
+
+<h2>How it moves</h2>
+<p>The total momentum of a system is its total mass times the velocity of its center of mass. So Newton's second law works for the whole system: the net <i>outside</i> force equals the total mass times the acceleration of the center of mass. Forces inside do not appear.</p>
+<table class="compare">
+<thead><tr><th>Event</th><th>What the center of mass does</th></tr></thead>
+<tbody>
+<tr><th>Two disks collide on smooth ice</th><td>Glides on at a constant velocity</td></tr>
+<tr><th>Two skaters at rest pull on a rope</th><td>Stays where it is, and they meet there</td></tr>
+<tr><th>A diver tucks and twists in the air</th><td>Follows the path of a thrown ball</td></tr>
+<tr><th>A shell bursts in flight</th><td>Keeps to the old path until a piece lands</td></tr>
+</tbody>
+</table>
+<p>This also explains why we could treat people, cars and planets as single points in earlier chapters. The point was their center of mass.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Adding momenta as numbers</b> when they point in different directions.</li>
+<li><b>Splitting kinetic energy into x and y.</b> It is a scalar.</li>
+<li><b>Taking sine for cosine.</b> Check which axis the angle is measured from.</li>
+<li><b>Putting the center of mass halfway between two unequal objects.</b></li>
+</ul>
