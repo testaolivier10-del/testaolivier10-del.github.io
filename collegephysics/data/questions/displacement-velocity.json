@@ -1,0 +1,781 @@
+{
+ "stimuli": {
+  "displacement-velocity-s1": {
+   "kind": "quantitative",
+   "title": "A nurse in a corridor",
+   "text": "A badge records the position of a nurse along a straight corridor. The nursing station is at <i>x</i> = 0, and +<i>x</i> points toward the elevators. The nurse does not turn around between two readings.",
+   "invented": true,
+   "table": {
+    "caption": "Badge readings (invented data for practice)",
+    "cols": [
+     "Time (s)",
+     "Position (m)"
+    ],
+    "rows": [
+     [
+      "0",
+      "0"
+     ],
+     [
+      "20",
+      "+24"
+     ],
+     [
+      "50",
+      "+24"
+     ],
+     [
+      "80",
+      "−6"
+     ],
+     [
+      "100",
+      "+10"
+     ]
+    ]
+   }
+  },
+  "displacement-velocity-s2": {
+   "kind": "quantitative",
+   "title": "Timing a nerve signal",
+   "text": "A doctor tests a nerve in the forearm. A small electric pulse starts a signal at the wrist, and later at the elbow. A sensor on the hand records how long each signal takes to arrive.",
+   "invented": true,
+   "table": {
+    "caption": "Delays (invented data for practice)",
+    "cols": [
+     "Pulse given at",
+     "Delay before the hand responds"
+    ],
+    "rows": [
+     [
+      "Wrist",
+      "3.2 ms"
+     ],
+     [
+      "Elbow, 24.0 cm farther away",
+      "7.4 ms"
+     ]
+    ]
+   }
+  },
+  "displacement-velocity-s3": {
+   "kind": "quantitative",
+   "title": "A blood sample by drone",
+   "text": "A drone carries a blood sample to a hospital 5.4 km away and flies straight back. The wind helps on the way out.",
+   "invented": true,
+   "table": {
+    "caption": "Out and back (invented data for practice)",
+    "cols": [
+     "Trip",
+     "Distance",
+     "Speed"
+    ],
+    "rows": [
+     [
+      "Out",
+      "5.4 km",
+      "18 m/s"
+     ],
+     [
+      "Back",
+      "5.4 km",
+      "12 m/s"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-displacement-velocity-1",
+   "unit": "motion-one-dimension",
+   "topic": "displacement-velocity",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the displacement of an object?",
+   "options": [
+    "The length of the path it followed",
+    "The distance it covers in each second",
+    "Its position at the end of the motion",
+    "Its final position minus its starting position"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A displacement says how far and in which direction the object ended up from its start.",
+    "options": [
+     "That is the distance traveled. It counts every detour.",
+     "That is a speed.",
+     "The position also depends on where you put zero. A displacement compares end with start.",
+     "Right: it is a change, so it is end minus start."
+    ]
+   }
+  },
+  {
+   "id": "cph-displacement-velocity-2",
+   "unit": "motion-one-dimension",
+   "topic": "displacement-velocity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the displacement from <i>t</i> = 20 s to <i>t</i> = 80 s, in meters?",
+   "stimulus": "displacement-velocity-s1",
+   "why": {
+    "correct": "$\\Delta x = (-6\\ \\text{m}) - (+24\\ \\text{m}) = -30\\ \\text{m}$. The minus sign means away from the elevators."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        0,
+        6
+       ]
+      },
+      24
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        30,
+        1
+       ]
+      },
+      "why": "The size is right. End minus start is negative here."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        18,
+        1
+       ]
+      },
+      "why": "You added −6 and 24. Subtract the start from the end."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-displacement-velocity-3",
+   "unit": "motion-one-dimension",
+   "topic": "displacement-velocity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the average speed for the whole 100 s, in m/s?",
+   "stimulus": "displacement-velocity-s1",
+   "why": {
+    "correct": "The distance is 24 m + 0 + 30 m + 16 m = 70 m, so $\\frac{70\\ \\text{m}}{100\\ \\text{s}} = 0.70\\ \\text{m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "add",
+           "args": [
+            24,
+            0
+           ]
+          },
+          30
+         ]
+        },
+        16
+       ]
+      },
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        10,
+        100
+       ]
+      },
+      "why": "That is the average velocity. Speed uses the length of the path, 70 m."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-displacement-velocity-4",
+   "unit": "motion-one-dimension",
+   "topic": "displacement-velocity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the average velocity for the whole 100 s, in m/s?",
+   "stimulus": "displacement-velocity-s1",
+   "why": {
+    "correct": "$\\frac{\\Delta x}{\\Delta t} = \\frac{10\\ \\text{m} - 0}{100\\ \\text{s}} = +0.10\\ \\text{m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      10,
+      100
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "tol": 0.002,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        70,
+        100
+       ]
+      },
+      "why": "That is the average speed. Velocity uses the displacement, +10 m."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-displacement-velocity-5",
+   "unit": "motion-one-dimension",
+   "topic": "displacement-velocity",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In which interval was the average velocity largest in size?",
+   "stimulus": "displacement-velocity-s1",
+   "options": [
+    "0 to 20 s",
+    "20 s to 50 s",
+    "50 s to 80 s",
+    "80 s to 100 s"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Divide each change in position by its own time. A long stretch is not the same as a fast one.",
+    "options": [
+     "Right: 24 m in 20 s is 1.2 m/s.",
+     "The position did not change, so the average velocity is zero.",
+     "−30 m in 30 s is −1.0 m/s. That is the longest stretch, but not the fastest.",
+     "16 m in 20 s is 0.80 m/s."
+    ]
+   }
+  },
+  {
+   "id": "cph-displacement-velocity-6",
+   "unit": "motion-one-dimension",
+   "topic": "displacement-velocity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How fast does the signal travel between elbow and wrist, in m/s?",
+   "stimulus": "displacement-velocity-s2",
+   "why": {
+    "correct": "The extra 0.240 m takes 7.4 ms − 3.2 ms = 4.2 ms = 0.0042 s: $\\frac{0.240\\ \\text{m}}{0.0042\\ \\text{s}} = 57\\ \\text{m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.24,
+      0.0042
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.24,
+        0.0074
+       ]
+      },
+      "why": "7.4 ms includes the part from the wrist to the hand. Use the difference of the delays."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        24.0,
+        4.2
+       ]
+      },
+      "why": "That is in cm per ms. Change cm to m and ms to s."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-displacement-velocity-7",
+   "unit": "motion-one-dimension",
+   "topic": "displacement-velocity",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why use two places instead of dividing the distance from wrist to hand by 3.2 ms?",
+   "stimulus": "displacement-velocity-s2",
+   "options": [
+    "The signal moves faster near the elbow than near the wrist",
+    "Part of the 3.2 ms is not travel along the nerve",
+    "Two places double the distance, so the timer is more exact",
+    "The wrist is too close for the signal to reach full speed"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Subtracting two measurements removes whatever they share.",
+    "options": [
+     "The method finds one average for the stretch. It does not show a change along the way.",
+     "Right: the signal must also cross to the muscle and set it off. That time is in both delays, so it cancels.",
+     "The distance is just the stretch between them. The gain is that shared delays drop out.",
+     "The signal does not speed up along the way like a runner."
+    ]
+   }
+  },
+  {
+   "id": "cph-displacement-velocity-8",
+   "unit": "motion-one-dimension",
+   "topic": "displacement-velocity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At 57 m/s, how many milliseconds does a signal need for 1.10 m, from the lower back to the foot?",
+   "stimulus": "displacement-velocity-s2",
+   "why": {
+    "correct": "$\\Delta t = \\frac{\\Delta x}{v} = \\frac{1.10\\ \\text{m}}{57\\ \\text{m/s}} = 0.0193\\ \\text{s} = 19\\ \\text{ms}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1.1,
+        57
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "ms",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1.1,
+        57
+       ]
+      },
+      "why": "That is in seconds. There are 1000 ms in a second."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        57,
+        1.1
+       ]
+      },
+      "why": "Time is distance divided by speed, not the reverse."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-displacement-velocity-9",
+   "unit": "motion-one-dimension",
+   "topic": "displacement-velocity",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the total time in the air. Then give it in seconds.",
+   "stimulus": "displacement-velocity-s3",
+   "why": {
+    "correct": "$\\frac{5400\\ \\text{m}}{18\\ \\text{m/s}} + \\frac{5400\\ \\text{m}}{12\\ \\text{m/s}} = 300\\ \\text{s} + 450\\ \\text{s} = 750\\ \\text{s}$."
+   },
+   "setup": {
+    "answer": "5400 m / (18 m/s) + 5400 m / (12 m/s)",
+    "mistakes": [
+     {
+      "expr": "5400 / 15 + 5400 / 15",
+      "why": "15 m/s is the plain average of the two speeds. The slow leg lasts longer, so find each time."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         5400,
+         18
+        ]
+       },
+       {
+        "fn": "div",
+        "args": [
+         5400,
+         12
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "s",
+     "rel": 0.02,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-displacement-velocity-10",
+   "unit": "motion-one-dimension",
+   "topic": "displacement-velocity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the average speed for the round trip, in m/s?",
+   "stimulus": "displacement-velocity-s3",
+   "why": {
+    "correct": "$\\frac{10{,}800\\ \\text{m}}{750\\ \\text{s}} = 14.4\\ \\text{m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      10800,
+      750
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.0308,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 15,
+      "why": "You averaged 18 and 12. The drone spends more time at the slower speed, so the average lies closer to 12."
+     },
+     {
+      "value": 0,
+      "why": "That is the average velocity. The average speed uses the whole path."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-displacement-velocity-11",
+   "unit": "motion-one-dimension",
+   "topic": "displacement-velocity",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about the round trip are right? Select all that apply.",
+   "stimulus": "displacement-velocity-s3",
+   "options": [
+    "Its average velocity is 14.4 m/s",
+    "Its average velocity is zero",
+    "Its velocity was the same on both legs",
+    "Its average speed is zero, since it came back"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Going back undoes a displacement. It adds to a distance.",
+    "options": [
+     "The drone ends where it began, so its displacement is zero.",
+     "Right: zero displacement divided by 750 s is zero.",
+     "The speeds differ, and so do the directions.",
+     "It covered 10.8 km, and a path length does not cancel."
+    ]
+   }
+  },
+  {
+   "id": "cph-displacement-velocity-12",
+   "unit": "motion-one-dimension",
+   "topic": "displacement-velocity",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "The positions of a sled are 20.00 m at 4.00 s, 20.62 m at 4.10 s and 27.00 m at 5.00 s. What is the best estimate of its velocity at 4.00 s?",
+   "options": [
+    "5.0 m/s, from 20.00 m / 4.00 s",
+    "7.0 m/s, from the first and third readings",
+    "6.2 m/s, from the first two readings",
+    "6.6 m/s, halfway between the two averages"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Shrink the time interval around the moment you care about.",
+    "options": [
+     "That is position divided by clock time. Use changes: Δ<i>x</i>/Δ<i>t</i>.",
+     "That averages over a whole second, in which the sled sped up.",
+     "Right: 0.62 m / 0.10 s. The shortest interval comes closest to the moment itself.",
+     "Mixing in the longer interval makes the estimate worse."
+    ]
+   }
+  },
+  {
+   "id": "cph-displacement-velocity-13",
+   "unit": "motion-one-dimension",
+   "topic": "displacement-velocity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A blind person's cane finds a curb 1.3 m ahead while they walk at 1.2 m/s. How many seconds do they have before they reach it?",
+   "why": {
+    "correct": "$\\Delta t = \\frac{1.3\\ \\text{m}}{1.2\\ \\text{m/s}} = 1.1\\ \\text{s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1.3,
+      1.2
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1.3,
+        1.2
+       ]
+      },
+      "why": "Meters times m/s does not give seconds. Divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-displacement-velocity-14",
+   "unit": "motion-one-dimension",
+   "topic": "displacement-velocity",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A bus must average 45 km/h over a 30 km route. A closed lane holds it to 30 km/h for the first 15 km. What speed does it need for the rest, in km/h?",
+   "why": {
+    "correct": "The whole route may take $\\frac{30}{45}\\ \\text{h} = 0.667\\ \\text{h}$, and the first half took $\\frac{15}{30}\\ \\text{h} = 0.500\\ \\text{h}$. That leaves 0.167 h for 15 km: 90 km/h."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      15,
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          30,
+          45
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          15,
+          30
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "km/h",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "30 and 60 average to 45, but the bus does not spend equal times at them. Work with times."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-displacement-velocity-15",
+   "unit": "motion-one-dimension",
+   "topic": "displacement-velocity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Someone moves the zero of the <i>x</i> axis 100 m to the left. What happens to the numbers that describe a runner?",
+   "options": [
+    "Positions stay the same and displacements change",
+    "Positions change and displacements stay the same",
+    "Positions, displacements and velocities change",
+    "Nothing changes, since the runner did the same thing"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "You may put zero wherever it helps. Differences do not notice.",
+    "options": [
+     "It is the other way around.",
+     "Right: 100 m is added to both the start and the end, so it cancels in the difference.",
+     "A velocity is built from a displacement, so neither changes.",
+     "The positions are read from the axis, so they are 100 m larger."
+    ]
+   }
+  },
+  {
+   "id": "cph-displacement-velocity-16",
+   "unit": "motion-one-dimension",
+   "topic": "displacement-velocity",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A freight train 96 m long crosses a 240 m bridge at a steady 16 m/s. How many seconds pass from the moment its front reaches the bridge until its rear leaves it?",
+   "why": {
+    "correct": "The front must cover the bridge and then the length of the train: $\\frac{240\\ \\text{m} + 96\\ \\text{m}}{16\\ \\text{m/s}} = 21\\ \\text{s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        240,
+        96
+       ]
+      },
+      16
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        240,
+        16
+       ]
+      },
+      "why": "At that moment just the front has left. The rear is still 96 m behind it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-displacement-velocity-17",
+   "unit": "motion-one-dimension",
+   "topic": "displacement-velocity",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A swimmer does four lengths of a 25 m pool in 80 s and finishes where they started. Complete the statement.",
+   "why": {
+    "correct": "4 × 25 m = 100 m, and 100 m / 80 s = 1.25 m/s."
+   },
+   "specific": {
+    "frame": "The distance traveled is ___, the displacement is ___ and the average speed is ___.",
+    "slots": {
+     "a": {
+      "label": "Distance",
+      "options": [
+       "100 m",
+       "0",
+       "25 m"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the displacement. The path is four lengths long.",
+       "2": "That is one length of the pool."
+      }
+     },
+     "b": {
+      "label": "Displacement",
+      "options": [
+       "0",
+       "100 m",
+       "50 m"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The swimmer ends at the starting wall, so the change in position is zero.",
+       "2": "After two lengths the swimmer is back at the start, and again after four."
+      }
+     },
+     "c": {
+      "label": "Average speed",
+      "options": [
+       "1.25 m/s",
+       "0",
+       "0.31 m/s"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would be the average velocity.",
+       "2": "You used one length. The path is 100 m."
+      }
+     }
+    },
+    "model": "The distance traveled is 100 m, the displacement is 0 and the average speed is 1.25 m/s."
+   }
+  }
+ ]
+}

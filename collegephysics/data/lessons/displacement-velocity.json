@@ -1,0 +1,71 @@
+{
+ "topic": "displacement-velocity",
+ "hook": "A fitness watch says that you walked 9 km today. You ended the day in the bed where you woke up. Your distance was 9 km and your displacement was zero, and both are true.",
+ "prereq": [
+  {
+   "q": "A vector along a line has the component −6 m. What does the sign tell you?",
+   "options": [
+    "It points toward the negative side",
+    "Its length is less than zero",
+    "It is shorter than a +6 m vector"
+   ],
+   "correct": 0,
+   "why": "A sign on a component gives a direction. The length is 6 m.",
+   "review": "vectors-components"
+  },
+  {
+   "q": "Which vector leads from here to there?",
+   "options": [
+    "there minus here",
+    "here minus there",
+    "here plus there"
+   ],
+   "correct": 0,
+   "why": "The step from one position to another is the second minus the first.",
+   "review": "vector-addition"
+  }
+ ],
+ "figure": {
+  "figure": "displacement-corridor-path",
+  "caption": "Three walks make up the path. One arrow is the displacement."
+ },
+ "chain": [
+  {
+   "cause": "An object goes from <i>x</i><sub>0</sub> to <i>x</i>",
+   "effect": "its displacement is <i>x</i> − <i>x</i><sub>0</sub>, with a sign"
+  },
+  {
+   "cause": "You divide by the time it took",
+   "effect": "you get the average velocity, with the same sign"
+  },
+  {
+   "cause": "You make the time interval shorter and shorter",
+   "effect": "the average settles on the velocity at one moment"
+  },
+  {
+   "cause": "The object turns around",
+   "effect": "the distance keeps growing while the displacement can shrink"
+  }
+ ],
+ "ideas": [
+  "Speed uses the path. Velocity uses the displacement.",
+  "Average speed for several legs: total distance over total time. Do not average the speeds.",
+  "The sign of a velocity is a direction, not a size: −5 m/s is faster than +2 m/s.",
+  "Say where zero is and which way is positive before you start."
+ ],
+ "misconception": {
+  "wrong": "Half the way at 30 km/h and half the way at 60 km/h averages 45 km/h.",
+  "right": "The slow half takes twice as long, so it counts more. The average is 40 km/h: total distance over total time."
+ },
+ "check": [
+  "cph-displacement-velocity-1",
+  "cph-displacement-velocity-2",
+  "cph-displacement-velocity-3",
+  "cph-displacement-velocity-4",
+  "cph-displacement-velocity-10",
+  "cph-displacement-velocity-11",
+  "cph-displacement-velocity-13",
+  "cph-displacement-velocity-17"
+ ],
+ "summary": "Displacement is end minus start, and distance is the length of the path. Divide the first by time for the average velocity and the second for the average speed. Over a very short interval the average velocity becomes the velocity at that moment. Along a line, signs carry the direction."
+}
