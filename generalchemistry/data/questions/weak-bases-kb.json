@@ -1,0 +1,759 @@
+{
+ "stimuli": {
+  "weak-bases-kb-s1": {
+   "kind": "quantitative",
+   "title": "Why fish smells",
+   "text": "As fish ages, bacteria make trimethylamine, (CH<sub>3</sub>)<sub>3</sub>N. It is a weak base with a strong smell. Its <i>K</i><sub>b</sub> is 6.3 × 10<sup>−5</sup> at 25 °C. A fish market's wash water holds 0.0350 M of it.",
+   "invented": true,
+   "table": {
+    "caption": "Wash water (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Molarity of (CH<sub>3</sub>)<sub>3</sub>N",
+      "0.0350 M"
+     ],
+     [
+      "<i>K</i><sub>b</sub>",
+      "6.3 × 10<sup>−5</sup>"
+     ]
+    ]
+   }
+  },
+  "weak-bases-kb-s2": {
+   "kind": "quantitative",
+   "title": "Filling the gaps in a table",
+   "text": "For each conjugate pair at 25 °C, only one of the two constants is given.",
+   "source": "Published constants at 25 °C",
+   "table": {
+    "caption": "Four conjugate pairs",
+    "cols": [
+     "Base",
+     "<i>K</i><sub>b</sub>",
+     "Conjugate acid",
+     "<i>K</i><sub>a</sub>"
+    ],
+    "rows": [
+     [
+      "CH<sub>3</sub>NH<sub>2</sub>",
+      "4.4 × 10<sup>−4</sup>",
+      "CH<sub>3</sub>NH<sub>3</sub><sup>+</sup>",
+      "?"
+     ],
+     [
+      "N<sub>2</sub>H<sub>4</sub> (hydrazine)",
+      "1.3 × 10<sup>−6</sup>",
+      "N<sub>2</sub>H<sub>5</sub><sup>+</sup>",
+      "?"
+     ],
+     [
+      "C<sub>5</sub>H<sub>5</sub>N (pyridine)",
+      "?",
+      "C<sub>5</sub>H<sub>5</sub>NH<sup>+</sup>",
+      "5.9 × 10<sup>−6</sup>"
+     ],
+     [
+      "F<sup>−</sup>",
+      "?",
+      "HF",
+      "6.4 × 10<sup>−4</sup>"
+     ]
+    ]
+   }
+  },
+  "weak-bases-kb-s3": {
+   "kind": "quantitative",
+   "title": "A base from a sea sponge",
+   "text": "A new base, called Q here, takes one proton. A 0.0600 M solution of it has a pH of 9.88 at 25 °C.",
+   "invented": true,
+   "table": {
+    "caption": "Data for base Q (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Starting molarity of Q",
+      "0.0600 M"
+     ],
+     [
+      "Measured pH",
+      "9.88"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-weak-bases-kb-1",
+   "unit": "acids-bases",
+   "topic": "weak-bases-kb",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which equation goes with <i>K</i><sub>b</sub> of trimethylamine?",
+   "stimulus": "weak-bases-kb-s1",
+   "options": [
+    "(CH<sub>3</sub>)<sub>3</sub>N + H<sub>2</sub>O ⇌ (CH<sub>3</sub>)<sub>3</sub>N<sup>−</sup> + H<sub>3</sub>O<sup>+</sup>",
+    "(CH<sub>3</sub>)<sub>3</sub>NH<sup>+</sup> + H<sub>2</sub>O ⇌ (CH<sub>3</sub>)<sub>3</sub>N + H<sub>3</sub>O<sup>+</sup>",
+    "(CH<sub>3</sub>)<sub>3</sub>N + OH<sup>−</sup> ⇌ (CH<sub>3</sub>)<sub>3</sub>NOH<sup>−</sup>",
+    "(CH<sub>3</sub>)<sub>3</sub>N + H<sub>2</sub>O ⇌ (CH<sub>3</sub>)<sub>3</sub>NH<sup>+</sup> + OH<sup>−</sup>"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A <i>K</i><sub>b</sub> equation always starts with base + water and ends with conjugate acid + OH<sup>−</sup>.",
+    "options": [
+     "Here water takes the proton, so this shows trimethylamine as an acid.",
+     "That is the <i>K</i><sub>a</sub> equation of the conjugate acid.",
+     "OH<sup>−</sup> is a product of the reaction, not something the base picks up.",
+     "Right: the base takes a proton from water and leaves OH<sup>−</sup> behind."
+    ]
+   }
+  },
+  {
+   "id": "gch-weak-bases-kb-2",
+   "unit": "acids-bases",
+   "topic": "weak-bases-kb",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the pH of the wash water?",
+   "stimulus": "weak-bases-kb-s1",
+   "why": {
+    "correct": "$x = \\sqrt{6.3 \\times 10^{-5} \\times 0.0350} = 1.5 \\times 10^{-3}\\ \\text{M}$ of OH<sup>−</sup>, which is 4.2% ionized. pOH = 2.83 and pH = 11.17. The quadratic gives 11.16."
+   },
+   "numeric": {
+    "from": {
+     "fn": "basePh",
+     "args": [
+      0.035,
+      6.3e-05
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "ph",
+       "args": [
+        {
+         "fn": "acidH",
+         "args": [
+          0.035,
+          6.3e-05
+         ]
+        }
+       ]
+      },
+      "why": "That is the pOH. <i>x</i> is hydroxide, because this is a base."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        14,
+        {
+         "fn": "ph",
+         "args": [
+          0.035
+         ]
+        }
+       ]
+      },
+      "why": "That treats it as a strong base like NaOH."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-weak-bases-kb-3",
+   "unit": "acids-bases",
+   "topic": "weak-bases-kb",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Lemon juice brings the pH of the fish down to 5.0. What is the ratio [(CH<sub>3</sub>)<sub>3</sub>NH<sup>+</sup>]/[(CH<sub>3</sub>)<sub>3</sub>N] then?",
+   "stimulus": "weak-bases-kb-s1",
+   "why": {
+    "correct": "For the conjugate acid, $K_a = \\frac{1.0 \\times 10^{-14}}{6.3 \\times 10^{-5}} = 1.6 \\times 10^{-10}$. From $K_a = \\frac{[H_3O^+][B]}{[BH^+]}$, the ratio is $\\frac{1.0 \\times 10^{-5}}{1.6 \\times 10^{-10}} = 6.3 \\times 10^{4}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "hFromPh",
+       "args": [
+        5
+       ]
+      },
+      {
+       "fn": "kConj",
+       "args": [
+        6.3e-05
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.04,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "kConj",
+         "args": [
+          6.3e-05
+         ]
+        },
+        1e-05
+       ]
+      },
+      "why": "That is the ratio upside down. The proton is on at low pH."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-weak-bases-kb-4",
+   "unit": "acids-bases",
+   "topic": "weak-bases-kb",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Use that ratio to explain why lemon juice takes away the smell.",
+   "stimulus": "weak-bases-kb-s1",
+   "options": [
+    "The acid breaks the N–C bonds of the molecule",
+    "The smell of lemon hides that of trimethylamine",
+    "The ion that forms stays in the water",
+    "The acid makes the molecule evaporate more quickly"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "You smell only what reaches the air. A charged particle is held tightly by water.",
+    "options": [
+     "Only a proton moves. Add a base, and the smell comes back.",
+     "That would leave the amount of trimethylamine as it was. It falls by a factor of thousands.",
+     "Right: an ion does not evaporate, and hardly any of the molecule that you smell is left.",
+     "Then the smell would get stronger. The charged form stays dissolved."
+    ]
+   }
+  },
+  {
+   "id": "gch-weak-bases-kb-5",
+   "unit": "acids-bases",
+   "topic": "weak-bases-kb",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is <i>K</i><sub>b</sub> of pyridine?",
+   "stimulus": "weak-bases-kb-s2",
+   "why": {
+    "correct": "$K_b = \\frac{K_w}{K_a} = \\frac{1.0 \\times 10^{-14}}{5.9 \\times 10^{-6}} = 1.7 \\times 10^{-9}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "kConj",
+     "args": [
+      5.9e-06
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        5.9e-06,
+        1e-14
+       ]
+      },
+      "why": "Divide <i>K</i><sub>w</sub> by the constant you know, not the other way around."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-weak-bases-kb-6",
+   "unit": "acids-bases",
+   "topic": "weak-bases-kb",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which is the strongest acid in the table?",
+   "stimulus": "weak-bases-kb-s2",
+   "options": [
+    "CH<sub>3</sub>NH<sub>3</sub><sup>+</sup>",
+    "HF",
+    "N<sub>2</sub>H<sub>5</sub><sup>+</sup>",
+    "C<sub>5</sub>H<sub>5</sub>NH<sup>+</sup>"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The weakest base has the strongest conjugate acid.",
+    "options": [
+     "It comes from the strongest base here, so it is the weakest acid.",
+     "Right: its <i>K</i><sub>a</sub> of 6.4 × 10<sup>−4</sup> is the largest. The <i>K</i><sub>a</sub> values of the first two are 2.3 × 10<sup>−11</sup> and 7.7 × 10<sup>−9</sup>.",
+     "Its <i>K</i><sub>a</sub> is 1.0 × 10<sup>−14</sup> divided by 1.3 × 10<sup>−6</sup>, or 7.7 × 10<sup>−9</sup>.",
+     "Its <i>K</i><sub>a</sub> is about 100 times smaller than that of HF."
+    ]
+   }
+  },
+  {
+   "id": "gch-weak-bases-kb-7",
+   "unit": "acids-bases",
+   "topic": "weak-bases-kb",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is p<i>K</i><sub>b</sub> of the fluoride ion?",
+   "stimulus": "weak-bases-kb-s2",
+   "why": {
+    "correct": "p<i>K</i><sub>a</sub> of HF is 3.19, so $pK_b = 14.00 - 3.19 = 10.81$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      14,
+      {
+       "fn": "ph",
+       "args": [
+        0.00064
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "ph",
+       "args": [
+        0.00064
+       ]
+      },
+      "why": "That is p<i>K</i><sub>a</sub> of HF. The two add up to 14.00."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-weak-bases-kb-8",
+   "unit": "acids-bases",
+   "topic": "weak-bases-kb",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many times as high is [OH<sup>−</sup>] in 0.10 M methylamine as in 0.10 M hydrazine?",
+   "stimulus": "weak-bases-kb-s2",
+   "why": {
+    "correct": "Methylamine: $x^2 + 4.4 \\times 10^{-4}x - 4.4 \\times 10^{-5} = 0$ gives $6.4 \\times 10^{-3}\\ \\text{M}$. Hydrazine: $\\sqrt{1.3 \\times 10^{-7}} = 3.6 \\times 10^{-4}\\ \\text{M}$. The ratio is 18."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "acidH",
+       "args": [
+        0.1,
+        0.00044
+       ]
+      },
+      {
+       "fn": "acidH",
+       "args": [
+        0.1,
+        1.3e-06
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "rel": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.00044,
+        1.3e-06
+       ]
+      },
+      "why": "That is the ratio of the <i>K</i><sub>b</sub> values. [OH<sup>−</sup>] follows their square roots."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-weak-bases-kb-9",
+   "unit": "acids-bases",
+   "topic": "weak-bases-kb",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for <i>K</i><sub>b</sub> of Q. Then give the value.",
+   "stimulus": "weak-bases-kb-s3",
+   "why": {
+    "correct": "pOH = 4.12, so $x = 10^{-4.12} = 7.6 \\times 10^{-5}\\ \\text{M}$. Then $\\frac{(7.6 \\times 10^{-5})^2}{0.0600} = 9.6 \\times 10^{-8}$."
+   },
+   "setup": {
+    "answer": "(10^-(14.00-9.88))^2 / (0.0600 - 10^-(14.00-9.88))",
+    "mistakes": [
+     {
+      "expr": "(10^-9.88)^2 / (0.0600 - 10^-9.88)",
+      "why": "That uses [H<sub>3</sub>O<sup>+</sup>]. <i>K</i><sub>b</sub> needs [OH<sup>−</sup>], so find the pOH first."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "pow",
+        "args": [
+         {
+          "fn": "hFromPh",
+          "args": [
+           4.12
+          ]
+         },
+         2
+        ]
+       },
+       {
+        "fn": "sub",
+        "args": [
+         0.06,
+         {
+          "fn": "hFromPh",
+          "args": [
+           4.12
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.05
+    }
+   }
+  },
+  {
+   "id": "gch-weak-bases-kb-10",
+   "unit": "acids-bases",
+   "topic": "weak-bases-kb",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is p<i>K</i><sub>a</sub> of the conjugate acid, QH<sup>+</sup>? Use <i>K</i><sub>b</sub> = 9.6 × 10<sup>−8</sup>.",
+   "stimulus": "weak-bases-kb-s3",
+   "why": {
+    "correct": "p<i>K</i><sub>b</sub> = 7.02, so $pK_a = 14.00 - 7.02 = 6.98$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      14,
+      {
+       "fn": "ph",
+       "args": [
+        9.6e-08
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.025,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "ph",
+       "args": [
+        9.6e-08
+       ]
+      },
+      "why": "That is p<i>K</i><sub>b</sub> of Q. Subtract it from 14.00."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-weak-bases-kb-11",
+   "unit": "acids-bases",
+   "topic": "weak-bases-kb",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What molarity of Q would have a pH of 10.20? Use <i>K</i><sub>b</sub> = 9.6 × 10<sup>−8</sup>.",
+   "stimulus": "weak-bases-kb-s3",
+   "why": {
+    "correct": "pOH = 3.80, so $x = 1.58 \\times 10^{-4}\\ \\text{M}$. $[Q] = \\frac{x^2}{K_b} = \\frac{2.51 \\times 10^{-8}}{9.6 \\times 10^{-8}} = 0.26\\ \\text{M}$. A rise of 0.32 in pH takes more than 4 times as much base."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "hFromPh",
+       "args": [
+        3.8
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "pow",
+         "args": [
+          {
+           "fn": "hFromPh",
+           "args": [
+            3.8
+           ]
+          },
+          2
+         ]
+        },
+        9.6e-08
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "rel": 0.04,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.06,
+        {
+         "fn": "pow",
+         "args": [
+          10,
+          0.32
+         ]
+        }
+       ]
+      },
+      "why": "[OH<sup>−</sup>] did rise by that factor, but it follows the square root of the molarity. Square the factor."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-weak-bases-kb-12",
+   "unit": "acids-bases",
+   "topic": "weak-bases-kb",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What do most weak bases that are molecules have in common?",
+   "options": [
+    "A hydroxide ion that comes off in water",
+    "A nitrogen atom with a lone pair",
+    "A hydrogen atom bonded to oxygen",
+    "A metal atom that forms a cation"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ammonia and its relatives take a proton on the lone pair of nitrogen.",
+    "options": [
+     "That describes NaOH. In a weak base, the OH<sup>−</sup> comes from water.",
+     "Right: the lone pair is where the proton attaches.",
+     "That is the acidic spot in many weak acids.",
+     "That is found in the strong bases, such as KOH."
+    ]
+   }
+  },
+  {
+   "id": "gch-weak-bases-kb-13",
+   "unit": "acids-bases",
+   "topic": "weak-bases-kb",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Solutions of 0.10 M NH<sub>3</sub> and 0.10 M KOH each have a volume of 50 mL. What is the same for both?",
+   "options": [
+    "Their pH",
+    "Their electrical conductivity",
+    "The moles of HCl needed to neutralize them",
+    "Their [OH<sup>−</sup>]"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Strength sets the pH. Moles set how much acid is needed.",
+    "options": [
+     "KOH is at pH 13.0 and ammonia near 11.1.",
+     "KOH is all ions. Ammonia is mostly molecules.",
+     "Right: each has 0.0050 mol of base, and the acid keeps reacting until it is gone.",
+     "KOH has 0.10 M, ammonia only about 0.0013 M."
+    ]
+   }
+  },
+  {
+   "id": "gch-weak-bases-kb-14",
+   "unit": "acids-bases",
+   "topic": "weak-bases-kb",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the molecules in 0.10 M ammonia have taken a proton? (<i>K</i><sub>b</sub> = 1.8 × 10<sup>−5</sup>)",
+   "why": {
+    "correct": "$x = \\sqrt{1.8 \\times 10^{-6}} = 1.3 \\times 10^{-3}\\ \\text{M}$. $\\frac{1.3 \\times 10^{-3}}{0.10} \\times 100\\% = 1.3\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "acidH",
+         "args": [
+          0.1,
+          1.8e-05
+         ]
+        },
+        0.1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        1.8e-05
+       ]
+      },
+      "why": "<i>K</i><sub>b</sub> is not the fraction that reacts. Solve for <i>x</i> first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-weak-bases-kb-15",
+   "unit": "acids-bases",
+   "topic": "weak-bases-kb",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Base X has <i>K</i><sub>b</sub> = 2 × 10<sup>−9</sup> and base Y has <i>K</i><sub>b</sub> = 2 × 10<sup>−5</sup>. Which statements are right? Select all that apply.",
+   "options": [
+    "A 0.1 M solution of X is acidic",
+    "Y makes 10,000 times more OH<sup>−</sup> than X at 0.1 M",
+    "XH<sup>+</sup> is a stronger acid than YH<sup>+</sup>",
+    "Y in water is mostly in the form YH<sup>+</sup>",
+    "Y has the lower p<i>K</i><sub>b</sub>"
+   ],
+   "correct": [
+    2,
+    4
+   ],
+   "why": {
+    "correct": "Larger <i>K</i><sub>b</sub>, lower p<i>K</i><sub>b</sub>, stronger base, weaker conjugate acid.",
+    "options": [
+     "Not right: X is a weak base. Its solution is still basic, near pH 9.",
+     "Not right: that is the ratio of the constants. Its square root, 100, is the ratio of the OH<sup>−</sup>.",
+     "Right: the weaker base has the stronger conjugate acid.",
+     "Not right: at 0.1 M, about 1% of it is.",
+     "Right: 4.7 against 8.7."
+    ]
+   }
+  },
+  {
+   "id": "gch-weak-bases-kb-16",
+   "unit": "acids-bases",
+   "topic": "weak-bases-kb",
+   "type": "specific",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student finds the pH of 0.15 M NH<sub>3</sub>. Complete the statement about the steps.",
+   "why": {
+    "correct": "The extra step from pOH to pH is the one most often left out."
+   },
+   "specific": {
+    "frame": "Solving the ICE table gives x, which is ___. The negative log of x is the ___. The final pH must be ___.",
+    "slots": {
+     "a": {
+      "label": "x is",
+      "options": [
+       "[OH<sup>−</sup>]",
+       "[H<sub>3</sub>O<sup>+</sup>]"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A base makes hydroxide. H<sub>3</sub>O<sup>+</sup> comes from the last step."
+      }
+     },
+     "b": {
+      "label": "First log",
+      "options": [
+       "pOH",
+       "pH",
+       "p<i>K</i><sub>b</sub>"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The log of the hydroxide concentration gives pOH.",
+       "2": "p<i>K</i><sub>b</sub> comes from <i>K</i><sub>b</sub>, not from <i>x</i>."
+      }
+     },
+     "c": {
+      "label": "Check",
+      "options": [
+       "above 7",
+       "below 7"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would be an acid. If you get this, you have stopped at pOH."
+      }
+     }
+    },
+    "model": "Solving the ICE table gives x, which is [OH<sup>−</sup>]. The negative log of x is the pOH. The final pH must be above 7."
+   }
+  }
+ ]
+}

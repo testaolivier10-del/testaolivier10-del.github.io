@@ -1,0 +1,71 @@
+{
+ "topic": "weak-bases-kb",
+ "hook": "Squeeze lemon on fish and the fishy smell fades within seconds. Nothing is being covered up. A proton moves onto a smelly molecule, and in its new form it can no longer float up to your nose.",
+ "prereq": [
+  {
+   "q": "How do you find <i>K</i><sub>a</sub> from an ICE table?",
+   "options": [
+    "Put the equilibrium concentrations into [H<sub>3</sub>O<sup>+</sup>][A<sup>−</sup>]/[HA]",
+    "Divide the pH by the molarity",
+    "Take −log of the molarity"
+   ],
+   "correct": 0,
+   "why": "Bases work in exactly the same way, with OH<sup>−</sup> in place of H<sub>3</sub>O<sup>+</sup>.",
+   "review": "weak-acids-ka"
+  },
+  {
+   "q": "What is the conjugate acid of NH<sub>3</sub>?",
+   "options": [
+    "NH<sub>4</sub><sup>+</sup>",
+    "NH<sub>2</sub><sup>−</sup>",
+    "H<sub>3</sub>O<sup>+</sup>"
+   ],
+   "correct": 0,
+   "why": "Add one proton and raise the charge by one.",
+   "review": "bronsted-lowry-water"
+  }
+ ],
+ "figure": {
+  "figure": "weak-bases-kb-particles",
+  "caption": "Water is not drawn. Ammonia really has even fewer ions than this: about 1 in 75 molecules at 0.10 M."
+ },
+ "chain": [
+  {
+   "cause": "A weak base takes protons from water",
+   "effect": "OH<sup>−</sup> is left behind, and the solution is basic"
+  },
+  {
+   "cause": "<i>K</i><sub>b</sub> measures how far this goes",
+   "effect": "an ICE table gives [OH<sup>−</sup>]"
+  },
+  {
+   "cause": "−log[OH<sup>−</sup>] is the pOH",
+   "effect": "14.00 − pOH is the pH"
+  },
+  {
+   "cause": "<i>K</i><sub>a</sub> × <i>K</i><sub>b</sub> = <i>K</i><sub>w</sub> for a conjugate pair",
+   "effect": "a weak acid has a base partner that is easy to calculate"
+  }
+ ],
+ "ideas": [
+  "$K_b = \\frac{[BH^+][OH^-]}{[B]}$, and <i>x</i> in the ICE table is [OH<sup>−</sup>].",
+  "Always finish with pH = 14.00 − pOH.",
+  "For a conjugate pair at 25 °C: <i>K</i><sub>a</sub> × <i>K</i><sub>b</sub> = 1.0 × 10<sup>−14</sup> and p<i>K</i><sub>a</sub> + p<i>K</i><sub>b</sub> = 14.00.",
+  "A stronger base has a weaker conjugate acid."
+ ],
+ "misconception": {
+  "wrong": "A weak base has to contain OH to make a solution basic.",
+  "right": "The OH<sup>−</sup> comes from water. The base pulls a proton off a water molecule, and hydroxide is what remains."
+ },
+ "check": [
+  "gch-weak-bases-kb-1",
+  "gch-weak-bases-kb-2",
+  "gch-weak-bases-kb-5",
+  "gch-weak-bases-kb-6",
+  "gch-weak-bases-kb-7",
+  "gch-weak-bases-kb-9",
+  "gch-weak-bases-kb-14",
+  "gch-weak-bases-kb-16"
+ ],
+ "summary": "Weak bases take a proton from water. Treat them like weak acids, but remember that <i>x</i> is hydroxide, so there is one more step to pH. The constants of an acid and its base always multiply to <i>K</i><sub>w</sub>."
+}
