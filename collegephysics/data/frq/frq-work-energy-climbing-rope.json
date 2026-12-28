@@ -1,0 +1,218 @@
+{
+ "id": "frq-work-energy-climbing-rope",
+ "type": "problem",
+ "points": 9,
+ "title": "A climbing rope catches a fall",
+ "units": [
+  "work-energy"
+ ],
+ "topics": [
+  "conservation-of-energy",
+  "potential-energy",
+  "energy-friction"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A climbing rope catches a fall",
+  "invented": true,
+  "text": "A climber falls from rest. After 5.00 m the slack is gone and the rope begins to stretch. Treat the rope as an ideal spring that obeys F = kx, and ignore drag and the mass of the rope. Use g = 9.80 m/s².",
+  "table": {
+   "caption": "The climber and the rope (invented data for practice)",
+   "cols": [
+    "Quantity",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Mass of climber and gear",
+     "72.0 kg"
+    ],
+    [
+     "Free fall before the rope is tight",
+     "5.00 m"
+    ],
+    [
+     "Spring constant of the rope",
+     "3200 N/m"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "How fast is the climber moving when the rope becomes tight? Name the principle you use.",
+   "rubric": [
+    {
+     "point": "Conservation of mechanical energy: $mgh = \\frac{1}{2}mv^2$, since only gravity does work.",
+     "accept": [
+      "constant acceleration with v² = 2gh, stated"
+     ]
+    },
+    {
+     "point": "$v = 9.90\\text{ m/s}$.",
+     "accept": [
+      "any value from 9.8 to 10.0 m/s"
+     ]
+    }
+   ],
+   "sample": "Only gravity does work, so mechanical energy is conserved: $mgh = \\frac{1}{2}mv^2$. $v = \\sqrt{2(9.80\\text{ m/s}^2)(5.00\\text{ m})} = 9.90\\text{ m/s}$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sqrt",
+      "args": [
+       98
+      ]
+     },
+     "prob": false,
+     "rel": 0.02,
+     "mistakes": [
+      {
+       "value": 98,
+       "why": "That is the speed squared."
+      }
+     ],
+     "unit": "m/s",
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Find the largest stretch x of the rope.",
+   "rubric": [
+    {
+     "point": "Compares the start with the lowest point, where the speed is zero.",
+     "accept": [
+      "K = 0 at both moments"
+     ]
+    },
+    {
+     "point": "Includes the extra drop: $mg(5.00\\text{ m} + x) = \\frac{1}{2}kx^2$.",
+     "accept": [
+      "½mv² + mgx = ½kx² with the speed from part (a)"
+     ]
+    },
+    {
+     "point": "$x = 1.72\\text{ m}$.",
+     "accept": [
+      "any value from 1.70 to 1.74 m"
+     ]
+    }
+   ],
+   "sample": "At the start and at the lowest point the climber is at rest. The potential energy lost is stored in the rope: $mg(5.00 + x) = \\frac{1}{2}kx^2$. With numbers in SI units, $1600x^2 - 706x - 3528 = 0$. The positive root is $x = 1.72\\text{ m}$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "quad",
+      "args": [
+       1600,
+       -705.6,
+       -3528
+      ]
+     },
+     "prob": false,
+     "rel": 0.012,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "sqrt",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           3528,
+           1600
+          ]
+         }
+        ]
+       },
+       "why": "That leaves out the drop x while the rope stretches."
+      }
+     ],
+     "unit": "m",
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Find the largest force of the rope on the climber, and compare it with the climber's weight.",
+   "rubric": [
+    {
+     "point": "$F = kx = 5510\\text{ N}$.",
+     "accept": [
+      "any value from 5400 to 5600 N"
+     ]
+    },
+    {
+     "point": "About 7.8 times the weight of 706 N.",
+     "accept": [
+      "7.7 to 7.9 times"
+     ]
+    }
+   ],
+   "sample": "$F = kx = (3200\\text{ N/m})(1.722\\text{ m}) = 5510\\text{ N}$. The weight is $(72.0\\text{ kg})(9.80\\text{ m/s}^2) = 706\\text{ N}$, so the rope pulls with 7.8 times the weight.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       3200,
+       {
+        "fn": "quad",
+        "args": [
+         1600,
+         -705.6,
+         -3528
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.02,
+     "mistakes": [
+      {
+       "value": 705.6,
+       "why": "That is the weight. At the lowest point the forces do not balance: the climber is about to move up again."
+      }
+     ],
+     "unit": "N",
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "An ideal spring would throw the climber back up. How high? Then explain what a real rope does with part of the energy, and why a much stiffer rope would be dangerous.",
+   "rubric": [
+    {
+     "point": "Back to the height where the fall began, since no mechanical energy is lost. A real rope turns part of it into thermal energy, so the bounce is much smaller.",
+     "accept": [
+      "internal friction in the rope"
+     ]
+    },
+    {
+     "point": "A stiffer rope stretches less, so the same energy is removed over a shorter distance and the force is larger.",
+     "accept": [
+      "F grows as k grows"
+     ]
+    }
+   ],
+   "sample": "With no loss of mechanical energy the climber would rise to the starting point. In a real rope the fibers rub, and much of the energy becomes thermal energy, so the bounce is small. A stiffer rope stops the climber in a shorter distance. The work needed is about the same, so the force is larger and could injure the climber or break the gear."
+  }
+ ]
+}
