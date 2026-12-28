@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Distance, likelihood and… — Evolution Notes | LevlPrep</title>
+<meta name="description" content="Parsimony counts the changes that the data force on you. But DNA has just four letters.">
+<link rel="canonical" href="https://levlprep.com/evolution/notes/distance-likelihood.html">
+<meta property="og:title" content="Distance, likelihood and… — Evolution Notes | LevlPrep">
+<meta property="og:description" content="Parsimony counts the changes that the data force on you. But DNA has just four letters.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/evolution/notes/distance-likelihood.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/evolution/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/evo.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/evolution/notes/distance-likelihood.html#reading",
+      "name": "Distance, likelihood and Bayesian trees",
+      "url": "https://levlprep.com/evolution/notes/distance-likelihood.html",
+      "description": "Parsimony counts the changes that the data force on you. But DNA has just four letters.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "distance likelihood and bayesian trees explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/evolution/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Evolution",
+          "item": "https://levlprep.com/evolution/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Phylogenetic trees",
+          "item": "https://levlprep.com/evolution/chapters/phylogenetic-trees.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Distance, likelihood and Bayesian trees: notes",
+          "item": "https://levlprep.com/evolution/notes/distance-likelihood.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="evo" data-topic="distance-likelihood" data-unit="phylogenetic-trees">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="evolution">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="evo-crumb evo-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Evolution</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/phylogenetic-trees.html">Phylogenetic trees</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Distance, likelihood and Bayesian trees: notes</span></nav>
+<p class="issue">Chapter 3 <i></i> Topic 3.5</p>
+<h1 class="deck bk-title" id="r3Title">Distance, likelihood <span>and Bayesian trees</span></h1>
+<p class="hand evo-nav-ref">follow the branches back</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=distance-likelihood">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/evolution/notes/distance-likelihood.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta evo-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="distance-likelihood">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/evolution.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="evolution">
+  <button type="button" class="tb-toc-btn" aria-controls="evo-rail" aria-expanded="false">&#9776; Chapter 3 contents</button>
+  <aside class="tb-rail evo-nav-ref bk-rail" id="evo-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/natural-selection.html"><span class="bk-toc-n">2</span>Natural selection</a>
+    <a class="bk-toc-chap" href="../chapters/phylogenetic-trees.html"><span class="bk-toc-chap-n">3</span><span><b>Phylogenetic trees</b><small>7 topics</small></span></a>
+    <div class="evo-toc-prog" data-toc-prog="phylogenetic-trees"><div class="tb-progress-row"><span><b>0</b> of 7 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="reading-trees"><a href="reading-trees.html"><span class="bk-toc-n">3.1</span>Reading a tree</a></li><li data-toc-t="clades-groups"><a href="clades-groups.html"><span class="bk-toc-n">3.2</span>Clades and natural groups</a></li><li data-toc-t="homology-homoplasy"><a href="homology-homoplasy.html"><span class="bk-toc-n">3.3</span>Homology, convergence and reversal</a></li><li data-toc-t="parsimony"><a href="parsimony.html"><span class="bk-toc-n">3.4</span>Building trees by parsimony</a></li><li class="current" data-toc-t="distance-likelihood"><a href="#main" aria-current="page"><span class="bk-toc-n">3.5</span>Distance, likelihood and Bayesian trees</a><div class="bk-toc-onpage"><p>On this page</p><a href="#distance-methods">Distance methods</a><a href="#changes-you-cannot-see">Changes you cannot see</a><a href="#maximum-likelihood">Maximum likelihood</a><a href="#bayesian-inference">Bayesian inference</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="tree-support"><a href="tree-support.html"><span class="bk-toc-n">3.6</span>How sure is a tree?</a></li><li data-toc-t="using-trees"><a href="using-trees.html"><span class="bk-toc-n">3.7</span>Using trees to answer questions</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/genetic-variation.html"><span class="bk-toc-n">4</span>Where variation comes from</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="evo-prose bk-prose">
+<p><a class="gl" href="../notes/parsimony.html" data-c="parsimony-evo">Parsimony</a> counts the changes that the data force on you. But DNA has just four letters. A site can go from A to G and back to A, and you would see nothing at all. The methods in this topic face that problem. They use a model of how DNA changes to estimate what you cannot see.</p>
+
+<h2 id="distance-methods">Distance methods</h2>
+<p>A <b><span class="gl" tabindex="0" data-c="distance-matrix">distance matrix</span></b> lists how different each pair of <a class="gl" href="../notes/reading-trees.html" data-c="taxon">taxa</a> is. The simplest way to a tree is <b><span class="gl" tabindex="0" data-c="upgma">UPGMA</span></b>: join the closest pair, treat it as one group, average its distances to the rest, and repeat.</p>
+<div class="worked">
+<p><b>Worked problem: UPGMA step by step.</b> Distances in changes per 100 sites: K to L 4, K to M 10, L to M 12. Build the tree.</p>
+<p><b>1. Closest pair:</b> K and L, at 4. Their <a class="gl" href="../notes/reading-trees.html" data-c="branch-point">branch point</a> lies at half of it, 2.</p>
+<p><b>2. Average distance to M:</b> (10 + 12) / 2 = 11.</p>
+<p><b>3. Join M:</b> the branch point lies at 11 / 2 = 5.5.</p>
+<p><b>4. Tree:</b> ((K,L),M), with M splitting off at 5.5 and the pair K and L at 2.</p>
+</div>
+<p>UPGMA puts all tips at the same distance from the root. That is right only if all lineages change at one rate. If one is fast, the method fails:</p>
+<figure id="fig-rates"  class="evo-figure"><div class="evo-figimg" data-fig="distance-likelihood-rates"><img src="../figures/distance-likelihood-rates.svg" alt="Left: the true tree. F and G are sisters. The branch to F is 12 changes long, the branch to G 3, the branch above them 2 and the branch to H 5. Distances are 15 from F to G, 19 from F to H and 10 from G to H. Right: UPGMA joins G and H first because their distance is smallest, and so puts F outside." width="640" height="406" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> F and G are sisters. F changed four times as fast, so G is more similar to H. <span class="evo-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p><b><span class="gl" tabindex="0" data-c="neighbor-joining">Neighbor joining</span></b> is almost as quick and corrects for this. It asks which pair is close <i>compared with how far each is from everything else</i>. It gives a tree with branches of different length and no root.</p>
+
+<h2 id="changes-you-cannot-see">Changes you cannot see</h2>
+<p>When a site changes twice, you count one difference or none. These <b><span class="gl" tabindex="0" data-c="multiple-hits">multiple hits</span></b> are rare between close relatives and common between distant ones. Two random sequences still match at one site in four, so differences level off near 75%.</p>
+<figure id="fig-sat"  class="evo-figure"><div class="evo-figimg" data-fig="distance-likelihood-saturation"><img src="../figures/distance-likelihood-saturation.svg" alt="A graph of the percent of sites that differ against the number of changes per site, from the Jukes-Cantor model. At first the two rise together. Then the curve bends and levels off at 75 percent, the value for two random sequences. A dashed straight line shows what would be seen if every change showed." width="640" height="461" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> Computed from the Jukes-Cantor model. Near the red line the sequences hold almost no record of time. <span class="evo-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>A <b><span class="gl" tabindex="0" data-c="substitution-model">substitution model</span></b> estimates the hidden part. The simplest is named after Thomas Jukes and Charles Cantor (1969). All changes are equally likely, and:</p>
+<p><math class="evo-m" display="block"><semantics><mrow><mi>d</mi><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mfrac><mn>3</mn><mn>4</mn></mfrac><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mrow><mo fence="true" stretchy="true">(</mo><mrow><mn>1</mn><mo>−</mo><mfrac><mn>4</mn><mn>3</mn></mfrac><mi>p</mi></mrow><mo fence="true" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">d = -\frac{3}{4} \ln\left(1 - \frac{4}{3} p\right)</annotation></semantics></math></p>
+<p>Here <i>p</i> is the share of sites that differ and <i>d</i> is the estimated number of changes per site.</p>
+<div class="worked">
+<p><b>Worked problem: correct a distance.</b> Two mussels differ at 240 of 800 sites. How many changes per site have happened?</p>
+<p><b>1. Share that differs:</b> <i>p</i> = 240 / 800 = 0.30.</p>
+<p><b>2. Inside the log:</b> 1 − (4/3)(0.30) = 0.60.</p>
+<p><b>3. Log:</b> ln 0.60 = −0.511.</p>
+<p><b>4. Multiply:</b> <i>d</i> = −0.75 × (−0.511) = 0.38. About a fifth of the changes are hidden.</p>
+<p><b>5. Check:</b> <i>d</i> must always be larger than <i>p</i>.</p>
+</div>
+<p>Richer models let some changes be more common than others and let some sites change faster than others. Real DNA does both.</p>
+
+<h2 id="maximum-likelihood">Maximum likelihood</h2>
+<p>A distance matrix throws away the sites. <b><span class="gl" tabindex="0" data-c="maximum-likelihood">Maximum likelihood</span></b> keeps them. For a given tree, <a class="gl" href="../notes/reading-trees.html" data-c="branch-length">branch lengths</a> and model, you can work out the probability of getting exactly these sequences. The program tries many trees and keeps the one that makes the data most probable. The numbers are tiny, so their logs are reported, and the best tree has the log-likelihood closest to zero.</p>
+
+<h2 id="bayesian-inference">Bayesian inference</h2>
+<p>Likelihood is the probability of the data, given the tree. What you would like is the probability of the tree, given the data. <b><span class="gl" tabindex="0" data-c="bayesian-tree">Bayesian inference</span></b> gets there by adding a prior, a statement of how probable each tree was before the data. The result is the <b><span class="gl" tabindex="0" data-c="posterior-probability">posterior probability</span></b>. With three trees that were equally likely at the start:</p>
+<p><math class="evo-m" display="block"><semantics><mrow><mi>p</mi><mi>o</mi><mi>s</mi><mi>t</mi><mi>e</mi><mi>r</mi><mi>i</mi><mi>o</mi><msub><mi>r</mi><mn>1</mn></msub><mo>=</mo><mfrac><msub><mi>L</mi><mn>1</mn></msub><mrow><msub><mi>L</mi><mn>1</mn></msub><mo>+</mo><msub><mi>L</mi><mn>2</mn></msub><mo>+</mo><msub><mi>L</mi><mn>3</mn></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">posterior_1 = \frac{L_1}{L_1 + L_2 + L_3}</annotation></semantics></math></p>
+<p>In practice there are far too many trees for this sum. Programs wander through the possible trees and spend time in each in proportion to its posterior. Then they report how often each <a class="gl" href="../notes/clades-groups.html" data-c="clade">clade</a> turned up.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Method</th><th>What it asks</th><th>Good side</th><th>Weak side</th></tr></thead>
+<tbody>
+<tr><th>Parsimony</th><td>Fewest changes?</td><td>Simple, no model needed</td><td>Fooled by long branches</td></tr>
+<tr><th>UPGMA</th><td>Which groups are most similar?</td><td>Very quick</td><td>Wrong if rates differ</td></tr>
+<tr><th>Neighbor joining</th><td>Which pairs are close after correction?</td><td>Quick, allows different rates</td><td>Loses detail about sites</td></tr>
+<tr><th>Maximum likelihood</th><td>Which tree makes the data most probable?</td><td>Uses every site</td><td>Slow, depends on the model</td></tr>
+<tr><th>Bayesian</th><td>How probable is each tree?</td><td>Gives a probability directly</td><td>Slow, depends on model and prior</td></tr>
+</tbody>
+</table></div>
+<p>When several methods give the same tree, that is reassuring. When they differ, ask which one's assumptions the data break.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Taking the more negative log-likelihood as better.</b> −500 beats −510.</li>
+<li><b>Swapping likelihood and posterior.</b> One is about the data, the other about the tree.</li>
+<li><b>Using raw differences for distant species.</b> Correct them first.</li>
+<li><b>Trusting UPGMA because it is easy.</b> Ask whether the rates are equal.</li>
+</ul>
+
+    </article>
+    <p class="evo-report-page evo-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="evolution" data-report-question="notes:distance-likelihood">Report a problem</button></p>
+    <nav class="tb-chapter-nav evo-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="parsimony.html"><span>&larr; Previous topic</span><b>Building trees by parsimony</b></a><a class="tb-chapter-link next" href="tree-support.html"><span>Next topic &rarr;</span><b>How sure is a tree?</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/distance-likelihood.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="evo-foot xshell">
+  <p class="evo-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="evo-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="evolution" data-report-question="notes:distance-likelihood">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.EvoSection = 'learn'; window.EvoBase = '../';</script>
+<script src="../assets/evo-curriculum.js" defer></script>
+<script src="../assets/evo-core.js" defer></script>
+<script src="../assets/evo-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/evo-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

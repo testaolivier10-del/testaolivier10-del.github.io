@@ -215,6 +215,25 @@ const PAGES = [
   ['/cellbiology/tools/membrane-potential-lab.html', 'Cell and Molecular Biology: first tool'],
   ['/cellbiology/lessons/cell-size.html', 'Cell and Molecular Biology: lesson'],
   ['/cellbiology/notes/cell-size.html', 'Cell and Molecular Biology: notes page'],
+  // General Chemistry, College Physics, Evolution (live since 2026-12-28, docs/college-science-courses.md).
+  ['/generalchemistry/', 'General Chemistry: course home'],
+  ['/generalchemistry/practice.html', 'General Chemistry: practice builder'],
+  ['/generalchemistry/exams.html', 'General Chemistry: tests app'],
+  ['/generalchemistry/tools/limiting-reactant-lab.html', 'General Chemistry: first tool'],
+  ['/generalchemistry/lessons/dimensional-analysis.html', 'General Chemistry: lesson'],
+  ['/generalchemistry/notes/dimensional-analysis.html', 'General Chemistry: notes page'],
+  ['/collegephysics/', 'College Physics: course home'],
+  ['/collegephysics/practice.html', 'College Physics: practice builder'],
+  ['/collegephysics/exams.html', 'College Physics: tests app'],
+  ['/collegephysics/tools/circuit-lab.html', 'College Physics: first tool'],
+  ['/collegephysics/lessons/inclined-planes.html', 'College Physics: lesson'],
+  ['/collegephysics/notes/inclined-planes.html', 'College Physics: notes page'],
+  ['/evolution/', 'Evolution: course home'],
+  ['/evolution/practice.html', 'Evolution: practice builder'],
+  ['/evolution/exams.html', 'Evolution: tests app'],
+  ['/evolution/tools/beak-selection-lab.html', 'Evolution: first tool'],
+  ['/evolution/lessons/hardy-weinberg-principle.html', 'Evolution: lesson'],
+  ['/evolution/notes/hardy-weinberg-principle.html', 'Evolution: notes page'],
 ];
 
 /* The first published AP® Biology topic's lesson and notes page, the first

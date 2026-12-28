@@ -113,6 +113,9 @@ const COLLEGE = [
   { key: 'biochemistry', name: 'Biochemistry', hand: 'follow every electron', line: 'College biochemistry in 18 chapters, from water and pH to enzymes and metabolism, with free notes for every topic.' },
   { key: 'microbiology', name: 'Microbiology', hand: 'meet the unseen majority', line: 'College microbiology in 14 chapters, from cells and viruses to immunity and infections, with free notes for every topic.' },
   { key: 'cellbiology', name: 'Cell and Molecular Biology', hand: 'every experiment tells a story', line: 'College cell and molecular biology in 16 chapters, from DNA and proteins to signaling and cancer, with free notes for every topic.' },
+  { key: 'generalchemistry', name: 'General Chemistry', hand: 'every step, every unit', line: 'General Chemistry 1 and 2 in 22 chapters, from atoms and moles to equilibrium, buffers and electrochemistry, with free notes for every topic.' },
+  { key: 'collegephysics', name: 'College Physics', hand: 'draw it, then solve it', line: 'College Physics 1 and 2, algebra based, in 26 chapters, from motion and forces to circuits, light and atoms, with free notes for every topic.', t: 'Physics' },
+  { key: 'evolution', name: 'Evolution', hand: 'follow the branches back', line: 'College evolution in 15 chapters, from natural selection and family trees to genetics, new species and human origins, with free notes for every topic.' },
 ].filter((c) => ORDER.includes(c.key));
 /* Once every topic in the map is published the card stops promising more.
    "N published topics" keeps clear of check-site's ochem topic-count claim. */
@@ -346,7 +349,7 @@ ${SALE.map((k) => cardSection(k)).join('\n')}
       <details class="sp-box"><summary>Do I need an account?</summary><p>Only to buy, so the pass follows you to every device. Everything free works without one.</p></details>
       <details class="sp-box"><summary>Can I get a refund?</summary><p>Yes, in full, within 7 days, from <a href="settings.html#prem">Settings</a>. Once per account.</p></details>
       <details class="sp-box"><summary>What happens when a pass ends?</summary><p>Your progress stays; only the Premium parts lock again. A second pass starts when the first one ends.${DATED.length ? ` A pass with an end date (${esc(listWords(DATED.map((k) => COURSES[k].name)))}) runs through that date <a href="terms.html#fixed-date">whenever it is bought</a>.` : ''}</p></details>
-      <details class="sp-box"><summary>I&rsquo;m a teacher. Is there anything for my class?</summary><p>Yes: <a href="teach/">teacher classes</a> for every course: AP&reg; Biology through AP&reg; Human Geography (all twelve), EMT (NREMT), organic chemistry, anatomy and physiology, genetics, biochemistry, microbiology, and cell and molecular biology. Students join with a code; you assign work and see where each student struggles. Once 5 students join, the class gets every Premium feature free for 30 days. Then Class Premium, $5 a student and never more than $99 a class, keeps you assigning; buy it in your class&rsquo;s Settings. For a bigger class or a purchase order, email hello@levlprep.com.</p></details>
+      <details class="sp-box"><summary>I&rsquo;m a teacher. Is there anything for my class?</summary><p>Yes: <a href="teach/">teacher classes</a> for every course: AP&reg; Biology through AP&reg; Human Geography (all twelve), EMT (NREMT), organic chemistry, anatomy and physiology, genetics, biochemistry, microbiology, cell and molecular biology, general chemistry, college physics and evolution. Students join with a code; you assign work and see where each student struggles. Once 5 students join, the class gets every Premium feature free for 30 days. Then Class Premium, $5 a student and never more than $99 a class, keeps you assigning; buy it in your class&rsquo;s Settings. For a bigger class or a purchase order, email hello@levlprep.com.</p></details>
       <details class="sp-box"><summary>I&rsquo;m under 18. Can I buy one?</summary><p>With a parent or guardian&rsquo;s permission; under 16, they should make the purchase.</p></details>
     </div>
     <p class="pp-faq-more">Every detail is in the <a href="terms.html#premium">terms</a>. Something else? Email <b>hello@levlprep.com</b>.</p>
@@ -632,7 +635,7 @@ function hubGeneticsCard() {
 }
 function hubCollegeCard(c) {
   return `        <a class="ccard" href="${c.key}/" data-tint="${c.key}">
-          <span class="cover" data-cover="${c.key}"><img src="assets/covers/${c.key}.svg" alt="" width="640" height="320" loading="lazy" decoding="async"><span class="cv-t"><b>College<span>${c.name}</span></b><em>${c.hand}</em></span></span>
+          <span class="cover" data-cover="${c.key}"><img src="assets/covers/${c.key}.svg" alt="" width="640" height="320" loading="lazy" decoding="async"><span class="cv-t"><b>College<span>${c.t || c.name}</span></b><em>${c.hand}</em></span></span>
           <span class="cmeta"><span class="cname">${c.name}</span><span class="tag">Free to start</span></span>
         </a>`;
 }
@@ -668,7 +671,7 @@ function hubPcalcCard() {
   /* The desktop facts row (polish 2026-10-17, A2): course-neutral, counted
      from every open course's bank, never typed. AP® Calculus BC counts only its
      own questions: its bank also serves AB's, which apcalc already counts. */
-  const BANK = { nremt: N.nremt, ochem: N.ochem, anp: N.anp, apbio: N.apbio, apchem: N.apchem, apphys: N.apphys, apcalc: N.apcalc, apstat: N.apstat, apenv: N.apenv, appsych: N.appsych, apprecalc: N.apprecalc, apcalcbc: N.apcalcbcOwn, apmacro: N.apmacro, apmicro: N.apmicro, aphug: N.aphug, genetics: N.genetics, biochemistry: N.biochemistry, microbiology: N.microbiology, cellbiology: N.cellbiology };
+  const BANK = { nremt: N.nremt, ochem: N.ochem, anp: N.anp, apbio: N.apbio, apchem: N.apchem, apphys: N.apphys, apcalc: N.apcalc, apstat: N.apstat, apenv: N.apenv, appsych: N.appsych, apprecalc: N.apprecalc, apcalcbc: N.apcalcbcOwn, apmacro: N.apmacro, apmicro: N.apmicro, aphug: N.aphug, genetics: N.genetics, biochemistry: N.biochemistry, microbiology: N.microbiology, cellbiology: N.cellbiology, generalchemistry: N.generalchemistry, collegephysics: N.collegephysics, evolution: N.evolution };
   const allQ = OPEN.reduce((n, c) => n + (BANK[c.key] || 0), 0);
   /* The facts strip under the hero is gone (owner comment 2026-11-02: clutter, it repeated the pill and the
      Free box); the question total sits in the one line under the headline (owner 2026-12-22). */
@@ -714,7 +717,7 @@ function hubPcalcCard() {
 /* Manifests never carry the AP® mark (docs/apbio-spec.md, "Trademark": no
    "AP" in meta tags or ad copy, and an install name is both): AP® Biology's
    app is "Biology". */
-const MANIFEST_NAMES = { nremt: 'NREMT-EMT exam prep', ochem: 'Organic Chemistry', anp: 'Anatomy & Physiology', apbio: 'Biology', apchem: 'Chemistry', apphys: 'Physics', apcalc: 'Calculus AB', apstat: 'Statistics', apenv: 'Environmental Science', apcalcbc: 'Calculus BC', appsych: 'Psychology', apprecalc: 'Precalculus', apmacro: 'Macroeconomics', apmicro: 'Microeconomics' , aphug: 'Human Geography', genetics: 'Genetics', biochemistry: 'Biochemistry', microbiology: 'Microbiology', cellbiology: 'Cell and Molecular Biology' };
+const MANIFEST_NAMES = { nremt: 'NREMT-EMT exam prep', ochem: 'Organic Chemistry', anp: 'Anatomy & Physiology', apbio: 'Biology', apchem: 'Chemistry', apphys: 'Physics', apcalc: 'Calculus AB', apstat: 'Statistics', apenv: 'Environmental Science', apcalcbc: 'Calculus BC', appsych: 'Psychology', apprecalc: 'Precalculus', apmacro: 'Macroeconomics', apmicro: 'Microeconomics' , aphug: 'Human Geography', genetics: 'Genetics', biochemistry: 'Biochemistry', microbiology: 'Microbiology', cellbiology: 'Cell and Molecular Biology', generalchemistry: 'General Chemistry', collegephysics: 'College Physics', evolution: 'Evolution' };
 const MANIFESTS = {
   'manifest.json': {
     name: 'LevlPrep — NREMT-EMT, Organic Chemistry and A&P study tools',
@@ -796,6 +799,21 @@ const MANIFESTS = {
     name: 'LevlPrep Cell and Molecular Biology',
     short_name: 'LevlPrep Cell Bio',
     description: `College cell and molecular biology in 16 chapters, from DNA and proteins to signaling and cancer, with free notes, lessons, practice, tests and interactive tools.`,
+  },
+  'generalchemistry/manifest.json': {
+    name: 'LevlPrep General Chemistry',
+    short_name: 'LevlPrep Gen Chem',
+    description: `General Chemistry 1 and 2 in 22 chapters, from atoms and moles to equilibrium, buffers and electrochemistry, with free notes, lessons, practice, tests and interactive tools.`,
+  },
+  'collegephysics/manifest.json': {
+    name: 'LevlPrep College Physics',
+    short_name: 'LevlPrep Physics',
+    description: `College Physics 1 and 2, algebra based, in 26 chapters, from motion and forces to circuits, light and atoms, with free notes, lessons, practice, tests and interactive tools.`,
+  },
+  'evolution/manifest.json': {
+    name: 'LevlPrep Evolution',
+    short_name: 'LevlPrep Evolution',
+    description: `College evolution in 15 chapters, from natural selection and family trees to genetics, new species and human origins, with free notes, lessons, practice, tests and interactive tools.`,
   },
   'precalculus/manifest.json': {
     name: 'LevlPrep Precalculus',

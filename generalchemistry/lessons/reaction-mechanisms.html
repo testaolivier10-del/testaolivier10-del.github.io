@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reaction mechanisms — General Chemistry Lesson | LevlPrep</title>
+<meta name="description" content="A mechanism is a list of elementary steps that add up to the overall reaction. The slowest step sets the rate.">
+<link rel="canonical" href="https://levlprep.com/generalchemistry/lessons/reaction-mechanisms.html">
+<meta property="og:title" content="Reaction mechanisms — General Chemistry Lesson | LevlPrep">
+<meta property="og:description" content="A mechanism is a list of elementary steps that add up to the overall reaction. The slowest step sets the rate.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/generalchemistry/lessons/reaction-mechanisms.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/generalchemistry/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/course/lesson.css">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/gch.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/generalchemistry/lessons/reaction-mechanisms.html#lesson",
+      "name": "Reaction mechanisms",
+      "url": "https://levlprep.com/generalchemistry/lessons/reaction-mechanisms.html",
+      "description": "A mechanism is a list of elementary steps that add up to the overall reaction. The slowest step sets the rate.",
+      "learningResourceType": "Lesson",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": false,
+      "hasPart": {
+        "@type": "WebPageElement",
+        "isAccessibleForFree": false,
+        "cssSelector": ".gch-ls-card"
+      },
+      "teaches": [
+        {
+          "@type": "DefinedTerm",
+          "name": "reaction mechanism"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "elementary step"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "reaction intermediate"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "molecularity"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "rate-determining step"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "fast reversible step"
+        }
+      ],
+      "isPartOf": {
+        "@id": "https://levlprep.com/generalchemistry/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "General Chemistry",
+          "item": "https://levlprep.com/generalchemistry/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Chemical kinetics",
+          "item": "https://levlprep.com/generalchemistry/chapters/kinetics.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Reaction mechanisms",
+          "item": "https://levlprep.com/generalchemistry/lessons/reaction-mechanisms.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="gch" data-topic="reaction-mechanisms" data-unit="kinetics">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-learn-top" data-cover="generalchemistry">
+<section class="band short r3-lband" aria-label="General Chemistry: Learn"><div class="hwrap"><div>
+<nav class="gch-crumb gch-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">General Chemistry</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/kinetics.html">Chemical kinetics</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Reaction mechanisms</span></nav>
+<p class="issue">General Chemistry <i></i></p>
+<p class="deck">Learn</p>
+<nav class="lswitch" aria-label="Learn"><a href="../learn.html" aria-current="page"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Textbook</span></a><a href="../glossary.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span>Glossary</span></a><a href="../videos.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>Videos</span></a></nav>
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/generalchemistry.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-book r3 r3-read lap ls-book" data-cover="generalchemistry">
+<button type="button" class="tb-toc-btn" aria-controls="gch-rail" aria-expanded="false">&#9776; Contents</button>
+<aside class="tb-rail gch-nav-ref" id="gch-rail">
+    <p class="tb-rail-title">Contents</p>
+    <div class="gch-toc-prog" data-toc-prog=""><div class="tb-progress-row"><span><b>0</b> of 120 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <form class="bk-toc-search" action="../search.html" method="get" role="search"><input type="search" name="q" class="tb-filter" placeholder="Search the notes&hellip;" aria-label="Search the notes"></form>
+    <nav class="tb-contents" aria-label="Course contents"><p class="bk-toc-group">Part 1 (General Chemistry 1)</p><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#matter-measurement"><span class="tb-toc-num">1</span><span class="tb-toc-modtitle">Matter and measurement</span><span class="tb-toc-count" data-toc-ch="matter-measurement">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#atoms-molecules-ions"><span class="tb-toc-num">2</span><span class="tb-toc-modtitle">Atoms, molecules and ions</span><span class="tb-toc-count" data-toc-ch="atoms-molecules-ions">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#moles-composition"><span class="tb-toc-num">3</span><span class="tb-toc-modtitle">The mole and composition</span><span class="tb-toc-count" data-toc-ch="moles-composition">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#stoichiometry"><span class="tb-toc-num">4</span><span class="tb-toc-modtitle">Stoichiometry</span><span class="tb-toc-count" data-toc-ch="stoichiometry">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#aqueous-reactions"><span class="tb-toc-num">5</span><span class="tb-toc-modtitle">Reactions in water</span><span class="tb-toc-count" data-toc-ch="aqueous-reactions">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#gases"><span class="tb-toc-num">6</span><span class="tb-toc-modtitle">Gases</span><span class="tb-toc-count" data-toc-ch="gases">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#thermochemistry"><span class="tb-toc-num">7</span><span class="tb-toc-modtitle">Thermochemistry</span><span class="tb-toc-count" data-toc-ch="thermochemistry">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#quantum-atom"><span class="tb-toc-num">8</span><span class="tb-toc-modtitle">Electrons in atoms</span><span class="tb-toc-count" data-toc-ch="quantum-atom">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#periodic-trends"><span class="tb-toc-num">9</span><span class="tb-toc-modtitle">Periodic trends</span><span class="tb-toc-count" data-toc-ch="periodic-trends">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#chemical-bonding"><span class="tb-toc-num">10</span><span class="tb-toc-modtitle">Chemical bonding</span><span class="tb-toc-count" data-toc-ch="chemical-bonding">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#molecular-shape"><span class="tb-toc-num">11</span><span class="tb-toc-modtitle">Molecular shape and orbitals</span><span class="tb-toc-count" data-toc-ch="molecular-shape">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#liquids-solids"><span class="tb-toc-num">12</span><span class="tb-toc-modtitle">Liquids, solids and phase changes</span><span class="tb-toc-count" data-toc-ch="liquids-solids">0/7</span></a></div><p class="bk-toc-group">Part 2 (General Chemistry 2)</p><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#solutions-colligative"><span class="tb-toc-num">13</span><span class="tb-toc-modtitle">Solutions and colligative properties</span><span class="tb-toc-count" data-toc-ch="solutions-colligative">0/6</span></a></div><div class="tb-toc-mod open"><a class="tb-toc-modhead" href="../learn.html#kinetics"><span class="tb-toc-num">14</span><span class="tb-toc-modtitle">Chemical kinetics</span><span class="tb-toc-count" data-toc-ch="kinetics">0/7</span></a><div class="tb-toc-topics"><a class="tb-toc-topic" href="../lessons/reaction-rates.html" data-toc-t="reaction-rates"><span class="tb-toc-tick"></span>Measuring reaction rates</a><a class="tb-toc-topic" href="../lessons/rate-laws-initial-rates.html" data-toc-t="rate-laws-initial-rates"><span class="tb-toc-tick"></span>Rate laws from initial rates</a><a class="tb-toc-topic" href="../lessons/integrated-rate-laws.html" data-toc-t="integrated-rate-laws"><span class="tb-toc-tick"></span>Integrated rate laws</a><a class="tb-toc-topic" href="../lessons/half-life-kinetics.html" data-toc-t="half-life-kinetics"><span class="tb-toc-tick"></span>Half-life</a><a class="tb-toc-topic" href="../lessons/arrhenius-activation.html" data-toc-t="arrhenius-activation"><span class="tb-toc-tick"></span>Activation energy and the Arrhenius equation</a><a class="tb-toc-topic on" href="../lessons/reaction-mechanisms.html" data-toc-t="reaction-mechanisms" aria-current="page"><span class="tb-toc-tick"></span>Reaction mechanisms</a><a class="tb-toc-topic" href="../lessons/catalysis.html" data-toc-t="catalysis"><span class="tb-toc-tick"></span>Catalysts</a></div></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#equilibrium"><span class="tb-toc-num">15</span><span class="tb-toc-modtitle">Chemical equilibrium</span><span class="tb-toc-count" data-toc-ch="equilibrium">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#acids-bases"><span class="tb-toc-num">16</span><span class="tb-toc-modtitle">Acids and bases</span><span class="tb-toc-count" data-toc-ch="acids-bases">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#buffers-solubility"><span class="tb-toc-num">17</span><span class="tb-toc-modtitle">Buffers, titrations and solubility</span><span class="tb-toc-count" data-toc-ch="buffers-solubility">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#free-energy"><span class="tb-toc-num">18</span><span class="tb-toc-modtitle">Entropy and free energy</span><span class="tb-toc-count" data-toc-ch="free-energy">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#electrochemistry"><span class="tb-toc-num">19</span><span class="tb-toc-modtitle">Electrochemistry</span><span class="tb-toc-count" data-toc-ch="electrochemistry">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#nuclear-chemistry"><span class="tb-toc-num">20</span><span class="tb-toc-modtitle">Nuclear chemistry</span><span class="tb-toc-count" data-toc-ch="nuclear-chemistry">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#coordination-chemistry"><span class="tb-toc-num">21</span><span class="tb-toc-modtitle">Transition metals and coordination compounds</span><span class="tb-toc-count" data-toc-ch="coordination-chemistry">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#organic-materials"><span class="tb-toc-num">22</span><span class="tb-toc-modtitle">A first look at organic chemistry</span><span class="tb-toc-count" data-toc-ch="organic-materials">0/3</span></a></div></nav>
+  </aside>
+<div class="tb-main ls-col">
+<div class="gch-ls cx-ls gch-stepped" data-course="generalchemistry" data-next-title="Catalysts" data-next-unit="kinetics">
+  <main id="main" class="gch-ls-main gch-lesson ls-main">
+  <header class="gch-ls-hero">
+    <div class="eyebrow">Chapter 14 · Topic 14.6</div>
+    <h1>Reaction mechanisms</h1>
+    <p class="lede">A mechanism is a list of elementary steps that add up to the overall reaction.</p>
+    <p class="gch-tags gch-nav-ref"><span class="gch-tag">Write formulas and equations</span><span class="gch-tag">Predict and justify</span></p>
+  </header>
+  <aside class="gch-ls-rail gch-nav-ref" aria-label="Lesson parts">
+    <p class="gch-ls-k cx-ls-k">Chapter 14 · Chemical kinetics</p>
+    <p class="gch-ls-links"><a href="../chapters/kinetics.html">&larr; Back to the chapter</a><a href="../notes/reaction-mechanisms.html">Read the notes</a></p>
+    <div class="gch-ls-prog cx-ls-prog"><div class="gch-ls-track"><div class="gch-ls-fill"></div></div><span class="gch-ls-count">Step 1 / 10</span></div>
+    <button type="button" class="cx-ls-toggle" aria-expanded="false" aria-controls="lesson-steps"><span class="cx-ls-now">Step 1 of 10</span><span class="cx-ls-all">All steps</span></button>
+    <ol class="gch-ls-steps cx-ls-steps" id="lesson-steps"><li><a href="#hook"><span class="n">1</span><span class="t">Why this matters</span></a></li><li><a href="#prereq"><span class="n">2</span><span class="t">Quick check</span></a></li><li><a href="#figure"><span class="n">3</span><span class="t">See it</span></a></li><li><a href="#chain"><span class="n">4</span><span class="t">How it works</span></a></li><li><a href="#ideas"><span class="n">5</span><span class="t">Key ideas</span></a></li><li><a href="#misconception"><span class="n">6</span><span class="t">A common mistake</span></a></li><li><a href="#check"><span class="n">7</span><span class="t">Check yourself</span></a></li><li><a href="#summary"><span class="n">8</span><span class="t">Summary</span></a></li><li><a href="#next"><span class="n">9</span><span class="t">What comes next</span></a></li><li><a href="#connections"><span class="n">10</span><span class="t">Connections</span></a></li></ol>
+  </aside>
+  <div class="gch-ls-card">
+  <section class="gch-part gch-step is-on" id="hook" aria-labelledby="h-hook">
+    <p class="gch-step-k">Part 1 · Hook</p>
+    <h2 id="h-hook" tabindex="-1">Why this matters</h2>
+    <div class="gch-step-body gch-hook">Four molecules of ammonia and five of oxygen react to give nitric oxide and water. Imagine nine molecules hitting one another at the same instant. It does not happen. The <a class="gl" href="../notes/balancing-equations.html" data-c="balanced-equation">balanced equation</a> is the total on the bill, not the list of what was bought.</div>
+  </section>
+  <section class="gch-part gch-step" id="prereq" aria-labelledby="h-prereq">
+    <p class="gch-step-k">Part 2 · Prerequisite check</p>
+    <h2 id="h-prereq" tabindex="-1">Quick check before you start</h2>
+    <div class="gch-step-body"><div class="gch-qs" data-set="prereq"><div class="gch-q" data-qid="reaction-mechanisms-pre-1"><p class="gch-q-stem"><span class="gch-q-n">1.</span> What decides the height of a rate constant at a fixed temperature?</p><ol class="gch-opts"><li>The activation energy and the frequency factor</li><li>The amount of product</li><li>The coefficients in the balanced equation</li></ol><details class="gch-q-key"><summary>Show the answer</summary><p>See the Arrhenius equation.</p><ul><li><b>Correct:</b> The activation energy and the frequency factor: </li><li>The amount of product: </li><li>The coefficients in the balanced equation: </li></ul></details></div><div class="gch-q" data-qid="reaction-mechanisms-pre-2"><p class="gch-q-stem"><span class="gch-q-n">2.</span> A rate law is rate = <i>k</i>[A]<sup>2</sup>. [A] triples. What does the rate do?</p><ol class="gch-opts"><li>It goes up 9 times</li><li>It goes up 3 times</li><li>It goes up 6 times</li></ol><details class="gch-q-key"><summary>Show the answer</summary><p>3 squared is 9.</p><ul><li><b>Correct:</b> It goes up 9 times: </li><li>It goes up 3 times: </li><li>It goes up 6 times: </li></ul></details></div></div></div>
+  </section>
+  <section class="gch-part gch-step" id="figure" aria-labelledby="h-figure">
+    <p class="gch-step-k">Part 3 · See it</p>
+    <h2 id="h-figure" tabindex="-1">See it first</h2>
+    <div class="gch-step-body"><figure class="gch-figure gch-lesson-fig"><div class="gch-figimg" data-fig="reaction-mechanisms-profile"><img src="../figures/reaction-mechanisms-profile.svg" alt="An energy profile with two hills. The first hill, from the reactants, is high: step 1 is slow. A dip in the middle holds the intermediate. The second hill is low: step 2 is fast. The products lie lowest." width="640" height="384" loading="lazy" decoding="async"></div><figcaption>The high hill is the <span class="gl" tabindex="0" data-c="rate-determining-step">slow step</span>. The dip in the middle is the <span class="gl" tabindex="0" data-c="reaction-intermediate">intermediate</span>. <span class="gch-credit">LevlPrep original diagram.</span></figcaption></figure></div>
+  </section>
+  <section class="gch-part gch-step" id="chain" aria-labelledby="h-chain">
+    <p class="gch-step-k">Part 4 · Step by step</p>
+    <h2 id="h-chain" tabindex="-1">How it works, step by step</h2>
+    <div class="gch-step-body"><ol class="gch-chain"><li><span class="gch-cause">Molecules meet two at a time</span><span class="gch-arrow" aria-hidden="true">→</span><span class="gch-effect">a reaction goes by several small steps</span></li><li><span class="gch-cause">One step is much slower than the rest</span><span class="gch-arrow" aria-hidden="true">→</span><span class="gch-effect">it sets the pace of the whole reaction</span></li><li><span class="gch-cause">Only what takes part up to the slow step matters</span><span class="gch-arrow" aria-hidden="true">→</span><span class="gch-effect">the <a class="gl" href="../notes/rate-laws-initial-rates.html" data-c="rate-law">rate law</a> shows those species</span></li><li><span class="gch-cause">An intermediate is hard to measure</span><span class="gch-arrow" aria-hidden="true">→</span><span class="gch-effect">replace it by using the fast step that makes it</span></li></ol></div>
+  </section>
+  <section class="gch-part gch-step" id="ideas" aria-labelledby="h-ideas">
+    <p class="gch-step-k">Part 5 · Key ideas</p>
+    <h2 id="h-ideas" tabindex="-1">Key ideas</h2>
+    <div class="gch-step-body"><ul class="gch-ideas"><li><b>A <span class="gl" tabindex="0" data-c="reaction-mechanism">mechanism</span> must</b> add up to the overall equation and predict the measured rate law.</li><li><b><span class="gl" tabindex="0" data-c="elementary-step">Elementary step</span>:</b> its <a class="gl" href="../notes/balancing-equations.html" data-c="coefficient">coefficients</a> are its orders. This is true for single steps only.</li><li><b>First step slow:</b> its rate law is the rate law of the reaction.</li><li><b><span class="gl" tabindex="0" data-c="fast-pre-equilibrium">Fast reversible step</span> first:</b> set forward rate = reverse rate and solve for the intermediate.</li><li><b>Intermediate:</b> made, then used. <b>Catalyst:</b> used, then made again.</li></ul></div>
+  </section>
+  <section class="gch-part gch-step" id="misconception" aria-labelledby="h-misconception">
+    <p class="gch-step-k">Part 6 · Misconception</p>
+    <h2 id="h-misconception" tabindex="-1">A common mistake</h2>
+    <div class="gch-step-body gch-misconception"><p class="gch-wrong"><b>The wrong idea:</b> You can write the rate law from the balanced equation.</p><p class="gch-right"><b>What actually happens:</b> You can do that only for an elementary step. For an overall reaction, the rate law comes from the slow step and whatever leads up to it.</p></div>
+  </section>
+  <section class="gch-part gch-step" id="check" aria-labelledby="h-check">
+    <p class="gch-step-k">Part 7 · Check yourself</p>
+    <h2 id="h-check" tabindex="-1">Check yourself</h2>
+    <div class="gch-step-body"><p class="gch-hint">Anything you miss goes into your review queue.</p><div class="gch-qs" data-set="check"><div class="gch-q" data-qid="gch-reaction-mechanisms-1"><p class="gch-q-stem"><span class="gch-q-n">1.</span> What is a reaction intermediate?</p><ol class="gch-opts"><li>A product that forms before the others do</li><li>A species that is there at the start and at the end</li><li>A species that one step makes and a later step uses</li><li>The arrangement of atoms at the top of an energy hill</li></ol><details class="gch-q-key"><summary>Show the answer</summary><p>Add up the steps. Anything that cancels because it is made and then used is an intermediate.</p><ul><li>A product that forms before the others do: It would still be there at the end.</li><li>A species that is there at the start and at the end: That fits a catalyst.</li><li><b>Correct:</b> A species that one step makes and a later step uses: Right: it cancels when you add the steps.</li><li>The arrangement of atoms at the top of an energy hill: That is a transition state. It cannot be collected.</li></ul></details></div><div class="gch-set"><section class="gch-stim" data-stim="reaction-mechanisms-s1" aria-labelledby="stim-reaction-mechanisms-s1"><p class="gch-stim-k">Data</p><h3 id="stim-reaction-mechanisms-s1">A pollutant loses its chlorine</h3><div class="gch-stim-text">In water, 2-chloro-2-methylpropane, written RCl here, turns into an alcohol, ROH. A proposed mechanism has three steps.</div><div class="table-wrap" tabindex="0" role="region" aria-label="A proposed mechanism"><table class="gch-data"><caption>A proposed mechanism</caption><thead><tr><th scope="col">Step</th><th scope="col">Equation</th><th scope="col">Speed</th></tr></thead><tbody><tr><th scope="row">1</th><td>RCl → R<sup>+</sup> + Cl<sup>−</sup></td><td>slow</td></tr><tr><th scope="row">2</th><td>R<sup>+</sup> + H<sub>2</sub>O → ROH<sub>2</sub><sup>+</sup></td><td>fast</td></tr><tr><th scope="row">3</th><td>ROH<sub>2</sub><sup>+</sup> + H<sub>2</sub>O → ROH + H<sub>3</sub>O<sup>+</sup></td><td>fast</td></tr></tbody></table></div><p class="gch-small gch-stim-src">Data: Accepted mechanism for the hydrolysis of tertiary alkyl halides, simplified</p></section><div class="gch-q" data-qid="gch-reaction-mechanisms-2"><p class="gch-q-stem"><span class="gch-q-n">2.</span> What is the overall equation?</p><ol class="gch-opts"><li>RCl + R<sup>+</sup> → ROH + Cl<sup>−</sup></li><li>RCl → R<sup>+</sup> + Cl<sup>−</sup></li><li>RCl + H<sub>2</sub>O → ROH + HCl</li><li>RCl + 2 H<sub>2</sub>O → ROH + H<sub>3</sub>O<sup>+</sup> + Cl<sup>−</sup></li></ol><details class="gch-q-key"><summary>Show the answer</summary><p>Add all the left sides and all the right sides. Then cross out what is on both.</p><ul><li>RCl + R<sup>+</sup> → ROH + Cl<sup>−</sup>: R<sup>+</sup> is made and used, so it cancels.</li><li>RCl → R<sup>+</sup> + Cl<sup>−</sup>: That is step 1 alone.</li><li>RCl + H<sub>2</sub>O → ROH + HCl: HCl is a strong acid, so in water it is there as ions. Count the water too.</li><li><b>Correct:</b> RCl + 2 H<sub>2</sub>O → ROH + H<sub>3</sub>O<sup>+</sup> + Cl<sup>−</sup>: Right: R<sup>+</sup> and ROH<sub>2</sub><sup>+</sup> cancel.</li></ul></details></div><div class="gch-q" data-qid="gch-reaction-mechanisms-3"><p class="gch-q-stem"><span class="gch-q-n">3.</span> Which species are intermediates? Select all that apply.</p><ol class="gch-opts"><li>ROH<sub>2</sub><sup>+</sup></li><li>Cl<sup>−</sup></li><li>H<sub>2</sub>O</li><li>R<sup>+</sup></li></ol><details class="gch-q-key"><summary>Show the answer</summary><p>Made first, used later.</p><ul><li><b>Correct:</b> ROH<sub>2</sub><sup>+</sup>: Right: made in step 2 and used in step 3.</li><li>Cl<sup>−</sup>: It is made and never used, so it is a product.</li><li>H<sub>2</sub>O: It is used and never made, so it is a reactant.</li><li><b>Correct:</b> R<sup>+</sup>: Right: made in step 1 and used in step 2.</li></ul></details></div><div class="gch-q" data-qid="gch-reaction-mechanisms-4"><p class="gch-q-stem"><span class="gch-q-n">4.</span> Which rate law does the mechanism predict?</p><ol class="gch-opts"><li>rate = <i>k</i>[RCl][H<sub>2</sub>O]</li><li>rate = <i>k</i>[RCl][H<sub>2</sub>O]<sup>2</sup></li><li>rate = <i>k</i>[R<sup>+</sup>][H<sub>2</sub>O]</li><li>rate = <i>k</i>[RCl]</li></ol><details class="gch-q-key"><summary>Show the answer</summary><p>If the first step is slow, its rate law is the rate law of the whole reaction.</p><ul><li>rate = <i>k</i>[RCl][H<sub>2</sub>O]: Water comes in after the slow step.</li><li>rate = <i>k</i>[RCl][H<sub>2</sub>O]<sup>2</sup>: These are the coefficients of the overall equation, not of the slow step.</li><li>rate = <i>k</i>[R<sup>+</sup>][H<sub>2</sub>O]: That is the rate law of step 2, which is fast.</li><li><b>Correct:</b> rate = <i>k</i>[RCl]: Right: only RCl takes part in the slow step.</li></ul></details></div></div><div class="gch-set"><section class="gch-stim" data-stim="reaction-mechanisms-s2" aria-labelledby="stim-reaction-mechanisms-s2"><p class="gch-stim-k">Figure</p><h3 id="stim-reaction-mechanisms-s2">Two steps on an energy profile</h3><div class="gch-stim-text">The curve belongs to a reaction with two steps.</div><figure class="gch-figure"><div class="gch-figimg" data-fig="reaction-mechanisms-profile"><img src="../figures/reaction-mechanisms-profile.svg" alt="An energy profile with two hills. The first hill, from the reactants, is high: step 1 is slow. A dip in the middle holds the intermediate. The second hill is low: step 2 is fast. The products lie lowest." width="640" height="384" loading="lazy" decoding="async"></div><figcaption><span class="gch-credit">LevlPrep original diagram.</span></figcaption></figure><p class="gch-small gch-stim-src">Data made up for practice.</p></section><div class="gch-q" data-qid="gch-reaction-mechanisms-6"><p class="gch-q-stem"><span class="gch-q-n">5.</span> Which step sets the pace, and how can you tell?</p><ol class="gch-opts"><li>Step 1, since the first step of a mechanism is the slow one</li><li>Step 2, since it releases the most energy</li><li>Step 1, since its climb is higher</li><li>Step 2, since it is the last step before the products</li></ol><details class="gch-q-key"><summary>Show the answer</summary><p>Measure each hill from the valley just before it.</p><ul><li>Step 1, since the first step of a mechanism is the slow one: It can be any step. Look at the hills.</li><li>Step 2, since it releases the most energy: The drop after the hill does not affect the speed.</li><li><b>Correct:</b> Step 1, since its climb is higher: Right: a larger activation energy means a smaller rate constant.</li><li>Step 2, since it is the last step before the products: Order in the path does not decide this.</li></ul></details></div><div class="gch-q" data-qid="gch-reaction-mechanisms-8"><p class="gch-q-stem"><span class="gch-q-n">6.</span> A change of solvent lowers the second hill by half and leaves the first one alone. What happens to the overall rate?</p><ol class="gch-opts"><li>Hardly anything</li><li>It doubles</li><li>It goes up by the square root of 2</li><li>It falls</li></ol><details class="gch-q-key"><summary>Show the answer</summary><p>Find the bottleneck first. Then ask whether the change touches it.</p><ul><li><b>Correct:</b> Hardly anything: Right: step 1 still limits the reaction.</li><li>It doubles: The second step was not holding the reaction back.</li><li>It goes up by the square root of 2: No step in this mechanism gives such a dependence.</li><li>It falls: A lower hill never slows a reaction in the forward direction.</li></ul></details></div></div><div class="gch-q" data-qid="gch-reaction-mechanisms-12"><p class="gch-q-stem"><span class="gch-q-n">7.</span> An elementary step is 2 X + Y → Z. What is its rate law?</p><ol class="gch-opts"><li>rate = <i>k</i>[Z]</li><li>It has to be measured</li><li>rate = <i>k</i>[X][Y]</li><li>rate = <i>k</i>[X]<sup>2</sup>[Y]</li></ol><details class="gch-q-key"><summary>Show the answer</summary><p>An elementary step is a real event, so its equation shows what has to meet.</p><ul><li>rate = <i>k</i>[Z]: Rate laws of a forward step use the reactants.</li><li>It has to be measured: That is true for an overall reaction, not for a single step.</li><li>rate = <i>k</i>[X][Y]: Two X take part, so [X] is squared.</li><li><b>Correct:</b> rate = <i>k</i>[X]<sup>2</sup>[Y]: Right: for an elementary step, the coefficients are the orders.</li></ul></details></div><div class="gch-q" data-qid="gch-reaction-mechanisms-14"><p class="gch-q-stem"><span class="gch-q-n">8.</span> For 2 NO(g) + O<sub>2</sub>(g) → 2 NO<sub>2</sub>(g), step 1 is 2 NO ⇌ N<sub>2</sub>O<sub>2</sub> (fast both ways) and step 2 is N<sub>2</sub>O<sub>2</sub> + O<sub>2</sub> → 2 NO<sub>2</sub> (slow). Which rate law follows?</p><ol class="gch-opts"><li>rate = <i>k</i>[NO]<sup>2</sup>[O<sub>2</sub>]</li><li>rate = <i>k</i>[NO]<sup>2</sup></li><li>rate = <i>k</i>[N<sub>2</sub>O<sub>2</sub>][O<sub>2</sub>]</li><li>rate = <i>k</i>[NO][O<sub>2</sub>]</li></ol><details class="gch-q-key"><summary>Show the answer</summary><p>Write the slow step, then replace the intermediate by using the fast step before it.</p><ul><li><b>Correct:</b> rate = <i>k</i>[NO]<sup>2</sup>[O<sub>2</sub>]: Right: [N<sub>2</sub>O<sub>2</sub>] is proportional to [NO]<sup>2</sup>.</li><li>rate = <i>k</i>[NO]<sup>2</sup>: That would follow if step 1 were slow.</li><li>rate = <i>k</i>[N<sub>2</sub>O<sub>2</sub>][O<sub>2</sub>]: Correct for step 2, but an intermediate should not stay in the final rate law.</li><li>rate = <i>k</i>[NO][O<sub>2</sub>]: Two NO are needed to make one N<sub>2</sub>O<sub>2</sub>.</li></ul></details></div></div></div>
+  </section>
+  <section class="gch-part gch-step" id="summary" aria-labelledby="h-summary">
+    <p class="gch-step-k">Part 8 · Summary</p>
+    <h2 id="h-summary" tabindex="-1">Summary</h2>
+    <div class="gch-step-body">A mechanism is a list of elementary steps that add up to the overall reaction. The slowest step sets the rate. If a fast <a class="gl" href="../notes/equilibrium-dynamic.html" data-c="reversible-reaction">reversible</a> step comes before it, use that step to remove the intermediate from the rate law. A mechanism that fits is possible, never proved.</div>
+  </section>
+  <section class="gch-part gch-step" id="next" aria-labelledby="h-next">
+    <p class="gch-step-k">Part 9 · Up next</p>
+    <h2 id="h-next" tabindex="-1">What comes next</h2>
+    <div class="gch-step-body"><nav class="gch-nav-ref" aria-label="Next topic"><p><a class="btn-press sm" href="catalysis.html">Catalysts &rarr;</a></p></nav></div>
+  </section>
+  <section class="gch-part gch-step" id="connections" aria-labelledby="h-connections">
+    <p class="gch-step-k">Part 10 · Connections</p>
+    <h2 id="h-connections" tabindex="-1">Connections</h2>
+    <div class="gch-step-body"><ul class="gch-links gch-nav-ref"><li><a href="catalysis.html">Next: Catalysts (14.7)</a></li></ul></div>
+  </section>
+    <div class="gch-ls-actions gch-nav-ref"><button type="button" class="gch-ls-back">&larr; Previous</button><button type="button" class="gch-ls-go">Continue &rarr;</button><a class="gch-ls-go" hidden href="catalysis.html">Next lesson &rarr;</a></div>
+  </div>
+  <div class="cx-ls-end">
+    <!-- share row and question set link removed from lesson steps (owner 2026-11-24; design pass 2026-12-12) -->
+  </div>
+  </main>
+</div>
+</div>
+</div>
+<script>(function(){var s=document.querySelector('.gch-ls'),p=s&&s.querySelectorAll('.gch-step');if(!p||p.length<2)return;var i=0;try{var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h)),q=e&&e.closest('.gch-step');if(q)i=[].indexOf.call(p,q);else i=Math.max(0,Math.min((JSON.parse(localStorage.getItem('generalchemistry_step_'+document.body.getAttribute('data-topic')))||{}).step|0,p.length-1));}catch(x){}for(var k=0;k<p.length;k++)p[k].classList.toggle('is-on',k===i);})();</script>
+<footer class="gch-foot xshell">
+  <p class="gch-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="gch-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="generalchemistry" data-report-question="lesson:reaction-mechanisms">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script type="application/json" id="gch-page-data">{"topic":"reaction-mechanisms","unit":"kinetics","free":false,"prereq":[{"id":"reaction-mechanisms-pre-1","type":"single","unit":"kinetics","topic":"reaction-mechanisms","q":"What decides the height of a rate constant at a fixed temperature?","options":["The activation energy and the frequency factor","The amount of product","The coefficients in the balanced equation"],"correct":0,"why":{"correct":"See the Arrhenius equation.","options":["","",""]},"reviewHref":"../notes/arrhenius-activation.html","reviewTitle":"Activation energy and the Arrhenius equation"},{"id":"reaction-mechanisms-pre-2","type":"single","unit":"kinetics","topic":"reaction-mechanisms","q":"A rate law is rate = \u003ci>k\u003c/i>[A]\u003csup>2\u003c/sup>. [A] triples. What does the rate do?","options":["It goes up 9 times","It goes up 3 times","It goes up 6 times"],"correct":0,"why":{"correct":"3 squared is 9.","options":["","",""]},"reviewHref":"../notes/rate-laws-initial-rates.html","reviewTitle":"Rate laws from initial rates"}],"check":[{"id":"gch-reaction-mechanisms-1","type":"single","unit":"kinetics","topic":"reaction-mechanisms","practice":"1","level":"recall","diff":1,"q":"What is a reaction intermediate?","options":["A product that forms before the others do","A species that is there at the start and at the end","A species that one step makes and a later step uses","The arrangement of atoms at the top of an energy hill"],"correct":2,"why":{"correct":"Add up the steps. Anything that cancels because it is made and then used is an intermediate.","options":["It would still be there at the end.","That fits a catalyst.","Right: it cancels when you add the steps.","That is a transition state. It cannot be collected."]}},{"id":"gch-reaction-mechanisms-2","type":"single","unit":"kinetics","topic":"reaction-mechanisms","practice":"3","level":"apply","diff":2,"stimulus":"reaction-mechanisms-s1","q":"What is the overall equation?","options":["RCl + R\u003csup>+\u003c/sup> → ROH + Cl\u003csup>−\u003c/sup>","RCl → R\u003csup>+\u003c/sup> + Cl\u003csup>−\u003c/sup>","RCl + H\u003csub>2\u003c/sub>O → ROH + HCl","RCl + 2 H\u003csub>2\u003c/sub>O → ROH + H\u003csub>3\u003c/sub>O\u003csup>+\u003c/sup> + Cl\u003csup>−\u003c/sup>"],"correct":3,"why":{"correct":"Add all the left sides and all the right sides. Then cross out what is on both.","options":["R\u003csup>+\u003c/sup> is made and used, so it cancels.","That is step 1 alone.","HCl is a strong acid, so in water it is there as ions. Count the water too.","Right: R\u003csup>+\u003c/sup> and ROH\u003csub>2\u003c/sub>\u003csup>+\u003c/sup> cancel."]}},{"id":"gch-reaction-mechanisms-3","type":"multi","unit":"kinetics","topic":"reaction-mechanisms","practice":"1","level":"apply","diff":2,"stimulus":"reaction-mechanisms-s1","q":"Which species are intermediates? Select all that apply.","options":["ROH\u003csub>2\u003c/sub>\u003csup>+\u003c/sup>","Cl\u003csup>−\u003c/sup>","H\u003csub>2\u003c/sub>O","R\u003csup>+\u003c/sup>"],"correct":[0,3],"why":{"correct":"Made first, used later.","options":["Right: made in step 2 and used in step 3.","It is made and never used, so it is a product.","It is used and never made, so it is a reactant.","Right: made in step 1 and used in step 2."]}},{"id":"gch-reaction-mechanisms-4","type":"single","unit":"kinetics","topic":"reaction-mechanisms","practice":"6","level":"apply","diff":2,"stimulus":"reaction-mechanisms-s1","q":"Which rate law does the mechanism predict?","options":["rate = \u003ci>k\u003c/i>[RCl][H\u003csub>2\u003c/sub>O]","rate = \u003ci>k\u003c/i>[RCl][H\u003csub>2\u003c/sub>O]\u003csup>2\u003c/sup>","rate = \u003ci>k\u003c/i>[R\u003csup>+\u003c/sup>][H\u003csub>2\u003c/sub>O]","rate = \u003ci>k\u003c/i>[RCl]"],"correct":3,"why":{"correct":"If the first step is slow, its rate law is the rate law of the whole reaction.","options":["Water comes in after the slow step.","These are the coefficients of the overall equation, not of the slow step.","That is the rate law of step 2, which is fast.","Right: only RCl takes part in the slow step."]}},{"id":"gch-reaction-mechanisms-6","type":"single","unit":"kinetics","topic":"reaction-mechanisms","practice":"5","level":"apply","diff":2,"stimulus":"reaction-mechanisms-s2","q":"Which step sets the pace, and how can you tell?","options":["Step 1, since the first step of a mechanism is the slow one","Step 2, since it releases the most energy","Step 1, since its climb is higher","Step 2, since it is the last step before the products"],"correct":2,"why":{"correct":"Measure each hill from the valley just before it.","options":["It can be any step. Look at the hills.","The drop after the hill does not affect the speed.","Right: a larger activation energy means a smaller rate constant.","Order in the path does not decide this."]}},{"id":"gch-reaction-mechanisms-8","type":"single","unit":"kinetics","topic":"reaction-mechanisms","practice":"6","level":"analyze","diff":2,"stimulus":"reaction-mechanisms-s2","q":"A change of solvent lowers the second hill by half and leaves the first one alone. What happens to the overall rate?","options":["Hardly anything","It doubles","It goes up by the square root of 2","It falls"],"correct":0,"why":{"correct":"Find the bottleneck first. Then ask whether the change touches it.","options":["Right: step 1 still limits the reaction.","The second step was not holding the reaction back.","No step in this mechanism gives such a dependence.","A lower hill never slows a reaction in the forward direction."]}},{"id":"gch-reaction-mechanisms-12","type":"single","unit":"kinetics","topic":"reaction-mechanisms","practice":"3","level":"apply","diff":1,"q":"An elementary step is 2 X + Y → Z. What is its rate law?","options":["rate = \u003ci>k\u003c/i>[Z]","It has to be measured","rate = \u003ci>k\u003c/i>[X][Y]","rate = \u003ci>k\u003c/i>[X]\u003csup>2\u003c/sup>[Y]"],"correct":3,"why":{"correct":"An elementary step is a real event, so its equation shows what has to meet.","options":["Rate laws of a forward step use the reactants.","That is true for an overall reaction, not for a single step.","Two X take part, so [X] is squared.","Right: for an elementary step, the coefficients are the orders."]}},{"id":"gch-reaction-mechanisms-14","type":"single","unit":"kinetics","topic":"reaction-mechanisms","practice":"6","level":"analyze","diff":3,"q":"For 2 NO(g) + O\u003csub>2\u003c/sub>(g) → 2 NO\u003csub>2\u003c/sub>(g), step 1 is 2 NO ⇌ N\u003csub>2\u003c/sub>O\u003csub>2\u003c/sub> (fast both ways) and step 2 is N\u003csub>2\u003c/sub>O\u003csub>2\u003c/sub> + O\u003csub>2\u003c/sub> → 2 NO\u003csub>2\u003c/sub> (slow). Which rate law follows?","options":["rate = \u003ci>k\u003c/i>[NO]\u003csup>2\u003c/sup>[O\u003csub>2\u003c/sub>]","rate = \u003ci>k\u003c/i>[NO]\u003csup>2\u003c/sup>","rate = \u003ci>k\u003c/i>[N\u003csub>2\u003c/sub>O\u003csub>2\u003c/sub>][O\u003csub>2\u003c/sub>]","rate = \u003ci>k\u003c/i>[NO][O\u003csub>2\u003c/sub>]"],"correct":0,"why":{"correct":"Write the slow step, then replace the intermediate by using the fast step before it.","options":["Right: [N\u003csub>2\u003c/sub>O\u003csub>2\u003c/sub>] is proportional to [NO]\u003csup>2\u003c/sup>.","That would follow if step 1 were slow.","Correct for step 2, but an intermediate should not stay in the final rate law.","Two NO are needed to make one N\u003csub>2\u003c/sub>O\u003csub>2\u003c/sub>."]}}],"stimuli":{"reaction-mechanisms-s1":{"kind":"quantitative","title":"A pollutant loses its chlorine","html":"\u003cdiv class=\"gch-stim-text\">In water, 2-chloro-2-methylpropane, written RCl here, turns into an alcohol, ROH. A proposed mechanism has three steps.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"A proposed mechanism\">\u003ctable class=\"gch-data\">\u003ccaption>A proposed mechanism\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Step\u003c/th>\u003cth scope=\"col\">Equation\u003c/th>\u003cth scope=\"col\">Speed\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">1\u003c/th>\u003ctd>RCl → R\u003csup>+\u003c/sup> + Cl\u003csup>−\u003c/sup>\u003c/td>\u003ctd>slow\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">2\u003c/th>\u003ctd>R\u003csup>+\u003c/sup> + H\u003csub>2\u003c/sub>O → ROH\u003csub>2\u003c/sub>\u003csup>+\u003c/sup>\u003c/td>\u003ctd>fast\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">3\u003c/th>\u003ctd>ROH\u003csub>2\u003c/sub>\u003csup>+\u003c/sup> + H\u003csub>2\u003c/sub>O → ROH + H\u003csub>3\u003c/sub>O\u003csup>+\u003c/sup>\u003c/td>\u003ctd>fast\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"gch-small gch-stim-src\">Data: Accepted mechanism for the hydrolysis of tertiary alkyl halides, simplified\u003c/p>"},"reaction-mechanisms-s2":{"kind":"visual","title":"Two steps on an energy profile","html":"\u003cdiv class=\"gch-stim-text\">The curve belongs to a reaction with two steps.\u003c/div>\u003cfigure class=\"gch-figure\">\u003cdiv class=\"gch-figimg\" data-fig=\"reaction-mechanisms-profile\">\u003cimg src=\"figures/reaction-mechanisms-profile.svg\" alt=\"An energy profile with two hills. The first hill, from the reactants, is high: step 1 is slow. A dip in the middle holds the intermediate. The second hill is low: step 2 is fast. The products lie lowest.\" width=\"640\" height=\"384\" loading=\"lazy\" decoding=\"async\">\u003c/div>\u003cfigcaption>\u003cspan class=\"gch-credit\">LevlPrep original diagram.\u003c/span>\u003c/figcaption>\u003c/figure>\u003cp class=\"gch-small gch-stim-src\">Data made up for practice.\u003c/p>"}}}</script>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/lesson.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script src="../../assets/premium.js" defer></script>
+<script>window.GchSection = 'learn'; window.GchBase = '../';</script>
+<script src="../assets/gch-curriculum.js" defer></script>
+<script src="../assets/gch-core.js" defer></script>
+<script src="../assets/gch-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/gch-expr.js" defer></script>
+<script src="../assets/gch-math.js" defer></script>
+<script src="../assets/gch-calc.js" defer></script>
+<script src="../assets/gch-grade.js" defer></script>
+<script src="../assets/gch-questions.js" defer></script>
+<script src="../assets/gch-lesson.js" defer></script>
+<script src="../assets/gch-toc.js" defer></script>
+</body>
+</html>

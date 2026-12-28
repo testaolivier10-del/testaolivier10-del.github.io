@@ -1,4 +1,4 @@
-/* Biochemistry, Microbiology, Cell and Molecular Biology: live, listed everywhere, and on sale
+/* The six college courses after Genetics: live, listed everywhere, and on sale
    (docs/college-bio-courses.md). */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -7,7 +7,8 @@ import { byKey, isOpen } from '../lib/courses.mjs';
 import { premiumData } from '../lib/premium-data.mjs';
 import { premiumCourse } from '../vault/rules.mjs';
 
-for (const [key, chapters, topics] of [['biochemistry', 18, 99], ['microbiology', 14, 77], ['cellbiology', 16, 88]]) {
+for (const [key, chapters, topics] of [['biochemistry', 18, 99], ['microbiology', 14, 77], ['cellbiology', 16, 88],
+  ['generalchemistry', 22, 120], ['collegephysics', 26, 127], ['evolution', 15, 83]]) {
   test(`${key}: every chapter published, live, linked from the site's lists, out of the sitemap`, () => {
     assert.equal(byKey(key).status, 'live'); assert.equal(isOpen(byKey(key)), true); assert.equal(byKey(key).paid, true);
     assert.equal(JSON.parse(readFileSync(`${key}/data/published.json`, 'utf8')).chapters.length, chapters);
@@ -18,7 +19,7 @@ for (const [key, chapters, topics] of [['biochemistry', 18, 99], ['microbiology'
   test(`${key}: on sale, the free chapters match, and later lessons are vaulted`, async () => {
     const { FREE_CHAPTERS } = await import(`../lib/${key}-build.mjs`);
     const P = premiumData().COURSES[key];
-    assert.equal(P.onSale, undefined, 'on sale since 2026-12-27');
+    assert.equal(P.onSale, ['generalchemistry', 'collegephysics', 'evolution'].includes(key) ? false : undefined, 'on sale since 2026-12-27; the science courses wait for their Polar products');
     assert.deepEqual([...P.freeChapters], FREE_CHAPTERS);
     assert.deepEqual([...P.passes].map((p) => p.id), [`${key}-semester`, `${key}-year`]);
     const page = '<script type="application/json" id="x-page-data">{"topic":"t","free":false}</script>';
@@ -31,7 +32,7 @@ for (const [key, chapters, topics] of [['biochemistry', 18, 99], ['microbiology'
 test('every practice panel reads its own course: the curriculum it names is defined by a script on the page', () => {
   // The three college courses launched with the panel pointed at Genetics' data: no chapters, and ?topic= ignored.
   for (const dir of ['bio', 'chem', 'physics', 'calculus', 'calculus-bc', 'statistics', 'environmental-science', 'psychology',
-    'precalculus', 'macroeconomics', 'microeconomics', 'human-geography', 'genetics', 'biochemistry', 'microbiology', 'cellbiology']) {
+    'precalculus', 'macroeconomics', 'microeconomics', 'human-geography', 'genetics', 'biochemistry', 'microbiology', 'cellbiology', 'generalchemistry', 'collegephysics', 'evolution']) {
     const html = readFileSync(`${dir}/practice.html`, 'utf8');
     const { glob } = JSON.parse(html.match(/id="ppConfig">([\s\S]*?)<\/script>/)[1]);
     const scripts = [...html.matchAll(/<script[^>]* src="([^"?]+)/g)].map((m) => m[1]).filter((u) => !/^https?:/.test(u));

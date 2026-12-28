@@ -9,9 +9,9 @@ import { pathToFileURL } from 'node:url';
 
 const MIG = readFileSync('scripts/sql/migrations/2026-12g-signup-trial.sql', 'utf8');
 const SCHEMA = readFileSync('scripts/sql/schema.sql', 'utf8');
-// Courses added since give the trial too: 2026-12h redefines premium_start_trial with a longer list.
-const LATEST = readFileSync('scripts/sql/migrations/2026-12h-college-bio.sql', 'utf8');
-const ADDED = ", 'biochemistry', 'microbiology', 'cellbiology'";
+// Courses added since give the trial too: 2026-12i redefines premium_start_trial with a longer list.
+const LATEST = readFileSync('scripts/sql/migrations/2026-12i-college-science.sql', 'utf8');
+const ADDED = ", 'biochemistry', 'microbiology', 'cellbiology', 'generalchemistry', 'collegephysics', 'evolution'";
 
 test('schema.sql ends with the migration, word for word but for the courses added since', () => {
   const body = MIG.slice(MIG.indexOf('create table if not exists public.premium_trials'));

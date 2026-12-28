@@ -11,11 +11,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Search All Courses | LevlPrep</title>
-<meta name="description" content="Search all nineteen LevlPrep courses: NREMT, ochem, A&amp;P, genetics, biochem, micro, cell biology and twelve AP subjects.">
+<meta name="description" content="Search all twenty-two LevlPrep courses: NREMT, A&amp;P, gen chem, ochem, physics, genetics, biochem, evolution and twelve AP subjects.">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://levlprep.com/search.html">
 <meta property="og:title" content="Search All Courses | LevlPrep">
-<meta property="og:description" content="Search all nineteen LevlPrep courses: NREMT, ochem, A&amp;P, genetics, biochem, micro, cell biology and twelve AP subjects.">
+<meta property="og:description" content="Search all twenty-two LevlPrep courses: NREMT, A&amp;P, gen chem, ochem, physics, genetics, biochem, evolution and twelve AP subjects.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://levlprep.com/search.html">
 <meta property="og:site_name" content="LevlPrep">
@@ -94,6 +94,9 @@
   [data-c="biochemistry"]{--c-tint:#EEEFF2;--c-ink:#3D3F47;}
   [data-c="microbiology"]{--c-tint:#E2F4F0;--c-ink:#0A5549;}
   [data-c="cellbiology"]{--c-tint:#E6F1FA;--c-ink:#1F5B8F;}
+  [data-c="generalchemistry"]{--c-tint:#E1F3F5;--c-ink:#00616F;}
+  [data-c="collegephysics"]{--c-tint:#FCEDE6;--c-ink:#9C3412;}
+  [data-c="evolution"]{--c-tint:#F6EEDF;--c-ink:#6B4A1F;}
   :root[data-theme="dark"] [data-c="nremt"]{--c-tint:rgba(63,194,169,0.16);--c-ink:#9FE6D6;}
   :root[data-theme="dark"] [data-c="ochem"]{--c-tint:rgba(156,143,224,0.2);--c-ink:#C9C0F2;}
   :root[data-theme="dark"] [data-c="anp"]{--c-tint:rgba(236,132,108,0.2);--c-ink:#F2B9A9;}
@@ -110,6 +113,9 @@
   :root[data-theme="dark"] [data-c="biochemistry"]{--c-tint:rgba(200,208,220,0.12);--c-ink:#D5DAE2;}
   :root[data-theme="dark"] [data-c="microbiology"]{--c-tint:rgba(110,210,190,0.12);--c-ink:#A3E2D5;}
   :root[data-theme="dark"] [data-c="cellbiology"]{--c-tint:rgba(120,180,235,0.12);--c-ink:#A9D3F5;}
+  :root[data-theme="dark"] [data-c="generalchemistry"]{--c-tint:rgba(100,205,220,0.12);--c-ink:#9ADFE9;}
+  :root[data-theme="dark"] [data-c="collegephysics"]{--c-tint:rgba(255,140,100,0.12);--c-ink:#FFC2A8;}
+  :root[data-theme="dark"] [data-c="evolution"]{--c-tint:rgba(225,185,120,0.12);--c-ink:#EBCF9C;}
 </style>
 </head>
 <body class="sp-page">
@@ -141,7 +147,7 @@
       <div class="ss-chips" id="ssChips" role="group" aria-label="Course"></div>
       <div class="ss-status" id="ssStatus" role="status" aria-live="polite"></div>
       <div id="ssResults"></div>
-      <noscript><p class="ss-none">Search runs in your browser and needs JavaScript. Each course&rsquo;s notes and glossary work without it: <a href="nremt/">NREMT</a>, <a href="ochem/">Organic Chemistry</a>, <a href="anatomy-physiology/">Anatomy &amp; Physiology</a>, <a href="genetics/">Genetics</a>, <a href="biochemistry/">Biochemistry</a>, <a href="microbiology/">Microbiology</a>, <a href="cellbiology/">Cell and Molecular Biology</a>, <a href="bio/">AP&reg; Biology</a>, <a href="chem/">AP&reg; Chemistry</a>, <a href="physics/">AP&reg; Physics 1</a>, <a href="calculus/">AP&reg; Calculus AB</a>, <a href="statistics/">AP&reg; Statistics</a>, <a href="environmental-science/">AP&reg; Environmental Science</a>, <a href="psychology/">AP&reg; Psychology</a>, <a href="precalculus/">AP&reg; Precalculus</a>, <a href="calculus-bc/">AP&reg; Calculus BC</a>, <a href="macroeconomics/">AP&reg; Macroeconomics</a>, <a href="microeconomics/">AP&reg; Microeconomics</a> and <a href="human-geography/">AP&reg; Human Geography</a>.</p></noscript>
+      <noscript><p class="ss-none">Search runs in your browser and needs JavaScript. Each course&rsquo;s notes and glossary work without it: <a href="nremt/">NREMT</a>, <a href="ochem/">Organic Chemistry</a>, <a href="anatomy-physiology/">Anatomy &amp; Physiology</a>, <a href="genetics/">Genetics</a>, <a href="biochemistry/">Biochemistry</a>, <a href="microbiology/">Microbiology</a>, <a href="cellbiology/">Cell and Molecular Biology</a>, <a href="generalchemistry/">General Chemistry</a>, <a href="collegephysics/">College Physics</a>, <a href="evolution/">Evolution</a>, <a href="bio/">AP&reg; Biology</a>, <a href="chem/">AP&reg; Chemistry</a>, <a href="physics/">AP&reg; Physics 1</a>, <a href="calculus/">AP&reg; Calculus AB</a>, <a href="statistics/">AP&reg; Statistics</a>, <a href="environmental-science/">AP&reg; Environmental Science</a>, <a href="psychology/">AP&reg; Psychology</a>, <a href="precalculus/">AP&reg; Precalculus</a>, <a href="calculus-bc/">AP&reg; Calculus BC</a>, <a href="macroeconomics/">AP&reg; Macroeconomics</a>, <a href="microeconomics/">AP&reg; Microeconomics</a> and <a href="human-geography/">AP&reg; Human Geography</a>.</p></noscript>
     </div>
     </div>
   </div>

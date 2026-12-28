@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Homology, convergence and reversal — Evolution | LevlPrep</title>
+<meta name="description" content="To find relatives, sort likenesses. Shared derived traits support clades, shared ancestral traits are too old to help, and homoplasies mislead.">
+<link rel="canonical" href="https://levlprep.com/evolution/lessons/homology-homoplasy.html">
+<meta property="og:title" content="Homology, convergence and reversal — Evolution | LevlPrep">
+<meta property="og:description" content="To find relatives, sort likenesses. Shared derived traits support clades, shared ancestral traits are too old to help, and homoplasies mislead.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/evolution/lessons/homology-homoplasy.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/evolution/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/course/lesson.css">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/evo.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/evolution/lessons/homology-homoplasy.html#lesson",
+      "name": "Homology, convergence and reversal",
+      "url": "https://levlprep.com/evolution/lessons/homology-homoplasy.html",
+      "description": "To find relatives, sort likenesses. Shared derived traits support clades, shared ancestral traits are too old to help, and homoplasies mislead.",
+      "learningResourceType": "Lesson",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": false,
+      "hasPart": {
+        "@type": "WebPageElement",
+        "isAccessibleForFree": false,
+        "cssSelector": ".evo-ls-card"
+      },
+      "teaches": [
+        {
+          "@type": "DefinedTerm",
+          "name": "shared derived trait"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "shared ancestral trait"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "outgroup"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "homoplasy"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "convergent evolution"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "reversal"
+        }
+      ],
+      "isPartOf": {
+        "@id": "https://levlprep.com/evolution/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Evolution",
+          "item": "https://levlprep.com/evolution/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Phylogenetic trees",
+          "item": "https://levlprep.com/evolution/chapters/phylogenetic-trees.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Homology, convergence and reversal",
+          "item": "https://levlprep.com/evolution/lessons/homology-homoplasy.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="evo" data-topic="homology-homoplasy" data-unit="phylogenetic-trees">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-learn-top" data-cover="evolution">
+<section class="band short r3-lband" aria-label="Evolution: Learn"><div class="hwrap"><div>
+<nav class="evo-crumb evo-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Evolution</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/phylogenetic-trees.html">Phylogenetic trees</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Homology, convergence and reversal</span></nav>
+<p class="issue">Evolution <i></i></p>
+<p class="deck">Learn</p>
+<nav class="lswitch" aria-label="Learn"><a href="../learn.html" aria-current="page"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Textbook</span></a><a href="../glossary.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span>Glossary</span></a><a href="../videos.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>Videos</span></a></nav>
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/evolution.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-book r3 r3-read lap ls-book" data-cover="evolution">
+<button type="button" class="tb-toc-btn" aria-controls="evo-rail" aria-expanded="false">&#9776; Contents</button>
+<aside class="tb-rail evo-nav-ref" id="evo-rail">
+    <p class="tb-rail-title">Contents</p>
+    <div class="evo-toc-prog" data-toc-prog=""><div class="tb-progress-row"><span><b>0</b> of 83 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <form class="bk-toc-search" action="../search.html" method="get" role="search"><input type="search" name="q" class="tb-filter" placeholder="Search the notes&hellip;" aria-label="Search the notes"></form>
+    <nav class="tb-contents" aria-label="Course contents"><p class="bk-toc-group">Chapters</p><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#evidence-evolution"><span class="tb-toc-num">1</span><span class="tb-toc-modtitle">Evolution and its evidence</span><span class="tb-toc-count" data-toc-ch="evidence-evolution">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#natural-selection"><span class="tb-toc-num">2</span><span class="tb-toc-modtitle">Natural selection</span><span class="tb-toc-count" data-toc-ch="natural-selection">0/5</span></a></div><div class="tb-toc-mod open"><a class="tb-toc-modhead" href="../learn.html#phylogenetic-trees"><span class="tb-toc-num">3</span><span class="tb-toc-modtitle">Phylogenetic trees</span><span class="tb-toc-count" data-toc-ch="phylogenetic-trees">0/7</span></a><div class="tb-toc-topics"><a class="tb-toc-topic" href="../lessons/reading-trees.html" data-toc-t="reading-trees"><span class="tb-toc-tick"></span>Reading a tree</a><a class="tb-toc-topic" href="../lessons/clades-groups.html" data-toc-t="clades-groups"><span class="tb-toc-tick"></span>Clades and natural groups</a><a class="tb-toc-topic on" href="../lessons/homology-homoplasy.html" data-toc-t="homology-homoplasy" aria-current="page"><span class="tb-toc-tick"></span>Homology, convergence and reversal</a><a class="tb-toc-topic" href="../lessons/parsimony.html" data-toc-t="parsimony"><span class="tb-toc-tick"></span>Building trees by parsimony</a><a class="tb-toc-topic" href="../lessons/distance-likelihood.html" data-toc-t="distance-likelihood"><span class="tb-toc-tick"></span>Distance, likelihood and Bayesian trees</a><a class="tb-toc-topic" href="../lessons/tree-support.html" data-toc-t="tree-support"><span class="tb-toc-tick"></span>How sure is a tree?</a><a class="tb-toc-topic" href="../lessons/using-trees.html" data-toc-t="using-trees"><span class="tb-toc-tick"></span>Using trees to answer questions</a></div></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#genetic-variation"><span class="tb-toc-num">4</span><span class="tb-toc-modtitle">Where variation comes from</span><span class="tb-toc-count" data-toc-ch="genetic-variation">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#hardy-weinberg"><span class="tb-toc-num">5</span><span class="tb-toc-modtitle">Allele frequencies and Hardy-Weinberg</span><span class="tb-toc-count" data-toc-ch="hardy-weinberg">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#selection-models"><span class="tb-toc-num">6</span><span class="tb-toc-modtitle">Selection on one gene</span><span class="tb-toc-count" data-toc-ch="selection-models">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#drift-gene-flow"><span class="tb-toc-num">7</span><span class="tb-toc-modtitle">Drift, gene flow and population structure</span><span class="tb-toc-count" data-toc-ch="drift-gene-flow">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#quantitative-traits"><span class="tb-toc-num">8</span><span class="tb-toc-modtitle">Evolution of quantitative traits</span><span class="tb-toc-count" data-toc-ch="quantitative-traits">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#molecular-evolution"><span class="tb-toc-num">9</span><span class="tb-toc-modtitle">Molecular evolution</span><span class="tb-toc-count" data-toc-ch="molecular-evolution">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#sex-sexual-selection"><span class="tb-toc-num">10</span><span class="tb-toc-modtitle">Sex and sexual selection</span><span class="tb-toc-count" data-toc-ch="sex-sexual-selection">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#social-life-history"><span class="tb-toc-num">11</span><span class="tb-toc-modtitle">Social behavior and life histories</span><span class="tb-toc-count" data-toc-ch="social-life-history">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#speciation"><span class="tb-toc-num">12</span><span class="tb-toc-modtitle">Species and speciation</span><span class="tb-toc-count" data-toc-ch="speciation">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#coevolution"><span class="tb-toc-num">13</span><span class="tb-toc-modtitle">Coevolution</span><span class="tb-toc-count" data-toc-ch="coevolution">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#macroevolution"><span class="tb-toc-num">14</span><span class="tb-toc-modtitle">The history of life</span><span class="tb-toc-count" data-toc-ch="macroevolution">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#human-evolution"><span class="tb-toc-num">15</span><span class="tb-toc-modtitle">Human evolution</span><span class="tb-toc-count" data-toc-ch="human-evolution">0/6</span></a></div></nav>
+  </aside>
+<div class="tb-main ls-col">
+<div class="evo-ls cx-ls evo-stepped" data-course="evolution" data-next-title="Building trees by parsimony" data-next-unit="phylogenetic-trees">
+  <main id="main" class="evo-ls-main evo-lesson ls-main">
+  <header class="evo-ls-hero">
+    <div class="eyebrow">Chapter 3 · Topic 3.3</div>
+    <h1>Homology, convergence and reversal</h1>
+    <p class="lede">To find relatives, sort likenesses.</p>
+    <p class="evo-tags evo-nav-ref"><span class="evo-tag">Read and build a tree</span><span class="evo-tag">Interpret data</span></p>
+  </header>
+  <aside class="evo-ls-rail evo-nav-ref" aria-label="Lesson parts">
+    <p class="evo-ls-k cx-ls-k">Chapter 3 · Phylogenetic trees</p>
+    <p class="evo-ls-links"><a href="../chapters/phylogenetic-trees.html">&larr; Back to the chapter</a><a href="../notes/homology-homoplasy.html">Read the notes</a></p>
+    <div class="evo-ls-prog cx-ls-prog"><div class="evo-ls-track"><div class="evo-ls-fill"></div></div><span class="evo-ls-count">Step 1 / 11</span></div>
+    <button type="button" class="cx-ls-toggle" aria-expanded="false" aria-controls="lesson-steps"><span class="cx-ls-now">Step 1 of 11</span><span class="cx-ls-all">All steps</span></button>
+    <ol class="evo-ls-steps cx-ls-steps" id="lesson-steps"><li><a href="#hook"><span class="n">1</span><span class="t">Why this matters</span></a></li><li><a href="#builds-on"><span class="n">2</span><span class="t">What this builds on</span></a></li><li><a href="#prereq"><span class="n">3</span><span class="t">Quick check</span></a></li><li><a href="#figure"><span class="n">4</span><span class="t">See it</span></a></li><li><a href="#chain"><span class="n">5</span><span class="t">How it works</span></a></li><li><a href="#ideas"><span class="n">6</span><span class="t">Key ideas</span></a></li><li><a href="#misconception"><span class="n">7</span><span class="t">A common mistake</span></a></li><li><a href="#check"><span class="n">8</span><span class="t">Check yourself</span></a></li><li><a href="#summary"><span class="n">9</span><span class="t">Summary</span></a></li><li><a href="#next"><span class="n">10</span><span class="t">What comes next</span></a></li><li><a href="#connections"><span class="n">11</span><span class="t">Connections</span></a></li></ol>
+  </aside>
+  <div class="evo-ls-card">
+  <section class="evo-part evo-step is-on" id="hook" aria-labelledby="h-hook">
+    <p class="evo-step-k">Part 1 · Hook</p>
+    <h2 id="h-hook" tabindex="-1">Why this matters</h2>
+    <div class="evo-step-body evo-hook">Icefish live near the South Pole and Arctic cod near the North Pole. Both have an antifreeze protein in their blood, made of the same three building blocks repeated over and over. They did not get it from each other, and they did not get it from a shared ancestor.</div>
+  </section>
+  <section class="evo-part evo-step" id="builds-on" aria-labelledby="h-builds-on">
+    <p class="evo-step-k">Part 2 · Before you start</p>
+    <h2 id="h-builds-on" tabindex="-1">What this builds on</h2>
+    <div class="evo-step-body"><nav class="evo-nav-ref" aria-label="Earlier topics"><ul class="evo-links"><li><a href="../notes/homology.html">Homology and shared history</a></li><li><a href="../notes/clades-groups.html">Clades and natural groups</a></li></ul></nav></div>
+  </section>
+  <section class="evo-part evo-step" id="prereq" aria-labelledby="h-prereq">
+    <p class="evo-step-k">Part 3 · Prerequisite check</p>
+    <h2 id="h-prereq" tabindex="-1">Quick check before you start</h2>
+    <div class="evo-step-body"><div class="evo-qs" data-set="prereq"><div class="evo-q" data-qid="homology-homoplasy-pre-1"><p class="evo-q-stem"><span class="evo-q-n">1.</span> What is a clade?</p><ol class="evo-opts"><li>An ancestor and all of its descendants</li><li>A group of similar species</li><li>A group that lives in one place</li></ol><details class="evo-q-key"><summary>Show the answer</summary><p>Nothing left out, nothing added.</p><ul><li><b>Correct:</b> An ancestor and all of its descendants: </li><li>A group of similar species: </li><li>A group that lives in one place: </li></ul></details></div><div class="evo-q" data-qid="homology-homoplasy-pre-2"><p class="evo-q-stem"><span class="evo-q-n">2.</span> What is analogy?</p><ol class="evo-opts"><li>Likeness in use with separate origins</li><li>Likeness from a shared ancestor</li><li>A remnant of an old part</li></ol><details class="evo-q-key"><summary>Show the answer</summary><p>The streamlined shapes of sharks and dolphins are the usual example.</p><ul><li><b>Correct:</b> Likeness in use with separate origins: </li><li>Likeness from a shared ancestor: </li><li>A remnant of an old part: </li></ul></details></div></div></div>
+  </section>
+  <section class="evo-part evo-step" id="figure" aria-labelledby="h-figure">
+    <p class="evo-step-k">Part 4 · See it</p>
+    <h2 id="h-figure" tabindex="-1">See it first</h2>
+    <div class="evo-step-body"><figure class="evo-figure evo-lesson-fig"><div class="evo-figimg" data-fig="homology-homoplasy-three"><img src="../figures/homology-homoplasy-three.svg" alt="Three small trees of species A to D, with branches that carry the trait in orange. Homology: one change in the ancestor of A and B. Convergence: two separate changes, on the lines to A and to D. Reversal: one change in the ancestor of A, B and C and a loss on the line to B, so B looks like D." width="640" height="448" loading="lazy" decoding="async"></div><figcaption>Orange branches carry the trait. Count the black bars. <span class="evo-credit">LevlPrep original diagram.</span></figcaption></figure></div>
+  </section>
+  <section class="evo-part evo-step" id="chain" aria-labelledby="h-chain">
+    <p class="evo-step-k">Part 5 · Step by step</p>
+    <h2 id="h-chain" tabindex="-1">How it works, step by step</h2>
+    <div class="evo-step-body"><ol class="evo-chain"><li><span class="evo-cause">A new trait arises in an ancestor</span><span class="evo-arrow" aria-hidden="true">→</span><span class="evo-effect">all of its descendants can inherit it: <a class="gl" href="../notes/homology.html" data-c="homology-evo">homology</a></span></li><li><span class="evo-cause">Similar selection acts on separate lines</span><span class="evo-arrow" aria-hidden="true">→</span><span class="evo-effect">each gains a similar trait: <span class="gl" tabindex="0" data-c="convergent-evolution">convergence</span></span></li><li><span class="evo-cause">A trait is lost again</span><span class="evo-arrow" aria-hidden="true">→</span><span class="evo-effect">the species looks like a more distant relative: <span class="gl" tabindex="0" data-c="reversal">reversal</span></span></li><li><span class="evo-cause">Likeness then points to the wrong relatives</span><span class="evo-arrow" aria-hidden="true">→</span><span class="evo-effect">one trait alone can mislead you about the tree</span></li></ol></div>
+  </section>
+  <section class="evo-part evo-step" id="ideas" aria-labelledby="h-ideas">
+    <p class="evo-step-k">Part 6 · Key ideas</p>
+    <h2 id="h-ideas" tabindex="-1">Key ideas</h2>
+    <div class="evo-step-body"><ul class="evo-ideas"><li><span class="gl" tabindex="0" data-c="shared-derived-trait">Shared derived</span> traits mark clades. <span class="gl" tabindex="0" data-c="shared-ancestral-trait">Shared ancestral</span> traits do not.</li><li>An <span class="gl" tabindex="0" data-c="outgroup">outgroup</span> tells you which state is old.</li><li><span class="gl" tabindex="0" data-c="homoplasy">Homoplasy</span> = convergence or reversal. It needs two or more changes on the tree.</li><li>Convergent traits are often built from different parts.</li><li>Ancestral and derived depend on the level: hair is derived for mammals and ancestral among mammals.</li></ul></div>
+  </section>
+  <section class="evo-part evo-step" id="misconception" aria-labelledby="h-misconception">
+    <p class="evo-step-k">Part 7 · Misconception</p>
+    <h2 id="h-misconception" tabindex="-1">A common mistake</h2>
+    <div class="evo-step-body evo-misconception"><p class="evo-wrong"><b>The wrong idea:</b> The more traits two species share, the more closely related they are.</p><p class="evo-right"><b>What actually happens:</b> What counts is shared traits that are new. Many shared traits are old and are found in distant relatives too, and some arose separately.</p></div>
+  </section>
+  <section class="evo-part evo-step" id="check" aria-labelledby="h-check">
+    <p class="evo-step-k">Part 8 · Check yourself</p>
+    <h2 id="h-check" tabindex="-1">Check yourself</h2>
+    <div class="evo-step-body"><p class="evo-hint">Anything you miss goes into your review queue.</p><div class="evo-qs" data-set="check"><div class="evo-set"><section class="evo-stim" data-stim="homology-homoplasy-s1" aria-labelledby="stim-homology-homoplasy-s1"><p class="evo-stim-k">Data</p><h3 id="stim-homology-homoplasy-s1">Five traits of four lizards</h3><div class="evo-stim-text">Four species of lizard and an outgroup were scored for five traits. 0 means absent and 1 means present.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Traits of four lizards (invented data for practice)"><table class="evo-data"><caption>Traits of four lizards (invented data for practice)</caption><thead><tr><th scope="col">Species</th><th scope="col">Trait 1: throat fan</th><th scope="col">Trait 2: ear flap</th><th scope="col">Trait 3: split claw</th><th scope="col">Trait 4: horn</th><th scope="col">Trait 5: blue belly</th></tr></thead><tbody><tr><th scope="row">Outgroup</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row">Species A</th><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><th scope="row">Species B</th><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><th scope="row">Species C</th><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td></tr><tr><th scope="row">Species D</th><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr></tbody></table></div><p class="evo-small evo-stim-src">Data made up for practice.</p></section><div class="evo-q" data-qid="evo-homology-homoplasy-1"><p class="evo-q-stem"><span class="evo-q-n">1.</span> Which trait is evidence that A and B form a clade within these four species?</p><ol class="evo-opts"><li>Trait 1</li><li>Trait 3</li><li>Trait 5</li><li>Trait 2</li></ol><details class="evo-q-key"><summary>Show the answer</summary><p>Look for a state that is new, compared with the outgroup, and shared by exactly the members of the proposed clade.</p><ul><li>Trait 1: All four species have it, so it sorts nobody inside the group.</li><li>Trait 3: The other two species have it. It supports a clade of those two.</li><li>Trait 5: It is found in B and in C, which would join a different pair.</li><li><b>Correct:</b> Trait 2: Right: these two have it, and the others and the outgroup do not.</li></ul></details></div><div class="evo-q" data-qid="evo-homology-homoplasy-2"><p class="evo-q-stem"><span class="evo-q-n">2.</span> Traits 2 and 3 say that the tree is ((A,B),(C,D)). What does this make of trait 5?</p><ol class="evo-opts"><li>A shared derived trait of a clade</li><li>A shared ancestral trait of the four</li><li>A homoplasy</li><li>A trait that carries an error in scoring</li></ol><details class="evo-q-key"><summary>Show the answer</summary><p>A trait that does not fit the tree has more than one change on it.</p><ul><li>A shared derived trait of a clade: No clade on this tree holds just those two species.</li><li>A shared ancestral trait of the four: The outgroup lacks it, and so do two of the four species.</li><li><b>Correct:</b> A homoplasy: Right: species B and species C share it, but they are not each other's closest relatives. It changed at least twice.</li><li>A trait that carries an error in scoring: That is possible and should be checked. The pattern itself is called homoplasy.</li></ul></details></div><div class="evo-q" data-qid="evo-homology-homoplasy-3"><p class="evo-q-stem"><span class="evo-q-n">3.</span> On the tree ((A,B),(C,D)), what is the smallest number of changes that explains trait 5?</p><p class="evo-small">Type a number.</p><details class="evo-q-key"><summary>Show the answer</summary><p>It could have been gained once on the line to B and once on the line to C. One gain and one loss cannot do it: a gain in the shared ancestor would then need losses in two species.</p><ul><li>Answer: 2</li></ul></details></div></div><div class="evo-set"><section class="evo-stim" data-stim="homology-homoplasy-s2" aria-labelledby="stim-homology-homoplasy-s2"><p class="evo-stim-k">Data</p><h3 id="stim-homology-homoplasy-s2">Two fish that do not freeze</h3><div class="evo-stim-text">Seawater near the poles is colder than the freezing point of ordinary fish blood. Two groups of fish carry antifreeze proteins built from the same repeated unit of three amino acids.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Antifreeze in two groups of fish"><table class="evo-data"><caption>Antifreeze in two groups of fish</caption><thead><tr><th scope="col"></th><th scope="col">Antarctic icefish and relatives</th><th scope="col">Arctic cod</th></tr></thead><tbody><tr><th scope="row">Repeated unit in the protein</th><td>Thr-Ala-Ala, many times</td><td>Thr-Ala-Ala, many times</td></tr><tr><th scope="row">DNA used to code the repeat</th><td>One pattern of triplets</td><td>A different pattern of triplets</td></tr><tr><th scope="row">Where the gene came from</th><td>Partly from a gene for a digestive enzyme</td><td>No match to that enzyme gene</td></tr><tr><th scope="row">Close relatives without antifreeze</th><td>Yes</td><td>Yes</td></tr></tbody></table></div><p class="evo-small evo-stim-src">Data: L. Chen and others, PNAS, 1997, and X. Zhuang and others, PNAS, 2019, summarized</p></section><div class="evo-q" data-qid="evo-homology-homoplasy-5"><p class="evo-q-stem"><span class="evo-q-n">4.</span> What do these data say about the two antifreeze proteins?</p><ol class="evo-opts"><li>They were inherited from a shared ancestor</li><li>One group got the gene from the other by breeding</li><li>They are alike by chance, with no selection involved</li><li>They arose separately and became alike</li></ol><details class="evo-q-key"><summary>Show the answer</summary><p>Look under the surface. Convergent traits are often built from different parts.</p><ul><li>They were inherited from a shared ancestor: Then the genes should match, and relatives in between should have them or show their remains.</li><li>One group got the gene from the other by breeding: The genes differ in DNA and in origin.</li><li>They are alike by chance, with no selection involved: Both groups live in freezing water, and the protein keeps them alive.</li><li><b>Correct:</b> They arose separately and became alike: Right: different source, different DNA and relatives without them. This is convergent evolution.</li></ul></details></div><div class="evo-q" data-qid="evo-homology-homoplasy-6"><p class="evo-q-stem"><span class="evo-q-n">5.</span> Which line of the table is the weakest evidence that the origin was separate?</p><ol class="evo-opts"><li>The two genes use different triplets</li><li>The repeated unit is the same in both</li><li>The two genes have different sources</li><li>Both groups have relatives with no antifreeze</li></ol><details class="evo-q-key"><summary>Show the answer</summary><p>Ask of each fact: would I expect it under both explanations?</p><ul><li>The two genes use different triplets: A shared gene would show mostly the same silent choices.</li><li><b>Correct:</b> The repeated unit is the same in both: Right: that is the likeness to be explained. It fits a shared origin as well as a separate one.</li><li>The two genes have different sources: That is strong evidence.</li><li>Both groups have relatives with no antifreeze: That fits a separate gain in each group.</li></ul></details></div></div><div class="evo-set"><section class="evo-stim" data-stim="homology-homoplasy-s3" aria-labelledby="stim-homology-homoplasy-s3"><p class="evo-stim-k">Figure</p><h3 id="stim-homology-homoplasy-s3">Shells lost and found</h3><div class="evo-stim-text">The tree shows six sea snails. Filled circles have a coiled shell and open circles have none. The outgroup, not shown, has a coiled shell.</div><figure class="evo-figure"><div class="evo-figimg" data-fig="homology-homoplasy-snails"><img src="../figures/homology-homoplasy-snails.svg" alt="A tree of six sea snails. I and J are sisters and both have a coiled shell. In the other clade K and L are sisters, M is their sister and N is the sister of all three. K, L and N have no shell and M has one." width="640" height="470" loading="lazy" decoding="async"></div><figcaption><span class="evo-credit">LevlPrep original diagram.</span></figcaption></figure><p class="evo-small evo-stim-src">Data made up for practice.</p></section><div class="evo-q" data-qid="evo-homology-homoplasy-8"><p class="evo-q-stem"><span class="evo-q-n">6.</span> What is the smallest number of changes on this tree, starting from an ancestor with a shell?</p><p class="evo-small">Type a number.</p><details class="evo-q-key"><summary>Show the answer</summary><p>There are two ways to do it in two changes: an early loss in the ancestor of K, L, M and N with a gain on the line to M, or two losses, one on the line to N and one in the ancestor of K and L.</p><ul><li>Answer: 2</li></ul></details></div></div><div class="evo-q" data-qid="evo-homology-homoplasy-11"><p class="evo-q-stem"><span class="evo-q-n">7.</span> Which kind of trait is evidence for a clade?</p><ol class="evo-opts"><li>A shared ancestral trait</li><li>A trait found in one species alone</li><li>A trait that arose by convergence</li><li>A shared derived trait</li></ol><details class="evo-q-key"><summary>Show the answer</summary><p>Sharing is not enough. The shared state must be new.</p><ul><li>A shared ancestral trait: It is older than the clade, so others have it too.</li><li>A trait found in one species alone: It says nothing about that species' relatives.</li><li>A trait that arose by convergence: It joins species that are not close relatives.</li><li><b>Correct:</b> A shared derived trait: Right: new in the ancestor of the clade and passed to its members.</li></ul></details></div><div class="evo-q" data-qid="evo-homology-homoplasy-13"><p class="evo-q-stem"><span class="evo-q-n">8.</span> Which clues suggest that a likeness is convergent? Select all that apply.</p><ol class="evo-opts"><li>Close relatives of each species lack the trait</li><li>The trait is built from different parts in the two species</li><li>The two species live in different places</li><li>The trait is complex, with many matching details</li></ol><details class="evo-q-key"><summary>Show the answer</summary><p>Position on the tree and details of the build are the two best clues.</p><ul><li><b>Correct:</b> Close relatives of each species lack the trait: Right: a trait inherited from a distant ancestor should show up in between.</li><li><b>Correct:</b> The trait is built from different parts in the two species: Right: a different build points to a different origin.</li><li>The two species live in different places: Not a clue: convergence is common in places that are alike, near or far.</li><li>The trait is complex, with many matching details: Not a clue for convergence: many matching details point to homology.</li></ul></details></div></div></div>
+  </section>
+  <section class="evo-part evo-step" id="summary" aria-labelledby="h-summary">
+    <p class="evo-step-k">Part 9 · Summary</p>
+    <h2 id="h-summary" tabindex="-1">Summary</h2>
+    <div class="evo-step-body">To find relatives, sort likenesses. Shared derived traits support clades, shared ancestral traits are too old to help, and homoplasies mislead. An outgroup shows which state is old. A trait that does not fit the tree changed more than once, by convergence or by reversal.</div>
+  </section>
+  <section class="evo-part evo-step" id="next" aria-labelledby="h-next">
+    <p class="evo-step-k">Part 10 · Up next</p>
+    <h2 id="h-next" tabindex="-1">What comes next</h2>
+    <div class="evo-step-body"><nav class="evo-nav-ref" aria-label="Next topic"><p><a class="btn-press sm" href="parsimony.html">Building trees by parsimony &rarr;</a></p></nav></div>
+  </section>
+  <section class="evo-part evo-step" id="connections" aria-labelledby="h-connections">
+    <p class="evo-step-k">Part 11 · Connections</p>
+    <h2 id="h-connections" tabindex="-1">Connections</h2>
+    <div class="evo-step-body"><ul class="evo-links evo-nav-ref"><li><a href="../notes/homology.html">Back: Homology and shared history (1.4)</a></li><li><a href="../notes/clades-groups.html">Back: Clades and natural groups (3.2)</a></li><li><a href="parsimony.html">Next: Building trees by parsimony (3.4)</a></li></ul></div>
+  </section>
+    <div class="evo-ls-actions evo-nav-ref"><button type="button" class="evo-ls-back">&larr; Previous</button><button type="button" class="evo-ls-go">Continue &rarr;</button><a class="evo-ls-go" hidden href="parsimony.html">Next lesson &rarr;</a></div>
+  </div>
+  <div class="cx-ls-end">
+    <!-- share row and question set link removed from lesson steps (owner 2026-11-24; design pass 2026-12-12) -->
+  </div>
+  </main>
+</div>
+</div>
+</div>
+<script>(function(){var s=document.querySelector('.evo-ls'),p=s&&s.querySelectorAll('.evo-step');if(!p||p.length<2)return;var i=0;try{var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h)),q=e&&e.closest('.evo-step');if(q)i=[].indexOf.call(p,q);else i=Math.max(0,Math.min((JSON.parse(localStorage.getItem('evolution_step_'+document.body.getAttribute('data-topic')))||{}).step|0,p.length-1));}catch(x){}for(var k=0;k<p.length;k++)p[k].classList.toggle('is-on',k===i);})();</script>
+<footer class="evo-foot xshell">
+  <p class="evo-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="evo-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="evolution" data-report-question="lesson:homology-homoplasy">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script type="application/json" id="evo-page-data">{"topic":"homology-homoplasy","unit":"phylogenetic-trees","free":false,"prereq":[{"id":"homology-homoplasy-pre-1","type":"single","unit":"phylogenetic-trees","topic":"homology-homoplasy","q":"What is a clade?","options":["An ancestor and all of its descendants","A group of similar species","A group that lives in one place"],"correct":0,"why":{"correct":"Nothing left out, nothing added.","options":["","",""]},"reviewHref":"../notes/clades-groups.html","reviewTitle":"Clades and natural groups"},{"id":"homology-homoplasy-pre-2","type":"single","unit":"phylogenetic-trees","topic":"homology-homoplasy","q":"What is analogy?","options":["Likeness in use with separate origins","Likeness from a shared ancestor","A remnant of an old part"],"correct":0,"why":{"correct":"The streamlined shapes of sharks and dolphins are the usual example.","options":["","",""]},"reviewHref":"../notes/homology.html","reviewTitle":"Homology and shared history"}],"check":[{"id":"evo-homology-homoplasy-1","type":"single","unit":"phylogenetic-trees","topic":"homology-homoplasy","practice":"2","level":"apply","diff":1,"stimulus":"homology-homoplasy-s1","q":"Which trait is evidence that A and B form a clade within these four species?","options":["Trait 1","Trait 3","Trait 5","Trait 2"],"correct":3,"why":{"correct":"Look for a state that is new, compared with the outgroup, and shared by exactly the members of the proposed clade.","options":["All four species have it, so it sorts nobody inside the group.","The other two species have it. It supports a clade of those two.","It is found in B and in C, which would join a different pair.","Right: these two have it, and the others and the outgroup do not."]}},{"id":"evo-homology-homoplasy-2","type":"single","unit":"phylogenetic-trees","topic":"homology-homoplasy","practice":"2","level":"apply","diff":2,"stimulus":"homology-homoplasy-s1","q":"Traits 2 and 3 say that the tree is ((A,B),(C,D)). What does this make of trait 5?","options":["A shared derived trait of a clade","A shared ancestral trait of the four","A homoplasy","A trait that carries an error in scoring"],"correct":2,"why":{"correct":"A trait that does not fit the tree has more than one change on it.","options":["No clade on this tree holds just those two species.","The outgroup lacks it, and so do two of the four species.","Right: species B and species C share it, but they are not each other's closest relatives. It changed at least twice.","That is possible and should be checked. The pattern itself is called homoplasy."]}},{"id":"evo-homology-homoplasy-3","type":"numeric","unit":"phylogenetic-trees","topic":"homology-homoplasy","practice":"2","level":"apply","diff":2,"stimulus":"homology-homoplasy-s1","q":"On the tree ((A,B),(C,D)), what is the smallest number of changes that explains trait 5?","numeric":{"from":{"fn":"add","args":[1,1]},"prob":false,"tol":0.1,"mistakes":[{"value":1,"why":"One change would put the trait in a whole clade. These two species are not a clade on this tree."},{"value":3,"why":"Three works, as a gain followed by two losses. Look for fewer."}],"answer":2},"why":{"correct":"It could have been gained once on the line to B and once on the line to C. One gain and one loss cannot do it: a gain in the shared ancestor would then need losses in two species."}},{"id":"evo-homology-homoplasy-5","type":"single","unit":"phylogenetic-trees","topic":"homology-homoplasy","practice":"5","level":"apply","diff":2,"stimulus":"homology-homoplasy-s2","q":"What do these data say about the two antifreeze proteins?","options":["They were inherited from a shared ancestor","One group got the gene from the other by breeding","They are alike by chance, with no selection involved","They arose separately and became alike"],"correct":3,"why":{"correct":"Look under the surface. Convergent traits are often built from different parts.","options":["Then the genes should match, and relatives in between should have them or show their remains.","The genes differ in DNA and in origin.","Both groups live in freezing water, and the protein keeps them alive.","Right: different source, different DNA and relatives without them. This is convergent evolution."]}},{"id":"evo-homology-homoplasy-6","type":"single","unit":"phylogenetic-trees","topic":"homology-homoplasy","practice":"5","level":"analyze","diff":2,"stimulus":"homology-homoplasy-s2","q":"Which line of the table is the weakest evidence that the origin was separate?","options":["The two genes use different triplets","The repeated unit is the same in both","The two genes have different sources","Both groups have relatives with no antifreeze"],"correct":1,"why":{"correct":"Ask of each fact: would I expect it under both explanations?","options":["A shared gene would show mostly the same silent choices.","Right: that is the likeness to be explained. It fits a shared origin as well as a separate one.","That is strong evidence.","That fits a separate gain in each group."]}},{"id":"evo-homology-homoplasy-8","type":"numeric","unit":"phylogenetic-trees","topic":"homology-homoplasy","practice":"2","level":"apply","diff":2,"stimulus":"homology-homoplasy-s3","q":"What is the smallest number of changes on this tree, starting from an ancestor with a shell?","numeric":{"from":{"fn":"add","args":[1,1]},"prob":false,"tol":0.1,"mistakes":[{"value":3,"why":"That counts a separate loss for K, for L and for N. K and L are sisters and can share one loss."},{"value":1,"why":"One loss would leave M without a shell."}],"answer":2},"why":{"correct":"There are two ways to do it in two changes: an early loss in the ancestor of K, L, M and N with a gain on the line to M, or two losses, one on the line to N and one in the ancestor of K and L."}},{"id":"evo-homology-homoplasy-11","type":"single","unit":"phylogenetic-trees","topic":"homology-homoplasy","practice":"1","level":"recall","diff":1,"q":"Which kind of trait is evidence for a clade?","options":["A shared ancestral trait","A trait found in one species alone","A trait that arose by convergence","A shared derived trait"],"correct":3,"why":{"correct":"Sharing is not enough. The shared state must be new.","options":["It is older than the clade, so others have it too.","It says nothing about that species' relatives.","It joins species that are not close relatives.","Right: new in the ancestor of the clade and passed to its members."]}},{"id":"evo-homology-homoplasy-13","type":"multi","unit":"phylogenetic-trees","topic":"homology-homoplasy","practice":"1","level":"analyze","diff":2,"q":"Which clues suggest that a likeness is convergent? Select all that apply.","options":["Close relatives of each species lack the trait","The trait is built from different parts in the two species","The two species live in different places","The trait is complex, with many matching details"],"correct":[0,1],"why":{"correct":"Position on the tree and details of the build are the two best clues.","options":["Right: a trait inherited from a distant ancestor should show up in between.","Right: a different build points to a different origin.","Not a clue: convergence is common in places that are alike, near or far.","Not a clue for convergence: many matching details point to homology."]}}],"stimuli":{"homology-homoplasy-s1":{"kind":"quantitative","title":"Five traits of four lizards","html":"\u003cdiv class=\"evo-stim-text\">Four species of lizard and an outgroup were scored for five traits. 0 means absent and 1 means present.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Traits of four lizards (invented data for practice)\">\u003ctable class=\"evo-data\">\u003ccaption>Traits of four lizards (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Species\u003c/th>\u003cth scope=\"col\">Trait 1: throat fan\u003c/th>\u003cth scope=\"col\">Trait 2: ear flap\u003c/th>\u003cth scope=\"col\">Trait 3: split claw\u003c/th>\u003cth scope=\"col\">Trait 4: horn\u003c/th>\u003cth scope=\"col\">Trait 5: blue belly\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">Outgroup\u003c/th>\u003ctd>0\u003c/td>\u003ctd>0\u003c/td>\u003ctd>0\u003c/td>\u003ctd>0\u003c/td>\u003ctd>0\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Species A\u003c/th>\u003ctd>1\u003c/td>\u003ctd>1\u003c/td>\u003ctd>0\u003c/td>\u003ctd>1\u003c/td>\u003ctd>0\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Species B\u003c/th>\u003ctd>1\u003c/td>\u003ctd>1\u003c/td>\u003ctd>0\u003c/td>\u003ctd>0\u003c/td>\u003ctd>1\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Species C\u003c/th>\u003ctd>1\u003c/td>\u003ctd>0\u003c/td>\u003ctd>1\u003c/td>\u003ctd>0\u003c/td>\u003ctd>1\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Species D\u003c/th>\u003ctd>1\u003c/td>\u003ctd>0\u003c/td>\u003ctd>1\u003c/td>\u003ctd>0\u003c/td>\u003ctd>0\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"evo-small evo-stim-src\">Data made up for practice.\u003c/p>"},"homology-homoplasy-s2":{"kind":"quantitative","title":"Two fish that do not freeze","html":"\u003cdiv class=\"evo-stim-text\">Seawater near the poles is colder than the freezing point of ordinary fish blood. Two groups of fish carry antifreeze proteins built from the same repeated unit of three amino acids.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Antifreeze in two groups of fish\">\u003ctable class=\"evo-data\">\u003ccaption>Antifreeze in two groups of fish\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">\u003c/th>\u003cth scope=\"col\">Antarctic icefish and relatives\u003c/th>\u003cth scope=\"col\">Arctic cod\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">Repeated unit in the protein\u003c/th>\u003ctd>Thr-Ala-Ala, many times\u003c/td>\u003ctd>Thr-Ala-Ala, many times\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">DNA used to code the repeat\u003c/th>\u003ctd>One pattern of triplets\u003c/td>\u003ctd>A different pattern of triplets\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Where the gene came from\u003c/th>\u003ctd>Partly from a gene for a digestive enzyme\u003c/td>\u003ctd>No match to that enzyme gene\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Close relatives without antifreeze\u003c/th>\u003ctd>Yes\u003c/td>\u003ctd>Yes\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"evo-small evo-stim-src\">Data: L. Chen and others, PNAS, 1997, and X. Zhuang and others, PNAS, 2019, summarized\u003c/p>"},"homology-homoplasy-s3":{"kind":"visual","title":"Shells lost and found","html":"\u003cdiv class=\"evo-stim-text\">The tree shows six sea snails. Filled circles have a coiled shell and open circles have none. The outgroup, not shown, has a coiled shell.\u003c/div>\u003cfigure class=\"evo-figure\">\u003cdiv class=\"evo-figimg\" data-fig=\"homology-homoplasy-snails\">\u003cimg src=\"figures/homology-homoplasy-snails.svg\" alt=\"A tree of six sea snails. I and J are sisters and both have a coiled shell. In the other clade K and L are sisters, M is their sister and N is the sister of all three. K, L and N have no shell and M has one.\" width=\"640\" height=\"470\" loading=\"lazy\" decoding=\"async\">\u003c/div>\u003cfigcaption>\u003cspan class=\"evo-credit\">LevlPrep original diagram.\u003c/span>\u003c/figcaption>\u003c/figure>\u003cp class=\"evo-small evo-stim-src\">Data made up for practice.\u003c/p>"}}}</script>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/lesson.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script src="../../assets/premium.js" defer></script>
+<script>window.EvoSection = 'learn'; window.EvoBase = '../';</script>
+<script src="../assets/evo-curriculum.js" defer></script>
+<script src="../assets/evo-core.js" defer></script>
+<script src="../assets/evo-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/evo-expr.js" defer></script>
+<script src="../assets/evo-math.js" defer></script>
+<script src="../assets/evo-calc.js" defer></script>
+<script src="../assets/evo-grade.js" defer></script>
+<script src="../assets/evo-questions.js" defer></script>
+<script src="../assets/evo-lesson.js" defer></script>
+<script src="../assets/evo-toc.js" defer></script>
+</body>
+</html>

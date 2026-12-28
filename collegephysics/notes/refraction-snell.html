@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Refraction and Snell's… — College Physics Notes | LevlPrep</title>
+<meta name="description" content="Drop a coin into a mug and step back until the rim just hides it. Now have a friend pour in water.">
+<link rel="canonical" href="https://levlprep.com/collegephysics/notes/refraction-snell.html">
+<meta property="og:title" content="Refraction and Snell's… — College Physics Notes | LevlPrep">
+<meta property="og:description" content="Drop a coin into a mug and step back until the rim just hides it. Now have a friend pour in water.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegephysics/notes/refraction-snell.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegephysics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/cph.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegephysics/notes/refraction-snell.html#reading",
+      "name": "Refraction and Snell's law",
+      "url": "https://levlprep.com/collegephysics/notes/refraction-snell.html",
+      "description": "Drop a coin into a mug and step back until the rim just hides it. Now have a friend pour in water.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "refraction and snell's law explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegephysics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "College Physics",
+          "item": "https://levlprep.com/collegephysics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Mirrors and lenses",
+          "item": "https://levlprep.com/collegephysics/chapters/geometric-optics.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Refraction and Snell's law: notes",
+          "item": "https://levlprep.com/collegephysics/notes/refraction-snell.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="cph" data-topic="refraction-snell" data-unit="geometric-optics">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegephysics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="cph-crumb cph-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">College Physics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/geometric-optics.html">Mirrors and lenses</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Refraction and Snell's law: notes</span></nav>
+<p class="issue">Chapter 22 <i></i> Topic 22.3</p>
+<h1 class="deck bk-title" id="r3Title">Refraction <span>and Snell's law</span></h1>
+<p class="hand cph-nav-ref">draw it, then solve it</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=refraction-snell">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegephysics/notes/refraction-snell.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta cph-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="refraction-snell">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegephysics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegephysics">
+  <button type="button" class="tb-toc-btn" aria-controls="cph-rail" aria-expanded="false">&#9776; Chapter 22 contents</button>
+  <aside class="tb-rail cph-nav-ref bk-rail" id="cph-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/electromagnetic-waves.html"><span class="bk-toc-n">21</span>Electromagnetic waves</a>
+    <a class="bk-toc-chap" href="../chapters/geometric-optics.html"><span class="bk-toc-chap-n">22</span><span><b>Mirrors and lenses</b><small>5 topics</small></span></a>
+    <div class="cph-toc-prog" data-toc-prog="geometric-optics"><div class="tb-progress-row"><span><b>0</b> of 5 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="reflection-plane-mirrors"><a href="reflection-plane-mirrors.html"><span class="bk-toc-n">22.1</span>Reflection and plane mirrors</a></li><li data-toc-t="curved-mirrors"><a href="curved-mirrors.html"><span class="bk-toc-n">22.2</span>Curved mirrors</a></li><li class="current" data-toc-t="refraction-snell"><a href="#main" aria-current="page"><span class="bk-toc-n">22.3</span>Refraction and Snell's law</a><div class="bk-toc-onpage"><p>On this page</p><a href="#light-has-a-speed-in-each">Light has a speed in each material</a><a href="#why-a-change-of-speed-bends">Why a change of speed bends the ray</a><a href="#snell-s-law">Snell's law</a><a href="#several-layers">Several layers</a><a href="#things-under-water-look-too-shallow">Things under water look too shallow</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="total-internal-reflection"><a href="total-internal-reflection.html"><span class="bk-toc-n">22.4</span>Total internal reflection and dispersion</a></li><li data-toc-t="thin-lenses"><a href="thin-lenses.html"><span class="bk-toc-n">22.5</span>Thin lenses</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/optical-instruments.html"><span class="bk-toc-n">23</span>The eye and optical instruments</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="cph-prose bk-prose">
+<p>Drop a coin into a mug and step back until the rim just hides it. Now have a friend pour in water. The coin comes into view, although neither the coin nor your eye has moved. Light from the coin now reaches you around a corner. This bending at a surface is <b><span class="gl" tabindex="0" data-c="refraction-light">refraction</span></b>.</p>
+
+<h2 id="light-has-a-speed-in-each">Light has a speed in each material</h2>
+<p>In vacuum light travels at <math class="cph-m"><semantics><mrow><mi>c</mi><mo>=</mo><mn>3.00</mn><mo>×</mo><msup><mn>10</mn><mn>8</mn></msup><mspace width="0.25em"></mspace><mtext>m/s</mtext></mrow><annotation encoding="application/x-tex">c = 3.00 \times 10^8\ \text{m/s}</annotation></semantics></math>. In water and glass it is slower. The <b><span class="gl" tabindex="0" data-c="index-of-refraction">index of refraction</span></b> says by what factor:</p>
+<p><math class="cph-m" display="block"><semantics><mrow><mi>n</mi><mo>=</mo><mfrac><mi>c</mi><mi>v</mi></mfrac></mrow><annotation encoding="application/x-tex">n = \frac{c}{v}</annotation></semantics></math></p>
+<p>It has no unit, and it is never below 1 for ordinary materials.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Material</th><th>Index <i>n</i></th></tr></thead>
+<tbody>
+<tr><th>vacuum</th><td>1 exactly</td></tr>
+<tr><th>air</th><td>1.0003, so we use 1.00</td></tr>
+<tr><th>water</th><td>1.333</td></tr>
+<tr><th>ethanol</th><td>1.361</td></tr>
+<tr><th>glycerol</th><td>1.473</td></tr>
+<tr><th>crown glass (windows, lenses)</th><td>about 1.52</td></tr>
+<tr><th>diamond</th><td>2.417</td></tr>
+</tbody>
+</table></div>
+<p>When light enters water, its <a class="gl" href="../notes/simple-harmonic-motion.html" data-c="frequency">frequency</a> stays the same: every crest that arrives also goes on. Since <math class="cph-m"><semantics><mrow><mi>v</mi><mo>=</mo><mi>f</mi><mi>λ</mi></mrow><annotation encoding="application/x-tex">v = f\lambda</annotation></semantics></math>, a lower speed means a shorter <a class="gl" href="../notes/wave-properties.html" data-c="wavelength">wavelength</a>, <math class="cph-m"><semantics><mrow><msub><mi>λ</mi><mi>n</mi></msub><mo>=</mo><mfrac><mi>λ</mi><mi>n</mi></mfrac></mrow><annotation encoding="application/x-tex">\lambda_n = \frac{\lambda}{n}</annotation></semantics></math>.</p>
+
+<h2 id="why-a-change-of-speed-bends">Why a change of speed bends the ray</h2>
+<p>Think of a row of people who walk arm in arm from a parking lot onto a muddy field, at a slant. Those who reach the mud first slow down first. The row swings around, and its direction of travel turns toward the normal of the edge. A light wave does the same. If the row arrives head on, everyone slows at the same moment, and nothing turns.</p>
+
+<h2 id="snell-s-law">Snell's law</h2>
+<p>Measure both angles from the normal. <math class="cph-m"><semantics><mrow><msub><mi>θ</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">\theta_1</annotation></semantics></math> is the <a class="gl" href="../notes/reflection-plane-mirrors.html" data-c="angle-of-incidence">angle of incidence</a>, and the angle inside the second material, <math class="cph-m"><semantics><mrow><msub><mi>θ</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\theta_2</annotation></semantics></math>, is the <b><span class="gl" tabindex="0" data-c="angle-of-refraction">angle of refraction</span></b>. <b><span class="gl" tabindex="0" data-c="snells-law">Snell's law</span></b> connects them:</p>
+<p><math class="cph-m" display="block"><semantics><mrow><msub><mi>n</mi><mn>1</mn></msub><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><msub><mi>θ</mi><mn>1</mn></msub><mo>=</mo><msub><mi>n</mi><mn>2</mn></msub><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><msub><mi>θ</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">n_1\sin\theta_1 = n_2\sin\theta_2</annotation></semantics></math></p>
+<figure id="fig-two"  class="cph-figure"><div class="cph-figimg" data-fig="refraction-snell-water-diamond"><img src="../figures/refraction-snell-water-diamond.svg" alt="A ray in air strikes a flat surface at 50 degrees from the normal. In water, with index 1.333, it goes on at 35.1 degrees from the normal. In diamond, with index 2.417, it goes on at 18.5 degrees. The larger the index, the more the ray bends toward the normal." width="640" height="464" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> One ray, two materials. Both angles come from Snell's law. <span class="cph-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>Before you calculate, decide which way the ray must bend. The larger index goes with the smaller angle.</p>
+<div class="worked">
+<p><b>Worked problem: light into an eye drop.</b> A ray in air strikes a flat film of eye gel, <math class="cph-m"><semantics><mrow><mi>n</mi><mo>=</mo><mn>1.34</mn></mrow><annotation encoding="application/x-tex">n = 1.34</annotation></semantics></math>, at 40.0° to the <i>surface</i>. What is its direction inside, and how fast does the light travel there?</p>
+<p><b>1. Angle from the normal.</b> <math class="cph-m"><semantics><mrow><msub><mi>θ</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">\theta_1</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>90.0</mn><mo>°</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>40.0</mn><mo>°</mo></mrow><annotation encoding="application/x-tex">= 90.0° - 40.0°</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>50.0</mn><mo>°</mo></mrow><annotation encoding="application/x-tex">= 50.0°</annotation></semantics></math>.</p>
+<p><b>2. Snell's law.</b> <math class="cph-m"><semantics><mrow><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><msub><mi>θ</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\sin\theta_2</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mn>1.00</mn><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mn>50.0</mn><mo>°</mo></mrow><mn>1.34</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{1.00\sin 50.0°}{1.34}</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>0.572</mn></mrow><annotation encoding="application/x-tex">= 0.572</annotation></semantics></math>.</p>
+<p><b>3. Angle.</b> <math class="cph-m"><semantics><mrow><msub><mi>θ</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\theta_2</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><msup><mi>sin</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn></mrow></msup><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mo stretchy="false">(</mo><mn>0.572</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= \sin^{-1}(0.572)</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>34.9</mn><mo>°</mo></mrow><annotation encoding="application/x-tex">= 34.9°</annotation></semantics></math> from the normal. It is smaller than 50°, as it should be in a slower material.</p>
+<p><b>4. Speed.</b> <math class="cph-m"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mi>c</mi><mi>n</mi></mfrac></mrow><annotation encoding="application/x-tex">= \frac{c}{n}</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mn>3.00</mn><mo>×</mo><msup><mn>10</mn><mn>8</mn></msup><mspace width="0.25em"></mspace><mtext>m/s</mtext></mrow><mn>1.34</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{3.00 \times 10^8\ \text{m/s}}{1.34}</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>2.24</mn><mo>×</mo><msup><mn>10</mn><mn>8</mn></msup><mspace width="0.25em"></mspace><mtext>m/s</mtext></mrow><annotation encoding="application/x-tex">= 2.24 \times 10^8\ \text{m/s}</annotation></semantics></math>.</p>
+</div>
+
+<h2 id="several-layers">Several layers</h2>
+<p>If the layers are flat and parallel, go through them one by one. The product <math class="cph-m"><semantics><mrow><mi>n</mi><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">n\sin\theta</annotation></semantics></math> is the same in each. So a ray that passes through a window comes out in the direction in which it went in, just shifted a little to the side. The glass does not change the angle at the end.</p>
+
+<p>If the index changes little by little, the ray bends in a smooth curve. On a hot day the air just above a road is warmer and thinner than the air higher up, and its index is slightly smaller. Light from the sky that comes down at a grazing angle curves up again before it touches the ground. Your eye traces it straight back to the road and sees a patch of sky there. It looks like a puddle. That is a mirage, and you can photograph it, because real light enters the camera.</p>
+
+<h2 id="things-under-water-look-too-shallow">Things under water look too shallow</h2>
+<p>Light from a fish bends away from the normal as it leaves the water. Your eye follows it straight back, to a point above the fish.</p>
+<figure id="fig-depth"  class="cph-figure"><div class="cph-figimg" data-fig="refraction-snell-apparent-depth"><img src="../figures/refraction-snell-apparent-depth.svg" alt="Two rays leave a fish at the bottom of a pond. At the surface each bends away from the normal and goes on to an eye above the water. Traced straight back with dashed lines, the two rays meet at a point well above the real fish. That is where the fish seems to be." width="640" height="480" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> Two rays, calculated with Snell's law. The eye sees the fish where the dashed lines meet. <span class="cph-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>From straight above, the angles are small, and sines and tangents are nearly equal. Then Snell's law gives a simple result for the <b><span class="gl" tabindex="0" data-c="apparent-depth">apparent depth</span></b> <math class="cph-m"><semantics><mrow><mrow><mi>d</mi><mo lspace="0" rspace="0">′</mo></mrow></mrow><annotation encoding="application/x-tex">d'</annotation></semantics></math> of something at a depth <math class="cph-m"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math>, seen from air:</p>
+<p><math class="cph-m" display="block"><semantics><mrow><mrow><mi>d</mi><mo lspace="0" rspace="0">′</mo></mrow><mo>=</mo><mfrac><mi>d</mi><mi>n</mi></mfrac></mrow><annotation encoding="application/x-tex">d' = \frac{d}{n}</annotation></semantics></math></p>
+<p>A pool 2.0 m deep looks 1.5 m deep. Seen at a slant it looks shallower still. That is why a pool can look safe to stand in when it is not.</p>
+<div class="worked">
+<p><b>Worked problem: the thickness of a cover glass.</b> A microscope is focused on a scratch on top of a slide. A cover glass is laid over the scratch, and the microscope must be raised by 0.058 mm to bring the scratch back into focus. The glass has <math class="cph-m"><semantics><mrow><mi>n</mi><mo>=</mo><mn>1.52</mn></mrow><annotation encoding="application/x-tex">n = 1.52</annotation></semantics></math>. How thick is it?</p>
+<p><b>1. What happened.</b> Seen through a glass of thickness <math class="cph-m"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math>, the scratch seems to lie at a depth <math class="cph-m"><semantics><mrow><mfrac><mi>t</mi><mi>n</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{t}{n}</annotation></semantics></math> under its top. So it seems to have moved up by <math class="cph-m"><semantics><mrow><mi>t</mi><mo>−</mo><mfrac><mi>t</mi><mi>n</mi></mfrac></mrow><annotation encoding="application/x-tex">t - \frac{t}{n}</annotation></semantics></math>.</p>
+<p><b>2. Solve.</b> <math class="cph-m"><semantics><mrow><mi>t</mi><mrow><mo fence="true" stretchy="true">(</mo><mrow><mn>1</mn><mo>−</mo><mfrac><mn>1</mn><mn>1.52</mn></mfrac></mrow><mo fence="true" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">t\left(1 - \frac{1}{1.52}\right)</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>0.342</mn><mspace width="0.1667em"></mspace><mi>t</mi></mrow><annotation encoding="application/x-tex">= 0.342\,t</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>0.058</mn><mspace width="0.25em"></mspace><mtext>mm</mtext></mrow><annotation encoding="application/x-tex">= 0.058\ \text{mm}</annotation></semantics></math>, so <math class="cph-m"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0.17</mn><mspace width="0.25em"></mspace><mtext>mm</mtext></mrow><annotation encoding="application/x-tex">t = 0.17\ \text{mm}</annotation></semantics></math>.</p>
+<p><b>3. Check.</b> Common cover glasses are 0.17 mm thick.</p>
+</div>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Dividing angles instead of sines.</b> <math class="cph-m"><semantics><mrow><mfrac><mrow><mn>50</mn><mo>°</mo></mrow><mn>1.333</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{50°}{1.333}</annotation></semantics></math> is not the answer.</li>
+<li><b>Using the angle from the surface.</b> Subtract it from 90° first.</li>
+<li><b>Swapping the indices.</b> Each <math class="cph-m"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math> stays with the angle in its own material.</li>
+<li><b>Changing the frequency.</b> It is the speed and the wavelength that change. Green light stays green for a diver.</li>
+</ul>
+
+    </article>
+    <p class="cph-report-page cph-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegephysics" data-report-question="notes:refraction-snell">Report a problem</button></p>
+    <nav class="tb-chapter-nav cph-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="curved-mirrors.html"><span>&larr; Previous topic</span><b>Curved mirrors</b></a><a class="tb-chapter-link next" href="total-internal-reflection.html"><span>Next topic &rarr;</span><b>Total internal reflection and dispersion</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/refraction-snell.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="cph-foot xshell">
+  <p class="cph-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="cph-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegephysics" data-report-question="notes:refraction-snell">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CphSection = 'learn'; window.CphBase = '../';</script>
+<script src="../assets/cph-curriculum.js" defer></script>
+<script src="../assets/cph-core.js" defer></script>
+<script src="../assets/cph-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/cph-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

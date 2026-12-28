@@ -722,6 +722,42 @@ results.push(await anpFlow('/anatomy-physiology/exams.html (flow)', async (page,
     if (!bank.includes('index.json')) problems.push(`the bank index was not loaded first: ${bank.join(', ')}`);
   }));
 }
+/* General Chemistry Practice (live since 2026-12-28): a topic's set loads the bank index, then that chapter's file, and
+   explanations only after an answer. */
+{
+  results.push(await anpFlow('/generalchemistry/practice.html (flow)', async (page, bank, problems) => {
+    await page.goto(ORIGIN + '/generalchemistry/practice.html?topic=dimensional-analysis', { waitUntil: 'load', timeout: 30000 });
+    await page.waitForSelector('#ppGo[href*="topic="]', { timeout: 15000 }); // a selector, because a polled function needs eval, which the page's security policy refuses
+    await page.click('#ppGo');
+    await page.waitForSelector('.gch-pr-stage .gch-q', { timeout: 15000 });
+    if (bank.some((f) => f.endsWith('-why.json'))) problems.push(`explanations fetched before an answer: ${bank.join(', ')}`);
+    if (!bank.includes('index.json')) problems.push(`the bank index was not loaded first: ${bank.join(', ')}`);
+  }));
+}
+/* College Physics Practice (live since 2026-12-28): a topic's set loads the bank index, then that chapter's file, and
+   explanations only after an answer. */
+{
+  results.push(await anpFlow('/collegephysics/practice.html (flow)', async (page, bank, problems) => {
+    await page.goto(ORIGIN + '/collegephysics/practice.html?topic=inclined-planes', { waitUntil: 'load', timeout: 30000 });
+    await page.waitForSelector('#ppGo[href*="topic="]', { timeout: 15000 }); // a selector, because a polled function needs eval, which the page's security policy refuses
+    await page.click('#ppGo');
+    await page.waitForSelector('.cph-pr-stage .cph-q', { timeout: 15000 });
+    if (bank.some((f) => f.endsWith('-why.json'))) problems.push(`explanations fetched before an answer: ${bank.join(', ')}`);
+    if (!bank.includes('index.json')) problems.push(`the bank index was not loaded first: ${bank.join(', ')}`);
+  }));
+}
+/* Evolution Practice (live since 2026-12-28): a topic's set loads the bank index, then that chapter's file, and
+   explanations only after an answer. */
+{
+  results.push(await anpFlow('/evolution/practice.html (flow)', async (page, bank, problems) => {
+    await page.goto(ORIGIN + '/evolution/practice.html?topic=hardy-weinberg-principle', { waitUntil: 'load', timeout: 30000 });
+    await page.waitForSelector('#ppGo[href*="topic="]', { timeout: 15000 }); // a selector, because a polled function needs eval, which the page's security policy refuses
+    await page.click('#ppGo');
+    await page.waitForSelector('.evo-pr-stage .evo-q', { timeout: 15000 });
+    if (bank.some((f) => f.endsWith('-why.json'))) problems.push(`explanations fetched before an answer: ${bank.join(', ')}`);
+    if (!bank.includes('index.json')) problems.push(`the bank index was not loaded first: ${bank.join(', ')}`);
+  }));
+}
 /* AP® Human Geography Practice (live since its launch, docs/aphug-spec.md decision 11): the first published
    topic's set loads the bank index, then that unit's file, and explanations only after an answer. A model item
    (pieces placed into slots) is answered by placing the first piece left into each slot in turn. */

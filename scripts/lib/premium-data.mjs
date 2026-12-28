@@ -230,7 +230,7 @@ export function counts() {
   const genNotes = join(ROOT, 'genetics', 'assets', 'notes-index.json');
   // The three college biology courses (docs/college-bio-courses.md).
   const college = {};
-  for (const k of ['biochemistry', 'microbiology', 'cellbiology']) {
+  for (const k of ['biochemistry', 'microbiology', 'cellbiology', 'generalchemistry', 'collegephysics', 'evolution']) {
     const dir = join(ROOT, k, 'assets', 'bank');
     college[k] = !existsSync(dir) ? 0 : readdirSync(dir).filter((f) => f.endsWith('.json') && !f.endsWith('-why.json') && f !== 'index.json')
       .reduce((n, f) => n + (read(join(k, 'assets', 'bank', f)).items || []).length, 0);

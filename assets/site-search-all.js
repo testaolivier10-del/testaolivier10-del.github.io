@@ -43,9 +43,9 @@
     { key: 'biochemistry', searchLabel: 'Biochemistry', name: 'Biochemistry', dir: 'biochemistry', aliases: ['biochem', 'bch'], status: 'live' },
     { key: 'microbiology', searchLabel: 'Microbiology', name: 'Microbiology', dir: 'microbiology', aliases: ['microbio', 'mbi'], status: 'live' },
     { key: 'cellbiology', searchLabel: 'Cell and Molecular Biology', name: 'Cell and Molecular Biology', dir: 'cellbiology', aliases: ['cell-biology', 'molecular-biology', 'cellbio', 'cel'], status: 'live' },
-    { key: 'generalchemistry', searchLabel: 'General Chemistry', name: 'General Chemistry', dir: 'generalchemistry', aliases: ['genchem', 'gen-chem', 'gch'], status: 'hidden' },
-    { key: 'collegephysics', searchLabel: 'College Physics', name: 'College Physics', dir: 'collegephysics', aliases: ['college-physics', 'physics2', 'cph'], status: 'hidden' },
-    { key: 'evolution', searchLabel: 'Evolution', name: 'Evolution', dir: 'evolution', aliases: ['evolutionary-biology', 'evo'], status: 'hidden' },
+    { key: 'generalchemistry', searchLabel: 'General Chemistry', name: 'General Chemistry', dir: 'generalchemistry', aliases: ['genchem', 'gen-chem', 'gch'], status: 'live' },
+    { key: 'collegephysics', searchLabel: 'College Physics', name: 'College Physics', dir: 'collegephysics', aliases: ['college-physics', 'physics2', 'cph'], status: 'live' },
+    { key: 'evolution', searchLabel: 'Evolution', name: 'Evolution', dir: 'evolution', aliases: ['evolutionary-biology', 'evo'], status: 'live' },
   ];
   // courses:end
   var COURSES = COURSE_LIST.filter(function (c) { return c.status !== 'hidden'; }).map(function (c) {

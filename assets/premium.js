@@ -846,6 +846,126 @@
         ['Your progress, XP, streak and weak topics', 'yes', 'yes'],
       ],
     },
+    generalchemistry: {
+      name: 'General Chemistry',
+      // Live since 2026-12-28, everything open until its Polar products exist. To sell it: create them, add their ids to
+      // LIVE_PRODUCTS in worker/src/premium.js, then delete this line (docs/college-science-courses.md).
+      onSale: false,
+      dailyFree: 15,
+      // Keep in step with FREE_CHAPTERS in scripts/lib/generalchemistry-build.mjs
+      // (scripts/test/college-launch.test.mjs compares them).
+      freeChapters: ['matter-measurement', 'atoms-molecules-ions'],
+      passes: [
+        { id: 'generalchemistry-semester', label: 'Semester (5 months)', price: 29 },
+        { id: 'generalchemistry-year', label: 'Full year', price: 49 },
+      ],
+      free: [
+        'The notes page for every topic, the glossary and the flashcards',
+        'The first two chapters, fully interactive',
+        '15 practice or review questions a day from any chapter',
+        'One full exam, and one of the interactive tools',
+        'Your progress, XP, streak and weak topics',
+      ],
+      premium: [
+        'Every interactive lesson',
+        'Unlimited practice and review from the whole question bank',
+        'Unlimited exams and every written problem',
+        'Every interactive tool',
+        'Detailed dashboard analytics',
+      ],
+      // The comparison table on premium.html and in the dialog: [what, Free, Premium],
+      // each cell 'yes', 'no' or a short limit. Keep it true to `free` and `premium` above.
+      rows: [
+        ['Notes, glossary and flashcards', 'yes', 'yes'],
+        ['Interactive lessons', 'First two chapters', 'Every chapter'],
+        ['Practice and review questions', '15 a day', 'Unlimited'],
+        ['Full exams', 'One', 'Unlimited'],
+        ['Written problems', 'no', 'yes'],
+        ['Interactive tools', 'One', 'Every tool'],
+        ['Detailed dashboard analytics', 'no', 'yes'],
+        ['Your progress, XP, streak and weak topics', 'yes', 'yes'],
+      ],
+    },
+    collegephysics: {
+      name: 'College Physics',
+      // Live since 2026-12-28, everything open until its Polar products exist. To sell it: create them, add their ids to
+      // LIVE_PRODUCTS in worker/src/premium.js, then delete this line (docs/college-science-courses.md).
+      onSale: false,
+      dailyFree: 15,
+      // Keep in step with FREE_CHAPTERS in scripts/lib/collegephysics-build.mjs
+      // (scripts/test/college-launch.test.mjs compares them).
+      freeChapters: ['measurement-vectors', 'motion-one-dimension'],
+      passes: [
+        { id: 'collegephysics-semester', label: 'Semester (5 months)', price: 29 },
+        { id: 'collegephysics-year', label: 'Full year', price: 49 },
+      ],
+      free: [
+        'The notes page for every topic, the glossary and the flashcards',
+        'The first two chapters, fully interactive',
+        '15 practice or review questions a day from any chapter',
+        'One full exam, and one of the interactive tools',
+        'Your progress, XP, streak and weak topics',
+      ],
+      premium: [
+        'Every interactive lesson',
+        'Unlimited practice and review from the whole question bank',
+        'Unlimited exams and every written problem',
+        'Every interactive tool',
+        'Detailed dashboard analytics',
+      ],
+      // The comparison table on premium.html and in the dialog: [what, Free, Premium],
+      // each cell 'yes', 'no' or a short limit. Keep it true to `free` and `premium` above.
+      rows: [
+        ['Notes, glossary and flashcards', 'yes', 'yes'],
+        ['Interactive lessons', 'First two chapters', 'Every chapter'],
+        ['Practice and review questions', '15 a day', 'Unlimited'],
+        ['Full exams', 'One', 'Unlimited'],
+        ['Written problems', 'no', 'yes'],
+        ['Interactive tools', 'One', 'Every tool'],
+        ['Detailed dashboard analytics', 'no', 'yes'],
+        ['Your progress, XP, streak and weak topics', 'yes', 'yes'],
+      ],
+    },
+    evolution: {
+      name: 'Evolution',
+      // Live since 2026-12-28, everything open until its Polar products exist. To sell it: create them, add their ids to
+      // LIVE_PRODUCTS in worker/src/premium.js, then delete this line (docs/college-science-courses.md).
+      onSale: false,
+      dailyFree: 15,
+      // Keep in step with FREE_CHAPTERS in scripts/lib/evolution-build.mjs
+      // (scripts/test/college-launch.test.mjs compares them).
+      freeChapters: ['evidence-evolution', 'natural-selection'],
+      passes: [
+        { id: 'evolution-semester', label: 'Semester (5 months)', price: 29 },
+        { id: 'evolution-year', label: 'Full year', price: 49 },
+      ],
+      free: [
+        'The notes page for every topic, the glossary and the flashcards',
+        'The first two chapters, fully interactive',
+        '15 practice or review questions a day from any chapter',
+        'One full exam, and one of the interactive tools',
+        'Your progress, XP, streak and weak topics',
+      ],
+      premium: [
+        'Every interactive lesson',
+        'Unlimited practice and review from the whole question bank',
+        'Unlimited exams and every written problem',
+        'Every interactive tool',
+        'Detailed dashboard analytics',
+      ],
+      // The comparison table on premium.html and in the dialog: [what, Free, Premium],
+      // each cell 'yes', 'no' or a short limit. Keep it true to `free` and `premium` above.
+      rows: [
+        ['Notes, glossary and flashcards', 'yes', 'yes'],
+        ['Interactive lessons', 'First two chapters', 'Every chapter'],
+        ['Practice and review questions', '15 a day', 'Unlimited'],
+        ['Full exams', 'One', 'Unlimited'],
+        ['Written problems', 'no', 'yes'],
+        ['Interactive tools', 'One', 'Every tool'],
+        ['Detailed dashboard analytics', 'no', 'yes'],
+        ['Your progress, XP, streak and weak topics', 'yes', 'yes'],
+      ],
+    },
   };
 
   // Which course a page belongs to, for returnCourse().

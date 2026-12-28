@@ -1050,6 +1050,13 @@ const PASSES = {
   'microbiology-year': { course: 'microbiology', days: 365 },
   'cellbiology-semester': { course: 'cellbiology', days: 150 },
   'cellbiology-year': { course: 'cellbiology', days: 365 },
+  // General Chemistry, College Physics, Evolution, the same way (docs/college-science-courses.md).
+  'generalchemistry-semester': { course: 'generalchemistry', days: 150 },
+  'generalchemistry-year': { course: 'generalchemistry', days: 365 },
+  'collegephysics-semester': { course: 'collegephysics', days: 150 },
+  'collegephysics-year': { course: 'collegephysics', days: 365 },
+  'evolution-semester': { course: 'evolution', days: 150 },
+  'evolution-year': { course: 'evolution', days: 365 },
 };
 
 const isPass = (id) => typeof id === 'string' && Object.prototype.hasOwnProperty.call(PASSES, id);
@@ -1815,7 +1822,7 @@ async function premiumWebhook(request, env, now = Date.now()) {
 /* For the email. Must match COURSES[].name in assets/premium.js (scripts/test
    checks it). */
 // Each paid course in assets/courses.js, by its productName (scripts/check-courses.mjs).
-const COURSE_NAMES = { nremt: 'NREMT-EMT Prep', ochem: 'Organic Chemistry', anp: 'Anatomy & Physiology', apbio: 'AP® Biology', apchem: 'AP® Chemistry', apphys: 'AP® Physics 1', apcalc: 'AP® Calculus AB', apcalcbc: 'AP® Calculus BC', apstat: 'AP® Statistics', apenv: 'AP® Environmental Science', appsych: 'AP® Psychology', apprecalc: 'AP® Precalculus', apmacro: 'AP® Macroeconomics', apmicro: 'AP® Microeconomics', aphug: 'AP® Human Geography', genetics: 'Genetics', biochemistry: 'Biochemistry', microbiology: 'Microbiology', cellbiology: 'Cell and Molecular Biology' };
+const COURSE_NAMES = { nremt: 'NREMT-EMT Prep', ochem: 'Organic Chemistry', anp: 'Anatomy & Physiology', apbio: 'AP® Biology', apchem: 'AP® Chemistry', apphys: 'AP® Physics 1', apcalc: 'AP® Calculus AB', apcalcbc: 'AP® Calculus BC', apstat: 'AP® Statistics', apenv: 'AP® Environmental Science', appsych: 'AP® Psychology', apprecalc: 'AP® Precalculus', apmacro: 'AP® Macroeconomics', apmicro: 'AP® Microeconomics', aphug: 'AP® Human Geography', genetics: 'Genetics', biochemistry: 'Biochemistry', microbiology: 'Microbiology', cellbiology: 'Cell and Molecular Biology', generalchemistry: 'General Chemistry', collegephysics: 'College Physics', evolution: 'Evolution' };
 
 const ENDING_NOTICE_DAYS = 3;
 

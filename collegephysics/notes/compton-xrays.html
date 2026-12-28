@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>X-rays… photon momentum — College Physics Notes | LevlPrep</title>
+<meta name="description" content="An X-ray tube is a simple device. A hot wire gives off electrons. A high voltage, perhaps 70 kV, pulls them across a vacuum into a block of metal.">
+<link rel="canonical" href="https://levlprep.com/collegephysics/notes/compton-xrays.html">
+<meta property="og:title" content="X-rays… photon momentum — College Physics Notes | LevlPrep">
+<meta property="og:description" content="An X-ray tube is a simple device. A hot wire gives off electrons. A high voltage, perhaps 70 kV, pulls them across a vacuum into a block of metal.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegephysics/notes/compton-xrays.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegephysics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/cph.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegephysics/notes/compton-xrays.html#reading",
+      "name": "X-rays and photon momentum",
+      "url": "https://levlprep.com/collegephysics/notes/compton-xrays.html",
+      "description": "An X-ray tube is a simple device. A hot wire gives off electrons. A high voltage, perhaps 70 kV, pulls them across a vacuum into a block of metal.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "x-rays and photon momentum explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegephysics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "College Physics",
+          "item": "https://levlprep.com/collegephysics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Relativity and quantum physics",
+          "item": "https://levlprep.com/collegephysics/chapters/relativity-quantum.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "X-rays and photon momentum: notes",
+          "item": "https://levlprep.com/collegephysics/notes/compton-xrays.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="cph" data-topic="compton-xrays" data-unit="relativity-quantum">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegephysics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="cph-crumb cph-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">College Physics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/relativity-quantum.html">Relativity and quantum physics</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">X-rays and photon momentum: notes</span></nav>
+<p class="issue">Chapter 25 <i></i> Topic 25.4</p>
+<h1 class="deck bk-title" id="r3Title">X-rays <span>and photon momentum</span></h1>
+<p class="hand cph-nav-ref">draw it, then solve it</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=compton-xrays">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegephysics/notes/compton-xrays.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta cph-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="compton-xrays">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegephysics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegephysics">
+  <button type="button" class="tb-toc-btn" aria-controls="cph-rail" aria-expanded="false">&#9776; Chapter 25 contents</button>
+  <aside class="tb-rail cph-nav-ref bk-rail" id="cph-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/wave-optics.html"><span class="bk-toc-n">24</span>Wave optics</a>
+    <a class="bk-toc-chap" href="../chapters/relativity-quantum.html"><span class="bk-toc-chap-n">25</span><span><b>Relativity and quantum physics</b><small>5 topics</small></span></a>
+    <div class="cph-toc-prog" data-toc-prog="relativity-quantum"><div class="tb-progress-row"><span><b>0</b> of 5 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="special-relativity"><a href="special-relativity.html"><span class="bk-toc-n">25.1</span>Time, length and the speed of light</a></li><li data-toc-t="relativistic-energy"><a href="relativistic-energy.html"><span class="bk-toc-n">25.2</span>Mass and energy</a></li><li data-toc-t="photons-photoelectric"><a href="photons-photoelectric.html"><span class="bk-toc-n">25.3</span>Photons and the photoelectric effect</a></li><li class="current" data-toc-t="compton-xrays"><a href="#main" aria-current="page"><span class="bk-toc-n">25.4</span>X-rays and photon momentum</a><div class="bk-toc-onpage"><p>On this page</p><a href="#two-kinds-of-x-rays-from">Two kinds of X-rays from one tube</a><a href="#light-can-push">Light can push</a><a href="#photons-bounce-like-balls">Photons bounce like balls</a><a href="#what-an-x-ray-picture-shows">What an X-ray picture shows</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="matter-waves"><a href="matter-waves.html"><span class="bk-toc-n">25.5</span>Matter waves and uncertainty</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/atomic-nuclear.html"><span class="bk-toc-n">26</span>Atoms and nuclei</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="cph-prose bk-prose">
+<p>An X-ray tube is a simple device. A hot wire gives off electrons. A high <a class="gl" href="../notes/electric-potential-voltage.html" data-c="potential-difference">voltage</a>, perhaps 70 kV, pulls them across a vacuum into a block of metal. The electrons stop within a fraction of a millimeter. About 99% of their energy becomes heat. The rest comes out as X-rays.</p>
+
+<h2 id="two-kinds-of-x-rays-from">Two kinds of X-rays from one tube</h2>
+<figure id="fig-spectrum"  class="cph-figure"><div class="cph-figimg" data-fig="compton-xrays-spectrum"><img src="../figures/compton-xrays-spectrum.svg" alt="A model spectrum: the number of X-ray photons against their energy. A smooth hump of bremsstrahlung rises from low energy, falls slowly and ends exactly at 35 kiloelectronvolts. Two narrow lines stand on it, at 17.5 and 19.6 kiloelectronvolts, the characteristic X-rays of molybdenum." width="640" height="480" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> A model of the spectrum from a tube with a molybdenum target, as used for some breast X-rays. <span class="cph-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p><b>The smooth part.</b> An electron that passes close to a nucleus is bent and slowed, and it gives off a <a class="gl" href="../notes/photons-photoelectric.html" data-c="photon">photon</a>. This is <b><span class="gl" tabindex="0" data-c="bremsstrahlung">bremsstrahlung</span></b>, “braking radiation”. The photon can take any share of the electron’s energy, up to all of it. The electron has the energy <i><a class="gl" href="../notes/electric-potential-voltage.html" data-c="electronvolt">eV</a></i>, so the shortest <a class="gl" href="../notes/wave-properties.html" data-c="wavelength">wavelength</a> is</p>
+<p><math class="cph-m" display="block"><semantics><mrow><msub><mi>λ</mi><mtext>min</mtext></msub><mo>=</mo><mfrac><mrow><mi>h</mi><mi>c</mi></mrow><mrow><mi>e</mi><mi>V</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\lambda_{\text{min}} = \frac{hc}{eV}</annotation></semantics></math></p>
+<p><b>The sharp lines.</b> Some electrons knock an innermost electron out of an atom of the metal. An electron from farther out drops into the gap, and the atom gives off the difference in energy as one photon. These differences are fixed for each element. So the <b><span class="gl" tabindex="0" data-c="characteristic-x-ray">characteristic X-rays</span></b> are like a fingerprint: 17.5 keV means molybdenum. A lab can learn from them which elements a paint or a coin contains.</p>
+<div class="worked">
+<p><b>Worked problem: the setting for a knee.</b> A tube with a tungsten target runs at 62 kV. (a) What is the shortest wavelength? (b) Do the lines of tungsten appear? An innermost electron of tungsten takes 69.5 keV to remove.</p>
+<p><b>(a)</b> Each electron has 62 keV. <math class="cph-m"><semantics><mrow><msub><mi>λ</mi><mtext>min</mtext></msub></mrow><annotation encoding="application/x-tex">\lambda_{\text{min}}</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mn>1240</mn><mspace width="0.25em"></mspace><mtext>eV·nm</mtext></mrow><mrow><mn>62</mn><mo>,</mo><mn>000</mn><mspace width="0.25em"></mspace><mtext>eV</mtext></mrow></mfrac></mrow><annotation encoding="application/x-tex">= \frac{1240\ \text{eV·nm}}{62{,}000\ \text{eV}}</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>0.020</mn><mspace width="0.25em"></mspace><mtext>nm</mtext></mrow><annotation encoding="application/x-tex">= 0.020\ \text{nm}</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>20</mn><mspace width="0.25em"></mspace><mtext>pm</mtext></mrow><annotation encoding="application/x-tex">= 20\ \text{pm}</annotation></semantics></math>.</p>
+<p><b>(b)</b> No. 62 keV is less than 69.5 keV, so no innermost electron is knocked out. The X-rays that reach the knee are bremsstrahlung.</p>
+</div>
+
+<h2 id="light-can-push">Light can push</h2>
+<p>For anything without mass, relativity gives <math class="cph-m"><semantics><mrow><mi>E</mi><mo>=</mo><mi>p</mi><mi>c</mi></mrow><annotation encoding="application/x-tex">E = pc</annotation></semantics></math>. So the <b><span class="gl" tabindex="0" data-c="photon-momentum">photon momentum</span></b> is</p>
+<p><math class="cph-m" display="block"><semantics><mrow><mi>p</mi><mo>=</mo><mfrac><mi>E</mi><mi>c</mi></mfrac><mo>=</mo><mfrac><mi>h</mi><mi>λ</mi></mfrac></mrow><annotation encoding="application/x-tex">p = \frac{E}{c} = \frac{h}{\lambda}</annotation></semantics></math></p>
+<p>It is tiny for visible light. Sunlight on your open hand pushes with less than a ten millionth of a <a class="gl" href="../notes/force-inertia.html" data-c="newton-unit">newton</a>. Still, it helps push the dust of a comet into a tail, and spacecraft have sailed on it.</p>
+
+<h2 id="photons-bounce-like-balls">Photons bounce like balls</h2>
+<p>In 1923 Arthur Compton scattered X-rays from graphite. Some came out with a <i>longer</i> wavelength than they went in with. A wave that shakes an electron should come out with the same <a class="gl" href="../notes/simple-harmonic-motion.html" data-c="frequency">frequency</a>. Compton treated it as a collision between one photon and one electron, with energy and <a class="gl" href="../notes/momentum-impulse.html" data-c="momentum">momentum</a> conserved. This is <b><span class="gl" tabindex="0" data-c="compton-scattering">Compton scattering</span></b>.</p>
+<figure id="fig-scatter"  class="cph-figure"><div class="cph-figimg" data-fig="compton-xrays-scatter"><img src="../figures/compton-xrays-scatter.svg" alt="A photon of 100 kiloelectronvolts comes in from the left and hits an electron. A photon of 84 kiloelectronvolts and longer wavelength leaves at a right angle, upward. The electron moves off downward and to the right, 40 degrees below the first direction, with 16 kiloelectronvolts. The arrows show momentum to scale." width="640" height="480" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> The upward momentum of the photon and the downward momentum of the electron cancel. <span class="cph-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>The two laws of conservation lead to</p>
+<p><math class="cph-m" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>λ</mi><mo>=</mo><mfrac><mi>h</mi><mrow><msub><mi>m</mi><mi>e</mi></msub><mi>c</mi></mrow></mfrac><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi><mo stretchy="false">)</mo><mspace width="2em"></mspace><mfrac><mi>h</mi><mrow><msub><mi>m</mi><mi>e</mi></msub><mi>c</mi></mrow></mfrac><mo>=</mo><mn>2.43</mn><mspace width="0.25em"></mspace><mtext>pm</mtext></mrow><annotation encoding="application/x-tex">\Delta\lambda = \frac{h}{m_e c}(1 - \cos\theta) \qquad \frac{h}{m_e c} = 2.43\ \text{pm}</annotation></semantics></math></p>
+<p>θ is the angle by which the photon turns. The shift is zero straight ahead and largest, 4.86 pm, when the photon bounces straight back. It does not depend on the wavelength. For visible light a few picometers are nothing. For X-rays they matter.</p>
+<div class="worked">
+<p><b>Worked problem: check the figure.</b> A photon of 100 keV scatters by 90°. Find its new energy and what the electron gets.</p>
+<p><b>1. Wavelength before.</b> <math class="cph-m"><semantics><mrow><mi>λ</mi></mrow><annotation encoding="application/x-tex">\lambda</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mn>1240</mn><mspace width="0.25em"></mspace><mtext>eV·nm</mtext></mrow><mrow><mn>100</mn><mo>,</mo><mn>000</mn><mspace width="0.25em"></mspace><mtext>eV</mtext></mrow></mfrac></mrow><annotation encoding="application/x-tex">= \frac{1240\ \text{eV·nm}}{100{,}000\ \text{eV}}</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>0.0124</mn><mspace width="0.25em"></mspace><mtext>nm</mtext></mrow><annotation encoding="application/x-tex">= 0.0124\ \text{nm}</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>12.4</mn><mspace width="0.25em"></mspace><mtext>pm</mtext></mrow><annotation encoding="application/x-tex">= 12.4\ \text{pm}</annotation></semantics></math>.</p>
+<p><b>2. Shift.</b> <math class="cph-m"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>λ</mi></mrow><annotation encoding="application/x-tex">\Delta\lambda</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mo stretchy="false">(</mo><mn>2.43</mn><mspace width="0.25em"></mspace><mtext>pm</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= (2.43\ \text{pm})</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">(</mo><mn>1</mn><mo>−</mo><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mn>90</mn><mo>°</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1 - \cos 90°)</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>2.43</mn><mspace width="0.25em"></mspace><mtext>pm</mtext></mrow><annotation encoding="application/x-tex">= 2.43\ \text{pm}</annotation></semantics></math>. The new wavelength is 14.8 pm.</p>
+<p><b>3. Energy after.</b> <math class="cph-m"><semantics><mrow><mfrac><mrow><mn>1240</mn><mspace width="0.25em"></mspace><mtext>eV·nm</mtext></mrow><mrow><mn>0.01483</mn><mspace width="0.25em"></mspace><mtext>nm</mtext></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{1240\ \text{eV·nm}}{0.01483\ \text{nm}}</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>83</mn><mo>,</mo><mn>600</mn><mspace width="0.25em"></mspace><mtext>eV</mtext></mrow><annotation encoding="application/x-tex">= 83{,}600\ \text{eV}</annotation></semantics></math>, or 84 keV.</p>
+<p><b>4. Electron.</b> <math class="cph-m"><semantics><mrow><mn>100</mn><mo>−</mo><mn>84</mn><mo>=</mo><mn>16</mn><mspace width="0.25em"></mspace><mtext>keV</mtext></mrow><annotation encoding="application/x-tex">100 - 84 = 16\ \text{keV}</annotation></semantics></math>.</p>
+</div>
+
+<p>The electron that was hit flies off with real energy, 16 keV in this case. In tissue it tears electrons off hundreds of molecules before it stops. Most of the harm that X-rays do to cells comes from such electrons.</p>
+
+<h2 id="what-an-x-ray-picture-shows">What an X-ray picture shows</h2>
+<p>In the body a photon can be absorbed by an atom, as in the <a class="gl" href="../notes/photons-photoelectric.html" data-c="photoelectric-effect">photoelectric effect</a>. It can scatter from an electron. Or it can pass straight through. The picture is made by those that pass. The <b><span class="gl" tabindex="0" data-c="half-value-layer">half-value layer</span></b> is the thickness that lets half of them through. Two layers leave a quarter, three an eighth.</p>
+<p>Atoms with many electrons absorb far better. Bone has calcium and phosphorus, and soft tissue is mostly water. So fewer photons reach the detector behind bone. Iodine and barium, with even more electrons, are given to patients to make vessels or the gut stand out.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>In the body</th><th>What happens to the photon</th><th>Effect on the picture</th></tr></thead>
+<tbody>
+<tr><td>Absorbed</td><td>Gone. An electron gets the energy.</td><td>Gives contrast: bone against tissue</td></tr>
+<tr><td>Compton scattering</td><td>Turns aside with less energy</td><td>Lands in the wrong place and adds fog</td></tr>
+<tr><td>Passes through</td><td>Unchanged</td><td>Darkens the detector</td></tr>
+</tbody>
+</table></div>
+<p>Higher voltage gives photons that go deeper, with less contrast. A chest takes more than 100 kV, a hand about 50 kV.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Moving the lines with the voltage.</b> They belong to the element. The voltage sets just the upper end.</li>
+<li><b>Mixing nm and pm.</b> 1 nm = 1000 pm. Use nm with 1240.</li>
+<li><b>Changing the shift into an energy.</b> Find the energy before and after, and subtract.</li>
+<li><b>Leaving out the 2 for a mirror.</b> Light that bounces back changes its momentum by 2<i>p</i>.</li>
+</ul>
+
+    </article>
+    <p class="cph-report-page cph-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegephysics" data-report-question="notes:compton-xrays">Report a problem</button></p>
+    <nav class="tb-chapter-nav cph-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="photons-photoelectric.html"><span>&larr; Previous topic</span><b>Photons and the photoelectric effect</b></a><a class="tb-chapter-link next" href="matter-waves.html"><span>Next topic &rarr;</span><b>Matter waves and uncertainty</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/compton-xrays.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="cph-foot xshell">
+  <p class="cph-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="cph-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegephysics" data-report-question="notes:compton-xrays">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CphSection = 'learn'; window.CphBase = '../';</script>
+<script src="../assets/cph-curriculum.js" defer></script>
+<script src="../assets/cph-core.js" defer></script>
+<script src="../assets/cph-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/cph-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

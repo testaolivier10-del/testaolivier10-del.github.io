@@ -34,9 +34,9 @@
     { key: 'biochemistry', paid: true },
     { key: 'microbiology', paid: true },
     { key: 'cellbiology', paid: true },
-    { key: 'generalchemistry', paid: false },
-    { key: 'collegephysics', paid: false },
-    { key: 'evolution', paid: false },
+    { key: 'generalchemistry', paid: true },
+    { key: 'collegephysics', paid: true },
+    { key: 'evolution', paid: true },
   ];
   // courses:end
   var PATH = { nremt: '/nremt/', ochem: '/ochem/', anp: '/anatomy-physiology/', apbio: '/bio/', apchem: '/chem/', apphys: '/physics/', apcalc: '/calculus/', apstat: '/statistics/', apenv: '/environmental-science/', genetics: '/genetics/', evolution: '/evolution/', collegephysics: '/collegephysics/', generalchemistry: '/generalchemistry/', cellbiology: '/cellbiology/', microbiology: '/microbiology/', biochemistry: '/biochemistry/', appsych: '/psychology/', apprecalc: '/precalculus/', apcalcbc: '/calculus-bc/', apmacro: '/macroeconomics/', apmicro: '/microeconomics/', aphug: '/human-geography/' };

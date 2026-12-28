@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Force on a moving charge — College Physics Notes | LevlPrep</title>
+<meta name="description" content="An electric field pushes on any charge. A magnetic field is pickier. It ignores a charge at rest. It ignores a charge that moves along its lines.">
+<link rel="canonical" href="https://levlprep.com/collegephysics/notes/force-moving-charge.html">
+<meta property="og:title" content="Force on a moving charge — College Physics Notes | LevlPrep">
+<meta property="og:description" content="An electric field pushes on any charge. A magnetic field is pickier. It ignores a charge at rest. It ignores a charge that moves along its lines.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegephysics/notes/force-moving-charge.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegephysics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/cph.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegephysics/notes/force-moving-charge.html#reading",
+      "name": "Force on a moving charge",
+      "url": "https://levlprep.com/collegephysics/notes/force-moving-charge.html",
+      "description": "An electric field pushes on any charge. A magnetic field is pickier. It ignores a charge at rest. It ignores a charge that moves along its lines.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "force on a moving charge explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegephysics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "College Physics",
+          "item": "https://levlprep.com/collegephysics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Magnetism",
+          "item": "https://levlprep.com/collegephysics/chapters/magnetism.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Force on a moving charge: notes",
+          "item": "https://levlprep.com/collegephysics/notes/force-moving-charge.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="cph" data-topic="force-moving-charge" data-unit="magnetism">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegephysics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="cph-crumb cph-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">College Physics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/magnetism.html">Magnetism</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Force on a moving charge: notes</span></nav>
+<p class="issue">Chapter 19 <i></i> Topic 19.2</p>
+<h1 class="deck bk-title" id="r3Title">Force <span>on a moving charge</span></h1>
+<p class="hand cph-nav-ref">draw it, then solve it</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=force-moving-charge">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegephysics/notes/force-moving-charge.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta cph-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="force-moving-charge">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegephysics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegephysics">
+  <button type="button" class="tb-toc-btn" aria-controls="cph-rail" aria-expanded="false">&#9776; Chapter 19 contents</button>
+  <aside class="tb-rail cph-nav-ref bk-rail" id="cph-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/electric-circuits.html"><span class="bk-toc-n">18</span>Current and circuits</a>
+    <a class="bk-toc-chap" href="../chapters/magnetism.html"><span class="bk-toc-chap-n">19</span><span><b>Magnetism</b><small>5 topics</small></span></a>
+    <div class="cph-toc-prog" data-toc-prog="magnetism"><div class="tb-progress-row"><span><b>0</b> of 5 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="magnetic-fields"><a href="magnetic-fields.html"><span class="bk-toc-n">19.1</span>Magnets and magnetic fields</a></li><li class="current" data-toc-t="force-moving-charge"><a href="#main" aria-current="page"><span class="bk-toc-n">19.2</span>Force on a moving charge</a><div class="bk-toc-onpage"><p>On this page</p><a href="#how-large-is-the-force">How large is the force?</a><a href="#which-way-does-it-point">Which way does it point?</a><a href="#it-steers-but-it-does-no">It steers, but it does no work</a><a href="#both-fields-at-once">Both fields at once</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="charged-particle-circles"><a href="charged-particle-circles.html"><span class="bk-toc-n">19.3</span>Charged particles moving in circles</a></li><li data-toc-t="force-on-wire"><a href="force-on-wire.html"><span class="bk-toc-n">19.4</span>Force and torque on a current</a></li><li data-toc-t="fields-from-currents"><a href="fields-from-currents.html"><span class="bk-toc-n">19.5</span>Magnetic fields from currents</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/induction-ac.html"><span class="bk-toc-n">20</span>Induction and alternating current</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="cph-prose bk-prose">
+<p>An <a class="gl" href="../notes/electric-field.html" data-c="electric-field">electric field</a> pushes on any charge. A <a class="gl" href="../notes/magnetic-fields.html" data-c="magnetic-field">magnetic field</a> is pickier. It ignores a charge at rest. It ignores a charge that moves along its lines. But a charge that cuts <i>across</i> the lines gets a push, and the push comes from the side.</p>
+
+<h2 id="how-large-is-the-force">How large is the force?</h2>
+<p>Experiments give four facts. The <b><span class="gl" tabindex="0" data-c="magnetic-force">magnetic force</span></b> grows in proportion to the charge, to the speed and to the field. It also depends on the angle θ between the <a class="gl" href="../notes/displacement-velocity.html" data-c="velocity">velocity</a> and the field:</p>
+<p><math class="cph-m" display="block"><semantics><mrow><mi>F</mi><mo>=</mo><mo stretchy="false">|</mo><mi>q</mi><mo stretchy="false">|</mo><mi>v</mi><mi>B</mi><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">F = |q|vB\sin\theta</annotation></semantics></math></p>
+<p>At 90° the sine is 1, and the <a class="gl" href="../notes/force-inertia.html" data-c="force">force</a> is largest: <math class="cph-m"><semantics><mrow><mi>F</mi><mo>=</mo><mo stretchy="false">|</mo><mi>q</mi><mo stretchy="false">|</mo><mi>v</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">F = |q|vB</annotation></semantics></math>. At 0° and 180° it is zero. This equation also tells us what a <a class="gl" href="../notes/magnetic-fields.html" data-c="tesla">tesla</a> is. A charge of 1 C that crosses a field of 1 T at 1 m/s feels 1 N, so <math class="cph-m"><semantics><mrow><mn>1</mn><mspace width="0.25em"></mspace><mtext>T</mtext><mo>=</mo><mn>1</mn><mspace width="0.25em"></mspace><mtext>N/(A·m)</mtext></mrow><annotation encoding="application/x-tex">1\ \text{T} = 1\ \text{N/(A·m)}</annotation></semantics></math>, since a coulomb per second is an <a class="gl" href="../notes/current-drift.html" data-c="ampere">ampere</a>.</p>
+
+<h2 id="which-way-does-it-point">Which way does it point?</h2>
+<p>The force is at right angles to the velocity <i>and</i> to the field. That leaves two directions. The <b><span class="gl" tabindex="0" data-c="right-hand-rule">right-hand rule</span></b> picks one:</p>
+<ol>
+<li>Open your right hand, thumb out to the side.</li>
+<li>Point the thumb along the velocity.</li>
+<li>Point the fingers along the field.</li>
+<li>Your palm pushes the way the force points, <i>if the charge is positive</i>. For a negative charge, turn the answer around.</li>
+</ol>
+<figure id="fig-hand"  class="cph-figure"><div class="cph-figimg" data-fig="force-moving-charge-hand"><img src="../figures/force-moving-charge-hand.svg" alt="An open right hand with the palm toward you. The fingers point up along the magnetic field, the thumb points to the right along the velocity, and the force on a positive charge points out of the palm, toward you." width="640" height="448" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Your right hand, palm toward you. The ring with a dot is an arrow that comes at you. <span class="cph-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>Your class may use another version, for example fingers along <i>v</i>, curled toward <i>B</i>, thumb along <i>F</i>. Both give the same answer. Pick one and stay with it.</p>
+<p>These problems need three dimensions. On paper, a <a class="gl" href="../notes/vectors-components.html" data-c="vector">vector</a> that points <b><span class="gl" tabindex="0" data-c="into-out-of-page">into the page</span></b> is drawn as a cross, ×, like the tail feathers of an arrow that flies away. A vector that points <i>out of the page</i> is a dot, •, like its tip.</p>
+
+<div class="worked">
+<p><b>Worked problem: a proton in the beam line.</b> A proton moves to the right at 6.0 × 10<sup>6</sup> m/s. A magnetic field of 1.2 T points into the page. Find the force on it.</p>
+<p><b>1. Size.</b> The angle is 90°. <math class="cph-m"><semantics><mrow><mi>F</mi></mrow><annotation encoding="application/x-tex">F</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mi>q</mi><mi>v</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">= qvB</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mo stretchy="false">(</mo><mn>1.60</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>19</mn></mrow></msup><mspace width="0.25em"></mspace><mtext>C</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= (1.60 \times 10^{-19}\ \text{C})</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">(</mo><mn>6.0</mn><mo>×</mo><msup><mn>10</mn><mn>6</mn></msup><mspace width="0.25em"></mspace><mtext>m/s</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(6.0 \times 10^6\ \text{m/s})</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">(</mo><mn>1.2</mn><mspace width="0.25em"></mspace><mtext>T</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1.2\ \text{T})</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>1.2</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>12</mn></mrow></msup><mspace width="0.25em"></mspace><mtext>N</mtext></mrow><annotation encoding="application/x-tex">= 1.2 \times 10^{-12}\ \text{N}</annotation></semantics></math>.</p>
+<p><b>2. Direction.</b> Thumb right, fingers into the page. The palm faces the top of the page.</p>
+<p><b>3. An electron instead?</b> Same size, but toward the bottom of the page.</p>
+</div>
+
+<h2 id="it-steers-but-it-does-no">It steers, but it does no work</h2>
+<p>The force is always at right angles to the motion. So the work it does is <math class="cph-m"><semantics><mrow><mi>F</mi><mi>d</mi><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><msup><mn>90</mn><mo>∘</mo></msup><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">Fd\cos 90^{\circ} = 0</annotation></semantics></math>. The <a class="gl" href="../notes/kinetic-energy-theorem.html" data-c="kinetic-energy">kinetic energy</a> stays the same, and so does the speed. Just the direction changes. To speed charges up you need an electric field.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th></th><th>Electric force</th><th>Magnetic force</th></tr></thead>
+<tbody>
+<tr><th>Acts on a charge at rest?</th><td>Yes</td><td>No</td></tr>
+<tr><th>Size</th><td><i>qE</i></td><td>|<i>q</i>|<i>vB</i> sin θ</td></tr>
+<tr><th>Direction</th><td>Along the <a class="gl" href="../notes/field-lines-conductors.html" data-c="electric-field-lines">field line</a></td><td>At right angles to the field and the velocity</td></tr>
+<tr><th>Work</th><td>Can change the speed</td><td>None</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="both-fields-at-once">Both fields at once</h2>
+<p>Suppose ions of many speeds enter a gap. An electric field pushes them down, and a magnetic field pushes them up. The electric force <i>qE</i> is the same at every speed. The magnetic force <i>qvB</i> grows with speed. At one speed they cancel:</p>
+<p><math class="cph-m" display="block"><semantics><mrow><mi>q</mi><mi>E</mi><mo>=</mo><mi>q</mi><mi>v</mi><mi>B</mi><mspace width="1em"></mspace><mtext>so</mtext><mspace width="1em"></mspace><mi>v</mi><mo>=</mo><mfrac><mi>E</mi><mi>B</mi></mfrac></mrow><annotation encoding="application/x-tex">qE = qvB \quad \text{so} \quad v = \frac{E}{B}</annotation></semantics></math></p>
+<figure id="fig-selector"  class="cph-figure"><div class="cph-figimg" data-fig="force-moving-charge-selector"><img src="../figures/force-moving-charge-selector.svg" alt="Two charged plates, positive on top, with an electric field down and a magnetic field into the page. A positive charge moving right has an upward magnetic force qvB and a downward electric force qE. When they are equal it goes straight through a hole. Faster charges bend up and slower ones bend down." width="640" height="400" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> A velocity selector. Crosses: field into the page. Green: electric field. <span class="cph-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>This is a <b><span class="gl" tabindex="0" data-c="velocity-selector">velocity selector</span></b>. The charge has canceled, so it works for any charge and either sign. Instruments that weigh molecules often use one at the entrance.</p>
+<div class="worked">
+<p><b>Worked problem: how fast does the blood flow?</b> A magnetic field of 0.050 T passes across an artery that is 4.0 mm wide. The moving ions drift to opposite walls until the electric force of the piled-up charge balances the magnetic force. The <a class="gl" href="../notes/electric-potential-voltage.html" data-c="potential-difference">voltage</a> between the walls is then 80 μV. How fast does the blood flow?</p>
+<p><b>1. Principle.</b> The two forces cancel, as in a velocity selector: <math class="cph-m"><semantics><mrow><mi>v</mi><mo>=</mo><mfrac><mi>E</mi><mi>B</mi></mfrac></mrow><annotation encoding="application/x-tex">v = \frac{E}{B}</annotation></semantics></math>.</p>
+<p><b>2. Electric field.</b> <math class="cph-m"><semantics><mrow><mi>E</mi></mrow><annotation encoding="application/x-tex">E</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mi>V</mi><mi>d</mi></mfrac></mrow><annotation encoding="application/x-tex">= \frac{V}{d}</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mn>80</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>6</mn></mrow></msup><mspace width="0.25em"></mspace><mtext>V</mtext></mrow><mrow><mn>4.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>3</mn></mrow></msup><mspace width="0.25em"></mspace><mtext>m</mtext></mrow></mfrac></mrow><annotation encoding="application/x-tex">= \frac{80 \times 10^{-6}\ \text{V}}{4.0 \times 10^{-3}\ \text{m}}</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>0.020</mn><mspace width="0.25em"></mspace><mtext>V/m</mtext></mrow><annotation encoding="application/x-tex">= 0.020\ \text{V/m}</annotation></semantics></math>.</p>
+<p><b>3. Speed.</b> <math class="cph-m"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mn>0.020</mn><mspace width="0.25em"></mspace><mtext>V/m</mtext></mrow><mrow><mn>0.050</mn><mspace width="0.25em"></mspace><mtext>T</mtext></mrow></mfrac></mrow><annotation encoding="application/x-tex">= \frac{0.020\ \text{V/m}}{0.050\ \text{T}}</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>0.40</mn><mspace width="0.25em"></mspace><mtext>m/s</mtext></mrow><annotation encoding="application/x-tex">= 0.40\ \text{m/s}</annotation></semantics></math>.</p>
+<p><b>4. Units.</b> V/m is N/C, and a tesla is N/(A·m). N/C divided by N/(A·m) leaves A·m/C, which is m/s.</p>
+</div>
+<p>The same thing happens inside a metal strip that carries a current across a magnetic field. The sideways voltage is called the Hall voltage, and small sensors in phones use it to measure magnetic fields.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Using the left hand.</b> It happens when the right one is holding the pencil.</li>
+<li><b>Forgetting to reverse for a negative charge.</b></li>
+<li><b>Pointing the force along the field.</b> That is the electric rule.</li>
+<li><b>Measuring θ from the wrong line.</b> It is the angle between the velocity and the field.</li>
+<li><b>Saying that a magnetic field speeds charges up.</b></li>
+</ul>
+
+    </article>
+    <p class="cph-report-page cph-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegephysics" data-report-question="notes:force-moving-charge">Report a problem</button></p>
+    <nav class="tb-chapter-nav cph-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="magnetic-fields.html"><span>&larr; Previous topic</span><b>Magnets and magnetic fields</b></a><a class="tb-chapter-link next" href="charged-particle-circles.html"><span>Next topic &rarr;</span><b>Charged particles moving in circles</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/force-moving-charge.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="cph-foot xshell">
+  <p class="cph-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="cph-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegephysics" data-report-question="notes:force-moving-charge">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CphSection = 'learn'; window.CphBase = '../';</script>
+<script src="../assets/cph-curriculum.js" defer></script>
+<script src="../assets/cph-core.js" defer></script>
+<script src="../assets/cph-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/cph-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

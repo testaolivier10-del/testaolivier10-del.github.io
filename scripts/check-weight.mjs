@@ -281,8 +281,8 @@ const SHELL_BUDGETS = [
   /* 364.2 -> 364.8 (owner 2026-12-19): the header streak chip, design B (two-tone flame, "days", grey until studied
      today); measured 364.6 KB. */
   /* 366 -> 366.5 for registering General Chemistry, College Physics and Evolution (docs/college-science-courses.md):
-     their rows in each shared course list and their color rules. Measured 366.6 KB with the fifteen biology tools merged. */
-  ['site', 366.7], // Student test fixes (2026-12-23, docs/open-work.md).
+     their rows in each shared course list and their color rules. Measured 366.9 KB live, with their Premium entries. */
+  ['site', 367], // Student test fixes (2026-12-23, docs/open-work.md).
   /* The shared course layer, assets/course/ (docs/course-shell.md): base.css
      on every course page, plus the glossary popups (glossary-tip.js) on every
      reading page and the glossary page's script and styles there. Counted on
@@ -1632,6 +1632,42 @@ function weigh(pageRel) {
     if (sheet) BUDGETS.push([`cellbiology/chapter-sheets/${sheet}`, 14]);
   }
 }
+/* The same for General Chemistry (generalchemistry/assets/notes-index.json, build-generalchemistry.mjs): only once a chapter is published. */
+{
+  const idx = join(ROOT, 'generalchemistry', 'assets', 'notes-index.json');
+  const first = existsSync(idx) ? JSON.parse(readFileSync(idx, 'utf8'))[0] : null;
+  if (first) {
+    const id = String(first.file).replace(/^.*[/]notes[/]/, '').replace(/\.html$/, '');
+    BUDGETS.push([`generalchemistry/lessons/${id}.html`, 22], [`generalchemistry/notes/${id}.html`, 22]);
+    const sheets = join(ROOT, 'generalchemistry', 'chapter-sheets');
+    const sheet = existsSync(sheets) ? readdirSync(sheets).filter((f) => f.endsWith('.html')).sort()[0] : null;
+    if (sheet) BUDGETS.push([`generalchemistry/chapter-sheets/${sheet}`, 14]);
+  }
+}
+/* The same for College Physics (collegephysics/assets/notes-index.json, build-collegephysics.mjs): only once a chapter is published. */
+{
+  const idx = join(ROOT, 'collegephysics', 'assets', 'notes-index.json');
+  const first = existsSync(idx) ? JSON.parse(readFileSync(idx, 'utf8'))[0] : null;
+  if (first) {
+    const id = String(first.file).replace(/^.*[/]notes[/]/, '').replace(/\.html$/, '');
+    BUDGETS.push([`collegephysics/lessons/${id}.html`, 22], [`collegephysics/notes/${id}.html`, 22]);
+    const sheets = join(ROOT, 'collegephysics', 'chapter-sheets');
+    const sheet = existsSync(sheets) ? readdirSync(sheets).filter((f) => f.endsWith('.html')).sort()[0] : null;
+    if (sheet) BUDGETS.push([`collegephysics/chapter-sheets/${sheet}`, 14]);
+  }
+}
+/* The same for Evolution (evolution/assets/notes-index.json, build-evolution.mjs): only once a chapter is published. */
+{
+  const idx = join(ROOT, 'evolution', 'assets', 'notes-index.json');
+  const first = existsSync(idx) ? JSON.parse(readFileSync(idx, 'utf8'))[0] : null;
+  if (first) {
+    const id = String(first.file).replace(/^.*[/]notes[/]/, '').replace(/\.html$/, '');
+    BUDGETS.push([`evolution/lessons/${id}.html`, 22], [`evolution/notes/${id}.html`, 22]);
+    const sheets = join(ROOT, 'evolution', 'chapter-sheets');
+    const sheet = existsSync(sheets) ? readdirSync(sheets).filter((f) => f.endsWith('.html')).sort()[0] : null;
+    if (sheet) BUDGETS.push([`evolution/chapter-sheets/${sheet}`, 14]);
+  }
+}
 /* The same for AP® Calculus AB (calculus/assets/notes-index.json, build-apcalc.mjs).
    Math is MathML on the page, so a calculus page is heavier than its text. */
 {
@@ -1833,6 +1869,27 @@ if (existsSync(CEL_BANK_DIR)) {
   }
 }
 DATA_BUDGETS.push(['cellbiology/assets/glossary.json', 150], ['cellbiology/assets/notes-index.json', 4], ['cellbiology/assets/summaries.json', 40]);
+const GCH_BANK_DIR = join(ROOT, 'generalchemistry', 'assets', 'bank');
+if (existsSync(GCH_BANK_DIR)) {
+  for (const f of readdirSync(GCH_BANK_DIR).filter(f => f.endsWith('.json')).sort()) {
+    DATA_BUDGETS.push([`generalchemistry/assets/bank/${f}`, f === 'index.json' ? 9 : f.endsWith('-why.json') ? ANP_BANK_BUDGETS.why : ANP_BANK_BUDGETS.core]);
+  }
+}
+DATA_BUDGETS.push(['generalchemistry/assets/glossary.json', 150], ['generalchemistry/assets/notes-index.json', 4], ['generalchemistry/assets/summaries.json', 40]);
+const CPH_BANK_DIR = join(ROOT, 'collegephysics', 'assets', 'bank');
+if (existsSync(CPH_BANK_DIR)) {
+  for (const f of readdirSync(CPH_BANK_DIR).filter(f => f.endsWith('.json')).sort()) {
+    DATA_BUDGETS.push([`collegephysics/assets/bank/${f}`, f === 'index.json' ? 9 : f.endsWith('-why.json') ? ANP_BANK_BUDGETS.why : ANP_BANK_BUDGETS.core]);
+  }
+}
+DATA_BUDGETS.push(['collegephysics/assets/glossary.json', 150], ['collegephysics/assets/notes-index.json', 4], ['collegephysics/assets/summaries.json', 40]);
+const EVO_BANK_DIR = join(ROOT, 'evolution', 'assets', 'bank');
+if (existsSync(EVO_BANK_DIR)) {
+  for (const f of readdirSync(EVO_BANK_DIR).filter(f => f.endsWith('.json')).sort()) {
+    DATA_BUDGETS.push([`evolution/assets/bank/${f}`, f === 'index.json' ? 8 : f.endsWith('-why.json') ? ANP_BANK_BUDGETS.why : ANP_BANK_BUDGETS.core]);
+  }
+}
+DATA_BUDGETS.push(['evolution/assets/glossary.json', 150], ['evolution/assets/notes-index.json', 4], ['evolution/assets/summaries.json', 40]);
 
 const dataRows = [];
 for (const [rel, budgetKb] of DATA_BUDGETS) {

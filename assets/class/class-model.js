@@ -61,9 +61,12 @@
     genetics:  { dir: 'genetics', name: 'Genetics', cur: 'genetics/assets/gen-curriculum.js', g: 'GenCurriculum', ap: false, unitWord: 'Chapter' },
     biochemistry: { dir: 'biochemistry', name: 'Biochemistry', cur: 'biochemistry/assets/bch-curriculum.js', g: 'BchCurriculum', ap: false, unitWord: 'Chapter' },
     microbiology: { dir: 'microbiology', name: 'Microbiology', cur: 'microbiology/assets/mbi-curriculum.js', g: 'MbiCurriculum', ap: false, unitWord: 'Chapter' },
-    cellbiology: { dir: 'cellbiology', name: 'Cell and Molecular Biology', cur: 'cellbiology/assets/cel-curriculum.js', g: 'CelCurriculum', ap: false, unitWord: 'Chapter' }
+    cellbiology: { dir: 'cellbiology', name: 'Cell and Molecular Biology', cur: 'cellbiology/assets/cel-curriculum.js', g: 'CelCurriculum', ap: false, unitWord: 'Chapter' },
+    generalchemistry: { dir: 'generalchemistry', name: 'General Chemistry', cur: 'generalchemistry/assets/gch-curriculum.js', g: 'GchCurriculum', ap: false, unitWord: 'Chapter' },
+    collegephysics: { dir: 'collegephysics', name: 'College Physics', cur: 'collegephysics/assets/cph-curriculum.js', g: 'CphCurriculum', ap: false, unitWord: 'Chapter' },
+    evolution: { dir: 'evolution', name: 'Evolution', cur: 'evolution/assets/evo-curriculum.js', g: 'EvoCurriculum', ap: false, unitWord: 'Chapter' }
   };
-  var ORDER = ['apbio', 'apchem', 'apphys', 'apcalc', 'apcalcbc', 'apstat', 'apenv', 'appsych', 'apprecalc', 'apmacro', 'apmicro', 'aphug', 'nremt', 'ochem', 'anp', 'genetics', 'biochemistry', 'microbiology', 'cellbiology'];
+  var ORDER = ['apbio', 'apchem', 'apphys', 'apcalc', 'apcalcbc', 'apstat', 'apenv', 'appsych', 'apprecalc', 'apmacro', 'apmicro', 'aphug', 'nremt', 'ochem', 'anp', 'genetics', 'biochemistry', 'microbiology', 'cellbiology', 'generalchemistry', 'collegephysics', 'evolution'];
 
   function readJson(get, k){ try{ var v = JSON.parse(get(k) || 'null'); return v && typeof v === 'object' ? v : null; }catch(e){ return null; } }
   function isAp(course){ var C = COURSES[course]; return !!C && C.ap !== false; }

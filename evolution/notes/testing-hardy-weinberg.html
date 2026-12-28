@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Testing for Hardy-Weinberg — Evolution Notes | LevlPrep</title>
+<meta name="description" content="The small Bunnersjöarna lakes in Sweden hold brown trout. In the 1970s, researchers tested one enzyme gene in 151 of them.">
+<link rel="canonical" href="https://levlprep.com/evolution/notes/testing-hardy-weinberg.html">
+<meta property="og:title" content="Testing for Hardy-Weinberg — Evolution Notes | LevlPrep">
+<meta property="og:description" content="The small Bunnersjöarna lakes in Sweden hold brown trout. In the 1970s, researchers tested one enzyme gene in 151 of them.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/evolution/notes/testing-hardy-weinberg.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/evolution/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/evo.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/evolution/notes/testing-hardy-weinberg.html#reading",
+      "name": "Testing for Hardy-Weinberg",
+      "url": "https://levlprep.com/evolution/notes/testing-hardy-weinberg.html",
+      "description": "The small Bunnersjöarna lakes in Sweden hold brown trout. In the 1970s, researchers tested one enzyme gene in 151 of them.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "testing for hardy-weinberg explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/evolution/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Evolution",
+          "item": "https://levlprep.com/evolution/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Allele frequencies and Hardy-Weinberg",
+          "item": "https://levlprep.com/evolution/chapters/hardy-weinberg.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Testing for Hardy-Weinberg: notes",
+          "item": "https://levlprep.com/evolution/notes/testing-hardy-weinberg.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="evo" data-topic="testing-hardy-weinberg" data-unit="hardy-weinberg">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="evolution">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="evo-crumb evo-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Evolution</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/hardy-weinberg.html">Allele frequencies and Hardy-Weinberg</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Testing for Hardy-Weinberg: notes</span></nav>
+<p class="issue">Chapter 5 <i></i> Topic 5.3</p>
+<h1 class="deck bk-title" id="r3Title">Testing <span>for Hardy-Weinberg</span></h1>
+<p class="hand evo-nav-ref">follow the branches back</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=testing-hardy-weinberg">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/evolution/notes/testing-hardy-weinberg.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta evo-nav-ref"><span class="bk-small">5 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="testing-hardy-weinberg">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/evolution.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="evolution">
+  <button type="button" class="tb-toc-btn" aria-controls="evo-rail" aria-expanded="false">&#9776; Chapter 5 contents</button>
+  <aside class="tb-rail evo-nav-ref bk-rail" id="evo-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/genetic-variation.html"><span class="bk-toc-n">4</span>Where variation comes from</a>
+    <a class="bk-toc-chap" href="../chapters/hardy-weinberg.html"><span class="bk-toc-chap-n">5</span><span><b>Allele frequencies and Hardy-Weinberg</b><small>5 topics</small></span></a>
+    <div class="evo-toc-prog" data-toc-prog="hardy-weinberg"><div class="tb-progress-row"><span><b>0</b> of 5 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="gene-pools"><a href="gene-pools.html"><span class="bk-toc-n">5.1</span>Gene pools and allele frequencies</a></li><li data-toc-t="hardy-weinberg-principle"><a href="hardy-weinberg-principle.html"><span class="bk-toc-n">5.2</span>The Hardy-Weinberg principle</a></li><li class="current" data-toc-t="testing-hardy-weinberg"><a href="#main" aria-current="page"><span class="bk-toc-n">5.3</span>Testing for Hardy-Weinberg</a><div class="bk-toc-onpage"><p>On this page</p><a href="#the-test-step-by-step">The test, step by step</a><a href="#how-big-is-the-gap">How big is the gap?</a><a href="#what-makes-heterozygotes-go-missing">What makes heterozygotes go missing</a><a href="#back-to-the-trout">Back to the trout</a><a href="#what-a-good-fit-does-and">What a good fit does and does not say</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="inbreeding"><a href="inbreeding.html"><span class="bk-toc-n">5.4</span>Inbreeding and nonrandom mating</a></li><li data-toc-t="linkage-disequilibrium"><a href="linkage-disequilibrium.html"><span class="bk-toc-n">5.5</span>Linkage disequilibrium</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/selection-models.html"><span class="bk-toc-n">6</span>Selection on one gene</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="evo-prose bk-prose">
+<p>The small Bunnersjöarna lakes in Sweden hold brown trout. In the 1970s, researchers tested one enzyme gene in 151 of them. They read 72 fish as homozygous for one allele and 79 as homozygous for the other. If all of the trout mated at random, about 75 should have been heterozygous. The researchers found none. What could be going on? This topic turns such a gap into a method.</p>
+
+<h2 id="the-test-step-by-step">The test, step by step</h2>
+<ol>
+<li>Count the alleles in your sample to get <math class="evo-m"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math> and <math class="evo-m"><semantics><mrow><mi>q</mi></mrow><annotation encoding="application/x-tex">q</annotation></semantics></math>.</li>
+<li>Work out expected <i>counts</i>: <math class="evo-m"><semantics><mrow><msup><mi>p</mi><mn>2</mn></msup><mi>N</mi></mrow><annotation encoding="application/x-tex">p^2 N</annotation></semantics></math>, <math class="evo-m"><semantics><mrow><mn>2</mn><mi>p</mi><mi>q</mi><mi>N</mi></mrow><annotation encoding="application/x-tex">2pq N</annotation></semantics></math> and <math class="evo-m"><semantics><mrow><msup><mi>q</mi><mn>2</mn></msup><mi>N</mi></mrow><annotation encoding="application/x-tex">q^2 N</annotation></semantics></math>.</li>
+<li>Add up <math class="evo-m"><semantics><mrow><mfrac><mrow><mo stretchy="false">(</mo><mi>O</mi><mo>−</mo><mi>E</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mi>E</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{(O - E)^2}{E}</annotation></semantics></math> over the three genotypes. This is the <b><span class="gl" tabindex="0" data-c="chi-square-hw">chi-square test</span></b>.</li>
+<li>Compare with the critical value for the right degrees of freedom.</li>
+</ol>
+<p>Degrees of freedom: classes, minus 1, minus the number of <a class="gl" href="../notes/gene-pools.html" data-c="allele-frequency">allele frequencies</a> you estimated from the data. With two alleles that is <math class="evo-m"><semantics><mrow><mn>3</mn><mo>−</mo><mn>1</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">3 - 1 - 1 = 1</annotation></semantics></math>, and the critical value at the 0.05 level is 3.841. You lose the extra one because <math class="evo-m"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math> came from this very sample, which pulls the expected counts toward the data.</p>
+<div class="worked">
+<p><b>Worked problem: a chi-square test.</b> A sample of 200 adult saltbush plants has 40 <i>RR</i>, 140 <i>Rr</i> and 20 <i>rr</i>. Does it fit?</p>
+<p><b>1. Frequencies.</b> <math class="evo-m"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math><wbr><math class="evo-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mn>80</mn><mo>+</mo><mn>140</mn></mrow><mn>400</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{80 + 140}{400}</annotation></semantics></math><wbr><math class="evo-m"><semantics><mrow><mo form="infix">=</mo><mn>0.55</mn></mrow><annotation encoding="application/x-tex">= 0.55</annotation></semantics></math>, so <math class="evo-m"><semantics><mrow><mi>q</mi><mo>=</mo><mn>0.45</mn></mrow><annotation encoding="application/x-tex">q = 0.45</annotation></semantics></math>.</p>
+<p><b>2. Expected counts.</b> <math class="evo-m"><semantics><mrow><mn>0.3025</mn><mo>×</mo><mn>200</mn><mo>=</mo><mn>60.5</mn></mrow><annotation encoding="application/x-tex">0.3025 \times 200 = 60.5</annotation></semantics></math>, <math class="evo-m"><semantics><mrow><mn>0.495</mn><mo>×</mo><mn>200</mn><mo>=</mo><mn>99</mn></mrow><annotation encoding="application/x-tex">0.495 \times 200 = 99</annotation></semantics></math>, <math class="evo-m"><semantics><mrow><mn>0.2025</mn><mo>×</mo><mn>200</mn><mo>=</mo><mn>40.5</mn></mrow><annotation encoding="application/x-tex">0.2025 \times 200 = 40.5</annotation></semantics></math>.</p>
+<p><b>3. Chi-square.</b> <math class="evo-m"><semantics><mrow><mfrac><mrow><mo stretchy="false">(</mo><mn>40</mn><mo>−</mo><mn>60.5</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mn>60.5</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{(40 - 60.5)^2}{60.5}</annotation></semantics></math><wbr><math class="evo-m"><semantics><mrow><mo form="infix">+</mo><mfrac><mrow><mo stretchy="false">(</mo><mn>140</mn><mo>−</mo><mn>99</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mn>99</mn></mfrac></mrow><annotation encoding="application/x-tex">+ \frac{(140 - 99)^2}{99}</annotation></semantics></math><wbr><math class="evo-m"><semantics><mrow><mo form="infix">+</mo><mfrac><mrow><mo stretchy="false">(</mo><mn>20</mn><mo>−</mo><mn>40.5</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mn>40.5</mn></mfrac></mrow><annotation encoding="application/x-tex">+ \frac{(20 - 40.5)^2}{40.5}</annotation></semantics></math><wbr><math class="evo-m"><semantics><mrow><mo form="infix">=</mo><mn>6.9</mn></mrow><annotation encoding="application/x-tex">= 6.9</annotation></semantics></math><wbr><math class="evo-m"><semantics><mrow><mo form="infix">+</mo><mn>17.0</mn></mrow><annotation encoding="application/x-tex">+ 17.0</annotation></semantics></math><wbr><math class="evo-m"><semantics><mrow><mo form="infix">+</mo><mn>10.4</mn></mrow><annotation encoding="application/x-tex">+ 10.4</annotation></semantics></math><wbr><math class="evo-m"><semantics><mrow><mo form="infix">=</mo><mn>34.3</mn></mrow><annotation encoding="application/x-tex">= 34.3</annotation></semantics></math>.</p>
+<p><b>4. Decide.</b> 34.3 is far above 3.841. Reject the model. There is an <b><span class="gl" tabindex="0" data-c="het-excess">excess of heterozygotes</span></b>.</p>
+<p><b>5. Look for a cause.</b> Seedlings from the same field fit well. So plants of the two homozygous types probably died more often while growing up.</p>
+</div>
+
+<h2 id="how-big-is-the-gap">How big is the gap?</h2>
+<p>Chi-square mixes two things: the size of the gap and the size of the sample. To see the gap alone, compare heterozygotes seen with heterozygotes expected:</p>
+<p><math class="evo-m" display="block"><semantics><mrow><mi>d</mi><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mtext>observed heterozygotes</mtext><mtext>expected heterozygotes</mtext></mfrac></mrow><annotation encoding="application/x-tex">d = 1 - \frac{\text{observed heterozygotes}}{\text{expected heterozygotes}}</annotation></semantics></math></p>
+<p>A positive <math class="evo-m"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math> is a <b><span class="gl" tabindex="0" data-c="het-deficit">heterozygote deficit</span></b>, and a negative one is an excess. For two alleles, chi-square is exactly <math class="evo-m"><semantics><mrow><mi>N</mi><msup><mi>d</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">N d^2</annotation></semantics></math>. So a gap of 10% needs about 384 individuals to reach 3.841. A sample of 40 would usually miss it.</p>
+<figure id="fig-gaps"  class="evo-figure"><div class="evo-figimg" data-fig="testing-hardy-weinberg-gaps"><img src="../figures/testing-hardy-weinberg-gaps.svg" alt="A graph of the share of heterozygotes against allele frequency, with the Hardy-Weinberg arch. A sea star sample lies below the arch, a deficit. A sample of adult saltbush plants lies above it, an excess. The 1941 moth sample lies on it." width="640" height="486" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> The sea stars and the saltbush are invented. The moths are the 1941 catch of Fisher and Ford. <span class="evo-credit">LevlPrep original diagram.</span></figcaption></figure>
+
+<h2 id="what-makes-heterozygotes-go-missing">What makes heterozygotes go missing</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Cause</th><th>Heterozygotes</th><th>Which genes show it</th></tr></thead>
+<tbody>
+<tr><th>Mating between relatives</th><td>Too few</td><td>All</td></tr>
+<tr><th>Hidden subgroups in the sample</th><td>Too few</td><td>All genes that differ between the groups</td></tr>
+<tr><th>Like mates with like</th><td>Too few</td><td>Genes for the trait that mates choose by</td></tr>
+<tr><th>An allele the test cannot see</th><td>Too few</td><td>One</td></tr>
+<tr><th>Selection against heterozygotes</th><td>Too few, in adults</td><td>One, and close neighbors</td></tr>
+<tr><th>Selection for heterozygotes</th><td>Too many, in adults</td><td>One, and close neighbors</td></tr>
+<tr><th>Sexes with different frequencies</th><td>Too many, for one generation</td><td>Genes that differ between the sexes</td></tr>
+</tbody>
+</table></div>
+<p>So do not stop at one gene. If all genes show a similar deficit, look at mating or at how you sampled. If one gene stands out, look at that gene, and first at the test for it. A <b><span class="gl" tabindex="0" data-c="null-allele">null allele</span></b> is a copy that a genetic test fails to detect. A heterozygote with one such copy is recorded as a homozygote.</p>
+
+<div class="worked">
+<p><b>Worked problem: two groups in one sample.</b> A bay holds two groups of mussels that do not mix. In each, mating is random. Allele <i>K</i> is at 0.9 in the first and 0.3 in the second. You sample equal numbers from both without knowing it. What will you find?</p>
+<p><b>1. Heterozygotes in each group:</b> <math class="evo-m"><semantics><mrow><mn>2</mn><mo>×</mo><mn>0.9</mn><mo>×</mo><mn>0.1</mn><mo>=</mo><mn>0.18</mn></mrow><annotation encoding="application/x-tex">2 \times 0.9 \times 0.1 = 0.18</annotation></semantics></math> and <math class="evo-m"><semantics><mrow><mn>2</mn><mo>×</mo><mn>0.3</mn><mo>×</mo><mn>0.7</mn><mo>=</mo><mn>0.42</mn></mrow><annotation encoding="application/x-tex">2 \times 0.3 \times 0.7 = 0.42</annotation></semantics></math>.</p>
+<p><b>2. In the mixed sample:</b> the average, 0.30.</p>
+<p><b>3. Expected from the mixed sample:</b> <i>K</i> is at 0.6, so <math class="evo-m"><semantics><mrow><mn>2</mn><mo>×</mo><mn>0.6</mn><mo>×</mo><mn>0.4</mn><mo>=</mo><mn>0.48</mn></mrow><annotation encoding="application/x-tex">2 \times 0.6 \times 0.4 = 0.48</annotation></semantics></math>.</p>
+<p><b>4. The gap:</b> <math class="evo-m"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math><wbr><math class="evo-m"><semantics><mrow><mo form="infix">=</mo><mn>1</mn><mo>−</mo><mfrac><mn>0.30</mn><mn>0.48</mn></mfrac></mrow><annotation encoding="application/x-tex">= 1 - \frac{0.30}{0.48}</annotation></semantics></math><wbr><math class="evo-m"><semantics><mrow><mo form="infix">=</mo><mn>0.375</mn></mrow><annotation encoding="application/x-tex">= 0.375</annotation></semantics></math>. A large deficit, although each group fits perfectly.</p>
+</div>
+
+<h2 id="back-to-the-trout">Back to the trout</h2>
+<p>For the trout, <math class="evo-m"><semantics><mrow><mi>d</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">d = 1</annotation></semantics></math>: every expected heterozygote is missing. One gene cannot say why. Two groups that do not interbreed would do it. So could heterozygotes that die young, or a problem with the test. So Nils Ryman, Fred Allendorf and Gunnar Ståhl looked further (1979). The two kinds of trout also differed in their allele frequencies at a second enzyme gene. And one kind was heavier, 386 grams against 299 on average, although it was not older. An odd result at one gene does not explain that. They concluded that two populations share the lakes and breed apart.</p>
+<p>About forty years later, Saha and colleagues compared whole genomes from the two kinds (2021). The differences ran through the whole genome, as expected for two populations that breed apart. One detail is still open: the DNA of the enzyme gene does not match the old enzyme readings perfectly. That is the danger of leaning on one gene. The answer came from all the others.</p>
+
+<h2 id="what-a-good-fit-does-and">What a good fit does and does not say</h2>
+<p>The 1941 moths fit almost perfectly, with a chi-square of 0.012. The same gene was changing in frequency over those years. How can both be true? <a class="gl" href="../notes/hardy-weinberg-principle.html" data-c="random-mating">Random mating</a> restores the proportions at the start of every generation. Weak or moderate selection leaves only a small mark within one. So a fit means "no departure found", and never "nothing is happening".</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Testing against 1:2:1.</b> That is right only when both alleles are at 0.5.</li>
+<li><b>Using shares in chi-square.</b> Use counts. Shares make the value far too small.</li>
+<li><b>Getting <math class="evo-m"><semantics><mrow><mi>q</mi></mrow><annotation encoding="application/x-tex">q</annotation></semantics></math> from a square root.</b> Then the test compares the data with an assumption of itself.</li>
+<li><b>Using 2 degrees of freedom.</b> For two alleles with <math class="evo-m"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math> estimated, it is 1.</li>
+<li><b>Naming one cause from one test.</b> Several causes give the same gap.</li>
+</ul>
+
+    </article>
+    <p class="evo-report-page evo-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="evolution" data-report-question="notes:testing-hardy-weinberg">Report a problem</button></p>
+    <nav class="tb-chapter-nav evo-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="hardy-weinberg-principle.html"><span>&larr; Previous topic</span><b>The Hardy-Weinberg principle</b></a><a class="tb-chapter-link next" href="inbreeding.html"><span>Next topic &rarr;</span><b>Inbreeding and nonrandom mating</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/testing-hardy-weinberg.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="evo-foot xshell">
+  <p class="evo-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="evo-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="evolution" data-report-question="notes:testing-hardy-weinberg">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.EvoSection = 'learn'; window.EvoBase = '../';</script>
+<script src="../assets/evo-curriculum.js" defer></script>
+<script src="../assets/evo-core.js" defer></script>
+<script src="../assets/evo-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/evo-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

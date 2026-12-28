@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Building trees by parsimony — Evolution Lesson | LevlPrep</title>
+<meta name="description" content="Parsimony picks the tree that needs the fewest changes. Count the changes for each site on each tree and add them up.">
+<link rel="canonical" href="https://levlprep.com/evolution/lessons/parsimony.html">
+<meta property="og:title" content="Building trees by parsimony — Evolution Lesson | LevlPrep">
+<meta property="og:description" content="Parsimony picks the tree that needs the fewest changes. Count the changes for each site on each tree and add them up.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/evolution/lessons/parsimony.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/evolution/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/course/lesson.css">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/evo.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/evolution/lessons/parsimony.html#lesson",
+      "name": "Building trees by parsimony",
+      "url": "https://levlprep.com/evolution/lessons/parsimony.html",
+      "description": "Parsimony picks the tree that needs the fewest changes. Count the changes for each site on each tree and add them up.",
+      "learningResourceType": "Lesson",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": false,
+      "hasPart": {
+        "@type": "WebPageElement",
+        "isAccessibleForFree": false,
+        "cssSelector": ".evo-ls-card"
+      },
+      "teaches": [
+        {
+          "@type": "DefinedTerm",
+          "name": "parsimony"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "character matrix"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "informative site"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "parsimony score"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "unrooted tree"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "long-branch attraction"
+        }
+      ],
+      "isPartOf": {
+        "@id": "https://levlprep.com/evolution/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Evolution",
+          "item": "https://levlprep.com/evolution/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Phylogenetic trees",
+          "item": "https://levlprep.com/evolution/chapters/phylogenetic-trees.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Building trees by parsimony",
+          "item": "https://levlprep.com/evolution/lessons/parsimony.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="evo" data-topic="parsimony" data-unit="phylogenetic-trees">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-learn-top" data-cover="evolution">
+<section class="band short r3-lband" aria-label="Evolution: Learn"><div class="hwrap"><div>
+<nav class="evo-crumb evo-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Evolution</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/phylogenetic-trees.html">Phylogenetic trees</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Building trees by parsimony</span></nav>
+<p class="issue">Evolution <i></i></p>
+<p class="deck">Learn</p>
+<nav class="lswitch" aria-label="Learn"><a href="../learn.html" aria-current="page"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Textbook</span></a><a href="../glossary.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span>Glossary</span></a><a href="../videos.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>Videos</span></a></nav>
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/evolution.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-book r3 r3-read lap ls-book" data-cover="evolution">
+<button type="button" class="tb-toc-btn" aria-controls="evo-rail" aria-expanded="false">&#9776; Contents</button>
+<aside class="tb-rail evo-nav-ref" id="evo-rail">
+    <p class="tb-rail-title">Contents</p>
+    <div class="evo-toc-prog" data-toc-prog=""><div class="tb-progress-row"><span><b>0</b> of 83 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <form class="bk-toc-search" action="../search.html" method="get" role="search"><input type="search" name="q" class="tb-filter" placeholder="Search the notes&hellip;" aria-label="Search the notes"></form>
+    <nav class="tb-contents" aria-label="Course contents"><p class="bk-toc-group">Chapters</p><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#evidence-evolution"><span class="tb-toc-num">1</span><span class="tb-toc-modtitle">Evolution and its evidence</span><span class="tb-toc-count" data-toc-ch="evidence-evolution">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#natural-selection"><span class="tb-toc-num">2</span><span class="tb-toc-modtitle">Natural selection</span><span class="tb-toc-count" data-toc-ch="natural-selection">0/5</span></a></div><div class="tb-toc-mod open"><a class="tb-toc-modhead" href="../learn.html#phylogenetic-trees"><span class="tb-toc-num">3</span><span class="tb-toc-modtitle">Phylogenetic trees</span><span class="tb-toc-count" data-toc-ch="phylogenetic-trees">0/7</span></a><div class="tb-toc-topics"><a class="tb-toc-topic" href="../lessons/reading-trees.html" data-toc-t="reading-trees"><span class="tb-toc-tick"></span>Reading a tree</a><a class="tb-toc-topic" href="../lessons/clades-groups.html" data-toc-t="clades-groups"><span class="tb-toc-tick"></span>Clades and natural groups</a><a class="tb-toc-topic" href="../lessons/homology-homoplasy.html" data-toc-t="homology-homoplasy"><span class="tb-toc-tick"></span>Homology, convergence and reversal</a><a class="tb-toc-topic on" href="../lessons/parsimony.html" data-toc-t="parsimony" aria-current="page"><span class="tb-toc-tick"></span>Building trees by parsimony</a><a class="tb-toc-topic" href="../lessons/distance-likelihood.html" data-toc-t="distance-likelihood"><span class="tb-toc-tick"></span>Distance, likelihood and Bayesian trees</a><a class="tb-toc-topic" href="../lessons/tree-support.html" data-toc-t="tree-support"><span class="tb-toc-tick"></span>How sure is a tree?</a><a class="tb-toc-topic" href="../lessons/using-trees.html" data-toc-t="using-trees"><span class="tb-toc-tick"></span>Using trees to answer questions</a></div></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#genetic-variation"><span class="tb-toc-num">4</span><span class="tb-toc-modtitle">Where variation comes from</span><span class="tb-toc-count" data-toc-ch="genetic-variation">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#hardy-weinberg"><span class="tb-toc-num">5</span><span class="tb-toc-modtitle">Allele frequencies and Hardy-Weinberg</span><span class="tb-toc-count" data-toc-ch="hardy-weinberg">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#selection-models"><span class="tb-toc-num">6</span><span class="tb-toc-modtitle">Selection on one gene</span><span class="tb-toc-count" data-toc-ch="selection-models">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#drift-gene-flow"><span class="tb-toc-num">7</span><span class="tb-toc-modtitle">Drift, gene flow and population structure</span><span class="tb-toc-count" data-toc-ch="drift-gene-flow">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#quantitative-traits"><span class="tb-toc-num">8</span><span class="tb-toc-modtitle">Evolution of quantitative traits</span><span class="tb-toc-count" data-toc-ch="quantitative-traits">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#molecular-evolution"><span class="tb-toc-num">9</span><span class="tb-toc-modtitle">Molecular evolution</span><span class="tb-toc-count" data-toc-ch="molecular-evolution">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#sex-sexual-selection"><span class="tb-toc-num">10</span><span class="tb-toc-modtitle">Sex and sexual selection</span><span class="tb-toc-count" data-toc-ch="sex-sexual-selection">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#social-life-history"><span class="tb-toc-num">11</span><span class="tb-toc-modtitle">Social behavior and life histories</span><span class="tb-toc-count" data-toc-ch="social-life-history">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#speciation"><span class="tb-toc-num">12</span><span class="tb-toc-modtitle">Species and speciation</span><span class="tb-toc-count" data-toc-ch="speciation">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#coevolution"><span class="tb-toc-num">13</span><span class="tb-toc-modtitle">Coevolution</span><span class="tb-toc-count" data-toc-ch="coevolution">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#macroevolution"><span class="tb-toc-num">14</span><span class="tb-toc-modtitle">The history of life</span><span class="tb-toc-count" data-toc-ch="macroevolution">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#human-evolution"><span class="tb-toc-num">15</span><span class="tb-toc-modtitle">Human evolution</span><span class="tb-toc-count" data-toc-ch="human-evolution">0/6</span></a></div></nav>
+  </aside>
+<div class="tb-main ls-col">
+<div class="evo-ls cx-ls evo-stepped" data-course="evolution" data-next-title="Distance, likelihood and Bayesian trees" data-next-unit="phylogenetic-trees">
+  <main id="main" class="evo-ls-main evo-lesson ls-main">
+  <header class="evo-ls-hero">
+    <div class="eyebrow">Chapter 3 · Topic 3.4</div>
+    <h1>Building trees by parsimony</h1>
+    <p class="lede">Parsimony picks the tree that needs the fewest changes.</p>
+    <p class="evo-tags evo-nav-ref"><span class="evo-tag">Read and build a tree</span><span class="evo-tag">Calculate</span></p>
+  </header>
+  <aside class="evo-ls-rail evo-nav-ref" aria-label="Lesson parts">
+    <p class="evo-ls-k cx-ls-k">Chapter 3 · Phylogenetic trees</p>
+    <p class="evo-ls-links"><a href="../chapters/phylogenetic-trees.html">&larr; Back to the chapter</a><a href="../notes/parsimony.html">Read the notes</a></p>
+    <div class="evo-ls-prog cx-ls-prog"><div class="evo-ls-track"><div class="evo-ls-fill"></div></div><span class="evo-ls-count">Step 1 / 11</span></div>
+    <button type="button" class="cx-ls-toggle" aria-expanded="false" aria-controls="lesson-steps"><span class="cx-ls-now">Step 1 of 11</span><span class="cx-ls-all">All steps</span></button>
+    <ol class="evo-ls-steps cx-ls-steps" id="lesson-steps"><li><a href="#hook"><span class="n">1</span><span class="t">Why this matters</span></a></li><li><a href="#builds-on"><span class="n">2</span><span class="t">What this builds on</span></a></li><li><a href="#prereq"><span class="n">3</span><span class="t">Quick check</span></a></li><li><a href="#figure"><span class="n">4</span><span class="t">See it</span></a></li><li><a href="#chain"><span class="n">5</span><span class="t">How it works</span></a></li><li><a href="#ideas"><span class="n">6</span><span class="t">Key ideas</span></a></li><li><a href="#misconception"><span class="n">7</span><span class="t">A common mistake</span></a></li><li><a href="#check"><span class="n">8</span><span class="t">Check yourself</span></a></li><li><a href="#summary"><span class="n">9</span><span class="t">Summary</span></a></li><li><a href="#next"><span class="n">10</span><span class="t">What comes next</span></a></li><li><a href="#connections"><span class="n">11</span><span class="t">Connections</span></a></li></ol>
+  </aside>
+  <div class="evo-ls-card">
+  <section class="evo-part evo-step is-on" id="hook" aria-labelledby="h-hook">
+    <p class="evo-step-k">Part 1 · Hook</p>
+    <h2 id="h-hook" tabindex="-1">Why this matters</h2>
+    <div class="evo-step-body evo-hook">For ten species there are more than 34 million possible trees. You have one table of DNA. How do you pick?</div>
+  </section>
+  <section class="evo-part evo-step" id="builds-on" aria-labelledby="h-builds-on">
+    <p class="evo-step-k">Part 2 · Before you start</p>
+    <h2 id="h-builds-on" tabindex="-1">What this builds on</h2>
+    <div class="evo-step-body"><nav class="evo-nav-ref" aria-label="Earlier topics"><ul class="evo-links"><li><a href="../notes/reading-trees.html">Reading a tree</a></li><li><a href="../notes/homology-homoplasy.html">Homology, convergence and reversal</a></li></ul></nav></div>
+  </section>
+  <section class="evo-part evo-step" id="prereq" aria-labelledby="h-prereq">
+    <p class="evo-step-k">Part 3 · Prerequisite check</p>
+    <h2 id="h-prereq" tabindex="-1">Quick check before you start</h2>
+    <div class="evo-step-body"><div class="evo-qs" data-set="prereq"><div class="evo-q" data-qid="parsimony-pre-1"><p class="evo-q-stem"><span class="evo-q-n">1.</span> Which kind of trait marks a clade?</p><ol class="evo-opts"><li>A shared derived trait</li><li>A shared ancestral trait</li><li>A trait seen in one species</li></ol><details class="evo-q-key"><summary>Show the answer</summary><p>It is new and it is shared.</p><ul><li><b>Correct:</b> A shared derived trait: </li><li>A shared ancestral trait: </li><li>A trait seen in one species: </li></ul></details></div><div class="evo-q" data-qid="parsimony-pre-2"><p class="evo-q-stem"><span class="evo-q-n">2.</span> A trait does not fit a tree. How many changes does it need?</p><ol class="evo-opts"><li>Two or more</li><li>One</li><li>None</li></ol><details class="evo-q-key"><summary>Show the answer</summary><p>One change puts a trait in a whole clade. More than one makes a homoplasy.</p><ul><li><b>Correct:</b> Two or more: </li><li>One: </li><li>None: </li></ul></details></div></div></div>
+  </section>
+  <section class="evo-part evo-step" id="figure" aria-labelledby="h-figure">
+    <p class="evo-step-k">Part 4 · See it</p>
+    <h2 id="h-figure" tabindex="-1">See it first</h2>
+    <div class="evo-step-body"><figure class="evo-figure evo-lesson-fig"><div class="evo-figimg" data-fig="parsimony-one-site"><img src="../figures/parsimony-one-site.svg" alt="Three unrooted trees of ferns P, Q, R and S. At this site P and Q have A and R and S have G. The tree that pairs P with Q needs one change, on the middle branch. The trees that pair P with R and P with S need two changes each." width="640" height="410" loading="lazy" decoding="async"></div><figcaption>The same four bases on three trees. The first tree explains them with one change. <span class="evo-credit">LevlPrep original diagram.</span></figcaption></figure></div>
+  </section>
+  <section class="evo-part evo-step" id="chain" aria-labelledby="h-chain">
+    <p class="evo-step-k">Part 5 · Step by step</p>
+    <h2 id="h-chain" tabindex="-1">How it works, step by step</h2>
+    <div class="evo-step-body"><ol class="evo-chain"><li><span class="evo-cause">Line up the same sites or traits in all <a class="gl" href="../notes/reading-trees.html" data-c="taxon">taxa</a></span><span class="evo-arrow" aria-hidden="true">→</span><span class="evo-effect">you have a <span class="gl" tabindex="0" data-c="character-matrix">character matrix</span></span></li><li><span class="evo-cause">Take a tree and count the fewest changes for each site</span><span class="evo-arrow" aria-hidden="true">→</span><span class="evo-effect">add them up: that is its score</span></li><li><span class="evo-cause">Do the same for other trees</span><span class="evo-arrow" aria-hidden="true">→</span><span class="evo-effect">the lowest score is the <span class="gl" tabindex="0" data-c="parsimony-evo">most parsimonious</span> tree</span></li><li><span class="evo-cause">Change is common on some branches</span><span class="evo-arrow" aria-hidden="true">→</span><span class="evo-effect">matches by chance pile up, and the method can be fooled</span></li></ol></div>
+  </section>
+  <section class="evo-part evo-step" id="ideas" aria-labelledby="h-ideas">
+    <p class="evo-step-k">Part 6 · Key ideas</p>
+    <h2 id="h-ideas" tabindex="-1">Key ideas</h2>
+    <div class="evo-step-body"><ul class="evo-ideas"><li><span class="gl" tabindex="0" data-c="informative-site">Informative site</span>: at least two states, each in at least two taxa.</li><li>Sites that do not vary, or vary in one taxon alone, do not choose among trees.</li><li>A <a class="gl" href="../notes/homology-homoplasy.html" data-c="shared-derived-trait">shared derived trait</a> costs one change on the right tree and more on the wrong one.</li><li>The number of trees explodes: 3 <span class="gl" tabindex="0" data-c="unrooted-tree">unrooted</span> trees for 4 taxa, over 2 million for 10.</li><li>Few changes is a good guess at history when change is rare.</li></ul></div>
+  </section>
+  <section class="evo-part evo-step" id="misconception" aria-labelledby="h-misconception">
+    <p class="evo-step-k">Part 7 · Misconception</p>
+    <h2 id="h-misconception" tabindex="-1">A common mistake</h2>
+    <div class="evo-step-body evo-misconception"><p class="evo-wrong"><b>The wrong idea:</b> The most parsimonious tree is the true tree, because <a class="gl" href="../notes/what-evolution-is.html" data-c="evolution">evolution</a> takes the simplest path.</p><p class="evo-right"><b>What actually happens:</b> Evolution takes whatever path it takes. Parsimony is a rule for us: do not assume more changes than the data call for. It can be wrong, above all when some lineages change fast.</p></div>
+  </section>
+  <section class="evo-part evo-step" id="check" aria-labelledby="h-check">
+    <p class="evo-step-k">Part 8 · Check yourself</p>
+    <h2 id="h-check" tabindex="-1">Check yourself</h2>
+    <div class="evo-step-body"><p class="evo-hint">Anything you miss goes into your review queue.</p><div class="evo-qs" data-set="check"><div class="evo-set"><section class="evo-stim" data-stim="parsimony-s1" aria-labelledby="stim-parsimony-s1"><p class="evo-stim-k">Data</p><h3 id="stim-parsimony-s1">Ten sites in four ferns</h3><div class="evo-stim-text">The same stretch of ten DNA bases was read in four ferns.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Ten sites (invented data for practice)"><table class="evo-data"><caption>Ten sites (invented data for practice)</caption><thead><tr><th scope="col">Fern</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th><th scope="col">10</th></tr></thead><tbody><tr><th scope="row">P</th><td>A</td><td>C</td><td>G</td><td>T</td><td>A</td><td>C</td><td>C</td><td>T</td><td>A</td><td>G</td></tr><tr><th scope="row">Q</th><td>A</td><td>C</td><td>G</td><td>T</td><td>G</td><td>C</td><td>C</td><td>C</td><td>A</td><td>T</td></tr><tr><th scope="row">R</th><td>G</td><td>C</td><td>A</td><td>T</td><td>A</td><td>T</td><td>C</td><td>C</td><td>A</td><td>C</td></tr><tr><th scope="row">S</th><td>G</td><td>C</td><td>A</td><td>C</td><td>G</td><td>T</td><td>C</td><td>T</td><td>G</td><td>A</td></tr></tbody></table></div><p class="evo-small evo-stim-src">Data made up for practice.</p></section><div class="evo-q" data-qid="evo-parsimony-1"><p class="evo-q-stem"><span class="evo-q-n">1.</span> How many of the ten sites are informative under parsimony?</p><p class="evo-small">Type a number.</p><details class="evo-q-key"><summary>Show the answer</summary><p>You need two states that each occur at least twice. Sites 1, 3, 5, 6 and 8 qualify. Sites 2 and 7 do not vary, sites 4 and 9 differ in one fern alone, and at site 10 all four differ.</p><ul><li>Answer: 5</li></ul></details></div><div class="evo-q" data-qid="evo-parsimony-2"><p class="evo-q-stem"><span class="evo-q-n">2.</span> Which grouping does site 5 support?</p><ol class="evo-opts"><li>P with Q, and R with S</li><li>P with S, and Q with R</li><li>No grouping, since the site does not vary</li><li>P with R, and Q with S</li></ol><details class="evo-q-key"><summary>Show the answer</summary><p>With four taxa there are three possible splits into pairs. Each informative site picks one.</p><ul><li>P with Q, and R with S: P has A and Q has G at this site.</li><li>P with S, and Q with R: P has A and S has G at this site.</li><li>No grouping, since the site does not vary: It has two As and two Gs.</li><li><b>Correct:</b> P with R, and Q with S: Right: P and R have A, and the other two have G.</li></ul></details></div><div class="evo-q" data-qid="evo-parsimony-3"><p class="evo-q-stem"><span class="evo-q-n">3.</span> Three informative sites need 1 change each on the tree that pairs P with Q, and 2 changes each on the others. Two informative sites need 2 changes each on this tree. The other sites that vary need 5 changes on any tree. What is the parsimony score of the tree that pairs P with Q?</p><p class="evo-small">Type a number.</p><details class="evo-q-key"><summary>Show the answer</summary><p><math class="evo-m"><semantics><mrow><mn>3</mn><mo>×</mo><mn>1</mn><mo>+</mo><mn>2</mn><mo>×</mo><mn>2</mn><mo>+</mo><mn>5</mn><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">3 \times 1 + 2 \times 2 + 5 = 12</annotation></semantics></math> changes.</p><ul><li>Answer: 12</li></ul></details></div></div><div class="evo-set"><section class="evo-stim" data-stim="parsimony-s2" aria-labelledby="stim-parsimony-s2"><p class="evo-stim-k">Data</p><h3 id="stim-parsimony-s2">Whales and their relatives</h3><div class="evo-stim-text">Some short DNA elements copy themselves into new places in a genome. Two species almost never get the same element in the same place independently, and a copy is almost never removed cleanly. 1 means that the element is present at that place, and 0 that it is absent.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Seven insertions in five mammals"><table class="evo-data"><caption>Seven insertions in five mammals</caption><thead><tr><th scope="col">Place in the genome</th><th scope="col">Camel</th><th scope="col">Pig</th><th scope="col">Cow</th><th scope="col">Hippo</th><th scope="col">Whale</th></tr></thead><tbody><tr><th scope="row">INO</th><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><th scope="row">Gm5</th><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td></tr><tr><th scope="row">KM14</th><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr><th scope="row">HIP4</th><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr><th scope="row">HIP24</th><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr><th scope="row">AF</th><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr><th scope="row">M11</th><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table></div><p class="evo-small evo-stim-src">Data: M. Nikaido and others, PNAS, 1999, and M. Shimamura and others, Nature, 1997 (Gm5); seven of the places, simplified</p></section><div class="evo-q" data-qid="evo-parsimony-5"><p class="evo-q-stem"><span class="evo-q-n">4.</span> Which animal do these data make the closest relative of the whale?</p><ol class="evo-opts"><li>The cow</li><li>The hippo</li><li>The pig</li><li>The camel</li></ol><details class="evo-q-key"><summary>Show the answer</summary><p>The insertions are shared derived traits, since absence is the older state.</p><ul><li>The cow: Cow and whale share two insertions, and the hippo has both of them too.</li><li><b>Correct:</b> The hippo: Right: four insertions are found in those two and in no other animal here.</li><li>The pig: Pig and whale share one insertion, and all but the camel have it.</li><li>The camel: It shares none.</li></ul></details></div><div class="evo-q" data-qid="evo-parsimony-6"><p class="evo-q-stem"><span class="evo-q-n">5.</span> What is the parsimony score of the tree (camel,(pig,(cow,(hippo,whale)))) for these seven places?</p><p class="evo-small">Type a number.</p><details class="evo-q-key"><summary>Show the answer</summary><p>Each insertion happens once, on one branch, and is passed on: <math class="evo-m"><semantics><mrow><mn>7</mn><mo>×</mo><mn>1</mn><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">7 \times 1 = 7</annotation></semantics></math> changes. No tree can do better, because each place varies.</p><ul><li>Answer: 7</li></ul></details></div><div class="evo-q" data-qid="evo-parsimony-7"><p class="evo-q-stem"><span class="evo-q-n">6.</span> On an older tree, pig and hippo are sisters, and so are cow and whale: (camel,((pig,hippo),(cow,whale))). The four places shared by hippo and whale alone then need 2 changes each, and so does Gm5. INO and M11 need 1 each. What is the score?</p><p class="evo-small">Type a number.</p><details class="evo-q-key"><summary>Show the answer</summary><p><math class="evo-m"><semantics><mrow><mn>4</mn><mo>×</mo><mn>2</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">4 \times 2 + 2 + 1 + 1 = 12</annotation></semantics></math>, five more than the best tree.</p><ul><li>Answer: 12</li></ul></details></div></div><div class="evo-q" data-qid="evo-parsimony-12"><p class="evo-q-stem"><span class="evo-q-n">7.</span> What does the principle of parsimony say about trees?</p><ol class="evo-opts"><li>Prefer the tree with the fewest species</li><li>Prefer the tree with the fewest changes</li><li>Prefer the tree with the shortest names</li><li>Prefer the tree that puts humans at the end</li></ol><details class="evo-q-key"><summary>Show the answer</summary><p>It is the same rule we use for any explanation: do not assume more than the data call for.</p><ul><li>Prefer the tree with the fewest species: The species are chosen before the search.</li><li><b>Correct:</b> Prefer the tree with the fewest changes: Right: extra changes are extra assumptions.</li><li>Prefer the tree with the shortest names: No such rule.</li><li>Prefer the tree that puts humans at the end: Tip order has no meaning.</li></ul></details></div><div class="evo-q" data-qid="evo-parsimony-13"><p class="evo-q-stem"><span class="evo-q-n">8.</span> Two lineages that are not close relatives evolve very fast. What can go wrong with parsimony?</p><ol class="evo-opts"><li>It may leave them out, because they have too many changes</li><li>It may put them at the root, because fast lineages are the oldest</li><li>Nothing, since the method counts each change that has happened</li><li>It may join them, because chance matches look like shared change</li></ol><details class="evo-q-key"><summary>Show the answer</summary><p>Parsimony assumes in effect that change is rare. On long branches it is not.</p><ul><li>It may leave them out, because they have too many changes: Parsimony places every taxon.</li><li>It may put them at the root, because fast lineages are the oldest: All living lineages are equally old.</li><li>Nothing, since the method counts each change that has happened: It counts the fewest changes that could explain the data. Hidden ones are missed.</li><li><b>Correct:</b> It may join them, because chance matches look like shared change: Right: this is called long-branch attraction. Adding more data makes the wrong answer look firmer.</li></ul></details></div></div></div>
+  </section>
+  <section class="evo-part evo-step" id="summary" aria-labelledby="h-summary">
+    <p class="evo-step-k">Part 9 · Summary</p>
+    <h2 id="h-summary" tabindex="-1">Summary</h2>
+    <div class="evo-step-body">Parsimony picks the tree that needs the fewest changes. Count the changes for each site on each tree and add them up. Only informative sites can tell trees apart. Because there are so many trees, programs search and do not check them all. The method is reliable when change is rare and can fail when branches are long.</div>
+  </section>
+  <section class="evo-part evo-step" id="next" aria-labelledby="h-next">
+    <p class="evo-step-k">Part 10 · Up next</p>
+    <h2 id="h-next" tabindex="-1">What comes next</h2>
+    <div class="evo-step-body"><nav class="evo-nav-ref" aria-label="Next topic"><p><a class="btn-press sm" href="distance-likelihood.html">Distance, likelihood and Bayesian trees &rarr;</a></p></nav></div>
+  </section>
+  <section class="evo-part evo-step" id="connections" aria-labelledby="h-connections">
+    <p class="evo-step-k">Part 11 · Connections</p>
+    <h2 id="h-connections" tabindex="-1">Connections</h2>
+    <div class="evo-step-body"><ul class="evo-links evo-nav-ref"><li><a href="../notes/reading-trees.html">Back: Reading a tree (3.1)</a></li><li><a href="../notes/homology-homoplasy.html">Back: Homology, convergence and reversal (3.3)</a></li><li><a href="distance-likelihood.html">Next: Distance, likelihood and Bayesian trees (3.5)</a></li></ul></div>
+  </section>
+    <div class="evo-ls-actions evo-nav-ref"><button type="button" class="evo-ls-back">&larr; Previous</button><button type="button" class="evo-ls-go">Continue &rarr;</button><a class="evo-ls-go" hidden href="distance-likelihood.html">Next lesson &rarr;</a></div>
+  </div>
+  <div class="cx-ls-end">
+    <!-- share row and question set link removed from lesson steps (owner 2026-11-24; design pass 2026-12-12) -->
+  </div>
+  </main>
+</div>
+</div>
+</div>
+<script>(function(){var s=document.querySelector('.evo-ls'),p=s&&s.querySelectorAll('.evo-step');if(!p||p.length<2)return;var i=0;try{var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h)),q=e&&e.closest('.evo-step');if(q)i=[].indexOf.call(p,q);else i=Math.max(0,Math.min((JSON.parse(localStorage.getItem('evolution_step_'+document.body.getAttribute('data-topic')))||{}).step|0,p.length-1));}catch(x){}for(var k=0;k<p.length;k++)p[k].classList.toggle('is-on',k===i);})();</script>
+<footer class="evo-foot xshell">
+  <p class="evo-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="evo-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="evolution" data-report-question="lesson:parsimony">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script type="application/json" id="evo-page-data">{"topic":"parsimony","unit":"phylogenetic-trees","free":false,"prereq":[{"id":"parsimony-pre-1","type":"single","unit":"phylogenetic-trees","topic":"parsimony","q":"Which kind of trait marks a clade?","options":["A shared derived trait","A shared ancestral trait","A trait seen in one species"],"correct":0,"why":{"correct":"It is new and it is shared.","options":["","",""]},"reviewHref":"../notes/homology-homoplasy.html","reviewTitle":"Homology, convergence and reversal"},{"id":"parsimony-pre-2","type":"single","unit":"phylogenetic-trees","topic":"parsimony","q":"A trait does not fit a tree. How many changes does it need?","options":["Two or more","One","None"],"correct":0,"why":{"correct":"One change puts a trait in a whole clade. More than one makes a homoplasy.","options":["","",""]},"reviewHref":"../notes/homology-homoplasy.html","reviewTitle":"Homology, convergence and reversal"}],"check":[{"id":"evo-parsimony-1","type":"numeric","unit":"phylogenetic-trees","topic":"parsimony","practice":"5","level":"apply","diff":2,"stimulus":"parsimony-s1","q":"How many of the ten sites are informative under parsimony?","numeric":{"from":{"fn":"add","args":[4,1]},"prob":false,"tol":0.1,"mistakes":[{"value":8,"why":"That counts every site that varies. A state seen in one fern groups nobody."},{"value":3,"why":"Those are the sites that support P with Q. Sites that support other groups are informative too."}],"answer":5},"why":{"correct":"You need two states that each occur at least twice. Sites 1, 3, 5, 6 and 8 qualify. Sites 2 and 7 do not vary, sites 4 and 9 differ in one fern alone, and at site 10 all four differ."}},{"id":"evo-parsimony-2","type":"single","unit":"phylogenetic-trees","topic":"parsimony","practice":"2","level":"apply","diff":2,"stimulus":"parsimony-s1","q":"Which grouping does site 5 support?","options":["P with Q, and R with S","P with S, and Q with R","No grouping, since the site does not vary","P with R, and Q with S"],"correct":3,"why":{"correct":"With four taxa there are three possible splits into pairs. Each informative site picks one.","options":["P has A and Q has G at this site.","P has A and S has G at this site.","It has two As and two Gs.","Right: P and R have A, and the other two have G."]}},{"id":"evo-parsimony-3","type":"numeric","unit":"phylogenetic-trees","topic":"parsimony","practice":"4","level":"apply","diff":2,"stimulus":"parsimony-s1","q":"Three informative sites need 1 change each on the tree that pairs P with Q, and 2 changes each on the others. Two informative sites need 2 changes each on this tree. The other sites that vary need 5 changes on any tree. What is the parsimony score of the tree that pairs P with Q?","numeric":{"from":{"fn":"add","args":[{"fn":"mul","args":[3,1]},{"fn":"mul","args":[2,2]},5]},"prob":false,"tol":0.1,"mistakes":[{"value":7,"why":"You left out the sites that vary without being informative. They add the same 5 changes to every tree."},{"value":10,"why":"That gives each informative site 1 change. Two of them conflict with this tree."}],"answer":12},"why":{"correct":"\u003cmath class=\"evo-m\">\u003csemantics>\u003cmrow>\u003cmn>3\u003c/mn>\u003cmo>×\u003c/mo>\u003cmn>1\u003c/mn>\u003cmo>+\u003c/mo>\u003cmn>2\u003c/mn>\u003cmo>×\u003c/mo>\u003cmn>2\u003c/mn>\u003cmo>+\u003c/mo>\u003cmn>5\u003c/mn>\u003cmo>=\u003c/mo>\u003cmn>12\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">3 \\times 1 + 2 \\times 2 + 5 = 12\u003c/annotation>\u003c/semantics>\u003c/math> changes."}},{"id":"evo-parsimony-5","type":"single","unit":"phylogenetic-trees","topic":"parsimony","practice":"2","level":"apply","diff":1,"stimulus":"parsimony-s2","q":"Which animal do these data make the closest relative of the whale?","options":["The cow","The hippo","The pig","The camel"],"correct":1,"why":{"correct":"The insertions are shared derived traits, since absence is the older state.","options":["Cow and whale share two insertions, and the hippo has both of them too.","Right: four insertions are found in those two and in no other animal here.","Pig and whale share one insertion, and all but the camel have it.","It shares none."]}},{"id":"evo-parsimony-6","type":"numeric","unit":"phylogenetic-trees","topic":"parsimony","practice":"4","level":"apply","diff":2,"stimulus":"parsimony-s2","q":"What is the parsimony score of the tree (camel,(pig,(cow,(hippo,whale)))) for these seven places?","numeric":{"from":{"fn":"mul","args":[7,1]},"prob":false,"tol":0.1,"mistakes":[{"value":5,"why":"That is the number of animals. Count one change for each place in the genome."}],"answer":7},"why":{"correct":"Each insertion happens once, on one branch, and is passed on: \u003cmath class=\"evo-m\">\u003csemantics>\u003cmrow>\u003cmn>7\u003c/mn>\u003cmo>×\u003c/mo>\u003cmn>1\u003c/mn>\u003cmo>=\u003c/mo>\u003cmn>7\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">7 \\times 1 = 7\u003c/annotation>\u003c/semantics>\u003c/math> changes. No tree can do better, because each place varies."}},{"id":"evo-parsimony-7","type":"numeric","unit":"phylogenetic-trees","topic":"parsimony","practice":"4","level":"analyze","diff":3,"stimulus":"parsimony-s2","q":"On an older tree, pig and hippo are sisters, and so are cow and whale: (camel,((pig,hippo),(cow,whale))). The four places shared by hippo and whale alone then need 2 changes each, and so does Gm5. INO and M11 need 1 each. What is the score?","numeric":{"from":{"fn":"add","args":[{"fn":"mul","args":[4,2]},2,1,1]},"prob":false,"tol":0.1,"mistakes":[{"value":7,"why":"That is the lowest score possible. This tree breaks up the pair of hippo and whale."}],"answer":12},"why":{"correct":"\u003cmath class=\"evo-m\">\u003csemantics>\u003cmrow>\u003cmn>4\u003c/mn>\u003cmo>×\u003c/mo>\u003cmn>2\u003c/mn>\u003cmo>+\u003c/mo>\u003cmn>2\u003c/mn>\u003cmo>+\u003c/mo>\u003cmn>1\u003c/mn>\u003cmo>+\u003c/mo>\u003cmn>1\u003c/mn>\u003cmo>=\u003c/mo>\u003cmn>12\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">4 \\times 2 + 2 + 1 + 1 = 12\u003c/annotation>\u003c/semantics>\u003c/math>, five more than the best tree."}},{"id":"evo-parsimony-12","type":"single","unit":"phylogenetic-trees","topic":"parsimony","practice":"1","level":"recall","diff":1,"q":"What does the principle of parsimony say about trees?","options":["Prefer the tree with the fewest species","Prefer the tree with the fewest changes","Prefer the tree with the shortest names","Prefer the tree that puts humans at the end"],"correct":1,"why":{"correct":"It is the same rule we use for any explanation: do not assume more than the data call for.","options":["The species are chosen before the search.","Right: extra changes are extra assumptions.","No such rule.","Tip order has no meaning."]}},{"id":"evo-parsimony-13","type":"single","unit":"phylogenetic-trees","topic":"parsimony","practice":"6","level":"analyze","diff":2,"q":"Two lineages that are not close relatives evolve very fast. What can go wrong with parsimony?","options":["It may leave them out, because they have too many changes","It may put them at the root, because fast lineages are the oldest","Nothing, since the method counts each change that has happened","It may join them, because chance matches look like shared change"],"correct":3,"why":{"correct":"Parsimony assumes in effect that change is rare. On long branches it is not.","options":["Parsimony places every taxon.","All living lineages are equally old.","It counts the fewest changes that could explain the data. Hidden ones are missed.","Right: this is called long-branch attraction. Adding more data makes the wrong answer look firmer."]}}],"stimuli":{"parsimony-s1":{"kind":"quantitative","title":"Ten sites in four ferns","html":"\u003cdiv class=\"evo-stim-text\">The same stretch of ten DNA bases was read in four ferns.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Ten sites (invented data for practice)\">\u003ctable class=\"evo-data\">\u003ccaption>Ten sites (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Fern\u003c/th>\u003cth scope=\"col\">1\u003c/th>\u003cth scope=\"col\">2\u003c/th>\u003cth scope=\"col\">3\u003c/th>\u003cth scope=\"col\">4\u003c/th>\u003cth scope=\"col\">5\u003c/th>\u003cth scope=\"col\">6\u003c/th>\u003cth scope=\"col\">7\u003c/th>\u003cth scope=\"col\">8\u003c/th>\u003cth scope=\"col\">9\u003c/th>\u003cth scope=\"col\">10\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">P\u003c/th>\u003ctd>A\u003c/td>\u003ctd>C\u003c/td>\u003ctd>G\u003c/td>\u003ctd>T\u003c/td>\u003ctd>A\u003c/td>\u003ctd>C\u003c/td>\u003ctd>C\u003c/td>\u003ctd>T\u003c/td>\u003ctd>A\u003c/td>\u003ctd>G\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Q\u003c/th>\u003ctd>A\u003c/td>\u003ctd>C\u003c/td>\u003ctd>G\u003c/td>\u003ctd>T\u003c/td>\u003ctd>G\u003c/td>\u003ctd>C\u003c/td>\u003ctd>C\u003c/td>\u003ctd>C\u003c/td>\u003ctd>A\u003c/td>\u003ctd>T\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">R\u003c/th>\u003ctd>G\u003c/td>\u003ctd>C\u003c/td>\u003ctd>A\u003c/td>\u003ctd>T\u003c/td>\u003ctd>A\u003c/td>\u003ctd>T\u003c/td>\u003ctd>C\u003c/td>\u003ctd>C\u003c/td>\u003ctd>A\u003c/td>\u003ctd>C\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">S\u003c/th>\u003ctd>G\u003c/td>\u003ctd>C\u003c/td>\u003ctd>A\u003c/td>\u003ctd>C\u003c/td>\u003ctd>G\u003c/td>\u003ctd>T\u003c/td>\u003ctd>C\u003c/td>\u003ctd>T\u003c/td>\u003ctd>G\u003c/td>\u003ctd>A\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"evo-small evo-stim-src\">Data made up for practice.\u003c/p>"},"parsimony-s2":{"kind":"quantitative","title":"Whales and their relatives","html":"\u003cdiv class=\"evo-stim-text\">Some short DNA elements copy themselves into new places in a genome. Two species almost never get the same element in the same place independently, and a copy is almost never removed cleanly. 1 means that the element is present at that place, and 0 that it is absent.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Seven insertions in five mammals\">\u003ctable class=\"evo-data\">\u003ccaption>Seven insertions in five mammals\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Place in the genome\u003c/th>\u003cth scope=\"col\">Camel\u003c/th>\u003cth scope=\"col\">Pig\u003c/th>\u003cth scope=\"col\">Cow\u003c/th>\u003cth scope=\"col\">Hippo\u003c/th>\u003cth scope=\"col\">Whale\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">INO\u003c/th>\u003ctd>0\u003c/td>\u003ctd>1\u003c/td>\u003ctd>1\u003c/td>\u003ctd>1\u003c/td>\u003ctd>1\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Gm5\u003c/th>\u003ctd>0\u003c/td>\u003ctd>0\u003c/td>\u003ctd>1\u003c/td>\u003ctd>1\u003c/td>\u003ctd>1\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">KM14\u003c/th>\u003ctd>0\u003c/td>\u003ctd>0\u003c/td>\u003ctd>0\u003c/td>\u003ctd>1\u003c/td>\u003ctd>1\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">HIP4\u003c/th>\u003ctd>0\u003c/td>\u003ctd>0\u003c/td>\u003ctd>0\u003c/td>\u003ctd>1\u003c/td>\u003ctd>1\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">HIP24\u003c/th>\u003ctd>0\u003c/td>\u003ctd>0\u003c/td>\u003ctd>0\u003c/td>\u003ctd>1\u003c/td>\u003ctd>1\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">AF\u003c/th>\u003ctd>0\u003c/td>\u003ctd>0\u003c/td>\u003ctd>0\u003c/td>\u003ctd>1\u003c/td>\u003ctd>1\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">M11\u003c/th>\u003ctd>0\u003c/td>\u003ctd>0\u003c/td>\u003ctd>0\u003c/td>\u003ctd>0\u003c/td>\u003ctd>1\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"evo-small evo-stim-src\">Data: M. Nikaido and others, PNAS, 1999, and M. Shimamura and others, Nature, 1997 (Gm5); seven of the places, simplified\u003c/p>"}}}</script>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/lesson.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script src="../../assets/premium.js" defer></script>
+<script>window.EvoSection = 'learn'; window.EvoBase = '../';</script>
+<script src="../assets/evo-curriculum.js" defer></script>
+<script src="../assets/evo-core.js" defer></script>
+<script src="../assets/evo-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/evo-expr.js" defer></script>
+<script src="../assets/evo-math.js" defer></script>
+<script src="../assets/evo-calc.js" defer></script>
+<script src="../assets/evo-grade.js" defer></script>
+<script src="../assets/evo-questions.js" defer></script>
+<script src="../assets/evo-lesson.js" defer></script>
+<script src="../assets/evo-toc.js" defer></script>
+</body>
+</html>

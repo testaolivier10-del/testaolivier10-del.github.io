@@ -117,7 +117,7 @@ https://:project.:account.workers.dev/*
 `;
 
 function main() {
-  const files = execFileSync('git', ['ls-files', '-z'], { cwd: ROOT }).toString().split('\0').filter(Boolean);
+  const files = execFileSync('git', ['ls-files', '-z'], { cwd: ROOT, maxBuffer: 64 * 1024 * 1024 }).toString().split('\0').filter(Boolean);
   const site = files.filter(published);
   const vaulted = {};
   const counts = {};

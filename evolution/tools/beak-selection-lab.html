@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beak Selection Lab — Evolution | LevlPrep</title>
+<meta name="description" content="Watch natural selection on finch beaks: choose the seeds a drought leaves, see who survives and whether the young shift, then solve selection problems.">
+<link rel="canonical" href="https://levlprep.com/evolution/tools/beak-selection-lab.html">
+<meta property="og:title" content="Beak Selection Lab — Evolution | LevlPrep">
+<meta property="og:description" content="Watch natural selection on finch beaks: choose the seeds a drought leaves, see who survives and whether the young shift, then solve selection problems.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://levlprep.com/evolution/tools/beak-selection-lab.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/evolution/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/evo.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://levlprep.com/evolution/tools/beak-selection-lab.html#tool",
+      "name": "Beak Selection Lab",
+      "url": "https://levlprep.com/evolution/tools/beak-selection-lab.html",
+      "description": "Watch natural selection on finch beaks: choose the seeds a drought leaves, see who survives and whether the young shift, then solve selection problems.",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any",
+      "isAccessibleForFree": true,
+      "isPartOf": {
+        "@id": "https://levlprep.com/evolution/#course"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Evolution",
+          "item": "https://levlprep.com/evolution/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Tools",
+          "item": "https://levlprep.com/evolution/tools.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Beak Selection Lab",
+          "item": "https://levlprep.com/evolution/tools/beak-selection-lab.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="evo" data-app="tool-beak-selection-lab">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<!-- r3-toolband:start -->
+
+<!-- r3-toolband:end -->
+<main id="main" class="xshell evo-app">
+  <nav class="evo-crumb evo-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Evolution</a> <span aria-hidden="true">&rsaquo;</span> <a href="../tools.html">Tools</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Beak Selection Lab</span></nav>
+  <header class="hero evo-hero"><div class="eyebrow">Evolution trainer</div><h1>Beak Selection Lab</h1><p class="lede">Choose the seeds, see which finches live, and see what their young look like.</p></header>
+  <div id="app" class="evo-app-mount" data-slug="beak-selection-lab" data-src="../assets/tool-data/beak-selection-lab.json" data-studio="1"><noscript><p>This tool needs JavaScript. Every notes page works without it.</p></noscript><details class="tool-about"><summary>About this tool</summary><p>Fifty finches stand in line by beak depth. Choose which seeds a dry season leaves, see who lives, and see what their young look like. No bird ever changes its beak. The population can, if beaks are inherited.</p><h2 class="tool-about-h">How the tool decides</h2><p><b>Who lives.</b> Each bird’s chance to live depends on its beak and on the seeds that are left. With seeds of every size, all birds have the same chance. The harder the season, the fewer live.</p><p><b>The young.</b> The survivors are the parents. Their young, once grown, average the old mean plus the inherited part of the survivors’ shift: old mean + heritability × S.</p><p class="tool-about-n">Notes for this topic: <a href="../notes/measuring-selection.html">Measuring selection in the wild</a></p></details></div>
+</main>
+<footer class="evo-foot xshell">
+  <p class="evo-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="evo-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="evolution" data-report-question="tool:beak-selection-lab">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<link rel="stylesheet" href="../assets/tools/evo-tools.css">
+<link rel="stylesheet" href="../assets/tools/beak-selection-lab.css">
+<link rel="stylesheet" href="../../assets/course/tool-studio.css">
+<link rel="stylesheet" href="../../assets/course/tool-kit2.css">
+<link rel="stylesheet" href="../../assets/course/scene-fx.css">
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/tool-studio.js" defer></script>
+<script src="../../assets/course/tool-kit2.js" defer></script>
+<script src="../../assets/course/scene-fx.js" defer></script>
+<script src="../../assets/premium.js" defer></script>
+<script>window.EvoSection = 'tools'; window.EvoBase = '../';</script>
+<script src="../assets/evo-curriculum.js" defer></script>
+<script src="../assets/evo-core.js" defer></script>
+<script src="../assets/evo-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/evo-expr.js" defer></script>
+<script src="../assets/evo-math.js" defer></script>
+<script src="../assets/evo-calc.js" defer></script>
+<script src="../assets/evo-grade.js" defer></script>
+<script src="../assets/evo-questions.js" defer></script>
+<script src="../assets/tools/evo-tool-math.js" defer></script>
+<script src="../assets/tools/math/beak-selection-lab.js" defer></script>
+<script src="../assets/tools/evo-tools.js" defer></script>
+<script src="../assets/tools/evo-plot.js" defer></script>
+<script src="../assets/tools/beak-selection-lab.js" defer></script>
+</body>
+</html>

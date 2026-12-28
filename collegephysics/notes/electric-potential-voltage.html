@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electric potential and… — College Physics Notes | LevlPrep</title>
+<meta name="description" content="A static spark from a doorknob can reach 10,000 V and does no harm. A wall outlet has 120 V and can kill. To see why, you need to know what a volt counts.">
+<link rel="canonical" href="https://levlprep.com/collegephysics/notes/electric-potential-voltage.html">
+<meta property="og:title" content="Electric potential and… — College Physics Notes | LevlPrep">
+<meta property="og:description" content="A static spark from a doorknob can reach 10,000 V and does no harm. A wall outlet has 120 V and can kill. To see why, you need to know what a volt counts.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegephysics/notes/electric-potential-voltage.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegephysics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/cph.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegephysics/notes/electric-potential-voltage.html#reading",
+      "name": "Electric potential and voltage",
+      "url": "https://levlprep.com/collegephysics/notes/electric-potential-voltage.html",
+      "description": "A static spark from a doorknob can reach 10,000 V and does no harm. A wall outlet has 120 V and can kill. To see why, you need to know what a volt counts.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "electric potential and voltage explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegephysics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "College Physics",
+          "item": "https://levlprep.com/collegephysics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Electric potential and capacitance",
+          "item": "https://levlprep.com/collegephysics/chapters/electric-potential.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Electric potential and voltage: notes",
+          "item": "https://levlprep.com/collegephysics/notes/electric-potential-voltage.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="cph" data-topic="electric-potential-voltage" data-unit="electric-potential">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegephysics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="cph-crumb cph-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">College Physics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/electric-potential.html">Electric potential and capacitance</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Electric potential and voltage: notes</span></nav>
+<p class="issue">Chapter 17 <i></i> Topic 17.2</p>
+<h1 class="deck bk-title" id="r3Title">Electric potential <span>and voltage</span></h1>
+<p class="hand cph-nav-ref">draw it, then solve it</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=electric-potential-voltage">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegephysics/notes/electric-potential-voltage.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta cph-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="electric-potential-voltage">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegephysics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegephysics">
+  <button type="button" class="tb-toc-btn" aria-controls="cph-rail" aria-expanded="false">&#9776; Chapter 17 contents</button>
+  <aside class="tb-rail cph-nav-ref bk-rail" id="cph-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/electric-charge-field.html"><span class="bk-toc-n">16</span>Electric charge and field</a>
+    <a class="bk-toc-chap" href="../chapters/electric-potential.html"><span class="bk-toc-chap-n">17</span><span><b>Electric potential and capacitance</b><small>5 topics</small></span></a>
+    <div class="cph-toc-prog" data-toc-prog="electric-potential"><div class="tb-progress-row"><span><b>0</b> of 5 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="potential-energy-charges"><a href="potential-energy-charges.html"><span class="bk-toc-n">17.1</span>Electric potential energy</a></li><li class="current" data-toc-t="electric-potential-voltage"><a href="#main" aria-current="page"><span class="bk-toc-n">17.2</span>Electric potential and voltage</a><div class="bk-toc-onpage"><p>On this page</p><a href="#energy-for-each-coulomb">Energy for each coulomb</a><a href="#which-way-do-charges-go">Which way do charges go?</a><a href="#the-electron-volt">The electron volt</a><a href="#the-potential-of-point-charges">The potential of point charges</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="equipotentials"><a href="equipotentials.html"><span class="bk-toc-n">17.3</span>Equipotentials and the field</a></li><li data-toc-t="capacitors-dielectrics"><a href="capacitors-dielectrics.html"><span class="bk-toc-n">17.4</span>Capacitors and dielectrics</a></li><li data-toc-t="capacitor-energy"><a href="capacitor-energy.html"><span class="bk-toc-n">17.5</span>Energy in a capacitor and capacitor networks</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/electric-circuits.html"><span class="bk-toc-n">18</span>Current and circuits</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="cph-prose bk-prose">
+<p>A static spark from a doorknob can reach 10,000 V and does no harm. A wall outlet has 120 V and can kill. To see why, you need to know what a <span class="gl" tabindex="0" data-c="volt">volt</span> counts.</p>
+
+<h2 id="energy-for-each-coulomb">Energy for each coulomb</h2>
+<p>Place a +1 nC charge at some point and suppose that it has 5 μJ of <a class="gl" href="../notes/potential-energy-charges.html" data-c="electric-potential-energy">electric potential energy</a>. A +2 nC charge at the same point has 10 μJ. The energy depends on the charge you bring, and the energy <i>divided by the charge</i> does not. That ratio is the <b><span class="gl" tabindex="0" data-c="electric-potential">electric potential</span></b> <i>V</i> of the point:</p>
+<p><math class="cph-m" display="block"><semantics><mrow><mi>V</mi><mo>=</mo><mfrac><mi>U</mi><mi>q</mi></mfrac></mrow><annotation encoding="application/x-tex">V = \frac{U}{q}</annotation></semantics></math></p>
+<p>The unit is the <b>volt</b>: 1 V = 1 J/C. Potential is a number with a sign, not a <a class="gl" href="../notes/vectors-components.html" data-c="vector">vector</a>.</p>
+<p>What matters in practice is the <b><span class="gl" tabindex="0" data-c="potential-difference">potential difference</span></b> between two points, also called <b>voltage</b>:</p>
+<p><math class="cph-m" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>U</mi><mo>=</mo><mi>q</mi><mi mathvariant="normal">Δ</mi><mi>V</mi><mspace width="2em"></mspace><mi mathvariant="normal">Δ</mi><mi>V</mi><mo>=</mo><msub><mi>V</mi><mrow><mi>e</mi><mi>n</mi><mi>d</mi></mrow></msub><mo>−</mo><msub><mi>V</mi><mrow><mi>s</mi><mi>t</mi><mi>a</mi><mi>r</mi><mi>t</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\Delta U = q\Delta V \qquad \Delta V = V_{end} - V_{start}</annotation></semantics></math></p>
+<p>So a 9 V battery changes the energy of every coulomb that passes through it by 9 J. The doorknob spark carries well under a microcoulomb, so 10,000 V gives only a few millijoules.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th></th><th>Electric potential <i>V</i></th><th>Electric potential energy <i>U</i></th></tr></thead>
+<tbody>
+<tr><th>Belongs to</th><td>A point</td><td>A charge at that point</td></tr>
+<tr><th>Unit</th><td>Volt (J/C)</td><td><a class="gl" href="../notes/work-by-force.html" data-c="joule">Joule</a></td></tr>
+<tr><th>If you double the charge placed there</th><td>Same</td><td>Doubles</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="which-way-do-charges-go">Which way do charges go?</h2>
+<p>A charge that is let go moves toward lower potential <i>energy</i>. For a positive charge that means lower potential. For a negative charge it means <i>higher</i> potential, because <math class="cph-m"><semantics><mrow><mi>U</mi><mo>=</mo><mi>q</mi><mi>V</mi></mrow><annotation encoding="application/x-tex">U = qV</annotation></semantics></math> and <i>q</i> is negative.</p>
+<figure id="fig-gap"  class="cph-figure"><div class="cph-figimg" data-fig="electric-potential-voltage-gap"><img src="../figures/electric-potential-voltage-gap.svg" alt="Two plates at 500 volts and 0 volts. A proton released at the 500 volt plate moves toward the 0 volt plate, along the field. An electron released at the 0 volt plate moves toward the 500 volt plate. Each gains 500 electron volts of kinetic energy." width="640" height="413" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Both particles lose potential energy, although they go in opposite directions. <span class="cph-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>The field points from high potential to low potential. Going along the field is going downhill in volts.</p>
+
+<h2 id="the-electron-volt">The electron volt</h2>
+<p>For one electron, a joule is far too large. The <b><span class="gl" tabindex="0" data-c="electronvolt">electron volt</span></b> (eV) is the energy change of one <a class="gl" href="../notes/charge-conductors.html" data-c="elementary-charge">elementary charge</a> that crosses 1 V:</p>
+<p><math class="cph-m" display="block"><semantics><mrow><mn>1</mn><mspace width="0.25em"></mspace><mtext>eV</mtext><mo>=</mo><mo stretchy="false">(</mo><mn>1.60</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>19</mn></mrow></msup><mspace width="0.25em"></mspace><mtext>C</mtext><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>1</mn><mspace width="0.25em"></mspace><mtext>V</mtext><mo stretchy="false">)</mo><mo>=</mo><mn>1.60</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>19</mn></mrow></msup><mspace width="0.25em"></mspace><mtext>J</mtext></mrow><annotation encoding="application/x-tex">1\ \text{eV} = (1.60 \times 10^{-19}\ \text{C})(1\ \text{V}) = 1.60 \times 10^{-19}\ \text{J}</annotation></semantics></math></p>
+<p>It is a unit of energy, not of voltage. A proton that crosses 500 V changes its energy by 500 eV. A Ca<sup>2+</sup> ion that crosses 500 V changes it by 1000 eV.</p>
+<div class="worked">
+<p><b>Worked problem: electrons in an X-ray tube.</b> Electrons start at rest and cross 40 V in a test of the tube. How fast do they end up?</p>
+<p><b>1. Principle.</b> The <a class="gl" href="../notes/potential-energy.html" data-c="potential-energy">potential energy</a> lost becomes <a class="gl" href="../notes/kinetic-energy-theorem.html" data-c="kinetic-energy">kinetic energy</a>: <math class="cph-m"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup><mo>=</mo><mi>e</mi><mi mathvariant="normal">Δ</mi><mi>V</mi></mrow><annotation encoding="application/x-tex">\frac{1}{2}mv^2 = e\Delta V</annotation></semantics></math>.</p>
+<p><b>2. Energy.</b> 40 eV, which is <math class="cph-m"><semantics><mrow><mn>40</mn><mo stretchy="false">(</mo><mn>1.60</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>19</mn></mrow></msup><mspace width="0.25em"></mspace><mtext>J</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">40(1.60 \times 10^{-19}\ \text{J})</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>6.4</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>18</mn></mrow></msup><mspace width="0.25em"></mspace><mtext>J</mtext></mrow><annotation encoding="application/x-tex">= 6.4 \times 10^{-18}\ \text{J}</annotation></semantics></math>.</p>
+<p><b>3. Speed.</b> <math class="cph-m"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><msqrt><mfrac><mrow><mn>2</mn><mo stretchy="false">(</mo><mn>6.4</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>18</mn></mrow></msup><mspace width="0.25em"></mspace><mtext>J</mtext><mo stretchy="false">)</mo></mrow><mrow><mn>9.11</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>31</mn></mrow></msup><mspace width="0.25em"></mspace><mtext>kg</mtext></mrow></mfrac></msqrt></mrow><annotation encoding="application/x-tex">= \sqrt{\frac{2(6.4 \times 10^{-18}\ \text{J})}{9.11 \times 10^{-31}\ \text{kg}}}</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>3.7</mn><mo>×</mo><msup><mn>10</mn><mn>6</mn></msup><mspace width="0.25em"></mspace><mtext>m/s</mtext></mrow><annotation encoding="application/x-tex">= 3.7 \times 10^6\ \text{m/s}</annotation></semantics></math>.</p>
+<p><b>4. Why so low a voltage?</b> The real tube uses about 100,000 V. Electrons then move at more than half the speed of light, and this simple equation no longer works.</p>
+</div>
+
+<h2 id="the-potential-of-point-charges">The potential of point charges</h2>
+<p>Divide <math class="cph-m"><semantics><mrow><mi>U</mi><mo>=</mo><mfrac><mrow><mi>k</mi><msub><mi>q</mi><mn>1</mn></msub><msub><mi>q</mi><mn>2</mn></msub></mrow><mi>r</mi></mfrac></mrow><annotation encoding="application/x-tex">U = \frac{kq_1q_2}{r}</annotation></semantics></math> by one of the charges, and you have the potential made by the other:</p>
+<p><math class="cph-m" display="block"><semantics><mrow><mi>V</mi><mo>=</mo><mfrac><mrow><mi>k</mi><mi>q</mi></mrow><mi>r</mi></mfrac></mrow><annotation encoding="application/x-tex">V = \frac{kq}{r}</annotation></semantics></math></p>
+<p>It is positive near a positive charge, negative near a negative one, and zero very far away.</p>
+<figure id="fig-point"  class="cph-figure"><div class="cph-figimg" data-fig="electric-potential-voltage-point"><img src="../figures/electric-potential-voltage-point.svg" alt="A computed curve of the electric potential near a charge of plus 20 nanocoulombs. It is about 6000 volts at 3 centimeters and about 3000 volts at 6 centimeters. The potential halves each time the distance doubles." width="640" height="464" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> Twice as far, half the potential. The field would fall to a quarter. <span class="cph-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>With several charges, add the numbers. There are no angles and no parts, and this makes potential easier to work with than the field.</p>
+<div class="worked">
+<p><b>Worked problem: moving a charge between two points.</b> Charges of +9.0 nC and −3.0 nC are fixed. Point P is 0.10 m from the first and 0.30 m from the second. Point S is 0.30 m from the first and 0.10 m from the second. How much work must you do to move +2.0 nC slowly from S to P?</p>
+<p><b>1. Potential at P.</b> <math class="cph-m"><semantics><mrow><msub><mi>V</mi><mi>P</mi></msub></mrow><annotation encoding="application/x-tex">V_P</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>8.99</mn><mo>×</mo><msup><mn>10</mn><mn>9</mn></msup><mrow><mo fence="true" stretchy="true">(</mo><mrow><mfrac><mrow><mn>9.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>9</mn></mrow></msup></mrow><mn>0.10</mn></mfrac><mo>−</mo><mfrac><mrow><mn>3.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>9</mn></mrow></msup></mrow><mn>0.30</mn></mfrac></mrow><mo fence="true" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">= 8.99 \times 10^9 \left(\frac{9.0 \times 10^{-9}}{0.10} - \frac{3.0 \times 10^{-9}}{0.30}\right)</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>809</mn><mo>−</mo><mn>90</mn></mrow><annotation encoding="application/x-tex">= 809 - 90</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>719</mn><mspace width="0.25em"></mspace><mtext>V</mtext></mrow><annotation encoding="application/x-tex">= 719\ \text{V}</annotation></semantics></math>.</p>
+<p><b>2. Potential at S.</b> <math class="cph-m"><semantics><mrow><msub><mi>V</mi><mi>S</mi></msub></mrow><annotation encoding="application/x-tex">V_S</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>8.99</mn><mo>×</mo><msup><mn>10</mn><mn>9</mn></msup><mrow><mo fence="true" stretchy="true">(</mo><mrow><mfrac><mrow><mn>9.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>9</mn></mrow></msup></mrow><mn>0.30</mn></mfrac><mo>−</mo><mfrac><mrow><mn>3.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>9</mn></mrow></msup></mrow><mn>0.10</mn></mfrac></mrow><mo fence="true" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">= 8.99 \times 10^9 \left(\frac{9.0 \times 10^{-9}}{0.30} - \frac{3.0 \times 10^{-9}}{0.10}\right)</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>270</mn><mo>−</mo><mn>270</mn></mrow><annotation encoding="application/x-tex">= 270 - 270</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>0</mn><mspace width="0.25em"></mspace><mtext>V</mtext></mrow><annotation encoding="application/x-tex">= 0\ \text{V}</annotation></semantics></math>.</p>
+<p><b>3. Work.</b> <math class="cph-m"><semantics><mrow><mi>W</mi></mrow><annotation encoding="application/x-tex">W</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mi>q</mi><mi mathvariant="normal">Δ</mi><mi>V</mi></mrow><annotation encoding="application/x-tex">= q\Delta V</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mo stretchy="false">(</mo><mn>2.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>9</mn></mrow></msup><mspace width="0.25em"></mspace><mtext>C</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= (2.0 \times 10^{-9}\ \text{C})</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">(</mo><mn>719</mn><mspace width="0.25em"></mspace><mtext>V</mtext><mo>−</mo><mn>0</mn><mspace width="0.25em"></mspace><mtext>V</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(719\ \text{V} - 0\ \text{V})</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>1.4</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>6</mn></mrow></msup><mspace width="0.25em"></mspace><mtext>J</mtext></mrow><annotation encoding="application/x-tex">= 1.4 \times 10^{-6}\ \text{J}</annotation></semantics></math>.</p>
+<p><b>4. Read it.</b> The work is positive: you push a positive charge up to a higher potential.</p>
+</div>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Sending electrons to low potential.</b> They speed up toward high potential.</li>
+<li><b>Squaring <i>r</i> in <math class="cph-m"><semantics><mrow><mfrac><mrow><mi>k</mi><mi>q</mi></mrow><mi>r</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{kq}{r}</annotation></semantics></math>.</b> The square belongs to the field.</li>
+<li><b>Dropping the sign of a charge.</b> Potentials add with signs.</li>
+<li><b>Thinking that zero potential means zero field</b>, or the reverse.</li>
+<li><b>Calling eV a voltage.</b> It is an energy.</li>
+</ul>
+
+    </article>
+    <p class="cph-report-page cph-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegephysics" data-report-question="notes:electric-potential-voltage">Report a problem</button></p>
+    <nav class="tb-chapter-nav cph-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="potential-energy-charges.html"><span>&larr; Previous topic</span><b>Electric potential energy</b></a><a class="tb-chapter-link next" href="equipotentials.html"><span>Next topic &rarr;</span><b>Equipotentials and the field</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/electric-potential-voltage.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="cph-foot xshell">
+  <p class="cph-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="cph-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegephysics" data-report-question="notes:electric-potential-voltage">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CphSection = 'learn'; window.CphBase = '../';</script>
+<script src="../assets/cph-curriculum.js" defer></script>
+<script src="../assets/cph-core.js" defer></script>
+<script src="../assets/cph-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/cph-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

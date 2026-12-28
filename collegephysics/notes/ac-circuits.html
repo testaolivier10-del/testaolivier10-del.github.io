@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alternating current… — College Physics Notes | LevlPrep</title>
+<meta name="description" content="The voltage at your outlet is never at rest. It swings from +170 V to −170 V and back, 60 times each second.">
+<link rel="canonical" href="https://levlprep.com/collegephysics/notes/ac-circuits.html">
+<meta property="og:title" content="Alternating current… — College Physics Notes | LevlPrep">
+<meta property="og:description" content="The voltage at your outlet is never at rest. It swings from +170 V to −170 V and back, 60 times each second.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegephysics/notes/ac-circuits.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegephysics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/cph.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegephysics/notes/ac-circuits.html#reading",
+      "name": "Alternating current circuits",
+      "url": "https://levlprep.com/collegephysics/notes/ac-circuits.html",
+      "description": "The voltage at your outlet is never at rest. It swings from +170 V to −170 V and back, 60 times each second.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "alternating current circuits explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegephysics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "College Physics",
+          "item": "https://levlprep.com/collegephysics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Induction and alternating current",
+          "item": "https://levlprep.com/collegephysics/chapters/induction-ac.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Alternating current circuits: notes",
+          "item": "https://levlprep.com/collegephysics/notes/ac-circuits.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="cph" data-topic="ac-circuits" data-unit="induction-ac">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegephysics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="cph-crumb cph-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">College Physics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/induction-ac.html">Induction and alternating current</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Alternating current circuits: notes</span></nav>
+<p class="issue">Chapter 20 <i></i> Topic 20.6</p>
+<h1 class="deck bk-title" id="r3Title">Alternating current <span>circuits</span></h1>
+<p class="hand cph-nav-ref">draw it, then solve it</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=ac-circuits">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegephysics/notes/ac-circuits.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta cph-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="ac-circuits">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegephysics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegephysics">
+  <button type="button" class="tb-toc-btn" aria-controls="cph-rail" aria-expanded="false">&#9776; Chapter 20 contents</button>
+  <aside class="tb-rail cph-nav-ref bk-rail" id="cph-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/magnetism.html"><span class="bk-toc-n">19</span>Magnetism</a>
+    <a class="bk-toc-chap" href="../chapters/induction-ac.html"><span class="bk-toc-chap-n">20</span><span><b>Induction and alternating current</b><small>6 topics</small></span></a>
+    <div class="cph-toc-prog" data-toc-prog="induction-ac"><div class="tb-progress-row"><span><b>0</b> of 6 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="magnetic-flux-faraday"><a href="magnetic-flux-faraday.html"><span class="bk-toc-n">20.1</span>Magnetic flux and Faraday's law</a></li><li data-toc-t="lenz-law"><a href="lenz-law.html"><span class="bk-toc-n">20.2</span>Lenz's law</a></li><li data-toc-t="motional-emf-generators"><a href="motional-emf-generators.html"><span class="bk-toc-n">20.3</span>Motional emf and generators</a></li><li data-toc-t="transformers"><a href="transformers.html"><span class="bk-toc-n">20.4</span>Transformers and power lines</a></li><li data-toc-t="inductors"><a href="inductors.html"><span class="bk-toc-n">20.5</span>Inductors and RL circuits</a></li><li class="current" data-toc-t="ac-circuits"><a href="#main" aria-current="page"><span class="bk-toc-n">20.6</span>Alternating current circuits</a><div class="bk-toc-onpage"><p>On this page</p><a href="#what-does-120-v-mean">What does 120 V mean?</a><a href="#capacitors-and-coils">Capacitors and coils</a><a href="#in-series-the-impedance">In series: the impedance</a><a href="#resonance">Resonance</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/electromagnetic-waves.html"><span class="bk-toc-n">21</span>Electromagnetic waves</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="cph-prose bk-prose">
+<p>The <a class="gl" href="../notes/electric-potential-voltage.html" data-c="potential-difference">voltage</a> at your outlet is never at rest. It swings from +170 V to −170 V and back, 60 times each second. <a class="gl" href="../notes/resistance-ohms-law.html" data-c="ohms-law">Ohm's law</a> still works for a <a class="gl" href="../notes/resistance-ohms-law.html" data-c="resistor">resistor</a> at each moment. Coils and <a class="gl" href="../notes/capacitors-dielectrics.html" data-c="capacitor">capacitors</a> behave in a new way, and this way has uses.</p>
+
+<h2 id="what-does-120-v-mean">What does 120 V mean?</h2>
+<p>The average of the voltage over a cycle is zero. That tells us nothing. So we ask: which steady voltage would heat a resistor just as much? Heat goes with <math class="cph-m"><semantics><mrow><msup><mi>V</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">V^2</annotation></semantics></math>, and the average of <math class="cph-m"><semantics><mrow><msup><mi>sin</mi><mn>2</mn></msup><mo lspace="0" rspace="0.1667em">&#x2061;</mo></mrow><annotation encoding="application/x-tex">\sin^2</annotation></semantics></math> is one half. This gives the <b><span class="gl" tabindex="0" data-c="rms-voltage">rms voltage</span></b>:</p>
+<p><math class="cph-m" display="block"><semantics><mrow><msub><mi>V</mi><mrow><mi>r</mi><mi>m</mi><mi>s</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>V</mi><mrow><mi>p</mi><mi>e</mi><mi>a</mi><mi>k</mi></mrow></msub><msqrt><mn>2</mn></msqrt></mfrac><mspace width="1em"></mspace><mtext>and</mtext><mspace width="1em"></mspace><msub><mi>I</mi><mrow><mi>r</mi><mi>m</mi><mi>s</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>I</mi><mrow><mi>p</mi><mi>e</mi><mi>a</mi><mi>k</mi></mrow></msub><msqrt><mn>2</mn></msqrt></mfrac></mrow><annotation encoding="application/x-tex">V_{rms} = \frac{V_{peak}}{\sqrt{2}} \quad \text{and} \quad I_{rms} = \frac{I_{peak}}{\sqrt{2}}</annotation></semantics></math></p>
+<p>The letters mean "root mean square". When someone says 120 V <a class="gl" href="../notes/motional-emf-generators.html" data-c="alternating-current">AC</a>, it is the rms value. With rms values, <math class="cph-m"><semantics><mrow><mi>P</mi><mo>=</mo><mi>I</mi><mi>V</mi></mrow><annotation encoding="application/x-tex">P = IV</annotation></semantics></math> and <math class="cph-m"><semantics><mrow><mi>V</mi><mo>=</mo><mi>I</mi><mi>R</mi></mrow><annotation encoding="application/x-tex">V = IR</annotation></semantics></math> work for a resistor as they do for DC. From here on, <i>V</i> and <i>I</i> are rms values.</p>
+
+<h2 id="capacitors-and-coils">Capacitors and coils</h2>
+<p>A capacitor blocks a steady current. With AC it charges, discharges and charges the other way, so a current flows in the wires all the time. A coil works against every change, so it limits AC even if its wire has no resistance. For both we can write <math class="cph-m"><semantics><mrow><mi>V</mi><mo>=</mo><mi>I</mi><mi>X</mi></mrow><annotation encoding="application/x-tex">V = IX</annotation></semantics></math>. The number <i>X</i> is called <b><span class="gl" tabindex="0" data-c="capacitive-reactance">reactance</span></b> and is measured in <a class="gl" href="../notes/resistance-ohms-law.html" data-c="ohm-unit">ohms</a>:</p>
+<p><math class="cph-m" display="block"><semantics><mrow><msub><mi>X</mi><mi>C</mi></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>π</mi><mi>f</mi><mi>C</mi></mrow></mfrac><mspace width="1em"></mspace><mtext>and</mtext><mspace width="1em"></mspace><msub><mi>X</mi><mi>L</mi></msub><mo>=</mo><mn>2</mn><mi>π</mi><mi>f</mi><mi>L</mi></mrow><annotation encoding="application/x-tex">X_C = \frac{1}{2\pi fC} \quad \text{and} \quad X_L = 2\pi fL</annotation></semantics></math></p>
+<p>At a high <a class="gl" href="../notes/simple-harmonic-motion.html" data-c="frequency">frequency</a> a capacitor lets current through easily, and a coil hardly at all. At a low frequency it is the other way around.</p>
+<figure id="fig-phase"  class="cph-figure"><div class="cph-figimg" data-fig="ac-circuits-phase"><img src="../figures/ac-circuits-phase.svg" alt="Three graphs of current and voltage over two cycles. In a resistor both peak together. In a capacitor the current peaks a quarter cycle before the voltage. In an inductor the voltage peaks a quarter cycle before the current." width="640" height="486" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> A quarter cycle is a phase angle of 90°. <span class="cph-credit">LevlPrep original diagram.</span></figcaption></figure>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th></th><th>Limits the current by</th><th>At higher frequency</th><th>Which peaks first?</th><th>Uses power?</th></tr></thead>
+<tbody>
+<tr><td>Resistor</td><td><i>R</i></td><td>No change</td><td>Both together</td><td>Yes</td></tr>
+<tr><td>Capacitor</td><td><i>X<sub>C</sub></i></td><td>Falls</td><td>Current</td><td>No</td></tr>
+<tr><td><a class="gl" href="../notes/inductors.html" data-c="inductor">Inductor</a></td><td><i>X<sub>L</sub></i></td><td>Grows</td><td>Voltage</td><td>No</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="in-series-the-impedance">In series: the impedance</h2>
+<p>In a series circuit the same current flows through each part. But the voltages do not peak together. Those of the coil and the capacitor are half a cycle apart, so they work against each other. What is left is a quarter cycle away from the voltage of the resistor. Quantities a quarter cycle apart combine like the sides of a right triangle. The total is the <b>impedance</b>:</p>
+<p><math class="cph-m" display="block"><semantics><mrow><mi>Z</mi><mo>=</mo><msqrt><mrow><msup><mi>R</mi><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><msub><mi>X</mi><mi>L</mi></msub><mo>−</mo><msub><mi>X</mi><mi>C</mi></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></msqrt><mspace width="1em"></mspace><mtext>with</mtext><mspace width="1em"></mspace><mi>I</mi><mo>=</mo><mfrac><mi>V</mi><mi>Z</mi></mfrac></mrow><annotation encoding="application/x-tex">Z = \sqrt{R^2 + (X_L - X_C)^2} \quad \text{with} \quad I = \frac{V}{Z}</annotation></semantics></math></p>
+<figure id="fig-triangle"  class="cph-figure"><div class="cph-figimg" data-fig="ac-circuits-triangle"><img src="../figures/ac-circuits-triangle.svg" alt="Left: an arrow for the resistance to the right, one for the inductive reactance up and a longer one for the capacitive reactance down. Right: the two reactances partly cancel. The rest, 57 ohms, and the resistance of 40 ohms are the sides of a right triangle, and the impedance of 70 ohms is its hypotenuse." width="640" height="487" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> Drawn to scale. The longer reactance wins, and here that is the capacitor. <span class="cph-credit">LevlPrep original diagram.</span></figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: a coil with resistance.</b> The coil of a pump has 25 Ω and 0.11 H. It runs on 120 V at 60 Hz. Find the current and the power.</p>
+<p><b>1. Reactance.</b> <math class="cph-m"><semantics><mrow><msub><mi>X</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">X_L</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>2</mn><mi>π</mi><mo stretchy="false">(</mo><mn>60</mn><mspace width="0.25em"></mspace><mtext>Hz</mtext><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>0.11</mn><mspace width="0.25em"></mspace><mtext>H</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= 2\pi(60\ \text{Hz})(0.11\ \text{H})</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>41</mn><mspace width="0.25em"></mspace><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">= 41\ \Omega</annotation></semantics></math>. There is no capacitor, so <math class="cph-m"><semantics><mrow><msub><mi>X</mi><mi>C</mi></msub></mrow><annotation encoding="application/x-tex">X_C</annotation></semantics></math> is left out.</p>
+<p><b>2. Impedance.</b> <math class="cph-m"><semantics><mrow><mi>Z</mi></mrow><annotation encoding="application/x-tex">Z</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><msqrt><mrow><mo stretchy="false">(</mo><mn>25</mn><mspace width="0.25em"></mspace><mi mathvariant="normal">Ω</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><mn>41</mn><mspace width="0.25em"></mspace><mi mathvariant="normal">Ω</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="application/x-tex">= \sqrt{(25\ \Omega)^2 + (41\ \Omega)^2}</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>48</mn><mspace width="0.25em"></mspace><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">= 48\ \Omega</annotation></semantics></math>.</p>
+<p><b>3. Current.</b> <math class="cph-m"><semantics><mrow><mi>I</mi></mrow><annotation encoding="application/x-tex">I</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mn>120</mn><mspace width="0.25em"></mspace><mtext>V</mtext></mrow><mrow><mn>48</mn><mspace width="0.25em"></mspace><mi mathvariant="normal">Ω</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">= \frac{120\ \text{V}}{48\ \Omega}</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>2.5</mn><mspace width="0.25em"></mspace><mtext>A</mtext></mrow><annotation encoding="application/x-tex">= 2.5\ \text{A}</annotation></semantics></math>.</p>
+<p><b>4. Power.</b> <math class="cph-m"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><msup><mi>I</mi><mn>2</mn></msup><mi>R</mi></mrow><annotation encoding="application/x-tex">= I^2R</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mo stretchy="false">(</mo><mn>2.48</mn><mspace width="0.25em"></mspace><mtext>A</mtext><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo stretchy="false">(</mo><mn>25</mn><mspace width="0.25em"></mspace><mi mathvariant="normal">Ω</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= (2.48\ \text{A})^2(25\ \Omega)</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>150</mn><mspace width="0.25em"></mspace><mtext>W</mtext></mrow><annotation encoding="application/x-tex">= 150\ \text{W}</annotation></semantics></math>, just half of <math class="cph-m"><semantics><mrow><mi>I</mi><mi>V</mi><mo>=</mo><mn>300</mn><mspace width="0.25em"></mspace><mtext>W</mtext></mrow><annotation encoding="application/x-tex">IV = 300\ \text{W}</annotation></semantics></math>. (Keep an extra digit in the current until the end.)</p>
+</div>
+<p>Why less? A coil takes energy in for a part of each cycle and gives it back in the next. Just the resistance keeps it. In general</p>
+<p><math class="cph-m" display="block"><semantics><mrow><mi>P</mi><mo>=</mo><mi>I</mi><mi>V</mi><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>φ</mi><mspace width="1em"></mspace><mtext>with</mtext><mspace width="1em"></mspace><mi>cos</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>φ</mi><mo>=</mo><mfrac><mi>R</mi><mi>Z</mi></mfrac></mrow><annotation encoding="application/x-tex">P = IV\cos\varphi \quad \text{with} \quad \cos\varphi = \frac{R}{Z}</annotation></semantics></math></p>
+<p>Here φ is the <b><span class="gl" tabindex="0" data-c="phase-angle">phase angle</span></b> between voltage and current, and cos φ is the <b><span class="gl" tabindex="0" data-c="power-factor">power factor</span></b>.</p>
+
+<h2 id="resonance">Resonance</h2>
+<p>Raise the frequency slowly. <math class="cph-m"><semantics><mrow><msub><mi>X</mi><mi>C</mi></msub></mrow><annotation encoding="application/x-tex">X_C</annotation></semantics></math> falls and <math class="cph-m"><semantics><mrow><msub><mi>X</mi><mi>L</mi></msub></mrow><annotation encoding="application/x-tex">X_L</annotation></semantics></math> grows. At one frequency they are equal and cancel. Then <math class="cph-m"><semantics><mrow><mi>Z</mi><mo>=</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">Z = R</annotation></semantics></math>, and the current is as large as it can be. This is <b><a class="gl" href="../notes/damping-resonance.html" data-c="resonance">resonance</a></b>. Set <math class="cph-m"><semantics><mrow><mn>2</mn><mi>π</mi><mi>f</mi><mi>L</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>π</mi><mi>f</mi><mi>C</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">2\pi fL = \frac{1}{2\pi fC}</annotation></semantics></math> and solve:</p>
+<p><math class="cph-m" display="block"><semantics><mrow><msub><mi>f</mi><mn>0</mn></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>π</mi><msqrt><mrow><mi>L</mi><mi>C</mi></mrow></msqrt></mrow></mfrac></mrow><annotation encoding="application/x-tex">f_0 = \frac{1}{2\pi\sqrt{LC}}</annotation></semantics></math></p>
+<p>It is like pushing a swing at its own rhythm. Energy passes back and forth between the <a class="gl" href="../notes/electric-field.html" data-c="electric-field">electric field</a> of the capacitor and the <a class="gl" href="../notes/magnetic-fields.html" data-c="magnetic-field">magnetic field</a> of the coil.</p>
+<div class="worked">
+<p><b>Worked problem: tune in a station.</b> A radio has a coil of 0.25 mH. Which <a class="gl" href="../notes/capacitors-dielectrics.html" data-c="capacitance">capacitance</a> picks out a station at 740 kHz?</p>
+<p><b>1. Solve for <i>C</i>.</b> <math class="cph-m"><semantics><mrow><mi>C</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mo stretchy="false">(</mo><mn>2</mn><mi>π</mi><msub><mi>f</mi><mn>0</mn></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mi>L</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">C = \frac{1}{(2\pi f_0)^2L}</annotation></semantics></math>.</p>
+<p><b>2. <a class="gl" href="../notes/simple-harmonic-motion.html" data-c="angular-frequency">Angular frequency</a>.</b> <math class="cph-m"><semantics><mrow><mn>2</mn><mi>π</mi><mo stretchy="false">(</mo><mn>740</mn><mo>×</mo><msup><mn>10</mn><mn>3</mn></msup><mspace width="0.25em"></mspace><mtext>Hz</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">2\pi(740 \times 10^3\ \text{Hz})</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>4.65</mn><mo>×</mo><msup><mn>10</mn><mn>6</mn></msup><mspace width="0.25em"></mspace><msup><mtext>s</mtext><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">= 4.65 \times 10^6\ \text{s}^{-1}</annotation></semantics></math>.</p>
+<p><b>3. Put in the numbers.</b> <math class="cph-m"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mn>1</mn><mrow><mo stretchy="false">(</mo><mn>4.65</mn><mo>×</mo><msup><mn>10</mn><mn>6</mn></msup><mspace width="0.25em"></mspace><msup><mtext>s</mtext><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn></mrow></msup><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo stretchy="false">(</mo><mn>2.5</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>4</mn></mrow></msup><mspace width="0.25em"></mspace><mtext>H</mtext><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">= \frac{1}{(4.65 \times 10^6\ \text{s}^{-1})^2(2.5 \times 10^{-4}\ \text{H})}</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>1.9</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>10</mn></mrow></msup><mspace width="0.25em"></mspace><mtext>F</mtext></mrow><annotation encoding="application/x-tex">= 1.9 \times 10^{-10}\ \text{F}</annotation></semantics></math>, or 190 pF.</p>
+</div>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Adding ohms of different kinds.</b> Use the triangle.</li>
+<li><b>Mixing peak and rms values.</b> Pick one and stay with it.</li>
+<li><b>Using <i>f</i> where 2π<i>f</i> belongs.</b></li>
+<li><b>Giving power to the coil or the capacitor.</b> On average they use none.</li>
+</ul>
+
+    </article>
+    <p class="cph-report-page cph-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegephysics" data-report-question="notes:ac-circuits">Report a problem</button></p>
+    <nav class="tb-chapter-nav cph-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="inductors.html"><span>&larr; Previous topic</span><b>Inductors and RL circuits</b></a><a class="tb-chapter-link next" href="em-wave-nature.html"><span>Next topic &rarr;</span><b>What an electromagnetic wave is</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/ac-circuits.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="cph-foot xshell">
+  <p class="cph-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="cph-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegephysics" data-report-question="notes:ac-circuits">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CphSection = 'learn'; window.CphBase = '../';</script>
+<script src="../assets/cph-curriculum.js" defer></script>
+<script src="../assets/cph-core.js" defer></script>
+<script src="../assets/cph-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/cph-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

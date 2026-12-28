@@ -24,9 +24,9 @@
     { key: 'biochemistry', name: 'Biochemistry', path: '/biochemistry/', status: 'live' },
     { key: 'microbiology', name: 'Microbiology', path: '/microbiology/', status: 'live' },
     { key: 'cellbiology', name: 'Cell and Molecular Biology', path: '/cellbiology/', status: 'live' },
-    { key: 'generalchemistry', name: 'General Chemistry', path: '/generalchemistry/', status: 'hidden' },
-    { key: 'collegephysics', name: 'College Physics', path: '/collegephysics/', status: 'hidden' },
-    { key: 'evolution', name: 'Evolution', path: '/evolution/', status: 'hidden' },
+    { key: 'generalchemistry', name: 'General Chemistry', path: '/generalchemistry/', status: 'live' },
+    { key: 'collegephysics', name: 'College Physics', path: '/collegephysics/', status: 'live' },
+    { key: 'evolution', name: 'Evolution', path: '/evolution/', status: 'live' },
   ];
   // courses:end
   function json(k){ try{ return JSON.parse(localStorage.getItem(k) || 'null'); }catch(e){ return null; } }

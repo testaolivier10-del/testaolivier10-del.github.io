@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conduction, convection… — College Physics Notes | LevlPrep</title>
+<meta name="description" content="On a cold morning you step out of bed with one foot on the rug and one on the tile. The tile feels icy, the rug does not. Both are at 18 °C.">
+<link rel="canonical" href="https://levlprep.com/collegephysics/notes/heat-transfer.html">
+<meta property="og:title" content="Conduction, convection… — College Physics Notes | LevlPrep">
+<meta property="og:description" content="On a cold morning you step out of bed with one foot on the rug and one on the tile. The tile feels icy, the rug does not. Both are at 18 °C.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegephysics/notes/heat-transfer.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegephysics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/cph.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegephysics/notes/heat-transfer.html#reading",
+      "name": "Conduction, convection and radiation",
+      "url": "https://levlprep.com/collegephysics/notes/heat-transfer.html",
+      "description": "On a cold morning you step out of bed with one foot on the rug and one on the tile. The tile feels icy, the rug does not. Both are at 18 °C.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "conduction convection and radiation explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegephysics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "College Physics",
+          "item": "https://levlprep.com/collegephysics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Temperature and heat",
+          "item": "https://levlprep.com/collegephysics/chapters/temperature-heat.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Conduction, convection and radiation: notes",
+          "item": "https://levlprep.com/collegephysics/notes/heat-transfer.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="cph" data-topic="heat-transfer" data-unit="temperature-heat">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegephysics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="cph-crumb cph-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">College Physics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/temperature-heat.html">Temperature and heat</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Conduction, convection and radiation: notes</span></nav>
+<p class="issue">Chapter 14 <i></i> Topic 14.5</p>
+<h1 class="deck bk-title" id="r3Title">Conduction, convection <span>and radiation</span></h1>
+<p class="hand cph-nav-ref">draw it, then solve it</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=heat-transfer">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegephysics/notes/heat-transfer.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta cph-nav-ref"><span class="bk-small">5 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="heat-transfer">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegephysics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegephysics">
+  <button type="button" class="tb-toc-btn" aria-controls="cph-rail" aria-expanded="false">&#9776; Chapter 14 contents</button>
+  <aside class="tb-rail cph-nav-ref bk-rail" id="cph-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/waves-sound.html"><span class="bk-toc-n">13</span>Waves and sound</a>
+    <a class="bk-toc-chap" href="../chapters/temperature-heat.html"><span class="bk-toc-chap-n">14</span><span><b>Temperature and heat</b><small>5 topics</small></span></a>
+    <div class="cph-toc-prog" data-toc-prog="temperature-heat"><div class="tb-progress-row"><span><b>0</b> of 5 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="temperature-expansion"><a href="temperature-expansion.html"><span class="bk-toc-n">14.1</span>Temperature and thermal expansion</a></li><li data-toc-t="ideal-gas-kinetic-theory"><a href="ideal-gas-kinetic-theory.html"><span class="bk-toc-n">14.2</span>Ideal gases and kinetic theory</a></li><li data-toc-t="specific-heat-calorimetry"><a href="specific-heat-calorimetry.html"><span class="bk-toc-n">14.3</span>Specific heat and calorimetry</a></li><li data-toc-t="phase-changes-latent-heat"><a href="phase-changes-latent-heat.html"><span class="bk-toc-n">14.4</span>Phase changes and latent heat</a></li><li class="current" data-toc-t="heat-transfer"><a href="#main" aria-current="page"><span class="bk-toc-n">14.5</span>Conduction, convection and radiation</a><div class="bk-toc-onpage"><p>On this page</p><a href="#conduction-passed-along-by-neighbors">Conduction: passed along by neighbors</a><a href="#layers">Layers</a><a href="#convection-carried-by-a-flow">Convection: carried by a flow</a><a href="#radiation-waves-from-everything">Radiation: waves from everything</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/thermodynamics.html"><span class="bk-toc-n">15</span>Thermodynamics</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="cph-prose bk-prose">
+<p>On a cold morning you step out of bed with one foot on the rug and one on the tile. The tile feels icy, the rug does not. Both are at 18 °C. The difference is how fast each of them takes heat out of your foot.</p>
+<p>Heat has three ways to travel: conduction, <span class="gl" tabindex="0" data-c="convection">convection</span> and radiation. Most real cases mix them, so it helps to ask about each one in turn.</p>
+<figure id="fig-ways"  class="cph-figure"><div class="cph-figimg" data-fig="heat-three-ways"><img src="../figures/heat-three-ways.svg" alt="A pot of water on a gas flame. Heat moves along the metal handle by conduction. In the water, warm water rises in the middle and cooler water sinks at the sides, which is convection. Wavy lines from the flames show radiation." width="640" height="480" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> One stove, three ways for heat to move. <span class="cph-credit">LevlPrep original diagram.</span></figcaption></figure>
+
+<h2 id="conduction-passed-along-by-neighbors">Conduction: passed along by neighbors</h2>
+<p>In a hot spoon, the molecules at the hot end jiggle hard. They bump their neighbors, which bump theirs. Energy travels while the matter stays in place. This is <b>conduction</b>. For a slab of thickness <math class="cph-m"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math> and area <math class="cph-m"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math> with a temperature difference <math class="cph-m"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">\Delta T</annotation></semantics></math> between its faces, the heat per second is</p>
+<p><math class="cph-m" display="block"><semantics><mrow><mi>P</mi><mo>=</mo><mfrac><mi>Q</mi><mi>t</mi></mfrac><mo>=</mo><mfrac><mrow><mi>k</mi><mi>A</mi><mi mathvariant="normal">Δ</mi><mi>T</mi></mrow><mi>d</mi></mfrac></mrow><annotation encoding="application/x-tex">P = \frac{Q}{t} = \frac{kA\Delta T}{d}</annotation></semantics></math></p>
+<p>The <b><span class="gl" tabindex="0" data-c="thermal-conductivity">thermal conductivity</span></b> <math class="cph-m"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math> belongs to the material.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Material</th><th><i>k</i> in W/(m·K)</th></tr></thead>
+<tbody>
+<tr><th>Copper</th><td>390</td></tr>
+<tr><th>Aluminum</th><td>220</td></tr>
+<tr><th>Stainless steel</th><td>14</td></tr>
+<tr><th>Glass, brick</th><td>0.84</td></tr>
+<tr><th>Water</th><td>0.6</td></tr>
+<tr><th>Body fat</th><td>0.2</td></tr>
+<tr><th>Glass wool, wool</th><td>0.04</td></tr>
+<tr><th>Still air</th><td>0.023</td></tr>
+</tbody>
+</table></div>
+<p>Look at the last rows. Still air is one of the best insulators there is. Wool, fur, down and foam work because they hold air in place.</p>
+
+<h2 id="layers">Layers</h2>
+<p>For several layers one behind the other, use the <b><span class="gl" tabindex="0" data-c="thermal-resistance">thermal resistance</span></b> of each, <math class="cph-m"><semantics><mrow><mi>R</mi><mo>=</mo><mfrac><mi>d</mi><mi>k</mi></mfrac></mrow><annotation encoding="application/x-tex">R = \frac{d}{k}</annotation></semantics></math>. The same heat has to pass through every layer, so the resistances add:</p>
+<p><math class="cph-m" display="block"><semantics><mrow><mi>P</mi><mo>=</mo><mfrac><mrow><mi>A</mi><mi mathvariant="normal">Δ</mi><mi>T</mi></mrow><mrow><msub><mi>R</mi><mn>1</mn></msub><mo>+</mo><msub><mi>R</mi><mn>2</mn></msub><mo>+</mo><mo>…</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">P = \frac{A\Delta T}{R_1 + R_2 + \ldots}</annotation></semantics></math></p>
+<figure id="fig-wall"  class="cph-figure"><div class="cph-figimg" data-fig="heat-wall-layers"><img src="../figures/heat-wall-layers.svg" alt="A cut through a wall with a thin layer of wood on the inside and a thick layer of glass wool on the outside. A line shows the temperature: 20 degrees inside, 18.2 degrees where the layers meet, and minus 5 degrees outside. The line falls steeply in the glass wool and gently in the wood. An arrow of 216 watts enters and an equal arrow leaves." width="640" height="464" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> The same power passes through both layers. Nearly all of the drop in temperature is in the glass wool. <span class="cph-credit">LevlPrep original diagram.</span></figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: a bed on frozen ground.</b> A camper lies on a sleeping bag, pressed to 0.60 cm, on a foam pad 1.5 cm thick. Both have <math class="cph-m"><semantics><mrow><mi>k</mi><mo>=</mo><mn>0.040</mn><mtext> W/(m·K)</mtext></mrow><annotation encoding="application/x-tex">k = 0.040\text{ W/(m·K)}</annotation></semantics></math>. The area of contact is 0.50 m². The side of the body is at 31 °C and the ground at −4 °C. Find the heat lost to the ground. How thick a second pad of the same foam brings it down to 20 W?</p>
+<p><b>1. Resistances.</b> Bag: <math class="cph-m"><semantics><mrow><mfrac><mn>0.0060</mn><mn>0.040</mn></mfrac><mo>=</mo><mn>0.150</mn></mrow><annotation encoding="application/x-tex">\frac{0.0060}{0.040} = 0.150</annotation></semantics></math>. Pad: <math class="cph-m"><semantics><mrow><mfrac><mn>0.015</mn><mn>0.040</mn></mfrac><mo>=</mo><mn>0.375</mn></mrow><annotation encoding="application/x-tex">\frac{0.015}{0.040} = 0.375</annotation></semantics></math>. Sum: <math class="cph-m"><semantics><mrow><mn>0.525</mn><msup><mtext> m</mtext><mn>2</mn></msup><mtext>·K/W</mtext></mrow><annotation encoding="application/x-tex">0.525\text{ m}^2\text{·K/W}</annotation></semantics></math>.</p>
+<p><b>2. Loss.</b> <math class="cph-m"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mo stretchy="false">(</mo><mn>0.50</mn><msup><mtext> m</mtext><mn>2</mn></msup><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>35</mn><mtext> K</mtext><mo stretchy="false">)</mo></mrow><mrow><mn>0.525</mn><msup><mtext> m</mtext><mn>2</mn></msup><mtext>·K/W</mtext></mrow></mfrac></mrow><annotation encoding="application/x-tex">= \frac{(0.50\text{ m}^2)(35\text{ K})}{0.525\text{ m}^2\text{·K/W}}</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>33</mn><mtext> W</mtext></mrow><annotation encoding="application/x-tex">= 33\text{ W}</annotation></semantics></math>. That is a third of what a resting body makes, through its back alone.</p>
+<p><b>3. Resistance needed.</b> <math class="cph-m"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mi>A</mi><mi mathvariant="normal">Δ</mi><mi>T</mi></mrow><mi>P</mi></mfrac></mrow><annotation encoding="application/x-tex">= \frac{A\Delta T}{P}</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mo stretchy="false">(</mo><mn>0.50</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>35</mn><mo stretchy="false">)</mo></mrow><mn>20</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{(0.50)(35)}{20}</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>0.875</mn><msup><mtext> m</mtext><mn>2</mn></msup><mtext>·K/W</mtext></mrow><annotation encoding="application/x-tex">= 0.875\text{ m}^2\text{·K/W}</annotation></semantics></math>, so <math class="cph-m"><semantics><mrow><mn>0.875</mn><mo>−</mo><mn>0.525</mn><mo>=</mo><mn>0.350</mn></mrow><annotation encoding="application/x-tex">0.875 - 0.525 = 0.350</annotation></semantics></math> is missing.</p>
+<p><b>4. Second pad.</b> <math class="cph-m"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mi>k</mi><mi>R</mi></mrow><annotation encoding="application/x-tex">= kR</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mo stretchy="false">(</mo><mn>0.040</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= (0.040)</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">(</mo><mn>0.350</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0.350)</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>0.014</mn><mtext> m</mtext></mrow><annotation encoding="application/x-tex">= 0.014\text{ m}</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>1.4</mn><mtext> cm</mtext></mrow><annotation encoding="application/x-tex">= 1.4\text{ cm}</annotation></semantics></math>.</p>
+</div>
+
+<p>A double window uses the same rule. A pane of glass 4 mm thick has a resistance of just 0.005 m²·K/W. A gap of 12 mm of still air has 0.52, about a hundred times as much. The air does the insulating. The glass holds it in place.</p>
+
+<h2 id="convection-carried-by-a-flow">Convection: carried by a flow</h2>
+<p>When a fluid is warmed from below, it expands, gets less dense and rises. Cooler fluid sinks in its place. This loop is natural <b>convection</b>. It heats rooms, drives the sea breeze and stirs a pot of soup. A fan, a pump or a heart can also drive the flow. Your blood carries heat from the core of the body to the skin this way. There is no simple formula, since the flow is complicated, but two rules help: more flow and a larger temperature difference both mean more heat.</p>
+<p>In most cases at home, a room loses heat by all three ways at once, and stopping a draft is the cheapest repair. Wind chill is convection too. Moving air strips off the thin warm layer near your skin. Wind does not cool a dry object below the temperature of the air. It just gets it there faster.</p>
+
+<h2 id="radiation-waves-from-everything">Radiation: waves from everything</h2>
+<p>Hold your hand beside a hot stove, not above it. You feel warmth, though the air between is cool. Every object sends out energy as waves, of the same family as light, and hotter objects send far more. This <b><span class="gl" tabindex="0" data-c="thermal-radiation">thermal radiation</span></b> needs no matter to travel through. The <b><span class="gl" tabindex="0" data-c="stefan-boltzmann-law">Stefan-Boltzmann law</span></b> gives the power:</p>
+<p><math class="cph-m" display="block"><semantics><mrow><mi>P</mi><mo>=</mo><mi>e</mi><mi>σ</mi><mi>A</mi><msup><mi>T</mi><mn>4</mn></msup><mspace width="2em"></mspace><mi>σ</mi><mo>=</mo><mn>5.67</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>8</mn></mrow></msup><msup><mtext> W/(m</mtext><mn>2</mn></msup><msup><mtext>·K</mtext><mn>4</mn></msup><mtext>)</mtext></mrow><annotation encoding="application/x-tex">P = e\sigma AT^4 \qquad \sigma = 5.67 \times 10^{-8}\text{ W/(m}^2\text{·K}^4\text{)}</annotation></semantics></math></p>
+<p>Here <math class="cph-m"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math> is in <b><a class="gl" href="../notes/temperature-expansion.html" data-c="kelvin-scale">kelvins</a></b>, and the <b><span class="gl" tabindex="0" data-c="emissivity">emissivity</span></b> <math class="cph-m"><semantics><mrow><mi>e</mi></mrow><annotation encoding="application/x-tex">e</annotation></semantics></math> runs from 0 for a perfect mirror to 1 for a perfect radiator. A good radiator is also a good absorber. Human skin of any color has <math class="cph-m"><semantics><mrow><mi>e</mi><mo>≈</mo><mn>0.97</mn></mrow><annotation encoding="application/x-tex">e \approx 0.97</annotation></semantics></math> for the waves it gives off.</p>
+<p>The surroundings radiate back. The <i>net</i> loss is</p>
+<p><math class="cph-m" display="block"><semantics><mrow><msub><mi>P</mi><mrow><mi>n</mi><mi>e</mi><mi>t</mi></mrow></msub><mo>=</mo><mi>e</mi><mi>σ</mi><mi>A</mi><mo stretchy="false">(</mo><msup><mi>T</mi><mn>4</mn></msup><mo>−</mo><msubsup><mi>T</mi><mn>0</mn><mn>4</mn></msubsup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P_{net} = e\sigma A(T^4 - T_0^4)</annotation></semantics></math></p>
+<div class="worked">
+<p><b>Worked problem: a sleeping dog.</b> A dog's coat has an outer temperature of 22 °C, an emissivity of 0.95 and an area of 0.60 m². The dog sleeps outdoors under a clear night sky that acts like a surface at −20 °C. Find the net loss by radiation if half of the coat faces the sky.</p>
+<p><b>1. Kelvins.</b> <math class="cph-m"><semantics><mrow><mi>T</mi><mo>=</mo><mn>295</mn><mtext> K</mtext></mrow><annotation encoding="application/x-tex">T = 295\text{ K}</annotation></semantics></math>, <math class="cph-m"><semantics><mrow><msub><mi>T</mi><mn>0</mn></msub><mo>=</mo><mn>253</mn><mtext> K</mtext></mrow><annotation encoding="application/x-tex">T_0 = 253\text{ K}</annotation></semantics></math>, <math class="cph-m"><semantics><mrow><mi>A</mi><mo>=</mo><mn>0.30</mn><msup><mtext> m</mtext><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">A = 0.30\text{ m}^2</annotation></semantics></math>.</p>
+<p><b>2. Fourth powers.</b> <math class="cph-m"><semantics><mrow><msup><mn>295</mn><mn>4</mn></msup><mo>=</mo><mn>7.57</mn><mo>×</mo><msup><mn>10</mn><mn>9</mn></msup></mrow><annotation encoding="application/x-tex">295^4 = 7.57 \times 10^9</annotation></semantics></math> and <math class="cph-m"><semantics><mrow><msup><mn>253</mn><mn>4</mn></msup><mo>=</mo><mn>4.10</mn><mo>×</mo><msup><mn>10</mn><mn>9</mn></msup></mrow><annotation encoding="application/x-tex">253^4 = 4.10 \times 10^9</annotation></semantics></math>. The difference is <math class="cph-m"><semantics><mrow><mn>3.47</mn><mo>×</mo><msup><mn>10</mn><mn>9</mn></msup><msup><mtext> K</mtext><mn>4</mn></msup></mrow><annotation encoding="application/x-tex">3.47 \times 10^9\text{ K}^4</annotation></semantics></math>.</p>
+<p><b>3. Power.</b> <math class="cph-m"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mo stretchy="false">(</mo><mn>0.95</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= (0.95)</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">(</mo><mn>5.67</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>8</mn></mrow></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(5.67 \times 10^{-8})</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">(</mo><mn>0.30</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0.30)</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">(</mo><mn>3.47</mn><mo>×</mo><msup><mn>10</mn><mn>9</mn></msup><mo stretchy="false">)</mo><mtext> W</mtext></mrow><annotation encoding="application/x-tex">(3.47 \times 10^9)\text{ W}</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>56</mn><mtext> W</mtext></mrow><annotation encoding="application/x-tex">= 56\text{ W}</annotation></semantics></math>.</p>
+<p><b>4. A roof helps.</b> Under a roof at 5 °C the difference shrinks to <math class="cph-m"><semantics><mrow><mn>1.6</mn><mo>×</mo><msup><mn>10</mn><mn>9</mn></msup></mrow><annotation encoding="application/x-tex">1.6 \times 10^9</annotation></semantics></math>, and the loss is cut by more than half. That is why frost forms in the open but not under a tree.</p>
+</div>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Celsius in <math class="cph-m"><semantics><mrow><msup><mi>T</mi><mn>4</mn></msup></mrow><annotation encoding="application/x-tex">T^4</annotation></semantics></math>.</b> Always kelvins. In conduction, a difference in °C is fine.</li>
+<li><b>Writing <math class="cph-m"><semantics><mrow><mo stretchy="false">(</mo><mi>T</mi><mo>−</mo><msub><mi>T</mi><mn>0</mn></msub><msup><mo stretchy="false">)</mo><mn>4</mn></msup></mrow><annotation encoding="application/x-tex">(T - T_0)^4</annotation></semantics></math>.</b> It is <math class="cph-m"><semantics><mrow><msup><mi>T</mi><mn>4</mn></msup><mo>−</mo><msubsup><mi>T</mi><mn>0</mn><mn>4</mn></msubsup></mrow><annotation encoding="application/x-tex">T^4 - T_0^4</annotation></semantics></math>.</li>
+<li><b>Forgetting that the surroundings radiate back.</b></li>
+<li><b>Adding conductivities of layers.</b> Add <math class="cph-m"><semantics><mrow><mfrac><mi>d</mi><mi>k</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{d}{k}</annotation></semantics></math>.</li>
+<li><b>Leaving the thickness in cm or mm.</b></li>
+</ul>
+
+    </article>
+    <p class="cph-report-page cph-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegephysics" data-report-question="notes:heat-transfer">Report a problem</button></p>
+    <nav class="tb-chapter-nav cph-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="phase-changes-latent-heat.html"><span>&larr; Previous topic</span><b>Phase changes and latent heat</b></a><a class="tb-chapter-link next" href="first-law.html"><span>Next topic &rarr;</span><b>The first law</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/heat-transfer.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="cph-foot xshell">
+  <p class="cph-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="cph-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegephysics" data-report-question="notes:heat-transfer">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CphSection = 'learn'; window.CphBase = '../';</script>
+<script src="../assets/cph-curriculum.js" defer></script>
+<script src="../assets/cph-core.js" defer></script>
+<script src="../assets/cph-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/cph-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

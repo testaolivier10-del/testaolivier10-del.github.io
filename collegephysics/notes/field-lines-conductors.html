@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Field lines, dipoles and… — College Physics Notes | LevlPrep</title>
+<meta name="description" content="Michael Faraday, who had little formal training in mathematics, found a better picture in the 1800s: join the arrows into smooth curves.">
+<link rel="canonical" href="https://levlprep.com/collegephysics/notes/field-lines-conductors.html">
+<meta property="og:title" content="Field lines, dipoles and… — College Physics Notes | LevlPrep">
+<meta property="og:description" content="Michael Faraday, who had little formal training in mathematics, found a better picture in the 1800s: join the arrows into smooth curves.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegephysics/notes/field-lines-conductors.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegephysics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/cph.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegephysics/notes/field-lines-conductors.html#reading",
+      "name": "Field lines, dipoles and conductors",
+      "url": "https://levlprep.com/collegephysics/notes/field-lines-conductors.html",
+      "description": "Michael Faraday, who had little formal training in mathematics, found a better picture in the 1800s: join the arrows into smooth curves.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "field lines dipoles and conductors explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegephysics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "College Physics",
+          "item": "https://levlprep.com/collegephysics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Electric charge and field",
+          "item": "https://levlprep.com/collegephysics/chapters/electric-charge-field.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Field lines, dipoles and conductors: notes",
+          "item": "https://levlprep.com/collegephysics/notes/field-lines-conductors.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="cph" data-topic="field-lines-conductors" data-unit="electric-charge-field">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegephysics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="cph-crumb cph-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">College Physics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/electric-charge-field.html">Electric charge and field</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Field lines, dipoles and conductors: notes</span></nav>
+<p class="issue">Chapter 16 <i></i> Topic 16.4</p>
+<h1 class="deck bk-title" id="r3Title">Field lines, dipoles <span>and conductors</span></h1>
+<p class="hand cph-nav-ref">draw it, then solve it</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=field-lines-conductors">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegephysics/notes/field-lines-conductors.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta cph-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="field-lines-conductors">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegephysics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegephysics">
+  <button type="button" class="tb-toc-btn" aria-controls="cph-rail" aria-expanded="false">&#9776; Chapter 16 contents</button>
+  <aside class="tb-rail cph-nav-ref bk-rail" id="cph-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/thermodynamics.html"><span class="bk-toc-n">15</span>Thermodynamics</a>
+    <a class="bk-toc-chap" href="../chapters/electric-charge-field.html"><span class="bk-toc-chap-n">16</span><span><b>Electric charge and field</b><small>6 topics</small></span></a>
+    <div class="cph-toc-prog" data-toc-prog="electric-charge-field"><div class="tb-progress-row"><span><b>0</b> of 6 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="charge-conductors"><a href="charge-conductors.html"><span class="bk-toc-n">16.1</span>Charge, conductors and insulators</a></li><li data-toc-t="coulombs-law"><a href="coulombs-law.html"><span class="bk-toc-n">16.2</span>Coulomb's law</a></li><li data-toc-t="electric-field"><a href="electric-field.html"><span class="bk-toc-n">16.3</span>The electric field</a></li><li class="current" data-toc-t="field-lines-conductors"><a href="#main" aria-current="page"><span class="bk-toc-n">16.4</span>Field lines, dipoles and conductors</a><div class="bk-toc-onpage"><p>On this page</p><a href="#how-to-read-field-lines">How to read field lines</a><a href="#dipoles">Dipoles</a><a href="#conductors-at-rest">Conductors at rest</a><a href="#shielding">Shielding</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="charge-in-field"><a href="charge-in-field.html"><span class="bk-toc-n">16.5</span>Charges moving in a uniform field</a></li><li data-toc-t="electric-flux-gauss"><a href="electric-flux-gauss.html"><span class="bk-toc-n">16.6</span>Electric flux and Gauss's law</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/electric-potential.html"><span class="bk-toc-n">17</span>Electric potential and capacitance</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="cph-prose bk-prose">
+<p>Drawing an arrow at every point of a field soon gets messy. Michael Faraday, who had little formal training in mathematics, found a better picture in the 1800s: join the arrows into smooth curves.</p>
+
+<h2 id="how-to-read-field-lines">How to read field lines</h2>
+<p><b><span class="gl" tabindex="0" data-c="electric-field-lines">Electric field lines</span></b> follow four rules.</p>
+<ul>
+<li>At each point, the field points along the line.</li>
+<li>Lines start on positive charge and end on negative charge, or run off to a great distance.</li>
+<li>The number of lines on a charge is in proportion to the size of the charge.</li>
+<li>Lines never cross. Two directions at one point would make no sense.</li>
+</ul>
+<p>Where lines are close together the field is strong. Where they spread out it is weak.</p>
+<div class="worked">
+<p><b>Worked problem: charge from a drawing.</b> In a drawing, 12 lines leave bead A. Five of them end on bead B, and no other lines touch B. Bead A has +4.8 nC. What is the charge on B, and what does the pair look like from far away?</p>
+<p><b>1. Charge for each line.</b> <math class="cph-m"><semantics><mrow><mfrac><mrow><mn>4.8</mn><mspace width="0.25em"></mspace><mtext>nC</mtext></mrow><mn>12</mn></mfrac><mo>=</mo><mn>0.40</mn><mspace width="0.25em"></mspace><mtext>nC</mtext></mrow><annotation encoding="application/x-tex">\frac{4.8\ \text{nC}}{12} = 0.40\ \text{nC}</annotation></semantics></math>.</p>
+<p><b>2. Bead B.</b> Five lines end on it, so it is negative: <math class="cph-m"><semantics><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>5</mn><mo stretchy="false">(</mo><mn>0.40</mn><mspace width="0.25em"></mspace><mtext>nC</mtext><mo stretchy="false">)</mo><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2.0</mn><mspace width="0.25em"></mspace><mtext>nC</mtext></mrow><annotation encoding="application/x-tex">-5(0.40\ \text{nC}) = -2.0\ \text{nC}</annotation></semantics></math>.</p>
+<p><b>3. From far away.</b> Seven lines are left over: <math class="cph-m"><semantics><mrow><mn>7</mn><mo stretchy="false">(</mo><mn>0.40</mn><mspace width="0.25em"></mspace><mtext>nC</mtext><mo stretchy="false">)</mo><mo>=</mo><mo form="prefix" lspace="0" rspace="0">+</mo><mn>2.8</mn><mspace width="0.25em"></mspace><mtext>nC</mtext></mrow><annotation encoding="application/x-tex">7(0.40\ \text{nC}) = +2.8\ \text{nC}</annotation></semantics></math>. That is the <a class="gl" href="../notes/charge-conductors.html" data-c="electric-charge">net charge</a>, <math class="cph-m"><semantics><mrow><mn>4.8</mn><mo>−</mo><mn>2.0</mn></mrow><annotation encoding="application/x-tex">4.8 - 2.0</annotation></semantics></math>.</p>
+</div>
+
+<h2 id="dipoles">Dipoles</h2>
+<p>An <b><span class="gl" tabindex="0" data-c="electric-dipole">electric dipole</span></b> is a pair of equal and opposite charges a small distance <i>d</i> apart. Its net charge is zero, and it still has a field.</p>
+<figure id="fig-dipole"  class="cph-figure"><div class="cph-figimg" data-fig="field-lines-conductors-dipole"><img src="../figures/field-lines-conductors-dipole.svg" alt="Field lines of a positive charge on the left and an equal negative charge on the right. The lines leave the positive charge, curve around and end on the negative one. They are closest together near and between the charges. An arrow below shows the dipole moment pointing from the negative to the positive charge." width="640" height="480" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Every line that leaves the positive charge ends on the negative one. <span class="cph-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>The strength of a dipole is its <b><span class="gl" tabindex="0" data-c="dipole-moment">dipole moment</span></b>:</p>
+<p><math class="cph-m" display="block"><semantics><mrow><mi>p</mi><mo>=</mo><mi>q</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">p = qd</annotation></semantics></math></p>
+<p>It points from the negative charge to the positive one, and its unit is C·m. Far from a dipole the field falls as 1/<i>r</i><sup>3</sup>, faster than for a single charge, because the two charges nearly cancel.</p>
+<p>In a uniform field <i>E</i>, one end is pushed along the field and the other end against it with equal <a class="gl" href="../notes/force-inertia.html" data-c="force">force</a>. The <a class="gl" href="../notes/force-inertia.html" data-c="net-force">net force</a> is zero. The pair of forces makes a <a class="gl" href="../notes/torque.html" data-c="torque">torque</a> that turns the dipole until it lines up:</p>
+<p><math class="cph-m" display="block"><semantics><mrow><mi>τ</mi><mo>=</mo><mi>p</mi><mi>E</mi><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">\tau = pE \sin\theta</annotation></semantics></math></p>
+<p>Here θ is the angle between the dipole moment and the field. Water molecules are dipoles. They turn toward ions, and that is how water keeps salt dissolved.</p>
+<div class="worked">
+<p><b>Worked problem: turning a model molecule.</b> A model molecule has charges of ±0.25<i>e</i> placed 0.16 nm apart. How large is the torque in a field of 3.0 × 10<sup>6</sup> N/C at 90° to it?</p>
+<p><b>1. Dipole moment.</b> <math class="cph-m"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mi>q</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">= qd</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mo stretchy="false">(</mo><mn>0.25</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= (0.25)</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">(</mo><mn>1.60</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>19</mn></mrow></msup><mspace width="0.25em"></mspace><mtext>C</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1.60 \times 10^{-19}\ \text{C})</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">(</mo><mn>0.16</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>9</mn></mrow></msup><mspace width="0.25em"></mspace><mtext>m</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0.16 \times 10^{-9}\ \text{m})</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>6.4</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>30</mn></mrow></msup><mspace width="0.25em"></mspace><mtext>C·m</mtext></mrow><annotation encoding="application/x-tex">= 6.4 \times 10^{-30}\ \text{C·m}</annotation></semantics></math>.</p>
+<p><b>2. Torque.</b> <math class="cph-m"><semantics><mrow><mi>τ</mi></mrow><annotation encoding="application/x-tex">\tau</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mi>p</mi><mi>E</mi><mi>sin</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mn>90</mn><mo>°</mo></mrow><annotation encoding="application/x-tex">= pE \sin 90°</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mo stretchy="false">(</mo><mn>6.4</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>30</mn></mrow></msup><mspace width="0.25em"></mspace><mtext>C·m</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= (6.4 \times 10^{-30}\ \text{C·m})</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">(</mo><mn>3.0</mn><mo>×</mo><msup><mn>10</mn><mn>6</mn></msup><mspace width="0.25em"></mspace><mtext>N/C</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(3.0 \times 10^6\ \text{N/C})</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1)</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>1.9</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>23</mn></mrow></msup><mspace width="0.25em"></mspace><mtext>N·m</mtext></mrow><annotation encoding="application/x-tex">= 1.9 \times 10^{-23}\ \text{N·m}</annotation></semantics></math>.</p>
+<p><b>3. Check the unit.</b> C·m times N/C is N·m, the unit of torque.</p>
+</div>
+
+<h2 id="conductors-at-rest">Conductors at rest</h2>
+<p>Put a piece of metal in a field. Its free electrons feel a force and move. They pile up on one side and leave the other side positive. These surface charges make their own field inside the metal, against the outside one. The electrons keep moving until the two cancel. That state is <b><span class="gl" tabindex="0" data-c="electrostatic-equilibrium">electrostatic equilibrium</span></b>, and it is reached almost at once.</p>
+<figure id="fig-metal"  class="cph-figure"><div class="cph-figimg" data-fig="field-lines-conductors-metal"><img src="../figures/field-lines-conductors-metal.svg" alt="Field lines run from left to right and bend toward a neutral metal ball. They meet its surface at right angles. The left side of the ball holds negative charge where lines end, and the right side holds positive charge where lines start again. The field inside the ball is zero." width="640" height="467" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> Lines end on the negative side and start again on the positive side. Inside there are none. <span class="cph-credit">LevlPrep original diagram.</span></figcaption></figure>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>At equilibrium</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>The field inside the metal is zero</td><td>Otherwise free charges would still be moving</td></tr>
+<tr><td>Net charge sits on the surface</td><td>Like charges push each other as far apart as they can</td></tr>
+<tr><td>Lines meet the surface at right angles</td><td>A sideways part would push charges along the surface</td></tr>
+<tr><td>The field is strongest at sharp points</td><td>Charge crowds where the surface curves most</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="shielding">Shielding</h2>
+<p>A hollow conductor with no charge inside has zero field in its hollow too. So a metal box protects what is in it from outside fields. This is <b><span class="gl" tabindex="0" data-c="electrostatic-shielding">electrostatic shielding</span></b>, and the box is called a Faraday cage. Rooms where the faint signals of the brain are recorded are often lined with metal for this reason.</p>
+<p>Shielding works in one direction. A charge placed <i>inside</i> a hollow conductor that is not grounded still makes a field outside, because it draws an opposite charge to the inner surface and leaves an equal charge on the outer one.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Treating lines as tracks.</b> They show force, not the path of a charge.</li>
+<li><b>Thinking that there is no field between two lines.</b> The field is there. We draw only a few lines.</li>
+<li><b>Applying "zero field inside" to insulators.</b> It needs free charges.</li>
+<li><b>Applying it to a wire that carries charge along.</b> Those charges are not at rest.</li>
+</ul>
+
+    </article>
+    <p class="cph-report-page cph-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegephysics" data-report-question="notes:field-lines-conductors">Report a problem</button></p>
+    <nav class="tb-chapter-nav cph-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="electric-field.html"><span>&larr; Previous topic</span><b>The electric field</b></a><a class="tb-chapter-link next" href="charge-in-field.html"><span>Next topic &rarr;</span><b>Charges moving in a uniform field</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/field-lines-conductors.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="cph-foot xshell">
+  <p class="cph-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="cph-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegephysics" data-report-question="notes:field-lines-conductors">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CphSection = 'learn'; window.CphBase = '../';</script>
+<script src="../assets/cph-curriculum.js" defer></script>
+<script src="../assets/cph-core.js" defer></script>
+<script src="../assets/cph-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/cph-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

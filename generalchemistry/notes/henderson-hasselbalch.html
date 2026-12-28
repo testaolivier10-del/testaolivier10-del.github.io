@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buffer calculations — General Chemistry Notes | LevlPrep</title>
+<meta name="description" content="Dye houses, breweries and water labs all need solutions with one exact pH that stays put. They make buffers, and they do not do it by trial and error.">
+<link rel="canonical" href="https://levlprep.com/generalchemistry/notes/henderson-hasselbalch.html">
+<meta property="og:title" content="Buffer calculations — General Chemistry Notes | LevlPrep">
+<meta property="og:description" content="Dye houses, breweries and water labs all need solutions with one exact pH that stays put. They make buffers, and they do not do it by trial and error.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/generalchemistry/notes/henderson-hasselbalch.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/generalchemistry/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/gch.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/generalchemistry/notes/henderson-hasselbalch.html#reading",
+      "name": "Buffer calculations",
+      "url": "https://levlprep.com/generalchemistry/notes/henderson-hasselbalch.html",
+      "description": "Dye houses, breweries and water labs all need solutions with one exact pH that stays put. They make buffers, and they do not do it by trial and error.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "buffer calculations explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/generalchemistry/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "General Chemistry",
+          "item": "https://levlprep.com/generalchemistry/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Buffers, titrations and solubility",
+          "item": "https://levlprep.com/generalchemistry/chapters/buffers-solubility.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Buffer calculations: notes",
+          "item": "https://levlprep.com/generalchemistry/notes/henderson-hasselbalch.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="gch" data-topic="henderson-hasselbalch" data-unit="buffers-solubility">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="generalchemistry">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="gch-crumb gch-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">General Chemistry</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/buffers-solubility.html">Buffers, titrations and solubility</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Buffer calculations: notes</span></nav>
+<p class="issue">Chapter 17 <i></i> Topic 17.2</p>
+<h1 class="deck bk-title" id="r3Title">Buffer <span>calculations</span></h1>
+<p class="hand gch-nav-ref">every step, every unit</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=henderson-hasselbalch">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/generalchemistry/notes/henderson-hasselbalch.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta gch-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="henderson-hasselbalch">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/generalchemistry.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="generalchemistry">
+  <button type="button" class="tb-toc-btn" aria-controls="gch-rail" aria-expanded="false">&#9776; Chapter 17 contents</button>
+  <aside class="tb-rail gch-nav-ref bk-rail" id="gch-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/acids-bases.html"><span class="bk-toc-n">16</span>Acids and bases</a>
+    <a class="bk-toc-chap" href="../chapters/buffers-solubility.html"><span class="bk-toc-chap-n">17</span><span><b>Buffers, titrations and solubility</b><small>7 topics</small></span></a>
+    <div class="gch-toc-prog" data-toc-prog="buffers-solubility"><div class="tb-progress-row"><span><b>0</b> of 7 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="common-ion-buffers"><a href="common-ion-buffers.html"><span class="bk-toc-n">17.1</span>The common ion effect and buffers</a></li><li class="current" data-toc-t="henderson-hasselbalch"><a href="#main" aria-current="page"><span class="bk-toc-n">17.2</span>Buffer calculations</a><div class="bk-toc-onpage"><p>On this page</p><a href="#from-ka-to-the-equation">From Ka to the equation</a><a href="#for-a-base-and-its-salt">For a base and its salt</a><a href="#after-an-addition-two-steps">After an addition: two steps</a><a href="#making-a-buffer-to-order">Making a buffer to order</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="strong-titrations"><a href="strong-titrations.html"><span class="bk-toc-n">17.3</span>Titration of a strong acid or base</a></li><li data-toc-t="weak-titrations"><a href="weak-titrations.html"><span class="bk-toc-n">17.4</span>Titration of a weak acid or base</a></li><li data-toc-t="indicators-buffer-capacity"><a href="indicators-buffer-capacity.html"><span class="bk-toc-n">17.5</span>Indicators and buffer capacity</a></li><li data-toc-t="solubility-product"><a href="solubility-product.html"><span class="bk-toc-n">17.6</span>Solubility product</a></li><li data-toc-t="selective-precipitation"><a href="selective-precipitation.html"><span class="bk-toc-n">17.7</span>Precipitation, pH and complex ions</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/free-energy.html"><span class="bk-toc-n">18</span>Entropy and free energy</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="gch-prose bk-prose">
+<p>Dye houses, breweries and water labs all need solutions with one exact <a class="gl" href="../notes/ph-strong-acids-bases.html" data-c="ph-scale">pH</a> that stays put. They make <a class="gl" href="../notes/common-ion-buffers.html" data-c="buffer">buffers</a>, and they do not do it by trial and error. One short equation tells them what to weigh out.</p>
+
+<h2 id="from-ka-to-the-equation">From Ka to the equation</h2>
+<p>For a buffer you already have <math class="gch-m"><semantics><mrow><mo stretchy="false">[</mo><msub><mi>H</mi><mn>3</mn></msub><msup><mi>O</mi><mo>+</mo></msup><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[H_3O^+]</annotation></semantics></math><wbr><math class="gch-m"><semantics><mrow><mo form="infix">=</mo><msub><mi>K</mi><mi>a</mi></msub><mo>×</mo><mfrac><mrow><mo stretchy="false">[</mo><mi>H</mi><mi>A</mi><mo stretchy="false">]</mo></mrow><mrow><mo stretchy="false">[</mo><msup><mi>A</mi><mo>−</mo></msup><mo stretchy="false">]</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">= K_a \times \frac{[HA]}{[A^-]}</annotation></semantics></math>. Take the negative log of both sides. The minus sign turns the ratio over, and you get the <b><span class="gl" tabindex="0" data-c="henderson-hasselbalch-equation">Henderson-Hasselbalch equation</span></b>:</p>
+<p><math class="gch-m" display="block"><semantics><mrow><mi>p</mi><mi>H</mi><mo>=</mo><mi>p</mi><msub><mi>K</mi><mi>a</mi></msub><mo>+</mo><mi>log</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mfrac><mrow><mo stretchy="false">[</mo><msup><mi>A</mi><mo>−</mo></msup><mo stretchy="false">]</mo></mrow><mrow><mo stretchy="false">[</mo><mi>H</mi><mi>A</mi><mo stretchy="false">]</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">pH = pK_a + \log\frac{[A^-]}{[HA]}</annotation></semantics></math></p>
+<p>Read it in words. The p<i>K</i><sub>a</sub> says roughly where the pH will be. The <b><span class="gl" tabindex="0" data-c="buffer-ratio">buffer ratio</span></b>, base over acid, fine-tunes it.</p>
+<figure id="fig-ratio"  class="gch-figure"><div class="gch-figimg" data-fig="henderson-hasselbalch-ratio"><img src="../figures/henderson-hasselbalch-ratio.svg" alt="Five bars. At a base to acid ratio of 1 to 100 the pH is the p K a minus 2 and the bar is nearly all acid. At 1 to 10 it is the p K a minus 1. At 1 to 1 the bar is half and half and the pH equals the p K a. At 10 to 1 it is plus 1, and at 100 to 1 it is plus 2 with a bar that is nearly all base." width="640" height="490" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Ten times more base for the same acid lifts the pH by exactly 1. <span class="gch-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>Two things make it quick to use:</p>
+<ul>
+<li>Both halves are in the same solution, so the volume cancels. You can use <b>moles</b> in place of <a class="gl" href="../notes/molarity-dilution.html" data-c="molarity">molarities</a>.</li>
+<li>The amounts you put in are good enough. So little HA ionizes in a buffer that you do not need an <a class="gl" href="../notes/ice-tables.html" data-c="ice-table">ICE table</a>.</li>
+</ul>
+<p>The second point fails when the buffer is very <a class="gl" href="../notes/molarity-dilution.html" data-c="dilution">dilute</a>, or when the acid is fairly strong (p<i>K</i><sub>a</sub> below about 2.5).</p>
+
+<h2 id="for-a-base-and-its-salt">For a base and its salt</h2>
+<p>With ammonia and ammonium chloride, the acid of the pair is NH<sub>4</sub><sup>+</sup> and the base is NH<sub>3</sub>. Use the p<i>K</i><sub>a</sub> of the <i>acid</i>. If you are given <i>K</i><sub>b</sub>, change it: p<i>K</i><sub>a</sub> = 14.00 − p<i>K</i><sub>b</sub>.</p>
+<div class="worked">
+<p><b>Worked problem: the pH of a buffer.</b> A solution holds 5.00 g of NH<sub>4</sub>Cl (53.49 g/mol) and 0.0600 mol of NH<sub>3</sub> (<i>K</i><sub>b</sub> = 1.8 × 10<sup>−5</sup>) in 750 mL. What is its pH?</p>
+<p><b>1. Moles of acid.</b> <math class="gch-m"><semantics><mrow><mfrac><mrow><mn>5.00</mn><mspace width="0.25em"></mspace><mtext>g</mtext></mrow><mrow><mn>53.49</mn><mspace width="0.25em"></mspace><mtext>g/mol</mtext></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{5.00\ \text{g}}{53.49\ \text{g/mol}}</annotation></semantics></math><wbr><math class="gch-m"><semantics><mrow><mo form="infix">=</mo><mn>0.0935</mn><mspace width="0.25em"></mspace><mtext>mol</mtext></mrow><annotation encoding="application/x-tex">= 0.0935\ \text{mol}</annotation></semantics></math> of NH<sub>4</sub><sup>+</sup></p>
+<p><b>2. p<i>K</i><sub>a</sub> of NH<sub>4</sub><sup>+</sup>.</b> <math class="gch-m"><semantics><mrow><msub><mi>K</mi><mi>a</mi></msub></mrow><annotation encoding="application/x-tex">K_a</annotation></semantics></math><wbr><math class="gch-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mn>1.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>14</mn></mrow></msup></mrow><mrow><mn>1.8</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>5</mn></mrow></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">= \frac{1.0 \times 10^{-14}}{1.8 \times 10^{-5}}</annotation></semantics></math><wbr><math class="gch-m"><semantics><mrow><mo form="infix">=</mo><mn>5.6</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>10</mn></mrow></msup></mrow><annotation encoding="application/x-tex">= 5.6 \times 10^{-10}</annotation></semantics></math>, so p<i>K</i><sub>a</sub> = 9.25.</p>
+<p><b>3. Equation.</b> <math class="gch-m"><semantics><mrow><mi>p</mi><mi>H</mi></mrow><annotation encoding="application/x-tex">pH</annotation></semantics></math><wbr><math class="gch-m"><semantics><mrow><mo form="infix">=</mo><mn>9.25</mn></mrow><annotation encoding="application/x-tex">= 9.25</annotation></semantics></math><wbr><math class="gch-m"><semantics><mrow><mo form="infix">+</mo><mi>log</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mfrac><mn>0.0600</mn><mn>0.0935</mn></mfrac></mrow><annotation encoding="application/x-tex">+ \log\frac{0.0600}{0.0935}</annotation></semantics></math><wbr><math class="gch-m"><semantics><mrow><mo form="infix">=</mo><mn>9.25</mn><mo>−</mo><mn>0.19</mn></mrow><annotation encoding="application/x-tex">= 9.25 - 0.19</annotation></semantics></math><wbr><math class="gch-m"><semantics><mrow><mo form="infix">=</mo><mn>9.06</mn></mrow><annotation encoding="application/x-tex">= 9.06</annotation></semantics></math></p>
+<p><b>4. Check.</b> NH<sub>4</sub><sup>+</sup> outnumbers NH<sub>3</sub>, and 9.06 is a little under 9.25, as it must be. The 750 mL was not needed.</p>
+</div>
+
+<h2 id="after-an-addition-two-steps">After an addition: two steps</h2>
+<p>When <a class="gl" href="../notes/acid-base-neutralization.html" data-c="strong-acid">strong acid</a> or base is added, never put it straight into the equation. Do two steps in order.</p>
+<ol>
+<li><b>Chemistry.</b> The strong acid turns A<sup>−</sup> into HA, or the <a class="gl" href="../notes/acid-base-neutralization.html" data-c="strong-base">strong base</a> turns HA into A<sup>−</sup>. Work in moles.</li>
+<li><b>Equation.</b> Put the new moles into the ratio.</li>
+</ol>
+<figure id="fig-steps"  class="gch-figure"><div class="gch-figimg" data-fig="henderson-hasselbalch-steps"><img src="../figures/henderson-hasselbalch-steps.svg" alt="Before: 0.8 mole of HA and 1.2 mole of A minus, pH 4.92. After 0.3 mole of HCl: 1.1 mole of HA and 0.9 mole of A minus, pH 4.65." width="640" height="467" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> 0.3 mol moves from the blue bar to the gold bar. The total stays at 2.0 mol, and the pH falls by only 0.27. <span class="gch-credit">LevlPrep original diagram.</span></figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: adding base.</b> A buffer holds 0.250 mol of H<sub>2</sub>PO<sub>4</sub><sup>−</sup> and 0.150 mol of HPO<sub>4</sub><sup>2−</sup>. The p<i>K</i><sub>a</sub> is 7.21. You add 25.0 mL of 1.00 M NaOH. What is the pH before and after?</p>
+<p><b>1. Before.</b> <math class="gch-m"><semantics><mrow><mi>p</mi><mi>H</mi></mrow><annotation encoding="application/x-tex">pH</annotation></semantics></math><wbr><math class="gch-m"><semantics><mrow><mo form="infix">=</mo><mn>7.21</mn><mo>+</mo><mi>log</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mfrac><mn>0.150</mn><mn>0.250</mn></mfrac></mrow><annotation encoding="application/x-tex">= 7.21 + \log\frac{0.150}{0.250}</annotation></semantics></math><wbr><math class="gch-m"><semantics><mrow><mo form="infix">=</mo><mn>6.99</mn></mrow><annotation encoding="application/x-tex">= 6.99</annotation></semantics></math></p>
+<p><b>2. Chemistry.</b> 0.0250 mol of OH<sup>−</sup> turns 0.0250 mol of H<sub>2</sub>PO<sub>4</sub><sup>−</sup> into HPO<sub>4</sub><sup>2−</sup>. Now 0.225 mol of acid and 0.175 mol of base.</p>
+<p><b>3. After.</b> <math class="gch-m"><semantics><mrow><mi>p</mi><mi>H</mi></mrow><annotation encoding="application/x-tex">pH</annotation></semantics></math><wbr><math class="gch-m"><semantics><mrow><mo form="infix">=</mo><mn>7.21</mn><mo>+</mo><mi>log</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mfrac><mn>0.175</mn><mn>0.225</mn></mfrac></mrow><annotation encoding="application/x-tex">= 7.21 + \log\frac{0.175}{0.225}</annotation></semantics></math><wbr><math class="gch-m"><semantics><mrow><mo form="infix">=</mo><mn>7.10</mn></mrow><annotation encoding="application/x-tex">= 7.10</annotation></semantics></math></p>
+<p><b>4. Check.</b> Base was added, so the pH rose, but only by 0.11.</p>
+</div>
+
+<h2 id="making-a-buffer-to-order">Making a buffer to order</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Step</th><th>What to do</th><th>Example: pH 5.00</th></tr></thead>
+<tbody>
+<tr><th>1. Choose a pair</th><td>p<i>K</i><sub>a</sub> within about 1 of the target</td><td>propanoic acid, 4.87</td></tr>
+<tr><th>2. Find the ratio</th><td><math class="gch-m"><semantics><mrow><msup><mn>10</mn><mrow><mi>p</mi><mi>H</mi><mo>−</mo><mi>p</mi><msub><mi>K</mi><mi>a</mi></msub></mrow></msup></mrow><annotation encoding="application/x-tex">10^{pH - pK_a}</annotation></semantics></math></td><td><math class="gch-m"><semantics><mrow><msup><mn>10</mn><mn>0.13</mn></msup><mo>=</mo><mn>1.35</mn></mrow><annotation encoding="application/x-tex">10^{0.13} = 1.35</annotation></semantics></math></td></tr>
+<tr><th>3. Choose the total</th><td>Enough moles for the job</td><td>0.500 mol</td></tr>
+<tr><th>4. Split it</th><td>Base = total × ratio / (1 + ratio)</td><td>0.287 mol base, 0.213 mol acid</td></tr>
+</tbody>
+</table></div>
+<p>You can weigh out both halves. Or you can start with 0.500 mol of the acid and add 0.287 mol of NaOH, which makes the base half for you. In practice, a pH meter and a few drops at the end correct the last hundredths.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Turning the ratio over.</b> Say it out loud: base over acid. Then check: more base, pH above p<i>K</i><sub>a</sub>.</li>
+<li><b>Using p<i>K</i><sub>b</sub> in the equation.</b> It needs the p<i>K</i><sub>a</sub> of the acid half.</li>
+<li><b>Changing only one half.</b> What A<sup>−</sup> loses, HA gains.</li>
+<li><b>Using the equation when one half is gone.</b> Then you have a <a class="gl" href="../notes/acid-base-neutralization.html" data-c="weak-acid">weak acid</a>, a <a class="gl" href="../notes/acid-base-neutralization.html" data-c="weak-base">weak base</a> or an excess of strong acid or base.</li>
+<li><b>Mixing molarities from before the mixing.</b> If two solutions are combined, use moles.</li>
+</ul>
+
+    </article>
+    <p class="gch-report-page gch-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="generalchemistry" data-report-question="notes:henderson-hasselbalch">Report a problem</button></p>
+    <nav class="tb-chapter-nav gch-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="common-ion-buffers.html"><span>&larr; Previous topic</span><b>The common ion effect and buffers</b></a><a class="tb-chapter-link next" href="strong-titrations.html"><span>Next topic &rarr;</span><b>Titration of a strong acid or base</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/henderson-hasselbalch.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="gch-foot xshell">
+  <p class="gch-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="gch-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="generalchemistry" data-report-question="notes:henderson-hasselbalch">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.GchSection = 'learn'; window.GchBase = '../';</script>
+<script src="../assets/gch-curriculum.js" defer></script>
+<script src="../assets/gch-core.js" defer></script>
+<script src="../assets/gch-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/gch-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

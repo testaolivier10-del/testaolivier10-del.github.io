@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Magnetic fields from… — College Physics Notes | LevlPrep</title>
+<meta name="description" content="So far the magnetic field was just there, made by some magnet. Now we make it ourselves. All you need is a current.">
+<link rel="canonical" href="https://levlprep.com/collegephysics/notes/fields-from-currents.html">
+<meta property="og:title" content="Magnetic fields from… — College Physics Notes | LevlPrep">
+<meta property="og:description" content="So far the magnetic field was just there, made by some magnet. Now we make it ourselves. All you need is a current.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/collegephysics/notes/fields-from-currents.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/collegephysics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/cph.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/collegephysics/notes/fields-from-currents.html#reading",
+      "name": "Magnetic fields from currents",
+      "url": "https://levlprep.com/collegephysics/notes/fields-from-currents.html",
+      "description": "So far the magnetic field was just there, made by some magnet. Now we make it ourselves. All you need is a current.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "magnetic fields from currents explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/collegephysics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "College Physics",
+          "item": "https://levlprep.com/collegephysics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Magnetism",
+          "item": "https://levlprep.com/collegephysics/chapters/magnetism.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Magnetic fields from currents: notes",
+          "item": "https://levlprep.com/collegephysics/notes/fields-from-currents.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="cph" data-topic="fields-from-currents" data-unit="magnetism">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="collegephysics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="cph-crumb cph-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">College Physics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/magnetism.html">Magnetism</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Magnetic fields from currents: notes</span></nav>
+<p class="issue">Chapter 19 <i></i> Topic 19.5</p>
+<h1 class="deck bk-title" id="r3Title">Magnetic fields <span>from currents</span></h1>
+<p class="hand cph-nav-ref">draw it, then solve it</p>
+<div class="hero-ctas"><a class="btn-chan" href="../practice.html?topic=fields-from-currents">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/collegephysics/notes/fields-from-currents.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta cph-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="fields-from-currents">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/collegephysics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="collegephysics">
+  <button type="button" class="tb-toc-btn" aria-controls="cph-rail" aria-expanded="false">&#9776; Chapter 19 contents</button>
+  <aside class="tb-rail cph-nav-ref bk-rail" id="cph-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/electric-circuits.html"><span class="bk-toc-n">18</span>Current and circuits</a>
+    <a class="bk-toc-chap" href="../chapters/magnetism.html"><span class="bk-toc-chap-n">19</span><span><b>Magnetism</b><small>5 topics</small></span></a>
+    <div class="cph-toc-prog" data-toc-prog="magnetism"><div class="tb-progress-row"><span><b>0</b> of 5 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="magnetic-fields"><a href="magnetic-fields.html"><span class="bk-toc-n">19.1</span>Magnets and magnetic fields</a></li><li data-toc-t="force-moving-charge"><a href="force-moving-charge.html"><span class="bk-toc-n">19.2</span>Force on a moving charge</a></li><li data-toc-t="charged-particle-circles"><a href="charged-particle-circles.html"><span class="bk-toc-n">19.3</span>Charged particles moving in circles</a></li><li data-toc-t="force-on-wire"><a href="force-on-wire.html"><span class="bk-toc-n">19.4</span>Force and torque on a current</a></li><li class="current" data-toc-t="fields-from-currents"><a href="#main" aria-current="page"><span class="bk-toc-n">19.5</span>Magnetic fields from currents</a><div class="bk-toc-onpage"><p>On this page</p><a href="#a-long-straight-wire">A long straight wire</a><a href="#loops-and-coils">Loops and coils</a><a href="#two-parallel-wires">Two parallel wires</a><a href="#fields-add-as-vectors">Fields add as vectors</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/induction-ac.html"><span class="bk-toc-n">20</span>Induction and alternating current</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="cph-prose bk-prose">
+<p>So far the <a class="gl" href="../notes/magnetic-fields.html" data-c="magnetic-field">magnetic field</a> was just there, made by some magnet. Now we make it ourselves. All you need is a current.</p>
+
+<h2 id="a-long-straight-wire">A long straight wire</h2>
+<p>Put compasses around a wire and switch on a current. The needles line up in a circle. The <a class="gl" href="../notes/field-lines-conductors.html" data-c="electric-field-lines">field lines</a> are closed circles with the wire at the center. The <b><span class="gl" tabindex="0" data-c="field-of-long-wire">field of a long straight wire</span></b> is</p>
+<p><math class="cph-m" display="block"><semantics><mrow><mi>B</mi><mo>=</mo><mfrac><mrow><msub><mi>μ</mi><mn>0</mn></msub><mi>I</mi></mrow><mrow><mn>2</mn><mi>π</mi><mi>r</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">B = \frac{\mu_0 I}{2\pi r}</annotation></semantics></math></p>
+<p>Here <i>r</i> is the distance from the wire, and <math class="cph-m"><semantics><mrow><msub><mi>μ</mi><mn>0</mn></msub><mo>=</mo><mn>4</mn><mi>π</mi><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>7</mn></mrow></msup><mspace width="0.25em"></mspace><mtext>T·m/A</mtext></mrow><annotation encoding="application/x-tex">\mu_0 = 4\pi \times 10^{-7}\ \text{T·m/A}</annotation></semantics></math> is the <b><span class="gl" tabindex="0" data-c="permeability-free-space">permeability of free space</span></b>. Note the 1/<i>r</i>. At twice the distance the field is half as strong, not a quarter.</p>
+<p>For the direction, use the <b><span class="gl" tabindex="0" data-c="grip-rule">grip rule</span></b>. Grip the wire with your right hand, thumb along the current. Your fingers curl the way the field goes around.</p>
+<figure id="fig-lines"  class="cph-figure"><div class="cph-figimg" data-fig="fields-from-currents-lines"><img src="../figures/fields-from-currents-lines.svg" alt="Left: a vertical wire with an upward current and circular field lines around it. Right: a solenoid cut open along its length. The current comes toward you in the upper wires and goes away in the lower wires. The field lines run straight and close together inside, spread out at the ends and return outside." width="640" height="470" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Right: field lines computed for seven turns. Inside they are nearly straight and evenly spaced. <span class="cph-credit">LevlPrep original diagram.</span></figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: under a power line.</b> A power line 12 m above the ground carries 800 A. How large is its field at the ground, compared with the Earth's 50 μT?</p>
+<p><b>1. Equation.</b> <math class="cph-m"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><msub><mi>μ</mi><mn>0</mn></msub><mi>I</mi></mrow><mrow><mn>2</mn><mi>π</mi><mi>r</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">= \frac{\mu_0 I}{2\pi r}</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mo stretchy="false">(</mo><mn>4</mn><mi>π</mi><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>7</mn></mrow></msup><mspace width="0.25em"></mspace><mtext>T·m/A</mtext><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>800</mn><mspace width="0.25em"></mspace><mtext>A</mtext><mo stretchy="false">)</mo></mrow><mrow><mn>2</mn><mi>π</mi><mo stretchy="false">(</mo><mn>12</mn><mspace width="0.25em"></mspace><mtext>m</mtext><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">= \frac{(4\pi \times 10^{-7}\ \text{T·m/A})(800\ \text{A})}{2\pi(12\ \text{m})}</annotation></semantics></math>.</p>
+<p><b>2. Shortcut.</b> <math class="cph-m"><semantics><mrow><mfrac><msub><mi>μ</mi><mn>0</mn></msub><mrow><mn>2</mn><mi>π</mi></mrow></mfrac><mo>=</mo><mn>2</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>7</mn></mrow></msup><mspace width="0.25em"></mspace><mtext>T·m/A</mtext></mrow><annotation encoding="application/x-tex">\frac{\mu_0}{2\pi} = 2 \times 10^{-7}\ \text{T·m/A}</annotation></semantics></math>, so <math class="cph-m"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mo stretchy="false">(</mo><mn>2</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>7</mn></mrow></msup><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>800</mn><mo stretchy="false">)</mo></mrow><mn>12</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{(2 \times 10^{-7})(800)}{12}</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>1.3</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>5</mn></mrow></msup><mspace width="0.25em"></mspace><mtext>T</mtext></mrow><annotation encoding="application/x-tex">= 1.3 \times 10^{-5}\ \text{T}</annotation></semantics></math>.</p>
+<p><b>3. Compare.</b> 13 μT, about a quarter of the Earth's field. A second wire that carries the current back nearby cancels most of it.</p>
+</div>
+
+<h2 id="loops-and-coils">Loops and coils</h2>
+<p>Bend the wire into a ring. In the middle, every piece of the ring gives a field in the same direction. At the center of a flat coil of <i>N</i> turns with radius <i>R</i>,</p>
+<p><math class="cph-m" display="block"><semantics><mrow><mi>B</mi><mo>=</mo><mfrac><mrow><msub><mi>μ</mi><mn>0</mn></msub><mi>N</mi><mi>I</mi></mrow><mrow><mn>2</mn><mi>R</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">B = \frac{\mu_0 NI}{2R}</annotation></semantics></math></p>
+<p>Now stack many turns into a long coil, a <b><span class="gl" tabindex="0" data-c="solenoid">solenoid</span></b>. Between the turns the fields cancel, and inside they add. In the middle of a long solenoid the field is uniform:</p>
+<p><math class="cph-m" display="block"><semantics><mrow><mi>B</mi><mo>=</mo><msub><mi>μ</mi><mn>0</mn></msub><mi>n</mi><mi>I</mi></mrow><annotation encoding="application/x-tex">B = \mu_0 nI</annotation></semantics></math></p>
+<p>Here <i>n</i> is the number of turns <i>per meter</i>, <math class="cph-m"><semantics><mrow><mfrac><mi>N</mi><mi>L</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{N}{L}</annotation></semantics></math>. The width of the coil does not matter. Outside, the field looks like that of a bar magnet. To find the north end, curl your right fingers with the current. The thumb points out of the north end.</p>
+<p>Slide an iron core in, and its domains line up. The field can become hundreds of times as strong. This is an <b><span class="gl" tabindex="0" data-c="electromagnet">electromagnet</span></b>. Switch off the current, and it lets go. Cranes in scrap yards, doorbells and the valves of a dialysis machine work this way.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Shape</th><th>Field</th><th>Where</th></tr></thead>
+<tbody>
+<tr><td>Long straight wire</td><td>μ<sub>0</sub><i>I</i>/(2π<i>r</i>)</td><td>at distance <i>r</i></td></tr>
+<tr><td>Flat coil</td><td>μ<sub>0</sub><i>NI</i>/(2<i>R</i>)</td><td>at the center</td></tr>
+<tr><td>Long solenoid</td><td>μ<sub>0</sub><i>nI</i></td><td>anywhere well inside</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="two-parallel-wires">Two parallel wires</h2>
+<p>Wire 1 makes a field. Wire 2 carries a current in that field, so it is pushed. Put the field of wire 1 into <math class="cph-m"><semantics><mrow><mi>F</mi><mo>=</mo><mi>B</mi><mi>I</mi><mi>L</mi></mrow><annotation encoding="application/x-tex">F = BIL</annotation></semantics></math>:</p>
+<p><math class="cph-m" display="block"><semantics><mrow><mfrac><mi>F</mi><mi>L</mi></mfrac><mo>=</mo><mfrac><mrow><msub><mi>μ</mi><mn>0</mn></msub><msub><mi>I</mi><mn>1</mn></msub><msub><mi>I</mi><mn>2</mn></msub></mrow><mrow><mn>2</mn><mi>π</mi><mi>d</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{F}{L} = \frac{\mu_0 I_1I_2}{2\pi d}</annotation></semantics></math></p>
+<p>This is the <b><span class="gl" tabindex="0" data-c="parallel-currents">force between parallel currents</span></b> on each meter of wire. Currents that run the <i>same</i> way attract. Currents that run <i>opposite</i> ways repel. The two wires push on each other equally, as <a class="gl" href="../notes/newtons-third-law.html" data-c="newtons-third-law">Newton's third law</a> says.</p>
+<div class="worked">
+<p><b>Worked problem: a <a class="gl" href="../notes/series-parallel.html" data-c="short-circuit">short circuit</a> in a cable.</b> The two wires of a cable are 8.0 mm apart. In a short circuit 2.5 kA flows out in one and back in the other. What <a class="gl" href="../notes/force-inertia.html" data-c="force">force</a> acts on each meter, and which way?</p>
+<p><b>1. Put in the numbers.</b> <math class="cph-m"><semantics><mrow><mfrac><mi>F</mi><mi>L</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{F}{L}</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mo stretchy="false">(</mo><mn>2</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>7</mn></mrow></msup><mspace width="0.25em"></mspace><mtext>T·m/A</mtext><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>2500</mn><mspace width="0.25em"></mspace><mtext>A</mtext><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mrow><mn>8.0</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>3</mn></mrow></msup><mspace width="0.25em"></mspace><mtext>m</mtext></mrow></mfrac></mrow><annotation encoding="application/x-tex">= \frac{(2 \times 10^{-7}\ \text{T·m/A})(2500\ \text{A})^2}{8.0 \times 10^{-3}\ \text{m}}</annotation></semantics></math><wbr><math class="cph-m"><semantics><mrow><mo form="infix">=</mo><mn>160</mn><mspace width="0.25em"></mspace><mtext>N/m</mtext></mrow><annotation encoding="application/x-tex">= 160\ \text{N/m}</annotation></semantics></math>.</p>
+<p><b>2. Direction.</b> The currents run opposite ways, so the wires push apart. That is 36 pounds on every meter, enough to tear a cable off its clips.</p>
+</div>
+
+<h2 id="fields-add-as-vectors">Fields add as vectors</h2>
+<p>With two or more wires, find the field of each at the point, with its direction from the grip rule. Then add the vectors. Halfway between two equal currents that run the same way, the fields cancel. If one current is reversed, they add.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Writing 1/<i>r</i><sup>2</sup> for a long wire.</b></li>
+<li><b>Using the total number of turns for <i>n</i>.</b> Divide by the length.</li>
+<li><b>Mixing up the two hand rules.</b> The grip rule tells you which field a current <i>makes</i>. The open hand tells you the <i>force</i> in a field that is already there.</li>
+<li><b>Carrying over the rule for charges.</b> Like currents attract.</li>
+</ul>
+
+    </article>
+    <p class="cph-report-page cph-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="collegephysics" data-report-question="notes:fields-from-currents">Report a problem</button></p>
+    <nav class="tb-chapter-nav cph-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="force-on-wire.html"><span>&larr; Previous topic</span><b>Force and torque on a current</b></a><a class="tb-chapter-link next" href="magnetic-flux-faraday.html"><span>Next topic &rarr;</span><b>Magnetic flux and Faraday's law</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/fields-from-currents.html">Interactive lesson &rarr;</a></div></aside>
+</div>
+<footer class="cph-foot xshell">
+  <p class="cph-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="cph-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="collegephysics" data-report-question="notes:fields-from-currents">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CphSection = 'learn'; window.CphBase = '../';</script>
+<script src="../assets/cph-curriculum.js" defer></script>
+<script src="../assets/cph-core.js" defer></script>
+<script src="../assets/cph-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/cph-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

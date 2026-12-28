@@ -22,13 +22,19 @@ The status file for all three. A fresh session reads this, `CLAUDE.md`, `docs/co
 again. The 2026-12-28 pass (General Chemistry 10 to 22, College Physics 9 to 15 and 19 to 26, Evolution 7 to 15) saw page titles and links only, so
 "no match" there is a weak check. Most single questions were never searched. Lists: the accuracy reports and `evolution-originality.md`.
 
-**Trial build:** all chapters published in a separate copy (`data/published.json` on this branch stays empty until launch, so the courses' pages here are
+**Trial build:** all chapters published in a separate copy (`data/published.json` on the branch stayed empty until launch, so the pages were
 not the full ones). To repeat: put every chapter of the map in `published.json`, run every `build-*` of `scripts/ci-local.sh` twice, then the checks.
 Study path: `parts` in `assets/path/<key>.json` (from the map) gives "Part 2" as a starting point; the chapters before it are covered, not done.
 
-**Before launch:** his word; merge main; the open points for a person; decide if Part 2 gets a free chapter (both free chapters are in Part 1); then the
-launch record's list (migration, Polar products, `premium.js` and `LIVE_PRODUCTS`, live flags, hub, 404, search and llms.txt lists, a11y pages,
-`college-launch.test.mjs`, `premium-data.mjs` counts, sitemap hold).
+## Launch record (2026-12-28)
+
+- Live on his word ("Make all 3 live and make premium work"). Migration `2026_12i_college_science` applied: one block that edits the lists in
+  place; compared with `2026-12i-college-science.sql` by md5 (two functions differ in one comment each, as at the last launch).
+- Premium: $29 a semester (150 days), $49 a year (365). `onSale: false` in `assets/premium.js` until the six Polar products exist; then their ids go
+  in `LIVE_PRODUCTS` (`worker/src/premium.js`), the three `onSale` lines go, and `college-launch.test.mjs`, `worker-premium.test.mjs` and the changelog follow.
+- Free once on sale: Chapters 1 and 2, all notes, 15 questions a day, one exam, one tool. He was asked if the first chapter of Part 2 should be
+  free too and did not say; it is not.
+- Held back: the sitemap and the ChatGPT app. Still open: the points for a person (`docs/college-science-needs-author.md`).
 
 Branch `claude/college-science-courses`. Forked and registered hidden and unpaid as `docs/college-bio-courses.md` ("How a course is
 started") says. Outlines: `docs/<key>-dependency-map.json`. Briefs: `docs/college-science-author.md`, `docs/college-science-tools.md`.
