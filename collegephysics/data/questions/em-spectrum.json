@@ -1,0 +1,607 @@
+{
+ "stimuli": {
+  "em-spectrum-s1": {
+   "kind": "visual",
+   "title": "Five sources",
+   "text": "The arrows mark the wavelengths of five sources: A at 12 cm, B at 10 μm, C at 550 nm, D at 254 nm and E at 0.050 nm. Use <i>c</i> = 3.00 × 10<sup>8</sup> m/s.",
+   "invented": true,
+   "figure": "em-spectrum-sources"
+  },
+  "em-spectrum-s2": {
+   "kind": "quantitative",
+   "title": "Reading oxygen with two colors",
+   "text": "A clip on a finger shines red light (660 nm) and infrared light (940 nm) through it. Hemoglobin, the protein that carries oxygen in blood, absorbs the two differently with and without oxygen. The table gives how strongly each form absorbs. Use <i>c</i> = 3.00 × 10<sup>8</sup> m/s.",
+   "source": "Molar extinction coefficients of hemoglobin in water, compiled by Scott Prahl (Oregon Medical Laser Center) from data of W. B. Gratzer and N. Kollias; rounded",
+   "table": {
+    "caption": "Absorption by hemoglobin, in cm<sup>−1</sup> for a concentration of 1 M",
+    "cols": [
+     "Wavelength",
+     "With oxygen",
+     "Without oxygen"
+    ],
+    "rows": [
+     [
+      "660 nm (red)",
+      "320",
+      "3227"
+     ],
+     [
+      "940 nm (infrared)",
+      "1214",
+      "693"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-em-spectrum-1",
+   "unit": "electromagnetic-waves",
+   "topic": "em-spectrum",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which list goes from the longest wavelength to the shortest?",
+   "options": [
+    "Radio, infrared, visible, ultraviolet, X-ray",
+    "X-ray, ultraviolet, visible, infrared, radio",
+    "Radio, visible, infrared, X-ray, ultraviolet",
+    "Infrared, radio, visible, X-ray, ultraviolet"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Long wave, low frequency. Short wave, high frequency.",
+    "options": [
+     "Right: and the frequency rises along the list.",
+     "That is from the shortest to the longest.",
+     "Infrared lies between radio and visible light, and ultraviolet before X-rays.",
+     "Radio waves are the longest of all."
+    ]
+   }
+  },
+  {
+   "id": "cph-em-spectrum-2",
+   "unit": "electromagnetic-waves",
+   "topic": "em-spectrum",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which source is most like the glow of your own skin?",
+   "stimulus": "em-spectrum-s1",
+   "options": [
+    "A",
+    "C",
+    "B",
+    "D"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Thermal cameras work at about 10 μm.",
+    "options": [
+     "That is a microwave, as in Wi-Fi or an oven.",
+     "That is green light. You do not glow green in the dark.",
+     "Right: at body temperature most of the glow is infrared, near 10 μm.",
+     "That is ultraviolet, which only very hot or special sources give."
+    ]
+   }
+  },
+  {
+   "id": "cph-em-spectrum-3",
+   "unit": "electromagnetic-waves",
+   "topic": "em-spectrum",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which source could make a picture of a broken bone?",
+   "stimulus": "em-spectrum-s1",
+   "options": [
+    "D",
+    "E",
+    "B",
+    "A"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A wavelength of 0.05 nm is about half the size of an atom.",
+    "options": [
+     "Ultraviolet is absorbed in the outermost layer of the skin.",
+     "Right: X-rays pass through soft tissue and are stopped more by bone.",
+     "Infrared does not pass through the body in this way.",
+     "Microwaves of 12 cm are far too long to show details of a few millimeters."
+    ]
+   }
+  },
+  {
+   "id": "cph-em-spectrum-4",
+   "unit": "electromagnetic-waves",
+   "topic": "em-spectrum",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the frequency of source D, in units of 10<sup>15</sup> Hz?",
+   "stimulus": "em-spectrum-s1",
+   "why": {
+    "correct": "$f = \\frac{c}{\\lambda} = \\frac{3.00 \\times 10^8\\ \\text{m/s}}{254 \\times 10^{-9}\\ \\text{m}} = 1.18 \\times 10^{15}$ Hz. So the answer is 1.18."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        300000000.0,
+        2.54e-07
+       ]
+      },
+      1000000000000000.0
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          300000000.0,
+          5.5e-07
+         ]
+        },
+        1000000000000000.0
+       ]
+      },
+      "why": "That is source C. Source D has a wavelength of 254 nm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-em-spectrum-5",
+   "unit": "electromagnetic-waves",
+   "topic": "em-spectrum",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many times as high is the frequency of source E as that of source A?",
+   "stimulus": "em-spectrum-s1",
+   "why": {
+    "correct": "All travel at <i>c</i>, so the frequencies go inversely with the wavelengths: $\\frac{0.12\\ \\text{m}}{5.0 \\times 10^{-11}\\ \\text{m}} = 2.4 \\times 10^9$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.12,
+      5e-11
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        5e-11,
+        0.12
+       ]
+      },
+      "why": "The shorter wave has the <i>higher</i> frequency."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-em-spectrum-6",
+   "unit": "electromagnetic-waves",
+   "topic": "em-spectrum",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Source D is a lamp used to kill germs on surfaces. Why must no one be in the room while it shines?",
+   "stimulus": "em-spectrum-s1",
+   "options": [
+    "It heats the body from the inside like an oven",
+    "It damages cells of the skin and the eyes",
+    "It passes through walls and through the body",
+    "It is so bright that it blinds at once"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "What kills the germs also harms the outer cells of a person.",
+    "options": [
+     "That is what strong microwaves do.",
+     "Right: their DNA absorbs strongly near this wavelength.",
+     "Even thin clothing or window glass stops it. The harm is at the surface.",
+     "You can hardly see it, and that makes it more dangerous. The pain comes hours later."
+    ]
+   }
+  },
+  {
+   "id": "cph-em-spectrum-7",
+   "unit": "electromagnetic-waves",
+   "topic": "em-spectrum",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "At 660 nm, how many times as strongly does hemoglobin without oxygen absorb as hemoglobin with oxygen?",
+   "stimulus": "em-spectrum-s2",
+   "why": {
+    "correct": "$\\frac{3227}{320} = 10$. Blood without oxygen swallows red light and looks darker."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3227,
+      320
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        320,
+        3227
+       ]
+      },
+      "why": "That is the other way around: with oxygen it absorbs less red."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-em-spectrum-8",
+   "unit": "electromagnetic-waves",
+   "topic": "em-spectrum",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the frequency of the infrared light, in units of 10<sup>14</sup> Hz?",
+   "stimulus": "em-spectrum-s2",
+   "why": {
+    "correct": "$f = \\frac{3.00 \\times 10^8\\ \\text{m/s}}{940 \\times 10^{-9}\\ \\text{m}} = 3.19 \\times 10^{14}$ Hz."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        300000000.0,
+        9.4e-07
+       ]
+      },
+      100000000000000.0
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          300000000.0,
+          6.6e-07
+         ]
+        },
+        100000000000000.0
+       ]
+      },
+      "why": "That is the red light. The infrared light has 940 nm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-em-spectrum-9",
+   "unit": "electromagnetic-waves",
+   "topic": "em-spectrum",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A patient’s oxygen level drops. How does the light that gets through the finger change?",
+   "stimulus": "em-spectrum-s2",
+   "options": [
+    "More red and less infrared gets through",
+    "Less red and more infrared gets through",
+    "Less red and less infrared gets through",
+    "More red and more infrared gets through"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The device takes the ratio of the two. That is why it needs two colors.",
+    "options": [
+     "That is the change when the oxygen level rises.",
+     "Right: without oxygen, red is absorbed more and infrared less.",
+     "At 940 nm hemoglobin without oxygen absorbs less, 693 against 1214.",
+     "At 660 nm hemoglobin without oxygen absorbs ten times as much."
+    ]
+   }
+  },
+  {
+   "id": "cph-em-spectrum-10",
+   "unit": "electromagnetic-waves",
+   "topic": "em-spectrum",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does blood full of oxygen look bright red?",
+   "stimulus": "em-spectrum-s2",
+   "options": [
+    "It absorbs red light more strongly than any other form",
+    "It sends out red light of its own",
+    "It absorbs infrared light strongly",
+    "It absorbs little red light"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "You see the light that is <i>not</i> absorbed.",
+    "options": [
+     "The color that is absorbed is the one that is missing from what you see.",
+     "Blood does not glow. It sends back part of the light that falls on it.",
+     "That is true at 940 nm, but the eye does not see infrared.",
+     "Right: 320 is a small number here."
+    ]
+   }
+  },
+  {
+   "id": "cph-em-spectrum-11",
+   "unit": "electromagnetic-waves",
+   "topic": "em-spectrum",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A simple antenna works well when it is a quarter of a wavelength long. How long is that for an FM station at 98.0 MHz, in meters? Use <i>c</i> = 3.00 × 10<sup>8</sup> m/s.",
+   "why": {
+    "correct": "$\\lambda = \\frac{3.00 \\times 10^8\\ \\text{m/s}}{98.0 \\times 10^6\\ \\text{Hz}} = 3.06$ m. A quarter of that is 0.77 m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        300000000.0,
+        98000000.0
+       ]
+      },
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        300000000.0,
+        98000000.0
+       ]
+      },
+      "why": "That is the whole wavelength. Take a quarter of it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-em-spectrum-12",
+   "unit": "electromagnetic-waves",
+   "topic": "em-spectrum",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Waves of 77 GHz let a car sense the distance to the car ahead. What is their wavelength, in mm? Use <i>c</i> = 3.00 × 10<sup>8</sup> m/s.",
+   "why": {
+    "correct": "$\\lambda = \\frac{3.00 \\times 10^8\\ \\text{m/s}}{77 \\times 10^9\\ \\text{Hz}} = 3.9 \\times 10^{-3}$ m, or 3.9 mm. These are microwaves."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1000,
+        300000000.0
+       ]
+      },
+      77000000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1000,
+          300000000.0
+         ]
+        },
+        77000000.0
+       ]
+      },
+      "why": "GHz means 10<sup>9</sup> Hz, not 10<sup>6</sup> Hz."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-em-spectrum-13",
+   "unit": "electromagnetic-waves",
+   "topic": "em-spectrum",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The ozone high in the atmosphere gets thinner over a region. What reaches the ground there in larger amounts?",
+   "options": [
+    "Visible light, which causes glare",
+    "Radio waves, which disturb phones",
+    "Infrared, which warms the ground",
+    "UVB, which causes sunburn"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "UVC is absorbed almost completely, UVB mostly, and UVA hardly.",
+    "options": [
+     "Ozone hardly absorbs visible light.",
+     "Ozone does not absorb them.",
+     "Water vapor and carbon dioxide absorb infrared far more than ozone does.",
+     "Right: ozone normally absorbs most of it."
+    ]
+   }
+  },
+  {
+   "id": "cph-em-spectrum-14",
+   "unit": "electromagnetic-waves",
+   "topic": "em-spectrum",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the difference between X-rays and gamma rays?",
+   "options": [
+    "How fast they are: gamma rays travel faster than X-rays",
+    "What they are: X-rays are waves, gamma rays are particles of matter",
+    "Their source: electrons, or the nucleus of an atom",
+    "Whether they ionize: gamma rays do, X-rays do not"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The names go by the source. The wavelengths alone do not separate them.",
+    "options": [
+     "In a vacuum both travel at <i>c</i>.",
+     "Both are electromagnetic waves.",
+     "Right: their wavelengths can overlap.",
+     "Both can knock electrons out of atoms."
+    ]
+   }
+  },
+  {
+   "id": "cph-em-spectrum-15",
+   "unit": "electromagnetic-waves",
+   "topic": "em-spectrum",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Through a closed window, you see a friend clearly. A thermal camera shows just a blank pane. Why?",
+   "options": [
+    "Glass lets infrared pass but absorbs visible light from people",
+    "Your friend gives off no infrared as long as the window is closed",
+    "Glass lets visible light pass but absorbs waves near 10 μm",
+    "The camera needs light from the Sun, and the window keeps it out"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "What is transparent depends on the wavelength.",
+    "options": [
+     "Then your own eyes would see the blank pane.",
+     "Skin sends it out all the time. It does not reach the camera.",
+     "Right: a material can be clear in one band and dark in another.",
+     "It works in full darkness, from the glow of the objects themselves."
+    ]
+   }
+  },
+  {
+   "id": "cph-em-spectrum-16",
+   "unit": "electromagnetic-waves",
+   "topic": "em-spectrum",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which kinds of radiation are ionizing? Select all that apply.",
+   "options": [
+    "Microwaves",
+    "Gamma rays",
+    "Infrared",
+    "Green light"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "From long to short wavelengths, ionizing starts in the ultraviolet and holds for X-rays and gamma rays.",
+    "options": [
+     "They can heat you, but they do not knock electrons out of atoms.",
+     "Right: they are at the short end of the spectrum.",
+     "It warms the skin.",
+     "It is absorbed without breaking molecules apart in this way."
+    ]
+   }
+  },
+  {
+   "id": "cph-em-spectrum-17",
+   "unit": "electromagnetic-waves",
+   "topic": "em-spectrum",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A laser that treats nearsighted eyes has a wavelength of 193 nm. Write the setup for its frequency in hertz. Then give the number. Use <i>c</i> = 3.00 × 10<sup>8</sup> m/s.",
+   "why": {
+    "correct": "$f = \\frac{3.00 \\times 10^8\\ \\text{m/s}}{193 \\times 10^{-9}\\ \\text{m}} = 1.55 \\times 10^{15}$ Hz, in the ultraviolet."
+   },
+   "setup": {
+    "answer": "3.00*10^8 / (193*10^-9)",
+    "mistakes": [
+     {
+      "expr": "3.00*10^8 * 193*10^-9",
+      "why": "Divide: <i>f</i> = <i>c</i>/λ."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       300000000.0,
+       1.93e-07
+      ]
+     },
+     "prob": false,
+     "unit": "Hz",
+     "askUnit": false,
+     "rel": 0.0323
+    }
+   }
+  }
+ ]
+}
