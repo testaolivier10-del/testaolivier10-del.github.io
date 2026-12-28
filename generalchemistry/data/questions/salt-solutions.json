@@ -1,0 +1,689 @@
+{
+ "stimuli": {
+  "salt-solutions-s1": {
+   "kind": "quantitative",
+   "title": "Bottles that lost their labels",
+   "text": "Five bottles hold 0.10 M solutions of KNO<sub>3</sub>, NH<sub>4</sub>NO<sub>3</sub>, NaF, Na<sub>2</sub>CO<sub>3</sub> and Al(NO<sub>3</sub>)<sub>3</sub>, not in this order. A student measures the pH of each at 25 °C.",
+   "source": "Calculated from published constants at 25 °C",
+   "table": {
+    "caption": "pH of five salt solutions",
+    "cols": [
+     "Bottle",
+     "pH"
+    ],
+    "rows": [
+     [
+      "V",
+      "2.9"
+     ],
+     [
+      "W",
+      "5.1"
+     ],
+     [
+      "X",
+      "7.0"
+     ],
+     [
+      "Y",
+      "8.1"
+     ],
+     [
+      "Z",
+      "11.6"
+     ]
+    ]
+   }
+  },
+  "salt-solutions-s2": {
+   "kind": "quantitative",
+   "title": "A preservative on the label",
+   "text": "Potassium sorbate keeps mold out of cheese and dried fruit. It is the salt of KOH and sorbic acid, C<sub>5</sub>H<sub>7</sub>COOH, which has <i>K</i><sub>a</sub> = 1.7 × 10<sup>−5</sup> at 25 °C. A solution is 0.10 M in potassium sorbate.",
+   "invented": true,
+   "table": {
+    "caption": "Ions from potassium sorbate (invented data for practice)",
+    "cols": [
+     "Ion in the solution",
+     "Molarity"
+    ],
+    "rows": [
+     [
+      "K<sup>+</sup>",
+      "0.10 M"
+     ],
+     [
+      "C<sub>5</sub>H<sub>7</sub>COO<sup>−</sup> (sorbate)",
+      "0.10 M"
+     ]
+    ]
+   }
+  },
+  "salt-solutions-s3": {
+   "kind": "quantitative",
+   "title": "Metal ions as acids",
+   "text": "Dissolved metal ions are surrounded by water molecules. The table gives the p<i>K</i><sub>a</sub> of some of these hydrated ions at 25 °C.",
+   "source": "Published ionic radii and hydrolysis constants, rounded",
+   "table": {
+    "caption": "Hydrated metal ions",
+    "cols": [
+     "Ion",
+     "Charge",
+     "Radius (pm)",
+     "p<i>K</i><sub>a</sub>"
+    ],
+    "rows": [
+     [
+      "Ca<sup>2+</sup>",
+      "2+",
+      "100",
+      "12.6"
+     ],
+     [
+      "Mg<sup>2+</sup>",
+      "2+",
+      "72",
+      "11.4"
+     ],
+     [
+      "Zn<sup>2+</sup>",
+      "2+",
+      "74",
+      "9.0"
+     ],
+     [
+      "Cr<sup>3+</sup>",
+      "3+",
+      "62",
+      "4.0"
+     ],
+     [
+      "Fe<sup>3+</sup>",
+      "3+",
+      "65",
+      "2.2"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-salt-solutions-1",
+   "unit": "acids-bases",
+   "topic": "salt-solutions",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which bottle holds NH<sub>4</sub>NO<sub>3</sub>?",
+   "stimulus": "salt-solutions-s1",
+   "options": [
+    "W",
+    "V",
+    "X",
+    "Y"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Look at each ion alone. NH<sub>4</sub><sup>+</sup> is an acid. NO<sub>3</sub><sup>−</sup> comes from a strong acid and does nothing.",
+    "options": [
+     "Right: NH<sub>4</sub><sup>+</sup> is a weak acid with <i>K</i><sub>a</sub> = 5.6 × 10<sup>−10</sup>, so the solution is slightly acidic.",
+     "That is far too acidic for NH<sub>4</sub><sup>+</sup>. A small ion with a 3+ charge does this.",
+     "NH<sub>4</sub><sup>+</sup> gives protons to water, so its solution is not neutral.",
+     "NO<sub>3</sub><sup>−</sup> does not take protons, so nothing here makes the solution basic."
+    ]
+   }
+  },
+  {
+   "id": "gch-salt-solutions-2",
+   "unit": "acids-bases",
+   "topic": "salt-solutions",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Bottles Y and Z are both basic. Why is Z so much more basic?",
+   "stimulus": "salt-solutions-s1",
+   "options": [
+    "Sodium carbonate brings twice as many sodium ions",
+    "Carbonate has a larger molar mass than fluoride does",
+    "Sodium carbonate contains some hydroxide ions",
+    "Carbonate is a far stronger base than fluoride"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "<i>K</i><sub>b</sub> of CO<sub>3</sub><sup>2−</sup> is 2.1 × 10<sup>−4</sup>, and <i>K</i><sub>b</sub> of F<sup>−</sup> is 1.6 × 10<sup>−11</sup>.",
+    "options": [
+     "Na<sup>+</sup> does not change the pH, however much of it there is.",
+     "Mass has nothing to do with the pull on a proton.",
+     "The solid has none. The OH<sup>−</sup> comes from water.",
+     "Right: HCO<sub>3</sub><sup>−</sup> is a much weaker acid than HF, so its partner holds a proton much better."
+    ]
+   }
+  },
+  {
+   "id": "gch-salt-solutions-3",
+   "unit": "acids-bases",
+   "topic": "salt-solutions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The solution in bottle V has a pH of 2.93. What is <i>K</i><sub>a</sub> of the ion Al(H<sub>2</sub>O)<sub>6</sub><sup>3+</sup>?",
+   "stimulus": "salt-solutions-s1",
+   "why": {
+    "correct": "$x = 10^{-2.93} = 1.17 \\times 10^{-3}\\ \\text{M}$. $K_a = \\frac{(1.17 \\times 10^{-3})^2}{0.10 - 0.00117} = 1.4 \\times 10^{-5}$. That is close to the <i>K</i><sub>a</sub> of acetic acid."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "hFromPh",
+         "args": [
+          2.93
+         ]
+        },
+        2
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        0.1,
+        {
+         "fn": "hFromPh",
+         "args": [
+          2.93
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.04,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "hFromPh",
+         "args": [
+          2.93
+         ]
+        },
+        0.1
+       ]
+      },
+      "why": "<i>K</i><sub>a</sub> has two concentrations on top, both equal to <i>x</i>. Square it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-salt-solutions-4",
+   "unit": "acids-bases",
+   "topic": "salt-solutions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "By what factor is [H<sub>3</sub>O<sup>+</sup>] in bottle W larger than in bottle Z?",
+   "stimulus": "salt-solutions-s1",
+   "why": {
+    "correct": "$10^{11.6 - 5.1} = 10^{6.5} = 3 \\times 10^{6}$. Two white, harmless looking salts differ by a factor of three million."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      10,
+      6.5
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "rel": 0.15,
+    "mistakes": [
+     {
+      "value": 6.5,
+      "why": "That is the difference in pH. Raise 10 to this power."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-salt-solutions-5",
+   "unit": "acids-bases",
+   "topic": "salt-solutions",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which equation explains the pH of the solution?",
+   "stimulus": "salt-solutions-s2",
+   "options": [
+    "C<sub>5</sub>H<sub>7</sub>COO<sup>−</sup> + H<sub>2</sub>O ⇌ C<sub>5</sub>H<sub>7</sub>COOH + OH<sup>−</sup>",
+    "K<sup>+</sup> + H<sub>2</sub>O ⇌ KOH + H<sup>+</sup>",
+    "C<sub>5</sub>H<sub>7</sub>COOH + H<sub>2</sub>O ⇌ C<sub>5</sub>H<sub>7</sub>COO<sup>−</sup> + H<sub>3</sub>O<sup>+</sup>",
+    "C<sub>5</sub>H<sub>7</sub>COO<sup>−</sup> + H<sub>2</sub>O ⇌ C<sub>5</sub>H<sub>7</sub>CO<sup>2−</sup> + H<sub>3</sub>O<sup>+</sup>"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Start with the ion that is really in the solution, and ask what it does with water.",
+    "options": [
+     "Right: sorbate is the conjugate base of a weak acid, and it takes a proton from water.",
+     "K<sup>+</sup> comes from a strong base. It does not react with water.",
+     "The salt puts sorbate in the water, not sorbic acid. Start from what is there.",
+     "Sorbate has no easily lost proton left. It acts as a base."
+    ]
+   }
+  },
+  {
+   "id": "gch-salt-solutions-6",
+   "unit": "acids-bases",
+   "topic": "salt-solutions",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for <i>K</i><sub>b</sub> of the sorbate ion. Then give the value.",
+   "stimulus": "salt-solutions-s2",
+   "why": {
+    "correct": "$K_b = \\frac{1.0 \\times 10^{-14}}{1.7 \\times 10^{-5}} = 5.9 \\times 10^{-10}$."
+   },
+   "setup": {
+    "answer": "1.0*10^(-14) / (1.7*10^(-5))",
+    "mistakes": [
+     {
+      "expr": "1.7*10^(-5) / (1.0*10^(-14))",
+      "why": "Upside down. <i>K</i><sub>b</sub> of a weak base has to be a small number."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "kConj",
+      "args": [
+       1.7e-05
+      ]
+     },
+     "prob": false,
+     "rel": 0.03
+    }
+   }
+  },
+  {
+   "id": "gch-salt-solutions-7",
+   "unit": "acids-bases",
+   "topic": "salt-solutions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the pH of the solution?",
+   "stimulus": "salt-solutions-s2",
+   "why": {
+    "correct": "$x = \\sqrt{5.9 \\times 10^{-10} \\times 0.10} = 7.7 \\times 10^{-6}\\ \\text{M}$ of OH<sup>−</sup>. pOH = 5.12 and pH = 8.88."
+   },
+   "numeric": {
+    "from": {
+     "fn": "basePh",
+     "args": [
+      0.1,
+      {
+       "fn": "kConj",
+       "args": [
+        1.7e-05
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "acidPh",
+       "args": [
+        0.1,
+        1.7e-05
+       ]
+      },
+      "why": "That is the pH of sorbic acid. The solution holds its conjugate base."
+     },
+     {
+      "from": {
+       "fn": "acidPh",
+       "args": [
+        0.1,
+        {
+         "fn": "kConj",
+         "args": [
+          1.7e-05
+         ]
+        }
+       ]
+      },
+      "why": "That is the pOH. Subtract it from 14.00."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-salt-solutions-8",
+   "unit": "acids-bases",
+   "topic": "salt-solutions",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Only the uncharged acid form can enter mold cells. In which food would the same amount of potassium sorbate work best?",
+   "stimulus": "salt-solutions-s2",
+   "options": [
+    "Dried apricots, pH 3.5",
+    "Fresh soft cheese, pH 5.3",
+    "Cooked rice, pH 6.5",
+    "Egg noodles, pH 8.8"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The pH of the food decides which form is present. The salt is added because it dissolves well.",
+    "options": [
+     "Right: below the p<i>K</i><sub>a</sub> of 4.77, most of the sorbate picks up a proton and becomes sorbic acid.",
+     "Above the p<i>K</i><sub>a</sub>, only about a quarter of it is in the acid form.",
+     "About 98% is sorbate ion there.",
+     "The acid form is almost absent at that pH."
+    ]
+   }
+  },
+  {
+   "id": "gch-salt-solutions-9",
+   "unit": "acids-bases",
+   "topic": "salt-solutions",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which pattern do the data support best?",
+   "stimulus": "salt-solutions-s3",
+   "options": [
+    "Ions with a larger radius are the stronger acids",
+    "Ions with a higher charge are the ones with a higher p<i>K</i><sub>a</sub>",
+    "Ions with a higher charge are stronger acids",
+    "The radius by itself explains the order of the five ions"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A higher charge pulls electrons out of the O–H bonds of the water around it.",
+    "options": [
+     "Among the 2+ ions, the largest one, Ca<sup>2+</sup>, is the weakest acid.",
+     "It is the other way around, and a high p<i>K</i><sub>a</sub> is a weak acid.",
+     "Right: both 3+ ions have a p<i>K</i><sub>a</sub> far below those of the 2+ ions.",
+     "Mg<sup>2+</sup> and Zn<sup>2+</sup> are almost the same size, yet they differ by 2.4 units."
+    ]
+   }
+  },
+  {
+   "id": "gch-salt-solutions-10",
+   "unit": "acids-bases",
+   "topic": "salt-solutions",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which equation shows why a solution of FeCl<sub>3</sub> is acidic?",
+   "stimulus": "salt-solutions-s3",
+   "options": [
+    "Cl<sup>−</sup> + H<sub>2</sub>O ⇌ HCl + OH<sup>−</sup>",
+    "Fe(H<sub>2</sub>O)<sub>6</sub><sup>3+</sup> + H<sub>2</sub>O ⇌ Fe(H<sub>2</sub>O)<sub>5</sub>OH<sup>2+</sup> + H<sub>3</sub>O<sup>+</sup>",
+    "Fe<sup>3+</sup> + 3Cl<sup>−</sup> ⇌ FeCl<sub>3</sub>",
+    "Fe(H<sub>2</sub>O)<sub>6</sub><sup>3+</sup> ⇌ Fe<sup>3+</sup> + 6H<sub>2</sub>O"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The charge drops from 3+ to 2+, because one H<sup>+</sup> has left.",
+    "options": [
+     "Cl<sup>−</sup> does not take protons in water, and this would make a base.",
+     "Right: one of the attached water molecules gives a proton to the solvent.",
+     "No proton moves in this equation, so it cannot change the pH.",
+     "Losing water molecules makes no H<sub>3</sub>O<sup>+</sup>."
+    ]
+   }
+  },
+  {
+   "id": "gch-salt-solutions-11",
+   "unit": "acids-bases",
+   "topic": "salt-solutions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the pH of 0.050 M Zn(NO<sub>3</sub>)<sub>2</sub>? Use p<i>K</i><sub>a</sub> = 8.96.",
+   "stimulus": "salt-solutions-s3",
+   "why": {
+    "correct": "$K_a = 10^{-8.96} = 1.1 \\times 10^{-9}$. $x = \\sqrt{1.1 \\times 10^{-9} \\times 0.050} = 7.4 \\times 10^{-6}\\ \\text{M}$, so pH = 5.13."
+   },
+   "numeric": {
+    "from": {
+     "fn": "acidPh",
+     "args": [
+      0.05,
+      {
+       "fn": "hFromPh",
+       "args": [
+        8.96
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "basePh",
+       "args": [
+        0.05,
+        {
+         "fn": "hFromPh",
+         "args": [
+          8.96
+         ]
+        }
+       ]
+      },
+      "why": "The zinc ion is an acid, so <i>x</i> is [H<sub>3</sub>O<sup>+</sup>] and the first log is the pH."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-salt-solutions-12",
+   "unit": "acids-bases",
+   "topic": "salt-solutions",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which salt leaves the pH of water at 7?",
+   "options": [
+    "KClO<sub>4</sub>",
+    "KNO<sub>2</sub>",
+    "NH<sub>4</sub>Br",
+    "Na<sub>3</sub>PO<sub>4</sub>"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ions from strong acids and strong bases are bystanders.",
+    "options": [
+     "Right: it comes from a strong base and a strong acid, so neither ion reacts with water.",
+     "NO<sub>2</sub><sup>−</sup> is the conjugate base of a weak acid, so the solution is basic.",
+     "NH<sub>4</sub><sup>+</sup> is a weak acid.",
+     "PO<sub>4</sub><sup>3−</sup> is a fairly strong base."
+    ]
+   }
+  },
+  {
+   "id": "gch-salt-solutions-13",
+   "unit": "acids-bases",
+   "topic": "salt-solutions",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Both ions of NH<sub>4</sub>F react with water. <i>K</i><sub>a</sub> of NH<sub>4</sub><sup>+</sup> is 5.6 × 10<sup>−10</sup>, and <i>K</i><sub>b</sub> of F<sup>−</sup> is 1.6 × 10<sup>−11</sup>. What is the solution?",
+   "options": [
+    "Slightly basic",
+    "Exactly neutral",
+    "Strongly acidic",
+    "Slightly acidic"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "When both ions react, compare <i>K</i><sub>a</sub> of the cation with <i>K</i><sub>b</sub> of the anion.",
+    "options": [
+     "That needs <i>K</i><sub>b</sub> of the anion to be the larger one, as in NH<sub>4</sub>CN.",
+     "That needs the two constants to be equal, as they nearly are in ammonium acetate.",
+     "Both constants are tiny. The pH is only a little below 7.",
+     "Right: <i>K</i><sub>a</sub> of the cation is larger than <i>K</i><sub>b</sub> of the anion, so more H<sub>3</sub>O<sup>+</sup> forms than OH<sup>−</sup>."
+    ]
+   }
+  },
+  {
+   "id": "gch-salt-solutions-14",
+   "unit": "acids-bases",
+   "topic": "salt-solutions",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For HSO<sub>3</sub><sup>−</sup>, <i>K</i><sub>a</sub> = 6.3 × 10<sup>−8</sup>. H<sub>2</sub>SO<sub>3</sub> has <i>K</i><sub>a1</sub> = 1.4 × 10<sup>−2</sup>. What does a solution of NaHSO<sub>3</sub> do to blue litmus, which turns red in acid?",
+   "options": [
+    "Leaves it blue, because the ion is a base",
+    "Leaves it blue, because of the sodium ion",
+    "Bleaches it to a pale neutral color, because the acid and the base cancel",
+    "Turns it red"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "An amphiprotic ion has both a <i>K</i><sub>a</sub> and a <i>K</i><sub>b</sub>. The larger one decides.",
+    "options": [
+     "It is a base too, but <i>K</i><sub>b</sub> = 1.0 × 10<sup>−14</sup> / 1.4 × 10<sup>−2</sup> is far smaller than <i>K</i><sub>a</sub>.",
+     "Na<sup>+</sup> has no effect on the pH.",
+     "They cancel only when the two constants are equal.",
+     "Right: <i>K</i><sub>b</sub> of HSO<sub>3</sub><sup>−</sup> is only 7 × 10<sup>−13</sup>, so its acid side wins."
+    ]
+   }
+  },
+  {
+   "id": "gch-salt-solutions-15",
+   "unit": "acids-bases",
+   "topic": "salt-solutions",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A 0.20 M solution of the sodium salt NaA has a pH of 9.15. What is p<i>K</i><sub>a</sub> of the weak acid HA?",
+   "why": {
+    "correct": "pOH = 4.85, so $x = 1.41 \\times 10^{-5}$ and $K_b = \\frac{x^2}{0.20} = 1.0 \\times 10^{-9}$. p<i>K</i><sub>b</sub> = 9.00 and p<i>K</i><sub>a</sub> = 14.00 − 9.00 = 5.00."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      14,
+      {
+       "fn": "ph",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "pow",
+           "args": [
+            {
+             "fn": "hFromPh",
+             "args": [
+              4.85
+             ]
+            },
+            2
+           ]
+          },
+          0.2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "ph",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "pow",
+           "args": [
+            {
+             "fn": "hFromPh",
+             "args": [
+              4.85
+             ]
+            },
+            2
+           ]
+          },
+          0.2
+         ]
+        }
+       ]
+      },
+      "why": "That is p<i>K</i><sub>b</sub> of A<sup>−</sup>. Subtract it from 14.00."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-salt-solutions-16",
+   "unit": "acids-bases",
+   "topic": "salt-solutions",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these would lower the pH of pure water at 25 °C? Select all that apply.",
+   "options": [
+    "LiI",
+    "BaCl<sub>2</sub>",
+    "NaClO",
+    "Fe(NO<sub>3</sub>)<sub>3</sub>",
+    "CH<sub>3</sub>NH<sub>3</sub>Cl"
+   ],
+   "correct": [
+    3,
+    4
+   ],
+   "why": {
+    "correct": "Check the cation for an acid and the anion for a base.",
+    "options": [
+     "Not right: neither ion reacts with water.",
+     "Not right: Ba<sup>2+</sup> comes from a strong base and Cl<sup>−</sup> from a strong acid.",
+     "Not right: ClO<sup>−</sup> is a weak base, so the pH rises.",
+     "Right: the small, highly charged iron ion makes its water molecules acidic.",
+     "Right: CH<sub>3</sub>NH<sub>3</sub><sup>+</sup> is the conjugate acid of a weak base."
+    ]
+   }
+  }
+ ]
+}

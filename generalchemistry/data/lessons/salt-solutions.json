@@ -1,0 +1,72 @@
+{
+ "topic": "salt-solutions",
+ "hook": "Dissolve table salt in water and nothing happens to the pH. Dissolve washing soda, an equally plain white powder, and the water becomes basic enough to strip grease. The difference lies in one of the two ions.",
+ "prereq": [
+  {
+   "q": "What does a stronger conjugate base tell you about its acid?",
+   "options": [
+    "The acid is weaker",
+    "The acid is stronger",
+    "The acid has more protons"
+   ],
+   "correct": 0,
+   "why": "The two strengths run in opposite directions.",
+   "review": "bronsted-lowry-water"
+  },
+  {
+   "q": "<i>K</i><sub>a</sub> of HA is 1.0 × 10<sup>−5</sup>. What is <i>K</i><sub>b</sub> of A<sup>−</sup> at 25 °C?",
+   "options": [
+    "1.0 × 10<sup>−9</sup>",
+    "1.0 × 10<sup>−5</sup>",
+    "1.0 × 10<sup>5</sup>"
+   ],
+   "correct": 0,
+   "why": "<i>K</i><sub>a</sub> × <i>K</i><sub>b</sub> = 1.0 × 10<sup>−14</sup>.",
+   "review": "weak-bases-kb"
+  }
+ ],
+ "figure": {
+  "figure": "salt-solutions-sort",
+  "caption": "An ion from a strong acid or a strong base has no effect on the pH."
+ },
+ "chain": [
+  {
+   "cause": "A salt dissolves",
+   "effect": "its cation and its anion act separately"
+  },
+  {
+   "cause": "The anion comes from a weak acid",
+   "effect": "it takes protons from water, and the pH rises"
+  },
+  {
+   "cause": "The cation comes from a weak base, or is small and highly charged",
+   "effect": "it gives protons to water, and the pH falls"
+  },
+  {
+   "cause": "Both ions react",
+   "effect": "the larger of <i>K</i><sub>a</sub> and <i>K</i><sub>b</sub> decides"
+  }
+ ],
+ "ideas": [
+  "Ignore ions from strong acids and strong bases.",
+  "Anion of a weak acid: a base. Get <i>K</i><sub>b</sub> = <i>K</i><sub>w</sub>/<i>K</i><sub>a</sub>, then solve for [OH<sup>−</sup>].",
+  "NH<sub>4</sub><sup>+</sup> and its relatives: acids. Get <i>K</i><sub>a</sub> = <i>K</i><sub>w</sub>/<i>K</i><sub>b</sub>, then solve for [H<sub>3</sub>O<sup>+</sup>].",
+  "Al<sup>3+</sup>, Fe<sup>3+</sup> and other small ions with a high charge are acids too.",
+  "Both ions react: compare <i>K</i><sub>a</sub> with <i>K</i><sub>b</sub>."
+ ],
+ "misconception": {
+  "wrong": "Salts are neutral, because an acid and a base cancelled out to make them.",
+  "right": "Only salts of a strong acid and a strong base are neutral. If one partner was weak, its conjugate still reacts with water."
+ },
+ "check": [
+  "gch-salt-solutions-1",
+  "gch-salt-solutions-2",
+  "gch-salt-solutions-5",
+  "gch-salt-solutions-6",
+  "gch-salt-solutions-7",
+  "gch-salt-solutions-12",
+  "gch-salt-solutions-13",
+  "gch-salt-solutions-16"
+ ],
+ "summary": "Split the salt into its ions and judge each one. Ions from strong partners do nothing. Anions of weak acids are bases, cations of weak bases are acids, and small metal ions with a high charge are acids as well."
+}
