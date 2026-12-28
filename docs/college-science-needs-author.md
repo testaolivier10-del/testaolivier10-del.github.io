@@ -33,9 +33,10 @@
   `hybrid-zones-s2`, `genetics-speciation-s2`. Check them against the papers.
 - No originality search was made for these three chapters by the reviewer (the shared search limit ran out). Do it before launch, written problems first.
 
-## General Chemistry: solutions, kinetics, equilibrium (2026-12-28)
-- Values typed from memory are listed under "Sources" in the three self reports. Check first: lattice energies in `dissolving-energy`, the Fe(II)
-  rate law in `rate-laws-initial-rates`, and the hot gas constants in `equilibrium-constant` and `reaction-quotient`.
+## General Chemistry: solutions, kinetics, equilibrium (reviewed 2026-12-28)
+- Originality was not searched in these three chapters (web search limit). The accuracy reports say which sets to search first.
+- `reaction-quotient`, `small-x-approximation`: compare the NO constants with the JANAF table for NO (N-005), which the reviewer could not open.
+- `dissolving-energy`: lattice energy of CaCl2 (2258) and three enthalpies of solution are still from memory. The rest are in the reports.
 
 ## Evolution: drift-gene-flow, quantitative-traits, molecular-evolution (2026-12-28)
 - Reviewed 2026-12-28. The monkeyflower unit and the malaria citation are right, and the lines on height were read for tone.
