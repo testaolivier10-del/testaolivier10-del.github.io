@@ -1,0 +1,728 @@
+{
+ "stimuli": {
+  "ionization-electron-affinity-s1": {
+   "kind": "quantitative",
+   "title": "Three metals and their electrons",
+   "text": "The first five ionization energies of three neighbors in the periodic table.",
+   "source": "Ionization energies from standard tables (NIST), rounded",
+   "table": {
+    "caption": "Ionization energies (kJ/mol)",
+    "cols": [
+     "Element",
+     "1st",
+     "2nd",
+     "3rd",
+     "4th",
+     "5th"
+    ],
+    "rows": [
+     [
+      "X",
+      "738",
+      "1451",
+      "7733",
+      "10,543",
+      "13,630"
+     ],
+     [
+      "Q",
+      "578",
+      "1817",
+      "2745",
+      "11,577",
+      "14,842"
+     ],
+     [
+      "R",
+      "787",
+      "1577",
+      "3232",
+      "4356",
+      "16,091"
+     ]
+    ]
+   }
+  },
+  "ionization-electron-affinity-s2": {
+   "kind": "quantitative",
+   "title": "Bumps on the way across period 2",
+   "text": "The first ionization energy rises from left to right, but not smoothly.",
+   "source": "Ionization energies from standard tables (NIST), rounded",
+   "table": {
+    "caption": "First ionization energies",
+    "cols": [
+     "Element",
+     "Valence electrons",
+     "First ionization energy (kJ/mol)"
+    ],
+    "rows": [
+     [
+      "Be",
+      "2s<sup>2</sup>",
+      "900"
+     ],
+     [
+      "B",
+      "2s<sup>2</sup> 2p<sup>1</sup>",
+      "801"
+     ],
+     [
+      "C",
+      "2s<sup>2</sup> 2p<sup>2</sup>",
+      "1086"
+     ],
+     [
+      "N",
+      "2s<sup>2</sup> 2p<sup>3</sup>",
+      "1402"
+     ],
+     [
+      "O",
+      "2s<sup>2</sup> 2p<sup>4</sup>",
+      "1314"
+     ],
+     [
+      "F",
+      "2s<sup>2</sup> 2p<sup>5</sup>",
+      "1681"
+     ]
+    ]
+   }
+  },
+  "ionization-electron-affinity-s3": {
+   "kind": "quantitative",
+   "title": "Making ions from gas atoms",
+   "text": "One atom loses an electron and another gains it. Electron affinity is given here as the change in energy, so a negative value means that energy is released.",
+   "source": "Standard tables, rounded",
+   "table": {
+    "caption": "Energies for six atoms",
+    "cols": [
+     "Atom",
+     "First ionization energy (kJ/mol)",
+     "Electron affinity (kJ/mol)"
+    ],
+    "rows": [
+     [
+      "Na",
+      "496",
+      "−53"
+     ],
+     [
+      "K",
+      "419",
+      "−48"
+     ],
+     [
+      "Cs",
+      "376",
+      "−46"
+     ],
+     [
+      "F",
+      "1681",
+      "−328"
+     ],
+     [
+      "Cl",
+      "1251",
+      "−349"
+     ],
+     [
+      "Br",
+      "1140",
+      "−325"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-ionization-electron-affinity-1",
+   "unit": "periodic-trends",
+   "topic": "ionization-electron-affinity",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Element X is in period 3. Which element is it?",
+   "stimulus": "ionization-electron-affinity-s1",
+   "options": [
+    "Sodium",
+    "Magnesium",
+    "Aluminum",
+    "Sulfur"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Find the jump. The number of electrons before it is the number of valence electrons.",
+    "options": [
+     "Sodium would show the jump after the first electron.",
+     "Right: the big jump comes after two electrons, so it has two valence electrons.",
+     "Aluminum would show the jump after the third electron.",
+     "Sulfur would show the jump after the sixth electron."
+    ]
+   }
+  },
+  {
+   "id": "gch-ionization-electron-affinity-2",
+   "unit": "periodic-trends",
+   "topic": "ionization-electron-affinity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much energy, in kJ, does it take to turn 1 mol of gas atoms of Q into Q<sup>3+</sup> ions?",
+   "stimulus": "ionization-electron-affinity-s1",
+   "why": {
+    "correct": "Add the first three: $578 + 1817 + 2745 = 5140\\ \\text{kJ}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      578,
+      1817,
+      2745
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "rel": 0.02,
+    "units": [
+     "kilojoules"
+    ],
+    "mistakes": [
+     {
+      "value": 2745,
+      "why": "That removes the third electron alone. The first two cost energy as well."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        3,
+        578
+       ]
+      },
+      "why": "Each electron is harder to remove than the one before."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-ionization-electron-affinity-3",
+   "unit": "periodic-trends",
+   "topic": "ionization-electron-affinity",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For element R, how many times as large is the fifth value as the fourth?",
+   "stimulus": "ionization-electron-affinity-s1",
+   "why": {
+    "correct": "$\\frac{16091}{4356} = 3.69$. The fifth electron comes from the core, in shell 2, so R has four valence electrons. It is silicon."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      16091,
+      4356
+     ]
+    },
+    "prob": false,
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        4356,
+        3232
+       ]
+      },
+      "why": "That compares the fourth with the third. Both are valence electrons."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-ionization-electron-affinity-4",
+   "unit": "periodic-trends",
+   "topic": "ionization-electron-affinity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why is the third value of X so much larger than the third value of Q?",
+   "stimulus": "ionization-electron-affinity-s1",
+   "options": [
+    "X has more protons than Q, so it holds each electron more tightly",
+    "X has a larger radius than Q, so the pull on its electrons is stronger",
+    "P is a gas in this measurement and Q is a solid metal",
+    "X has to give up a core electron, and Q a valence electron"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Mg<sup>2+</sup> has the neon configuration. Al<sup>2+</sup> still has one 3s electron.",
+    "options": [
+     "P has 12 protons and Q has 13.",
+     "A larger radius means a weaker pull on the outer electrons.",
+     "Both are measured as separate atoms in the gas state.",
+     "Right: a 2p electron is closer in and far less shielded than a 3s electron."
+    ]
+   }
+  },
+  {
+   "id": "gch-ionization-electron-affinity-5",
+   "unit": "periodic-trends",
+   "topic": "ionization-electron-affinity",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is the value for boron lower than that for beryllium?",
+   "stimulus": "ionization-electron-affinity-s2",
+   "options": [
+    "Boron has fewer protons than beryllium, so its pull is weaker",
+    "Boron loses a 1s electron, which is easy to remove",
+    "Boron loses a 2p electron, which is higher in energy than 2s",
+    "Boron has a larger atom because it has a third shell"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A new subshell begins at boron.",
+    "options": [
+     "Boron has one proton more.",
+     "The 1s electrons are core electrons and are held most tightly.",
+     "Right: the full 2s pair also shields it a little.",
+     "Both atoms have two shells."
+    ]
+   }
+  },
+  {
+   "id": "gch-ionization-electron-affinity-6",
+   "unit": "periodic-trends",
+   "topic": "ionization-electron-affinity",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is the value for oxygen lower than that for nitrogen?",
+   "stimulus": "ionization-electron-affinity-s2",
+   "options": [
+    "The outer electrons of oxygen are in a higher shell",
+    "Oxygen has a smaller effective nuclear charge",
+    "Two of the 2p electrons in oxygen share an orbital",
+    "Nitrogen has a full 2p subshell, like a noble gas"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Nitrogen has three single 2p electrons. The fourth has to pair up.",
+    "options": [
+     "Both atoms have their outer electrons in shell 2.",
+     "It has a larger one. The repulsion within the pair outweighs it.",
+     "Right: they repel each other, so one of them is easier to remove.",
+     "The 2p subshell of nitrogen is half full, with three of six electrons."
+    ]
+   }
+  },
+  {
+   "id": "gch-ionization-electron-affinity-7",
+   "unit": "periodic-trends",
+   "topic": "ionization-electron-affinity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the longest wavelength of light, in nm, that can remove an electron from a nitrogen atom? (<i>h</i> = 6.626 × 10<sup>−34</sup> J·s, <i>c</i> = 2.998 × 10<sup>8</sup> m/s, 6.022 × 10<sup>23</sup> per mole)",
+   "stimulus": "ionization-electron-affinity-s2",
+   "why": {
+    "correct": "One atom needs $\\frac{1.402 \\times 10^6}{6.022 \\times 10^{23}} = 2.328 \\times 10^{-18}\\ \\text{J}$. $\\lambda = \\frac{1.986 \\times 10^{-25}}{2.328 \\times 10^{-18}} = 8.53 \\times 10^{-8}\\ \\text{m} = 85.3\\ \\text{nm}$, far in the ultraviolet."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "photonKJ",
+       "args": [
+        1
+       ]
+      },
+      1402
+     ]
+    },
+    "prob": false,
+    "unit": "nm",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "photonKJ",
+         "args": [
+          1
+         ]
+        },
+        1.402
+       ]
+      },
+      "why": "Convert kJ to J before you use <i>h</i> and <i>c</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-ionization-electron-affinity-8",
+   "unit": "periodic-trends",
+   "topic": "ionization-electron-affinity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "By how much, in kJ/mol, does the value for oxygen fall short of the halfway point between nitrogen and fluorine?",
+   "stimulus": "ionization-electron-affinity-s2",
+   "why": {
+    "correct": "Halfway is $\\frac{1402 + 1681}{2} = 1541.5$. Oxygen lies $1541.5 - 1314 = 228\\ \\text{kJ/mol}$ below it. That is a rough measure of the effect of pairing."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          1402,
+          1681
+         ]
+        },
+        2
+       ]
+      },
+      1314
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "rel": 0.02,
+    "units": [
+     "kJ/mole"
+    ],
+    "mistakes": [
+     {
+      "value": 88,
+      "why": "That is the drop from nitrogen. The trend alone would have led you to expect a rise."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-ionization-electron-affinity-9",
+   "unit": "periodic-trends",
+   "topic": "ionization-electron-affinity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the energy change, in kJ/mol, for K(g) + Br(g) → K<sup>+</sup>(g) + Br<sup>−</sup>(g), with the ions far apart?",
+   "stimulus": "ionization-electron-affinity-s3",
+   "why": {
+    "correct": "Removing an electron costs 419. Adding it to Br releases 325. $419 + (-325) = +94\\ \\text{kJ/mol}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      419,
+      -325
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "rel": 0.02,
+    "units": [
+     "kJ/mole"
+    ],
+    "mistakes": [
+     {
+      "value": 744,
+      "why": "Energy is released when Br gains the electron, so its value is negative."
+     },
+     {
+      "value": -94,
+      "why": "The cost is larger than the gain, so the total is positive."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-ionization-electron-affinity-10",
+   "unit": "periodic-trends",
+   "topic": "ionization-electron-affinity",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which pair from the table costs the least energy to turn into a positive and a negative ion, far apart?",
+   "stimulus": "ionization-electron-affinity-s3",
+   "options": [
+    "Cs and F",
+    "Na and Cl",
+    "K and F",
+    "Cs and Cl"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Lowest ionization energy with the most negative electron affinity.",
+    "options": [
+     "376 − 328 = 48 kJ/mol. Fluorine releases a little less energy than chlorine does.",
+     "496 − 349 = 147 kJ/mol.",
+     "419 − 328 = 91 kJ/mol.",
+     "Right: 376 − 349 = 27 kJ/mol."
+    ]
+   }
+  },
+  {
+   "id": "gch-ionization-electron-affinity-11",
+   "unit": "periodic-trends",
+   "topic": "ionization-electron-affinity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much energy, in kJ, is released when 0.250 mol of chlorine atoms in the gas state each gain an electron? Give a positive number.",
+   "stimulus": "ionization-electron-affinity-s3",
+   "why": {
+    "correct": "$0.250\\ \\text{mol} \\times 349\\ \\text{kJ/mol} = 87.3\\ \\text{kJ}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.25,
+      349
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "rel": 0.02,
+    "units": [
+     "kilojoules"
+    ],
+    "mistakes": [
+     {
+      "value": 349,
+      "why": "That is for a full mole of atoms."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-ionization-electron-affinity-12",
+   "unit": "periodic-trends",
+   "topic": "ionization-electron-affinity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Even the best pair costs energy, yet cesium and chlorine react violently. What is missing from this sum?",
+   "stimulus": "ionization-electron-affinity-s3",
+   "options": [
+    "The energy released when cesium loses its electron",
+    "The energy of the electrons that are left over",
+    "The energy released when the ions come together",
+    "The energy released as neutrons change place"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The next chapter puts a number on this step.",
+    "options": [
+     "Removing an electron always costs energy. It is already in the sum.",
+     "No electrons are left over. One leaves and one is gained.",
+     "Right: opposite charges at a short distance lower the energy by hundreds of kJ/mol.",
+     "The nuclei do not change in a chemical reaction."
+    ]
+   }
+  },
+  {
+   "id": "gch-ionization-electron-affinity-13",
+   "unit": "periodic-trends",
+   "topic": "ionization-electron-affinity",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which process goes with the first ionization energy of calcium?",
+   "options": [
+    "Ca(s) → Ca<sup>+</sup>(g) + e<sup>−</sup>",
+    "Ca(g) → Ca<sup>2+</sup>(g) + 2e<sup>−</sup>",
+    "Ca(g) → Ca<sup>+</sup>(g) + e<sup>−</sup>",
+    "Ca(g) + e<sup>−</sup> → Ca<sup>−</sup>(g)"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Gas atom in, gas ion and one electron out.",
+    "options": [
+     "The atom has to be in the gas state. Starting from the solid costs extra.",
+     "That is the sum of the first two ionization energies.",
+     "Right: one electron leaves a neutral atom in the gas state.",
+     "That is electron affinity."
+    ]
+   }
+  },
+  {
+   "id": "gch-ionization-electron-affinity-14",
+   "unit": "periodic-trends",
+   "topic": "ionization-electron-affinity",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which lists put the atoms in order of rising first ionization energy? Select all that apply.",
+   "options": [
+    "Na, Si, Ar",
+    "Ne, Na, Mg",
+    "He, H, Li",
+    "Cs, K, Li",
+    "F, Cl, Br"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Up and to the right, electrons are held more tightly.",
+    "options": [
+     "Right: the value rises across a period.",
+     "Not right: neon has a very high value, and sodium starts a new shell.",
+     "Not right: helium has the highest value of all the elements.",
+     "Right: the value rises going up a group.",
+     "Not right: the value falls going down group 17."
+    ]
+   }
+  },
+  {
+   "id": "gch-ionization-electron-affinity-15",
+   "unit": "periodic-trends",
+   "topic": "ionization-electron-affinity",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which atom has an electron affinity that is not negative (adding an electron does not release energy)? Select all that apply.",
+   "options": [
+    "Cl",
+    "C",
+    "Mg",
+    "Na",
+    "S"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Group 2, group 18 and nitrogen are the usual cases.",
+    "options": [
+     "Not right: one more electron fills its 3p subshell, and much energy is released.",
+     "Not right: the new electron takes an empty 2p orbital, and energy is released.",
+     "Right: its 3s subshell is full, so the new electron would have to enter the higher 3p subshell.",
+     "Not right: the new electron can pair up in 3s, and a little energy is released.",
+     "Not right: 3p has room, and energy is released."
+    ]
+   }
+  },
+  {
+   "id": "gch-ionization-electron-affinity-16",
+   "unit": "periodic-trends",
+   "topic": "ionization-electron-affinity",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A cesium atom needs 376 kJ/mol to lose its electron. Write the setup for this energy in eV for one atom, using 96.485 kJ/mol for 1 eV. Then give the number.",
+   "why": {
+    "correct": "$\\frac{376\\ \\text{kJ/mol}}{96.485\\ \\text{kJ/mol per eV}} = 3.90\\ \\text{eV}$."
+   },
+   "setup": {
+    "answer": "376 / 96.485",
+    "mistakes": [
+     {
+      "expr": "376 * 96.485",
+      "why": "One eV is 96.485 kJ/mol, so there are fewer eV than kJ/mol. Divide."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       376,
+       96.485
+      ]
+     },
+     "prob": false,
+     "unit": "eV",
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "gch-ionization-electron-affinity-17",
+   "unit": "periodic-trends",
+   "topic": "ionization-electron-affinity",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Compare potassium with lithium. Complete the statement.",
+   "why": {
+    "correct": "Down group 1: larger atom, looser electron, more reactive metal."
+   },
+   "specific": {
+    "frame": "The outer electron of potassium is ___ the nucleus. So its first ionization energy is ___, and potassium reacts with water ___ lithium does.",
+    "slots": {
+     "a": {
+      "label": "Distance",
+      "options": [
+       "farther from",
+       "closer to"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Potassium has its outer electron in shell 4, lithium in shell 2."
+      }
+     },
+     "b": {
+      "label": "Ionization energy",
+      "options": [
+       "lower",
+       "higher"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A looser electron takes less energy to remove."
+      }
+     },
+     "c": {
+      "label": "Reaction",
+      "options": [
+       "faster than",
+       "more slowly than"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Losing an electron more easily goes with a more violent reaction in this group."
+      }
+     }
+    },
+    "model": "The outer electron of potassium is farther from the nucleus. So its first ionization energy is lower, and potassium reacts with water faster than lithium does."
+   }
+  }
+ ]
+}
