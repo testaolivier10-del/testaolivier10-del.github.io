@@ -1,0 +1,65 @@
+<p>Put your fingertips on your throat and hum. Something there swings back and forth, a hundred times a second or more. It pushes on the air, the air pushes on more air, and a moment later an eardrum across the room swings in step.</p>
+
+<h2>What sound is</h2>
+<p>When a surface moves forward, it squeezes the air in front of it. When it moves back, it leaves the air thinner. These bands of high and low pressure run outward as a <b>sound wave</b>. The air itself moves back and forth along the direction of travel, so sound in air is longitudinal.</p>
+<figure id="fig-pressure" data-fig="sound-pressure-wave"><figcaption>Bunched air means higher pressure. The changes are tiny: a normal voice changes the pressure of the air by less than one part in a million.</figcaption></figure>
+<p>The frequency sets the <b>pitch of a sound</b>, how high or low it seems. Young people hear from about 20 Hz to 20,000 Hz. Sound above that range is called ultrasound.</p>
+
+<h2>The speed of sound</h2>
+<p>As always, the material sets the speed. Stiff materials carry sound fast, heavy ones slowly. In air the speed depends on temperature:</p>
+<p>$$v = (331\text{ m/s})\sqrt{\frac{T_C + 273}{273}}$$</p>
+<p>with $T_C$ in °C. At 20 °C this gives 343 m/s. We use that value for air from here on. Water carries sound at about 1480 m/s and soft tissue at 1540 m/s.</p>
+
+<h2>Intensity: power per area</h2>
+<p>How strong a sound is at your ear depends on the power that lands on each square meter. This is the <b>intensity</b>:</p>
+<p>$$I = \frac{P}{A}$$</p>
+<p>in W/m². A small source in the open sends its power out in all directions. At a distance $r$ it is spread over a sphere of area $4\pi r^2$:</p>
+<p>$$I = \frac{P}{4\pi r^2}$$</p>
+<p>So the intensity follows an inverse square law, like gravity. Twice as far away, a quarter of the intensity. Indoors, walls send sound back, and the drop is slower. The intensity goes with the square of the amplitude, as for every wave.</p>
+
+<h2>The decibel scale</h2>
+<p>The faintest sound a young ear can hear has an intensity of about $10^{-12}$ W/m². A sound that hurts has about 1 W/m². To handle such a range, we count factors of ten. The <b>sound level</b> in <b>decibels</b> is</p>
+<p>$$\beta = 10\log\left(\frac{I}{I_0}\right) \qquad I_0 = 10^{-12}\text{ W/m}^2$$</p>
+<p>The logarithm asks: ten to what power gives this ratio? If the ratio is $10^6$, the answer is 6, and the level is 60 dB.</p>
+<figure id="fig-ladder" data-fig="sound-decibel-ladder"><figcaption>Equal steps up the ladder multiply the intensity.</figcaption></figure>
+<table class="compare">
+<thead><tr><th>Change in intensity</th><th>Change in level</th></tr></thead>
+<tbody>
+<tr><th>× 2</th><td>+3 dB</td></tr>
+<tr><th>× 4</th><td>+6 dB</td></tr>
+<tr><th>× 10</th><td>+10 dB</td></tr>
+<tr><th>× 1000</th><td>+30 dB</td></tr>
+<tr><th>÷ 100</th><td>−20 dB</td></tr>
+</tbody>
+</table>
+<p>To go back from decibels to intensity, undo the logarithm: $I = I_0 \times 10^{\beta/10}$.</p>
+<div class="worked">
+<p><b>Worked problem: a crying baby.</b> A baby cries with a sound power of 0.80 mW. Find the sound level at the parent's ear, 0.35 m away, and in the open at 5.0 m.</p>
+<p><b>1. Intensity at the ear.</b> $I = \frac{8.0 \times 10^{-4}\text{ W}}{4\pi(0.35\text{ m})^2} = 5.2 \times 10^{-4}\text{ W/m}^2$.</p>
+<p><b>2. Level.</b> $\beta = 10\log\left(\frac{5.2 \times 10^{-4}}{10^{-12}}\right) = 10\log(5.2 \times 10^8) = 87\text{ dB}$.</p>
+<p><b>3. At 5.0 m.</b> The distance is 14.3 times as large, so the intensity is $14.3^2 = 204$ times smaller. That is $10\log 204 = 23\text{ dB}$ less: 64 dB.</p>
+<p><b>4. Compare.</b> 87 dB is as loud as heavy traffic. 64 dB is a lively talk.</p>
+</div>
+
+<p>The decibel is a count of ratios, so it can also compare any two sounds without the reference: $\beta_2 - \beta_1 = 10\log\left(\frac{I_2}{I_1}\right)$. A wall that lowers a level from 75 to 45 dB lets through $10^{-3}$ of the intensity, whatever the numbers in W/m² are.</p>
+
+<h2>Adding sounds</h2>
+<p>When unrelated sounds arrive together, their <i>intensities</i> add. Their decibels do not. Two equal sources give twice the intensity, which is 3 dB more than one.</p>
+<div class="worked">
+<p><b>Worked problem: a room full of talkers.</b> One person talking gives 60 dB at the center of a room. How loud is it when 25 people around you talk like this at once?</p>
+<p><b>1. Intensity.</b> $I = 25 \times 10^{-6}\text{ W/m}^2$.</p>
+<p><b>2. Level.</b> $\beta = 10\log(25 \times 10^6) = 74\text{ dB}$. Or add the change to the start: $60 + 10\log 25 = 60 + 14$.</p>
+</div>
+
+<h2>Loud sound and the ear</h2>
+<p>Hearing damage depends on level <i>and</i> time. The US National Institute for Occupational Safety and Health advises at most 8 hours a day at 85 dB. Each 3 dB more doubles the intensity, so it halves the time: 4 hours at 88 dB, 2 hours at 91 dB. Earplugs that take away 20 dB let 1% of the intensity through.</p>
+<p>Loudness, the feeling, is not intensity. To most people a sound seems about twice as loud when the level goes up by 10 dB. The ear is also less sensitive to very low and very high tones.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Adding decibels.</b> Turn them into intensities, add, and turn back.</li>
+<li><b>Dropping the 10.</b> $\log(10^6) = 6$ is in bels. The level is 60 dB.</li>
+<li><b>Using $\pi r^2$ for a sphere.</b> The area is $4\pi r^2$.</li>
+<li><b>Reading 0 dB as silence.</b> It is a very faint sound.</li>
+<li><b>Using the natural logarithm.</b> Decibels use base ten.</li>
+</ul>

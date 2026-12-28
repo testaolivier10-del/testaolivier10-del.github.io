@@ -1,0 +1,1018 @@
+{
+ "stimuli": {
+  "sound-intensity-decibels-s1": {
+   "kind": "quantitative",
+   "title": "The same tone in five materials",
+   "text": "A small source sends out a tone of 5000 Hz.",
+   "source": "OpenStax, College Physics 2e (2022), section 17.2",
+   "table": {
+    "caption": "Speed of sound",
+    "cols": [
+     "Material",
+     "Speed of sound (m/s)"
+    ],
+    "rows": [
+     [
+      "Air, 0 °C",
+      "331"
+     ],
+     [
+      "Helium, 0 °C",
+      "965"
+     ],
+     [
+      "Fresh water, 20 °C",
+      "1480"
+     ],
+     [
+      "Soft tissue",
+      "1540"
+     ],
+     [
+      "Steel",
+      "5960"
+     ]
+    ]
+   }
+  },
+  "sound-intensity-decibels-s2": {
+   "kind": "quantitative",
+   "title": "Around a wood chipper",
+   "text": "A wood chipper in an open field sends out 0.90 W of sound, equally in all directions. The sound level is recorded at several distances.",
+   "invented": true,
+   "table": {
+    "caption": "Sound in an open field (invented data for practice)",
+    "cols": [
+     "Distance (m)",
+     "Intensity (W/m²)",
+     "Sound level (dB)"
+    ],
+    "rows": [
+     [
+      "2.0",
+      "1.79 × 10<sup>−2</sup>",
+      "102.5"
+     ],
+     [
+      "4.0",
+      "4.48 × 10<sup>−3</sup>",
+      "96.5"
+     ],
+     [
+      "8.0",
+      "1.12 × 10<sup>−3</sup>",
+      "90.5"
+     ]
+    ]
+   }
+  },
+  "sound-intensity-decibels-s3": {
+   "kind": "quantitative",
+   "title": "A noisy workplace",
+   "text": "A nurse station is measured with one device running at a time. Assume that intensities add when several run together.",
+   "invented": true,
+   "table": {
+    "caption": "Devices, each running alone (invented data for practice)",
+    "cols": [
+     "Device",
+     "Sound level (dB)"
+    ],
+    "rows": [
+     [
+      "Air pump",
+      "60.0"
+     ],
+     [
+      "Second, equal air pump",
+      "60.0"
+     ],
+     [
+      "Printer",
+      "50.0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-sound-intensity-decibels-1",
+   "unit": "waves-sound",
+   "topic": "sound-intensity-decibels",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a sound wave in air?",
+   "options": [
+    "A moving pattern of high and low pressure",
+    "A stream of air that moves from the source to the ear",
+    "A wave in which the air moves across the direction of travel",
+    "A pattern of light and dark regions in the air"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Sound is a longitudinal wave of pressure.",
+    "options": [
+     "Right: the air itself just moves back and forth a tiny distance.",
+     "That is wind. Sound reaches you without a breeze.",
+     "A gas does not pull sideways on its neighbors, so sound in air is longitudinal.",
+     "Sound changes the pressure, not the light."
+    ]
+   }
+  },
+  {
+   "id": "cph-sound-intensity-decibels-2",
+   "unit": "waves-sound",
+   "topic": "sound-intensity-decibels",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the wavelength of the tone in soft tissue, in m?",
+   "stimulus": "sound-intensity-decibels-s1",
+   "why": {
+    "correct": "$\\lambda = \\frac{v}{f} = \\frac{1540\\text{ m/s}}{5000\\text{ Hz}} = 0.308\\text{ m}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1540,
+      5000
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        5000,
+        1540
+       ]
+      },
+      "why": "Speed over frequency gives the wavelength, not the other way around."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-sound-intensity-decibels-3",
+   "unit": "waves-sound",
+   "topic": "sound-intensity-decibels",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The tone goes from water into air at 0 °C. By what factor is the wavelength multiplied?",
+   "stimulus": "sound-intensity-decibels-s1",
+   "why": {
+    "correct": "The frequency stays the same, so λ goes with the speed: $\\frac{331}{1480} = 0.224$. The wavelength is shorter in air."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      331,
+      1480
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1480,
+        331
+       ]
+      },
+      "why": "That is for a tone that goes from air into water."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1,
+        1
+       ]
+      },
+      "why": "The frequency stays the same. The wavelength does not."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-sound-intensity-decibels-4",
+   "unit": "waves-sound",
+   "topic": "sound-intensity-decibels",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Steel is almost 8000 times as dense as air, yet sound is far faster in steel. Why?",
+   "stimulus": "sound-intensity-decibels-s1",
+   "options": [
+    "A dense material carries waves faster",
+    "The atoms of steel move faster than air does",
+    "Sound is a transverse wave in steel and avoids the mass",
+    "Steel is enormously harder to squeeze than air"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "As on a string, stiffness goes on top and inertia below.",
+    "options": [
+     "More mass alone would make the wave slower.",
+     "The wave speed is not the speed of the matter.",
+     "The value in the table is for longitudinal waves. The mass matters for both kinds.",
+     "Right: stiffness raises the speed, and here it wins over the extra mass."
+    ]
+   }
+  },
+  {
+   "id": "cph-sound-intensity-decibels-5",
+   "unit": "waves-sound",
+   "topic": "sound-intensity-decibels",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the intensity at 20.0 m, in W/m²? You may type it as 1.2e-3.",
+   "stimulus": "sound-intensity-decibels-s2",
+   "why": {
+    "correct": "The power spreads over a sphere: $I = \\frac{P}{4\\pi r^2} = \\frac{0.90\\text{ W}}{4\\pi(20.0\\text{ m})^2} = 1.79 \\times 10^{-4}\\text{ W/m}^2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.9,
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          4,
+          3.141592653589793
+         ]
+        },
+        {
+         "fn": "pow",
+         "args": [
+          20.0,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "W/m²",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.9,
+        {
+         "fn": "mul",
+         "args": [
+          3.141592653589793,
+          {
+           "fn": "pow",
+           "args": [
+            20.0,
+            2
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is the area of a flat circle. A sphere has an area of 4πr²."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.9,
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            4,
+            3.141592653589793
+           ]
+          },
+          20.0
+         ]
+        }
+       ]
+      },
+      "why": "The area goes with the square of the distance."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-sound-intensity-decibels-6",
+   "unit": "waves-sound",
+   "topic": "sound-intensity-decibels",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the sound level at 20.0 m, in dB?",
+   "stimulus": "sound-intensity-decibels-s2",
+   "why": {
+    "correct": "$\\beta = 10\\log\\left(\\frac{1.79 \\times 10^{-4}}{10^{-12}}\\right) = 10(8.25) = 82.5\\text{ dB}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      10,
+      {
+       "fn": "log10",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            0.9,
+            {
+             "fn": "mul",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                4,
+                3.141592653589793
+               ]
+              },
+              {
+               "fn": "pow",
+               "args": [
+                20.0,
+                2
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          1e-12
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "dB",
+    "tol": 0.6,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "log10",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            0.9,
+            {
+             "fn": "mul",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                4,
+                3.141592653589793
+               ]
+              },
+              {
+               "fn": "pow",
+               "args": [
+                20.0,
+                2
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          1e-12
+         ]
+        }
+       ]
+      },
+      "why": "That is in bels. Multiply by 10 to get decibels."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        102.5,
+        10
+       ]
+      },
+      "why": "A sound level is not divided when the distance grows. Work with the intensity."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-sound-intensity-decibels-7",
+   "unit": "waves-sound",
+   "topic": "sound-intensity-decibels",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the table show about doubling the distance?",
+   "stimulus": "sound-intensity-decibels-s2",
+   "options": [
+    "The sound level is cut in half",
+    "The intensity is cut in half",
+    "The sound level falls by 6 dB",
+    "The sound level falls by 3 dB"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In the open, each doubling of the distance takes away 6 dB.",
+    "options": [
+     "It falls from 102.5 to 96.5 dB, which is not half.",
+     "It falls to a quarter, since the area of the sphere is four times as large.",
+     "Right: a quarter of the intensity is a drop of 10 log 4 = 6 dB, at any distance.",
+     "That is the drop for half the intensity."
+    ]
+   }
+  },
+  {
+   "id": "cph-sound-intensity-decibels-8",
+   "unit": "waves-sound",
+   "topic": "sound-intensity-decibels",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At how many meters does the level fall to 70.0 dB?",
+   "stimulus": "sound-intensity-decibels-s2",
+   "why": {
+    "correct": "70.0 dB means $I = 10^{-12} \\times 10^{7.0} = 1.0 \\times 10^{-5}\\text{ W/m}^2$. $r = \\sqrt{\\frac{P}{4\\pi I}} = \\sqrt{\\frac{0.90\\text{ W}}{4\\pi(1.0 \\times 10^{-5}\\text{ W/m}^2)}} = 84.6\\text{ m}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        0.9,
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              4,
+              3.141592653589793
+             ]
+            },
+            1e-12
+           ]
+          },
+          {
+           "fn": "pow",
+           "args": [
+            10,
+            7.0
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "rel": 0.03,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.9,
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              4,
+              3.141592653589793
+             ]
+            },
+            1e-12
+           ]
+          },
+          {
+           "fn": "pow",
+           "args": [
+            10,
+            7.0
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is the distance squared. Take the square root."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2.0,
+          102.5
+         ]
+        },
+        70.0
+       ]
+      },
+      "why": "Levels do not go with the distance in a simple ratio. Turn the level into an intensity first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-sound-intensity-decibels-9",
+   "unit": "waves-sound",
+   "topic": "sound-intensity-decibels",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the sound level when both air pumps run, in dB?",
+   "stimulus": "sound-intensity-decibels-s3",
+   "why": {
+    "correct": "The intensity doubles, which adds $10\\log 2 = 3.0\\text{ dB}$: 63.0 dB."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      60.0,
+      {
+       "fn": "mul",
+       "args": [
+        10,
+        {
+         "fn": "log10",
+         "args": [
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "dB",
+    "tol": 0.3,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        120,
+        1
+       ]
+      },
+      "why": "Intensities add. Decibels do not. 120 dB is the level at which sound hurts."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        60.0,
+        10
+       ]
+      },
+      "why": "Ten equal pumps would add 10 dB. Two add 3 dB."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-sound-intensity-decibels-10",
+   "unit": "waves-sound",
+   "topic": "sound-intensity-decibels",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the level with one air pump and the printer running, in dB?",
+   "stimulus": "sound-intensity-decibels-s3",
+   "why": {
+    "correct": "The intensities are $10^{-6}$ and $10^{-7}\\text{ W/m}^2$. Their sum is $1.1 \\times 10^{-6}\\text{ W/m}^2$, so $\\beta = 10\\log(1.1 \\times 10^6) = 60.4\\text{ dB}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      10,
+      {
+       "fn": "log10",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "pow",
+           "args": [
+            10,
+            6.0
+           ]
+          },
+          {
+           "fn": "pow",
+           "args": [
+            10,
+            5.0
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "dB",
+    "tol": 0.25,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        63.0,
+        1
+       ]
+      },
+      "why": "That is for two equal sources. The printer has a tenth of the intensity of the pump."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        55.0,
+        1
+       ]
+      },
+      "why": "The total cannot be lower than the louder source alone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-sound-intensity-decibels-11",
+   "unit": "waves-sound",
+   "topic": "sound-intensity-decibels",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The station wants less noise. Which step lowers the level most when both pumps and the printer run?",
+   "stimulus": "sound-intensity-decibels-s3",
+   "options": [
+    "Remove the printer",
+    "Put both pumps in a box that lets a tenth of their sound out",
+    "Remove one of the pumps",
+    "Move the printer twice as far away"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Treat the loudest source first. The quiet ones hardly count in the sum.",
+    "options": [
+     "It adds just 0.2 dB to the two pumps.",
+     "Right: each pump drops to 50 dB, and the total to 54.8 dB.",
+     "That takes the total from 63.2 to 60.4 dB.",
+     "Its part is small already."
+    ]
+   }
+  },
+  {
+   "id": "cph-sound-intensity-decibels-12",
+   "unit": "waves-sound",
+   "topic": "sound-intensity-decibels",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "Sound A has a level of 80 dB and sound B one of 50 dB. How do their intensities compare?",
+   "options": [
+    "A is 1.6 times as intense",
+    "A is 3 times as intense",
+    "A is 30 times as intense",
+    "A is 1000 times as intense"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Differences in decibels are ratios of intensity: 10 dB is a factor of 10.",
+    "options": [
+     "Decibels are logarithms, so their ratio has no simple meaning.",
+     "30 dB is three steps of ten, and each step multiplies.",
+     "Each 10 dB is a factor of 10, and the factors multiply.",
+     "Right: 30 dB is 10 × 10 × 10."
+    ]
+   }
+  },
+  {
+   "id": "cph-sound-intensity-decibels-13",
+   "unit": "waves-sound",
+   "topic": "sound-intensity-decibels",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A flash of lightning is followed by thunder 7.50 s later. The air is at 20 °C, so sound travels at 343 m/s. The light arrives almost at once. Write the setup for the distance in km. Then give the number.",
+   "why": {
+    "correct": "$d = vt = (343\\text{ m/s})(7.50\\text{ s}) = 2570\\text{ m} = 2.57\\text{ km}$. A rule of thumb: 3 s for each kilometer."
+   },
+   "setup": {
+    "answer": "343*7.50/1000",
+    "mistakes": [
+     {
+      "expr": "343*7.50/2/1000",
+      "why": "You halve the time for an echo, which goes there and back. Thunder comes one way."
+     },
+     {
+      "expr": "343/7.50/1000",
+      "why": "Distance is speed times time."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         343,
+         7.5
+        ]
+       },
+       1000
+      ]
+     },
+     "prob": false,
+     "unit": "km",
+     "rel": 0.02,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-sound-intensity-decibels-14",
+   "unit": "waves-sound",
+   "topic": "sound-intensity-decibels",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An eardrum has an area of 0.60 cm². How much energy does a 90 dB sound bring to it in one hour, in J? You may type it as 2.2e-4.",
+   "why": {
+    "correct": "90 dB is $I = 1.0 \\times 10^{-3}\\text{ W/m}^2$. $E = IAt = (1.0 \\times 10^{-3}\\text{ W/m}^2)(6.0 \\times 10^{-5}\\text{ m}^2)(3600\\text{ s}) = 2.2 \\times 10^{-4}\\text{ J}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1e-12,
+          {
+           "fn": "pow",
+           "args": [
+            10,
+            9
+           ]
+          }
+         ]
+        },
+        6e-05
+       ]
+      },
+      3600
+     ]
+    },
+    "prob": false,
+    "unit": "J",
+    "rel": 0.03,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            1e-12,
+            {
+             "fn": "pow",
+             "args": [
+              10,
+              9
+             ]
+            }
+           ]
+          },
+          0.6
+         ]
+        },
+        3600
+       ]
+      },
+      "why": "Change cm² to m²: 0.60 cm² is 6.0 × 10⁻⁵ m²."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1e-12,
+          {
+           "fn": "pow",
+           "args": [
+            10,
+            9
+           ]
+          }
+         ]
+        },
+        6e-05
+       ]
+      },
+      "why": "That is the power in watts. Multiply by the time in seconds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-sound-intensity-decibels-15",
+   "unit": "waves-sound",
+   "topic": "sound-intensity-decibels",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about the decibel scale are right? Select all that apply.",
+   "options": [
+    "0 dB means that there is no sound",
+    "A level can be negative",
+    "Twice the decibels means twice the intensity",
+    "Three more decibels means about twice the intensity"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "The scale counts factors of ten above a fixed reference.",
+    "options": [
+     "Not right: 0 dB is an intensity of 10⁻¹² W/m², about the faintest sound a person can hear.",
+     "Right: a sound weaker than 10⁻¹² W/m² has a negative level.",
+     "Not right: from 40 to 80 dB the intensity grows by a factor of 10,000.",
+     "Right: 10 log 2 = 3.0."
+    ]
+   }
+  },
+  {
+   "id": "cph-sound-intensity-decibels-16",
+   "unit": "waves-sound",
+   "topic": "sound-intensity-decibels",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A police whistle is measured at 104 dB. What is its intensity there, in W/m²?",
+   "why": {
+    "correct": "$I = I_0 \\times 10^{\\beta/10} = (10^{-12}\\text{ W/m}^2)(10^{10.4}) = 0.025\\text{ W/m}^2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1e-12,
+      {
+       "fn": "pow",
+       "args": [
+        10,
+        10.4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "W/m²",
+    "rel": 0.03,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1e-12,
+        104
+       ]
+      },
+      "why": "Undo the logarithm: raise 10 to the power β/10."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1e-12,
+        {
+         "fn": "pow",
+         "args": [
+          10,
+          10
+         ]
+        }
+       ]
+      },
+      "why": "The 4 in 104 dB matters: 4 dB is a factor of 2.5."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-sound-intensity-decibels-17",
+   "unit": "waves-sound",
+   "topic": "sound-intensity-decibels",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A worker may spend 8 hours a day at 85 dB. Each further 3 dB cuts the safe time in half. What is the safe time at 94 dB?",
+   "options": [
+    "2 hours",
+    "1 hour",
+    "4 hours",
+    "30 minutes"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Each 3 dB doubles the intensity, so the same energy arrives in half the time.",
+    "options": [
+     "That is for 91 dB, two steps of 3 dB.",
+     "Right: 9 dB is three steps, and 8 h halved three times is 1 h.",
+     "That is for 88 dB, one step of 3 dB.",
+     "That is for 97 dB, four steps of 3 dB."
+    ]
+   }
+  }
+ ]
+}

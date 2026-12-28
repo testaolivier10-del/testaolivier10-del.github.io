@@ -3551,6 +3551,52 @@
    ]
   },
   {
+   "id": "lever",
+   "term": "lever",
+   "aliases": [
+    "levers"
+   ],
+   "taughtIn": "levers-in-body",
+   "dependsOn": [
+    "torque"
+   ]
+  },
+  {
+   "id": "fulcrum",
+   "term": "fulcrum",
+   "aliases": [],
+   "taughtIn": "levers-in-body",
+   "dependsOn": [
+    "lever"
+   ]
+  },
+  {
+   "id": "joint-reaction-force",
+   "term": "joint reaction force",
+   "aliases": [
+    "joint force"
+   ],
+   "taughtIn": "levers-in-body",
+   "dependsOn": [
+    "static-equilibrium"
+   ]
+  },
+  {
+   "id": "classes-of-lever",
+   "term": "class of lever",
+   "aliases": [
+    "classes of lever",
+    "first class",
+    "second class",
+    "third class"
+   ],
+   "taughtIn": "levers-in-body",
+   "dependsOn": [
+    "lever",
+    "fulcrum"
+   ]
+  },
+  {
    "id": "oscillation",
    "term": "oscillation",
    "aliases": [
@@ -5508,6 +5554,79 @@
     "diopters"
    ],
    "taughtIn": "thin-lenses",
+   "dependsOn": [
+    "lens-power"
+   ]
+  },
+  {
+   "id": "eye-accommodation",
+   "term": "accommodation (of the eye)",
+   "aliases": [],
+   "taughtIn": "eye-vision-correction",
+   "dependsOn": [
+    "lens-power"
+   ]
+  },
+  {
+   "id": "near-point",
+   "term": "near point",
+   "aliases": [
+    "near points"
+   ],
+   "taughtIn": "eye-vision-correction",
+   "dependsOn": [
+    "eye-accommodation"
+   ]
+  },
+  {
+   "id": "far-point",
+   "term": "far point",
+   "aliases": [
+    "far points"
+   ],
+   "taughtIn": "eye-vision-correction",
+   "dependsOn": [
+    "eye-accommodation"
+   ]
+  },
+  {
+   "id": "nearsightedness",
+   "term": "nearsightedness",
+   "aliases": [
+    "nearsighted",
+    "myopia"
+   ],
+   "taughtIn": "eye-vision-correction",
+   "dependsOn": [
+    "far-point"
+   ]
+  },
+  {
+   "id": "farsightedness",
+   "term": "farsightedness",
+   "aliases": [
+    "farsighted",
+    "hyperopia"
+   ],
+   "taughtIn": "eye-vision-correction",
+   "dependsOn": [
+    "near-point"
+   ]
+  },
+  {
+   "id": "presbyopia",
+   "term": "presbyopia",
+   "aliases": [],
+   "taughtIn": "eye-vision-correction",
+   "dependsOn": [
+    "near-point"
+   ]
+  },
+  {
+   "id": "astigmatism",
+   "term": "astigmatism",
+   "aliases": [],
+   "taughtIn": "eye-vision-correction",
    "dependsOn": [
     "lens-power"
    ]

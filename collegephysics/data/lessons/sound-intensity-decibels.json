@@ -1,0 +1,71 @@
+{
+ "topic": "sound-intensity-decibels",
+ "hook": "The loudest sound your ear can bear is a million million times as intense as the faintest one it can hear. No ruler covers such a range. So sound is measured on a scale that counts factors of ten.",
+ "prereq": [
+  {
+   "q": "What is the logarithm (base ten) of 1000?",
+   "options": [
+    "3",
+    "100",
+    "30"
+   ],
+   "correct": 0,
+   "why": "10 × 10 × 10 = 1000, three factors of ten.",
+   "review": "physics-scaling"
+  },
+  {
+   "q": "In which direction does matter move in a longitudinal wave?",
+   "options": [
+    "Along the direction of travel",
+    "Across the direction of travel",
+    "It does not move"
+   ],
+   "correct": 0,
+   "why": "Back and forth along the travel.",
+   "review": "wave-properties"
+  }
+ ],
+ "figure": {
+  "figure": "sound-decibel-ladder",
+  "caption": "Each step of 20 dB is a factor of 100 in intensity. Levels are typical values."
+ },
+ "chain": [
+  {
+   "cause": "A surface pushes and pulls on the air",
+   "effect": "bands of high and low pressure run outward"
+  },
+  {
+   "cause": "The power spreads over a growing sphere",
+   "effect": "the intensity falls as 1/r²"
+  },
+  {
+   "cause": "The intensity grows by a factor of ten",
+   "effect": "the level goes up by 10 dB"
+  },
+  {
+   "cause": "Two equal sources run together",
+   "effect": "twice the intensity, just 3 dB more"
+  }
+ ],
+ "ideas": [
+  "<b>Intensity:</b> $I = \\frac{P}{A}$, and $I = \\frac{P}{4\\pi r^2}$ for a small source in the open.",
+  "<b>Sound level:</b> $\\beta = 10\\log\\left(\\frac{I}{I_0}\\right)$ in dB, with $I_0 = 10^{-12}$ W/m².",
+  "<b>Turned around:</b> $I = I_0 \\times 10^{\\beta/10}$.",
+  "Add intensities, never decibels."
+ ],
+ "misconception": {
+  "wrong": "Two machines of 60 dB each make 120 dB.",
+  "right": "They make 63 dB. Twice the intensity adds 3 dB. 120 dB would take a million such machines."
+ },
+ "check": [
+  "cph-sound-intensity-decibels-1",
+  "cph-sound-intensity-decibels-2",
+  "cph-sound-intensity-decibels-3",
+  "cph-sound-intensity-decibels-5",
+  "cph-sound-intensity-decibels-6",
+  "cph-sound-intensity-decibels-7",
+  "cph-sound-intensity-decibels-9",
+  "cph-sound-intensity-decibels-12"
+ ],
+ "summary": "Sound is a longitudinal pressure wave. Its intensity is power per area and falls as 1/r² in the open. The decibel scale turns factors of ten into steps of 10 dB. To combine sounds, go back to intensities and add them."
+}
