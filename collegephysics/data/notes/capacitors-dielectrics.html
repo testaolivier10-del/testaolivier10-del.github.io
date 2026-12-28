@@ -1,0 +1,62 @@
+<p>Rub your finger over a phone screen and the phone knows where it is, although nothing moves. Under the glass is a grid of tiny charge stores. Your finger, a conductor, changes how much charge they hold.</p>
+
+<h2>Charge for each volt</h2>
+<p>A <b>capacitor</b> is two conductors with an insulator between them. Connect it to a battery, and the battery pulls electrons off one plate and pushes them onto the other. One plate gets +<i>Q</i> and the other −<i>Q</i>. This stops when the voltage between the plates equals that of the battery.</p>
+<p>Double the voltage and the charge doubles. The ratio is the <b>capacitance</b>:</p>
+<p>$$C = \frac{Q}{V} \qquad Q = CV$$</p>
+<p><i>V</i> stands for the voltage between the plates, and <i>Q</i> for the size of the charge on one of them. The unit is the <b>farad</b>: 1 F = 1 C/V. A farad is large. Common parts are in microfarads (μF), nanofarads (nF) or picofarads (pF, 10<sup>−12</sup> F).</p>
+
+<h2>What sets the capacitance</h2>
+<p>For two parallel plates, the field is $E = \frac{Q}{\varepsilon_0 A}$ and the voltage is $V = Ed$. Put them together:</p>
+<p>$$C = \frac{\varepsilon_0 A}{d}$$</p>
+<p>A larger area gives the charge more room. A smaller gap means fewer volts for the same field. The charge and the voltage themselves are not in the equation.</p>
+<div class="worked">
+<p><b>Worked problem: a homemade capacitor.</b> Two sheets of foil, 0.20 m by 0.30 m, lie 0.50 mm apart in air. A 9.0 V battery is connected. How many electrons move?</p>
+<p><b>1. Capacitance.</b> $C = \frac{(8.85 \times 10^{-12})(0.060\ \text{m}^2)}{0.50 \times 10^{-3}\ \text{m}} = 1.06 \times 10^{-9}\ \text{F}$, about 1.1 nF.</p>
+<p><b>2. Charge.</b> $Q = CV = (1.06 \times 10^{-9}\ \text{F})(9.0\ \text{V}) = 9.6 \times 10^{-9}\ \text{C}$.</p>
+<p><b>3. Electrons.</b> $\frac{9.6 \times 10^{-9}\ \text{C}}{1.60 \times 10^{-19}\ \text{C}} = 6.0 \times 10^{10}$.</p>
+</div>
+
+<h2>Dielectrics</h2>
+<p>Slide an insulator into the gap, and the capacitance goes up. An insulator used in this way is a <b>dielectric</b>. The field makes its molecules line up. Their charges then make a small field against that of the plates, so the total field is weaker. The same charge now needs fewer volts.</p>
+<figure id="fig-gap" data-fig="capacitors-dielectrics-gap"><figcaption>Same charge on both. The dielectric weakens the field, and the voltage falls with it.</figcaption></figure>
+<p>The factor is the <b>dielectric constant</b> κ:</p>
+<p>$$C = \frac{\kappa\varepsilon_0 A}{d}$$</p>
+<p>A dielectric also keeps the plates apart and stands up to stronger fields than air. The strongest field a material can take is its <b>dielectric strength</b>. Beyond it, electrons are torn from their molecules and a spark punches through.</p>
+<table class="compare">
+<thead><tr><th>Material</th><th>κ</th><th>Dielectric strength (V/m)</th></tr></thead>
+<tbody>
+<tr><td>Air</td><td>1.0006</td><td>3 × 10<sup>6</sup></td></tr>
+<tr><td>Teflon</td><td>2.1</td><td>60 × 10<sup>6</sup></td></tr>
+<tr><td>Paper</td><td>3.7</td><td>16 × 10<sup>6</sup></td></tr>
+<tr><td>Neoprene rubber</td><td>6.7</td><td>12 × 10<sup>6</sup></td></tr>
+<tr><td>Water</td><td>80</td><td>Not used: it conducts once any salt is in it</td></tr>
+</tbody>
+</table>
+<p>Values at 20 °C are from OpenStax, <i>College Physics 2e</i>.</p>
+
+<h2>What is held fixed?</h2>
+<p>Many exam questions change a capacitor and ask what follows. Decide first what cannot change.</p>
+<ul>
+<li><b>Battery still connected:</b> the voltage is fixed. If <i>C</i> goes up, charge flows in.</li>
+<li><b>Battery removed:</b> the charge is trapped. If <i>C</i> goes up, the voltage falls.</li>
+</ul>
+<div class="worked">
+<p><b>Worked problem: pull the plates apart.</b> A 60 pF capacitor with air is charged to 100 V and then disconnected. The gap is made three times as large. Find the new voltage.</p>
+<p><b>1. What is fixed?</b> The charge: $Q = (60 \times 10^{-12}\ \text{F})(100\ \text{V}) = 6.0 \times 10^{-9}\ \text{C}$.</p>
+<p><b>2. New capacitance.</b> <i>C</i> goes with 1/<i>d</i>: $\frac{60\ \text{pF}}{3} = 20\ \text{pF}$.</p>
+<p><b>3. New voltage.</b> $V = \frac{Q}{C} = \frac{6.0 \times 10^{-9}\ \text{C}}{20 \times 10^{-12}\ \text{F}} = 300\ \text{V}$.</p>
+<p><b>4. Check.</b> The field is unchanged, and the gap is three times as wide, so three times the voltage makes sense.</p>
+</div>
+
+<h2>Your membranes are capacitors</h2>
+<figure id="fig-membrane" data-fig="capacitors-dielectrics-membrane"><figcaption>Two salty liquids are the plates. The oily core of the membrane is the dielectric.</figcaption></figure>
+<p>A cell membrane separates two conducting liquids with a very thin insulator. Because the gap is so small, the capacitance is large for its size: about 1 μF for each square centimeter. Measurements on nerve cells give close to 0.9. Nerve signals depend on how fast this capacitor can be charged, as you will see in the next chapter.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Adding the two plates' charges.</b> <i>Q</i> is the charge on one plate. The total is zero.</li>
+<li><b>Mixing prefixes.</b> 1 pF is 10<sup>−12</sup> F, and 1 nF is 1000 pF.</li>
+<li><b>Holding the voltage at 12 V after the battery is gone.</b></li>
+<li><b>Mixing up κ and dielectric strength.</b> One tells how much charge for each volt, the other how many volts it can take.</li>
+</ul>

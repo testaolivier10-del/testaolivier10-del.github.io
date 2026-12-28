@@ -1,0 +1,82 @@
+{
+ "topic": "capacitors-dielectrics",
+ "hook": "A camera flash fills up for a few seconds and lets everything go in a thousandth of a second. The part that does this is also what your phone screen uses to feel your finger, and what the membrane of each of your cells is.",
+ "prereq": [
+  {
+   "q": "What is the electric field like between two parallel charged plates?",
+   "options": [
+    "The same at every point",
+    "Strongest halfway between them",
+    "Zero"
+   ],
+   "correct": 0,
+   "why": "Away from the edges it is uniform.",
+   "review": "charge-in-field"
+  },
+  {
+   "q": "The field between two plates is 500 V/m, and they are 0.02 m apart. What is the voltage?",
+   "options": [
+    "10 V",
+    "25,000 V",
+    "500 V"
+   ],
+   "correct": 0,
+   "why": "In a uniform field, Δ<i>V</i> = <i>Ed</i>.",
+   "review": "equipotentials"
+  },
+  {
+   "q": "What happens to the molecules of an insulator in an electric field?",
+   "options": [
+    "Their charges shift a little",
+    "They lose their electrons",
+    "Nothing"
+   ],
+   "correct": 0,
+   "why": "That small shift is the whole secret of a dielectric.",
+   "review": "charge-conductors"
+  }
+ ],
+ "figure": {
+  "figure": "capacitors-dielectrics-gap",
+  "caption": "The molecules’ own field points against that of the plates."
+ },
+ "chain": [
+  {
+   "cause": "A battery is connected to two plates",
+   "effect": "it moves electrons from one plate to the other"
+  },
+  {
+   "cause": "Charge builds up",
+   "effect": "the voltage between the plates grows until it matches the battery"
+  },
+  {
+   "cause": "An insulator fills the gap",
+   "effect": "its molecules line up and weaken the field"
+  },
+  {
+   "cause": "The voltage drops for the same charge",
+   "effect": "more charge fits for each volt, so the capacitance is larger"
+  }
+ ],
+ "ideas": [
+  "$Q = CV$, where <i>Q</i> is the size of the charge on one plate.",
+  "Parallel plates: $C = \\frac{\\kappa\\varepsilon_0 A}{d}$. Large area, small gap, high κ.",
+  "<b>Battery connected:</b> the voltage is fixed. <b>Battery removed:</b> the charge is fixed.",
+  "Too strong a field breaks the insulator down. The limit is its dielectric strength."
+ ],
+ "misconception": {
+  "wrong": "A bigger voltage gives a capacitor a bigger capacitance.",
+  "right": "Capacitance is set by the area, the gap and the material. A bigger voltage puts more <i>charge</i> on the same capacitor."
+ },
+ "check": [
+  "cph-capacitors-dielectrics-1",
+  "cph-capacitors-dielectrics-2",
+  "cph-capacitors-dielectrics-3",
+  "cph-capacitors-dielectrics-6",
+  "cph-capacitors-dielectrics-7",
+  "cph-capacitors-dielectrics-9",
+  "cph-capacitors-dielectrics-13",
+  "cph-capacitors-dielectrics-14"
+ ],
+ "summary": "A capacitor holds equal and opposite charge on two conductors, and its capacitance is the charge for each volt. A large area, a small gap and a dielectric all raise it. When something changes, ask first whether the voltage or the charge is held fixed."
+}

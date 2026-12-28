@@ -1,0 +1,694 @@
+{
+ "stimuli": {
+  "capacitors-dielectrics-s1": {
+   "kind": "quantitative",
+   "title": "Choosing an insulator",
+   "text": "A capacitor has plates of 0.040 m² that are 0.10 mm apart. The gap can be filled with one of four materials. ε<sub>0</sub> = 8.85 × 10<sup>−12</sup> C²/(N·m²).",
+   "source": "Rounded values at 20 °C from OpenStax, College Physics 2e, Table 19.1",
+   "table": {
+    "caption": "Choosing an insulator",
+    "cols": [
+     "Material",
+     "Dielectric constant κ",
+     "Dielectric strength (10<sup>6</sup> V/m)"
+    ],
+    "rows": [
+     [
+      "Air",
+      "1.0",
+      "3"
+     ],
+     [
+      "Nylon",
+      "3.4",
+      "14"
+     ],
+     [
+      "Paper",
+      "3.7",
+      "16"
+     ],
+     [
+      "Teflon",
+      "2.1",
+      "60"
+     ]
+    ]
+   }
+  },
+  "capacitors-dielectrics-s2": {
+   "kind": "quantitative",
+   "title": "With the battery and without it",
+   "text": "A capacitor with air between its plates has a capacitance of 200 pF. In the table, nylon has κ = 3.4 and fills the whole gap.",
+   "invented": true,
+   "table": {
+    "caption": "With the battery and without it (invented data for practice)",
+    "cols": [
+     "State",
+     "What was done"
+    ],
+    "rows": [
+     [
+      "1",
+      "Connected to a 12 V battery"
+     ],
+     [
+      "2",
+      "Battery removed, then nylon slid into the gap"
+     ],
+     [
+      "3",
+      "The same battery connected again, nylon still in"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-capacitors-dielectrics-1",
+   "unit": "electric-potential",
+   "topic": "capacitors-dielectrics",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A capacitor is labeled 5 μF. What does that number tell you?",
+   "options": [
+    "It holds 5 μC when it is full",
+    "It stores 5 μC on each plate for every volt across it",
+    "It breaks down at 5 μV",
+    "It has 5 μC on one plate and nothing at all on the other plate"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Capacitance is charge for each volt.",
+    "options": [
+     "There is no fixed “full” amount. The charge grows with the voltage.",
+     "Right: <i>C</i> = <i>Q</i>/<i>V</i>.",
+     "That would be a voltage limit. It is a separate number on the label.",
+     "The two plates carry equal and opposite charge."
+    ]
+   }
+  },
+  {
+   "id": "cph-capacitors-dielectrics-2",
+   "unit": "electric-potential",
+   "topic": "capacitors-dielectrics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the capacitance with Teflon in the gap, in nF?",
+   "stimulus": "capacitors-dielectrics-s1",
+   "why": {
+    "correct": "$C = \\frac{\\kappa\\varepsilon_0 A}{d} = \\frac{(2.1)(8.85 \\times 10^{-12})(0.040)}{1.0 \\times 10^{-4}} = 7.4 \\times 10^{-9}$ F, or 7.4 nF."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000000000.0,
+      2.1,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          8.85e-12,
+          0.04
+         ]
+        },
+        0.0001
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "nF",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000000000.0,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            8.85e-12,
+            0.04
+           ]
+          },
+          0.0001
+         ]
+        }
+       ]
+      },
+      "why": "That is the value for air. Multiply by κ."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-capacitors-dielectrics-3",
+   "unit": "electric-potential",
+   "topic": "capacitors-dielectrics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the highest voltage the capacitor can take with paper in the gap?",
+   "stimulus": "capacitors-dielectrics-s1",
+   "why": {
+    "correct": "$V = Ed = (16 \\times 10^6\\ \\text{V/m})(1.0 \\times 10^{-4}\\ \\text{m}) = 1600$ V."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      16000000.0,
+      0.0001
+     ]
+    },
+    "prob": false,
+    "unit": "V",
+    "units": [
+     "volts"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        16000000.0,
+        0.0001,
+        3.7
+       ]
+      },
+      "why": "The dielectric constant is not needed here. The limit is a field, so multiply it by the gap."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-capacitors-dielectrics-4",
+   "unit": "electric-potential",
+   "topic": "capacitors-dielectrics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the largest charge it can hold with paper in the gap, in μC?",
+   "stimulus": "capacitors-dielectrics-s1",
+   "why": {
+    "correct": "$C = \\frac{(3.7)(8.85 \\times 10^{-12})(0.040)}{1.0 \\times 10^{-4}} = 1.31 \\times 10^{-8}$ F, and the highest voltage is 1600 V. $Q = CV = (1.31 \\times 10^{-8}\\ \\text{F})(1600\\ \\text{V}) = 2.1 \\times 10^{-5}$ C, or 21 μC."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000000.0,
+      3.7,
+      8.85e-12,
+      0.04,
+      16000000.0
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "unit": "μC",
+    "units": [
+     "uC"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000000.0,
+        8.85e-12,
+        0.04,
+        16000000.0
+       ]
+      },
+      "why": "That leaves out the dielectric constant of paper."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-capacitors-dielectrics-5",
+   "unit": "electric-potential",
+   "topic": "capacitors-dielectrics",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which material lets this capacitor hold the most charge without breaking down?",
+   "stimulus": "capacitors-dielectrics-s1",
+   "options": [
+    "Teflon",
+    "Paper",
+    "Nylon",
+    "Air"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "<i>Q</i><sub>max</sub> = κε<sub>0</sub><i>A</i> times the dielectric strength, so compare the products.",
+    "options": [
+     "Right: the limit goes with κ times the strength, 2.1 × 60 = 126.",
+     "It has the highest κ here, but 3.7 × 16 = 59.",
+     "3.4 × 14 = 48.",
+     "1.0 × 3 = 3, by far the lowest."
+    ]
+   }
+  },
+  {
+   "id": "cph-capacitors-dielectrics-6",
+   "unit": "electric-potential",
+   "topic": "capacitors-dielectrics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the charge on the positive plate in state 1, in nC?",
+   "stimulus": "capacitors-dielectrics-s2",
+   "why": {
+    "correct": "$Q = CV = (200 \\times 10^{-12}\\ \\text{F})(12\\ \\text{V}) = 2.4 \\times 10^{-9}$ C, or 2.4 nC."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000000000.0,
+      2e-10,
+      12
+     ]
+    },
+    "prob": false,
+    "unit": "nC",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 16.7,
+      "why": "Charge is capacitance <i>times</i> voltage."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-capacitors-dielectrics-7",
+   "unit": "electric-potential",
+   "topic": "capacitors-dielectrics",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the voltage across the capacitor in state 2?",
+   "stimulus": "capacitors-dielectrics-s2",
+   "why": {
+    "correct": "With no battery the charge has nowhere to go, so <i>Q</i> stays at 2.4 nC. The capacitance is now $3.4(200\\ \\text{pF}) = 680$ pF. $V = \\frac{Q}{C} = \\frac{2.4\\ \\text{nC}}{680\\ \\text{pF}} = 3.5$ V."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      12,
+      3.4
+     ]
+    },
+    "prob": false,
+    "unit": "V",
+    "units": [
+     "volts"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "The battery is gone, so nothing holds the voltage at 12 V."
+     },
+     {
+      "value": 40.8,
+      "why": "More capacitance with the same charge means a lower voltage."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-capacitors-dielectrics-8",
+   "unit": "electric-potential",
+   "topic": "capacitors-dielectrics",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How much more charge flows onto the positive plate when the battery is connected again, in nC?",
+   "stimulus": "capacitors-dielectrics-s2",
+   "why": {
+    "correct": "In state 3 the voltage is 12 V again: $Q = (680\\ \\text{pF})(12\\ \\text{V}) = 8.16$ nC. It had 2.40 nC, so 5.76 nC flows in."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      12,
+      0.2,
+      2.4
+     ]
+    },
+    "prob": false,
+    "unit": "nC",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 8.16,
+      "why": "That is the total charge in state 3. Subtract the 2.4 nC that was there already."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-capacitors-dielectrics-9",
+   "unit": "electric-potential",
+   "topic": "capacitors-dielectrics",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does the electric field between the plates change over the three states?",
+   "stimulus": "capacitors-dielectrics-s2",
+   "options": [
+    "It stays the same from start to end",
+    "It falls to 1/3.4 of its value, then returns",
+    "It rises by a factor of 3.4, then stays there",
+    "It falls to 1/3.4 of its value, then stays there"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "<i>E</i> = <i>V</i>/<i>d</i>. Follow the voltage.",
+    "options": [
+     "In state 2 the voltage falls while the gap stays the same.",
+     "Right: the gap is fixed, so the field follows the voltage: 12, 3.5, 12 V.",
+     "The nylon weakens the field for a given charge.",
+     "Connecting the battery brings the voltage back to 12 V."
+    ]
+   }
+  },
+  {
+   "id": "cph-capacitors-dielectrics-10",
+   "unit": "electric-potential",
+   "topic": "capacitors-dielectrics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A nerve cell body is a sphere of radius 10 μm. Its membrane has a capacitance of 0.90 μF for each cm² of area. What is its capacitance, in pF?",
+   "why": {
+    "correct": "$A = 4\\pi r^2 = 4\\pi(1.0 \\times 10^{-3}\\ \\text{cm})^2 = 1.26 \\times 10^{-5}$ cm². $C = (0.90 \\times 10^{-6}\\ \\text{F/cm}^2)(1.26 \\times 10^{-5}\\ \\text{cm}^2) = 1.1 \\times 10^{-11}$ F, or 11 pF."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000000000000.0,
+      9e-07,
+      4,
+      3.141592653589793,
+      {
+       "fn": "pow",
+       "args": [
+        0.001,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "unit": "pF",
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000000000000.0,
+        9e-07,
+        3.141592653589793,
+        {
+         "fn": "pow",
+         "args": [
+          0.001,
+          2
+         ]
+        }
+       ]
+      },
+      "why": "The area of a sphere is 4π<i>r</i><sup>2</sup>, not that of a circle."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-capacitors-dielectrics-11",
+   "unit": "electric-potential",
+   "topic": "capacitors-dielectrics",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A membrane has 0.0090 F of capacitance for each m². Treat its oily core as a dielectric with κ = 3.0. Write the setup for the thickness of the core in nanometers, with ε<sub>0</sub> = 8.85e−12. Then give the number.",
+   "why": {
+    "correct": "$\\frac{C}{A} = \\frac{\\kappa\\varepsilon_0}{d}$, so $d = \\frac{(3.0)(8.85 \\times 10^{-12})}{0.0090\\ \\text{F/m}^2} = 3.0 \\times 10^{-9}$ m, or 3.0 nm. An electrical measurement gives the size of something far too small to see with light."
+   },
+   "setup": {
+    "answer": "3.0 * 8.85e-12 / 0.0090 * 1e9",
+    "mistakes": [
+     {
+      "expr": "8.85e-12 / 0.0090 * 1e9",
+      "why": "The core is a dielectric. Multiply by κ = 3.0."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       1000000000.0,
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           3,
+           8.85e-12
+          ]
+         },
+         0.009
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "nm",
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "cph-capacitors-dielectrics-12",
+   "unit": "electric-potential",
+   "topic": "capacitors-dielectrics",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A key on one kind of keyboard is a capacitor filled with air. Pressing it brings the plates from 3.0 mm to 0.50 mm apart. Its capacitance becomes how many times as large?",
+   "why": {
+    "correct": "$C = \\frac{\\varepsilon_0 A}{d}$, so the capacitance goes with 1/<i>d</i>: $\\frac{3.0}{0.50} = 6.0$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3,
+      0.5
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 36,
+      "why": "The distance is not squared in this equation."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.5,
+        3
+       ]
+      },
+      "why": "A smaller gap gives a larger capacitance."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-capacitors-dielectrics-13",
+   "unit": "electric-potential",
+   "topic": "capacitors-dielectrics",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "The voltage across a capacitor is doubled. What happens to its capacitance?",
+   "options": [
+    "It stays the same",
+    "It doubles",
+    "It is cut in half",
+    "It becomes four times as large"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Capacitance describes the device, as the size of a bucket does not depend on the water in it.",
+    "options": [
+     "Right: the charge doubles as well, so <i>Q</i>/<i>V</i> does not change.",
+     "The charge doubles. Capacitance is set by area, gap and material.",
+     "<i>V</i> is below the line in <i>Q</i>/<i>V</i>, and <i>Q</i> on top doubles too.",
+     "Nothing about the plates or the gap has changed."
+    ]
+   }
+  },
+  {
+   "id": "cph-capacitors-dielectrics-14",
+   "unit": "electric-potential",
+   "topic": "capacitors-dielectrics",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does a dielectric raise the capacitance?",
+   "options": [
+    "It conducts some charge across the gap, so that both plates can hold more",
+    "Its molecules turn and weaken the field, so the same charge needs fewer volts",
+    "It adds its own free electrons to the negative plate, which raises the charge",
+    "It pushes the plates closer together, and a small gap means a large capacitance"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Look at <i>C</i> = <i>Q</i>/<i>V</i>: a weaker field over the same gap means a smaller <i>V</i>.",
+    "options": [
+     "A dielectric is an insulator. Charge crossing the gap would empty the capacitor.",
+     "Right: <i>V</i> falls for the same <i>Q</i>, so <i>Q</i>/<i>V</i> rises.",
+     "Its electrons stay in their molecules. They only shift a little.",
+     "The gap can stay the same. The effect comes from the material."
+    ]
+   }
+  },
+  {
+   "id": "cph-capacitors-dielectrics-15",
+   "unit": "electric-potential",
+   "topic": "capacitors-dielectrics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A camera flash capacitor holds 36 mC on each plate when it is charged to 300 V. What is its capacitance, in μF?",
+   "why": {
+    "correct": "$C = \\frac{Q}{V} = \\frac{36 \\times 10^{-3}\\ \\text{C}}{300\\ \\text{V}} = 1.2 \\times 10^{-4}$ F, or 120 μF."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000000.0,
+      {
+       "fn": "div",
+       "args": [
+        0.036,
+        300
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "μF",
+    "units": [
+     "uF"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 240,
+      "why": "Use the charge on one plate, 36 mC. Do not add the two plates."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-capacitors-dielectrics-16",
+   "unit": "electric-potential",
+   "topic": "capacitors-dielectrics",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A technician needs the same capacitance from plates with half the area, using the same dielectric. What should change?",
+   "options": [
+    "Double the gap",
+    "Double the voltage",
+    "Halve the voltage",
+    "Halve the gap"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "<i>C</i> goes with <i>A</i>/<i>d</i>. The price of a thinner gap is a lower voltage limit.",
+    "options": [
+     "That would cut the capacitance to a quarter of the first value.",
+     "The voltage changes the charge, not the capacitance.",
+     "Capacitance does not depend on the voltage.",
+     "Right: <i>A</i>/<i>d</i> then stays the same."
+    ]
+   }
+  },
+  {
+   "id": "cph-capacitors-dielectrics-17",
+   "unit": "electric-potential",
+   "topic": "capacitors-dielectrics",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A charged capacitor is disconnected from everything. Then its plates are pulled farther apart. Which of these happen? Select all that apply.",
+   "options": [
+    "The charge on the plates falls",
+    "The voltage between the plates rises",
+    "The capacitance rises",
+    "The field between the plates stays the same"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Ask first what is held fixed. Here it is the charge.",
+    "options": [
+     "There is no path for the charge to leave.",
+     "Right: the field is the same, over a longer distance.",
+     "A larger gap gives a smaller capacitance.",
+     "Right: it is set by the charge for each square meter, σ/ε<sub>0</sub>."
+    ]
+   }
+  }
+ ]
+}
