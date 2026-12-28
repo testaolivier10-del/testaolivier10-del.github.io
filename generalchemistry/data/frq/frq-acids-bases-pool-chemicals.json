@@ -1,0 +1,307 @@
+{
+ "id": "frq-acids-bases-pool-chemicals",
+ "type": "problem",
+ "points": 10,
+ "title": "The chemistry in a pool shed",
+ "units": [
+  "acids-bases"
+ ],
+ "topics": [
+  "salt-solutions",
+  "weak-acids-ka",
+  "polyprotic-acids"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Two products from the shed",
+  "invented": true,
+  "text": "A pool owner keeps two products in separate places, because mixing them releases poisonous chlorine gas. One is a solution of sodium hypochlorite, NaClO, used to disinfect. The other is solid sodium hydrogen sulfate, NaHSO<sub>4</sub>, used to lower the pH. Two test solutions are made in separate beakers at 25 °C. In a pool, hypochlorous acid, HClO, kills germs far better than the ClO<sup>−</sup> ion does.",
+  "table": {
+   "caption": "Test solutions and constants (invented data for practice)",
+   "cols": [
+    "Item",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Beaker 1",
+     "0.25 M NaClO"
+    ],
+    [
+     "Beaker 2",
+     "0.50 M NaHSO<sub>4</sub>"
+    ],
+    [
+     "<i>K</i><sub>a</sub> of HClO",
+     "2.9 × 10<sup>−8</sup>"
+    ],
+    [
+     "<i>K</i><sub>a</sub> of HSO<sub>4</sub><sup>−</sup>",
+     "1.2 × 10<sup>−2</sup>"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Write the net ionic equation for the reaction that makes beaker 1 basic, and say why Na<sup>+</sup> is not part of it.",
+   "rubric": [
+    {
+     "point": "ClO<sup>−</sup> + H<sub>2</sub>O ⇌ HClO + OH<sup>−</sup>",
+     "accept": [
+      "A single arrow is accepted"
+     ]
+    },
+    {
+     "point": "Na<sup>+</sup> is the cation of a strong base, so it does not react with water.",
+     "accept": [
+      "Na+ is a spectator ion because NaOH is a strong base"
+     ]
+    }
+   ],
+   "sample": "ClO<sup>−</sup> + H<sub>2</sub>O ⇌ HClO + OH<sup>−</sup>. Na<sup>+</sup> comes from the strong base NaOH. It neither gives nor takes protons, so it is a spectator."
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Calculate the pH in beaker 1.",
+   "rubric": [
+    {
+     "point": "<i>K</i><sub>b</sub> = 1.0 × 10<sup>−14</sup> / 2.9 × 10<sup>−8</sup> = 3.4 × 10<sup>−7</sup>",
+     "accept": []
+    },
+    {
+     "point": "[OH<sup>−</sup>] = √(3.4 × 10<sup>−7</sup> × 0.25) = 2.9 × 10<sup>−4</sup> M",
+     "accept": [
+      "An ICE table with the correct expression"
+     ]
+    },
+    {
+     "point": "pOH = 3.53, so pH = 10.47",
+     "accept": [
+      "10.4 to 10.5"
+     ]
+    }
+   ],
+   "sample": "$K_b = \\frac{1.0 \\times 10^{-14}}{2.9 \\times 10^{-8}} = 3.4 \\times 10^{-7}$. $x = \\sqrt{3.4 \\times 10^{-7} \\times 0.25} = 2.9 \\times 10^{-4}\\ \\text{M}$, which is 0.1% of 0.25 M, so the shortcut holds. pOH = 3.53 and pH = 10.47.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "basePh",
+      "args": [
+       0.25,
+       {
+        "fn": "kConj",
+        "args": [
+         2.9e-08
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.04,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "ph",
+        "args": [
+         {
+          "fn": "acidH",
+          "args": [
+           0.25,
+           {
+            "fn": "kConj",
+            "args": [
+             2.9e-08
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       "why": "That is the pOH. Subtract it from 14.00."
+      },
+      {
+       "from": {
+        "fn": "acidPh",
+        "args": [
+         0.25,
+         2.9e-08
+        ]
+       },
+       "why": "That is the pH of the acid HClO. The beaker holds its conjugate base."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Calculate the pH in beaker 2. Show that the small x approximation is not good enough.",
+   "rubric": [
+    {
+     "point": "The shortcut gives 0.077 M, which is 15% of 0.50 M, so it fails the 5% rule.",
+     "accept": [
+      "Any clear check that x is above 5%"
+     ]
+    },
+    {
+     "point": "The quadratic gives [H<sub>3</sub>O<sup>+</sup>] = 0.072 M and pH = 1.14.",
+     "accept": [
+      "1.13 to 1.16"
+     ]
+    }
+   ],
+   "sample": "Na<sup>+</sup> does nothing, and HSO<sub>4</sub><sup>−</sup> is a weak acid. The shortcut gives $\\sqrt{0.012 \\times 0.50} = 0.077\\ \\text{M}$, which is 15% of 0.50 M. So solve $x^2 + 0.012x - 0.0060 = 0$: $x = 0.072\\ \\text{M}$ and pH = 1.14.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "acidPh",
+      "args": [
+       0.5,
+       0.012
+      ]
+     },
+     "prob": false,
+     "tol": 0.02,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "ph",
+        "args": [
+         0.5
+        ]
+       },
+       "why": "That treats HSO<sub>4</sub><sup>−</sup> as a strong acid."
+      },
+      {
+       "from": {
+        "fn": "ph",
+        "args": [
+         {
+          "fn": "sqrt",
+          "args": [
+           0.006
+          ]
+         }
+        ]
+       },
+       "why": "That is the shortcut. Here <i>x</i> is 15% of the starting amount, so use the quadratic."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The pool is held at pH 7.40. What percent of the total HClO and ClO<sup>−</sup> is in the form HClO?",
+   "rubric": [
+    {
+     "point": "[ClO<sup>−</sup>]/[HClO] = <i>K</i><sub>a</sub>/[H<sub>3</sub>O<sup>+</sup>] = 2.9 × 10<sup>−8</sup> / 4.0 × 10<sup>−8</sup> = 0.73",
+     "accept": [
+      "The inverse ratio, 1.4, clearly labeled"
+     ]
+    },
+    {
+     "point": "1/(1 + 0.73) = 58%",
+     "accept": [
+      "57% to 59%"
+     ]
+    }
+   ],
+   "sample": "$[H_3O^+] = 10^{-7.40} = 4.0 \\times 10^{-8}\\ \\text{M}$. $\\frac{[ClO^-]}{[HClO]} = \\frac{2.9 \\times 10^{-8}}{4.0 \\times 10^{-8}} = 0.73$. The share of HClO is $\\frac{1}{1.73} = 58\\%$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       100,
+       {
+        "fn": "add",
+        "args": [
+         1,
+         {
+          "fn": "div",
+          "args": [
+           2.9e-08,
+           {
+            "fn": "hFromPh",
+            "args": [
+             7.4
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 1.2,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "sub",
+        "args": [
+         100,
+         {
+          "fn": "div",
+          "args": [
+           100,
+           {
+            "fn": "add",
+            "args": [
+             1,
+             {
+              "fn": "div",
+              "args": [
+               2.9e-08,
+               {
+                "fn": "hFromPh",
+                "args": [
+                 7.4
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       "why": "That is the share of the ClO<sup>−</sup> ion."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "The owner lets the pH drift up to 8.4. Explain, with a number, what this does to the disinfecting power.",
+   "rubric": [
+    {
+     "point": "[H<sub>3</sub>O<sup>+</sup>] is ten times lower, so the ratio ClO<sup>−</sup>/HClO is ten times higher (7.3) and only about 12% is HClO. The pool is disinfected much less well.",
+     "accept": [
+      "A correct argument that the share of HClO falls to roughly one fifth"
+     ]
+    }
+   ],
+   "sample": "The ratio rises tenfold to 7.3, so the share of HClO falls from 58% to $\\frac{1}{8.3} = 12\\%$. The same total chlorine now holds about five times less of the form that kills germs well."
+  }
+ ]
+}
