@@ -1,0 +1,72 @@
+{
+ "topic": "newtons-second-law",
+ "hook": "A full shopping cart and an empty one get the same push. One shoots off and the other barely moves. You already know Newton's second law in your arms. This topic puts numbers on it.",
+ "prereq": [
+  {
+   "q": "The forces on a box add up to zero. What does the box do?",
+   "options": [
+    "Its velocity stays constant",
+    "It is at rest for sure",
+    "It slows down"
+   ],
+   "correct": 0,
+   "why": "Zero net force means no change of velocity.",
+   "review": "force-inertia"
+  },
+  {
+   "q": "Something goes from rest to 6 m/s over 9 m with constant acceleration. What is the acceleration?",
+   "options": [
+    "2 m/s<sup>2</sup>",
+    "4 m/s<sup>2</sup>",
+    "0.67 m/s<sup>2</sup>"
+   ],
+   "correct": 0,
+   "why": "<i>v</i><sup>2</sup>/(2Δ<i>x</i>) = 36/18 = 2 m/s<sup>2</sup>.",
+   "review": "constant-acceleration"
+  }
+ ],
+ "figure": {
+  "figure": "newtons-second-law-force-mass",
+  "caption": "Twice the force doubles the acceleration. Twice the mass halves it again."
+ },
+ "chain": [
+  {
+   "cause": "The forces on an object do not cancel",
+   "effect": "there is a net force"
+  },
+  {
+   "cause": "A net force acts",
+   "effect": "the object accelerates in that direction"
+  },
+  {
+   "cause": "The mass is larger",
+   "effect": "the same net force gives a smaller acceleration"
+  },
+  {
+   "cause": "You know the acceleration",
+   "effect": "the equations of motion give velocity and position"
+  }
+ ],
+ "ideas": [
+  "Σ<i>F</i> = <i>ma</i>. The left side is the sum of real forces. The right side is what they cause.",
+  "<i>ma</i> is not a force. Never draw it in a free-body diagram.",
+  "1 N = 1 kg·m/s<sup>2</sup>.",
+  "Write one equation for each direction: Σ<i>F<sub>x</sub></i> = <i>ma<sub>x</sub></i> and Σ<i>F<sub>y</sub></i> = <i>ma<sub>y</sub></i>.",
+  "Forces and motion meet in the acceleration. Find it from one side and use it on the other."
+ ],
+ "misconception": {
+  "wrong": "A larger force means a larger velocity.",
+  "right": "A larger net force means a larger acceleration. An object can move fast with no net force, or be at rest for an instant with a large one."
+ },
+ "check": [
+  "cph-newtons-second-law-1",
+  "cph-newtons-second-law-2",
+  "cph-newtons-second-law-3",
+  "cph-newtons-second-law-4",
+  "cph-newtons-second-law-5",
+  "cph-newtons-second-law-6",
+  "cph-newtons-second-law-14",
+  "cph-newtons-second-law-17"
+ ],
+ "summary": "The net force on an object equals its mass times its acceleration, and the two point the same way. Draw the free-body diagram, add the forces in each direction, divide by the mass and use the acceleration in the equations of motion. It also works backward, from a measured motion to an unknown force."
+}

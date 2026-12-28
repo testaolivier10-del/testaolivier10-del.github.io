@@ -1,0 +1,62 @@
+<p>A curling stone sits on the ice. A player pushes it, and it speeds up. A second player pushes twice as hard, and it speeds up twice as fast. Put two stones together, push as the first player did, and they speed up half as fast. Those three tries contain the whole law.</p>
+
+<h2>The law</h2>
+<p><b>Newton's second law:</b></p>
+<p>$$a = \frac{\Sigma F}{m} \qquad \text{or} \qquad \Sigma F = ma$$</p>
+<p>The acceleration is proportional to the net force and inversely proportional to the mass. Its direction is the direction of the net force.</p>
+<figure id="fig-carts" data-fig="newtons-second-law-force-mass"><figcaption>Purple arrows are net forces, rust arrows accelerations. Both are to scale. The carts themselves are so light that you can leave out their mass.</figcaption></figure>
+<p>Now the newton can be defined: 1 N is the net force that gives a mass of 1 kg an acceleration of 1 m/s². So 1 N = 1 kg·m/s². If you put in kilograms and m/s², the answer comes out in newtons.</p>
+<p>The <b>mass</b> in this law measures how strongly an object resists a change of velocity. It belongs to the object and is the same everywhere.</p>
+
+<h2>How to use it</h2>
+<ol>
+<li><b>Choose one object</b> and draw its free-body diagram.</li>
+<li><b>Choose axes.</b> Put one of them along the acceleration if you can.</li>
+<li><b>Write Σ<i>F</i> = <i>ma</i> for each axis,</b> with signs. If nothing changes along an axis, <i>a</i> is zero there.</li>
+<li><b>Solve in symbols,</b> then put in numbers with units.</li>
+<li><b>Link to motion</b> with the constant acceleration equations if the question asks about velocity, distance or time.</li>
+</ol>
+<p>The acceleration is the bridge. From forces you get <i>a</i>, and from <i>a</i> you get the motion. In other problems you cross the bridge the other way.</p>
+<div class="worked">
+<p><b>Worked problem: from forces to motion.</b> A 340 kg boat is at rest. Its motor pushes it forward with 510 N, and the water resists with a constant 170 N. How fast is it after 20 m?</p>
+<p><b>1. Forces along the motion</b> (forward is positive): +510 N and −170 N. Up and down cancel.</p>
+<p><b>2. Second law:</b> $a = \frac{510\ \text{N} - 170\ \text{N}}{340\ \text{kg}} = 1.0\ \text{m/s}^2$.</p>
+<p><b>3. Motion:</b> $v^2 = v_0^2 + 2a\,\Delta x = 0 + 2(1.0\ \text{m/s}^2)(20\ \text{m})$, so $v = 6.3\ \text{m/s}$.</p>
+</div>
+<div class="worked">
+<p><b>Worked problem: from motion to force.</b> A 0.145 kg baseball arrives at 38 m/s and is stopped by a catcher whose glove moves back 0.18 m. What average force does the glove exert on the ball?</p>
+<p><b>1. Motion first,</b> with the ball's direction as positive: $a = \frac{0 - (38\ \text{m/s})^2}{2(0.18\ \text{m})} = -4.0 \times 10^3\ \text{m/s}^2$.</p>
+<p><b>2. Second law:</b> $\Sigma F = ma = (0.145\ \text{kg})(-4.0 \times 10^3\ \text{m/s}^2) = -580\ \text{N}$.</p>
+<p><b>3. Read it:</b> 580 N, against the motion of the ball. If the glove moved back just half as far, the force would be twice as large. That is why catchers let the hand give way.</p>
+</div>
+
+<h2>In two directions</h2>
+<p>The law holds for each axis by itself:</p>
+<p>$$\Sigma F_x = ma_x \qquad \Sigma F_y = ma_y$$</p>
+<p>A crate dragged along a floor by a slanted rope accelerates along the floor, so $a_y = 0$. The vertical equation then says that the vertical forces cancel. The horizontal equation gives the acceleration.</p>
+
+<div class="worked">
+<p><b>Worked problem: a slanted push.</b> You push a 24 kg box of books along a floor with 130 N, aimed 30° below the horizontal. Friction acts on it with 78 N. What is its acceleration?</p>
+<p><b>1. Horizontal part of the push:</b> (130 N) cos 30° = 113 N. The downward part, 65 N, just presses the box harder against the floor.</p>
+<p><b>2. Along the floor:</b> $a_x = \frac{113\ \text{N} - 78\ \text{N}}{24\ \text{kg}} = 1.4\ \text{m/s}^2$.</p>
+<p><b>3. Vertically</b> the box does not move, so $a_y = 0$: the floor pushes up as hard as gravity and your push press down together.</p>
+</div>
+
+<h2>What the law does not say</h2>
+<table class="compare">
+<thead><tr><th>Tempting</th><th>Correct</th></tr></thead>
+<tbody>
+<tr><th>Force causes velocity</th><td>Net force causes a change of velocity</td></tr>
+<tr><th>The object moves the way the net force points</th><td>It accelerates that way. A braking bike moves forward while the net force points back.</td></tr>
+<tr><th><i>ma</i> is one more force</th><td><i>ma</i> is the result of the forces you have already drawn</td></tr>
+<tr><th>Zero velocity means zero net force</th><td>A ball at the top of its flight has zero velocity, and gravity still acts on it</td></tr>
+</tbody>
+</table>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using one force instead of the net force.</b> Add them all first.</li>
+<li><b>Grams in the equation.</b> 145 g is 0.145 kg.</li>
+<li><b>Adding the size of a force that points the other way.</b> Give every force a sign.</li>
+<li><b>Keeping an old acceleration after a force has ended.</b> New forces, new diagram, new acceleration.</li>
+</ul>
