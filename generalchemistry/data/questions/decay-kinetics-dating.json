@@ -1,0 +1,880 @@
+{
+ "stimuli": {
+  "decay-kinetics-dating-s1": {
+   "kind": "quantitative",
+   "title": "Iodine-131 for a thyroid",
+   "text": "A hospital receives a capsule of iodine-131 to treat an overactive thyroid. The half-life is 8.02 days.",
+   "invented": true,
+   "table": {
+    "caption": "One capsule (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Activity on arrival",
+      "400. MBq"
+     ],
+     [
+      "1 MBq",
+      "10<sup>6</sup> decays per second"
+     ],
+     [
+      "Half-life",
+      "8.02 d (6.93 × 10<sup>5</sup> s)"
+     ]
+    ]
+   }
+  },
+  "decay-kinetics-dating-s2": {
+   "kind": "quantitative",
+   "title": "Dating wood and bone",
+   "text": "Carbon from living things gives 13.6 decays per minute for each gram. The half-life of carbon-14 is 5730 years.",
+   "invented": true,
+   "table": {
+    "caption": "Three samples (invented data for practice)",
+    "cols": [
+     "Sample",
+     "Decays per minute per gram"
+    ],
+    "rows": [
+     [
+      "Handle of a stone axe",
+      "7.25"
+     ],
+     [
+      "Bone from a cave",
+      "2.10"
+     ],
+     [
+      "Charcoal from a layer of coal",
+      "0.00"
+     ]
+    ]
+   }
+  },
+  "decay-kinetics-dating-s3": {
+   "kind": "quantitative",
+   "title": "Clocks in rock",
+   "text": "A volcanic rock is dated in two ways. Zircon crystals take in uranium but no lead when they form. Mica takes in potassium, and argon is trapped only after the rock becomes solid.",
+   "invented": true,
+   "table": {
+    "caption": "Two clocks in the same rock (invented data for practice)",
+    "cols": [
+     "Method",
+     "Measured today",
+     "Half-life (years)"
+    ],
+    "rows": [
+     [
+      "U-238 → Pb-206",
+      "0.0810 Pb-206 for each U-238",
+      "4.47 × 10<sup>9</sup>"
+     ],
+     [
+      "K-40 → Ar-40 (10.4% of decays)",
+      "0.0341 Ar-40 for each K-40",
+      "1.25 × 10<sup>9</sup>"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-decay-kinetics-dating-1",
+   "unit": "nuclear-chemistry",
+   "topic": "decay-kinetics-dating",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "The capsule is used 5.00 days later. What is its activity then, in MBq?",
+   "stimulus": "decay-kinetics-dating-s1",
+   "why": {
+    "correct": "$400 \\times (0.5)^{5.00/8.02} = 400 \\times 0.649 = 260\\ \\text{MBq}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "decay",
+     "args": [
+      400,
+      8.02,
+      5
+     ]
+    },
+    "prob": false,
+    "unit": "MBq",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "decay",
+       "args": [
+        400,
+        5,
+        8.02
+       ]
+      },
+      "why": "The exponent is time over half-life, 5.00/8.02."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        400,
+        {
+         "fn": "mul",
+         "args": [
+          200,
+          {
+           "fn": "div",
+           "args": [
+            5,
+            8.02
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Decay is not a straight line. Use the half-life formula."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-decay-kinetics-dating-2",
+   "unit": "nuclear-chemistry",
+   "topic": "decay-kinetics-dating",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many days does it take until 1.00% of the activity is left?",
+   "stimulus": "decay-kinetics-dating-s1",
+   "why": {
+    "correct": "$t = \\frac{t_{1/2}}{0.693}\\ln\\frac{100}{1.00} = \\frac{8.02}{0.693} \\times 4.605 = 53.3\\ \\text{d}$, between 6 and 7 half-lives."
+   },
+   "numeric": {
+    "from": {
+     "fn": "age",
+     "args": [
+      100,
+      1,
+      8.02
+     ]
+    },
+    "prob": false,
+    "unit": "d",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        8.02,
+        50
+       ]
+      },
+      "why": "Half goes in the first 8 days, but only half of the rest in the next 8."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-decay-kinetics-dating-3",
+   "unit": "nuclear-chemistry",
+   "topic": "decay-kinetics-dating",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many atoms of iodine-131 are in the capsule on arrival?",
+   "stimulus": "decay-kinetics-dating-s1",
+   "why": {
+    "correct": "Activity = <i>k</i><i>N</i>. $k = \\frac{0.693}{6.93 \\times 10^5\\ \\text{s}} = 1.00 \\times 10^{-6}\\ \\text{s}^{-1}$. $N = \\frac{4.00 \\times 10^8}{1.00 \\times 10^{-6}} = 4.0 \\times 10^{14}$ atoms. That is less than a tenth of a microgram."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      400000000.0,
+      {
+       "fn": "kFromHalf",
+       "args": [
+        692928
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        400000000.0,
+        692928
+       ]
+      },
+      "why": "That leaves out the 0.693 in the rate constant."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        400,
+        {
+         "fn": "kFromHalf",
+         "args": [
+          692928
+         ]
+        }
+       ]
+      },
+      "why": "Convert MBq to decays per second first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-decay-kinetics-dating-4",
+   "unit": "nuclear-chemistry",
+   "topic": "decay-kinetics-dating",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How old is the axe handle, in years?",
+   "stimulus": "decay-kinetics-dating-s2",
+   "why": {
+    "correct": "$t = \\frac{5730}{0.693}\\ln\\frac{13.6}{7.25} = 8268 \\times 0.629 = 5.20 \\times 10^{3}\\ \\text{years}$. A bit less than one half-life, as you would guess: 7.25 is a bit more than half of 13.6."
+   },
+   "numeric": {
+    "from": {
+     "fn": "age",
+     "args": [
+      13.6,
+      7.25,
+      5730
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "age",
+       "args": [
+        13.6,
+        {
+         "fn": "sub",
+         "args": [
+          13.6,
+          7.25
+         ]
+        },
+        5730
+       ]
+      },
+      "why": "That uses the part that has decayed. Use what is left."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        5730,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            13.6,
+            7.25
+           ]
+          },
+          6.8
+         ]
+        }
+       ]
+      },
+      "why": "Decay is not a straight line."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-decay-kinetics-dating-5",
+   "unit": "nuclear-chemistry",
+   "topic": "decay-kinetics-dating",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How old is the bone, in years?",
+   "stimulus": "decay-kinetics-dating-s2",
+   "why": {
+    "correct": "$8268 \\times \\ln\\frac{13.6}{2.10} = 8268 \\times 1.868 = 1.54 \\times 10^4\\ \\text{years}$. Check: that is 2.7 half-lives, and $13.6 \\times 0.5^{2.7} = 2.1$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "age",
+     "args": [
+      13.6,
+      2.1,
+      5730
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        8268,
+        {
+         "fn": "log10",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            13.6,
+            2.1
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Use the natural log with 0.693, not the base 10 log."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-decay-kinetics-dating-6",
+   "unit": "nuclear-chemistry",
+   "topic": "decay-kinetics-dating",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What can you say about the charcoal?",
+   "stimulus": "decay-kinetics-dating-s2",
+   "options": [
+    "It is exactly ten half-lives old, or 57,300 years",
+    "It is older than about 50,000 years",
+    "It held no carbon-14 at any time, since it comes from coal",
+    "It is from recent wood that was burned completely"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "After about nine half-lives, less than 0.2% is left.",
+    "options": [
+     "Zero counts give a lower limit, not a date.",
+     "Right: the carbon-14 left is too little to measure.",
+     "Coal was once plants, and they did take up carbon-14.",
+     "Recent carbon would give 13.6. Burning does not remove carbon-14 from what is left."
+    ]
+   }
+  },
+  {
+   "id": "gch-decay-kinetics-dating-7",
+   "unit": "nuclear-chemistry",
+   "topic": "decay-kinetics-dating",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A sample of old bone gets some modern plant carbon in it. What does that do to its measured age?",
+   "stimulus": "decay-kinetics-dating-s2",
+   "options": [
+    "It makes the bone look older",
+    "It changes nothing, since both are carbon",
+    "It makes the half-life shorter",
+    "It makes the bone look younger"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "For very old samples a tiny amount matters: 1% of modern carbon caps the age near 38,000 years.",
+    "options": [
+     "Carbon with less carbon-14, such as from oil, would do that.",
+     "The counter measures both together.",
+     "The half-life of a nuclide does not change.",
+     "Right: modern carbon adds carbon-14."
+    ]
+   }
+  },
+  {
+   "id": "gch-decay-kinetics-dating-8",
+   "unit": "nuclear-chemistry",
+   "topic": "decay-kinetics-dating",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What age, in years, does the uranium clock give?",
+   "stimulus": "decay-kinetics-dating-s3",
+   "why": {
+    "correct": "Each lead atom was once uranium, so <i>N</i><sub>0</sub> = 1 + 0.0810 = 1.0810 for each U-238 left. $t = \\frac{4.47 \\times 10^9}{0.693}\\ln 1.0810 = 5.02 \\times 10^8\\ \\text{years}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "age",
+     "args": [
+      1.081,
+      1,
+      4470000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "age",
+       "args": [
+        1,
+        0.081,
+        4470000000.0
+       ]
+      },
+      "why": "0.0810 is lead for each uranium that is left. It is not the fraction of uranium left."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-decay-kinetics-dating-9",
+   "unit": "nuclear-chemistry",
+   "topic": "decay-kinetics-dating",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What age, in years, does the potassium clock give? Remember that only 10.4% of the decays give argon.",
+   "stimulus": "decay-kinetics-dating-s3",
+   "why": {
+    "correct": "All decays: $\\frac{0.0341}{0.104} = 0.328$ for each K-40 left. $t = \\frac{1.25 \\times 10^9}{0.693}\\ln 1.328 = 5.1 \\times 10^8\\ \\text{years}$. The two clocks agree within 2%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "age",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          0.0341,
+          0.104
+         ]
+        }
+       ]
+      },
+      1,
+      1250000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "years",
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "age",
+       "args": [
+        1.0341,
+        1,
+        1250000000.0
+       ]
+      },
+      "why": "Most potassium-40 decays to calcium. Divide the argon by 0.104 first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-decay-kinetics-dating-10",
+   "unit": "nuclear-chemistry",
+   "topic": "decay-kinetics-dating",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is carbon-14 of no use for this rock?",
+   "stimulus": "decay-kinetics-dating-s3",
+   "options": [
+    "It has a long half-life, so hardly any has decayed",
+    "It decays by beta decay, which rock absorbs",
+    "It has a short half-life, and rock was never alive",
+    "It is a gas, so it escapes from the rock"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Pick a clock whose half-life is near the age you expect.",
+    "options": [
+     "5730 years is very short against the age of the rock.",
+     "The kind of decay is not the problem.",
+     "Right: after 500 million years none is left, and rock takes no carbon from the air.",
+     "Carbon is not a gas. Carbon dioxide is, but that is not the reason."
+    ]
+   }
+  },
+  {
+   "id": "gch-decay-kinetics-dating-11",
+   "unit": "nuclear-chemistry",
+   "topic": "decay-kinetics-dating",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the reaction order of radioactive decay?",
+   "options": [
+    "Zero order",
+    "Second order",
+    "First order",
+    "It differs from one nuclide to the next"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "So the half-life is constant, and ln <i>N</i> against time is a straight line.",
+    "options": [
+     "Then the activity would stay the same until the end.",
+     "Two nuclei do not have to meet.",
+     "Right: the rate is proportional to the number of nuclei present.",
+     "The rate constant differs. The order is the same."
+    ]
+   }
+  },
+  {
+   "id": "gch-decay-kinetics-dating-12",
+   "unit": "nuclear-chemistry",
+   "topic": "decay-kinetics-dating",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Air from a cellar is sealed in a jar. Radon-222 has a half-life of 3.82 days. Write the setup for the fraction of the radon that is left after 10.0 days. Then give the number.",
+   "why": {
+    "correct": "$(0.5)^{10.0/3.82} = (0.5)^{2.62} = 0.163$, or 16%."
+   },
+   "setup": {
+    "answer": "0.5^(10.0 / 3.82)",
+    "mistakes": [
+     {
+      "expr": "0.5^(3.82 / 10.0)",
+      "why": "The exponent is the number of half-lives: time over half-life."
+     },
+     {
+      "expr": "0.5 / (10.0 / 3.82)",
+      "why": "Each half-life multiplies by 0.5, so the 2.62 is an exponent."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pow",
+      "args": [
+       0.5,
+       {
+        "fn": "div",
+        "args": [
+         10,
+         3.82
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "gch-decay-kinetics-dating-13",
+   "unit": "nuclear-chemistry",
+   "topic": "decay-kinetics-dating",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A sample gives 960 counts per minute at noon and 212 counts per minute at 6:00 pm. What is its half-life, in hours?",
+   "why": {
+    "correct": "$k = \\frac{\\ln(960/212)}{6.00\\ \\text{h}} = \\frac{1.510}{6.00} = 0.252\\ \\text{h}^{-1}$. $t_{1/2} = \\frac{0.693}{0.252} = 2.75\\ \\text{h}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        6,
+        {
+         "fn": "ln",
+         "args": [
+          2
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "ln",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          960,
+          212
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "ln",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            960,
+            212
+           ]
+          }
+         ]
+        },
+        6
+       ]
+      },
+      "why": "That is the rate constant. The half-life is 0.693 divided by it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-decay-kinetics-dating-14",
+   "unit": "nuclear-chemistry",
+   "topic": "decay-kinetics-dating",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the activity, in Bq, of 1.00 g of radium-226 (226.0 g/mol, half-life 1600 years; 1 year = 3.156 × 10<sup>7</sup> s)?",
+   "why": {
+    "correct": "$N = \\frac{1.00}{226.0} \\times 6.022 \\times 10^{23} = 2.66 \\times 10^{21}$ atoms. $k = \\frac{0.693}{5.05 \\times 10^{10}\\ \\text{s}} = 1.37 \\times 10^{-11}\\ \\text{s}^{-1}$. Activity $= kN = 3.7 \\times 10^{10}\\ \\text{Bq}$. That number was once the definition of the curie."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "kFromHalf",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1600,
+          31560000.0
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        6.02214e+23,
+        226.025
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "Bq",
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "kFromHalf",
+         "args": [
+          1600
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          6.02214e+23,
+          226.025
+         ]
+        }
+       ]
+      },
+      "why": "That is decays per year. Turn the half-life into seconds first."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          6.02214e+23,
+          226.025
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          1600,
+          31560000.0
+         ]
+        }
+       ]
+      },
+      "why": "That leaves out the 0.693 in the rate constant."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-decay-kinetics-dating-15",
+   "unit": "nuclear-chemistry",
+   "topic": "decay-kinetics-dating",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A plot of ln(activity) against time in hours is a straight line with a slope of −0.0866 per hour. What is the half-life, in hours?",
+   "why": {
+    "correct": "The slope is −<i>k</i>, so $k = 0.0866\\ \\text{h}^{-1}$ and $t_{1/2} = \\frac{0.693}{0.0866} = 8.00\\ \\text{h}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "halfLife",
+     "args": [
+      0.0866
+     ]
+    },
+    "prob": false,
+    "unit": "h",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        0.0866
+       ]
+      },
+      "why": "1/<i>k</i> is the time to fall to 37%. For the half-life, use 0.693/<i>k</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-decay-kinetics-dating-16",
+   "unit": "nuclear-chemistry",
+   "topic": "decay-kinetics-dating",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "You have 1000 atoms of a nuclide with a half-life of 1 hour. Which statements are right? Select all that apply.",
+   "options": [
+    "Each atom lasts for one hour and then decays",
+    "Exactly 500 are left after 1 hour in each trial",
+    "An atom that has lasted 5 hours has a 50% chance to last one more",
+    "After 2 hours, about 250 are left",
+    "After 2 hours, 1000 atoms have decayed"
+   ],
+   "correct": [
+    2,
+    3
+   ],
+   "why": {
+    "correct": "Half-life is about large numbers. No one can say when one given nucleus will decay.",
+    "options": [
+     "Not right: one hour is the time for half of them. Single atoms decay at random.",
+     "Not right: 500 is the expected number. Chance makes it vary.",
+     "Right: a nucleus does not age.",
+     "Right: two halvings.",
+     "Not right: half of the rest is left each time."
+    ]
+   }
+  },
+  {
+   "id": "gch-decay-kinetics-dating-17",
+   "unit": "nuclear-chemistry",
+   "topic": "decay-kinetics-dating",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Two samples have the same number of atoms. Sample 1 has a half-life of 1 day, sample 2 of 1000 years. Complete the statement.",
+   "why": {
+    "correct": "A short life means a bright and brief source."
+   },
+   "specific": {
+    "frame": "Right now, sample ___ has the higher activity. After a year, sample ___ has the higher activity. The rate constant of sample 1 is ___.",
+    "slots": {
+     "a": {
+      "label": "Now",
+      "options": [
+       "1",
+       "2"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Activity is <i>k</i><i>N</i>, and a short half-life means a large <i>k</i>."
+      }
+     },
+     "b": {
+      "label": "After a year",
+      "options": [
+       "2",
+       "1"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "365 half-lives have passed. Nothing is left of it."
+      }
+     },
+     "c": {
+      "label": "Rate constant",
+      "options": [
+       "larger",
+       "smaller"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "<i>k</i> = 0.693 divided by the half-life."
+      }
+     }
+    },
+    "model": "Right now, sample 1 has the higher activity. After a year, sample 2 has the higher activity. The rate constant of sample 1 is larger."
+   }
+  }
+ ]
+}

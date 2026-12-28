@@ -1,0 +1,53 @@
+<p>Take one atom of radon-222 and watch it. It may decay in the next second or in a month. Nothing you know about it helps you predict the moment. Take a billion of them, and you can say with great confidence that half will be gone in 3.82 days. Chance for one, a clock for many.</p>
+
+<h2>Decay is first order</h2>
+<p>Each nucleus has the same chance to decay in the next second, whatever its age and whatever its neighbors do. So the number of decays per second is proportional to the number of nuclei <i>N</i>:</p>
+<p>$$\text{activity} = kN$$</p>
+<p>This is a first order rate law. The rate constant <i>k</i> is called the <b>decay constant</b> here. Everything you learned about first order reactions in chapter 14 applies:</p>
+<p>$$\ln\frac{N_0}{N} = kt \qquad k = \frac{0.693}{t_{1/2}} \qquad \frac{N}{N_0} = \left(\frac{1}{2}\right)^{t/t_{1/2}}$$</p>
+<figure id="fig-atoms" data-fig="decay-kinetics-dating-atoms"><figcaption>Which atoms go is random. How many go is not.</figcaption></figure>
+<p>The unit of activity is the <b>becquerel</b>: 1 Bq is one decay per second. An older unit is the curie, 3.7 × 10<sup>10</sup> Bq. Because activity is proportional to <i>N</i>, you can put activities, counts or masses of the nuclide in place of <i>N</i> in the formulas above.</p>
+<p>For the same number of atoms, a short half-life means a high activity. Oxygen-15 is fiercely active and gone within the hour. Uranium-238 is so slow that you can hold a piece of the ore in your hand for a moment without harm. A nuclide cannot be both very active and long lasting.</p>
+<p>One thing is different from chemistry. The half-life of a nuclide does not change with temperature. There is no catalyst for it either.</p>
+<table class="compare">
+<thead><tr><th>Nuclide</th><th>Half-life</th><th>Where you meet it</th></tr></thead>
+<tbody>
+<tr><th>Oxygen-15</th><td>2.0 minutes</td><td>PET scans</td></tr>
+<tr><th>Technetium-99m</th><td>6.0 hours</td><td>Bone and heart scans</td></tr>
+<tr><th>Radon-222</th><td>3.8 days</td><td>Cellars</td></tr>
+<tr><th>Cesium-137</th><td>30 years</td><td>Reactor waste</td></tr>
+<tr><th>Carbon-14</th><td>5730 years</td><td>Dating wood and bone</td></tr>
+<tr><th>Uranium-238</th><td>4.5 billion years</td><td>Dating rocks</td></tr>
+</tbody>
+</table>
+
+<h2>Radiocarbon dating</h2>
+<p>High in the air, neutrons from cosmic rays turn a little nitrogen into carbon-14: <sup>14</sup><sub>7</sub>N + <sup>1</sup><sub>0</sub>n → <sup>14</sup><sub>6</sub>C + <sup>1</sup><sub>1</sub>p. It becomes CO<sub>2</sub>, plants take it up, and animals eat the plants. As long as something lives, its carbon-14 is replaced as fast as it decays. When it dies, the supply stops and the clock starts.</p>
+<figure id="fig-c14" data-fig="decay-kinetics-dating-carbon"><figcaption>Measure the activity, go across to the curve and down to the age.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: a rope from a well.</b> Carbon from a rope gives 11.2 decays per minute per gram. Living plants give 13.6. How old is the rope?</p>
+<p><b>1. Estimate.</b> 11.2 is more than half of 13.6, so it is less than 5730 years old.</p>
+<p><b>2. Formula.</b> $t = \frac{t_{1/2}}{0.693}\ln\frac{N_0}{N} = \frac{5730}{0.693}\ln\frac{13.6}{11.2}$</p>
+<p><b>3. Numbers.</b> $8268 \times 0.194 = 1.6 \times 10^3\ \text{years}$</p>
+</div>
+<p><b>Radiocarbon dating</b> has limits. It works only for things that were once alive, and only to about 50,000 years. Beyond that, too little is left. The level in the air has also changed a little over time, so labs correct their results with tree rings, which can be counted year by year.</p>
+
+<h2>Dating rocks</h2>
+<p>For rocks you need slower clocks. Uranium-238 ends as lead-206, potassium-40 partly as argon-40. This is <b>radiometric dating</b>. You often do not know how much of the parent there was at the start. But if no daughter was present, you can add it up: every daughter atom was once a parent.</p>
+<p>$$N_0 = N_{\text{parent left}} + N_{\text{daughter formed}}$$</p>
+<div class="worked">
+<p><b>Worked problem: a grain of zircon.</b> A zircon holds 0.350 lead-206 atoms for each uranium-238 atom. How old is it (half-life 4.47 × 10<sup>9</sup> years)?</p>
+<p><b>1. Start.</b> For each U-238 left there were $1 + 0.350 = 1.350$ at the start.</p>
+<p><b>2. Formula.</b> $t = \frac{4.47 \times 10^9}{0.693}\ln\frac{1.350}{1}$</p>
+<p><b>3. Numbers.</b> $6.45 \times 10^9 \times 0.300 = 1.94 \times 10^9\ \text{years}$</p>
+<p><b>4. Check.</b> Less than one half-life, and less than half of the uranium is gone. It fits.</p>
+</div>
+<p>The method assumes that no lead was there at first and that none was lost or gained since. Zircon is good for this, because its crystals reject lead as they grow. Two different clocks that agree are the best test. The oldest known zircon grains, from Australia, are about 4.4 billion years old.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using the fraction that decayed.</b> <i>N</i> is what is <i>left</i>.</li>
+<li><b>Dividing half-life by time.</b> The exponent is the number of half-lives that have passed.</li>
+<li><b>Mixing time units.</b> For decays per second, <i>k</i> must be in 1/s.</li>
+<li><b>Taking the daughter to parent ratio as a fraction left.</b> Add 1 first.</li>
+</ul>
