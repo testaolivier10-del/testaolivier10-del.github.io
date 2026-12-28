@@ -1,0 +1,789 @@
+{
+ "stimuli": {
+  "atoms-lasers-s1": {
+   "kind": "quantitative",
+   "title": "Three dyes for one slide",
+   "text": "A lab stains a slice of tissue with three fluorescent dyes. Each dye absorbs best at one wavelength and gives off most of its light at another. Use <i>hc</i> = 1240 eV·nm.",
+   "invented": true,
+   "table": {
+    "caption": "Three dyes for one slide (invented data for practice)",
+    "cols": [
+     "Dye sticks to",
+     "Absorbs at (nm)",
+     "Emits at (nm)"
+    ],
+    "rows": [
+     [
+      "Nuclei of the cells",
+      "360",
+      "460"
+     ],
+     [
+      "Fibers of the cell",
+      "490",
+      "520"
+     ],
+     [
+      "Mitochondria",
+      "580",
+      "610"
+     ]
+    ]
+   }
+  },
+  "atoms-lasers-s2": {
+   "kind": "quantitative",
+   "title": "A laser for the cornea",
+   "text": "A laser that reshapes the front of the eye sends out short pulses of ultraviolet light at 193 nm. Each pulse removes a very thin layer. Use <i>hc</i> = 1240 eV·nm.",
+   "invented": true,
+   "table": {
+    "caption": "A laser for the cornea (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Energy of a pulse",
+      "0.90 mJ"
+     ],
+     [
+      "Length of a pulse",
+      "15 ns"
+     ],
+     [
+      "Pulses each second",
+      "500"
+     ],
+     [
+      "Depth removed by a pulse",
+      "0.25 μm"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-atoms-lasers-1",
+   "unit": "atomic-nuclear",
+   "topic": "atoms-lasers",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the Pauli exclusion principle say?",
+   "options": [
+    "No two electrons in an atom share all four quantum numbers",
+    "No two electrons in an atom can have the same energy level",
+    "No electron can be found inside the nucleus of an atom",
+    "No atom can hold more electrons than it has protons"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Without it, every electron of every atom would sit in <i>n</i> = 1.",
+    "options": [
+     "Right: each state holds one electron.",
+     "Two electrons can share <i>n</i>, and even <i>n</i>, <i>l</i> and <i>m<sub>l</sub></i>.",
+     "That is not what it is about.",
+     "Negative ions do."
+    ]
+   }
+  },
+  {
+   "id": "cph-atoms-lasers-2",
+   "unit": "atomic-nuclear",
+   "topic": "atoms-lasers",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much energy does one molecule of the dye for the nuclei turn into heat for each photon, in eV?",
+   "stimulus": "atoms-lasers-s1",
+   "why": {
+    "correct": "$\\frac{1240}{360} - \\frac{1240}{460} = 3.44 - 2.70 = 0.75$ eV."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1240,
+        360
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        1240,
+        460
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "eV",
+    "tol": 0.03,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1240,
+        {
+         "fn": "sub",
+         "args": [
+          460,
+          360
+         ]
+        }
+       ]
+      },
+      "why": "Find both photon energies first. Wavelengths cannot be subtracted to give an energy."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-atoms-lasers-3",
+   "unit": "atomic-nuclear",
+   "topic": "atoms-lasers",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "The microscope shines 490 nm light on the slide. Which light comes back from the dyes?",
+   "stimulus": "atoms-lasers-s1",
+   "options": [
+    "Mostly 460 nm light from the nuclei",
+    "Light of 460, 520 and 610 nm in equal parts",
+    "Light of 490 nm from each of the dyes",
+    "Mostly 520 nm light from the fibers"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "First ask what is absorbed, and then what is given off.",
+    "options": [
+     "A 490 nm photon has less energy than a 460 nm photon. It cannot make one.",
+     "The dyes do not absorb 490 nm equally.",
+     "Dyes give off a longer wavelength than the one they take in.",
+     "Right: 490 nm is the light that dye absorbs best."
+    ]
+   }
+  },
+  {
+   "id": "cph-atoms-lasers-4",
+   "unit": "atomic-nuclear",
+   "topic": "atoms-lasers",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What filter should stand between the slide and the camera when 490 nm light is used?",
+   "stimulus": "atoms-lasers-s1",
+   "options": [
+    "One that lets through just wavelengths below about 505 nm",
+    "One that lets through just wavelengths above about 505 nm",
+    "One that lets through 480 to 500 nm",
+    "No filter, since the dye glows brighter than the lamp light"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Lamp and glow have different colors. This is why the method shows single molecules on a dark ground.",
+    "options": [
+     "It would pass the lamp light and block the glow.",
+     "Right: it stops the stray 490 nm light and passes the 520 nm glow.",
+     "That is the light of the lamp.",
+     "The glow is far weaker than the light that makes it."
+    ]
+   }
+  },
+  {
+   "id": "cph-atoms-lasers-5",
+   "unit": "atomic-nuclear",
+   "topic": "atoms-lasers",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The dye for the mitochondria gives off 0.70 photons for each photon it absorbs. What fraction of the absorbed energy comes back as light?",
+   "stimulus": "atoms-lasers-s1",
+   "why": {
+    "correct": "Each emitted photon has $\\frac{580}{610} = 0.951$ of the energy of an absorbed one. $0.70(0.951) = 0.67$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.7,
+        580
+       ]
+      },
+      610
+     ]
+    },
+    "prob": false,
+    "tol": 0.015,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.7,
+          610
+         ]
+        },
+        580
+       ]
+      },
+      "why": "Energy goes with 1/λ, so the emitted photon has <i>less</i> energy."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-atoms-lasers-6",
+   "unit": "atomic-nuclear",
+   "topic": "atoms-lasers",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the energy of one photon, in eV?",
+   "stimulus": "atoms-lasers-s2",
+   "why": {
+    "correct": "$E = \\frac{1240}{193} = 6.42$ eV. This is more than the energy of a carbon–carbon bond, about 3.6 eV. The light breaks molecules apart and hardly heats the tissue beside them."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1240,
+      193
+     ]
+    },
+    "prob": false,
+    "unit": "eV",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        193,
+        1240
+       ]
+      },
+      "why": "Divide <i>hc</i> by the wavelength."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-atoms-lasers-7",
+   "unit": "atomic-nuclear",
+   "topic": "atoms-lasers",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many photons are in one pulse, in units of 10<sup>14</sup>?",
+   "stimulus": "atoms-lasers-s2",
+   "why": {
+    "correct": "One photon has $6.42(1.60 \\times 10^{-19}) = 1.03 \\times 10^{-18}$ J. $\\frac{9.0 \\times 10^{-4}\\ \\text{J}}{1.03 \\times 10^{-18}\\ \\text{J}} = 8.7 \\times 10^{14}$ photons."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        0.0009,
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            1240,
+            193
+           ]
+          },
+          1.602e-19
+         ]
+        }
+       ]
+      },
+      100000000000000.0
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          0.0009,
+          {
+           "fn": "div",
+           "args": [
+            1240,
+            193
+           ]
+          }
+         ]
+        },
+        100000000000000.0
+       ]
+      },
+      "why": "Change electron volts to joules first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-atoms-lasers-8",
+   "unit": "atomic-nuclear",
+   "topic": "atoms-lasers",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the power during a pulse, in kW?",
+   "stimulus": "atoms-lasers-s2",
+   "why": {
+    "correct": "$P = \\frac{9.0 \\times 10^{-4}\\ \\text{J}}{15 \\times 10^{-9}\\ \\text{s}} = 6.0 \\times 10^{4}$ W, or 60 kW, for a few billionths of a second."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        0.0009,
+        1.5e-08
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "kW",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.0009,
+          500
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "That is the average power over a whole second, 0.45 W."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-atoms-lasers-9",
+   "unit": "atomic-nuclear",
+   "topic": "atoms-lasers",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The surgeon has to remove 45 μm of the cornea at one spot. How many pulses must hit that spot?",
+   "stimulus": "atoms-lasers-s2",
+   "why": {
+    "correct": "$\\frac{45\\ \\text{μm}}{0.25\\ \\text{μm}} = 180$ pulses."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      45,
+      0.25
+     ]
+    },
+    "prob": false,
+    "unit": "pulses",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        45,
+        0.25
+       ]
+      },
+      "why": "Divide the total depth by the depth of one pulse."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-atoms-lasers-10",
+   "unit": "atomic-nuclear",
+   "topic": "atoms-lasers",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many electrons fit into the shell with <i>n</i> = 4?",
+   "why": {
+    "correct": "A shell holds $2n^2 = 2(4^2) = 32$ electrons."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "pow",
+       "args": [
+        4,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 16,
+      "why": "Each set of <i>n</i>, <i>l</i> and <i>m<sub>l</sub></i> has room for two electrons, one for each spin."
+     },
+     {
+      "value": 8,
+      "why": "Square <i>n</i>, and then multiply by 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-atoms-lasers-11",
+   "unit": "atomic-nuclear",
+   "topic": "atoms-lasers",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A red laser pointer runs on 60 mW and sends out 4.0 mW of light at 650 nm. Write the setup for the number of photons it sends out each second. Use 1240 eV·nm and 1.60 × 10<sup>−19</sup> J for 1 eV. Then give the number.",
+   "why": {
+    "correct": "One photon: $\\frac{1240}{650} = 1.91\\ \\text{eV} = 3.05 \\times 10^{-19}$ J. $\\frac{4.0 \\times 10^{-3}\\ \\text{J/s}}{3.05 \\times 10^{-19}\\ \\text{J}} = 1.3 \\times 10^{16}$ photons each second. The 60 mW is not needed: most of it becomes heat."
+   },
+   "setup": {
+    "answer": "4.0*10^-3 / (1240 / 650 * 1.60*10^-19)",
+    "mistakes": [
+     {
+      "expr": "60*10^-3 / (1240 / 650 * 1.60*10^-19)",
+      "why": "Just the 4.0 mW leave as light."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         4.0,
+         {
+          "fn": "pow",
+          "args": [
+           10,
+           -3
+          ]
+         }
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           {
+            "fn": "div",
+            "args": [
+             1240,
+             650
+            ]
+           },
+           1.6
+          ]
+         },
+         {
+          "fn": "pow",
+          "args": [
+           10,
+           -19
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "",
+     "rel": 0.03
+    }
+   }
+  },
+  {
+   "id": "cph-atoms-lasers-12",
+   "unit": "atomic-nuclear",
+   "topic": "atoms-lasers",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why can the third electron of lithium not join the other two in <i>n</i> = 1?",
+   "options": [
+    "The two states with <i>n</i> = 1 are both taken",
+    "The two electrons there push it away with their charge",
+    "The nucleus can hold just two electrons near it by its charge",
+    "Three electrons would be heavier than the shell can carry"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "So it sits in <i>n</i> = 2, far out and loosely held. That is why lithium gives it up so easily.",
+    "options": [
+     "Right: <i>l</i> = 0, <i>m<sub>l</sub></i> = 0 and two values of spin make two states.",
+     "They do repel it, but it would still have less energy in <i>n</i> = 1, if there were room.",
+     "The charge of the nucleus, +3<i>e</i>, pulls on all three.",
+     "Mass plays no role here."
+    ]
+   }
+  },
+  {
+   "id": "cph-atoms-lasers-13",
+   "unit": "atomic-nuclear",
+   "topic": "atoms-lasers",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Close to the nucleus of an atom with <i>Z</i> protons, a jump from <i>n</i> = 2 to <i>n</i> = 1 gives a photon of about (10.2 eV)(<i>Z</i> − 1)². The other inner electron hides one proton. What energy, in keV, does this give for calcium, <i>Z</i> = 20?",
+   "why": {
+    "correct": "$E = (10.2\\ \\text{eV})(19^2) = 3680$ eV, or 3.7 keV. The measured line of calcium lies at 3.69 keV."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        10.2,
+        {
+         "fn": "pow",
+         "args": [
+          19,
+          2
+         ]
+        }
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "keV",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          10.2,
+          {
+           "fn": "pow",
+           "args": [
+            20,
+            2
+           ]
+          }
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "One proton is hidden by the other electron in <i>n</i> = 1. Use 19."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          10.2,
+          19
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "The energy goes with the square of (<i>Z</i> − 1), not with (<i>Z</i> − 1) itself."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-atoms-lasers-14",
+   "unit": "atomic-nuclear",
+   "topic": "atoms-lasers",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Light passes through a gas in which most atoms are in the lower of two levels. Its photons fit the step exactly. What happens to the beam?",
+   "options": [
+    "It gets stronger, since each photon makes a twin",
+    "It gets weaker, since absorption wins",
+    "It stays the same, since both effects cancel",
+    "It gets stronger at first and then weaker"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A laser works just if more atoms are in the upper level.",
+    "options": [
+     "That needs an excited atom. Here most are in the lower level.",
+     "Right: more atoms are ready to absorb than to emit.",
+     "They would cancel with equal numbers in the two levels.",
+     "Without a population inversion there is no gain at any point."
+    ]
+   }
+  },
+  {
+   "id": "cph-atoms-lasers-15",
+   "unit": "atomic-nuclear",
+   "topic": "atoms-lasers",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A laser jump goes from a level at 20.66 eV down to one at 18.70 eV in neon. What wavelength does the laser give, in nm? Use <i>hc</i> = 1240 eV·nm.",
+   "why": {
+    "correct": "$\\Delta E = 20.66 - 18.70 = 1.96$ eV. $\\lambda = \\frac{1240}{1.96} = 633$ nm, the red of many classroom lasers."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1240,
+      {
+       "fn": "sub",
+       "args": [
+        20.66,
+        18.7
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "nm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1240,
+        20.66
+       ]
+      },
+      "why": "The photon carries the difference of the two levels, not the energy of the upper one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-atoms-lasers-16",
+   "unit": "atomic-nuclear",
+   "topic": "atoms-lasers",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An astronomer finds a cloud of gas that glows by fluorescence. Hot stars nearby send out ultraviolet light. Which light can the cloud not make in this way?",
+   "options": [
+    "Red light, since red lies far from the ultraviolet",
+    "Light of sharp wavelengths, since the stars send out a wide range",
+    "Infrared light, since it carries little energy per photon",
+    "Light with a shorter wavelength than the light it absorbs"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Energy in sets the limit for energy out.",
+    "options": [
+     "The atoms can come down in several steps, and small steps give red light.",
+     "The levels of the atoms decide, and they are sharp.",
+     "Small steps between high levels give infrared photons.",
+     "Right: a photon with more energy than the absorbed one is not possible in one step."
+    ]
+   }
+  },
+  {
+   "id": "cph-atoms-lasers-17",
+   "unit": "atomic-nuclear",
+   "topic": "atoms-lasers",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these are true of the light from a laser and not of light from an ordinary bulb? Select all that apply.",
+   "options": [
+    "Its waves march in step with each other",
+    "It has nearly one wavelength",
+    "Its photons travel faster",
+    "Each of its photons has more energy than a photon of a bulb"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "The photons are twins: same wavelength, same direction, same phase.",
+    "options": [
+     "Right: stimulated emission copies the phase.",
+     "Right: all photons come from the same jump.",
+     "Light has the same speed in both cases.",
+     "A red laser photon has the same energy as any red photon of that wavelength."
+    ]
+   }
+  }
+ ]
+}

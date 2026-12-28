@@ -1,0 +1,67 @@
+{
+ "topic": "atoms-lasers",
+ "hook": "A highlighter mark glows under black light. A supermarket scanner reads a code with a thin red beam. An eye surgeon shaves a cornea to a quarter of a thousandth of a millimeter. All three rest on one fact: electrons in atoms and molecules jump between levels.",
+ "prereq": [
+  {
+   "q": "What happens when an electron drops from a higher to a lower level?",
+   "options": [
+    "A photon carries the difference away",
+    "The atom loses its charge",
+    "The electron leaves the atom"
+   ],
+   "correct": 0,
+   "why": "Fluorescence and lasers are two ways to use this.",
+   "review": "hydrogen-energy-levels"
+  },
+  {
+   "q": "Two waves of equal wavelength meet crest on crest. What do you get?",
+   "options": [
+    "A wave with twice the height",
+    "No wave",
+    "A wave with twice the frequency"
+   ],
+   "correct": 0,
+   "why": "Laser light is strong because its waves add up in this way.",
+   "review": "superposition-standing-waves"
+  }
+ ],
+ "figure": {
+  "figure": "atoms-lasers-fluorescence",
+  "caption": "A dye takes in blue light and gives back green."
+ },
+ "chain": [
+  {
+   "cause": "A dye molecule absorbs a photon of high energy",
+   "effect": "it loses a part as heat and gives off a photon of longer wavelength"
+  },
+  {
+   "cause": "Energy is pumped into atoms with a long-lived upper level",
+   "effect": "more atoms gather in the upper level than in the lower one"
+  },
+  {
+   "cause": "One photon passes these atoms",
+   "effect": "it makes twin after twin: a beam of matching light"
+  }
+ ],
+ "ideas": [
+  "<b>Four quantum numbers</b> name each state. The Pauli exclusion principle lets one electron into each.",
+  "<b>Shells:</b> <i>n</i> has room for 2<i>n</i>² electrons: 2, 8, 18, 32.",
+  "<b>Fluorescence:</b> the light that leaves has less energy per photon and a longer wavelength.",
+  "<b>Laser:</b> population inversion plus stimulated emission between two mirrors."
+ ],
+ "misconception": {
+  "wrong": "Laser light is dangerous because its photons are stronger than other photons.",
+  "right": "A red laser photon has the same energy as a red photon from a bulb. The danger is that the beam stays narrow, and the eye focuses all of it on one tiny spot."
+ },
+ "check": [
+  "cph-atoms-lasers-1",
+  "cph-atoms-lasers-2",
+  "cph-atoms-lasers-3",
+  "cph-atoms-lasers-4",
+  "cph-atoms-lasers-10",
+  "cph-atoms-lasers-12",
+  "cph-atoms-lasers-14",
+  "cph-atoms-lasers-17"
+ ],
+ "summary": "Electrons fill the states of an atom one by one, because no two can share all four quantum numbers. That makes the shells, and with them the periodic table. In fluorescence a molecule returns light with a longer wavelength. In a laser, photons make excited atoms give off exact copies, and the result is a narrow beam of one color with its waves in step."
+}
