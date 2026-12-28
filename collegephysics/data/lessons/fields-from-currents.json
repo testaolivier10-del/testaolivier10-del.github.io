@@ -1,0 +1,71 @@
+{
+ "topic": "fields-from-currents",
+ "hook": "In 1820 Hans Christian Ørsted noticed that a compass needle turned whenever he switched on a current nearby. That small twitch joined two sciences. It also gave us a magnet with a switch, strong enough today to line up the atoms in your body for a scan.",
+ "prereq": [
+  {
+   "q": "Which way does the field point outside a bar magnet?",
+   "options": [
+    "From its north pole to its south pole",
+    "From its south pole to its north pole",
+    "Straight away from both poles"
+   ],
+   "correct": 0,
+   "why": "A coil with a current has the same pattern.",
+   "review": "magnetic-fields"
+  },
+  {
+   "q": "A wire of 0.50 m carries 4.0 A across a field of 0.10 T. What force acts on it?",
+   "options": [
+    "0.20 N",
+    "0.80 N",
+    "0.050 N"
+   ],
+   "correct": 0,
+   "why": "<i>F</i> = <i>BIL</i>. Soon the field will come from a second wire.",
+   "review": "force-on-wire"
+  }
+ ],
+ "figure": {
+  "figure": "fields-from-currents-lines",
+  "caption": "Left: grip the wire. Right: the same circles, bent into a coil."
+ },
+ "chain": [
+  {
+   "cause": "A current flows in a straight wire",
+   "effect": "the field goes around the wire in circles and falls as 1/<i>r</i>"
+  },
+  {
+   "cause": "The wire is bent into a loop",
+   "effect": "the fields of all its parts add up in the middle"
+  },
+  {
+   "cause": "Many loops sit side by side",
+   "effect": "the field inside is strong and nearly uniform"
+  },
+  {
+   "cause": "A second wire lies in the field of the first",
+   "effect": "it is pushed: like currents attract, opposite currents repel"
+  }
+ ],
+ "ideas": [
+  "Long straight wire: $B = \\frac{\\mu_0 I}{2\\pi r}$. Grip rule: thumb along <i>I</i>, fingers curl along <i>B</i>.",
+  "Center of a flat coil: $B = \\frac{\\mu_0 NI}{2R}$. Inside a long solenoid: $B = \\mu_0 nI$, with <i>n</i> the turns <i>per meter</i>.",
+  "Two parallel wires: $\\frac{F}{L} = \\frac{\\mu_0 I_1I_2}{2\\pi d}$. Currents the same way attract.",
+  "Fields of several wires add as vectors."
+ ],
+ "misconception": {
+  "wrong": "The field of a wire points away from the wire, like the electric field of a charged wire.",
+  "right": "It goes <i>around</i> the wire in circles."
+ },
+ "check": [
+  "cph-fields-from-currents-1",
+  "cph-fields-from-currents-2",
+  "cph-fields-from-currents-3",
+  "cph-fields-from-currents-4",
+  "cph-fields-from-currents-5",
+  "cph-fields-from-currents-12",
+  "cph-fields-from-currents-13",
+  "cph-fields-from-currents-16"
+ ],
+ "summary": "Every current makes a magnetic field. Around a long straight wire the lines are circles, and the field falls as 1/r. A coil adds up the fields of its turns: strong and uniform inside a solenoid, with a north pole at one end and a south pole at the other. Because a current makes a field, and a field pushes a current, two parallel wires attract or repel."
+}

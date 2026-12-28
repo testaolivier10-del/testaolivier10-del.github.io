@@ -1,0 +1,51 @@
+<p>So far the magnetic field was just there, made by some magnet. Now we make it ourselves. All you need is a current.</p>
+
+<h2>A long straight wire</h2>
+<p>Put compasses around a wire and switch on a current. The needles line up in a circle. The field lines are closed circles with the wire at the center. The <b>field of a long straight wire</b> is</p>
+<p>$$B = \frac{\mu_0 I}{2\pi r}$$</p>
+<p>Here <i>r</i> is the distance from the wire, and $\mu_0 = 4\pi \times 10^{-7}\ \text{T·m/A}$ is the <b>permeability of free space</b>. Note the 1/<i>r</i>. At twice the distance the field is half as strong, not a quarter.</p>
+<p>For the direction, use the <b>grip rule</b>. Grip the wire with your right hand, thumb along the current. Your fingers curl the way the field goes around.</p>
+<figure id="fig-lines" data-fig="fields-from-currents-lines"><figcaption>Right: field lines computed for seven turns. Inside they are nearly straight and evenly spaced.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: under a power line.</b> A power line 12 m above the ground carries 800 A. How large is its field at the ground, compared with the Earth's 50 μT?</p>
+<p><b>1. Equation.</b> $B = \frac{\mu_0 I}{2\pi r} = \frac{(4\pi \times 10^{-7}\ \text{T·m/A})(800\ \text{A})}{2\pi(12\ \text{m})}$.</p>
+<p><b>2. Shortcut.</b> $\frac{\mu_0}{2\pi} = 2 \times 10^{-7}\ \text{T·m/A}$, so $B = \frac{(2 \times 10^{-7})(800)}{12} = 1.3 \times 10^{-5}\ \text{T}$.</p>
+<p><b>3. Compare.</b> 13 μT, about a quarter of the Earth's field. A second wire that carries the current back nearby cancels most of it.</p>
+</div>
+
+<h2>Loops and coils</h2>
+<p>Bend the wire into a ring. In the middle, every piece of the ring gives a field in the same direction. At the center of a flat coil of <i>N</i> turns with radius <i>R</i>,</p>
+<p>$$B = \frac{\mu_0 NI}{2R}$$</p>
+<p>Now stack many turns into a long coil, a <b>solenoid</b>. Between the turns the fields cancel, and inside they add. In the middle of a long solenoid the field is uniform:</p>
+<p>$$B = \mu_0 nI$$</p>
+<p>Here <i>n</i> is the number of turns <i>per meter</i>, $\frac{N}{L}$. The width of the coil does not matter. Outside, the field looks like that of a bar magnet. To find the north end, curl your right fingers with the current. The thumb points out of the north end.</p>
+<p>Slide an iron core in, and its domains line up. The field can become hundreds of times as strong. This is an <b>electromagnet</b>. Switch off the current, and it lets go. Cranes in scrap yards, doorbells and the valves of a dialysis machine work this way.</p>
+<table class="compare">
+<thead><tr><th>Shape</th><th>Field</th><th>Where</th></tr></thead>
+<tbody>
+<tr><td>Long straight wire</td><td>μ<sub>0</sub><i>I</i>/(2π<i>r</i>)</td><td>at distance <i>r</i></td></tr>
+<tr><td>Flat coil</td><td>μ<sub>0</sub><i>NI</i>/(2<i>R</i>)</td><td>at the center</td></tr>
+<tr><td>Long solenoid</td><td>μ<sub>0</sub><i>nI</i></td><td>anywhere well inside</td></tr>
+</tbody>
+</table>
+
+<h2>Two parallel wires</h2>
+<p>Wire 1 makes a field. Wire 2 carries a current in that field, so it is pushed. Put the field of wire 1 into $F = BIL$:</p>
+<p>$$\frac{F}{L} = \frac{\mu_0 I_1I_2}{2\pi d}$$</p>
+<p>This is the <b>force between parallel currents</b> on each meter of wire. Currents that run the <i>same</i> way attract. Currents that run <i>opposite</i> ways repel. The two wires push on each other equally, as Newton's third law says.</p>
+<div class="worked">
+<p><b>Worked problem: a short circuit in a cable.</b> The two wires of a cable are 8.0 mm apart. In a short circuit 2.5 kA flows out in one and back in the other. What force acts on each meter, and which way?</p>
+<p><b>1. Put in the numbers.</b> $\frac{F}{L} = \frac{(2 \times 10^{-7}\ \text{T·m/A})(2500\ \text{A})^2}{8.0 \times 10^{-3}\ \text{m}} = 160\ \text{N/m}$.</p>
+<p><b>2. Direction.</b> The currents run opposite ways, so the wires push apart. That is 36 pounds on every meter, enough to tear a cable off its clips.</p>
+</div>
+
+<h2>Fields add as vectors</h2>
+<p>With two or more wires, find the field of each at the point, with its direction from the grip rule. Then add the vectors. Halfway between two equal currents that run the same way, the fields cancel. If one current is reversed, they add.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Writing 1/<i>r</i><sup>2</sup> for a long wire.</b></li>
+<li><b>Using the total number of turns for <i>n</i>.</b> Divide by the length.</li>
+<li><b>Mixing up the two hand rules.</b> The grip rule tells you which field a current <i>makes</i>. The open hand tells you the <i>force</i> in a field that is already there.</li>
+<li><b>Carrying over the rule for charges.</b> Like currents attract.</li>
+</ul>
