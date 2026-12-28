@@ -1,0 +1,756 @@
+{
+ "stimuli": {
+  "concentration-units-s1": {
+   "kind": "quantitative",
+   "title": "Brine for winter roads",
+   "text": "Road crews spray salt water on roads before snow. The usual brine is 23.3% NaCl (58.44 g/mol) by mass, with a density of 1.18 g/mL.",
+   "source": "The mixture of NaCl and water with the lowest freezing point; rounded handbook values",
+   "table": {
+    "caption": "Road brine",
+    "cols": [
+     "Property",
+     "Value"
+    ],
+    "rows": [
+     [
+      "NaCl, percent by mass",
+      "23.3%"
+     ],
+     [
+      "Density",
+      "1.18 g/mL"
+     ],
+     [
+      "Molar mass of NaCl",
+      "58.44 g/mol"
+     ]
+    ]
+   }
+  },
+  "concentration-units-s2": {
+   "kind": "quantitative",
+   "title": "Arsenic in four wells",
+   "text": "In the United States, drinking water may hold at most 10 ppb of arsenic (74.92 g/mol). Four laboratories report their results in four different ways. Treat 1.00 L of water as 1.00 kg.",
+   "invented": true,
+   "table": {
+    "caption": "Arsenic in four wells (invented data for practice)",
+    "cols": [
+     "Well",
+     "Report"
+    ],
+    "rows": [
+     [
+      "1",
+      "0.018 mg/L"
+     ],
+     [
+      "2",
+      "7.2 µg/L"
+     ],
+     [
+      "3",
+      "1.5 × 10<sup>−7</sup> M"
+     ],
+     [
+      "4",
+      "25 µg in a 4.0 L sample"
+     ]
+    ]
+   }
+  },
+  "concentration-units-s3": {
+   "kind": "quantitative",
+   "title": "The same solution, warmed",
+   "text": "A sealed flask holds a solution of 1.200 mol of KBr (119.0 g/mol) in 1.000 kg of water. Its volume is measured at two temperatures. Nothing leaves the flask.",
+   "invented": true,
+   "table": {
+    "caption": "One solution at two temperatures (invented data for practice)",
+    "cols": [
+     "Temperature",
+     "Volume"
+    ],
+    "rows": [
+     [
+      "20 °C",
+      "1.043 L"
+     ],
+     [
+      "80 °C",
+      "1.074 L"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-concentration-units-1",
+   "unit": "solutions-colligative",
+   "topic": "concentration-units",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the molality of a solution?",
+   "options": [
+    "Grams of solute per kilogram of solvent",
+    "Moles of solute per liter of solution",
+    "Moles of solute per kilogram of solvent",
+    "Moles of solute per kilogram of solution"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Molality has a mass of solvent on the bottom, so nothing in it depends on volume.",
+    "options": [
+     "The top is in moles.",
+     "That is molarity.",
+     "Right: the solvent alone, by mass.",
+     "The mass of the solute is not counted in the bottom."
+    ]
+   }
+  },
+  {
+   "id": "gch-concentration-units-2",
+   "unit": "solutions-colligative",
+   "topic": "concentration-units",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is its molality, in mol/kg?",
+   "stimulus": "concentration-units-s1",
+   "why": {
+    "correct": "Take 1000 g of brine: 233 g of NaCl and 767 g of water. $\\frac{233 \\text{ g}}{58.44 \\text{ g/mol}} = 3.99 \\text{ mol}$, and $\\frac{3.99 \\text{ mol}}{0.767 \\text{ kg}} = 5.20 \\text{ mol/kg}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "moles",
+       "args": [
+        233,
+        "NaCl"
+       ]
+      },
+      0.767
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "tol": 0.06,
+    "units": [
+     "mol/kg"
+    ],
+    "mistakes": [
+     {
+      "value": 3.99,
+      "why": "Divide by the mass of the water, 0.767 kg, not by the whole kilogram of brine."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-concentration-units-3",
+   "unit": "solutions-colligative",
+   "topic": "concentration-units",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is its molarity?",
+   "stimulus": "concentration-units-s1",
+   "why": {
+    "correct": "1000 g of brine takes up $\\frac{1000 \\text{ g}}{1.18 \\text{ g/mL}} = 847 \\text{ mL}$. $\\frac{3.99 \\text{ mol}}{0.847 \\text{ L}} = 4.71 \\text{ M}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "moles",
+       "args": [
+        233,
+        "NaCl"
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        1,
+        1.18
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "tol": 0.06,
+    "units": [
+     "mol/L"
+    ],
+    "mistakes": [
+     {
+      "value": 3.99,
+      "why": "A kilogram of brine is not a liter. Use the density."
+     },
+     {
+      "value": 3.38,
+      "why": "Volume is mass divided by density."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-concentration-units-4",
+   "unit": "solutions-colligative",
+   "topic": "concentration-units",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the mole fraction of NaCl in the brine? Count NaCl as one solute.",
+   "stimulus": "concentration-units-s1",
+   "why": {
+    "correct": "Water: $\\frac{767 \\text{ g}}{18.02 \\text{ g/mol}} = 42.6 \\text{ mol}$. $\\frac{3.99}{3.99 + 42.6} = 0.0856$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "moles",
+       "args": [
+        233,
+        "NaCl"
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "moles",
+         "args": [
+          233,
+          "NaCl"
+         ]
+        },
+        {
+         "fn": "moles",
+         "args": [
+          767,
+          "H2O"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "value": 0.233,
+      "why": "That is the mass fraction. Change both masses to moles."
+     },
+     {
+      "value": 0.0937,
+      "why": "Divide by the total moles, not by the moles of water."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-concentration-units-5",
+   "unit": "solutions-colligative",
+   "topic": "concentration-units",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A crew needs 2000 L of brine. How many kilograms of NaCl do they need?",
+   "stimulus": "concentration-units-s1",
+   "why": {
+    "correct": "$2000 \\text{ L} \\times 1.18 \\text{ kg/L} = 2360 \\text{ kg}$ of brine. $2360 \\text{ kg} \\times 0.233 = 550 \\text{ kg}$ of NaCl."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2000,
+      1.18,
+      0.233
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "tol": 8,
+    "mistakes": [
+     {
+      "value": 466,
+      "why": "A liter of brine has a mass of 1.18 kg, not 1 kg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-concentration-units-6",
+   "unit": "solutions-colligative",
+   "topic": "concentration-units",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the arsenic level in well 3, in ppb?",
+   "stimulus": "concentration-units-s2",
+   "why": {
+    "correct": "$1.5 \\times 10^{-7} \\text{ mol/L} \\times 74.92 \\text{ g/mol} = 1.12 \\times 10^{-5} \\text{ g/L}$. That is 11.2 µg/L, or 11 ppb."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1.5e-07,
+      74.92,
+      1000000.0
+     ]
+    },
+    "prob": false,
+    "unit": "ppb",
+    "units": [
+     "µg/L",
+     "ug/L",
+     "µg/kg"
+    ],
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 0.15,
+      "why": "That is in micromoles per liter. Change moles to grams."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-concentration-units-7",
+   "unit": "solutions-colligative",
+   "topic": "concentration-units",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which wells are over the limit?",
+   "stimulus": "concentration-units-s2",
+   "options": [
+    "Well 1 alone",
+    "Wells 1 and 3",
+    "Wells 1, 3 and 4",
+    "Wells 2 and 4"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Put all four in µg/L: 18, 7.2, 11 and 6.3.",
+    "options": [
+     "Well 3 has 11 ppb, which is also over.",
+     "Right: 18 ppb and 11 ppb.",
+     "Well 4 has 25 µg in 4.0 L, which is 6.3 ppb.",
+     "These are 7.2 ppb and 6.3 ppb, both under the limit."
+    ]
+   }
+  },
+  {
+   "id": "gch-concentration-units-8",
+   "unit": "solutions-colligative",
+   "topic": "concentration-units",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A town plans to mix water from well 1 (18 ppb) with water from well 2 (7.2 ppb). What percent of the mixture can come from well 1 if the mixture is to be exactly 10 ppb?",
+   "stimulus": "concentration-units-s2",
+   "why": {
+    "correct": "Let the fraction from well 1 be <i>f</i>: 18@f + 7.2(1 − <i>f</i>) = 10. So $f = \\frac{10 - 7.2}{18 - 7.2} = 0.26$, or 26%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          10,
+          7.2
+         ]
+        },
+        {
+         "fn": "sub",
+         "args": [
+          18,
+          7.2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 74,
+      "why": "That is the share from well 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-concentration-units-9",
+   "unit": "solutions-colligative",
+   "topic": "concentration-units",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the molarity at 80 °C?",
+   "stimulus": "concentration-units-s3",
+   "why": {
+    "correct": "$\\frac{1.200 \\text{ mol}}{1.074 \\text{ L}} = 1.117 \\text{ M}$. At 20 °C it was 1.151 M."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1.2,
+      1.074
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "tol": 0.005,
+    "units": [
+     "mol/L"
+    ],
+    "mistakes": [
+     {
+      "value": 1.2,
+      "why": "That is the molality. Molarity uses the volume of the solution."
+     },
+     {
+      "value": 1.151,
+      "why": "That is the value at 20 °C."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-concentration-units-10",
+   "unit": "solutions-colligative",
+   "topic": "concentration-units",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What happens to the molality when the flask warms from 20 °C to 80 °C?",
+   "stimulus": "concentration-units-s3",
+   "options": [
+    "It falls, since the solution takes up more room",
+    "It rises, since hot water dissolves more KBr",
+    "It does not change, since no mass is gained or lost",
+    "It falls by the same percent as the molarity"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Mass does not depend on temperature. Volume does. That is why the next topics use molality.",
+    "options": [
+     "Volume is not part of molality.",
+     "All the KBr is dissolved already.",
+     "Right: 1.200 mol/kg at both temperatures.",
+     "The molarity falls by 3%. The molality stays put."
+    ]
+   }
+  },
+  {
+   "id": "gch-concentration-units-11",
+   "unit": "solutions-colligative",
+   "topic": "concentration-units",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the density of the solution at 20 °C, in g/mL?",
+   "stimulus": "concentration-units-s3",
+   "why": {
+    "correct": "Mass: $1000 \\text{ g} + 1.200 \\text{ mol} \\times 119.0 \\text{ g/mol} = 1143 \\text{ g}$. Density: $\\frac{1143 \\text{ g}}{1043 \\text{ mL}} = 1.096 \\text{ g/mL}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        1000,
+        {
+         "fn": "mul",
+         "args": [
+          1.2,
+          119
+         ]
+        }
+       ]
+      },
+      1043
+     ]
+    },
+    "prob": false,
+    "unit": "g/mL",
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.959,
+      "why": "Add the mass of the KBr to the mass of the water."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-concentration-units-12",
+   "unit": "solutions-colligative",
+   "topic": "concentration-units",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "You dissolve 35.0 g of sucrose (342.3 g/mol) in 250.0 g of water. Write the setup for the molality. Then give the number.",
+   "why": {
+    "correct": "$\\frac{35.0 \\text{ g}}{342.3 \\text{ g/mol}} = 0.102 \\text{ mol}$, and $\\frac{0.102 \\text{ mol}}{0.2500 \\text{ kg}} = 0.409 \\text{ mol/kg}$."
+   },
+   "setup": {
+    "answer": "35.0 / 342.3 / 0.2500",
+    "mistakes": [
+     {
+      "expr": "35.0 / 342.3 / 0.2850",
+      "why": "The bottom is the solvent alone. Leave out the sugar."
+     },
+     {
+      "expr": "35.0 / 342.3 / 250.0",
+      "why": "The solvent has to be in kilograms."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "moles",
+        "args": [
+         35,
+         "C12H22O11"
+        ]
+       },
+       0.25
+      ]
+     },
+     "prob": false,
+     "rel": 0.02
+    },
+    "tol": 0.00205
+   }
+  },
+  {
+   "id": "gch-concentration-units-13",
+   "unit": "solutions-colligative",
+   "topic": "concentration-units",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many grams of urea, CO(NH<sub>2</sub>)<sub>2</sub> (60.06 g/mol), do you add to 400.0 g of water to make a 1.50 m solution?",
+   "why": {
+    "correct": "$1.50 \\text{ mol/kg} \\times 0.4000 \\text{ kg} = 0.600 \\text{ mol}$, and $0.600 \\text{ mol} \\times 60.06 \\text{ g/mol} = 36.0 \\text{ g}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1.5,
+      0.4,
+      60.056
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 90.1,
+      "why": "That is for a whole kilogram of water."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-concentration-units-14",
+   "unit": "solutions-colligative",
+   "topic": "concentration-units",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A bottle is labeled 3.00 M Mg(NO<sub>3</sub>)<sub>2</sub> (148.3 g/mol), with a density of 1.31 g/mL. What is its molality, in mol/kg?",
+   "why": {
+    "correct": "One liter has a mass of 1310 g and holds $3.00 \\text{ mol} \\times 148.3 \\text{ g/mol} = 445 \\text{ g}$ of salt. Water: $1310 \\text{ g} - 445 \\text{ g} = 865 \\text{ g}$. $\\frac{3.00 \\text{ mol}}{0.865 \\text{ kg}} = 3.47 \\text{ mol/kg}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      3,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          1310,
+          {
+           "fn": "mul",
+           "args": [
+            3,
+            148.313
+           ]
+          }
+         ]
+        },
+        1000
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "tol": 0.04,
+    "units": [
+     "mol/kg"
+    ],
+    "mistakes": [
+     {
+      "value": 2.29,
+      "why": "Take the mass of the salt away from 1310 g to get the water."
+     },
+     {
+      "value": 3,
+      "why": "Molarity and molality are close only when a solution is dilute."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-concentration-units-15",
+   "unit": "solutions-colligative",
+   "topic": "concentration-units",
+   "type": "specific",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Toothpaste holds 0.15% fluoride by mass. Complete the statement.",
+   "why": {
+    "correct": "Percent to ppm: multiply by 10,000."
+   },
+   "specific": {
+    "frame": "0.15% is ___ g in 1000 g of toothpaste. That is ___ ppm.",
+    "slots": {
+     "a": {
+      "label": "Grams",
+      "options": [
+       "1.5",
+       "0.15",
+       "15"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the mass in 100 g.",
+       "2": "0.15% is 0.15 g for each 100 g, and 1000 g is ten times that."
+      }
+     },
+     "b": {
+      "label": "Parts per million",
+      "options": [
+       "1500",
+       "150",
+       "15,000"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "One percent is 10,000 ppm.",
+       "2": "That would be 1.5%."
+      }
+     }
+    },
+    "model": "0.15% is 1.5 g in 1000 g of toothpaste. That is 1500 ppm."
+   }
+  },
+  {
+   "id": "gch-concentration-units-16",
+   "unit": "solutions-colligative",
+   "topic": "concentration-units",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which units change when a sealed solution is warmed? Select all that apply.",
+   "options": [
+    "Percent by mass",
+    "Mole fraction",
+    "Molarity",
+    "Molality"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Look for a volume in the unit.",
+    "options": [
+     "Both masses stay the same.",
+     "It is a ratio of moles.",
+     "Right: the volume grows, so the molarity falls.",
+     "Masses and moles do not change."
+    ]
+   }
+  },
+  {
+   "id": "gch-concentration-units-17",
+   "unit": "solutions-colligative",
+   "topic": "concentration-units",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which mixtures have a molality of 0.500 m? Select all that apply.",
+   "options": [
+    "0.500 mol of glucose in enough water to make 1.00 L",
+    "0.500 mol of glucose in enough water to make 1.00 kg of solution",
+    "0.500 mol of glucose in 1.00 kg of water",
+    "0.100 mol of glucose in 200 g of water"
+   ],
+   "correct": [
+    2,
+    3
+   ],
+   "why": {
+    "correct": "Check what the bottom of the fraction is: solvent, in kilograms.",
+    "options": [
+     "That is 0.500 M. It holds less than 1.00 kg of water.",
+     "The water is only 910 g, so the molality is 0.549.",
+     "Right: this is the definition.",
+     "Right: 0.100/0.200 = 0.500."
+    ]
+   }
+  }
+ ]
+}
