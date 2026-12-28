@@ -1,0 +1,785 @@
+{
+ "stimuli": {
+  "polymers-biomolecules-s1": {
+   "kind": "quantitative",
+   "title": "Two bags from one gas",
+   "text": "Both plastics are made of ethene, CH<sub>2</sub>=CH<sub>2</sub> (28.05 g/mol), and nothing else.",
+   "source": "Typical published values",
+   "table": {
+    "caption": "Two kinds of polyethylene",
+    "cols": [
+     "",
+     "Density (g/cm³)",
+     "Melts near (°C)",
+     "Chains"
+    ],
+    "rows": [
+     [
+      "LDPE (soft bag)",
+      "0.92",
+      "110",
+      "Many branches"
+     ],
+     [
+      "HDPE (milk jug)",
+      "0.96",
+      "130",
+      "Hardly any branches"
+     ]
+    ]
+   }
+  },
+  "polymers-biomolecules-s2": {
+   "kind": "quantitative",
+   "title": "A bottle and its parts",
+   "text": "PET bottles are made from ethylene glycol, HOCH<sub>2</sub>CH<sub>2</sub>OH (62.07 g/mol), and terephthalic acid, HOOC–C<sub>6</sub>H<sub>4</sub>–COOH (166.13 g/mol).",
+   "source": "Calculated from atomic masses; the bottle mass is typical",
+   "table": {
+    "caption": "Data for a PET bottle",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Repeat unit of PET",
+      "C<sub>10</sub>H<sub>8</sub>O<sub>4</sub>"
+     ],
+     [
+      "Molar mass of the repeat unit",
+      "192.17 g/mol"
+     ],
+     [
+      "Mass of an empty bottle",
+      "24.0 g"
+     ]
+    ]
+   }
+  },
+  "polymers-biomolecules-s3": {
+   "kind": "quantitative",
+   "title": "Three amino acids",
+   "text": "They can be joined in a chain in any order.",
+   "invented": true,
+   "table": {
+    "caption": "Three amino acids (invented data for practice)",
+    "cols": [
+     "Amino acid",
+     "Molar mass (g/mol)",
+     "Side chain"
+    ],
+    "rows": [
+     [
+      "Glycine (Gly)",
+      "75.07",
+      "–H"
+     ],
+     [
+      "Serine (Ser)",
+      "105.09",
+      "–CH<sub>2</sub>OH"
+     ],
+     [
+      "Valine (Val)",
+      "117.15",
+      "–CH(CH<sub>3</sub>)<sub>2</sub>"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-polymers-biomolecules-1",
+   "unit": "organic-materials",
+   "topic": "polymers-biomolecules",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is HDPE denser and harder to melt?",
+   "stimulus": "polymers-biomolecules-s1",
+   "options": [
+    "Chains without branches have stronger C–C bonds",
+    "Chains without branches carry more hydrogen",
+    "Chains without branches pack closely",
+    "Chains without branches form hydrogen bonds"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It is the story of the C<sub>5</sub>H<sub>12</sub> isomers with much longer molecules.",
+    "options": [
+     "The bonds along the chain are the same in both.",
+     "Both have close to two H for each C.",
+     "Right: more contact means stronger dispersion forces between them.",
+     "There is no H on N, O or F in polyethylene."
+    ]
+   }
+  },
+  {
+   "id": "gch-polymers-biomolecules-2",
+   "unit": "organic-materials",
+   "topic": "polymers-biomolecules",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A chain of HDPE has a molar mass of 1.40 × 10<sup>5</sup> g/mol. How many ethene units are in it?",
+   "stimulus": "polymers-biomolecules-s1",
+   "why": {
+    "correct": "$\\frac{1.40 \\times 10^5}{28.05} = 4990$ units. The two ends of the chain hardly count."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      140000.0,
+      28.054
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        140000.0,
+        14.027
+       ]
+      },
+      "why": "That counts CH<sub>2</sub> groups. Each ethene gives two of them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-polymers-biomolecules-3",
+   "unit": "organic-materials",
+   "topic": "polymers-biomolecules",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Making polyethylene turns one pi bond (about 270 kJ/mol) into one more sigma bond (about 350 kJ/mol) for each ethene. How much heat, in kJ, is given off for 1.00 kg of ethene?",
+   "stimulus": "polymers-biomolecules-s1",
+   "why": {
+    "correct": "For each mole: $270 - 350 = -80\\ \\text{kJ}$. $\\frac{1000}{28.05} = 35.6\\ \\text{mol}$, so about 2850 kJ. Reactors have to be cooled."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1000,
+        28.054
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        350,
+        270
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "rel": 0.03,
+    "units": [
+     "kilojoules"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1000,
+          28.054
+         ]
+        },
+        350
+       ]
+      },
+      "why": "The pi bond has to be broken first, and that costs 270 kJ/mol."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-polymers-biomolecules-4",
+   "unit": "organic-materials",
+   "topic": "polymers-biomolecules",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which kind of bond links the units in PET?",
+   "stimulus": "polymers-biomolecules-s2",
+   "options": [
+    "Amide",
+    "Ether",
+    "Hydrogen bond",
+    "Ester"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "So PET is a polyester. The same material is spun into fibers for clothes.",
+    "options": [
+     "That needs an amine. There is no nitrogen in PET.",
+     "An ether has C–O–C without a C=O next to it.",
+     "The links along the chain are covalent bonds.",
+     "Right: an OH of one monomer joins a COOH of the other."
+    ]
+   }
+  },
+  {
+   "id": "gch-polymers-biomolecules-5",
+   "unit": "organic-materials",
+   "topic": "polymers-biomolecules",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Terephthalic acid and ethylene glycol together have a molar mass of 228.20 g/mol, but the repeat unit has 192.17. Where did the rest go?",
+   "stimulus": "polymers-biomolecules-s2",
+   "options": [
+    "One molecule of CO<sub>2</sub> left",
+    "The ends of the chain hold it",
+    "Two molecules of water left",
+    "It turned into heat"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "228.20 − 192.17 = 36.03 = 2 × 18.02.",
+    "options": [
+     "CO<sub>2</sub> is 44.01 g/mol. The difference is 36.03.",
+     "The two ends of a long chain are far too few.",
+     "Right: one for each of the two ester links.",
+     "The mass lost as heat in a chemical reaction is too small to measure."
+    ]
+   }
+  },
+  {
+   "id": "gch-polymers-biomolecules-6",
+   "unit": "organic-materials",
+   "topic": "polymers-biomolecules",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In recycling, water splits PET back into its monomers. What mass of terephthalic acid, in grams, can come from one bottle?",
+   "stimulus": "polymers-biomolecules-s2",
+   "why": {
+    "correct": "$\\frac{24.0}{192.17} = 0.125\\ \\text{mol}$ of repeat units, each with one terephthalic acid: $0.125 \\times 166.13 = 20.7\\ \\text{g}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        24,
+        192.17
+       ]
+      },
+      166.13
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          24,
+          228.2
+         ]
+        },
+        166.13
+       ]
+      },
+      "why": "Divide by the mass of the repeat unit. The water is added back in this reaction."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-polymers-biomolecules-7",
+   "unit": "organic-materials",
+   "topic": "polymers-biomolecules",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the molar mass, in g/mol, of a chain made of one of each?",
+   "stimulus": "polymers-biomolecules-s3",
+   "why": {
+    "correct": "$75.07 + 105.09 + 117.15 = 297.31$. Two new bonds release two waters: $297.31 - 36.03 = 261.28\\ \\text{g/mol}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        75.07,
+        105.09,
+        117.15
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        18.015
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g/mol",
+    "tol": 0.3,
+    "units": [
+     "g/mole"
+    ],
+    "mistakes": [
+     {
+      "value": 297.31,
+      "why": "Water leaves at each new bond."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          75.07,
+          105.09,
+          117.15
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          3,
+          18.015
+         ]
+        }
+       ]
+      },
+      "why": "Three units are joined by two bonds, not three."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-polymers-biomolecules-8",
+   "unit": "organic-materials",
+   "topic": "polymers-biomolecules",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In how many different orders can the three be joined, using each once?",
+   "stimulus": "polymers-biomolecules-s3",
+   "why": {
+    "correct": "Three choices for the first place, two for the second and one for the last: 6. The two ends of the chain differ, so Gly-Ser-Val is not the same as Val-Ser-Gly."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3,
+      2,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "Turning the order around gives a different molecule, because one end has NH<sub>2</sub> and the other COOH."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-polymers-biomolecules-9",
+   "unit": "organic-materials",
+   "topic": "polymers-biomolecules",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A protein folds up in water. Where do you expect to find most of the valine side chains?",
+   "stimulus": "polymers-biomolecules-s3",
+   "options": [
+    "Outside, bonded to water",
+    "Inside, away from the water",
+    "At the two ends of the chain",
+    "Joined to serine by covalent bonds"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Nonpolar parts come together, as oil does in water.",
+    "options": [
+     "Serine can do that with its OH. Valine cannot.",
+     "Right: valine has a nonpolar side chain.",
+     "The place in the chain is set by the order, not by the folding.",
+     "Side chains of valine do not form covalent links."
+    ]
+   }
+  },
+  {
+   "id": "gch-polymers-biomolecules-10",
+   "unit": "organic-materials",
+   "topic": "polymers-biomolecules",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What must a molecule have to form an addition polymer?",
+   "options": [
+    "Two COOH groups",
+    "A ring of six carbons",
+    "An OH group at each end",
+    "A C=C double bond"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "All atoms of the monomer end up in the polymer.",
+    "options": [
+     "Those are for condensation polymers.",
+     "Styrene has one, but it is the C=C beside the ring that reacts.",
+     "That would lead to condensation with an acid.",
+     "Right: one of its two bonds opens and joins the next molecule."
+    ]
+   }
+  },
+  {
+   "id": "gch-polymers-biomolecules-11",
+   "unit": "organic-materials",
+   "topic": "polymers-biomolecules",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A polymer has the structure –CH<sub>2</sub>–CHCl–CH<sub>2</sub>–CHCl–CH<sub>2</sub>–CHCl–. What is its monomer?",
+   "options": [
+    "CH<sub>3</sub>–CH<sub>2</sub>Cl",
+    "CHCl=CHCl",
+    "CH<sub>2</sub>=CHCl",
+    "CH<sub>2</sub>=CH–CH<sub>2</sub>Cl"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Take the repeat unit and put the double bond back. The polymer is PVC.",
+    "options": [
+     "Without a double bond it cannot add to the next one.",
+     "Then each carbon would carry a Cl.",
+     "Right: the repeat unit is –CH<sub>2</sub>–CHCl–.",
+     "That has three carbons in each unit."
+    ]
+   }
+  },
+  {
+   "id": "gch-polymers-biomolecules-12",
+   "unit": "organic-materials",
+   "topic": "polymers-biomolecules",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A solution of 1.60 g of a polymer in 100.0 mL has an osmotic pressure of 2.90 torr at 25 °C. What is the average molar mass of the polymer, in g/mol?",
+   "why": {
+    "correct": "$\\Pi = \\frac{2.90}{760} = 0.003816\\ \\text{atm}$. $M = \\frac{\\Pi}{RT} = \\frac{0.003816}{0.08206 \\times 298.15} = 1.560 \\times 10^{-4}\\ \\text{mol/L}$. In 0.1000 L that is $1.560 \\times 10^{-5}\\ \\text{mol}$. $\\frac{1.60}{1.560 \\times 10^{-5}} = 1.03 \\times 10^5\\ \\text{g/mol}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1.6,
+        0.082057,
+        298.15
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          2.9,
+          760
+         ]
+        },
+        0.1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g/mol",
+    "rel": 0.03,
+    "units": [
+     "g/mole"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1.6,
+          0.082057,
+          298.15
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          2.9,
+          0.1
+         ]
+        }
+       ]
+      },
+      "why": "Turn torr into atm first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-polymers-biomolecules-13",
+   "unit": "organic-materials",
+   "topic": "polymers-biomolecules",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a sample of DNA, 31% of the bases are A. What percent are G?",
+   "why": {
+    "correct": "A pairs with T, so T is 31% too. The other 38% is split evenly between G and C: 19% each."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      50,
+      31
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 31,
+      "why": "That is T, the partner of A."
+     },
+     {
+      "value": 38,
+      "why": "That is G and C together."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-polymers-biomolecules-14",
+   "unit": "organic-materials",
+   "topic": "polymers-biomolecules",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Hemoglobin is 0.340% iron (55.85 g/mol) by mass, and each molecule holds four iron ions. What is its molar mass, in g/mol?",
+   "why": {
+    "correct": "One mole holds $4 \\times 55.85 = 223.4\\ \\text{g}$ of iron. That is 0.340% of the whole: $\\frac{223.4}{0.00340} = 6.57 \\times 10^4\\ \\text{g/mol}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        55.845
+       ]
+      },
+      0.0034
+     ]
+    },
+    "prob": false,
+    "unit": "g/mol",
+    "rel": 0.02,
+    "units": [
+     "g/mole"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        55.845,
+        0.0034
+       ]
+      },
+      "why": "That is the mass for one iron ion. There are four in each molecule."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          4,
+          55.845
+         ]
+        },
+        0.34
+       ]
+      },
+      "why": "0.340% is 0.00340 as a fraction."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-polymers-biomolecules-15",
+   "unit": "organic-materials",
+   "topic": "polymers-biomolecules",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two pieces of DNA have the same length. One is 60% G and C, the other 40%. Which needs a higher temperature to come apart into single strands, and why?",
+   "options": [
+    "The one with 60% G and C",
+    "The one with 40% G and C",
+    "Both the same, since the length is equal",
+    "Both the same, since the chain bonds have to break"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "More hydrogen bonds, more energy to separate the strands.",
+    "options": [
+     "Right: each of these pairs has three hydrogen bonds, not two.",
+     "Its A–T pairs have just two hydrogen bonds each.",
+     "The number of hydrogen bonds differs for the same length.",
+     "The covalent chains stay whole. The hydrogen bonds between them open."
+    ]
+   }
+  },
+  {
+   "id": "gch-polymers-biomolecules-16",
+   "unit": "organic-materials",
+   "topic": "polymers-biomolecules",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are condensation polymers? Select all that apply.",
+   "options": [
+    "Proteins",
+    "Nylon",
+    "Teflon, from CF<sub>2</sub>=CF<sub>2</sub>",
+    "Polystyrene",
+    "Cellulose",
+    "Polyethylene"
+   ],
+   "correct": [
+    0,
+    1,
+    4
+   ],
+   "why": {
+    "correct": "Ask whether a small molecule leaves at each link.",
+    "options": [
+     "Right: amide links between amino acids.",
+     "Right: amide links, and water leaves.",
+     "Not right: the double bond opens, and nothing is lost.",
+     "Not right: it forms from an alkene too.",
+     "Right: glucose units joined with loss of water.",
+     "Not right: ethene adds without losing any atoms."
+    ]
+   }
+  },
+  {
+   "id": "gch-polymers-biomolecules-17",
+   "unit": "organic-materials",
+   "topic": "polymers-biomolecules",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Starch and cellulose are both made of glucose. Complete the statement.",
+   "why": {
+    "correct": "The enzymes in your body fit one kind of link and not the other."
+   },
+   "specific": {
+    "frame": "Both are ___ polymers. In cellulose, straight chains lie side by side and hold each other with ___. You can digest starch but not cellulose, because the ___ differ.",
+    "slots": {
+     "a": {
+      "label": "Kind of polymer",
+      "options": [
+       "condensation",
+       "addition"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Water leaves at each link, and there is no C=C in glucose."
+      }
+     },
+     "b": {
+      "label": "What holds the chains together",
+      "options": [
+       "hydrogen bonds",
+       "ionic bonds",
+       "ester bonds"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Glucose units carry no charge.",
+       "2": "There are no acid groups in cellulose."
+      }
+     },
+     "c": {
+      "label": "Difference",
+      "options": [
+       "links between the units",
+       "monomers"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Both are made of glucose."
+      }
+     }
+    },
+    "model": "Both are condensation polymers. In cellulose, straight chains lie side by side and hold each other with hydrogen bonds. You can digest starch but not cellulose, because the links between the units differ."
+   }
+  }
+ ]
+}
