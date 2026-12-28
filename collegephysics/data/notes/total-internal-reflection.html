@@ -1,0 +1,54 @@
+<p>Dive to the bottom of a pool and look up. Straight above you see the sky and the people at the edge. Farther out, the surface turns into a mirror, and you see the floor of the pool in it. There is a sharp circle where one view ends and the other begins.</p>
+
+<h2>The angle at which light can no longer leave</h2>
+<p>Light that leaves water bends away from the normal. So the angle in the air is always larger than the angle in the water. Increase the angle in the water, and the angle in the air reaches 90° first. The angle in the water at which this happens is the <b>critical angle</b> $\theta_c$. Put $\theta_2 = 90°$ into Snell's law:</p>
+<p>$$n_1\sin\theta_c = n_2\sin 90° \qquad\Rightarrow\qquad \sin\theta_c = \frac{n_2}{n_1}$$</p>
+<p>Beyond the critical angle Snell's law would need a sine larger than 1. There is no such angle, so no light gets out. All of it is reflected, at an angle equal to the angle of incidence. This is <b>total internal reflection</b>.</p>
+<figure id="fig-lamp" data-fig="total-internal-reflection-lamp"><figcaption>Rays from a lamp under water, from Snell's law. The first two also send a weak reflected ray back down, which is not drawn.</figcaption></figure>
+<p>Two conditions must hold. The light must start in the material with the larger index. And its angle of incidence must be larger than the critical angle. If you calculate $\frac{n_2}{n_1}$ and get more than 1, the light is going the wrong way for this effect, and your calculator will show an error.</p>
+<div class="worked">
+<p><b>Worked problem: a prism in binoculars.</b> In binoculars light enters a glass prism straight through one face and strikes another face at 45.0°. The glass has $n = 1.52$. Is the light totally reflected? What if a film of water gets onto that face?</p>
+<p><b>1. Critical angle to air.</b> $\theta_c = \sin^{-1}\left(\frac{1.00}{1.52}\right) = 41.1°$.</p>
+<p><b>2. Compare.</b> 45.0° is larger, so all the light is reflected. No mirror coating is needed.</p>
+<p><b>3. Critical angle to water.</b> $\theta_c = \sin^{-1}\left(\frac{1.333}{1.52}\right) = 61.3°$.</p>
+<p><b>4. Compare.</b> 45.0° is now smaller. Most of the light leaks out, and the image goes dim. That is one reason why good binoculars are sealed.</p>
+</div>
+
+<h2>Optical fibers</h2>
+<p>An <b>optical fiber</b> is a strand of very clear glass, often thinner than a hair. Light enters at one end and strikes the wall at a large angle from the normal. It is totally reflected, again and again, and follows the fiber around bends. A silver coating would take away a little light at each reflection. Total reflection takes away none.</p>
+<p>The core is wrapped in a layer of glass with a slightly smaller index, the <b>cladding</b>. It keeps the wall clean and keeps the light of one fiber out of its neighbors. In an endoscope one bundle of fibers carries light into the body. In the classic design a second bundle, with its fibers in the same order at both ends, carries the picture out. Many newer ones have a tiny camera at the tip instead.</p>
+<div class="worked">
+<p><b>Worked problem: which rays does a fiber accept?</b> A plastic fiber has a core with $n = 1.49$ and a cladding with $n = 1.40$. A ray enters the flat end from air at 40.0° from the axis. Does it stay in?</p>
+<p><b>1. Bend at the end face.</b> $\sin\theta = \frac{\sin 40.0°}{1.49} = 0.431$, so the ray runs at 25.6° to the axis.</p>
+<p><b>2. Angle at the wall.</b> The normal of the wall is at a right angle to the axis: 90.0° − 25.6° = 64.4°.</p>
+<p><b>3. Critical angle.</b> $\sin^{-1}\left(\frac{1.40}{1.49}\right) = 70.0°$.</p>
+<p><b>4. Compare.</b> 64.4° is smaller. At each bounce part of the light leaks out, and after a short distance nothing is left. This fiber accepts only rays closer to its axis.</p>
+</div>
+
+<h2>Dispersion: each color has its own index</h2>
+<p>So far each material had one index. Look closer, and the index depends a little on the wavelength. This is <b>dispersion</b>. In glass and water, violet light is slower than red light, so it bends more.</p>
+<p>The effect is small. In ordinary crown glass the index grows by about 1% from red to violet. In the dense glass SF11 it grows by about 4%, from 1.776 to 1.842. Index tables usually give the value for yellow light.</p>
+<figure id="fig-prism" data-fig="total-internal-reflection-prism"><figcaption>Rays through a 60° prism, traced with the measured index of SF11 glass for each color.</figcaption></figure>
+<p>In a window with parallel faces, the second face undoes the bending of the first, and the colors leave side by side in the same direction. In a <b>prism</b> the faces are tilted, and the second face bends the ray further the same way. The colors leave in different directions.</p>
+
+<h2>How a rainbow forms</h2>
+<p>A raindrop does the same job. Sunlight bends as it enters, is reflected once at the back, and bends again as it leaves. This reflection is a partial one, not a total one. The strongest light comes back at about 42° from the line of the sunlight for red, and at about 40° for violet. So each drop sends you one color at most, and the drops at the right angles form a bow. Red is on the outside. The Sun must be behind you.</p>
+
+<table class="compare">
+<thead><tr><th>From, to</th><th>Critical angle</th></tr></thead>
+<tbody>
+<tr><th>water, air</th><td>48.6°</td></tr>
+<tr><th>crown glass (1.52), air</th><td>41.1°</td></tr>
+<tr><th>diamond, air</th><td>24.4°</td></tr>
+<tr><th>crown glass (1.52), water</th><td>61.3°</td></tr>
+<tr><th>air, water</th><td>none: light can enter at each angle</td></tr>
+</tbody>
+</table>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Turning the fraction over.</b> The smaller index goes on top. A sine cannot exceed 1.</li>
+<li><b>Looking for total reflection from air into water.</b> It does not exist.</li>
+<li><b>Using the angle at the end of a fiber</b> where the angle at its wall is needed.</li>
+<li><b>Using the wrong neighbor.</b> The critical angle belongs to a pair of materials, not to one.</li>
+</ul>
