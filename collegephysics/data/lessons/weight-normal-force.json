@@ -1,0 +1,71 @@
+{
+ "topic": "weight-normal-force",
+ "hook": "Stand on a bathroom scale in an elevator. As the car starts upward, the number jumps. A moment later it is back to normal. Your body has not changed, and Earth pulls on you as before. So what does a scale measure?",
+ "prereq": [
+  {
+   "q": "A 5 kg object accelerates upward at 2 m/s<sup>2</sup>. What is the net force on it?",
+   "options": [
+    "10 N upward",
+    "2.5 N upward",
+    "10 N downward"
+   ],
+   "correct": 0,
+   "why": "Σ<i>F</i> = <i>ma</i> = 5 kg × 2 m/s<sup>2</sup> = 10 N, in the direction of the acceleration.",
+   "review": "newtons-second-law"
+  },
+  {
+   "q": "What is the third-law partner of \"floor pushes up on you\"?",
+   "options": [
+    "You push down on the floor",
+    "Earth pulls down on you",
+    "The floor pushes down on Earth"
+   ],
+   "correct": 0,
+   "why": "Same two objects, names swapped.",
+   "review": "newtons-third-law"
+  }
+ ],
+ "figure": {
+  "figure": "weight-normal-elevator",
+  "caption": "The weight arrow stays the same. The other one changes with the acceleration."
+ },
+ "chain": [
+  {
+   "cause": "Gravity pulls on a mass <i>m</i>",
+   "effect": "the weight is <i>mg</i>, straight down"
+  },
+  {
+   "cause": "The object presses on a surface",
+   "effect": "the surface pushes back, perpendicular to itself"
+  },
+  {
+   "cause": "Other vertical forces or an acceleration come in",
+   "effect": "the normal force adjusts, so it is no longer <i>mg</i>"
+  },
+  {
+   "cause": "You stand on a scale",
+   "effect": "it reads the normal force, not your weight"
+  }
+ ],
+ "ideas": [
+  "Weight: <i>W</i> = <i>mg</i>, in newtons. Mass is in kilograms and does not change with the place.",
+  "No formula gives the normal force. Find it from Σ<i>F<sub>y</sub></i> = <i>ma<sub>y</sub></i>.",
+  "In an elevator, <i>F<sub>N</sub></i> = <i>m</i>(<i>g</i> + <i>a</i>), with up as positive.",
+  "A normal force can only push. If it comes out negative, the object has left the surface."
+ ],
+ "misconception": {
+  "wrong": "The normal force is always <i>mg</i>.",
+  "right": "That holds for an object on a level surface with no other vertical force and no vertical acceleration. Otherwise you must work it out."
+ },
+ "check": [
+  "cph-weight-normal-force-1",
+  "cph-weight-normal-force-2",
+  "cph-weight-normal-force-3",
+  "cph-weight-normal-force-4",
+  "cph-weight-normal-force-5",
+  "cph-weight-normal-force-6",
+  "cph-weight-normal-force-12",
+  "cph-weight-normal-force-17"
+ ],
+ "summary": "Weight is the pull of gravity, <i>mg</i>, straight down. The normal force is the push of a surface, perpendicular to it, and it takes the value that the second law demands. Pulling up on an object makes it smaller, pressing down makes it larger, and so does an upward acceleration. A scale reads the normal force."
+}

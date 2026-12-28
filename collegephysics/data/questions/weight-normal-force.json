@@ -1,0 +1,798 @@
+{
+ "stimuli": {
+  "weight-normal-force-s1": {
+   "kind": "quantitative",
+   "title": "Standing in an elevator",
+   "text": "A 72.0 kg person stands on a scale in an elevator. The scale reads the force with which it pushes up on the person. Up is positive.",
+   "invented": true,
+   "table": {
+    "caption": "Three stages of a ride (invented data for practice)",
+    "cols": [
+     "Stage",
+     "Acceleration (m/s²)"
+    ],
+    "rows": [
+     [
+      "1",
+      "+1.50"
+     ],
+     [
+      "2",
+      "0, moving up at 3.0 m/s"
+     ],
+     [
+      "3",
+      "−1.50"
+     ]
+    ]
+   }
+  },
+  "weight-normal-force-s2": {
+   "kind": "quantitative",
+   "title": "A suitcase on the floor",
+   "text": "A 23.0 kg suitcase stands on a level airport floor. A traveler touches the handle in different ways, and the suitcase stays on the floor.",
+   "invented": true,
+   "table": {
+    "caption": "Four cases (invented data for practice)",
+    "cols": [
+     "Case",
+     "The traveler"
+    ],
+    "rows": [
+     [
+      "1",
+      "does not touch it"
+     ],
+     [
+      "2",
+      "pulls straight up with 90.0 N"
+     ],
+     [
+      "3",
+      "pulls with 90.0 N at 40.0° above the horizontal"
+     ],
+     [
+      "4",
+      "pushes straight down with 90.0 N"
+     ]
+    ]
+   }
+  },
+  "weight-normal-force-s3": {
+   "kind": "quantitative",
+   "title": "The same rover on three worlds",
+   "text": "A rover has a mass of 180 kg.",
+   "source": "Commonly tabulated surface values, rounded",
+   "table": {
+    "caption": "Surface values",
+    "cols": [
+     "World",
+     "<i>g</i> at the surface (m/s²)"
+    ],
+    "rows": [
+     [
+      "Moon",
+      "1.62"
+     ],
+     [
+      "Mars",
+      "3.71"
+     ],
+     [
+      "Earth",
+      "9.80"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-weight-normal-force-1",
+   "unit": "newtons-laws",
+   "topic": "weight-normal-force",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How do mass and weight differ?",
+   "options": [
+    "Mass is in newtons and weight is in kilograms",
+    "Mass depends on where you are, and weight does not",
+    "They are the same thing in different units",
+    "Mass belongs to the object. Weight is a force on it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Mass answers \"how hard is it to accelerate?\" Weight answers \"how hard does gravity pull?\"",
+    "options": [
+     "It is the other way around.",
+     "Weight is the one that depends on the place, through <i>g</i>.",
+     "One is a property of the object, the other a force on it.",
+     "Right: on the Moon you have the same mass and about 1/6 of the weight."
+    ]
+   }
+  },
+  {
+   "id": "cph-weight-normal-force-2",
+   "unit": "newtons-laws",
+   "topic": "weight-normal-force",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does the scale read in stage 2, in N?",
+   "stimulus": "weight-normal-force-s1",
+   "why": {
+    "correct": "At constant velocity the net force is zero, so the normal force equals the weight: $mg = (72.0\\ \\text{kg})(9.80\\ \\text{m/s}^2) = 706\\ \\text{N}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      72.0,
+      9.8
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        72,
+        1
+       ]
+      },
+      "why": "That is the mass in kilograms. Multiply by <i>g</i> to get the force."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-weight-normal-force-3",
+   "unit": "newtons-laws",
+   "topic": "weight-normal-force",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the reading in stage 1. Then give it in N.",
+   "stimulus": "weight-normal-force-s1",
+   "why": {
+    "correct": "$F_N - mg = ma$, so $F_N = m(g + a) = (72.0\\ \\text{kg})(9.80 + 1.50)\\ \\text{m/s}^2 = 814\\ \\text{N}$."
+   },
+   "setup": {
+    "answer": "72.0 kg * (9.80 m/s^2 + 1.50 m/s^2)",
+    "mistakes": [
+     {
+      "expr": "72.0 * (9.80 - 1.50)",
+      "why": "That is for a downward acceleration. To speed up upward, the scale must push harder than gravity pulls."
+     },
+     {
+      "expr": "72.0 * 1.50 + 0",
+      "why": "That is the net force. The scale must also hold up the weight."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       72.0,
+       {
+        "fn": "add",
+        "args": [
+         9.8,
+         1.5
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "N",
+     "rel": 0.02,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-weight-normal-force-4",
+   "unit": "newtons-laws",
+   "topic": "weight-normal-force",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In stage 3 the scale reads 598 N. Which way is the elevator moving?",
+   "stimulus": "weight-normal-force-s1",
+   "options": [
+    "Down, since the reading is below the weight",
+    "Up, since the person still presses on the scale",
+    "It may be moving down and speeding up, or up and slowing down",
+    "It is not moving, since the acceleration is small"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A scale measures a force. A force tells you about the acceleration and nothing about the velocity.",
+    "options": [
+     "The reading shows the acceleration. The velocity may point either way.",
+     "The reading does not tell you that.",
+     "Right: both have a downward acceleration.",
+     "An acceleration of 1.50 m/s<sup>2</sup> means that the velocity is changing."
+    ]
+   }
+  },
+  {
+   "id": "cph-weight-normal-force-5",
+   "unit": "newtons-laws",
+   "topic": "weight-normal-force",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the normal force in case 2, in N?",
+   "stimulus": "weight-normal-force-s2",
+   "why": {
+    "correct": "$F_N + 90.0\\ \\text{N} - mg = 0$, so $F_N = 225.4\\ \\text{N} - 90.0\\ \\text{N} = 135\\ \\text{N}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        23.0,
+        9.8
+       ]
+      },
+      90.0
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.037,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        23.0,
+        9.8
+       ]
+      },
+      "why": "That is the weight. The hand now carries part of it."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          23.0,
+          9.8
+         ]
+        },
+        90.0
+       ]
+      },
+      "why": "That is case 4. An upward pull takes load off the floor."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-weight-normal-force-6",
+   "unit": "newtons-laws",
+   "topic": "weight-normal-force",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the normal force in case 3, in N?",
+   "stimulus": "weight-normal-force-s2",
+   "why": {
+    "correct": "The upward part of the pull is $(90.0\\ \\text{N})\\sin 40.0^\\circ = 57.9\\ \\text{N}$. So $F_N = 225.4\\ \\text{N} - 57.9\\ \\text{N} = 168\\ \\text{N}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        23.0,
+        9.8
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        90.0,
+        {
+         "fn": "sin",
+         "args": [
+          40
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          23.0,
+          9.8
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          90.0,
+          {
+           "fn": "cos",
+           "args": [
+            40
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "The vertical part lies opposite the 40.0° angle. Use the sine."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          23.0,
+          9.8
+         ]
+        },
+        90.0
+       ]
+      },
+      "why": "Just the vertical part of the pull lifts the suitcase."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-weight-normal-force-7",
+   "unit": "newtons-laws",
+   "topic": "weight-normal-force",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Order the cases by normal force, largest first.",
+   "stimulus": "weight-normal-force-s2",
+   "options": [
+    "1, 4, 3, 2",
+    "4, 1, 3, 2",
+    "2, 3, 1, 4",
+    "4, 1, 2, 3"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The normal force is whatever it takes to keep the suitcase from sinking into the floor.",
+    "options": [
+     "Pushing down adds to the load on the floor, so case 4 comes first.",
+     "Right: 315 N, 225 N, 168 N, 135 N.",
+     "That is the order from smallest to largest.",
+     "A straight pull lifts more than a slanted one of the same size."
+    ]
+   }
+  },
+  {
+   "id": "cph-weight-normal-force-8",
+   "unit": "newtons-laws",
+   "topic": "weight-normal-force",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does the rover weigh on Mars, in N?",
+   "stimulus": "weight-normal-force-s3",
+   "why": {
+    "correct": "$W = mg = (180\\ \\text{kg})(3.71\\ \\text{m/s}^2) = 668\\ \\text{N}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      180,
+      3.71
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        180,
+        9.8
+       ]
+      },
+      "why": "That is its weight on Earth. Use the value for Mars."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-weight-normal-force-9",
+   "unit": "newtons-laws",
+   "topic": "weight-normal-force",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A motor gives the rover a horizontal acceleration of 0.40 m/s² on Earth. What net force does the same acceleration need on the Moon, in N?",
+   "stimulus": "weight-normal-force-s3",
+   "why": {
+    "correct": "$\\Sigma F = ma = (180\\ \\text{kg})(0.40\\ \\text{m/s}^2) = 72\\ \\text{N}$. The mass is the same on the Moon, so the force is too."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      180,
+      0.4
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            180,
+            0.4
+           ]
+          },
+          1.62
+         ]
+        },
+        9.8
+       ]
+      },
+      "why": "Weight is smaller on the Moon. Mass is not, and mass is what the second law uses."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-weight-normal-force-10",
+   "unit": "newtons-laws",
+   "topic": "weight-normal-force",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do a hammer and a feather fall with the same acceleration on the Moon, although their weights differ?",
+   "stimulus": "weight-normal-force-s3",
+   "options": [
+    "The heavier one is also harder to accelerate",
+    "The Moon has no gravity, so weight plays no part",
+    "Their weights are equal on the Moon",
+    "Gravity pulls equally hard on both"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Six times the pull on six times the mass gives the same acceleration.",
+    "options": [
+     "Right: <i>a</i> = <i>mg</i>/<i>m</i> = <i>g</i>. The mass cancels.",
+     "The Moon has gravity, or neither would fall.",
+     "The hammer weighs far more there too.",
+     "It pulls harder on the hammer."
+    ]
+   }
+  },
+  {
+   "id": "cph-weight-normal-force-11",
+   "unit": "newtons-laws",
+   "topic": "weight-normal-force",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A book lies on a level table. Which statements are true? Select all that apply.",
+   "options": [
+    "The normal force is the third-law partner of the weight",
+    "The normal force equals the weight here because the book does not accelerate",
+    "The normal force equals <i>mg</i> on any level surface",
+    "The table bends a tiny bit under the book"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Find the normal force from Σ<i>F</i> = <i>ma</i> each time. Do not assume it.",
+    "options": [
+     "Both act on the book. The partner of the weight is the book's pull on Earth.",
+     "Right: that comes from the second law with <i>a</i> = 0.",
+     "Not if someone presses on the book or the table accelerates.",
+     "Right: that is how a surface pushes back, like a very stiff spring."
+    ]
+   }
+  },
+  {
+   "id": "cph-weight-normal-force-12",
+   "unit": "newtons-laws",
+   "topic": "weight-normal-force",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A 58 kg dancer bends the knees and pushes off. For a moment the floor pushes up on the dancer with 1100 N. What is the upward acceleration then, in m/s²?",
+   "why": {
+    "correct": "$a = \\frac{F_N - mg}{m} = \\frac{1100\\ \\text{N} - 568\\ \\text{N}}{58\\ \\text{kg}} = 9.2\\ \\text{m/s}^2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1100,
+        58
+       ]
+      },
+      9.8
+     ]
+    },
+    "prob": false,
+    "unit": "m/s²",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1100,
+        58
+       ]
+      },
+      "why": "Gravity still pulls down with 568 N. Use the net force."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-weight-normal-force-13",
+   "unit": "newtons-laws",
+   "topic": "weight-normal-force",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The cable of an elevator car snaps, and the car falls freely with a scale and a person in it. What does the scale read?",
+   "options": [
+    "The full weight of the person",
+    "Zero",
+    "Twice the weight of the person",
+    "Half the weight of the person"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Gravity still acts. What is missing is the push of the floor, and that push is what you feel.",
+    "options": [
+     "The scale would have to push with <i>mg</i>, and then the person would not accelerate.",
+     "Right: the person already accelerates at <i>g</i>, so <i>F<sub>N</sub></i> = <i>m</i>(<i>g</i> − <i>g</i>) = 0.",
+     "That would need an upward acceleration of <i>g</i>.",
+     "That would need a downward acceleration of <i>g</i>/2."
+    ]
+   }
+  },
+  {
+   "id": "cph-weight-normal-force-14",
+   "unit": "newtons-laws",
+   "topic": "weight-normal-force",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A worker presses a 1.2 kg picture against a vertical wall with a horizontal push of 35 N. The picture stays still. How large is the normal force of the wall on the picture, in N?",
+   "why": {
+    "correct": "The normal force is perpendicular to the wall, so it is horizontal. Horizontally Σ<i>F</i> = 0, so it equals the push: 35 N. The weight, 12 N, is held up by friction along the wall."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      35,
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1.2,
+        9.8
+       ]
+      },
+      "why": "That is the weight. It points down, and the wall pushes sideways."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-weight-normal-force-15",
+   "unit": "newtons-laws",
+   "topic": "weight-normal-force",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A 12.0 kg box stands on top of a 20.0 kg box on the floor of a storeroom. With what force does the floor push up on the lower box, in N?",
+   "why": {
+    "correct": "On the lower box act its weight, 196 N down, the push of the upper box, 118 N down, and the floor. At rest: $F_N = 196\\ \\text{N} + 118\\ \\text{N} = 314\\ \\text{N}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        12.0,
+        20.0
+       ]
+      },
+      9.8
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        20.0,
+        9.8
+       ]
+      },
+      "why": "The upper box also presses on the lower one, with 118 N."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        12.0,
+        9.8
+       ]
+      },
+      "why": "That is the force between the two boxes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-weight-normal-force-16",
+   "unit": "newtons-laws",
+   "topic": "weight-normal-force",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A crane pulls straight up on a crate with 350 N. The weight of the crate is 300 N. What is the normal force of the ground on the crate?",
+   "options": [
+    "50 N, directed up",
+    "50 N, directed down",
+    "Zero, since the crate is in the air",
+    "300 N, equal to the weight of the crate"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A negative result for a normal force means that contact is lost.",
+    "options": [
+     "The net force is 50 N up, but the ground has no part in it.",
+     "The ground can push up on the crate. It has no way to pull it down.",
+     "Right: the pull is larger than the weight, so the crate has left the ground.",
+     "The ground pushes just while the crate presses on it."
+    ]
+   }
+  },
+  {
+   "id": "cph-weight-normal-force-17",
+   "unit": "newtons-laws",
+   "topic": "weight-normal-force",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A 50.0 kg person moves from Earth to the Moon. Complete the statement.",
+   "why": {
+    "correct": "50.0 kg × 9.80 m/s² = 490 N, and 50.0 kg × 1.62 m/s² = 81 N."
+   },
+   "specific": {
+    "frame": "The person's mass is ___ there. Their weight changes from ___ to ___.",
+    "slots": {
+     "a": {
+      "label": "Mass",
+      "options": [
+       "50.0 kg",
+       "8.3 kg",
+       "0"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The mass does not change with the place. The weight does.",
+       "2": "Everything on the Moon still has its mass."
+      }
+     },
+     "b": {
+      "label": "On Earth",
+      "options": [
+       "490 N",
+       "50.0 N",
+       "5.10 N"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Multiply the mass by 9.80 m/s².",
+       "2": "Multiply by 9.80, do not divide."
+      }
+     },
+     "c": {
+      "label": "On the Moon",
+      "options": [
+       "81 N",
+       "490 N",
+       "0"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "<i>g</i> is just 1.62 m/s² there.",
+       "2": "The Moon pulls too, about one sixth as hard."
+      }
+     }
+    },
+    "model": "The person's mass is 50.0 kg there. Their weight changes from 490 N to 81 N."
+   }
+  }
+ ]
+}
