@@ -55,8 +55,8 @@
   },
   "pendulum-s2": {
    "kind": "quantitative",
-   "title": "Tuning a prosthetic leg",
-   "text": "A technician hangs a prosthetic lower leg from its knee joint and lets it swing with a small amplitude. Use g = 9.80 m/s².",
+   "title": "Balancing a canoe paddle",
+   "text": "A paddle maker hangs a wooden paddle from a pin through the end of its grip and lets it swing with a small amplitude. Use g = 9.80 m/s².",
    "invented": true,
    "table": {
     "caption": "Swing test (invented data for practice)",
@@ -67,15 +67,15 @@
     "rows": [
      [
       "Mass",
-      "2.40 kg"
+      "0.900 kg"
      ],
      [
-      "Distance from knee joint to center of mass",
-      "0.210 m"
+      "Distance from the pin to the center of mass",
+      "0.860 m"
      ],
      [
       "Period",
-      "1.08 s"
+      "1.96 s"
      ]
     ]
    }
@@ -368,10 +368,10 @@
    "practice": "4",
    "level": "apply",
    "diff": 3,
-   "q": "Find the moment of inertia of the leg about the knee joint, in kg·m².",
+   "q": "Find the moment of inertia of the paddle about the pin, in kg·m².",
    "stimulus": "pendulum-s2",
    "why": {
-    "correct": "$T = 2\\pi\\sqrt{\\frac{I}{mgd}}$, so $I = \\frac{mgdT^2}{4\\pi^2} = \\frac{(2.40\\text{ kg})(9.80\\text{ m/s}^2)(0.210\\text{ m})(1.08\\text{ s})^2}{39.48} = 0.146\\text{ kg·m}^2$."
+    "correct": "$T = 2\\pi\\sqrt{\\frac{I}{mgd}}$, so $I = \\frac{mgdT^2}{4\\pi^2} = \\frac{(0.900\\text{ kg})(9.80\\text{ m/s}^2)(0.860\\text{ m})(1.96\\text{ s})^2}{39.48} = 0.738\\text{ kg·m}^2$."
    },
    "numeric": {
     "from": {
@@ -386,17 +386,17 @@
           {
            "fn": "mul",
            "args": [
-            2.4,
+            0.9,
             9.8
            ]
           },
-          0.21
+          0.86
          ]
         },
         {
          "fn": "pow",
          "args": [
-          1.08,
+          1.96,
           2
          ]
         }
@@ -426,17 +426,17 @@
       "from": {
        "fn": "mul",
        "args": [
-        2.4,
+        0.9,
         {
          "fn": "pow",
          "args": [
-          0.21,
+          0.86,
           2
          ]
         }
        ]
       },
-      "why": "That treats the leg as a point at its center of mass. The mass is spread out, so I is larger."
+      "why": "That treats the paddle as a point at its center of mass. The mass is spread out, so I is larger."
      },
      {
       "from": {
@@ -451,14 +451,14 @@
             {
              "fn": "mul",
              "args": [
-              2.4,
+              0.9,
               9.8
              ]
             },
-            0.21
+            0.86
            ]
           },
-          1.08
+          1.96
          ]
         },
         {
@@ -476,7 +476,7 @@
         }
        ]
       },
-      "why": "The period must be squared, since T² = 4π²L/g."
+      "why": "The period must be squared, since T² = 4π²I/(mgd)."
      }
     ]
    }
@@ -492,7 +492,7 @@
    "q": "How long would a simple pendulum with the same period be, in m?",
    "stimulus": "pendulum-s2",
    "why": {
-    "correct": "$L = \\frac{gT^2}{4\\pi^2} = \\frac{(9.80\\text{ m/s}^2)(1.08\\text{ s})^2}{39.48} = 0.290\\text{ m}$. This is longer than the 0.210 m to the center of mass."
+    "correct": "$L = \\frac{gT^2}{4\\pi^2} = \\frac{(9.80\\text{ m/s}^2)(1.96\\text{ s})^2}{39.48} = 0.954\\text{ m}$. This is longer than the 0.860 m to the center of mass."
    },
    "numeric": {
     "from": {
@@ -505,7 +505,7 @@
         {
          "fn": "pow",
          "args": [
-          1.08,
+          1.96,
           2
          ]
         }
@@ -535,11 +535,11 @@
       "from": {
        "fn": "mul",
        "args": [
-        0.21,
+        0.86,
         1
        ]
       },
-      "why": "The leg is not a point at its center of mass. Work from the period."
+      "why": "The paddle is not a point at its center of mass. Work from the period."
      },
      {
       "from": {
@@ -549,7 +549,7 @@
          "fn": "mul",
          "args": [
           9.8,
-          1.08
+          1.96
          ]
         },
         {
@@ -580,22 +580,22 @@
    "practice": "6",
    "level": "analyze",
    "diff": 3,
-   "q": "The user wants the leg to swing faster. A 0.20 kg weight can be moved up or down along the shin. Which way should it go, and why?",
+   "q": "The maker wants the paddle to swing faster. A strip of lead is taped to the tip of the blade, and it can be moved along the shaft. What helps, and why?",
    "stimulus": "pendulum-s2",
    "options": [
-    "Down, since a lower weight pulls harder",
-    "Down, since the leg then stores more energy",
-    "It makes no difference, since mass cancels",
-    "Up, since that lowers the inertia"
+    "Moving it past the tip, since a lower weight pulls harder",
+    "Leaving it, since the paddle then stores more energy",
+    "Nothing helps, since the mass cancels",
+    "Moving it toward the grip, since that lowers I"
    ],
    "correct": 3,
    "why": {
-    "correct": "Mass near the knee behaves like a short pendulum, and short pendulums are quick.",
+    "correct": "Mass near the pivot behaves like a short pendulum, and short pendulums are quick.",
     "options": [
-     "The torque from gravity does grow with distance d, but the moment of inertia grows with d².",
+     "The torque from gravity does grow with the distance, but the moment of inertia grows with its square.",
      "Energy does not set the period of a small swing.",
      "Mass cancels for a point on a string. Here the way the mass is spread out matters.",
-     "Right: I falls with the square of the distance, and the torque just with the distance."
+     "Right: its part of I falls with the square of the distance, and its torque just with the distance."
     ]
    }
   },
