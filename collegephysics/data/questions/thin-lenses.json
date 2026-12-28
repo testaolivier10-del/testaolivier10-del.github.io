@@ -1,0 +1,1000 @@
+{
+ "stimuli": {
+  "thin-lenses-s1": {
+   "kind": "quantitative",
+   "title": "A camera above the operating table",
+   "text": "A camera looks straight down at a surgical field. Its lens has a focal length of +3.50 cm and moves to focus the picture on a light sensor behind it. The cut in the skin is 4.00 cm long.",
+   "invented": true,
+   "table": {
+    "caption": "Two camera positions (invented data for practice)",
+    "cols": [
+     "Position",
+     "Lens to skin"
+    ],
+    "rows": [
+     [
+      "Low",
+      "60.0 cm"
+     ],
+     [
+      "High",
+      "90.0 cm"
+     ]
+    ]
+   }
+  },
+  "thin-lenses-s2": {
+   "kind": "quantitative",
+   "title": "A viewer in a door",
+   "text": "A door viewer contains a lens with a focal length of −1.20 cm. A visitor 1.75 m tall stands 80.0 cm in front of it. (A second lens near the eye helps you to look at the image.)",
+   "invented": true,
+   "table": {
+    "caption": "The first lens (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Focal length",
+      "−1.20 cm"
+     ],
+     [
+      "Distance of the visitor",
+      "80.0 cm"
+     ],
+     [
+      "Height of the visitor",
+      "1.75 m"
+     ]
+    ]
+   }
+  },
+  "thin-lenses-s3": {
+   "kind": "quantitative",
+   "title": "One lens, two sharp images",
+   "text": "A lamp and a screen stand 100.0 cm apart and do not move. A student slides a converging lens along the line between them and finds a sharp image at two places.",
+   "invented": true,
+   "table": {
+    "caption": "What the student sees (invented data for practice)",
+    "cols": [
+     "Lens position",
+     "Lamp to lens",
+     "Lens to screen",
+     "Image"
+    ],
+    "rows": [
+     [
+      "A",
+      "30.0 cm",
+      "70.0 cm",
+      "large"
+     ],
+     [
+      "B",
+      "?",
+      "?",
+      "small"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-thin-lenses-1",
+   "unit": "geometric-optics",
+   "topic": "thin-lenses",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which lens has a negative focal length in air?",
+   "options": [
+    "One that is thinner in the middle",
+    "One that is thicker in the middle",
+    "One that is flat on one side",
+    "One that makes a real image"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Compare the middle with the edge.",
+    "options": [
+     "Right: it spreads parallel rays apart, so it is a diverging lens.",
+     "That one brings parallel rays together. Its focal length is positive.",
+     "That says nothing yet. What counts is where the lens is thicker.",
+     "A real image of a real object needs a converging lens, with a positive focal length."
+    ]
+   }
+  },
+  {
+   "id": "cph-thin-lenses-2",
+   "unit": "geometric-optics",
+   "topic": "thin-lenses",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the low position, how far behind the lens must the sensor be, in cm?",
+   "stimulus": "thin-lenses-s1",
+   "why": {
+    "correct": "$\\frac{1}{d_i} = \\frac{1}{3.50\\ \\text{cm}} - \\frac{1}{60.0\\ \\text{cm}} = 0.2690\\ \\text{cm}^{-1}$, so $d_i = 3.717\\ \\text{cm}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1,
+          3.5
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          1,
+          60.0
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "tol": 0.03,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            1,
+            3.5
+           ]
+          },
+          {
+           "fn": "div",
+           "args": [
+            1,
+            60.0
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "Solve for 1/<i>d</i><sub>i</sub>: subtract 1/<i>d</i><sub>o</sub> from 1/<i>f</i>."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        3.5,
+        1
+       ]
+      },
+      "why": "That is right for an object very far away. At 60 cm the image is a little farther back."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-thin-lenses-3",
+   "unit": "geometric-optics",
+   "topic": "thin-lenses",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How long is the image of the cut on the sensor, in mm? Give the size without a sign.",
+   "stimulus": "thin-lenses-s1",
+   "why": {
+    "correct": "$m = -\\frac{d_i}{d_o} = -\\frac{3.717}{60.0} = -0.0619$. The image is $0.0619(40.0\\ \\text{mm}) = 2.48\\ \\text{mm}$ long, and upside down."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        40.0,
+        3.7168
+       ]
+      },
+      60.0
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          40.0,
+          60.0
+         ]
+        },
+        3.7168
+       ]
+      },
+      "why": "Use <i>d</i><sub>i</sub>/<i>d</i><sub>o</sub>. A camera makes a small image of a distant object."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          4.0,
+          3.7168
+         ]
+        },
+        60.0
+       ]
+      },
+      "why": "The unit is then centimeters. The question asks for millimeters."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-thin-lenses-4",
+   "unit": "geometric-optics",
+   "topic": "thin-lenses",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The camera is raised to the high position. By how much must the distance from lens to sensor shrink, in mm?",
+   "stimulus": "thin-lenses-s1",
+   "why": {
+    "correct": "High: $\\frac{1}{d_i} = \\frac{1}{3.50\\ \\text{cm}} - \\frac{1}{90.0\\ \\text{cm}}$, so $d_i = 3.642\\ \\text{cm}$. The change is 3.717 cm − 3.642 cm = 0.075 cm, or 0.75 mm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      10,
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1,
+          {
+           "fn": "sub",
+           "args": [
+            {
+             "fn": "div",
+             "args": [
+              1,
+              3.5
+             ]
+            },
+            {
+             "fn": "div",
+             "args": [
+              1,
+              60.0
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          1,
+          {
+           "fn": "sub",
+           "args": [
+            {
+             "fn": "div",
+             "args": [
+              1,
+              3.5
+             ]
+            },
+            {
+             "fn": "div",
+             "args": [
+              1,
+              90.0
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "tol": 0.06,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        10,
+        {
+         "fn": "sub",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            1,
+            {
+             "fn": "sub",
+             "args": [
+              {
+               "fn": "div",
+               "args": [
+                1,
+                3.5
+               ]
+              },
+              {
+               "fn": "div",
+               "args": [
+                1,
+                60.0
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          3.5
+         ]
+        }
+       ]
+      },
+      "why": "That is the change for an object that goes very far away. Use 90.0 cm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-thin-lenses-5",
+   "unit": "geometric-optics",
+   "topic": "thin-lenses",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A drape covers the lower half of the camera lens. What happens to the picture?",
+   "stimulus": "thin-lenses-s1",
+   "options": [
+    "The lower half of the picture disappears",
+    "The upper half of the picture disappears",
+    "The whole picture stays, but it is dimmer",
+    "The picture gets half as large in each direction"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The three rays in a diagram are a choice for easy drawing. Real light uses the whole lens.",
+    "options": [
+     "Rays from each point of the skin still pass through the upper half and meet at the right place.",
+     "Each half of a lens makes a whole image.",
+     "Right: each image point gets light from all parts of the lens. Now half of that light is missing.",
+     "The size depends on the distances, and they have not changed."
+    ]
+   }
+  },
+  {
+   "id": "cph-thin-lenses-6",
+   "unit": "geometric-optics",
+   "topic": "thin-lenses",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the image distance, in cm? Give its sign.",
+   "stimulus": "thin-lenses-s2",
+   "why": {
+    "correct": "$\\frac{1}{d_i} = \\frac{1}{-1.20\\ \\text{cm}} - \\frac{1}{80.0\\ \\text{cm}} = -0.8458\\ \\text{cm}^{-1}$, so $d_i = -1.18\\ \\text{cm}$. The image is virtual, on the side of the visitor."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1,
+          -1.2
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          1,
+          80.0
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        {
+         "fn": "sub",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            1,
+            1.2
+           ]
+          },
+          {
+           "fn": "div",
+           "args": [
+            1,
+            80.0
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "The lens is diverging, so <i>f</i> goes in with a minus sign."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1.18,
+        1
+       ]
+      },
+      "why": "The size is right. The minus sign says that the image is virtual."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-thin-lenses-7",
+   "unit": "geometric-optics",
+   "topic": "thin-lenses",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How tall is the image, in cm?",
+   "stimulus": "thin-lenses-s2",
+   "why": {
+    "correct": "$m = -\\frac{d_i}{d_o} = +\\frac{1.182}{80.0} = +0.0148$, so $h_i = 0.0148(175\\ \\text{cm}) = 2.59\\ \\text{cm}$, upright."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        175,
+        1.1823
+       ]
+      },
+      80.0
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1.75,
+          1.1823
+         ]
+        },
+        80.0
+       ]
+      },
+      "why": "That is in meters. Multiply by 100."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-thin-lenses-8",
+   "unit": "geometric-optics",
+   "topic": "thin-lenses",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Why does the viewer use a diverging lens?",
+   "stimulus": "thin-lenses-s2",
+   "options": [
+    "To make the visitor look larger",
+    "To put a real image onto the door",
+    "To let more light from the street into the dark hall behind the door",
+    "To fit a wide scene into a small opening"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A convex mirror over a corner does the same job for the same reason.",
+    "options": [
+     "The image is far smaller than the visitor.",
+     "A diverging lens cannot make a real image of a real object.",
+     "The lens is tiny. It lets in very little light.",
+     "Right: the small upright image leaves room for all that stands around the visitor."
+    ]
+   }
+  },
+  {
+   "id": "cph-thin-lenses-9",
+   "unit": "geometric-optics",
+   "topic": "thin-lenses",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the focal length of the lens, in cm?",
+   "stimulus": "thin-lenses-s3",
+   "why": {
+    "correct": "$\\frac{1}{f} = \\frac{1}{30.0\\ \\text{cm}} + \\frac{1}{70.0\\ \\text{cm}} = 0.04762\\ \\text{cm}^{-1}$, so $f = 21.0\\ \\text{cm}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1,
+          30.0
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          1,
+          70.0
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        50.0,
+        1
+       ]
+      },
+      "why": "The focal length is not the average distance. Add the reciprocals."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1,
+          30.0
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          1,
+          70.0
+         ]
+        }
+       ]
+      },
+      "why": "That is 1/<i>f</i>. Turn it over."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-thin-lenses-10",
+   "unit": "geometric-optics",
+   "topic": "thin-lenses",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How far from the lamp is the lens at the second place, in cm?",
+   "stimulus": "thin-lenses-s3",
+   "why": {
+    "correct": "The equation does not change if $d_o$ and $d_i$ trade places. So the lens is 70.0 cm from the lamp and 30.0 cm from the screen."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      70.0,
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        50.0,
+        1
+       ]
+      },
+      "why": "At 50 cm each distance would be 50 cm, and 1/50 + 1/50 = 1/25, not 1/21."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        30.0,
+        1
+       ]
+      },
+      "why": "That is the first place, A."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-thin-lenses-11",
+   "unit": "geometric-optics",
+   "topic": "thin-lenses",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many times larger is the image at place A than the image at place B?",
+   "stimulus": "thin-lenses-s3",
+   "why": {
+    "correct": "At A the size of $m$ is $\\frac{70.0}{30.0} = 2.33$. At B it is $\\frac{30.0}{70.0} = 0.429$. The ratio is $\\frac{2.33}{0.429} = 5.44$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        70.0,
+        30.0
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        30.0,
+        70.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        70.0,
+        30.0
+       ]
+      },
+      "why": "That compares the image at A with the lamp. The question compares the two images."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-thin-lenses-12",
+   "unit": "geometric-optics",
+   "topic": "thin-lenses",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A lens has a power of −2.50 diopters. What is its focal length, in cm?",
+   "why": {
+    "correct": "$f = \\frac{1}{P} = \\frac{1}{-2.50\\ \\text{m}^{-1}} = -0.400\\ \\text{m} = -40.0\\ \\text{cm}$. It is a diverging lens."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      100,
+      -2.5
+     ]
+    },
+    "prob": false,
+    "unit": "cm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        40.0,
+        1
+       ]
+      },
+      "why": "A negative power means a negative focal length."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        -0.4,
+        1
+       ]
+      },
+      "why": "That is in meters. Multiply by 100."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-thin-lenses-13",
+   "unit": "geometric-optics",
+   "topic": "thin-lenses",
+   "type": "setup",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A converging lens with <i>f</i> = 12.0 cm should throw a real image that is 5.00 times larger than the object. Write the setup for the object distance. Then give it in cm.",
+   "why": {
+    "correct": "A real image is upside down: $m = -5.00$, so $d_i = 5.00d_o$. Then $\\frac{1}{f} = \\frac{1}{d_o}\\left(1 + \\frac{1}{5.00}\\right)$ and $d_o = 12.0\\ \\text{cm}(1.200) = 14.4\\ \\text{cm}$, just outside the focal length."
+   },
+   "setup": {
+    "answer": "12.0 cm * (1 + 1/5.00)",
+    "mistakes": [
+     {
+      "expr": "12.0 cm * (1 - 1/5.00)",
+      "why": "That gives 9.6 cm, inside the focal length. The image there is upright and virtual."
+     },
+     {
+      "expr": "12.0 cm * (1 + 5.00)",
+      "why": "That is the image distance. The question asks for the object distance."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       12.0,
+       {
+        "fn": "add",
+        "args": [
+         1,
+         {
+          "fn": "div",
+          "args": [
+           1,
+           5.0
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "cm",
+     "rel": 0.0308,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-thin-lenses-14",
+   "unit": "geometric-optics",
+   "topic": "thin-lenses",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A lens with <i>f</i> = +85.0 cm makes an image of the full Moon on a card. The Moon has a diameter of 3474 km and is 3.844 × 10<sup>5</sup> km away. What is the diameter of the image, in mm?",
+   "why": {
+    "correct": "The Moon is so far away that $d_i = f$. The size of $m$ is $\\frac{d_i}{d_o}$, so $h_i = (850\\ \\text{mm})\\frac{3474\\ \\text{km}}{3.844 \\times 10^5\\ \\text{km}} = 7.68\\ \\text{mm}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        850,
+        3474
+       ]
+      },
+      384400.0
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          85.0,
+          3474
+         ]
+        },
+        384400.0
+       ]
+      },
+      "why": "That is in centimeters. Use 850 mm for the focal length."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-thin-lenses-15",
+   "unit": "geometric-optics",
+   "topic": "thin-lenses",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "An object stands in front of a converging lens, inside the focal length. Which statements about the image are right? Select all that apply.",
+   "options": [
+    "It is upright and larger than the object",
+    "It can be caught on a screen",
+    "Its image distance is positive",
+    "It is on the same side of the lens as the object"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "Inside the focal length the lens is not strong enough to make the rays meet.",
+    "options": [
+     "Right: this is how a magnifying glass is used.",
+     "The rays spread after the lens. They only seem to come from the image.",
+     "A virtual image has a negative image distance.",
+     "Right: the rays trace back to a point on the side they came from."
+    ]
+   }
+  },
+  {
+   "id": "cph-thin-lenses-16",
+   "unit": "geometric-optics",
+   "topic": "thin-lenses",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A glass lens is converging in air, with <i>f</i> = +20 cm. It is lowered into water. What happens to its focal length?",
+   "options": [
+    "It gets shorter, still positive",
+    "It gets longer, still positive",
+    "It stays the same, since the shape is the same",
+    "It turns negative"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "What bends light is the change of index at each surface: 1.00 to 1.52 in air, 1.33 to 1.52 in water.",
+    "options": [
+     "Water leaves a smaller jump in index at the surfaces, so the lens bends light less.",
+     "Right: glass is still slower than water, but by a smaller factor. The rays bend less and meet farther away.",
+     "The bending depends on the shape and on both indices.",
+     "That would need a liquid with a larger index than the glass."
+    ]
+   }
+  },
+  {
+   "id": "cph-thin-lenses-17",
+   "unit": "geometric-optics",
+   "topic": "thin-lenses",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A candle stands very far from a converging lens and is then moved closer, up to the focal point. Complete the description of the real image.",
+   "why": {
+    "correct": "It starts at the focal point, tiny, and goes off to infinity as the candle reaches the other focal point."
+   },
+   "specific": {
+    "frame": "The image moves ___ the lens and gets ___.",
+    "slots": {
+     "a": {
+      "label": "Place",
+      "options": [
+       "away from",
+       "toward"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A smaller <i>d</i><sub>o</sub> makes 1/<i>d</i><sub>o</sub> larger, so 1/<i>d</i><sub>i</sub> gets smaller."
+      }
+     },
+     "b": {
+      "label": "Size",
+      "options": [
+       "larger",
+       "smaller"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The image distance grows while the object distance shrinks, so |m| grows."
+      }
+     }
+    },
+    "model": "The image moves away from the lens and gets larger."
+   }
+  }
+ ]
+}
