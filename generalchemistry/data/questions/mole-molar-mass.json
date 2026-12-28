@@ -2,11 +2,11 @@
  "stimuli": {
   "mole-molar-mass-s1": {
    "kind": "quantitative",
-   "title": "The caffeine in one cup",
-   "text": "Caffeine has the formula C<sub>8</sub>H<sub>10</sub>N<sub>4</sub>O<sub>2</sub>. A cup of coffee holds about 95 mg of it.",
-   "source": "IUPAC atomic masses; caffeine content is a typical value",
+   "title": "Why dogs must not eat chocolate",
+   "text": "Theobromine, C<sub>7</sub>H<sub>8</sub>N<sub>4</sub>O<sub>2</sub>, is a mild stimulant for people and a poison for dogs, which break it down slowly. A small bar of dark chocolate holds about 220. mg of it.",
+   "source": "IUPAC atomic masses; the amount in a bar is a typical value",
    "table": {
-    "caption": "One molecule of caffeine",
+    "caption": "One molecule of theobromine",
     "cols": [
      "Element",
      "Atomic mass (u)",
@@ -16,12 +16,12 @@
      [
       "C",
       "12.011",
-      "8"
+      "7"
      ],
      [
       "H",
       "1.008",
-      "10"
+      "8"
      ],
      [
       "N",
@@ -110,16 +110,16 @@
    "practice": "4",
    "level": "apply",
    "diff": 1,
-   "q": "What is the molar mass of caffeine, in g/mol?",
+   "q": "What is the molar mass of theobromine, in g/mol?",
    "stimulus": "mole-molar-mass-s1",
    "why": {
-    "correct": "$8(12.011) + 10(1.008) + 4(14.007) + 2(15.999) = 194.19$ g/mol"
+    "correct": "$7(12.011) + 8(1.008) + 4(14.007) + 2(15.999) = 180.17$ g/mol"
    },
    "numeric": {
     "from": {
      "fn": "molarMass",
      "args": [
-      "C8H10N4O2"
+      "C7H8N4O2"
      ]
     },
     "prob": false,
@@ -150,17 +150,17 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "How many moles of caffeine are in the cup? You may type it as 1.2e-3.",
+   "q": "How many moles of theobromine are in the bar? You may type it as 1.2e-3.",
    "stimulus": "mole-molar-mass-s1",
    "why": {
-    "correct": "$0.095\\ \\text{g} \\times \\frac{1\\ \\text{mol}}{194.19\\ \\text{g}} = 4.9 \\times 10^{-4}$ mol"
+    "correct": "$0.220\\ \\text{g} \\times \\frac{1\\ \\text{mol}}{180.17\\ \\text{g}} = 1.22 \\times 10^{-3}$ mol"
    },
    "numeric": {
     "from": {
      "fn": "moles",
      "args": [
-      0.095,
-      "C8H10N4O2"
+      0.22,
+      "C7H8N4O2"
      ]
     },
     "prob": false,
@@ -172,11 +172,11 @@
       "from": {
        "fn": "moles",
        "args": [
-        95,
-        "C8H10N4O2"
+        220,
+        "C7H8N4O2"
        ]
       },
-      "why": "The mass is in milligrams. Change 95 mg to 0.095 g first."
+      "why": "The mass is in milligrams. Change 220. mg to 0.220 g first."
      }
     ]
    }
@@ -189,10 +189,10 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "How many nitrogen atoms are in the caffeine in the cup? You may type it as 1.2e20.",
+   "q": "How many nitrogen atoms are in the theobromine in the bar? You may type it as 1.2e20.",
    "stimulus": "mole-molar-mass-s1",
    "why": {
-    "correct": "$4.89 \\times 10^{-4}\\ \\text{mol} \\times \\frac{6.022 \\times 10^{23}\\ \\text{molecules}}{1\\ \\text{mol}} \\times \\frac{4\\ \\text{N}}{1\\ \\text{molecule}} = 1.2 \\times 10^{21}$ atoms"
+    "correct": "$1.22 \\times 10^{-3}\\ \\text{mol} \\times \\frac{6.022 \\times 10^{23}\\ \\text{molecules}}{1\\ \\text{mol}} \\times \\frac{4\\ \\text{N}}{1\\ \\text{molecule}} = 2.94 \\times 10^{21}$ atoms"
    },
    "numeric": {
     "from": {
@@ -203,8 +203,8 @@
       {
        "fn": "moles",
        "args": [
-        0.095,
-        "C8H10N4O2"
+        0.22,
+        "C7H8N4O2"
        ]
       }
      ]
@@ -220,8 +220,8 @@
         {
          "fn": "moles",
          "args": [
-          0.095,
-          "C8H10N4O2"
+          0.22,
+          "C7H8N4O2"
          ]
         }
        ]

@@ -29,8 +29,8 @@
   },
   "dimensional-analysis-s2": {
    "kind": "quantitative",
-   "title": "Gilding a dome",
-   "text": "Gold can be beaten into leaf so thin that a small mass covers a large area. A restorer plans to cover a dome.",
+   "title": "Seeding a burned slope",
+   "text": "After a fire, a crew spreads native grass seed on a bare slope so that rain does not wash the soil away.",
    "invented": true,
    "table": {
     "caption": "Planning numbers (invented data for practice)",
@@ -40,20 +40,20 @@
     ],
     "rows": [
      [
-      "Area of the dome",
+      "Area of the slope",
       "385 m<sup>2</sup>"
      ],
      [
-      "Area covered by 1.00 g of gold leaf",
+      "Area covered by 1.00 g of seed",
       "0.520 m<sup>2</sup>"
      ],
      [
-      "Mass of one troy ounce of gold",
-      "31.10 g"
+      "Seed in one packet",
+      "50.0 g"
      ],
      [
-      "Price of one troy ounce",
-      "\\$2,900"
+      "Price of one packet",
+      "\\$29.00"
      ]
     ]
    }
@@ -283,7 +283,7 @@
    "practice": "4",
    "level": "apply",
    "diff": 1,
-   "q": "How many grams of gold does the dome need?",
+   "q": "How many grams of seed does the slope need?",
    "stimulus": "dimensional-analysis-s2",
    "why": {
     "correct": "$385\\ \\text{m}^2 \\times \\frac{1.00\\ \\text{g}}{0.520\\ \\text{m}^2} = 740.$ g"
@@ -320,35 +320,23 @@
    "topic": "dimensional-analysis",
    "type": "numeric",
    "practice": "4",
-   "level": "apply",
+   "level": "analyze",
    "diff": 2,
-   "q": "What does the gold cost, in dollars?",
+   "q": "The shop sells whole packets. What does the crew pay for the seed, in dollars?",
    "stimulus": "dimensional-analysis-s2",
    "why": {
-    "correct": "$740.4\\ \\text{g} \\times \\frac{1\\ \\text{ozt}}{31.10\\ \\text{g}} \\times \\frac{2900\\ \\text{dollars}}{1\\ \\text{ozt}} = 69{,}000\\ \\text{dollars}$, where ozt means troy ounce."
+    "correct": "$740.\\ \\text{g} \\times \\frac{1\\ \\text{packet}}{50.0\\ \\text{g}} = 14.8$ packets, so the crew must buy 15. Then $15\\ \\text{packets} \\times \\frac{29.00\\ \\text{dollars}}{1\\ \\text{packet}} = 435$ dollars."
    },
    "numeric": {
     "from": {
      "fn": "mul",
      "args": [
-      {
-       "fn": "div",
-       "args": [
-        {
-         "fn": "div",
-         "args": [
-          385,
-          0.52
-         ]
-        },
-        31.1
-       ]
-      },
-      2900
+      15,
+      29
      ]
     },
     "prob": false,
-    "rel": 0.02,
+    "tol": 1,
     "mistakes": [
      {
       "from": {
@@ -357,14 +345,20 @@
         {
          "fn": "div",
          "args": [
-          385,
-          0.52
+          {
+           "fn": "div",
+           "args": [
+            385,
+            0.52
+           ]
+          },
+          50
          ]
         },
-        2900
+        29
        ]
       },
-      "why": "That price is for a troy ounce, not a gram. Change grams to troy ounces first."
+      "why": "You cannot buy 14.8 packets. Round up to whole packets before you find the price."
      }
     ]
    }
@@ -377,7 +371,7 @@
    "practice": "4",
    "level": "analyze",
    "diff": 2,
-   "q": "How many square centimeters does 1.00 g of the leaf cover?",
+   "q": "How many square centimeters does 1.00 g of the seed cover?",
    "stimulus": "dimensional-analysis-s2",
    "why": {
     "correct": "$0.520\\ \\text{m}^2 \\times \\left(\\frac{100\\ \\text{cm}}{1\\ \\text{m}}\\right)^2 = 5200\\ \\text{cm}^2$. The whole factor is squared."
