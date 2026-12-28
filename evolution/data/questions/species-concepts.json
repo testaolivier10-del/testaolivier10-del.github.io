@@ -1,0 +1,642 @@
+{
+ "stimuli": {
+  "species-concepts-s1": {
+   "kind": "quantitative",
+   "title": "Four populations of a small bat",
+   "text": "Bats of one group were caught at four sites. \"Trees\" says whether the bats of a site form a clade of their own in most gene trees. The Hill and Lake sites are 40 km apart, and bats of both kinds feed there together at night. The Island site is 600 km out at sea.",
+   "invented": true,
+   "table": {
+    "caption": "Four bat populations (invented data for practice)",
+    "cols": [
+     "Site",
+     "Forearm (mm)",
+     "Call (kHz)",
+     "Trees",
+     "Hybrids"
+    ],
+    "rows": [
+     [
+      "Hill",
+      "31",
+      "45",
+      "own clade",
+      "none among 200 bats with Lake"
+     ],
+     [
+      "Lake",
+      "31",
+      "55",
+      "own clade",
+      "none among 200 bats with Hill"
+     ],
+     [
+      "Coast",
+      "31",
+      "55",
+      "mixed with Lake",
+      "many with Lake"
+     ],
+     [
+      "Island",
+      "36",
+      "55",
+      "own clade",
+      "unknown"
+     ]
+    ]
+   }
+  },
+  "species-concepts-s2": {
+   "kind": "quantitative",
+   "title": "A ring around the mountains",
+   "text": "Greenish warblers live in forests around the high Tibetan Plateau. Researchers recorded songs and compared genes from place to place around the ring.",
+   "source": "Work of D. E. Irwin and colleagues, 2001 to 2014 (summary)",
+   "table": {
+    "caption": "Greenish warblers",
+    "cols": [
+     "Place",
+     "Observation"
+    ],
+    "rows": [
+     [
+      "South of the plateau",
+      "songs are short and simple"
+     ],
+     [
+      "Going north on the west side",
+      "songs change step by step"
+     ],
+     [
+      "Going north on the east side",
+      "songs change step by step, in another way"
+     ],
+     [
+      "Central Siberia, where both ends meet",
+      "two forms live side by side, do not react to each other's songs and very seldom interbreed"
+     ],
+     [
+      "Genomes around the ring",
+      "more than one old break, with later mixing"
+     ]
+    ]
+   }
+  },
+  "species-concepts-s3": {
+   "kind": "quantitative",
+   "title": "One giraffe or four?",
+   "text": "For a long time all giraffes were one species. In 2025 the International Union for Conservation of Nature recognized four. The table sums up the evidence and what each concept makes of it.",
+   "source": "IUCN, 2025, and genome studies from 2016 on (summary)",
+   "table": {
+    "caption": "Evidence on giraffes",
+    "cols": [
+     "Evidence",
+     "Fits one species",
+     "Fits four species"
+    ],
+    "rows": [
+     [
+      "In zoos, giraffes of different kinds can have young",
+      "yes",
+      ""
+     ],
+     [
+      "In the wild, very few genes pass between the four groups",
+      "",
+      "yes"
+     ],
+     [
+      "Genomes give four separate clades",
+      "",
+      "yes"
+     ],
+     [
+      "Coat patterns differ but overlap",
+      "partly",
+      "partly"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-species-concepts-1",
+   "unit": "speciation",
+   "topic": "species-concepts",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "By body measure alone, how many species would you name?",
+   "stimulus": "species-concepts-s1",
+   "why": {
+    "correct": "Hill, Lake and Coast have the same forearm, 31 mm. Island has 36 mm. That makes 2. (Calls are not body form.)"
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "The number of sites is not the number of forms. Three of them measure the same."
+     },
+     {
+      "value": 3,
+      "why": "That uses the calls or the trees as well. The question asks for body form alone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-species-concepts-2",
+   "unit": "speciation",
+   "topic": "species-concepts",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the biological species concept say about Hill and Lake?",
+   "stimulus": "species-concepts-s1",
+   "options": [
+    "They are one species, since their forearms are the same length",
+    "They are one species, since they live 40 km apart",
+    "They are two species, since they meet and do not interbreed",
+    "It gives no answer, since they are not found together"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Living together without hybrids is the best evidence this concept can have.",
+    "options": [
+     "This concept asks about breeding and not about looks.",
+     "They feed at the same place, so they have the chance to mate.",
+     "Right: 200 bats and no hybrid, although they feed in the same place.",
+     "They are. The case that is hard to judge is the island."
+    ]
+   }
+  },
+  {
+   "id": "evo-species-concepts-3",
+   "unit": "speciation",
+   "topic": "species-concepts",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is the island population hard to judge under the biological species concept?",
+   "stimulus": "species-concepts-s1",
+   "options": [
+    "It never meets the others, so nobody knows if they would interbreed",
+    "It differs in size, and size has to be the same within a species",
+    "It forms a clade of its own in most gene trees, which this concept does not allow",
+    "It is small, and small populations are not counted as species"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Many pairs of populations live apart. For them this concept needs a guess.",
+    "options": [
+     "Right: the concept is about breeding in nature, and nature gives no test here.",
+     "Size varies within many species.",
+     "The concept does not use trees.",
+     "Number does not matter."
+    ]
+   }
+  },
+  {
+   "id": "evo-species-concepts-4",
+   "unit": "speciation",
+   "topic": "species-concepts",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many species does the phylogenetic species concept give, if each clade that no smaller clade divides counts as one?",
+   "stimulus": "species-concepts-s1",
+   "why": {
+    "correct": "Hill, Lake with Coast, and Island: 3."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      1,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "Coast is mixed with Lake in the gene trees, so it is not a clade of its own."
+     },
+     {
+      "value": 2,
+      "why": "Hill and Lake look alike, but the trees separate them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-species-concepts-5",
+   "unit": "speciation",
+   "topic": "species-concepts",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which observation makes the two Siberian forms species under the biological concept?",
+   "stimulus": "species-concepts-s2",
+   "options": [
+    "Their songs change step by step from the south",
+    "They differ from the birds in the south",
+    "They live in the same kind of forest around the same high plateau",
+    "They live side by side and very seldom interbreed"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The test is what happens where they meet.",
+    "options": [
+     "Gradual change links the forms and does not separate them.",
+     "Differences between distant places are found within many species.",
+     "A shared region does not decide it.",
+     "Right: they have the chance and do not take it."
+    ]
+   }
+  },
+  {
+   "id": "evo-species-concepts-6",
+   "unit": "speciation",
+   "topic": "species-concepts",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What problem does the ring pose?",
+   "stimulus": "species-concepts-s2",
+   "options": [
+    "The ends interbreed, yet the neighbors act as different species",
+    "Neighbors interbreed all the way round, yet the ends act as two species",
+    "The birds do not fit on a tree, since they lack a common ancestor",
+    "The songs differ, yet each form lives in the same kind of forest"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Species form step by step, so some cases sit in between.",
+    "options": [
+     "It is the other way round.",
+     "Right: there is no clear place to draw a line.",
+     "All of them share ancestors.",
+     "That is no problem for any concept."
+    ]
+   }
+  },
+  {
+   "id": "evo-species-concepts-7",
+   "unit": "speciation",
+   "topic": "species-concepts",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The genomes show old breaks in the ring. How does this change the story?",
+   "stimulus": "species-concepts-s2",
+   "options": [
+    "Part of the divergence arose while some populations were cut off",
+    "The two Siberian forms turn out to belong to a single species",
+    "Songs turn out to have nothing to do with keeping them apart",
+    "The birds in the south turn out to be the youngest group"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Even the best known ring is not a perfect one.",
+    "options": [
+     "Right: the ring was not one unbroken chain for all of its history. It is a chain now in part because groups met again.",
+     "They still keep apart where they meet.",
+     "The breaks say nothing against a role of songs.",
+     "A break does not date the southern birds."
+    ]
+   }
+  },
+  {
+   "id": "evo-species-concepts-8",
+   "unit": "speciation",
+   "topic": "species-concepts",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do young born in zoos not settle the question?",
+   "stimulus": "species-concepts-s3",
+   "options": [
+    "Animals in zoos are not related to those in the wild",
+    "Young born in zoos are sterile when their parents differ in kind and in place of origin",
+    "The concept asks what happens in nature, and cages remove barriers",
+    "The phylogenetic concept is the one that uses zoo data"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Being able to breed is not the same as breeding.",
+    "options": [
+     "They come from wild ancestors.",
+     "The question is not about their fertility.",
+     "Right: lions and tigers have young in zoos too, and nobody calls them one species.",
+     "It uses trees."
+    ]
+   }
+  },
+  {
+   "id": "evo-species-concepts-9",
+   "unit": "speciation",
+   "topic": "species-concepts",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is at stake when one species becomes four on paper?",
+   "stimulus": "species-concepts-s3",
+   "options": [
+    "The animals change their behavior, since they belong to new groups",
+    "Each has fewer animals, so some may be at greater risk than the whole seemed",
+    "Evolution speeds up, since four small species will change faster than a single large one",
+    "The older name is lost, since each species gets a new one"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Species lists have practical effects.",
+    "options": [
+     "A name does not change an animal.",
+     "Right: laws and money often go by species. A large total can hide a small group.",
+     "Naming has no effect on the rate.",
+     "One of the four keeps the old name."
+    ]
+   }
+  },
+  {
+   "id": "evo-species-concepts-10",
+   "unit": "speciation",
+   "topic": "species-concepts",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student has 40 blood samples from giraffes in two neighboring regions. Which result would speak most strongly for a single species there?",
+   "stimulus": "species-concepts-s3",
+   "options": [
+    "A mean coat pattern that differs between the regions",
+    "Two groups in the gene trees that match the regions",
+    "The same number of chromosomes in each of the 40 samples",
+    "Many animals with recent ancestors from both regions"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Look for gene flow in nature.",
+    "options": [
+     "A difference on average occurs within species too.",
+     "That speaks for two species.",
+     "Many distinct species share a chromosome number.",
+     "Right: frequent mixing in the wild means that genes flow between the groups."
+    ]
+   }
+  },
+  {
+   "id": "evo-species-concepts-11",
+   "unit": "speciation",
+   "topic": "species-concepts",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which concept can a scientist apply to fossils?",
+   "options": [
+    "The biological species concept",
+    "Both, since fossils keep DNA",
+    "The morphological species concept",
+    "Neither, since fossils are not species"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "It is still the concept most often used in practice.",
+    "options": [
+     "Nobody can see who mated with whom in a fossil.",
+     "Most fossils are too old to hold DNA.",
+     "Right: bones and shells show form and not breeding.",
+     "Fossils were living members of species."
+    ]
+   }
+  },
+  {
+   "id": "evo-species-concepts-12",
+   "unit": "speciation",
+   "topic": "species-concepts",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Bdelloid rotifers reproduce without males. Why does the biological species concept fail for them?",
+   "options": [
+    "There is no interbreeding to define a group by",
+    "They have too few traits to be told apart",
+    "They change too fast to be given names",
+    "They live in water, where barriers do not exist"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Bacteria raise the same problem.",
+    "options": [
+     "Right: each line is on its own. Form, ecology or trees have to be used.",
+     "Hundreds have been described from their form.",
+     "Their rate of change is not the problem.",
+     "Barriers exist in water too."
+    ]
+   }
+  },
+  {
+   "id": "evo-species-concepts-13",
+   "unit": "speciation",
+   "topic": "species-concepts",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "Two populations of beetles have $F_{ST} = 0.60$. With the island model, $N_e m = \\frac{1}{4}\\left(\\frac{1}{F_{ST}} - 1\\right)$. How many migrants per generation does this suggest?",
+   "why": {
+    "correct": "$\\frac{1}{4}\\left(\\frac{1}{0.60} - 1\\right) = \\frac{0.667}{4} = 0.17$. That is one migrant in about six generations, too few to hold the populations together."
+   },
+   "numeric": {
+    "from": {
+     "fn": "nmFromFst",
+     "args": [
+      0.6
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            1,
+            0.6
+           ]
+          },
+          1
+         ]
+        },
+        1
+       ]
+      },
+      "why": "You left out the factor of one quarter."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        2.4
+       ]
+      },
+      "why": "Subtract 1 before you divide by 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-species-concepts-14",
+   "unit": "speciation",
+   "topic": "species-concepts",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "At a pond, two kinds of toad breed on the same nights. One kind makes up 70% of the adults. If they paired at random, what share of the pairs would be mixed?",
+   "why": {
+    "correct": "A mixed pair can form in two ways: $2 \\times 0.70 \\times 0.30 = 0.42$. Counts far below 42% are a sign of isolation."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      0.7,
+      0.3
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "value": 0.21,
+      "why": "A female of the first kind with a male of the second is one way. The reverse is the other, so multiply by 2."
+     },
+     {
+      "value": 0.5,
+      "why": "That holds when both kinds are equally common."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-species-concepts-15",
+   "unit": "speciation",
+   "topic": "species-concepts",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At the same pond, with a random share of mixed pairs of 0.42, 500 pairs were caught and 21 were mixed. Write the setup for the observed number of mixed pairs as a share of the number expected at random. Then give the number.",
+   "why": {
+    "correct": "Expected: $0.42 \\times 500 = 210$ pairs. Observed: 21. The share is $\\frac{21}{210} = 0.10$, so nine out of ten mixed pairs are missing."
+   },
+   "setup": {
+    "answer": "21 / (0.42 * 500)",
+    "mistakes": [
+     {
+      "expr": "21 / 500 / 1",
+      "why": "That is the share of all pairs. Compare with the number expected if they paired at random."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       21,
+       210
+      ]
+     },
+     "prob": false,
+     "tol": 0.002
+    }
+   }
+  },
+  {
+   "id": "evo-species-concepts-16",
+   "unit": "speciation",
+   "topic": "species-concepts",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "DNA from a \"single\" species of skipper butterfly falls into ten groups with no intermediates. The caterpillars of each group look different and eat different plants. The adults look alike. Which conclusions are sound? Select all that apply.",
+   "options": [
+    "These are probably cryptic species",
+    "Adult form alone would have missed the difference",
+    "The groups differ in chromosome number",
+    "The groups have just begun to diverge, since the adults look alike"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "A case like this was described from Costa Rica in 2004.",
+    "options": [
+     "Right: DNA, caterpillars and food plants agree, and there are no signs of mixing.",
+     "Right: the adults look alike.",
+     "Not right: nothing in the case says so.",
+     "Not right: looks can stay the same for a long time."
+    ]
+   }
+  },
+  {
+   "id": "evo-species-concepts-17",
+   "unit": "speciation",
+   "topic": "species-concepts",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Biologists use more than twenty definitions of a species. Which statement describes the situation best?",
+   "options": [
+    "They disagree on whether species exist, so the word has no meaning in practice",
+    "They wait for a genome of each species, after which one definition will be enough",
+    "They use a definition for animals and lack one for plants or bacteria",
+    "They agree that lineages split, and differ on which sign of a split should count"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "State which concept you use, and the evidence for it.",
+    "options": [
+     "Most groups are clear. The hard cases are those in the middle of splitting.",
+     "Genomes show degrees of separation and not a line.",
+     "Several are used for each.",
+     "Right: lost interbreeding, own traits and own ancestry often come at different times."
+    ]
+   }
+  }
+ ]
+}
