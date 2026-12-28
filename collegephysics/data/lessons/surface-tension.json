@@ -1,0 +1,72 @@
+{
+ "topic": "surface-tension",
+ "hook": "An insect walks across a pond as if the water had a skin. A baby born too early struggles for each breath. The same small force is at work in both: molecules at a surface that pull on their neighbors and want the surface to shrink.",
+ "prereq": [
+  {
+   "q": "A liquid column 5.0 cm high has a density of 1000 kg/m³. What pressure does it add at the bottom?",
+   "options": [
+    "490 Pa",
+    "49 Pa",
+    "4900 Pa"
+   ],
+   "correct": 0,
+   "why": "ρgh = (1000)(9.80)(0.050) Pa.",
+   "review": "density-pressure-depth"
+  },
+  {
+   "q": "Which quantity drives the flow of a real fluid through a tube?",
+   "options": [
+    "The pressure difference between its ends",
+    "The pressure at its middle",
+    "The absolute pressure at its start"
+   ],
+   "correct": 0,
+   "why": "Q = ΔP/R.",
+   "review": "viscosity-poiseuille"
+  }
+ ],
+ "figure": {
+  "figure": "surface-tension-tubes",
+  "caption": "Half the radius, twice the height. The pull at the wall lifts the water until its weight balances it."
+ },
+ "chain": [
+  {
+   "cause": "Molecules at a surface have neighbors on one side only",
+   "effect": "the surface pulls together like a stretched skin"
+  },
+  {
+   "cause": "An object dents the surface",
+   "effect": "the surface pulls up along its edge"
+  },
+  {
+   "cause": "A liquid is drawn to the wall of a thin tube",
+   "effect": "it climbs until its weight matches the pull"
+  },
+  {
+   "cause": "A surface curves around an air space",
+   "effect": "the pressure inside must be higher, most of all if it is small"
+  }
+ ],
+ "ideas": [
+  "<b>Surface tension:</b> $\\gamma = \\frac{F}{L}$, in N/m. Count each side that the surface pulls on.",
+  "<b>Capillary rise:</b> $h = \\frac{2\\gamma\\cos\\theta}{\\rho gr}$.",
+  "<b>Contact angle:</b> below 90° the liquid climbs, above 90° it is pushed down.",
+  "<b>Laplace's law:</b> $\\Delta P = \\frac{2\\gamma}{r}$ for a drop or an air sac, $\\frac{4\\gamma}{r}$ for a soap bubble.",
+  "<b>Surfactants</b> lower γ."
+ ],
+ "misconception": {
+  "wrong": "A needle on water floats because of the buoyant force.",
+  "right": "Steel is far denser than water. The needle is held by the pull of the dented surface. Push it through the surface and it sinks."
+ },
+ "check": [
+  "cph-surface-tension-1",
+  "cph-surface-tension-2",
+  "cph-surface-tension-3",
+  "cph-surface-tension-5",
+  "cph-surface-tension-6",
+  "cph-surface-tension-9",
+  "cph-surface-tension-11",
+  "cph-surface-tension-14"
+ ],
+ "summary": "Surface tension is a force per length along a liquid surface. It holds up small things, lifts liquids in thin tubes and raises the pressure inside small bubbles. It matters for small sizes, because length shrinks more slowly than weight."
+}

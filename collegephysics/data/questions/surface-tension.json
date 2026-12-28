@@ -1,0 +1,1012 @@
+{
+ "stimuli": {
+  "surface-tension-s1": {
+   "kind": "visual",
+   "title": "Walking on water",
+   "text": "An insect with a mass of 25 mg stands on a pond. Four long legs lie on the surface, each touching it along 6.0 mm. The surface pulls on both sides of each leg. At most, both pulls point straight up. The surface tension of the water is 0.073 N/m.",
+   "invented": true,
+   "figure": "surface-tension-leg"
+  },
+  "surface-tension-s2": {
+   "kind": "visual",
+   "title": "Thin tubes in water",
+   "text": "Three clean glass tubes stand in water at 20 °C. Water wets clean glass completely, so its contact angle is 0°. Use 0.0728 N/m for water.",
+   "invented": true,
+   "figure": "surface-tension-tubes"
+  },
+  "surface-tension-s3": {
+   "kind": "quantitative",
+   "title": "Tiny air sacs",
+   "text": "The lungs hold hundreds of millions of tiny air sacs, lined with a thin film of liquid. Surface tension tries to shrink them. The extra pressure needed to keep one open is 2γ/<i>r</i>. The lining holds a surfactant, which lowers the surface tension, and most of all when a sac is small. The table compares two sizes, with it and without it.",
+   "invented": true,
+   "table": {
+    "caption": "Two air sacs (invented data for practice)",
+    "cols": [
+     "Sac",
+     "Radius (mm)",
+     "γ with surfactant (N/m)",
+     "γ without it (N/m)"
+    ],
+    "rows": [
+     [
+      "Large",
+      "0.120",
+      "0.025",
+      "0.050"
+     ],
+     [
+      "Small",
+      "0.050",
+      "0.008",
+      "0.050"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-surface-tension-1",
+   "unit": "fluids",
+   "topic": "surface-tension",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Why does a small drop of water pull itself into a ball?",
+   "options": [
+    "A ball has the least surface",
+    "Gravity presses it into a round shape",
+    "The air around it is lighter than water",
+    "A ball has the largest volume for its mass"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It costs energy to make more surface.",
+    "options": [
+     "Right: for one volume of water it has the smallest surface. Molecules pull on each other, so the surface shrinks as far as it can.",
+     "Gravity flattens a drop that lies on a table.",
+     "The shape comes from the pull inside the water.",
+     "The volume is set by the density and does not depend on the shape."
+    ]
+   }
+  },
+  {
+   "id": "cph-surface-tension-2",
+   "unit": "fluids",
+   "topic": "surface-tension",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the largest upward force the surface can give, in N. Then give the number.",
+   "stimulus": "surface-tension-s1",
+   "why": {
+    "correct": "Force is surface tension times length, and each leg has two sides: $F = 2\\gamma L = 2(0.073\\text{ N/m})(4)(0.0060\\text{ m}) = 3.5 \\times 10^{-3}\\text{ N}$."
+   },
+   "setup": {
+    "answer": "2 * 0.073 * 4 * 0.0060",
+    "mistakes": [
+     {
+      "expr": "0.073 * 4 * 0.0060",
+      "why": "The surface pulls on both sides of each leg."
+     },
+     {
+      "expr": "2 * 0.073 * 0.0060",
+      "why": "Four legs touch the water."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           2,
+           0.073
+          ]
+         },
+         4
+        ]
+       },
+       0.006
+      ]
+     },
+     "prob": false,
+     "unit": "N",
+     "rel": 0.02,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-surface-tension-3",
+   "unit": "fluids",
+   "topic": "surface-tension",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many times the weight of the insect is that?",
+   "stimulus": "surface-tension-s1",
+   "why": {
+    "correct": "The weight is $(2.5 \\times 10^{-5}\\text{ kg})(9.80\\text{ m/s}^2) = 2.45 \\times 10^{-4}\\text{ N}$. $\\frac{3.5 \\times 10^{-3}}{2.45 \\times 10^{-4}} = 14$. So it can jump off the water too."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            0.073
+           ]
+          },
+          4
+         ]
+        },
+        0.006
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        2.5e-05,
+        9.8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "rel": 0.03,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              2,
+              0.073
+             ]
+            },
+            4
+           ]
+          },
+          0.006
+         ]
+        },
+        2.5e-05
+       ]
+      },
+      "why": "Compare the force with the weight, mg, not with the mass."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-surface-tension-4",
+   "unit": "fluids",
+   "topic": "surface-tension",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Imagine an insect of the same shape that is 20 times as large in each direction. How many times its weight could the surface hold?",
+   "stimulus": "surface-tension-s1",
+   "why": {
+    "correct": "The force goes as the length, 20. The weight goes as the volume, $20^3 = 8000$. The ratio falls by a factor of 400: $\\frac{14.3}{400} = 0.036$. It would sink at once."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                2,
+                0.073
+               ]
+              },
+              4
+             ]
+            },
+            0.006
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            2.5e-05,
+            9.8
+           ]
+          }
+         ]
+        },
+        20
+       ]
+      },
+      {
+       "fn": "pow",
+       "args": [
+        20,
+        3
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "rel": 0.04,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                2,
+                0.073
+               ]
+              },
+              4
+             ]
+            },
+            0.006
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            2.5e-05,
+            9.8
+           ]
+          }
+         ]
+        },
+        20
+       ]
+      },
+      "why": "The weight grows as the cube of the size and the force as the size."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-surface-tension-5",
+   "unit": "fluids",
+   "topic": "surface-tension",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A drop of dish soap is put on the pond near the insect. What happens?",
+   "stimulus": "surface-tension-s1",
+   "options": [
+    "It stands higher, since soap makes the surface stronger",
+    "Nothing changes, since the insect weighs the same",
+    "It floats lower, since soapy water has a far lower density",
+    "It sinks deeper, since the surface pulls less"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "This is one reason why soap in streams harms the animals there.",
+    "options": [
+     "Soap weakens the pull of the surface. That is how it lets water spread.",
+     "The weight is the same, but the largest force that can hold it has fallen.",
+     "The density hardly changes, and the insect is not held up by displaced water.",
+     "Right: soap lowers the surface tension to about half and also helps water to wet the legs."
+    ]
+   }
+  },
+  {
+   "id": "cph-surface-tension-6",
+   "unit": "fluids",
+   "topic": "surface-tension",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How high would the water rise in a tube with a radius of 0.25 mm, in mm?",
+   "stimulus": "surface-tension-s2",
+   "why": {
+    "correct": "$h = \\frac{2\\gamma\\cos\\theta}{\\rho gr} = \\frac{2(0.0728\\text{ N/m})(1)}{(1000\\text{ kg/m}^3)(9.80\\text{ m/s}^2)(2.5 \\times 10^{-4}\\text{ m})} = 0.0594\\text{ m} = 59\\text{ mm}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          0.0728
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            1000,
+            9.8
+           ]
+          },
+          0.00025
+         ]
+        }
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            0.0728
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              1000,
+              9.8
+             ]
+            },
+            0.0005
+           ]
+          }
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "That uses the diameter. The formula has the radius."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-surface-tension-7",
+   "unit": "fluids",
+   "topic": "surface-tension",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A tube of 0.40 mm radius is put into mercury in place of water. Mercury has 13,600 kg/m³, a surface tension of 0.465 N/m and a contact angle of 140° with glass. How far is the level in the tube from the level outside, in mm? Give a minus sign if it is lower.",
+   "stimulus": "surface-tension-s2",
+   "why": {
+    "correct": "$h = \\frac{2(0.465)\\cos 140°}{(13{,}600)(9.80)(4.0 \\times 10^{-4})}\\text{ m} = -0.0134\\text{ m} = -13\\text{ mm}$. The level is lower: mercury holds on to itself more than to glass."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            0.465
+           ]
+          },
+          {
+           "fn": "cos",
+           "args": [
+            140
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            13600,
+            9.8
+           ]
+          },
+          0.0004
+         ]
+        }
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "mm",
+    "rel": 0.03,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              -2,
+              0.465
+             ]
+            },
+            {
+             "fn": "cos",
+             "args": [
+              140
+             ]
+            }
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              13600,
+              9.8
+             ]
+            },
+            0.0004
+           ]
+          }
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "The cosine of 140° is negative, so the level inside is lower."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-surface-tension-8",
+   "unit": "fluids",
+   "topic": "surface-tension",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A glass tube is broken off just 20 mm above the water. Its radius is 0.20 mm, so the water \"should\" rise 74 mm. What happens?",
+   "stimulus": "surface-tension-s2",
+   "options": [
+    "Water flows out at the top like a small fountain",
+    "Water stays at the level outside, as the tube is too short",
+    "Water fills it to the top and stays there, with a flatter curve",
+    "Water rises to 20 mm and then sinks back out of the tube"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The surface stops at the rim and flattens until its pull matches the weight of the short column.",
+    "options": [
+     "That would be a machine that runs forever for free. Energy conservation forbids it.",
+     "The pull at the wall lifts it as far as there is tube.",
+     "Right: the surface needs just enough upward pull for 20 mm, so its angle at the rim changes.",
+     "Nothing pulls it back down once it is in balance."
+    ]
+   }
+  },
+  {
+   "id": "cph-surface-tension-9",
+   "unit": "fluids",
+   "topic": "surface-tension",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What extra pressure keeps the small sac open without surfactant, in Pa?",
+   "stimulus": "surface-tension-s3",
+   "why": {
+    "correct": "$\\Delta P = \\frac{2\\gamma}{r} = \\frac{2(0.050\\text{ N/m})}{5.0 \\times 10^{-5}\\text{ m}} = 2000\\text{ Pa}$, or 15 mmHg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        0.05
+       ]
+      },
+      5e-05
+     ]
+    },
+    "prob": false,
+    "unit": "Pa",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          0.05
+         ]
+        },
+        0.05
+       ]
+      },
+      "why": "The radius has to be in meters."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          4,
+          0.05
+         ]
+        },
+        5e-05
+       ]
+      },
+      "why": "The 4 is for a soap bubble in air, which has two surfaces. The sac has one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-surface-tension-10",
+   "unit": "fluids",
+   "topic": "surface-tension",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is it with surfactant, in Pa?",
+   "stimulus": "surface-tension-s3",
+   "why": {
+    "correct": "$\\Delta P = \\frac{2(0.008\\text{ N/m})}{5.0 \\times 10^{-5}\\text{ m}} = 320\\text{ Pa}$, less than one sixth."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        0.008
+       ]
+      },
+      5e-05
+     ]
+    },
+    "prob": false,
+    "unit": "Pa",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          0.025
+         ]
+        },
+        5e-05
+       ]
+      },
+      "why": "That is the value for the large sac."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-surface-tension-11",
+   "unit": "fluids",
+   "topic": "surface-tension",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A large and a small sac are connected by an airway. What happens without surfactant?",
+   "stimulus": "surface-tension-s3",
+   "options": [
+    "The large one empties into the small one",
+    "The small one empties into the large one",
+    "Both keep their size, since the surface tension is equal",
+    "Both grow until they have the same radius"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "With surfactant the pressures are 320 Pa and 417 Pa, so the small sac stays open.",
+    "options": [
+     "The pressure is higher in the smaller sac.",
+     "Right: 2000 Pa in the small one against 833 Pa in the large one pushes the air over.",
+     "With equal γ, the pressure is higher where the radius is smaller.",
+     "The small one shrinks, and the smaller it gets, the higher its pressure."
+    ]
+   }
+  },
+  {
+   "id": "cph-surface-tension-12",
+   "unit": "fluids",
+   "topic": "surface-tension",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A soap bubble in air has a radius of 1.8 cm. The surface tension of the soapy water is 0.030 N/m. What is the gauge pressure inside, in Pa?",
+   "why": {
+    "correct": "The thin film has an inner and an outer surface: $P = \\frac{4\\gamma}{r} = \\frac{4(0.030\\text{ N/m})}{0.018\\text{ m}} = 6.7\\text{ Pa}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        0.03
+       ]
+      },
+      0.018
+     ]
+    },
+    "prob": false,
+    "unit": "Pa",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          0.03
+         ]
+        },
+        0.018
+       ]
+      },
+      "why": "A film has two surfaces, inside and outside."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-surface-tension-13",
+   "unit": "fluids",
+   "topic": "surface-tension",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The water vessels of a tree have a radius of about 25 μm. How high could water rise in them by capillary action alone, at best, in m? Use 0.0728 N/m.",
+   "why": {
+    "correct": "$h = \\frac{2(0.0728)}{(1000)(9.80)(2.5 \\times 10^{-5})}\\text{ m} = 0.59\\text{ m}$. Trees are far taller. Water that evaporates from the far thinner pores of the leaves pulls the column up."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        0.0728
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1000,
+          9.8
+         ]
+        },
+        2.5e-05
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          0.0728
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            1000,
+            9.8
+           ]
+          },
+          5e-05
+         ]
+        }
+       ]
+      },
+      "why": "Use the radius, not the diameter."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-surface-tension-14",
+   "unit": "fluids",
+   "topic": "surface-tension",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "To measure surface tension, a lab lifts a thin wire ring with a radius of 2.00 cm out of a liquid. Just before the film breaks, the liquid pulls down on the ring with 14.6 mN. The film holds on to the ring along its inner and its outer edge. What is the surface tension, in N/m?",
+   "why": {
+    "correct": "The length is two times the circle: $L = 2(2\\pi r) = 4\\pi(0.0200\\text{ m}) = 0.251\\text{ m}$. $\\gamma = \\frac{F}{L} = \\frac{0.0146\\text{ N}}{0.251\\text{ m}} = 0.058\\text{ N/m}$, the value for blood."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.0146,
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            2
+           ]
+          },
+          3.141592653589793
+         ]
+        },
+        0.02
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "N/m",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.0146,
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            3.141592653589793
+           ]
+          },
+          0.02
+         ]
+        }
+       ]
+      },
+      "why": "The film pulls on the inner and on the outer edge, so the length counts twice."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-surface-tension-15",
+   "unit": "fluids",
+   "topic": "surface-tension",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two paper towels are made of the same fiber. The gaps between the fibers are half as wide in towel A as in towel B. Both hang with one end in water. What do you expect?",
+   "options": [
+    "The water climbs higher in towel B",
+    "The water climbs equally high in both",
+    "The water climbs in neither, since paper is no tube",
+    "The water climbs higher in towel A"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Towel B may still soak up a spill faster, because water flows more easily through wide gaps.",
+    "options": [
+     "Wide gaps hold more water, but they lift it less high.",
+     "The fiber is the same, but the size of the gaps matters too.",
+     "The gaps between the fibers act like many thin tubes.",
+     "Right: h goes as 1/r, so half the gap gives up to twice the height."
+    ]
+   }
+  },
+  {
+   "id": "cph-surface-tension-16",
+   "unit": "fluids",
+   "topic": "surface-tension",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Water beads up on a waxed car and spreads out on clean glass. Which statement explains it? Select all that apply.",
+   "options": [
+    "Water is pulled more strongly by glass than by wax",
+    "Water has a higher surface tension on wax than on glass",
+    "Water is pushed away by wax",
+    "Water is heavier on glass than on wax"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "The contact angle tells you which pull wins: small on glass, over 90° on wax.",
+    "options": [
+     "Right: strong adhesion makes water spread, and weak adhesion lets cohesion win.",
+     "Not right: the surface tension of water against air is the same. The wall is what differs.",
+     "Not right: the pull of wax on water is weak, but it is a pull.",
+     "Not right: a drop has the same weight on both."
+    ]
+   }
+  },
+  {
+   "id": "cph-surface-tension-17",
+   "unit": "fluids",
+   "topic": "surface-tension",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "You wash a greasy plate. Complete the statement about the soap.",
+   "why": {
+    "correct": "Warm water helps too: its surface tension is a little lower."
+   },
+   "specific": {
+    "frame": "Soap ___ the surface tension of the water. The water then ___ the grease. The angle between drop and plate gets ___.",
+    "slots": {
+     "a": {
+      "label": "Effect on surface tension",
+      "options": [
+       "lowers",
+       "raises"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A stronger pull of the surface would make water bead up more."
+      }
+     },
+     "b": {
+      "label": "Water on grease",
+      "options": [
+       "spreads over",
+       "beads up on"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Pure water does that. Soap helps it to wet the grease."
+      }
+     },
+     "c": {
+      "label": "Contact angle",
+      "options": [
+       "smaller",
+       "larger"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A large angle means a round drop that does not wet."
+      }
+     }
+    },
+    "model": "Soap lowers the surface tension of the water. The water then spreads over the grease. The angle between drop and plate gets smaller."
+   }
+  }
+ ]
+}
