@@ -2,27 +2,27 @@
  "stimuli": {
   "selective-precipitation-s1": {
    "kind": "quantitative",
-   "title": "Magnesium from the sea",
-   "text": "Magnesium metal has been made from seawater. The first step raises the pH until Mg(OH)<sub>2</sub> falls out. Use the two concentrations and constants below for 25 °C.",
-   "source": "Typical seawater concentrations and published constants at 25 °C",
+   "title": "Lithium from a salt lake",
+   "text": "Lithium for batteries comes partly from salty lake water. Other metals in it have to go first. Magnesium is taken out as Mg(OH)<sub>2</sub> by raising the pH. This brine also holds some calcium.",
+   "invented": true,
    "table": {
-    "caption": "Two ions in seawater",
+    "caption": "Two ions in a brine at 25 °C (invented data for practice)",
     "cols": [
      "Ion",
-     "In seawater (M)",
+     "In the brine (M)",
      "Hydroxide",
      "<i>K</i><sub>sp</sub>"
     ],
     "rows": [
      [
       "Mg<sup>2+</sup>",
-      "0.053",
+      "0.20",
       "Mg(OH)<sub>2</sub>",
       "5.6 × 10<sup>−12</sup>"
      ],
      [
       "Ca<sup>2+</sup>",
-      "0.010",
+      "0.025",
       "Ca(OH)<sub>2</sub>",
       "5.0 × 10<sup>−6</sup>"
      ]
@@ -31,11 +31,11 @@
   },
   "selective-precipitation-s2": {
    "kind": "quantitative",
-   "title": "Two ions, one test",
-   "text": "A solution is 0.010 M in Ba<sup>2+</sup> and 0.010 M in Sr<sup>2+</sup>. Solid Na<sub>2</sub>CrO<sub>4</sub> is added very slowly, with stirring. The volume does not change.",
-   "source": "Published constants at 25 °C",
+   "title": "Cleaning a strontium solution",
+   "text": "Strontium salts give fireworks their red color. A factory has a solution of 0.50 M Sr<sup>2+</sup> that is spoiled by 0.0040 M Ba<sup>2+</sup>. It adds solid Na<sub>2</sub>CrO<sub>4</sub> very slowly, with stirring. The volume does not change.",
+   "invented": true,
    "table": {
-    "caption": "Two chromates",
+    "caption": "Two chromates (invented data for practice)",
     "cols": [
      "Solid",
      "<i>K</i><sub>sp</sub> at 25 °C"
@@ -91,7 +91,7 @@
    "q": "At what pH does Mg(OH)<sub>2</sub> begin to form?",
    "stimulus": "selective-precipitation-s1",
    "why": {
-    "correct": "$[OH^-] = \\sqrt{\\frac{5.6 \\times 10^{-12}}{0.053}} = 1.03 \\times 10^{-5}\\ \\text{M}$. pOH = 4.99 and pH = 9.01."
+    "correct": "$[OH^-] = \\sqrt{\\frac{5.6 \\times 10^{-12}}{0.20}} = 5.3 \\times 10^{-6}\\ \\text{M}$. pOH = 5.28 and pH = 8.72."
    },
    "numeric": {
     "from": {
@@ -108,7 +108,7 @@
            "fn": "div",
            "args": [
             5.6e-12,
-            0.053
+            0.2
            ]
           }
          ]
@@ -131,7 +131,7 @@
            "fn": "div",
            "args": [
             5.6e-12,
-            0.053
+            0.2
            ]
           }
          ]
@@ -166,7 +166,7 @@
         }
        ]
       },
-      "why": "That is a saturated solution in pure water. Here [Mg<sup>2+</sup>] is fixed at 0.053 M."
+      "why": "That is a saturated solution in pure water. Here [Mg<sup>2+</sup>] is fixed at 0.20 M."
      }
     ]
    }
@@ -182,7 +182,7 @@
    "q": "The pH is raised to 11.00. What is the highest [Mg<sup>2+</sup>] that can stay dissolved, in M?",
    "stimulus": "selective-precipitation-s1",
    "why": {
-    "correct": "$[OH^-] = 1.0 \\times 10^{-3}\\ \\text{M}$. $[Mg^{2+}] = \\frac{5.6 \\times 10^{-12}}{(1.0 \\times 10^{-3})^2} = 5.6 \\times 10^{-6}\\ \\text{M}$. About 99.99% of the magnesium has left the water."
+    "correct": "$[OH^-] = 1.0 \\times 10^{-3}\\ \\text{M}$. $[Mg^{2+}] = \\frac{5.6 \\times 10^{-12}}{(1.0 \\times 10^{-3})^2} = 5.6 \\times 10^{-6}\\ \\text{M}$. Only 0.003% of the magnesium is still in the brine."
    },
    "numeric": {
     "from": {
@@ -221,18 +221,18 @@
    "stimulus": "selective-precipitation-s1",
    "options": [
     "No, because calcium does not react with hydroxide",
-    "Yes, because <i>Q</i> is 1.0 × 10<sup>−5</sup>, above its <i>K</i><sub>sp</sub>",
+    "Yes, because <i>Q</i> is 2.5 × 10<sup>−5</sup>, above its <i>K</i><sub>sp</sub>",
     "Yes, because each metal hydroxide falls out in base",
-    "No, because <i>Q</i> is 1.0 × 10<sup>−8</sup>, below its <i>K</i><sub>sp</sub>"
+    "No, because <i>Q</i> is 2.5 × 10<sup>−8</sup>, below its <i>K</i><sub>sp</sub>"
    ],
    "correct": 3,
    "why": {
-    "correct": "$Q = [Ca^{2+}][OH^-]^2 = 0.010 \\times 1.0 \\times 10^{-6} = 1.0 \\times 10^{-8}$.",
+    "correct": "$Q = [Ca^{2+}][OH^-]^2 = 0.025 \\times 1.0 \\times 10^{-6} = 2.5 \\times 10^{-8}$.",
     "options": [
      "It does, at a high enough [OH<sup>−</sup>].",
-     "That leaves out the square: $0.010 \\times (1.0 \\times 10^{-3})^2$.",
+     "That leaves out the square: $0.025 \\times (1.0 \\times 10^{-3})^2$.",
      "Each has its own <i>K</i><sub>sp</sub>. Calcium hydroxide is far more soluble.",
-     "Right: the water could hold 500 times more calcium hydroxide."
+     "Right: the brine could hold 200 times more calcium hydroxide."
     ]
    }
   },
@@ -247,7 +247,7 @@
    "q": "What is the highest pH that keeps all of the Ca<sup>2+</sup> in solution?",
    "stimulus": "selective-precipitation-s1",
    "why": {
-    "correct": "$[OH^-] = \\sqrt{\\frac{5.0 \\times 10^{-6}}{0.010}} = 0.022\\ \\text{M}$. pOH = 1.65 and pH = 12.35. Anywhere from pH 11 to 12 gives a clean separation."
+    "correct": "$[OH^-] = \\sqrt{\\frac{5.0 \\times 10^{-6}}{0.025}} = 0.014\\ \\text{M}$. pOH = 1.85 and pH = 12.15. Any pH from about 11 to 12 gives a clean separation."
    },
    "numeric": {
     "from": {
@@ -264,7 +264,7 @@
            "fn": "div",
            "args": [
             5e-06,
-            0.01
+            0.025
            ]
           }
          ]
@@ -288,7 +288,7 @@
            "fn": "div",
            "args": [
             5e-06,
-            0.01
+            0.025
            ]
           }
          ]
@@ -311,14 +311,14 @@
    "q": "At what [CrO<sub>4</sub><sup>2−</sup>], in M, does the first solid appear?",
    "stimulus": "selective-precipitation-s2",
    "why": {
-    "correct": "BaCrO<sub>4</sub> comes first: $\\frac{1.2 \\times 10^{-10}}{0.010} = 1.2 \\times 10^{-8}\\ \\text{M}$."
+    "correct": "BaCrO<sub>4</sub> comes first: $\\frac{1.2 \\times 10^{-10}}{0.0040} = 3.0 \\times 10^{-8}\\ \\text{M}$."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
       1.2e-10,
-      0.01
+      0.004
      ]
     },
     "prob": false,
@@ -330,7 +330,7 @@
        "fn": "div",
        "args": [
         3.6e-05,
-        0.01
+        0.5
        ]
       },
       "why": "That is where SrCrO<sub>4</sub> begins. BaCrO<sub>4</sub> needs far less chromate."
@@ -342,7 +342,7 @@
         1.2e-10
        ]
       },
-      "why": "The square root is for a salt in pure water. Here [Ba<sup>2+</sup>] is 0.010 M."
+      "why": "The square root is for a salt in pure water. Here [Ba<sup>2+</sup>] is 0.0040 M."
      }
     ]
    }
@@ -358,7 +358,7 @@
    "q": "What is [Ba<sup>2+</sup>], in M, at the moment when SrCrO<sub>4</sub> begins to form?",
    "stimulus": "selective-precipitation-s2",
    "why": {
-    "correct": "Strontium starts at $[CrO_4^{2-}] = \\frac{3.6 \\times 10^{-5}}{0.010} = 3.6 \\times 10^{-3}\\ \\text{M}$. Then $[Ba^{2+}] = \\frac{1.2 \\times 10^{-10}}{3.6 \\times 10^{-3}} = 3.3 \\times 10^{-8}\\ \\text{M}$."
+    "correct": "Strontium starts at $[CrO_4^{2-}] = \\frac{3.6 \\times 10^{-5}}{0.50} = 7.2 \\times 10^{-5}\\ \\text{M}$. Then $[Ba^{2+}] = \\frac{1.2 \\times 10^{-10}}{7.2 \\times 10^{-5}} = 1.7 \\times 10^{-6}\\ \\text{M}$."
    },
    "numeric": {
     "from": {
@@ -369,7 +369,7 @@
        "fn": "div",
        "args": [
         3.6e-05,
-        0.01
+        0.5
        ]
       }
      ]
@@ -379,7 +379,7 @@
     "rel": 0.04,
     "mistakes": [
      {
-      "value": 0.01,
+      "value": 0.004,
       "why": "Most of the barium has already left the solution by then."
      }
     ]
@@ -393,22 +393,22 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "Is this a good way to separate the two ions?",
+   "q": "The factory stops just before SrCrO<sub>4</sub> forms. How well has it worked?",
    "stimulus": "selective-precipitation-s2",
    "options": [
-    "Yes, only about 0.0003% of the barium is still dissolved",
-    "Yes, because SrCrO<sub>4</sub> does not form at any concentration",
-    "No, because the two solids start to form at the same time",
-    "No, because about half of the barium stays dissolved"
+    "Very well: about 0.04% of the barium is left",
+    "Very well: the barium is gone to the last ion",
+    "Badly: the two solids start to form at the same time",
+    "Badly: about half of the barium is still dissolved"
    ],
    "correct": 0,
    "why": {
     "correct": "A separation is good when the first ion is almost gone before the second begins.",
     "options": [
-     "Right: 3.3 × 10<sup>−8</sup> out of 0.010 M is left when strontium starts.",
-     "It forms above 3.6 × 10<sup>−3</sup> M chromate.",
-     "They start at chromate levels that differ 300,000 times.",
-     "The barium that stays is a tiny trace."
+     "Right: 1.7 × 10<sup>−6</sup> out of 0.0040 M is still dissolved, and no strontium is lost.",
+     "Some always stays, enough to keep the product at <i>K</i><sub>sp</sub>.",
+     "They start at chromate levels that differ 2400 times.",
+     "The barium that stays is a small trace."
     ]
    }
   },
@@ -458,41 +458,24 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "What is the molar solubility of AgBr in 0.50 M thiosulfate? Use <i>K</i> = 15.7.",
+   "q": "A film leaves 0.012 mol of AgBr to dissolve in 1.0 L. What total molarity of thiosulfate does the liquid need at the start? Use <i>K</i> = 15.7.",
    "stimulus": "selective-precipitation-s3",
    "why": {
-    "correct": "$\\frac{s^2}{(0.50 - 2s)^2} = 15.7$. Take the square root of both sides: $\\frac{s}{0.50 - 2s} = 3.96$. So $s = \\frac{1.98}{8.92} = 0.22\\ \\text{M}$, which is 300,000 times the solubility in water."
+    "correct": "At the end, the complex and Br<sup>−</sup> are both 0.012 M. $\\frac{(0.012)^2}{[S_2O_3^{2-}]^2} = 15.7$, so the free thiosulfate is $\\frac{0.012}{3.96} = 0.0030\\ \\text{M}$. The complex holds another $2 \\times 0.012 = 0.024\\ \\text{M}$. Total: 0.027 M."
    },
    "numeric": {
     "from": {
-     "fn": "div",
+     "fn": "add",
      "args": [
+      0.024,
       {
-       "fn": "mul",
+       "fn": "div",
        "args": [
+        0.012,
         {
          "fn": "sqrt",
          "args": [
           15.7
-         ]
-        },
-        0.5
-       ]
-      },
-      {
-       "fn": "add",
-       "args": [
-        1,
-        {
-         "fn": "mul",
-         "args": [
-          2,
-          {
-           "fn": "sqrt",
-           "args": [
-            15.7
-           ]
-          }
          ]
         }
        ]
@@ -505,18 +488,22 @@
     "mistakes": [
      {
       "from": {
-       "fn": "sqrt",
+       "fn": "div",
        "args": [
+        0.012,
         {
-         "fn": "mul",
+         "fn": "sqrt",
          "args": [
-          15.7,
-          0.25
+          15.7
          ]
         }
        ]
       },
-      "why": "You left out the thiosulfate that is used up. That is 2<i>s</i>, and it is most of the 0.50 M."
+      "why": "That is the thiosulfate that is still free. Add the two for each silver ion in the complex."
+     },
+     {
+      "value": 0.024,
+      "why": "That is only what the complex holds. Some free thiosulfate must be left to keep the balance."
      }
     ]
    }
