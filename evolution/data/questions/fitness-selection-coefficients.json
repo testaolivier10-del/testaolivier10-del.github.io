@@ -1,0 +1,712 @@
+{
+ "stimuli": {
+  "fitness-selection-coefficients-s1": {
+   "kind": "quantitative",
+   "title": "Katydids from egg to egg",
+   "text": "A gene with alleles <i>C</i> and <i>c</i> affects both survival and egg number in a katydid. A cohort of 1,000 hatchlings is followed for life.",
+   "invented": true,
+   "table": {
+    "caption": "One cohort of katydids (invented data for practice)",
+    "cols": [
+     "Genotype",
+     "Hatchlings",
+     "Adults that breed",
+     "Eggs per breeding adult"
+    ],
+    "rows": [
+     [
+      "<i>CC</i>",
+      "250",
+      "150",
+      "40"
+     ],
+     [
+      "<i>Cc</i>",
+      "500",
+      "240",
+      "40"
+     ],
+     [
+      "<i>cc</i>",
+      "250",
+      "75",
+      "32"
+     ]
+    ]
+   }
+  },
+  "fitness-selection-coefficients-s2": {
+   "kind": "quantitative",
+   "title": "One generation, step by step",
+   "text": "In a second katydid population, <i>C</i> has a frequency of 0.50 among hatchlings, and genotypes start in Hardy-Weinberg proportions. Fitness is as below.",
+   "invented": true,
+   "table": {
+    "caption": "Before selection (invented data for practice)",
+    "cols": [
+     "Genotype",
+     "At hatching",
+     "Relative fitness"
+    ],
+    "rows": [
+     [
+      "<i>CC</i>",
+      "0.25",
+      "1.0"
+     ],
+     [
+      "<i>Cc</i>",
+      "0.50",
+      "0.8"
+     ],
+     [
+      "<i>cc</i>",
+      "0.25",
+      "0.4"
+     ]
+    ]
+   }
+  },
+  "fitness-selection-coefficients-s3": {
+   "kind": "quantitative",
+   "title": "Two strains in one flask",
+   "text": "Red and white strains of a haploid yeast are mixed one to one and grow together. The ratio of red to white is followed.",
+   "invented": true,
+   "table": {
+    "caption": "Competition between two strains (invented data for practice)",
+    "cols": [
+     "Generation",
+     "Red : white",
+     "ln of the ratio"
+    ],
+    "rows": [
+     [
+      "0",
+      "1.00",
+      "0.00"
+     ],
+     [
+      "10",
+      "1.22",
+      "0.20"
+     ],
+     [
+      "20",
+      "1.49",
+      "0.40"
+     ],
+     [
+      "30",
+      "1.82",
+      "0.60"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "evo-fitness-selection-coefficients-1",
+   "unit": "selection-models",
+   "topic": "fitness-selection-coefficients",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "With the best genotype set at a fitness of 1, a genotype has a selection coefficient of 0.15. What is its relative fitness?",
+   "options": [
+    "0.15, since both words mean the same thing",
+    "1.15, since the coefficient is added to 1",
+    "0.85",
+    "Unknown, since the allele frequency is not given"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Fitness says what is left. The selection coefficient says what is lost.",
+    "options": [
+     "The coefficient is what is lost, not what is left.",
+     "It is taken away from 1 when the reference is the best type.",
+     "Right: $w = 1 - s$.",
+     "Relative fitness belongs to the genotype. The frequency is not needed."
+    ]
+   }
+  },
+  {
+   "id": "evo-fitness-selection-coefficients-2",
+   "unit": "selection-models",
+   "topic": "fitness-selection-coefficients",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many eggs does the average <i>cc</i> hatchling leave?",
+   "stimulus": "fitness-selection-coefficients-s1",
+   "why": {
+    "correct": "Survival is $\\frac{75}{250} = 0.30$. Times 32 eggs, that is 9.6 eggs per hatchling."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        75,
+        250
+       ]
+      },
+      32
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 32,
+      "why": "That is for a <i>cc</i> adult. Most <i>cc</i> hatchlings never become adults."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-fitness-selection-coefficients-3",
+   "unit": "selection-models",
+   "topic": "fitness-selection-coefficients",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the relative fitness of <i>cc</i>, with <i>CC</i> set at 1?",
+   "stimulus": "fitness-selection-coefficients-s1",
+   "why": {
+    "correct": "<i>CC</i> leaves $\\frac{150}{250} \\times 40 = 24$ eggs. $\\frac{9.6}{24} = 0.40$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      9.6,
+      24
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.3,
+        0.6
+       ]
+      },
+      "why": "That compares survival alone. <i>cc</i> adults also lay fewer eggs."
+     },
+     {
+      "value": 0.8,
+      "why": "That compares egg number alone. Survival differs too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-fitness-selection-coefficients-4",
+   "unit": "selection-models",
+   "topic": "fitness-selection-coefficients",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the selection coefficient against <i>Cc</i>, with <i>CC</i> set at 1?",
+   "stimulus": "fitness-selection-coefficients-s1",
+   "why": {
+    "correct": "<i>Cc</i> leaves $0.48 \\times 40 = 19.2$ eggs. Its relative fitness is $\\frac{19.2}{24} = 0.80$, so $s = 0.20$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1,
+      {
+       "fn": "div",
+       "args": [
+        19.2,
+        24
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0.8,
+      "why": "That is the relative fitness. Subtract it from 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-fitness-selection-coefficients-5",
+   "unit": "selection-models",
+   "topic": "fitness-selection-coefficients",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Suppose that a study had counted eggs per adult and nothing else. What would it have concluded about <i>Cc</i>?",
+   "stimulus": "fitness-selection-coefficients-s1",
+   "options": [
+    "That it is as fit as <i>CC</i>",
+    "That it is half as fit as <i>CC</i>",
+    "That it is fitter than <i>CC</i>",
+    "That it is as fit as <i>cc</i>"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A part of fitness can mislead. Follow individuals over the whole life if you can.",
+    "options": [
+     "Right: both lay 40 eggs per adult. The cost to <i>Cc</i> is paid before breeding.",
+     "Nothing in the egg counts suggests that.",
+     "The egg counts are equal.",
+     "<i>cc</i> lays fewer eggs."
+    ]
+   }
+  },
+  {
+   "id": "evo-fitness-selection-coefficients-6",
+   "unit": "selection-models",
+   "topic": "fitness-selection-coefficients",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the mean fitness of the population?",
+   "stimulus": "fitness-selection-coefficients-s2",
+   "why": {
+    "correct": "Weight each fitness by its share: $0.25 \\times 1 + 0.50 \\times 0.8 + 0.25 \\times 0.4 = 0.25 + 0.40 + 0.10 = 0.75$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "meanFitness",
+     "args": [
+      0.5,
+      [
+       1,
+       0.8,
+       0.4
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2.2,
+        3
+       ]
+      },
+      "why": "That is the plain average of the three values. <i>Cc</i> is twice as common as the others."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-fitness-selection-coefficients-7",
+   "unit": "selection-models",
+   "topic": "fitness-selection-coefficients",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the frequency of <i>C</i> in the next generation. Then give the number.",
+   "stimulus": "fitness-selection-coefficients-s2",
+   "why": {
+    "correct": "All alleles of <i>CC</i> are <i>C</i>, and half of those of <i>Cc</i>: $\\frac{0.25 + 0.20}{0.75} = 0.60$."
+   },
+   "setup": {
+    "answer": "(0.25*1 + 0.5*0.50*0.8) / 0.75",
+    "mistakes": [
+     {
+      "expr": "0.25*1 + 0.5*0.50*0.8",
+      "why": "Divide by the mean fitness, so that the shares add to 1 again."
+     },
+     {
+      "expr": "(0.25*1 + 0.50*0.8) / 0.75",
+      "why": "Half of the alleles in <i>Cc</i> are <i>c</i>. Take half."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "selectNext",
+      "args": [
+       0.5,
+       [
+        1,
+        0.8,
+        0.4
+       ]
+      ]
+     },
+     "prob": false,
+     "tol": 0.005
+    }
+   }
+  },
+  {
+   "id": "evo-fitness-selection-coefficients-8",
+   "unit": "selection-models",
+   "topic": "fitness-selection-coefficients",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the mean fitness of the hatchlings in that next generation, after random mating?",
+   "stimulus": "fitness-selection-coefficients-s2",
+   "why": {
+    "correct": "With <i>C</i> at 0.60: $0.36 + 0.48 \\times 0.8 + 0.16 \\times 0.4 = 0.36 + 0.384 + 0.064 = 0.808$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "meanFitness",
+     "args": [
+      0.6,
+      [
+       1,
+       0.8,
+       0.4
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.75,
+      "why": "That was the first generation. <i>C</i> is now at 0.60, so the shares are 0.36, 0.48 and 0.16."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-fitness-selection-coefficients-9",
+   "unit": "selection-models",
+   "topic": "fitness-selection-coefficients",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Mean fitness rose from 0.75 to 0.81. Does this mean that the population will now grow?",
+   "stimulus": "fitness-selection-coefficients-s2",
+   "options": [
+    "Yes, since the average katydid now lays more eggs than before",
+    "Not by itself, since these are relative values",
+    "Yes, since selection acts for the good of the species",
+    "No, since mean fitness has to return to its old value"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Use relative fitness to follow alleles, and absolute numbers to follow population size.",
+    "options": [
+     "It may still leave too few to replace itself. Relative numbers cannot say.",
+     "Right: they compare genotypes. Growth depends on the actual number of surviving young.",
+     "Selection sorts genotypes. It does not aim at growth.",
+     "With constant fitnesses, nothing pulls it back."
+    ]
+   }
+  },
+  {
+   "id": "evo-fitness-selection-coefficients-10",
+   "unit": "selection-models",
+   "topic": "fitness-selection-coefficients",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The ln of the ratio changes by $s$ in each generation. What is $s$?",
+   "stimulus": "fitness-selection-coefficients-s3",
+   "why": {
+    "correct": "$\\frac{0.60}{30} = 0.020$ per generation. Red gains 2% on white each generation."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      0.6,
+      30
+     ]
+    },
+    "prob": false,
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.82,
+        30
+       ]
+      },
+      "why": "The ratio itself does not rise in equal steps. Its natural log does."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-fitness-selection-coefficients-11",
+   "unit": "selection-models",
+   "topic": "fitness-selection-coefficients",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the frequency of red at generation 30?",
+   "stimulus": "fitness-selection-coefficients-s3",
+   "why": {
+    "correct": "A ratio of 1.82 to 1 means $\\frac{1.82}{1.82 + 1} = 0.645$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1.82,
+      2.82
+     ]
+    },
+    "prob": false,
+    "tol": 0.006,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        1.82
+       ]
+      },
+      "why": "That is white divided by red. For a frequency, divide red by the total."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-fitness-selection-coefficients-12",
+   "unit": "selection-models",
+   "topic": "fitness-selection-coefficients",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 3,
+   "q": "At this rate, at which generation will the ratio be 10 to 1?",
+   "stimulus": "fitness-selection-coefficients-s3",
+   "why": {
+    "correct": "$\\ln 10 = 2.303$, and $\\frac{2.303}{0.020} = 115$ generations."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "ln",
+       "args": [
+        10
+       ]
+      },
+      0.02
+     ]
+    },
+    "prob": false,
+    "tol": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        0.02
+       ]
+      },
+      "why": "The log rises by 0.02 a generation, and the target is ln 10, not 1. For base 10 logs the slope would differ."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-fitness-selection-coefficients-13",
+   "unit": "selection-models",
+   "topic": "fitness-selection-coefficients",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Red carries a color marker as well as the mutation being studied. What control is needed?",
+   "stimulus": "fitness-selection-coefficients-s3",
+   "options": [
+    "A flask that holds just red cells",
+    "A flask with twice as much sugar",
+    "A flask that is counted once, at the end",
+    "A flask with the colors swapped"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Two things differ between the strains. Swapping one of them tells you which matters.",
+    "options": [
+     "It cannot show whether red gains on white.",
+     "That changes the conditions, not the color.",
+     "One count gives no baseline for the color.",
+     "Right: if the mutation still wins when it is in white cells, the color is not the reason."
+    ]
+   }
+  },
+  {
+   "id": "evo-fitness-selection-coefficients-14",
+   "unit": "selection-models",
+   "topic": "fitness-selection-coefficients",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "With $p = 0.50$ and fitnesses <i>CC</i> 1, <i>Cc</i> 0.8 and <i>cc</i> 0.4, what is the marginal fitness of allele <i>c</i>?",
+   "why": {
+    "correct": "With random mating, half of the <i>c</i> copies sit beside a <i>C</i> and half beside a <i>c</i>: $0.5 \\times 0.8 + 0.5 \\times 0.4 = 0.60$. For <i>C</i> it is 0.90."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.5,
+        0.8
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.5,
+        0.4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.005,
+    "mistakes": [
+     {
+      "value": 0.4,
+      "why": "That is the fitness of <i>cc</i>. Half of the <i>c</i> copies are in heterozygotes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-fitness-selection-coefficients-15",
+   "unit": "selection-models",
+   "topic": "fitness-selection-coefficients",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statements about fitness are right? Select all that apply.",
+   "options": [
+    "A genotype has the same fitness in a wet year and in a dry one",
+    "The fittest genotype is the one that lives longest",
+    "Multiplying all fitnesses by 3 leaves the change in frequency the same",
+    "A genotype with a relative fitness of 0.5 has half the genes"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Only ratios of fitness matter for how frequencies change.",
+    "options": [
+     "Fitness depends on the conditions.",
+     "A long life without offspring adds nothing to the next generation.",
+     "Right: the 3 appears in the top and in the mean fitness, and cancels.",
+     "It leaves half as many offspring as the reference type."
+    ]
+   }
+  },
+  {
+   "id": "evo-fitness-selection-coefficients-16",
+   "unit": "selection-models",
+   "topic": "fitness-selection-coefficients",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Mussel larvae of genotypes <i>QQ</i>, <i>Qq</i> and <i>qq</i> have shares of 0.36, 0.48 and 0.16. Among the survivors a month later, the shares are 0.45, 0.45 and 0.10. What is the survival of <i>qq</i> relative to <i>QQ</i>?",
+   "why": {
+    "correct": "Divide each share after by its share before: <i>qq</i> $\\frac{0.10}{0.16} = 0.625$, <i>QQ</i> $\\frac{0.45}{0.36} = 1.25$. Then $\\frac{0.625}{1.25} = 0.50$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        0.1,
+        0.16
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        0.45,
+        0.36
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0.625,
+      "why": "That is relative to the average larva. Divide by the value for <i>QQ</i>."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.1,
+        0.45
+       ]
+      },
+      "why": "You compared the survivors alone. <i>qq</i> was rarer to begin with."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-fitness-selection-coefficients-17",
+   "unit": "selection-models",
+   "topic": "fitness-selection-coefficients",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Paper 1 gives a genotype $s = 0.10$ with the best type set at 1. Paper 2 sets the worst type at 1 and gives another gene $s = 0.10$ for its best type. What should you do before comparing them?",
+   "options": [
+    "Put both on one reference",
+    "Average the two values",
+    "Reject the second paper",
+    "Add 1 to each of the values"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "For small $s$ the choice hardly matters. For large $s$ it does.",
+    "options": [
+     "Right: $\\frac{0.90}{1} = 0.90$ in the first and $\\frac{1}{1.10} = 0.91$ in the second. Close, but not the same.",
+     "That mixes two definitions.",
+     "Both choices are in use. The author has to say which.",
+     "Fitness is $1 - s$ in one case and $1 + s$ in the other."
+    ]
+   }
+  }
+ ]
+}

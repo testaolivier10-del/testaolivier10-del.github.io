@@ -1,0 +1,71 @@
+{
+ "topic": "fitness-selection-coefficients",
+ "hook": "A 1% advantage sounds like nothing. In a flask of yeast, it turns an even mix of two strains into 99% of one strain in about 460 generations, a matter of weeks. Small differences in fitness, repeated, decide which alleles we find.",
+ "prereq": [
+  {
+   "q": "With <i>A</i> at 0.5 and random mating, what share of newborn is <i>Aa</i>?",
+   "options": [
+    "0.50",
+    "0.25",
+    "0.75"
+   ],
+   "correct": 0,
+   "why": "$2 \\times 0.5 \\times 0.5 = 0.50$.",
+   "review": "hardy-weinberg-principle"
+  },
+  {
+   "q": "What does relative fitness compare?",
+   "options": [
+    "A type with a stated reference",
+    "A species with another species",
+    "An individual now with itself later"
+   ],
+   "correct": 0,
+   "why": "State the reference: the best type or the mean.",
+   "review": "measuring-selection"
+  }
+ ],
+ "figure": {
+  "figure": "fitness-selection-coefficients-step",
+  "caption": "Multiply by fitness, then divide by the total. The share of C rises from 0.50 to 0.60."
+ },
+ "chain": [
+  {
+   "cause": "Genotypes differ in survival or in number of young",
+   "effect": "some alleles are passed on more than others"
+  },
+  {
+   "cause": "Multiply each genotype share by its fitness",
+   "effect": "the total is the mean fitness"
+  },
+  {
+   "cause": "Divide by the mean fitness",
+   "effect": "the shares add to 1 again"
+  },
+  {
+   "cause": "Count the alleles in the result",
+   "effect": "the frequency at the start of the next generation"
+  }
+ ],
+ "ideas": [
+  "Relative fitness: divide by the best type. $s = 1 - w$.",
+  "New frequency: $p' = \\frac{p^2 w_{AA} + pq\\,w_{Aa}}{\\bar{w}}$.",
+  "Only ratios of fitness matter. Multiplying all by one number changes nothing.",
+  "Haploids: the ln of the ratio of two types changes by about $s$ per generation."
+ ],
+ "misconception": {
+  "wrong": "The fittest animals are the strongest or the longest lived.",
+  "right": "Fitness is the number of offspring left over a whole life, compared with others. Strength and long life count only as far as they add offspring."
+ },
+ "check": [
+  "evo-fitness-selection-coefficients-1",
+  "evo-fitness-selection-coefficients-2",
+  "evo-fitness-selection-coefficients-3",
+  "evo-fitness-selection-coefficients-4",
+  "evo-fitness-selection-coefficients-6",
+  "evo-fitness-selection-coefficients-7",
+  "evo-fitness-selection-coefficients-10",
+  "evo-fitness-selection-coefficients-13"
+ ],
+ "summary": "Fitness combines survival and reproduction. Dividing by the best type gives relative fitness, and 1 minus that is the selection coefficient. One generation of selection is a short recipe: multiply genotype shares by fitness, divide by the mean fitness, count alleles. In haploids the log of the ratio moves by s each generation."
+}

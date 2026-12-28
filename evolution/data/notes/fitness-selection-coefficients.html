@@ -1,0 +1,59 @@
+<p>Follow 1,000 newly hatched katydids for life. Of 250 <i>CC</i> hatchlings, 150 breed and lay 40 eggs each. Of 250 <i>cc</i> hatchlings, 75 breed and lay 32 each. Clearly <i>cc</i> does worse. But by how much, and what will that do to the allele in the next generation? Two short calculations answer both.</p>
+
+<h2>From counts to fitness</h2>
+<p>Fitness covers the whole life. For a hatchling, it is the chance of reaching breeding age times the number of offspring. Differences in survival are called <b>viability selection</b>, and differences in the number of young are the other part.</p>
+<div class="worked">
+<p><b>Worked problem: fitness and selection coefficients.</b> Take <i>CC</i> (250 hatchlings, 150 adults, 40 eggs), <i>Cc</i> (500, 240, 40) and <i>cc</i> (250, 75, 32).</p>
+<p><b>1. Eggs per hatchling:</b> <i>CC</i> $0.60 \times 40 = 24$. <i>Cc</i> $0.48 \times 40 = 19.2$. <i>cc</i> $0.30 \times 32 = 9.6$.</p>
+<p><b>2. Relative fitness:</b> divide by the best. $w$ = 1, 0.80 and 0.40.</p>
+<p><b>3. Selection coefficients:</b> $s = 1 - w$ = 0, 0.20 and 0.60.</p>
+</div>
+<p>The <b>selection coefficient</b> says how much a genotype loses against the reference. A coefficient of 0.01 means 1% fewer offspring. A coefficient of 1 means none. Some authors measure upward from the worst type instead, and write the best as $1 + s$. Check which reference is in use before you compare numbers.</p>
+
+<h2>One generation of selection</h2>
+<p>Now predict the change in frequency. The recipe has three moves: multiply, divide, count.</p>
+<figure id="fig-step" data-fig="fitness-selection-coefficients-step"><figcaption>Fitnesses 1, 0.8 and 0.4, starting with C at 0.50. A quarter of the total is lost, and what is left is scaled back to 1.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: from one generation to the next.</b> <i>G</i> has a frequency of 0.30 among newborn, in Hardy-Weinberg proportions. Fitnesses are <i>GG</i> 1, <i>Gg</i> 0.9, <i>gg</i> 0.7. Find the next frequency of <i>G</i>.</p>
+<p><b>1. Shares at birth:</b> 0.09, 0.42 and 0.49.</p>
+<p><b>2. Multiply by fitness:</b> 0.09, 0.378 and 0.343.</p>
+<p><b>3. Add:</b> $\bar{w} = 0.811$. This is the mean fitness.</p>
+<p><b>4. Divide by the total:</b> 0.111, 0.466 and 0.423.</p>
+<p><b>5. Count the alleles:</b> $0.111 + \frac{0.466}{2} = 0.344$. <i>G</i> rose from 0.30 to 0.344.</p>
+</div>
+<p>In symbols:</p>
+<p>$$p' = \frac{p^2 w_{AA} + pq\,w_{Aa}}{\bar{w}} \qquad \bar{w} = p^2 w_{AA} + 2pq\,w_{Aa} + q^2 w_{aa}$$</p>
+<p>Random mating then puts the new generation back in Hardy-Weinberg proportions, and the steps repeat.</p>
+
+<h2>The view from the allele</h2>
+<p>There is a shorter way to say this. Ask how well the average copy of <i>C</i> does. With random mating, a share $p$ of its partners are <i>C</i> and a share $q$ are <i>c</i>. So its <b>marginal fitness</b> is $w_C = p\,w_{CC} + q\,w_{Cc}$. Then</p>
+<p>$$p' = p \times \frac{w_C}{\bar{w}}$$</p>
+<p>An allele spreads when its average copy does better than the average of all copies. In the figure, $w_C = 0.5 \times 1 + 0.5 \times 0.8 = 0.90$, the mean is 0.75, and $0.50 \times \frac{0.90}{0.75} = 0.60$. The same answer.</p>
+
+<h2>Why relative values are enough</h2>
+<p>Suppose a good year triples everyone's eggs. Then all three fitnesses triple, and so does the mean. The 3 cancels, and the frequencies change exactly as before. That is why we can use relative fitness. It also means that relative fitness cannot tell you whether a population is growing or shrinking. For that you need the actual numbers.</p>
+
+<h2>Haploids, and competition in a flask</h2>
+<p>For bacteria or haploid yeast there are no heterozygotes. Mix two strains and follow their ratio. Each generation it is multiplied by the same factor, so its natural log climbs in a straight line. The slope is $s$. This is <b>haploid selection</b>, and it gives the most exact measurements of fitness that we have.</p>
+<p>Example: a ratio of 1 becomes 1.65 after 50 generations. $\ln 1.65 = 0.50$, so $s = \frac{0.50}{50} = 0.010$, an advantage of 1%.</p>
+<table class="compare">
+<thead><tr><th>Term</th><th>Symbol</th><th>Question it answers</th></tr></thead>
+<tbody>
+<tr><th>Absolute fitness</th><td>$W$</td><td>How many offspring does a newborn of this type leave?</td></tr>
+<tr><th>Relative fitness</th><td>$w$</td><td>How does that compare with the reference type?</td></tr>
+<tr><th>Selection coefficient</th><td>$s$</td><td>How much is lost against the reference?</td></tr>
+<tr><th>Mean fitness</th><td>$\bar{w}$</td><td>What is the average over the population?</td></tr>
+<tr><th>Marginal fitness</th><td>$w_A$</td><td>How does the average copy of an allele do?</td></tr>
+</tbody>
+</table>
+
+<h2>In the wild</h2>
+<p>Measuring $s$ outdoors is hard. Small values need huge samples, and selection changes with season and place. In a 2008 study, Barrett and colleagues followed a gene for armor plates in young sticklebacks in four freshwater ponds. From summer to fall, selection worked against the allele for few plates. From fall to the next spring it worked against the other one, with a coefficient of about 0.5. A single yearly average would have hidden both.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Not dividing by the mean fitness.</b> The shares after selection do not add to 1 until you do.</li>
+<li><b>Using all of the heterozygotes.</b> Half of their alleles are the other kind.</li>
+<li><b>Swapping $w$ and $s$.</b> A lethal genotype has $w = 0$ and $s = 1$.</li>
+<li><b>Starting from adults.</b> The recipe starts with newborn, before selection. Do not apply it twice.</li>
+</ul>
