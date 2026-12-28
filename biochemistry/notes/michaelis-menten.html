@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Michaelis-Menten… — Biochemistry Notes | LevlPrep</title>
+<meta name="description" content="Two enzymes in a cell clear the same compound. When there is little of it, the first does nearly all the work. When there is a lot, the second does.">
+<link rel="canonical" href="https://levlprep.com/biochemistry/notes/michaelis-menten.html">
+<meta property="og:title" content="The Michaelis-Menten… — Biochemistry Notes | LevlPrep">
+<meta property="og:description" content="Two enzymes in a cell clear the same compound. When there is little of it, the first does nearly all the work. When there is a lot, the second does.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biochemistry/notes/michaelis-menten.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biochemistry/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/bch.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biochemistry/notes/michaelis-menten.html#reading",
+      "name": "The Michaelis-Menten equation",
+      "url": "https://levlprep.com/biochemistry/notes/michaelis-menten.html",
+      "description": "Two enzymes in a cell clear the same compound. When there is little of it, the first does nearly all the work. When there is a lot, the second does.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "the michaelis-menten equation explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/biochemistry/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biochemistry",
+          "item": "https://levlprep.com/biochemistry/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Enzyme kinetics and regulation",
+          "item": "https://levlprep.com/biochemistry/chapters/enzyme-kinetics.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "The Michaelis-Menten equation: notes",
+          "item": "https://levlprep.com/biochemistry/notes/michaelis-menten.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bch" data-topic="michaelis-menten" data-unit="enzyme-kinetics">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="biochemistry">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="bch-crumb bch-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biochemistry</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/enzyme-kinetics.html">Enzyme kinetics and regulation</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">The Michaelis-Menten equation: notes</span></nav>
+<p class="issue">Chapter 7 <i></i> Topic 7.2</p>
+<h1 class="deck bk-title" id="r3Title">The Michaelis-Menten <span>equation</span></h1>
+<p class="hand bch-nav-ref">follow every electron</p>
+<div class="hero-ctas"><a class="btn-chan" href="../lessons/michaelis-menten.html">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/biochemistry/notes/michaelis-menten.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta bch-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="michaelis-menten">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biochemistry.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="biochemistry">
+  <button type="button" class="tb-toc-btn" aria-controls="bch-rail" aria-expanded="false">&#9776; Chapter 7 contents</button>
+  <aside class="tb-rail bch-nav-ref bk-rail" id="bch-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/enzyme-mechanisms.html"><span class="bk-toc-n">6</span>How enzymes work</a>
+    <a class="bk-toc-chap" href="../chapters/enzyme-kinetics.html"><span class="bk-toc-chap-n">7</span><span><b>Enzyme kinetics and regulation</b><small>8 topics</small></span></a>
+    <div class="bch-toc-prog" data-toc-prog="enzyme-kinetics"><div class="tb-progress-row"><span><b>0</b> of 8 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="initial-rates"><a href="initial-rates.html"><span class="bk-toc-n">7.1</span>Initial rates and the steady state</a></li><li class="current" data-toc-t="michaelis-menten"><a href="#main" aria-current="page"><span class="bk-toc-n">7.2</span>The Michaelis-Menten equation</a><div class="bk-toc-onpage"><p>On this page</p><a href="#why-the-curve-levels-off">Why the curve levels off</a><a href="#the-equation">The equation</a><a href="#what-km-means-and-what-it">What Km means, and what it does not</a><a href="#using-the-numbers-in-a-cell">Using the numbers in a cell</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="kcat-efficiency"><a href="kcat-efficiency.html"><span class="bk-toc-n">7.3</span>kcat and catalytic efficiency</a></li><li data-toc-t="lineweaver-burk"><a href="lineweaver-burk.html"><span class="bk-toc-n">7.4</span>Lineweaver-Burk plots</a></li><li data-toc-t="reversible-inhibition"><a href="reversible-inhibition.html"><span class="bk-toc-n">7.5</span>Competitive, uncompetitive and mixed inhibition</a></li><li data-toc-t="irreversible-inhibition"><a href="irreversible-inhibition.html"><span class="bk-toc-n">7.6</span>Irreversible inhibitors</a></li><li data-toc-t="enzyme-allostery"><a href="enzyme-allostery.html"><span class="bk-toc-n">7.7</span>Allosteric enzymes</a></li><li data-toc-t="covalent-regulation"><a href="covalent-regulation.html"><span class="bk-toc-n">7.8</span>Phosphorylation, zymogens and other covalent control</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/carbohydrates.html"><span class="bk-toc-n">8</span>Carbohydrates</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="bch-prose bk-prose">
+<p>Two enzymes in a cell clear the same compound. When there is little of it, the first does nearly all the work. When there is a lot, the second does. No switch is thrown. The two enzymes simply have different numbers, and one equation tells you what each will do at any concentration.</p>
+
+<h2 id="why-the-curve-levels-off">Why the curve levels off</h2>
+<p>Measure the <a class="gl" href="../notes/initial-rates.html" data-c="initial-rate">initial rate</a> at many substrate concentrations, with the same amount of enzyme each time. At low [S] most <a class="gl" href="../notes/enzyme-basics.html" data-c="active-site">active sites</a> are empty, so doubling the substrate nearly doubles the rate. At high [S] nearly every site is full. Extra substrate has to wait, and the rate approaches a limit, <b><i>V</i><sub>max</sub></b>.</p>
+<figure id="fig-curve"  class="bch-figure"><div class="bch-figimg" data-fig="michaelis-menten-curve"><img src="../figures/michaelis-menten-curve.svg" alt="Initial rate against substrate concentration, computed for a maximum rate of 90 micromolar per minute and a Km of 3 millimolar. The curve rises steeply and then levels off toward a dashed line at 90. Dashed guides show that half of the maximum, 45, is reached at 3 millimolar. At 27 millimolar the rate is 81." width="640" height="467" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Computed from the equation with a maximum rate of 90 μM/min and a <i>K</i><sub>m</sub> of 3 mM. Find half of the height, go across to the curve and read down. <span class="bch-credit">LevlPrep original diagram.</span></figcaption></figure>
+
+<h2 id="the-equation">The equation</h2>
+<p>The curve follows the <b><span class="gl" tabindex="0" data-c="michaelis-menten">Michaelis-Menten equation</span></b>:</p>
+<p><math class="bch-m" display="block"><semantics><mrow><msub><mi>v</mi><mn>0</mn></msub><mo>=</mo><mfrac><mrow><msub><mi>V</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub><mo stretchy="false">[</mo><mi>S</mi><mo stretchy="false">]</mo></mrow><mrow><msub><mi>K</mi><mi>m</mi></msub><mo>+</mo><mo stretchy="false">[</mo><mi>S</mi><mo stretchy="false">]</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">v_0 = \frac{V_{max}[S]}{K_m + [S]}</annotation></semantics></math></p>
+<p>It has the same form as the binding equation, because the rate depends on the share of sites that are full. It comes from three ideas:</p>
+<ol>
+<li>The rate is <i>v</i><sub>0</sub> = <i>k</i><sub>2</sub>[ES], and the maximum comes when all enzyme is ES: <i>V</i><sub>max</sub> = <i>k</i><sub>2</sub>[E]<sub>t</sub>.</li>
+<li>In the <a class="gl" href="../notes/initial-rates.html" data-c="steady-state">steady state</a>, ES forms as fast as it breaks down: <i>k</i><sub>1</sub>[E][S] = (<i>k</i><sub>−1</sub> + <i>k</i><sub>2</sub>)[ES].</li>
+<li>Total enzyme is free enzyme plus ES: [E]<sub>t</sub> = [E] + [ES].</li>
+</ol>
+<p>Solve for [ES] and collect the three rate constants into one:</p>
+<p><math class="bch-m" display="block"><semantics><mrow><msub><mi>K</mi><mi>m</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>k</mi><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mi>k</mi><mn>2</mn></msub></mrow><msub><mi>k</mi><mn>1</mn></msub></mfrac></mrow><annotation encoding="application/x-tex">K_m = \frac{k_{-1} + k_2}{k_1}</annotation></semantics></math></p>
+<p>The conditions matter: initial rates, much more substrate than enzyme, one substrate that varies and no <a class="gl" href="../notes/cooperativity.html" data-c="cooperativity">cooperativity</a>.</p>
+
+<h2 id="what-km-means-and-what-it">What Km means, and what it does not</h2>
+<p>Put [S] = <i>K</i><sub>m</sub> into the equation and the rate is <i>V</i><sub>max</sub>/2. So <b><i>K</i><sub>m</sub></b> is the substrate concentration at half of the <span class="gl" tabindex="0" data-c="vmax">maximum rate</span>. A <i>low</i> <i>K</i><sub>m</sub> means that the enzyme gets half full with little substrate.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>[S]</th><th>Share of <i>V</i><sub>max</sub></th><th>What limits the rate</th></tr></thead>
+<tbody>
+<tr><th>1/9 of <i>K</i><sub>m</sub></th><td>10%</td><td>Substrate</td></tr>
+<tr><th>Equal to <i>K</i><sub>m</sub></th><td>50%</td><td>Both</td></tr>
+<tr><th>4 times <i>K</i><sub>m</sub></th><td>80%</td><td>Mostly enzyme</td></tr>
+<tr><th>9 times <i>K</i><sub>m</sub></th><td>90%</td><td>Enzyme</td></tr>
+<tr><th>99 times <i>K</i><sub>m</sub></th><td>99%</td><td>Enzyme</td></tr>
+</tbody>
+</table></div>
+<p>Is <i>K</i><sub>m</sub> the same as the <i>K</i><sub>d</sub> of the substrate? Compare them: <i>K</i><sub>d</sub> = <i>k</i><sub>−1</sub>/<i>k</i><sub>1</sub>, while <i>K</i><sub>m</sub> has an extra <i>k</i><sub>2</sub> in the top. They are nearly equal if ES falls apart far more often than it reacts. Otherwise <i>K</i><sub>m</sub> is larger.</p>
+
+<div class="worked">
+<p><b>Worked problem: read the constants, then predict.</b> An enzyme gives 16 μM/min at 2 mM, 32 at 8 mM and 46.8 at 152 mM. At very high substrate the rate settles at 48. Find <i>K</i><sub>m</sub> and the rate at 24 mM.</p>
+<p><b>1. <i>V</i><sub>max</sub>.</b> The limit is 48 μM/min.</p>
+<p><b>2. <i>K</i><sub>m</sub>.</b> No tube gave exactly 24, so use one point. At 2 mM: <math class="bch-m"><semantics><mrow><mn>16</mn><mo>=</mo><mfrac><mrow><mn>48</mn><mo>×</mo><mn>2</mn></mrow><mrow><msub><mi>K</mi><mi>m</mi></msub><mo>+</mo><mn>2</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">16 = \frac{48 \times 2}{K_m + 2}</annotation></semantics></math>, so <math class="bch-m"><semantics><mrow><msub><mi>K</mi><mi>m</mi></msub><mo>+</mo><mn>2</mn><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">K_m + 2 = 6</annotation></semantics></math> and <i>K</i><sub>m</sub> is 4 mM.</p>
+<p><b>3. Check with another point.</b> At 8 mM: <math class="bch-m"><semantics><mrow><mfrac><mrow><mn>48</mn><mo>×</mo><mn>8</mn></mrow><mrow><mn>4</mn><mo>+</mo><mn>8</mn></mrow></mfrac><mo>=</mo><mn>32</mn></mrow><annotation encoding="application/x-tex">\frac{48 \times 8}{4 + 8} = 32</annotation></semantics></math>. It fits.</p>
+<p><b>4. Predict.</b> At 24 mM: <math class="bch-m"><semantics><mrow><mfrac><mrow><mn>48</mn><mo>×</mo><mn>24</mn></mrow><mrow><mn>4</mn><mo>+</mo><mn>24</mn></mrow></mfrac><mo>=</mo><mn>41</mn></mrow><annotation encoding="application/x-tex">\frac{48 \times 24}{4 + 24} = 41</annotation></semantics></math> μM/min.</p>
+</div>
+
+<div class="worked">
+<p><b>Worked problem: how much substrate do you need?</b> An enzyme has a <i>K</i><sub>m</sub> of 0.30 mM. What [S] gives 75% of the maximum?</p>
+<p><b>1. Write the share.</b> <math class="bch-m"><semantics><mrow><mn>0.75</mn><mo>=</mo><mfrac><mi>S</mi><mrow><mn>0.30</mn><mo>+</mo><mi>S</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">0.75 = \frac{S}{0.30 + S}</annotation></semantics></math>.</p>
+<p><b>2. Solve.</b> <math class="bch-m"><semantics><mrow><mn>0.75</mn><mo>×</mo><mn>0.30</mn></mrow><annotation encoding="application/x-tex">0.75 \times 0.30</annotation></semantics></math><wbr><math class="bch-m"><semantics><mrow><mo form="infix">=</mo><mi>S</mi><mo>−</mo><mn>0.75</mn><mi>S</mi></mrow><annotation encoding="application/x-tex">= S - 0.75S</annotation></semantics></math><wbr><math class="bch-m"><semantics><mrow><mo form="infix">=</mo><mn>0.25</mn><mi>S</mi></mrow><annotation encoding="application/x-tex">= 0.25S</annotation></semantics></math>, so <math class="bch-m"><semantics><mrow><mi>S</mi><mo>=</mo><mn>0.90</mn></mrow><annotation encoding="application/x-tex">S = 0.90</annotation></semantics></math> mM.</p>
+<p><b>3. Look for the pattern.</b> 75% full is 3 parts full to 1 part empty, and [S] is 3 times <i>K</i><sub>m</sub>. The ratio of full to empty sites is always [S]/<i>K</i><sub>m</sub>.</p>
+</div>
+
+<h2 id="using-the-numbers-in-a-cell">Using the numbers in a cell</h2>
+<p>Many enzymes work at substrate concentrations near or below their <i>K</i><sub>m</sub>. There the rate rises and falls with the supply, which keeps the substrate from piling up. An enzyme far above its <i>K</i><sub>m</sub> runs at a constant pace whatever the supply does.</p>
+<p>The two constants also help you read a mutation. If <i>K</i><sub>m</sub> has gone up, the enzyme needs more substrate, and a higher concentration can help. If <i>V</i><sub>max</sub> has gone down, there is less working enzyme or each site is slower. More substrate will not repair that.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Taking the highest rate in a table as <i>V</i><sub>max</sub>.</b> Check that the rate has stopped rising. If not, the true maximum is higher.</li>
+<li><b>Halving the highest [S] to get <i>K</i><sub>m</sub>.</b> Halve the rate, then read the concentration.</li>
+<li><b>Saying that more enzyme changes <i>K</i><sub>m</sub>.</b> It raises <i>V</i><sub>max</sub> and leaves <i>K</i><sub>m</sub> alone.</li>
+<li><b>Mixing units.</b> [S] and <i>K</i><sub>m</sub> must share a unit, or the fraction means nothing.</li>
+</ul>
+
+    </article>
+    <p class="bch-report-page bch-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="biochemistry" data-report-question="notes:michaelis-menten">Report a problem</button></p>
+    <nav class="tb-chapter-nav bch-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="initial-rates.html"><span>&larr; Previous topic</span><b>Initial rates and the steady state</b></a><a class="tb-chapter-link next" href="kcat-efficiency.html"><span>Next topic &rarr;</span><b>kcat and catalytic efficiency</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/michaelis-menten.html">Practice this lesson &rarr;</a></div></aside>
+</div>
+<footer class="bch-foot xshell">
+  <p class="bch-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bch-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biochemistry" data-report-question="notes:michaelis-menten">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.BchSection = 'learn'; window.BchBase = '../';</script>
+<script src="../assets/bch-curriculum.js" defer></script>
+<script src="../assets/bch-core.js" defer></script>
+<script src="../assets/bch-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bch-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

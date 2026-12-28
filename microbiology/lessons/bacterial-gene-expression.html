@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bacterial genes and operons — Microbiology Lesson | LevlPrep</title>
+<meta name="description" content="In the lac operon a repressor sits on the operator until allolactose pulls it off, and glucose keeps the operon low until it runs out.">
+<link rel="canonical" href="https://levlprep.com/microbiology/lessons/bacterial-gene-expression.html">
+<meta property="og:title" content="Bacterial genes and operons — Microbiology Lesson | LevlPrep">
+<meta property="og:description" content="In the lac operon a repressor sits on the operator until allolactose pulls it off, and glucose keeps the operon low until it runs out.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/microbiology/lessons/bacterial-gene-expression.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/microbiology/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/course/lesson.css">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/mbi.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/microbiology/lessons/bacterial-gene-expression.html#lesson",
+      "name": "Bacterial genes and operons",
+      "url": "https://levlprep.com/microbiology/lessons/bacterial-gene-expression.html",
+      "description": "In the lac operon a repressor sits on the operator until allolactose pulls it off, and glucose keeps the operon low until it runs out.",
+      "learningResourceType": "Lesson",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": false,
+      "hasPart": {
+        "@type": "WebPageElement",
+        "isAccessibleForFree": false,
+        "cssSelector": ".mbi-ls-card"
+      },
+      "teaches": [
+        {
+          "@type": "DefinedTerm",
+          "name": "promoter"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "operator"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "operon"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "polycistronic mRNA"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "repressor"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "inducer"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "catabolite repression"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "sigma factor"
+        }
+      ],
+      "isPartOf": {
+        "@id": "https://levlprep.com/microbiology/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Microbiology",
+          "item": "https://levlprep.com/microbiology/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Microbial genetics",
+          "item": "https://levlprep.com/microbiology/chapters/microbial-genetics.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Bacterial genes and operons",
+          "item": "https://levlprep.com/microbiology/lessons/bacterial-gene-expression.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="mbi" data-topic="bacterial-gene-expression" data-unit="microbial-genetics">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-learn-top" data-cover="microbiology">
+<section class="band short r3-lband" aria-label="Microbiology: Learn"><div class="hwrap"><div>
+<nav class="mbi-crumb mbi-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Microbiology</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/microbial-genetics.html">Microbial genetics</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Bacterial genes and operons</span></nav>
+<p class="issue">Microbiology <i></i></p>
+<p class="deck">Learn</p>
+<nav class="lswitch" aria-label="Learn"><a href="../learn.html" aria-current="page"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Textbook</span></a><a href="../glossary.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span>Glossary</span></a><a href="../videos.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>Videos</span></a></nav>
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/microbiology.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-book r3 r3-read lap ls-book" data-cover="microbiology">
+<button type="button" class="tb-toc-btn" aria-controls="mbi-rail" aria-expanded="false">&#9776; Contents</button>
+<aside class="tb-rail mbi-nav-ref" id="mbi-rail">
+    <p class="tb-rail-title">Contents</p>
+    <div class="mbi-toc-prog" data-toc-prog=""><div class="tb-progress-row"><span><b>0</b> of 77 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <form class="bk-toc-search" action="../search.html" method="get" role="search"><input type="search" name="q" class="tb-filter" placeholder="Search the notes&hellip;" aria-label="Search the notes"></form>
+    <nav class="tb-contents" aria-label="Course contents"><p class="bk-toc-group">Chapters</p><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#microbial-world"><span class="tb-toc-num">1</span><span class="tb-toc-modtitle">The microbial world</span><span class="tb-toc-count" data-toc-ch="microbial-world">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#prokaryotic-cells"><span class="tb-toc-num">2</span><span class="tb-toc-modtitle">Bacterial and archaeal cells</span><span class="tb-toc-count" data-toc-ch="prokaryotic-cells">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#eukaryotic-microbes"><span class="tb-toc-num">3</span><span class="tb-toc-modtitle">Eukaryotic microbes</span><span class="tb-toc-count" data-toc-ch="eukaryotic-microbes">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#viruses"><span class="tb-toc-num">4</span><span class="tb-toc-modtitle">Viruses and prions</span><span class="tb-toc-count" data-toc-ch="viruses">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#microbial-metabolism"><span class="tb-toc-num">5</span><span class="tb-toc-modtitle">Microbial metabolism</span><span class="tb-toc-count" data-toc-ch="microbial-metabolism">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#microbial-growth"><span class="tb-toc-num">6</span><span class="tb-toc-modtitle">Microbial growth</span><span class="tb-toc-count" data-toc-ch="microbial-growth">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#controlling-microbes"><span class="tb-toc-num">7</span><span class="tb-toc-modtitle">Controlling microbes</span><span class="tb-toc-count" data-toc-ch="controlling-microbes">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#antimicrobial-drugs"><span class="tb-toc-num">8</span><span class="tb-toc-modtitle">Antimicrobial drugs</span><span class="tb-toc-count" data-toc-ch="antimicrobial-drugs">0/6</span></a></div><div class="tb-toc-mod open"><a class="tb-toc-modhead" href="../learn.html#microbial-genetics"><span class="tb-toc-num">9</span><span class="tb-toc-modtitle">Microbial genetics</span><span class="tb-toc-count" data-toc-ch="microbial-genetics">0/6</span></a><div class="tb-toc-topics"><a class="tb-toc-topic on" href="../lessons/bacterial-gene-expression.html" data-toc-t="bacterial-gene-expression" aria-current="page"><span class="tb-toc-tick"></span>Bacterial genes and operons</a><a class="tb-toc-topic" href="../lessons/bacterial-mutation.html" data-toc-t="bacterial-mutation"><span class="tb-toc-tick"></span>Mutation and selection</a><a class="tb-toc-topic" href="../lessons/horizontal-gene-transfer.html" data-toc-t="horizontal-gene-transfer"><span class="tb-toc-tick"></span>Transformation, transduction and conjugation</a><a class="tb-toc-topic" href="../lessons/plasmids-transposons.html" data-toc-t="plasmids-transposons"><span class="tb-toc-tick"></span>Plasmids and transposons</a><a class="tb-toc-topic" href="../lessons/quorum-sensing.html" data-toc-t="quorum-sensing"><span class="tb-toc-tick"></span>Quorum sensing</a><a class="tb-toc-topic" href="../lessons/microbial-genomics.html" data-toc-t="microbial-genomics"><span class="tb-toc-tick"></span>Sequencing microbes</a></div></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#microbial-ecology"><span class="tb-toc-num">10</span><span class="tb-toc-modtitle">Microbes and the environment</span><span class="tb-toc-count" data-toc-ch="microbial-ecology">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#infection-epidemiology"><span class="tb-toc-num">11</span><span class="tb-toc-modtitle">Infection and epidemiology</span><span class="tb-toc-count" data-toc-ch="infection-epidemiology">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#innate-immunity"><span class="tb-toc-num">12</span><span class="tb-toc-modtitle">Innate immunity</span><span class="tb-toc-count" data-toc-ch="innate-immunity">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#adaptive-immunity"><span class="tb-toc-num">13</span><span class="tb-toc-modtitle">Adaptive immunity</span><span class="tb-toc-count" data-toc-ch="adaptive-immunity">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#infectious-diseases"><span class="tb-toc-num">14</span><span class="tb-toc-modtitle">Infectious diseases by body system</span><span class="tb-toc-count" data-toc-ch="infectious-diseases">0/7</span></a></div></nav>
+  </aside>
+<div class="tb-main ls-col">
+<div class="mbi-ls cx-ls mbi-stepped" data-course="microbiology" data-next-title="Mutation and selection" data-next-unit="microbial-genetics">
+  <main id="main" class="mbi-ls-main mbi-lesson ls-main">
+  <header class="mbi-ls-hero">
+    <div class="eyebrow">Chapter 9 · Topic 9.1</div>
+    <h1>Bacterial genes and operons</h1>
+    <p class="lede">Bacteria group genes for one job into operons with a single promoter.</p>
+    <p class="mbi-tags mbi-nav-ref"><span class="mbi-tag">Explain a concept</span><span class="mbi-tag">Predict the effect of a change</span></p>
+  </header>
+  <aside class="mbi-ls-rail mbi-nav-ref" aria-label="Lesson parts">
+    <p class="mbi-ls-k cx-ls-k">Chapter 9 · Microbial genetics</p>
+    <p class="mbi-ls-links"><a href="../chapters/microbial-genetics.html">&larr; Back to the chapter</a><a href="../notes/bacterial-gene-expression.html">Read the notes</a></p>
+    <div class="mbi-ls-prog cx-ls-prog"><div class="mbi-ls-track"><div class="mbi-ls-fill"></div></div><span class="mbi-ls-count">Step 1 / 10</span></div>
+    <button type="button" class="cx-ls-toggle" aria-expanded="false" aria-controls="lesson-steps"><span class="cx-ls-now">Step 1 of 10</span><span class="cx-ls-all">All steps</span></button>
+    <ol class="mbi-ls-steps cx-ls-steps" id="lesson-steps"><li><a href="#hook"><span class="n">1</span><span class="t">Why this matters</span></a></li><li><a href="#prereq"><span class="n">2</span><span class="t">Quick check</span></a></li><li><a href="#figure"><span class="n">3</span><span class="t">See it</span></a></li><li><a href="#chain"><span class="n">4</span><span class="t">How it works</span></a></li><li><a href="#ideas"><span class="n">5</span><span class="t">Key ideas</span></a></li><li><a href="#misconception"><span class="n">6</span><span class="t">A common mistake</span></a></li><li><a href="#check"><span class="n">7</span><span class="t">Check yourself</span></a></li><li><a href="#summary"><span class="n">8</span><span class="t">Summary</span></a></li><li><a href="#next"><span class="n">9</span><span class="t">What comes next</span></a></li><li><a href="#connections"><span class="n">10</span><span class="t">Connections</span></a></li></ol>
+  </aside>
+  <div class="mbi-ls-card">
+  <section class="mbi-part mbi-step is-on" id="hook" aria-labelledby="h-hook">
+    <p class="mbi-step-k">Part 1 · Hook</p>
+    <h2 id="h-hook" tabindex="-1">Why this matters</h2>
+    <div class="mbi-step-body mbi-hook"><i>E. coli</i> in milk makes hundreds of times more of the enzyme that splits lactose than <i>E. coli</i> in plain broth. Nothing about its DNA has changed. A switch has.</div>
+  </section>
+  <section class="mbi-part mbi-step" id="prereq" aria-labelledby="h-prereq">
+    <p class="mbi-step-k">Part 2 · Prerequisite check</p>
+    <h2 id="h-prereq" tabindex="-1">Quick check before you start</h2>
+    <div class="mbi-step-body"><div class="mbi-qs" data-set="prereq"><div class="mbi-q" data-qid="bacterial-gene-expression-pre-1"><p class="mbi-q-stem"><span class="mbi-q-n">1.</span> A culture grows 16 times in 2 hours. How many doublings is that?</p><ol class="mbi-opts"><li>4 doublings</li><li>16 doublings</li><li>8 doublings</li></ol><details class="mbi-q-key"><summary>Show the answer</summary><p>2 × 2 × 2 × 2 = 16, so 4 doublings.</p><ul><li><b>Correct:</b> 4 doublings: </li><li>16 doublings: </li><li>8 doublings: </li></ul></details></div><div class="mbi-q" data-qid="bacterial-gene-expression-pre-2"><p class="mbi-q-stem"><span class="mbi-q-n">2.</span> Where is the main DNA of a bacterium?</p><ol class="mbi-opts"><li>Loose in the cytoplasm</li><li>Inside a nucleus</li><li>In the cell wall</li></ol><details class="mbi-q-key"><summary>Show the answer</summary><p>Bacteria have no nucleus, so ribosomes can reach an mRNA while it is still being made.</p><ul><li><b>Correct:</b> Loose in the cytoplasm: </li><li>Inside a nucleus: </li><li>In the cell wall: </li></ul></details></div></div></div>
+  </section>
+  <section class="mbi-part mbi-step" id="figure" aria-labelledby="h-figure">
+    <p class="mbi-step-k">Part 3 · See it</p>
+    <h2 id="h-figure" tabindex="-1">See it first</h2>
+    <div class="mbi-step-body"><figure class="mbi-figure mbi-lesson-fig"><div class="mbi-figimg" data-fig="lac-operon-off-on"><img src="../figures/lac-operon-off-on.svg" alt="Two drawings of the same stretch of DNA with a promoter, an operator and the genes lacZ, lacY and lacA. Without lactose a red repressor sits on the operator and RNA polymerase waits at the promoter. With lactose and no glucose, allolactose is bound to the repressor, which has let go, the polymerase moves along the genes, and one mRNA with several ribosomes gives three proteins." width="640" height="570" loading="lazy" decoding="async"></div><figcaption>The same DNA twice. What changes is the protein sitting on it. <span class="mbi-credit">LevlPrep original diagram.</span></figcaption></figure></div>
+  </section>
+  <section class="mbi-part mbi-step" id="chain" aria-labelledby="h-chain">
+    <p class="mbi-step-k">Part 4 · Step by step</p>
+    <h2 id="h-chain" tabindex="-1">How it works, step by step</h2>
+    <div class="mbi-step-body"><ol class="mbi-chain"><li><span class="mbi-cause">No lactose is present</span><span class="mbi-arrow" aria-hidden="true">→</span><span class="mbi-effect">the <span class="gl" tabindex="0" data-c="repressor">repressor</span> sits on the <span class="gl" tabindex="0" data-c="operator">operator</span> and blocks RNA polymerase</span></li><li><span class="mbi-cause">Lactose enters and a little becomes allolactose</span><span class="mbi-arrow" aria-hidden="true">→</span><span class="mbi-effect">allolactose binds the repressor, which lets go of the DNA</span></li><li><span class="mbi-cause">RNA polymerase moves along the genes</span><span class="mbi-arrow" aria-hidden="true">→</span><span class="mbi-effect">one mRNA is made for three proteins</span></li><li><span class="mbi-cause">The proteins bring in and split lactose</span><span class="mbi-arrow" aria-hidden="true">→</span><span class="mbi-effect">the cell has a new food, and the signal fades as lactose is used up</span></li></ol></div>
+  </section>
+  <section class="mbi-part mbi-step" id="ideas" aria-labelledby="h-ideas">
+    <p class="mbi-step-k">Part 5 · Key ideas</p>
+    <h2 id="h-ideas" tabindex="-1">Key ideas</h2>
+    <div class="mbi-step-body"><ul class="mbi-ideas"><li>Bacterial genes for one job often sit together in an <span class="gl" tabindex="0" data-c="operon">operon</span> and share one <span class="gl" tabindex="0" data-c="promoter">promoter</span>.</li><li>A repressor blocks the operator. An <span class="gl" tabindex="0" data-c="inducer">inducer</span> removes the repressor.</li><li>Operons that break down a food are switched on by it. Operons that build a product are switched off by it.</li><li>With glucose around, the lac operon stays low even when lactose is present.</li><li>A new <span class="gl" tabindex="0" data-c="sigma-factor">sigma factor</span> can switch on many operons at once.</li></ul></div>
+  </section>
+  <section class="mbi-part mbi-step" id="misconception" aria-labelledby="h-misconception">
+    <p class="mbi-step-k">Part 6 · Misconception</p>
+    <h2 id="h-misconception" tabindex="-1">A common mistake</h2>
+    <div class="mbi-step-body mbi-misconception"><p class="mbi-wrong"><b>The wrong idea:</b> Lactose switches the operon on by binding to the DNA.</p><p class="mbi-right"><b>What actually happens:</b> A form of lactose binds the repressor, a protein. The repressor then lets go of the DNA.</p></div>
+  </section>
+  <section class="mbi-part mbi-step" id="check" aria-labelledby="h-check">
+    <p class="mbi-step-k">Part 7 · Check yourself</p>
+    <h2 id="h-check" tabindex="-1">Check yourself</h2>
+    <div class="mbi-step-body"><p class="mbi-hint">Anything you miss goes into your review queue.</p><div class="mbi-qs" data-set="check"><div class="mbi-q" data-qid="mbi-bacterial-gene-expression-1"><p class="mbi-q-stem"><span class="mbi-q-n">1.</span> What is an operon?</p><ol class="mbi-opts"><li>A protein that switches a single gene off when food runs out</li><li>A group of genes copied together from one promoter</li><li>A piece of DNA where a ribosome attaches and starts to work</li><li>A second chromosome that carries spare copies of genes</li></ol><details class="mbi-q-key"><summary>Show the answer</summary><p>Genes for one job sit side by side and are switched on and off as a unit.</p><ul><li>A protein that switches a single gene off when food runs out: Proteins such as repressors act on operons. The operon itself is DNA.</li><li><b>Correct:</b> A group of genes copied together from one promoter: Right: one promoter, one mRNA, several proteins.</li><li>A piece of DNA where a ribosome attaches and starts to work: Ribosomes attach to mRNA, not to DNA.</li><li>A second chromosome that carries spare copies of genes: An operon is a stretch of the ordinary chromosome or of another DNA molecule in the cell.</li></ul></details></div><div class="mbi-set"><section class="mbi-stim" data-stim="bacterial-gene-expression-s1" aria-labelledby="stim-bacterial-gene-expression-s1"><p class="mbi-stim-k">Data</p><h3 id="stim-bacterial-gene-expression-s1">Enzyme in four broths</h3><div class="mbi-stim-text"><i>Escherichia coli</i> K-12, a harmless lab strain, grows for an hour in four broths. Then the activity of β-galactosidase, the enzyme that splits lactose, is measured.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Activity of the lactose enzyme (invented data for practice)"><table class="mbi-data"><caption>Activity of the lactose enzyme (invented data for practice)</caption><thead><tr><th scope="col">Sugar in the broth</th><th scope="col">Enzyme activity (units per mg of protein)</th></tr></thead><tbody><tr><th scope="row">None (amino acids as food)</th><td>2</td></tr><tr><th scope="row">Glucose</th><td>1</td></tr><tr><th scope="row">Lactose</th><td>900</td></tr><tr><th scope="row">Glucose and lactose</th><td>30</td></tr></tbody></table></div><p class="mbi-small mbi-stim-src">Data made up for practice.</p></section><div class="mbi-q" data-qid="mbi-bacterial-gene-expression-2"><p class="mbi-q-stem"><span class="mbi-q-n">2.</span> How many times more active is the enzyme with lactose alone than with no sugar?</p><p class="mbi-small">Type a number, then its unit (times).</p><details class="mbi-q-key"><summary>Show the answer</summary><p><math class="mbi-m"><semantics><mrow><mfrac><mn>900</mn><mn>2</mn></mfrac><mo>=</mo><mn>450</mn></mrow><annotation encoding="application/x-tex">\frac{900}{2} = 450</annotation></semantics></math> times.</p><ul><li>Answer: 450 times</li></ul></details></div><div class="mbi-q" data-qid="mbi-bacterial-gene-expression-4"><p class="mbi-q-stem"><span class="mbi-q-n">3.</span> With both sugars the activity is 30, not 900. What explains it best?</p><ol class="mbi-opts"><li>Glucose keeps lactose out and the activator off</li><li>Glucose binds the operator and blocks the polymerase</li><li>Glucose destroys the genes for using lactose</li><li>Lactose is turned into glucose before it can act</li></ol><details class="mbi-q-key"><summary>Show the answer</summary><p>This is catabolite repression: the preferred sugar first.</p><ul><li><b>Correct:</b> Glucose keeps lactose out and the activator off: Right: a cell fed glucose blocks lactose entry and has little cAMP, so the operon is hardly used.</li><li>Glucose binds the operator and blocks the polymerase: Glucose is not a DNA-binding protein. The repressor is what binds the operator.</li><li>Glucose destroys the genes for using lactose: The genes are intact. The same cells switch them on once glucose is gone.</li><li>Lactose is turned into glucose before it can act: A little lactose must be processed for the switch, but this would not explain why added glucose lowers the activity.</li></ul></details></div></div><div class="mbi-set"><section class="mbi-stim" data-stim="bacterial-gene-expression-s2" aria-labelledby="stim-bacterial-gene-expression-s2"><p class="mbi-stim-k">Data</p><h3 id="stim-bacterial-gene-expression-s2">Three broken switches</h3><div class="mbi-stim-text">Three mutants of the same strain are compared with the original. In the last two columns, a working copy of the repressor gene has been added elsewhere in the cell. No glucose is present.</div><div class="table-wrap" tabindex="0" role="region" aria-label="β-galactosidase activity (units per mg) (invented data for practice)"><table class="mbi-data"><caption>β-galactosidase activity (units per mg) (invented data for practice)</caption><thead><tr><th scope="col">Strain</th><th scope="col">No lactose</th><th scope="col">Lactose</th><th scope="col">No lactose, extra repressor gene</th><th scope="col">Lactose, extra repressor gene</th></tr></thead><tbody><tr><th scope="row">Original</th><td>2</td><td>900</td><td>2</td><td>890</td></tr><tr><th scope="row">Mutant 1</th><td>870</td><td>900</td><td>3</td><td>880</td></tr><tr><th scope="row">Mutant 2</th><td>880</td><td>910</td><td>870</td><td>900</td></tr><tr><th scope="row">Mutant 3</th><td>2</td><td>3</td><td>2</td><td>4</td></tr></tbody></table></div><p class="mbi-small mbi-stim-src">Data made up for practice.</p></section><div class="mbi-q" data-qid="mbi-bacterial-gene-expression-6"><p class="mbi-q-stem"><span class="mbi-q-n">4.</span> What do mutant 1 and mutant 2 have in common before the extra gene is added?</p><ol class="mbi-opts"><li>The enzyme is missing in both broths</li><li>The operon is on even without lactose</li><li>The operon responds to glucose instead of lactose</li><li>The operon is switched off by lactose</li></ol><details class="mbi-q-key"><summary>Show the answer</summary><p>An operon that is on with or without its signal has lost its off switch.</p><ul><li>The enzyme is missing in both broths: Both make plenty of enzyme.</li><li><b>Correct:</b> The operon is on even without lactose: Right: about 870 to 880 units with no lactose, close to the full level.</li><li>The operon responds to glucose instead of lactose: No glucose was used, so the table cannot show this.</li><li>The operon is switched off by lactose: Activity with lactose is as high as in the original.</li></ul></details></div><div class="mbi-q" data-qid="mbi-bacterial-gene-expression-7"><p class="mbi-q-stem"><span class="mbi-q-n">5.</span> An extra repressor gene repairs mutant 1 but not mutant 2. Where is the damage in mutant 2 most likely to be?</p><ol class="mbi-opts"><li>In its own repressor gene</li><li>In the gene for the enzyme</li><li>In the operator</li><li>In the gene for the lactose carrier</li></ol><details class="mbi-q-key"><summary>Show the answer</summary><p>A repressor is a protein that drifts through the cell, so an extra gene can supply it. An operator is a piece of DNA that works on its own neighbors, so an extra repressor gene cannot replace it.</p><ul><li>In its own repressor gene: Then a working repressor from the extra gene would repair it, as in mutant 1.</li><li>In the gene for the enzyme: The enzyme is made at full activity.</li><li><b>Correct:</b> In the operator: Right: a good repressor is present, but the site where it should bind is damaged.</li><li>In the gene for the lactose carrier: That would lower the response to lactose. It would not switch the operon on without lactose.</li></ul></details></div></div><div class="mbi-q" data-qid="mbi-bacterial-gene-expression-14"><p class="mbi-q-stem"><span class="mbi-q-n">6.</span> Lactose enters a cell that has no glucose. Complete the account.</p><p class="mbi-small">Fill in each blank.</p><details class="mbi-q-key"><summary>Show the answer</summary><p>The signal removes a block. This is the logic of an operon that is switched on by its food.</p><ul><li>A complete answer: Allolactose binds the repressor, which then lets go of the operator, and transcription starts.</li></ul></details></div><div class="mbi-q" data-qid="mbi-bacterial-gene-expression-17"><p class="mbi-q-stem"><span class="mbi-q-n">7.</span> The operon for making the amino acid tryptophan has a repressor that binds DNA only when it holds tryptophan. When is this operon on?</p><ol class="mbi-opts"><li>When tryptophan is scarce</li><li>When tryptophan is plentiful</li><li>When lactose is present</li><li>When glucose runs out</li></ol><details class="mbi-q-key"><summary>Show the answer</summary><p>Operons that break something down are switched on by the food. Operons that build something are switched off by the product.</p><ul><li><b>Correct:</b> When tryptophan is scarce: Right: without tryptophan the repressor cannot bind, so the cell makes its own.</li><li>When tryptophan is plentiful: Then the repressor holds tryptophan, binds the operator and stops transcription.</li><li>When lactose is present: Lactose acts on a different repressor and a different operon.</li><li>When glucose runs out: That matters for operons that break down other foods.</li></ul></details></div><div class="mbi-q" data-qid="mbi-bacterial-gene-expression-18"><p class="mbi-q-stem"><span class="mbi-q-n">8.</span> Which statements about bacterial genes are right? Select all that apply.</p><ol class="mbi-opts"><li>Each mRNA in a bacterium carries the message for a single protein</li><li>Ribosomes can start on an mRNA while it is still being made</li><li>An operon stays silent unless a repressor binds it</li><li>A different sigma factor sends RNA polymerase to different promoters</li></ol><details class="mbi-q-key"><summary>Show the answer</summary><p>Sharing one mRNA and skipping the nucleus make bacterial responses quick and coordinated.</p><ul><li>Each mRNA in a bacterium carries the message for a single protein: Not right: many bacterial mRNAs carry several messages, one after another.</li><li><b>Correct:</b> Ribosomes can start on an mRNA while it is still being made: Right: there is no nucleus, so both steps happen in the same place.</li><li>An operon stays silent unless a repressor binds it: Not right: a bound repressor is what silences it.</li><li><b>Correct:</b> A different sigma factor sends RNA polymerase to different promoters: Right: this is how a cell switches on many genes at once, for heat stress or for making spores.</li></ul></details></div></div></div>
+  </section>
+  <section class="mbi-part mbi-step" id="summary" aria-labelledby="h-summary">
+    <p class="mbi-step-k">Part 8 · Summary</p>
+    <h2 id="h-summary" tabindex="-1">Summary</h2>
+    <div class="mbi-step-body">Bacteria group genes for one job into operons with a single promoter. In the lac operon a repressor sits on the operator until allolactose pulls it off, and glucose keeps the operon low until it runs out. To read a mutant, ask two questions: is the operon on without its signal, and does an extra repressor gene repair it?</div>
+  </section>
+  <section class="mbi-part mbi-step" id="next" aria-labelledby="h-next">
+    <p class="mbi-step-k">Part 9 · Up next</p>
+    <h2 id="h-next" tabindex="-1">What comes next</h2>
+    <div class="mbi-step-body"><nav class="mbi-nav-ref" aria-label="Next topic"><p><a class="btn-press sm" href="bacterial-mutation.html">Mutation and selection &rarr;</a></p></nav></div>
+  </section>
+  <section class="mbi-part mbi-step" id="connections" aria-labelledby="h-connections">
+    <p class="mbi-step-k">Part 10 · Connections</p>
+    <h2 id="h-connections" tabindex="-1">Connections</h2>
+    <div class="mbi-step-body"><ul class="mbi-links mbi-nav-ref"><li><a href="bacterial-mutation.html">Next: Mutation and selection (9.2)</a></li></ul></div>
+  </section>
+    <div class="mbi-ls-actions mbi-nav-ref"><button type="button" class="mbi-ls-back">&larr; Previous</button><button type="button" class="mbi-ls-go">Continue &rarr;</button><a class="mbi-ls-go" hidden href="bacterial-mutation.html">Next lesson &rarr;</a></div>
+  </div>
+  <div class="cx-ls-end">
+    <!-- share row and question set link removed from lesson steps (owner 2026-11-24; design pass 2026-12-12) -->
+  </div>
+  </main>
+</div>
+</div>
+</div>
+<script>(function(){var s=document.querySelector('.mbi-ls'),p=s&&s.querySelectorAll('.mbi-step');if(!p||p.length<2)return;var i=0;try{var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h)),q=e&&e.closest('.mbi-step');if(q)i=[].indexOf.call(p,q);else i=Math.max(0,Math.min((JSON.parse(localStorage.getItem('microbiology_step_'+document.body.getAttribute('data-topic')))||{}).step|0,p.length-1));}catch(x){}for(var k=0;k<p.length;k++)p[k].classList.toggle('is-on',k===i);})();</script>
+<footer class="mbi-foot xshell">
+  <p class="mbi-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="mbi-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="microbiology" data-report-question="lesson:bacterial-gene-expression">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script type="application/json" id="mbi-page-data">{"topic":"bacterial-gene-expression","unit":"microbial-genetics","free":false,"prereq":[{"id":"bacterial-gene-expression-pre-1","type":"single","unit":"microbial-genetics","topic":"bacterial-gene-expression","q":"A culture grows 16 times in 2 hours. How many doublings is that?","options":["4 doublings","16 doublings","8 doublings"],"correct":0,"why":{"correct":"2 × 2 × 2 × 2 = 16, so 4 doublings.","options":["","",""]},"reviewHref":"../notes/generation-time.html","reviewTitle":"Generation time"},{"id":"bacterial-gene-expression-pre-2","type":"single","unit":"microbial-genetics","topic":"bacterial-gene-expression","q":"Where is the main DNA of a bacterium?","options":["Loose in the cytoplasm","Inside a nucleus","In the cell wall"],"correct":0,"why":{"correct":"Bacteria have no nucleus, so ribosomes can reach an mRNA while it is still being made.","options":["","",""]},"reviewHref":"../notes/bacterial-cytoplasm.html","reviewTitle":"Inside the cell: nucleoid, ribosomes, inclusions"}],"check":[{"id":"mbi-bacterial-gene-expression-1","type":"single","unit":"microbial-genetics","topic":"bacterial-gene-expression","practice":"1","level":"recall","diff":1,"q":"What is an operon?","options":["A protein that switches a single gene off when food runs out","A group of genes copied together from one promoter","A piece of DNA where a ribosome attaches and starts to work","A second chromosome that carries spare copies of genes"],"correct":1,"why":{"correct":"Genes for one job sit side by side and are switched on and off as a unit.","options":["Proteins such as repressors act on operons. The operon itself is DNA.","Right: one promoter, one mRNA, several proteins.","Ribosomes attach to mRNA, not to DNA.","An operon is a stretch of the ordinary chromosome or of another DNA molecule in the cell."]}},{"id":"mbi-bacterial-gene-expression-2","type":"numeric","unit":"microbial-genetics","topic":"bacterial-gene-expression","practice":"4","level":"apply","diff":1,"stimulus":"bacterial-gene-expression-s1","q":"How many times more active is the enzyme with lactose alone than with no sugar?","numeric":{"from":{"fn":"fold","args":[900,2]},"prob":false,"unit":"times","mistakes":[{"value":898,"why":"That is the difference. \"How many times\" asks for a division."},{"value":30,"why":"You divided by the activity with both sugars. Compare with no sugar, 2."}],"answer":450},"why":{"correct":"\u003cmath class=\"mbi-m\">\u003csemantics>\u003cmrow>\u003cmfrac>\u003cmn>900\u003c/mn>\u003cmn>2\u003c/mn>\u003c/mfrac>\u003cmo>=\u003c/mo>\u003cmn>450\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\frac{900}{2} = 450\u003c/annotation>\u003c/semantics>\u003c/math> times."}},{"id":"mbi-bacterial-gene-expression-4","type":"single","unit":"microbial-genetics","topic":"bacterial-gene-expression","practice":"6","level":"analyze","diff":2,"stimulus":"bacterial-gene-expression-s1","q":"With both sugars the activity is 30, not 900. What explains it best?","options":["Glucose keeps lactose out and the activator off","Glucose binds the operator and blocks the polymerase","Glucose destroys the genes for using lactose","Lactose is turned into glucose before it can act"],"correct":0,"why":{"correct":"This is catabolite repression: the preferred sugar first.","options":["Right: a cell fed glucose blocks lactose entry and has little cAMP, so the operon is hardly used.","Glucose is not a DNA-binding protein. The repressor is what binds the operator.","The genes are intact. The same cells switch them on once glucose is gone.","A little lactose must be processed for the switch, but this would not explain why added glucose lowers the activity."]}},{"id":"mbi-bacterial-gene-expression-6","type":"single","unit":"microbial-genetics","topic":"bacterial-gene-expression","practice":"5","level":"apply","diff":2,"stimulus":"bacterial-gene-expression-s2","q":"What do mutant 1 and mutant 2 have in common before the extra gene is added?","options":["The enzyme is missing in both broths","The operon is on even without lactose","The operon responds to glucose instead of lactose","The operon is switched off by lactose"],"correct":1,"why":{"correct":"An operon that is on with or without its signal has lost its off switch.","options":["Both make plenty of enzyme.","Right: about 870 to 880 units with no lactose, close to the full level.","No glucose was used, so the table cannot show this.","Activity with lactose is as high as in the original."]}},{"id":"mbi-bacterial-gene-expression-7","type":"single","unit":"microbial-genetics","topic":"bacterial-gene-expression","practice":"6","level":"analyze","diff":3,"stimulus":"bacterial-gene-expression-s2","q":"An extra repressor gene repairs mutant 1 but not mutant 2. Where is the damage in mutant 2 most likely to be?","options":["In its own repressor gene","In the gene for the enzyme","In the operator","In the gene for the lactose carrier"],"correct":2,"why":{"correct":"A repressor is a protein that drifts through the cell, so an extra gene can supply it. An operator is a piece of DNA that works on its own neighbors, so an extra repressor gene cannot replace it.","options":["Then a working repressor from the extra gene would repair it, as in mutant 1.","The enzyme is made at full activity.","Right: a good repressor is present, but the site where it should bind is damaged.","That would lower the response to lactose. It would not switch the operon on without lactose."]}},{"id":"mbi-bacterial-gene-expression-14","type":"specific","unit":"microbial-genetics","topic":"bacterial-gene-expression","practice":"1","level":"apply","diff":1,"q":"Lactose enters a cell that has no glucose. Complete the account.","specific":{"frame":"Allolactose binds the ___, which then ___ the operator, and transcription ___.","slots":{"a":{"label":"What it binds","options":["repressor","promoter","ribosome"],"correct":0,"why":{"1":"The promoter is DNA where RNA polymerase binds.","2":"Ribosomes work later, on the mRNA."}},"b":{"label":"What happens there","options":["lets go of","locks onto"],"correct":0,"why":{"1":"That is what it does without lactose."}},"c":{"label":"Result","options":["starts","stops"],"correct":0,"why":{"1":"The road is now clear for RNA polymerase."}}},"model":"Allolactose binds the repressor, which then lets go of the operator, and transcription starts."},"why":{"correct":"The signal removes a block. This is the logic of an operon that is switched on by its food."}},{"id":"mbi-bacterial-gene-expression-17","type":"single","unit":"microbial-genetics","topic":"bacterial-gene-expression","practice":"2","level":"apply","diff":2,"q":"The operon for making the amino acid tryptophan has a repressor that binds DNA only when it holds tryptophan. When is this operon on?","options":["When tryptophan is scarce","When tryptophan is plentiful","When lactose is present","When glucose runs out"],"correct":0,"why":{"correct":"Operons that break something down are switched on by the food. Operons that build something are switched off by the product.","options":["Right: without tryptophan the repressor cannot bind, so the cell makes its own.","Then the repressor holds tryptophan, binds the operator and stops transcription.","Lactose acts on a different repressor and a different operon.","That matters for operons that break down other foods."]}},{"id":"mbi-bacterial-gene-expression-18","type":"multi","unit":"microbial-genetics","topic":"bacterial-gene-expression","practice":"1","level":"analyze","diff":2,"q":"Which statements about bacterial genes are right? Select all that apply.","options":["Each mRNA in a bacterium carries the message for a single protein","Ribosomes can start on an mRNA while it is still being made","An operon stays silent unless a repressor binds it","A different sigma factor sends RNA polymerase to different promoters"],"correct":[1,3],"why":{"correct":"Sharing one mRNA and skipping the nucleus make bacterial responses quick and coordinated.","options":["Not right: many bacterial mRNAs carry several messages, one after another.","Right: there is no nucleus, so both steps happen in the same place.","Not right: a bound repressor is what silences it.","Right: this is how a cell switches on many genes at once, for heat stress or for making spores."]}}],"stimuli":{"bacterial-gene-expression-s1":{"kind":"quantitative","title":"Enzyme in four broths","html":"\u003cdiv class=\"mbi-stim-text\">\u003ci>Escherichia coli\u003c/i> K-12, a harmless lab strain, grows for an hour in four broths. Then the activity of β-galactosidase, the enzyme that splits lactose, is measured.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Activity of the lactose enzyme (invented data for practice)\">\u003ctable class=\"mbi-data\">\u003ccaption>Activity of the lactose enzyme (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Sugar in the broth\u003c/th>\u003cth scope=\"col\">Enzyme activity (units per mg of protein)\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">None (amino acids as food)\u003c/th>\u003ctd>2\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Glucose\u003c/th>\u003ctd>1\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Lactose\u003c/th>\u003ctd>900\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Glucose and lactose\u003c/th>\u003ctd>30\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"mbi-small mbi-stim-src\">Data made up for practice.\u003c/p>"},"bacterial-gene-expression-s2":{"kind":"quantitative","title":"Three broken switches","html":"\u003cdiv class=\"mbi-stim-text\">Three mutants of the same strain are compared with the original. In the last two columns, a working copy of the repressor gene has been added elsewhere in the cell. No glucose is present.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"β-galactosidase activity (units per mg) (invented data for practice)\">\u003ctable class=\"mbi-data\">\u003ccaption>β-galactosidase activity (units per mg) (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Strain\u003c/th>\u003cth scope=\"col\">No lactose\u003c/th>\u003cth scope=\"col\">Lactose\u003c/th>\u003cth scope=\"col\">No lactose, extra repressor gene\u003c/th>\u003cth scope=\"col\">Lactose, extra repressor gene\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">Original\u003c/th>\u003ctd>2\u003c/td>\u003ctd>900\u003c/td>\u003ctd>2\u003c/td>\u003ctd>890\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Mutant 1\u003c/th>\u003ctd>870\u003c/td>\u003ctd>900\u003c/td>\u003ctd>3\u003c/td>\u003ctd>880\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Mutant 2\u003c/th>\u003ctd>880\u003c/td>\u003ctd>910\u003c/td>\u003ctd>870\u003c/td>\u003ctd>900\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Mutant 3\u003c/th>\u003ctd>2\u003c/td>\u003ctd>3\u003c/td>\u003ctd>2\u003c/td>\u003ctd>4\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"mbi-small mbi-stim-src\">Data made up for practice.\u003c/p>"}}}</script>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/lesson.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script src="../../assets/premium.js" defer></script>
+<script>window.MbiSection = 'learn'; window.MbiBase = '../';</script>
+<script src="../assets/mbi-curriculum.js" defer></script>
+<script src="../assets/mbi-core.js" defer></script>
+<script src="../assets/mbi-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/mbi-expr.js" defer></script>
+<script src="../assets/mbi-math.js" defer></script>
+<script src="../assets/mbi-calc.js" defer></script>
+<script src="../assets/mbi-grade.js" defer></script>
+<script src="../assets/mbi-questions.js" defer></script>
+<script src="../assets/mbi-lesson.js" defer></script>
+<script src="../assets/mbi-toc.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Co-IP… ChIP — Cell and Molecular Biology Notes | LevlPrep</title>
+<meta name="description" content="You have a protein and a hint that it matters. The next questions are nearly always the same. What does it hold on to, and where does it sit on the DNA?">
+<link rel="canonical" href="https://levlprep.com/cellbiology/notes/protein-interactions.html">
+<meta property="og:title" content="Co-IP… ChIP — Cell and Molecular Biology Notes | LevlPrep">
+<meta property="og:description" content="You have a protein and a hint that it matters. The next questions are nearly always the same. What does it hold on to, and where does it sit on the DNA?">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/cellbiology/notes/protein-interactions.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/cellbiology/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/cel.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/cellbiology/notes/protein-interactions.html#reading",
+      "name": "Co-IP, two-hybrid and ChIP",
+      "url": "https://levlprep.com/cellbiology/notes/protein-interactions.html",
+      "description": "You have a protein and a hint that it matters. The next questions are nearly always the same. What does it hold on to, and where does it sit on the DNA?",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "co-ip two-hybrid and chip explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/cellbiology/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cell and Molecular Biology",
+          "item": "https://levlprep.com/cellbiology/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Molecular biology techniques",
+          "item": "https://levlprep.com/cellbiology/chapters/molecular-techniques.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Co-IP, two-hybrid and ChIP: notes",
+          "item": "https://levlprep.com/cellbiology/notes/protein-interactions.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="cel" data-topic="protein-interactions" data-unit="molecular-techniques">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="cellbiology">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="cel-crumb cel-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Cell and Molecular Biology</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/molecular-techniques.html">Molecular biology techniques</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Co-IP, two-hybrid and ChIP: notes</span></nav>
+<p class="issue">Chapter 8 <i></i> Topic 8.6</p>
+<h1 class="deck bk-title" id="r3Title">Co-IP, two-hybrid <span>and ChIP</span></h1>
+<p class="hand cel-nav-ref">every experiment tells a story</p>
+<div class="hero-ctas"><a class="btn-chan" href="../lessons/protein-interactions.html">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/cellbiology/notes/protein-interactions.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta cel-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="protein-interactions">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/cellbiology.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="cellbiology">
+  <button type="button" class="tb-toc-btn" aria-controls="cel-rail" aria-expanded="false">&#9776; Chapter 8 contents</button>
+  <aside class="tb-rail cel-nav-ref bk-rail" id="cel-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/controlling-genes.html"><span class="bk-toc-n">7</span>Controlling gene expression</a>
+    <a class="bk-toc-chap" href="../chapters/molecular-techniques.html"><span class="bk-toc-chap-n">8</span><span><b>Molecular biology techniques</b><small>7 topics</small></span></a>
+    <div class="cel-toc-prog" data-toc-prog="molecular-techniques"><div class="tb-progress-row"><span><b>0</b> of 7 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="restriction-cloning"><a href="restriction-cloning.html"><span class="bk-toc-n">8.1</span>Restriction enzymes and cloning</a></li><li data-toc-t="pcr-qpcr"><a href="pcr-qpcr.html"><span class="bk-toc-n">8.2</span>PCR and qPCR</a></li><li data-toc-t="gels-blots"><a href="gels-blots.html"><span class="bk-toc-n">8.3</span>Gels and blots</a></li><li data-toc-t="dna-sequencing"><a href="dna-sequencing.html"><span class="bk-toc-n">8.4</span>Sequencing</a></li><li data-toc-t="expression-profiling"><a href="expression-profiling.html"><span class="bk-toc-n">8.5</span>RNA-seq and single-cell methods</a></li><li class="current" data-toc-t="protein-interactions"><a href="#main" aria-current="page"><span class="bk-toc-n">8.6</span>Co-IP, two-hybrid and ChIP</a><div class="bk-toc-onpage"><p>On this page</p><a href="#pull-one-catch-the-others">Pull one, catch the others</a><a href="#binding-as-a-switch">Binding as a switch</a><a href="#where-does-it-sit-on-the">Where does it sit on the DNA?</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="crispr-knockouts"><a href="crispr-knockouts.html"><span class="bk-toc-n">8.7</span>Knockouts, knockdowns and CRISPR</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/membranes.html"><span class="bk-toc-n">9</span>Membranes and transport</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="cel-prose bk-prose">
+<p>You have a protein and a hint that it matters. The next questions are nearly always the same. What does it hold on to, and where does it sit on the DNA? Both questions are answered by catching the protein and looking at what came with it.</p>
+
+<h2 id="pull-one-catch-the-others">Pull one, catch the others</h2>
+<p>In <b><span class="gl" tabindex="0" data-c="co-immunoprecipitation">co-immunoprecipitation</span></b> you break cells open, add an antibody against your <b><span class="gl" tabindex="0" data-c="bait-protein">bait</span></b> protein, and attach the antibody to small beads. Spin the beads down, wash away the rest, and run what is left on a <a class="gl" href="../notes/gels-blots.html" data-c="western-blot">western blot</a>. A <b><span class="gl" tabindex="0" data-c="prey-protein">prey</span></b> protein that was holding the bait comes along.</p>
+<figure id="fig-coip"  class="cel-figure"><div class="cel-figimg" data-fig="protein-interactions-coip"><img src="../figures/protein-interactions-coip.svg" alt="An extract holds proteins A, B, C and others. An antibody on a bead holds protein A. Protein B stays because it holds A, and everything else is washed off. A western blot of the input shows A, B and C; the beads show A and B; and a control pull-down with an antibody against a plant protein shows nothing." width="640" height="630" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Washing is the heart of the method. What survives the washing was held. <span class="cel-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>Two controls decide whether the result means anything.</p>
+<ul>
+<li><b>A bait that should not work.</b> An antibody against something that is not in these cells. Nothing should come down.</li>
+<li><b>Cells without the prey.</b> If the band is still there, the antibody for the prey is holding something else.</li>
+</ul>
+<p>Even a clean result has a limit. Co-IP shows that two proteins are in one complex. A third protein may be holding both.</p>
+
+<h2 id="binding-as-a-switch">Binding as a switch</h2>
+<p>The <b><span class="gl" tabindex="0" data-c="two-hybrid">yeast two-hybrid</span></b> test turns binding into color. Recall that a transcription factor has a DNA-binding part and an activation part, and that these work as modules. Join your bait to the DNA-binding part and a candidate to the activation part. If the two proteins hold each other, the activation part is brought to a <a class="gl" href="../notes/promoter-analysis.html" data-c="reporter-gene">reporter gene</a>, and the yeast makes the reporter.</p>
+<figure id="fig-hybrid"  class="cel-figure"><div class="cel-figimg" data-fig="protein-interactions-hybrid"><img src="../figures/protein-interactions-hybrid.svg" alt="Top: the bait is joined to the DNA-binding half of a transcription factor, which sits on a site in front of a reporter gene. The prey, joined to the activation half, binds the bait, so the activation half is brought to the gene and the yeast turns blue. Bottom: bait and prey do not bind, the prey and its activation half drift away, and the yeast stays white." width="640" height="554" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> The reporter answers one question: were the two halves brought together? <span class="cel-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>Its strength is scale. One bait can be tested against thousands of candidates at once. Its weaknesses are worth knowing. The test happens in the nucleus of a yeast cell, where a human protein may fold badly or miss a partner it needs. Some baits switch the reporter on by themselves, so each one must be tested alone first. And a protein that binds nearly everything gives long lists of partners that mean little.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th></th><th>Co-IP</th><th>Two-hybrid</th></tr></thead>
+<tbody>
+<tr><th>Where</th><td>An extract of the cells you care about</td><td>The nucleus of a yeast cell</td></tr>
+<tr><th>Scale</th><td>A few proteins at a time</td><td>Thousands of candidates</td></tr>
+<tr><th>Shows</th><td>Being in one complex</td><td>Binding that is often direct</td></tr>
+<tr><th>Main trap</th><td>Compartments mix when cells are broken</td><td>Baits that work alone; proteins that fold badly</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="where-does-it-sit-on-the">Where does it sit on the DNA?</h2>
+<p><b><span class="gl" tabindex="0" data-c="chromatin-immunoprecipitation">Chromatin immunoprecipitation</span></b>, or ChIP, asks the same kind of question about DNA. First the cells are treated so that proteins stay stuck to the DNA they are on. Then the DNA is cut into pieces of a few hundred bp, and an antibody pulls the protein down with its piece. Finally the DNA is measured: by <a class="gl" href="../notes/pcr-qpcr.html" data-c="quantitative-pcr">qPCR</a> for chosen pieces, or by sequencing for the whole genome (ChIP-seq).</p>
+<p>The result is given as <b><span class="gl" tabindex="0" data-c="percent-input">percent input</span></b>: how much of a piece came down, compared with a sample of the extract taken before the pull-down. The numbers are small, so a comparison is everything.</p>
+<div class="worked">
+<p><b>Worked problem: is this a real site?</b> A ChIP gives 3.0% of input at a <a class="gl" href="../notes/bacterial-transcription.html" data-c="promoter">promoter</a> and 0.04% at a piece far from any gene. In cells without the protein, the promoter gives 0.05%. Is the protein there?</p>
+<p><b>1. Compare with the far piece.</b> <math class="cel-m"><semantics><mrow><mfrac><mn>3.0</mn><mn>0.04</mn></mfrac><mo>=</mo><mn>75</mn></mrow><annotation encoding="application/x-tex">\frac{3.0}{0.04} = 75</annotation></semantics></math> times.</p>
+<p><b>2. Compare with cells that lack the protein.</b> <math class="cel-m"><semantics><mrow><mfrac><mn>3.0</mn><mn>0.05</mn></mfrac><mo>=</mo><mn>60</mn></mrow><annotation encoding="application/x-tex">\frac{3.0}{0.05} = 60</annotation></semantics></math> times.</p>
+<p><b>3. Conclude.</b> Both comparisons agree, so the signal comes from the protein, not from the beads or the washing.</p>
+</div>
+<div class="worked">
+<p><b>Worked problem: percent of input.</b> You set aside 5% of the extract as input. After the pull-down, qPCR shows that a piece gives a signal 2.5 times <i>smaller</i> than the input sample. What is the percent input?</p>
+<p><b>1. What the input stands for.</b> 5% of the material.</p>
+<p><b>2. Scale it.</b> <math class="cel-m"><semantics><mrow><mfrac><mrow><mn>5</mn><mo>%</mo></mrow><mn>2.5</mn></mfrac><mo>=</mo><mn>2.0</mn><mo>%</mo></mrow><annotation encoding="application/x-tex">\frac{5\%}{2.5} = 2.0\%</annotation></semantics></math> of input.</p>
+<p><b>3. Sanity check.</b> It must be below 100%, and it is.</p>
+</div>
+<p>ChIP has its own limit. The protein may not touch the DNA at all. It may be held there by another protein that does.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Turning company into contact.</b> Co-IP and ChIP both show nearness, not a direct bond.</li>
+<li><b>Reading a white two-hybrid result as "they do not bind".</b> Many things can go wrong in yeast.</li>
+<li><b>Reading percent input alone.</b> 2% means nothing until you see the background.</li>
+<li><b>Skipping the control with cells that lack the protein.</b> Antibodies hold the wrong thing more often than you would like.</li>
+</ul>
+
+    </article>
+    <p class="cel-report-page cel-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="cellbiology" data-report-question="notes:protein-interactions">Report a problem</button></p>
+    <nav class="tb-chapter-nav cel-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="expression-profiling.html"><span>&larr; Previous topic</span><b>RNA-seq and single-cell methods</b></a><a class="tb-chapter-link next" href="crispr-knockouts.html"><span>Next topic &rarr;</span><b>Knockouts, knockdowns and CRISPR</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/protein-interactions.html">Practice this lesson &rarr;</a></div></aside>
+</div>
+<footer class="cel-foot xshell">
+  <p class="cel-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="cel-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="cellbiology" data-report-question="notes:protein-interactions">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CelSection = 'learn'; window.CelBase = '../';</script>
+<script src="../assets/cel-curriculum.js" defer></script>
+<script src="../assets/cel-core.js" defer></script>
+<script src="../assets/cel-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/cel-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

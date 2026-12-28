@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Death curves and D values — Microbiology Lesson | LevlPrep</title>
+<meta name="description" content="Under steady killing, the same fraction of cells dies in each equal stretch of time.">
+<link rel="canonical" href="https://levlprep.com/microbiology/lessons/heat-killing-kinetics.html">
+<meta property="og:title" content="Death curves and D values — Microbiology Lesson | LevlPrep">
+<meta property="og:description" content="Under steady killing, the same fraction of cells dies in each equal stretch of time.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/microbiology/lessons/heat-killing-kinetics.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/microbiology/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/course/lesson.css">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/mbi.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/microbiology/lessons/heat-killing-kinetics.html#lesson",
+      "name": "Death curves and D values",
+      "url": "https://levlprep.com/microbiology/lessons/heat-killing-kinetics.html",
+      "description": "Under steady killing, the same fraction of cells dies in each equal stretch of time.",
+      "learningResourceType": "Lesson",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": false,
+      "hasPart": {
+        "@type": "WebPageElement",
+        "isAccessibleForFree": false,
+        "cssSelector": ".mbi-ls-card"
+      },
+      "teaches": [
+        {
+          "@type": "DefinedTerm",
+          "name": "death curve"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "D value"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "log reduction"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "z value"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "12D process"
+        }
+      ],
+      "isPartOf": {
+        "@id": "https://levlprep.com/microbiology/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Microbiology",
+          "item": "https://levlprep.com/microbiology/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Controlling microbes",
+          "item": "https://levlprep.com/microbiology/chapters/controlling-microbes.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Death curves and D values",
+          "item": "https://levlprep.com/microbiology/lessons/heat-killing-kinetics.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="mbi" data-topic="heat-killing-kinetics" data-unit="controlling-microbes">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-learn-top" data-cover="microbiology">
+<section class="band short r3-lband" aria-label="Microbiology: Learn"><div class="hwrap"><div>
+<nav class="mbi-crumb mbi-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Microbiology</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/controlling-microbes.html">Controlling microbes</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Death curves and D values</span></nav>
+<p class="issue">Microbiology <i></i></p>
+<p class="deck">Learn</p>
+<nav class="lswitch" aria-label="Learn"><a href="../learn.html" aria-current="page"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Textbook</span></a><a href="../glossary.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span>Glossary</span></a><a href="../videos.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>Videos</span></a></nav>
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/microbiology.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-book r3 r3-read lap ls-book" data-cover="microbiology">
+<button type="button" class="tb-toc-btn" aria-controls="mbi-rail" aria-expanded="false">&#9776; Contents</button>
+<aside class="tb-rail mbi-nav-ref" id="mbi-rail">
+    <p class="tb-rail-title">Contents</p>
+    <div class="mbi-toc-prog" data-toc-prog=""><div class="tb-progress-row"><span><b>0</b> of 77 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <form class="bk-toc-search" action="../search.html" method="get" role="search"><input type="search" name="q" class="tb-filter" placeholder="Search the notes&hellip;" aria-label="Search the notes"></form>
+    <nav class="tb-contents" aria-label="Course contents"><p class="bk-toc-group">Chapters</p><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#microbial-world"><span class="tb-toc-num">1</span><span class="tb-toc-modtitle">The microbial world</span><span class="tb-toc-count" data-toc-ch="microbial-world">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#prokaryotic-cells"><span class="tb-toc-num">2</span><span class="tb-toc-modtitle">Bacterial and archaeal cells</span><span class="tb-toc-count" data-toc-ch="prokaryotic-cells">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#eukaryotic-microbes"><span class="tb-toc-num">3</span><span class="tb-toc-modtitle">Eukaryotic microbes</span><span class="tb-toc-count" data-toc-ch="eukaryotic-microbes">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#viruses"><span class="tb-toc-num">4</span><span class="tb-toc-modtitle">Viruses and prions</span><span class="tb-toc-count" data-toc-ch="viruses">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#microbial-metabolism"><span class="tb-toc-num">5</span><span class="tb-toc-modtitle">Microbial metabolism</span><span class="tb-toc-count" data-toc-ch="microbial-metabolism">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#microbial-growth"><span class="tb-toc-num">6</span><span class="tb-toc-modtitle">Microbial growth</span><span class="tb-toc-count" data-toc-ch="microbial-growth">0/6</span></a></div><div class="tb-toc-mod open"><a class="tb-toc-modhead" href="../learn.html#controlling-microbes"><span class="tb-toc-num">7</span><span class="tb-toc-modtitle">Controlling microbes</span><span class="tb-toc-count" data-toc-ch="controlling-microbes">0/4</span></a><div class="tb-toc-topics"><a class="tb-toc-topic" href="../lessons/sterilization-disinfection.html" data-toc-t="sterilization-disinfection"><span class="tb-toc-tick"></span>Sterilization, disinfection and antisepsis</a><a class="tb-toc-topic on" href="../lessons/heat-killing-kinetics.html" data-toc-t="heat-killing-kinetics" aria-current="page"><span class="tb-toc-tick"></span>Death curves and D values</a><a class="tb-toc-topic" href="../lessons/physical-control.html" data-toc-t="physical-control"><span class="tb-toc-tick"></span>Heat, filtration and radiation</a><a class="tb-toc-topic" href="../lessons/chemical-control.html" data-toc-t="chemical-control"><span class="tb-toc-tick"></span>Disinfectants and antiseptics</a></div></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#antimicrobial-drugs"><span class="tb-toc-num">8</span><span class="tb-toc-modtitle">Antimicrobial drugs</span><span class="tb-toc-count" data-toc-ch="antimicrobial-drugs">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#microbial-genetics"><span class="tb-toc-num">9</span><span class="tb-toc-modtitle">Microbial genetics</span><span class="tb-toc-count" data-toc-ch="microbial-genetics">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#microbial-ecology"><span class="tb-toc-num">10</span><span class="tb-toc-modtitle">Microbes and the environment</span><span class="tb-toc-count" data-toc-ch="microbial-ecology">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#infection-epidemiology"><span class="tb-toc-num">11</span><span class="tb-toc-modtitle">Infection and epidemiology</span><span class="tb-toc-count" data-toc-ch="infection-epidemiology">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#innate-immunity"><span class="tb-toc-num">12</span><span class="tb-toc-modtitle">Innate immunity</span><span class="tb-toc-count" data-toc-ch="innate-immunity">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#adaptive-immunity"><span class="tb-toc-num">13</span><span class="tb-toc-modtitle">Adaptive immunity</span><span class="tb-toc-count" data-toc-ch="adaptive-immunity">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#infectious-diseases"><span class="tb-toc-num">14</span><span class="tb-toc-modtitle">Infectious diseases by body system</span><span class="tb-toc-count" data-toc-ch="infectious-diseases">0/7</span></a></div></nav>
+  </aside>
+<div class="tb-main ls-col">
+<div class="mbi-ls cx-ls mbi-stepped" data-course="microbiology" data-next-title="Heat, filtration and radiation" data-next-unit="controlling-microbes">
+  <main id="main" class="mbi-ls-main mbi-lesson ls-main">
+  <header class="mbi-ls-hero">
+    <div class="eyebrow">Chapter 7 · Topic 7.2</div>
+    <h1>Death curves and D values</h1>
+    <p class="lede">Under steady killing, the same fraction of cells dies in each equal stretch of time.</p>
+    <p class="mbi-tags mbi-nav-ref"><span class="mbi-tag">Calculate</span><span class="mbi-tag">Interpret data</span></p>
+  </header>
+  <aside class="mbi-ls-rail mbi-nav-ref" aria-label="Lesson parts">
+    <p class="mbi-ls-k cx-ls-k">Chapter 7 · Controlling microbes</p>
+    <p class="mbi-ls-links"><a href="../chapters/controlling-microbes.html">&larr; Back to the chapter</a><a href="../notes/heat-killing-kinetics.html">Read the notes</a></p>
+    <div class="mbi-ls-prog cx-ls-prog"><div class="mbi-ls-track"><div class="mbi-ls-fill"></div></div><span class="mbi-ls-count">Step 1 / 11</span></div>
+    <button type="button" class="cx-ls-toggle" aria-expanded="false" aria-controls="lesson-steps"><span class="cx-ls-now">Step 1 of 11</span><span class="cx-ls-all">All steps</span></button>
+    <ol class="mbi-ls-steps cx-ls-steps" id="lesson-steps"><li><a href="#hook"><span class="n">1</span><span class="t">Why this matters</span></a></li><li><a href="#builds-on"><span class="n">2</span><span class="t">What this builds on</span></a></li><li><a href="#prereq"><span class="n">3</span><span class="t">Quick check</span></a></li><li><a href="#figure"><span class="n">4</span><span class="t">See it</span></a></li><li><a href="#chain"><span class="n">5</span><span class="t">How it works</span></a></li><li><a href="#ideas"><span class="n">6</span><span class="t">Key ideas</span></a></li><li><a href="#misconception"><span class="n">7</span><span class="t">A common mistake</span></a></li><li><a href="#check"><span class="n">8</span><span class="t">Check yourself</span></a></li><li><a href="#summary"><span class="n">9</span><span class="t">Summary</span></a></li><li><a href="#next"><span class="n">10</span><span class="t">What comes next</span></a></li><li><a href="#connections"><span class="n">11</span><span class="t">Connections</span></a></li></ol>
+  </aside>
+  <div class="mbi-ls-card">
+  <section class="mbi-part mbi-step is-on" id="hook" aria-labelledby="h-hook">
+    <p class="mbi-step-k">Part 1 · Hook</p>
+    <h2 id="h-hook" tabindex="-1">Why this matters</h2>
+    <div class="mbi-step-body mbi-hook">How long do you have to heat a can of beans before it is safe? You can't answer by waiting until every <a class="gl" href="../notes/endospores.html" data-c="endospore">endospore</a> is dead, because there is no such moment. You can answer by counting tenfold drops.</div>
+  </section>
+  <section class="mbi-part mbi-step" id="builds-on" aria-labelledby="h-builds-on">
+    <p class="mbi-step-k">Part 2 · Before you start</p>
+    <h2 id="h-builds-on" tabindex="-1">What this builds on</h2>
+    <div class="mbi-step-body"><nav class="mbi-nav-ref" aria-label="Earlier topics"><ul class="mbi-links"><li><a href="../notes/sterilization-disinfection.html">Sterilization, disinfection and antisepsis</a></li></ul></nav></div>
+  </section>
+  <section class="mbi-part mbi-step" id="prereq" aria-labelledby="h-prereq">
+    <p class="mbi-step-k">Part 3 · Prerequisite check</p>
+    <h2 id="h-prereq" tabindex="-1">Quick check before you start</h2>
+    <div class="mbi-step-body"><div class="mbi-qs" data-set="prereq"><div class="mbi-q" data-qid="heat-killing-kinetics-pre-1"><p class="mbi-q-stem"><span class="mbi-q-n">1.</span> What does a straight line on a log scale tell you?</p><ol class="mbi-opts"><li>The number changes by the same factor in each equal time</li><li>The number changes by the same amount in each equal time</li><li>The number does not change</li></ol><details class="mbi-q-key"><summary>Show the answer</summary><p>Equal steps on a log axis are equal multiplications.</p><ul><li><b>Correct:</b> The number changes by the same factor in each equal time: </li><li>The number changes by the same amount in each equal time: </li><li>The number does not change: </li></ul></details></div><div class="mbi-q" data-qid="heat-killing-kinetics-pre-2"><p class="mbi-q-stem"><span class="mbi-q-n">2.</span> Which treatment result means that nothing at all is alive?</p><ol class="mbi-opts"><li>Sterile</li><li>Disinfected</li><li>Sanitized</li></ol><details class="mbi-q-key"><summary>Show the answer</summary><p>Only sterile means zero.</p><ul><li><b>Correct:</b> Sterile: </li><li>Disinfected: </li><li>Sanitized: </li></ul></details></div></div></div>
+  </section>
+  <section class="mbi-part mbi-step" id="figure" aria-labelledby="h-figure">
+    <p class="mbi-step-k">Part 4 · See it</p>
+    <h2 id="h-figure" tabindex="-1">See it first</h2>
+    <div class="mbi-step-body"><figure class="mbi-figure mbi-lesson-fig"><div class="mbi-figimg" data-fig="d-value-tenfold-steps"><img src="../figures/d-value-tenfold-steps.svg" alt="Four boxes with dots for living cells. The first box holds 1,000 dots, the second 100, the third 10 and the fourth 1. Between boxes one D value has passed, and 90% of the cells have died each time." width="640" height="416" loading="lazy" decoding="async"></div><figcaption>Compare how many dots disappear in each step. <span class="mbi-credit">LevlPrep original diagram.</span></figcaption></figure></div>
+  </section>
+  <section class="mbi-part mbi-step" id="chain" aria-labelledby="h-chain">
+    <p class="mbi-step-k">Part 5 · Step by step</p>
+    <h2 id="h-chain" tabindex="-1">How it works, step by step</h2>
+    <div class="mbi-step-body"><ol class="mbi-chain"><li><span class="mbi-cause">Heat unfolds proteins in every cell</span><span class="mbi-arrow" aria-hidden="true">→</span><span class="mbi-effect">each cell has the same chance of dying in the next minute</span></li><li><span class="mbi-cause">The chance is the same for each cell</span><span class="mbi-arrow" aria-hidden="true">→</span><span class="mbi-effect">the same fraction dies in each equal time</span></li><li><span class="mbi-cause">The time for a 90% kill is the <span class="gl" tabindex="0" data-c="d-value">D value</span></span><span class="mbi-arrow" aria-hidden="true">→</span><span class="mbi-effect">n D values divide the number by 10 to the power n</span></li><li><span class="mbi-cause">The temperature goes up by one <span class="gl" tabindex="0" data-c="z-value">z value</span></span><span class="mbi-arrow" aria-hidden="true">→</span><span class="mbi-effect">the D value becomes 10 times shorter</span></li></ol></div>
+  </section>
+  <section class="mbi-part mbi-step" id="ideas" aria-labelledby="h-ideas">
+    <p class="mbi-step-k">Part 6 · Key ideas</p>
+    <h2 id="h-ideas" tabindex="-1">Key ideas</h2>
+    <div class="mbi-step-body"><ul class="mbi-ideas"><li><b>D value</b>: time for a tenfold drop. D = time / log(<i>N</i><sub>0</sub>/<i>N</i>).</li><li>Survivors: <i>N</i> = <i>N</i><sub>0</sub> × 10<sup>−<i>t</i>/D</sup>.</li><li><span class="gl" tabindex="0" data-c="log-reduction">Log reductions</span> and nines match: 3 logs is 99.9%, 5 logs is 99.999%.</li><li><b>z value</b>: the rise in °C that makes D 10 times shorter.</li><li>A dirtier start needs more time, even though D stays the same.</li></ul></div>
+  </section>
+  <section class="mbi-part mbi-step" id="misconception" aria-labelledby="h-misconception">
+    <p class="mbi-step-k">Part 7 · Misconception</p>
+    <h2 id="h-misconception" tabindex="-1">A common mistake</h2>
+    <div class="mbi-step-body mbi-misconception"><p class="mbi-wrong"><b>The wrong idea:</b> If 5 minutes of heat kills 90% of the cells, 10 minutes kills them all.</p><p class="mbi-right"><b>What actually happens:</b> The second 5 minutes kills 90% of the tenth that was left. After 10 minutes 1% is still alive.</p></div>
+  </section>
+  <section class="mbi-part mbi-step" id="check" aria-labelledby="h-check">
+    <p class="mbi-step-k">Part 8 · Check yourself</p>
+    <h2 id="h-check" tabindex="-1">Check yourself</h2>
+    <div class="mbi-step-body"><p class="mbi-hint">Anything you miss goes into your review queue.</p><div class="mbi-qs" data-set="check"><div class="mbi-q" data-qid="mbi-heat-killing-kinetics-1"><p class="mbi-q-stem"><span class="mbi-q-n">1.</span> What does a D value of 3 minutes at 65 °C mean?</p><ol class="mbi-opts"><li>The culture is sterile after 3 minutes at 65 °C</li><li>Half of the living cells die within 3 minutes at 65 °C</li><li>Nine of every ten living cells die in 3 minutes at 65 °C</li><li>Killing begins after a delay of 3 minutes at 65 °C</li></ol><details class="mbi-q-key"><summary>Show the answer</summary><p>A D value always comes with a temperature and a species. Change either one and it changes.</p><ul><li>The culture is sterile after 3 minutes at 65 °C: A tenth of them are still alive then. Another 3 minutes leaves a tenth of those.</li><li>Half of the living cells die within 3 minutes at 65 °C: That would be a halving time. A D value is about a tenfold drop.</li><li><b>Correct:</b> Nine of every ten living cells die in 3 minutes at 65 °C: Right: one tenth is left after each 3 minutes.</li><li>Killing begins after a delay of 3 minutes at 65 °C: Killing goes on from the start. The D value is a rate, not a delay.</li></ul></details></div><div class="mbi-set"><section class="mbi-stim" data-stim="heat-killing-kinetics-s1" aria-labelledby="stim-heat-killing-kinetics-s1"><p class="mbi-stim-k">Data</p><h3 id="stim-heat-killing-kinetics-s1">Heating a broth culture</h3><div class="mbi-stim-text">A lab holds a culture at 60 °C, takes samples, and counts the living cells.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Survivors at 60 °C (invented data for practice)"><table class="mbi-data"><caption>Survivors at 60 °C (invented data for practice)</caption><thead><tr><th scope="col">Time at 60 °C (min)</th><th scope="col">CFU per mL</th></tr></thead><tbody><tr><th scope="row">0</th><td>3.0 × 10<sup>6</sup></td></tr><tr><th scope="row">2</th><td>3.0 × 10<sup>5</sup></td></tr><tr><th scope="row">4</th><td>3.0 × 10<sup>4</sup></td></tr><tr><th scope="row">6</th><td>3.0 × 10<sup>3</sup></td></tr></tbody></table></div><p class="mbi-small mbi-stim-src">Data made up for practice.</p></section><div class="mbi-q" data-qid="mbi-heat-killing-kinetics-2"><p class="mbi-q-stem"><span class="mbi-q-n">2.</span> What is the D value at 60 °C, in minutes?</p><p class="mbi-small">Type a number, then its unit (min).</p><details class="mbi-q-key"><summary>Show the answer</summary><p>The count fell 1,000 times in 6 minutes. That is 3 tenfold drops, so each takes 2 minutes.</p><ul><li>Answer: 2 min</li></ul></details></div><div class="mbi-q" data-qid="mbi-heat-killing-kinetics-3"><p class="mbi-q-stem"><span class="mbi-q-n">3.</span> If the pattern continues, how many CFU per mL are left after 10 minutes?</p><p class="mbi-small">Type a number.</p><details class="mbi-q-key"><summary>Show the answer</summary><p>Ten minutes is 5 D values: <math class="mbi-m"><semantics><mrow><mn>3.0</mn><mo>×</mo><msup><mn>10</mn><mn>6</mn></msup><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>5</mn></mrow></msup><mo>=</mo><mn>30</mn></mrow><annotation encoding="application/x-tex">3.0 \times 10^6 \times 10^{-5} = 30</annotation></semantics></math> CFU per mL.</p><ul><li>Answer: 30</li></ul></details></div><div class="mbi-q" data-qid="mbi-heat-killing-kinetics-4"><p class="mbi-q-stem"><span class="mbi-q-n">4.</span> How does the number of cells killed from 0 to 2 minutes compare with the number killed from 4 to 6 minutes?</p><ol class="mbi-opts"><li>The two numbers are the same, because the D value is constant</li><li>Ten times as many died in the earlier stretch</li><li>More died from 4 to 6 minutes, because the heat builds up</li><li>A hundred times as many died in the earlier stretch</li></ol><details class="mbi-q-key"><summary>Show the answer</summary><p>Heat kills a constant fraction, not a constant number. The more cells there are, the more die each minute.</p><ul><li>The two numbers are the same, because the D value is constant: The fraction killed is the same. The number is not.</li><li>Ten times as many died in the earlier stretch: Two D values passed between those stretches, so the ratio is 100.</li><li>More died from 4 to 6 minutes, because the heat builds up: The temperature was held at 60 °C, and fewer cells were left to kill.</li><li><b>Correct:</b> A hundred times as many died in the earlier stretch: Right: 2.7 × 10<sup>6</sup> per mL against 2.7 × 10<sup>4</sup>.</li></ul></details></div></div><div class="mbi-set"><section class="mbi-stim" data-stim="heat-killing-kinetics-s3" aria-labelledby="stim-heat-killing-kinetics-s3"><p class="mbi-stim-k">Data</p><h3 id="stim-heat-killing-kinetics-s3">The same bacterium at three temperatures</h3><div class="mbi-stim-text">A lab measures D values for one bacterium in milk.</div><div class="table-wrap" tabindex="0" role="region" aria-label="D values in milk (invented data for practice)"><table class="mbi-data"><caption>D values in milk (invented data for practice)</caption><thead><tr><th scope="col">Temperature (°C)</th><th scope="col">D value (min)</th></tr></thead><tbody><tr><th scope="row">60</th><td>8.0</td></tr><tr><th scope="row">66</th><td>0.80</td></tr><tr><th scope="row">72</th><td>0.080</td></tr></tbody></table></div><p class="mbi-small mbi-stim-src">Data made up for practice.</p></section><div class="mbi-q" data-qid="mbi-heat-killing-kinetics-10"><p class="mbi-q-stem"><span class="mbi-q-n">5.</span> What is the z value of this bacterium, in °C?</p><p class="mbi-small">Type a number, then its unit (°C).</p><details class="mbi-q-key"><summary>Show the answer</summary><p>The D value falls 10 times for each 6 °C: from 8.0 to 0.80, and from 0.80 to 0.080.</p><ul><li>Answer: 6 °C</li></ul></details></div><div class="mbi-q" data-qid="mbi-heat-killing-kinetics-11"><p class="mbi-q-stem"><span class="mbi-q-n">6.</span> Write the setup for the time that gives 5 log reductions at 66 °C, in minutes. Then give the number.</p><p class="mbi-small">Type the setup, then the answer.</p><details class="mbi-q-key"><summary>Show the answer</summary><p>Each log reduction takes one D value: 5 × 0.80 = 4.0 minutes.</p><ul><li>Setup: <math class="mbi-m"><semantics><mrow><mn>5</mn><mo>×</mo><mn>0.8</mn></mrow><annotation encoding="application/x-tex">5 \times 0.8</annotation></semantics></math>; answer 4 min</li></ul></details></div></div><div class="mbi-set"><section class="mbi-stim" data-stim="heat-killing-kinetics-s4" aria-labelledby="stim-heat-killing-kinetics-s4"><p class="mbi-stim-k">Data</p><h3 id="stim-heat-killing-kinetics-s4">Canning green beans</h3><div class="mbi-stim-text">Endospores of <i>Clostridium botulinum</i> can survive boiling and later grow in a sealed can of low-acid food. Canners aim for 12 log reductions of them.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Rounded values used in canning"><table class="mbi-data"><caption>Rounded values used in canning</caption><thead><tr><th scope="col">Quantity</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">D value at 121 °C</th><td>0.21 min</td></tr><tr><th scope="row">z value</th><td>10 °C</td></tr><tr><th scope="row">Goal</th><td>12 log reductions</td></tr></tbody></table></div><p class="mbi-small mbi-stim-src">Data: Rounded values widely used in the canning industry (D at 121 °C 0.21 min, z 10 °C)</p></section><div class="mbi-q" data-qid="mbi-heat-killing-kinetics-14"><p class="mbi-q-stem"><span class="mbi-q-n">7.</span> How many minutes at 121 °C, all the way to the center of the can, give 12 log reductions?</p><p class="mbi-small">Type a number, then its unit (min).</p><details class="mbi-q-key"><summary>Show the answer</summary><p>12 × 0.21 = 2.52 minutes. Real processes add a margin.</p><ul><li>Answer: 2.52 min</li></ul></details></div></div><div class="mbi-q" data-qid="mbi-heat-killing-kinetics-18"><p class="mbi-q-stem"><span class="mbi-q-n">8.</span> The same bacterium at the same temperature shows a longer D value in peanut butter than in broth. Which reasons fit? Select all that apply.</p><ol class="mbi-opts"><li>There is little water in peanut butter, and dry proteins resist heat better</li><li>There are more bacteria per gram in the peanut butter</li><li>Fat and particles around the cells protect them</li><li>The heat was applied for a longer time to the peanut butter</li></ol><details class="mbi-q-key"><summary>Show the answer</summary><p>A D value measured in broth can be badly wrong for a dry or fatty food.</p><ul><li><b>Correct:</b> There is little water in peanut butter, and dry proteins resist heat better: Right: water helps heat to unfold proteins.</li><li>There are more bacteria per gram in the peanut butter: Not right: the starting number changes the total time, not the time for a tenfold drop.</li><li><b>Correct:</b> Fat and particles around the cells protect them: Right: the food itself changes how fast cells die, so D values are measured in the food.</li><li>The heat was applied for a longer time to the peanut butter: Not right: the D value is a rate. It does not depend on how long the experiment ran.</li></ul></details></div></div></div>
+  </section>
+  <section class="mbi-part mbi-step" id="summary" aria-labelledby="h-summary">
+    <p class="mbi-step-k">Part 9 · Summary</p>
+    <h2 id="h-summary" tabindex="-1">Summary</h2>
+    <div class="mbi-step-body">Under steady killing, the same fraction of cells dies in each equal stretch of time. The D value is the time for a tenfold drop, so time divided by D gives the number of log reductions. The z value tells you how many degrees make D 10 times shorter. How long to heat depends on D, on the starting number and on how small a risk you accept.</div>
+  </section>
+  <section class="mbi-part mbi-step" id="next" aria-labelledby="h-next">
+    <p class="mbi-step-k">Part 10 · Up next</p>
+    <h2 id="h-next" tabindex="-1">What comes next</h2>
+    <div class="mbi-step-body"><nav class="mbi-nav-ref" aria-label="Next topic"><p><a class="btn-press sm" href="physical-control.html">Heat, filtration and radiation &rarr;</a></p></nav></div>
+  </section>
+  <section class="mbi-part mbi-step" id="connections" aria-labelledby="h-connections">
+    <p class="mbi-step-k">Part 11 · Connections</p>
+    <h2 id="h-connections" tabindex="-1">Connections</h2>
+    <div class="mbi-step-body"><ul class="mbi-links mbi-nav-ref"><li><a href="../notes/sterilization-disinfection.html">Back: Sterilization, disinfection and antisepsis (7.1)</a></li><li><a href="physical-control.html">Next: Heat, filtration and radiation (7.3)</a></li></ul></div>
+  </section>
+    <div class="mbi-ls-actions mbi-nav-ref"><button type="button" class="mbi-ls-back">&larr; Previous</button><button type="button" class="mbi-ls-go">Continue &rarr;</button><a class="mbi-ls-go" hidden href="physical-control.html">Next lesson &rarr;</a></div>
+  </div>
+  <div class="cx-ls-end">
+    <!-- share row and question set link removed from lesson steps (owner 2026-11-24; design pass 2026-12-12) -->
+  </div>
+  </main>
+</div>
+</div>
+</div>
+<script>(function(){var s=document.querySelector('.mbi-ls'),p=s&&s.querySelectorAll('.mbi-step');if(!p||p.length<2)return;var i=0;try{var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h)),q=e&&e.closest('.mbi-step');if(q)i=[].indexOf.call(p,q);else i=Math.max(0,Math.min((JSON.parse(localStorage.getItem('microbiology_step_'+document.body.getAttribute('data-topic')))||{}).step|0,p.length-1));}catch(x){}for(var k=0;k<p.length;k++)p[k].classList.toggle('is-on',k===i);})();</script>
+<footer class="mbi-foot xshell">
+  <p class="mbi-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="mbi-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="microbiology" data-report-question="lesson:heat-killing-kinetics">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script type="application/json" id="mbi-page-data">{"topic":"heat-killing-kinetics","unit":"controlling-microbes","free":false,"prereq":[{"id":"heat-killing-kinetics-pre-1","type":"single","unit":"controlling-microbes","topic":"heat-killing-kinetics","q":"What does a straight line on a log scale tell you?","options":["The number changes by the same factor in each equal time","The number changes by the same amount in each equal time","The number does not change"],"correct":0,"why":{"correct":"Equal steps on a log axis are equal multiplications.","options":["","",""]},"reviewHref":"../notes/generation-time.html","reviewTitle":"Generation time"},{"id":"heat-killing-kinetics-pre-2","type":"single","unit":"controlling-microbes","topic":"heat-killing-kinetics","q":"Which treatment result means that nothing at all is alive?","options":["Sterile","Disinfected","Sanitized"],"correct":0,"why":{"correct":"Only sterile means zero.","options":["","",""]},"reviewHref":"../notes/sterilization-disinfection.html","reviewTitle":"Sterilization, disinfection and antisepsis"}],"check":[{"id":"mbi-heat-killing-kinetics-1","type":"single","unit":"controlling-microbes","topic":"heat-killing-kinetics","practice":"1","level":"recall","diff":1,"q":"What does a D value of 3 minutes at 65 °C mean?","options":["The culture is sterile after 3 minutes at 65 °C","Half of the living cells die within 3 minutes at 65 °C","Nine of every ten living cells die in 3 minutes at 65 °C","Killing begins after a delay of 3 minutes at 65 °C"],"correct":2,"why":{"correct":"A D value always comes with a temperature and a species. Change either one and it changes.","options":["A tenth of them are still alive then. Another 3 minutes leaves a tenth of those.","That would be a halving time. A D value is about a tenfold drop.","Right: one tenth is left after each 3 minutes.","Killing goes on from the start. The D value is a rate, not a delay."]}},{"id":"mbi-heat-killing-kinetics-2","type":"numeric","unit":"controlling-microbes","topic":"heat-killing-kinetics","practice":"4","level":"apply","diff":1,"stimulus":"heat-killing-kinetics-s1","q":"What is the D value at 60 °C, in minutes?","numeric":{"from":{"fn":"dValue","args":[6,3000000,3000]},"prob":false,"unit":"min","askUnit":false,"tol":0.02,"mistakes":[{"value":6,"why":"In 6 minutes the count fell 1,000 times, not 10 times."}],"answer":2},"why":{"correct":"The count fell 1,000 times in 6 minutes. That is 3 tenfold drops, so each takes 2 minutes."}},{"id":"mbi-heat-killing-kinetics-3","type":"numeric","unit":"controlling-microbes","topic":"heat-killing-kinetics","practice":"4","level":"apply","diff":2,"stimulus":"heat-killing-kinetics-s1","q":"If the pattern continues, how many CFU per mL are left after 10 minutes?","numeric":{"from":{"fn":"survivors","args":[3000000,10,2]},"prob":false,"rel":0.02,"mistakes":[{"value":300,"why":"That is 4 tenfold drops, which take 8 minutes. Ten minutes is 5 of them."},{"value":0,"why":"Each D value leaves a tenth, so the number gets small. It does not reach zero on a schedule."}],"answer":30},"why":{"correct":"Ten minutes is 5 D values: \u003cmath class=\"mbi-m\">\u003csemantics>\u003cmrow>\u003cmn>3.0\u003c/mn>\u003cmo>×\u003c/mo>\u003cmsup>\u003cmn>10\u003c/mn>\u003cmn>6\u003c/mn>\u003c/msup>\u003cmo>×\u003c/mo>\u003cmsup>\u003cmn>10\u003c/mn>\u003cmrow>\u003cmo form=\"prefix\" lspace=\"0\" rspace=\"0\">−\u003c/mo>\u003cmn>5\u003c/mn>\u003c/mrow>\u003c/msup>\u003cmo>=\u003c/mo>\u003cmn>30\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">3.0 \\times 10^6 \\times 10^{-5} = 30\u003c/annotation>\u003c/semantics>\u003c/math> CFU per mL."}},{"id":"mbi-heat-killing-kinetics-4","type":"single","unit":"controlling-microbes","topic":"heat-killing-kinetics","practice":"5","level":"analyze","diff":2,"stimulus":"heat-killing-kinetics-s1","q":"How does the number of cells killed from 0 to 2 minutes compare with the number killed from 4 to 6 minutes?","options":["The two numbers are the same, because the D value is constant","Ten times as many died in the earlier stretch","More died from 4 to 6 minutes, because the heat builds up","A hundred times as many died in the earlier stretch"],"correct":3,"why":{"correct":"Heat kills a constant fraction, not a constant number. The more cells there are, the more die each minute.","options":["The fraction killed is the same. The number is not.","Two D values passed between those stretches, so the ratio is 100.","The temperature was held at 60 °C, and fewer cells were left to kill.","Right: 2.7 × 10\u003csup>6\u003c/sup> per mL against 2.7 × 10\u003csup>4\u003c/sup>."]}},{"id":"mbi-heat-killing-kinetics-10","type":"numeric","unit":"controlling-microbes","topic":"heat-killing-kinetics","practice":"4","level":"apply","diff":2,"stimulus":"heat-killing-kinetics-s3","q":"What is the z value of this bacterium, in °C?","numeric":{"from":{"fn":"div","args":[{"fn":"sub","args":[72,60]},{"fn":"log10","args":[{"fn":"div","args":[8,0.08]}]}]},"prob":false,"unit":"°C","askUnit":false,"tol":0.1,"mistakes":[{"value":12,"why":"Over 12 °C the D value falls 100 times. The z value is for a 10 times change."},{"value":7.2,"why":"Do not subtract the D values. Ask how many degrees make the D value 10 times shorter."}],"answer":6},"why":{"correct":"The D value falls 10 times for each 6 °C: from 8.0 to 0.80, and from 0.80 to 0.080."}},{"id":"mbi-heat-killing-kinetics-11","type":"setup","unit":"controlling-microbes","topic":"heat-killing-kinetics","practice":"4","level":"apply","diff":2,"stimulus":"heat-killing-kinetics-s3","q":"Write the setup for the time that gives 5 log reductions at 66 °C, in minutes. Then give the number.","setup":{"answer":"5 * 0.80","mistakes":[{"expr":"5 * 8.0","why":"That is the D value at 60 °C. The question is about 66 °C."}],"then":{"from":{"fn":"mul","args":[5,0.8]},"prob":false,"unit":"min","askUnit":false,"tol":0.03,"answer":4},"answerHtml":"\u003cmath class=\"mbi-m\">\u003csemantics>\u003cmrow>\u003cmn>5\u003c/mn>\u003cmo>×\u003c/mo>\u003cmn>0.8\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">5 \\times 0.8\u003c/annotation>\u003c/semantics>\u003c/math>"},"why":{"correct":"Each log reduction takes one D value: 5 × 0.80 = 4.0 minutes."}},{"id":"mbi-heat-killing-kinetics-14","type":"numeric","unit":"controlling-microbes","topic":"heat-killing-kinetics","practice":"4","level":"apply","diff":1,"stimulus":"heat-killing-kinetics-s4","q":"How many minutes at 121 °C, all the way to the center of the can, give 12 log reductions?","numeric":{"from":{"fn":"mul","args":[12,0.21]},"prob":false,"unit":"min","askUnit":false,"tol":0.03,"mistakes":[{"value":0.21,"why":"That gives one log reduction. The goal is 12."}],"answer":2.52},"why":{"correct":"12 × 0.21 = 2.52 minutes. Real processes add a margin."}},{"id":"mbi-heat-killing-kinetics-18","type":"multi","unit":"controlling-microbes","topic":"heat-killing-kinetics","practice":"1","level":"analyze","diff":2,"q":"The same bacterium at the same temperature shows a longer D value in peanut butter than in broth. Which reasons fit? Select all that apply.","options":["There is little water in peanut butter, and dry proteins resist heat better","There are more bacteria per gram in the peanut butter","Fat and particles around the cells protect them","The heat was applied for a longer time to the peanut butter"],"correct":[0,2],"why":{"correct":"A D value measured in broth can be badly wrong for a dry or fatty food.","options":["Right: water helps heat to unfold proteins.","Not right: the starting number changes the total time, not the time for a tenfold drop.","Right: the food itself changes how fast cells die, so D values are measured in the food.","Not right: the D value is a rate. It does not depend on how long the experiment ran."]}}],"stimuli":{"heat-killing-kinetics-s1":{"kind":"quantitative","title":"Heating a broth culture","html":"\u003cdiv class=\"mbi-stim-text\">A lab holds a culture at 60 °C, takes samples, and counts the living cells.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Survivors at 60 °C (invented data for practice)\">\u003ctable class=\"mbi-data\">\u003ccaption>Survivors at 60 °C (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Time at 60 °C (min)\u003c/th>\u003cth scope=\"col\">CFU per mL\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">0\u003c/th>\u003ctd>3.0 × 10\u003csup>6\u003c/sup>\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">2\u003c/th>\u003ctd>3.0 × 10\u003csup>5\u003c/sup>\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">4\u003c/th>\u003ctd>3.0 × 10\u003csup>4\u003c/sup>\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">6\u003c/th>\u003ctd>3.0 × 10\u003csup>3\u003c/sup>\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"mbi-small mbi-stim-src\">Data made up for practice.\u003c/p>"},"heat-killing-kinetics-s3":{"kind":"quantitative","title":"The same bacterium at three temperatures","html":"\u003cdiv class=\"mbi-stim-text\">A lab measures D values for one bacterium in milk.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"D values in milk (invented data for practice)\">\u003ctable class=\"mbi-data\">\u003ccaption>D values in milk (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Temperature (°C)\u003c/th>\u003cth scope=\"col\">D value (min)\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">60\u003c/th>\u003ctd>8.0\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">66\u003c/th>\u003ctd>0.80\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">72\u003c/th>\u003ctd>0.080\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"mbi-small mbi-stim-src\">Data made up for practice.\u003c/p>"},"heat-killing-kinetics-s4":{"kind":"quantitative","title":"Canning green beans","html":"\u003cdiv class=\"mbi-stim-text\">Endospores of \u003ci>Clostridium botulinum\u003c/i> can survive boiling and later grow in a sealed can of low-acid food. Canners aim for 12 log reductions of them.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Rounded values used in canning\">\u003ctable class=\"mbi-data\">\u003ccaption>Rounded values used in canning\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Quantity\u003c/th>\u003cth scope=\"col\">Value\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">D value at 121 °C\u003c/th>\u003ctd>0.21 min\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">z value\u003c/th>\u003ctd>10 °C\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Goal\u003c/th>\u003ctd>12 log reductions\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"mbi-small mbi-stim-src\">Data: Rounded values widely used in the canning industry (D at 121 °C 0.21 min, z 10 °C)\u003c/p>"}}}</script>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/lesson.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script src="../../assets/premium.js" defer></script>
+<script>window.MbiSection = 'learn'; window.MbiBase = '../';</script>
+<script src="../assets/mbi-curriculum.js" defer></script>
+<script src="../assets/mbi-core.js" defer></script>
+<script src="../assets/mbi-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/mbi-expr.js" defer></script>
+<script src="../assets/mbi-math.js" defer></script>
+<script src="../assets/mbi-calc.js" defer></script>
+<script src="../assets/mbi-grade.js" defer></script>
+<script src="../assets/mbi-questions.js" defer></script>
+<script src="../assets/mbi-lesson.js" defer></script>
+<script src="../assets/mbi-toc.js" defer></script>
+</body>
+</html>

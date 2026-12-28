@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buffers and the… equation — Biochemistry Notes | LevlPrep</title>
+<meta name="description" content="Pour 4 mmol of strong acid into a liter of pure water and the pH drops from 7 to 2.4.">
+<link rel="canonical" href="https://levlprep.com/biochemistry/notes/buffers.html">
+<meta property="og:title" content="Buffers and the… equation — Biochemistry Notes | LevlPrep">
+<meta property="og:description" content="Pour 4 mmol of strong acid into a liter of pure water and the pH drops from 7 to 2.4.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biochemistry/notes/buffers.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biochemistry/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/bch.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biochemistry/notes/buffers.html#reading",
+      "name": "Buffers and the Henderson-Hasselbalch equation",
+      "url": "https://levlprep.com/biochemistry/notes/buffers.html",
+      "description": "Pour 4 mmol of strong acid into a liter of pure water and the pH drops from 7 to 2.4.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "buffers and the henderson-hasselbalch equation explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/biochemistry/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biochemistry",
+          "item": "https://levlprep.com/biochemistry/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Water, pH and buffers",
+          "item": "https://levlprep.com/biochemistry/chapters/water-ph-buffers.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Buffers and the Henderson-Hasselbalch equation: notes",
+          "item": "https://levlprep.com/biochemistry/notes/buffers.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bch" data-topic="buffers" data-unit="water-ph-buffers">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="biochemistry">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="bch-crumb bch-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biochemistry</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/water-ph-buffers.html">Water, pH and buffers</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Buffers and the Henderson-Hasselbalch equation: notes</span></nav>
+<p class="issue">Chapter 1 <i></i> Topic 1.4</p>
+<h1 class="deck bk-title" id="r3Title">Buffers <span>and the Henderson-Hasselbalch equation</span></h1>
+<p class="hand bch-nav-ref">follow every electron</p>
+<div class="hero-ctas"><a class="btn-chan" href="../lessons/buffers.html">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/biochemistry/notes/buffers.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta bch-nav-ref"><span class="bk-small">6 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="buffers">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biochemistry.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="biochemistry">
+  <button type="button" class="tb-toc-btn" aria-controls="bch-rail" aria-expanded="false">&#9776; Chapter 1 contents</button>
+  <aside class="tb-rail bch-nav-ref bk-rail" id="bch-rail">
+    <p class="tb-rail-title">Contents</p>
+    
+    <a class="bk-toc-chap" href="../chapters/water-ph-buffers.html"><span class="bk-toc-chap-n">1</span><span><b>Water, pH and buffers</b><small>5 topics</small></span></a>
+    <div class="bch-toc-prog" data-toc-prog="water-ph-buffers"><div class="tb-progress-row"><span><b>0</b> of 5 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="noncovalent-interactions"><a href="noncovalent-interactions.html"><span class="bk-toc-n">1.1</span>Noncovalent interactions</a></li><li data-toc-t="water-hydrophobic-effect"><a href="water-hydrophobic-effect.html"><span class="bk-toc-n">1.2</span>Water and the hydrophobic effect</a></li><li data-toc-t="acids-ph-pka"><a href="acids-ph-pka.html"><span class="bk-toc-n">1.3</span>Weak acids, pH and pKa</a></li><li class="current" data-toc-t="buffers"><a href="#main" aria-current="page"><span class="bk-toc-n">1.4</span>Buffers and the Henderson-Hasselbalch equation</a><div class="bk-toc-onpage"><p>On this page</p><a href="#a-buffer-holds-both-partners">A buffer holds both partners</a><a href="#the-equation-that-links-ratio-and">The equation that links ratio and pH</a><a href="#adding-strong-acid-or-base">Adding strong acid or base</a><a href="#range-and-capacity-are-different-things">Range and capacity are different things</a><a href="#choosing-a-buffer-in-the-lab">Choosing a buffer in the lab</a><a href="#blood-a-buffer-with-two-exits">Blood: a buffer with two exits</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="titration-curves"><a href="titration-curves.html"><span class="bk-toc-n">1.5</span>Titration curves and polyprotic acids</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/amino-acids-peptides.html"><span class="bk-toc-n">2</span>Amino acids and peptides</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="bch-prose bk-prose">
+<p>Pour 4 mmol of strong acid into a liter of pure water and the <a class="gl" href="../notes/acids-ph-pka.html" data-c="ph">pH</a> drops from 7 to 2.4. Pour the same amount into a liter of 100 mM phosphate at pH 6.86 and it drops by 0.07. Most proteins work only in a narrow range of pH, so cells, blood and test tubes all depend on that difference.</p>
+
+<h2 id="a-buffer-holds-both-partners">A buffer holds both partners</h2>
+<p>A <b><span class="gl" tabindex="0" data-c="buffer">buffer</span></b> is a solution with useful amounts of a <a class="gl" href="../notes/acids-ph-pka.html" data-c="weak-acid">weak acid</a> (HA) and its <a class="gl" href="../notes/acids-ph-pka.html" data-c="conjugate-base">conjugate base</a> (A<sup>-</sup>). Each partner has a job.</p>
+<ul>
+<li><b>Acid is added.</b> The new protons join A<sup>-</sup> and make HA. Few of them stay free.</li>
+<li><b>Base is added.</b> HA gives up protons to neutralize it and becomes A<sup>-</sup>.</li>
+</ul>
+<p>In both cases a big change in free protons is traded for a small change in the ratio of A<sup>-</sup> to HA. A strong acid cannot do this, because its conjugate base will not take protons back.</p>
+
+<h2 id="the-equation-that-links-ratio-and">The equation that links ratio and pH</h2>
+<p>The <b><span class="gl" tabindex="0" data-c="henderson-hasselbalch">Henderson-Hasselbalch equation</span></b> is the definition of <i>K</i><sub>a</sub> with logs taken on both sides:</p>
+<p><math class="bch-m" display="block"><semantics><mrow><mi>p</mi><mi>H</mi><mo>=</mo><mi>p</mi><msub><mi>K</mi><mi>a</mi></msub><mo>+</mo><mi>log</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mfrac><mrow><mo stretchy="false">[</mo><msup><mi>A</mi><mo>−</mo></msup><mo stretchy="false">]</mo></mrow><mrow><mo stretchy="false">[</mo><mi>H</mi><mi>A</mi><mo stretchy="false">]</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">pH = pK_a + \log\frac{[A^-]}{[HA]}</annotation></semantics></math></p>
+<p>Base goes on top. Two facts follow at once. When the two forms are equal, the log of 1 is 0 and pH equals p<i>K</i><sub>a</sub>. And each tenfold change in the ratio moves the pH by one unit.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>pH compared with p<i>K</i><sub>a</sub></th><th>[A<sup>-</sup>] : [HA]</th><th>Share in the base form</th></tr></thead>
+<tbody>
+<tr><th>2 below</th><td>1 : 100</td><td>1%</td></tr>
+<tr><th>1 below</th><td>1 : 10</td><td>9%</td></tr>
+<tr><th>Equal</th><td>1 : 1</td><td>50%</td></tr>
+<tr><th>1 above</th><td>10 : 1</td><td>91%</td></tr>
+<tr><th>2 above</th><td>100 : 1</td><td>99%</td></tr>
+</tbody>
+</table></div>
+<figure id="fig-ratio-curve"  class="bch-figure"><div class="bch-figimg" data-fig="buffers-ratio-curve"><img src="../figures/buffers-ratio-curve.svg" alt="Top: an S-shaped curve of the share of a weak acid that has lost its proton, against pH. It is near 0% three units below the pKa, 50% at the pKa and near 100% three units above. A shaded band from one unit below to one unit above the pKa is the buffering region. Bottom: molecules at three pH values. One unit below the pKa, 1 base form to 10 acid forms. At the pKa, equal numbers. One unit above, 10 base forms to 1 acid form." width="640" height="656" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Each unit of pH changes the ratio tenfold. In the shaded band there is plenty of both forms. <span class="bch-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>The table also gives you a check for every answer. More base form than acid form means a pH above the p<i>K</i><sub>a</sub>. If your number points the other way, the ratio is upside down.</p>
+<div class="worked">
+<p><b>Worked problem: from amounts to pH.</b> You mix 40 mL of 0.15 M sodium lactate with 10 mL of 0.20 M lactic acid (p<i>K</i><sub>a</sub> 3.86). What is the pH?</p>
+<p><b>1. Find the amount of each form.</b> Lactate: 40 × 0.15 = 6.0 mmol. Lactic acid: 10 × 0.20 = 2.0 mmol.</p>
+<p><b>2. Put base over acid.</b> Both are in the same 50 mL, so the volume cancels and the ratio is <math class="bch-m"><semantics><mrow><mfrac><mn>6.0</mn><mn>2.0</mn></mfrac><mo>=</mo><mn>3.0</mn></mrow><annotation encoding="application/x-tex">\frac{6.0}{2.0} = 3.0</annotation></semantics></math>.</p>
+<p><b>3. Use the equation.</b> <math class="bch-m"><semantics><mrow><mi>p</mi><mi>H</mi></mrow><annotation encoding="application/x-tex">pH</annotation></semantics></math><wbr><math class="bch-m"><semantics><mrow><mo form="infix">=</mo><mn>3.86</mn></mrow><annotation encoding="application/x-tex">= 3.86</annotation></semantics></math><wbr><math class="bch-m"><semantics><mrow><mo form="infix">+</mo><mi>log</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mn>3.0</mn></mrow><annotation encoding="application/x-tex">+ \log 3.0</annotation></semantics></math><wbr><math class="bch-m"><semantics><mrow><mo form="infix">=</mo><mn>3.86</mn></mrow><annotation encoding="application/x-tex">= 3.86</annotation></semantics></math><wbr><math class="bch-m"><semantics><mrow><mo form="infix">+</mo><mn>0.48</mn></mrow><annotation encoding="application/x-tex">+ 0.48</annotation></semantics></math><wbr><math class="bch-m"><semantics><mrow><mo form="infix">=</mo><mn>4.34</mn></mrow><annotation encoding="application/x-tex">= 4.34</annotation></semantics></math>.</p>
+<p><b>4. Check the direction.</b> There is more base form, and 4.34 is above 3.86. Good.</p>
+</div>
+
+<h2 id="adding-strong-acid-or-base">Adding strong acid or base</h2>
+<p>Do this in two steps, always in the same order. First let the strong acid or base react completely, in mmol. Then use the equation on what is left.</p>
+<div class="worked">
+<p><b>Worked problem: a buffer takes a hit.</b> One liter of buffer holds 60 mmol of MES in the base form and 40 mmol in the acid form (p<i>K</i><sub>a</sub> 6.10). You add 10 mmol of HCl. How far does the pH move?</p>
+<p><b>1. Before.</b> <math class="bch-m"><semantics><mrow><mi>p</mi><mi>H</mi></mrow><annotation encoding="application/x-tex">pH</annotation></semantics></math><wbr><math class="bch-m"><semantics><mrow><mo form="infix">=</mo><mn>6.10</mn><mo>+</mo><mi>log</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mfrac><mn>60</mn><mn>40</mn></mfrac></mrow><annotation encoding="application/x-tex">= 6.10 + \log\frac{60}{40}</annotation></semantics></math><wbr><math class="bch-m"><semantics><mrow><mo form="infix">=</mo><mn>6.28</mn></mrow><annotation encoding="application/x-tex">= 6.28</annotation></semantics></math>.</p>
+<p><b>2. React.</b> The acid turns 10 mmol of base form into acid form: 60 − 10 = 50 and 40 + 10 = 50.</p>
+<p><b>3. After.</b> <math class="bch-m"><semantics><mrow><mi>p</mi><mi>H</mi></mrow><annotation encoding="application/x-tex">pH</annotation></semantics></math><wbr><math class="bch-m"><semantics><mrow><mo form="infix">=</mo><mn>6.10</mn><mo>+</mo><mi>log</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mfrac><mn>50</mn><mn>50</mn></mfrac></mrow><annotation encoding="application/x-tex">= 6.10 + \log\frac{50}{50}</annotation></semantics></math><wbr><math class="bch-m"><semantics><mrow><mo form="infix">=</mo><mn>6.10</mn></mrow><annotation encoding="application/x-tex">= 6.10</annotation></semantics></math>.</p>
+<p><b>4. Compare.</b> The pH fell by 0.18. In pure water the same acid would give pH 2.</p>
+</div>
+<p>The slip to avoid is changing only one of the two numbers. Every mmol that leaves one form arrives in the other.</p>
+
+<h2 id="range-and-capacity-are-different-things">Range and capacity are different things</h2>
+<p>The <b><span class="gl" tabindex="0" data-c="buffering-region">buffering region</span></b> is the range of pH where a buffer works well: about one unit on either side of the p<i>K</i><sub>a</sub>. Outside it, one of the two forms is nearly gone.</p>
+<p><b><span class="gl" tabindex="0" data-c="buffer-capacity">Buffer capacity</span></b> is how much acid or base the buffer can take. It depends on the total concentration, and it is greatest when pH equals p<i>K</i><sub>a</sub>. Two buffers can share the same pH and have very different capacities.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Change</th><th>pH</th><th>Capacity</th></tr></thead>
+<tbody>
+<tr><th>Change the ratio of the two forms</th><td>Changes</td><td>Falls as you move away from 1 : 1</td></tr>
+<tr><th>Dilute with water</th><td>Barely changes</td><td>Falls</td></tr>
+<tr><th>Use twice the concentration, same ratio</th><td>Barely changes</td><td>Doubles</td></tr>
+</tbody>
+</table></div>
+<p>If you know which way the pH will be pushed, lean the other way. A reaction that makes acid needs plenty of base form, so a p<i>K</i><sub>a</sub> a little below the working pH helps.</p>
+
+<h2 id="choosing-a-buffer-in-the-lab">Choosing a buffer in the lab</h2>
+<p>Start with p<i>K</i><sub>a</sub>. Common choices near 25 °C are acetate (4.76), MES (6.10), phosphate (6.86), HEPES (7.50) and Tris (8.07). Then check two things:</p>
+<ul>
+<li><b>Temperature.</b> The p<i>K</i><sub>a</sub> of Tris falls by about 0.028 for each degree of warming. A Tris buffer set to pH 8.0 at 25 °C is near 8.6 in a 4 °C cold room. Set the pH at the temperature you will use.</li>
+<li><b>Salt and concentration.</b> Tables do not always agree, because p<i>K</i><sub>a</sub> depends on the salt in the solution. For phosphate you will see 6.86 for typical lab buffers and about 7.2 for very dilute ones. Use the value your course gives.</li>
+</ul>
+
+<h2 id="blood-a-buffer-with-two-exits">Blood: a buffer with two exits</h2>
+<p>The main buffer of blood plasma is the <b><span class="gl" tabindex="0" data-c="bicarbonate-buffer">bicarbonate buffer</span></b>. Dissolved CO<sub>2</sub> reacts with water to give a proton and bicarbonate, so CO<sub>2</sub> plays the part of the acid:</p>
+<p><math class="bch-m" display="block"><semantics><mrow><mi>p</mi><mi>H</mi><mo>=</mo><mn>6.1</mn><mo>+</mo><mi>log</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mfrac><mrow><mo stretchy="false">[</mo><mi>H</mi><mi>C</mi><msubsup><mi>O</mi><mn>3</mn><mo>−</mo></msubsup><mo stretchy="false">]</mo></mrow><mrow><mn>0.03</mn><mo>×</mo><msub><mi>P</mi><mrow><mi>C</mi><msub><mi>O</mi><mn>2</mn></msub></mrow></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">pH = 6.1 + \log\frac{[HCO_3^-]}{0.03 \times P_{CO_2}}</annotation></semantics></math></p>
+<p>Bicarbonate is in mM and the CO<sub>2</sub> pressure is in mmHg. With typical values, 24 mM and 40 mmHg, the ratio is 20 and the pH is 7.40.</p>
+<p>That should look strange. The p<i>K</i><sub>a</sub> is 1.3 units below the pH, outside the usual region. It works because the system is open. In a closed flask, added acid would build up as CO<sub>2</sub>. In the body the lungs breathe it out, and the kidneys can add or remove bicarbonate. Both numbers in the ratio can be corrected.</p>
+<p>So blood that is too acidic can come from either side: too much CO<sub>2</sub> (the lungs are not clearing it) or too little bicarbonate (it was lost, or used up by another acid).</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Turning the ratio upside down.</b> Base over acid, then check the direction.</li>
+<li><b>Mixing volumes and forgetting them.</b> Work in mmol, not in the concentrations on the bottles.</li>
+<li><b>Using the pressure of CO<sub>2</sub> as a concentration.</b> Multiply by 0.03 first.</li>
+<li><b>Using the equation after one form has run out.</b> If more strong acid is added than there is A<sup>-</sup>, the equation no longer applies.</li>
+</ul>
+
+    </article>
+    <p class="bch-report-page bch-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="biochemistry" data-report-question="notes:buffers">Report a problem</button></p>
+    <nav class="tb-chapter-nav bch-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="acids-ph-pka.html"><span>&larr; Previous topic</span><b>Weak acids, pH and pKa</b></a><a class="tb-chapter-link next" href="titration-curves.html"><span>Next topic &rarr;</span><b>Titration curves and polyprotic acids</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/buffers.html">Practice this lesson &rarr;</a></div></aside>
+</div>
+<footer class="bch-foot xshell">
+  <p class="bch-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bch-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biochemistry" data-report-question="notes:buffers">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.BchSection = 'learn'; window.BchBase = '../';</script>
+<script src="../assets/bch-curriculum.js" defer></script>
+<script src="../assets/bch-core.js" defer></script>
+<script src="../assets/bch-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bch-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

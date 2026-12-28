@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The free energy of transport — Biochemistry Notes | LevlPrep</title>
+<meta name="description" content="Which way will an ion go when a channel opens? How far can a cell pile up glucose? Both questions have the same answer: work out the free energy of the move.">
+<link rel="canonical" href="https://levlprep.com/biochemistry/notes/transport-energetics.html">
+<meta property="og:title" content="The free energy of transport — Biochemistry Notes | LevlPrep">
+<meta property="og:description" content="Which way will an ion go when a channel opens? How far can a cell pile up glucose? Both questions have the same answer: work out the free energy of the move.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biochemistry/notes/transport-energetics.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biochemistry/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/bch.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biochemistry/notes/transport-energetics.html#reading",
+      "name": "The free energy of transport",
+      "url": "https://levlprep.com/biochemistry/notes/transport-energetics.html",
+      "description": "Which way will an ion go when a channel opens? How far can a cell pile up glucose? Both questions have the same answer: work out the free energy of the move.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "the free energy of transport explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/biochemistry/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biochemistry",
+          "item": "https://levlprep.com/biochemistry/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Lipids, membranes and transport",
+          "item": "https://levlprep.com/biochemistry/chapters/lipids-membranes.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "The free energy of transport: notes",
+          "item": "https://levlprep.com/biochemistry/notes/transport-energetics.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bch" data-topic="transport-energetics" data-unit="lipids-membranes">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="biochemistry">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="bch-crumb bch-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biochemistry</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/lipids-membranes.html">Lipids, membranes and transport</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">The free energy of transport: notes</span></nav>
+<p class="issue">Chapter 9 <i></i> Topic 9.6</p>
+<h1 class="deck bk-title" id="r3Title">The free energy <span>of transport</span></h1>
+<p class="hand bch-nav-ref">follow every electron</p>
+<div class="hero-ctas"><a class="btn-chan" href="../lessons/transport-energetics.html">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/biochemistry/notes/transport-energetics.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta bch-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="transport-energetics">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biochemistry.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="biochemistry">
+  <button type="button" class="tb-toc-btn" aria-controls="bch-rail" aria-expanded="false">&#9776; Chapter 9 contents</button>
+  <aside class="tb-rail bch-nav-ref bk-rail" id="bch-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/carbohydrates.html"><span class="bk-toc-n">8</span>Carbohydrates</a>
+    <a class="bk-toc-chap" href="../chapters/lipids-membranes.html"><span class="bk-toc-chap-n">9</span><span><b>Lipids, membranes and transport</b><small>6 topics</small></span></a>
+    <div class="bch-toc-prog" data-toc-prog="lipids-membranes"><div class="tb-progress-row"><span><b>0</b> of 6 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="fatty-acids"><a href="fatty-acids.html"><span class="bk-toc-n">9.1</span>Fatty acids and triacylglycerols</a></li><li data-toc-t="membrane-lipids"><a href="membrane-lipids.html"><span class="bk-toc-n">9.2</span>Phospholipids, sphingolipids and sterols</a></li><li data-toc-t="membrane-structure"><a href="membrane-structure.html"><span class="bk-toc-n">9.3</span>The bilayer and membrane fluidity</a></li><li data-toc-t="membrane-proteins"><a href="membrane-proteins.html"><span class="bk-toc-n">9.4</span>Membrane proteins and hydropathy plots</a></li><li data-toc-t="membrane-transport"><a href="membrane-transport.html"><span class="bk-toc-n">9.5</span>Transporters, channels and pumps</a></li><li class="current" data-toc-t="transport-energetics"><a href="#main" aria-current="page"><span class="bk-toc-n">9.6</span>The free energy of transport</a><div class="bk-toc-onpage"><p>On this page</p><a href="#the-concentration-part">The concentration part</a><a href="#the-voltage-part">The voltage part</a><a href="#the-voltage-where-an-ion-is">The voltage where an ion is at rest</a><a href="#who-can-pay-for-what">Who can pay for what?</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/signal-transduction.html"><span class="bk-toc-n">10</span>Signaling</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="bch-prose bk-prose">
+<p>Which way will an ion go when a channel opens? How far can a cell pile up glucose? Both questions have the same answer: work out the free energy of the move. The sign gives the direction. The size gives what the move costs, or what it can pay for.</p>
+
+<h2 id="the-concentration-part">The concentration part</h2>
+<p>For a solute with no charge, only the <b><span class="gl" tabindex="0" data-c="concentration-gradient">concentration gradient</span></b> matters:</p>
+<p><math class="bch-m" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>G</mi><mo>=</mo><mi>R</mi><mi>T</mi><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mfrac><mrow><mo stretchy="false">[</mo><mi>t</mi><mi>o</mi><mo stretchy="false">]</mo></mrow><mrow><mo stretchy="false">[</mo><mi>f</mi><mi>r</mi><mi>o</mi><mi>m</mi><mo stretchy="false">]</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">\Delta G = RT \ln\frac{[to]}{[from]}</annotation></semantics></math></p>
+<p>Put the side it goes <b>to</b> on top. If that side is less concentrated, the log is negative, and the move is favorable. At body temperature, 310 K, <i>RT</i> is 2.58 kJ/mol. A tenfold difference is worth 5.9 kJ/mol.</p>
+<p>There is no standard term to add. The molecule is the same on both sides, so with equal concentrations nothing is gained by moving.</p>
+
+<h2 id="the-voltage-part">The voltage part</h2>
+<p>Cells have a <b><span class="gl" tabindex="0" data-c="membrane-potential">membrane potential</span></b>, a voltage given as inside minus outside. In animal cells it is often between −50 and −90 mV. The inside is negative, so it pulls positive ions in and pushes negative ions out. For an ion with charge <i>z</i>:</p>
+<p><math class="bch-m" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>G</mi><mo>=</mo><mi>R</mi><mi>T</mi><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mfrac><mrow><mo stretchy="false">[</mo><mi>t</mi><mi>o</mi><mo stretchy="false">]</mo></mrow><mrow><mo stretchy="false">[</mo><mi>f</mi><mi>r</mi><mi>o</mi><mi>m</mi><mo stretchy="false">]</mo></mrow></mfrac><mo>+</mo><mi>z</mi><mi>F</mi><mi>V</mi></mrow><annotation encoding="application/x-tex">\Delta G = RT \ln\frac{[to]}{[from]} + zFV</annotation></semantics></math></p>
+<p><i>F</i> is 96.5 kJ for each volt and mole. <i>V</i> is the voltage of the side it goes to minus the side it leaves. Going into a cell at −70 mV, <i>V</i> is −0.070. Coming out, it is +0.070.</p>
+<p>The two parts together are the <b><span class="gl" tabindex="0" data-c="electrochemical-gradient">electrochemical gradient</span></b>.</p>
+<figure id="fig-cell"  class="bch-figure"><div class="bch-figimg" data-fig="transport-energetics-cell"><img src="../figures/transport-energetics-cell.svg" alt="A cell with a voltage of minus 70 millivolts inside. Sodium is 145 millimolar outside and 12 inside. Potassium is 4 millimolar outside and 140 inside. Negative charges line the inner face of the membrane and positive charges the outer face." width="640" height="480" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Only a thin layer of extra charge sits at the membrane. The bulk on each side is close to neutral. <span class="bch-credit">LevlPrep original diagram.</span></figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: Na<sup>+</sup> and K<sup>+</sup> entering a cell.</b> Na<sup>+</sup> is 145 mM outside and 12 mM inside. K<sup>+</sup> is 4 mM outside and 140 mM inside. The potential is −70 mV, at 310 K.</p>
+<p><b>1. Na<sup>+</sup>, concentration part.</b> <math class="bch-m"><semantics><mrow><mn>2.58</mn><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mfrac><mn>12</mn><mn>145</mn></mfrac><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>6.4</mn></mrow><annotation encoding="application/x-tex">2.58 \ln\frac{12}{145} = -6.4</annotation></semantics></math> kJ/mol.</p>
+<p><b>2. Voltage part, the same for both ions.</b> <math class="bch-m"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>96.5</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>0.070</mn><mo stretchy="false">)</mo><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>6.8</mn></mrow><annotation encoding="application/x-tex">(1)(96.5)(-0.070) = -6.8</annotation></semantics></math> kJ/mol.</p>
+<p><b>3. Na<sup>+</sup> in total.</b> −13.2 kJ/mol. It runs in, and it can pay for other work.</p>
+<p><b>4. K<sup>+</sup>.</b> <math class="bch-m"><semantics><mrow><mn>2.58</mn><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mfrac><mn>140</mn><mn>4</mn></mfrac><mo>=</mo><mo form="prefix" lspace="0" rspace="0">+</mo><mn>9.2</mn></mrow><annotation encoding="application/x-tex">2.58 \ln\frac{140}{4} = +9.2</annotation></semantics></math>, so <math class="bch-m"><semantics><mrow><mn>9.2</mn><mo>−</mo><mn>6.8</mn><mo>=</mo><mo form="prefix" lspace="0" rspace="0">+</mo><mn>2.4</mn></mrow><annotation encoding="application/x-tex">9.2 - 6.8 = +2.4</annotation></semantics></math> kJ/mol. It tends to leak out, but only gently.</p>
+</div>
+<figure id="fig-bars"  class="bch-figure"><div class="bch-figimg" data-fig="transport-energetics-bars"><img src="../figures/transport-energetics-bars.svg" alt="A bar chart, computed for 310 kelvin and minus 70 millivolts. For sodium, the concentration part is minus 6.4 and the voltage part minus 6.8, for a total of minus 13.2 kilojoules per mole. For potassium the parts are plus 9.2 and minus 6.8, a total of plus 2.4. For chloride they are minus 6.5 and plus 6.8, close to zero. For glucose, 5 millimolar outside and 1 inside, there is only the concentration part, minus 4.1." width="640" height="515" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> For Na<sup>+</sup> the parts add. For K<sup>+</sup> and Cl<sup>−</sup> they work against each other. <span class="bch-credit">LevlPrep original diagram.</span></figcaption></figure>
+
+<h2 id="the-voltage-where-an-ion-is">The voltage where an ion is at rest</h2>
+<p>Set the total to zero and solve for the voltage. That is the <b><span class="gl" tabindex="0" data-c="equilibrium-potential">equilibrium potential</span></b> of the ion. At 310 K, for an ion of charge <i>z</i>:</p>
+<p><math class="bch-m" display="block"><semantics><mrow><mi>V</mi><mo>=</mo><mfrac><mn>61.5</mn><mi>z</mi></mfrac><mi>log</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mfrac><mrow><mo stretchy="false">[</mo><mi>o</mi><mi>u</mi><mi>t</mi><mo stretchy="false">]</mo></mrow><mrow><mo stretchy="false">[</mo><mi>i</mi><mi>n</mi><mo stretchy="false">]</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">V = \frac{61.5}{z} \log\frac{[out]}{[in]}</annotation></semantics></math></p>
+<p>The answer is in millivolts, inside minus outside. For the K<sup>+</sup> above it is <math class="bch-m"><semantics><mrow><mn>61.5</mn><mi>log</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mfrac><mn>4</mn><mn>140</mn></mfrac><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>95</mn></mrow><annotation encoding="application/x-tex">61.5 \log\frac{4}{140} = -95</annotation></semantics></math> mV. The cell sits at −70, so K<sup>+</sup> is not at rest. For Na<sup>+</sup> it is +67 mV, very far from −70. That is why opening Na<sup>+</sup> channels has such a strong effect in nerve cells.</p>
+
+<h2 id="who-can-pay-for-what">Who can pay for what?</h2>
+<p>When moves are tied together, multiply each by its number and add. The whole runs forward only if the sum is negative.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>System</th><th>Pays</th><th>Is paid for</th></tr></thead>
+<tbody>
+<tr><th>Sodium-potassium pump</th><td>ATP, about −50 kJ/mol in many cells</td><td>3 Na<sup>+</sup> out and 2 K<sup>+</sup> in, about +44 kJ</td></tr>
+<tr><th>Gut symporter</th><td>2 Na<sup>+</sup> in, about −26 kJ</td><td>1 glucose in</td></tr>
+<tr><th>Kidney symporter with one Na<sup>+</sup></th><td>1 Na<sup>+</sup> in, about −13 kJ</td><td>1 glucose in</td></tr>
+</tbody>
+</table></div>
+<div class="worked">
+<p><b>Worked problem: how far can glucose go?</b> A <a class="gl" href="../notes/membrane-transport.html" data-c="symporter">symporter</a> uses 2 Na<sup>+</sup> for each glucose, at −13.2 kJ for each mole of Na<sup>+</sup>. What is the largest ratio of glucose inside to outside?</p>
+<p><b>1. Payment.</b> <math class="bch-m"><semantics><mrow><mn>2</mn><mo>×</mo><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>13.2</mn><mo stretchy="false">)</mo><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>26.4</mn></mrow><annotation encoding="application/x-tex">2 \times (-13.2) = -26.4</annotation></semantics></math> kJ.</p>
+<p><b>2. At the limit, the cost equals the payment.</b> <math class="bch-m"><semantics><mrow><mn>2.58</mn><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mo stretchy="false">(</mo><mi>r</mi><mi>a</mi><mi>t</mi><mi>i</mi><mi>o</mi><mo stretchy="false">)</mo><mo>=</mo><mn>26.4</mn></mrow><annotation encoding="application/x-tex">2.58 \ln(ratio) = 26.4</annotation></semantics></math>.</p>
+<p><b>3. Solve.</b> <math class="bch-m"><semantics><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mo stretchy="false">(</mo><mi>r</mi><mi>a</mi><mi>t</mi><mi>i</mi><mi>o</mi><mo stretchy="false">)</mo><mo>=</mo><mn>10.2</mn></mrow><annotation encoding="application/x-tex">\ln(ratio) = 10.2</annotation></semantics></math>, so the ratio is about 28,000.</p>
+<p><b>4. Compare one Na<sup>+</sup>.</b> <math class="bch-m"><semantics><mrow><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mo stretchy="false">(</mo><mi>r</mi><mi>a</mi><mi>t</mi><mi>i</mi><mi>o</mi><mo stretchy="false">)</mo><mo>=</mo><mn>5.1</mn></mrow><annotation encoding="application/x-tex">\ln(ratio) = 5.1</annotation></semantics></math>, a ratio of about 170. The second Na<sup>+</sup> squares it. Real cells stay well below these limits, since glucose keeps leaving on the other side.</p>
+</div>
+<p>This explains why the gut and the last stretch of the kidney use two Na<sup>+</sup>. They have to catch glucose when hardly any is left outside. The start of the kidney tube, where glucose is still plentiful, uses one. It is cheaper.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Turning the ratio over.</b> "To" over "from". Then check: downhill must be negative.</li>
+<li><b>Losing the sign of the charge or the voltage.</b> Ask in words first: does the negative inside pull this ion in or push it out?</li>
+<li><b>Using millivolts with <i>F</i>.</b> Change −70 mV to −0.070 V.</li>
+<li><b>Using log for ln.</b> <i>RT</i> goes with ln. The 61.5 mV rule already has the change to log built in, and it holds at 310 K only.</li>
+<li><b>Reading a large ΔG as fast.</b> Free energy tells direction and limits. Speed depends on the protein.</li>
+</ul>
+
+    </article>
+    <p class="bch-report-page bch-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="biochemistry" data-report-question="notes:transport-energetics">Report a problem</button></p>
+    <nav class="tb-chapter-nav bch-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="membrane-transport.html"><span>&larr; Previous topic</span><b>Transporters, channels and pumps</b></a><a class="tb-chapter-link next" href="signaling-principles.html"><span>Next topic &rarr;</span><b>Receptors, amplification and specificity</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/transport-energetics.html">Practice this lesson &rarr;</a></div></aside>
+</div>
+<footer class="bch-foot xshell">
+  <p class="bch-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bch-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biochemistry" data-report-question="notes:transport-energetics">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.BchSection = 'learn'; window.BchBase = '../';</script>
+<script src="../assets/bch-curriculum.js" defer></script>
+<script src="../assets/bch-core.js" defer></script>
+<script src="../assets/bch-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bch-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

@@ -40,9 +40,9 @@
     { key: 'apmicro', searchLabel: 'Microeconomics', name: 'AP® Microeconomics', dir: 'microeconomics', aliases: ['microeconomics', 'micro', 'mic'], status: 'live' },
     { key: 'aphug', searchLabel: 'Human Geography', name: 'AP® Human Geography', dir: 'human-geography', aliases: ['human-geography', 'geography', 'humangeo', 'hug'], status: 'live' },
     { key: 'genetics', searchLabel: 'Genetics', name: 'Genetics', dir: 'genetics', aliases: ['genetic', 'gen'], status: 'live' },
-    { key: 'biochemistry', searchLabel: 'Biochemistry', name: 'Biochemistry', dir: 'biochemistry', aliases: ['biochem', 'bch'], status: 'hidden' },
-    { key: 'microbiology', searchLabel: 'Microbiology', name: 'Microbiology', dir: 'microbiology', aliases: ['microbio', 'mbi'], status: 'hidden' },
-    { key: 'cellbiology', searchLabel: 'Cell and Molecular Biology', name: 'Cell and Molecular Biology', dir: 'cellbiology', aliases: ['cell-biology', 'molecular-biology', 'cellbio', 'cel'], status: 'hidden' },
+    { key: 'biochemistry', searchLabel: 'Biochemistry', name: 'Biochemistry', dir: 'biochemistry', aliases: ['biochem', 'bch'], status: 'live' },
+    { key: 'microbiology', searchLabel: 'Microbiology', name: 'Microbiology', dir: 'microbiology', aliases: ['microbio', 'mbi'], status: 'live' },
+    { key: 'cellbiology', searchLabel: 'Cell and Molecular Biology', name: 'Cell and Molecular Biology', dir: 'cellbiology', aliases: ['cell-biology', 'molecular-biology', 'cellbio', 'cel'], status: 'live' },
   ];
   // courses:end
   var COURSES = COURSE_LIST.filter(function (c) { return c.status !== 'hidden'; }).map(function (c) {

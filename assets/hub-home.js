@@ -21,9 +21,9 @@
     { key: 'apmicro', name: 'AP® Microeconomics', path: '/microeconomics/', status: 'live' },
     { key: 'aphug', name: 'AP® Human Geography', path: '/human-geography/', status: 'live' },
     { key: 'genetics', name: 'Genetics', path: '/genetics/', status: 'live' },
-    { key: 'biochemistry', name: 'Biochemistry', path: '/biochemistry/', status: 'hidden' },
-    { key: 'microbiology', name: 'Microbiology', path: '/microbiology/', status: 'hidden' },
-    { key: 'cellbiology', name: 'Cell and Molecular Biology', path: '/cellbiology/', status: 'hidden' },
+    { key: 'biochemistry', name: 'Biochemistry', path: '/biochemistry/', status: 'live' },
+    { key: 'microbiology', name: 'Microbiology', path: '/microbiology/', status: 'live' },
+    { key: 'cellbiology', name: 'Cell and Molecular Biology', path: '/cellbiology/', status: 'live' },
   ];
   // courses:end
   function json(k){ try{ return JSON.parse(localStorage.getItem(k) || 'null'); }catch(e){ return null; } }

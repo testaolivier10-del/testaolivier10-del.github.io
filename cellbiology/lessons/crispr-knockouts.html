@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Knockouts… CRISPR — Cell and Molecular Biology | LevlPrep</title>
+<meta name="description" content="CRISPR cuts a chosen place: the guide RNA finds it, and Cas9 needs a PAM beside it.">
+<link rel="canonical" href="https://levlprep.com/cellbiology/lessons/crispr-knockouts.html">
+<meta property="og:title" content="Knockouts… CRISPR — Cell and Molecular Biology | LevlPrep">
+<meta property="og:description" content="CRISPR cuts a chosen place: the guide RNA finds it, and Cas9 needs a PAM beside it.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/cellbiology/lessons/crispr-knockouts.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/cellbiology/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/course/lesson.css">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/cel.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/cellbiology/lessons/crispr-knockouts.html#lesson",
+      "name": "Knockouts, knockdowns and CRISPR",
+      "url": "https://levlprep.com/cellbiology/lessons/crispr-knockouts.html",
+      "description": "CRISPR cuts a chosen place: the guide RNA finds it, and Cas9 needs a PAM beside it.",
+      "learningResourceType": "Lesson",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": false,
+      "hasPart": {
+        "@type": "WebPageElement",
+        "isAccessibleForFree": false,
+        "cssSelector": ".cel-ls-card"
+      },
+      "teaches": [
+        {
+          "@type": "DefinedTerm",
+          "name": "gene knockout"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "gene knockdown"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "CRISPR"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "guide RNA"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "PAM"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "off-target effect"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "rescue experiment"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "conditional knockout"
+        }
+      ],
+      "isPartOf": {
+        "@id": "https://levlprep.com/cellbiology/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cell and Molecular Biology",
+          "item": "https://levlprep.com/cellbiology/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Molecular biology techniques",
+          "item": "https://levlprep.com/cellbiology/chapters/molecular-techniques.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Knockouts, knockdowns and CRISPR",
+          "item": "https://levlprep.com/cellbiology/lessons/crispr-knockouts.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="cel" data-topic="crispr-knockouts" data-unit="molecular-techniques">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-learn-top" data-cover="cellbiology">
+<section class="band short r3-lband" aria-label="Cell and Molecular Biology: Learn"><div class="hwrap"><div>
+<nav class="cel-crumb cel-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Cell and Molecular Biology</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/molecular-techniques.html">Molecular biology techniques</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Knockouts, knockdowns and CRISPR</span></nav>
+<p class="issue">Cell and Molecular Biology <i></i></p>
+<p class="deck">Learn</p>
+<nav class="lswitch" aria-label="Learn"><a href="../learn.html" aria-current="page"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Textbook</span></a><a href="../glossary.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span>Glossary</span></a><a href="../videos.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>Videos</span></a></nav>
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/cellbiology.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-book r3 r3-read lap ls-book" data-cover="cellbiology">
+<button type="button" class="tb-toc-btn" aria-controls="cel-rail" aria-expanded="false">&#9776; Contents</button>
+<aside class="tb-rail cel-nav-ref" id="cel-rail">
+    <p class="tb-rail-title">Contents</p>
+    <div class="cel-toc-prog" data-toc-prog=""><div class="tb-progress-row"><span><b>0</b> of 88 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <form class="bk-toc-search" action="../search.html" method="get" role="search"><input type="search" name="q" class="tb-filter" placeholder="Search the notes&hellip;" aria-label="Search the notes"></form>
+    <nav class="tb-contents" aria-label="Course contents"><p class="bk-toc-group">Chapters</p><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#cells-and-methods"><span class="tb-toc-num">1</span><span class="tb-toc-modtitle">Cells and how we study them</span><span class="tb-toc-count" data-toc-ch="cells-and-methods">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#molecules-of-cells"><span class="tb-toc-num">2</span><span class="tb-toc-modtitle">The molecules cells are made of</span><span class="tb-toc-count" data-toc-ch="molecules-of-cells">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#chromosomes-chromatin"><span class="tb-toc-num">3</span><span class="tb-toc-modtitle">Chromosomes and chromatin</span><span class="tb-toc-count" data-toc-ch="chromosomes-chromatin">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#dna-replication-repair"><span class="tb-toc-num">4</span><span class="tb-toc-modtitle">DNA replication and repair</span><span class="tb-toc-count" data-toc-ch="dna-replication-repair">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#transcription-rna"><span class="tb-toc-num">5</span><span class="tb-toc-modtitle">Transcription and RNA processing</span><span class="tb-toc-count" data-toc-ch="transcription-rna">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#translation-proteins"><span class="tb-toc-num">6</span><span class="tb-toc-modtitle">Translation and the life of a protein</span><span class="tb-toc-count" data-toc-ch="translation-proteins">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#controlling-genes"><span class="tb-toc-num">7</span><span class="tb-toc-modtitle">Controlling gene expression</span><span class="tb-toc-count" data-toc-ch="controlling-genes">0/5</span></a></div><div class="tb-toc-mod open"><a class="tb-toc-modhead" href="../learn.html#molecular-techniques"><span class="tb-toc-num">8</span><span class="tb-toc-modtitle">Molecular biology techniques</span><span class="tb-toc-count" data-toc-ch="molecular-techniques">0/7</span></a><div class="tb-toc-topics"><a class="tb-toc-topic" href="../lessons/restriction-cloning.html" data-toc-t="restriction-cloning"><span class="tb-toc-tick"></span>Restriction enzymes and cloning</a><a class="tb-toc-topic" href="../lessons/pcr-qpcr.html" data-toc-t="pcr-qpcr"><span class="tb-toc-tick"></span>PCR and qPCR</a><a class="tb-toc-topic" href="../lessons/gels-blots.html" data-toc-t="gels-blots"><span class="tb-toc-tick"></span>Gels and blots</a><a class="tb-toc-topic" href="../lessons/dna-sequencing.html" data-toc-t="dna-sequencing"><span class="tb-toc-tick"></span>Sequencing</a><a class="tb-toc-topic" href="../lessons/expression-profiling.html" data-toc-t="expression-profiling"><span class="tb-toc-tick"></span>RNA-seq and single-cell methods</a><a class="tb-toc-topic" href="../lessons/protein-interactions.html" data-toc-t="protein-interactions"><span class="tb-toc-tick"></span>Co-IP, two-hybrid and ChIP</a><a class="tb-toc-topic on" href="../lessons/crispr-knockouts.html" data-toc-t="crispr-knockouts" aria-current="page"><span class="tb-toc-tick"></span>Knockouts, knockdowns and CRISPR</a></div></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#membranes"><span class="tb-toc-num">9</span><span class="tb-toc-modtitle">Membranes and transport</span><span class="tb-toc-count" data-toc-ch="membranes">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#protein-sorting"><span class="tb-toc-num">10</span><span class="tb-toc-modtitle">Compartments and protein sorting</span><span class="tb-toc-count" data-toc-ch="protein-sorting">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#vesicle-traffic"><span class="tb-toc-num">11</span><span class="tb-toc-modtitle">Vesicle traffic</span><span class="tb-toc-count" data-toc-ch="vesicle-traffic">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#energy-organelles"><span class="tb-toc-num">12</span><span class="tb-toc-modtitle">Mitochondria and chloroplasts</span><span class="tb-toc-count" data-toc-ch="energy-organelles">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#cytoskeleton"><span class="tb-toc-num">13</span><span class="tb-toc-modtitle">The cytoskeleton and movement</span><span class="tb-toc-count" data-toc-ch="cytoskeleton">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#cell-signaling"><span class="tb-toc-num">14</span><span class="tb-toc-modtitle">Cell signaling</span><span class="tb-toc-count" data-toc-ch="cell-signaling">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#cell-division-death"><span class="tb-toc-num">15</span><span class="tb-toc-modtitle">The cell cycle, division and death</span><span class="tb-toc-count" data-toc-ch="cell-division-death">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#cells-in-tissues"><span class="tb-toc-num">16</span><span class="tb-toc-modtitle">Cells in tissues and cancer</span><span class="tb-toc-count" data-toc-ch="cells-in-tissues">0/5</span></a></div></nav>
+  </aside>
+<div class="tb-main ls-col">
+<div class="cel-ls cx-ls cel-stepped" data-course="cellbiology" data-next-title="The lipid bilayer" data-next-unit="membranes">
+  <main id="main" class="cel-ls-main cel-lesson ls-main">
+  <header class="cel-ls-hero">
+    <div class="eyebrow">Chapter 8 · Topic 8.7</div>
+    <h1>Knockouts, knockdowns and CRISPR</h1>
+    <p class="lede">CRISPR cuts a chosen place: the guide RNA finds it, and Cas9 needs a PAM beside it.</p>
+    <p class="cel-tags cel-nav-ref"><span class="cel-tag">Interpret an experiment</span><span class="cel-tag">Predict the effect of a change</span></p>
+  </header>
+  <aside class="cel-ls-rail cel-nav-ref" aria-label="Lesson parts">
+    <p class="cel-ls-k cx-ls-k">Chapter 8 · Molecular biology techniques</p>
+    <p class="cel-ls-links"><a href="../chapters/molecular-techniques.html">&larr; Back to the chapter</a><a href="../notes/crispr-knockouts.html">Read the notes</a></p>
+    <div class="cel-ls-prog cx-ls-prog"><div class="cel-ls-track"><div class="cel-ls-fill"></div></div><span class="cel-ls-count">Step 1 / 11</span></div>
+    <button type="button" class="cx-ls-toggle" aria-expanded="false" aria-controls="lesson-steps"><span class="cx-ls-now">Step 1 of 11</span><span class="cx-ls-all">All steps</span></button>
+    <ol class="cel-ls-steps cx-ls-steps" id="lesson-steps"><li><a href="#hook"><span class="n">1</span><span class="t">Why this matters</span></a></li><li><a href="#builds-on"><span class="n">2</span><span class="t">What this builds on</span></a></li><li><a href="#prereq"><span class="n">3</span><span class="t">Quick check</span></a></li><li><a href="#figure"><span class="n">4</span><span class="t">See it</span></a></li><li><a href="#chain"><span class="n">5</span><span class="t">How it works</span></a></li><li><a href="#ideas"><span class="n">6</span><span class="t">Key ideas</span></a></li><li><a href="#misconception"><span class="n">7</span><span class="t">A common mistake</span></a></li><li><a href="#check"><span class="n">8</span><span class="t">Check yourself</span></a></li><li><a href="#summary"><span class="n">9</span><span class="t">Summary</span></a></li><li><a href="#next"><span class="n">10</span><span class="t">What comes next</span></a></li><li><a href="#connections"><span class="n">11</span><span class="t">Connections</span></a></li></ol>
+  </aside>
+  <div class="cel-ls-card">
+  <section class="cel-part cel-step is-on" id="hook" aria-labelledby="h-hook">
+    <p class="cel-step-k">Part 1 · Hook</p>
+    <h2 id="h-hook" tabindex="-1">Why this matters</h2>
+    <div class="cel-step-body cel-hook">In December 2023 the first medicine that edits a patient's own DNA with <span class="gl" tabindex="0" data-c="crispr">CRISPR</span> was approved in the United States, for sickle cell disease. The tool behind it is a defense system that bacteria use against viruses.</div>
+  </section>
+  <section class="cel-part cel-step" id="builds-on" aria-labelledby="h-builds-on">
+    <p class="cel-step-k">Part 2 · Before you start</p>
+    <h2 id="h-builds-on" tabindex="-1">What this builds on</h2>
+    <div class="cel-step-body"><nav class="cel-nav-ref" aria-label="Earlier topics"><ul class="cel-links"><li><a href="../notes/noncoding-rna.html">MicroRNA, siRNA and long noncoding RNA</a></li></ul></nav></div>
+  </section>
+  <section class="cel-part cel-step" id="prereq" aria-labelledby="h-prereq">
+    <p class="cel-step-k">Part 3 · Prerequisite check</p>
+    <h2 id="h-prereq" tabindex="-1">Quick check before you start</h2>
+    <div class="cel-step-body"><div class="cel-qs" data-set="prereq"><div class="cel-q" data-qid="crispr-knockouts-pre-1"><p class="cel-q-stem"><span class="cel-q-n">1.</span> What leads RISC to the mRNA it silences?</p><ol class="cel-opts"><li>A small RNA that pairs with it</li><li>An antibody</li><li>A methyl group</li></ol><details class="cel-q-key"><summary>Show the answer</summary><p>CRISPR uses the same trick on DNA, with a different protein.</p><ul><li><b>Correct:</b> A small RNA that pairs with it: </li><li>An antibody: </li><li>A methyl group: </li></ul></details></div><div class="cel-q" data-qid="crispr-knockouts-pre-2"><p class="cel-q-stem"><span class="cel-q-n">2.</span> Which repair pathway joins the two ends of a broken DNA molecule without a template?</p><ol class="cel-opts"><li>Nonhomologous end joining</li><li>Mismatch repair</li><li>Nucleotide excision repair</li></ol><details class="cel-q-key"><summary>Show the answer</summary><p>It is quick, and it often loses or gains a few bases.</p><ul><li><b>Correct:</b> Nonhomologous end joining: </li><li>Mismatch repair: </li><li>Nucleotide excision repair: </li></ul></details></div></div></div>
+  </section>
+  <section class="cel-part cel-step" id="figure" aria-labelledby="h-figure">
+    <p class="cel-step-k">Part 4 · See it</p>
+    <h2 id="h-figure" tabindex="-1">See it first</h2>
+    <div class="cel-step-body"><figure class="cel-figure cel-lesson-fig"><div class="cel-figimg" data-fig="crispr-knockouts-cut"><img src="../figures/crispr-knockouts-cut.svg" alt="A DNA sequence with a PAM highlighted at its right end. A guide RNA pairs with the bottom strand along the 20 nucleotides before the PAM. Cas9, drawn as a large pale shape around them, holds both. A dashed line marks a break in both strands about 3 base pairs from the PAM. Below, the repaired sequence is two bases shorter, so the reading frame is shifted." width="640" height="582" loading="lazy" decoding="async"></div><figcaption>The guide chooses the place. The <span class="gl" tabindex="0" data-c="pam-site">PAM</span> lets Cas9 stay. <span class="cel-credit">LevlPrep original diagram.</span></figcaption></figure></div>
+  </section>
+  <section class="cel-part cel-step" id="chain" aria-labelledby="h-chain">
+    <p class="cel-step-k">Part 5 · Step by step</p>
+    <h2 id="h-chain" tabindex="-1">How it works, step by step</h2>
+    <div class="cel-step-body"><ol class="cel-chain"><li><span class="cel-cause">A <span class="gl" tabindex="0" data-c="guide-rna">guide RNA</span> pairs with 20 nucleotides next to a PAM</span><span class="cel-arrow" aria-hidden="true">→</span><span class="cel-effect">Cas9 cuts both strands there</span></li><li><span class="cel-cause">The cell joins the ends back together</span><span class="cel-arrow" aria-hidden="true">→</span><span class="cel-effect">a few bases are often lost or gained</span></li><li><span class="cel-cause">The <a class="gl" href="../notes/genetic-code-trna.html" data-c="reading-frame">reading frame</a> shifts in a coding region</span><span class="cel-arrow" aria-hidden="true">→</span><span class="cel-effect">an early <a class="gl" href="../notes/genetic-code-trna.html" data-c="codon">stop codon</a> follows, and no working protein is made</span></li><li><span class="cel-cause">The gene product is put back</span><span class="cel-arrow" aria-hidden="true">→</span><span class="cel-effect">the cells recover, if that loss was the cause</span></li></ol></div>
+  </section>
+  <section class="cel-part cel-step" id="ideas" aria-labelledby="h-ideas">
+    <p class="cel-step-k">Part 6 · Key ideas</p>
+    <h2 id="h-ideas" tabindex="-1">Key ideas</h2>
+    <div class="cel-step-body"><ul class="cel-ideas"><li><b>CRISPR:</b> the guide RNA chooses the place; Cas9 cuts; the cell repairs it badly.</li><li>No <b>PAM</b> next to the target, no cut.</li><li><b><span class="gl" tabindex="0" data-c="gene-knockout">Knockout</span>:</b> the gene is changed, and the change lasts. <b><span class="gl" tabindex="0" data-c="gene-knockdown">Knockdown</span>:</b> less product for a while.</li><li>A <b>rescue</b> turns a correlation into a cause.</li><li>Several independent lines, two different guides, and a look at the DNA guard against <b><span class="gl" tabindex="0" data-c="off-target-effect">off-target effects</span></b>.</li></ul></div>
+  </section>
+  <section class="cel-part cel-step" id="misconception" aria-labelledby="h-misconception">
+    <p class="cel-step-k">Part 7 · Misconception</p>
+    <h2 id="h-misconception" tabindex="-1">A common mistake</h2>
+    <div class="cel-step-body cel-misconception"><p class="cel-wrong"><b>The wrong idea:</b> A protein that disappears after CRISPR proves which gene was cut.</p><p class="cel-right"><b>What actually happens:</b> It shows that the protein is gone. Sequence the target, use a second guide, and put the gene back.</p></div>
+  </section>
+  <section class="cel-part cel-step" id="check" aria-labelledby="h-check">
+    <p class="cel-step-k">Part 8 · Check yourself</p>
+    <h2 id="h-check" tabindex="-1">Check yourself</h2>
+    <div class="cel-step-body"><p class="cel-hint">Anything you miss goes into your review queue.</p><div class="cel-qs" data-set="check"><div class="cel-set"><section class="cel-stim" data-stim="crispr-knockouts-s1" aria-labelledby="stim-crispr-knockouts-s1"><p class="cel-stim-k">Data</p><h3 id="stim-crispr-knockouts-s1">Designing a cut</h3><div class="cel-stim-text">Five guides were made for one gene, each 20 nucleotides long. The common Cas9 needs the sequence NGG right after the 20 nucleotides of the target, and it cuts about 3 bp from this PAM. Each guide was tested in cells.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Five guides tested on the same gene (invented data for practice)"><table class="cel-data"><caption>Five guides tested on the same gene (invented data for practice)</caption><thead><tr><th scope="col">Candidate guide</th><th scope="col">Sequence next to it on the 3′ side</th><th scope="col">Cuts in the test?</th></tr></thead><tbody><tr><th scope="row">g1</th><td>TGG</td><td>Yes</td></tr><tr><th scope="row">g2</th><td>AGG</td><td>Yes</td></tr><tr><th scope="row">g3</th><td>TGA</td><td>No</td></tr><tr><th scope="row">g4</th><td>CGG, but 6 bp farther away</td><td>No</td></tr><tr><th scope="row">g5</th><td>GGG, with 3 mismatches to the target</td><td>Weak</td></tr></tbody></table></div><p class="cel-small cel-stim-src">Data made up for practice.</p></section><div class="cel-q" data-qid="cel-crispr-knockouts-2"><p class="cel-q-stem"><span class="cel-q-n">1.</span> Why does g3 fail?</p><ol class="cel-opts"><li>Its guide pairs with too few nucleotides</li><li>Its neighbor sequence is not NGG</li><li>It pairs with the wrong strand</li><li>It has mismatches to the target</li></ol><details class="cel-q-key"><summary>Show the answer</summary><p>No PAM, no cut, however well the guide pairs.</p><ul><li>Its guide pairs with too few nucleotides: All five guides are 20 nucleotides long, and just g5 has mismatches.</li><li><b>Correct:</b> Its neighbor sequence is not NGG: Right: TGA has no GG, so Cas9 does not stay.</li><li>It pairs with the wrong strand: A guide may pair with either strand, as long as a PAM follows.</li><li>It has mismatches to the target: That describes g5.</li></ul></details></div><div class="cel-q" data-qid="cel-crispr-knockouts-3"><p class="cel-q-stem"><span class="cel-q-n">2.</span> What does g4 show?</p><ol class="cel-opts"><li>The PAM has to sit right next to the guide sequence</li><li>CGG is not a usable PAM</li><li>A guide has to be lengthened when its PAM lies farther away</li><li>Cas9 makes its cuts inside genes and nowhere else</li></ol><details class="cel-q-key"><summary>Show the answer</summary><p>The PAM is the handle that Cas9 grips before it checks the pairing.</p><ul><li><b>Correct:</b> The PAM has to sit right next to the guide sequence: Right: six bases away is too far.</li><li>CGG is not a usable PAM: In NGG, the N can be any base, so CGG works when it is in the right place.</li><li>A guide has to be lengthened when its PAM lies farther away: Length is not the problem here. Position is.</li><li>Cas9 makes its cuts inside genes and nowhere else: Cas9 cuts wherever a guide and a PAM fit, inside genes or not.</li></ul></details></div><div class="cel-q" data-qid="cel-crispr-knockouts-5"><p class="cel-q-stem"><span class="cel-q-n">3.</span> A guide pairs with 20 nucleotides and needs NGG after them. Treating the genome as random, how many times would one such 22-base pattern appear by chance in 3.1 × 10<sup>9</sup> bp? Count one strand only.</p><p class="cel-small">Type a number.</p><details class="cel-q-key"><summary>Show the answer</summary><p>The 20 nucleotides give <math class="cel-m"><semantics><mrow><msup><mn>4</mn><mn>20</mn></msup></mrow><annotation encoding="application/x-tex">4^{20}</annotation></semantics></math> and the GG gives <math class="cel-m"><semantics><mrow><msup><mn>4</mn><mn>2</mn></msup><mo>=</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">4^2 = 16</annotation></semantics></math>, so the pattern comes once in <math class="cel-m"><semantics><mrow><mn>1.8</mn><mo>×</mo><msup><mn>10</mn><mn>13</mn></msup></mrow><annotation encoding="application/x-tex">1.8 \times 10^{13}</annotation></semantics></math> bp: <math class="cel-m"><semantics><mrow><mfrac><mrow><mn>3.1</mn><mo>×</mo><msup><mn>10</mn><mn>9</mn></msup></mrow><mrow><mn>1.8</mn><mo>×</mo><msup><mn>10</mn><mn>13</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{3.1 \times 10^9}{1.8 \times 10^{13}}</annotation></semantics></math><wbr><math class="cel-m"><semantics><mrow><mo form="infix">=</mo><mn>1.8</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>4</mn></mrow></msup></mrow><annotation encoding="application/x-tex">= 1.8 \times 10^{-4}</annotation></semantics></math> times.</p><ul><li>Answer: 0.0001762</li></ul></details></div></div><div class="cel-set"><section class="cel-stim" data-stim="crispr-knockouts-s2" aria-labelledby="stim-crispr-knockouts-s2"><p class="cel-stim-k">Data</p><h3 id="stim-crispr-knockouts-s2">Is the phenotype from this gene?</h3><div class="cel-stim-text">A cell line was treated with CRISPR to destroy gene N. Several lines were then compared for how fast they move.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Protein and movement in six lines (invented data for practice)"><table class="cel-data"><caption>Protein and movement in six lines (invented data for practice)</caption><thead><tr><th scope="col">Cell line</th><th scope="col">Protein N on a blot</th><th scope="col">Speed of movement (% of normal)</th></tr></thead><tbody><tr><th scope="row">Parent cells</th><td>Present</td><td>100</td></tr><tr><th scope="row">Knockout 1</th><td>None</td><td>38</td></tr><tr><th scope="row">Knockout 2</th><td>None</td><td>41</td></tr><tr><th scope="row">Knockout 3</th><td>None</td><td>95</td></tr><tr><th scope="row">Knockout 1 with gene N added back</th><td>Present</td><td>97</td></tr><tr><th scope="row">Parent cells with gene N added</th><td>Present</td><td>103</td></tr></tbody></table></div><p class="cel-small cel-stim-src">Data made up for practice.</p></section><div class="cel-q" data-qid="cel-crispr-knockouts-8"><p class="cel-q-stem"><span class="cel-q-n">4.</span> Which row is the strongest evidence that the loss of gene N caused the slow movement?</p><ol class="cel-opts"><li>Parent cells at 100%</li><li>Knockout 2 at 41%</li><li>Parent cells that received an extra copy of gene N, at 103%</li><li>Knockout 1 with gene N added back, at 97%</li></ol><details class="cel-q-key"><summary>Show the answer</summary><p>Remove, then restore. A rescue closes the circle.</p><ul><li>Parent cells at 100%: It is the reference, not the evidence.</li><li>Knockout 2 at 41%: It repeats the result and leaves the cause open.</li><li>Parent cells that received an extra copy of gene N, at 103%: A useful control: adding the gene by itself changes nothing.</li><li><b>Correct:</b> Knockout 1 with gene N added back, at 97%: Right: put the product back and the cells recover. That is the rescue.</li></ul></details></div><div class="cel-q" data-qid="cel-crispr-knockouts-9"><p class="cel-q-stem"><span class="cel-q-n">5.</span> How much of the normal speed did knockout 1 recover in the rescue, in percentage points?</p><p class="cel-small">Type a number.</p><details class="cel-q-key"><summary>Show the answer</summary><p>From 38% to 97%: a gain of 59 percentage points, almost all of the 62 that were lost.</p><ul><li>Answer: 59</li></ul></details></div></div><div class="cel-q" data-qid="cel-crispr-knockouts-13"><p class="cel-q-stem"><span class="cel-q-n">6.</span> Complete the account of what happens after Cas9 cuts.</p><p class="cel-small">Fill in each blank.</p><details class="cel-q-key"><summary>Show the answer</summary><p>A shifted frame soon runs into a stop codon, and the protein ends early.</p><ul><li>A complete answer: Cas9 makes a break in both strands. The cell often joins the ends back together and loses or gains a few bases. Inside a coding region, that usually shifts the reading frame.</li></ul></details></div><div class="cel-q" data-qid="cel-crispr-knockouts-14"><p class="cel-q-stem"><span class="cel-q-n">7.</span> Repair after a cut adds or removes a random number of bases. If any change that is not a multiple of 3 shifts the frame, what share of changes shift it? Assume that the numbers 1 through 9 are equally likely.</p><p class="cel-small">Type a fraction, a decimal or a percent.</p><details class="cel-q-key"><summary>Show the answer</summary><p>Of 1 through 9, three are multiples of 3. The other six shift the frame: <math class="cel-m"><semantics><mrow><mfrac><mn>6</mn><mn>9</mn></mfrac><mo>=</mo><mfrac><mn>2</mn><mn>3</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{6}{9} = \frac{2}{3}</annotation></semantics></math>.</p><ul><li>Answer: 2/3 (0.6667)</li></ul></details></div><div class="cel-q" data-qid="cel-crispr-knockouts-16"><p class="cel-q-stem"><span class="cel-q-n">8.</span> In a mouse, a gene is needed before birth, so the usual knockout dies. How can you still find out what the gene does in the adult liver? Select all that apply.</p><ol class="cel-opts"><li>Give an siRNA to adult mice of the usual knockout line</li><li>Use a conditional knockout, switched on in the liver of an adult</li><li>Knock out the gene at the one-cell stage</li><li>Study a cell line instead and report it as a result in liver</li></ol><details class="cel-q-key"><summary>Show the answer</summary><p>Conditional knockouts separate "needed to build" from "needed to run".</p><ul><li>Give an siRNA to adult mice of the usual knockout line: Not right: mice of this line die before birth, so there are no adults to treat.</li><li><b>Correct:</b> Use a conditional knockout, switched on in the liver of an adult: Right: the mouse grows up normally, and the gene is lost only there and then.</li><li>Knock out the gene at the one-cell stage: Not right: that is the knockout that dies.</li><li>Study a cell line instead and report it as a result in liver: Not right: a cell line is a different system, and the claim would be about the mouse.</li></ul></details></div></div></div>
+  </section>
+  <section class="cel-part cel-step" id="summary" aria-labelledby="h-summary">
+    <p class="cel-step-k">Part 9 · Summary</p>
+    <h2 id="h-summary" tabindex="-1">Summary</h2>
+    <div class="cel-step-body">CRISPR cuts a chosen place: the guide RNA finds it, and Cas9 needs a PAM beside it. The repair that follows usually shifts the reading frame, so the gene is knocked out for good. A knockdown lowers the product for a while instead. Whatever the method, the claim is only as strong as the controls: independent lines, a second guide, and a rescue.</div>
+  </section>
+  <section class="cel-part cel-step" id="next" aria-labelledby="h-next">
+    <p class="cel-step-k">Part 10 · Up next</p>
+    <h2 id="h-next" tabindex="-1">What comes next</h2>
+    <div class="cel-step-body"><nav class="cel-nav-ref" aria-label="Next topic"><p><a class="btn-press sm" href="lipid-bilayer.html">The lipid bilayer &rarr;</a></p></nav></div>
+  </section>
+  <section class="cel-part cel-step" id="connections" aria-labelledby="h-connections">
+    <p class="cel-step-k">Part 11 · Connections</p>
+    <h2 id="h-connections" tabindex="-1">Connections</h2>
+    <div class="cel-step-body"><ul class="cel-links cel-nav-ref"><li><a href="../notes/noncoding-rna.html">Back: MicroRNA, siRNA and long noncoding RNA (7.4)</a></li><li><a href="lipid-bilayer.html">Next: The lipid bilayer (9.1)</a></li></ul></div>
+  </section>
+    <div class="cel-ls-actions cel-nav-ref"><button type="button" class="cel-ls-back">&larr; Previous</button><button type="button" class="cel-ls-go">Continue &rarr;</button><a class="cel-ls-go" hidden href="lipid-bilayer.html">Next lesson &rarr;</a></div>
+  </div>
+  <div class="cx-ls-end">
+    <!-- share row and question set link removed from lesson steps (owner 2026-11-24; design pass 2026-12-12) -->
+  </div>
+  </main>
+</div>
+</div>
+</div>
+<script>(function(){var s=document.querySelector('.cel-ls'),p=s&&s.querySelectorAll('.cel-step');if(!p||p.length<2)return;var i=0;try{var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h)),q=e&&e.closest('.cel-step');if(q)i=[].indexOf.call(p,q);else i=Math.max(0,Math.min((JSON.parse(localStorage.getItem('cellbiology_step_'+document.body.getAttribute('data-topic')))||{}).step|0,p.length-1));}catch(x){}for(var k=0;k<p.length;k++)p[k].classList.toggle('is-on',k===i);})();</script>
+<footer class="cel-foot xshell">
+  <p class="cel-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="cel-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="cellbiology" data-report-question="lesson:crispr-knockouts">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script type="application/json" id="cel-page-data">{"topic":"crispr-knockouts","unit":"molecular-techniques","free":false,"prereq":[{"id":"crispr-knockouts-pre-1","type":"single","unit":"molecular-techniques","topic":"crispr-knockouts","q":"What leads RISC to the mRNA it silences?","options":["A small RNA that pairs with it","An antibody","A methyl group"],"correct":0,"why":{"correct":"CRISPR uses the same trick on DNA, with a different protein.","options":["","",""]},"reviewHref":"../notes/noncoding-rna.html","reviewTitle":"MicroRNA, siRNA and long noncoding RNA"},{"id":"crispr-knockouts-pre-2","type":"single","unit":"molecular-techniques","topic":"crispr-knockouts","q":"Which repair pathway joins the two ends of a broken DNA molecule without a template?","options":["Nonhomologous end joining","Mismatch repair","Nucleotide excision repair"],"correct":0,"why":{"correct":"It is quick, and it often loses or gains a few bases.","options":["","",""]},"reviewHref":"../notes/homologous-recombination.html","reviewTitle":"Double-strand breaks and recombination"}],"check":[{"id":"cel-crispr-knockouts-2","type":"single","unit":"molecular-techniques","topic":"crispr-knockouts","practice":"5","level":"apply","diff":2,"stimulus":"crispr-knockouts-s1","q":"Why does g3 fail?","options":["Its guide pairs with too few nucleotides","Its neighbor sequence is not NGG","It pairs with the wrong strand","It has mismatches to the target"],"correct":1,"why":{"correct":"No PAM, no cut, however well the guide pairs.","options":["All five guides are 20 nucleotides long, and just g5 has mismatches.","Right: TGA has no GG, so Cas9 does not stay.","A guide may pair with either strand, as long as a PAM follows.","That describes g5."]}},{"id":"cel-crispr-knockouts-3","type":"single","unit":"molecular-techniques","topic":"crispr-knockouts","practice":"5","level":"analyze","diff":2,"stimulus":"crispr-knockouts-s1","q":"What does g4 show?","options":["The PAM has to sit right next to the guide sequence","CGG is not a usable PAM","A guide has to be lengthened when its PAM lies farther away","Cas9 makes its cuts inside genes and nowhere else"],"correct":0,"why":{"correct":"The PAM is the handle that Cas9 grips before it checks the pairing.","options":["Right: six bases away is too far.","In NGG, the N can be any base, so CGG works when it is in the right place.","Length is not the problem here. Position is.","Cas9 cuts wherever a guide and a PAM fit, inside genes or not."]}},{"id":"cel-crispr-knockouts-5","type":"numeric","unit":"molecular-techniques","topic":"crispr-knockouts","practice":"4","level":"apply","diff":2,"stimulus":"crispr-knockouts-s1","q":"A guide pairs with 20 nucleotides and needs NGG after them. Treating the genome as random, how many times would one such 22-base pattern appear by chance in 3.1 × 10\u003csup>9\u003c/sup> bp? Count one strand only.","numeric":{"from":{"fn":"div","args":[3100000000,{"fn":"mul","args":[{"fn":"pow","args":[4,20]},16]}]},"prob":false,"rel":0.03,"mistakes":[{"from":{"fn":"div","args":[3100000000,{"fn":"pow","args":[4,20]}]},"why":"The GG of the PAM must match too, which divides by another 16.","value":0.00281943357549},{"from":{"fn":"div","args":[3100000000,{"fn":"pow","args":[4,23]}]},"why":"The N of NGG can be anything, so 22 positions are fixed, not 23.","value":0.0000440536496171}],"answer":0.000176214598468},"why":{"correct":"The 20 nucleotides give \u003cmath class=\"cel-m\">\u003csemantics>\u003cmrow>\u003cmsup>\u003cmn>4\u003c/mn>\u003cmn>20\u003c/mn>\u003c/msup>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">4^{20}\u003c/annotation>\u003c/semantics>\u003c/math> and the GG gives \u003cmath class=\"cel-m\">\u003csemantics>\u003cmrow>\u003cmsup>\u003cmn>4\u003c/mn>\u003cmn>2\u003c/mn>\u003c/msup>\u003cmo>=\u003c/mo>\u003cmn>16\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">4^2 = 16\u003c/annotation>\u003c/semantics>\u003c/math>, so the pattern comes once in \u003cmath class=\"cel-m\">\u003csemantics>\u003cmrow>\u003cmn>1.8\u003c/mn>\u003cmo>×\u003c/mo>\u003cmsup>\u003cmn>10\u003c/mn>\u003cmn>13\u003c/mn>\u003c/msup>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">1.8 \\times 10^{13}\u003c/annotation>\u003c/semantics>\u003c/math> bp: \u003cmath class=\"cel-m\">\u003csemantics>\u003cmrow>\u003cmfrac>\u003cmrow>\u003cmn>3.1\u003c/mn>\u003cmo>×\u003c/mo>\u003cmsup>\u003cmn>10\u003c/mn>\u003cmn>9\u003c/mn>\u003c/msup>\u003c/mrow>\u003cmrow>\u003cmn>1.8\u003c/mn>\u003cmo>×\u003c/mo>\u003cmsup>\u003cmn>10\u003c/mn>\u003cmn>13\u003c/mn>\u003c/msup>\u003c/mrow>\u003c/mfrac>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\frac{3.1 \\times 10^9}{1.8 \\times 10^{13}}\u003c/annotation>\u003c/semantics>\u003c/math>\u003cwbr>\u003cmath class=\"cel-m\">\u003csemantics>\u003cmrow>\u003cmo form=\"infix\">=\u003c/mo>\u003cmn>1.8\u003c/mn>\u003cmo>×\u003c/mo>\u003cmsup>\u003cmn>10\u003c/mn>\u003cmrow>\u003cmo form=\"prefix\" lspace=\"0\" rspace=\"0\">−\u003c/mo>\u003cmn>4\u003c/mn>\u003c/mrow>\u003c/msup>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">= 1.8 \\times 10^{-4}\u003c/annotation>\u003c/semantics>\u003c/math> times."}},{"id":"cel-crispr-knockouts-8","type":"single","unit":"molecular-techniques","topic":"crispr-knockouts","practice":"5","level":"analyze","diff":2,"stimulus":"crispr-knockouts-s2","q":"Which row is the strongest evidence that the loss of gene N caused the slow movement?","options":["Parent cells at 100%","Knockout 2 at 41%","Parent cells that received an extra copy of gene N, at 103%","Knockout 1 with gene N added back, at 97%"],"correct":3,"why":{"correct":"Remove, then restore. A rescue closes the circle.","options":["It is the reference, not the evidence.","It repeats the result and leaves the cause open.","A useful control: adding the gene by itself changes nothing.","Right: put the product back and the cells recover. That is the rescue."]}},{"id":"cel-crispr-knockouts-9","type":"numeric","unit":"molecular-techniques","topic":"crispr-knockouts","practice":"4","level":"apply","diff":1,"stimulus":"crispr-knockouts-s2","q":"How much of the normal speed did knockout 1 recover in the rescue, in percentage points?","numeric":{"from":{"fn":"sub","args":[97,38]},"prob":false,"tol":0.5,"mistakes":[{"from":{"fn":"sub","args":[100,97]},"why":"That is what is still missing. The question asks for the gain.","value":3}],"answer":59},"why":{"correct":"From 38% to 97%: a gain of 59 percentage points, almost all of the 62 that were lost."}},{"id":"cel-crispr-knockouts-13","type":"specific","unit":"molecular-techniques","topic":"crispr-knockouts","practice":"3","level":"apply","diff":2,"q":"Complete the account of what happens after Cas9 cuts.","specific":{"frame":"Cas9 makes a ___ in the DNA. The cell often joins the ends back together and ___. Inside a coding region, that usually ___.","slots":{"a":{"label":"The damage","options":["break in both strands","break in one strand","gap of 20 nucleotides"],"correct":0,"why":{"1":"Cas9 has two cutting parts, one for each strand.","2":"The guide pairs with 20 nucleotides. The cut is a clean break."}},"b":{"label":"Repair","options":["loses or gains a few bases","restores the sequence exactly"],"correct":0,"why":{"1":"The quick repair pathway is not exact. That is what makes the method work."}},"c":{"label":"Result","options":["shifts the reading frame","changes one amino acid"],"correct":0,"why":{"1":"A few bases added or lost shift everything after them."}}},"model":"Cas9 makes a break in both strands. The cell often joins the ends back together and loses or gains a few bases. Inside a coding region, that usually shifts the reading frame."},"why":{"correct":"A shifted frame soon runs into a stop codon, and the protein ends early."}},{"id":"cel-crispr-knockouts-14","type":"numeric","unit":"molecular-techniques","topic":"crispr-knockouts","practice":"4","level":"analyze","diff":3,"q":"Repair after a cut adds or removes a random number of bases. If any change that is not a multiple of 3 shifts the frame, what share of changes shift it? Assume that the numbers 1 through 9 are equally likely.","numeric":{"from":{"fn":"div","args":[6,9]},"prob":true,"mistakes":[{"from":{"fn":"div","args":[3,9]},"why":"That is the share that keeps the frame.","value":0.333333333333}],"answer":0.666666666667},"why":{"correct":"Of 1 through 9, three are multiples of 3. The other six shift the frame: \u003cmath class=\"cel-m\">\u003csemantics>\u003cmrow>\u003cmfrac>\u003cmn>6\u003c/mn>\u003cmn>9\u003c/mn>\u003c/mfrac>\u003cmo>=\u003c/mo>\u003cmfrac>\u003cmn>2\u003c/mn>\u003cmn>3\u003c/mn>\u003c/mfrac>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\frac{6}{9} = \\frac{2}{3}\u003c/annotation>\u003c/semantics>\u003c/math>."}},{"id":"cel-crispr-knockouts-16","type":"multi","unit":"molecular-techniques","topic":"crispr-knockouts","practice":"6","level":"analyze","diff":3,"q":"In a mouse, a gene is needed before birth, so the usual knockout dies. How can you still find out what the gene does in the adult liver? Select all that apply.","options":["Give an siRNA to adult mice of the usual knockout line","Use a conditional knockout, switched on in the liver of an adult","Knock out the gene at the one-cell stage","Study a cell line instead and report it as a result in liver"],"correct":[1],"why":{"correct":"Conditional knockouts separate \"needed to build\" from \"needed to run\".","options":["Not right: mice of this line die before birth, so there are no adults to treat.","Right: the mouse grows up normally, and the gene is lost only there and then.","Not right: that is the knockout that dies.","Not right: a cell line is a different system, and the claim would be about the mouse."]}}],"stimuli":{"crispr-knockouts-s1":{"kind":"quantitative","title":"Designing a cut","html":"\u003cdiv class=\"cel-stim-text\">Five guides were made for one gene, each 20 nucleotides long. The common Cas9 needs the sequence NGG right after the 20 nucleotides of the target, and it cuts about 3 bp from this PAM. Each guide was tested in cells.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Five guides tested on the same gene (invented data for practice)\">\u003ctable class=\"cel-data\">\u003ccaption>Five guides tested on the same gene (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Candidate guide\u003c/th>\u003cth scope=\"col\">Sequence next to it on the 3′ side\u003c/th>\u003cth scope=\"col\">Cuts in the test?\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">g1\u003c/th>\u003ctd>TGG\u003c/td>\u003ctd>Yes\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">g2\u003c/th>\u003ctd>AGG\u003c/td>\u003ctd>Yes\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">g3\u003c/th>\u003ctd>TGA\u003c/td>\u003ctd>No\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">g4\u003c/th>\u003ctd>CGG, but 6 bp farther away\u003c/td>\u003ctd>No\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">g5\u003c/th>\u003ctd>GGG, with 3 mismatches to the target\u003c/td>\u003ctd>Weak\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"cel-small cel-stim-src\">Data made up for practice.\u003c/p>"},"crispr-knockouts-s2":{"kind":"quantitative","title":"Is the phenotype from this gene?","html":"\u003cdiv class=\"cel-stim-text\">A cell line was treated with CRISPR to destroy gene N. Several lines were then compared for how fast they move.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Protein and movement in six lines (invented data for practice)\">\u003ctable class=\"cel-data\">\u003ccaption>Protein and movement in six lines (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Cell line\u003c/th>\u003cth scope=\"col\">Protein N on a blot\u003c/th>\u003cth scope=\"col\">Speed of movement (% of normal)\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">Parent cells\u003c/th>\u003ctd>Present\u003c/td>\u003ctd>100\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Knockout 1\u003c/th>\u003ctd>None\u003c/td>\u003ctd>38\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Knockout 2\u003c/th>\u003ctd>None\u003c/td>\u003ctd>41\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Knockout 3\u003c/th>\u003ctd>None\u003c/td>\u003ctd>95\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Knockout 1 with gene N added back\u003c/th>\u003ctd>Present\u003c/td>\u003ctd>97\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Parent cells with gene N added\u003c/th>\u003ctd>Present\u003c/td>\u003ctd>103\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"cel-small cel-stim-src\">Data made up for practice.\u003c/p>"}}}</script>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/lesson.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script src="../../assets/premium.js" defer></script>
+<script>window.CelSection = 'learn'; window.CelBase = '../';</script>
+<script src="../assets/cel-curriculum.js" defer></script>
+<script src="../assets/cel-core.js" defer></script>
+<script src="../assets/cel-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/cel-expr.js" defer></script>
+<script src="../assets/cel-math.js" defer></script>
+<script src="../assets/cel-calc.js" defer></script>
+<script src="../assets/cel-grade.js" defer></script>
+<script src="../assets/cel-questions.js" defer></script>
+<script src="../assets/cel-lesson.js" defer></script>
+<script src="../assets/cel-toc.js" defer></script>
+</body>
+</html>

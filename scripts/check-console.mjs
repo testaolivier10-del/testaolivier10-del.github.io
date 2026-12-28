@@ -686,6 +686,42 @@ results.push(await anpFlow('/anatomy-physiology/exams.html (flow)', async (page,
     if (!bank.includes('index.json')) problems.push(`the bank index was not loaded first: ${bank.join(', ')}`);
   }));
 }
+/* Biochemistry Practice (live since 2026-12-27): a topic's set loads the bank index, then that chapter's file, and
+   explanations only after an answer. */
+{
+  results.push(await anpFlow('/biochemistry/practice.html (flow)', async (page, bank, problems) => {
+    await page.goto(ORIGIN + '/biochemistry/practice.html?topic=buffers', { waitUntil: 'load', timeout: 30000 });
+    await page.waitForFunction(() => /[?&]topic=/.test(document.getElementById('ppGo')?.getAttribute('href') || ''), null, { timeout: 15000 });
+    await page.click('#ppGo');
+    await page.waitForSelector('.bch-pr-stage .bch-q', { timeout: 15000 });
+    if (bank.some((f) => f.endsWith('-why.json'))) problems.push(`explanations fetched before an answer: ${bank.join(', ')}`);
+    if (!bank.includes('index.json')) problems.push(`the bank index was not loaded first: ${bank.join(', ')}`);
+  }));
+}
+/* Microbiology Practice (live since 2026-12-27): a topic's set loads the bank index, then that chapter's file, and
+   explanations only after an answer. */
+{
+  results.push(await anpFlow('/microbiology/practice.html (flow)', async (page, bank, problems) => {
+    await page.goto(ORIGIN + '/microbiology/practice.html?topic=generation-time', { waitUntil: 'load', timeout: 30000 });
+    await page.waitForFunction(() => /[?&]topic=/.test(document.getElementById('ppGo')?.getAttribute('href') || ''), null, { timeout: 15000 });
+    await page.click('#ppGo');
+    await page.waitForSelector('.mbi-pr-stage .mbi-q', { timeout: 15000 });
+    if (bank.some((f) => f.endsWith('-why.json'))) problems.push(`explanations fetched before an answer: ${bank.join(', ')}`);
+    if (!bank.includes('index.json')) problems.push(`the bank index was not loaded first: ${bank.join(', ')}`);
+  }));
+}
+/* Cell and Molecular Biology Practice (live since 2026-12-27): a topic's set loads the bank index, then that chapter's file, and
+   explanations only after an answer. */
+{
+  results.push(await anpFlow('/cellbiology/practice.html (flow)', async (page, bank, problems) => {
+    await page.goto(ORIGIN + '/cellbiology/practice.html?topic=cell-size', { waitUntil: 'load', timeout: 30000 });
+    await page.waitForFunction(() => /[?&]topic=/.test(document.getElementById('ppGo')?.getAttribute('href') || ''), null, { timeout: 15000 });
+    await page.click('#ppGo');
+    await page.waitForSelector('.cel-pr-stage .cel-q', { timeout: 15000 });
+    if (bank.some((f) => f.endsWith('-why.json'))) problems.push(`explanations fetched before an answer: ${bank.join(', ')}`);
+    if (!bank.includes('index.json')) problems.push(`the bank index was not loaded first: ${bank.join(', ')}`);
+  }));
+}
 /* AP® Human Geography Practice (live since its launch, docs/aphug-spec.md decision 11): the first published
    topic's set loads the bank index, then that unit's file, and explanations only after an answer. A model item
    (pieces placed into slots) is answered by placing the first piece left into each slot in turn. */

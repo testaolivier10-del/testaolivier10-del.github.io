@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SDS-PAGE and isoelectric… — Biochemistry Notes | LevlPrep</title>
+<meta name="description" content="You have run a column and collected a tube of protein. Is it one protein or twenty? You cannot tell by looking at a clear liquid.">
+<link rel="canonical" href="https://levlprep.com/biochemistry/notes/protein-electrophoresis.html">
+<meta property="og:title" content="SDS-PAGE and isoelectric… — Biochemistry Notes | LevlPrep">
+<meta property="og:description" content="You have run a column and collected a tube of protein. Is it one protein or twenty? You cannot tell by looking at a clear liquid.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biochemistry/notes/protein-electrophoresis.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biochemistry/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/bch.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biochemistry/notes/protein-electrophoresis.html#reading",
+      "name": "SDS-PAGE and isoelectric focusing",
+      "url": "https://levlprep.com/biochemistry/notes/protein-electrophoresis.html",
+      "description": "You have run a column and collected a tube of protein. Is it one protein or twenty? You cannot tell by looking at a clear liquid.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "sds-page and isoelectric focusing explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/biochemistry/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biochemistry",
+          "item": "https://levlprep.com/biochemistry/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Purifying and studying proteins",
+          "item": "https://levlprep.com/biochemistry/chapters/studying-proteins.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "SDS-PAGE and isoelectric focusing: notes",
+          "item": "https://levlprep.com/biochemistry/notes/protein-electrophoresis.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bch" data-topic="protein-electrophoresis" data-unit="studying-proteins">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="biochemistry">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="bch-crumb bch-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biochemistry</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/studying-proteins.html">Purifying and studying proteins</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">SDS-PAGE and isoelectric focusing: notes</span></nav>
+<p class="issue">Chapter 4 <i></i> Topic 4.2</p>
+<h1 class="deck bk-title" id="r3Title">SDS-PAGE <span>and isoelectric focusing</span></h1>
+<p class="hand bch-nav-ref">follow every electron</p>
+<div class="hero-ctas"><a class="btn-chan" href="../lessons/protein-electrophoresis.html">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/biochemistry/notes/protein-electrophoresis.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta bch-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="protein-electrophoresis">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biochemistry.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="biochemistry">
+  <button type="button" class="tb-toc-btn" aria-controls="bch-rail" aria-expanded="false">&#9776; Chapter 4 contents</button>
+  <aside class="tb-rail bch-nav-ref bk-rail" id="bch-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/protein-structure.html"><span class="bk-toc-n">3</span>Protein structure and folding</a>
+    <a class="bk-toc-chap" href="../chapters/studying-proteins.html"><span class="bk-toc-chap-n">4</span><span><b>Purifying and studying proteins</b><small>5 topics</small></span></a>
+    <div class="bch-toc-prog" data-toc-prog="studying-proteins"><div class="tb-progress-row"><span><b>0</b> of 5 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="protein-chromatography"><a href="protein-chromatography.html"><span class="bk-toc-n">4.1</span>Chromatography</a></li><li class="current" data-toc-t="protein-electrophoresis"><a href="#main" aria-current="page"><span class="bk-toc-n">4.2</span>SDS-PAGE and isoelectric focusing</a><div class="bk-toc-onpage"><p>On this page</p><a href="#pulling-proteins-through-a-gel">Pulling proteins through a gel</a><a href="#sds-leaves-only-mass">SDS leaves only mass</a><a href="#with-and-without-disulfide-bonds">With and without disulfide bonds</a><a href="#isoelectric-focusing-sort-by-pi">Isoelectric focusing: sort by pI</a><a href="#both-at-once">Both at once</a><a href="#finding-one-protein-among-thousands">Finding one protein among thousands</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="purification-tables"><a href="purification-tables.html"><span class="bk-toc-n">4.3</span>Specific activity and purification tables</a></li><li data-toc-t="protein-sequencing"><a href="protein-sequencing.html"><span class="bk-toc-n">4.4</span>Sequencing and mass spectrometry</a></li><li data-toc-t="protein-structure-methods"><a href="protein-structure-methods.html"><span class="bk-toc-n">4.5</span>X-ray crystallography, cryo-EM and NMR</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/ligand-binding.html"><span class="bk-toc-n">5</span>Protein function: binding</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="bch-prose bk-prose">
+<p>You have run a column and collected a tube of protein. Is it one protein or twenty? You cannot tell by looking at a clear liquid. But if you pull the proteins through a gel with an electric field and stain them, each one shows up as a band.</p>
+
+<h2 id="pulling-proteins-through-a-gel">Pulling proteins through a gel</h2>
+<p><b><span class="gl" tabindex="0" data-c="electrophoresis">Electrophoresis</span></b> moves charged molecules with an electric field. Negative molecules move toward the positive electrode. The gel is a mesh of <span class="gl" tabindex="0" data-c="sds-page">polyacrylamide</span>, a polymer with fine pores, and it slows large molecules more than small ones.</p>
+<p>With <a class="gl" href="../notes/protein-stability.html" data-c="native-state">native</a> proteins, three things affect the speed at once: charge, size and shape. A band in the middle of the gel could mean many things. So most of the time we take two of the three away.</p>
+
+<h2 id="sds-leaves-only-mass">SDS leaves only mass</h2>
+<p><b><span class="gl" tabindex="0" data-c="sds">SDS</span></b> is a detergent with a long <a class="gl" href="../notes/water-hydrophobic-effect.html" data-c="hydrophobic">nonpolar</a> tail and a negative head. Heat a protein with it and two things happen.</p>
+<ul>
+<li><b>Shape goes.</b> The tails cover the nonpolar parts and the protein unfolds. <a class="gl" href="../notes/quaternary-structure.html" data-c="subunit">Subunits</a> come apart.</li>
+<li><b>Natural charge is hidden.</b> About one SDS binds for every two amino acids. A chain of 400 amino acids gains about 200 negative charges, so its own −5 or +8 hardly matters.</li>
+</ul>
+<p>Long and short chains now have about the same charge for each unit of length. The gel sorts them by mass, and short chains move farther. This is <b>SDS-PAGE</b>.</p>
+<figure id="fig-gel"  class="bch-figure"><div class="bch-figimg" data-fig="protein-electrophoresis-gel"><img src="../figures/protein-electrophoresis-gel.svg" alt="Left: two folded proteins of different size and shape are unfolded by SDS and heat into straight chains covered in minus signs, one long and one short. Right: a gel with known chains of 100, 50, 25 and 12.5 kilodaltons. A sample with its disulfide bonds kept gives one band at 71 kilodaltons, and with them cut one band at 35." width="640" height="480" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Left: SDS makes two very different proteins alike except in length. Right: the same sample with its disulfide bonds (S–S) kept and cut. <span class="bch-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>As on a <a class="gl" href="../notes/protein-chromatography.html" data-c="size-exclusion-chromatography">size-exclusion</a> column, log(mass) falls in a nearly straight line with distance. Run chains of known mass beside yours and read off the answer.</p>
+<div class="worked">
+<p><b>Worked problem: read a gel.</b> A 66 <a class="gl" href="../notes/peptide-charge.html" data-c="kilodalton">kDa</a> chain moved 21 mm and a 22 kDa chain moved 45 mm. Your band moved 33 mm. What is its mass?</p>
+<p><b>1. Place it.</b> 33 mm is exactly halfway between 21 and 45.</p>
+<p><b>2. Average the logs, not the masses.</b> <math class="bch-m"><semantics><mrow><mfrac><mrow><mi>log</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mn>66</mn><mo>+</mo><mi>log</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mn>22</mn></mrow><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{\log 66 + \log 22}{2}</annotation></semantics></math><wbr><math class="bch-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mn>1.82</mn><mo>+</mo><mn>1.34</mn></mrow><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{1.82 + 1.34}{2}</annotation></semantics></math><wbr><math class="bch-m"><semantics><mrow><mo form="infix">=</mo><mn>1.58</mn></mrow><annotation encoding="application/x-tex">= 1.58</annotation></semantics></math>.</p>
+<p><b>3. Undo the log.</b> <math class="bch-m"><semantics><mrow><msup><mn>10</mn><mn>1.58</mn></msup><mo>=</mo><mn>38</mn></mrow><annotation encoding="application/x-tex">10^{1.58} = 38</annotation></semantics></math> kDa.</p>
+<p><b>4. Compare.</b> The plain average would be 44 kDa, which is too high.</p>
+</div>
+
+<h2 id="with-and-without-disulfide-bonds">With and without disulfide bonds</h2>
+<p>SDS breaks <a class="gl" href="../notes/noncovalent-interactions.html" data-c="noncovalent-interaction">noncovalent</a> contacts. It does not break <a class="gl" href="../notes/amino-acid-side-chains.html" data-c="disulfide-bond">disulfide bonds</a>. For that you add a compound such as DTT or 2-mercaptoethanol, and the result is called a <b><span class="gl" tabindex="0" data-c="reducing-agent-gel">reducing gel</span></b>. Run the sample both ways and compare.</p>
+<div class="worked">
+<p><b>Worked problem: put a protein together.</b> Size exclusion gives 180 kDa. The gel with disulfide bonds left alone gives one band at 90 kDa. The reducing gel gives bands at 60 and 30 kDa. What does the protein look like?</p>
+<p><b>1. Start with the single chains.</b> There are two kinds, 60 and 30 kDa.</p>
+<p><b>2. Add the disulfide bonds back.</b> 60 + 30 = 90, so one of each is joined by S–S.</p>
+<p><b>3. Add the noncovalent contacts back.</b> The whole is 180 kDa, which is two units of 90.</p>
+<p><b>4. Answer.</b> Four chains: two pairs, each a 60 joined to a 30, and the pairs held together by noncovalent contacts.</p>
+</div>
+
+<h2 id="isoelectric-focusing-sort-by-pi">Isoelectric focusing: sort by pI</h2>
+<p>In <b><span class="gl" tabindex="0" data-c="isoelectric-focusing">isoelectric focusing</span></b> the gel has a <a class="gl" href="../notes/acids-ph-pka.html" data-c="ph">pH</a> gradient, acidic at the positive end and basic at the negative end. Put a protein anywhere. If the pH there is above its <a class="gl" href="../notes/amino-acid-charge.html" data-c="isoelectric-point">pI</a>, it is negative and moves toward the positive, acidic end. If the pH is below its pI, it is positive and moves the other way. Either way it ends up where the pH equals its pI. There its net charge is zero, and it stops.</p>
+<p>The bands stay sharp because any protein that drifts off gains a charge and is pulled back.</p>
+
+<h2 id="both-at-once">Both at once</h2>
+<p><b><span class="gl" tabindex="0" data-c="two-dimensional-electrophoresis">Two-dimensional electrophoresis</span></b> first spreads proteins by pI, then turns the strip and runs it into an SDS gel. Two proteins now overlap only if both their pI and their mass match.</p>
+<figure id="fig-two"  class="bch-figure"><div class="bch-figimg" data-fig="protein-electrophoresis-two"><img src="../figures/protein-electrophoresis-two.svg" alt="A square gel with many gray protein spots. The horizontal axis is pH from 4 at the positive end to 10 at the negative end. The vertical axis is chain mass from 100 kilodaltons at the top to 12.5 near the bottom. Three orange spots in a box lie side by side at 45 kilodaltons with pI values of 5.5, 5.8 and 6.1." width="640" height="499" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> Each spot is a protein. The three orange spots are one protein with zero, one and two added phosphate groups: the mass is the same and the pI falls step by step. <span class="bch-credit">LevlPrep original diagram.</span></figcaption></figure>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Method</th><th>Protein is</th><th>Sorts by</th><th>Tells you</th></tr></thead>
+<tbody>
+<tr><th>Size exclusion</th><td>Folded</td><td>Size and shape</td><td>Mass of the whole assembly</td></tr>
+<tr><th>SDS-PAGE, S–S kept</th><td>Unfolded</td><td>Mass</td><td>Chains, plus any joined by disulfide bonds</td></tr>
+<tr><th>SDS-PAGE, reducing</th><td>Unfolded</td><td>Mass</td><td>Single chains</td></tr>
+<tr><th>Isoelectric focusing</th><td>Usually unfolded, with no SDS</td><td>pI</td><td>Changes in charge</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="finding-one-protein-among-thousands">Finding one protein among thousands</h2>
+<p>A stain shows nearly every protein. To see just one, move the proteins from the gel onto a thin membrane and add an antibody that binds your protein. This is a <b><span class="gl" tabindex="0" data-c="western-blot">western blot</span></b>. It tells you that the protein is there, about how much, and the mass of its chain.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Reading the native size from an SDS gel.</b> The subunits have come apart.</li>
+<li><b>Mixing up the two orders.</b> In a gel, small chains go farthest. From a size-exclusion column, large proteins come out first.</li>
+<li><b>Taking one band as proof of purity.</b> Two proteins of the same chain mass make one band.</li>
+<li><b>Expecting exact masses.</b> Sugars, many acidic side chains or an odd shape can shift a band by 10% or more. Sequencing, two topics from here, brings a far more exact way to weigh a chain.</li>
+</ul>
+
+    </article>
+    <p class="bch-report-page bch-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="biochemistry" data-report-question="notes:protein-electrophoresis">Report a problem</button></p>
+    <nav class="tb-chapter-nav bch-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="protein-chromatography.html"><span>&larr; Previous topic</span><b>Chromatography</b></a><a class="tb-chapter-link next" href="purification-tables.html"><span>Next topic &rarr;</span><b>Specific activity and purification tables</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/protein-electrophoresis.html">Practice this lesson &rarr;</a></div></aside>
+</div>
+<footer class="bch-foot xshell">
+  <p class="bch-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bch-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biochemistry" data-report-question="notes:protein-electrophoresis">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.BchSection = 'learn'; window.BchBase = '../';</script>
+<script src="../assets/bch-curriculum.js" defer></script>
+<script src="../assets/bch-core.js" defer></script>
+<script src="../assets/bch-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bch-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

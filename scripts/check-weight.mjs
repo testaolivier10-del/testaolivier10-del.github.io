@@ -280,7 +280,7 @@ const SHELL_BUDGETS = [
      startTrial and its one-line note), the simpler limit card with its invite line and styles; measured 364.0 KB. */
   /* 364.2 -> 364.8 (owner 2026-12-19): the header streak chip, design B (two-tone flame, "days", grey until studied
      today); measured 364.6 KB. */
-  ['site', 365.4], // Student test fixes (2026-12-23, docs/open-work.md).
+  ['site', 366], // Student test fixes (2026-12-23, docs/open-work.md).
   /* The shared course layer, assets/course/ (docs/course-shell.md): base.css
      on every course page, plus the glossary popups (glossary-tip.js) on every
      reading page and the glossary page's script and styles there. Counted on
@@ -1573,6 +1573,42 @@ function weigh(pageRel) {
     if (sheet) BUDGETS.push([`genetics/chapter-sheets/${sheet}`, 14]);
   }
 }
+/* The same for Biochemistry (biochemistry/assets/notes-index.json, build-biochemistry.mjs): only once a chapter is published. */
+{
+  const idx = join(ROOT, 'biochemistry', 'assets', 'notes-index.json');
+  const first = existsSync(idx) ? JSON.parse(readFileSync(idx, 'utf8'))[0] : null;
+  if (first) {
+    const id = String(first.file).replace(/^.*[/]notes[/]/, '').replace(/\.html$/, '');
+    BUDGETS.push([`biochemistry/lessons/${id}.html`, 22], [`biochemistry/notes/${id}.html`, 22]);
+    const sheets = join(ROOT, 'biochemistry', 'chapter-sheets');
+    const sheet = existsSync(sheets) ? readdirSync(sheets).filter((f) => f.endsWith('.html')).sort()[0] : null;
+    if (sheet) BUDGETS.push([`biochemistry/chapter-sheets/${sheet}`, 14]);
+  }
+}
+/* The same for Microbiology (microbiology/assets/notes-index.json, build-microbiology.mjs): only once a chapter is published. */
+{
+  const idx = join(ROOT, 'microbiology', 'assets', 'notes-index.json');
+  const first = existsSync(idx) ? JSON.parse(readFileSync(idx, 'utf8'))[0] : null;
+  if (first) {
+    const id = String(first.file).replace(/^.*[/]notes[/]/, '').replace(/\.html$/, '');
+    BUDGETS.push([`microbiology/lessons/${id}.html`, 22], [`microbiology/notes/${id}.html`, 22]);
+    const sheets = join(ROOT, 'microbiology', 'chapter-sheets');
+    const sheet = existsSync(sheets) ? readdirSync(sheets).filter((f) => f.endsWith('.html')).sort()[0] : null;
+    if (sheet) BUDGETS.push([`microbiology/chapter-sheets/${sheet}`, 14]);
+  }
+}
+/* The same for Cell and Molecular Biology (cellbiology/assets/notes-index.json, build-cellbiology.mjs): only once a chapter is published. */
+{
+  const idx = join(ROOT, 'cellbiology', 'assets', 'notes-index.json');
+  const first = existsSync(idx) ? JSON.parse(readFileSync(idx, 'utf8'))[0] : null;
+  if (first) {
+    const id = String(first.file).replace(/^.*[/]notes[/]/, '').replace(/\.html$/, '');
+    BUDGETS.push([`cellbiology/lessons/${id}.html`, 22], [`cellbiology/notes/${id}.html`, 22]);
+    const sheets = join(ROOT, 'cellbiology', 'chapter-sheets');
+    const sheet = existsSync(sheets) ? readdirSync(sheets).filter((f) => f.endsWith('.html')).sort()[0] : null;
+    if (sheet) BUDGETS.push([`cellbiology/chapter-sheets/${sheet}`, 14]);
+  }
+}
 /* The same for AP® Calculus AB (calculus/assets/notes-index.json, build-apcalc.mjs).
    Math is MathML on the page, so a calculus page is heavier than its text. */
 {
@@ -1753,6 +1789,27 @@ if (existsSync(GEN_BANK_DIR)) {
   }
 }
 DATA_BUDGETS.push(['genetics/assets/glossary.json', 150], ['genetics/assets/notes-index.json', 4], ['genetics/assets/summaries.json', 40]);
+const BCH_BANK_DIR = join(ROOT, 'biochemistry', 'assets', 'bank');
+if (existsSync(BCH_BANK_DIR)) {
+  for (const f of readdirSync(BCH_BANK_DIR).filter(f => f.endsWith('.json')).sort()) {
+    DATA_BUDGETS.push([`biochemistry/assets/bank/${f}`, f === 'index.json' ? 8 : f.endsWith('-why.json') ? ANP_BANK_BUDGETS.why : ANP_BANK_BUDGETS.core]);
+  }
+}
+DATA_BUDGETS.push(['biochemistry/assets/glossary.json', 150], ['biochemistry/assets/notes-index.json', 4], ['biochemistry/assets/summaries.json', 40]);
+const MBI_BANK_DIR = join(ROOT, 'microbiology', 'assets', 'bank');
+if (existsSync(MBI_BANK_DIR)) {
+  for (const f of readdirSync(MBI_BANK_DIR).filter(f => f.endsWith('.json')).sort()) {
+    DATA_BUDGETS.push([`microbiology/assets/bank/${f}`, f === 'index.json' ? 8 : f.endsWith('-why.json') ? ANP_BANK_BUDGETS.why : ANP_BANK_BUDGETS.core]);
+  }
+}
+DATA_BUDGETS.push(['microbiology/assets/glossary.json', 150], ['microbiology/assets/notes-index.json', 4], ['microbiology/assets/summaries.json', 40]);
+const CEL_BANK_DIR = join(ROOT, 'cellbiology', 'assets', 'bank');
+if (existsSync(CEL_BANK_DIR)) {
+  for (const f of readdirSync(CEL_BANK_DIR).filter(f => f.endsWith('.json')).sort()) {
+    DATA_BUDGETS.push([`cellbiology/assets/bank/${f}`, f === 'index.json' ? 8 : f.endsWith('-why.json') ? ANP_BANK_BUDGETS.why : ANP_BANK_BUDGETS.core]);
+  }
+}
+DATA_BUDGETS.push(['cellbiology/assets/glossary.json', 150], ['cellbiology/assets/notes-index.json', 4], ['cellbiology/assets/summaries.json', 40]);
 
 const dataRows = [];
 for (const [rel, budgetKb] of DATA_BUDGETS) {

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phi, psi… Ramachandran plot — Biochemistry Notes | LevlPrep</title>
+<meta name="description" content="In 1963, G. N. Ramachandran and two colleagues in Madras asked a plain question: if atoms are hard balls, which twists of a protein chain are possible?">
+<link rel="canonical" href="https://levlprep.com/biochemistry/notes/ramachandran.html">
+<meta property="og:title" content="Phi, psi… Ramachandran plot — Biochemistry Notes | LevlPrep">
+<meta property="og:description" content="In 1963, G. N. Ramachandran and two colleagues in Madras asked a plain question: if atoms are hard balls, which twists of a protein chain are possible?">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biochemistry/notes/ramachandran.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biochemistry/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/bch.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biochemistry/notes/ramachandran.html#reading",
+      "name": "Phi, psi and the Ramachandran plot",
+      "url": "https://levlprep.com/biochemistry/notes/ramachandran.html",
+      "description": "In 1963, G. N. Ramachandran and two colleagues in Madras asked a plain question: if atoms are hard balls, which twists of a protein chain are possible?",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "phi psi and the ramachandran plot explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/biochemistry/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biochemistry",
+          "item": "https://levlprep.com/biochemistry/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Protein structure and folding",
+          "item": "https://levlprep.com/biochemistry/chapters/protein-structure.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Phi, psi and the Ramachandran plot: notes",
+          "item": "https://levlprep.com/biochemistry/notes/ramachandran.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bch" data-topic="ramachandran" data-unit="protein-structure">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="biochemistry">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="bch-crumb bch-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biochemistry</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/protein-structure.html">Protein structure and folding</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Phi, psi and the Ramachandran plot: notes</span></nav>
+<p class="issue">Chapter 3 <i></i> Topic 3.2</p>
+<h1 class="deck bk-title" id="r3Title">Phi, psi <span>and the Ramachandran plot</span></h1>
+<p class="hand bch-nav-ref">follow every electron</p>
+<div class="hero-ctas"><a class="btn-chan" href="../lessons/ramachandran.html">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/biochemistry/notes/ramachandran.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta bch-nav-ref"><span class="bk-small">5 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="ramachandran">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biochemistry.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="biochemistry">
+  <button type="button" class="tb-toc-btn" aria-controls="bch-rail" aria-expanded="false">&#9776; Chapter 3 contents</button>
+  <aside class="tb-rail bch-nav-ref bk-rail" id="bch-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/amino-acids-peptides.html"><span class="bk-toc-n">2</span>Amino acids and peptides</a>
+    <a class="bk-toc-chap" href="../chapters/protein-structure.html"><span class="bk-toc-chap-n">3</span><span><b>Protein structure and folding</b><small>7 topics</small></span></a>
+    <div class="bch-toc-prog" data-toc-prog="protein-structure"><div class="tb-progress-row"><span><b>0</b> of 7 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="secondary-structure"><a href="secondary-structure.html"><span class="bk-toc-n">3.1</span>Alpha helices, beta sheets and turns</a></li><li class="current" data-toc-t="ramachandran"><a href="#main" aria-current="page"><span class="bk-toc-n">3.2</span>Phi, psi and the Ramachandran plot</a><div class="bk-toc-onpage"><p>On this page</p><a href="#a-chain-of-stiff-plates">A chain of stiff plates</a><a href="#most-twists-are-blocked">Most twists are blocked</a><a href="#glycine-and-proline-again">Glycine and proline again</a><a href="#a-test-for-structures">A test for structures</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="tertiary-structure"><a href="tertiary-structure.html"><span class="bk-toc-n">3.3</span>Tertiary structure, motifs and domains</a></li><li data-toc-t="quaternary-structure"><a href="quaternary-structure.html"><span class="bk-toc-n">3.4</span>Quaternary structure</a></li><li data-toc-t="fibrous-proteins"><a href="fibrous-proteins.html"><span class="bk-toc-n">3.5</span>Keratin, collagen and silk</a></li><li data-toc-t="protein-stability"><a href="protein-stability.html"><span class="bk-toc-n">3.6</span>Protein stability and denaturation</a></li><li data-toc-t="protein-folding"><a href="protein-folding.html"><span class="bk-toc-n">3.7</span>Folding, chaperones and misfolding</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/studying-proteins.html"><span class="bk-toc-n">4</span>Purifying and studying proteins</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="bch-prose bk-prose">
+<p>In 1963, G. N. <span class="gl" tabindex="0" data-c="ramachandran-plot">Ramachandran</span> and two colleagues in Madras asked a plain question: if atoms are hard balls, which twists of a protein chain are possible? They worked it out with models and simple calculations. The map they drew still checks every new protein structure today, more than sixty years later.</p>
+
+<h2 id="a-chain-of-stiff-plates">A chain of stiff plates</h2>
+<p>You know that the six atoms of a <a class="gl" href="../notes/peptide-bond.html" data-c="polypeptide">peptide</a> group lie in one plane. So think of the backbone as a row of stiff plates. Neighboring plates are joined at an <a class="gl" href="../notes/amino-acid-structure.html" data-c="alpha-carbon">α-carbon</a>, and there the chain can turn in two ways:</p>
+<ul>
+<li><b>φ (<span class="gl" tabindex="0" data-c="phi">phi</span>)</b> is the twist around the bond from N to the α-carbon.</li>
+<li><b>ψ (<span class="gl" tabindex="0" data-c="psi">psi</span>)</b> is the twist around the bond from the α-carbon to C.</li>
+</ul>
+<figure id="fig-angles"  class="bch-figure"><div class="bch-figimg" data-fig="ramachandran-angles"><img src="../figures/ramachandran-angles.svg" alt="Two flat peptide groups, drawn as shaded planes, meet at one alpha carbon that also carries a side chain and a hydrogen. A curved arrow around the bond from nitrogen to the alpha carbon is labeled phi. A curved arrow around the bond from the alpha carbon to the carbonyl carbon is labeled psi." width="640" height="454" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> One residue has one φ and one ψ. Turning either one swings a whole plate. <span class="bch-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>Both are <b><span class="gl" tabindex="0" data-c="dihedral-angle">dihedral angles</span></b>. They run from −180 to +180 degrees, and those two values are the same position. When both are 180, the chain is fully stretched. The third backbone bond, C to N, is the <a class="gl" href="../notes/peptide-bond.html" data-c="peptide-bond">peptide bond</a>, and it stays near 180 (trans).</p>
+<div class="worked">
+<p><b>Worked problem: how many numbers describe a backbone?</b> A chain has 50 <a class="gl" href="../notes/peptide-bond.html" data-c="residue">residues</a>, and all of its peptide bonds are trans. How many angles do you need?</p>
+<p><b>1. Count two for each residue.</b> 50 × 2 = 100.</p>
+<p><b>2. Take away the ends.</b> The first residue has no peptide group before it, so its φ does not count. The last has none after it, so its ψ does not count.</p>
+<p><b>3. Subtract.</b> 100 − 2 = 98 angles fix the whole path of the backbone.</p>
+</div>
+
+<h2 id="most-twists-are-blocked">Most twists are blocked</h2>
+<p>Turn φ and ψ through all values and measure the distances between atoms. For many pairs, an oxygen, a hydrogen or the first carbon of the side chain is pushed into its neighbor. This is a <b><span class="gl" tabindex="0" data-c="steric-clash">steric clash</span></b>. Its cost is so high that such shapes hardly exist.</p>
+<p>A <b>Ramachandran plot</b> shows ψ against φ. The pairs without clashes are the allowed regions.</p>
+<figure id="fig-map"  class="bch-figure"><div class="bch-figimg" data-fig="ramachandran-map"><img src="../figures/ramachandran-map.svg" alt="Two square maps of psi against phi, both from −180 to 180 degrees, computed with atoms as hard balls. For alanine, most of the open area has a negative phi: a large area at high psi, where beta strands lie, and one at negative psi, where the right-handed alpha helix lies. A narrow band lies at positive phi, mostly at positive psi, and holds the left-handed turn. For glycine about twice as much is open, and it is spread over negative and positive phi." width="640" height="490" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> Our own calculation with atoms as hard balls, not a map of real proteins. <span class="bch-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>Read this map with care. The open share depends on how close two atoms may come. We eased the usual limits by 0.1 Å, which opens about 32% of the map to alanine. That is a little more than most published hard-ball estimates, which lie between about 20 and 30%. Real residues do not fill the blue evenly either. They crowd into smaller, slanted areas around the <a class="gl" href="../notes/secondary-structure.html" data-c="alpha-helix">helix</a> and the strand, because <a class="gl" href="../notes/noncovalent-interactions.html" data-c="hydrogen-bond">hydrogen bonds</a> and charges matter too. The left and right edges of the map meet, so the thin strip at the far right of the alanine map is the edge of the strand region.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Shape</th><th>φ</th><th>ψ</th></tr></thead>
+<tbody>
+<tr><th>Right-handed α helix</th><td>about −60</td><td>about −45</td></tr>
+<tr><th>β strand</th><td>about −120</td><td>about +130</td></tr>
+<tr><th>Left-handed turn (αL)</th><td>about +60</td><td>about +45</td></tr>
+</tbody>
+</table></div>
+<p>You may see slightly different numbers in your textbook, such as −57 and −47 for the ideal helix. Real helices spread over about 10 degrees on each side.</p>
+<p>The helix and the strand have good hydrogen bonds, as you saw in the last topic. Now you see the second half of the story: they are also shapes without clashes. A regular shape forms when every residue takes the same pair of angles and both conditions are met.</p>
+
+<h2 id="glycine-and-proline-again">Glycine and proline again</h2>
+<p><b>Glycine</b> has a hydrogen where the others have a carbon. In our hard-ball model, about two-thirds of the map is open to it, twice as much as for alanine. With stricter limits both shares shrink, and glycine is even further ahead. So glycine can go where others cannot, such as the tight corner of a turn. Replacing that glycine with a larger residue can harm the whole protein.</p>
+<p><b>Proline</b> is the opposite. Its ring holds φ near −65. ψ can still turn. Proline also limits the residue before it, whose next plate now carries a bulky ring.</p>
+
+<h2 id="a-test-for-structures">A test for structures</h2>
+<p>The plot depends mainly on the sizes of atoms, not on any one experiment. That makes it a fair judge of a new structure. In a careful model, about 98% of residues lie in the best regions, and outliers are rare.</p>
+<div class="worked">
+<p><b>Worked problem: one outlier.</b> In a model of 250 residues, one serine has φ +70 and ψ −60. All of the others are fine. What do you make of it?</p>
+<p><b>1. Find it on the map.</b> φ is positive and ψ is negative. For alanine this area is closed, and serine is about as bulky.</p>
+<p><b>2. Ask whether it could be real.</b> One in 250 is possible. A few proteins do hold a residue in a strained shape, often one that takes part in a reaction.</p>
+<p><b>3. Check the evidence.</b> If the experiment shows that part of the chain clearly, the odd angles may be real. If the data there are poor, the plate was probably built the wrong way round.</p>
+<p><b>4. Say it carefully.</b> The outlier is a reason to look, not a proof of an error.</p>
+</div>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Swapping φ and ψ.</b> They come in the order of the chain: N, φ, α-carbon, ψ, C.</li>
+<li><b>Reading the edges as far apart.</b> +175 and −175 differ by 10 degrees.</li>
+<li><b>Calling any positive φ an error.</b> Check whether the residue is glycine first.</li>
+<li><b>Looking for side chains on the plot.</b> It shows the backbone.</li>
+</ul>
+
+    </article>
+    <p class="bch-report-page bch-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="biochemistry" data-report-question="notes:ramachandran">Report a problem</button></p>
+    <nav class="tb-chapter-nav bch-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="secondary-structure.html"><span>&larr; Previous topic</span><b>Alpha helices, beta sheets and turns</b></a><a class="tb-chapter-link next" href="tertiary-structure.html"><span>Next topic &rarr;</span><b>Tertiary structure, motifs and domains</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/ramachandran.html">Practice this lesson &rarr;</a></div></aside>
+</div>
+<footer class="bch-foot xshell">
+  <p class="bch-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bch-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biochemistry" data-report-question="notes:ramachandran">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.BchSection = 'learn'; window.BchBase = '../';</script>
+<script src="../assets/bch-curriculum.js" defer></script>
+<script src="../assets/bch-core.js" defer></script>
+<script src="../assets/bch-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bch-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

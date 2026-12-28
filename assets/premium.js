@@ -735,6 +735,126 @@
         ['Your progress, XP, streak and weak topics', 'yes', 'yes'],
       ],
     },
+    biochemistry: {
+      name: 'Biochemistry',
+      // Live since 2026-12-27, everything open: no Polar product exists yet. To sell it: create the products, add
+      // their ids to the Worker's POLAR_PRODUCTS, then delete this line (docs/college-bio-courses.md).
+      onSale: false,
+      dailyFree: 15,
+      // Keep in step with FREE_CHAPTERS in scripts/lib/biochemistry-build.mjs
+      // (scripts/test/college-launch.test.mjs compares them).
+      freeChapters: ['water-ph-buffers', 'amino-acids-peptides'],
+      passes: [
+        { id: 'biochemistry-semester', label: 'Semester (5 months)', price: 29 },
+        { id: 'biochemistry-year', label: 'Full year', price: 49 },
+      ],
+      free: [
+        'The notes page for every topic, the glossary and the flashcards',
+        'The first two chapters, fully interactive',
+        '15 practice or review questions a day from any chapter',
+        'One full exam, and two of the interactive tools',
+        'Your progress, XP, streak and weak topics',
+      ],
+      premium: [
+        'Every interactive lesson',
+        'Unlimited practice and review from the whole question bank',
+        'Unlimited exams and every written problem',
+        'Every interactive tool',
+        'Detailed dashboard analytics',
+      ],
+      // The comparison table on premium.html and in the dialog: [what, Free, Premium],
+      // each cell 'yes', 'no' or a short limit. Keep it true to `free` and `premium` above.
+      rows: [
+        ['Notes, glossary and flashcards', 'yes', 'yes'],
+        ['Interactive lessons', 'First two chapters', 'Every chapter'],
+        ['Practice and review questions', '15 a day', 'Unlimited'],
+        ['Full exams', 'One', 'Unlimited'],
+        ['Written problems', 'no', 'yes'],
+        ['Interactive tools', 'Two', 'Every tool'],
+        ['Detailed dashboard analytics', 'no', 'yes'],
+        ['Your progress, XP, streak and weak topics', 'yes', 'yes'],
+      ],
+    },
+    microbiology: {
+      name: 'Microbiology',
+      // Live since 2026-12-27, everything open: no Polar product exists yet. To sell it: create the products, add
+      // their ids to the Worker's POLAR_PRODUCTS, then delete this line (docs/college-bio-courses.md).
+      onSale: false,
+      dailyFree: 15,
+      // Keep in step with FREE_CHAPTERS in scripts/lib/microbiology-build.mjs
+      // (scripts/test/college-launch.test.mjs compares them).
+      freeChapters: ['microbial-world', 'prokaryotic-cells'],
+      passes: [
+        { id: 'microbiology-semester', label: 'Semester (5 months)', price: 29 },
+        { id: 'microbiology-year', label: 'Full year', price: 49 },
+      ],
+      free: [
+        'The notes page for every topic, the glossary and the flashcards',
+        'The first two chapters, fully interactive',
+        '15 practice or review questions a day from any chapter',
+        'One full exam, and two of the interactive tools',
+        'Your progress, XP, streak and weak topics',
+      ],
+      premium: [
+        'Every interactive lesson',
+        'Unlimited practice and review from the whole question bank',
+        'Unlimited exams and every written problem',
+        'Every interactive tool',
+        'Detailed dashboard analytics',
+      ],
+      // The comparison table on premium.html and in the dialog: [what, Free, Premium],
+      // each cell 'yes', 'no' or a short limit. Keep it true to `free` and `premium` above.
+      rows: [
+        ['Notes, glossary and flashcards', 'yes', 'yes'],
+        ['Interactive lessons', 'First two chapters', 'Every chapter'],
+        ['Practice and review questions', '15 a day', 'Unlimited'],
+        ['Full exams', 'One', 'Unlimited'],
+        ['Written problems', 'no', 'yes'],
+        ['Interactive tools', 'Two', 'Every tool'],
+        ['Detailed dashboard analytics', 'no', 'yes'],
+        ['Your progress, XP, streak and weak topics', 'yes', 'yes'],
+      ],
+    },
+    cellbiology: {
+      name: 'Cell and Molecular Biology',
+      // Live since 2026-12-27, everything open: no Polar product exists yet. To sell it: create the products, add
+      // their ids to the Worker's POLAR_PRODUCTS, then delete this line (docs/college-bio-courses.md).
+      onSale: false,
+      dailyFree: 15,
+      // Keep in step with FREE_CHAPTERS in scripts/lib/cellbiology-build.mjs
+      // (scripts/test/college-launch.test.mjs compares them).
+      freeChapters: ['cells-and-methods', 'molecules-of-cells'],
+      passes: [
+        { id: 'cellbiology-semester', label: 'Semester (5 months)', price: 29 },
+        { id: 'cellbiology-year', label: 'Full year', price: 49 },
+      ],
+      free: [
+        'The notes page for every topic, the glossary and the flashcards',
+        'The first two chapters, fully interactive',
+        '15 practice or review questions a day from any chapter',
+        'One full exam, and one of the interactive tools',
+        'Your progress, XP, streak and weak topics',
+      ],
+      premium: [
+        'Every interactive lesson',
+        'Unlimited practice and review from the whole question bank',
+        'Unlimited exams and every written problem',
+        'Every interactive tool',
+        'Detailed dashboard analytics',
+      ],
+      // The comparison table on premium.html and in the dialog: [what, Free, Premium],
+      // each cell 'yes', 'no' or a short limit. Keep it true to `free` and `premium` above.
+      rows: [
+        ['Notes, glossary and flashcards', 'yes', 'yes'],
+        ['Interactive lessons', 'First two chapters', 'Every chapter'],
+        ['Practice and review questions', '15 a day', 'Unlimited'],
+        ['Full exams', 'One', 'Unlimited'],
+        ['Written problems', 'no', 'yes'],
+        ['Interactive tools', 'One', 'Every tool'],
+        ['Detailed dashboard analytics', 'no', 'yes'],
+        ['Your progress, XP, streak and weak topics', 'yes', 'yes'],
+      ],
+    },
   };
 
   // Which course a page belongs to, for returnCourse().

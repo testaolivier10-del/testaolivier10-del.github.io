@@ -151,7 +151,7 @@ function build() {
     const check = (L.check || []).map(x => byId.get(x)).filter(Boolean).map(questionForPage);
     const stimuli = stimuliFor(id, check);
     const title = courseTitle(C.descriptions.titles?.[id] || t.title, [`${LABEL} Lesson`, LABEL]);
-    const desc = C.descriptions.lessons?.[id] || clampDesc(L.summary, `${t.title}: a cellbiology lesson taught from scratch, step by step, with practice problems.`);
+    const desc = C.descriptions.lessons?.[id] || clampDesc(L.summary, `${t.title}: a cell biology lesson taught from scratch, step by step, with practice problems.`);
     const url = `${SITE}${BASE}lessons/${id}.html`;
     const fig = L.figure && L.figure.figure ? C.figures[L.figure.figure] : null;
     const earlier = buildsOn(id);
@@ -295,7 +295,7 @@ ${tail({ depth, section: 'learn', extra: ['cel-questions.js', 'cel-lesson.js', '
     const firstP = [...C.notes[id].matchAll(/<p>([\s\S]*?)<\/p>/g)].slice(0, 2).map(m => m[1]).join(' ') || t.title;
     const minutes = Math.max(1, Math.round(text(C.notes[id]).split(' ').length / 200));
     const title = courseTitle(C.descriptions.titles?.[id] || t.title, [`${LABEL} Notes`]);
-    const desc = C.descriptions.notes?.[id] || clampDesc(firstP, `${t.title} explained from scratch: free cellbiology study notes with figures and worked problems.`);
+    const desc = C.descriptions.notes?.[id] || clampDesc(firstP, `${t.title} explained from scratch: free cell biology study notes with figures and worked problems.`);
     const url = `${SITE}${BASE}notes/${id}.html`;
     const pv = prevBuilt(id), nx = nextBuilt(id);
     const link = (x, dir) => x ? `<a class="tb-chapter-link${dir === 'next' ? ' next' : ''}" href="${x.id}.html"><span>${dir === 'next' ? 'Next topic &rarr;' : '&larr; Previous topic'}</span><b>${esc(x.title)}</b></a>` : '';
@@ -336,7 +336,7 @@ ${tail({ depth, section: 'learn', extra: ['cel-toc.js'], site: ['course/read-tog
   function unitPage(chId) {
     const ch = chapterById(chId), depth = '../', ts = topicsOf(chId);
     const title = courseTitle(`Chapter ${ch.n}: ${ch.title}`, [LABEL]);
-    const desc = C.descriptions.units?.[chId] || clampDesc(`${ch.title}: ${ts.length} topics in course order, from ${ts[0].title.toLowerCase()} to ${ts[ts.length - 1].title.toLowerCase()}, with lessons, free notes and practice problems.`, `${ch.title}: cellbiology lessons, free notes and practice problems, in course order.`);
+    const desc = C.descriptions.units?.[chId] || clampDesc(`${ch.title}: ${ts.length} topics in course order, from ${ts[0].title.toLowerCase()} to ${ts[ts.length - 1].title.toLowerCase()}, with lessons, free notes and practice problems.`, `${ch.title}: cell biology lessons, free notes and practice problems, in course order.`);
     const url = `${SITE}${BASE}chapters/${chId}.html`;
     const jsonld = { '@context': 'https://schema.org', '@graph': [
       { '@type': 'CollectionPage', '@id': `${url}#unit`, name: ch.title, url, description: desc, isPartOf: { '@id': COURSE_ID } },
@@ -469,7 +469,7 @@ ${tail({ depth, section: 'learn' })}
     const depth = '';
     const terms = glossaryTerms();
     const title = courseTitle('Glossary', [LABEL]);
-    const desc = clampDesc(`${terms.length.toLocaleString('en-US')} cellbiology terms with plain definitions, each linked to the free notes page that teaches it.`);
+    const desc = clampDesc(`${terms.length.toLocaleString('en-US')} cell biology terms with plain definitions, each linked to the free notes page that teaches it.`);
     const url = `${SITE}${BASE}glossary.html`;
     const jsonld = { '@context': 'https://schema.org', '@graph': [
       { '@type': 'DefinedTermSet', '@id': `${url}#terms`, name: `${COURSE_NAME} glossary`, url, description: desc },
@@ -499,7 +499,7 @@ ${glossaryScript('glossary-page.js', { up: '../', data: 'assets/glossary.json', 
   function learnPage() {
     const depth = '';
     const title = courseTitle('Textbook', [LABEL]);
-    const desc = clampDesc(`A full college cellbiology textbook, free to read: ${map.chapters.length} chapters and ${topics.length} topics, from molecules and genes through membranes, traffic, signaling and the cell cycle.`);
+    const desc = clampDesc(`A full college cell biology textbook, free to read: ${map.chapters.length} chapters and ${topics.length} topics, from molecules and genes through membranes, traffic, signaling and the cell cycle.`);
     const url = `${SITE}${BASE}learn.html`;
     const jsonld = { '@context': 'https://schema.org', '@graph': [
       { '@type': 'CollectionPage', '@id': `${url}#learn`, name: 'All chapters', url, description: desc, isPartOf: { '@id': COURSE_ID } },
@@ -539,7 +539,7 @@ ${tail({ depth, section: 'learn', extra: ['cel-toc.js', 'cel-book.js'], premium:
   function homePage() {
     const depth = '';
     const title = `${LABEL} Course, Free to Start | LevlPrep`;
-    const desc = 'College cellbiology from the first cross to mapping and gene regulation: free notes, step by step lessons, and practice problems that check your reasoning.';
+    const desc = 'College cell and molecular biology, taught through experiments: free notes, step by step lessons, and practice problems that check your reasoning.';
     const url = `${SITE}${BASE}`;
     const jsonld = { '@context': 'https://schema.org', '@graph': [
       { '@type': 'Course', '@id': COURSE_ID, name: COURSE_NAME, url, description: desc, inLanguage: 'en', ...(offers ? { offers } : {}),
@@ -585,7 +585,7 @@ ${tail({ depth, section: 'home', extra: ['cel-home.js'] })}
 
   const TOOL_GROUPS = [
     { kind: 'simulator', h: 'Trainers', p: 'Work through a model, then answer questions about it.' },
-    { kind: 'skill', h: 'Skills tools', p: 'The math and data skills cellbiology needs, with worked steps.' },
+    { kind: 'skill', h: 'Skills tools', p: 'The math and data skills cell biology needs, with worked steps.' },
     { kind: 'drill', h: 'Drills', p: 'Seeded, unlimited calculation drills, checked step by step.' },
   ];
   function toolsHub() {
@@ -697,7 +697,7 @@ ${hub ? '<link rel="stylesheet" href="../assets/course/base.css">\n<link rel="st
   function frqPage(f) {
     const depth = '../', s = frqStimulus(f), title = frqTitle(f);
     const url = `${SITE}${BASE}frq/${f.id}.html`;
-    const desc = clampDesc(`${title}: a ${f.points}-point cellbiology problem in several parts, with a point by point rubric, a full answer and a printable answer sheet.`);
+    const desc = clampDesc(`${title}: a ${f.points}-point cell biology problem in several parts, with a point by point rubric, a full answer and a printable answer sheet.`);
     const jsonld = { '@context': 'https://schema.org', '@graph': [
       { '@type': 'LearningResource', '@id': `${url}#frq`, name: title, url, description: desc, learningResourceType: 'Problem', educationalLevel: 'College', inLanguage: 'en', isPartOf: { '@id': COURSE_ID }, provider: { '@id': `${SITE}/#org` } },
       crumbs(orgCrumbs([{ name: 'Written problems', url: `${SITE}${BASE}frq.html` }, { name: title, url }])),

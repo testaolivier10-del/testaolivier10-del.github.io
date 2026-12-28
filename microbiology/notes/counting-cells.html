@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dilutions, plate counts and… — Microbiology Notes | LevlPrep</title>
+<meta name="description" content="Is this milk safe to drink? Is the lake clean enough to swim in? Did the new drug stop the growth? Each question needs a number of bacteria.">
+<link rel="canonical" href="https://levlprep.com/microbiology/notes/counting-cells.html">
+<meta property="og:title" content="Dilutions, plate counts and… — Microbiology Notes | LevlPrep">
+<meta property="og:description" content="Is this milk safe to drink? Is the lake clean enough to swim in? Did the new drug stop the growth? Each question needs a number of bacteria.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/microbiology/notes/counting-cells.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/microbiology/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/mbi.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/microbiology/notes/counting-cells.html#reading",
+      "name": "Dilutions, plate counts and turbidity",
+      "url": "https://levlprep.com/microbiology/notes/counting-cells.html",
+      "description": "Is this milk safe to drink? Is the lake clean enough to swim in? Did the new drug stop the growth? Each question needs a number of bacteria.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "dilutions plate counts and turbidity explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/microbiology/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Microbiology",
+          "item": "https://levlprep.com/microbiology/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Microbial growth",
+          "item": "https://levlprep.com/microbiology/chapters/microbial-growth.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Dilutions, plate counts and turbidity: notes",
+          "item": "https://levlprep.com/microbiology/notes/counting-cells.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="mbi" data-topic="counting-cells" data-unit="microbial-growth">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="microbiology">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="mbi-crumb mbi-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Microbiology</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/microbial-growth.html">Microbial growth</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Dilutions, plate counts and turbidity: notes</span></nav>
+<p class="issue">Chapter 6 <i></i> Topic 6.5</p>
+<h1 class="deck bk-title" id="r3Title">Dilutions, plate counts <span>and turbidity</span></h1>
+<p class="hand mbi-nav-ref">meet the unseen majority</p>
+<div class="hero-ctas"><a class="btn-chan" href="../lessons/counting-cells.html">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/microbiology/notes/counting-cells.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta mbi-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="counting-cells">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/microbiology.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="microbiology">
+  <button type="button" class="tb-toc-btn" aria-controls="mbi-rail" aria-expanded="false">&#9776; Chapter 6 contents</button>
+  <aside class="tb-rail mbi-nav-ref bk-rail" id="mbi-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/microbial-metabolism.html"><span class="bk-toc-n">5</span>Microbial metabolism</a>
+    <a class="bk-toc-chap" href="../chapters/microbial-growth.html"><span class="bk-toc-chap-n">6</span><span><b>Microbial growth</b><small>6 topics</small></span></a>
+    <div class="mbi-toc-prog" data-toc-prog="microbial-growth"><div class="tb-progress-row"><span><b>0</b> of 6 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="growth-requirements"><a href="growth-requirements.html"><span class="bk-toc-n">6.1</span>Temperature, pH, oxygen and salt</a></li><li data-toc-t="culture-media"><a href="culture-media.html"><span class="bk-toc-n">6.2</span>Selective and differential media</a></li><li data-toc-t="growth-curve"><a href="growth-curve.html"><span class="bk-toc-n">6.3</span>The growth curve</a></li><li data-toc-t="generation-time"><a href="generation-time.html"><span class="bk-toc-n">6.4</span>Generation time</a></li><li class="current" data-toc-t="counting-cells"><a href="#main" aria-current="page"><span class="bk-toc-n">6.5</span>Dilutions, plate counts and turbidity</a><div class="bk-toc-onpage"><p>On this page</p><a href="#dilute-spread-count">Dilute, spread, count</a><a href="#count-them-under-a-microscope">Count them under a microscope</a><a href="#let-light-do-the-work">Let light do the work</a><a href="#which-method-when">Which method when</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="biofilms"><a href="biofilms.html"><span class="bk-toc-n">6.6</span>Biofilms</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/controlling-microbes.html"><span class="bk-toc-n">7</span>Controlling microbes</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="mbi-prose bk-prose">
+<p>Is this milk safe to drink? Is the lake clean enough to swim in? Did the new drug stop the growth? Each question needs a number of bacteria. The cells are too small to see and too many to count, so labs use tricks. The most common one is to make the sample so thin that each cell can be seen by what it grows into.</p>
+
+<h2 id="dilute-spread-count">Dilute, spread, count</h2>
+<p>Take 1 mL of a sample and add it to 9 mL of clean water. The new tube holds one tenth as many cells in each mL. This is a dilution of 1 in 10, or 10<sup>−1</sup>. Take 1 mL of that into another 9 mL, and you are at 10<sup>−2</sup>. The steps multiply.</p>
+<p>Then spread a small, known volume of each tube on a plate, often 0.1 mL. Each cell that can grow becomes a <a class="gl" href="../notes/microbiology-history.html" data-c="colony">colony</a>. This is a <b><span class="gl" tabindex="0" data-c="viable-count">viable count</span></b>, or plate count.</p>
+<figure id="fig-dilutions"  class="mbi-figure"><div class="mbi-figimg" data-fig="counting-cells-dilutions"><img src="../figures/counting-cells-dilutions.svg" alt="A sample tube and four tubes of water. One milliliter is carried from each tube to the next, so each is ten times thinner: 1 in 10, 1 in 100, 1 in 1000 and 1 in 10,000. A tenth of a milliliter of each is spread on a plate. The first two plates have too many colonies to count, the third has 190 and the fourth has 19. The plate with 190 is the one to count." width="640" height="560" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Four plates, one of them useful. You cannot know beforehand which it will be, so you prepare several. <span class="mbi-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>A <b><span class="gl" tabindex="0" data-c="countable-plate">countable plate</span></b> has about 30 to 300 colonies. (Some labs use 25 to 250.) With fewer, chance has too much effect. With more, colonies merge and hold each other back.</p>
+<p>Now work backward. The colonies came from a small volume of a thin sample, so divide by both:</p>
+<p><math class="mbi-m" display="block"><semantics><mrow><mtext>CFU per mL</mtext><mo>=</mo><mfrac><mtext>colonies</mtext><mrow><mtext>dilution</mtext><mo>×</mo><mtext>mL spread</mtext></mrow></mfrac></mrow><annotation encoding="application/x-tex">\text{CFU per mL} = \frac{\text{colonies}}{\text{dilution} \times \text{mL spread}}</annotation></semantics></math></p>
+<p><span class="gl" tabindex="0" data-c="colony-forming-unit">CFU</span> stands for <b>colony-forming unit</b>. The name is careful. Two cells that stick together make one colony, so you count units and not cells.</p>
+<div class="worked">
+<p><b>Worked problem: from colonies to the sample.</b> You put 1 mL of river mud water into 99 mL, then 1 mL of that into 9 mL. You spread 0.2 mL and count 84 colonies. How many CFU per mL were in the mud water?</p>
+<p><b>1. Total dilution:</b> 1 in 100, then 1 in 10: <math class="mbi-m"><semantics><mrow><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>2</mn></mrow></msup><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1</mn></mrow></msup><mo>=</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>3</mn></mrow></msup></mrow><annotation encoding="application/x-tex">10^{-2} \times 10^{-1} = 10^{-3}</annotation></semantics></math>.</p>
+<p><b>2. Divide:</b> <math class="mbi-m"><semantics><mrow><mfrac><mn>84</mn><mrow><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>3</mn></mrow></msup><mo>×</mo><mn>0.2</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{84}{10^{-3} \times 0.2}</annotation></semantics></math><wbr><math class="mbi-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mn>84</mn><mrow><mn>2</mn><mo>×</mo><msup><mn>10</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mn>4</mn></mrow></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">= \frac{84}{2 \times 10^{-4}}</annotation></semantics></math><wbr><math class="mbi-m"><semantics><mrow><mo form="infix">=</mo><mn>4.2</mn><mo>×</mo><msup><mn>10</mn><mn>5</mn></msup></mrow><annotation encoding="application/x-tex">= 4.2 \times 10^5</annotation></semantics></math> CFU per mL.</p>
+<p><b>3. Check forward:</b> 420,000 thinned 1,000 times is 420 per mL. In 0.2 mL there are 84. Good.</p>
+</div>
+<p>Note that 1 mL into 99 mL is 1 in 100, because the total is 100 mL.</p>
+
+<h2 id="count-them-under-a-microscope">Count them under a microscope</h2>
+<p>For a <b><span class="gl" tabindex="0" data-c="direct-count">direct count</span></b> a drop goes into a chamber with a known depth and a grid of lines. Count the cells in one square, and you know how many there are in its volume. It takes minutes. But dead cells look much like living ones, and you need roughly a million cells per mL or more to find enough of them.</p>
+
+<h2 id="let-light-do-the-work">Let light do the work</h2>
+<p>A culture turns cloudy as it grows. This is <b><span class="gl" tabindex="0" data-c="turbidity">turbidity</span></b>. An instrument sends a beam through the tube and measures how much light gets straight through. The result is the <b><span class="gl" tabindex="0" data-c="optical-density">optical density</span></b>, often taken at 600 nm. More cells scatter more light, so the number goes up.</p>
+<figure id="fig-light"  class="mbi-figure"><div class="mbi-figimg" data-fig="counting-cells-light"><img src="../figures/counting-cells-light.svg" alt="A lamp sends light through two tubes to a detector. In the tube with few cells nearly all the light passes straight through, and the reading is 0.05. In the tube with many cells much of the light is scattered to the side, less reaches the detector, and the reading is 0.60." width="640" height="467" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> The detector looks only straight ahead. Light that has been knocked aside is missed. <span class="mbi-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>A reading takes seconds and the cells go on growing. It has three limits. It counts dead cells. It cannot see fewer than about 10 million cells per mL. And in a dense culture it falls behind the real number. You must also match it to plate counts once for each species, because large cells scatter more light than small ones.</p>
+<div class="worked">
+<p><b>Worked problem: a culture that is too thick.</b> For a certain species, an optical density of 0.20 means 1.5 × 10<sup>8</sup> CFU per mL, and readings are reliable up to 0.40. A thick culture is diluted 1 in 10 and reads 0.32. How many CFU per mL does it hold?</p>
+<p><b>1. The diluted sample:</b> <math class="mbi-m"><semantics><mrow><mfrac><mn>0.32</mn><mn>0.20</mn></mfrac><mo>×</mo><mn>1.5</mn><mo>×</mo><msup><mn>10</mn><mn>8</mn></msup></mrow><annotation encoding="application/x-tex">\frac{0.32}{0.20} \times 1.5 \times 10^8</annotation></semantics></math><wbr><math class="mbi-m"><semantics><mrow><mo form="infix">=</mo><mn>2.4</mn><mo>×</mo><msup><mn>10</mn><mn>8</mn></msup></mrow><annotation encoding="application/x-tex">= 2.4 \times 10^8</annotation></semantics></math>.</p>
+<p><b>2. Undo the dilution:</b> 10 times that is 2.4 × 10<sup>9</sup> CFU per mL.</p>
+<p>Read without dilution, the culture would have seemed thinner than it is.</p>
+</div>
+
+<h2 id="which-method-when">Which method when</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Method</th><th>Counts</th><th>Time</th><th>Good for</th></tr></thead>
+<tbody>
+<tr><th>Plate count</th><td>cells that grow on that plate</td><td>1 day or more</td><td>food, water, tests of drugs</td></tr>
+<tr><th>Counting chamber</th><td>living and dead cells</td><td>minutes</td><td><a class="gl" href="../notes/fungi.html" data-c="yeast-form">yeast</a>, dense samples</td></tr>
+<tr><th>Optical density</th><td>living and dead cells, as an estimate</td><td>seconds</td><td>following a growing culture</td></tr>
+<tr><th>Filter, then plate</th><td>cells that grow on that plate</td><td>1 day or more</td><td>clean water with few cells</td></tr>
+</tbody>
+</table></div>
+<p>If a sample has very few cells, you go the other way. Pull 100 mL or more of water through a filter that holds bacteria back, lay the filter on a plate and count.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Forgetting the volume.</b> Dividing by the dilution alone gives a result 10 times too low when 0.1 mL was spread.</li>
+<li><b>Multiplying by the dilution.</b> The sample was thinned, so the answer must be larger than the colony count.</li>
+<li><b>Reading 1 mL into 9 mL as 1 in 9.</b> The total is 10 mL.</li>
+<li><b>Taking a plate count for the whole truth.</b> In soil or sea water, most cells do not grow on ordinary plates.</li>
+</ul>
+
+    </article>
+    <p class="mbi-report-page mbi-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="microbiology" data-report-question="notes:counting-cells">Report a problem</button></p>
+    <nav class="tb-chapter-nav mbi-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="generation-time.html"><span>&larr; Previous topic</span><b>Generation time</b></a><a class="tb-chapter-link next" href="biofilms.html"><span>Next topic &rarr;</span><b>Biofilms</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/counting-cells.html">Practice this lesson &rarr;</a></div></aside>
+</div>
+<footer class="mbi-foot xshell">
+  <p class="mbi-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="mbi-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="microbiology" data-report-question="notes:counting-cells">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.MbiSection = 'learn'; window.MbiBase = '../';</script>
+<script src="../assets/mbi-curriculum.js" defer></script>
+<script src="../assets/mbi-core.js" defer></script>
+<script src="../assets/mbi-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/mbi-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

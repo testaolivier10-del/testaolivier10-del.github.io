@@ -26,5 +26,5 @@ test('the question is the bank\u2019s, word for word', () => {
 
 test('the teacher home is in the HTML, not drawn by a script', () => {
   const html = readFileSync('teach/index.html', 'utf8');
-  for (const t of ['See what they got wrong.', 'What they picked', 'Ready for 16 courses', '$5 a student']) assert.ok(html.includes(t), t);
+  for (const t of ['See what they got wrong.', 'What they picked', 'Ready for 19 courses', '$5 a student']) assert.ok(html.includes(t), t);
 });

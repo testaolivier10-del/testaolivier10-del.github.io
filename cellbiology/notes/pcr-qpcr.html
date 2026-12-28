@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PCR and qPCR — Cell and Molecular Biology Notes | LevlPrep</title>
+<meta name="description" content="You want to know if a drop of pond water holds DNA from a rare frog. There may be ten copies among billions of other molecules.">
+<link rel="canonical" href="https://levlprep.com/cellbiology/notes/pcr-qpcr.html">
+<meta property="og:title" content="PCR and qPCR — Cell and Molecular Biology Notes | LevlPrep">
+<meta property="og:description" content="You want to know if a drop of pond water holds DNA from a rare frog. There may be ten copies among billions of other molecules.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/cellbiology/notes/pcr-qpcr.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/cellbiology/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/cel.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/cellbiology/notes/pcr-qpcr.html#reading",
+      "name": "PCR and qPCR",
+      "url": "https://levlprep.com/cellbiology/notes/pcr-qpcr.html",
+      "description": "You want to know if a drop of pond water holds DNA from a rare frog. There may be ten copies among billions of other molecules.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "pcr and qpcr explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/cellbiology/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cell and Molecular Biology",
+          "item": "https://levlprep.com/cellbiology/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Molecular biology techniques",
+          "item": "https://levlprep.com/cellbiology/chapters/molecular-techniques.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "PCR and qPCR: notes",
+          "item": "https://levlprep.com/cellbiology/notes/pcr-qpcr.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="cel" data-topic="pcr-qpcr" data-unit="molecular-techniques">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="cellbiology">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="cel-crumb cel-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Cell and Molecular Biology</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/molecular-techniques.html">Molecular biology techniques</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">PCR and qPCR: notes</span></nav>
+<p class="issue">Chapter 8 <i></i> Topic 8.2</p>
+<h1 class="deck bk-title" id="r3Title">PCR <span>and qPCR</span></h1>
+<p class="hand cel-nav-ref">every experiment tells a story</p>
+<div class="hero-ctas"><a class="btn-chan" href="../lessons/pcr-qpcr.html">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/cellbiology/notes/pcr-qpcr.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta cel-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="pcr-qpcr">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/cellbiology.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="cellbiology">
+  <button type="button" class="tb-toc-btn" aria-controls="cel-rail" aria-expanded="false">&#9776; Chapter 8 contents</button>
+  <aside class="tb-rail cel-nav-ref bk-rail" id="cel-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/controlling-genes.html"><span class="bk-toc-n">7</span>Controlling gene expression</a>
+    <a class="bk-toc-chap" href="../chapters/molecular-techniques.html"><span class="bk-toc-chap-n">8</span><span><b>Molecular biology techniques</b><small>7 topics</small></span></a>
+    <div class="cel-toc-prog" data-toc-prog="molecular-techniques"><div class="tb-progress-row"><span><b>0</b> of 7 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="restriction-cloning"><a href="restriction-cloning.html"><span class="bk-toc-n">8.1</span>Restriction enzymes and cloning</a></li><li class="current" data-toc-t="pcr-qpcr"><a href="#main" aria-current="page"><span class="bk-toc-n">8.2</span>PCR and qPCR</a><div class="bk-toc-onpage"><p>On this page</p><a href="#copying-one-stretch">Copying one stretch</a><a href="#seeing-the-amount">Seeing the amount</a><a href="#measuring-an-mrna">Measuring an mRNA</a><a href="#controls">Controls</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="gels-blots"><a href="gels-blots.html"><span class="bk-toc-n">8.3</span>Gels and blots</a></li><li data-toc-t="dna-sequencing"><a href="dna-sequencing.html"><span class="bk-toc-n">8.4</span>Sequencing</a></li><li data-toc-t="expression-profiling"><a href="expression-profiling.html"><span class="bk-toc-n">8.5</span>RNA-seq and single-cell methods</a></li><li data-toc-t="protein-interactions"><a href="protein-interactions.html"><span class="bk-toc-n">8.6</span>Co-IP, two-hybrid and ChIP</a></li><li data-toc-t="crispr-knockouts"><a href="crispr-knockouts.html"><span class="bk-toc-n">8.7</span>Knockouts, knockdowns and CRISPR</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/membranes.html"><span class="bk-toc-n">9</span>Membranes and transport</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="cel-prose bk-prose">
+<p>You want to know if a drop of pond water holds DNA from a rare frog. There may be ten copies among billions of other molecules. No instrument can see ten copies. So you make more, but just of the one stretch you care about.</p>
+
+<h2 id="copying-one-stretch">Copying one stretch</h2>
+<p>The method is the <span class="gl" tabindex="0" data-c="pcr">polymerase chain reaction</span>, or <b>PCR</b>. The tube holds the DNA, two short primers, nucleotides, and a <a class="gl" href="../notes/replication-fork.html" data-c="dna-polymerase">DNA polymerase</a> that survives heat. A machine then changes the temperature in cycles.</p>
+<figure id="fig-cycle"  class="cel-figure"><div class="cel-figimg" data-fig="pcr-qpcr-cycle"><img src="../figures/pcr-qpcr-cycle.svg" alt="A double-stranded DNA is heated to about 95 degrees and its strands separate. At about 55 to 65 degrees a primer pairs near the end of each strand, one on the right and one on the left. At about 72 degrees polymerase extends both primers toward each other. The result is two double strands." width="640" height="586" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> The two primers point toward each other, so each new strand can be a template in the next cycle. <span class="cel-credit">LevlPrep original diagram.</span></figcaption></figure>
+<ul>
+<li><b>Hot.</b> The two strands separate.</li>
+<li><b>Cooler.</b> Each primer pairs with its matching place, one on each strand.</li>
+<li><b>Warm.</b> The polymerase extends the primers.</li>
+</ul>
+<p>The product runs from one primer to the other and is called the <b><span class="gl" tabindex="0" data-c="amplicon">amplicon</span></b>. In the next cycle the new strands are templates too. That is why the number doubles: 2, 4, 8, and after 30 perfect cycles about a billion from each starting molecule.</p>
+<p>The primers give PCR its aim. A primer of 20 bases is long enough to match just one place in most genomes. If the tube is too cool in the second step, primers also stick to places that match partly, and extra products appear.</p>
+
+<h2 id="seeing-the-amount">Seeing the amount</h2>
+<p>After 40 cycles, a tube that began with 100 copies and one that began with 10,000 can look the same, because the reactions run out of supplies. The difference shows on the way there. In <b><span class="gl" tabindex="0" data-c="quantitative-pcr">quantitative PCR</span></b> (qPCR) a dye glows when it meets double-stranded product, and the machine reads the glow after every cycle.</p>
+<figure id="fig-curves"  class="cel-figure"><div class="cel-figimg" data-fig="pcr-qpcr-curves"><img src="../figures/pcr-qpcr-curves.svg" alt="Fluorescence against cycle for three samples, computed for perfect doubling. The sample with 1,000,000 copies crosses the threshold at cycle 16, the one with 10,000 copies at cycle 22.6 and the one with 100 copies at cycle 29.3. All three level off at the same height." width="640" height="499" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> Computed for perfect doubling. The end points are equal. The starting points of the rise are not. <span class="cel-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>The cycle where the signal crosses a set line is the <b><span class="gl" tabindex="0" data-c="threshold-cycle">threshold cycle</span></b>, Ct. One cycle earlier means twice the template. Because 2<sup>3.32</sup> = 10, a tenfold difference is worth 3.32 cycles.</p>
+
+<p>So an ordinary PCR answers "is it there?" and a quantitative one answers "how much?" The second question needs a comparison: with another sample, or with tubes that hold known amounts.</p>
+
+<h2 id="measuring-an-mrna">Measuring an mRNA</h2>
+<p>To measure mRNA, first copy it into cDNA with <a class="gl" href="../notes/genome-organization.html" data-c="reverse-transcriptase">reverse transcriptase</a>, then run qPCR. Samples never hold exactly the same amount of RNA. So you also measure a <b><span class="gl" tabindex="0" data-c="reference-gene">reference gene</span></b> whose mRNA level is steady, and you compare each sample with its own reference.</p>
+<div class="worked">
+<p><b>Worked problem: fold change from Ct values.</b> In untreated cells a gene has a Ct of 26.0 and the reference gene 17.0. In treated cells they are 24.5 and 18.5. How much did the mRNA change?</p>
+<p><b>1. Subtract the reference in each sample.</b> Untreated: 26.0 − 17.0 = 9.0. Treated: 24.5 − 18.5 = 6.0. These are the ΔCt values.</p>
+<p><b>2. Subtract the control sample.</b> 6.0 − 9.0 = −3.0. This is ΔΔCt.</p>
+<p><b>3. Turn cycles into a factor.</b> <math class="cel-m"><semantics><mrow><msup><mn>2</mn><mrow><mo form="prefix" lspace="0" rspace="0">−</mo><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>3.0</mn><mo stretchy="false">)</mo></mrow></msup><mo>=</mo><msup><mn>2</mn><mn>3</mn></msup><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">2^{-(-3.0)} = 2^3 = 8</annotation></semantics></math> times more.</p>
+<p><b>4. Check the direction.</b> The treated sample needs fewer cycles after correction, so it has more. Good.</p>
+</div>
+<p>This shortcut assumes that both reactions double perfectly. To test that, run a dilution series.</p>
+<div class="worked">
+<p><b>Worked problem: read a standard curve.</b> Known samples of 10<sup>5</sup>, 10<sup>4</sup> and 10<sup>3</sup> copies give Ct 17.0, 20.4 and 23.8. An unknown gives 21.8. How many copies did it have?</p>
+<p><b>1. Cost of a tenfold step.</b> 3.4 cycles.</p>
+<p><b>2. Distance from a known sample.</b> 21.8 − 20.4 = 1.4 cycles later than 10<sup>4</sup>.</p>
+<p><b>3. In tenfold steps.</b> <math class="cel-m"><semantics><mrow><mfrac><mn>1.4</mn><mn>3.4</mn></mfrac><mo>=</mo><mn>0.41</mn></mrow><annotation encoding="application/x-tex">\frac{1.4}{3.4} = 0.41</annotation></semantics></math>.</p>
+<p><b>4. Copies.</b> <math class="cel-m"><semantics><mrow><msup><mn>10</mn><mrow><mn>4</mn><mo>−</mo><mn>0.41</mn></mrow></msup><mo>=</mo><mn>3</mn><mo>,</mo><mn>900</mn></mrow><annotation encoding="application/x-tex">10^{4 - 0.41} = 3,900</annotation></semantics></math>.</p>
+</div>
+
+<h2 id="controls">Controls</h2>
+<p>PCR can copy a single stray molecule, so the controls matter as much as the samples.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Control</th><th>What is left out or put in</th><th>A signal here means</th></tr></thead>
+<tbody>
+<tr><th>No-template control</th><td>Water in place of DNA</td><td>A solution is contaminated, or the primers copy each other</td></tr>
+<tr><th>No reverse transcriptase</th><td>RNA that was not copied into cDNA</td><td>Leftover genomic DNA is being copied</td></tr>
+<tr><th>Positive control</th><td>DNA known to hold the target</td><td>The reaction works. No signal means it failed</td></tr>
+<tr><th>Reference gene</th><td>A second gene, in the same samples</td><td>How much RNA went in</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Reading a high Ct as a high amount.</b> It is the reverse.</li>
+<li><b>Reporting a difference in Ct as a fold change.</b> Three cycles are 2<sup>3</sup> = 8 times, not 3.</li>
+<li><b>Skipping the reference gene.</b> A sample with more RNA will look as if every gene went up.</li>
+<li><b>Writing both primers from the same strand.</b> One copies the top strand and one copies the bottom, and each is written from its own 5′ end.</li>
+</ul>
+
+    </article>
+    <p class="cel-report-page cel-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="cellbiology" data-report-question="notes:pcr-qpcr">Report a problem</button></p>
+    <nav class="tb-chapter-nav cel-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="restriction-cloning.html"><span>&larr; Previous topic</span><b>Restriction enzymes and cloning</b></a><a class="tb-chapter-link next" href="gels-blots.html"><span>Next topic &rarr;</span><b>Gels and blots</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/pcr-qpcr.html">Practice this lesson &rarr;</a></div></aside>
+</div>
+<footer class="cel-foot xshell">
+  <p class="cel-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="cel-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="cellbiology" data-report-question="notes:pcr-qpcr">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CelSection = 'learn'; window.CelBase = '../';</script>
+<script src="../assets/cel-curriculum.js" defer></script>
+<script src="../assets/cel-core.js" defer></script>
+<script src="../assets/cel-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/cel-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

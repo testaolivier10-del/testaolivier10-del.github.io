@@ -10,6 +10,7 @@
 
    The counts (question banks, ochem chapters and topics) are counted from the
    data, never typed. */
+import { byKey } from './courses.mjs';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -227,6 +228,15 @@ export function counts() {
     }
   }
   const genNotes = join(ROOT, 'genetics', 'assets', 'notes-index.json');
+  // The three college biology courses (docs/college-bio-courses.md).
+  const college = {};
+  for (const k of ['biochemistry', 'microbiology', 'cellbiology']) {
+    const dir = join(ROOT, k, 'assets', 'bank');
+    college[k] = !existsSync(dir) ? 0 : readdirSync(dir).filter((f) => f.endsWith('.json') && !f.endsWith('-why.json') && f !== 'index.json')
+      .reduce((n, f) => n + (read(join(k, 'assets', 'bank', f)).items || []).length, 0);
+    const idx = join(ROOT, k, 'assets', 'notes-index.json');
+    college[`${k}Topics`] = existsSync(idx) ? read(join(k, 'assets', 'notes-index.json')).length : 0;
+  }
   // AP® Calculus BC: its own bank (AB's topics and its own, built by build-apcalcbc.mjs).
   const cbcBank = join(ROOT, 'calculus-bc', 'assets', 'bank');
   let apcalcbc = 0, apcalcbcOwn = 0;
@@ -256,6 +266,7 @@ export function counts() {
     apmicro, apmicroTopics: existsSync(micNotes) ? read('microeconomics/assets/notes-index.json').length : 0,
     aphug, aphugTopics: existsSync(hugNotes) ? read('human-geography/assets/notes-index.json').length : 0,
     genetics, geneticsTopics: existsSync(genNotes) ? read('genetics/assets/notes-index.json').length : 0,
+    ...college,
     apcalcbc, apcalcbcOwn, apcalcbcTopics: existsSync(cbcNotes) ? read('calculus-bc/assets/notes-index.json').length : 0,
   };
   return countsCache;
@@ -278,6 +289,8 @@ export function lockedLd(selector) {
    the free part is described by category, the passes by their real price. */
 export function courseOffers(key) {
   const c = premiumData().COURSES[key];
+  // Not on sale yet: the course is open, so its only offer is free.
+  if (c.onSale === false) return [{ '@type': 'Offer', name: 'Free', category: 'Free', price: '0', priceCurrency: 'USD', url: `${ORIGIN}/${byKey(key).dir}/` }];
   return c.passes.map((p) => ({
     '@type': 'Offer',
     name: `Premium, ${p.label}`,

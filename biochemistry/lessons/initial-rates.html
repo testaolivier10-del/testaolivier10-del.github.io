@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Initial rates and the steady state — Biochemistry | LevlPrep</title>
+<meta name="description" content="To compare enzymes you need rates measured at a known substrate concentration, so you read the slope at the very start.">
+<link rel="canonical" href="https://levlprep.com/biochemistry/lessons/initial-rates.html">
+<meta property="og:title" content="Initial rates and the steady state — Biochemistry | LevlPrep">
+<meta property="og:description" content="To compare enzymes you need rates measured at a known substrate concentration, so you read the slope at the very start.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biochemistry/lessons/initial-rates.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biochemistry/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/course/lesson.css">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/bch.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biochemistry/lessons/initial-rates.html#lesson",
+      "name": "Initial rates and the steady state",
+      "url": "https://levlprep.com/biochemistry/lessons/initial-rates.html",
+      "description": "To compare enzymes you need rates measured at a known substrate concentration, so you read the slope at the very start.",
+      "learningResourceType": "Lesson",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": false,
+      "hasPart": {
+        "@type": "WebPageElement",
+        "isAccessibleForFree": false,
+        "cssSelector": ".bch-ls-card"
+      },
+      "teaches": [
+        {
+          "@type": "DefinedTerm",
+          "name": "progress curve"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "initial rate"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "linear range"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "steady state"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "pre-steady state"
+        }
+      ],
+      "isPartOf": {
+        "@id": "https://levlprep.com/biochemistry/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biochemistry",
+          "item": "https://levlprep.com/biochemistry/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Enzyme kinetics and regulation",
+          "item": "https://levlprep.com/biochemistry/chapters/enzyme-kinetics.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Initial rates and the steady state",
+          "item": "https://levlprep.com/biochemistry/lessons/initial-rates.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bch" data-topic="initial-rates" data-unit="enzyme-kinetics">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-learn-top" data-cover="biochemistry">
+<section class="band short r3-lband" aria-label="Biochemistry: Learn"><div class="hwrap"><div>
+<nav class="bch-crumb bch-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biochemistry</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/enzyme-kinetics.html">Enzyme kinetics and regulation</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Initial rates and the steady state</span></nav>
+<p class="issue">Biochemistry <i></i></p>
+<p class="deck">Learn</p>
+<nav class="lswitch" aria-label="Learn"><a href="../learn.html" aria-current="page"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Textbook</span></a><a href="../glossary.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span>Glossary</span></a><a href="../videos.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>Videos</span></a></nav>
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biochemistry.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-book r3 r3-read lap ls-book" data-cover="biochemistry">
+<button type="button" class="tb-toc-btn" aria-controls="bch-rail" aria-expanded="false">&#9776; Contents</button>
+<aside class="tb-rail bch-nav-ref" id="bch-rail">
+    <p class="tb-rail-title">Contents</p>
+    <div class="bch-toc-prog" data-toc-prog=""><div class="tb-progress-row"><span><b>0</b> of 99 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <form class="bk-toc-search" action="../search.html" method="get" role="search"><input type="search" name="q" class="tb-filter" placeholder="Search the notes&hellip;" aria-label="Search the notes"></form>
+    <nav class="tb-contents" aria-label="Course contents"><p class="bk-toc-group">Chapters</p><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#water-ph-buffers"><span class="tb-toc-num">1</span><span class="tb-toc-modtitle">Water, pH and buffers</span><span class="tb-toc-count" data-toc-ch="water-ph-buffers">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#amino-acids-peptides"><span class="tb-toc-num">2</span><span class="tb-toc-modtitle">Amino acids and peptides</span><span class="tb-toc-count" data-toc-ch="amino-acids-peptides">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#protein-structure"><span class="tb-toc-num">3</span><span class="tb-toc-modtitle">Protein structure and folding</span><span class="tb-toc-count" data-toc-ch="protein-structure">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#studying-proteins"><span class="tb-toc-num">4</span><span class="tb-toc-modtitle">Purifying and studying proteins</span><span class="tb-toc-count" data-toc-ch="studying-proteins">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#ligand-binding"><span class="tb-toc-num">5</span><span class="tb-toc-modtitle">Protein function: binding</span><span class="tb-toc-count" data-toc-ch="ligand-binding">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#enzyme-mechanisms"><span class="tb-toc-num">6</span><span class="tb-toc-modtitle">How enzymes work</span><span class="tb-toc-count" data-toc-ch="enzyme-mechanisms">0/5</span></a></div><div class="tb-toc-mod open"><a class="tb-toc-modhead" href="../learn.html#enzyme-kinetics"><span class="tb-toc-num">7</span><span class="tb-toc-modtitle">Enzyme kinetics and regulation</span><span class="tb-toc-count" data-toc-ch="enzyme-kinetics">0/8</span></a><div class="tb-toc-topics"><a class="tb-toc-topic on" href="../lessons/initial-rates.html" data-toc-t="initial-rates" aria-current="page"><span class="tb-toc-tick"></span>Initial rates and the steady state</a><a class="tb-toc-topic" href="../lessons/michaelis-menten.html" data-toc-t="michaelis-menten"><span class="tb-toc-tick"></span>The Michaelis-Menten equation</a><a class="tb-toc-topic" href="../lessons/kcat-efficiency.html" data-toc-t="kcat-efficiency"><span class="tb-toc-tick"></span>kcat and catalytic efficiency</a><a class="tb-toc-topic" href="../lessons/lineweaver-burk.html" data-toc-t="lineweaver-burk"><span class="tb-toc-tick"></span>Lineweaver-Burk plots</a><a class="tb-toc-topic" href="../lessons/reversible-inhibition.html" data-toc-t="reversible-inhibition"><span class="tb-toc-tick"></span>Competitive, uncompetitive and mixed inhibition</a><a class="tb-toc-topic" href="../lessons/irreversible-inhibition.html" data-toc-t="irreversible-inhibition"><span class="tb-toc-tick"></span>Irreversible inhibitors</a><a class="tb-toc-topic" href="../lessons/enzyme-allostery.html" data-toc-t="enzyme-allostery"><span class="tb-toc-tick"></span>Allosteric enzymes</a><a class="tb-toc-topic" href="../lessons/covalent-regulation.html" data-toc-t="covalent-regulation"><span class="tb-toc-tick"></span>Phosphorylation, zymogens and other covalent control</a></div></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#carbohydrates"><span class="tb-toc-num">8</span><span class="tb-toc-modtitle">Carbohydrates</span><span class="tb-toc-count" data-toc-ch="carbohydrates">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#lipids-membranes"><span class="tb-toc-num">9</span><span class="tb-toc-modtitle">Lipids, membranes and transport</span><span class="tb-toc-count" data-toc-ch="lipids-membranes">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#signal-transduction"><span class="tb-toc-num">10</span><span class="tb-toc-modtitle">Signaling</span><span class="tb-toc-count" data-toc-ch="signal-transduction">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#bioenergetics"><span class="tb-toc-num">11</span><span class="tb-toc-modtitle">Bioenergetics</span><span class="tb-toc-count" data-toc-ch="bioenergetics">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#glucose-metabolism"><span class="tb-toc-num">12</span><span class="tb-toc-modtitle">Glycolysis, gluconeogenesis and the pentose phosphate pathway</span><span class="tb-toc-count" data-toc-ch="glucose-metabolism">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#glycogen"><span class="tb-toc-num">13</span><span class="tb-toc-modtitle">Glycogen</span><span class="tb-toc-count" data-toc-ch="glycogen">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#citric-acid-cycle"><span class="tb-toc-num">14</span><span class="tb-toc-modtitle">Pyruvate dehydrogenase and the citric acid cycle</span><span class="tb-toc-count" data-toc-ch="citric-acid-cycle">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#oxidative-phosphorylation"><span class="tb-toc-num">15</span><span class="tb-toc-modtitle">Oxidative phosphorylation and photosynthesis</span><span class="tb-toc-count" data-toc-ch="oxidative-phosphorylation">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#lipid-metabolism"><span class="tb-toc-num">16</span><span class="tb-toc-modtitle">Lipid metabolism</span><span class="tb-toc-count" data-toc-ch="lipid-metabolism">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#nitrogen-metabolism"><span class="tb-toc-num">17</span><span class="tb-toc-modtitle">Nitrogen metabolism</span><span class="tb-toc-count" data-toc-ch="nitrogen-metabolism">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#metabolic-integration"><span class="tb-toc-num">18</span><span class="tb-toc-modtitle">Putting metabolism together</span><span class="tb-toc-count" data-toc-ch="metabolic-integration">0/4</span></a></div></nav>
+  </aside>
+<div class="tb-main ls-col">
+<div class="bch-ls cx-ls bch-stepped" data-course="biochemistry" data-next-title="The Michaelis-Menten equation" data-next-unit="enzyme-kinetics">
+  <main id="main" class="bch-ls-main bch-lesson ls-main">
+  <header class="bch-ls-hero">
+    <div class="eyebrow">Chapter 7 · Topic 7.1</div>
+    <h1>Initial rates and the steady state</h1>
+    <p class="lede">To compare enzymes you need rates measured at a known substrate concentration, so you read the slope at the very start.</p>
+    <p class="bch-tags bch-nav-ref"><span class="bch-tag">Explain a concept</span><span class="bch-tag">Interpret data</span></p>
+  </header>
+  <aside class="bch-ls-rail bch-nav-ref" aria-label="Lesson parts">
+    <p class="bch-ls-k cx-ls-k">Chapter 7 · Enzyme kinetics and regulation</p>
+    <p class="bch-ls-links"><a href="../chapters/enzyme-kinetics.html">&larr; Back to the chapter</a><a href="../notes/initial-rates.html">Read the notes</a></p>
+    <div class="bch-ls-prog cx-ls-prog"><div class="bch-ls-track"><div class="bch-ls-fill"></div></div><span class="bch-ls-count">Step 1 / 11</span></div>
+    <button type="button" class="cx-ls-toggle" aria-expanded="false" aria-controls="lesson-steps"><span class="cx-ls-now">Step 1 of 11</span><span class="cx-ls-all">All steps</span></button>
+    <ol class="bch-ls-steps cx-ls-steps" id="lesson-steps"><li><a href="#hook"><span class="n">1</span><span class="t">Why this matters</span></a></li><li><a href="#builds-on"><span class="n">2</span><span class="t">What this builds on</span></a></li><li><a href="#prereq"><span class="n">3</span><span class="t">Quick check</span></a></li><li><a href="#figure"><span class="n">4</span><span class="t">See it</span></a></li><li><a href="#chain"><span class="n">5</span><span class="t">How it works</span></a></li><li><a href="#ideas"><span class="n">6</span><span class="t">Key ideas</span></a></li><li><a href="#misconception"><span class="n">7</span><span class="t">A common mistake</span></a></li><li><a href="#check"><span class="n">8</span><span class="t">Check yourself</span></a></li><li><a href="#summary"><span class="n">9</span><span class="t">Summary</span></a></li><li><a href="#next"><span class="n">10</span><span class="t">What comes next</span></a></li><li><a href="#connections"><span class="n">11</span><span class="t">Connections</span></a></li></ol>
+  </aside>
+  <div class="bch-ls-card">
+  <section class="bch-part bch-step is-on" id="hook" aria-labelledby="h-hook">
+    <p class="bch-step-k">Part 1 · Hook</p>
+    <h2 id="h-hook" tabindex="-1">Why this matters</h2>
+    <div class="bch-step-body bch-hook">Two students test the same enzyme. One reads the tube after 1 minute and one after 20 minutes, and their rates differ by a third. Neither made a measuring error. Only one of them measured the rate they thought they were measuring.</div>
+  </section>
+  <section class="bch-part bch-step" id="builds-on" aria-labelledby="h-builds-on">
+    <p class="bch-step-k">Part 2 · Before you start</p>
+    <h2 id="h-builds-on" tabindex="-1">What this builds on</h2>
+    <div class="bch-step-body"><nav class="bch-nav-ref" aria-label="Earlier topics"><ul class="bch-links"><li><a href="../notes/enzyme-basics.html">Enzymes, cofactors and the active site</a></li></ul></nav></div>
+  </section>
+  <section class="bch-part bch-step" id="prereq" aria-labelledby="h-prereq">
+    <p class="bch-step-k">Part 3 · Prerequisite check</p>
+    <h2 id="h-prereq" tabindex="-1">Quick check before you start</h2>
+    <div class="bch-step-body"><div class="bch-qs" data-set="prereq"><div class="bch-q" data-qid="initial-rates-pre-1"><p class="bch-q-stem"><span class="bch-q-n">1.</span> What is one unit of enzyme activity?</p><ol class="bch-opts"><li>The amount that makes 1 μmol of product each minute</li><li>The amount of enzyme in 1 mg of protein</li><li>The amount that fits in 1 mL</li></ol><details class="bch-q-key"><summary>Show the answer</summary><p>It is a rate, so everything depends on measuring rates well.</p><ul><li><b>Correct:</b> The amount that makes 1 μmol of product each minute: </li><li>The amount of enzyme in 1 mg of protein: </li><li>The amount that fits in 1 mL: </li></ul></details></div><div class="bch-q" data-qid="initial-rates-pre-2"><p class="bch-q-stem"><span class="bch-q-n">2.</span> What happens to the enzyme after it releases product?</p><ol class="bch-opts"><li>It is free to bind another substrate</li><li>It is used up</li><li>It becomes the next substrate</li></ol><details class="bch-q-key"><summary>Show the answer</summary><p>E + S makes ES, and then E comes back with P.</p><ul><li><b>Correct:</b> It is free to bind another substrate: </li><li>It is used up: </li><li>It becomes the next substrate: </li></ul></details></div></div></div>
+  </section>
+  <section class="bch-part bch-step" id="figure" aria-labelledby="h-figure">
+    <p class="bch-step-k">Part 4 · See it</p>
+    <h2 id="h-figure" tabindex="-1">See it first</h2>
+    <div class="bch-step-body"><figure class="bch-figure bch-lesson-fig"><div class="bch-figimg" data-fig="initial-rates-curve"><img src="../figures/initial-rates-curve.svg" alt="Product against time for 20 minutes. The curve starts as a straight line with a slope of 12 micromolar per minute and then bends over. A dashed line continues the starting slope. The first two minutes are shaded as the part to use." width="640" height="461" loading="lazy" decoding="async"></div><figcaption>The dashed line keeps the starting slope. The real curve falls behind. <span class="bch-credit">LevlPrep original diagram.</span></figcaption></figure></div>
+  </section>
+  <section class="bch-part bch-step" id="chain" aria-labelledby="h-chain">
+    <p class="bch-step-k">Part 5 · Step by step</p>
+    <h2 id="h-chain" tabindex="-1">How it works, step by step</h2>
+    <div class="bch-step-body"><ol class="bch-chain"><li><span class="bch-cause">Enzyme and substrate are mixed</span><span class="bch-arrow" aria-hidden="true">→</span><span class="bch-effect">ES builds up within milliseconds</span></li><li><span class="bch-cause">ES forms as fast as it breaks down</span><span class="bch-arrow" aria-hidden="true">→</span><span class="bch-effect">a <span class="gl" tabindex="0" data-c="steady-state">steady state</span>: product rises in a straight line</span></li><li><span class="bch-cause">Substrate falls and product builds up</span><span class="bch-arrow" aria-hidden="true">→</span><span class="bch-effect">the curve bends</span></li><li><span class="bch-cause">You read the slope before the bend</span><span class="bch-arrow" aria-hidden="true">→</span><span class="bch-effect">you get the <span class="gl" tabindex="0" data-c="initial-rate">initial rate</span> at a substrate concentration you know</span></li></ol></div>
+  </section>
+  <section class="bch-part bch-step" id="ideas" aria-labelledby="h-ideas">
+    <p class="bch-step-k">Part 6 · Key ideas</p>
+    <h2 id="h-ideas" tabindex="-1">Key ideas</h2>
+    <div class="bch-step-body"><ul class="bch-ideas"><li>The <b>initial rate</b>, <i>v</i><sub>0</sub>, is the slope of the <b><span class="gl" tabindex="0" data-c="progress-curve">progress curve</span></b> at the start.</li><li>Stay under about 10% of substrate used.</li><li>In the <b><span class="gl" tabindex="0" data-c="linear-range">linear range</span></b>, twice the enzyme gives twice the rate.</li><li><b>Steady state</b>: [ES] holds because it forms and breaks down at the same rate.</li><li>The rate of product formation is <i>k</i><sub>2</sub>[ES].</li></ul></div>
+  </section>
+  <section class="bch-part bch-step" id="misconception" aria-labelledby="h-misconception">
+    <p class="bch-step-k">Part 7 · Misconception</p>
+    <h2 id="h-misconception" tabindex="-1">A common mistake</h2>
+    <div class="bch-step-body bch-misconception"><p class="bch-wrong"><b>The wrong idea:</b> Steady state means that the reaction is at equilibrium.</p><p class="bch-right"><b>What actually happens:</b> In a steady state product keeps forming. Only the concentration of ES holds still. At equilibrium the net rate is zero.</p></div>
+  </section>
+  <section class="bch-part bch-step" id="check" aria-labelledby="h-check">
+    <p class="bch-step-k">Part 8 · Check yourself</p>
+    <h2 id="h-check" tabindex="-1">Check yourself</h2>
+    <div class="bch-step-body"><p class="bch-hint">Anything you miss goes into your review queue.</p><div class="bch-qs" data-set="check"><div class="bch-q" data-qid="bch-initial-rates-1"><p class="bch-q-stem"><span class="bch-q-n">1.</span> What is an initial rate?</p><ol class="bch-opts"><li>The rate after the reaction has come to a complete stop</li><li>The rate while almost no substrate has been used</li><li>The average rate over the whole reaction</li><li>The rate of the uncatalyzed reaction</li></ol><details class="bch-q-key"><summary>Show the answer</summary><p>At the start you know the substrate concentration, because you just added it.</p><ul><li>The rate after the reaction has come to a complete stop: By then the rate of change is zero.</li><li><b>Correct:</b> The rate while almost no substrate has been used: Right: it is the slope at the start of the progress curve.</li><li>The average rate over the whole reaction: The average mixes the fast start with the slow end.</li><li>The rate of the uncatalyzed reaction: That is the background, measured in a tube with no enzyme.</li></ul></details></div><div class="bch-q" data-qid="bch-initial-rates-2"><p class="bch-q-stem"><span class="bch-q-n">2.</span> What stays nearly constant in the steady state?</p><ol class="bch-opts"><li>The amount of product</li><li>The amount of substrate</li><li>The equilibrium between substrate and product</li><li>The concentration of the ES complex</li></ol><details class="bch-q-key"><summary>Show the answer</summary><p>Water in a sink with the tap on and the drain open: the level holds while water runs through.</p><ul><li>The amount of product: Product keeps rising in the steady state.</li><li>The amount of substrate: Substrate falls, though slowly compared with its total.</li><li>The equilibrium between substrate and product: The reaction is still far from equilibrium.</li><li><b>Correct:</b> The concentration of the ES complex: Right: ES forms as fast as it breaks down.</li></ul></details></div><div class="bch-set"><section class="bch-stim" data-stim="initial-rates-s1" aria-labelledby="stim-initial-rates-s1"><p class="bch-stim-k">Data</p><h3 id="stim-initial-rates-s1">Product over time</h3><div class="bch-stim-text">An enzyme reaction starts with 300 μM of substrate and no product.</div><div class="table-wrap" tabindex="0" role="region" aria-label="A progress curve (invented data for practice)"><table class="bch-data"><caption>A progress curve (invented data for practice)</caption><thead><tr><th scope="col">Time (min)</th><th scope="col">Product (μM)</th></tr></thead><tbody><tr><th scope="row">0</th><td>0</td></tr><tr><th scope="row">1</th><td>12</td></tr><tr><th scope="row">2</th><td>24</td></tr><tr><th scope="row">4</th><td>46</td></tr><tr><th scope="row">8</th><td>84</td></tr><tr><th scope="row">16</th><td>138</td></tr></tbody></table></div><p class="bch-small bch-stim-src">Data made up for practice.</p></section><div class="bch-q" data-qid="bch-initial-rates-3"><p class="bch-q-stem"><span class="bch-q-n">3.</span> What is the initial rate, in μM per minute?</p><p class="bch-small">Type a number, then its unit (μM/min).</p><details class="bch-q-key"><summary>Show the answer</summary><p>The first two minutes lie on a straight line: <math class="bch-m"><semantics><mrow><mfrac><mn>24</mn><mn>2</mn></mfrac><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">\frac{24}{2} = 12</annotation></semantics></math> μM/min.</p><ul><li>Answer: 12 μM/min</li></ul></details></div><div class="bch-q" data-qid="bch-initial-rates-5"><p class="bch-q-stem"><span class="bch-q-n">4.</span> Why does the curve bend?</p><ol class="bch-opts"><li>Substrate falls and product builds up</li><li>The enzyme is used up as it turns substrate into product</li><li>The equilibrium constant falls as the product builds up</li><li>The activation energy rises as time goes on</li></ol><details class="bch-q-key"><summary>Show the answer</summary><p>Some enzymes also lose activity in the tube, which bends the curve too.</p><ul><li><b>Correct:</b> Substrate falls and product builds up: Right: less substrate binds, and product can compete or run the reaction backward.</li><li>The enzyme is used up as it turns substrate into product: An enzyme is restored in each round.</li><li>The equilibrium constant falls as the product builds up: The constant stays fixed. The reaction is moving toward that equilibrium.</li><li>The activation energy rises as time goes on: The path over the peak is the same at every moment.</li></ul></details></div></div><div class="bch-set"><section class="bch-stim" data-stim="initial-rates-s2" aria-labelledby="stim-initial-rates-s2"><p class="bch-stim-k">Data</p><h3 id="stim-initial-rates-s2">How much enzyme to use</h3><div class="bch-stim-text">A lab reads the product once, after 10 minutes. Each tube starts with 100 μM of substrate.</div><div class="table-wrap" tabindex="0" role="region" aria-label="One reading at 10 minutes (invented data for practice)"><table class="bch-data"><caption>One reading at 10 minutes (invented data for practice)</caption><thead><tr><th scope="col">Enzyme (nM)</th><th scope="col">Product after 10 min (μM)</th></tr></thead><tbody><tr><th scope="row">1</th><td>2.5</td></tr><tr><th scope="row">2</th><td>5.0</td></tr><tr><th scope="row">4</th><td>10</td></tr><tr><th scope="row">40</th><td>62</td></tr></tbody></table></div><p class="bch-small bch-stim-src">Data made up for practice.</p></section><div class="bch-q" data-qid="bch-initial-rates-7"><p class="bch-q-stem"><span class="bch-q-n">5.</span> If the pattern of the first three tubes held, how much product would the last tube have made, in μM?</p><p class="bch-small">Type a number, then its unit (μM).</p><details class="bch-q-key"><summary>Show the answer</summary><p>Each nM gives 2.5 μM in 10 minutes: 2.5 × 40 = 100 μM.</p><ul><li>Answer: 100 μM</li></ul></details></div><div class="bch-q" data-qid="bch-initial-rates-8"><p class="bch-q-stem"><span class="bch-q-n">6.</span> Why did the last tube make less than that?</p><ol class="bch-opts"><li>At 40 nM the enzyme molecules block each other</li><li>At 40 nM the enzyme no longer binds the substrate</li><li>Most of the substrate was gone before the 10 minutes were over</li><li>The enzyme reached a new equilibrium constant</li></ol><details class="bch-q-key"><summary>Show the answer</summary><p>The tube left the linear range. The reading no longer shows the starting rate.</p><ul><li>At 40 nM the enzyme molecules block each other: There are 2500 substrate molecules for every enzyme molecule. The enzyme is far from crowded.</li><li>At 40 nM the enzyme no longer binds the substrate: It made 62 μM of product, so it binds.</li><li><b>Correct:</b> Most of the substrate was gone before the 10 minutes were over: Right: 62 of 100 μM was used, so the rate had dropped.</li><li>The enzyme reached a new equilibrium constant: The amount of enzyme does not change the equilibrium constant.</li></ul></details></div></div><div class="bch-q" data-qid="bch-initial-rates-15"><p class="bch-q-stem"><span class="bch-q-n">7.</span> Kinetics experiments use far more substrate than enzyme. Why?</p><ol class="bch-opts"><li>So that free substrate hardly changes as ES forms</li><li>So that the reaction reaches its equilibrium almost at once</li><li>So that the enzyme is used up more slowly</li><li>So that the blank has a rate of zero</li></ol><details class="bch-q-key"><summary>Show the answer</summary><p>Then you can use the concentration you added as the free concentration.</p><ul><li><b>Correct:</b> So that free substrate hardly changes as ES forms: Right: with 1 nM enzyme and 10 μM substrate, at most 0.01% is bound.</li><li>So that the reaction reaches its equilibrium almost at once: The aim is the reverse: to measure the rate well before equilibrium.</li><li>So that the enzyme is used up more slowly: The enzyme is not used up.</li><li>So that the blank has a rate of zero: The blank depends on the substrate alone, whatever the enzyme does.</li></ul></details></div><div class="bch-q" data-qid="bch-initial-rates-16"><p class="bch-q-stem"><span class="bch-q-n">8.</span> Describe the first second of an enzyme reaction.</p><p class="bch-small">Fill in each blank.</p><details class="bch-q-key"><summary>Show the answer</summary><p>First fill the sink, then the level holds.</p><ul><li>A complete answer: ES rises during the pre-steady state. After that ES forms and breaks down at the same rate, which is the steady state.</li></ul></details></div></div></div>
+  </section>
+  <section class="bch-part bch-step" id="summary" aria-labelledby="h-summary">
+    <p class="bch-step-k">Part 9 · Summary</p>
+    <h2 id="h-summary" tabindex="-1">Summary</h2>
+    <div class="bch-step-body">To compare enzymes you need rates measured at a known substrate concentration, so you read the slope at the very start. Within milliseconds the enzyme reaches a steady state in which ES forms and breaks down at the same rate. Too much enzyme or too long a wait bends the curve, and the reading comes out too low.</div>
+  </section>
+  <section class="bch-part bch-step" id="next" aria-labelledby="h-next">
+    <p class="bch-step-k">Part 10 · Up next</p>
+    <h2 id="h-next" tabindex="-1">What comes next</h2>
+    <div class="bch-step-body"><nav class="bch-nav-ref" aria-label="Next topic"><p><a class="btn-press sm" href="michaelis-menten.html">The Michaelis-Menten equation &rarr;</a></p></nav></div>
+  </section>
+  <section class="bch-part bch-step" id="connections" aria-labelledby="h-connections">
+    <p class="bch-step-k">Part 11 · Connections</p>
+    <h2 id="h-connections" tabindex="-1">Connections</h2>
+    <div class="bch-step-body"><ul class="bch-links bch-nav-ref"><li><a href="../notes/enzyme-basics.html">Back: Enzymes, cofactors and the active site (6.1)</a></li><li><a href="michaelis-menten.html">Next: The Michaelis-Menten equation (7.2)</a></li></ul></div>
+  </section>
+    <div class="bch-ls-actions bch-nav-ref"><button type="button" class="bch-ls-back">&larr; Previous</button><button type="button" class="bch-ls-go">Continue &rarr;</button><a class="bch-ls-go" hidden href="michaelis-menten.html">Next lesson &rarr;</a></div>
+  </div>
+  <div class="cx-ls-end">
+    <!-- share row and question set link removed from lesson steps (owner 2026-11-24; design pass 2026-12-12) -->
+  </div>
+  </main>
+</div>
+</div>
+</div>
+<script>(function(){var s=document.querySelector('.bch-ls'),p=s&&s.querySelectorAll('.bch-step');if(!p||p.length<2)return;var i=0;try{var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h)),q=e&&e.closest('.bch-step');if(q)i=[].indexOf.call(p,q);else i=Math.max(0,Math.min((JSON.parse(localStorage.getItem('biochemistry_step_'+document.body.getAttribute('data-topic')))||{}).step|0,p.length-1));}catch(x){}for(var k=0;k<p.length;k++)p[k].classList.toggle('is-on',k===i);})();</script>
+<footer class="bch-foot xshell">
+  <p class="bch-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bch-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biochemistry" data-report-question="lesson:initial-rates">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script type="application/json" id="bch-page-data">{"topic":"initial-rates","unit":"enzyme-kinetics","free":false,"prereq":[{"id":"initial-rates-pre-1","type":"single","unit":"enzyme-kinetics","topic":"initial-rates","q":"What is one unit of enzyme activity?","options":["The amount that makes 1 μmol of product each minute","The amount of enzyme in 1 mg of protein","The amount that fits in 1 mL"],"correct":0,"why":{"correct":"It is a rate, so everything depends on measuring rates well.","options":["","",""]},"reviewHref":"../notes/purification-tables.html","reviewTitle":"Specific activity and purification tables"},{"id":"initial-rates-pre-2","type":"single","unit":"enzyme-kinetics","topic":"initial-rates","q":"What happens to the enzyme after it releases product?","options":["It is free to bind another substrate","It is used up","It becomes the next substrate"],"correct":0,"why":{"correct":"E + S makes ES, and then E comes back with P.","options":["","",""]},"reviewHref":"../notes/enzyme-basics.html","reviewTitle":"Enzymes, cofactors and the active site"}],"check":[{"id":"bch-initial-rates-1","type":"single","unit":"enzyme-kinetics","topic":"initial-rates","practice":"1","level":"recall","diff":1,"q":"What is an initial rate?","options":["The rate after the reaction has come to a complete stop","The rate while almost no substrate has been used","The average rate over the whole reaction","The rate of the uncatalyzed reaction"],"correct":1,"why":{"correct":"At the start you know the substrate concentration, because you just added it.","options":["By then the rate of change is zero.","Right: it is the slope at the start of the progress curve.","The average mixes the fast start with the slow end.","That is the background, measured in a tube with no enzyme."]}},{"id":"bch-initial-rates-2","type":"single","unit":"enzyme-kinetics","topic":"initial-rates","practice":"1","level":"recall","diff":1,"q":"What stays nearly constant in the steady state?","options":["The amount of product","The amount of substrate","The equilibrium between substrate and product","The concentration of the ES complex"],"correct":3,"why":{"correct":"Water in a sink with the tap on and the drain open: the level holds while water runs through.","options":["Product keeps rising in the steady state.","Substrate falls, though slowly compared with its total.","The reaction is still far from equilibrium.","Right: ES forms as fast as it breaks down."]}},{"id":"bch-initial-rates-3","type":"numeric","unit":"enzyme-kinetics","topic":"initial-rates","practice":"5","level":"apply","diff":1,"stimulus":"initial-rates-s1","q":"What is the initial rate, in μM per minute?","numeric":{"from":{"fn":"div","args":[24,2]},"prob":false,"unit":"μM/min","askUnit":false,"rel":0.03,"mistakes":[{"from":{"fn":"div","args":[138,16]},"why":"That is the average over 16 minutes. The curve has bent by then.","value":8.625}],"answer":12},"why":{"correct":"The first two minutes lie on a straight line: \u003cmath class=\"bch-m\">\u003csemantics>\u003cmrow>\u003cmfrac>\u003cmn>24\u003c/mn>\u003cmn>2\u003c/mn>\u003c/mfrac>\u003cmo>=\u003c/mo>\u003cmn>12\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\frac{24}{2} = 12\u003c/annotation>\u003c/semantics>\u003c/math> μM/min."}},{"id":"bch-initial-rates-5","type":"single","unit":"enzyme-kinetics","topic":"initial-rates","practice":"1","level":"analyze","diff":2,"stimulus":"initial-rates-s1","q":"Why does the curve bend?","options":["Substrate falls and product builds up","The enzyme is used up as it turns substrate into product","The equilibrium constant falls as the product builds up","The activation energy rises as time goes on"],"correct":0,"why":{"correct":"Some enzymes also lose activity in the tube, which bends the curve too.","options":["Right: less substrate binds, and product can compete or run the reaction backward.","An enzyme is restored in each round.","The constant stays fixed. The reaction is moving toward that equilibrium.","The path over the peak is the same at every moment."]}},{"id":"bch-initial-rates-7","type":"numeric","unit":"enzyme-kinetics","topic":"initial-rates","practice":"4","level":"apply","diff":2,"stimulus":"initial-rates-s2","q":"If the pattern of the first three tubes held, how much product would the last tube have made, in μM?","numeric":{"from":{"fn":"mul","args":[2.5,40]},"prob":false,"unit":"μM","askUnit":false,"rel":0.02,"mistakes":[{"value":62,"why":"That is the reading. The question asks what a straight line would predict."}],"answer":100},"why":{"correct":"Each nM gives 2.5 μM in 10 minutes: 2.5 × 40 = 100 μM."}},{"id":"bch-initial-rates-8","type":"single","unit":"enzyme-kinetics","topic":"initial-rates","practice":"5","level":"analyze","diff":2,"stimulus":"initial-rates-s2","q":"Why did the last tube make less than that?","options":["At 40 nM the enzyme molecules block each other","At 40 nM the enzyme no longer binds the substrate","Most of the substrate was gone before the 10 minutes were over","The enzyme reached a new equilibrium constant"],"correct":2,"why":{"correct":"The tube left the linear range. The reading no longer shows the starting rate.","options":["There are 2500 substrate molecules for every enzyme molecule. The enzyme is far from crowded.","It made 62 μM of product, so it binds.","Right: 62 of 100 μM was used, so the rate had dropped.","The amount of enzyme does not change the equilibrium constant."]}},{"id":"bch-initial-rates-15","type":"single","unit":"enzyme-kinetics","topic":"initial-rates","practice":"1","level":"apply","diff":2,"q":"Kinetics experiments use far more substrate than enzyme. Why?","options":["So that free substrate hardly changes as ES forms","So that the reaction reaches its equilibrium almost at once","So that the enzyme is used up more slowly","So that the blank has a rate of zero"],"correct":0,"why":{"correct":"Then you can use the concentration you added as the free concentration.","options":["Right: with 1 nM enzyme and 10 μM substrate, at most 0.01% is bound.","The aim is the reverse: to measure the rate well before equilibrium.","The enzyme is not used up.","The blank depends on the substrate alone, whatever the enzyme does."]}},{"id":"bch-initial-rates-16","type":"specific","unit":"enzyme-kinetics","topic":"initial-rates","practice":"1","level":"apply","diff":2,"q":"Describe the first second of an enzyme reaction.","specific":{"frame":"For the first few milliseconds the concentration of ES ___. This is the ___. After that ES forms and breaks down at ___, and product rises in a straight line.","slots":{"a":{"label":"ES at first","options":["rises","falls","stays constant"],"correct":0,"why":{"1":"There is no ES before mixing, so it can only rise at first.","2":"That comes a little later, once formation and breakdown match."}},"b":{"label":"Name of this phase","options":["pre-steady state","steady state","equilibrium"],"correct":0,"why":{"1":"In the steady state ES has stopped changing.","2":"Substrate and product are far from equilibrium at this point."}},"c":{"label":"Rates","options":["the same rate","a rate of zero","rates set by the product"],"correct":0,"why":{"1":"ES keeps turning over the whole time.","2":"Almost no product is there yet."}}},"model":"ES rises during the pre-steady state. After that ES forms and breaks down at the same rate, which is the steady state."},"why":{"correct":"First fill the sink, then the level holds."}}],"stimuli":{"initial-rates-s1":{"kind":"quantitative","title":"Product over time","html":"\u003cdiv class=\"bch-stim-text\">An enzyme reaction starts with 300 μM of substrate and no product.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"A progress curve (invented data for practice)\">\u003ctable class=\"bch-data\">\u003ccaption>A progress curve (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Time (min)\u003c/th>\u003cth scope=\"col\">Product (μM)\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">0\u003c/th>\u003ctd>0\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">1\u003c/th>\u003ctd>12\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">2\u003c/th>\u003ctd>24\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">4\u003c/th>\u003ctd>46\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">8\u003c/th>\u003ctd>84\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">16\u003c/th>\u003ctd>138\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"bch-small bch-stim-src\">Data made up for practice.\u003c/p>"},"initial-rates-s2":{"kind":"quantitative","title":"How much enzyme to use","html":"\u003cdiv class=\"bch-stim-text\">A lab reads the product once, after 10 minutes. Each tube starts with 100 μM of substrate.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"One reading at 10 minutes (invented data for practice)\">\u003ctable class=\"bch-data\">\u003ccaption>One reading at 10 minutes (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Enzyme (nM)\u003c/th>\u003cth scope=\"col\">Product after 10 min (μM)\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">1\u003c/th>\u003ctd>2.5\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">2\u003c/th>\u003ctd>5.0\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">4\u003c/th>\u003ctd>10\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">40\u003c/th>\u003ctd>62\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"bch-small bch-stim-src\">Data made up for practice.\u003c/p>"}}}</script>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/lesson.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script src="../../assets/premium.js" defer></script>
+<script>window.BchSection = 'learn'; window.BchBase = '../';</script>
+<script src="../assets/bch-curriculum.js" defer></script>
+<script src="../assets/bch-core.js" defer></script>
+<script src="../assets/bch-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bch-expr.js" defer></script>
+<script src="../assets/bch-math.js" defer></script>
+<script src="../assets/bch-calc.js" defer></script>
+<script src="../assets/bch-grade.js" defer></script>
+<script src="../assets/bch-questions.js" defer></script>
+<script src="../assets/bch-lesson.js" defer></script>
+<script src="../assets/bch-toc.js" defer></script>
+</body>
+</html>

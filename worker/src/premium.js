@@ -73,6 +73,13 @@ export const PASSES = {
   // Not sold until both are in the POLAR_PRODUCTS setting (launch steps); the course is hidden.
   'genetics-semester': { course: 'genetics', days: 150 },
   'genetics-year':     { course: 'genetics', days: 365 },
+  // The three college biology courses, as Genetics. Not sold until each is in POLAR_PRODUCTS (docs/college-bio-courses.md).
+  'biochemistry-semester': { course: 'biochemistry', days: 150 },
+  'biochemistry-year': { course: 'biochemistry', days: 365 },
+  'microbiology-semester': { course: 'microbiology', days: 150 },
+  'microbiology-year': { course: 'microbiology', days: 365 },
+  'cellbiology-semester': { course: 'cellbiology', days: 150 },
+  'cellbiology-year': { course: 'cellbiology', days: 365 },
 };
 
 const isPass = (id) => typeof id === 'string' && Object.prototype.hasOwnProperty.call(PASSES, id);
@@ -825,7 +832,7 @@ export async function premiumWebhook(request, env, now = Date.now()) {
 /* For the email. Must match COURSES[].name in assets/premium.js (scripts/test
    checks it). */
 // Each paid course in assets/courses.js, by its productName (scripts/check-courses.mjs).
-export const COURSE_NAMES = { nremt: 'NREMT-EMT Prep', ochem: 'Organic Chemistry', anp: 'Anatomy & Physiology', apbio: 'AP® Biology', apchem: 'AP® Chemistry', apphys: 'AP® Physics 1', apcalc: 'AP® Calculus AB', apcalcbc: 'AP® Calculus BC', apstat: 'AP® Statistics', apenv: 'AP® Environmental Science', appsych: 'AP® Psychology', apprecalc: 'AP® Precalculus', apmacro: 'AP® Macroeconomics', apmicro: 'AP® Microeconomics', aphug: 'AP® Human Geography', genetics: 'Genetics' };
+export const COURSE_NAMES = { nremt: 'NREMT-EMT Prep', ochem: 'Organic Chemistry', anp: 'Anatomy & Physiology', apbio: 'AP® Biology', apchem: 'AP® Chemistry', apphys: 'AP® Physics 1', apcalc: 'AP® Calculus AB', apcalcbc: 'AP® Calculus BC', apstat: 'AP® Statistics', apenv: 'AP® Environmental Science', appsych: 'AP® Psychology', apprecalc: 'AP® Precalculus', apmacro: 'AP® Macroeconomics', apmicro: 'AP® Microeconomics', aphug: 'AP® Human Geography', genetics: 'Genetics', biochemistry: 'Biochemistry', microbiology: 'Microbiology', cellbiology: 'Cell and Molecular Biology' };
 
 export const ENDING_NOTICE_DAYS = 3;
 

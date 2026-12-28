@@ -71,7 +71,8 @@ export function premiumCourse(rel, html) {
   if (AP[dir] && kind === 'lessons') {
     const m = /<script type="application\/json" id="[a-z]+-page-data">\s*\{[\s\S]{0,600}?"free":(true|false)/.exec(html);
     if (!m) throw new Error(`vault: ${rel} has no "free" in its page data`);
-    return m[1] === 'true' ? null : AP[dir];
+    // Not on sale yet (onSale: false in premium.js): nothing in the course is locked, so nothing is vaulted.
+    return m[1] === 'true' || (context().COURSES[AP[dir]] || {}).onSale === false ? null : AP[dir];
   }
   if ((dir === 'ochem' && (kind === 'lessons' || kind === 'mechanisms')) || (dir === 'nremt' && kind === 'lessons')) {
     const course = dir;

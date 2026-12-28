@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Membrane proteins and… — Biochemistry Lesson | LevlPrep</title>
+<meta name="description" content="Integral proteins sit in the oily core and need detergent to come out. Peripheral ones sit on the surface.">
+<link rel="canonical" href="https://levlprep.com/biochemistry/lessons/membrane-proteins.html">
+<meta property="og:title" content="Membrane proteins and… — Biochemistry Lesson | LevlPrep">
+<meta property="og:description" content="Integral proteins sit in the oily core and need detergent to come out. Peripheral ones sit on the surface.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biochemistry/lessons/membrane-proteins.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biochemistry/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/course/lesson.css">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/bch.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biochemistry/lessons/membrane-proteins.html#lesson",
+      "name": "Membrane proteins and hydropathy plots",
+      "url": "https://levlprep.com/biochemistry/lessons/membrane-proteins.html",
+      "description": "Integral proteins sit in the oily core and need detergent to come out. Peripheral ones sit on the surface.",
+      "learningResourceType": "Lesson",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": false,
+      "hasPart": {
+        "@type": "WebPageElement",
+        "isAccessibleForFree": false,
+        "cssSelector": ".bch-ls-card"
+      },
+      "teaches": [
+        {
+          "@type": "DefinedTerm",
+          "name": "integral membrane protein"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "peripheral membrane protein"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "lipid-anchored protein"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "transmembrane helix"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "β barrel"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "hydropathy plot"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "membrane topology"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "positive-inside rule"
+        }
+      ],
+      "isPartOf": {
+        "@id": "https://levlprep.com/biochemistry/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biochemistry",
+          "item": "https://levlprep.com/biochemistry/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Lipids, membranes and transport",
+          "item": "https://levlprep.com/biochemistry/chapters/lipids-membranes.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Membrane proteins and hydropathy plots",
+          "item": "https://levlprep.com/biochemistry/lessons/membrane-proteins.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bch" data-topic="membrane-proteins" data-unit="lipids-membranes">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-learn-top" data-cover="biochemistry">
+<section class="band short r3-lband" aria-label="Biochemistry: Learn"><div class="hwrap"><div>
+<nav class="bch-crumb bch-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biochemistry</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/lipids-membranes.html">Lipids, membranes and transport</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Membrane proteins and hydropathy plots</span></nav>
+<p class="issue">Biochemistry <i></i></p>
+<p class="deck">Learn</p>
+<nav class="lswitch" aria-label="Learn"><a href="../learn.html" aria-current="page"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Textbook</span></a><a href="../glossary.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span>Glossary</span></a><a href="../videos.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>Videos</span></a></nav>
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biochemistry.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-book r3 r3-read lap ls-book" data-cover="biochemistry">
+<button type="button" class="tb-toc-btn" aria-controls="bch-rail" aria-expanded="false">&#9776; Contents</button>
+<aside class="tb-rail bch-nav-ref" id="bch-rail">
+    <p class="tb-rail-title">Contents</p>
+    <div class="bch-toc-prog" data-toc-prog=""><div class="tb-progress-row"><span><b>0</b> of 99 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <form class="bk-toc-search" action="../search.html" method="get" role="search"><input type="search" name="q" class="tb-filter" placeholder="Search the notes&hellip;" aria-label="Search the notes"></form>
+    <nav class="tb-contents" aria-label="Course contents"><p class="bk-toc-group">Chapters</p><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#water-ph-buffers"><span class="tb-toc-num">1</span><span class="tb-toc-modtitle">Water, pH and buffers</span><span class="tb-toc-count" data-toc-ch="water-ph-buffers">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#amino-acids-peptides"><span class="tb-toc-num">2</span><span class="tb-toc-modtitle">Amino acids and peptides</span><span class="tb-toc-count" data-toc-ch="amino-acids-peptides">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#protein-structure"><span class="tb-toc-num">3</span><span class="tb-toc-modtitle">Protein structure and folding</span><span class="tb-toc-count" data-toc-ch="protein-structure">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#studying-proteins"><span class="tb-toc-num">4</span><span class="tb-toc-modtitle">Purifying and studying proteins</span><span class="tb-toc-count" data-toc-ch="studying-proteins">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#ligand-binding"><span class="tb-toc-num">5</span><span class="tb-toc-modtitle">Protein function: binding</span><span class="tb-toc-count" data-toc-ch="ligand-binding">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#enzyme-mechanisms"><span class="tb-toc-num">6</span><span class="tb-toc-modtitle">How enzymes work</span><span class="tb-toc-count" data-toc-ch="enzyme-mechanisms">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#enzyme-kinetics"><span class="tb-toc-num">7</span><span class="tb-toc-modtitle">Enzyme kinetics and regulation</span><span class="tb-toc-count" data-toc-ch="enzyme-kinetics">0/8</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#carbohydrates"><span class="tb-toc-num">8</span><span class="tb-toc-modtitle">Carbohydrates</span><span class="tb-toc-count" data-toc-ch="carbohydrates">0/5</span></a></div><div class="tb-toc-mod open"><a class="tb-toc-modhead" href="../learn.html#lipids-membranes"><span class="tb-toc-num">9</span><span class="tb-toc-modtitle">Lipids, membranes and transport</span><span class="tb-toc-count" data-toc-ch="lipids-membranes">0/6</span></a><div class="tb-toc-topics"><a class="tb-toc-topic" href="../lessons/fatty-acids.html" data-toc-t="fatty-acids"><span class="tb-toc-tick"></span>Fatty acids and triacylglycerols</a><a class="tb-toc-topic" href="../lessons/membrane-lipids.html" data-toc-t="membrane-lipids"><span class="tb-toc-tick"></span>Phospholipids, sphingolipids and sterols</a><a class="tb-toc-topic" href="../lessons/membrane-structure.html" data-toc-t="membrane-structure"><span class="tb-toc-tick"></span>The bilayer and membrane fluidity</a><a class="tb-toc-topic on" href="../lessons/membrane-proteins.html" data-toc-t="membrane-proteins" aria-current="page"><span class="tb-toc-tick"></span>Membrane proteins and hydropathy plots</a><a class="tb-toc-topic" href="../lessons/membrane-transport.html" data-toc-t="membrane-transport"><span class="tb-toc-tick"></span>Transporters, channels and pumps</a><a class="tb-toc-topic" href="../lessons/transport-energetics.html" data-toc-t="transport-energetics"><span class="tb-toc-tick"></span>The free energy of transport</a></div></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#signal-transduction"><span class="tb-toc-num">10</span><span class="tb-toc-modtitle">Signaling</span><span class="tb-toc-count" data-toc-ch="signal-transduction">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#bioenergetics"><span class="tb-toc-num">11</span><span class="tb-toc-modtitle">Bioenergetics</span><span class="tb-toc-count" data-toc-ch="bioenergetics">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#glucose-metabolism"><span class="tb-toc-num">12</span><span class="tb-toc-modtitle">Glycolysis, gluconeogenesis and the pentose phosphate pathway</span><span class="tb-toc-count" data-toc-ch="glucose-metabolism">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#glycogen"><span class="tb-toc-num">13</span><span class="tb-toc-modtitle">Glycogen</span><span class="tb-toc-count" data-toc-ch="glycogen">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#citric-acid-cycle"><span class="tb-toc-num">14</span><span class="tb-toc-modtitle">Pyruvate dehydrogenase and the citric acid cycle</span><span class="tb-toc-count" data-toc-ch="citric-acid-cycle">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#oxidative-phosphorylation"><span class="tb-toc-num">15</span><span class="tb-toc-modtitle">Oxidative phosphorylation and photosynthesis</span><span class="tb-toc-count" data-toc-ch="oxidative-phosphorylation">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#lipid-metabolism"><span class="tb-toc-num">16</span><span class="tb-toc-modtitle">Lipid metabolism</span><span class="tb-toc-count" data-toc-ch="lipid-metabolism">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#nitrogen-metabolism"><span class="tb-toc-num">17</span><span class="tb-toc-modtitle">Nitrogen metabolism</span><span class="tb-toc-count" data-toc-ch="nitrogen-metabolism">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#metabolic-integration"><span class="tb-toc-num">18</span><span class="tb-toc-modtitle">Putting metabolism together</span><span class="tb-toc-count" data-toc-ch="metabolic-integration">0/4</span></a></div></nav>
+  </aside>
+<div class="tb-main ls-col">
+<div class="bch-ls cx-ls bch-stepped" data-course="biochemistry" data-next-title="Transporters, channels and pumps" data-next-unit="lipids-membranes">
+  <main id="main" class="bch-ls-main bch-lesson ls-main">
+  <header class="bch-ls-hero">
+    <div class="eyebrow">Chapter 9 · Topic 9.4</div>
+    <h1>Membrane proteins and hydropathy plots</h1>
+    <p class="lede">Integral proteins sit in the oily core and need detergent to come out.</p>
+    <p class="bch-tags bch-nav-ref"><span class="bch-tag">Connect structure to function</span><span class="bch-tag">Interpret data</span></p>
+  </header>
+  <aside class="bch-ls-rail bch-nav-ref" aria-label="Lesson parts">
+    <p class="bch-ls-k cx-ls-k">Chapter 9 · Lipids, membranes and transport</p>
+    <p class="bch-ls-links"><a href="../chapters/lipids-membranes.html">&larr; Back to the chapter</a><a href="../notes/membrane-proteins.html">Read the notes</a></p>
+    <div class="bch-ls-prog cx-ls-prog"><div class="bch-ls-track"><div class="bch-ls-fill"></div></div><span class="bch-ls-count">Step 1 / 11</span></div>
+    <button type="button" class="cx-ls-toggle" aria-expanded="false" aria-controls="lesson-steps"><span class="cx-ls-now">Step 1 of 11</span><span class="cx-ls-all">All steps</span></button>
+    <ol class="bch-ls-steps cx-ls-steps" id="lesson-steps"><li><a href="#hook"><span class="n">1</span><span class="t">Why this matters</span></a></li><li><a href="#builds-on"><span class="n">2</span><span class="t">What this builds on</span></a></li><li><a href="#prereq"><span class="n">3</span><span class="t">Quick check</span></a></li><li><a href="#figure"><span class="n">4</span><span class="t">See it</span></a></li><li><a href="#chain"><span class="n">5</span><span class="t">How it works</span></a></li><li><a href="#ideas"><span class="n">6</span><span class="t">Key ideas</span></a></li><li><a href="#misconception"><span class="n">7</span><span class="t">A common mistake</span></a></li><li><a href="#check"><span class="n">8</span><span class="t">Check yourself</span></a></li><li><a href="#summary"><span class="n">9</span><span class="t">Summary</span></a></li><li><a href="#next"><span class="n">10</span><span class="t">What comes next</span></a></li><li><a href="#connections"><span class="n">11</span><span class="t">Connections</span></a></li></ol>
+  </aside>
+  <div class="bch-ls-card">
+  <section class="bch-part bch-step is-on" id="hook" aria-labelledby="h-hook">
+    <p class="bch-step-k">Part 1 · Hook</p>
+    <h2 id="h-hook" tabindex="-1">Why this matters</h2>
+    <div class="bch-step-body bch-hook">About a quarter of your genes code for proteins that live in membranes, and more than half of all medicines act on them. You can often spot such a protein from its sequence alone, with simple averages.</div>
+  </section>
+  <section class="bch-part bch-step" id="builds-on" aria-labelledby="h-builds-on">
+    <p class="bch-step-k">Part 2 · Before you start</p>
+    <h2 id="h-builds-on" tabindex="-1">What this builds on</h2>
+    <div class="bch-step-body"><nav class="bch-nav-ref" aria-label="Earlier topics"><ul class="bch-links"><li><a href="../notes/membrane-structure.html">The bilayer and membrane fluidity</a></li></ul></nav></div>
+  </section>
+  <section class="bch-part bch-step" id="prereq" aria-labelledby="h-prereq">
+    <p class="bch-step-k">Part 3 · Prerequisite check</p>
+    <h2 id="h-prereq" tabindex="-1">Quick check before you start</h2>
+    <div class="bch-step-body"><div class="bch-qs" data-set="prereq"><div class="bch-q" data-qid="membrane-proteins-pre-1"><p class="bch-q-stem"><span class="bch-q-n">1.</span> Which side chains prefer to be away from water?</p><ol class="bch-opts"><li>Leu, Ile, Val and Phe</li><li>Lys, Arg and Asp</li><li>Ser, Asn and Gln</li></ol><details class="bch-q-key"><summary>Show the answer</summary><p>They are nonpolar, so the hydrophobic effect favors hiding them.</p><ul><li><b>Correct:</b> Leu, Ile, Val and Phe: </li><li>Lys, Arg and Asp: </li><li>Ser, Asn and Gln: </li></ul></details></div><div class="bch-q" data-qid="membrane-proteins-pre-2"><p class="bch-q-stem"><span class="bch-q-n">2.</span> How thick is the oily core of a bilayer?</p><ol class="bch-opts"><li>About 3 nm</li><li>About 30 nm</li><li>About 0.3 nm</li></ol><details class="bch-q-key"><summary>Show the answer</summary><p>The whole membrane is about 5 nm with the heads.</p><ul><li><b>Correct:</b> About 3 nm: </li><li>About 30 nm: </li><li>About 0.3 nm: </li></ul></details></div></div></div>
+  </section>
+  <section class="bch-part bch-step" id="figure" aria-labelledby="h-figure">
+    <p class="bch-step-k">Part 4 · See it</p>
+    <h2 id="h-figure" tabindex="-1">See it first</h2>
+    <div class="bch-step-body"><figure class="bch-figure bch-lesson-fig"><div class="bch-figimg" data-fig="membrane-proteins-kinds"><img src="../figures/membrane-proteins-kinds.svg" alt="A membrane in cross section with four proteins. One crosses it with a single alpha helix. One is a beta barrel with an open pore. These two are integral. A peripheral protein with positive charges sits on the cytosolic surface. A fourth protein outside is held by a lipid anchor in the outer leaflet." width="640" height="477" loading="lazy" decoding="async"></div><figcaption>Ask what would set each one free. <span class="bch-credit">LevlPrep original diagram.</span></figcaption></figure></div>
+  </section>
+  <section class="bch-part bch-step" id="chain" aria-labelledby="h-chain">
+    <p class="bch-step-k">Part 5 · Step by step</p>
+    <h2 id="h-chain" tabindex="-1">How it works, step by step</h2>
+    <div class="bch-step-body"><ol class="bch-chain"><li><span class="bch-cause">The core of a membrane is oily</span><span class="bch-arrow" aria-hidden="true">→</span><span class="bch-effect">side chains facing the lipids must be <a class="gl" href="../notes/water-hydrophobic-effect.html" data-c="hydrophobic">nonpolar</a></span></li><li><span class="bch-cause">The backbone still has polar N–H and C=O groups</span><span class="bch-arrow" aria-hidden="true">→</span><span class="bch-effect">it folds into a <a class="gl" href="../notes/secondary-structure.html" data-c="alpha-helix">helix</a> or a closed barrel, which pairs them all</span></li><li><span class="bch-cause">About 20 <a class="gl" href="../notes/peptide-bond.html" data-c="residue">residues</a> are needed to cross as a helix</span><span class="bch-arrow" aria-hidden="true">→</span><span class="bch-effect">a <span class="gl" tabindex="0" data-c="hydropathy-plot">hydropathy plot</span> shows a peak that wide</span></li><li><span class="bch-cause">Each crossing changes sides</span><span class="bch-arrow" aria-hidden="true">→</span><span class="bch-effect">counting helices tells you where the ends are</span></li></ol></div>
+  </section>
+  <section class="bch-part bch-step" id="ideas" aria-labelledby="h-ideas">
+    <p class="bch-step-k">Part 6 · Key ideas</p>
+    <h2 id="h-ideas" tabindex="-1">Key ideas</h2>
+    <div class="bch-step-body"><ul class="bch-ideas"><li><b>Integral:</b> in the core, needs detergent. <b>Peripheral:</b> on the surface, salt or <a class="gl" href="../notes/acids-ph-pka.html" data-c="ph">pH</a> frees it.</li><li><b>Helix length:</b> 3.0 nm ÷ 0.15 nm per residue = 20 residues.</li><li><b>Hydropathy plot:</b> slide a window of 19 and look for averages above about 1.6.</li><li>Odd number of crossings: ends on opposite sides. Even number: same side.</li><li><b><span class="gl" tabindex="0" data-c="positive-inside-rule">Positive-inside rule</span>:</b> cytosolic loops have more Lys and Arg.</li></ul></div>
+  </section>
+  <section class="bch-part bch-step" id="misconception" aria-labelledby="h-misconception">
+    <p class="bch-step-k">Part 7 · Misconception</p>
+    <h2 id="h-misconception" tabindex="-1">A common mistake</h2>
+    <div class="bch-step-body bch-misconception"><p class="bch-wrong"><b>The wrong idea:</b> A protein in a membrane is oily all over.</p><p class="bch-right"><b>What actually happens:</b> Only the belt that touches the lipid tails is oily. The parts in water are as polar as in any other protein, and a pore can be lined with polar groups.</p></div>
+  </section>
+  <section class="bch-part bch-step" id="check" aria-labelledby="h-check">
+    <p class="bch-step-k">Part 8 · Check yourself</p>
+    <h2 id="h-check" tabindex="-1">Check yourself</h2>
+    <div class="bch-step-body"><p class="bch-hint">Anything you miss goes into your review queue.</p><div class="bch-qs" data-set="check"><div class="bch-set"><section class="bch-stim" data-stim="membrane-proteins-s1" aria-labelledby="stim-membrane-proteins-s1"><p class="bch-stim-k">Data</p><h3 id="stim-membrane-proteins-s1">Getting proteins off a membrane</h3><div class="bch-stim-text">A lab washes pieces of cell membrane in different ways and spins them down. Lipids and whatever is still attached go into the pellet. The table shows where each protein is found.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Where three proteins are found after each wash (invented data for practice)"><table class="bch-data"><caption>Where three proteins are found after each wash (invented data for practice)</caption><thead><tr><th scope="col">Protein</th><th scope="col">High salt</th><th scope="col">Enzyme that cuts lipid anchors</th><th scope="col">Detergent</th></tr></thead><tbody><tr><th scope="row">K</th><td>Dissolved</td><td>Pellet</td><td>Dissolved</td></tr><tr><th scope="row">L</th><td>Pellet</td><td>Pellet</td><td>Dissolved</td></tr><tr><th scope="row">M</th><td>Pellet</td><td>Dissolved</td><td>Dissolved</td></tr></tbody></table></div><p class="bch-small bch-stim-src">Data made up for practice.</p></section><div class="bch-q" data-qid="bch-membrane-proteins-1"><p class="bch-q-stem"><span class="bch-q-n">1.</span> Which protein is a peripheral membrane protein?</p><ol class="bch-opts"><li>Protein K</li><li>Protein L</li><li>Protein M</li><li>Not one of the three</li></ol><details class="bch-q-key"><summary>Show the answer</summary><p>Salt weakens ionic interactions and leaves the oily core alone.</p><ul><li><b>Correct:</b> Protein K: Right: salt alone sets it free, so charges held it on.</li><li>Protein L: It stays until detergent breaks up the membrane.</li><li>Protein M: Salt does not free it. Cutting its lipid anchor does.</li><li>Not one of the three: One of them comes off with salt, as peripheral proteins do.</li></ul></details></div><div class="bch-q" data-qid="bch-membrane-proteins-2"><p class="bch-q-stem"><span class="bch-q-n">2.</span> How does detergent dissolve protein L?</p><ol class="bch-opts"><li>It cuts the chain where it enters the membrane</li><li>It adds charges that turn the protein into a salt</li><li>It covers the oily parts of the protein</li><li>It cools the lipids until they become a solid</li></ol><details class="bch-q-key"><summary>Show the answer</summary><p>Detergents are amphipathic. Their tails cover the oily belt, and their heads face the water.</p><ul><li>It cuts the chain where it enters the membrane: Detergents cut no covalent bonds.</li><li>It adds charges that turn the protein into a salt: Its job here is done by its oily tails.</li><li><b>Correct:</b> It covers the oily parts of the protein: Right: the detergent tails take over from the lipid tails.</li><li>It cools the lipids until they become a solid: Detergent breaks the membrane up. It does not freeze it.</li></ul></details></div></div><div class="bch-set"><section class="bch-stim" data-stim="membrane-proteins-s2" aria-labelledby="stim-membrane-proteins-s2"><p class="bch-stim-k">Figure</p><h3 id="stim-membrane-proteins-s2">Reading a hydropathy plot</h3><div class="bch-stim-text">The figure shows the hydropathy plot of an invented protein with a window of 19 residues. The dashed line at 1.6 is a common cutoff for a helix that crosses a membrane. Experiments show that the N-terminus is in the cytosol.</div><figure class="bch-figure"><div class="bch-figimg" data-fig="membrane-proteins-five"><img src="../figures/membrane-proteins-five.svg" alt="A graph of average hydropathy against residue number for an invented protein of 296 residues, with a window of 19. Five separate peaks rise above the dashed cutoff at 1.6. A low hump near residue 170, between the third and fourth peaks, stays below the cutoff." width="640" height="464" loading="lazy" decoding="async"></div><figcaption><span class="bch-credit">LevlPrep original diagram.</span></figcaption></figure><p class="bch-small bch-stim-src">Data made up for practice.</p></section><div class="bch-q" data-qid="bch-membrane-proteins-5"><p class="bch-q-stem"><span class="bch-q-n">3.</span> How many membrane-spanning helices does the plot predict?</p><p class="bch-small">Type a number.</p><details class="bch-q-key"><summary>Show the answer</summary><p>Five peaks rise above the dashed line. The low hump near residue 170 stays below it.</p><ul><li>Answer: 5</li></ul></details></div><div class="bch-q" data-qid="bch-membrane-proteins-6"><p class="bch-q-stem"><span class="bch-q-n">4.</span> Where is the C-terminus?</p><ol class="bch-opts"><li>In the cytosol, on the same side as the N-terminus</li><li>In the oily core, between the two leaflets</li><li>On either side, changing from one copy to the next</li><li>Outside, across from the N-terminus</li></ol><details class="bch-q-key"><summary>Show the answer</summary><p>Each helix takes the chain to the other side. Odd: the ends are on opposite sides. Even: the same side.</p><ul><li>In the cytosol, on the same side as the N-terminus: That would need an even number of crossings.</li><li>In the oily core, between the two leaflets: The last 30 or so residues are polar, so they sit in water.</li><li>On either side, changing from one copy to the next: A given protein nearly always has one arrangement.</li><li><b>Correct:</b> Outside, across from the N-terminus: Right: five crossings is an odd number.</li></ul></details></div><div class="bch-q" data-qid="bch-membrane-proteins-7"><p class="bch-q-stem"><span class="bch-q-n">5.</span> Which loop should have the most Lys and Arg if the protein follows the positive-inside rule?</p><ol class="bch-opts"><li>The loop between helix 1 and helix 2</li><li>The loop between helix 2 and helix 3</li><li>The loop between helix 3 and helix 4</li><li>The tail that follows helix 5</li></ol><details class="bch-q-key"><summary>Show the answer</summary><p>Start inside and count: out after 1, in after 2, out after 3, in after 4, out after 5.</p><ul><li>The loop between helix 1 and helix 2: The N-terminus is inside, so this loop is outside.</li><li><b>Correct:</b> The loop between helix 2 and helix 3: Right: after two crossings the chain is back in the cytosol.</li><li>The loop between helix 3 and helix 4: After three crossings the chain is outside.</li><li>The tail that follows helix 5: After five crossings the chain is outside.</li></ul></details></div></div><div class="bch-set"><section class="bch-stim" data-stim="membrane-proteins-s3" aria-labelledby="stim-membrane-proteins-s3"><p class="bch-stim-k">Data</p><h3 id="stim-membrane-proteins-s3">Which part is outside?</h3><div class="bch-stim-text">A protein crosses the cell membrane once and has a mass of 60 kDa. Its C-terminus carries a tag that an antibody finds on a blot. The lab makes sealed vesicles that keep the outside of the cell facing out. It adds a protease that cannot cross the membrane, then stops it and runs a blot.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Tagged pieces after protease (invented data for practice)"><table class="bch-data"><caption>Tagged pieces after protease (invented data for practice)</caption><thead><tr><th scope="col">Treatment of the vesicles</th><th scope="col">Tagged piece on the blot</th></tr></thead><tbody><tr><th scope="row">None</th><td>60 kDa</td></tr><tr><th scope="row">Protease</th><td>24 kDa</td></tr><tr><th scope="row">Protease and detergent</th><td>none</td></tr><tr><th scope="row">Detergent alone</th><td>60 kDa</td></tr></tbody></table></div><p class="bch-small bch-stim-src">Data made up for practice.</p></section><div class="bch-q" data-qid="bch-membrane-proteins-9"><p class="bch-q-stem"><span class="bch-q-n">6.</span> Which end of the protein is outside the cell?</p><ol class="bch-opts"><li>The N-terminus</li><li>The C-terminus</li><li>Both ends</li><li>Neither end</li></ol><details class="bch-q-key"><summary>Show the answer</summary><p>What survives is what the protease could not reach.</p><ul><li><b>Correct:</b> The N-terminus: Right: the tag on the C-terminus is protected inside the vesicle.</li><li>The C-terminus: Then the protease would destroy the tag.</li><li>Both ends: A single crossing puts the ends on opposite sides.</li><li>Neither end: A single crossing puts one end on each side.</li></ul></details></div></div><div class="bch-q" data-qid="bch-membrane-proteins-12"><p class="bch-q-stem"><span class="bch-q-n">7.</span> The oily core of a membrane is 3.0 nm thick. An α helix rises 0.15 nm for each residue. How many residues does a helix need to cross it straight?</p><p class="bch-small">Type a number.</p><details class="bch-q-key"><summary>Show the answer</summary><p><math class="bch-m"><semantics><mrow><mfrac><mn>3.0</mn><mn>0.15</mn></mfrac><mo>=</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">\frac{3.0}{0.15} = 20</annotation></semantics></math> residues.</p><ul><li>Answer: 20</li></ul></details></div><div class="bch-q" data-qid="bch-membrane-proteins-16"><p class="bch-q-stem"><span class="bch-q-n">8.</span> A bacterial pore protein lies fully in the membrane, yet its hydropathy plot shows no high peaks. Why?</p><ol class="bch-opts"><li>It is likely a peripheral protein after all</li><li>It is a β barrel, with every second residue nonpolar</li><li>Its helices are too short to show with a window of 19</li><li>Its residues have no hydropathy values</li></ol><details class="bch-q-key"><summary>Show the answer</summary><p>A strand crosses the core with about 10 residues, and only half of them need to be nonpolar.</p><ul><li>It is likely a peripheral protein after all: The stem says that it lies in the membrane.</li><li><b>Correct:</b> It is a β barrel, with every second residue nonpolar: Right: one side faces lipid and the other faces the watery pore, so the average stays low.</li><li>Its helices are too short to show with a window of 19: Pore proteins of this kind have strands, not helices.</li><li>Its residues have no hydropathy values: Every amino acid has one.</li></ul></details></div></div></div>
+  </section>
+  <section class="bch-part bch-step" id="summary" aria-labelledby="h-summary">
+    <p class="bch-step-k">Part 9 · Summary</p>
+    <h2 id="h-summary" tabindex="-1">Summary</h2>
+    <div class="bch-step-body">Integral proteins sit in the oily core and need detergent to come out. Peripheral ones sit on the surface. A chain crosses as an α helix of about 20 nonpolar residues, or as part of a <span class="gl" tabindex="0" data-c="beta-barrel">β barrel</span>. A hydropathy plot finds the helices, and counting crossings gives the arrangement.</div>
+  </section>
+  <section class="bch-part bch-step" id="next" aria-labelledby="h-next">
+    <p class="bch-step-k">Part 10 · Up next</p>
+    <h2 id="h-next" tabindex="-1">What comes next</h2>
+    <div class="bch-step-body"><nav class="bch-nav-ref" aria-label="Next topic"><p><a class="btn-press sm" href="membrane-transport.html">Transporters, channels and pumps &rarr;</a></p></nav></div>
+  </section>
+  <section class="bch-part bch-step" id="connections" aria-labelledby="h-connections">
+    <p class="bch-step-k">Part 11 · Connections</p>
+    <h2 id="h-connections" tabindex="-1">Connections</h2>
+    <div class="bch-step-body"><ul class="bch-links bch-nav-ref"><li><a href="../notes/membrane-structure.html">Back: The bilayer and membrane fluidity (9.3)</a></li><li><a href="membrane-transport.html">Next: Transporters, channels and pumps (9.5)</a></li></ul></div>
+  </section>
+    <div class="bch-ls-actions bch-nav-ref"><button type="button" class="bch-ls-back">&larr; Previous</button><button type="button" class="bch-ls-go">Continue &rarr;</button><a class="bch-ls-go" hidden href="membrane-transport.html">Next lesson &rarr;</a></div>
+  </div>
+  <div class="cx-ls-end">
+    <!-- share row and question set link removed from lesson steps (owner 2026-11-24; design pass 2026-12-12) -->
+  </div>
+  </main>
+</div>
+</div>
+</div>
+<script>(function(){var s=document.querySelector('.bch-ls'),p=s&&s.querySelectorAll('.bch-step');if(!p||p.length<2)return;var i=0;try{var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h)),q=e&&e.closest('.bch-step');if(q)i=[].indexOf.call(p,q);else i=Math.max(0,Math.min((JSON.parse(localStorage.getItem('biochemistry_step_'+document.body.getAttribute('data-topic')))||{}).step|0,p.length-1));}catch(x){}for(var k=0;k<p.length;k++)p[k].classList.toggle('is-on',k===i);})();</script>
+<footer class="bch-foot xshell">
+  <p class="bch-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bch-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biochemistry" data-report-question="lesson:membrane-proteins">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script type="application/json" id="bch-page-data">{"topic":"membrane-proteins","unit":"lipids-membranes","free":false,"prereq":[{"id":"membrane-proteins-pre-1","type":"single","unit":"lipids-membranes","topic":"membrane-proteins","q":"Which side chains prefer to be away from water?","options":["Leu, Ile, Val and Phe","Lys, Arg and Asp","Ser, Asn and Gln"],"correct":0,"why":{"correct":"They are nonpolar, so the hydrophobic effect favors hiding them.","options":["","",""]},"reviewHref":"../notes/amino-acid-side-chains.html","reviewTitle":"The twenty side chains"},{"id":"membrane-proteins-pre-2","type":"single","unit":"lipids-membranes","topic":"membrane-proteins","q":"How thick is the oily core of a bilayer?","options":["About 3 nm","About 30 nm","About 0.3 nm"],"correct":0,"why":{"correct":"The whole membrane is about 5 nm with the heads.","options":["","",""]},"reviewHref":"../notes/membrane-structure.html","reviewTitle":"The bilayer and membrane fluidity"}],"check":[{"id":"bch-membrane-proteins-1","type":"single","unit":"lipids-membranes","topic":"membrane-proteins","practice":"5","level":"apply","diff":1,"stimulus":"membrane-proteins-s1","q":"Which protein is a peripheral membrane protein?","options":["Protein K","Protein L","Protein M","Not one of the three"],"correct":0,"why":{"correct":"Salt weakens ionic interactions and leaves the oily core alone.","options":["Right: salt alone sets it free, so charges held it on.","It stays until detergent breaks up the membrane.","Salt does not free it. Cutting its lipid anchor does.","One of them comes off with salt, as peripheral proteins do."]}},{"id":"bch-membrane-proteins-2","type":"single","unit":"lipids-membranes","topic":"membrane-proteins","practice":"5","level":"apply","diff":2,"stimulus":"membrane-proteins-s1","q":"How does detergent dissolve protein L?","options":["It cuts the chain where it enters the membrane","It adds charges that turn the protein into a salt","It covers the oily parts of the protein","It cools the lipids until they become a solid"],"correct":2,"why":{"correct":"Detergents are amphipathic. Their tails cover the oily belt, and their heads face the water.","options":["Detergents cut no covalent bonds.","Its job here is done by its oily tails.","Right: the detergent tails take over from the lipid tails.","Detergent breaks the membrane up. It does not freeze it."]}},{"id":"bch-membrane-proteins-5","type":"numeric","unit":"lipids-membranes","topic":"membrane-proteins","practice":"5","level":"apply","diff":1,"stimulus":"membrane-proteins-s2","q":"How many membrane-spanning helices does the plot predict?","numeric":{"from":{"fn":"add","args":[2,3]},"prob":false,"tol":0,"mistakes":[{"value":6,"why":"The hump near residue 170 does not reach the cutoff."},{"value":1,"why":"Each separate peak is one helix."}],"answer":5},"why":{"correct":"Five peaks rise above the dashed line. The low hump near residue 170 stays below it."}},{"id":"bch-membrane-proteins-6","type":"single","unit":"lipids-membranes","topic":"membrane-proteins","practice":"6","level":"apply","diff":2,"stimulus":"membrane-proteins-s2","q":"Where is the C-terminus?","options":["In the cytosol, on the same side as the N-terminus","In the oily core, between the two leaflets","On either side, changing from one copy to the next","Outside, across from the N-terminus"],"correct":3,"why":{"correct":"Each helix takes the chain to the other side. Odd: the ends are on opposite sides. Even: the same side.","options":["That would need an even number of crossings.","The last 30 or so residues are polar, so they sit in water.","A given protein nearly always has one arrangement.","Right: five crossings is an odd number."]}},{"id":"bch-membrane-proteins-7","type":"single","unit":"lipids-membranes","topic":"membrane-proteins","practice":"6","level":"analyze","diff":3,"stimulus":"membrane-proteins-s2","q":"Which loop should have the most Lys and Arg if the protein follows the positive-inside rule?","options":["The loop between helix 1 and helix 2","The loop between helix 2 and helix 3","The loop between helix 3 and helix 4","The tail that follows helix 5"],"correct":1,"why":{"correct":"Start inside and count: out after 1, in after 2, out after 3, in after 4, out after 5.","options":["The N-terminus is inside, so this loop is outside.","Right: after two crossings the chain is back in the cytosol.","After three crossings the chain is outside.","After five crossings the chain is outside."]}},{"id":"bch-membrane-proteins-9","type":"single","unit":"lipids-membranes","topic":"membrane-proteins","practice":"5","level":"apply","diff":2,"stimulus":"membrane-proteins-s3","q":"Which end of the protein is outside the cell?","options":["The N-terminus","The C-terminus","Both ends","Neither end"],"correct":0,"why":{"correct":"What survives is what the protease could not reach.","options":["Right: the tag on the C-terminus is protected inside the vesicle.","Then the protease would destroy the tag.","A single crossing puts the ends on opposite sides.","A single crossing puts one end on each side."]}},{"id":"bch-membrane-proteins-12","type":"numeric","unit":"lipids-membranes","topic":"membrane-proteins","practice":"4","level":"apply","diff":1,"q":"The oily core of a membrane is 3.0 nm thick. An α helix rises 0.15 nm for each residue. How many residues does a helix need to cross it straight?","numeric":{"from":{"fn":"div","args":[3,0.15]},"prob":false,"tol":0.5,"mistakes":[{"from":{"fn":"div","args":[3,0.54]},"why":"0.54 nm is the rise of a whole turn. Use the rise for one residue.","value":5.55555555556}],"answer":20},"why":{"correct":"\u003cmath class=\"bch-m\">\u003csemantics>\u003cmrow>\u003cmfrac>\u003cmn>3.0\u003c/mn>\u003cmn>0.15\u003c/mn>\u003c/mfrac>\u003cmo>=\u003c/mo>\u003cmn>20\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\frac{3.0}{0.15} = 20\u003c/annotation>\u003c/semantics>\u003c/math> residues."}},{"id":"bch-membrane-proteins-16","type":"single","unit":"lipids-membranes","topic":"membrane-proteins","practice":"2","level":"analyze","diff":2,"q":"A bacterial pore protein lies fully in the membrane, yet its hydropathy plot shows no high peaks. Why?","options":["It is likely a peripheral protein after all","It is a β barrel, with every second residue nonpolar","Its helices are too short to show with a window of 19","Its residues have no hydropathy values"],"correct":1,"why":{"correct":"A strand crosses the core with about 10 residues, and only half of them need to be nonpolar.","options":["The stem says that it lies in the membrane.","Right: one side faces lipid and the other faces the watery pore, so the average stays low.","Pore proteins of this kind have strands, not helices.","Every amino acid has one."]}}],"stimuli":{"membrane-proteins-s1":{"kind":"quantitative","title":"Getting proteins off a membrane","html":"\u003cdiv class=\"bch-stim-text\">A lab washes pieces of cell membrane in different ways and spins them down. Lipids and whatever is still attached go into the pellet. The table shows where each protein is found.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Where three proteins are found after each wash (invented data for practice)\">\u003ctable class=\"bch-data\">\u003ccaption>Where three proteins are found after each wash (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Protein\u003c/th>\u003cth scope=\"col\">High salt\u003c/th>\u003cth scope=\"col\">Enzyme that cuts lipid anchors\u003c/th>\u003cth scope=\"col\">Detergent\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">K\u003c/th>\u003ctd>Dissolved\u003c/td>\u003ctd>Pellet\u003c/td>\u003ctd>Dissolved\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">L\u003c/th>\u003ctd>Pellet\u003c/td>\u003ctd>Pellet\u003c/td>\u003ctd>Dissolved\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">M\u003c/th>\u003ctd>Pellet\u003c/td>\u003ctd>Dissolved\u003c/td>\u003ctd>Dissolved\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"bch-small bch-stim-src\">Data made up for practice.\u003c/p>"},"membrane-proteins-s2":{"kind":"visual","title":"Reading a hydropathy plot","html":"\u003cdiv class=\"bch-stim-text\">The figure shows the hydropathy plot of an invented protein with a window of 19 residues. The dashed line at 1.6 is a common cutoff for a helix that crosses a membrane. Experiments show that the N-terminus is in the cytosol.\u003c/div>\u003cfigure class=\"bch-figure\">\u003cdiv class=\"bch-figimg\" data-fig=\"membrane-proteins-five\">\u003cimg src=\"figures/membrane-proteins-five.svg\" alt=\"A graph of average hydropathy against residue number for an invented protein of 296 residues, with a window of 19. Five separate peaks rise above the dashed cutoff at 1.6. A low hump near residue 170, between the third and fourth peaks, stays below the cutoff.\" width=\"640\" height=\"464\" loading=\"lazy\" decoding=\"async\">\u003c/div>\u003cfigcaption>\u003cspan class=\"bch-credit\">LevlPrep original diagram.\u003c/span>\u003c/figcaption>\u003c/figure>\u003cp class=\"bch-small bch-stim-src\">Data made up for practice.\u003c/p>"},"membrane-proteins-s3":{"kind":"quantitative","title":"Which part is outside?","html":"\u003cdiv class=\"bch-stim-text\">A protein crosses the cell membrane once and has a mass of 60 kDa. Its C-terminus carries a tag that an antibody finds on a blot. The lab makes sealed vesicles that keep the outside of the cell facing out. It adds a protease that cannot cross the membrane, then stops it and runs a blot.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Tagged pieces after protease (invented data for practice)\">\u003ctable class=\"bch-data\">\u003ccaption>Tagged pieces after protease (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Treatment of the vesicles\u003c/th>\u003cth scope=\"col\">Tagged piece on the blot\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">None\u003c/th>\u003ctd>60 kDa\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Protease\u003c/th>\u003ctd>24 kDa\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Protease and detergent\u003c/th>\u003ctd>none\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Detergent alone\u003c/th>\u003ctd>60 kDa\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"bch-small bch-stim-src\">Data made up for practice.\u003c/p>"}}}</script>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/lesson.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script src="../../assets/premium.js" defer></script>
+<script>window.BchSection = 'learn'; window.BchBase = '../';</script>
+<script src="../assets/bch-curriculum.js" defer></script>
+<script src="../assets/bch-core.js" defer></script>
+<script src="../assets/bch-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bch-expr.js" defer></script>
+<script src="../assets/bch-math.js" defer></script>
+<script src="../assets/bch-calc.js" defer></script>
+<script src="../assets/bch-grade.js" defer></script>
+<script src="../assets/bch-questions.js" defer></script>
+<script src="../assets/bch-lesson.js" defer></script>
+<script src="../assets/bch-toc.js" defer></script>
+</body>
+</html>

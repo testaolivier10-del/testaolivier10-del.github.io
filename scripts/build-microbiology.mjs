@@ -539,7 +539,7 @@ ${tail({ depth, section: 'learn', extra: ['mbi-toc.js', 'mbi-book.js'], premium:
   function homePage() {
     const depth = '';
     const title = `${LABEL} Course, Free to Start | LevlPrep`;
-    const desc = 'College microbiology from the first cross to mapping and gene regulation: free notes, step by step lessons, and practice problems that check your reasoning.';
+    const desc = 'College microbiology from cells and viruses to immunity and infections: free notes, step by step lessons, and practice problems that check your reasoning.';
     const url = `${SITE}${BASE}`;
     const jsonld = { '@context': 'https://schema.org', '@graph': [
       { '@type': 'Course', '@id': COURSE_ID, name: COURSE_NAME, url, description: desc, inLanguage: 'en', ...(offers ? { offers } : {}),

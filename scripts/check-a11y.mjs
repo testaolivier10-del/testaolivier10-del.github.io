@@ -196,6 +196,25 @@ const PAGES = [
   ['/genetics/tools/cross-builder.html', 'the Genetics Cross Builder'],
   ['/genetics/lessons/one-gene-crosses.html', 'a Genetics lesson'],
   ['/genetics/notes/one-gene-crosses.html', 'a Genetics notes page'],
+  // Biochemistry, Microbiology, Cell and Molecular Biology (live since 2026-12-27, docs/college-bio-courses.md).
+  ['/biochemistry/', 'Biochemistry: course home'],
+  ['/biochemistry/practice.html', 'Biochemistry: practice builder'],
+  ['/biochemistry/exams.html', 'Biochemistry: tests app'],
+  ['/biochemistry/tools/enzyme-kinetics-lab.html', 'Biochemistry: first tool'],
+  ['/biochemistry/lessons/buffers.html', 'Biochemistry: lesson'],
+  ['/biochemistry/notes/buffers.html', 'Biochemistry: notes page'],
+  ['/microbiology/', 'Microbiology: course home'],
+  ['/microbiology/practice.html', 'Microbiology: practice builder'],
+  ['/microbiology/exams.html', 'Microbiology: tests app'],
+  ['/microbiology/tools/growth-curve-lab.html', 'Microbiology: first tool'],
+  ['/microbiology/lessons/generation-time.html', 'Microbiology: lesson'],
+  ['/microbiology/notes/generation-time.html', 'Microbiology: notes page'],
+  ['/cellbiology/', 'Cell and Molecular Biology: course home'],
+  ['/cellbiology/practice.html', 'Cell and Molecular Biology: practice builder'],
+  ['/cellbiology/exams.html', 'Cell and Molecular Biology: tests app'],
+  ['/cellbiology/tools/membrane-potential-lab.html', 'Cell and Molecular Biology: first tool'],
+  ['/cellbiology/lessons/cell-size.html', 'Cell and Molecular Biology: lesson'],
+  ['/cellbiology/notes/cell-size.html', 'Cell and Molecular Biology: notes page'],
 ];
 
 /* The first published AP® Biology topic's lesson and notes page, the first

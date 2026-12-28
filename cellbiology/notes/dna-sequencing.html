@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sequencing — Cell and Molecular Biology Notes | LevlPrep</title>
+<meta name="description" content="A doctor suspects that a change in one gene explains a child's illness. A biologist wants the whole genome of a new lizard. Both need the order of the bases.">
+<link rel="canonical" href="https://levlprep.com/cellbiology/notes/dna-sequencing.html">
+<meta property="og:title" content="Sequencing — Cell and Molecular Biology Notes | LevlPrep">
+<meta property="og:description" content="A doctor suspects that a change in one gene explains a child's illness. A biologist wants the whole genome of a new lizard. Both need the order of the bases.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/cellbiology/notes/dna-sequencing.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/cellbiology/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/cel.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/cellbiology/notes/dna-sequencing.html#reading",
+      "name": "Sequencing",
+      "url": "https://levlprep.com/cellbiology/notes/dna-sequencing.html",
+      "description": "A doctor suspects that a change in one gene explains a child's illness. A biologist wants the whole genome of a new lizard. Both need the order of the bases.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "sequencing explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/cellbiology/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cell and Molecular Biology",
+          "item": "https://levlprep.com/cellbiology/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Molecular biology techniques",
+          "item": "https://levlprep.com/cellbiology/chapters/molecular-techniques.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Sequencing: notes",
+          "item": "https://levlprep.com/cellbiology/notes/dna-sequencing.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="cel" data-topic="dna-sequencing" data-unit="molecular-techniques">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="cellbiology">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="cel-crumb cel-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Cell and Molecular Biology</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/molecular-techniques.html">Molecular biology techniques</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Sequencing: notes</span></nav>
+<p class="issue">Chapter 8 <i></i> Topic 8.4</p>
+<h1 class="deck bk-title" id="r3Title">Sequencing</h1>
+<p class="hand cel-nav-ref">every experiment tells a story</p>
+<div class="hero-ctas"><a class="btn-chan" href="../lessons/dna-sequencing.html">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/cellbiology/notes/dna-sequencing.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta cel-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="dna-sequencing">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/cellbiology.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="cellbiology">
+  <button type="button" class="tb-toc-btn" aria-controls="cel-rail" aria-expanded="false">&#9776; Chapter 8 contents</button>
+  <aside class="tb-rail cel-nav-ref bk-rail" id="cel-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/controlling-genes.html"><span class="bk-toc-n">7</span>Controlling gene expression</a>
+    <a class="bk-toc-chap" href="../chapters/molecular-techniques.html"><span class="bk-toc-chap-n">8</span><span><b>Molecular biology techniques</b><small>7 topics</small></span></a>
+    <div class="cel-toc-prog" data-toc-prog="molecular-techniques"><div class="tb-progress-row"><span><b>0</b> of 7 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="restriction-cloning"><a href="restriction-cloning.html"><span class="bk-toc-n">8.1</span>Restriction enzymes and cloning</a></li><li data-toc-t="pcr-qpcr"><a href="pcr-qpcr.html"><span class="bk-toc-n">8.2</span>PCR and qPCR</a></li><li data-toc-t="gels-blots"><a href="gels-blots.html"><span class="bk-toc-n">8.3</span>Gels and blots</a></li><li class="current" data-toc-t="dna-sequencing"><a href="#main" aria-current="page"><span class="bk-toc-n">8.4</span>Sequencing</a><div class="bk-toc-onpage"><p>On this page</p><a href="#stop-the-copy-read-the-end">Stop the copy, read the end</a><a href="#millions-at-once">Millions at once</a><a href="#why-read-a-place-30-times">Why read a place 30 times?</a><a href="#putting-the-pieces-together">Putting the pieces together</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="expression-profiling"><a href="expression-profiling.html"><span class="bk-toc-n">8.5</span>RNA-seq and single-cell methods</a></li><li data-toc-t="protein-interactions"><a href="protein-interactions.html"><span class="bk-toc-n">8.6</span>Co-IP, two-hybrid and ChIP</a></li><li data-toc-t="crispr-knockouts"><a href="crispr-knockouts.html"><span class="bk-toc-n">8.7</span>Knockouts, knockdowns and CRISPR</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/membranes.html"><span class="bk-toc-n">9</span>Membranes and transport</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="cel-prose bk-prose">
+<p>A doctor suspects that a change in one gene explains a child's illness. A biologist wants the whole genome of a new lizard. Both need the order of the bases. The first can be done one stretch at a time. The second needs hundreds of millions of reads.</p>
+
+<h2 id="stop-the-copy-read-the-end">Stop the copy, read the end</h2>
+<p>In <b><span class="gl" tabindex="0" data-c="sanger-sequencing">Sanger sequencing</span></b> you copy a DNA strand from a primer, with a trick. Along with the normal nucleotides, you add a few <b><span class="gl" tabindex="0" data-c="dideoxynucleotide">dideoxynucleotides</span></b>. They pair normally but lack the 3′ OH, so nothing can be added after them. Each of the four carries its own color.</p>
+<p>Most of the time the polymerase takes a normal <a class="gl" href="../notes/nucleic-acid-structure.html" data-c="nucleotide">nucleotide</a> and goes on. Now and then it takes a stopper. With billions of copies in the tube, some end at each position. Sort them by length, and read the color at the end of each one.</p>
+<figure id="fig-sanger"  class="cel-figure"><div class="cel-figimg" data-fig="dna-sequencing-sanger"><img src="../figures/dna-sequencing-sanger.svg" alt="Seven copies of a DNA strand, all starting with the same primer, each one base longer than the one below it. Each ends with a colored base. From the shortest to the longest, the end bases are G, A, T, T, C, A, C. A trace below shows a colored peak for each base in the same order, from 5 prime to 3 prime." width="640" height="563" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Shortest copy first: G, A, T, T, C, A, C. That is the new strand from 5′ to 3′. <span class="cel-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>The method reads up to about 800 to 1,000 bases from one primer. It is still the usual way to check a cloned gene or confirm a change in a patient.</p>
+<div class="worked">
+<p><b>Worked problem: from the trace to the template.</b> The colors, from the shortest copy to the longest, are C, C, A, G, T. What is the template, written from its 5′ end?</p>
+<p><b>1. New strand.</b> 5′ CCAGT 3′.</p>
+<p><b>2. Complement.</b> 3′ GGTCA 5′. The two strands run in opposite directions.</p>
+<p><b>3. Turn it around.</b> 5′ ACTGG 3′.</p>
+</div>
+
+<h2 id="millions-at-once">Millions at once</h2>
+<p>In <b><span class="gl" tabindex="0" data-c="short-read-sequencing">short-read sequencing</span></b> the DNA is broken into small pieces, and millions of them are attached to a glass surface. Each piece is copied one base at a time, and a camera records the color added at each spot. The result is a huge number of <b><span class="gl" tabindex="0" data-c="sequencing-read">sequencing reads</span></b>, usually 100 to 300 bases long.</p>
+<p>The pieces come from random places, so some positions are read often and others less often. The average is the <b><span class="gl" tabindex="0" data-c="read-depth">read depth</span></b>:</p>
+<p><math class="cel-m" display="block"><semantics><mrow><mi>d</mi><mi>e</mi><mi>p</mi><mi>t</mi><mi>h</mi><mo>=</mo><mfrac><mrow><mi>r</mi><mi>e</mi><mi>a</mi><mi>d</mi><mi>s</mi><mo>×</mo><mi>l</mi><mi>e</mi><mi>n</mi><mi>g</mi><mi>t</mi><mi>h</mi></mrow><mrow><mi>g</mi><mi>e</mi><mi>n</mi><mi>o</mi><mi>m</mi><mi>e</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">depth = \frac{reads \times length}{genome}</annotation></semantics></math></p>
+<div class="worked">
+<p><b>Worked problem: how many reads do you need?</b> You want an average depth of 40× for a yeast genome of 1.2 × 10<sup>7</sup> bp, with reads of 150 bases. How many reads is that?</p>
+<p><b>1. Bases needed.</b> <math class="cel-m"><semantics><mrow><mn>40</mn><mo>×</mo><mn>1.2</mn><mo>×</mo><msup><mn>10</mn><mn>7</mn></msup><mo>=</mo><mn>4.8</mn><mo>×</mo><msup><mn>10</mn><mn>8</mn></msup></mrow><annotation encoding="application/x-tex">40 \times 1.2 \times 10^7 = 4.8 \times 10^8</annotation></semantics></math>.</p>
+<p><b>2. Divide by the length of a read.</b> <math class="cel-m"><semantics><mrow><mfrac><mrow><mn>4.8</mn><mo>×</mo><msup><mn>10</mn><mn>8</mn></msup></mrow><mn>150</mn></mfrac><mo>=</mo><mn>3.2</mn><mo>×</mo><msup><mn>10</mn><mn>6</mn></msup></mrow><annotation encoding="application/x-tex">\frac{4.8 \times 10^8}{150} = 3.2 \times 10^6</annotation></semantics></math> reads.</p>
+<p><b>3. Check.</b> <math class="cel-m"><semantics><mrow><mn>3.2</mn><mo>×</mo><msup><mn>10</mn><mn>6</mn></msup><mo>×</mo><mn>150</mn><mo>/</mo><mn>1.2</mn><mo>×</mo><msup><mn>10</mn><mn>7</mn></msup><mo>=</mo><mn>40</mn></mrow><annotation encoding="application/x-tex">3.2 \times 10^6 \times 150 / 1.2 \times 10^7 = 40</annotation></semantics></math>. Good.</p>
+</div>
+
+<h2 id="why-read-a-place-30-times">Why read a place 30 times?</h2>
+<p>A single read has an error now and then. If 29 reads say T and one says C, the C is almost surely a mistake. Depth also shows whether a person has two alleles. Reads come at random from both copies of the chromosome, so a position with two alleles gives about half and half.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Reads that differ from the reference</th><th>Best reading</th></tr></thead>
+<tbody>
+<tr><th>1 of 30</th><td>An error in one read</td></tr>
+<tr><th>About half</th><td>Two different alleles</td></tr>
+<tr><th>Nearly all</th><td>Both alleles differ from the reference</td></tr>
+</tbody>
+</table></div>
+<p>With very few reads you can be fooled. Four reads from a place with two alleles will all come from the same one <math class="cel-m"><semantics><mrow><mfrac><mn>1</mn><mn>8</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{8}</annotation></semantics></math> of the time.</p>
+
+<p>Depth has one more use. It counts copies. If one stretch of a genome has half the usual number of reads, one of its two copies may be missing. If it has more than usual, there may be extra copies.</p>
+
+<h2 id="putting-the-pieces-together">Putting the pieces together</h2>
+<p>If a reference genome exists, a computer finds where each read fits. For a new species there is none. Then overlapping reads are joined into longer stretches called <b><span class="gl" tabindex="0" data-c="contig">contigs</span></b>.</p>
+<p>Repeats get in the way. More than half of the human genome is made of sequences that occur many times. A short read from inside a repeat fits all the copies, and the contig ends there.</p>
+<figure id="fig-reads"  class="cel-figure"><div class="cel-figimg" data-fig="dna-sequencing-reads"><img src="../figures/dna-sequencing-reads.svg" alt="A genome drawn as a blue bar with two orange copies of a repeat. Short reads cover it several times; those that lie fully inside a repeat are all orange and fit both copies. Long reads span a whole repeat with blue sequence on both sides, so each fits a single place." width="640" height="464" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> The length of a read matters more than the number of reads when it comes to repeats. <span class="cel-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p><b><span class="gl" tabindex="0" data-c="long-read-sequencing">Long-read sequencing</span></b> solves much of this. Some machines read single molecules tens of thousands of bases long. With their help, a complete human genome with no <a class="gl" href="../notes/protein-regulation.html" data-c="gap">gaps</a> was published in 2022, about 20 years after the first draft.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Reading a Sanger result as the template.</b> The colors belong to the new strand. Take the complement and turn it around.</li>
+<li><b>Taking depth for length.</b> 30× says how often a place was read. It does not say how long the reads were.</li>
+<li><b>Treating an average as a promise.</b> With a mean of 30×, some places have 10 reads and some have 50.</li>
+<li><b>Thinking that more short reads will close a gap at a repeat.</b> More of the same reads fit in the same many places.</li>
+</ul>
+
+    </article>
+    <p class="cel-report-page cel-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="cellbiology" data-report-question="notes:dna-sequencing">Report a problem</button></p>
+    <nav class="tb-chapter-nav cel-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="gels-blots.html"><span>&larr; Previous topic</span><b>Gels and blots</b></a><a class="tb-chapter-link next" href="expression-profiling.html"><span>Next topic &rarr;</span><b>RNA-seq and single-cell methods</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/dna-sequencing.html">Practice this lesson &rarr;</a></div></aside>
+</div>
+<footer class="cel-foot xshell">
+  <p class="cel-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="cel-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="cellbiology" data-report-question="notes:dna-sequencing">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CelSection = 'learn'; window.CelBase = '../';</script>
+<script src="../assets/cel-curriculum.js" defer></script>
+<script src="../assets/cel-core.js" defer></script>
+<script src="../assets/cel-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/cel-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

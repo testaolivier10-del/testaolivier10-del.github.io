@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>…potential — Cell and Molecular Biology Notes | LevlPrep</title>
+<meta name="description" content="Fill a liposome with 150 mM K + and put it in 15 mM K + . Nothing happens, and the voltage is 0. Now add a channel that passes K + and nothing else.">
+<link rel="canonical" href="https://levlprep.com/cellbiology/notes/membrane-potential.html">
+<meta property="og:title" content="…potential — Cell and Molecular Biology Notes | LevlPrep">
+<meta property="og:description" content="Fill a liposome with 150 mM K + and put it in 15 mM K + . Nothing happens, and the voltage is 0. Now add a channel that passes K + and nothing else.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/cellbiology/notes/membrane-potential.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/cellbiology/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/cel.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/cellbiology/notes/membrane-potential.html#reading",
+      "name": "Membrane potential",
+      "url": "https://levlprep.com/cellbiology/notes/membrane-potential.html",
+      "description": "Fill a liposome with 150 mM K + and put it in 15 mM K + . Nothing happens, and the voltage is 0. Now add a channel that passes K + and nothing else.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "membrane potential explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/cellbiology/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cell and Molecular Biology",
+          "item": "https://levlprep.com/cellbiology/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Membranes and transport",
+          "item": "https://levlprep.com/cellbiology/chapters/membranes.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Membrane potential: notes",
+          "item": "https://levlprep.com/cellbiology/notes/membrane-potential.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="cel" data-topic="membrane-potential" data-unit="membranes">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="cellbiology">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="cel-crumb cel-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Cell and Molecular Biology</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/membranes.html">Membranes and transport</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Membrane potential: notes</span></nav>
+<p class="issue">Chapter 9 <i></i> Topic 9.6</p>
+<h1 class="deck bk-title" id="r3Title">Membrane <span>potential</span></h1>
+<p class="hand cel-nav-ref">every experiment tells a story</p>
+<div class="hero-ctas"><a class="btn-chan" href="../lessons/membrane-potential.html">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/cellbiology/notes/membrane-potential.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta cel-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="membrane-potential">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/cellbiology.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="cellbiology">
+  <button type="button" class="tb-toc-btn" aria-controls="cel-rail" aria-expanded="false">&#9776; Chapter 9 contents</button>
+  <aside class="tb-rail cel-nav-ref bk-rail" id="cel-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/molecular-techniques.html"><span class="bk-toc-n">8</span>Molecular biology techniques</a>
+    <a class="bk-toc-chap" href="../chapters/membranes.html"><span class="bk-toc-chap-n">9</span><span><b>Membranes and transport</b><small>6 topics</small></span></a>
+    <div class="cel-toc-prog" data-toc-prog="membranes"><div class="tb-progress-row"><span><b>0</b> of 6 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="lipid-bilayer"><a href="lipid-bilayer.html"><span class="bk-toc-n">9.1</span>The lipid bilayer</a></li><li data-toc-t="membrane-protein-types"><a href="membrane-protein-types.html"><span class="bk-toc-n">9.2</span>Membrane proteins</a></li><li data-toc-t="frap-mobility"><a href="frap-mobility.html"><span class="bk-toc-n">9.3</span>Membrane fluidity and FRAP</a></li><li data-toc-t="transporters-channels"><a href="transporters-channels.html"><span class="bk-toc-n">9.4</span>Transporters and channels</a></li><li data-toc-t="pumps-gradients"><a href="pumps-gradients.html"><span class="bk-toc-n">9.5</span>Pumps and gradients</a></li><li class="current" data-toc-t="membrane-potential"><a href="#main" aria-current="page"><span class="bk-toc-n">9.6</span>Membrane potential</a><div class="bk-toc-onpage"><p>On this page</p><a href="#where-the-voltage-comes-from">Where the voltage comes from</a><a href="#how-few-ions-it-takes">How few ions it takes</a><a href="#several-ions-at-once">Several ions at once</a><a href="#which-way-will-an-ion-go">Which way will an ion go?</a><a href="#listening-to-one-channel">Listening to one channel</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/protein-sorting.html"><span class="bk-toc-n">10</span>Compartments and protein sorting</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="cel-prose bk-prose">
+<p>Fill a <a class="gl" href="../notes/lipid-bilayer.html" data-c="liposome">liposome</a> with 150 mM K<sup>+</sup> and put it in 15 mM K<sup>+</sup>. Nothing happens, and the voltage is 0. Now add a channel that passes K<sup>+</sup> and nothing else. Within an instant the inside is about 61.5 mV more negative than the outside. No ATP was spent, and hardly any K<sup>+</sup> has left. A gradient and a selective path were enough.</p>
+<p>On this page every voltage is <b>inside minus outside</b>, and the temperature is 37 °C.</p>
+
+<h2 id="where-the-voltage-comes-from">Where the voltage comes from</h2>
+<figure id="fig-balance"  class="cel-figure"><div class="cel-figimg" data-fig="membrane-potential-balance"><img src="../figures/membrane-potential-balance.svg" alt="Three pictures of a membrane with more potassium inside than outside. With the channel closed the voltage is 0. When it opens, potassium runs out. A few ions later, plus charges line the outside and minus charges line the inside. The voltage pulls potassium back as hard as the gradient pushes it out, so there is no net flow." width="640" height="477" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> K<sup>+</sup> leaves without a negative partner, so charge separates across the membrane. The extra charges stay close to it on both sides. <span class="cel-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>K<sup>+</sup> runs out down its gradient. Each ion that leaves takes a positive charge with it, and the negative ions cannot follow. The inside becomes negative, and that pulls K<sup>+</sup> back. Soon the pull equals the push, and the net flow stops. The voltage at that point is the <b><span class="gl" tabindex="0" data-c="equilibrium-potential">equilibrium potential</span></b> of K<sup>+</sup>. The Nernst equation gives it for any ion of charge <i>z</i>:</p>
+<p><math class="cel-m" display="block"><semantics><mrow><mi>E</mi><mo>=</mo><mfrac><mrow><mi>R</mi><mi>T</mi></mrow><mrow><mi>z</mi><mi>F</mi></mrow></mfrac><mi>ln</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mfrac><msub><mi>c</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><msub><mi>c</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub></mfrac></mrow><annotation encoding="application/x-tex">E = \frac{RT}{zF} \ln\frac{c_{out}}{c_{in}}</annotation></semantics></math></p>
+<p>At 37 °C, in mV and with an ordinary log, this is <math class="cel-m"><semantics><mrow><mi>E</mi></mrow><annotation encoding="application/x-tex">E</annotation></semantics></math><wbr><math class="cel-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mn>61.5</mn><mi>z</mi></mfrac><mi>log</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mfrac><msub><mi>c</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><msub><mi>c</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub></mfrac></mrow><annotation encoding="application/x-tex">= \frac{61.5}{z} \log\frac{c_{out}}{c_{in}}</annotation></semantics></math>. At 25 °C the number is 59 instead.</p>
+<div class="worked">
+<p><b>Worked problem: two equilibrium potentials.</b> A cell at 37 °C has 4.5 mM K<sup>+</sup> outside and 150 mM inside, and 1.2 mM Ca<sup>2+</sup> outside and 0.00010 mM inside.</p>
+<p><b>1. K<sup>+</sup>, z = +1.</b> <math class="cel-m"><semantics><mrow><mi>E</mi></mrow><annotation encoding="application/x-tex">E</annotation></semantics></math><wbr><math class="cel-m"><semantics><mrow><mo form="infix">=</mo><mn>61.5</mn><mi>log</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mfrac><mn>4.5</mn><mn>150</mn></mfrac></mrow><annotation encoding="application/x-tex">= 61.5 \log\frac{4.5}{150}</annotation></semantics></math><wbr><math class="cel-m"><semantics><mrow><mo form="infix">=</mo><mn>61.5</mn><mo>×</mo><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>1.52</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">= 61.5 \times (-1.52)</annotation></semantics></math><wbr><math class="cel-m"><semantics><mrow><mo form="infix">=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>94</mn></mrow><annotation encoding="application/x-tex">= -94</annotation></semantics></math> mV.</p>
+<p><b>2. Ca<sup>2+</sup>, z = +2.</b> <math class="cel-m"><semantics><mrow><mi>E</mi></mrow><annotation encoding="application/x-tex">E</annotation></semantics></math><wbr><math class="cel-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mn>61.5</mn><mn>2</mn></mfrac><mi>log</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mfrac><mn>1.2</mn><mn>0.00010</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{61.5}{2} \log\frac{1.2}{0.00010}</annotation></semantics></math><wbr><math class="cel-m"><semantics><mrow><mo form="infix">=</mo><mn>30.8</mn><mo>×</mo><mn>4.08</mn></mrow><annotation encoding="application/x-tex">= 30.8 \times 4.08</annotation></semantics></math><wbr><math class="cel-m"><semantics><mrow><mo form="infix">=</mo></mrow><annotation encoding="application/x-tex">=</annotation></semantics></math><wbr><math class="cel-m"><semantics><mrow><mo form="infix">+</mo><mn>125</mn></mrow><annotation encoding="application/x-tex">+125</annotation></semantics></math> mV.</p>
+<p><b>3. Check the signs.</b> K<sup>+</sup> is high inside, so a negative inside is needed to hold it. Ca<sup>2+</sup> is high outside, so a positive inside is needed to keep it out.</p>
+</div>
+
+<h2 id="how-few-ions-it-takes">How few ions it takes</h2>
+<p>A round cell 20 <a class="gl" href="../notes/cell-size.html" data-c="micrometer">µm</a> wide needs only about 5 million extra charges on its membrane to reach −70 mV. It holds about 350 billion K<sup>+</sup>. So roughly one K<sup>+</sup> in 60,000 has to leave. Voltages can change in a millisecond while the concentrations stay the same. This is why you may use fixed concentrations in the Nernst equation.</p>
+
+<h2 id="several-ions-at-once">Several ions at once</h2>
+<p>Real membranes pass more than one ion. Each ion pulls the voltage toward its own equilibrium potential, and the one that crosses most easily pulls hardest. The <b><span class="gl" tabindex="0" data-c="goldman-equation">Goldman equation</span></b> puts this into numbers. With K<sup>+</sup> and Na<sup>+</sup> alone, and with <i>p</i> for how easily Na<sup>+</sup> crosses compared with K<sup>+</sup>:</p>
+<p><math class="cel-m" display="block"><semantics><mrow><mi>V</mi><mo>=</mo><mn>61.5</mn><mi>log</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mfrac><mrow><mo stretchy="false">[</mo><mi>K</mi><msub><mo stretchy="false">]</mo><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mo>+</mo><mi>p</mi><mo stretchy="false">[</mo><mi>N</mi><mi>a</mi><msub><mo stretchy="false">]</mo><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub></mrow><mrow><mo stretchy="false">[</mo><mi>K</mi><msub><mo stretchy="false">]</mo><mrow><mi>i</mi><mi>n</mi></mrow></msub><mo>+</mo><mi>p</mi><mo stretchy="false">[</mo><mi>N</mi><mi>a</mi><msub><mo stretchy="false">]</mo><mrow><mi>i</mi><mi>n</mi></mrow></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">V = 61.5 \log\frac{[K]_{out} + p[Na]_{out}}{[K]_{in} + p[Na]_{in}}</annotation></semantics></math></p>
+<figure id="fig-scale"  class="cel-figure"><div class="cel-figimg" data-fig="membrane-potential-scale"><img src="../figures/membrane-potential-scale.svg" alt="A vertical scale of voltage from plus 80 to minus 100 millivolts, inside minus outside, at 37 degrees Celsius. Sodium has its equilibrium potential at plus 67, chloride at minus 70 and potassium at minus 95. The cell at rest is at minus 72. Opening sodium channels pulls the voltage up, and opening potassium channels pulls it down." width="640" height="544" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> A nerve cell with 4 and 140 mM K<sup>+</sup>, 145 and 12 mM Na<sup>+</sup>, and 110 and 8 mM Cl<sup>−</sup> (outside and inside). <span class="cel-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>At rest, K<sup>+</sup> channels are open and few Na<sup>+</sup> channels are. The <b><span class="gl" tabindex="0" data-c="resting-potential">resting potential</span></b> therefore lies close to the value for K<sup>+</sup>, but not on it, because a little Na<sup>+</sup> leaks in. If Na<sup>+</sup> channels open, <i>p</i> jumps, and the voltage rushes toward +67 mV. A move in that direction, less negative, is a <b><span class="gl" tabindex="0" data-c="depolarization">depolarization</span></b>.</p>
+<p>The <a class="gl" href="../notes/pumps-gradients.html" data-c="sodium-potassium-pump">sodium-potassium pump</a> has two roles, and students often mix them up. Its main role is to build the gradients. It also moves one more charge out than in, which adds only a few mV. Stop the pump, and the voltage hardly changes at first. It then fades as the gradients run down.</p>
+
+<h2 id="which-way-will-an-ion-go">Which way will an ion go?</h2>
+<p>Take the <b><span class="gl" tabindex="0" data-c="driving-force">driving force</span></b>: the <span class="gl" tabindex="0" data-c="membrane-potential">membrane potential</span> minus the equilibrium potential.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>In a cell at −72 mV, 37 °C</th><th>Equilibrium potential</th><th>Driving force</th><th>Flow through an open channel</th></tr></thead>
+<tbody>
+<tr><th>K<sup>+</sup></th><td>−95 mV</td><td>+23 mV</td><td>Out, gently</td></tr>
+<tr><th>Na<sup>+</sup></th><td>+67 mV</td><td>−139 mV</td><td>In, strongly</td></tr>
+<tr><th>Cl<sup>−</sup></th><td>−70 mV</td><td>−2 mV</td><td>Almost none</td></tr>
+</tbody>
+</table></div>
+<p>For a positive ion, a positive driving force means out. For a negative ion it is the reverse.</p>
+
+<h2 id="listening-to-one-channel">Listening to one channel</h2>
+<p>A <b><span class="gl" tabindex="0" data-c="patch-clamp">patch clamp</span></b> presses a clean glass tube onto the cell so tightly that current can pass only through the patch under it. The equipment holds the voltage and records the current. One channel shows up as sudden steps of a few pA, each step a channel opening or closing.</p>
+<div class="worked">
+<p><b>Worked problem: which ion does this channel pass?</b> With 140 mM K<sup>+</sup> inside and 14 mM outside, and with Na<sup>+</sup> the other way round (14 mM inside, 140 mM outside), an open channel has no current at −61.5 mV (37 °C).</p>
+<p><b>1. Work out both candidates.</b> K<sup>+</sup>: <math class="cel-m"><semantics><mrow><mn>61.5</mn><mi>log</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mfrac><mn>14</mn><mn>140</mn></mfrac><mo>=</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>61.5</mn></mrow><annotation encoding="application/x-tex">61.5 \log\frac{14}{140} = -61.5</annotation></semantics></math> mV. Na<sup>+</sup>: <math class="cel-m"><semantics><mrow><mn>61.5</mn><mi>log</mi><mo lspace="0" rspace="0.1667em">&#x2061;</mo><mfrac><mn>140</mn><mn>14</mn></mfrac><mo>=</mo><mo form="prefix" lspace="0" rspace="0">+</mo><mn>61.5</mn></mrow><annotation encoding="application/x-tex">61.5 \log\frac{140}{14} = +61.5</annotation></semantics></math> mV.</p>
+<p><b>2. Compare.</b> The current is zero where K<sup>+</sup> is balanced, so the channel passes K<sup>+</sup>.</p>
+<p><b>3. Test the idea.</b> Raise K<sup>+</sup> outside to 140 mM. If you are right, the point of zero current moves to 0 mV. Changing Na<sup>+</sup> alone should not move it.</p>
+</div>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Turning the ratio over.</b> Outside goes on top. For a positive ion that is high inside, the answer must be negative.</li>
+<li><b>Forgetting the charge.</b> Divide by <i>z</i>, sign included.</li>
+<li><b>Thinking that balance means equal concentrations.</b> At equilibrium the concentrations are unequal, and the voltage holds them there.</li>
+<li><b>Leaving out the temperature.</b> 61.5 is for 37 °C.</li>
+</ul>
+
+    </article>
+    <p class="cel-report-page cel-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="cellbiology" data-report-question="notes:membrane-potential">Report a problem</button></p>
+    <nav class="tb-chapter-nav cel-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="pumps-gradients.html"><span>&larr; Previous topic</span><b>Pumps and gradients</b></a><a class="tb-chapter-link next" href="sorting-signals.html"><span>Next topic &rarr;</span><b>Sorting signals</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/membrane-potential.html">Practice this lesson &rarr;</a></div></aside>
+</div>
+<footer class="cel-foot xshell">
+  <p class="cel-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="cel-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="cellbiology" data-report-question="notes:membrane-potential">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CelSection = 'learn'; window.CelBase = '../';</script>
+<script src="../assets/cel-curriculum.js" defer></script>
+<script src="../assets/cel-core.js" defer></script>
+<script src="../assets/cel-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/cel-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

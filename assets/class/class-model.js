@@ -58,9 +58,12 @@
                  unitWord: 'Chapter', bank: 'ochem/assets/practice-bank-core.json' },
     anp:       { dir: 'anatomy-physiology', name: 'Anatomy & Physiology', cur: 'anatomy-physiology/assets/anp-curriculum.js', g: 'AnpCurriculum', ap: false, frq: false,
                  unitWord: 'Chapter' },
-    genetics:  { dir: 'genetics', name: 'Genetics', cur: 'genetics/assets/gen-curriculum.js', g: 'GenCurriculum', ap: false, unitWord: 'Chapter' }
+    genetics:  { dir: 'genetics', name: 'Genetics', cur: 'genetics/assets/gen-curriculum.js', g: 'GenCurriculum', ap: false, unitWord: 'Chapter' },
+    biochemistry: { dir: 'biochemistry', name: 'Biochemistry', cur: 'biochemistry/assets/bch-curriculum.js', g: 'BchCurriculum', ap: false, unitWord: 'Chapter' },
+    microbiology: { dir: 'microbiology', name: 'Microbiology', cur: 'microbiology/assets/mbi-curriculum.js', g: 'MbiCurriculum', ap: false, unitWord: 'Chapter' },
+    cellbiology: { dir: 'cellbiology', name: 'Cell and Molecular Biology', cur: 'cellbiology/assets/cel-curriculum.js', g: 'CelCurriculum', ap: false, unitWord: 'Chapter' }
   };
-  var ORDER = ['apbio', 'apchem', 'apphys', 'apcalc', 'apcalcbc', 'apstat', 'apenv', 'appsych', 'apprecalc', 'apmacro', 'apmicro', 'aphug', 'nremt', 'ochem', 'anp', 'genetics'];
+  var ORDER = ['apbio', 'apchem', 'apphys', 'apcalc', 'apcalcbc', 'apstat', 'apenv', 'appsych', 'apprecalc', 'apmacro', 'apmicro', 'aphug', 'nremt', 'ochem', 'anp', 'genetics', 'biochemistry', 'microbiology', 'cellbiology'];
 
   function readJson(get, k){ try{ var v = JSON.parse(get(k) || 'null'); return v && typeof v === 'object' ? v : null; }catch(e){ return null; } }
   function isAp(course){ var C = COURSES[course]; return !!C && C.ap !== false; }

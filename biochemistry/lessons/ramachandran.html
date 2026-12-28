@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phi, psi and the Ramachandran plot — Biochemistry | LevlPrep</title>
+<meta name="description" content="The peptide group is flat, so the backbone is described by two angles for each residue, φ and ψ. Clashes between atoms rule out most pairs.">
+<link rel="canonical" href="https://levlprep.com/biochemistry/lessons/ramachandran.html">
+<meta property="og:title" content="Phi, psi and the Ramachandran plot — Biochemistry | LevlPrep">
+<meta property="og:description" content="The peptide group is flat, so the backbone is described by two angles for each residue, φ and ψ. Clashes between atoms rule out most pairs.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biochemistry/lessons/ramachandran.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biochemistry/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/course/lesson.css">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/bch.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biochemistry/lessons/ramachandran.html#lesson",
+      "name": "Phi, psi and the Ramachandran plot",
+      "url": "https://levlprep.com/biochemistry/lessons/ramachandran.html",
+      "description": "The peptide group is flat, so the backbone is described by two angles for each residue, φ and ψ. Clashes between atoms rule out most pairs.",
+      "learningResourceType": "Lesson",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": false,
+      "hasPart": {
+        "@type": "WebPageElement",
+        "isAccessibleForFree": false,
+        "cssSelector": ".bch-ls-card"
+      },
+      "teaches": [
+        {
+          "@type": "DefinedTerm",
+          "name": "dihedral angle"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "phi"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "psi"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "steric clash"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Ramachandran plot"
+        }
+      ],
+      "isPartOf": {
+        "@id": "https://levlprep.com/biochemistry/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biochemistry",
+          "item": "https://levlprep.com/biochemistry/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Protein structure and folding",
+          "item": "https://levlprep.com/biochemistry/chapters/protein-structure.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Phi, psi and the Ramachandran plot",
+          "item": "https://levlprep.com/biochemistry/lessons/ramachandran.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bch" data-topic="ramachandran" data-unit="protein-structure">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-learn-top" data-cover="biochemistry">
+<section class="band short r3-lband" aria-label="Biochemistry: Learn"><div class="hwrap"><div>
+<nav class="bch-crumb bch-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biochemistry</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/protein-structure.html">Protein structure and folding</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Phi, psi and the Ramachandran plot</span></nav>
+<p class="issue">Biochemistry <i></i></p>
+<p class="deck">Learn</p>
+<nav class="lswitch" aria-label="Learn"><a href="../learn.html" aria-current="page"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Textbook</span></a><a href="../glossary.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span>Glossary</span></a><a href="../videos.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>Videos</span></a></nav>
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biochemistry.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-book r3 r3-read lap ls-book" data-cover="biochemistry">
+<button type="button" class="tb-toc-btn" aria-controls="bch-rail" aria-expanded="false">&#9776; Contents</button>
+<aside class="tb-rail bch-nav-ref" id="bch-rail">
+    <p class="tb-rail-title">Contents</p>
+    <div class="bch-toc-prog" data-toc-prog=""><div class="tb-progress-row"><span><b>0</b> of 99 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <form class="bk-toc-search" action="../search.html" method="get" role="search"><input type="search" name="q" class="tb-filter" placeholder="Search the notes&hellip;" aria-label="Search the notes"></form>
+    <nav class="tb-contents" aria-label="Course contents"><p class="bk-toc-group">Chapters</p><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#water-ph-buffers"><span class="tb-toc-num">1</span><span class="tb-toc-modtitle">Water, pH and buffers</span><span class="tb-toc-count" data-toc-ch="water-ph-buffers">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#amino-acids-peptides"><span class="tb-toc-num">2</span><span class="tb-toc-modtitle">Amino acids and peptides</span><span class="tb-toc-count" data-toc-ch="amino-acids-peptides">0/5</span></a></div><div class="tb-toc-mod open"><a class="tb-toc-modhead" href="../learn.html#protein-structure"><span class="tb-toc-num">3</span><span class="tb-toc-modtitle">Protein structure and folding</span><span class="tb-toc-count" data-toc-ch="protein-structure">0/7</span></a><div class="tb-toc-topics"><a class="tb-toc-topic" href="../lessons/secondary-structure.html" data-toc-t="secondary-structure"><span class="tb-toc-tick"></span>Alpha helices, beta sheets and turns</a><a class="tb-toc-topic on" href="../lessons/ramachandran.html" data-toc-t="ramachandran" aria-current="page"><span class="tb-toc-tick"></span>Phi, psi and the Ramachandran plot</a><a class="tb-toc-topic" href="../lessons/tertiary-structure.html" data-toc-t="tertiary-structure"><span class="tb-toc-tick"></span>Tertiary structure, motifs and domains</a><a class="tb-toc-topic" href="../lessons/quaternary-structure.html" data-toc-t="quaternary-structure"><span class="tb-toc-tick"></span>Quaternary structure</a><a class="tb-toc-topic" href="../lessons/fibrous-proteins.html" data-toc-t="fibrous-proteins"><span class="tb-toc-tick"></span>Keratin, collagen and silk</a><a class="tb-toc-topic" href="../lessons/protein-stability.html" data-toc-t="protein-stability"><span class="tb-toc-tick"></span>Protein stability and denaturation</a><a class="tb-toc-topic" href="../lessons/protein-folding.html" data-toc-t="protein-folding"><span class="tb-toc-tick"></span>Folding, chaperones and misfolding</a></div></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#studying-proteins"><span class="tb-toc-num">4</span><span class="tb-toc-modtitle">Purifying and studying proteins</span><span class="tb-toc-count" data-toc-ch="studying-proteins">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#ligand-binding"><span class="tb-toc-num">5</span><span class="tb-toc-modtitle">Protein function: binding</span><span class="tb-toc-count" data-toc-ch="ligand-binding">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#enzyme-mechanisms"><span class="tb-toc-num">6</span><span class="tb-toc-modtitle">How enzymes work</span><span class="tb-toc-count" data-toc-ch="enzyme-mechanisms">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#enzyme-kinetics"><span class="tb-toc-num">7</span><span class="tb-toc-modtitle">Enzyme kinetics and regulation</span><span class="tb-toc-count" data-toc-ch="enzyme-kinetics">0/8</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#carbohydrates"><span class="tb-toc-num">8</span><span class="tb-toc-modtitle">Carbohydrates</span><span class="tb-toc-count" data-toc-ch="carbohydrates">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#lipids-membranes"><span class="tb-toc-num">9</span><span class="tb-toc-modtitle">Lipids, membranes and transport</span><span class="tb-toc-count" data-toc-ch="lipids-membranes">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#signal-transduction"><span class="tb-toc-num">10</span><span class="tb-toc-modtitle">Signaling</span><span class="tb-toc-count" data-toc-ch="signal-transduction">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#bioenergetics"><span class="tb-toc-num">11</span><span class="tb-toc-modtitle">Bioenergetics</span><span class="tb-toc-count" data-toc-ch="bioenergetics">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#glucose-metabolism"><span class="tb-toc-num">12</span><span class="tb-toc-modtitle">Glycolysis, gluconeogenesis and the pentose phosphate pathway</span><span class="tb-toc-count" data-toc-ch="glucose-metabolism">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#glycogen"><span class="tb-toc-num">13</span><span class="tb-toc-modtitle">Glycogen</span><span class="tb-toc-count" data-toc-ch="glycogen">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#citric-acid-cycle"><span class="tb-toc-num">14</span><span class="tb-toc-modtitle">Pyruvate dehydrogenase and the citric acid cycle</span><span class="tb-toc-count" data-toc-ch="citric-acid-cycle">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#oxidative-phosphorylation"><span class="tb-toc-num">15</span><span class="tb-toc-modtitle">Oxidative phosphorylation and photosynthesis</span><span class="tb-toc-count" data-toc-ch="oxidative-phosphorylation">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#lipid-metabolism"><span class="tb-toc-num">16</span><span class="tb-toc-modtitle">Lipid metabolism</span><span class="tb-toc-count" data-toc-ch="lipid-metabolism">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#nitrogen-metabolism"><span class="tb-toc-num">17</span><span class="tb-toc-modtitle">Nitrogen metabolism</span><span class="tb-toc-count" data-toc-ch="nitrogen-metabolism">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#metabolic-integration"><span class="tb-toc-num">18</span><span class="tb-toc-modtitle">Putting metabolism together</span><span class="tb-toc-count" data-toc-ch="metabolic-integration">0/4</span></a></div></nav>
+  </aside>
+<div class="tb-main ls-col">
+<div class="bch-ls cx-ls bch-stepped" data-course="biochemistry" data-next-title="Tertiary structure, motifs and domains" data-next-unit="protein-structure">
+  <main id="main" class="bch-ls-main bch-lesson ls-main">
+  <header class="bch-ls-hero">
+    <div class="eyebrow">Chapter 3 · Topic 3.2</div>
+    <h1>Phi, psi and the Ramachandran plot</h1>
+    <p class="lede">The peptide group is flat, so the backbone is described by two angles for each residue, φ and ψ.</p>
+    <p class="bch-tags bch-nav-ref"><span class="bch-tag">Connect structure to function</span><span class="bch-tag">Interpret data</span></p>
+  </header>
+  <aside class="bch-ls-rail bch-nav-ref" aria-label="Lesson parts">
+    <p class="bch-ls-k cx-ls-k">Chapter 3 · Protein structure and folding</p>
+    <p class="bch-ls-links"><a href="../chapters/protein-structure.html">&larr; Back to the chapter</a><a href="../notes/ramachandran.html">Read the notes</a></p>
+    <div class="bch-ls-prog cx-ls-prog"><div class="bch-ls-track"><div class="bch-ls-fill"></div></div><span class="bch-ls-count">Step 1 / 11</span></div>
+    <button type="button" class="cx-ls-toggle" aria-expanded="false" aria-controls="lesson-steps"><span class="cx-ls-now">Step 1 of 11</span><span class="cx-ls-all">All steps</span></button>
+    <ol class="bch-ls-steps cx-ls-steps" id="lesson-steps"><li><a href="#hook"><span class="n">1</span><span class="t">Why this matters</span></a></li><li><a href="#builds-on"><span class="n">2</span><span class="t">What this builds on</span></a></li><li><a href="#prereq"><span class="n">3</span><span class="t">Quick check</span></a></li><li><a href="#figure"><span class="n">4</span><span class="t">See it</span></a></li><li><a href="#chain"><span class="n">5</span><span class="t">How it works</span></a></li><li><a href="#ideas"><span class="n">6</span><span class="t">Key ideas</span></a></li><li><a href="#misconception"><span class="n">7</span><span class="t">A common mistake</span></a></li><li><a href="#check"><span class="n">8</span><span class="t">Check yourself</span></a></li><li><a href="#summary"><span class="n">9</span><span class="t">Summary</span></a></li><li><a href="#next"><span class="n">10</span><span class="t">What comes next</span></a></li><li><a href="#connections"><span class="n">11</span><span class="t">Connections</span></a></li></ol>
+  </aside>
+  <div class="bch-ls-card">
+  <section class="bch-part bch-step is-on" id="hook" aria-labelledby="h-hook">
+    <p class="bch-step-k">Part 1 · Hook</p>
+    <h2 id="h-hook" tabindex="-1">Why this matters</h2>
+    <div class="bch-step-body bch-hook">Two angles for each residue. That is nearly all you need to write down the whole path of a protein backbone. And for most <a class="gl" href="../notes/peptide-bond.html" data-c="residue">residues</a>, the greater part of all angle pairs is ruled out by one simple fact: atoms take up space.</div>
+  </section>
+  <section class="bch-part bch-step" id="builds-on" aria-labelledby="h-builds-on">
+    <p class="bch-step-k">Part 2 · Before you start</p>
+    <h2 id="h-builds-on" tabindex="-1">What this builds on</h2>
+    <div class="bch-step-body"><nav class="bch-nav-ref" aria-label="Earlier topics"><ul class="bch-links"><li><a href="../notes/noncovalent-interactions.html">Noncovalent interactions</a></li><li><a href="../notes/peptide-bond.html">The peptide bond</a></li></ul></nav></div>
+  </section>
+  <section class="bch-part bch-step" id="prereq" aria-labelledby="h-prereq">
+    <p class="bch-step-k">Part 3 · Prerequisite check</p>
+    <h2 id="h-prereq" tabindex="-1">Quick check before you start</h2>
+    <div class="bch-step-body"><div class="bch-qs" data-set="prereq"><div class="bch-q" data-qid="ramachandran-pre-1"><p class="bch-q-stem"><span class="bch-q-n">1.</span> Why does the C–N peptide bond not turn freely?</p><ol class="bch-opts"><li>It is a partial double bond</li><li>It is held by a hydrogen bond</li><li>The side chain blocks it</li></ol><details class="bch-q-key"><summary>Show the answer</summary><p>Shared electrons hold six atoms in one plane.</p><ul><li><b>Correct:</b> It is a partial double bond: </li><li>It is held by a hydrogen bond: </li><li>The side chain blocks it: </li></ul></details></div><div class="bch-q" data-qid="ramachandran-pre-2"><p class="bch-q-stem"><span class="bch-q-n">2.</span> Why do two atoms repel when pushed closer than the sum of their radii?</p><ol class="bch-opts"><li>Their electron clouds overlap</li><li>Their protons attract</li><li>They lose their charge</li></ol><details class="bch-q-key"><summary>Show the answer</summary><p>That is the steep side of the van der Waals interaction.</p><ul><li><b>Correct:</b> Their electron clouds overlap: </li><li>Their protons attract: </li><li>They lose their charge: </li></ul></details></div></div></div>
+  </section>
+  <section class="bch-part bch-step" id="figure" aria-labelledby="h-figure">
+    <p class="bch-step-k">Part 4 · See it</p>
+    <h2 id="h-figure" tabindex="-1">See it first</h2>
+    <div class="bch-step-body"><figure class="bch-figure bch-lesson-fig"><div class="bch-figimg" data-fig="ramachandran-angles"><img src="../figures/ramachandran-angles.svg" alt="Two flat peptide groups, drawn as shaded planes, meet at one alpha carbon that also carries a side chain and a hydrogen. A curved arrow around the bond from nitrogen to the alpha carbon is labeled phi. A curved arrow around the bond from the alpha carbon to the carbonyl carbon is labeled psi." width="640" height="454" loading="lazy" decoding="async"></div><figcaption>Two stiff plates and a hinge that turns in two ways. <span class="bch-credit">LevlPrep original diagram.</span></figcaption></figure></div>
+  </section>
+  <section class="bch-part bch-step" id="chain" aria-labelledby="h-chain">
+    <p class="bch-step-k">Part 5 · Step by step</p>
+    <h2 id="h-chain" tabindex="-1">How it works, step by step</h2>
+    <div class="bch-step-body"><ol class="bch-chain"><li><span class="bch-cause">The <a class="gl" href="../notes/peptide-bond.html" data-c="polypeptide">peptide</a> group is flat</span><span class="bch-arrow" aria-hidden="true">→</span><span class="bch-effect">each residue has only two free twists, φ and ψ</span></li><li><span class="bch-cause">Some twists push atoms into each other</span><span class="bch-arrow" aria-hidden="true">→</span><span class="bch-effect">those angle pairs are closed</span></li><li><span class="bch-cause">The open pairs lie in a few areas</span><span class="bch-arrow" aria-hidden="true">→</span><span class="bch-effect"><a class="gl" href="../notes/secondary-structure.html" data-c="alpha-helix">helices</a> and strands sit in the middle of them</span></li><li><span class="bch-cause">A model has residues in closed areas</span><span class="bch-arrow" aria-hidden="true">→</span><span class="bch-effect">something is probably wrong with the model there</span></li></ol></div>
+  </section>
+  <section class="bch-part bch-step" id="ideas" aria-labelledby="h-ideas">
+    <p class="bch-step-k">Part 6 · Key ideas</p>
+    <h2 id="h-ideas" tabindex="-1">Key ideas</h2>
+    <div class="bch-step-body"><ul class="bch-ideas"><li><b>φ:</b> twist around N to <a class="gl" href="../notes/amino-acid-structure.html" data-c="alpha-carbon">α-carbon</a>. <b>ψ:</b> twist around α-carbon to C.</li><li><b>α helix:</b> about −60 and −45. <b><a class="gl" href="../notes/secondary-structure.html" data-c="beta-sheet">β strand</a>:</b> about −120 and +130.</li><li><b>Positive φ</b> is rare, except for glycine.</li><li><b>Proline</b> is held near φ −65.</li><li><b>Use:</b> the plot is a check on the quality of a structure.</li></ul></div>
+  </section>
+  <section class="bch-part bch-step" id="misconception" aria-labelledby="h-misconception">
+    <p class="bch-step-k">Part 7 · Misconception</p>
+    <h2 id="h-misconception" tabindex="-1">A common mistake</h2>
+    <div class="bch-step-body bch-misconception"><p class="bch-wrong"><b>The wrong idea:</b> The <span class="gl" tabindex="0" data-c="ramachandran-plot">Ramachandran plot</span> shows where residues are in the protein.</p><p class="bch-right"><b>What actually happens:</b> It shows how the backbone is twisted at each residue. Two residues at the same point can be far apart in the protein.</p></div>
+  </section>
+  <section class="bch-part bch-step" id="check" aria-labelledby="h-check">
+    <p class="bch-step-k">Part 8 · Check yourself</p>
+    <h2 id="h-check" tabindex="-1">Check yourself</h2>
+    <div class="bch-step-body"><p class="bch-hint">Anything you miss goes into your review queue.</p><div class="bch-qs" data-set="check"><div class="bch-q" data-qid="bch-ramachandran-1"><p class="bch-q-stem"><span class="bch-q-n">1.</span> What does φ describe?</p><ol class="bch-opts"><li>The twist around the bond from the α-carbon to C</li><li>The twist around the bond from N to the α-carbon</li><li>The twist around the bond from C to the next N</li><li>The angle between one turn of a helix and the next</li></ol><details class="bch-q-key"><summary>Show the answer</summary><p>Along the chain: N, φ, α-carbon, ψ, C.</p><ul><li>The twist around the bond from the α-carbon to C: That one is ψ.</li><li><b>Correct:</b> The twist around the bond from N to the α-carbon: Right: φ comes first in the chain, before the α-carbon.</li><li>The twist around the bond from C to the next N: That is the peptide bond itself. It is held flat.</li><li>The angle between one turn of a helix and the next: φ belongs to a single residue.</li></ul></details></div><div class="bch-set"><section class="bch-stim" data-stim="ramachandran-s1" aria-labelledby="stim-ramachandran-s1"><p class="bch-stim-k">Data</p><h3 id="stim-ramachandran-s1">Five residues from a new structure</h3><div class="bch-stim-text">A student has worked out the shape of a protein from an experiment. The angles of five residues are listed.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Backbone angles of five residues (invented data for practice)"><table class="bch-data"><caption>Backbone angles of five residues (invented data for practice)</caption><thead><tr><th scope="col">Residue</th><th scope="col">φ (degrees)</th><th scope="col">ψ (degrees)</th></tr></thead><tbody><tr><th scope="row">Leu 22</th><td>−63</td><td>−42</td></tr><tr><th scope="row">Ala 23</th><td>−60</td><td>−45</td></tr><tr><th scope="row">Gly 31</th><td>+85</td><td>+10</td></tr><tr><th scope="row">Val 47</th><td>−120</td><td>+130</td></tr><tr><th scope="row">Glu 58</th><td>+75</td><td>−70</td></tr></tbody></table></div><p class="bch-small bch-stim-src">Data made up for practice.</p></section><div class="bch-q" data-qid="bch-ramachandran-2"><p class="bch-q-stem"><span class="bch-q-n">2.</span> Which residues are most likely part of an α helix?</p><ol class="bch-opts"><li>Leu 22 and Ala 23</li><li>Ala 23 and Val 47</li><li>Gly 31 and Glu 58</li><li>Val 47 and Glu 58</li></ol><details class="bch-q-key"><summary>Show the answer</summary><p>For an α helix, remember about −60 and −45.</p><ul><li><b>Correct:</b> Leu 22 and Ala 23: Right: both are close to φ −60 and ψ −45.</li><li>Ala 23 and Val 47: Val 47 has a ψ of +130, which fits a β strand.</li><li>Gly 31 and Glu 58: Both have a positive φ. A right-handed helix has a negative φ.</li><li>Val 47 and Glu 58: Neither pair of angles is near −60 and −45.</li></ul></details></div><div class="bch-q" data-qid="bch-ramachandran-3"><p class="bch-q-stem"><span class="bch-q-n">3.</span> In which shape is Val 47?</p><ol class="bch-opts"><li>An α helix</li><li>A left-handed helix</li><li>A β strand</li><li>A cis peptide bond</li></ol><details class="bch-q-key"><summary>Show the answer</summary><p>For a β strand, remember about −120 and +130.</p><ul><li>An α helix: A helix has a ψ near −45, not +130.</li><li>A left-handed helix: That would need a positive φ.</li><li><b>Correct:</b> A β strand: Right: φ is near −120 and ψ is near +130, so the chain is stretched.</li><li>A cis peptide bond: φ and ψ do not describe the peptide bond itself.</li></ul></details></div><div class="bch-q" data-qid="bch-ramachandran-4"><p class="bch-q-stem"><span class="bch-q-n">4.</span> Gly 31 has a positive φ. Should the student worry?</p><ol class="bch-opts"><li>Yes, because residues in real proteins have a negative φ</li><li>Yes, because glycine belongs in helices, where φ is negative</li><li>No, because the sign of φ has no meaning</li><li>No, because glycine has no side chain that could clash there</li></ol><details class="bch-q-key"><summary>Show the answer</summary><p>Glycine often sits where other residues do not fit, such as in tight turns.</p><ul><li>Yes, because residues in real proteins have a negative φ: A few can, and glycine does so often.</li><li>Yes, because glycine belongs in helices, where φ is negative: Glycine is rather rare in the middle of helices.</li><li>No, because the sign of φ has no meaning: The sign tells you which way the chain is twisted. It has a great effect on clashes.</li><li><b>Correct:</b> No, because glycine has no side chain that could clash there: Right: with only a hydrogen in place of a side chain, much more of the map is open.</li></ul></details></div><div class="bch-q" data-qid="bch-ramachandran-5"><p class="bch-q-stem"><span class="bch-q-n">5.</span> Glu 58 lies far from every allowed region. What is the best next step?</p><ol class="bch-opts"><li>Accept it, because the angles come straight from a careful experiment</li><li>Look again at the data and the model around that residue</li><li>Change the sequence so that residue 58 is glycine</li><li>Throw away the whole structure and begin again</li></ol><details class="bch-q-key"><summary>Show the answer</summary><p>A Ramachandran plot is a check on models. An outlier is a question, not an answer.</p><ul><li>Accept it, because the angles come straight from a careful experiment: The angles come from a model fitted to data, and a model can be wrong at one place.</li><li><b>Correct:</b> Look again at the data and the model around that residue: Right: such a point is most often an error. Now and then it is real, and then it usually has a job.</li><li>Change the sequence so that residue 58 is glycine: The sequence is a fact about the protein. You cannot change it to fit a model.</li><li>Throw away the whole structure and begin again: One odd residue does not make the rest wrong.</li></ul></details></div></div><div class="bch-q" data-qid="bch-ramachandran-14"><p class="bch-q-stem"><span class="bch-q-n">6.</span> A chemist builds a protein chain entirely from D-amino acids. In a right-handed α helix of L-amino acids, φ is −57 and ψ is −47. What helix do you expect from the D chain?</p><ol class="bch-opts"><li>A right-handed helix with φ −57 and ψ −47, as before</li><li>A left-handed helix with φ +57 and ψ +47</li><li>No helix, because D-residues have no way to form hydrogen bonds</li><li>A left-handed helix with φ −57 and ψ +47</li></ol><details class="bch-q-key"><summary>Show the answer</summary><p>A mirror turns a right-handed screw into a left-handed one.</p><ul><li>A right-handed helix with φ −57 and ψ −47, as before: In those positions, the side chains of D-residues would clash.</li><li><b>Correct:</b> A left-handed helix with φ +57 and ψ +47: Right: the mirror image of a molecule has mirror-image angles, so both signs change.</li><li>No helix, because D-residues have no way to form hydrogen bonds: The mirror image has the same bonds and the same hydrogen bonds.</li><li>A left-handed helix with φ −57 and ψ +47: A mirror changes the sign of every twist, so both angles change.</li></ul></details></div><div class="bch-q" data-qid="bch-ramachandran-15"><p class="bch-q-stem"><span class="bch-q-n">7.</span> Describe the freedom of the backbone.</p><p class="bch-small">Fill in each blank.</p><details class="bch-q-key"><summary>Show the answer</summary><p>The ring of proline ties its nitrogen to its side chain and locks φ near −65.</p><ul><li>A complete answer: For each residue, two bonds of the backbone can turn. The C–N bond stays near 180 degrees. The residue with the least freedom in φ is proline.</li></ul></details></div><div class="bch-q" data-qid="bch-ramachandran-16"><p class="bch-q-stem"><span class="bch-q-n">8.</span> Which statements about the Ramachandran plot are right? Select all that apply.</p><ol class="bch-opts"><li>Each point stands for one residue</li><li>Residues that are close on the plot are close in the protein</li><li>It shows how the side chains are arranged</li><li>Empty areas stand for shapes in which atoms would clash</li></ol><details class="bch-q-key"><summary>Show the answer</summary><p>The plot shows local twist, one residue at a time.</p><ul><li><b>Correct:</b> Each point stands for one residue: Right: a protein of 200 residues gives about 198 points, since the two end residues lack one of the angles.</li><li>Residues that are close on the plot are close in the protein: Not right: they have similar twists. They can be anywhere in the chain.</li><li>It shows how the side chains are arranged: Not right: φ and ψ describe the backbone. Side chains have angles of their own.</li><li><b>Correct:</b> Empty areas stand for shapes in which atoms would clash: Right: that is what limits the plot.</li></ul></details></div></div></div>
+  </section>
+  <section class="bch-part bch-step" id="summary" aria-labelledby="h-summary">
+    <p class="bch-step-k">Part 9 · Summary</p>
+    <h2 id="h-summary" tabindex="-1">Summary</h2>
+    <div class="bch-step-body">The peptide group is flat, so the backbone is described by two angles for each residue, φ and ψ. Clashes between atoms rule out most pairs. The open regions hold the α helix and the β strand. Glycine has more room, and proline has less.</div>
+  </section>
+  <section class="bch-part bch-step" id="next" aria-labelledby="h-next">
+    <p class="bch-step-k">Part 10 · Up next</p>
+    <h2 id="h-next" tabindex="-1">What comes next</h2>
+    <div class="bch-step-body"><nav class="bch-nav-ref" aria-label="Next topic"><p><a class="btn-press sm" href="tertiary-structure.html">Tertiary structure, motifs and domains &rarr;</a></p></nav></div>
+  </section>
+  <section class="bch-part bch-step" id="connections" aria-labelledby="h-connections">
+    <p class="bch-step-k">Part 11 · Connections</p>
+    <h2 id="h-connections" tabindex="-1">Connections</h2>
+    <div class="bch-step-body"><ul class="bch-links bch-nav-ref"><li><a href="../notes/noncovalent-interactions.html">Back: Noncovalent interactions (1.1)</a></li><li><a href="../notes/peptide-bond.html">Back: The peptide bond (2.4)</a></li><li><a href="tertiary-structure.html">Next: Tertiary structure, motifs and domains (3.3)</a></li></ul></div>
+  </section>
+    <div class="bch-ls-actions bch-nav-ref"><button type="button" class="bch-ls-back">&larr; Previous</button><button type="button" class="bch-ls-go">Continue &rarr;</button><a class="bch-ls-go" hidden href="tertiary-structure.html">Next lesson &rarr;</a></div>
+  </div>
+  <div class="cx-ls-end">
+    <!-- share row and question set link removed from lesson steps (owner 2026-11-24; design pass 2026-12-12) -->
+  </div>
+  </main>
+</div>
+</div>
+</div>
+<script>(function(){var s=document.querySelector('.bch-ls'),p=s&&s.querySelectorAll('.bch-step');if(!p||p.length<2)return;var i=0;try{var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h)),q=e&&e.closest('.bch-step');if(q)i=[].indexOf.call(p,q);else i=Math.max(0,Math.min((JSON.parse(localStorage.getItem('biochemistry_step_'+document.body.getAttribute('data-topic')))||{}).step|0,p.length-1));}catch(x){}for(var k=0;k<p.length;k++)p[k].classList.toggle('is-on',k===i);})();</script>
+<footer class="bch-foot xshell">
+  <p class="bch-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bch-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biochemistry" data-report-question="lesson:ramachandran">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script type="application/json" id="bch-page-data">{"topic":"ramachandran","unit":"protein-structure","free":false,"prereq":[{"id":"ramachandran-pre-1","type":"single","unit":"protein-structure","topic":"ramachandran","q":"Why does the C–N peptide bond not turn freely?","options":["It is a partial double bond","It is held by a hydrogen bond","The side chain blocks it"],"correct":0,"why":{"correct":"Shared electrons hold six atoms in one plane.","options":["","",""]},"reviewHref":"../notes/peptide-bond.html","reviewTitle":"The peptide bond"},{"id":"ramachandran-pre-2","type":"single","unit":"protein-structure","topic":"ramachandran","q":"Why do two atoms repel when pushed closer than the sum of their radii?","options":["Their electron clouds overlap","Their protons attract","They lose their charge"],"correct":0,"why":{"correct":"That is the steep side of the van der Waals interaction.","options":["","",""]},"reviewHref":"../notes/noncovalent-interactions.html","reviewTitle":"Noncovalent interactions"}],"check":[{"id":"bch-ramachandran-1","type":"single","unit":"protein-structure","topic":"ramachandran","practice":"1","level":"recall","diff":1,"q":"What does φ describe?","options":["The twist around the bond from the α-carbon to C","The twist around the bond from N to the α-carbon","The twist around the bond from C to the next N","The angle between one turn of a helix and the next"],"correct":1,"why":{"correct":"Along the chain: N, φ, α-carbon, ψ, C.","options":["That one is ψ.","Right: φ comes first in the chain, before the α-carbon.","That is the peptide bond itself. It is held flat.","φ belongs to a single residue."]}},{"id":"bch-ramachandran-2","type":"single","unit":"protein-structure","topic":"ramachandran","practice":"5","level":"apply","diff":1,"stimulus":"ramachandran-s1","q":"Which residues are most likely part of an α helix?","options":["Leu 22 and Ala 23","Ala 23 and Val 47","Gly 31 and Glu 58","Val 47 and Glu 58"],"correct":0,"why":{"correct":"For an α helix, remember about −60 and −45.","options":["Right: both are close to φ −60 and ψ −45.","Val 47 has a ψ of +130, which fits a β strand.","Both have a positive φ. A right-handed helix has a negative φ.","Neither pair of angles is near −60 and −45."]}},{"id":"bch-ramachandran-3","type":"single","unit":"protein-structure","topic":"ramachandran","practice":"5","level":"apply","diff":2,"stimulus":"ramachandran-s1","q":"In which shape is Val 47?","options":["An α helix","A left-handed helix","A β strand","A cis peptide bond"],"correct":2,"why":{"correct":"For a β strand, remember about −120 and +130.","options":["A helix has a ψ near −45, not +130.","That would need a positive φ.","Right: φ is near −120 and ψ is near +130, so the chain is stretched.","φ and ψ do not describe the peptide bond itself."]}},{"id":"bch-ramachandran-4","type":"single","unit":"protein-structure","topic":"ramachandran","practice":"6","level":"analyze","diff":2,"stimulus":"ramachandran-s1","q":"Gly 31 has a positive φ. Should the student worry?","options":["Yes, because residues in real proteins have a negative φ","Yes, because glycine belongs in helices, where φ is negative","No, because the sign of φ has no meaning","No, because glycine has no side chain that could clash there"],"correct":3,"why":{"correct":"Glycine often sits where other residues do not fit, such as in tight turns.","options":["A few can, and glycine does so often.","Glycine is rather rare in the middle of helices.","The sign tells you which way the chain is twisted. It has a great effect on clashes.","Right: with only a hydrogen in place of a side chain, much more of the map is open."]}},{"id":"bch-ramachandran-5","type":"single","unit":"protein-structure","topic":"ramachandran","practice":"5","level":"analyze","diff":3,"stimulus":"ramachandran-s1","q":"Glu 58 lies far from every allowed region. What is the best next step?","options":["Accept it, because the angles come straight from a careful experiment","Look again at the data and the model around that residue","Change the sequence so that residue 58 is glycine","Throw away the whole structure and begin again"],"correct":1,"why":{"correct":"A Ramachandran plot is a check on models. An outlier is a question, not an answer.","options":["The angles come from a model fitted to data, and a model can be wrong at one place.","Right: such a point is most often an error. Now and then it is real, and then it usually has a job.","The sequence is a fact about the protein. You cannot change it to fit a model.","One odd residue does not make the rest wrong."]}},{"id":"bch-ramachandran-14","type":"single","unit":"protein-structure","topic":"ramachandran","practice":"6","level":"analyze","diff":3,"q":"A chemist builds a protein chain entirely from D-amino acids. In a right-handed α helix of L-amino acids, φ is −57 and ψ is −47. What helix do you expect from the D chain?","options":["A right-handed helix with φ −57 and ψ −47, as before","A left-handed helix with φ +57 and ψ +47","No helix, because D-residues have no way to form hydrogen bonds","A left-handed helix with φ −57 and ψ +47"],"correct":1,"why":{"correct":"A mirror turns a right-handed screw into a left-handed one.","options":["In those positions, the side chains of D-residues would clash.","Right: the mirror image of a molecule has mirror-image angles, so both signs change.","The mirror image has the same bonds and the same hydrogen bonds.","A mirror changes the sign of every twist, so both angles change."]}},{"id":"bch-ramachandran-15","type":"specific","unit":"protein-structure","topic":"ramachandran","practice":"2","level":"apply","diff":1,"q":"Describe the freedom of the backbone.","specific":{"frame":"For each residue, ___ bonds of the backbone can turn. The C–N bond stays near ___ degrees. The residue with the least freedom in φ is ___.","slots":{"a":{"label":"Bonds that turn","options":["two","three"],"correct":0,"why":{"1":"The peptide bond does not turn easily. Only φ and ψ are left."}},"b":{"label":"Peptide bond","options":["180","90"],"correct":0,"why":{"1":"At 90 degrees the shared electrons would be cut off, which costs the most energy."}},"c":{"label":"Least freedom","options":["proline","glycine","alanine"],"correct":0,"why":{"1":"Glycine has the most freedom of all.","2":"Alanine can take φ values from about −160 to −50. Proline is held near −65."}}},"model":"For each residue, two bonds of the backbone can turn. The C–N bond stays near 180 degrees. The residue with the least freedom in φ is proline."},"why":{"correct":"The ring of proline ties its nitrogen to its side chain and locks φ near −65."}},{"id":"bch-ramachandran-16","type":"multi","unit":"protein-structure","topic":"ramachandran","practice":"2","level":"apply","diff":2,"q":"Which statements about the Ramachandran plot are right? Select all that apply.","options":["Each point stands for one residue","Residues that are close on the plot are close in the protein","It shows how the side chains are arranged","Empty areas stand for shapes in which atoms would clash"],"correct":[0,3],"why":{"correct":"The plot shows local twist, one residue at a time.","options":["Right: a protein of 200 residues gives about 198 points, since the two end residues lack one of the angles.","Not right: they have similar twists. They can be anywhere in the chain.","Not right: φ and ψ describe the backbone. Side chains have angles of their own.","Right: that is what limits the plot."]}}],"stimuli":{"ramachandran-s1":{"kind":"quantitative","title":"Five residues from a new structure","html":"\u003cdiv class=\"bch-stim-text\">A student has worked out the shape of a protein from an experiment. The angles of five residues are listed.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Backbone angles of five residues (invented data for practice)\">\u003ctable class=\"bch-data\">\u003ccaption>Backbone angles of five residues (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Residue\u003c/th>\u003cth scope=\"col\">φ (degrees)\u003c/th>\u003cth scope=\"col\">ψ (degrees)\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">Leu 22\u003c/th>\u003ctd>−63\u003c/td>\u003ctd>−42\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Ala 23\u003c/th>\u003ctd>−60\u003c/td>\u003ctd>−45\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Gly 31\u003c/th>\u003ctd>+85\u003c/td>\u003ctd>+10\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Val 47\u003c/th>\u003ctd>−120\u003c/td>\u003ctd>+130\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Glu 58\u003c/th>\u003ctd>+75\u003c/td>\u003ctd>−70\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"bch-small bch-stim-src\">Data made up for practice.\u003c/p>"}}}</script>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/lesson.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script src="../../assets/premium.js" defer></script>
+<script>window.BchSection = 'learn'; window.BchBase = '../';</script>
+<script src="../assets/bch-curriculum.js" defer></script>
+<script src="../assets/bch-core.js" defer></script>
+<script src="../assets/bch-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bch-expr.js" defer></script>
+<script src="../assets/bch-math.js" defer></script>
+<script src="../assets/bch-calc.js" defer></script>
+<script src="../assets/bch-grade.js" defer></script>
+<script src="../assets/bch-questions.js" defer></script>
+<script src="../assets/bch-lesson.js" defer></script>
+<script src="../assets/bch-toc.js" defer></script>
+</body>
+</html>

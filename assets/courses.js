@@ -166,22 +166,22 @@
       searchLabel: 'Genetics', aliases: ['genetic', 'gen'], paid: true, status: 'live', order: 16,
     },
     {
-      // A college course on the Genetics engine (docs/biochemistry-spec.md). Hidden, and unpaid until its launch.
+      // A college course on the Genetics engine (docs/biochemistry-spec.md). Live since 2026-12-27; not on sale yet, so nothing is locked (premium.js).
       key: 'biochemistry', short: 'Biochem', name: 'Biochemistry', productName: 'Biochemistry',
       path: '/biochemistry/', dir: 'biochemistry', storagePrefix: 'biochemistry_', rankLabel: 'Biochemistry rank',
-      searchLabel: 'Biochemistry', aliases: ['biochem', 'bch'], paid: false, status: 'hidden', order: 17,
+      searchLabel: 'Biochemistry', aliases: ['biochem', 'bch'], paid: true, status: 'live', order: 17,
     },
     {
-      // A college course on the Genetics engine (docs/microbiology-spec.md). Hidden, and unpaid until its launch.
+      // A college course on the Genetics engine (docs/microbiology-spec.md). Live since 2026-12-27; not on sale yet, so nothing is locked (premium.js).
       key: 'microbiology', short: 'Micro', name: 'Microbiology', productName: 'Microbiology',
       path: '/microbiology/', dir: 'microbiology', storagePrefix: 'microbiology_', rankLabel: 'Microbiology rank',
-      searchLabel: 'Microbiology', aliases: ['microbio', 'mbi'], paid: false, status: 'hidden', order: 18,
+      searchLabel: 'Microbiology', aliases: ['microbio', 'mbi'], paid: true, status: 'live', order: 18,
     },
     {
-      // A college course on the Genetics engine (docs/cellbiology-spec.md). Hidden, and unpaid until its launch.
+      // A college course on the Genetics engine (docs/cellbiology-spec.md). Live since 2026-12-27; not on sale yet, so nothing is locked (premium.js).
       key: 'cellbiology', short: 'Cell Biology', name: 'Cell and Molecular Biology', productName: 'Cell and Molecular Biology',
       path: '/cellbiology/', dir: 'cellbiology', storagePrefix: 'cellbiology_', rankLabel: 'Cell and Molecular Biology rank',
-      searchLabel: 'Cell and Molecular Biology', aliases: ['cell-biology', 'molecular-biology', 'cellbio', 'cel'], paid: false, status: 'hidden', order: 19,
+      searchLabel: 'Cell and Molecular Biology', aliases: ['cell-biology', 'molecular-biology', 'cellbio', 'cel'], paid: true, status: 'live', order: 19,
     },
   ];
 

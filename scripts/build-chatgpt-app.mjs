@@ -15,7 +15,8 @@ import { fileURLToPath } from 'node:url';
 import { OPEN as LIVE } from './lib/courses.mjs';
 /* Every live course is in the app, Genetics since 1.4.0. A new course also needs its key and words in the Worker
    (APP_COURSE_KEYS, APP_COURSE_WORDS in worker/src/chatgpt-app.js); the test fails when the two lists differ. */
-const COURSES = LIVE;
+// The three college biology courses stay out until the app's listing is reviewed again (as Genetics did at its launch).
+const COURSES = LIVE.filter((c) => !['biochemistry', 'microbiology', 'cellbiology'].includes(c.key));
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const outArg = process.argv.find((a) => a.startsWith('--out='));

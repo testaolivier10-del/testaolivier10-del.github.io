@@ -31,9 +31,9 @@
     { key: 'apmicro', paid: true },
     { key: 'aphug', paid: true },
     { key: 'genetics', paid: true },
-    { key: 'biochemistry', paid: false },
-    { key: 'microbiology', paid: false },
-    { key: 'cellbiology', paid: false },
+    { key: 'biochemistry', paid: true },
+    { key: 'microbiology', paid: true },
+    { key: 'cellbiology', paid: true },
   ];
   // courses:end
   var PATH = { nremt: '/nremt/', ochem: '/ochem/', anp: '/anatomy-physiology/', apbio: '/bio/', apchem: '/chem/', apphys: '/physics/', apcalc: '/calculus/', apstat: '/statistics/', apenv: '/environmental-science/', genetics: '/genetics/', cellbiology: '/cellbiology/', microbiology: '/microbiology/', biochemistry: '/biochemistry/', appsych: '/psychology/', apprecalc: '/precalculus/', apcalcbc: '/calculus-bc/', apmacro: '/macroeconomics/', apmicro: '/microeconomics/', aphug: '/human-geography/' };

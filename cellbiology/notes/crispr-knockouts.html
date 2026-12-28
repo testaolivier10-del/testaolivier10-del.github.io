@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>…and CRISPR — Cell and Molecular Biology Notes | LevlPrep</title>
+<meta name="description" content="You think a gene matters. The surest way to find out is to take it away and watch. Until recently that was slow and worked well in only a few species.">
+<link rel="canonical" href="https://levlprep.com/cellbiology/notes/crispr-knockouts.html">
+<meta property="og:title" content="…and CRISPR — Cell and Molecular Biology Notes | LevlPrep">
+<meta property="og:description" content="You think a gene matters. The surest way to find out is to take it away and watch. Until recently that was slow and worked well in only a few species.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/cellbiology/notes/crispr-knockouts.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/cellbiology/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/cel.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/cellbiology/notes/crispr-knockouts.html#reading",
+      "name": "Knockouts, knockdowns and CRISPR",
+      "url": "https://levlprep.com/cellbiology/notes/crispr-knockouts.html",
+      "description": "You think a gene matters. The surest way to find out is to take it away and watch. Until recently that was slow and worked well in only a few species.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "knockouts knockdowns and crispr explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/cellbiology/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cell and Molecular Biology",
+          "item": "https://levlprep.com/cellbiology/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Molecular biology techniques",
+          "item": "https://levlprep.com/cellbiology/chapters/molecular-techniques.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Knockouts, knockdowns and CRISPR: notes",
+          "item": "https://levlprep.com/cellbiology/notes/crispr-knockouts.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="cel" data-topic="crispr-knockouts" data-unit="molecular-techniques">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="cellbiology">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="cel-crumb cel-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Cell and Molecular Biology</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/molecular-techniques.html">Molecular biology techniques</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Knockouts, knockdowns and CRISPR: notes</span></nav>
+<p class="issue">Chapter 8 <i></i> Topic 8.7</p>
+<h1 class="deck bk-title" id="r3Title">Knockouts, knockdowns <span>and CRISPR</span></h1>
+<p class="hand cel-nav-ref">every experiment tells a story</p>
+<div class="hero-ctas"><a class="btn-chan" href="../lessons/crispr-knockouts.html">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/cellbiology/notes/crispr-knockouts.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta cel-nav-ref"><span class="bk-small">4 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="crispr-knockouts">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/cellbiology.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="cellbiology">
+  <button type="button" class="tb-toc-btn" aria-controls="cel-rail" aria-expanded="false">&#9776; Chapter 8 contents</button>
+  <aside class="tb-rail cel-nav-ref bk-rail" id="cel-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/controlling-genes.html"><span class="bk-toc-n">7</span>Controlling gene expression</a>
+    <a class="bk-toc-chap" href="../chapters/molecular-techniques.html"><span class="bk-toc-chap-n">8</span><span><b>Molecular biology techniques</b><small>7 topics</small></span></a>
+    <div class="cel-toc-prog" data-toc-prog="molecular-techniques"><div class="tb-progress-row"><span><b>0</b> of 7 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="restriction-cloning"><a href="restriction-cloning.html"><span class="bk-toc-n">8.1</span>Restriction enzymes and cloning</a></li><li data-toc-t="pcr-qpcr"><a href="pcr-qpcr.html"><span class="bk-toc-n">8.2</span>PCR and qPCR</a></li><li data-toc-t="gels-blots"><a href="gels-blots.html"><span class="bk-toc-n">8.3</span>Gels and blots</a></li><li data-toc-t="dna-sequencing"><a href="dna-sequencing.html"><span class="bk-toc-n">8.4</span>Sequencing</a></li><li data-toc-t="expression-profiling"><a href="expression-profiling.html"><span class="bk-toc-n">8.5</span>RNA-seq and single-cell methods</a></li><li data-toc-t="protein-interactions"><a href="protein-interactions.html"><span class="bk-toc-n">8.6</span>Co-IP, two-hybrid and ChIP</a></li><li class="current" data-toc-t="crispr-knockouts"><a href="#main" aria-current="page"><span class="bk-toc-n">8.7</span>Knockouts, knockdowns and CRISPR</a><div class="bk-toc-onpage"><p>On this page</p><a href="#a-guide-and-a-pair-of">A guide and a pair of scissors</a><a href="#off-or-just-turned-down">Off or just turned down?</a><a href="#making-the-result-mean-something">Making the result mean something</a><a href="#from-the-bench-to-the-clinic">From the bench to the clinic</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/membranes.html"><span class="bk-toc-n">9</span>Membranes and transport</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="cel-prose bk-prose">
+<p>You think a gene matters. The surest way to find out is to take it away and watch. Until recently that was slow and worked well in only a few species. Then biologists borrowed a defense system from bacteria.</p>
+
+<h2 id="a-guide-and-a-pair-of">A guide and a pair of scissors</h2>
+<p>Bacteria keep short pieces of viral DNA in their genomes as a record of past attacks. They copy these into small RNAs, and a protein uses each RNA to find and cut the matching viral DNA. That is <b><span class="gl" tabindex="0" data-c="crispr">CRISPR</span></b>.</p>
+<p>In the lab you supply the record yourself. About 20 nucleotides of a <b><span class="gl" tabindex="0" data-c="guide-rna">guide RNA</span></b> pair with one strand of the target, and the protein Cas9 cuts both strands a few base pairs away. Cas9 first needs a short sequence called the <b><span class="gl" tabindex="0" data-c="pam-site">PAM</span></b> right next to the target. For the common Cas9, from <i>Streptococcus pyogenes</i>, the PAM is NGG, where N is any base.</p>
+<figure id="fig-cut"  class="cel-figure"><div class="cel-figimg" data-fig="crispr-knockouts-cut"><img src="../figures/crispr-knockouts-cut.svg" alt="A DNA sequence with a PAM highlighted at its right end. A guide RNA pairs with the bottom strand along the 20 nucleotides before the PAM. Cas9, drawn as a large pale shape around them, holds both. A dashed line marks a break in both strands about 3 base pairs from the PAM. Below, the repaired sequence is two bases shorter, so the reading frame is shifted." width="640" height="582" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> The guide RNA chooses the place. Cas9 itself reads just the PAM, which has to be there. <span class="cel-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>The cut is not the end. A broken chromosome is dangerous, so the cell joins the two ends back together at once. That quick repair is not exact and often loses or gains a few bases. Inside a coding region, any change that is not a multiple of three shifts the <a class="gl" href="../notes/genetic-code-trna.html" data-c="reading-frame">reading frame</a>. A <a class="gl" href="../notes/genetic-code-trna.html" data-c="codon">stop codon</a> soon follows, and no working protein is made: a <b><span class="gl" tabindex="0" data-c="gene-knockout">gene knockout</span></b>.</p>
+<p>If you also supply a piece of DNA that matches both sides of the cut, the cell may use it as a template and copy your sequence in. That is how a single base can be changed on purpose.</p>
+
+<h2 id="off-or-just-turned-down">Off or just turned down?</h2>
+<p>A <b><span class="gl" tabindex="0" data-c="gene-knockdown">gene knockdown</span></b> lowers the product without changing the gene, for example with an <a class="gl" href="../notes/noncoding-rna.html" data-c="sirna">siRNA</a>. The two approaches answer different questions.</p>
+<figure id="fig-time"  class="cel-figure"><div class="cel-figimg" data-fig="crispr-knockouts-time"><img src="../figures/crispr-knockouts-time.svg" alt="A graph of protein left, in percent, against days. With an siRNA the protein falls to about 12 percent by day 3 and climbs back to 100 percent by day 21. With a CRISPR knockout it falls to near zero by day 3 and stays there." width="640" height="528" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> A knockdown fades. A knockout is copied to every daughter cell. <span class="cel-credit">LevlPrep original diagram.</span></figcaption></figure>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th></th><th>Knockout</th><th>Knockdown</th></tr></thead>
+<tbody>
+<tr><th>What changes</th><td>The DNA</td><td>The amount of mRNA or protein</td></tr>
+<tr><th>How complete</th><td>Usually no product at all</td><td>Often 10 to 30% left</td></tr>
+<tr><th>How long</th><td>Permanent, in all descendants</td><td>Days to weeks</td></tr>
+<tr><th>Best for</th><td>A clean answer about one gene</td><td>Genes a cell cannot live without</td></tr>
+</tbody>
+</table></div>
+<p>For a gene that an animal needs in order to develop, a full knockout dies before it can be studied. A <b><span class="gl" tabindex="0" data-c="conditional-knockout">conditional knockout</span></b> solves this. The gene is left in place until a treatment, or a signal present only in one tissue, removes it. The animal grows up, and then the gene is lost in one place at one time.</p>
+
+<h2 id="making-the-result-mean-something">Making the result mean something</h2>
+<p>Cas9 also cuts places that match the guide imperfectly. These <b><span class="gl" tabindex="0" data-c="off-target-effect">off-target effects</span></b> can produce a change that has nothing to do with your gene. Three habits guard against this.</p>
+<ul>
+<li><b>Several independent lines.</b> Two cell lines made in separate experiments are unlikely to share the same accident.</li>
+<li><b>A second guide.</b> Use a different sequence against the same gene. Two guides rarely cut the same wrong place.</li>
+<li><b>A rescue.</b> Put the gene product back. If the cells return to normal, the loss of that product caused what you saw.</li>
+</ul>
+<div class="worked">
+<p><b>Worked problem: is the gene the cause?</b> A knockout line divides at 30% of the normal rate. A second line, made with a different guide, divides at 34%. Adding the gene back to the first line brings it to 95%. Adding the same gene to normal cells gives 101%. What can you say?</p>
+<p><b>1. Two guides agree.</b> A shared off-target cut is unlikely.</p>
+<p><b>2. The rescue works.</b> The product, and not some other change, was missing.</p>
+<p><b>3. The last control.</b> Extra gene in normal cells does nothing, so the rescue is not just a growth push.</p>
+<p><b>4. Conclusion.</b> This gene is needed for the cells to divide at a normal rate.</p>
+</div>
+<div class="worked">
+<p><b>Worked problem: will this guide work?</b> You want to cut inside <a class="gl" href="../notes/rna-splicing.html" data-c="exon">exon</a> 2. One candidate ends with the DNA reading ...GCTTACCAGTGAAGCTGATT CAG... Can Cas9 use it?</p>
+<p><b>1. Look right after the 20 nucleotides.</b> The next three bases are CAG.</p>
+<p><b>2. Test it against NGG.</b> The first base can be anything, so C is fine. The next two must be GG, and here they are AG.</p>
+<p><b>3. Answer.</b> No. Shift the guide along by a base or two and look for a real PAM, or use the other strand.</p>
+</div>
+
+<h2 id="from-the-bench-to-the-clinic">From the bench to the clinic</h2>
+<p>The method moved fast. Jennifer Doudna and Emmanuelle Charpentier received the Nobel Prize in Chemistry in 2020. In December 2023 the United States approved the first CRISPR-based therapy, for sickle cell disease. In it, blood-forming cells are taken from the patient, edited outside the body, and returned. Editing cells this way changes nothing in a patient's children. Changing an embryo would, and that is why it is banned in many countries.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Thinking Cas9 recognizes the gene.</b> The guide RNA does. Cas9 is the same protein every time, and it reads just the PAM.</li>
+<li><b>Forgetting the PAM.</b> A perfect guide with no PAM beside it does nothing.</li>
+<li><b>Calling a knockdown a knockout.</b> With 15% of the protein left, a weak result may mean no effect, or not enough was removed.</li>
+<li><b>Stopping at the first line.</b> One <a class="gl" href="../notes/model-organisms.html" data-c="cell-line">cell line</a> with one guide is a hypothesis, not a result.</li>
+</ul>
+
+    </article>
+    <p class="cel-report-page cel-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="cellbiology" data-report-question="notes:crispr-knockouts">Report a problem</button></p>
+    <nav class="tb-chapter-nav cel-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="protein-interactions.html"><span>&larr; Previous topic</span><b>Co-IP, two-hybrid and ChIP</b></a><a class="tb-chapter-link next" href="lipid-bilayer.html"><span>Next topic &rarr;</span><b>The lipid bilayer</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/crispr-knockouts.html">Practice this lesson &rarr;</a></div></aside>
+</div>
+<footer class="cel-foot xshell">
+  <p class="cel-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="cel-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="cellbiology" data-report-question="notes:crispr-knockouts">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.CelSection = 'learn'; window.CelBase = '../';</script>
+<script src="../assets/cel-curriculum.js" defer></script>
+<script src="../assets/cel-core.js" defer></script>
+<script src="../assets/cel-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/cel-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

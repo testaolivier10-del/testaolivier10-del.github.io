@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enzymes, cofactors and the… — Biochemistry Lesson | LevlPrep</title>
+<meta name="description" content="An enzyme binds its substrate in a small pocket built by folding, the active site.">
+<link rel="canonical" href="https://levlprep.com/biochemistry/lessons/enzyme-basics.html">
+<meta property="og:title" content="Enzymes, cofactors and the… — Biochemistry Lesson | LevlPrep">
+<meta property="og:description" content="An enzyme binds its substrate in a small pocket built by folding, the active site.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/biochemistry/lessons/enzyme-basics.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/biochemistry/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/course/lesson.css">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/bch.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/biochemistry/lessons/enzyme-basics.html#lesson",
+      "name": "Enzymes, cofactors and the active site",
+      "url": "https://levlprep.com/biochemistry/lessons/enzyme-basics.html",
+      "description": "An enzyme binds its substrate in a small pocket built by folding, the active site.",
+      "learningResourceType": "Lesson",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": false,
+      "hasPart": {
+        "@type": "WebPageElement",
+        "isAccessibleForFree": false,
+        "cssSelector": ".bch-ls-card"
+      },
+      "teaches": [
+        {
+          "@type": "DefinedTerm",
+          "name": "active site"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "enzyme-substrate complex"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "induced fit"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "cofactor"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "coenzyme"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "apoenzyme"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "enzyme class"
+        }
+      ],
+      "isPartOf": {
+        "@id": "https://levlprep.com/biochemistry/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Biochemistry",
+          "item": "https://levlprep.com/biochemistry/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How enzymes work",
+          "item": "https://levlprep.com/biochemistry/chapters/enzyme-mechanisms.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Enzymes, cofactors and the active site",
+          "item": "https://levlprep.com/biochemistry/lessons/enzyme-basics.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="bch" data-topic="enzyme-basics" data-unit="enzyme-mechanisms">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-learn-top" data-cover="biochemistry">
+<section class="band short r3-lband" aria-label="Biochemistry: Learn"><div class="hwrap"><div>
+<nav class="bch-crumb bch-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Biochemistry</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/enzyme-mechanisms.html">How enzymes work</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Enzymes, cofactors and the active site</span></nav>
+<p class="issue">Biochemistry <i></i></p>
+<p class="deck">Learn</p>
+<nav class="lswitch" aria-label="Learn"><a href="../learn.html" aria-current="page"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Textbook</span></a><a href="../glossary.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span>Glossary</span></a><a href="../videos.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>Videos</span></a></nav>
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/biochemistry.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-book r3 r3-read lap ls-book" data-cover="biochemistry">
+<button type="button" class="tb-toc-btn" aria-controls="bch-rail" aria-expanded="false">&#9776; Contents</button>
+<aside class="tb-rail bch-nav-ref" id="bch-rail">
+    <p class="tb-rail-title">Contents</p>
+    <div class="bch-toc-prog" data-toc-prog=""><div class="tb-progress-row"><span><b>0</b> of 99 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <form class="bk-toc-search" action="../search.html" method="get" role="search"><input type="search" name="q" class="tb-filter" placeholder="Search the notes&hellip;" aria-label="Search the notes"></form>
+    <nav class="tb-contents" aria-label="Course contents"><p class="bk-toc-group">Chapters</p><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#water-ph-buffers"><span class="tb-toc-num">1</span><span class="tb-toc-modtitle">Water, pH and buffers</span><span class="tb-toc-count" data-toc-ch="water-ph-buffers">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#amino-acids-peptides"><span class="tb-toc-num">2</span><span class="tb-toc-modtitle">Amino acids and peptides</span><span class="tb-toc-count" data-toc-ch="amino-acids-peptides">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#protein-structure"><span class="tb-toc-num">3</span><span class="tb-toc-modtitle">Protein structure and folding</span><span class="tb-toc-count" data-toc-ch="protein-structure">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#studying-proteins"><span class="tb-toc-num">4</span><span class="tb-toc-modtitle">Purifying and studying proteins</span><span class="tb-toc-count" data-toc-ch="studying-proteins">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#ligand-binding"><span class="tb-toc-num">5</span><span class="tb-toc-modtitle">Protein function: binding</span><span class="tb-toc-count" data-toc-ch="ligand-binding">0/5</span></a></div><div class="tb-toc-mod open"><a class="tb-toc-modhead" href="../learn.html#enzyme-mechanisms"><span class="tb-toc-num">6</span><span class="tb-toc-modtitle">How enzymes work</span><span class="tb-toc-count" data-toc-ch="enzyme-mechanisms">0/5</span></a><div class="tb-toc-topics"><a class="tb-toc-topic on" href="../lessons/enzyme-basics.html" data-toc-t="enzyme-basics" aria-current="page"><span class="tb-toc-tick"></span>Enzymes, cofactors and the active site</a><a class="tb-toc-topic" href="../lessons/transition-state.html" data-toc-t="transition-state"><span class="tb-toc-tick"></span>Transition states and activation energy</a><a class="tb-toc-topic" href="../lessons/catalytic-strategies.html" data-toc-t="catalytic-strategies"><span class="tb-toc-tick"></span>Acid-base, covalent and metal ion catalysis</a><a class="tb-toc-topic" href="../lessons/serine-proteases.html" data-toc-t="serine-proteases"><span class="tb-toc-tick"></span>Serine proteases: a full mechanism</a><a class="tb-toc-topic" href="../lessons/enzyme-vitamins.html" data-toc-t="enzyme-vitamins"><span class="tb-toc-tick"></span>Coenzymes and vitamins</a></div></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#enzyme-kinetics"><span class="tb-toc-num">7</span><span class="tb-toc-modtitle">Enzyme kinetics and regulation</span><span class="tb-toc-count" data-toc-ch="enzyme-kinetics">0/8</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#carbohydrates"><span class="tb-toc-num">8</span><span class="tb-toc-modtitle">Carbohydrates</span><span class="tb-toc-count" data-toc-ch="carbohydrates">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#lipids-membranes"><span class="tb-toc-num">9</span><span class="tb-toc-modtitle">Lipids, membranes and transport</span><span class="tb-toc-count" data-toc-ch="lipids-membranes">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#signal-transduction"><span class="tb-toc-num">10</span><span class="tb-toc-modtitle">Signaling</span><span class="tb-toc-count" data-toc-ch="signal-transduction">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#bioenergetics"><span class="tb-toc-num">11</span><span class="tb-toc-modtitle">Bioenergetics</span><span class="tb-toc-count" data-toc-ch="bioenergetics">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#glucose-metabolism"><span class="tb-toc-num">12</span><span class="tb-toc-modtitle">Glycolysis, gluconeogenesis and the pentose phosphate pathway</span><span class="tb-toc-count" data-toc-ch="glucose-metabolism">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#glycogen"><span class="tb-toc-num">13</span><span class="tb-toc-modtitle">Glycogen</span><span class="tb-toc-count" data-toc-ch="glycogen">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#citric-acid-cycle"><span class="tb-toc-num">14</span><span class="tb-toc-modtitle">Pyruvate dehydrogenase and the citric acid cycle</span><span class="tb-toc-count" data-toc-ch="citric-acid-cycle">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#oxidative-phosphorylation"><span class="tb-toc-num">15</span><span class="tb-toc-modtitle">Oxidative phosphorylation and photosynthesis</span><span class="tb-toc-count" data-toc-ch="oxidative-phosphorylation">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#lipid-metabolism"><span class="tb-toc-num">16</span><span class="tb-toc-modtitle">Lipid metabolism</span><span class="tb-toc-count" data-toc-ch="lipid-metabolism">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#nitrogen-metabolism"><span class="tb-toc-num">17</span><span class="tb-toc-modtitle">Nitrogen metabolism</span><span class="tb-toc-count" data-toc-ch="nitrogen-metabolism">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#metabolic-integration"><span class="tb-toc-num">18</span><span class="tb-toc-modtitle">Putting metabolism together</span><span class="tb-toc-count" data-toc-ch="metabolic-integration">0/4</span></a></div></nav>
+  </aside>
+<div class="tb-main ls-col">
+<div class="bch-ls cx-ls bch-stepped" data-course="biochemistry" data-next-title="Transition states and activation energy" data-next-unit="enzyme-mechanisms">
+  <main id="main" class="bch-ls-main bch-lesson ls-main">
+  <header class="bch-ls-hero">
+    <div class="eyebrow">Chapter 6 · Topic 6.1</div>
+    <h1>Enzymes, cofactors and the active site</h1>
+    <p class="lede">An enzyme binds its substrate in a small pocket built by folding, the active site.</p>
+    <p class="bch-tags bch-nav-ref"><span class="bch-tag">Explain a concept</span><span class="bch-tag">Connect structure to function</span></p>
+  </header>
+  <aside class="bch-ls-rail bch-nav-ref" aria-label="Lesson parts">
+    <p class="bch-ls-k cx-ls-k">Chapter 6 · How enzymes work</p>
+    <p class="bch-ls-links"><a href="../chapters/enzyme-mechanisms.html">&larr; Back to the chapter</a><a href="../notes/enzyme-basics.html">Read the notes</a></p>
+    <div class="bch-ls-prog cx-ls-prog"><div class="bch-ls-track"><div class="bch-ls-fill"></div></div><span class="bch-ls-count">Step 1 / 11</span></div>
+    <button type="button" class="cx-ls-toggle" aria-expanded="false" aria-controls="lesson-steps"><span class="cx-ls-now">Step 1 of 11</span><span class="cx-ls-all">All steps</span></button>
+    <ol class="bch-ls-steps cx-ls-steps" id="lesson-steps"><li><a href="#hook"><span class="n">1</span><span class="t">Why this matters</span></a></li><li><a href="#builds-on"><span class="n">2</span><span class="t">What this builds on</span></a></li><li><a href="#prereq"><span class="n">3</span><span class="t">Quick check</span></a></li><li><a href="#figure"><span class="n">4</span><span class="t">See it</span></a></li><li><a href="#chain"><span class="n">5</span><span class="t">How it works</span></a></li><li><a href="#ideas"><span class="n">6</span><span class="t">Key ideas</span></a></li><li><a href="#misconception"><span class="n">7</span><span class="t">A common mistake</span></a></li><li><a href="#check"><span class="n">8</span><span class="t">Check yourself</span></a></li><li><a href="#summary"><span class="n">9</span><span class="t">Summary</span></a></li><li><a href="#next"><span class="n">10</span><span class="t">What comes next</span></a></li><li><a href="#connections"><span class="n">11</span><span class="t">Connections</span></a></li></ol>
+  </aside>
+  <div class="bch-ls-card">
+  <section class="bch-part bch-step is-on" id="hook" aria-labelledby="h-hook">
+    <p class="bch-step-k">Part 1 · Hook</p>
+    <h2 id="h-hook" tabindex="-1">Why this matters</h2>
+    <div class="bch-step-body bch-hook">Take one zinc ion out of some enzymes and a protein of thousands of atoms stops dead. Put the zinc back and it starts again. Almost everything an enzyme does happens in one small pocket, and this lesson is about what is in it.</div>
+  </section>
+  <section class="bch-part bch-step" id="builds-on" aria-labelledby="h-builds-on">
+    <p class="bch-step-k">Part 2 · Before you start</p>
+    <h2 id="h-builds-on" tabindex="-1">What this builds on</h2>
+    <div class="bch-step-body"><nav class="bch-nav-ref" aria-label="Earlier topics"><ul class="bch-links"><li><a href="../notes/noncovalent-interactions.html">Noncovalent interactions</a></li></ul></nav></div>
+  </section>
+  <section class="bch-part bch-step" id="prereq" aria-labelledby="h-prereq">
+    <p class="bch-step-k">Part 3 · Prerequisite check</p>
+    <h2 id="h-prereq" tabindex="-1">Quick check before you start</h2>
+    <div class="bch-step-body"><div class="bch-qs" data-set="prereq"><div class="bch-q" data-qid="enzyme-basics-pre-1"><p class="bch-q-stem"><span class="bch-q-n">1.</span> How can residues far apart in a sequence end up touching?</p><ol class="bch-opts"><li>The chain folds and brings them together</li><li>Peptide bonds form between them</li><li>The ribosome joins them twice</li></ol><details class="bch-q-key"><summary>Show the answer</summary><p>Tertiary structure is the full fold of one chain. It puts distant residues side by side.</p><ul><li><b>Correct:</b> The chain folds and brings them together: </li><li>Peptide bonds form between them: </li><li>The ribosome joins them twice: </li></ul></details></div><div class="bch-q" data-qid="enzyme-basics-pre-2"><p class="bch-q-stem"><span class="bch-q-n">2.</span> A site has a dissociation constant of 5 μM. When is half of it filled?</p><ol class="bch-opts"><li>At 5 μM of free ligand</li><li>At 10 μM of free ligand</li><li>At any concentration above 1 μM</li></ol><details class="bch-q-key"><summary>Show the answer</summary><p>The dissociation constant is the free ligand concentration that fills half of the sites.</p><ul><li><b>Correct:</b> At 5 μM of free ligand: </li><li>At 10 μM of free ligand: </li><li>At any concentration above 1 μM: </li></ul></details></div></div></div>
+  </section>
+  <section class="bch-part bch-step" id="figure" aria-labelledby="h-figure">
+    <p class="bch-step-k">Part 4 · See it</p>
+    <h2 id="h-figure" tabindex="-1">See it first</h2>
+    <div class="bch-step-body"><figure class="bch-figure bch-lesson-fig"><div class="bch-figimg" data-fig="enzyme-basics-pocket"><img src="../figures/enzyme-basics-pocket.svg" alt="Top: a protein chain drawn as a line with residues 41, 133 and 268 marked far apart. Bottom: the folded enzyme, where the same three residues line one pocket, the active site, which holds the substrate S." width="640" height="496" loading="lazy" decoding="async"></div><figcaption>Three <a class="gl" href="../notes/peptide-bond.html" data-c="residue">residues</a> from different parts of the chain line one pocket. <span class="bch-credit">LevlPrep original diagram.</span></figcaption></figure></div>
+  </section>
+  <section class="bch-part bch-step" id="chain" aria-labelledby="h-chain">
+    <p class="bch-step-k">Part 5 · Step by step</p>
+    <h2 id="h-chain" tabindex="-1">How it works, step by step</h2>
+    <div class="bch-step-body"><ol class="bch-chain"><li><span class="bch-cause">The chain folds</span><span class="bch-arrow" aria-hidden="true">→</span><span class="bch-effect">side chains from distant places line one pocket</span></li><li><span class="bch-cause">The substrate fits the pocket</span><span class="bch-arrow" aria-hidden="true">→</span><span class="bch-effect">weak interactions hold it, and the <span class="gl" tabindex="0" data-c="es-complex">enzyme-substrate complex</span> forms</span></li><li><span class="bch-cause">Binding can change the shape of the enzyme</span><span class="bch-arrow" aria-hidden="true">→</span><span class="bch-effect">the reacting groups move into place</span></li><li><span class="bch-cause">Side chains and any <span class="gl" tabindex="0" data-c="cofactor">cofactor</span> act on the substrate</span><span class="bch-arrow" aria-hidden="true">→</span><span class="bch-effect">bonds break and form</span></li><li><span class="bch-cause">The product fits less well and leaves</span><span class="bch-arrow" aria-hidden="true">→</span><span class="bch-effect">the enzyme is ready for the next one</span></li></ol></div>
+  </section>
+  <section class="bch-part bch-step" id="ideas" aria-labelledby="h-ideas">
+    <p class="bch-step-k">Part 6 · Key ideas</p>
+    <h2 id="h-ideas" tabindex="-1">Key ideas</h2>
+    <div class="bch-step-body"><ul class="bch-ideas"><li>The <b><span class="gl" tabindex="0" data-c="active-site">active site</span></b> is a small pocket where the substrate binds and reacts.</li><li>E + S → ES → E + P. The enzyme comes out unchanged.</li><li><b>Cofactors</b> are metal ions or <span class="gl" tabindex="0" data-c="coenzyme">coenzymes</span>. Without its cofactor an enzyme is an <span class="gl" tabindex="0" data-c="apoenzyme">apoenzyme</span>, usually inactive.</li><li>Enzymes are sorted into seven classes by the <b>reaction</b>, not by shape.</li><li>Fit has to match in shape, charge and handedness.</li></ul></div>
+  </section>
+  <section class="bch-part bch-step" id="misconception" aria-labelledby="h-misconception">
+    <p class="bch-step-k">Part 7 · Misconception</p>
+    <h2 id="h-misconception" tabindex="-1">A common mistake</h2>
+    <div class="bch-step-body bch-misconception"><p class="bch-wrong"><b>The wrong idea:</b> The substrate fits the enzyme like a key in a stiff lock.</p><p class="bch-right"><b>What actually happens:</b> Many enzymes change shape when the substrate binds. This is <span class="gl" tabindex="0" data-c="induced-fit">induced fit</span>, and it helps put the reacting groups in place.</p></div>
+  </section>
+  <section class="bch-part bch-step" id="check" aria-labelledby="h-check">
+    <p class="bch-step-k">Part 8 · Check yourself</p>
+    <h2 id="h-check" tabindex="-1">Check yourself</h2>
+    <div class="bch-step-body"><p class="bch-hint">Anything you miss goes into your review queue.</p><div class="bch-qs" data-set="check"><div class="bch-q" data-qid="bch-enzyme-basics-1"><p class="bch-q-stem"><span class="bch-q-n">1.</span> What is an active site?</p><ol class="bch-opts"><li>The whole outer surface of an enzyme</li><li>The stretch of 10 to 20 neighboring residues at the start of the chain</li><li>The pocket where the substrate binds and reacts</li><li>The place where the ribosome attached the first amino acid</li></ol><details class="bch-q-key"><summary>Show the answer</summary><p>Binding and reaction happen in the same small pocket.</p><ul><li>The whole outer surface of an enzyme: The active site is a small part of the enzyme. Most of the surface touches water.</li><li>The stretch of 10 to 20 neighboring residues at the start of the chain: Its side chains usually come from places far apart in the sequence.</li><li><b>Correct:</b> The pocket where the substrate binds and reacts: Right: a small pocket or groove that holds the substrate next to the reacting groups.</li><li>The place where the ribosome attached the first amino acid: That is the N-terminus. It has no fixed link to where substrates bind.</li></ul></details></div><div class="bch-set"><section class="bch-stim" data-stim="enzyme-basics-s1" aria-labelledby="stim-enzyme-basics-s1"><p class="bch-stim-k">Data</p><h3 id="stim-enzyme-basics-s1">An enzyme that stops working</h3><div class="bch-stim-text">Enzyme P was mixed with EDTA, a small molecule that grips metal ions, and then dialyzed to wash the EDTA and its metal away. Metal ions were added back to separate samples, each at the same concentration.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Activity of enzyme P (invented data for practice)"><table class="bch-data"><caption>Activity of enzyme P (invented data for practice)</caption><thead><tr><th scope="col">Sample</th><th scope="col">Activity (units/mg)</th></tr></thead><tbody><tr><th scope="row">Untreated</th><td>120</td></tr><tr><th scope="row">After EDTA and dialysis</th><td>3</td></tr><tr><th scope="row">Then zinc added</th><td>108</td></tr><tr><th scope="row">Then magnesium added</th><td>4</td></tr><tr><th scope="row">Then calcium added</th><td>3</td></tr></tbody></table></div><p class="bch-small bch-stim-src">Data made up for practice.</p></section><div class="bch-q" data-qid="bch-enzyme-basics-3"><p class="bch-q-stem"><span class="bch-q-n">2.</span> What do the first three rows show?</p><ol class="bch-opts"><li>EDTA unfolded the enzyme for good</li><li>Enzyme P needs a bound metal ion as a cofactor</li><li>Zinc is the substrate of enzyme P</li><li>EDTA fills the active site in place of the substrate</li></ol><details class="bch-q-key"><summary>Show the answer</summary><p>Remove it and activity goes. Put it back and activity returns. That is the test for a cofactor.</p><ul><li>EDTA unfolded the enzyme for good: Then adding zinc back could not restore 108 of the 120 units.</li><li><b>Correct:</b> Enzyme P needs a bound metal ion as a cofactor: Right: taking the metal away stops the enzyme and putting zinc back restores it.</li><li>Zinc is the substrate of enzyme P: A substrate is used up and turned into product. Here zinc lets the enzyme work.</li><li>EDTA fills the active site in place of the substrate: EDTA was washed out by dialysis, and the enzyme was still inactive afterwards.</li></ul></details></div><div class="bch-q" data-qid="bch-enzyme-basics-4"><p class="bch-q-stem"><span class="bch-q-n">3.</span> What percent of the untreated activity did zinc restore?</p><p class="bch-small">Type a number, then its unit (%).</p><details class="bch-q-key"><summary>Show the answer</summary><p><math class="bch-m"><semantics><mrow><mfrac><mn>108</mn><mn>120</mn></mfrac><mo>=</mo><mn>90</mn><mo>%</mo></mrow><annotation encoding="application/x-tex">\frac{108}{120} = 90\%</annotation></semantics></math>. The missing 10% may be enzyme that was damaged on the way, or that did not regain its zinc.</p><ul><li>Answer: 90%</li></ul></details></div><div class="bch-q" data-qid="bch-enzyme-basics-6"><p class="bch-q-stem"><span class="bch-q-n">4.</span> Which prediction fits the magnesium row best?</p><ol class="bch-opts"><li>The metal site suits zinc and does not make a working enzyme with magnesium</li><li>Magnesium would restore the activity if the zinc were left in as well</li><li>Any metal ion with a charge of +2 can take the place of zinc</li><li>Magnesium destroyed the enzyme that EDTA had left behind</li></ol><details class="bch-q-key"><summary>Show the answer</summary><p>Size, charge and preferred partners all matter. Two ions with the same charge are not interchangeable.</p><ul><li><b>Correct:</b> The metal site suits zinc and does not make a working enzyme with magnesium: Right: at the same concentration, magnesium gives back almost nothing.</li><li>Magnesium would restore the activity if the zinc were left in as well: The zinc would do that by itself, so the result would say nothing about magnesium.</li><li>Any metal ion with a charge of +2 can take the place of zinc: Magnesium and calcium are both +2, and neither one works.</li><li>Magnesium destroyed the enzyme that EDTA had left behind: The value of 4 is about the same as before the magnesium was added.</li></ul></details></div></div><div class="bch-set"><section class="bch-stim" data-stim="enzyme-basics-s3" aria-labelledby="stim-enzyme-basics-s3"><p class="bch-stim-k">Data</p><h3 id="stim-enzyme-basics-s3">Four versions of one substrate</h3><div class="bch-stim-text">An enzyme breaks an ester bond in its natural substrate, S. Chemists made three relatives of S and measured how well each binds and whether it reacts.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Binding of S and three relatives (invented data for practice)"><table class="bch-data"><caption>Binding of S and three relatives (invented data for practice)</caption><thead><tr><th scope="col">Compound</th><th scope="col">What is different</th><th scope="col"><i>K</i><sub>d</sub> (μM)</th><th scope="col">Reacts?</th></tr></thead><tbody><tr><th scope="row">S</th><td>Nothing</td><td>20</td><td>Yes</td></tr><tr><th scope="row">1</th><td>Mirror image of S</td><td>900</td><td>No</td></tr><tr><th scope="row">2</th><td>An OH group replaced by H</td><td>640</td><td>Slowly</td></tr><tr><th scope="row">3</th><td>A CH<sub>3</sub> group added near the ester bond</td><td>Above 5000</td><td>No</td></tr></tbody></table></div><p class="bch-small bch-stim-src">Data made up for practice.</p></section><div class="bch-q" data-qid="bch-enzyme-basics-11"><p class="bch-q-stem"><span class="bch-q-n">5.</span> How many times more weakly does compound 2 bind than S?</p><p class="bch-small">Type a number.</p><details class="bch-q-key"><summary>Show the answer</summary><p><math class="bch-m"><semantics><mrow><mfrac><mn>640</mn><mn>20</mn></mfrac><mo>=</mo><mn>32</mn></mrow><annotation encoding="application/x-tex">\frac{640}{20} = 32</annotation></semantics></math> times. A larger <i>K</i><sub>d</sub> means weaker binding.</p><ul><li>Answer: 32</li></ul></details></div></div><div class="bch-q" data-qid="bch-enzyme-basics-14"><p class="bch-q-stem"><span class="bch-q-n">6.</span> Name the enzyme class from the reaction.</p><p class="bch-small">Fill in each blank.</p><details class="bch-q-key"><summary>Show the answer</summary><p>Ask what changes: a group moves, water splits a bond, or electrons move.</p><ul><li>A complete answer: An enzyme that moves a phosphate group is a transferase, one that splits bonds with water is a hydrolase, and one that moves electrons is an oxidoreductase.</li></ul></details></div><div class="bch-q" data-qid="bch-enzyme-basics-16"><p class="bch-q-stem"><span class="bch-q-n">7.</span> The active site of an enzyme is formed by residues 41, 133 and 268. How can they act together?</p><ol class="bch-opts"><li>Peptide bonds link the three residues directly</li><li>The chain is cut, and the three pieces join</li><li>Folding brings them close together in space</li><li>Each one works in a different copy of the enzyme</li></ol><details class="bch-q-key"><summary>Show the answer</summary><p>This is also why unfolding an enzyme stops it. The residues are all still there, but the pocket is gone.</p><ul><li>Peptide bonds link the three residues directly: Peptide bonds join neighbors in the sequence, such as 41 and 42.</li><li>The chain is cut, and the three pieces join: The chain stays whole. Cutting it is not needed.</li><li><b>Correct:</b> Folding brings them close together in space: Right: tertiary structure puts distant parts of the chain side by side.</li><li>Each one works in a different copy of the enzyme: They act on the same substrate at the same time, in one pocket.</li></ul></details></div><div class="bch-q" data-qid="bch-enzyme-basics-18"><p class="bch-q-stem"><span class="bch-q-n">8.</span> Which statements about cofactors are right? Select all that apply.</p><ol class="bch-opts"><li>Each enzyme needs one to work</li><li>A coenzyme is one kind of cofactor</li><li>A cofactor is used up in place of the substrate</li><li>Cofactors are short proteins</li></ol><details class="bch-q-key"><summary>Show the answer</summary><p>Cofactor is the wide word. Coenzyme and metal ion are the two kinds.</p><ul><li>Each enzyme needs one to work: Not right: many enzymes need nothing but their own side chains.</li><li><b>Correct:</b> A coenzyme is one kind of cofactor: Right: coenzymes are the small organic cofactors. Metal ions are the other kind.</li><li>A cofactor is used up in place of the substrate: Not right: it is part of the working enzyme and is restored for the next round.</li><li>Cofactors are short proteins: Not right: they are metal ions or small organic molecules.</li></ul></details></div></div></div>
+  </section>
+  <section class="bch-part bch-step" id="summary" aria-labelledby="h-summary">
+    <p class="bch-step-k">Part 9 · Summary</p>
+    <h2 id="h-summary" tabindex="-1">Summary</h2>
+    <div class="bch-step-body">An enzyme binds its substrate in a small pocket built by folding, the active site. Weak interactions hold the substrate, and side chains, sometimes with a metal ion or coenzyme, do the chemistry. Remove a needed cofactor and you have an apoenzyme that does not work until the cofactor returns.</div>
+  </section>
+  <section class="bch-part bch-step" id="next" aria-labelledby="h-next">
+    <p class="bch-step-k">Part 10 · Up next</p>
+    <h2 id="h-next" tabindex="-1">What comes next</h2>
+    <div class="bch-step-body"><nav class="bch-nav-ref" aria-label="Next topic"><p><a class="btn-press sm" href="transition-state.html">Transition states and activation energy &rarr;</a></p></nav></div>
+  </section>
+  <section class="bch-part bch-step" id="connections" aria-labelledby="h-connections">
+    <p class="bch-step-k">Part 11 · Connections</p>
+    <h2 id="h-connections" tabindex="-1">Connections</h2>
+    <div class="bch-step-body"><ul class="bch-links bch-nav-ref"><li><a href="../notes/noncovalent-interactions.html">Back: Noncovalent interactions (1.1)</a></li><li><a href="transition-state.html">Next: Transition states and activation energy (6.2)</a></li></ul></div>
+  </section>
+    <div class="bch-ls-actions bch-nav-ref"><button type="button" class="bch-ls-back">&larr; Previous</button><button type="button" class="bch-ls-go">Continue &rarr;</button><a class="bch-ls-go" hidden href="transition-state.html">Next lesson &rarr;</a></div>
+  </div>
+  <div class="cx-ls-end">
+    <!-- share row and question set link removed from lesson steps (owner 2026-11-24; design pass 2026-12-12) -->
+  </div>
+  </main>
+</div>
+</div>
+</div>
+<script>(function(){var s=document.querySelector('.bch-ls'),p=s&&s.querySelectorAll('.bch-step');if(!p||p.length<2)return;var i=0;try{var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h)),q=e&&e.closest('.bch-step');if(q)i=[].indexOf.call(p,q);else i=Math.max(0,Math.min((JSON.parse(localStorage.getItem('biochemistry_step_'+document.body.getAttribute('data-topic')))||{}).step|0,p.length-1));}catch(x){}for(var k=0;k<p.length;k++)p[k].classList.toggle('is-on',k===i);})();</script>
+<footer class="bch-foot xshell">
+  <p class="bch-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="bch-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="biochemistry" data-report-question="lesson:enzyme-basics">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script type="application/json" id="bch-page-data">{"topic":"enzyme-basics","unit":"enzyme-mechanisms","free":false,"prereq":[{"id":"enzyme-basics-pre-1","type":"single","unit":"enzyme-mechanisms","topic":"enzyme-basics","q":"How can residues far apart in a sequence end up touching?","options":["The chain folds and brings them together","Peptide bonds form between them","The ribosome joins them twice"],"correct":0,"why":{"correct":"Tertiary structure is the full fold of one chain. It puts distant residues side by side.","options":["","",""]},"reviewHref":"../notes/tertiary-structure.html","reviewTitle":"Tertiary structure, motifs and domains"},{"id":"enzyme-basics-pre-2","type":"single","unit":"enzyme-mechanisms","topic":"enzyme-basics","q":"A site has a dissociation constant of 5 μM. When is half of it filled?","options":["At 5 μM of free ligand","At 10 μM of free ligand","At any concentration above 1 μM"],"correct":0,"why":{"correct":"The dissociation constant is the free ligand concentration that fills half of the sites.","options":["","",""]},"reviewHref":"../notes/binding-equilibria.html","reviewTitle":"Binding and the dissociation constant"}],"check":[{"id":"bch-enzyme-basics-1","type":"single","unit":"enzyme-mechanisms","topic":"enzyme-basics","practice":"1","level":"recall","diff":1,"q":"What is an active site?","options":["The whole outer surface of an enzyme","The stretch of 10 to 20 neighboring residues at the start of the chain","The pocket where the substrate binds and reacts","The place where the ribosome attached the first amino acid"],"correct":2,"why":{"correct":"Binding and reaction happen in the same small pocket.","options":["The active site is a small part of the enzyme. Most of the surface touches water.","Its side chains usually come from places far apart in the sequence.","Right: a small pocket or groove that holds the substrate next to the reacting groups.","That is the N-terminus. It has no fixed link to where substrates bind."]}},{"id":"bch-enzyme-basics-3","type":"single","unit":"enzyme-mechanisms","topic":"enzyme-basics","practice":"5","level":"apply","diff":2,"stimulus":"enzyme-basics-s1","q":"What do the first three rows show?","options":["EDTA unfolded the enzyme for good","Enzyme P needs a bound metal ion as a cofactor","Zinc is the substrate of enzyme P","EDTA fills the active site in place of the substrate"],"correct":1,"why":{"correct":"Remove it and activity goes. Put it back and activity returns. That is the test for a cofactor.","options":["Then adding zinc back could not restore 108 of the 120 units.","Right: taking the metal away stops the enzyme and putting zinc back restores it.","A substrate is used up and turned into product. Here zinc lets the enzyme work.","EDTA was washed out by dialysis, and the enzyme was still inactive afterwards."]}},{"id":"bch-enzyme-basics-4","type":"numeric","unit":"enzyme-mechanisms","topic":"enzyme-basics","practice":"4","level":"apply","diff":1,"stimulus":"enzyme-basics-s1","q":"What percent of the untreated activity did zinc restore?","numeric":{"from":{"fn":"pct","args":[108,120]},"prob":false,"unit":"%","tol":0.6,"mistakes":[{"from":{"fn":"pct","args":[105,120]},"why":"That is the gain over the treated sample. The question compares the restored activity with the untreated one.","value":87.5}],"answer":90},"why":{"correct":"\u003cmath class=\"bch-m\">\u003csemantics>\u003cmrow>\u003cmfrac>\u003cmn>108\u003c/mn>\u003cmn>120\u003c/mn>\u003c/mfrac>\u003cmo>=\u003c/mo>\u003cmn>90\u003c/mn>\u003cmo>%\u003c/mo>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\frac{108}{120} = 90\\%\u003c/annotation>\u003c/semantics>\u003c/math>. The missing 10% may be enzyme that was damaged on the way, or that did not regain its zinc."}},{"id":"bch-enzyme-basics-6","type":"single","unit":"enzyme-mechanisms","topic":"enzyme-basics","practice":"6","level":"analyze","diff":2,"stimulus":"enzyme-basics-s1","q":"Which prediction fits the magnesium row best?","options":["The metal site suits zinc and does not make a working enzyme with magnesium","Magnesium would restore the activity if the zinc were left in as well","Any metal ion with a charge of +2 can take the place of zinc","Magnesium destroyed the enzyme that EDTA had left behind"],"correct":0,"why":{"correct":"Size, charge and preferred partners all matter. Two ions with the same charge are not interchangeable.","options":["Right: at the same concentration, magnesium gives back almost nothing.","The zinc would do that by itself, so the result would say nothing about magnesium.","Magnesium and calcium are both +2, and neither one works.","The value of 4 is about the same as before the magnesium was added."]}},{"id":"bch-enzyme-basics-11","type":"numeric","unit":"enzyme-mechanisms","topic":"enzyme-basics","practice":"4","level":"apply","diff":1,"stimulus":"enzyme-basics-s3","q":"How many times more weakly does compound 2 bind than S?","numeric":{"from":{"fn":"div","args":[640,20]},"prob":false,"rel":0.02,"mistakes":[{"value":620,"why":"That is the difference. \"How many times\" asks for a ratio."}],"answer":32},"why":{"correct":"\u003cmath class=\"bch-m\">\u003csemantics>\u003cmrow>\u003cmfrac>\u003cmn>640\u003c/mn>\u003cmn>20\u003c/mn>\u003c/mfrac>\u003cmo>=\u003c/mo>\u003cmn>32\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\frac{640}{20} = 32\u003c/annotation>\u003c/semantics>\u003c/math> times. A larger \u003ci>K\u003c/i>\u003csub>d\u003c/sub> means weaker binding."}},{"id":"bch-enzyme-basics-14","type":"specific","unit":"enzyme-mechanisms","topic":"enzyme-basics","practice":"1","level":"apply","diff":2,"q":"Name the enzyme class from the reaction.","specific":{"frame":"An enzyme that moves a phosphate group from ATP to a sugar is a ___. One that uses water to split a peptide bond is a ___. One that moves electrons from one molecule to another is an ___.","slots":{"a":{"label":"Moves a group","options":["transferase","hydrolase","ligase"],"correct":0,"why":{"1":"A hydrolase uses water to split a bond. Here the phosphate goes to a sugar.","2":"A ligase joins two molecules and pays with ATP. Here one group changes places."}},"b":{"label":"Splits with water","options":["hydrolase","lyase","isomerase"],"correct":0,"why":{"1":"A lyase breaks bonds without water, and leaves a double bond or a ring.","2":"An isomerase rearranges one molecule. Here one molecule becomes two."}},"c":{"label":"Moves electrons","options":["oxidoreductase","transferase","translocase"],"correct":0,"why":{"1":"Transferases move groups of atoms. Electron transfer has its own class.","2":"A translocase moves something across a membrane."}}},"model":"An enzyme that moves a phosphate group is a transferase, one that splits bonds with water is a hydrolase, and one that moves electrons is an oxidoreductase."},"why":{"correct":"Ask what changes: a group moves, water splits a bond, or electrons move."}},{"id":"bch-enzyme-basics-16","type":"single","unit":"enzyme-mechanisms","topic":"enzyme-basics","practice":"2","level":"apply","diff":2,"q":"The active site of an enzyme is formed by residues 41, 133 and 268. How can they act together?","options":["Peptide bonds link the three residues directly","The chain is cut, and the three pieces join","Folding brings them close together in space","Each one works in a different copy of the enzyme"],"correct":2,"why":{"correct":"This is also why unfolding an enzyme stops it. The residues are all still there, but the pocket is gone.","options":["Peptide bonds join neighbors in the sequence, such as 41 and 42.","The chain stays whole. Cutting it is not needed.","Right: tertiary structure puts distant parts of the chain side by side.","They act on the same substrate at the same time, in one pocket."]}},{"id":"bch-enzyme-basics-18","type":"multi","unit":"enzyme-mechanisms","topic":"enzyme-basics","practice":"1","level":"apply","diff":2,"q":"Which statements about cofactors are right? Select all that apply.","options":["Each enzyme needs one to work","A coenzyme is one kind of cofactor","A cofactor is used up in place of the substrate","Cofactors are short proteins"],"correct":[1],"why":{"correct":"Cofactor is the wide word. Coenzyme and metal ion are the two kinds.","options":["Not right: many enzymes need nothing but their own side chains.","Right: coenzymes are the small organic cofactors. Metal ions are the other kind.","Not right: it is part of the working enzyme and is restored for the next round.","Not right: they are metal ions or small organic molecules."]}}],"stimuli":{"enzyme-basics-s1":{"kind":"quantitative","title":"An enzyme that stops working","html":"\u003cdiv class=\"bch-stim-text\">Enzyme P was mixed with EDTA, a small molecule that grips metal ions, and then dialyzed to wash the EDTA and its metal away. Metal ions were added back to separate samples, each at the same concentration.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Activity of enzyme P (invented data for practice)\">\u003ctable class=\"bch-data\">\u003ccaption>Activity of enzyme P (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Sample\u003c/th>\u003cth scope=\"col\">Activity (units/mg)\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">Untreated\u003c/th>\u003ctd>120\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">After EDTA and dialysis\u003c/th>\u003ctd>3\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Then zinc added\u003c/th>\u003ctd>108\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Then magnesium added\u003c/th>\u003ctd>4\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Then calcium added\u003c/th>\u003ctd>3\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"bch-small bch-stim-src\">Data made up for practice.\u003c/p>"},"enzyme-basics-s3":{"kind":"quantitative","title":"Four versions of one substrate","html":"\u003cdiv class=\"bch-stim-text\">An enzyme breaks an ester bond in its natural substrate, S. Chemists made three relatives of S and measured how well each binds and whether it reacts.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Binding of S and three relatives (invented data for practice)\">\u003ctable class=\"bch-data\">\u003ccaption>Binding of S and three relatives (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Compound\u003c/th>\u003cth scope=\"col\">What is different\u003c/th>\u003cth scope=\"col\">\u003ci>K\u003c/i>\u003csub>d\u003c/sub> (μM)\u003c/th>\u003cth scope=\"col\">Reacts?\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">S\u003c/th>\u003ctd>Nothing\u003c/td>\u003ctd>20\u003c/td>\u003ctd>Yes\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">1\u003c/th>\u003ctd>Mirror image of S\u003c/td>\u003ctd>900\u003c/td>\u003ctd>No\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">2\u003c/th>\u003ctd>An OH group replaced by H\u003c/td>\u003ctd>640\u003c/td>\u003ctd>Slowly\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">3\u003c/th>\u003ctd>A CH\u003csub>3\u003c/sub> group added near the ester bond\u003c/td>\u003ctd>Above 5000\u003c/td>\u003ctd>No\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"bch-small bch-stim-src\">Data made up for practice.\u003c/p>"}}}</script>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/lesson.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script src="../../assets/premium.js" defer></script>
+<script>window.BchSection = 'learn'; window.BchBase = '../';</script>
+<script src="../assets/bch-curriculum.js" defer></script>
+<script src="../assets/bch-core.js" defer></script>
+<script src="../assets/bch-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/bch-expr.js" defer></script>
+<script src="../assets/bch-math.js" defer></script>
+<script src="../assets/bch-calc.js" defer></script>
+<script src="../assets/bch-grade.js" defer></script>
+<script src="../assets/bch-questions.js" defer></script>
+<script src="../assets/bch-lesson.js" defer></script>
+<script src="../assets/bch-toc.js" defer></script>
+</body>
+</html>
