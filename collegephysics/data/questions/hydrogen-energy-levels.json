@@ -1,0 +1,810 @@
+{
+ "stimuli": {
+  "hydrogen-energy-levels-s1": {
+   "kind": "quantitative",
+   "title": "The light of a nebula",
+   "text": "A glowing cloud of gas in space sends out light at a few sharp wavelengths. Most of the lines come from hydrogen, whose energy levels are −13.6 eV/<i>n</i>². Use <i>hc</i> = 1240 eV·nm.",
+   "source": "Standard wavelengths of nebular lines, rounded",
+   "table": {
+    "caption": "The light of a nebula",
+    "cols": [
+     "Line",
+     "Wavelength (nm)"
+    ],
+    "rows": [
+     [
+      "1",
+      "656"
+     ],
+     [
+      "2",
+      "501"
+     ],
+     [
+      "3",
+      "486"
+     ],
+     [
+      "4",
+      "434"
+     ],
+     [
+      "5",
+      "410"
+     ]
+    ]
+   }
+  },
+  "hydrogen-energy-levels-s2": {
+   "kind": "quantitative",
+   "title": "An imaginary atom",
+   "text": "A thin gas is made of atoms with these energy levels. At first all atoms are in the ground state. Use <i>hc</i> = 1240 eV·nm.",
+   "invented": true,
+   "table": {
+    "caption": "An imaginary atom (invented data for practice)",
+    "cols": [
+     "Level",
+     "Energy (eV)"
+    ],
+    "rows": [
+     [
+      "Third excited state",
+      "−1.6"
+     ],
+     [
+      "Second excited state",
+      "−3.1"
+     ],
+     [
+      "First excited state",
+      "−5.4"
+     ],
+     [
+      "Ground state",
+      "−9.2"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-hydrogen-energy-levels-1",
+   "unit": "atomic-nuclear",
+   "topic": "hydrogen-energy-levels",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is the ground state of an atom?",
+   "options": [
+    "The state in which its electron has been removed",
+    "The state with the lowest energy the atom can have",
+    "The state in which its electron stands still",
+    "The state just after the atom has absorbed a photon"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Atoms at room temperature are almost all in their ground state.",
+    "options": [
+     "Then the atom is ionized.",
+     "Right: for hydrogen it is <i>n</i> = 1.",
+     "An electron in an atom is never at rest, not even in the lowest level.",
+     "That is an excited state."
+    ]
+   }
+  },
+  {
+   "id": "cph-hydrogen-energy-levels-2",
+   "unit": "atomic-nuclear",
+   "topic": "hydrogen-energy-levels",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the energy of a photon of line 3, in eV?",
+   "stimulus": "hydrogen-energy-levels-s1",
+   "why": {
+    "correct": "$E = \\frac{hc}{\\lambda} = \\frac{1240\\ \\text{eV·nm}}{486\\ \\text{nm}} = 2.55$ eV."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1240,
+      486
+     ]
+    },
+    "prob": false,
+    "unit": "eV",
+    "rel": 0.022,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        486,
+        1240
+       ]
+      },
+      "why": "Divide <i>hc</i> by the wavelength, not the other way around."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-hydrogen-energy-levels-3",
+   "unit": "atomic-nuclear",
+   "topic": "hydrogen-energy-levels",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Line 3 comes from electrons that drop to <i>n</i> = 2. From which level <i>n</i> do they start?",
+   "stimulus": "hydrogen-energy-levels-s1",
+   "why": {
+    "correct": "The level <i>n</i> = 2 lies at −3.40 eV. The start lies 2.55 eV higher, at −0.85 eV. $\\frac{13.6}{n^2} = 0.85$ gives $n^2 = 16$ and $n = 4$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        13.6,
+        {
+         "fn": "sub",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            13.6,
+            4
+           ]
+          },
+          {
+           "fn": "div",
+           "args": [
+            1240,
+            486
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        5,
+        1
+       ]
+      },
+      "why": "Check: −13.6/25 is −0.54 eV, and that is 2.86 eV above −3.40 eV."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-hydrogen-energy-levels-4",
+   "unit": "atomic-nuclear",
+   "topic": "hydrogen-energy-levels",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Hydrogen has another line, from <i>n</i> = 7 to <i>n</i> = 2. At what wavelength should you look for it, in nm?",
+   "stimulus": "hydrogen-energy-levels-s1",
+   "why": {
+    "correct": "$\\Delta E = 13.6\\left(\\frac{1}{4} - \\frac{1}{49}\\right) = 3.12$ eV. $\\lambda = \\frac{1240}{3.12} = 397$ nm, at the violet edge of what we can see."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1240,
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          13.6,
+          4
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          13.6,
+          49
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "nm",
+    "tol": 3,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1240,
+        {
+         "fn": "div",
+         "args": [
+          13.6,
+          49
+         ]
+        }
+       ]
+      },
+      "why": "That is the photon that frees an electron from <i>n</i> = 7. Take the difference of two levels."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-hydrogen-energy-levels-5",
+   "unit": "atomic-nuclear",
+   "topic": "hydrogen-energy-levels",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which line does not come from hydrogen, and how can you tell?",
+   "stimulus": "hydrogen-energy-levels-s1",
+   "options": [
+    "656 nm: its photons have too little energy for hydrogen",
+    "410 nm: it lies too far from the other lines",
+    "501 nm: no two levels of hydrogen differ by 2.48 eV",
+    "434 nm: hydrogen has just three visible lines"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This line comes from oxygen that has lost two electrons.",
+    "options": [
+     "1.89 eV is the step from <i>n</i> = 3 to <i>n</i> = 2.",
+     "3.02 eV is the step from <i>n</i> = 6 to <i>n</i> = 2.",
+     "Right: above −3.40 eV, 2.48 eV leads to −0.92 eV, and there is no such level.",
+     "2.86 eV is the step from <i>n</i> = 5 to <i>n</i> = 2. There are four easy ones to see."
+    ]
+   }
+  },
+  {
+   "id": "cph-hydrogen-energy-levels-6",
+   "unit": "atomic-nuclear",
+   "topic": "hydrogen-energy-levels",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the ionization energy of this atom, in eV?",
+   "stimulus": "hydrogen-energy-levels-s2",
+   "why": {
+    "correct": "The electron must be lifted from −9.2 eV to 0: 9.2 eV."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      9.2,
+      1
+     ]
+    },
+    "prob": false,
+    "unit": "eV",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        9.2,
+        1.6
+       ]
+      },
+      "why": "The electron is free at 0 eV, not at the third excited state."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-hydrogen-energy-levels-7",
+   "unit": "atomic-nuclear",
+   "topic": "hydrogen-energy-levels",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the longest wavelength that this gas, at first in its ground state, absorbs, in nm?",
+   "stimulus": "hydrogen-energy-levels-s2",
+   "why": {
+    "correct": "The longest wavelength is the smallest step up from the ground state: $-5.4 - (-9.2) = 3.8$ eV. $\\lambda = \\frac{1240}{3.8} = 326$ nm."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1240,
+      {
+       "fn": "sub",
+       "args": [
+        9.2,
+        5.4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "nm",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1240,
+        {
+         "fn": "sub",
+         "args": [
+          3.1,
+          1.6
+         ]
+        }
+       ]
+      },
+      "why": "No atom is in that level at first. Start from the ground state."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1240,
+        9.2
+       ]
+      },
+      "why": "That photon removes the electron. It is the shortest wavelength of the steps, not the longest."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-hydrogen-energy-levels-8",
+   "unit": "atomic-nuclear",
+   "topic": "hydrogen-energy-levels",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Some atoms are lifted to the third excited state. How many different photon energies can the gas then give off on its way down?",
+   "stimulus": "hydrogen-energy-levels-s2",
+   "why": {
+    "correct": "Count the pairs of levels. From the top: 3 ways down. From the second excited state: 2. From the first: 1. In all $3 + 2 + 1 = 6$, and no two of the steps are equal."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        3
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "An atom can also stop on the way and then drop from there."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-hydrogen-energy-levels-9",
+   "unit": "atomic-nuclear",
+   "topic": "hydrogen-energy-levels",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A photon of 4.5 eV meets an atom in the ground state. Then an electron with a kinetic energy of 4.5 eV hits another one. What can happen?",
+   "stimulus": "hydrogen-energy-levels-s2",
+   "options": [
+    "Both hand over 3.8 eV and keep the remaining 0.7 eV",
+    "The photon passes by, and the electron can hand over 3.8 eV",
+    "Both pass by, because 4.5 eV fits no step of this atom",
+    "The photon is absorbed, and the electron passes by"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Photons must match a step exactly. Colliding electrons just need enough.",
+    "options": [
+     "A photon cannot give away a part of its energy to lift an electron to a level.",
+     "Right: a photon gives all or nothing. An electron can keep the other 0.7 eV.",
+     "An electron is not absorbed. It can lose just the part that fits.",
+     "4.5 eV leads to −4.7 eV, and there is no such level for the atom."
+    ]
+   }
+  },
+  {
+   "id": "cph-hydrogen-energy-levels-10",
+   "unit": "atomic-nuclear",
+   "topic": "hydrogen-energy-levels",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the energy of the <i>n</i> = 3 level of hydrogen, in eV?",
+   "why": {
+    "correct": "$E_3 = -\\frac{13.6\\ \\text{eV}}{3^2} = -1.51$ eV."
+   },
+   "numeric": {
+    "from": {
+     "fn": "hydrogen",
+     "args": [
+      3
+     ]
+    },
+    "prob": false,
+    "unit": "eV",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        -13.6,
+        3
+       ]
+      },
+      "why": "Divide by <i>n</i>², not by <i>n</i>."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        13.6,
+        9
+       ]
+      },
+      "why": "A bound electron has a negative energy."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-hydrogen-energy-levels-11",
+   "unit": "atomic-nuclear",
+   "topic": "hydrogen-energy-levels",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "An electron in hydrogen drops from <i>n</i> = 2 to <i>n</i> = 1. Write the setup for the wavelength of the photon in nm, with <i>hc</i> = 1240 eV·nm. Then give the number.",
+   "why": {
+    "correct": "$\\Delta E = 13.6\\left(1 - \\frac{1}{4}\\right) = 10.2$ eV. $\\lambda = \\frac{1240}{10.2} = 122$ nm, ultraviolet."
+   },
+   "setup": {
+    "answer": "1240 / (13.6 * (1/1^2 - 1/2^2))",
+    "mistakes": [
+     {
+      "expr": "1240 / (13.6 * (1/1 - 1/2))",
+      "why": "The levels go with 1/<i>n</i>². Square the 2."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       1240,
+       {
+        "fn": "mul",
+        "args": [
+         13.6,
+         {
+          "fn": "sub",
+          "args": [
+           {
+            "fn": "div",
+            "args": [
+             1,
+             {
+              "fn": "pow",
+              "args": [
+               1,
+               2
+              ]
+             }
+            ]
+           },
+           {
+            "fn": "div",
+            "args": [
+             1,
+             {
+              "fn": "pow",
+              "args": [
+               2,
+               2
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "nm",
+     "rel": 0.02,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-hydrogen-energy-levels-12",
+   "unit": "atomic-nuclear",
+   "topic": "hydrogen-energy-levels",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Hydrogen atoms in a hot star are in the <i>n</i> = 2 level. What is the least energy that removes the electron, in eV?",
+   "why": {
+    "correct": "The electron is at −3.40 eV, so 3.40 eV brings it to zero. An ordinary near ultraviolet photon will do."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      13.6,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "eV",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        13.6,
+        {
+         "fn": "div",
+         "args": [
+          13.6,
+          4
+         ]
+        }
+       ]
+      },
+      "why": "That lifts it from the ground state to <i>n</i> = 2."
+     },
+     {
+      "value": 13.6,
+      "why": "That holds for an electron in the ground state."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-hydrogen-energy-levels-13",
+   "unit": "atomic-nuclear",
+   "topic": "hydrogen-energy-levels",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A helium ion He<sup>+</sup> has one electron and a nucleus with charge +2<i>e</i>. Its levels are −13.6<i>Z</i>²/<i>n</i>² eV with <i>Z</i> = 2. How much energy removes the electron from the ground state, in eV?",
+   "why": {
+    "correct": "$E_1 = -13.6(2^2) = -54.4$ eV. It takes 54.4 eV, four times as much as for hydrogen."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      13.6,
+      {
+       "fn": "pow",
+       "args": [
+        2,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "eV",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        13.6,
+        2
+       ]
+      },
+      "why": "The energy goes with <i>Z</i>²: the electron is pulled twice as hard and sits twice as close."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-hydrogen-energy-levels-14",
+   "unit": "atomic-nuclear",
+   "topic": "hydrogen-energy-levels",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In the Bohr model the radius is (0.0529 nm)<i>n</i>². Radio telescopes see hydrogen in space with <i>n</i> = 110. How wide is such an atom, in μm?",
+   "why": {
+    "correct": "$r = (0.0529\\ \\text{nm})(110^2) = 640$ nm. The width is twice that, 1280 nm or 1.3 μm. This atom is as large as a bacterium."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          0.0529
+         ]
+        },
+        {
+         "fn": "pow",
+         "args": [
+          110,
+          2
+         ]
+        }
+       ]
+      },
+      1000
+     ]
+    },
+    "prob": false,
+    "unit": "μm",
+    "rel": 0.03,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.0529,
+          {
+           "fn": "pow",
+           "args": [
+            110,
+            2
+           ]
+          }
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "That is the radius. The width is twice as large."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-hydrogen-energy-levels-15",
+   "unit": "atomic-nuclear",
+   "topic": "hydrogen-energy-levels",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does hot, thin hydrogen give sharp lines and not a full rainbow?",
+   "options": [
+    "Its electrons sit together in one level at any time",
+    "Its atoms absorb the other colors before they get out",
+    "Its photons share one energy as they leave the gas",
+    "Its electrons can just jump between fixed energies"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Sharp energies in the atom make sharp wavelengths in the light.",
+    "options": [
+     "Then there would be no jumps and no light.",
+     "A thin gas hardly absorbs light. The other colors are not made.",
+     "There are several lines, so several energies.",
+     "Right: each jump gives a photon of one fixed energy."
+    ]
+   }
+  },
+  {
+   "id": "cph-hydrogen-energy-levels-16",
+   "unit": "atomic-nuclear",
+   "topic": "hydrogen-energy-levels",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "An excited hydrogen atom drops from <i>n</i> = 5 to <i>n</i> = 4. How does this photon compare with the one from <i>n</i> = 2 to <i>n</i> = 1?",
+   "options": [
+    "It has the same energy, since both are jumps by one level",
+    "It has more energy, since it starts at a higher level",
+    "It has less energy and a shorter wavelength",
+    "It has far less energy and a far longer wavelength"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Look at the spacing in the level diagram.",
+    "options": [
+     "The levels are not evenly spaced.",
+     "What counts is the difference between the levels, not the start.",
+     "Less energy always goes with a longer wavelength.",
+     "Right: 0.31 eV against 10.2 eV. The upper levels lie close together."
+    ]
+   }
+  },
+  {
+   "id": "cph-hydrogen-energy-levels-17",
+   "unit": "atomic-nuclear",
+   "topic": "hydrogen-energy-levels",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the full quantum theory keep from the Bohr model of hydrogen? Select all that apply.",
+   "options": [
+    "The energies −13.6 eV/<i>n</i>²",
+    "Photons are given off when the electron changes levels",
+    "The electron moves on circles with a fixed radius",
+    "The electron falls toward the nucleus as it gives off light"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "The energies survived. The orbits did not.",
+    "options": [
+     "Right: they fit the measured lines very well.",
+     "Right: the photon carries the difference in energy.",
+     "It is spread out as a wave, with chances for each place.",
+     "It cannot go below the ground state."
+    ]
+   }
+  }
+ ]
+}

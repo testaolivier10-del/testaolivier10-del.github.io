@@ -1,0 +1,55 @@
+<p>Heat a thin gas of hydrogen or send a current through it, and it glows pink. Split that light with a grating. You do not get a rainbow. You get a red line, a blue-green line and a few violet ones, with darkness between them. The wavelengths are always the same. What in the atom picks them?</p>
+
+<h2>Fixed energies</h2>
+<p>The electron in an atom cannot have just any energy. It has one of a set of fixed values, the <b>energy levels</b>. For hydrogen they are</p>
+<p>$$E_n = -\frac{13.6\ \text{eV}}{n^2} \qquad n = 1, 2, 3, \ldots$$</p>
+<p>We count an electron that is far away and at rest as zero. A bound electron has less energy than that, so its energy is negative. The lowest level, <i>n</i> = 1, is the <b>ground state</b>. All others are <b>excited states</b>.</p>
+<figure id="fig-levels" data-fig="hydrogen-energy-levels-diagram"><figcaption>The first step is by far the largest. Higher levels crowd together near zero.</figcaption></figure>
+<p>It takes 13.6 eV to lift the electron from the ground state to zero and set it free. That is the <b>ionization energy</b> of hydrogen.</p>
+
+<h2>Light from jumps</h2>
+<p>An atom that has been excited, by heat or by a hit, soon drops to a lower level. A photon carries the difference away:</p>
+<p>$$hf = \frac{hc}{\lambda} = E_{\text{high}} - E_{\text{low}}$$</p>
+<div class="worked">
+<p><b>Worked problem: the red line.</b> An electron in hydrogen drops from <i>n</i> = 3 to <i>n</i> = 2. Find the wavelength.</p>
+<p><b>1. Levels.</b> $E_3 = -\frac{13.6}{9} = -1.51\ \text{eV}$ and $E_2 = -\frac{13.6}{4} = -3.40\ \text{eV}$.</p>
+<p><b>2. Photon.</b> $E = -1.51 - (-3.40) = 1.89\ \text{eV}$.</p>
+<p><b>3. Wavelength.</b> $\lambda = \frac{1240\ \text{eV·nm}}{1.89\ \text{eV}} = 656\ \text{nm}$. This is the red line that gives hydrogen clouds in space their color.</p>
+</div>
+<p>Jumps that end at <i>n</i> = 2 give the visible lines. Jumps to <i>n</i> = 1 are larger, at least 10.2 eV, and give ultraviolet light. Jumps to <i>n</i> = 3 or higher are small and give infrared light or radio waves.</p>
+
+<h2>Bright lines and dark lines</h2>
+<figure id="fig-spectra" data-fig="hydrogen-energy-levels-spectra"><figcaption>The same steps, down in the upper strip and up in the lower one.</figcaption></figure>
+<p>A glowing thin gas shows <b>emission lines</b>. Now send white light through a cooler gas. Photons whose energy fits a step up are absorbed. Dark <b>absorption lines</b> appear in the rainbow. In our figure the gas has some atoms in <i>n</i> = 2, as in the outer layers of many stars. Cool hydrogen on Earth sits in the ground state and absorbs just ultraviolet lines.</p>
+<p>Each element has its own levels, and so its own lines. That is how we know what stars are made of. A hospital lab uses the same trick. It sprays a blood sample into a flame and reads the strength of the yellow sodium line and the violet potassium line.</p>
+<div class="worked">
+<p><b>Worked problem: what can the atom take?</b> A hydrogen atom is in its ground state. Which of these photons can it absorb: 10.2 eV, 11.0 eV, 15.0 eV?</p>
+<p><b>1. Steps up.</b> To <i>n</i> = 2: $13.6 - 3.40 = 10.2\ \text{eV}$. To <i>n</i> = 3: $13.6 - 1.51 = 12.1\ \text{eV}$.</p>
+<p><b>2. Compare.</b> 10.2 eV fits the first step. 11.0 eV fits no step, so that photon passes by.</p>
+<p><b>3. Above 13.6 eV.</b> 15.0 eV is enough to free the electron. A free electron can have any energy, so this photon can be absorbed. The electron leaves with $15.0 - 13.6 = 1.4\ \text{eV}$.</p>
+</div>
+
+<h2>Why just these energies?</h2>
+<p>Think of a guitar string. Just waves that fit between its ends can last. An electron is a wave too, and near a nucleus just certain waves fit.</p>
+<p>This also explains why the ground state is as low as it is and no lower. A smaller space would need a shorter wave, and so more kinetic energy.</p>
+<p>In 1913 Niels Bohr found the energies with a simpler picture, the <b>Bohr model</b>. The electron moves around the proton on certain circles. A circle is allowed if a whole number of de Broglie wavelengths fits around it: $2\pi r = n\lambda$. Together with Coulomb’s law this gives the energies above and the radii</p>
+<p>$$r_n = (0.0529\ \text{nm})n^2$$</p>
+<p>The energies are right. The circles are not. In the full theory the electron is spread around the nucleus, and the wave gives the chance to find it at each distance. In the ground state 0.0529 nm is the most likely distance. Use the model for hydrogen and for ions with one electron, such as He<sup>+</sup>. With a nuclear charge <i>Z</i> the energies become</p>
+<p>$$E_n = -\frac{(13.6\ \text{eV})Z^2}{n^2}$$</p>
+
+<table class="compare">
+<thead><tr><th>What hits the atom</th><th>What it can give</th></tr></thead>
+<tbody>
+<tr><td>A photon with less than the ionization energy</td><td>All or nothing: its energy must fit a step</td></tr>
+<tr><td>A photon with more than the ionization energy</td><td>Can free the electron, and the rest becomes kinetic energy</td></tr>
+<tr><td>A fast electron</td><td>Any step up to its own kinetic energy. It keeps the rest.</td></tr>
+</tbody>
+</table>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Dividing by <i>n</i></b> instead of <i>n</i>².</li>
+<li><b>Using one level as the energy of the photon.</b> A photon has the <i>difference</i> of two levels.</li>
+<li><b>Losing the minus signs.</b> High levels are close to zero. Low levels are far below it.</li>
+<li><b>Taking the wavelengths apart.</b> You can add and subtract energies, not wavelengths.</li>
+</ul>
