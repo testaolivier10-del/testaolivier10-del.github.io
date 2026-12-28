@@ -71,7 +71,8 @@
 .ps-ref p{margin:0 0 10px;} .ps-ref h3{margin:16px 0 8px;}
 @media (min-width:641px) and (max-width:1180px){ .ps-chips{gap:4px;} .ps-chip{padding:0 5px;gap:5px;font-size:12.5px;} .ps-chip i{width:11px;height:11px;} }
 @media (min-width:1000px){ .ls-root .ps-scene{min-height:330px;} .ls-root.tk2-qs .ps-scene{min-height:280px;} }
-@media (min-width:1000px) and (max-height:820px){ .ps-why,.ps-key,.ps-below{order:1;} }
+/* a short laptop (1024 or 1366 by 768): the cause line and the takeaway sentence must not fall under "More below" */
+@media (min-width:1000px) and (max-height:820px){ .ps-stage{gap:6px;} .ls-root .ps-scene{min-height:286px;} .ls-root.tk2-qs .ps-scene{min-height:260px;} .ps-why{min-height:0;} }
 @media (max-width:640px){
   .ps-stage[data-tab="find"] .ps-why{order:1;}
   .ps-scene{border-radius:14px;min-height:0;} .ps-bar{left:6px;top:6px;}

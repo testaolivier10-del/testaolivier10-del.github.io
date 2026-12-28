@@ -90,7 +90,7 @@
       step('tom', 'Threaded through two gates', 'Two gates'); ch.push({ t: 'TOM and TIM23', role: 'plain' });
       return out('mat', 'The finished chain is threaded through both membranes. Inside, the signal is cut off and the protein folds.', { cut: 'mt' });
     }
-    if(nls && skl){ used.push('nls', 'skl'); ch.push({ t: 'NLS', role: 'nls' }, { t: 'SKL', role: 'skl' }); step('stay', 'Finished in the cytosol', 'Finished'); return out('cyt', 'Both signals are read after the protein is finished, and there is no general rule for which one wins.', { open: true, end: 'No general answer', role: 'open', routes: ['nuc', 'px'] }); }
+    if(nls && skl){ used.push('nls', 'skl'); ch.push({ t: 'NLS', role: 'nls' }, { t: 'SKL', role: 'skl' }); step('stay', 'Finished in the cytosol', 'Finished'); return out('cyt', 'Both signals are read after the protein is finished, and there is no general rule for which one wins. Some plant proteins that end in a peroxisomal signal are found in the nucleus as well.', { open: true, end: 'No general answer', role: 'open', routes: ['nuc', 'px'] }); }
     step('stay', 'Finished and folded', 'Finished');
     if(nls){
       used.push('nls'); ch.push({ t: 'NLS', role: 'nls' });

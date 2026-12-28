@@ -93,7 +93,7 @@
     }
     function over(x, y){ var best = null, bd = 40; X.SLOTS.forEach(function(k){ var r = slots[k] && slots[k].getBoundingClientRect && slots[k].getBoundingClientRect(); if(!r) return; var dx = Math.max(r.left - x, 0, x - r.right), dy = Math.max(r.top - y, 0, y - r.bottom), d = Math.hypot(dx, dy); if(d < bd && X.SIG[dg.id].at.indexOf(k) >= 0){ bd = d; best = k; } }); return best; }
     window.addEventListener('pointermove', function(e){
-      if(!dg.b || e.pointerId !== dg.pid) return; if(!dg.on){ if(Math.hypot(e.clientX - dg.x, e.clientY - dg.y) < 8) return; if(e.pointerType === 'touch' && dg.from == null && Math.abs(e.clientY - dg.y) < Math.abs(e.clientX - dg.x) * 0.5){ dg.b = null; return; } dg.on = true; first(); closeMenu(); dg.g = tint(el('div', 'ps-ghost', X.SIG[dg.id].name), dg.id); document.body.appendChild(dg.g); dg.b.classList.add('is-drag'); X.SLOTS.forEach(function(k){ slots[k].classList.toggle('is-no', X.SIG[dg.id].at.indexOf(k) < 0); }); }
+      if(!dg.b || e.pointerId !== dg.pid) return; if(!dg.on){ if(Math.hypot(e.clientX - dg.x, e.clientY - dg.y) < 8) return; if(e.pointerType === 'touch' && dg.from == null){ dg.b = null; return; } /* by touch a signal in the row is tapped, never dragged: the row scrolls and the tap always lands */ dg.on = true; first(); closeMenu(); dg.g = tint(el('div', 'ps-ghost', X.SIG[dg.id].name), dg.id); document.body.appendChild(dg.g); dg.b.classList.add('is-drag'); X.SLOTS.forEach(function(k){ slots[k].classList.toggle('is-no', X.SIG[dg.id].at.indexOf(k) < 0); }); }
       dg.g.style.left = e.clientX + 'px'; dg.g.style.top = e.clientY + 'px'; var k = over(e.clientX, e.clientY); X.SLOTS.forEach(function(j){ slots[j].classList.toggle('is-over', j === k); });
     });
     function endDrag(e, cancel){
@@ -389,7 +389,7 @@
     /* ---- cue, tour, "?" */
     var cue = K.cue(layer, { key: 'cel-ps-sig', text: 'Tap a signal above to add it', side: 'below', at: function(){ return G ? [G.W * (G.tall ? 0.42 : 0.3), 4] : [0, 0]; } });
     var tour = K.tour({ key: 'cel-ps', label: 'Show me how', steps: [
-      { id: 'sig', text: 'Tap a signal to put it on the protein, or drag it. The protein then travels.', target: function(){ return chips; } },
+      { id: 'sig', text: 'Tap a signal to put it on the protein. The protein then travels.', target: function(){ return chips; } },
       { id: 'slot', text: 'Tap a place on the chain to put another signal there. Some work in one place only.', target: function(){ return prot; } },
       { id: 'play', text: 'Tap a step to see it again.', target: function(){ return steps; } },
       { id: 'part', text: 'The other tabs: find a hidden signal, break a part of the cell, weave a protein through a membrane.', target: function(){ return tabs.el; } }], onClose: function(had){ if(had) try{ head.how && head.how.focus(); }catch(e){} } });
