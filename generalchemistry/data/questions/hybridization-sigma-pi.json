@@ -1,0 +1,659 @@
+{
+ "stimuli": {
+  "hybridization-sigma-pi-s1": {
+   "kind": "visual",
+   "title": "The molecule in super glue",
+   "text": "Methyl cyanoacrylate is the liquid in super glue. Water on your fingers sets off the reaction that hardens it.",
+   "invented": true,
+   "figure": "hybridization-sigma-pi-superglue"
+  },
+  "hybridization-sigma-pi-s2": {
+   "kind": "quantitative",
+   "title": "How hard is it to twist?",
+   "text": "Turning one end of a molecule against the other costs energy. In your eye, light does this to a C=C bond in a molecule called retinal.",
+   "source": "Cotton, Wilkinson and Gaus (1995); published barriers for ethane and ethylene, rounded",
+   "table": {
+    "caption": "Strength and twisting",
+    "cols": [
+     "Bond",
+     "Average bond enthalpy (kJ/mol)",
+     "Energy to twist by a quarter turn or more (kJ/mol)"
+    ],
+    "rows": [
+     [
+      "C–C in ethane",
+      "346",
+      "12"
+     ],
+     [
+      "C=C in ethylene",
+      "598",
+      "about 270"
+     ],
+     [
+      "C≡C in acetylene",
+      "813",
+      "not defined: the molecule is straight"
+     ]
+    ]
+   }
+  },
+  "hybridization-sigma-pi-s3": {
+   "kind": "quantitative",
+   "title": "Angles and orbitals",
+   "text": "A p orbital makes 90° with the other p orbitals of the same atom. Mixing in s character opens the angle.",
+   "source": "Standard tables of molecular structure, rounded",
+   "table": {
+    "caption": "Angles at four centers",
+    "cols": [
+     "Molecule",
+     "Center",
+     "Measured angle"
+    ],
+    "rows": [
+     [
+      "HCN",
+      "C",
+      "180°"
+     ],
+     [
+      "BCl<sub>3</sub>",
+      "B",
+      "120°"
+     ],
+     [
+      "SiH<sub>4</sub>",
+      "Si",
+      "109.5°"
+     ],
+     [
+      "H<sub>2</sub>S",
+      "S",
+      "92.1°"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-hybridization-sigma-pi-1",
+   "unit": "molecular-shape",
+   "topic": "hybridization-sigma-pi",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many sigma bonds are in the molecule? Count every bond, C–H included.",
+   "stimulus": "hybridization-sigma-pi-s1",
+   "why": {
+    "correct": "Each link between two atoms has one sigma bond: five C–H, three C–C (one of them the C=C), one C≡N, one C=O and two C–O. That makes 12. Check: 13 atoms in a chain without rings have 12 links."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      13,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 16,
+      "why": "That counts the pi bonds too. Each link has just one sigma bond."
+     },
+     {
+      "value": 7,
+      "why": "Do not forget the five C–H bonds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-hybridization-sigma-pi-2",
+   "unit": "molecular-shape",
+   "topic": "hybridization-sigma-pi",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many pi bonds are in the molecule?",
+   "stimulus": "hybridization-sigma-pi-s1",
+   "why": {
+    "correct": "C=C has 1, C≡N has 2 and C=O has 1: 4 pi bonds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      2,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "A triple bond has two pi bonds, not one."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        2,
+        3,
+        2
+       ]
+      },
+      "why": "The first pair of each multiple bond is a sigma bond."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-hybridization-sigma-pi-3",
+   "unit": "molecular-shape",
+   "topic": "hybridization-sigma-pi",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which labeled atoms are sp<sup>2</sup> hybridized?",
+   "stimulus": "hybridization-sigma-pi-s1",
+   "options": [
+    "a, b and c",
+    "c and e",
+    "a and c",
+    "b and d"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Count the groups: two means sp, three sp<sup>2</sup>, four sp<sup>3</sup>.",
+    "options": [
+     "Atom b has two groups, a single and a triple bond: sp.",
+     "Atom e has four single bonds: sp<sup>3</sup>.",
+     "Right: each has three electron groups.",
+     "Atom b is sp, and d has four groups."
+    ]
+   }
+  },
+  {
+   "id": "gch-hybridization-sigma-pi-4",
+   "unit": "molecular-shape",
+   "topic": "hybridization-sigma-pi",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which orbitals overlap to make the sigma bond between atoms c and d?",
+   "stimulus": "hybridization-sigma-pi-s1",
+   "options": [
+    "sp<sup>2</sup> on c and sp on d",
+    "p on c and p on d, side by side",
+    "sp<sup>2</sup> on c and sp<sup>3</sup> on d",
+    "sp<sup>3</sup> on c and sp<sup>3</sup> on d"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Find the hybridization at each end, then name both.",
+    "options": [
+     "Two lone pairs and two bonds make four groups at d.",
+     "That would be a pi bond. This link is a single bond in the drawing.",
+     "Right: c has three groups and d has four: two bonds and two lone pairs.",
+     "Atom c has a double bond and two single bonds: three groups."
+    ]
+   }
+  },
+  {
+   "id": "gch-hybridization-sigma-pi-5",
+   "unit": "molecular-shape",
+   "topic": "hybridization-sigma-pi",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Estimate the strength of the pi bond in C=C, in kJ/mol, from the bond enthalpies.",
+   "stimulus": "hybridization-sigma-pi-s2",
+   "why": {
+    "correct": "C=C is one sigma and one pi bond. $598 - 346 = 252\\ \\text{kJ/mol}$, weaker than the sigma bond."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      598,
+      346
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "rel": 0.02,
+    "units": [
+     "kJ/mole"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        598,
+        2
+       ]
+      },
+      "why": "The two bonds are not equal. Take away the sigma part, 346."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-hybridization-sigma-pi-6",
+   "unit": "molecular-shape",
+   "topic": "hybridization-sigma-pi",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does ethylene resist twisting so much more than ethane?",
+   "stimulus": "hybridization-sigma-pi-s2",
+   "options": [
+    "Twisting pulls the two side by side p orbitals out of line",
+    "Twisting pulls the two carbon nuclei apart and breaks the sigma bond",
+    "Twisting pushes the hydrogen atoms into each other in ethylene",
+    "Twisting needs energy in proportion to the total bond enthalpy"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "270 is close to the 252 kJ/mol you get for the pi bond.",
+    "options": [
+     "Right: the pi bond breaks, and that costs about as much as it is worth.",
+     "The overlap on the line does not change when one end turns.",
+     "Ethane has more hydrogen atoms and twists easily.",
+     "598 is less than twice 346, but the barrier is over twenty times as high."
+    ]
+   }
+  },
+  {
+   "id": "gch-hybridization-sigma-pi-7",
+   "unit": "molecular-shape",
+   "topic": "hybridization-sigma-pi",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Dim light vision responds best to light of about 500 nm. How much energy, in kJ, does one mole of these photons carry? (<i>h</i> = 6.626 × 10<sup>−34</sup> J·s, <i>c</i> = 2.998 × 10<sup>8</sup> m/s, 6.022 × 10<sup>23</sup> per mole)",
+   "stimulus": "hybridization-sigma-pi-s2",
+   "why": {
+    "correct": "$E = \\frac{1.986 \\times 10^{-25}}{5.00 \\times 10^{-7}} = 3.97 \\times 10^{-19}\\ \\text{J}$ for one photon. Times $6.022 \\times 10^{23}$: $239\\ \\text{kJ/mol}$. That is on the scale of a pi bond, and far above the energy of heat at body temperature."
+   },
+   "numeric": {
+    "from": {
+     "fn": "photonKJ",
+     "args": [
+      500
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "rel": 0.02,
+    "units": [
+     "kilojoules"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000,
+        {
+         "fn": "photonKJ",
+         "args": [
+          500
+         ]
+        }
+       ]
+      },
+      "why": "That is in joules. Divide by 1000."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "photonKJ",
+         "args": [
+          500
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "Check the powers of ten: 500 nm is 5.00 × 10<sup>−7</sup> m."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-hybridization-sigma-pi-8",
+   "unit": "molecular-shape",
+   "topic": "hybridization-sigma-pi",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "By the same subtraction, how strong is the second pi bond in C≡C, and what does that suggest?",
+   "stimulus": "hybridization-sigma-pi-s2",
+   "options": [
+    "About 215 kJ/mol, so each added pi bond brings less than a sigma bond",
+    "About 467 kJ/mol, so the second pi bond is the strongest of the three",
+    "About 271 kJ/mol, so the three bonds in C≡C have equal strength",
+    "About 215 kJ/mol, so C≡C is weaker overall than C=C"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Side by side overlap is poorer than overlap on the line.",
+    "options": [
+     "Right: 813 − 598 = 215.",
+     "813 − 346 = 467 is both pi bonds together.",
+     "Dividing 813 by 3 hides the differences.",
+     "The total is higher: 813 against 598."
+    ]
+   }
+  },
+  {
+   "id": "gch-hybridization-sigma-pi-9",
+   "unit": "molecular-shape",
+   "topic": "hybridization-sigma-pi",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the hybridization of B in BCl<sub>3</sub>?",
+   "stimulus": "hybridization-sigma-pi-s3",
+   "options": [
+    "sp<sup>2</sup>, with one empty p orbital",
+    "sp<sup>3</sup>, with one empty hybrid",
+    "sp, with two empty p orbitals",
+    "Not hybridized, with three p bonds"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Three groups, 120°, sp<sup>2</sup>.",
+    "options": [
+     "Right: three groups use three hybrids.",
+     "B has three groups, so it needs three hybrids, not four.",
+     "sp has two hybrids at 180°. B has three bonds.",
+     "Three p orbitals would give 90° angles."
+    ]
+   }
+  },
+  {
+   "id": "gch-hybridization-sigma-pi-10",
+   "unit": "molecular-shape",
+   "topic": "hybridization-sigma-pi",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which description fits the angle in H<sub>2</sub>S best?",
+   "stimulus": "hybridization-sigma-pi-s3",
+   "options": [
+    "S uses sp hybrids that are bent by its lone pairs",
+    "S uses sp<sup>2</sup> hybrids, since it makes two bonds",
+    "S uses orbitals that are nearly pure p for its two bonds",
+    "S uses ideal sp<sup>3</sup> hybrids, just as O does in water"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Hybridization is a model that we fit to the measured shape, not the other way around.",
+    "options": [
+     "sp hybrids lie at 180°. Lone pairs do not halve that.",
+     "sp<sup>2</sup> gives 120°.",
+     "Right: 92° is close to the 90° between two p orbitals.",
+     "Ideal sp<sup>3</sup> is 109.5°. Even water, at 104.5°, is not ideal."
+    ]
+   }
+  },
+  {
+   "id": "gch-hybridization-sigma-pi-11",
+   "unit": "molecular-shape",
+   "topic": "hybridization-sigma-pi",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many hybrid orbitals does carbon form in HCN?",
+   "stimulus": "hybridization-sigma-pi-s3",
+   "why": {
+    "correct": "Two groups, H and the triple bond: one s and one p orbital mix to make 2 sp hybrids. Two p orbitals are left for the two pi bonds."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      1
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "Only two of the four valence orbitals mix. The other two stay p."
+     },
+     {
+      "value": 3,
+      "why": "The triple bond is one group, so there are two groups in all."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-hybridization-sigma-pi-12",
+   "unit": "molecular-shape",
+   "topic": "hybridization-sigma-pi",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does a triple bond consist of?",
+   "options": [
+    "Three sigma bonds on one line",
+    "Three pi bonds around the line",
+    "Two sigma bonds and one pi bond",
+    "One sigma bond and two pi bonds"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "One sigma for each link, and the rest is pi.",
+    "options": [
+     "There is room for one pair on the line between the nuclei.",
+     "The first bond between two atoms is sigma.",
+     "It is the other way around.",
+     "Right: one pair on the line, two pairs beside it."
+    ]
+   }
+  },
+  {
+   "id": "gch-hybridization-sigma-pi-13",
+   "unit": "molecular-shape",
+   "topic": "hybridization-sigma-pi",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In which molecules is the central atom sp<sup>3</sup> hybridized? Select all that apply.",
+   "options": [
+    "SO<sub>2</sub>",
+    "PCl<sub>3</sub>",
+    "CO<sub>2</sub>",
+    "OF<sub>2</sub>",
+    "H<sub>2</sub>CO"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Lone pairs count as groups.",
+    "options": [
+     "Not right: two bonds and one lone pair: three groups, sp<sup>2</sup>.",
+     "Right: three bonds and one lone pair.",
+     "Not right: two groups: sp.",
+     "Right: two bonds and two lone pairs.",
+     "Not right: three groups at C: sp<sup>2</sup>."
+    ]
+   }
+  },
+  {
+   "id": "gch-hybridization-sigma-pi-14",
+   "unit": "molecular-shape",
+   "topic": "hybridization-sigma-pi",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which statement about hybrid orbitals is correct? Select all that apply.",
+   "options": [
+    "Mixing one s and two p orbitals gives three hybrids and leaves one p orbital",
+    "Mixing one s and three p orbitals gives one large orbital that holds eight electrons",
+    "Hybrid orbitals make the pi bonds, and p orbitals make the sigma bonds",
+    "A hydrogen atom in methane is sp<sup>3</sup> hybridized like its carbon atom"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Orbitals in, orbitals out: the count stays the same.",
+    "options": [
+     "Right: the number of orbitals does not change.",
+     "Not right: it gives four orbitals with two electrons each.",
+     "Not right: it is the other way around.",
+     "Not right: hydrogen uses its 1s orbital."
+    ]
+   }
+  },
+  {
+   "id": "gch-hybridization-sigma-pi-15",
+   "unit": "molecular-shape",
+   "topic": "hybridization-sigma-pi",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Vinylacetylene is H<sub>2</sub>C=CH–C≡CH. How many electrons are in its pi bonds?",
+   "why": {
+    "correct": "C=C has one pi bond and C≡C has two. Three pi bonds hold $3 \\times 2 = 6$ electrons."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "add",
+       "args": [
+        1,
+        2
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That is the number of pi bonds. Each holds two electrons."
+     },
+     {
+      "value": 10,
+      "why": "Take away the sigma bond of each multiple bond before you count."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-hybridization-sigma-pi-16",
+   "unit": "molecular-shape",
+   "topic": "hybridization-sigma-pi",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In allene, H<sub>2</sub>C=C=CH<sub>2</sub>, the two CH<sub>2</sub> groups lie in planes at right angles to each other. Why?",
+   "options": [
+    "The middle C is sp<sup>3</sup>, so its neighbors form a tetrahedron",
+    "The middle C has a lone pair that turns one end away",
+    "The middle C uses two different p orbitals for its two pi bonds",
+    "The two ends spin freely, and 90° is their average"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "An sp carbon has two p orbitals left. One pi bond uses the first, the other uses the second.",
+    "options": [
+     "It has two groups, so it is sp and the three C atoms are in line.",
+     "It has four shared pairs and no lone pair.",
+     "Right: these stand at 90° to each other, and each end lines up with its own.",
+     "The pi bonds stop the ends from turning."
+    ]
+   }
+  },
+  {
+   "id": "gch-hybridization-sigma-pi-17",
+   "unit": "molecular-shape",
+   "topic": "hybridization-sigma-pi",
+   "type": "specific",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Describe the nitrogen molecule, N<sub>2</sub>.",
+   "why": {
+    "correct": "Groups go into hybrids. Pi bonds use the p orbitals left over."
+   },
+   "specific": {
+    "frame": "Each N has two electron groups, so it is ___ hybridized. The atoms are joined by ___, and each lone pair sits in ___.",
+    "slots": {
+     "a": {
+      "label": "Hybridization",
+      "options": [
+       "sp",
+       "sp<sup>3</sup>"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A triple bond and one lone pair are two groups, not four."
+      }
+     },
+     "b": {
+      "label": "Bonds",
+      "options": [
+       "one sigma and two pi bonds",
+       "three sigma bonds"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Only one pair fits on the line between the nuclei."
+      }
+     },
+     "c": {
+      "label": "Lone pair",
+      "options": [
+       "an sp hybrid",
+       "a p orbital"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Both free p orbitals of each N are used for pi bonds."
+      }
+     }
+    },
+    "model": "Each N has two electron groups, so it is sp hybridized. The atoms are joined by one sigma and two pi bonds, and each lone pair sits in an sp hybrid."
+   }
+  }
+ ]
+}

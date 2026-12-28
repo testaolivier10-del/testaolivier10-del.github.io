@@ -5053,6 +5053,16 @@
    "dependsOn": []
   },
   {
+   "id": "half-life",
+   "term": "half-life",
+   "aliases": [
+    "half-lives",
+    "half life"
+   ],
+   "taughtIn": "half-life-kinetics",
+   "dependsOn": []
+  },
+  {
    "id": "bronsted-lowry-acid",
    "term": "Brønsted-Lowry acid",
    "aliases": [
@@ -5349,6 +5359,42 @@
    "taughtIn": "acid-strength-structure",
    "dependsOn": [
     "lewis-acid"
+   ]
+  },
+  {
+   "id": "common-ion-effect",
+   "term": "common ion effect",
+   "aliases": [
+    "common ion"
+   ],
+   "taughtIn": "common-ion-buffers",
+   "dependsOn": [
+    "acid-ionization-constant"
+   ]
+  },
+  {
+   "id": "buffer",
+   "term": "buffer",
+   "aliases": [
+    "buffers",
+    "buffered",
+    "buffer solution"
+   ],
+   "taughtIn": "common-ion-buffers",
+   "dependsOn": [
+    "conjugate-acid-base-pair",
+    "common-ion-effect"
+   ]
+  },
+  {
+   "id": "conjugate-pair-components",
+   "term": "buffer components",
+   "aliases": [
+    "buffer component"
+   ],
+   "taughtIn": "common-ion-buffers",
+   "dependsOn": [
+    "buffer"
    ]
   },
   {
@@ -5684,8 +5730,7 @@
    "id": "radioactive-decay",
    "term": "radioactive decay",
    "aliases": [
-    "radioactivity",
-    "radioactive"
+    "radioactivity"
    ],
    "taughtIn": "nuclear-equations",
    "dependsOn": [
@@ -5772,6 +5817,54 @@
    "dependsOn": [
     "radioactive-decay",
     "photon"
+   ]
+  },
+  {
+   "id": "strong-nuclear-force",
+   "term": "strong nuclear force",
+   "aliases": [
+    "nuclear force"
+   ],
+   "taughtIn": "nuclear-stability",
+   "dependsOn": [
+    "nucleus",
+    "neutron"
+   ]
+  },
+  {
+   "id": "neutron-proton-ratio",
+   "term": "neutron to proton ratio",
+   "aliases": [
+    "neutron-to-proton ratio"
+   ],
+   "taughtIn": "nuclear-stability",
+   "dependsOn": [
+    "mass-number",
+    "neutron"
+   ]
+  },
+  {
+   "id": "band-of-stability",
+   "term": "band of stability",
+   "aliases": [
+    "belt of stability",
+    "valley of stability"
+   ],
+   "taughtIn": "nuclear-stability",
+   "dependsOn": [
+    "neutron-proton-ratio",
+    "nuclide"
+   ]
+  },
+  {
+   "id": "magic-number",
+   "term": "magic number",
+   "aliases": [
+    "magic numbers"
+   ],
+   "taughtIn": "nuclear-stability",
+   "dependsOn": [
+    "band-of-stability"
    ]
   }
  ],
