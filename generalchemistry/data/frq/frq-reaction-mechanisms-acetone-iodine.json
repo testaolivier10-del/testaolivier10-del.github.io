@@ -1,0 +1,208 @@
+{
+ "id": "frq-reaction-mechanisms-acetone-iodine",
+ "type": "problem",
+ "points": 10,
+ "title": "A color that fades in a straight line",
+ "units": [
+  "kinetics"
+ ],
+ "topics": [
+  "rate-laws-initial-rates",
+  "integrated-rate-laws",
+  "reaction-mechanisms",
+  "catalysis"
+ ],
+ "practices": [
+  "4",
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Iodine and acetone",
+  "invented": true,
+  "text": "In acidic water, brown iodine reacts with acetone, and the color fades: `C3H6O(aq) + I2(aq) -> C3H5IO(aq) + H^+(aq) + I^-(aq)`. A student measures how fast `I2` disappears at 25 °C in four mixtures.",
+  "table": {
+   "caption": "Initial rates (invented data for practice)",
+   "cols": [
+    "Trial",
+    "[Acetone] (M)",
+    "[`H^+`] (M)",
+    "[`I2`] (M)",
+    "Rate (M/s)"
+   ],
+   "rows": [
+    [
+     "1",
+     "0.40",
+     "0.050",
+     "0.0020",
+     "5.6 × 10^{-7}"
+    ],
+    [
+     "2",
+     "0.80",
+     "0.050",
+     "0.0020",
+     "1.12 × 10^{-6}"
+    ],
+    [
+     "3",
+     "0.40",
+     "0.100",
+     "0.0020",
+     "1.12 × 10^{-6}"
+    ],
+    [
+     "4",
+     "0.40",
+     "0.050",
+     "0.0040",
+     "5.6 × 10^{-7}"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "Find the rate law. Name the two trials you use for each reactant.",
+   "rubric": [
+    {
+     "point": "Trials 1 and 2: doubling acetone doubles the rate, so it is first order in acetone.",
+     "accept": [
+      "order 1 with a reason"
+     ]
+    },
+    {
+     "point": "Trials 1 and 3: doubling H<sup>+</sup> doubles the rate, so it is first order in H<sup>+</sup>.",
+     "accept": [
+      "order 1 with a reason"
+     ]
+    },
+    {
+     "point": "Trials 1 and 4: doubling I<sub>2</sub> does not change the rate, so it is zero order in I<sub>2</sub>. States rate = <i>k</i>[acetone][H<sup>+</sup>].",
+     "accept": [
+      "rate law without I<sub>2</sub>"
+     ]
+    }
+   ],
+   "sample": "Trials 1 and 2 change only acetone. It doubles and the rate doubles: first order. Trials 1 and 3 change only H<sup>+</sup>. It doubles and the rate doubles: first order. Trials 1 and 4 change only I<sub>2</sub>, and the rate stays the same: zero order. rate = <i>k</i>[acetone][H<sup>+</sup>]."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Calculate the rate constant.",
+   "rubric": [
+    {
+     "point": "Solves the rate law for <i>k</i> with one trial.",
+     "accept": [
+      "5.6 × 10<sup>−7</sup>/(0.40 × 0.050)"
+     ]
+    },
+    {
+     "point": "Gets 2.8 × 10<sup>−5</sup> M<sup>−1</sup> s<sup>−1</sup>, with units.",
+     "accept": [
+      "2.8 × 10<sup>−5</sup>"
+     ]
+    }
+   ],
+   "sample": "$k = \\frac{5.6 \\times 10^{-7}}{0.40 \\times 0.050} = 2.8 \\times 10^{-5}$ M<sup>−1</sup> s<sup>−1</sup>.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       5.6e-07,
+       {
+        "fn": "mul",
+        "args": [
+         0.4,
+         0.05
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "M⁻¹ s⁻¹",
+     "rel": 0.02,
+     "mistakes": [
+      {
+       "value": 0.014,
+       "why": "I<sub>2</sub> is zero order, so leave it out of the rate law."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "In trial 1, acetone and H<sup>+</sup> hardly change while the iodine is used up. How long, in seconds, does it take for the color to disappear? Describe the graph of [I<sub>2</sub>] against time.",
+   "rubric": [
+    {
+     "point": "Uses a steady rate: <i>t</i> = 0.0020 M ÷ 5.6 × 10<sup>−7</sup> M/s, about 3600 s.",
+     "accept": [
+      "3570 s, or about 60 min"
+     ]
+    },
+    {
+     "point": "Describes a straight line that falls to zero.",
+     "accept": [
+      "constant slope, −5.6 × 10<sup>−7</sup> M/s"
+     ]
+    }
+   ],
+   "sample": "The rate stays the same, since I<sub>2</sub> is zero order and the other two are in excess. $\\frac{0.0020 \\text{ M}}{5.6 \\times 10^{-7} \\text{ M/s}} = 3570 \\text{ s}$, about an hour. [I<sub>2</sub>] falls in a straight line until it is zero.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       0.002,
+       5.6e-07
+      ]
+     },
+     "prob": false,
+     "unit": "s",
+     "tol": 90,
+     "mistakes": [
+      {
+       "value": 12400,
+       "why": "I<sub>2</sub> is zero order here. Divide the concentration by the steady rate."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 3,
+   "prompt": "A proposed mechanism has three steps: (1) acetone + H<sup>+</sup> ⇌ AH<sup>+</sup>, fast both ways; (2) AH<sup>+</sup> → enol + H<sup>+</sup>, slow; (3) enol + I<sub>2</sub> → products, fast. Show that it fits the rate law, and say what role H<sup>+</sup> plays in the first two steps.",
+   "rubric": [
+    {
+     "point": "Writes the slow step as rate = <i>k</i><sub>2</sub>[AH<sup>+</sup>].",
+     "accept": [
+      "rate set by step 2"
+     ]
+    },
+    {
+     "point": "Uses step 1 to replace [AH<sup>+</sup>] by (<i>k</i><sub>1</sub>/<i>k</i><sub>−1</sub>)[acetone][H<sup>+</sup>], which gives the measured rate law, with I<sub>2</sub> absent because it enters after the slow step.",
+     "accept": [
+      "equal forward and reverse rates in step 1"
+     ]
+    },
+    {
+     "point": "Says that H<sup>+</sup> is a catalyst: it is used in step 1 and made again in step 2.",
+     "accept": [
+      "used, then made again"
+     ]
+    }
+   ],
+   "sample": "Step 2 is slow, so rate = <i>k</i><sub>2</sub>[AH<sup>+</sup>]. In step 1 the two directions are equally fast: <i>k</i><sub>1</sub>[acetone][H<sup>+</sup>] = <i>k</i><sub>−1</sub>[AH<sup>+</sup>]. So rate = (<i>k</i><sub>2</sub>@k1/<i>k</i><sub>−1</sub>)[acetone][H<sup>+</sup>], which has the form of the measured law. I<sub>2</sub> comes in after the slow step, so it does not appear. H<sup>+</sup> is used in step 1 and set free in step 2, so it is a catalyst."
+  }
+ ]
+}

@@ -1,0 +1,248 @@
+{
+ "id": "frq-arrhenius-activation-eye-drops",
+ "type": "problem",
+ "points": 10,
+ "title": "When do the eye drops expire?",
+ "units": [
+  "kinetics"
+ ],
+ "topics": [
+  "integrated-rate-laws",
+  "half-life-kinetics",
+  "arrhenius-activation",
+  "catalysis"
+ ],
+ "practices": [
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A test at high temperature",
+  "invented": true,
+  "text": "A company cannot wait two years to learn how long its eye drops last. It stores bottles in warm ovens, where the drug breaks down faster, and works out the rate at room temperature. The breakdown is first order. Use @R = 8.314 J/(mol·K).",
+  "table": {
+   "caption": "Rate constants from the ovens (invented data for practice)",
+   "cols": [
+    "Temperature",
+    "@k (day^{-1})"
+   ],
+   "rows": [
+    [
+     "40.0 °C (313.15 K)",
+     "2.10 × 10^{-3}"
+    ],
+    [
+     "55.0 °C (328.15 K)",
+     "8.60 × 10^{-3}"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "What percent of the drug is left after 60.0 days in the 55.0 °C oven?",
+   "rubric": [
+    {
+     "point": "Uses the first order law, <i>e</i><sup>−kt</sup>.",
+     "accept": [
+      "e<sup>−0.516</sup>"
+     ]
+    },
+    {
+     "point": "Gets about 59.7%.",
+     "accept": [
+      "59 to 60%"
+     ]
+    }
+   ],
+   "sample": "$8.60 \\times 10^{-3} \\times 60.0 = 0.516$, and $100 \\times e^{-0.516} = 59.7 \\%$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       100,
+       {
+        "fn": "exp",
+        "args": [
+         {
+          "fn": "mul",
+          "args": [
+           -1,
+           0.0086,
+           60
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "%",
+     "tol": 0.6,
+     "mistakes": [
+      {
+       "value": 40.3,
+       "why": "That is the percent that has broken down. The question asks what is left."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Calculate the activation energy of the breakdown.",
+   "rubric": [
+    {
+     "point": "Uses the two-temperature equation with kelvins.",
+     "accept": [
+      "ln(8.60/2.10) = 1.410"
+     ]
+    },
+    {
+     "point": "Finds 1/<i>T</i><sub>1</sub> − 1/<i>T</i><sub>2</sub> = 1.460 × 10<sup>−4</sup> K<sup>−1</sup>.",
+     "accept": [
+      "1.46 × 10<sup>−4</sup>"
+     ]
+    },
+    {
+     "point": "Gets about 80 kJ/mol.",
+     "accept": [
+      "79 to 82 kJ/mol"
+     ]
+    }
+   ],
+   "sample": "$\\ln\\left(\\frac{8.60 \\times 10^{-3}}{2.10 \\times 10^{-3}}\\right) = 1.410$. $\\frac{1}{313.15} - \\frac{1}{328.15} = 1.460 \\times 10^{-4}$ K<sup>−1</sup>. $\\frac{8.314 \\times 1.410}{1.460 \\times 10^{-4}} = 80300$ J/mol, or 80.3 kJ/mol.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "arrheniusEa",
+      "args": [
+       0.0021,
+       313.15,
+       0.0086,
+       328.15
+      ]
+     },
+     "prob": false,
+     "unit": "kJ/mol",
+     "tol": 1.2,
+     "mistakes": [
+      {
+       "value": 1.72,
+       "why": "The equation needs kelvins, not degrees Celsius."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "The drops may be sold until 10.0% of the drug has broken down. How many days is that at 25.0 °C?",
+   "rubric": [
+    {
+     "point": "Finds <i>k</i> at 298.15 K, about 4.45 × 10<sup>−4</sup> day<sup>−1</sup>.",
+     "accept": [
+      "uses the activation energy from part b"
+     ]
+    },
+    {
+     "point": "Uses 90.0% left: <i>t</i> = ln(1/0.900)/<i>k</i>.",
+     "accept": [
+      "ln(1/0.900) = 0.105"
+     ]
+    },
+    {
+     "point": "Gets about 237 days.",
+     "accept": [
+      "230 to 245 days"
+     ]
+    }
+   ],
+   "sample": "$\\frac{80300}{8.314} \\times ( \\frac{1}{298.15} - \\frac{1}{313.15} ) = 1.552$, so $2.10 \\times 10^{-3} \\times e^{-1.552} = 4.45 \\times 10^{-4}$ day<sup>−1</sup>. Then $\\frac{\\ln\\left(\\frac{1}{0.900}\\right)}{4.45 \\times 10^{-4}} = 237$ days.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "ln",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           1,
+           0.9
+          ]
+         }
+        ]
+       },
+       {
+        "fn": "arrheniusK",
+        "args": [
+         0.0021,
+         {
+          "fn": "arrheniusEa",
+          "args": [
+           0.0021,
+           313.15,
+           0.0086,
+           328.15
+          ]
+         },
+         313.15,
+         298.15
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "days",
+     "units": [
+      "day",
+      "d"
+     ],
+     "tol": 8,
+     "mistakes": [
+      {
+       "value": 50.2,
+       "why": "That uses the constant at 40 °C. Find k at 25 °C first."
+      },
+      {
+       "value": 5174,
+       "why": "10% has broken down, so 90% is left. Use ln(1/0.900)."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "One batch lasts only about 32 days at 25 °C. It was mixed in a copper kettle and holds traces of Cu<sup>2+</sup>. The amount of Cu<sup>2+</sup> does not change in storage. Explain, in terms of an energy profile, what the copper does. Then say why the company cannot fix the batch by adding more of the drug.",
+   "rubric": [
+    {
+     "point": "Says that Cu<sup>2+</sup> is a catalyst that opens a path with a lower activation energy, so more collisions have enough energy at the same temperature.",
+     "accept": [
+      "lower hill, same temperature"
+     ]
+    },
+    {
+     "point": "Says that first order loss takes the same fraction whatever the starting amount, so 10% is still gone in about 32 days.",
+     "accept": [
+      "the time to lose 10% does not depend on the concentration"
+     ]
+    }
+   ],
+   "sample": "Cu<sup>2+</sup> is not used up, so it acts as a catalyst. It opens another path with a lower hill. At the same temperature a larger share of the molecules gets over it, and <i>k</i> is larger. The loss is first order, so the time to lose 10% depends on <i>k</i> alone. More drug would lose 10% in the same 32 days."
+  }
+ ]
+}

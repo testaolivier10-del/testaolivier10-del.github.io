@@ -1,0 +1,590 @@
+{
+ "stimuli": {
+  "catalysis-s1": {
+   "kind": "visual",
+   "title": "Hydrogen peroxide, with and without help",
+   "text": "Hydrogen peroxide breaks down to water and oxygen very slowly in a clean bottle. Platinum makes it fizz. The energies are for one mole of H<sub>2</sub>O<sub>2</sub>.",
+   "source": "Activation energies of about 75 and 49 kJ/mol: Purdue University chemistry demonstration sheets. The second hill is drawn for illustration.",
+   "figure": "catalysis-profile"
+  },
+  "catalysis-s2": {
+   "kind": "visual",
+   "title": "An enzyme at work",
+   "text": "The graph shows how the rate of an enzyme reaction depends on the concentration of its substrate. The total enzyme is 0.050 µM in every run.",
+   "invented": true,
+   "figure": "catalysis-enzyme-curve"
+  },
+  "catalysis-s3": {
+   "kind": "quantitative",
+   "title": "Chlorine atoms and ozone",
+   "text": "High in the air, chlorine atoms from old spray can gases destroy ozone by two steps: (1) Cl + O<sub>3</sub> → ClO + O<sub>2</sub> and (2) ClO + O → Cl + O<sub>2</sub>.",
+   "source": "Rounded from evaluated data for atmospheric chemistry (IUPAC and JPL). The tables differ by a few tenths.",
+   "table": {
+    "caption": "Two ways to lose ozone",
+    "cols": [
+     "Reaction",
+     "<i>E</i><sub>a</sub> (kJ/mol)"
+    ],
+    "rows": [
+     [
+      "O<sub>3</sub> + O → 2 O<sub>2</sub>, direct",
+      "17.1"
+     ],
+     [
+      "Step 1: Cl + O<sub>3</sub>",
+      "2.1"
+     ],
+     [
+      "Step 2: ClO + O",
+      "about 0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-catalysis-1",
+   "unit": "kinetics",
+   "topic": "catalysis",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How does a catalyst make a reaction faster?",
+   "options": [
+    "It gives the molecules more energy",
+    "It opens a path with a lower energy hill",
+    "It makes the reaction release more heat",
+    "It raises the concentration of the reactants"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Same start, same end, lower hill.",
+    "options": [
+     "The energies of the molecules depend on the temperature.",
+     "Right: more of the collisions then have enough energy.",
+     "The two ends of the path stay where they are, so Δ<i>H</i> does not change.",
+     "A solid catalyst can hold molecules close together, but the main point is a new path."
+    ]
+   }
+  },
+  {
+   "id": "gch-catalysis-2",
+   "unit": "kinetics",
+   "topic": "catalysis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "By what factor does platinum speed up the reaction at 298 K? Assume equal frequency factors. The two hills are 75 and 49 kJ/mol, and <i>R</i> = 8.314 J/(mol·K).",
+   "stimulus": "catalysis-s1",
+   "why": {
+    "correct": "The factor is <i>e</i><sup>(75 000 − 49 000)/RT</sup>: $\\frac{26000}{8.314 \\times 298} = 10.5$, and $e^{10.49} = 3.6 \\times 10^{4}$. Platinum makes it about 36,000 times as fast."
+   },
+   "numeric": {
+    "from": {
+     "fn": "exp",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        26000,
+        {
+         "fn": "mul",
+         "args": [
+          8.314,
+          298
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "rel": 0.05,
+    "mistakes": [
+     {
+      "value": 1.53,
+      "why": "That is 75 divided by 49. The hill is in an exponent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-catalysis-3",
+   "unit": "kinetics",
+   "topic": "catalysis",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "On platinum the path has a second hill. About how high is the climb from the valley to its top, in kJ/mol?",
+   "stimulus": "catalysis-s1",
+   "why": {
+    "correct": "The valley is near 14 and the second top is near 36: $36 - 14 = 22 \\text{ kJ/mol}$. The first climb, 49, is higher, so step 1 is the slow one."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      36,
+      14
+     ]
+    },
+    "prob": false,
+    "unit": "kJ/mol",
+    "tol": 6,
+    "mistakes": [
+     {
+      "value": 36,
+      "why": "Measure from the valley just before the hill, not from zero."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-catalysis-4",
+   "unit": "kinetics",
+   "topic": "catalysis",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much heat does one mole of H<sub>2</sub>O<sub>2</sub> release with platinum, compared with no catalyst?",
+   "stimulus": "catalysis-s1",
+   "options": [
+    "Hardly any, since the energy goes into the platinum",
+    "Less, since the hill is lower",
+    "The same, 98 kJ",
+    "More, since the reaction is faster"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Δ<i>H</i> depends on the reactants and the products only.",
+    "options": [
+     "The platinum is unchanged at the end.",
+     "The hill does not decide the heat.",
+     "Right: both paths start and end at the same levels.",
+     "Faster, but the total is the same."
+    ]
+   }
+  },
+  {
+   "id": "gch-catalysis-5",
+   "unit": "kinetics",
+   "topic": "catalysis",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "By how much does platinum change the activation energy of the reverse reaction?",
+   "stimulus": "catalysis-s1",
+   "options": [
+    "It raises it by 26 kJ/mol",
+    "It lowers it to zero",
+    "By nothing, since platinum works on the forward reaction",
+    "It lowers it by 26 kJ/mol, as for the forward one"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "From the right side the climb was 173 kJ/mol. With platinum it is 147 kJ/mol.",
+    "options": [
+     "The top of the hill has come down.",
+     "The reverse climb is still large, 147 kJ/mol.",
+     "Both directions use the same path.",
+     "Right: the top is lower for travelers from both sides."
+    ]
+   }
+  },
+  {
+   "id": "gch-catalysis-6",
+   "unit": "kinetics",
+   "topic": "catalysis",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the curve level off?",
+   "stimulus": "catalysis-s2",
+   "options": [
+    "The activation energy goes up",
+    "The substrate is used up",
+    "Every active site is busy",
+    "The enzyme is destroyed by the substrate"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A shop with ten registers cannot serve more people by having a longer line.",
+    "options": [
+     "Each site still works as fast as before.",
+     "More of it is added at each point along the axis.",
+     "Right: extra substrate has to wait for a free site.",
+     "Then the rate would fall."
+    ]
+   }
+  },
+  {
+   "id": "gch-catalysis-7",
+   "unit": "kinetics",
+   "topic": "catalysis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the turnover number, in s<sup>−1</sup>? It is the highest rate divided by the enzyme concentration.",
+   "stimulus": "catalysis-s2",
+   "why": {
+    "correct": "The curve heads for 100 µM/s. $\\frac{100}{0.050} = 2000$ s<sup>−1</sup>: each site turns over 2000 molecules a second."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      100,
+      0.05
+     ]
+    },
+    "prob": false,
+    "unit": "s⁻¹",
+    "tol": 60,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "Divide the rate by the concentration. Do not multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-catalysis-8",
+   "unit": "kinetics",
+   "topic": "catalysis",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The enzyme is doubled to 0.100 µM. What is the rate at 2 mM substrate, in µM/s?",
+   "stimulus": "catalysis-s2",
+   "why": {
+    "correct": "With twice as many sites, the rate doubles at every substrate concentration: $2 \\times 50 = 100$ µM/s."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      50
+     ]
+    },
+    "prob": false,
+    "unit": "µM/s",
+    "units": [
+     "uM/s"
+    ],
+    "tol": 4,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "That is the rate with 0.050 µM enzyme. There are now twice as many sites."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-catalysis-9",
+   "unit": "kinetics",
+   "topic": "catalysis",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "In these two steps, what are Cl and ClO?",
+   "stimulus": "catalysis-s3",
+   "options": [
+    "Both are catalysts",
+    "Both are intermediates",
+    "Cl: catalyst. ClO: intermediate.",
+    "Cl: intermediate. ClO: catalyst."
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Used first, then made again: catalyst. Made first, then used: intermediate.",
+    "options": [
+     "ClO is not there at the start.",
+     "Cl goes in at the first step and comes out at the last.",
+     "Right: Cl is used and made again. ClO is made and then used.",
+     "Cl is there first and comes back at the end."
+    ]
+   }
+  },
+  {
+   "id": "gch-catalysis-10",
+   "unit": "kinetics",
+   "topic": "catalysis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "At 220 K, how many times as large is the energy factor <i>e</i><sup>−Ea/RT</sup> of step 1 as that of the direct reaction? Use <i>R</i> = 8.314 J/(mol·K).",
+   "stimulus": "catalysis-s3",
+   "why": {
+    "correct": "$\\frac{17100 - 2100}{8.314 \\times 220} = 8.20$, and $e^{8.20} = 3640$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "exp",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        15000,
+        {
+         "fn": "mul",
+         "args": [
+          8.314,
+          220
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "askUnit": false,
+    "rel": 0.05,
+    "mistakes": [
+     {
+      "value": 8.2,
+      "why": "That is the exponent. Raise e to it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-catalysis-11",
+   "unit": "kinetics",
+   "topic": "catalysis",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why can one chlorine atom destroy thousands of ozone molecules?",
+   "stimulus": "catalysis-s3",
+   "options": [
+    "It takes thousands of oxygen atoms with it",
+    "It breaks apart into many smaller pieces that react",
+    "It comes out of step 2 unchanged and starts again",
+    "It lowers the bond energy of the ozone around it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The sum of the two steps is O<sub>3</sub> + O → 2 O<sub>2</sub>, with no Cl in it.",
+    "options": [
+     "Each step uses one molecule at a time.",
+     "A chlorine atom does not split here.",
+     "Right: that goes on until something else ties it up.",
+     "It has to meet each ozone molecule in turn."
+    ]
+   }
+  },
+  {
+   "id": "gch-catalysis-12",
+   "unit": "kinetics",
+   "topic": "catalysis",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which of these is a heterogeneous catalyst?",
+   "options": [
+    "Solid nickel pellets with hydrogen and oil flowing past",
+    "Iodide ions dissolved in peroxide solution",
+    "NO gas in a mixture of SO<sub>2</sub> and O<sub>2</sub>",
+    "Sulfuric acid mixed into a liquid ester"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Heterogeneous means in another phase.",
+    "options": [
+     "Right: solid, gas and liquid are different phases.",
+     "Everything is in one solution.",
+     "All of them are gases.",
+     "Both are in one liquid."
+    ]
+   }
+  },
+  {
+   "id": "gch-catalysis-13",
+   "unit": "kinetics",
+   "topic": "catalysis",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about a catalyst are true? Select all that apply.",
+   "options": [
+    "It makes the reaction yield more product in the end",
+    "It is not in the mechanism, since it is not used up",
+    "It takes part in the reaction",
+    "A small amount can serve many molecules"
+   ],
+   "correct": [
+    2,
+    3
+   ],
+   "why": {
+    "correct": "A catalyst joins in and then comes back.",
+    "options": [
+     "It gets to the same end sooner.",
+     "It appears in at least two steps.",
+     "Right: it bonds with a reactant for a while.",
+     "Right: it is set free again each time."
+    ]
+   }
+  },
+  {
+   "id": "gch-catalysis-14",
+   "unit": "kinetics",
+   "topic": "catalysis",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Leaded gasoline ruins a catalytic converter. Lead coats the platinum. What does the coating do?",
+   "options": [
+    "It raises the temperature of the exhaust",
+    "It covers the spots where gas molecules would stick",
+    "It reacts with the CO before the platinum can",
+    "It turns the platinum into a gas"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Heterogeneous catalysis happens at the surface.",
+    "options": [
+     "The temperature is set by the engine.",
+     "Right: no free surface, no catalysis.",
+     "The harmful gases then pass through unchanged.",
+     "The metal stays in place under the lead."
+    ]
+   }
+  },
+  {
+   "id": "gch-catalysis-15",
+   "unit": "kinetics",
+   "topic": "catalysis",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A catalyst lowers the activation energy of a reaction from 92.0 to 61.0 kJ/mol. Write the setup for the factor in the rate constant at 350 K, with <i>R</i> = 8.314 J/(mol·K) and equal frequency factors. Then give the number.",
+   "why": {
+    "correct": "$\\frac{92000 - 61000}{8.314 \\times 350} = 10.65$, and $e^{10.65} = 4.2 \\times 10^{4}$."
+   },
+   "setup": {
+    "answer": "exp((92000 - 61000) / (8.314 * 350))",
+    "mistakes": [
+     {
+      "expr": "exp((61000 - 92000) / (8.314 * 350))",
+      "why": "The catalyst makes the reaction faster, so the exponent has to be positive."
+     },
+     {
+      "expr": "exp((92.0 - 61.0) / (8.314 * 350))",
+      "why": "Use J/mol, since R is in J."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "exp",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         31000,
+         {
+          "fn": "mul",
+          "args": [
+           8.314,
+           350
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.05
+    },
+    "tol": 0.005
+   }
+  },
+  {
+   "id": "gch-catalysis-16",
+   "unit": "kinetics",
+   "topic": "catalysis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Warming can do what a catalyst does. To what temperature, in K, would you heat a reaction with <i>E</i><sub>a</sub> = 80.0 kJ/mol to get the rate constant that a catalyst with <i>E</i><sub>a</sub> = 60.0 kJ/mol gives at 300 K? Assume equal frequency factors.",
+   "why": {
+    "correct": "The exponents have to be equal: 80.0/<i>T</i> = 60.0/300. $300 \\text{ K} \\times \\frac{80.0}{60.0} = 400 \\text{ K}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      300,
+      {
+       "fn": "div",
+       "args": [
+        80,
+        60
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "K",
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 225,
+      "why": "The higher hill needs a higher temperature. Turn the ratio over."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-catalysis-17",
+   "unit": "kinetics",
+   "topic": "catalysis",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A powder is added to a slow reaction, which speeds up. Which observation shows that the powder is a catalyst and not a reactant? Select all that apply.",
+   "options": [
+    "The reaction gives off heat",
+    "More powder makes the reaction go faster",
+    "The powder does not dissolve",
+    "After the reaction the same mass of powder is found, unchanged"
+   ],
+   "correct": [
+    3
+   ],
+   "why": {
+    "correct": "Check what is left at the end.",
+    "options": [
+     "Many reactions do.",
+     "More of a reactant could do this too.",
+     "A solid reactant might not dissolve either.",
+     "Right: it is not used up."
+    ]
+   }
+  }
+ ]
+}

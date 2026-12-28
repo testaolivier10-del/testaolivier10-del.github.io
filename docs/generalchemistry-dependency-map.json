@@ -6420,6 +6420,72 @@
    "dependsOn": [
     "nuclear-binding-energy"
    ]
+  },
+  {
+   "id": "nuclear-fission",
+   "term": "nuclear fission",
+   "aliases": [
+    "fission"
+   ],
+   "taughtIn": "fission-fusion-uses",
+   "dependsOn": [
+    "nuclear-binding-energy",
+    "nuclear-equation"
+   ]
+  },
+  {
+   "id": "nuclear-chain-reaction",
+   "term": "nuclear chain reaction",
+   "aliases": [
+    "chain reaction"
+   ],
+   "taughtIn": "fission-fusion-uses",
+   "dependsOn": [
+    "nuclear-fission"
+   ]
+  },
+  {
+   "id": "neutron-moderator",
+   "term": "moderator (of a reactor)",
+   "aliases": [],
+   "taughtIn": "fission-fusion-uses",
+   "dependsOn": [
+    "nuclear-chain-reaction"
+   ]
+  },
+  {
+   "id": "control-rod",
+   "term": "control rod",
+   "aliases": [
+    "control rods"
+   ],
+   "taughtIn": "fission-fusion-uses",
+   "dependsOn": [
+    "nuclear-chain-reaction"
+   ]
+  },
+  {
+   "id": "nuclear-fusion",
+   "term": "nuclear fusion",
+   "aliases": [],
+   "taughtIn": "fission-fusion-uses",
+   "dependsOn": [
+    "nuclear-binding-energy",
+    "nuclear-equation"
+   ]
+  },
+  {
+   "id": "radioactive-tracer",
+   "term": "radioactive tracer",
+   "aliases": [
+    "radiotracer",
+    "radioactive tracers"
+   ],
+   "taughtIn": "fission-fusion-uses",
+   "dependsOn": [
+    "radioactive-decay",
+    "gamma-ray"
+   ]
   }
  ],
  "circularDependencies": []

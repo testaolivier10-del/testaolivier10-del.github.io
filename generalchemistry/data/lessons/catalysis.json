@@ -1,0 +1,72 @@
+{
+ "topic": "catalysis",
+ "hook": "Your body holds an enzyme, catalase, that takes apart millions of hydrogen peroxide molecules each second. Drip peroxide on a cut and you can watch it work. In a clean bottle the same reaction takes months.",
+ "prereq": [
+  {
+   "q": "What does the height of the energy hill decide?",
+   "options": [
+    "How fast the reaction goes",
+    "How much heat is released",
+    "How much product can form"
+   ],
+   "correct": 0,
+   "why": "A higher hill means a smaller rate constant.",
+   "review": "arrhenius-activation"
+  },
+  {
+   "q": "What is an intermediate?",
+   "options": [
+    "A species made in one step and used in a later one",
+    "A species present from start to end",
+    "The top of an energy hill"
+   ],
+   "correct": 0,
+   "why": "It cancels when you add the steps.",
+   "review": "reaction-mechanisms"
+  }
+ ],
+ "figure": {
+  "figure": "catalysis-profile",
+  "caption": "Same start, same finish. The path over platinum has lower hills."
+ },
+ "chain": [
+  {
+   "cause": "A catalyst bonds with a reactant",
+   "effect": "a new path opens"
+  },
+  {
+   "cause": "The new path has lower hills",
+   "effect": "more collisions get over at the same temperature"
+  },
+  {
+   "cause": "The last step sets the catalyst free",
+   "effect": "a little of it serves many molecules"
+  },
+  {
+   "cause": "There are only so many sites",
+   "effect": "at high concentration the rate levels off"
+  }
+ ],
+ "ideas": [
+  "<b>Catalyst:</b> used in an early step, made again in a later one.",
+  "It lowers <i>E</i><sub>a</sub> in both directions. It does not change Δ<i>H</i>.",
+  "$\\frac{k_{\\text{cat}}}{k_{\\text{uncat}}} = e^{\\Delta E_a/RT}$, if the frequency factors are equal.",
+  "<b>Homogeneous:</b> same phase. <b>Heterogeneous:</b> a surface.",
+  "<b>Enzymes</b> are proteins with an active site that fits one kind of substrate."
+ ],
+ "misconception": {
+  "wrong": "A catalyst speeds up a reaction without taking part in it.",
+  "right": "It does take part. It forms bonds with a reactant and is set free in a later step. That is why it can appear in the rate law."
+ },
+ "check": [
+  "gch-catalysis-1",
+  "gch-catalysis-2",
+  "gch-catalysis-4",
+  "gch-catalysis-6",
+  "gch-catalysis-7",
+  "gch-catalysis-9",
+  "gch-catalysis-12",
+  "gch-catalysis-14"
+ ],
+ "summary": "A catalyst gives a reaction an easier path and comes out unchanged. It speeds up the forward and the reverse reaction alike, so it changes when you get there and not where you end up."
+}
