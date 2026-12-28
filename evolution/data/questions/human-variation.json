@@ -1,0 +1,646 @@
+{
+ "stimuli": {
+  "human-variation-s1": {
+   "kind": "quantitative",
+   "title": "Where does the variation lie?",
+   "text": "Researchers typed 377 repeated DNA sites in 1,056 people from 52 populations around the world. Then they asked how much of all the variation lies inside populations and how much between them.",
+   "source": "Rosenberg and others 2002, Science 298:2381",
+   "table": {
+    "caption": "How human genetic variation is divided",
+    "cols": [
+     "Level",
+     "Share of all variation (%)"
+    ],
+    "rows": [
+     [
+      "Among people of the same population",
+      "93 to 95"
+     ],
+     [
+      "Among populations of the same world region",
+      "2 to 3"
+     ],
+     [
+      "Among world regions",
+      "3 to 5"
+     ]
+    ]
+   }
+  },
+  "human-variation-s2": {
+   "kind": "quantitative",
+   "title": "Diversity and distance",
+   "text": "For 53 populations, researchers compared heterozygosity at DNA repeats with the distance from East Africa on foot. The points lie close to the line $H = 0.768 - 0.0065\\,d$, where <i>d</i> is the distance in thousands of kilometers. The line accounts for 76% of the differences in <i>H</i>.",
+   "source": "Ramachandran and others 2005, PNAS 102:15942",
+   "table": {
+    "caption": "Heterozygosity and distance over land",
+    "cols": [
+     "Distance from East Africa (thousand km)",
+     "Heterozygosity from the line"
+    ],
+    "rows": [
+     [
+      "0",
+      "0.768"
+     ],
+     [
+      "5",
+      "0.736"
+     ],
+     [
+      "10",
+      "0.703"
+     ],
+     [
+      "20",
+      "0.638"
+     ]
+    ]
+   }
+  },
+  "human-variation-s3": {
+   "kind": "text",
+   "title": "Skin and sunlight",
+   "source": "LevlPrep summary of Jablonski and Chaplin 2010, PNAS, and Crawford and others 2017, Science 358:eaan8433",
+   "passage": "<p>Skin color depends on the kind and amount of melanin. Melanin blocks ultraviolet light. Too much of this light destroys folate and causes burns, and too little keeps the skin from making vitamin D. Skin color in long-settled populations goes along with the ultraviolet light where they live. It changes gradually from place to place. Many genes are involved. Studies in Africa found both lighter and darker variants of several genes that are older than our species. Variants in different genes made skin lighter in Europe and in East Asia.</p>",
+   "text": "Read the passage, then answer."
+  }
+ },
+ "items": [
+  {
+   "id": "evo-human-variation-1",
+   "unit": "human-evolution",
+   "topic": "human-variation",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What do the numbers say?",
+   "stimulus": "human-variation-s1",
+   "options": [
+    "Most variation is found among the regions of the world",
+    "Most variation is found among people of one population",
+    "People of one population are nearly identical",
+    "People of different regions share no variants"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ask what share, not whether there is a difference.",
+    "options": [
+     "That share is just 3 to 5%.",
+     "Right: two neighbors differ almost as much as two people from far apart.",
+     "They hold 93 to 95% of all the variation at these sites.",
+     "Common variants are found in most regions. They differ in how frequent they are."
+    ]
+   }
+  },
+  {
+   "id": "evo-human-variation-2",
+   "unit": "human-evolution",
+   "topic": "human-variation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "If 4.5% of the variation lies among regions and 2.5% among populations of a region, what is <i>F</i><sub>ST</sub> over all populations, as a fraction?",
+   "stimulus": "human-variation-s1",
+   "why": {
+    "correct": "<i>F</i><sub>ST</sub> is the share of variation that lies between populations: $0.045 + 0.025 = 0.07$. Other kinds of DNA sites give values of about 0.10 to 0.15 for humans."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      0.045,
+      0.025
+     ]
+    },
+    "prob": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "value": 0.93,
+      "why": "That is the share within populations."
+     },
+     {
+      "value": 0.045,
+      "why": "Populations within a region differ as well. Add 0.025."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-human-variation-3",
+   "unit": "human-evolution",
+   "topic": "human-variation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "With hundreds of sites, a computer can often tell from which region a person's ancestors came. How does this fit the table?",
+   "stimulus": "human-variation-s1",
+   "options": [
+    "Tiny differences in frequency at many sites add up",
+    "The table is wrong, since the regions can be told apart",
+    "A few sites have one form in one region and another elsewhere",
+    "The computer uses skin color to sort the people"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Being able to guess ancestry does not mean that people fall into separate kinds.",
+    "options": [
+     "Right: each site tells next to nothing, and hundreds together tell a lot. The differences are still small.",
+     "Both results come from the same study.",
+     "Such sites are very rare. The method works with small shifts.",
+     "It uses DNA sites that have nothing to do with looks."
+    ]
+   }
+  },
+  {
+   "id": "evo-human-variation-4",
+   "unit": "human-evolution",
+   "topic": "human-variation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What heterozygosity does the line give for a population 24,000 km away over land, in the south of South America?",
+   "stimulus": "human-variation-s2",
+   "why": {
+    "correct": "$0.768 - 0.0065 \\times 24 = 0.612$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      0.768,
+      {
+       "fn": "mul",
+       "args": [
+        0.0065,
+        24
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.0065,
+        24
+       ]
+      },
+      "why": "That is the loss. Subtract it from 0.768."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        0.768,
+        {
+         "fn": "mul",
+         "args": [
+          0.0065,
+          2.4
+         ]
+        }
+       ]
+      },
+      "why": "The distance is in thousands of kilometers: 24, not 2.4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-human-variation-5",
+   "unit": "human-evolution",
+   "topic": "human-variation",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What explains the pattern best?",
+   "stimulus": "human-variation-s2",
+   "options": [
+    "Stronger selection the farther people went from Africa",
+    "Higher mutation rates in the populations of East Africa",
+    "Serial founding, as small groups moved on again and again",
+    "Smaller populations in Africa than in the rest of the world"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A steady loss with distance is the mark of many small founder effects.",
+    "options": [
+     "Selection acts on some genes. Here hundreds of neutral sites show the same slope.",
+     "Mutation rates are much alike in all people.",
+     "Right: each new group carried a sample of the variation of the group before.",
+     "It is the reverse. African populations kept the largest long-term size."
+    ]
+   }
+  },
+  {
+   "id": "evo-human-variation-6",
+   "unit": "human-evolution",
+   "topic": "human-variation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What follows for the study of diseases?",
+   "stimulus": "human-variation-s2",
+   "options": [
+    "People in South America are at risk because they are inbred as a group",
+    "Leaving out African populations misses a large part of human variation",
+    "Results from any one population hold for the others in the same way",
+    "Diseases are more common where heterozygosity is high"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The largest catalog of variation lies in Africa.",
+    "options": [
+     "Lower heterozygosity on average does not mean that individuals are inbred.",
+     "Right: most genome studies have drawn on people of European ancestry. Many variants are never seen that way.",
+     "Frequencies and linked variants differ, so results need to be checked.",
+     "The line says nothing about how common diseases are."
+    ]
+   }
+  },
+  {
+   "id": "evo-human-variation-7",
+   "unit": "human-evolution",
+   "topic": "human-variation",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does it mean that lighter skin rests on different genes in Europe and East Asia?",
+   "stimulus": "human-variation-s3",
+   "options": [
+    "Lighter skin came from one ancestor of both",
+    "Lighter skin is not inherited in one of the two",
+    "Lighter skin arose from drift in both regions",
+    "Lighter skin evolved separately, at least in part"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Convergence, within one species.",
+    "options": [
+     "Then the same variants would be expected in both.",
+     "Both rest on genes.",
+     "Drift would not follow the light so closely in both.",
+     "Right: similar selection, different mutations. Skin color is a poor guide to common ancestry."
+    ]
+   }
+  },
+  {
+   "id": "evo-human-variation-8",
+   "unit": "human-evolution",
+   "topic": "human-variation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two people have equally dark skin. One has ancestors from West Africa, the other from Papua New Guinea. What can you say about their genomes?",
+   "stimulus": "human-variation-s3",
+   "options": [
+    "They are close relatives, since skin color shows recent shared ancestry",
+    "They have the same variants at most sites, since they look alike",
+    "They may differ more than either differs from people with light skin",
+    "They have no variants in common, since they live on separate continents"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One trait shaped by local selection misleads about all the rest.",
+    "options": [
+     "Similar light led to similar color.",
+     "Skin color rests on a small part of the genome.",
+     "Right: people in Papua and people in Europe share ancestors who left Africa. Skin color hides this.",
+     "All people share most common variants."
+    ]
+   }
+  },
+  {
+   "id": "evo-human-variation-9",
+   "unit": "human-evolution",
+   "topic": "human-variation",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does skin color follow a gradual map and not a map with sharp borders?",
+   "stimulus": "human-variation-s3",
+   "options": [
+    "Light changes gradually, and neighbors have children together",
+    "Each region was settled by people of a single color",
+    "Borders between countries have moved many times in history",
+    "The sun changes the genes of the skin a little each year"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Where would you draw the line? There is no place that offers one.",
+    "options": [
+     "Right: selection shifts step by step, and gene flow smooths the steps. The result is a cline.",
+     "Populations change over time in the place where they live.",
+     "Political borders are not what shapes a cline.",
+     "A tan is not inherited."
+    ]
+   }
+  },
+  {
+   "id": "evo-human-variation-10",
+   "unit": "human-evolution",
+   "topic": "human-variation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is genetic ancestry?",
+   "options": [
+    "The group that a person belongs to by law or custom",
+    "The country in which a person's parents were born",
+    "The traits that a person shares with close neighbors",
+    "The ancestors from whom a person inherited DNA"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Ancestry comes in degrees and has no natural boxes.",
+    "options": [
+     "That is a social category.",
+     "A country is not a genetic unit.",
+     "Looks and customs are not ancestry.",
+     "Right: it can be traced along the genome and is mixed in everybody."
+    ]
+   }
+  },
+  {
+   "id": "evo-human-variation-11",
+   "unit": "human-evolution",
+   "topic": "human-variation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a study of 2,504 people from 26 populations, 64 million of 84 million variants had a frequency below 0.5%. What percent of the variants is that?",
+   "why": {
+    "correct": "$\\frac{64}{84} = 76\\%$. Most variants are rare. Yet in the genome of any one person, most variants are common ones."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        64,
+        84
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.8,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          20,
+          84
+         ]
+        }
+       ]
+      },
+      "why": "That is the share of the more common variants."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-human-variation-12",
+   "unit": "human-evolution",
+   "topic": "human-variation",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In the same study, 86% of variants were found on just one continent. How can this be true if most variation lies within populations?",
+   "options": [
+    "The two results contradict each other, so one of them has to be wrong",
+    "Rare variants are young and local, and each adds little to variation",
+    "Variants on one continent are carried by each person who lives there",
+    "Common variants are found on one continent, and rare ones on all"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A long list of rare variants, a short list of common ones.",
+    "options": [
+     "They count different things: kinds of variants, and differences between people.",
+     "Right: the count is dominated by rare variants. The variation that separates two people comes mostly from common ones.",
+     "Most are carried by a handful of people.",
+     "It is the other way around."
+    ]
+   }
+  },
+  {
+   "id": "evo-human-variation-13",
+   "unit": "human-evolution",
+   "topic": "human-variation",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which statements about race and genetics match the evidence? Select all that apply.",
+   "options": [
+    "Race is a social category, and societies draw its lines differently",
+    "Two people from different parts of Africa can differ more than one of them differs from a European",
+    "Human populations are separate branches that have not mixed for a long time",
+    "Race can still matter for health, because of how people are treated"
+   ],
+   "correct": [
+    0,
+    1,
+    3
+   ],
+   "why": {
+    "correct": "In 2023 the US National Academies advised researchers not to use race as a stand-in for genetic variation.",
+    "options": [
+     "Right: the same person can be placed in different groups in different countries and times.",
+     "Right: African populations hold the deepest splits and most of the variation.",
+     "Not right: people have moved and mixed throughout history.",
+     "Right: unequal living conditions and care affect health, whatever the genes."
+    ]
+   }
+  },
+  {
+   "id": "evo-human-variation-14",
+   "unit": "human-evolution",
+   "topic": "human-variation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Sickle cell alleles are common in parts of West Africa, India, Arabia and Greece, and rare in southern Africa. What does the map of this allele follow?",
+   "options": [
+    "Malaria in the past and the movements of people",
+    "Skin color of the people who live in these regions",
+    "Distance from East Africa over land, as for heterozygosity",
+    "Borders between the continents as we draw them today"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "So a doctor should ask about family and test, and not go by looks.",
+    "options": [
+     "Right: heterozygotes are protected against severe malaria.",
+     "People in Greece have it and many in southern Africa do not.",
+     "The allele is common and rare at similar distances.",
+     "It is common on three continents and patchy on each of them."
+    ]
+   }
+  },
+  {
+   "id": "evo-human-variation-15",
+   "unit": "human-evolution",
+   "topic": "human-variation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person has 2<sup><i>g</i></sup> places in the family tree <i>g</i> generations back. Take 28 years per generation. How many places are there about 840 years back, in billions?",
+   "why": {
+    "correct": "$g = \\frac{840}{28} = 30$, and $2^{30} = 1.07$ billion. Fewer than half a billion people lived then, so the same ancestors fill many places. All family trees run together after a while."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "pow",
+       "args": [
+        2,
+        30
+       ]
+      },
+      {
+       "fn": "pow",
+       "args": [
+        10,
+        9
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "billion",
+    "askUnit": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "pow",
+         "args": [
+          2,
+          28
+         ]
+        },
+        {
+         "fn": "pow",
+         "args": [
+          10,
+          9
+         ]
+        }
+       ]
+      },
+      "why": "Divide 840 years by 28 years per generation to get g = 30."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        840,
+        1000
+       ]
+      },
+      "why": "The number of places doubles each generation. Use 2 to the power 30."
+     }
+    ]
+   }
+  },
+  {
+   "id": "evo-human-variation-16",
+   "unit": "human-evolution",
+   "topic": "human-variation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A study finds that two groups differ in the average of a trait that is 80% heritable within each group. What does this say about the cause of the difference between the groups?",
+   "options": [
+    "That 80% of the difference between the groups is genetic",
+    "That the difference is entirely genetic, since 80% is a high value",
+    "Nothing by itself, since the groups may live in different conditions",
+    "That the difference is entirely due to conditions, whatever they are"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Two fields sown with the same seed mix differ in height if one is watered less.",
+    "options": [
+     "Heritability refers to variation within one population in its conditions.",
+     "Even a trait with a heritability of 100% within groups can differ between them because of conditions.",
+     "Right: heritability within a group does not explain a gap between groups.",
+     "The number does not show that either."
+    ]
+   }
+  },
+  {
+   "id": "evo-human-variation-17",
+   "unit": "human-evolution",
+   "topic": "human-variation",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two people differ at about 1 base in 1,000. The genome has 3.1 billion bases in one set of chromosomes. Write the setup for the number of differences between two sets, in millions. Then give the number.",
+   "why": {
+    "correct": "$\\frac{3.1 \\times 10^9}{1000} = 3.1 \\times 10^6$, about 3 million. Two people are about 99.9% alike in single bases."
+   },
+   "setup": {
+    "answer": "3.1*10^9/1000/10^6",
+    "mistakes": [
+     {
+      "expr": "3.1*10^9/100/10^6",
+      "why": "1 base in 1,000 differs, not 1 in 100."
+     },
+     {
+      "expr": "3.1*10^9*1000/10^6",
+      "why": "Divide by 1,000: one difference in each thousand bases."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       3100,
+       1000
+      ]
+     },
+     "prob": false,
+     "tol": 0.1
+    }
+   }
+  }
+ ]
+}
