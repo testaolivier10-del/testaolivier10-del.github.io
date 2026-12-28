@@ -1,0 +1,735 @@
+{
+ "stimuli": {
+  "magnetic-fields-s1": {
+   "kind": "quantitative",
+   "title": "The field at three survey sites",
+   "text": "A survey team measures the total magnetic field of the Earth at three sites, and its dip: the angle of the field below the horizontal.",
+   "invented": true,
+   "table": {
+    "caption": "The field at three survey sites (invented data for practice)",
+    "cols": [
+     "Site",
+     "Total field (μT)",
+     "Dip"
+    ],
+    "rows": [
+     [
+      "A",
+      "34",
+      "0°"
+     ],
+     [
+      "B",
+      "52",
+      "61°"
+     ],
+     [
+      "C",
+      "60",
+      "90°"
+     ]
+    ]
+   }
+  },
+  "magnetic-fields-s2": {
+   "kind": "quantitative",
+   "title": "Testing a small magnet with a compass",
+   "text": "The horizontal field of the Earth in a lab is 20 μT, toward the north. A small magnet lies to the west of a compass, so that its own field at the compass points east. The needle settles along the total horizontal field.",
+   "invented": true,
+   "table": {
+    "caption": "Testing a small magnet with a compass (invented data for practice)",
+    "cols": [
+     "Distance to the magnet (cm)",
+     "Needle turned east of north"
+    ],
+    "rows": [
+     [
+      "10",
+      "63.4°"
+     ],
+     [
+      "15",
+      "30.6°"
+     ],
+     [
+      "20",
+      "14.0°"
+     ],
+     [
+      "30",
+      "4.2°"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-magnetic-fields-1",
+   "unit": "magnetism",
+   "topic": "magnetic-fields",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A bar magnet is sawn in half across its middle. What do you have?",
+   "options": [
+    "Two magnets, each with a north and a south pole",
+    "One piece with a north pole and one with a south pole",
+    "Two pieces of plain steel with no magnetism left",
+    "One magnet and one piece that is not magnetic"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The poles are not things sitting in the ends. They come from the way the whole piece is lined up.",
+    "options": [
+     "Right: a new pole appears at each side of the cut.",
+     "No one has ever isolated a single pole. Each piece has both.",
+     "The atoms still line up in each half, so each half is still a magnet.",
+     "The two halves are alike. Each is a weaker magnet."
+    ]
+   }
+  },
+  {
+   "id": "cph-magnetic-fields-2",
+   "unit": "magnetism",
+   "topic": "magnetic-fields",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the horizontal part of the field at site B, in μT?",
+   "stimulus": "magnetic-fields-s1",
+   "why": {
+    "correct": "The dip is measured from the horizontal, so the horizontal part is $B\\cos 61^{\\circ} = (52\\ \\mu\\text{T})(0.485) = 25$ μT. This is the part that turns a compass."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      52,
+      {
+       "fn": "cos",
+       "args": [
+        61
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "μT",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        52,
+        {
+         "fn": "sin",
+         "args": [
+          61
+         ]
+        }
+       ]
+      },
+      "why": "That is the vertical part. The angle is measured from the horizontal, so use the cosine."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-magnetic-fields-3",
+   "unit": "magnetism",
+   "topic": "magnetic-fields",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the vertical part of the field at site B, in μT?",
+   "stimulus": "magnetic-fields-s1",
+   "why": {
+    "correct": "$B\\sin 61^{\\circ} = (52\\ \\mu\\text{T})(0.875) = 45$ μT, downward. At this site most of the field points into the ground."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      52,
+      {
+       "fn": "sin",
+       "args": [
+        61
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "μT",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        52,
+        {
+         "fn": "cos",
+         "args": [
+          61
+         ]
+        }
+       ]
+      },
+      "why": "That is the horizontal part."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-magnetic-fields-4",
+   "unit": "magnetism",
+   "topic": "magnetic-fields",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "At which site is an ordinary compass, held level, of no use?",
+   "stimulus": "magnetic-fields-s1",
+   "options": [
+    "Site A, since the field there is the weakest of the three",
+    "Site C, since the field there has no horizontal part",
+    "Site B, since the field there points in two directions at once",
+    "At no site, since each of them has a field above 30 μT"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A level needle feels just the horizontal part, <i>B</i> cos(dip).",
+    "options": [
+     "All of the 34 μT is horizontal, so the needle is turned strongly.",
+     "Right: the needle swings in a level plane, and nothing turns it in that plane.",
+     "The field has one direction. Its horizontal part, 25 μT, still turns the needle.",
+     "What counts is the horizontal part, not the total."
+    ]
+   }
+  },
+  {
+   "id": "cph-magnetic-fields-5",
+   "unit": "magnetism",
+   "topic": "magnetic-fields",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Where on the Earth could site A be?",
+   "stimulus": "magnetic-fields-s1",
+   "options": [
+    "At the magnetic pole in the Arctic",
+    "At the magnetic pole in Antarctica",
+    "Near the magnetic equator",
+    "About halfway between the equator and a pole"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The dip runs from 0° at the magnetic equator to 90° at the magnetic poles.",
+    "options": [
+     "There the field points straight down, a dip of 90°.",
+     "There the field points straight up out of the ground.",
+     "Right: there the field runs level, from south to north.",
+     "There the field is steep, like that at site B."
+    ]
+   }
+  },
+  {
+   "id": "cph-magnetic-fields-6",
+   "unit": "magnetism",
+   "topic": "magnetic-fields",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the field of the magnet at 10 cm, in μT?",
+   "stimulus": "magnetic-fields-s2",
+   "why": {
+    "correct": "The two fields are at right angles, so $\\tan 63.4^{\\circ} = \\frac{B_{\\text{magnet}}}{20\\ \\mu\\text{T}}$. Then $B_{\\text{magnet}} = (20\\ \\mu\\text{T})(2.00) = 40$ μT."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      20,
+      {
+       "fn": "tan",
+       "args": [
+        63.4
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "μT",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        20,
+        {
+         "fn": "sin",
+         "args": [
+          63.4
+         ]
+        }
+       ]
+      },
+      "why": "The 20 μT is the side next to the angle, not the hypotenuse. Use the tangent."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        20,
+        {
+         "fn": "tan",
+         "args": [
+          63.4
+         ]
+        }
+       ]
+      },
+      "why": "The field of the magnet is the side opposite the angle."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-magnetic-fields-7",
+   "unit": "magnetism",
+   "topic": "magnetic-fields",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the field of the magnet at 20 cm, in μT?",
+   "stimulus": "magnetic-fields-s2",
+   "why": {
+    "correct": "$B_{\\text{magnet}} = (20\\ \\mu\\text{T})\\tan 14.0^{\\circ} = (20\\ \\mu\\text{T})(0.249) = 5.0$ μT."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      20,
+      {
+       "fn": "tan",
+       "args": [
+        14.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "μT",
+    "tol": 0.08,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        20,
+        {
+         "fn": "sin",
+         "args": [
+          14.0
+         ]
+        }
+       ]
+      },
+      "why": "Close, but the 20 μT is the side next to the angle. Use the tangent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-magnetic-fields-8",
+   "unit": "magnetism",
+   "topic": "magnetic-fields",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What do the data say about how the field of the magnet falls with distance?",
+   "stimulus": "magnetic-fields-s2",
+   "options": [
+    "Doubling the distance divides it by 4",
+    "Doubling the distance divides it by 8",
+    "Doubling the distance divides it by 2",
+    "Doubling the distance divides it by 4.5"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Turn the angles into fields first, then compare. Far from a small magnet, <i>B</i> falls as 1/<i>r</i><sup>3</sup>.",
+    "options": [
+     "That is the inverse square of a single charge. A magnet has two opposite poles that nearly cancel far away.",
+     "Right: 40 μT at 10 cm and 5.0 μT at 20 cm. That is an inverse cube.",
+     "That would leave 20 μT at 20 cm, and the needle would turn 45°.",
+     "That is the ratio of the angles, 63.4 to 14.0. The field goes with the tangent."
+    ]
+   }
+  },
+  {
+   "id": "cph-magnetic-fields-9",
+   "unit": "magnetism",
+   "topic": "magnetic-fields",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Predict the field of the magnet at 40 cm, in μT.",
+   "stimulus": "magnetic-fields-s2",
+   "why": {
+    "correct": "From 20 cm to 40 cm the distance doubles, so the field is divided by 8: $\\frac{5.0\\ \\mu\\text{T}}{8} = 0.62$ μT. The needle would turn less than 2°."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        20,
+        {
+         "fn": "tan",
+         "args": [
+          14.0
+         ]
+        }
+       ]
+      },
+      8
+     ]
+    },
+    "prob": false,
+    "unit": "μT",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          20,
+          {
+           "fn": "tan",
+           "args": [
+            14.0
+           ]
+          }
+         ]
+        },
+        4
+       ]
+      },
+      "why": "That uses an inverse square. The table shows a factor of 8 for each doubling."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          20,
+          {
+           "fn": "tan",
+           "args": [
+            14.0
+           ]
+          }
+         ]
+        },
+        2
+       ]
+      },
+      "why": "The field falls much faster than 1/<i>r</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-magnetic-fields-10",
+   "unit": "magnetism",
+   "topic": "magnetic-fields",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "How is the direction of a magnetic field at a point defined?",
+   "options": [
+    "It is the way the north end of a compass needle points there",
+    "It is the way that a positive charge at rest there is pushed",
+    "It is the way a piece of iron placed there starts to move",
+    "It is the way from the south pole to the north pole outside a magnet"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A compass needle is the test object for magnetic fields.",
+    "options": [
+     "Right: put a tiny compass at the point and read it.",
+     "That defines an electric field. A magnet does nothing to a charge at rest.",
+     "Iron is pulled toward the stronger field, which can be a different direction.",
+     "Outside a magnet the field runs from north to south."
+    ]
+   }
+  },
+  {
+   "id": "cph-magnetic-fields-11",
+   "unit": "magnetism",
+   "topic": "magnetic-fields",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "The north end of a compass needle points to the Arctic. What does that say about the Earth’s magnetic pole there?",
+   "options": [
+    "It behaves as the north pole of a magnet",
+    "It has no magnetism, and the needle follows the Earth’s turning",
+    "It is a pole of iron near the surface",
+    "It behaves as the south pole of a magnet"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Unlike poles attract. Maps call it the north magnetic pole because of where it is.",
+    "options": [
+     "Two north poles would repel, and the needle would point the other way.",
+     "The needle follows the field. It works the same on a magnet at rest.",
+     "The field comes from moving liquid iron deep in the core.",
+     "Right: it attracts the north end of the needle, so it is the opposite kind."
+    ]
+   }
+  },
+  {
+   "id": "cph-magnetic-fields-12",
+   "unit": "magnetism",
+   "topic": "magnetic-fields",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At a point between two magnets, one gives a field of 0.30 T to the east and the other a field of 0.16 T to the north. What is the size of the total field, in T?",
+   "why": {
+    "correct": "Fields add as vectors. At right angles, $B = \\sqrt{(0.30\\ \\text{T})^2 + (0.16\\ \\text{T})^2} = 0.34$ T, pointing 28° north of east."
+   },
+   "numeric": {
+    "from": {
+     "fn": "hyp",
+     "args": [
+      0.3,
+      0.16
+     ]
+    },
+    "prob": false,
+    "unit": "T",
+    "askUnit": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 0.46,
+      "why": "They are at right angles, so their sizes do not simply add."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-magnetic-fields-13",
+   "unit": "magnetism",
+   "topic": "magnetic-fields",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The beating heart makes a field of about 80 pT just outside the chest. How many times as strong is the Earth’s field, 50 μT? (1 pT is 10<sup>−12</sup> T.)",
+   "why": {
+    "correct": "$\\frac{50 \\times 10^{-6}\\ \\text{T}}{80 \\times 10^{-12}\\ \\text{T}} = 6.3 \\times 10^5$. That is why the heart’s field is measured in shielded rooms with very sensitive detectors."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      5e-05,
+      8e-11
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        5e-08,
+        8e-11
+       ]
+      },
+      "why": "Micro is 10<sup>−6</sup>, not 10<sup>−9</sup>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-magnetic-fields-14",
+   "unit": "magnetism",
+   "topic": "magnetic-fields",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which of these does a strong magnet pick up?",
+   "options": [
+    "A steel screw",
+    "A copper pipe",
+    "An aluminum can",
+    "A gold ring"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The common ferromagnetic metals are iron, nickel and cobalt, and most steels made from iron.",
+    "options": [
+     "Right: steel is mostly iron, which is ferromagnetic.",
+     "Copper conducts well, but it is not ferromagnetic.",
+     "A metal need not be magnetic, and aluminum is not in a way you would notice.",
+     "Gold is not ferromagnetic."
+    ]
+   }
+  },
+  {
+   "id": "cph-magnetic-fields-15",
+   "unit": "magnetism",
+   "topic": "magnetic-fields",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does an unmagnetized iron nail stick to the north pole of a magnet, and to the south pole as well?",
+   "options": [
+    "The nail has a south pole fixed at its head and a north pole fixed at its point",
+    "Iron carries an electric charge that either pole attracts",
+    "The field lines up its domains so that its near end becomes the opposite pole",
+    "Its domains turn so that its near end becomes the same pole"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is like a charged balloon and a neutral wall: the source first lines up the object, then attracts it.",
+    "options": [
+     "Then one end would be pushed away by one of the poles.",
+     "The nail is neutral, and a magnet does not attract charge at rest.",
+     "Right: near a north pole that end becomes a south pole, and the other way around.",
+     "Like poles repel, so the nail would be pushed away."
+    ]
+   }
+  },
+  {
+   "id": "cph-magnetic-fields-16",
+   "unit": "magnetism",
+   "topic": "magnetic-fields",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "A steel paper clip has been stroked with a magnet and now picks up pins. What makes it lose this ability?",
+   "options": [
+    "Dipping it in cold water",
+    "Wrapping it in thin plastic",
+    "Heating it until it glows red",
+    "Storing it far from other magnets"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Heat and hard knocks disturb the domains, and they end up pointing in many directions again.",
+    "options": [
+     "Cooling makes it easier for the atoms to stay lined up.",
+     "Plastic has almost no effect on a magnetic field.",
+     "Right: the jiggling of the atoms destroys the order.",
+     "The domains stay as they are unless something disturbs them."
+    ]
+   }
+  },
+  {
+   "id": "cph-magnetic-fields-17",
+   "unit": "magnetism",
+   "topic": "magnetic-fields",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about magnetic field lines are right? Select all that apply.",
+   "options": [
+    "They are closest together where the field is strongest",
+    "They start on north poles and end on south poles",
+    "Two of them never cross",
+    "A magnet pushes a charge at rest along them"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "They are read like electric field lines, with one difference: they are closed loops.",
+    "options": [
+     "Right: near the poles of a magnet they crowd together.",
+     "They go on through the inside of the magnet and close up. They have no ends.",
+     "Right: a crossing would mean two directions for the field at one point.",
+     "A charge at rest feels no magnetic force at all."
+    ]
+   }
+  },
+  {
+   "id": "cph-magnetic-fields-18",
+   "unit": "magnetism",
+   "topic": "magnetic-fields",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "At a site the horizontal part of the Earth’s field is 19 μT and the vertical part is 47 μT, downward. Write the setup for the dip in degrees. Then give the number.",
+   "why": {
+    "correct": "The dip is the angle from the horizontal, so $\\tan(\\text{dip}) = \\frac{47\\ \\mu\\text{T}}{19\\ \\mu\\text{T}} = 2.47$ and the dip is 68°."
+   },
+   "setup": {
+    "answer": "atan(47/19)",
+    "mistakes": [
+     {
+      "expr": "atan(19/47)",
+      "why": "That is the angle from the vertical. The dip is measured from the horizontal."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "atan",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         47,
+         19
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "°",
+     "askUnit": false,
+     "rel": 0.02
+    }
+   }
+  }
+ ]
+}

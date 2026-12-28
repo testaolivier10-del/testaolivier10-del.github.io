@@ -1,0 +1,71 @@
+{
+ "topic": "magnetic-fields",
+ "hook": "In some ponds live bacteria that carry a row of tiny iron crystals. The row works as a compass needle and turns the whole cell to face along the Earth’s field. Even dead cells turn. What is it about the space around a magnet, or around a planet, that can turn a needle?",
+ "prereq": [
+  {
+   "q": "An electric field points along the force on which test object?",
+   "options": [
+    "A small positive charge",
+    "A small negative charge",
+    "Any neutral object"
+   ],
+   "correct": 0,
+   "why": "For a magnetic field we need a new test object: a compass needle.",
+   "review": "electric-field"
+  },
+  {
+   "q": "A vector of size 50 makes an angle of 60° with the horizontal. How large is its horizontal part?",
+   "options": [
+    "25",
+    "43",
+    "50"
+   ],
+   "correct": 0,
+   "why": "50 cos 60° = 25. You need this for the Earth’s field.",
+   "review": "vectors-components"
+  }
+ ],
+ "figure": {
+  "figure": "magnetic-fields-bar",
+  "caption": "Pick any compass. Its red end points along the line through it."
+ },
+ "chain": [
+  {
+   "cause": "A magnet is placed on a table",
+   "effect": "it sets up a magnetic field in the space around it"
+  },
+  {
+   "cause": "A compass needle sits in that field",
+   "effect": "the needle turns until its north end points along the field"
+  },
+  {
+   "cause": "A piece of iron sits in that field",
+   "effect": "its domains line up, and it becomes a magnet that is attracted"
+  },
+  {
+   "cause": "The iron is heated or knocked hard",
+   "effect": "the domains lose their order, and the magnetism fades"
+  }
+ ],
+ "ideas": [
+  "Magnets have two poles. Like poles repel and unlike poles attract. You cannot get one pole alone.",
+  "The magnetic field <b>B</b> is a vector, in teslas (T). It points the way the north end of a compass points.",
+  "Field lines run from north to south <i>outside</i> a magnet and are closed loops. Closer lines mean a stronger field.",
+  "The Earth’s field is about 25 to 65 μT. The dip is its angle from the horizontal, and a level compass feels just <i>B</i> cos(dip)."
+ ],
+ "misconception": {
+  "wrong": "A magnet attracts every metal.",
+  "right": "A magnet attracts <i>ferromagnetic</i> materials: iron, nickel, cobalt and most steels. Copper, aluminum and gold do not stick to it."
+ },
+ "check": [
+  "cph-magnetic-fields-1",
+  "cph-magnetic-fields-2",
+  "cph-magnetic-fields-3",
+  "cph-magnetic-fields-4",
+  "cph-magnetic-fields-6",
+  "cph-magnetic-fields-7",
+  "cph-magnetic-fields-8",
+  "cph-magnetic-fields-13"
+ ],
+ "summary": "A magnet fills the space around it with a magnetic field, a vector measured in teslas. A compass needle shows its direction. Field lines leave at the north pole, return at the south pole and close inside the magnet. Iron sticks because its domains line up. The Earth has such a field too, level at the magnetic equator and vertical at the magnetic poles."
+}
