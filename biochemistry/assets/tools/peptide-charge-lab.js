@@ -114,8 +114,9 @@
     hit.addEventListener('pointermove', function(e){ if(e.pointerId === hp) hitTo(e); }); ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function(n){ hit.addEventListener(n, function(){ hp = null; }); });
 
     /* ================================================================ layout */
+    function flat(){ return window.innerWidth < 1000 && window.innerHeight <= 540 && window.innerWidth > window.innerHeight; } // a phone on its side: picture and graph side by side, on one screen
     function fitHeight(){
-      var vw = window.innerWidth || 1024, vh = window.innerHeight || 800; if(vw >= 1000){ scene.style.height = ''; return; }
+      var vw = window.innerWidth || 1024, vh = window.innerHeight || 800; if(vw >= 1000){ scene.style.height = ''; return; } if(flat()){ scene.style.height = clamp(vh - 16, 310, 420) + 'px'; return; }
       var ph = vw < 600; if(S.q){ scene.style.height = (ph ? 560 : 740) + 'px'; return; }
       var top = scene.getBoundingClientRect().top + (window.scrollY || 0); scene.style.height = clamp(Math.round(vh - Math.min(top, vh * 0.36) - (ph ? 92 : 104)), ph ? 540 : 740, ph ? 620 : 840) + 'px';
     }
@@ -125,16 +126,16 @@
       if(!force && G && G.W === W && G.H === H) return;
       P = C[dark() ? 'dark' : 'light']; font = getComputedStyle(scene).fontFamily || 'sans-serif'; dpr = Math.min(2.5, (window.devicePixelRatio || 1) * z);
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px'; size.setAttribute('viewBox', '0 0 ' + W + ' ' + H); size.setAttribute('width', W); size.setAttribute('height', H);
-      var nar = W < 620, stk = W < 860, on = knobsOn(), g = { W: W, H: H, nar: nar, stk: stk, one: S.st.kind === 'one' }, pad = nar ? 5 : 14, corner = S.q && window.innerWidth >= 1000 ? 34 : 0; g.pad = pad; // the frame's full screen button has the corner
-      if(stk){ g.gh = Math.round(clamp(H * (nar ? 0.45 : 0.42), nar ? 232 : 250, 350)); g.gy = H - g.gh - pad; g.gx = pad; g.gw = W - 2 * pad; g.fw = W; g.fh = g.gy - (nar ? 4 : 8); } else { g.gw = Math.round(clamp(W * 0.42, 380, 600)); g.gx = W - g.gw - pad; g.gy = pad; g.gh = H - 2 * pad - corner; g.fw = g.gx - 6; g.fh = H; }
+      var fl = flat(), nar = W < 620 || fl, stk = W < 860 && !fl, on = knobsOn(), g = { W: W, H: H, nar: nar, stk: stk, one: S.st.kind === 'one' }, pad = nar ? 5 : 14, corner = S.q && window.innerWidth >= 1000 ? 34 : 0; g.pad = pad; // the frame's full screen button has the corner
+      if(stk){ g.gh = Math.round(clamp(H * (nar ? 0.45 : 0.42), nar ? 232 : 250, 350)); g.gy = H - g.gh - pad; g.gx = pad; g.gw = W - 2 * pad; g.fw = W; g.fh = g.gy - (nar ? 4 : 8); } else { g.gw = Math.round(fl ? W * 0.46 : clamp(W * 0.42, 380, 600)); g.gx = W - g.gw - pad; g.gy = pad; g.gh = H - 2 * pad - corner; g.fw = g.gx - 6; g.fh = H; }
       g.x0 = g.gx + (nar ? 32 : 48); g.x1 = g.gx + g.gw - (nar ? 14 : 24); g.y0 = g.gy + (nar ? 42 : 58); g.kY = on ? g.gy + g.gh - (nar ? 36 : 46) : 0; g.y1 = on ? g.kY - (nar ? 40 : 46) : g.gy + g.gh - (nar ? 38 : 50); g.capY = g.gy + g.gh - (nar ? 10 : 15);
       // left: the lens over the tank, or the gel
       g.bench = nar ? 26 : clamp(H * 0.085, 34, 50); g.tb = g.fh - g.bench; g.th = nar ? 50 : clamp(g.fh * 0.17, 62, 100); g.tt = g.tb - g.th; g.lx = pad; g.lw = g.fw - 2 * pad; g.ly = nar ? 5 : 14; g.lh = g.tt - g.ly - (nar ? 13 : 24);
       G = g; bg = over = null; SPR = {}; geo(); place(); snap(); paint();
     }
     function geo(){ // the size of the chain in the lens
-      if(!G.one) return; var q = S.st.seqs[0], m = G.m = shape(q), nar = G.nar, sm = G.sm = nar || G.lh < 300, bh = G.bh = nar ? 18 : sm ? 23 : 36, bot = nar ? 18 : 26, ew = nar ? 50 : sm ? 104 : 106, u0 = nar ? 26 : 40, hd = nar ? 28 : 42;
-      function fit(top){ var hIn = G.lh - top - bot - 8, u = u0, ext, side, wide; for(;; u -= 0.25){ side = m.w * u + 2 * (ew + 1.4 * u) + 10 <= G.lw; wide = side || (m.w + 3) * u + ew <= G.lw; ext = [0, 1].map(function(j){ return Math.max(m.up[j] * u, m.bd[j] ? m.bu[j] * u + bh : 0, side ? 0 : m.gs.some(function(g){ var z = m.site[g.id]; return z.end && (z.d > 0 ? 1 : 0) === j; }) ? 1.75 * u + bh : 0); }); if(ext[0] + ext[1] <= hIn && wide || u < 9) break; } G.side = side; G.u = u; G.cx0 = G.lx + G.lw / 2 - m.w * u / 2; G.cy = G.ly + top + 4 + ext[0] + Math.max(0, (hIn - ext[0] - ext[1]) / 2); }
+      if(!G.one) return; var q = S.st.seqs[0], m = G.m = shape(q), nar = G.nar, sm = G.sm = nar || G.lh < 300, bh = G.bh = nar ? 18 : sm ? 23 : 36, bot = nar ? 21 : 26, ew = nar ? 50 : sm ? 104 : 106, u0 = nar ? 26 : 40, hd = nar ? 28 : 42;
+      function fit(top){ var hIn = G.lh - top - bot - 8, u = u0, ext, side, wide; for(;; u -= 0.25){ side = m.w * u + 2 * (ew + 1.4 * u) + 10 <= G.lw; wide = side || (m.w + 3) * u + ew <= G.lw; ext = [0, 1].map(function(j){ return Math.max(m.up[j] * u, m.bd[j] ? m.bu[j] * u + bh : 0, side ? 0 : m.gs.some(function(g){ var z = m.site[g.id]; return z.end && (z.d > 0 ? 1 : 0) === j; }) ? 1.75 * u + bh : 0); }); if(ext[0] + ext[1] <= hIn && wide || u < 7.5) break; } G.side = side; G.u = u; G.cx0 = G.lx + G.lw / 2 - m.w * u / 2; G.cy = G.ly + top + 4 + ext[0] + Math.max(0, (hIn - ext[0] - ext[1]) / 2); }
       fit(nar ? 4 : 10); // the middle of the header is free: a tall side chain may use it, one under the words may not
       var clash = m.gs.some(function(g){ var z = m.site[g.id]; if(z.d > 0 || z.end) return false; var x = px(z.bx), y = py(z.by) - bh, hw = nar ? 24 : 42; return y < G.ly + hd + 4 && (x - hw < G.lx + (nar ? 78 : 120) || x + hw > G.lx + G.lw - (nar ? 150 : 216)); }); clash = clash || m.a.some(function(a){ var x = px(a[1]), r1 = G.u * 0.3; return py(a[2]) - r1 < G.ly + hd && (x - r1 < G.lx + (nar ? 78 : 120) || x + r1 > G.lx + G.lw - (nar ? 150 : 216)); }); if(clash) fit(hd - 6);
     }
@@ -144,7 +145,7 @@
     function range(){ var hi = 1, lo = -1; S.st.seqs.forEach(function(q){ var t = X.steps(q); hi = Math.max(hi, t[0].from); lo = Math.min(lo, t[t.length - 1].to); }); if(hide('curve')) return [-6.35, 6.35]; /* never a hint of how many groups there are */ return [lo - 0.35, hi + 0.35]; }
     function yOf(q){ var r = G.rg || (G.rg = range()); return mix(G.y1, G.y0, (q - r[0]) / (r[1] - r[0])); }
     function place(){
-      if(!G) return; kx.place([G.x0, G.kY, G.x1, G.kY]); var k = layer.scale ? layer.scale() || 1 : 1; hit.style.left = (G.x0 - 6) * k + 'px'; hit.style.width = (G.x1 - G.x0 + 12) * k + 'px'; hit.style.top = G.y0 * k + 'px'; hit.style.height = (G.y1 - G.y0) * k + 'px'; [cue, cue2].forEach(function(c){ if(c.active()) c.place(); });
+      if(!G) return; kx.place([G.x0, G.kY, G.x1, G.kY]); var k = layer.scale ? layer.scale() || 1 : 1; hit.style.left = (G.x0 - 6) * k + 'px'; hit.style.width = (G.x1 - G.x0 + 12) * k + 'px'; hit.style.top = (G.y0 - 24) * k + 'px'; hit.style.height = (G.y1 - G.y0 + 24) * k + 'px'; [cue, cue2].forEach(function(c){ if(c.active()) c.place(); });
     }
 
     /* ================================================================ the still picture */
@@ -229,7 +230,7 @@
       function bead(x, y, a, ph){ c.globalAlpha = a; c.lineCap = 'round'; c.lineJoin = 'round'; c.lineWidth = G.nar ? 2.6 : 4; c.strokeStyle = T1[0]; c.beginPath(); for(var i = 0; i <= 8; i++){ var t = i / 8, X1 = x + (t - 0.5) * L, Y1 = y + Math.sin(t * 9 + ph + now0 * 1.6 * wob) * (G.nar ? 1.8 : 3); if(i) c.lineTo(X1, Y1); else c.moveTo(X1, Y1); } c.stroke(); c.globalAlpha = 1; }
       A.swarm.forEach(function(o){ var x = mix(x0, x1, o.x) + wob * Math.sin(now0 * 0.9 + o.p) * 2, yy = y + h * o.y + wob * Math.cos(now0 * 1.1 + o.p * 2) * 2; if(Math.abs(x - mx) < r0 && Math.abs(yy - my) < r0) return; bead(x, yy, clamp(Math.min(o.x, 1 - o.x) * 16, 0, 1), o.p); }); bead(mx, my, 1, 0.4);
       // which way, and how hard: the length of the arrow is the net charge
-      var by = G.tb + G.bench / 2 - (G.stk ? 1 : 3), fs = G.nar ? 13 : 16, t = hid ? '' : X.way(q) === 'stay' ? 'net 0: it stays put' : q > 0 ? 'to the − electrode' : 'to the + electrode'; if(!t) return; var w = wid(c, t, fs), ar = clamp(Math.abs(q) * (G.nar ? 18 : 30), 0, G.lw / 2 - w / 2 - 24), d = q > 0 ? -1 : 1; pill(c, mx, by, w + 22, fs * 1.65, T1[1], T1[0]); txt(c, mx, by + 0.5, t, { s: fs, w: 900, halo: false, fg: T1[0] }); if(X.way(q) === 'stay') return;
+      var by = G.tb + G.bench / 2 - (G.stk ? 1 : 3), fs = G.nar ? 13 : 16, t = hid ? '' : X.way(q) === 'stay' ? (near0(q) ? 'net 0' : 'almost 0') + ': it stays put' : q > 0 ? 'to the − electrode' : 'to the + electrode'; if(!t) return; var w = wid(c, t, fs), ar = clamp(Math.abs(q) * (G.nar ? 18 : 30), 0, G.lw / 2 - w / 2 - 24), d = q > 0 ? -1 : 1; pill(c, mx, by, w + 22, fs * 1.65, T1[1], T1[0]); txt(c, mx, by + 0.5, t, { s: fs, w: 900, halo: false, fg: T1[0] }); if(X.way(q) === 'stay') return;
       var ax = mx + d * (w / 2 + 14), bx = ax + d * (ar + 10); [[P.halo, 9], [T1[0], G.nar ? 4 : 5]].forEach(function(z){ c.strokeStyle = z[0]; c.lineWidth = z[1]; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); c.moveTo(ax, by); c.lineTo(bx, by); c.moveTo(bx - d * 8, by - 7); c.lineTo(bx, by); c.lineTo(bx - d * 8, by + 7); c.stroke(); });
     }
     function lens(c){
@@ -288,7 +289,7 @@
     }
     /* the flags: one for each group at its own pKa, low ones along the foot and high ones along the top, where the curve is not */
     function flags(){
-      var gs = G.m.gs.slice().sort(function(a, b){ return a.pk - b.pk; }), nar = G.nar, h = nar ? 16 : 22, s = nar ? 11.5 : 14, rows = { 0: [], 1: [] }, st1 = S.st.seqs[0].length === 1; return gs.map(function(g){ var t = g.aa || (st1 ? g.short : g.id === 'nt' ? (nar ? 'N end' : 'N-term') : (nar ? 'C end' : 'C-term')), w = wid(cx, t, s) + (nar ? 9 : 14), x = xOf(g.pk), up = g.pk >= 7 ? 1 : 0, r = 0, L = rows[up], l = clamp(x - w / 2, G.x0 + 2, G.x1 - w); while(L[r] != null && l < L[r] + 3) r++; L[r] = l + w; return { g: g, t: t, w: w, h: h, s: s, x: x, cx: l + w / 2, y: up ? G.y0 + h / 2 + 3 + r * (h + 3) : G.y1 - h / 2 - 4 - r * (h + 3) }; });
+      var gs = G.m.gs.slice().sort(function(a, b){ return a.pk - b.pk; }), many = {}, nar = G.nar, h = nar ? 16 : 22, s = nar ? 11.5 : 14, rows = { 0: [], 1: [] }, st1 = S.st.seqs[0].length === 1; gs = gs.filter(function(g){ if(!g.aa) return true; many[g.aa] = (many[g.aa] || 0) + 1; return many[g.aa] === 1; }); /* one flag for all of a kind: they flip together */ return gs.map(function(g){ var t = g.aa && many[g.aa] > 1 ? g.aa + ' ×' + many[g.aa] : g.aa || (st1 ? g.short : g.id === 'nt' ? (nar ? 'N end' : 'N-term') : (nar ? 'C end' : 'C-term')), w = wid(cx, t, s) + (nar ? 9 : 14), x = xOf(g.pk), up = g.pk >= 7 ? 1 : 0, r = 0, L = rows[up], l = clamp(x - w / 2, G.x0 + 2, G.x1 - w); while(L[r] != null && l < L[r] + 3) r++; L[r] = l + w; return { g: g, t: t, w: w, h: h, s: s, x: x, cx: l + w / 2, y: up ? G.y0 + h / 2 + 3 + r * (h + 3) : G.y1 - h / 2 - 4 - r * (h + 3) }; });
     }
     function graph(c){
       var st = S.st, nar = G.nar, key = JSON.stringify([st.seqs, S.q ? [S.q.done, S.q.p.type] : 0, dark()]);
@@ -301,7 +302,7 @@
       if(hide('ph')) return;
       if(!hc) st.seqs.forEach(function(q, i){ var y = yOf(X.net(q, A.pH)); c.beginPath(); c.arc(x, y, G.one ? (nar ? 7 : 10) : nar ? 5.5 : 7.5, 0, 7); c.fillStyle = colOf(i); c.fill(); c.lineWidth = nar ? 2.5 : 3.5; c.strokeStyle = P.panel; c.stroke(); });
       var t = 'pH ' + X.ph(A.pH), s = nar ? 13 : 16, w = wid(c, t, s) + 16, px1 = clamp(x, G.x0 + w / 2 - 6, G.x1 - w / 2 + 6), yy = G.y0 - (nar ? 10 : 15); rr(c, px1 - w / 2, yy - s * 0.85, w, s * 1.7, s * 0.85); c.fillStyle = '#6A3FA0'; c.fill(); c.lineWidth = 2; c.strokeStyle = P.panel; c.stroke(); txt(c, px1, yy + 0.5, t, { s: s, w: 900, halo: false, fg: '#fff' });
-      if(G.one && !hc && !hide('marks')){ var o = X.pI(st.seqs[0]), X2 = xOf(o.exact), tx = 'pI ' + o.text, lf = X2 - wid(c, tx, nar ? 13 : 16) - 10 > G.x0 + 4; txt(c, X2 + (lf ? -8 : 9), yOf(0) + (lf ? 1 : -1) * (nar ? 14 : 19), tx, { al: lf ? 'right' : 'left', s: nar ? 13 : 16, w: 900, fg: P.zero, hw: 5 }); } // left of the pI the curve is above zero, so below it is free
+      if(G.one && !hc && !hide('marks')){ var o = X.pI(st.seqs[0]), X2 = xOf(o.exact), tx = 'pI ' + (nar ? o.text.replace('about', '≈') : o.text), lf = X2 - wid(c, tx, nar ? 13 : 16) - 10 > G.x0 + 4; txt(c, X2 + (lf ? -8 : 9), yOf(0) + (lf ? 1 : -1) * (nar ? 14 : 19), tx, { al: lf ? 'right' : 'left', s: nar ? 13 : 16, w: 900, fg: P.zero, hw: 5 }); } // left of the pI the curve is above zero, so below it is free
     }
 
     /* ---- words */
@@ -315,7 +316,7 @@
 
     /* ---- cues, tour, "?" */
     function knobEl(d){ return d && d.el.querySelector('.tk2-knob'); }
-    function atK(){ return G ? [xOf(S.st.pH == null ? 7 : S.st.pH), G.kY - 16] : [0, 0]; }
+    function atK(){ if(!G) return [0, 0]; var x = xOf(S.st.pH == null ? 7 : S.st.pH), k = layer.scale ? layer.scale() || 1 : 1, low = G.stk && window.scrollY < 8 && scene.getBoundingClientRect().top + G.kY * k > window.innerHeight - 8; return [x, low ? G.y0 - 22 : G.kY - 16]; } // below the first screen the cue points at the pH label, which drags too
     var cue = K.cue(layer, { key: 'bch-pc-push', text: 'Drag to change the pH', side: 'above', at: atK });
     var cue2 = K.cue(layer, { key: 'bch-pc-mix', text: 'Drag the pH to pull them apart', side: 'above', at: atK });
     var tour = K.tour({ key: 'bch-pc', label: 'Show me how', steps: [
@@ -337,7 +338,7 @@
       }
       ref.innerHTML = o + '<h3 class="ls-title-l">The ' + K1 + ' values</h3>' + T.dataTable(['Group', K1, 'With ' + H, 'Without'], [['C-terminus', '3.3', '0', '−1'], ['D', '3.7', '0', '−1'], ['E', '4.2', '0', '−1'], ['H', '6.0', '+1', '0'], ['N-terminus', '8.0', '+1', '0'], ['C', '8.2', '0', '−1'], ['Y', '10.1', '0', '−1'], ['K', '10.5', '+1', '0'], ['R', '12.5', '+1', '0']], 'In a chain') + '<p>A free amino acid has 2.2 for its carboxyl group and 9.5 for its amino group. Build a peptide of one letter to see it.</p>' +
         '<h3 class="ls-title-l">The charge at a pH</h3><p>The share of a group that holds its ' + H + ' is 1 / (1 + 10<sup>pH − ' + K1 + '</sup>). More than 2 units from the ' + K1 + ', call it all on or all off.</p><h3 class="ls-title-l">The pI by hand</h3><p>Start with every ' + H + ' on. Take them off, lowest ' + K1 + ' first, until the charge is 0. Average the ' + K1 + ' before that form and the one after it.</p>' +
-        '<h3 class="ls-title-l">Reading the picture</h3><p>Yellow balls are the ' + H + ' that can leave. Gray, red, blue and yellow-green balls in the chain are carbon, oxygen, nitrogen and sulfur. Its other hydrogens are not drawn. A blue glow is a plus charge, a red glow a minus charge.</p><p>On the graph each flag marks one group at its ' + K1 + '. A yellow ring means that group is changing now. The green bar on the zero line runs between the two ' + K1 + ' values around the zero form. The pI is in its middle, or close to it.</p>' +
+        '<h3 class="ls-title-l">Reading the picture</h3><p>Yellow balls are the ' + H + ' that can leave. Gray, red, blue and yellow-green balls in the chain are carbon, oxygen, nitrogen and sulfur. Its other hydrogens are not drawn. A blue glow is a plus charge, a red glow a minus charge.</p><p>On the graph each flag marks a group at its ' + K1 + '; ×2 means two of that kind. A yellow ring means that group is changing now. The green bar on the zero line runs between the two ' + K1 + ' values around the zero form. The pI is in its middle, or close to it.</p>' +
         '<h3 class="ls-title-l">What is simplified</h3><p>The ' + K1 + ' values are the ones in this course. In a real peptide, neighbors shift them by a few tenths, and more in a folded protein. Real ' + H + ' hop far faster than drawn.</p><p>The speed in the field is shown by net charge alone. On a real gel, size and shape matter too, which is why each mixture has peptides of one length. The slow flow of the buffer itself is left out.</p>';
     }
     ref.addEventListener('click', function(e){ if(e.target.closest('[data-how]')){ s.close(); setTimeout(startTour, 280); } });

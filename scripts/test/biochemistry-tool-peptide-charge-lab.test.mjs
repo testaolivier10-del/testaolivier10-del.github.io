@@ -33,6 +33,10 @@ test('the words, the arrow and the numbers agree', () => {
   for (const m of X.MIXES) { let ok = false; for (let i = 20; i <= 125; i++) { const w = new Set(arr(m.list).map(s => X.way(X.net(s, i / 10)))); if (w.size === 3) ok = true; } assert.ok(ok, `${m.name}: a pH where one goes each way and one stays`); }
 });
 
+test('only a pH at the pI is called the pI, though the charge is near zero over a wide stretch', () => {
+  for (const s of ['AAAA', 'DAKC', 'EAKHGR', 'KKKKKKKK']) for (let i = 0; i <= 140; i++) if (/this is the pI/.test(X.chain(s, i / 10).map(x => x.t).join())) near(i / 10, crossing(s), 0.1, s);
+});
+
 test('typed numbers are read forgivingly', () => {
   for (const [s, v] of [['-0.23', -0.23], ['−0,23', -0.23], ['+1', 1], ['2+', 2], ['3−', -3], ['pI = 5.85', 5.85]]) near(X.readNum(s), v, 1e-9, s);
   assert.equal(X.readNum(' '), null); for (const s of ['abc', '1/2', '7.2.5']) assert.ok(Number.isNaN(X.readNum(s)), s);

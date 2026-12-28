@@ -1,14 +1,14 @@
 # Tools v2: Biochemistry Peptide Charge Lab (brief and build notes)
 
 Status file for `biochemistry/tools/peptide-charge-lab.html` (Chapter 2, topic peptide-charge, also amino-acid-charge; Premium).
-Standard: `docs/tools-v2-standard.md`. Neighbour: Buffer Lab (same look, another idea). Built 2026-12-27; waiting for the independent review.
+Standard: `docs/tools-v2-standard.md`. Neighbour: Buffer Lab (same look, another idea). Built and reviewed 2026-12-27: **PASS** (see Review).
 
 ## The one main idea
 **Each group gains or loses its H⁺ at its own pKa, and the charges add up; the net is zero at the pI.**
 
 **Why students struggle:** asked for a molecule's charge from a pKa and a pH, 12% of biochemistry students were right before the course and
-30% after it (Villafañe 2011, as cited in Kilpatrick's 2020 Georgia State dissertation, scholarworks.gsu.edu dec59071; we read the
-dissertation through a summary, not Villafañe itself).
+30% after it (Villafañe 2011, 125 students, as cited in Kilpatrick's 2020 Georgia State dissertation, scholarworks.gsu.edu dec59071; we read the
+dissertation through a summary, not Villafañe itself. The reviewer checked it the same way: the numbers match).
 
 ## Rule 10: the best existing tools
 **(a) Opened and used 2026-12-27, in the cloud browser**
@@ -33,7 +33,7 @@ dissertation through a summary, not Villafañe itself).
   groups A and B instead of real ones.
 
 **(d) Ours:** you drag the pH and see each H⁺ leave a real peptide of your choice, the sum, the curve and the drift change together, and
-every wrong answer is told what went wrong.
+every wrong answer gets a reason: the slip by name when it is a common one, else the next step.
 
 ## The design
 - **Tab 1, Charge one peptide:** a close look at one peptide (heavy atoms, side chains up and down in turn), above a tank where copies drift to
@@ -61,9 +61,18 @@ answered, on a fixed axis so its range gives nothing away. Common slips are name
 - Frames: 17 ms at all three widths.
 
 ## Open
-- On a phone on its side the picture is taller than the screen, as in Buffer Lab.
-- Long peptides on a phone are drawn small. No real phone, screen reader program or students yet.
+- Long peptides on an upright phone are drawn small (labels stay readable; turning the phone draws them larger). No real phone, screen reader program or students yet.
 - The course home's tool line (`scripts/lib/course-homes.json`) is left to the lead, as three builders share that file.
+
+## Review (2026-12-27, independent): PASS
+- **Science, solved again with separate code:** net charge and pI of 20,000 random peptides (up to eight charged groups) and 3,000 problems of
+  each type, all correct. The pKa values are the notes' own. Hand and solved pI differ by up to about 0.85 (eight R); the label then says "about".
+- **Fixed:** "this is the pI" was said over almost 2 pH units (AAAA, 4.6 to 6.7), now only within 0.1 of it. On a phone on its side the
+  peptide and graph sit side by side, all on one screen. Three flags of one kind covered the curve and the pI, now one flag ("Y ×3"). On a short phone
+  the first cue was below the screen, now it points at the pH label, which can be dragged too. A label ran into the caption on long peptides. "The K is
+  replaced" became "one K" where there are two. The tank said "net 0" at −0.04, now "almost 0".
+- **Driven:** drags to both ends, blank, wrong and right answers for all eight types at 390, 1440 and 844 by 390; dark, reduced motion. No errors.
+- **Not blocking:** on the smallest phones (320 by 568) the first cue still needs a scroll.
 
 ## Files
 `biochemistry/assets/tools/peptide-charge-lab.js`, `.css`, `math/peptide-charge-lab.js` (`BchMath.peptideChargeLab`),
