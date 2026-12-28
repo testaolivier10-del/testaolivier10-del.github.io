@@ -1,0 +1,657 @@
+{
+ "stimuli": {
+  "complex-ions-naming-s1": {
+   "kind": "quantitative",
+   "title": "Four cobalt salts",
+   "text": "Four salts contain cobalt(III), ammonia and chloride. A chemist dissolves 0.100 mol of each and adds an excess of AgNO<sub>3</sub>. Only free Cl<sup>−</sup> ions precipitate as AgCl.",
+   "source": "After the work of S. M. Jørgensen and A. Werner, 1890s; amounts rounded",
+   "table": {
+    "caption": "The experiment that led to coordination chemistry",
+    "cols": [
+     "Salt",
+     "Color",
+     "AgCl formed (mol)"
+    ],
+    "rows": [
+     [
+      "CoCl<sub>3</sub>·6NH<sub>3</sub>",
+      "Yellow",
+      "0.300"
+     ],
+     [
+      "CoCl<sub>3</sub>·5NH<sub>3</sub>",
+      "Purple",
+      "0.200"
+     ],
+     [
+      "CoCl<sub>3</sub>·4NH<sub>3</sub>",
+      "Green",
+      "0.100"
+     ],
+     [
+      "IrCl<sub>3</sub>·3NH<sub>3</sub>",
+      "Yellow",
+      "0.000"
+     ]
+    ]
+   }
+  },
+  "complex-ions-naming-s2": {
+   "kind": "quantitative",
+   "title": "Lead poisoning and EDTA",
+   "text": "The ion EDTA<sup>4−</sup> wraps around a metal ion with six atoms: two N and four O. Doctors give CaNa<sub>2</sub>(EDTA) to people with lead poisoning.",
+   "source": "Published stability constants, rounded",
+   "table": {
+    "caption": "Formation constants at 25 °C",
+    "cols": [
+     "Complex",
+     "Formation constant"
+    ],
+    "rows": [
+     [
+      "[Ca(EDTA)]<sup>2−</sup>",
+      "5 × 10<sup>10</sup>"
+     ],
+     [
+      "[Pb(EDTA)]<sup>2−</sup>",
+      "1 × 10<sup>18</sup>"
+     ],
+     [
+      "[Fe(EDTA)]<sup>−</sup>",
+      "1 × 10<sup>25</sup>"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-complex-ions-naming-1",
+   "unit": "coordination-chemistry",
+   "topic": "complex-ions-naming",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which formula fits the purple salt?",
+   "stimulus": "complex-ions-naming-s1",
+   "options": [
+    "[Co(NH<sub>3</sub>)<sub>5</sub>]Cl<sub>3</sub>",
+    "[Co(NH<sub>3</sub>)<sub>5</sub>Cl<sub>3</sub>]",
+    "[Co(NH<sub>3</sub>)<sub>5</sub>Cl]Cl<sub>2</sub>",
+    "[Co(NH<sub>3</sub>)<sub>4</sub>Cl<sub>2</sub>]Cl·NH<sub>3</sub>"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "0.200 mol of AgCl from 0.100 mol of salt: two free chlorides.",
+    "options": [
+     "Then all three chlorides would precipitate, and cobalt would have five ligands.",
+     "Then no chloride would precipitate, and there would be eight ligands.",
+     "Right: two chlorides are free, and one is bonded to cobalt.",
+     "Then one chloride would precipitate for each cobalt."
+    ]
+   }
+  },
+  {
+   "id": "gch-complex-ions-naming-2",
+   "unit": "coordination-chemistry",
+   "topic": "complex-ions-naming",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many moles of ions are in the solution of 0.100 mol of the green salt, before AgNO<sub>3</sub> is added?",
+   "stimulus": "complex-ions-naming-s1",
+   "why": {
+    "correct": "The green salt is [Co(NH<sub>3</sub>)<sub>4</sub>Cl<sub>2</sub>]Cl. It gives one complex ion and one Cl<sup>−</sup>: 0.200 mol of ions."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.1,
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "mol",
+    "rel": 0.02,
+    "units": [
+     "mole"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.1,
+        4
+       ]
+      },
+      "why": "Two of the chlorides are bonded to cobalt and do not come free."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-complex-ions-naming-3",
+   "unit": "coordination-chemistry",
+   "topic": "complex-ions-naming",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the first three salts have in common?",
+   "stimulus": "complex-ions-naming-s1",
+   "options": [
+    "Three chlorides are bonded to each cobalt",
+    "Six ligands are bonded to each cobalt",
+    "The complex ions have the same charge",
+    "Six ammonia molecules are bonded to each cobalt"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Alfred Werner saw this pattern and won the Nobel Prize in 1913.",
+    "options": [
+     "The number of bonded chlorides is 0, 1 and 2.",
+     "Right: 6 + 0, 5 + 1 and 4 + 2.",
+     "They have charges of 3+, 2+ and 1+.",
+     "That is true for the yellow one alone."
+    ]
+   }
+  },
+  {
+   "id": "gch-complex-ions-naming-4",
+   "unit": "coordination-chemistry",
+   "topic": "complex-ions-naming",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How well should a solution of the iridium salt conduct electricity?",
+   "stimulus": "complex-ions-naming-s1",
+   "options": [
+    "As well as CaCl<sub>2</sub> of the same molarity",
+    "As well as NaCl of the same molarity",
+    "Better than the other three",
+    "Hardly at all"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "No AgCl forms, so no chloride is free.",
+    "options": [
+     "That fits a salt with two free chlorides, such as the purple one.",
+     "That fits the green salt, with one free chloride.",
+     "It gives no ions at all.",
+     "Right: it stays whole as [Ir(NH<sub>3</sub>)<sub>3</sub>Cl<sub>3</sub>], with no charge."
+    ]
+   }
+  },
+  {
+   "id": "gch-complex-ions-naming-5",
+   "unit": "coordination-chemistry",
+   "topic": "complex-ions-naming",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the coordination number of lead in [Pb(EDTA)]<sup>2−</sup>, if EDTA grips it with all of its donor atoms?",
+   "stimulus": "complex-ions-naming-s2",
+   "options": [
+    "1",
+    "4",
+    "6",
+    "2"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One ligand, six bonds.",
+    "options": [
+     "That counts ligands. The coordination number counts bonded atoms.",
+     "There are four O, but the two N bind as well.",
+     "Right: six atoms are bonded to the metal.",
+     "That is the charge of the ion."
+    ]
+   }
+  },
+  {
+   "id": "gch-complex-ions-naming-6",
+   "unit": "coordination-chemistry",
+   "topic": "complex-ions-naming",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is <i>K</i> for [Ca(EDTA)]<sup>2−</sup> + Pb<sup>2+</sup> → [Pb(EDTA)]<sup>2−</sup> + Ca<sup>2+</sup>?",
+   "stimulus": "complex-ions-naming-s2",
+   "why": {
+    "correct": "Add the formation of the lead complex and the reverse of the calcium one: $K = \\frac{1 \\times 10^{18}}{5 \\times 10^{10}} = 2 \\times 10^7$. Lead pushes calcium out."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1e+18,
+      50000000000.0
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        50000000000.0,
+        1e+18
+       ]
+      },
+      "why": "That is the reverse reaction."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        50000000000.0,
+        1e+18
+       ]
+      },
+      "why": "The calcium complex falls apart here, so divide by its constant."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-complex-ions-naming-7",
+   "unit": "coordination-chemistry",
+   "topic": "complex-ions-naming",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why is the calcium salt used and not Na<sub>4</sub>(EDTA)?",
+   "stimulus": "complex-ions-naming-s2",
+   "options": [
+    "Plain EDTA does not bind lead ions",
+    "Plain EDTA would add too much sodium for the kidneys",
+    "Plain EDTA would take calcium out of the blood",
+    "Plain EDTA turns lead ions into lead metal"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Muscles and nerves need free Ca<sup>2+</sup>.",
+    "options": [
+     "It binds lead even better than the calcium complex does.",
+     "The dose is small. The loss of calcium is the danger.",
+     "Right: the calcium complex is already full, and lead can still push the calcium out.",
+     "EDTA is not a reducing agent here."
+    ]
+   }
+  },
+  {
+   "id": "gch-complex-ions-naming-8",
+   "unit": "coordination-chemistry",
+   "topic": "complex-ions-naming",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "By the table, which other metal could a long treatment take out of the body?",
+   "stimulus": "complex-ions-naming-s2",
+   "options": [
+    "Sodium, because its ion is present in large amounts",
+    "Not one, because EDTA is specific to lead",
+    "Iron, because its complex is even more stable",
+    "Calcium, because its constant is the smallest"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Compare the constants.",
+    "options": [
+     "Large ions with a charge of 1+ bind EDTA very weakly.",
+     "It binds most metal ions with a charge of 2+ or 3+.",
+     "Right: other metals such as zinc are lost as well, so doctors keep an eye on them.",
+     "A small constant means that it is held less."
+    ]
+   }
+  },
+  {
+   "id": "gch-complex-ions-naming-9",
+   "unit": "coordination-chemistry",
+   "topic": "complex-ions-naming",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the name of [Cr(H<sub>2</sub>O)<sub>4</sub>Cl<sub>2</sub>]Cl?",
+   "options": [
+    "Dichloridotetraaquachromium(III) chloride",
+    "Tetraaquadichloridochromium(I) chloride",
+    "Tetraaquatrichloridochromium(III)",
+    "Tetraaquadichloridochromium(III) chloride"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Older books write chloro for chlorido.",
+    "options": [
+     "Ligands go in alphabetical order without the prefixes: aqua, chlorido.",
+     "The charge of the complex is 1+. Two Cl<sup>−</sup> inside make chromium +3.",
+     "One chloride is outside the brackets and is named apart.",
+     "Right: aqua before chlorido, and Cr is +3."
+    ]
+   }
+  },
+  {
+   "id": "gch-complex-ions-naming-10",
+   "unit": "coordination-chemistry",
+   "topic": "complex-ions-naming",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the formula of potassium hexacyanidoferrate(II)?",
+   "options": [
+    "K<sub>3</sub>[Fe(CN)<sub>6</sub>]",
+    "K<sub>2</sub>[Fe(CN)<sub>6</sub>]",
+    "K<sub>4</sub>[Fe(CN)<sub>6</sub>]",
+    "[K<sub>4</sub>Fe(CN)<sub>6</sub>]"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "\"ate\" tells you that the complex is negative.",
+    "options": [
+     "That has iron at +3: hexacyanidoferrate(III).",
+     "The (II) is the oxidation number of iron, not the number of K<sup>+</sup>.",
+     "Right: +2 and six times −1 make 4−, so four K<sup>+</sup>.",
+     "Potassium is a counter ion and stays outside."
+    ]
+   }
+  },
+  {
+   "id": "gch-complex-ions-naming-11",
+   "unit": "coordination-chemistry",
+   "topic": "complex-ions-naming",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the oxidation number of platinum in [Pt(NH<sub>3</sub>)<sub>2</sub>Cl<sub>4</sub>]? Leave out a plus sign.",
+   "why": {
+    "correct": "Ammonia is neutral. Four Cl<sup>−</sup> bring −4 and the total is 0, so Pt is +4."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      0,
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        -1
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "Four chlorides, each −1, have to be balanced."
+     },
+     {
+      "value": 6,
+      "why": "That is the coordination number."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-complex-ions-naming-12",
+   "unit": "coordination-chemistry",
+   "topic": "complex-ions-naming",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the coordination number of nickel in [Ni(en)<sub>2</sub>(H<sub>2</sub>O)<sub>2</sub>]<sup>2+</sup>? (en is H<sub>2</sub>NCH<sub>2</sub>CH<sub>2</sub>NH<sub>2</sub>, which binds through both N atoms.)",
+   "why": {
+    "correct": "Each en gives two bonds and each water one: $2 \\times 2 + 2 = 6$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        2
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "That counts the ligands. Each en holds on with two atoms."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-complex-ions-naming-13",
+   "unit": "coordination-chemistry",
+   "topic": "complex-ions-naming",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The free Cu<sup>2+</sup> in a solution is 2.0 × 10<sup>−15</sup> M, with 0.50 M NH<sub>3</sub> and 0.010 M [Cu(NH<sub>3</sub>)<sub>4</sub>]<sup>2+</sup>. Write the setup for the formation constant of Cu<sup>2+</sup> + 4NH<sub>3</sub> → [Cu(NH<sub>3</sub>)<sub>4</sub>]<sup>2+</sup>. Then give the number.",
+   "why": {
+    "correct": "$K_f = \\frac{[\\text{complex}]}{[\\text{Cu}^{2+}][\\text{NH}_3]^4} = \\frac{0.010}{(2.0 \\times 10^{-15})(0.50)^4} = 8.0 \\times 10^{13}$."
+   },
+   "setup": {
+    "answer": "0.010 / (2.0*10^(-15) * 0.50^4)",
+    "mistakes": [
+     {
+      "expr": "0.010 / (2.0*10^(-15) * 0.50 * 4)",
+      "why": "The coefficient 4 is an exponent."
+     },
+     {
+      "expr": "2.0*10^(-15) * 0.50^4 / 0.010",
+      "why": "The product goes on top."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       0.01,
+       {
+        "fn": "mul",
+        "args": [
+         2e-15,
+         {
+          "fn": "pow",
+          "args": [
+           0.5,
+           4
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "rel": 0.03
+    }
+   }
+  },
+  {
+   "id": "gch-complex-ions-naming-14",
+   "unit": "coordination-chemistry",
+   "topic": "complex-ions-naming",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "EDTA binds Ca<sup>2+</sup> one to one. A 50.0 mL sample of tap water needs 14.2 mL of 0.0100 M EDTA to bind all of its Ca<sup>2+</sup>. What is the hardness of the water, in mg of CaCO<sub>3</sub> (100.09 g/mol) for each liter?",
+   "why": {
+    "correct": "$14.2\\ \\text{mL} \\times 0.0100\\ \\text{M} = 0.142\\ \\text{mmol}$ of Ca<sup>2+</sup>. As CaCO<sub>3</sub>: $0.142 \\times 100.09 = 14.2\\ \\text{mg}$ in 0.0500 L, so 284 mg/L. That is hard water."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        14.2,
+        0.01,
+        100.086
+       ]
+      },
+      0.05
+     ]
+    },
+    "prob": false,
+    "unit": "mg/L",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        14.2,
+        0.01,
+        100.086
+       ]
+      },
+      "why": "That is the mass in the 50.0 mL sample. Divide by 0.0500 L."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-complex-ions-naming-15",
+   "unit": "coordination-chemistry",
+   "topic": "complex-ions-naming",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which can act as a ligand? Select all that apply.",
+   "options": [
+    "Na<sup>+</sup>",
+    "NH<sub>4</sub><sup>+</sup>",
+    "CH<sub>4</sub>",
+    "H<sub>2</sub>O",
+    "CN<sup>−</sup>",
+    "CO"
+   ],
+   "correct": [
+    3,
+    4,
+    5
+   ],
+   "why": {
+    "correct": "Look for a lone pair.",
+    "options": [
+     "Not right: it has no lone pair to give. It is a metal ion.",
+     "Not right: its only lone pair now holds a proton.",
+     "Not right: it has no lone pair.",
+     "Right: O has two lone pairs.",
+     "Right: C has a lone pair that binds the metal.",
+     "Right: C has a lone pair as well."
+    ]
+   }
+  },
+  {
+   "id": "gch-complex-ions-naming-16",
+   "unit": "coordination-chemistry",
+   "topic": "complex-ions-naming",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "[Ni(en)<sub>3</sub>]<sup>2+</sup> is about 10<sup>10</sup> times more stable than [Ni(NH<sub>3</sub>)<sub>6</sub>]<sup>2+</sup>, though both have six Ni–N bonds of about the same strength. Why?",
+   "options": [
+    "Three en have more nitrogen atoms than six ammonia",
+    "The bonds to en release far more heat",
+    "Ammonia is a gas and leaves the solution",
+    "More molecules are set free, so entropy rises"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "[Ni(H<sub>2</sub>O)<sub>6</sub>]<sup>2+</sup> + 3 en: 4 particles become 7. With ammonia, 7 become 7.",
+    "options": [
+     "Both have six.",
+     "The enthalpy changes are nearly the same.",
+     "It is dissolved and present in excess.",
+     "Right: three en push out six waters, and more particles are free after the reaction than before."
+    ]
+   }
+  },
+  {
+   "id": "gch-complex-ions-naming-17",
+   "unit": "coordination-chemistry",
+   "topic": "complex-ions-naming",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Look at [Co(en)<sub>2</sub>Cl<sub>2</sub>]NO<sub>3</sub>. Complete the statement.",
+   "why": {
+    "correct": "Work from outside to inside."
+   },
+   "specific": {
+    "frame": "The counter ion is ___. The charge of the complex ion is ___. The oxidation number of cobalt is ___.",
+    "slots": {
+     "a": {
+      "label": "Counter ion",
+      "options": [
+       "NO<sub>3</sub><sup>−</sup>",
+       "Cl<sup>−</sup>"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Chloride is inside the brackets, bonded to cobalt."
+      }
+     },
+     "b": {
+      "label": "Charge of the complex",
+      "options": [
+       "1+",
+       "1−",
+       "3+"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "It balances one NO<sub>3</sub><sup>−</sup>, so it is positive.",
+       "2": "That is the charge of the cobalt ion alone."
+      }
+     },
+     "c": {
+      "label": "Cobalt",
+      "options": [
+       "+3",
+       "+1",
+       "+2"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Two Cl<sup>−</sup> inside add −2.",
+       "2": "en is neutral, and two chlorides need +2 on top of the 1+."
+      }
+     }
+    },
+    "model": "The counter ion is NO<sub>3</sub><sup>−</sup>. The charge of the complex ion is 1+. The oxidation number of cobalt is +3."
+   }
+  }
+ ]
+}
