@@ -3412,7 +3412,7 @@
    "taughtIn": "moment-of-inertia",
    "dependsOn": [
     "axis-of-rotation",
-    "mass-inertia"
+    "mass-inertial"
    ]
   },
   {
@@ -6864,6 +6864,75 @@
    "taughtIn": "em-energy-intensity",
    "dependsOn": [
     "intensity-em-wave"
+   ]
+  },
+  {
+   "id": "polarized-light",
+   "term": "polarized light",
+   "aliases": [
+    "linearly polarized"
+   ],
+   "taughtIn": "polarization",
+   "dependsOn": [
+    "electromagnetic-wave"
+   ]
+  },
+  {
+   "id": "unpolarized-light",
+   "term": "unpolarized light",
+   "aliases": [
+    "unpolarized"
+   ],
+   "taughtIn": "polarization",
+   "dependsOn": [
+    "polarized-light"
+   ]
+  },
+  {
+   "id": "polarizer",
+   "term": "polarizer",
+   "aliases": [
+    "polarizers",
+    "polarizing filter",
+    "polarizing filters"
+   ],
+   "taughtIn": "polarization",
+   "dependsOn": [
+    "polarized-light"
+   ]
+  },
+  {
+   "id": "transmission-axis",
+   "term": "transmission axis",
+   "aliases": [
+    "transmission axes"
+   ],
+   "taughtIn": "polarization",
+   "dependsOn": [
+    "polarizer"
+   ]
+  },
+  {
+   "id": "malus-law",
+   "term": "Malus's law",
+   "aliases": [
+    "Malus’s law"
+   ],
+   "taughtIn": "polarization",
+   "dependsOn": [
+    "transmission-axis",
+    "intensity-em-wave"
+   ]
+  },
+  {
+   "id": "optical-activity",
+   "term": "optical activity",
+   "aliases": [
+    "optically active"
+   ],
+   "taughtIn": "polarization",
+   "dependsOn": [
+    "polarized-light"
    ]
   },
   {
