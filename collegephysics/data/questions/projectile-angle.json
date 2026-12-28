@@ -1,0 +1,1149 @@
+{
+ "stimuli": {
+  "projectile-angle-s1": {
+   "kind": "quantitative",
+   "title": "An archerfish takes aim",
+   "text": "An archerfish at the surface of a pond spits a jet of water at an insect on a leaf. Ignore the air.",
+   "invented": true,
+   "table": {
+    "caption": "The jet (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Launch speed",
+      "4.20 m/s"
+     ],
+     [
+      "Launch angle",
+      "65.0° above the horizontal"
+     ]
+    ]
+   }
+  },
+  "projectile-angle-s2": {
+   "kind": "quantitative",
+   "title": "Three leaps",
+   "text": "A robot frog leaps from level ground and lands on level ground. Its takeoff speed is 3.00 m/s each time, and the angle is changed. Ignore the air.",
+   "invented": true,
+   "table": {
+    "caption": "Leaps at 3.00 m/s (invented data for practice)",
+    "cols": [
+     "Launch angle",
+     "Horizontal range (m)"
+    ],
+    "rows": [
+     [
+      "30.0°",
+      "?"
+     ],
+     [
+      "45.0°",
+      "0.918"
+     ],
+     [
+      "60.0°",
+      "0.795"
+     ]
+    ]
+   }
+  },
+  "projectile-angle-s3": {
+   "kind": "quantitative",
+   "title": "Putting the shot",
+   "text": "An athlete releases a shot above the ground. Up is positive. Ignore the air.",
+   "invented": true,
+   "table": {
+    "caption": "The throw (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Release height",
+      "2.10 m"
+     ],
+     [
+      "Release speed",
+      "13.0 m/s"
+     ],
+     [
+      "Release angle",
+      "38.0°"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-projectile-angle-1",
+   "unit": "motion-two-dimensions",
+   "topic": "projectile-angle",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A projectile is launched at an angle over level ground. Ignore the air. What is true at the top of its path?",
+   "options": [
+    "Its velocity and its acceleration are both zero",
+    "Its velocity is zero and its acceleration is <i>g</i> downward",
+    "Its velocity is horizontal and its acceleration is <i>g</i> downward",
+    "Its velocity is horizontal and its acceleration is zero"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "At the top it moves with its horizontal component, which has not changed since the launch.",
+    "options": [
+     "It still moves sideways, and gravity still acts.",
+     "That holds for a launch straight up. Here a horizontal part remains.",
+     "Right: just the vertical component of the velocity is zero there.",
+     "Then it would go on in a straight level line."
+    ]
+   }
+  },
+  {
+   "id": "cph-projectile-angle-2",
+   "unit": "motion-two-dimensions",
+   "topic": "projectile-angle",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the vertical component of the launch velocity, in m/s?",
+   "stimulus": "projectile-angle-s1",
+   "why": {
+    "correct": "The vertical side is opposite the angle: $v_{0y} = (4.20\\ \\text{m/s})\\sin 65.0^\\circ = 3.81\\ \\text{m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      4.2,
+      {
+       "fn": "sin",
+       "args": [
+        65
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        4.2,
+        {
+         "fn": "cos",
+         "args": [
+          65
+         ]
+        }
+       ]
+      },
+      "why": "That is the horizontal component. It lies next to the 65° angle."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-projectile-angle-3",
+   "unit": "motion-two-dimensions",
+   "topic": "projectile-angle",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How high above the pond does the jet reach, in meters?",
+   "stimulus": "projectile-angle-s1",
+   "why": {
+    "correct": "At the top $v_y = 0$: $\\Delta y = \\frac{v_{0y}^2}{2g} = \\frac{(3.81\\ \\text{m/s})^2}{2(9.80\\ \\text{m/s}^2)} = 0.74\\ \\text{m}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          4.2,
+          {
+           "fn": "sin",
+           "args": [
+            65
+           ]
+          }
+         ]
+        },
+        2
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        9.8
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "pow",
+         "args": [
+          4.2,
+          2
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          9.8
+         ]
+        }
+       ]
+      },
+      "why": "Just the vertical component carries the water up. Use 3.81 m/s."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-projectile-angle-4",
+   "unit": "motion-two-dimensions",
+   "topic": "projectile-angle",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The insect sits exactly at the top of the path. How far away is it horizontally, in meters?",
+   "stimulus": "projectile-angle-s1",
+   "why": {
+    "correct": "Time to the top: $\\frac{3.81\\ \\text{m/s}}{9.80\\ \\text{m/s}^2} = 0.388\\ \\text{s}$. Horizontally: $(4.20\\ \\text{m/s})\\cos 65.0^\\circ \\times 0.388\\ \\text{s} = 0.69\\ \\text{m}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            4.2,
+            {
+             "fn": "cos",
+             "args": [
+              65
+             ]
+            }
+           ]
+          },
+          4.2
+         ]
+        },
+        {
+         "fn": "sin",
+         "args": [
+          65
+         ]
+        }
+       ]
+      },
+      9.8
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                2,
+                4.2
+               ]
+              },
+              {
+               "fn": "cos",
+               "args": [
+                65
+               ]
+              }
+             ]
+            },
+            4.2
+           ]
+          },
+          {
+           "fn": "sin",
+           "args": [
+            65
+           ]
+          }
+         ]
+        },
+        9.8
+       ]
+      },
+      "why": "That is where the jet comes back to the pond. The top is halfway."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-projectile-angle-5",
+   "unit": "motion-two-dimensions",
+   "topic": "projectile-angle",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the range at 30.0°. Then give it in meters.",
+   "stimulus": "projectile-angle-s2",
+   "why": {
+    "correct": "$R = \\frac{v_0^2\\sin 2\\theta}{g} = \\frac{(3.00\\ \\text{m/s})^2\\sin 60.0^\\circ}{9.80\\ \\text{m/s}^2} = 0.795\\ \\text{m}$, the same as at 60.0°."
+   },
+   "setup": {
+    "answer": "(3.00 m/s)^2 * sin(2 * 30.0) / (9.80 m/s^2)",
+    "mistakes": [
+     {
+      "expr": "(3.00)^2 * sin(30.0) / 9.80",
+      "why": "The formula has the sine of twice the angle."
+     },
+     {
+      "expr": "(3.00)^2 * 2 * sin(30.0) / 9.80",
+      "why": "Double the angle first, then take the sine. sin 60° is not 2 × sin 30°."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "pow",
+          "args": [
+           3.0,
+           2
+          ]
+         },
+         {
+          "fn": "sin",
+          "args": [
+           {
+            "fn": "mul",
+            "args": [
+             2,
+             30.0
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       9.8
+      ]
+     },
+     "prob": false,
+     "unit": "m",
+     "rel": 0.02,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-projectile-angle-6",
+   "unit": "motion-two-dimensions",
+   "topic": "projectile-angle",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The leaps at 30.0° and 60.0° cover the same distance. How do they differ?",
+   "stimulus": "projectile-angle-s2",
+   "options": [
+    "The 30.0° leap is higher and lasts longer",
+    "The 60.0° leap is higher and lasts longer",
+    "Both last equally long, but the 60.0° leap is higher",
+    "Both reach the same height, but the 30.0° leap is faster on landing"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One spends less time moving sideways fast, the other more time moving sideways slowly.",
+    "options": [
+     "The vertical component is smaller at 30.0°, so it is lower and shorter.",
+     "Right: more of its speed points up, and less of it sideways.",
+     "The height and the time both come from the vertical component.",
+     "The landing speed is 3.00 m/s for both."
+    ]
+   }
+  },
+  {
+   "id": "cph-projectile-angle-7",
+   "unit": "motion-two-dimensions",
+   "topic": "projectile-angle",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "If the robot leaps at 45.0° with twice the speed, how far does it go, in meters?",
+   "stimulus": "projectile-angle-s2",
+   "why": {
+    "correct": "The range goes as the square of the speed: $4 \\times 0.918\\ \\text{m} = 3.67\\ \\text{m}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      4,
+      0.918
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2,
+        0.918
+       ]
+      },
+      "why": "Twice the speed doubles the time in the air and the horizontal speed. That makes 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-projectile-angle-8",
+   "unit": "motion-two-dimensions",
+   "topic": "projectile-angle",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How long is the shot in the air, in seconds?",
+   "stimulus": "projectile-angle-s3",
+   "why": {
+    "correct": "$v_{0y} = (13.0\\ \\text{m/s})\\sin 38.0^\\circ = 8.00\\ \\text{m/s}$. At the ground $v_y = -\\sqrt{(8.00\\ \\text{m/s})^2 + 2(9.80\\ \\text{m/s}^2)(2.10\\ \\text{m})} = -10.26\\ \\text{m/s}$. So $t = \\frac{8.00\\ \\text{m/s} + 10.26\\ \\text{m/s}}{9.80\\ \\text{m/s}^2} = 1.86\\ \\text{s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          13.0,
+          {
+           "fn": "sin",
+           "args": [
+            38
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "sqrt",
+         "args": [
+          {
+           "fn": "add",
+           "args": [
+            {
+             "fn": "pow",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                13.0,
+                {
+                 "fn": "sin",
+                 "args": [
+                  38
+                 ]
+                }
+               ]
+              },
+              2
+             ]
+            },
+            {
+             "fn": "mul",
+             "args": [
+              {
+               "fn": "mul",
+               "args": [
+                2,
+                9.8
+               ]
+              },
+              2.1
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      9.8
+     ]
+    },
+    "prob": false,
+    "unit": "s",
+    "rel": 0.0227,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            13.0
+           ]
+          },
+          {
+           "fn": "sin",
+           "args": [
+            38
+           ]
+          }
+         ]
+        },
+        9.8
+       ]
+      },
+      "why": "That brings the shot back to 2.10 m. It still has to fall to the ground."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-projectile-angle-9",
+   "unit": "motion-two-dimensions",
+   "topic": "projectile-angle",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How far does it travel horizontally, in meters?",
+   "stimulus": "projectile-angle-s3",
+   "why": {
+    "correct": "$\\Delta x = (13.0\\ \\text{m/s})\\cos 38.0^\\circ \\times 1.86\\ \\text{s} = 19.1\\ \\text{m}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          13.0,
+          {
+           "fn": "cos",
+           "args": [
+            38
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            13.0,
+            {
+             "fn": "sin",
+             "args": [
+              38
+             ]
+            }
+           ]
+          },
+          {
+           "fn": "sqrt",
+           "args": [
+            {
+             "fn": "add",
+             "args": [
+              {
+               "fn": "pow",
+               "args": [
+                {
+                 "fn": "mul",
+                 "args": [
+                  13.0,
+                  {
+                   "fn": "sin",
+                   "args": [
+                    38
+                   ]
+                  }
+                 ]
+                },
+                2
+               ]
+              },
+              {
+               "fn": "mul",
+               "args": [
+                {
+                 "fn": "mul",
+                 "args": [
+                  2,
+                  9.8
+                 ]
+                },
+                2.1
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      9.8
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "pow",
+           "args": [
+            13.0,
+            2
+           ]
+          },
+          {
+           "fn": "sin",
+           "args": [
+            76
+           ]
+          }
+         ]
+        },
+        9.8
+       ]
+      },
+      "why": "The range formula needs a landing at the launch height. This shot lands 2.10 m lower."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          13.0,
+          {
+           "fn": "add",
+           "args": [
+            {
+             "fn": "mul",
+             "args": [
+              13.0,
+              {
+               "fn": "sin",
+               "args": [
+                38
+               ]
+              }
+             ]
+            },
+            {
+             "fn": "sqrt",
+             "args": [
+              {
+               "fn": "add",
+               "args": [
+                {
+                 "fn": "pow",
+                 "args": [
+                  {
+                   "fn": "mul",
+                   "args": [
+                    13.0,
+                    {
+                     "fn": "sin",
+                     "args": [
+                      38
+                     ]
+                    }
+                   ]
+                  },
+                  2
+                 ]
+                },
+                {
+                 "fn": "mul",
+                 "args": [
+                  {
+                   "fn": "mul",
+                   "args": [
+                    2,
+                    9.8
+                   ]
+                  },
+                  2.1
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        9.8
+       ]
+      },
+      "why": "Use the horizontal component of the velocity, not the whole speed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-projectile-angle-10",
+   "unit": "motion-two-dimensions",
+   "topic": "projectile-angle",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For a release above the ground, the best angle is a little below 45°. Why?",
+   "stimulus": "projectile-angle-s3",
+   "options": [
+    "Gravity is stronger on the way down than on the way up",
+    "The shot is heavy, so it does not rise as steeply",
+    "A lower angle gives the shot a larger release speed in this model",
+    "The release height adds time anyway, so more of the speed can go sideways"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "45° is best just for landing at the launch height. Real athletes throw lower still, partly because the arm can push harder at a low angle.",
+    "options": [
+     "The acceleration is <i>g</i> all the time.",
+     "Mass plays no part when the air is ignored.",
+     "The speed is 13.0 m/s at any angle here.",
+     "Right: the extra fall helps most when the shot moves sideways fast."
+    ]
+   }
+  },
+  {
+   "id": "cph-projectile-angle-11",
+   "unit": "motion-two-dimensions",
+   "topic": "projectile-angle",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A fire hose sends water out at 24.0 m/s, at 55.0° above the horizontal. How high above the nozzle does the water hit a wall that is 18.0 m away, in meters? Ignore the air.",
+   "why": {
+    "correct": "Time to the wall: $\\frac{18.0\\ \\text{m}}{(24.0\\ \\text{m/s})\\cos 55.0^\\circ} = 1.31\\ \\text{s}$. Height: $(19.66\\ \\text{m/s})(1.31\\ \\text{s}) - \\frac{1}{2}(9.80\\ \\text{m/s}^2)(1.31\\ \\text{s})^2 = 17.3\\ \\text{m}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        18,
+        {
+         "fn": "tan",
+         "args": [
+          55
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.5,
+          9.8
+         ]
+        },
+        {
+         "fn": "pow",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            18,
+            {
+             "fn": "mul",
+             "args": [
+              24,
+              {
+               "fn": "cos",
+               "args": [
+                55
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "rel": 0.022,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        18,
+        {
+         "fn": "tan",
+         "args": [
+          55
+         ]
+        }
+       ]
+      },
+      "why": "That is where the water would arrive without gravity. Subtract the fall, ½<i>gt</i><sup>2</sup>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-projectile-angle-12",
+   "unit": "motion-two-dimensions",
+   "topic": "projectile-angle",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two balls leave level ground with the same vertical component of velocity. The first has twice the horizontal component of the second. Ignore the air. Which statements are right? Select all that apply.",
+   "options": [
+    "They land at the same time",
+    "They reach the same height",
+    "They have the same launch angle",
+    "They have the same range"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Vertical component: height and time. Horizontal component: how far it gets in that time.",
+    "options": [
+     "Right: the vertical motions are identical.",
+     "Right: the height comes from the vertical component.",
+     "The first one starts lower, since its horizontal part is larger.",
+     "The first goes twice as far in the same time."
+    ]
+   }
+  },
+  {
+   "id": "cph-projectile-angle-13",
+   "unit": "motion-two-dimensions",
+   "topic": "projectile-angle",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A long jumper wants to clear a 6.50 m wide creek whose banks are level. What is the smallest takeoff speed that could do it, in m/s? Treat the jumper as a point and ignore the air.",
+   "why": {
+    "correct": "The best angle is 45°, where $\\sin 2\\theta = 1$ and $R = \\frac{v_0^2}{g}$. So $v_0 = \\sqrt{(9.80\\ \\text{m/s}^2)(6.50\\ \\text{m})} = 7.98\\ \\text{m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        9.8,
+        6.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            9.8
+           ]
+          },
+          6.5
+         ]
+        }
+       ]
+      },
+      "why": "That is the speed after a fall of 6.50 m. Use the range formula."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-projectile-angle-14",
+   "unit": "motion-two-dimensions",
+   "topic": "projectile-angle",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A ball is kicked from level ground at 20 m/s. Where is its speed smallest, and how large is it there, if the launch angle is 60°? Ignore the air.",
+   "options": [
+    "At the top, 10 m/s",
+    "At the top, 17 m/s",
+    "At the top, zero",
+    "Just before landing, 10 m/s"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The horizontal component never changes, so the speed can never fall below it.",
+    "options": [
+     "Right: there just the horizontal part is left, 20 m/s × cos 60°.",
+     "That is 20 m/s × sin 60°, the vertical part at launch. At the top it is zero.",
+     "The ball still moves sideways at the top.",
+     "It lands at 20 m/s, as fast as it left."
+    ]
+   }
+  },
+  {
+   "id": "cph-projectile-angle-15",
+   "unit": "motion-two-dimensions",
+   "topic": "projectile-angle",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A stone lands back at launch height 3.2 s after it was thrown, 40 m away. What was its launch angle, in degrees? Ignore the air.",
+   "why": {
+    "correct": "$v_x = \\frac{40\\ \\text{m}}{3.2\\ \\text{s}} = 12.5\\ \\text{m/s}$. It rises for 1.6 s, so $v_{0y} = (9.80\\ \\text{m/s}^2)(1.6\\ \\text{s}) = 15.7\\ \\text{m/s}$. Then $\\theta = \\arctan\\frac{15.7}{12.5} = 51^\\circ$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "atan",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          9.8,
+          1.6
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          40,
+          3.2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°",
+    "tol": 1,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "atan",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            9.8,
+            3.2
+           ]
+          },
+          12.5
+         ]
+        }
+       ]
+      },
+      "why": "It rises for half of the flight. Use 1.6 s for the vertical part."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-projectile-angle-16",
+   "unit": "motion-two-dimensions",
+   "topic": "projectile-angle",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A water rocket is launched twice from level ground at 50° above the horizontal. The second time it has 10% more launch speed. About how much farther does it land? Ignore the air.",
+   "options": [
+    "10% farther",
+    "21% farther",
+    "100% farther",
+    "The same distance, since the angle is the same"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "More speed gives more time in the air and more speed sideways, so it counts twice.",
+    "options": [
+     "The range goes as the square of the speed, so the gain is larger.",
+     "Right: 1.10<sup>2</sup> = 1.21.",
+     "That would need 41% more speed, since √2 = 1.41.",
+     "The angle is just one of two things that set the range."
+    ]
+   }
+  },
+  {
+   "id": "cph-projectile-angle-17",
+   "unit": "motion-two-dimensions",
+   "topic": "projectile-angle",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "The launch angle is raised from 45° to 70° at the same speed. Complete the statement.",
+   "why": {
+    "correct": "sin 70° is larger than sin 45°, but sin 140° is smaller than sin 90°."
+   },
+   "specific": {
+    "frame": "The time of flight gets ___, the greatest height gets ___, and the range over level ground gets ___.",
+    "slots": {
+     "a": {
+      "label": "Time",
+      "options": [
+       "longer",
+       "shorter"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "More of the velocity points up, so the ball stays up longer."
+      }
+     },
+     "b": {
+      "label": "Height",
+      "options": [
+       "larger",
+       "smaller"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The vertical component has grown, and the height goes as its square."
+      }
+     },
+     "c": {
+      "label": "Range",
+      "options": [
+       "smaller",
+       "larger",
+       "no different"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The range is largest at 45°.",
+       "2": "45° is the angle of the longest range, and 70° is 25° away from it."
+      }
+     }
+    },
+    "model": "The time of flight gets longer, the greatest height gets larger, and the range over level ground gets smaller."
+   }
+  }
+ ]
+}

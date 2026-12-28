@@ -1,0 +1,71 @@
+{
+ "topic": "projectile-angle",
+ "hook": "An archerfish knocks insects off leaves with a jet of water. It does not aim straight at the insect. It aims above it, because the water starts to fall the moment it leaves the mouth.",
+ "prereq": [
+  {
+   "q": "A 10 m/s velocity points 30° above the horizontal. What is its vertical part?",
+   "options": [
+    "5.0 m/s",
+    "8.7 m/s",
+    "10 m/s"
+   ],
+   "correct": 0,
+   "why": "10 m/s × sin 30° = 5.0 m/s.",
+   "review": "vectors-components"
+  },
+  {
+   "q": "What do the horizontal and vertical parts of a flight share?",
+   "options": [
+    "the time",
+    "the acceleration",
+    "the velocity"
+   ],
+   "correct": 0,
+   "why": "Both parts happen during the same time. Their velocities and accelerations differ.",
+   "review": "projectile-launch-horizontal"
+  }
+ ],
+ "figure": {
+  "figure": "projectile-angle-three-launches",
+  "caption": "Same speed, three angles. Two of them land in the same place."
+ },
+ "chain": [
+  {
+   "cause": "The launch velocity is split into two components",
+   "effect": "you have two separate problems, one for <i>x</i> and one for <i>y</i>"
+  },
+  {
+   "cause": "Gravity takes 9.80 m/s from the vertical part each second",
+   "effect": "that part sets the height and the time in the air"
+  },
+  {
+   "cause": "Nothing changes the horizontal part",
+   "effect": "the distance is <i>v</i><sub>0</sub> cos θ times that time"
+  },
+  {
+   "cause": "You steepen the launch",
+   "effect": "you gain time and lose horizontal speed, so there is a best angle in between"
+  }
+ ],
+ "ideas": [
+  "First step, always: <i>v</i><sub>0<i>x</i></sub> = <i>v</i><sub>0</sub> cos θ and <i>v</i><sub>0<i>y</i></sub> = <i>v</i><sub>0</sub> sin θ.",
+  "At the top, <i>v<sub>y</sub></i> = 0 but <i>v<sub>x</sub></i> is not.",
+  "<i>R</i> = <i>v</i><sub>0</sub><sup>2</sup> sin 2θ / <i>g</i> works just when landing and launch are at the same height.",
+  "Angles that add up to 90° give the same range."
+ ],
+ "misconception": {
+  "wrong": "At the highest point a projectile stands still for an instant.",
+  "right": "Just its vertical motion stops. It still moves sideways with <i>v</i><sub>0</sub> cos θ."
+ },
+ "check": [
+  "cph-projectile-angle-1",
+  "cph-projectile-angle-2",
+  "cph-projectile-angle-3",
+  "cph-projectile-angle-4",
+  "cph-projectile-angle-5",
+  "cph-projectile-angle-6",
+  "cph-projectile-angle-13",
+  "cph-projectile-angle-17"
+ ],
+ "summary": "Split the launch velocity into components. The vertical part gives the greatest height and the time in the air, by the free fall equations. The horizontal part stays constant and gives the distance. The range formula holds for landing at launch height, where 45° reaches farthest and angles that add to 90° tie."
+}
