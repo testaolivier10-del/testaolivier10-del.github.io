@@ -675,6 +675,48 @@
      }
     ]
    }
+  },
+  {
+   "id": "evo-mutation-rates-17",
+   "unit": "genetic-variation",
+   "topic": "mutation-rates",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A mammal has 2.4 × 10<sup>9</sup> base pairs in one copy of its genome and a rate of 4.5 × 10<sup>−9</sup> new base changes per site per generation (rounded numbers for practice). How many new base changes does one newborn carry, on average?",
+   "why": {
+    "correct": "One copy: $2.4 \\times 10^9 \\times 4.5 \\times 10^{-9} = 10.8$. A newborn has two copies, one from each parent: $21.6$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "mul",
+       "args": [
+        2400000000.0,
+        4.5e-09
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2400000000.0,
+        4.5e-09
+       ]
+      },
+      "why": "That is for one copy of the genome. The newborn has two."
+     }
+    ]
+   }
   }
  ]
 }
