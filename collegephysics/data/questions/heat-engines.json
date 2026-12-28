@@ -68,27 +68,27 @@
   },
   "heat-engines-s3": {
    "kind": "quantitative",
-   "title": "Power from a warm sea",
-   "text": "In the tropics the sea is 26 °C at the top and 5 °C at a depth of 1 km. A test plant uses this difference. Its real efficiency is 3.0%.",
+   "title": "An engine on sea ice",
+   "text": "In winter the sea under the arctic ice stays at −1.8 °C, while the air above is at −36 °C. A research station tests an engine between the two. Its real efficiency is 4.0%.",
    "invented": true,
    "table": {
-    "caption": "Ocean plant (invented data for practice)",
+    "caption": "Engine on the ice (invented data for practice)",
     "cols": [
      "Quantity",
      "Value"
     ],
     "rows": [
      [
-      "Warm water",
-      "26 °C"
+      "Sea water under the ice",
+      "−1.8 °C"
      ],
      [
-      "Cold water",
-      "5 °C"
+      "Air",
+      "−36 °C"
      ],
      [
       "Useful power",
-      "10.0 MW"
+      "200 kW"
      ]
     ]
    }
@@ -453,7 +453,7 @@
    "q": "What is the highest efficiency possible, in percent?",
    "stimulus": "heat-engines-s3",
    "why": {
-    "correct": "In kelvins: $T_h = 299\\text{ K}$, $T_c = 278\\text{ K}$. $e_{max} = 1 - \\frac{278}{299} = 0.070 = 7.0\\%$."
+    "correct": "In kelvins: $T_h = 271\\text{ K}$, $T_c = 237\\text{ K}$. $e_{max} = 1 - \\frac{237}{271} = 0.126 = 12.6\\%$. Even freezing water is a hot side if something colder is near."
    },
    "numeric": {
     "from": {
@@ -467,8 +467,8 @@
         {
          "fn": "div",
          "args": [
-          278.15,
-          299.15
+          237.15,
+          271.35
          ]
         }
        ]
@@ -477,7 +477,7 @@
     },
     "prob": false,
     "unit": "%",
-    "tol": 0.15,
+    "tol": 0.25,
     "askUnit": false,
     "mistakes": [
      {
@@ -492,8 +492,8 @@
           {
            "fn": "div",
            "args": [
-            5,
-            26
+            1.8,
+            36
            ]
           }
          ]
@@ -513,21 +513,21 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "At what rate must the plant take heat from the warm water, in MW?",
+   "q": "At what rate must the engine take heat from the sea water, in kW?",
    "stimulus": "heat-engines-s3",
    "why": {
-    "correct": "$Q_h = \\frac{W}{e}$ for each second: $\\frac{10.0\\text{ MW}}{0.030} = 333\\text{ MW}$."
+    "correct": "$Q_h = \\frac{W}{e}$ for each second: $\\frac{200\\text{ kW}}{0.040} = 5000\\text{ kW}$."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
-      10.0,
-      0.03
+      200,
+      0.04
      ]
     },
     "prob": false,
-    "unit": "MW",
+    "unit": "kW",
     "rel": 0.02,
     "askUnit": false,
     "mistakes": [
@@ -535,8 +535,8 @@
       "from": {
        "fn": "mul",
        "args": [
-        10.0,
-        0.03
+        200,
+        0.04
        ]
       },
       "why": "The heat taken in is larger than the work. Divide by the efficiency."
@@ -545,11 +545,11 @@
       "from": {
        "fn": "div",
        "args": [
-        10.0,
-        0.0702
+        200,
+        0.126
        ]
       },
-      "why": "Use the real efficiency, 3.0%, not the limit."
+      "why": "Use the real efficiency, 4.0%, not the limit."
      }
     ]
    }
@@ -562,29 +562,17 @@
    "practice": "6",
    "level": "analyze",
    "diff": 3,
-   "q": "The warm water cools by 3.0 °C as it passes through the plant. How much of it is needed each second, in kg? You may type it as 2.0e4. For water, c = 4186 J/(kg·°C).",
+   "q": "The water is at its freezing point, so the heat it gives off turns some of it into ice. How much ice forms each second, in kg? Freezing gives off 3.34 × 10<sup>5</sup> J/kg.",
    "stimulus": "heat-engines-s3",
    "why": {
-    "correct": "$m = \\frac{Q}{c\\Delta T} = \\frac{3.33 \\times 10^8\\text{ J}}{(4186\\text{ J/(kg·°C)})(3.0\\text{ °C})} = 2.65 \\times 10^4\\text{ kg}$, more than 26 tons each second."
+    "correct": "$m = \\frac{Q}{L_f} = \\frac{5.0 \\times 10^6\\text{ J}}{3.34 \\times 10^5\\text{ J/kg}} = 15.0\\text{ kg}$ each second. The ice has to be cleared away all the time."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
-      {
-       "fn": "div",
-       "args": [
-        10000000.0,
-        0.03
-       ]
-      },
-      {
-       "fn": "mul",
-       "args": [
-        4186,
-        3.0
-       ]
-      }
+      5000000.0,
+      334000.0
      ]
     },
     "prob": false,
@@ -596,17 +584,11 @@
       "from": {
        "fn": "div",
        "args": [
-        10000000.0,
-        {
-         "fn": "mul",
-         "args": [
-          4186,
-          3.0
-         ]
-        }
+        200000.0,
+        334000.0
        ]
       },
-      "why": "The water supplies the heat taken in, 333 MW, not just the useful 10 MW."
+      "why": "The water supplies the heat taken in, 5000 kW, not just the useful 200 kW."
      }
     ]
    }
