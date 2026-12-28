@@ -1,0 +1,59 @@
+<p>Dye houses, breweries and water labs all need solutions with one exact pH that stays put. They make buffers, and they do not do it by trial and error. One short equation tells them what to weigh out.</p>
+
+<h2>From Ka to the equation</h2>
+<p>For a buffer you already have $[H_3O^+] = K_a \times \frac{[HA]}{[A^-]}$. Take the negative log of both sides. The minus sign turns the ratio over, and you get the <b>Henderson-Hasselbalch equation</b>:</p>
+<p>$$pH = pK_a + \log\frac{[A^-]}{[HA]}$$</p>
+<p>Read it in words. The p<i>K</i><sub>a</sub> says roughly where the pH will be. The <b>buffer ratio</b>, base over acid, fine-tunes it.</p>
+<figure id="fig-ratio" data-fig="henderson-hasselbalch-ratio"><figcaption>Each tenfold change in the ratio moves the pH by 1. More base, higher pH.</figcaption></figure>
+<p>Two things make it quick to use:</p>
+<ul>
+<li>Both halves are in the same solution, so the volume cancels. You can use <b>moles</b> in place of molarities.</li>
+<li>The amounts you put in are good enough. So little HA ionizes in a buffer that you do not need an ICE table.</li>
+</ul>
+<p>The second point fails when the buffer is very dilute, or when the acid is fairly strong (p<i>K</i><sub>a</sub> below about 2.5).</p>
+
+<h2>For a base and its salt</h2>
+<p>With ammonia and ammonium chloride, the acid of the pair is NH<sub>4</sub><sup>+</sup> and the base is NH<sub>3</sub>. Use the p<i>K</i><sub>a</sub> of the <i>acid</i>. If you are given <i>K</i><sub>b</sub>, change it: p<i>K</i><sub>a</sub> = 14.00 − p<i>K</i><sub>b</sub>.</p>
+<div class="worked">
+<p><b>Worked problem: the pH of a buffer.</b> A solution holds 5.00 g of NH<sub>4</sub>Cl (53.49 g/mol) and 0.0600 mol of NH<sub>3</sub> (<i>K</i><sub>b</sub> = 1.8 × 10<sup>−5</sup>) in 750 mL. What is its pH?</p>
+<p><b>1. Moles of acid.</b> $\frac{5.00\ \text{g}}{53.49\ \text{g/mol}} = 0.0935\ \text{mol}$ of NH<sub>4</sub><sup>+</sup></p>
+<p><b>2. p<i>K</i><sub>a</sub> of NH<sub>4</sub><sup>+</sup>.</b> p<i>K</i><sub>b</sub> = 4.74, so p<i>K</i><sub>a</sub> = 14.00 − 4.74 = 9.26.</p>
+<p><b>3. Equation.</b> $pH = 9.26 + \log\frac{0.0600}{0.0935} = 9.26 - 0.19 = 9.07$</p>
+<p><b>4. Check.</b> There is more acid than base, so the pH should be below the p<i>K</i><sub>a</sub>. It is. The 750 mL was not needed.</p>
+</div>
+
+<h2>After an addition: two steps</h2>
+<p>When strong acid or base is added, never put it straight into the equation. Do two steps in order.</p>
+<ol>
+<li><b>Chemistry.</b> The strong acid turns A<sup>−</sup> into HA, or the strong base turns HA into A<sup>−</sup>. Work in moles.</li>
+<li><b>Equation.</b> Put the new moles into the ratio.</li>
+</ol>
+<figure id="fig-steps" data-fig="henderson-hasselbalch-steps"><figcaption>0.3 mol moves from the blue bar to the gold bar. The total stays at 2.0 mol, and the pH falls by only 0.27.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: adding base.</b> A buffer holds 0.250 mol of H<sub>2</sub>PO<sub>4</sub><sup>−</sup> and 0.150 mol of HPO<sub>4</sub><sup>2−</sup>. The p<i>K</i><sub>a</sub> is 7.21. You add 25.0 mL of 1.00 M NaOH. What is the pH before and after?</p>
+<p><b>1. Before.</b> $pH = 7.21 + \log\frac{0.150}{0.250} = 6.99$</p>
+<p><b>2. Chemistry.</b> 0.0250 mol of OH<sup>−</sup> turns 0.0250 mol of H<sub>2</sub>PO<sub>4</sub><sup>−</sup> into HPO<sub>4</sub><sup>2−</sup>. Now 0.225 mol of acid and 0.175 mol of base.</p>
+<p><b>3. After.</b> $pH = 7.21 + \log\frac{0.175}{0.225} = 7.10$</p>
+<p><b>4. Check.</b> Base was added, so the pH rose, but only by 0.11.</p>
+</div>
+
+<h2>Making a buffer to order</h2>
+<table class="compare">
+<thead><tr><th>Step</th><th>What to do</th><th>Example: pH 5.00</th></tr></thead>
+<tbody>
+<tr><th>1. Choose a pair</th><td>p<i>K</i><sub>a</sub> within about 1 of the target</td><td>propanoic acid, 4.87</td></tr>
+<tr><th>2. Find the ratio</th><td>$10^{pH - pK_a}$</td><td>$10^{0.13} = 1.35$</td></tr>
+<tr><th>3. Choose the total</th><td>Enough moles for the job</td><td>0.500 mol</td></tr>
+<tr><th>4. Split it</th><td>Base = total × ratio / (1 + ratio)</td><td>0.287 mol base, 0.213 mol acid</td></tr>
+</tbody>
+</table>
+<p>You can weigh out both halves. Or you can start with 0.500 mol of the acid and add 0.287 mol of NaOH, which makes the base half for you. In practice, a pH meter and a few drops at the end correct the last hundredths.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Turning the ratio over.</b> Say it out loud: base over acid. Then check: more base, pH above p<i>K</i><sub>a</sub>.</li>
+<li><b>Using p<i>K</i><sub>b</sub> in the equation.</b> It needs the p<i>K</i><sub>a</sub> of the acid half.</li>
+<li><b>Changing only one half.</b> What A<sup>−</sup> loses, HA gains.</li>
+<li><b>Using the equation when one half is gone.</b> Then you have a weak acid, a weak base or an excess of strong acid or base.</li>
+<li><b>Mixing molarities from before the mixing.</b> If two solutions are combined, use moles.</li>
+</ul>

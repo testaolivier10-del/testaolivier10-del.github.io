@@ -1,0 +1,845 @@
+{
+ "stimuli": {
+  "henderson-hasselbalch-s1": {
+   "kind": "quantitative",
+   "title": "Dyeing silk",
+   "text": "Some silk dyes attach best at a pH near 4.0. A dye house uses a formate buffer: formic acid, HCOOH (p<i>K</i><sub>a</sub> = 3.74), and sodium formate, HCOONa. The bath has a volume of 40.0 L.",
+   "invented": true,
+   "table": {
+    "caption": "The dye bath (invented data for practice)",
+    "cols": [
+     "Substance",
+     "Moles in the bath"
+    ],
+    "rows": [
+     [
+      "HCOOH",
+      "2.40"
+     ],
+     [
+      "HCOONa",
+      "3.60"
+     ]
+    ]
+   }
+  },
+  "henderson-hasselbalch-s2": {
+   "kind": "quantitative",
+   "title": "A buffer for testing hard water",
+   "text": "Hard water is tested by a titration that works best at pH 10. The usual buffer is ammonia with ammonium chloride. NH<sub>4</sub><sup>+</sup> has p<i>K</i><sub>a</sub> = 9.25. A technician needs 500.0 mL of buffer in which [NH<sub>4</sub><sup>+</sup>] is 0.400 M.",
+   "invented": true,
+   "table": {
+    "caption": "The recipe so far (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Target pH",
+      "10.00"
+     ],
+     [
+      "Volume",
+      "500.0 mL"
+     ],
+     [
+      "[NH<sub>4</sub><sup>+</sup>]",
+      "0.400 M"
+     ],
+     [
+      "Molar mass of NH<sub>4</sub>Cl",
+      "53.49 g/mol"
+     ]
+    ]
+   }
+  },
+  "henderson-hasselbalch-s3": {
+   "kind": "quantitative",
+   "title": "A buffer from an acid and NaOH",
+   "text": "A lab has 0.500 M solutions of hypobromous acid, HBrO (p<i>K</i><sub>a</sub> = 8.55), and of NaOH. A student mixes 60.0 mL of the acid with some NaOH.",
+   "invented": true,
+   "table": {
+    "caption": "Three mixtures (invented data for practice)",
+    "cols": [
+     "Mixture",
+     "0.500 M HBrO (mL)",
+     "0.500 M NaOH (mL)"
+    ],
+    "rows": [
+     [
+      "A",
+      "60.0",
+      "15.0"
+     ],
+     [
+      "B",
+      "60.0",
+      "30.0"
+     ],
+     [
+      "C",
+      "60.0",
+      "60.0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-henderson-hasselbalch-1",
+   "unit": "buffers-solubility",
+   "topic": "henderson-hasselbalch",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the pH of the bath?",
+   "stimulus": "henderson-hasselbalch-s1",
+   "why": {
+    "correct": "$pH = 3.74 + \\log\\frac{3.60}{2.40} = 3.74 + 0.18 = 3.92$. The volume cancels, so moles are enough."
+   },
+   "numeric": {
+    "from": {
+     "fn": "hh",
+     "args": [
+      3.74,
+      3.6,
+      2.4
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "hh",
+       "args": [
+        3.74,
+        2.4,
+        3.6
+       ]
+      },
+      "why": "The ratio is upside down. Base goes on top. There is more base than acid here, so the pH must be above 3.74."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-henderson-hasselbalch-2",
+   "unit": "buffers-solubility",
+   "topic": "henderson-hasselbalch",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The silk is rinsed with acid before dyeing and carries 0.30 mol of HCl into the bath. What is the new pH?",
+   "stimulus": "henderson-hasselbalch-s1",
+   "why": {
+    "correct": "HCl turns 0.30 mol of formate into formic acid: 3.30 mol of HCOO<sup>−</sup> and 2.70 mol of HCOOH. $pH = 3.74 + \\log\\frac{3.30}{2.70} = 3.83$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "hh",
+     "args": [
+      3.74,
+      3.3,
+      2.7
+     ]
+    },
+    "prob": false,
+    "tol": 0.015,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "hh",
+       "args": [
+        3.74,
+        3.9,
+        2.1
+       ]
+      },
+      "why": "The acid makes HCOOH, so HCOOH goes up and HCOO<sup>−</sup> goes down."
+     },
+     {
+      "from": {
+       "fn": "hh",
+       "args": [
+        3.74,
+        3.6,
+        2.7
+       ]
+      },
+      "why": "The new HCOOH is made from HCOO<sup>−</sup>. Take 0.30 mol away from the base as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-henderson-hasselbalch-3",
+   "unit": "buffers-solubility",
+   "topic": "henderson-hasselbalch",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many moles of solid NaOH should then be added to that bath to bring it to pH 4.00?",
+   "stimulus": "henderson-hasselbalch-s1",
+   "why": {
+    "correct": "$\\frac{[HCOO^-]}{[HCOOH]} = 10^{4.00 - 3.74} = 1.82$. The total is still 6.00 mol, so formate must be $6.00 \\times \\frac{1.82}{2.82} = 3.87\\ \\text{mol}$. That is 0.57 mol more than 3.30."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          6,
+          {
+           "fn": "pow",
+           "args": [
+            10,
+            0.26
+           ]
+          }
+         ]
+        },
+        {
+         "fn": "add",
+         "args": [
+          1,
+          {
+           "fn": "pow",
+           "args": [
+            10,
+            0.26
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      3.3
+     ]
+    },
+    "prob": false,
+    "unit": "mol",
+    "tol": 0.025,
+    "units": [
+     "mole"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2.7,
+          {
+           "fn": "pow",
+           "args": [
+            10,
+            0.26
+           ]
+          }
+         ]
+        },
+        3.3
+       ]
+      },
+      "why": "NaOH adds to the formate and also uses up formic acid. Keep the total at 6.00 mol."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-henderson-hasselbalch-4",
+   "unit": "buffers-solubility",
+   "topic": "henderson-hasselbalch",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The dyer dilutes the bath to 80 L with pure water. What happens to its pH, about?",
+   "stimulus": "henderson-hasselbalch-s1",
+   "options": [
+    "It rises by 0.30",
+    "It rises to 7.0",
+    "It stays the same",
+    "It falls by 0.30"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The pH depends on the ratio. What dilution does harm is the amount of acid or base the bath can take.",
+    "options": [
+     "That would be the case for a strong acid.",
+     "A buffer only drifts away from its p<i>K</i><sub>a</sub> when it is extremely dilute.",
+     "Right: both concentrations are halved, and their ratio does not change.",
+     "Dilution has no reason to favor the acid here."
+    ]
+   }
+  },
+  {
+   "id": "gch-henderson-hasselbalch-5",
+   "unit": "buffers-solubility",
+   "topic": "henderson-hasselbalch",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the ratio [NH<sub>3</sub>]/[NH<sub>4</sub><sup>+</sup>] that gives pH 10.00. Then give the value.",
+   "stimulus": "henderson-hasselbalch-s2",
+   "why": {
+    "correct": "$\\log\\frac{[NH_3]}{[NH_4^+]} = pH - pK_a = 0.75$, so the ratio is $10^{0.75} = 5.6$."
+   },
+   "setup": {
+    "answer": "10^(10.00 - 9.25)",
+    "mistakes": [
+     {
+      "expr": "10^(9.25 - 10.00)",
+      "why": "That is the ratio of acid to base. NH<sub>3</sub> is the base and must be the larger one above the p<i>K</i><sub>a</sub>."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pow",
+      "args": [
+       10,
+       0.75
+      ]
+     },
+     "prob": false,
+     "rel": 0.03
+    }
+   }
+  },
+  {
+   "id": "gch-henderson-hasselbalch-6",
+   "unit": "buffers-solubility",
+   "topic": "henderson-hasselbalch",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What molarity of NH<sub>3</sub> does the buffer need?",
+   "stimulus": "henderson-hasselbalch-s2",
+   "why": {
+    "correct": "$5.62 \\times 0.400\\ \\text{M} = 2.25\\ \\text{M}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.4,
+      {
+       "fn": "pow",
+       "args": [
+        10,
+        0.75
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "M",
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.4,
+        {
+         "fn": "pow",
+         "args": [
+          10,
+          0.75
+         ]
+        }
+       ]
+      },
+      "why": "There is more NH<sub>3</sub> than NH<sub>4</sub><sup>+</sup>, because pH 10 is above the p<i>K</i><sub>a</sub>. Multiply by the ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-henderson-hasselbalch-7",
+   "unit": "buffers-solubility",
+   "topic": "henderson-hasselbalch",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many grams of NH<sub>4</sub>Cl go into the 500.0 mL?",
+   "stimulus": "henderson-hasselbalch-s2",
+   "why": {
+    "correct": "$0.5000\\ \\text{L} \\times 0.400\\ \\text{M} = 0.200\\ \\text{mol}$. $0.200\\ \\text{mol} \\times 53.49\\ \\text{g/mol} = 10.7\\ \\text{g}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.4,
+      0.5,
+      53.49
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.4,
+        53.49
+       ]
+      },
+      "why": "That is enough for a whole liter."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-henderson-hasselbalch-8",
+   "unit": "buffers-solubility",
+   "topic": "henderson-hasselbalch",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why not use a buffer of acetic acid and acetate (p<i>K</i><sub>a</sub> 4.76) for this test?",
+   "stimulus": "henderson-hasselbalch-s2",
+   "options": [
+    "Acetate would react with the ammonia in the water",
+    "Acetic acid is too weak to be used in a buffer",
+    "At pH 10 almost no acetic acid would be left",
+    "Its pH would change as soon as the buffer was diluted"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Pick a pair whose p<i>K</i><sub>a</sub> is within about 1 unit of the pH you want.",
+    "options": [
+     "There is no ammonia in that buffer.",
+     "A weak acid is just what a buffer needs. The p<i>K</i><sub>a</sub> is in the wrong place.",
+     "Right: the ratio of base to acid would be over 100,000, so added base would meet no acid.",
+     "Dilution hardly changes the pH of any buffer."
+    ]
+   }
+  },
+  {
+   "id": "gch-henderson-hasselbalch-9",
+   "unit": "buffers-solubility",
+   "topic": "henderson-hasselbalch",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the pH of mixture A?",
+   "stimulus": "henderson-hasselbalch-s3",
+   "why": {
+    "correct": "The acid is 30.0 mmol and the base 7.50 mmol. After the reaction: 7.50 mmol of BrO<sup>−</sup> and 22.5 mmol of HBrO. $pH = 8.55 + \\log\\frac{7.50}{22.5} = 8.07$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "hh",
+     "args": [
+      8.55,
+      7.5,
+      22.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "hh",
+       "args": [
+        8.55,
+        7.5,
+        30
+       ]
+      },
+      "why": "The NaOH has used up 7.50 mmol of the HBrO. Subtract it."
+     },
+     {
+      "from": {
+       "fn": "hh",
+       "args": [
+        8.55,
+        22.5,
+        7.5
+       ]
+      },
+      "why": "The base form is the smaller one. The pH has to lie below the p<i>K</i><sub>a</sub>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-henderson-hasselbalch-10",
+   "unit": "buffers-solubility",
+   "topic": "henderson-hasselbalch",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the pH of mixture B?",
+   "stimulus": "henderson-hasselbalch-s3",
+   "options": [
+    "7.00",
+    "8.25",
+    "13.30",
+    "8.55"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Half as many moles of strong base as of weak acid gives pH = p<i>K</i><sub>a</sub>.",
+    "options": [
+     "Half neutralized does not mean neutral.",
+     "That is for a ratio of 1 to 2. Here 15 mmol of each is present.",
+     "That is the pH of 0.2 M NaOH. All of the OH<sup>−</sup> has reacted.",
+     "Right: half of the acid has reacted, so the two halves are equal and log 1 = 0."
+    ]
+   }
+  },
+  {
+   "id": "gch-henderson-hasselbalch-11",
+   "unit": "buffers-solubility",
+   "topic": "henderson-hasselbalch",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the Henderson-Hasselbalch equation fail for mixture C?",
+   "stimulus": "henderson-hasselbalch-s3",
+   "options": [
+    "The volume of the mixture is too large",
+    "NaOH is a strong base, so it has no place in a buffer",
+    "No HBrO is left after the reaction",
+    "The p<i>K</i><sub>a</sub> of HBrO changes when the acid is used up"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Before you use the equation, check that both halves are there.",
+    "options": [
+     "Volume cancels. The missing acid is the problem.",
+     "It is a good way to make one, if there is less of it than of the acid.",
+     "Right: the ratio has zero on the bottom. C is a solution of the weak base BrO<sup>−</sup>.",
+     "A constant does not change with the amounts."
+    ]
+   }
+  },
+  {
+   "id": "gch-henderson-hasselbalch-12",
+   "unit": "buffers-solubility",
+   "topic": "henderson-hasselbalch",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "In the Henderson-Hasselbalch equation, what does a pH above the p<i>K</i><sub>a</sub> tell you?",
+   "options": [
+    "There is more base than acid",
+    "There is more acid than base",
+    "The two halves are equal",
+    "The solution is basic"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Compare pH with p<i>K</i><sub>a</sub>, not with 7.",
+    "options": [
+     "Right: the log is positive, so the ratio is above 1.",
+     "Then the log would be negative and the pH below the p<i>K</i><sub>a</sub>.",
+     "Then the pH would be the p<i>K</i><sub>a</sub> itself.",
+     "A formate buffer at pH 4.5 is above its p<i>K</i><sub>a</sub> of 3.74 and still acidic."
+    ]
+   }
+  },
+  {
+   "id": "gch-henderson-hasselbalch-13",
+   "unit": "buffers-solubility",
+   "topic": "henderson-hasselbalch",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A buffer has a pH of 6.70. Its acid has a p<i>K</i><sub>a</sub> of 7.21. What percent of the pair is in the acid form?",
+   "why": {
+    "correct": "$\\frac{[A^-]}{[HA]} = 10^{6.70 - 7.21} = 0.309$. The acid is $\\frac{1}{1 + 0.309} \\times 100\\% = 76\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      100,
+      {
+       "fn": "add",
+       "args": [
+        1,
+        {
+         "fn": "pow",
+         "args": [
+          10,
+          -0.51
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 1.2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "pow",
+         "args": [
+          10,
+          -0.51
+         ]
+        }
+       ]
+      },
+      "why": "That is the ratio of base to acid, as a percent. Divide by the whole, 1 + 0.309."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          100,
+          {
+           "fn": "add",
+           "args": [
+            1,
+            {
+             "fn": "pow",
+             "args": [
+              10,
+              -0.51
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is the base form. The pH is below the p<i>K</i><sub>a</sub>, so the acid form leads."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-henderson-hasselbalch-14",
+   "unit": "buffers-solubility",
+   "topic": "henderson-hasselbalch",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "You have 250 mL of 0.40 M benzoic acid (p<i>K</i><sub>a</sub> = 4.20). How many grams of NaOH (40.00 g/mol) turn it into a buffer of pH 4.50?",
+   "why": {
+    "correct": "0.100 mol of acid. The ratio is $10^{0.30} = 2.0$, so $\\frac{2.0}{3.0}$ of the acid has to become benzoate: 0.0666 mol. $0.0666\\ \\text{mol} \\times 40.00\\ \\text{g/mol} = 2.66\\ \\text{g}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      40,
+      0.1,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "pow",
+         "args": [
+          10,
+          0.3
+         ]
+        },
+        {
+         "fn": "add",
+         "args": [
+          1,
+          {
+           "fn": "pow",
+           "args": [
+            10,
+            0.3
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        40,
+        0.1
+       ]
+      },
+      "why": "That neutralizes all of the acid, and no buffer is left."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        40,
+        0.05
+       ]
+      },
+      "why": "That gives equal halves and pH 4.20."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-henderson-hasselbalch-15",
+   "unit": "buffers-solubility",
+   "topic": "henderson-hasselbalch",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "You mix 100.0 mL of 0.300 M NaNO<sub>2</sub> with 50.0 mL of 0.200 M HNO<sub>2</sub> (p<i>K</i><sub>a</sub> = 3.34). What is the pH?",
+   "why": {
+    "correct": "Moles: 30.0 mmol of NO<sub>2</sub><sup>−</sup> and 10.0 mmol of HNO<sub>2</sub>. $pH = 3.34 + \\log\\frac{30.0}{10.0} = 3.82$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "hh",
+     "args": [
+      3.34,
+      30,
+      10
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "hh",
+       "args": [
+        3.34,
+        0.3,
+        0.2
+       ]
+      },
+      "why": "Those are the molarities before mixing. The volumes differ, so change to moles first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-henderson-hasselbalch-16",
+   "unit": "buffers-solubility",
+   "topic": "henderson-hasselbalch",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "You double both the acid and the base in 1 L of a buffer. What changes? Select all that apply.",
+   "options": [
+    "The ratio of base to acid doubles",
+    "It can take more added acid before it gives way",
+    "Its p<i>K</i><sub>a</sub> doubles",
+    "Its pH rises by 0.30"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "The ratio sets the pH. The amounts set how much the buffer can take.",
+    "options": [
+     "Not right: both numbers doubled, so the ratio stays put.",
+     "Right: there are twice as many moles of the base half.",
+     "Not right: the p<i>K</i><sub>a</sub> belongs to the acid and is fixed.",
+     "Not right: the ratio is the same, so the pH is the same."
+    ]
+   }
+  },
+  {
+   "id": "gch-henderson-hasselbalch-17",
+   "unit": "buffers-solubility",
+   "topic": "henderson-hasselbalch",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "You add a little NaOH to a buffer of HA and A<sup>−</sup>. Complete the statement.",
+   "why": {
+    "correct": "Added base always moves particles from the HA side to the A<sup>−</sup> side."
+   },
+   "specific": {
+    "frame": "The moles of HA ___. The ratio [A<sup>−</sup>]/[HA] ___. The pH rises ___.",
+    "slots": {
+     "a": {
+      "label": "HA",
+      "options": [
+       "fall",
+       "rise"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "OH<sup>−</sup> takes protons from HA and turns it into A<sup>−</sup>."
+      }
+     },
+     "b": {
+      "label": "Ratio",
+      "options": [
+       "rises",
+       "falls",
+       "stays the same"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The top gains and the bottom loses, so the ratio goes up.",
+       "2": "It would stay the same only if nothing reacted."
+      }
+     },
+     "c": {
+      "label": "pH",
+      "options": [
+       "slightly",
+       "to that of the NaOH"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The OH<sup>−</sup> is used up by HA. Only the ratio changes."
+      }
+     }
+    },
+    "model": "The moles of HA fall. The ratio [A<sup>−</sup>]/[HA] rises. The pH rises slightly."
+   }
+  }
+ ]
+}
