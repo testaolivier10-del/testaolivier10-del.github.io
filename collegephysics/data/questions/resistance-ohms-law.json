@@ -1,0 +1,712 @@
+{
+ "stimuli": {
+  "resistance-ohms-law-s1": {
+   "kind": "quantitative",
+   "title": "Two parts on the bench",
+   "text": "A student changes the voltage across two parts, one at a time, and reads the current. One is a resistor and the other is a small lamp with a metal filament.",
+   "invented": true,
+   "table": {
+    "caption": "Two parts on the bench (invented data for practice)",
+    "cols": [
+     "Voltage (V)",
+     "Current in part 1 (A)",
+     "Current in part 2 (A)"
+    ],
+    "rows": [
+     [
+      "2.0",
+      "0.10",
+      "0.16"
+     ],
+     [
+      "4.0",
+      "0.20",
+      "0.24"
+     ],
+     [
+      "6.0",
+      "0.30",
+      "0.30"
+     ]
+    ]
+   },
+   "figure": "resistance-ohms-law-graph"
+  },
+  "resistance-ohms-law-s2": {
+   "kind": "quantitative",
+   "title": "Wires of three metals",
+   "text": "Each wire is 2.0 m long and has a cross section of 0.50 mm² (0.50 × 10<sup>−6</sup> m²).",
+   "source": "Resistivities from OpenStax, College Physics 2e, Table 20.1",
+   "table": {
+    "caption": "Wires of three metals",
+    "cols": [
+     "Metal",
+     "Resistivity at 20 °C (Ω·m)"
+    ],
+    "rows": [
+     [
+      "Copper",
+      "1.72 × 10<sup>−8</sup>"
+     ],
+     [
+      "Aluminum",
+      "2.65 × 10<sup>−8</sup>"
+     ],
+     [
+      "Nichrome",
+      "100 × 10<sup>−8</sup>"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-resistance-ohms-law-1",
+   "unit": "electric-circuits",
+   "topic": "resistance-ohms-law",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does it mean that a lamp has a resistance of 24 Ω?",
+   "options": [
+    "It lets 24 A through for each volt",
+    "It stops 24 of each 100 electrons that enter it",
+    "It uses up 24 V whatever the current is",
+    "It takes 24 V to drive 1 A through it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "<i>R</i> = <i>V</i>/<i>I</i>: volts for each amp.",
+    "options": [
+     "That is upside down. More ohms mean less current.",
+     "No electrons are stopped for good. All of them get through.",
+     "The voltage across it grows with the current.",
+     "Right: an ohm is a volt for each amp."
+    ]
+   }
+  },
+  {
+   "id": "cph-resistance-ohms-law-2",
+   "unit": "electric-circuits",
+   "topic": "resistance-ohms-law",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the resistance of part 1?",
+   "stimulus": "resistance-ohms-law-s1",
+   "why": {
+    "correct": "$R = \\frac{V}{I} = \\frac{4.0\\ \\text{V}}{0.20\\ \\text{A}} = 20$ Ω. Every row gives the same value."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      4,
+      0.2
+     ]
+    },
+    "prob": false,
+    "unit": "Ω",
+    "units": [
+     "ohm",
+     "ohms"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 0.05,
+      "why": "That is current divided by voltage, the slope of this graph. Resistance is <i>V</i>/<i>I</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-resistance-ohms-law-3",
+   "unit": "electric-circuits",
+   "topic": "resistance-ohms-law",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which part is the lamp, and how can you tell?",
+   "stimulus": "resistance-ohms-law-s1",
+   "options": [
+    "Part 1, because its graph is a straight line",
+    "Part 2, because it carries more current at 6.0 V",
+    "Part 1, because it has the higher resistance at 2.0 V",
+    "Part 2, because its resistance changes with the voltage"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Work out <i>V</i>/<i>I</i> in each row: 20, 20, 20 for part 1, and 12.5, 16.7, 20 for part 2.",
+    "options": [
+     "A straight line through zero means a constant resistance, as in a resistor.",
+     "At 6.0 V the two currents are equal.",
+     "It does, but the sign of a hot filament is that the resistance changes.",
+     "Right: it goes from 12.5 Ω to 20 Ω as the filament heats up."
+    ]
+   }
+  },
+  {
+   "id": "cph-resistance-ohms-law-4",
+   "unit": "electric-circuits",
+   "topic": "resistance-ohms-law",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the resistance of part 2 at 2.0 V?",
+   "stimulus": "resistance-ohms-law-s1",
+   "why": {
+    "correct": "$R = \\frac{2.0\\ \\text{V}}{0.16\\ \\text{A}} = 12.5$ Ω."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      2,
+      0.16
+     ]
+    },
+    "prob": false,
+    "unit": "Ω",
+    "units": [
+     "ohm",
+     "ohms"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That is its resistance at 6.0 V, when it is hot. Use the row for 2.0 V."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-resistance-ohms-law-5",
+   "unit": "electric-circuits",
+   "topic": "resistance-ohms-law",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Predict the currents at 9.0 V.",
+   "stimulus": "resistance-ohms-law-s1",
+   "options": [
+    "Part 1: 0.45 A. Part 2: less than 0.45 A",
+    "Part 1: 0.45 A. Part 2: more than 0.45 A",
+    "Both 0.45 A, since they are equal at 6.0 V",
+    "Both 0.30 A, since the current has reached its limit"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "0.30 A × 9.0/6.0 = 0.45 A for part 1. The hot filament resists more and more.",
+    "options": [
+     "Right: part 1 stays in proportion, and part 2 bends over.",
+     "The curve of part 2 gets flatter, so it falls behind the straight line.",
+     "The curves cross at 6.0 V. After that they part again.",
+     "Neither graph has gone flat."
+    ]
+   }
+  },
+  {
+   "id": "cph-resistance-ohms-law-6",
+   "unit": "electric-circuits",
+   "topic": "resistance-ohms-law",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the resistance of the nichrome wire?",
+   "stimulus": "resistance-ohms-law-s2",
+   "why": {
+    "correct": "$R = \\frac{\\rho L}{A} = \\frac{(100 \\times 10^{-8}\\ \\Omega\\text{·m})(2.0\\ \\text{m})}{0.50 \\times 10^{-6}\\ \\text{m}^2} = 4.0$ Ω."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        1e-06,
+        2
+       ]
+      },
+      5e-07
+     ]
+    },
+    "prob": false,
+    "unit": "Ω",
+    "units": [
+     "ohm",
+     "ohms"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1.72e-08,
+          2
+         ]
+        },
+        5e-07
+       ]
+      },
+      "why": "That is the copper wire. Use the resistivity of nichrome."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-resistance-ohms-law-7",
+   "unit": "electric-circuits",
+   "topic": "resistance-ohms-law",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The nichrome wire is connected to 12 V. What is the current?",
+   "stimulus": "resistance-ohms-law-s2",
+   "why": {
+    "correct": "$I = \\frac{V}{R} = \\frac{12\\ \\text{V}}{4.0\\ \\Omega} = 3.0$ A. (Hot nichrome has almost the same resistance as cold, which is why heaters use it.)"
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      12,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "amps",
+    "units": [
+     "A",
+     "amp",
+     "ampere",
+     "amperes"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 48,
+      "why": "Divide the voltage by the resistance."
+     },
+     {
+      "value": 0.33,
+      "why": "That is upside down. Current is voltage divided by resistance."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-resistance-ohms-law-8",
+   "unit": "electric-circuits",
+   "topic": "resistance-ohms-law",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An aluminum wire has to be 2.0 m long and have the same resistance as the copper wire. What cross section does it need, in mm²?",
+   "stimulus": "resistance-ohms-law-s2",
+   "why": {
+    "correct": "With the same <i>R</i> and <i>L</i>, the area must grow with the resistivity: $A = (0.50\\ \\text{mm}^2)\\frac{2.65}{1.72} = 0.77$ mm². It is thicker, and still lighter, because aluminum is much less dense."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.5,
+      {
+       "fn": "div",
+       "args": [
+        2.65,
+        1.72
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mm²",
+    "units": [
+     "mm^2"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.5,
+        {
+         "fn": "div",
+         "args": [
+          1.72,
+          2.65
+         ]
+        }
+       ]
+      },
+      "why": "Aluminum has the higher resistivity, so its wire must be thicker, not thinner."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-resistance-ohms-law-9",
+   "unit": "electric-circuits",
+   "topic": "resistance-ohms-law",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The copper wire is stretched evenly to twice its length. Its volume stays the same. How does its resistance change?",
+   "stimulus": "resistance-ohms-law-s2",
+   "options": [
+    "It becomes 4 times as large",
+    "It becomes 2 times as large",
+    "It stays the same, since it is the same copper",
+    "It becomes 8 times as large"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "<i>R</i> = ρ<i>L</i>/<i>A</i>: 2 divided by ½ is 4.",
+    "options": [
+     "Right: twice the length and half the area.",
+     "That counts the length. The wire also gets thinner.",
+     "The resistivity is the same. The shape is not.",
+     "The area is halved, not divided by 4."
+    ]
+   }
+  },
+  {
+   "id": "cph-resistance-ohms-law-10",
+   "unit": "electric-circuits",
+   "topic": "resistance-ohms-law",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 3,
+   "q": "The fluid in a nerve fiber has a resistivity of 1.0 Ω·m. Treat a piece of the fiber as a cylinder 1.0 mm long with a radius of 5.0 μm. Write the setup for its resistance in megohms (1 MΩ is 10<sup>6</sup> Ω). Then give the number.",
+   "why": {
+    "correct": "$R = \\frac{\\rho L}{\\pi r^2} = \\frac{(1.0\\ \\Omega\\text{·m})(1.0 \\times 10^{-3}\\ \\text{m})}{\\pi(5.0 \\times 10^{-6}\\ \\text{m})^2} = 1.3 \\times 10^7$ Ω, or 13 MΩ. A copper wire of the same size would have about 0.2 Ω."
+   },
+   "setup": {
+    "answer": "1.0 * 1.0e-3 / (pi * (5.0e-6)^2) / 1e6",
+    "mistakes": [
+     {
+      "expr": "1.0 * 1.0e-3 / (pi * (1.0e-5)^2) / 1e6",
+      "why": "That uses the diameter. The area is π times the radius squared."
+     },
+     {
+      "expr": "1.0 * 1.0e-3 / (pi * 5.0e-6) / 1e6",
+      "why": "The area of a circle has the radius squared."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         1,
+         0.001
+        ]
+       },
+       {
+        "fn": "mul",
+        "args": [
+         3.141592653589793,
+         {
+          "fn": "pow",
+          "args": [
+           5e-06,
+           2
+          ]
+         },
+         1000000.0
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "MΩ",
+     "rel": 0.02
+    },
+    "units": [
+     "Mohm",
+     "megohm",
+     "megohms"
+    ]
+   }
+  },
+  {
+   "id": "cph-resistance-ohms-law-11",
+   "unit": "electric-circuits",
+   "topic": "resistance-ohms-law",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 3,
+   "q": "The copper winding of a motor has a resistance of 12.0 Ω at 20 °C. After an hour of running it is 14.8 Ω. How hot is the winding, in °C? (For copper α = 3.9 × 10<sup>−3</sup> for each °C.)",
+   "why": {
+    "correct": "$R = R_0(1 + \\alpha\\Delta T)$, so $\\Delta T = \\frac{1}{\\alpha}\\left(\\frac{14.8}{12.0} - 1\\right) = \\frac{0.233}{3.9 \\times 10^{-3}} = 60$ °C. The temperature is $20 + 60 = 80$ °C."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      20,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            14.8,
+            12
+           ]
+          },
+          1
+         ]
+        },
+        0.0039
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "unit": "°C",
+    "units": [
+     "C",
+     "deg C"
+    ],
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            14.8,
+            12
+           ]
+          },
+          1
+         ]
+        },
+        0.0039
+       ]
+      },
+      "why": "That is the rise in temperature. Add the 20 °C at the start."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-resistance-ohms-law-12",
+   "unit": "electric-circuits",
+   "topic": "resistance-ohms-law",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A 150 Ω resistor has 9.0 V across it. What is the current through it, in mA?",
+   "why": {
+    "correct": "$I = \\frac{V}{R} = \\frac{9.0\\ \\text{V}}{150\\ \\Omega} = 0.060$ A, or 60 mA."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      {
+       "fn": "div",
+       "args": [
+        9,
+        150
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mA",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 1350,
+      "why": "Divide the voltage by the resistance."
+     },
+     {
+      "value": 0.06,
+      "why": "That is in amps. Multiply by 1000 for milliamps."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-resistance-ohms-law-13",
+   "unit": "electric-circuits",
+   "topic": "resistance-ohms-law",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many meters of nichrome wire with a cross section of 0.20 mm² make a 30 Ω heater? (Nichrome: ρ = 1.0 × 10<sup>−6</sup> Ω·m, 1 mm² = 10<sup>−6</sup> m².)",
+   "why": {
+    "correct": "$L = \\frac{RA}{\\rho} = \\frac{(30\\ \\Omega)(0.20 \\times 10^{-6}\\ \\text{m}^2)}{1.0 \\times 10^{-6}\\ \\Omega\\text{·m}} = 6.0$ m. It is wound into a coil to fit."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        30,
+        2e-07
+       ]
+      },
+      1e-06
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 150,
+      "why": "Solve <i>R</i> = ρ<i>L</i>/<i>A</i> for <i>L</i>: multiply by the area, divide by the resistivity."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-resistance-ohms-law-14",
+   "unit": "electric-circuits",
+   "topic": "resistance-ohms-law",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two resistors are tested. On a graph with current on the vertical axis and voltage on the horizontal axis, line P is steeper than line Q. Which has the higher resistance?",
+   "options": [
+    "Q, because each volt drives less current through it",
+    "P, because a steeper line means more resistance",
+    "Neither, because both graphs are straight lines",
+    "P, because it carries more current at each voltage"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Check the axes before you read a slope.",
+    "options": [
+     "Right: the slope is 1/<i>R</i>, so the flatter line has more ohms.",
+     "That holds when voltage is on the vertical axis.",
+     "Straight means that each one is constant. The values differ.",
+     "More current at the same voltage means less resistance."
+    ]
+   }
+  },
+  {
+   "id": "cph-resistance-ohms-law-15",
+   "unit": "electric-circuits",
+   "topic": "resistance-ohms-law",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the resistance of a metal go up when it is heated?",
+   "options": [
+    "It loses free electrons to the air as it warms, so fewer are left to carry charge",
+    "Its atoms shake more, so electrons are knocked off course more often",
+    "It gets longer, and a longer wire has a much higher resistance",
+    "Its electrons slow down, because heat takes energy from them"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Resistance in a metal comes from collisions with a lattice that shakes.",
+    "options": [
+     "The number of free electrons hardly changes at ordinary temperatures.",
+     "Right: more collisions mean a slower drift for the same field.",
+     "It does get longer, but by far too little to explain the change.",
+     "Heating adds energy. Their random motion does not slow down."
+    ]
+   }
+  },
+  {
+   "id": "cph-resistance-ohms-law-16",
+   "unit": "electric-circuits",
+   "topic": "resistance-ohms-law",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which changes would lower the resistance of a copper wire? Select all that apply.",
+   "options": [
+    "Making it thicker",
+    "Cooling it",
+    "Raising the voltage across it",
+    "Making it longer"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Shape, material and temperature set the resistance. Voltage and current do not.",
+    "options": [
+     "Right: a larger area gives more room for the current.",
+     "Right: colder copper has a lower resistivity.",
+     "That raises the current. The resistance stays about the same.",
+     "More length means more collisions along the way."
+    ]
+   }
+  },
+  {
+   "id": "cph-resistance-ohms-law-17",
+   "unit": "electric-circuits",
+   "topic": "resistance-ohms-law",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A nerve fiber of twice the radius has a core that resists current along its length how many times as much?",
+   "options": [
+    "½",
+    "2",
+    "¼",
+    "4"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "<i>R</i> = ρ<i>L</i>/(π<i>r</i><sup>2</sup>). This is one reason why thick nerve fibers carry signals faster.",
+    "options": [
+     "The area goes with the square of the radius.",
+     "A thicker fiber resists less, not more.",
+     "Right: the area is 4 times as large.",
+     "A larger area makes the resistance smaller."
+    ]
+   }
+  }
+ ]
+}

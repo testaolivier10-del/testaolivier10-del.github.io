@@ -1,0 +1,71 @@
+{
+ "topic": "resistance-ohms-law",
+ "hook": "The same 12 V battery can push 200 A through a starter motor and one hundredth of an amp through a dashboard light. The battery is the same. What differs is how hard each part makes it for charge to get through.",
+ "prereq": [
+  {
+   "q": "What makes the charge in a wire move along?",
+   "options": [
+    "A potential difference between the ends",
+    "The weight of the electrons",
+    "Extra electrons made by the battery"
+   ],
+   "correct": 0,
+   "why": "A voltage sets up a field in the wire, and the field pushes.",
+   "review": "current-drift"
+  },
+  {
+   "q": "A blood vessel gets twice as long. What happens to its resistance to flow?",
+   "options": [
+    "It doubles",
+    "It is halved",
+    "It stays the same"
+   ],
+   "correct": 0,
+   "why": "Length has the same effect on a wire. The radius acts differently: 1/<i>r</i><sup>4</sup> for blood flow, 1/<i>r</i><sup>2</sup> for charge.",
+   "review": "viscosity-poiseuille"
+  }
+ ],
+ "figure": {
+  "figure": "resistance-ohms-law-shape",
+  "caption": "Longer means more collisions. Thicker means more room."
+ },
+ "chain": [
+  {
+   "cause": "A voltage is put across a wire",
+   "effect": "electrons drift, and they bump into shaking atoms"
+  },
+  {
+   "cause": "The wire is longer or thinner",
+   "effect": "it is harder to get the same current through, so <i>R</i> is larger"
+  },
+  {
+   "cause": "The voltage doubles at a steady temperature",
+   "effect": "the current in a metal doubles as well"
+  },
+  {
+   "cause": "The metal heats up",
+   "effect": "collisions are more frequent, and its resistance rises"
+  }
+ ],
+ "ideas": [
+  "$R = \\frac{V}{I}$, in ohms: 1 Ω = 1 V/A. So $V = IR$.",
+  "<b>Ohm’s law</b> says that <i>R</i> stays the same when <i>V</i> changes. It holds for many materials, not for all.",
+  "$R = \\frac{\\rho L}{A}$: resistivity ρ is the material, <i>L</i> and <i>A</i> are the shape.",
+  "Metals resist more when hot: $\\rho = \\rho_0(1 + \\alpha\\Delta T)$."
+ ],
+ "misconception": {
+  "wrong": "A resistor with a higher voltage across it has a higher resistance.",
+  "right": "The higher voltage drives a higher current, and the ratio <i>V</i>/<i>I</i> stays the same as long as the resistor does not heat up much."
+ },
+ "check": [
+  "cph-resistance-ohms-law-1",
+  "cph-resistance-ohms-law-2",
+  "cph-resistance-ohms-law-3",
+  "cph-resistance-ohms-law-5",
+  "cph-resistance-ohms-law-6",
+  "cph-resistance-ohms-law-9",
+  "cph-resistance-ohms-law-12",
+  "cph-resistance-ohms-law-13"
+ ],
+ "summary": "Resistance is the voltage for each amp. For a metal at a steady temperature it is constant, and that is Ohm’s law. A long, thin wire resists more than a short, thick one, and each material has its own resistivity. Metals resist more as they warm up."
+}
