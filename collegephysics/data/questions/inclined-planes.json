@@ -1,0 +1,1078 @@
+{
+ "stimuli": {
+  "inclined-planes-s1": {
+   "kind": "quantitative",
+   "title": "Wheelchair ramps",
+   "text": "A person and a wheelchair have a combined mass of 95.0 kg. The ramps differ in slope, given as the rise over the horizontal run. In the United States, new public ramps may be no steeper than 1 in 12 (2010 ADA Standards). Treat the chair as an object that slides without friction.",
+   "invented": true,
+   "table": {
+    "caption": "Three ramps (invented data for practice)",
+    "cols": [
+     "Ramp",
+     "Rise : run",
+     "Angle"
+    ],
+    "rows": [
+     [
+      "Gentle",
+      "1 : 20",
+      "2.86°"
+     ],
+     [
+      "Steepest allowed",
+      "1 : 12",
+      "?"
+     ],
+     [
+      "Portable van ramp",
+      "1 : 8",
+      "7.13°"
+     ]
+    ]
+   }
+  },
+  "inclined-planes-s2": {
+   "kind": "visual",
+   "title": "A slab of snow breaks loose",
+   "text": "A slab of snow with a mass of 1200 kg slides from rest down a 38° slope. The coefficient of kinetic friction with the layer below is 0.45. The arrows are drawn to scale. Take down the slope as positive.",
+   "invented": true,
+   "figure": "inclined-planes-snow-slab"
+  },
+  "inclined-planes-s3": {
+   "kind": "quantitative",
+   "title": "Three powders in a drug factory",
+   "text": "A technician pours each powder into a pile. The pile gets steeper until grains start to slide. The steepest angle that stays is the angle of repose.",
+   "invented": true,
+   "table": {
+    "caption": "Angles of repose (invented data for practice)",
+    "cols": [
+     "Powder",
+     "Angle of repose"
+    ],
+    "rows": [
+     [
+      "P",
+      "28°"
+     ],
+     [
+      "Q",
+      "36°"
+     ],
+     [
+      "R",
+      "45°"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-inclined-planes-1",
+   "unit": "using-newtons-laws",
+   "topic": "inclined-planes",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "An object of mass m rests on a slope at angle θ to the horizontal. How large is the part of its weight that points down along the slope?",
+   "options": [
+    "mg",
+    "mg tan θ",
+    "mg cos θ",
+    "mg sin θ"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Test the ends. At θ = 0 nothing pulls along the surface, and sin 0° = 0.",
+    "options": [
+     "That is the whole weight, which points straight down.",
+     "This passes mg as the slope gets steeper than 45°. A part cannot be larger than the whole weight.",
+     "That is the part perpendicular to the slope. It is largest on level ground.",
+     "Right: it is zero on level ground and mg on a vertical wall, as the sine is."
+    ]
+   }
+  },
+  {
+   "id": "cph-inclined-planes-2",
+   "unit": "using-newtons-laws",
+   "topic": "inclined-planes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the angle of the 1 in 12 ramp, in degrees?",
+   "stimulus": "inclined-planes-s1",
+   "why": {
+    "correct": "The rise is opposite the angle and the run is next to it: $\\theta = \\tan^{-1}\\left(\\frac{1}{12}\\right) = 4.76°$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "atan",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1,
+        12
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "°",
+    "tol": 0.05,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "atan",
+       "args": [
+        12
+       ]
+      },
+      "why": "You used run over rise. That is the angle from the vertical."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        12
+       ]
+      },
+      "why": "That is the tangent. Take the inverse tangent to get the angle."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-inclined-planes-3",
+   "unit": "using-newtons-laws",
+   "topic": "inclined-planes",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What force along the 1 in 12 ramp pushes the wheelchair up at constant speed, in N? Use g = 9.80 m/s² and 4.76°. Write the setup, then the number.",
+   "stimulus": "inclined-planes-s1",
+   "why": {
+    "correct": "Constant speed means the forces along the ramp balance. The push equals the part of the weight along the ramp: $mg\\sin\\theta = (95.0\\text{ kg})(9.80\\text{ m/s}^2)\\sin 4.76° = 77.3\\text{ N}$."
+   },
+   "setup": {
+    "answer": "95.0*9.80*sin(4.76)",
+    "mistakes": [
+     {
+      "expr": "95.0*9.80*cos(4.76)",
+      "why": "That is the part perpendicular to the ramp. The ramp itself balances it."
+     },
+     {
+      "expr": "95.0*sin(4.76)",
+      "why": "Multiply the mass by g to get the weight in newtons."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       95,
+       9.8,
+       {
+        "fn": "sin",
+        "args": [
+         4.76
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "N",
+     "rel": 0.02,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-inclined-planes-4",
+   "unit": "using-newtons-laws",
+   "topic": "inclined-planes",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many times larger is the push on the van ramp than on the gentle ramp, both at constant speed?",
+   "stimulus": "inclined-planes-s1",
+   "why": {
+    "correct": "The weight is the same, so compare the sines: $\\frac{\\sin 7.13°}{\\sin 2.86°} = \\frac{0.124}{0.0499} = 2.49$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sin",
+       "args": [
+        7.125
+       ]
+      },
+      {
+       "fn": "sin",
+       "args": [
+        2.862
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "The weight is the same on both, but the part of it along the ramp is not."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sin",
+         "args": [
+          2.862
+         ]
+        },
+        {
+         "fn": "sin",
+         "args": [
+          7.125
+         ]
+        }
+       ]
+      },
+      "why": "That is upside down. The steeper ramp needs the larger push."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-inclined-planes-5",
+   "unit": "using-newtons-laws",
+   "topic": "inclined-planes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The brake slips on the van ramp and the wheelchair rolls freely down from rest. What is its acceleration, in m/s²?",
+   "stimulus": "inclined-planes-s1",
+   "why": {
+    "correct": "Along the ramp the net force is $mg\\sin\\theta$, so $a = g\\sin\\theta = (9.80\\text{ m/s}^2)\\sin 7.13° = 1.22\\text{ m/s}^2$. The mass cancels."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      9.8,
+      {
+       "fn": "sin",
+       "args": [
+        7.13
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m/s²",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        9.8,
+        {
+         "fn": "cos",
+         "args": [
+          7.13
+         ]
+        }
+       ]
+      },
+      "why": "The cosine gives the part of g perpendicular to the ramp."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        9.8,
+        {
+         "fn": "div",
+         "args": [
+          7.13,
+          90
+         ]
+        }
+       ]
+      },
+      "why": "The part along the ramp does not grow in step with the angle. Use the sine."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-inclined-planes-6",
+   "unit": "using-newtons-laws",
+   "topic": "inclined-planes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the normal force on the slab, in N?",
+   "stimulus": "inclined-planes-s2",
+   "why": {
+    "correct": "Nothing moves perpendicular to the slope, so $F_N = mg\\cos\\theta = (1200\\text{ kg})(9.80\\text{ m/s}^2)\\cos 38° = 9270\\text{ N}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1200,
+      9.8,
+      {
+       "fn": "cos",
+       "args": [
+        38
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1200,
+        9.8
+       ]
+      },
+      "why": "That is the weight. On a slope the normal force balances only the perpendicular part of it."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1200,
+        9.8,
+        {
+         "fn": "sin",
+         "args": [
+          38
+         ]
+        }
+       ]
+      },
+      "why": "That is the part of the weight along the slope."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-inclined-planes-7",
+   "unit": "using-newtons-laws",
+   "topic": "inclined-planes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the acceleration of the slab, in m/s²?",
+   "stimulus": "inclined-planes-s2",
+   "why": {
+    "correct": "Along the slope: $mg\\sin\\theta - \\mu_k mg\\cos\\theta = ma$. The mass cancels: $a = (9.80\\text{ m/s}^2)(\\sin 38° - 0.45\\cos 38°) = (9.80\\text{ m/s}^2)(0.616 - 0.355) = 2.56\\text{ m/s}^2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      9.8,
+      {
+       "fn": "sub",
+       "args": [
+        {
+         "fn": "sin",
+         "args": [
+          38
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          0.45,
+          {
+           "fn": "cos",
+           "args": [
+            38
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m/s²",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        9.8,
+        {
+         "fn": "sin",
+         "args": [
+          38
+         ]
+        }
+       ]
+      },
+      "why": "That leaves out friction."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        9.8,
+        {
+         "fn": "sub",
+         "args": [
+          {
+           "fn": "sin",
+           "args": [
+            38
+           ]
+          },
+          0.45
+         ]
+        }
+       ]
+      },
+      "why": "The normal force on a slope is mg cos θ, not mg."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        9.8,
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "sin",
+           "args": [
+            38
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            0.45,
+            {
+             "fn": "cos",
+             "args": [
+              38
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "The slab slides down, so friction points up the slope and is subtracted."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-inclined-planes-8",
+   "unit": "using-newtons-laws",
+   "topic": "inclined-planes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How fast is the slab moving after it slides 60.0 m along the slope, in m/s?",
+   "stimulus": "inclined-planes-s2",
+   "why": {
+    "correct": "The acceleration is constant: $v = \\sqrt{2a\\,\\Delta x} = \\sqrt{2(2.56\\text{ m/s}^2)(60.0\\text{ m})} = 17.5\\text{ m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        60,
+        9.8,
+        {
+         "fn": "sub",
+         "args": [
+          {
+           "fn": "sin",
+           "args": [
+            38
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            0.45,
+            {
+             "fn": "cos",
+             "args": [
+              38
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          60,
+          9.8
+         ]
+        }
+       ]
+      },
+      "why": "That uses g. The slab accelerates at 2.56 m/s² along the slope."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-inclined-planes-9",
+   "unit": "using-newtons-laws",
+   "topic": "inclined-planes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A second slab is three times as massive, with the same angle and the same coefficients. How does its acceleration compare?",
+   "stimulus": "inclined-planes-s2",
+   "options": [
+    "It is one third as large",
+    "It is the same",
+    "It is three times larger",
+    "It is larger, because friction stays the same"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "When every force on an object is proportional to its mass, the mass cancels. The angle and the coefficient decide the motion.",
+    "options": [
+     "That would need the same net force on more mass. The net force triples too.",
+     "Right: the pull along the slope, the friction and the mass all triple, so the mass cancels.",
+     "The net force triples, and so does the mass it has to accelerate.",
+     "Friction depends on the normal force, which triples."
+    ]
+   }
+  },
+  {
+   "id": "cph-inclined-planes-10",
+   "unit": "using-newtons-laws",
+   "topic": "inclined-planes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the coefficient of static friction between the grains of powder P?",
+   "stimulus": "inclined-planes-s3",
+   "why": {
+    "correct": "At the steepest angle, static friction is at its limit: $mg\\sin\\theta = \\mu_s mg\\cos\\theta$. So $\\mu_s = \\tan 28° = 0.532$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "tan",
+     "args": [
+      28
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sin",
+       "args": [
+        28
+       ]
+      },
+      "why": "Divide the part along the slope by the part perpendicular to it. That gives the tangent."
+     },
+     {
+      "from": {
+       "fn": "cos",
+       "args": [
+        28
+       ]
+      },
+      "why": "The cosine gives the normal force as a share of the weight."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-inclined-planes-11",
+   "unit": "using-newtons-laws",
+   "topic": "inclined-planes",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "The three powders sit in thin layers on a chute. Each layer slides on grains of its own kind. The chute is tilted slowly from flat. At 32°, what has happened?",
+   "stimulus": "inclined-planes-s3",
+   "options": [
+    "The heaviest layer has slid first",
+    "P and Q have slid, but R has not",
+    "P has slid and the other two have not",
+    "R has slid and the other two have not"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A layer slides when the slope is steeper than its angle of repose.",
+    "options": [
+     "The mass cancels. The angle at which a layer slides depends on its coefficient.",
+     "Q holds until 36°.",
+     "Right: 32° is past the 28° of powder P, and below the limits of the others.",
+     "R has the largest coefficient, so it is the last to go."
+    ]
+   }
+  },
+  {
+   "id": "cph-inclined-planes-12",
+   "unit": "using-newtons-laws",
+   "topic": "inclined-planes",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Moisture raises the coefficient of static friction of powder P to 0.75. What is its new angle of repose, in degrees?",
+   "stimulus": "inclined-planes-s3",
+   "why": {
+    "correct": "$\\theta = \\tan^{-1}(\\mu_s) = \\tan^{-1}(0.75) = 36.9°$. Damp powder makes steeper piles and flows less easily."
+   },
+   "numeric": {
+    "from": {
+     "fn": "atan",
+     "args": [
+      0.75
+     ]
+    },
+    "prob": false,
+    "unit": "°",
+    "tol": 0.3,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "asin",
+       "args": [
+        0.75
+       ]
+      },
+      "why": "Use the inverse tangent. The coefficient is the ratio of the two parts of the weight."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        28,
+        {
+         "fn": "div",
+         "args": [
+          0.75,
+          0.532
+         ]
+        }
+       ]
+      },
+      "why": "The angle does not grow in proportion to the coefficient. Take the inverse tangent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-inclined-planes-13",
+   "unit": "using-newtons-laws",
+   "topic": "inclined-planes",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A pile of powder Q is made ten times as massive, from the same powder. In this model, what is its angle of repose?",
+   "stimulus": "inclined-planes-s3",
+   "options": [
+    "Still 36°",
+    "Less than 36°, because it is heavier",
+    "10 times 36°",
+    "More than 36°, because more grains hold each other"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "$\\tan\\theta = \\mu_s$ has no mass in it.",
+    "options": [
+     "Right: the weight along the slope and the largest friction both grow by the same factor.",
+     "More weight pulls down the slope, and it also presses the grains together.",
+     "Angles above 90° make no sense here, and the mass cancels.",
+     "The largest friction grows, but so does the pull along the slope."
+    ]
+   }
+  },
+  {
+   "id": "cph-inclined-planes-14",
+   "unit": "using-newtons-laws",
+   "topic": "inclined-planes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A 3.50 kg toolbox is kicked up a roof that slopes at 22°. It starts at 4.00 m/s, and the coefficient of kinetic friction is 0.30. How far up the roof does it slide, in m?",
+   "why": {
+    "correct": "It slides up, so friction points down the roof, the same way as the pull of gravity along it. $a = -g(\\sin 22° + 0.30\\cos 22°) = -6.40\\text{ m/s}^2$. Then $\\Delta x = \\frac{(4.00\\text{ m/s})^2}{2(6.40\\text{ m/s}^2)} = 1.25\\text{ m}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      16,
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        9.8,
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "sin",
+           "args": [
+            22
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            0.3,
+            {
+             "fn": "cos",
+             "args": [
+              22
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        16,
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          9.8,
+          {
+           "fn": "sub",
+           "args": [
+            {
+             "fn": "sin",
+             "args": [
+              22
+             ]
+            },
+            {
+             "fn": "mul",
+             "args": [
+              0.3,
+              {
+               "fn": "cos",
+               "args": [
+                22
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is the sign for sliding down. On the way up, friction and gravity both slow the box."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        16,
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          9.8,
+          {
+           "fn": "sin",
+           "args": [
+            22
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That leaves out friction."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-inclined-planes-15",
+   "unit": "using-newtons-laws",
+   "topic": "inclined-planes",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The same toolbox comes to rest on the 22° roof. The coefficient of static friction is 0.38. What does it do next?",
+   "options": [
+    "It stays, because static friction is larger than kinetic",
+    "It slides back down, because friction vanishes at rest",
+    "It slides back down, because tan 22° is more than 0.38",
+    "It stays, because it has already lost its speed"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Compare $\\tan\\theta$ with $\\mu_s$. If the tangent is larger, the object slides.",
+    "options": [
+     "Static friction is larger, but 0.38 is still too small for this angle.",
+     "Friction does not vanish. It reaches its limit and is too small.",
+     "Right: tan 22° = 0.404, so the pull along the roof beats the largest static friction.",
+     "Speed does not matter here. What matters is whether friction can balance the pull along the roof."
+    ]
+   }
+  },
+  {
+   "id": "cph-inclined-planes-16",
+   "unit": "using-newtons-laws",
+   "topic": "inclined-planes",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For leg training, a cable runs from a 40.0 kg sled, over a light pulley with no friction, to a hanging weight. The sled is on a 20° ramp with a coefficient of kinetic friction of 0.15. What hanging mass makes the sled slide up the ramp at constant speed, in kg?",
+   "why": {
+    "correct": "At constant speed all forces balance. The tension equals the hanging weight: $m g = Mg\\sin 20° + \\mu_k Mg\\cos 20°$. So $m = (40.0\\text{ kg})(0.342 + 0.141) = 19.3\\text{ kg}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      40,
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "sin",
+         "args": [
+          20
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          0.15,
+          {
+           "fn": "cos",
+           "args": [
+            20
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kg",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        40,
+        {
+         "fn": "sin",
+         "args": [
+          20
+         ]
+        }
+       ]
+      },
+      "why": "That leaves out friction, which also points down the ramp here."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        40,
+        {
+         "fn": "sub",
+         "args": [
+          {
+           "fn": "sin",
+           "args": [
+            20
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            0.15,
+            {
+             "fn": "cos",
+             "args": [
+              20
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "why": "That is for a sled sliding down at constant speed. Sliding up, friction points down the ramp."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-inclined-planes-17",
+   "unit": "using-newtons-laws",
+   "topic": "inclined-planes",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A box slides down a rough slope. Which arrows belong on its free-body diagram? Select all that apply.",
+   "options": [
+    "Friction, up along the slope",
+    "A normal force that points straight up",
+    "The weight, straight down",
+    "A force down along the slope, added to the weight"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Draw the forces first and split them after. A component is not an extra force.",
+    "options": [
+     "Right: it opposes the sliding.",
+     "Not right: it is perpendicular to the slope.",
+     "Right: the Earth pulls on it.",
+     "Not right: that is part of the weight, so it is already there. Drawing both counts it twice."
+    ]
+   }
+  },
+  {
+   "id": "cph-inclined-planes-18",
+   "unit": "using-newtons-laws",
+   "topic": "inclined-planes",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why do we usually tilt the axes for a box on a slope?",
+   "options": [
+    "The weight then points along one axis",
+    "Friction disappears from the equations",
+    "Newton's second law fails with level axes",
+    "The acceleration then lies along one axis"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Choose axes along the motion. Two forces, normal and friction, already line up with them, and just the weight has to be split.",
+    "options": [
+     "The weight is the force that has to be split when the axes are tilted.",
+     "Friction lies along the slope and stays in that equation.",
+     "It works with any axes. Tilted ones save algebra.",
+     "Right: the forces perpendicular to the slope balance, and one equation gives the acceleration."
+    ]
+   }
+  },
+  {
+   "id": "cph-inclined-planes-19",
+   "unit": "using-newtons-laws",
+   "topic": "inclined-planes",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A ramp is made steeper, from 10° to 20°, and a box still does not slide. What happens to the normal force and to the friction on it?",
+   "options": [
+    "The normal force falls and the friction rises",
+    "Both the normal force and the friction rise",
+    "Both the normal force and the friction fall",
+    "The normal force stays the same and the friction rises"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Here static friction equals $mg\\sin\\theta$. Its limit, $\\mu_s mg\\cos\\theta$, falls as the slope steepens. The box slides when the two meet.",
+    "options": [
+     "Right: mg cos θ gets smaller, and friction must balance mg sin θ, which gets larger.",
+     "The slope holds up less of the weight as it gets steeper.",
+     "Friction holds the box against a larger pull, so it is larger.",
+     "The normal force is mg cos θ, which changes with the angle."
+    ]
+   }
+  }
+ ]
+}

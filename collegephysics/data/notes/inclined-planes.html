@@ -1,0 +1,61 @@
+<p>A public wheelchair ramp in the United States can rise at most 1 m for every 12 m of run. That is an angle of 4.76°. Rolling a 95 kg chair and rider up it at a steady speed takes a push of 77 N, about the weight of an 8 kg bag. On a steeper ramp of 1 in 8, it takes 115 N. This page shows where those numbers come from.</p>
+
+<h2>Split the weight, not the slope</h2>
+<p>An <b>inclined plane</b> is a flat surface tilted at an angle θ to the horizontal. A box on it feels its weight straight down, a normal force perpendicular to the surface, and perhaps friction along the surface.</p>
+<p>The box can only move along the slope. So we use <b>tilted axes</b>: x along the slope and y perpendicular to it. The normal force and friction already lie on these axes. Only the weight has to be split:</p>
+<ul>
+<li>along the slope: $mg\sin\theta$, always pointing downhill;</li>
+<li>into the slope: $mg\cos\theta$.</li>
+</ul>
+<figure id="fig-split" data-fig="inclined-planes-weight-split"><figcaption>The angle of the slope shows up again between the weight and the line into the slope. That is why the part along the slope gets the sine.</figcaption></figure>
+<p>If you forget which one gets the sine, test a flat floor. At θ = 0 nothing pulls the box sideways, and sin 0° = 0. So the part along the slope has the sine.</p>
+
+<h2>The normal force is smaller than the weight</h2>
+<p>The box does not leave the slope or sink into it, so the forces along y balance. With no other force in that direction:</p>
+<p>$$F_N = mg\cos\theta$$</p>
+<p>At 5° this is 99.6% of the weight. At 60° it is only half.</p>
+
+<h2>Sliding without friction</h2>
+<p>Along x, the only force is $mg\sin\theta$. Newton's second law gives $mg\sin\theta = ma$, so</p>
+<p>$$a = g\sin\theta$$</p>
+<p>The mass cancels. A gentle slope is a way to get a small, steady acceleration out of gravity.</p>
+
+<h2>Sliding with friction</h2>
+<p>Friction points against the sliding. Going down, it points up the slope. Going up, it points down the slope and works together with gravity.</p>
+<table class="compare">
+<thead><tr><th>The object</th><th>Friction points</th><th>Acceleration down the slope</th></tr></thead>
+<tbody>
+<tr><th>Slides down</th><td>Up the slope</td><td>g(sin θ − μ<sub>k</sub> cos θ)</td></tr>
+<tr><th>Slides up</th><td>Down the slope</td><td>g(sin θ + μ<sub>k</sub> cos θ)</td></tr>
+<tr><th>Stays at rest</th><td>Up the slope, equal to mg sin θ</td><td>0</td></tr>
+</tbody>
+</table>
+<div class="worked">
+<p><b>Worked problem: a tray on a tilted cart.</b> A 1.60 kg tray sits on a cart whose top is tilted 24°. The coefficients are $\mu_s = 0.35$ and $\mu_k = 0.28$. Does the tray slide? If so, how fast is it moving after 0.50 m?</p>
+<p><b>1. Parts of the weight.</b> $mg = 15.68\text{ N}$. Along the slope: $15.68\sin 24° = 6.38\text{ N}$. Into the slope: $15.68\cos 24° = 14.32\text{ N}$, so $F_N = 14.32\text{ N}$.</p>
+<p><b>2. Does it slide?</b> The limit of static friction is $(0.35)(14.32\text{ N}) = 5.01\text{ N}$. The pull is 6.38 N, so it slides.</p>
+<p><b>3. Acceleration, downhill positive.</b> $f_k = (0.28)(14.32\text{ N}) = 4.01\text{ N}$. $a = \frac{6.38\text{ N} - 4.01\text{ N}}{1.60\text{ kg}} = 1.48\text{ m/s}^2$.</p>
+<p><b>4. Speed.</b> $v = \sqrt{2(1.48\text{ m/s}^2)(0.50\text{ m})} = 1.22\text{ m/s}$.</p>
+</div>
+
+<h2>The angle where it lets go</h2>
+<p>Tilt a surface slowly. Static friction grows to match $mg\sin\theta$ while its limit, $\mu_s mg\cos\theta$, shrinks. When the two meet, the object is about to slide:</p>
+<p>$$mg\sin\theta = \mu_s mg\cos\theta \quad \Rightarrow \quad \tan\theta = \mu_s$$</p>
+<p>This is the <b>angle of repose</b>. It does not depend on the mass. Drug makers measure it to see how well a powder will flow, and geologists use it for piles of sand and loose rock. It is also an easy way to measure a coefficient: tilt a board until the object slips, and take the tangent of the angle.</p>
+<div class="worked">
+<p><b>Worked problem: pushed up a slope.</b> A mover pushes a 52.0 kg cabinet up a 12° ramp with a force along the ramp. The coefficient of kinetic friction is 0.25. What push gives an acceleration of 0.40 m/s² up the ramp?</p>
+<p><b>1. Choose axes.</b> Up the ramp is positive.</p>
+<p><b>2. Perpendicular.</b> $F_N = mg\cos 12° = (509.6\text{ N})(0.978) = 498.5\text{ N}$.</p>
+<p><b>3. Friction.</b> The cabinet moves up, so friction points down the ramp: $f_k = (0.25)(498.5\text{ N}) = 124.6\text{ N}$.</p>
+<p><b>4. Second law along the ramp.</b> $F - mg\sin 12° - f_k = ma$. So $F = 106.0\text{ N} + 124.6\text{ N} + (52.0\text{ kg})(0.40\text{ m/s}^2) = 251\text{ N}$.</p>
+<p><b>5. Check.</b> Lifting the cabinet straight up would take more than 510 N. The ramp halves the force, at the price of a longer path.</p>
+</div>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Drawing mg sin θ as an extra force.</b> It is part of the weight. Draw the weight or its two parts, not both.</li>
+<li><b>Swapping sine and cosine.</b> Test θ = 0.</li>
+<li><b>Using F<sub>N</sub> = mg in the friction.</b> On a slope it is mg cos θ.</li>
+<li><b>Keeping friction uphill when the object slides uphill.</b> It flips with the direction of sliding.</li>
+<li><b>Leaving a calculator in radians.</b> sin 30 should read 0.5.</li>
+</ul>
