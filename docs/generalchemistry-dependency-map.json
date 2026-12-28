@@ -4230,6 +4230,70 @@
    ]
   },
   {
+   "id": "covalent-bond",
+   "term": "covalent bond",
+   "aliases": [
+    "covalent bonds",
+    "covalent bonding"
+   ],
+   "taughtIn": "covalent-electronegativity",
+   "dependsOn": [
+    "valence-electron",
+    "coulombs-law"
+   ]
+  },
+  {
+   "id": "bond-length",
+   "term": "bond length",
+   "aliases": [
+    "bond lengths"
+   ],
+   "taughtIn": "covalent-electronegativity",
+   "dependsOn": [
+    "covalent-bond"
+   ]
+  },
+  {
+   "id": "electronegativity",
+   "term": "electronegativity",
+   "aliases": [
+    "electronegativities",
+    "electronegative"
+   ],
+   "taughtIn": "covalent-electronegativity",
+   "dependsOn": [
+    "covalent-bond",
+    "effective-nuclear-charge"
+   ]
+  },
+  {
+   "id": "polar-covalent-bond",
+   "term": "polar covalent bond",
+   "aliases": [
+    "polar covalent bonds",
+    "polar bond",
+    "polar bonds",
+    "nonpolar covalent bond",
+    "nonpolar bond",
+    "nonpolar bonds"
+   ],
+   "taughtIn": "covalent-electronegativity",
+   "dependsOn": [
+    "electronegativity"
+   ]
+  },
+  {
+   "id": "partial-charge",
+   "term": "partial charge",
+   "aliases": [
+    "partial charges"
+   ],
+   "taughtIn": "covalent-electronegativity",
+   "dependsOn": [
+    "polar-covalent-bond"
+   ]
+  },
+  {
    "id": "enthalpy-of-solution",
    "term": "enthalpy of solution",
    "aliases": [
@@ -4443,6 +4507,116 @@
    "taughtIn": "balancing-redox",
    "dependsOn": [
     "redox-reaction"
+   ]
+  },
+  {
+   "id": "galvanic-cell",
+   "term": "galvanic cell",
+   "aliases": [
+    "voltaic cell",
+    "galvanic cells"
+   ],
+   "taughtIn": "galvanic-cells",
+   "dependsOn": [
+    "redox-reaction",
+    "half-reaction"
+   ]
+  },
+  {
+   "id": "electrode",
+   "term": "electrode",
+   "aliases": [],
+   "taughtIn": "galvanic-cells",
+   "dependsOn": [
+    "galvanic-cell"
+   ]
+  },
+  {
+   "id": "anode",
+   "term": "anode",
+   "aliases": [],
+   "taughtIn": "galvanic-cells",
+   "dependsOn": [
+    "electrode",
+    "oxidation"
+   ]
+  },
+  {
+   "id": "cathode-cell",
+   "term": "cathode (of a cell)",
+   "aliases": [],
+   "taughtIn": "galvanic-cells",
+   "dependsOn": [
+    "electrode",
+    "reduction"
+   ]
+  },
+  {
+   "id": "salt-bridge",
+   "term": "salt bridge",
+   "aliases": [],
+   "taughtIn": "galvanic-cells",
+   "dependsOn": [
+    "galvanic-cell",
+    "spectator-ion"
+   ]
+  },
+  {
+   "id": "cell-notation",
+   "term": "cell notation",
+   "aliases": [
+    "cell diagram"
+   ],
+   "taughtIn": "galvanic-cells",
+   "dependsOn": [
+    "anode",
+    "cathode-cell"
+   ]
+  },
+  {
+   "id": "cell-potential",
+   "term": "cell potential",
+   "aliases": [
+    "cell potentials",
+    "electromotive force"
+   ],
+   "taughtIn": "standard-potentials",
+   "dependsOn": [
+    "galvanic-cell"
+   ]
+  },
+  {
+   "id": "standard-reduction-potential",
+   "term": "standard reduction potential",
+   "aliases": [
+    "standard reduction potentials"
+   ],
+   "taughtIn": "standard-potentials",
+   "dependsOn": [
+    "cell-potential",
+    "half-reaction",
+    "standard-state"
+   ]
+  },
+  {
+   "id": "standard-hydrogen-electrode",
+   "term": "standard hydrogen electrode",
+   "aliases": [],
+   "taughtIn": "standard-potentials",
+   "dependsOn": [
+    "standard-reduction-potential",
+    "electrode"
+   ]
+  },
+  {
+   "id": "standard-cell-potential",
+   "term": "standard cell potential",
+   "aliases": [
+    "standard cell potentials"
+   ],
+   "taughtIn": "standard-potentials",
+   "dependsOn": [
+    "standard-reduction-potential"
    ]
   }
  ],

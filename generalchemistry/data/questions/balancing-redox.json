@@ -1,0 +1,706 @@
+{
+ "stimuli": {
+  "balancing-redox-s1": {
+   "kind": "quantitative",
+   "title": "Getting manganese out of well water",
+   "text": "Well water often carries dissolved Mn<sup>2+</sup>, which leaves brown stains. Water plants add permanganate, which turns it into solid MnO<sub>2</sub> that a filter can catch: Mn<sup>2+</sup>(aq) + MnO<sub>4</sub><sup>−</sup>(aq) → MnO<sub>2</sub>(s) (not balanced). Treat the water as acidic.",
+   "invented": true,
+   "table": {
+    "caption": "One batch of water (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Mn<sup>2+</sup> in the water",
+      "0.60 mg/L"
+     ],
+     [
+      "Volume to treat",
+      "1000. L"
+     ],
+     [
+      "Molar mass of Mn",
+      "54.938 g/mol"
+     ],
+     [
+      "Molar mass of KMnO<sub>4</sub>",
+      "158.03 g/mol"
+     ]
+    ]
+   }
+  },
+  "balancing-redox-s2": {
+   "kind": "quantitative",
+   "title": "Turning nitrate into ammonia",
+   "text": "Water labs can measure nitrate by heating the sample with aluminum in strong base. Nitrate ends up as ammonia gas: Al(s) + NO<sub>3</sub><sup>−</sup>(aq) → [Al(OH)<sub>4</sub>]<sup>−</sup>(aq) + NH<sub>3</sub>(g) (not balanced). The ammonia is caught and titrated with HCl, one mole for one mole.",
+   "invented": true,
+   "table": {
+    "caption": "One nitrate test (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Water sample",
+      "100.0 mL"
+     ],
+     [
+      "HCl used",
+      "12.40 mL of 0.0200 M"
+     ],
+     [
+      "Molar mass of NO<sub>3</sub><sup>−</sup>",
+      "62.00 g/mol"
+     ]
+    ]
+   }
+  },
+  "balancing-redox-s3": {
+   "kind": "quantitative",
+   "title": "Finding manganese in steel",
+   "text": "Steel is dissolved in acid, and all its manganese becomes Mn<sup>2+</sup>. Solid sodium bismuthate then turns it into purple permanganate, which is easy to measure: Mn<sup>2+</sup>(aq) + NaBiO<sub>3</sub>(s) → MnO<sub>4</sub><sup>−</sup>(aq) + Bi<sup>3+</sup>(aq) + Na<sup>+</sup>(aq) (not balanced).",
+   "invented": true,
+   "table": {
+    "caption": "One steel sample (invented data for practice)",
+    "cols": [
+     "Quantity",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Steel",
+      "2.50 g"
+     ],
+     [
+      "MnO<sub>4</sub><sup>−</sup> formed",
+      "3.10 × 10<sup>−4</sup> mol"
+     ],
+     [
+      "Molar mass of NaBiO<sub>3</sub>",
+      "279.97 g/mol"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-balancing-redox-1",
+   "unit": "electrochemistry",
+   "topic": "balancing-redox",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which half-reaction shows the oxidation?",
+   "stimulus": "balancing-redox-s1",
+   "options": [
+    "Mn<sup>2+</sup> + 2H<sub>2</sub>O + 2e<sup>−</sup> → MnO<sub>2</sub> + 4H<sup>+</sup>",
+    "MnO<sub>4</sub><sup>−</sup> + 4H<sup>+</sup> + 3e<sup>−</sup> → MnO<sub>2</sub> + 2H<sub>2</sub>O",
+    "Mn<sup>2+</sup> + 2H<sub>2</sub>O → MnO<sub>2</sub> + 4H<sup>+</sup> + 2e<sup>−</sup>",
+    "Mn<sup>2+</sup> + O<sub>2</sub> → MnO<sub>2</sub> + 2e<sup>−</sup>"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The number that goes up is oxidized. Balance O with water, H with H<sup>+</sup> and charge with electrons.",
+    "options": [
+     "The left side would have a charge of 0 and the right side 4+. Electrons belong on the product side of an oxidation.",
+     "This one is balanced, but it is the reduction: Mn goes from +7 to +4.",
+     "Right: Mn goes from +2 to +4, and both sides have a charge of 2+.",
+     "No O<sub>2</sub> is in the mixture. In water, oxygen atoms are balanced with H<sub>2</sub>O."
+    ]
+   }
+  },
+  {
+   "id": "gch-balancing-redox-2",
+   "unit": "electrochemistry",
+   "topic": "balancing-redox",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the balanced overall equation with the smallest whole numbers, what is the coefficient of MnO<sub>2</sub>?",
+   "stimulus": "balancing-redox-s1",
+   "why": {
+    "correct": "The oxidation releases 2 electrons and the reduction takes 3, so use 6: three oxidations and two reductions. 3Mn<sup>2+</sup> + 2MnO<sub>4</sub><sup>−</sup> + 2H<sub>2</sub>O → 5MnO<sub>2</sub> + 4H<sup>+</sup>. The MnO<sub>2</sub> comes from both halves: 3 + 2 = 5."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      3,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That counts only the MnO<sub>2</sub> from permanganate. The Mn<sup>2+</sup> becomes MnO<sub>2</sub> too."
+     },
+     {
+      "value": 3,
+      "why": "That counts only the MnO<sub>2</sub> from Mn<sup>2+</sup>. The permanganate becomes MnO<sub>2</sub> too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-balancing-redox-3",
+   "unit": "electrochemistry",
+   "topic": "balancing-redox",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What mass of KMnO<sub>4</sub>, in grams, does the batch need?",
+   "stimulus": "balancing-redox-s1",
+   "why": {
+    "correct": "The batch holds $1000.\\ \\text{L} \\times 0.60\\ \\text{mg/L} = 0.60\\ \\text{g}$ of Mn, which is $\\frac{0.60}{54.938} = 0.0109\\ \\text{mol}$. Then $0.0109 \\times \\frac{2}{3} = 0.00728\\ \\text{mol}$ of permanganate, and $0.00728 \\times 158.03 = 1.2\\ \\text{g}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.6,
+          2
+         ]
+        },
+        {
+         "fn": "mul",
+         "args": [
+          54.938,
+          3
+         ]
+        }
+       ]
+      },
+      158.032
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          0.6,
+          54.938
+         ]
+        },
+        158.032
+       ]
+      },
+      "why": "That uses a 1 to 1 ratio. The balanced equation has 2 MnO<sub>4</sub><sup>−</sup> for 3 Mn<sup>2+</sup>."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            0.6,
+            3
+           ]
+          },
+          {
+           "fn": "mul",
+           "args": [
+            54.938,
+            2
+           ]
+          }
+         ]
+        },
+        158.032
+       ]
+      },
+      "why": "The ratio is upside down. Three Mn<sup>2+</sup> need two MnO<sub>4</sub><sup>−</sup>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-balancing-redox-4",
+   "unit": "electrochemistry",
+   "topic": "balancing-redox",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What happens to the pH of the water as this reaction runs?",
+   "stimulus": "balancing-redox-s1",
+   "options": [
+    "It falls, because H<sup>+</sup> is a product",
+    "It rises, because the reduction uses up H<sup>+</sup>",
+    "It stays the same, because water balances the oxygen",
+    "It rises, because permanganate ions are negative"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Cancel what appears on both sides first. What is left tells you the direction of the pH.",
+    "options": [
+     "Right: the overall equation gives 4 H<sup>+</sup> for every 3 Mn<sup>2+</sup>.",
+     "The reduction uses 8 H<sup>+</sup> for each 12 that the oxidation makes. The net change is a release.",
+     "Water is used, but H<sup>+</sup> is left over after the two halves are added.",
+     "The charge of an ion does not set the pH. Look for H<sup>+</sup> in the net equation."
+    ]
+   }
+  },
+  {
+   "id": "gch-balancing-redox-5",
+   "unit": "electrochemistry",
+   "topic": "balancing-redox",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many electrons does one nitrate ion gain when it becomes NH<sub>3</sub>?",
+   "stimulus": "balancing-redox-s2",
+   "why": {
+    "correct": "N is +5 in NO<sub>3</sub><sup>−</sup> and −3 in NH<sub>3</sub>. $5 - (-3) = 8$ electrons."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      5,
+      -3
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "Watch the sign. Going from +5 down to −3 is a change of 8."
+     },
+     {
+      "value": 3,
+      "why": "That is how many electrons one Al atom loses."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-balancing-redox-6",
+   "unit": "electrochemistry",
+   "topic": "balancing-redox",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 3,
+   "q": "Which half-reaction is balanced for nitrate in basic solution?",
+   "stimulus": "balancing-redox-s2",
+   "options": [
+    "NO<sub>3</sub><sup>−</sup> + 9H<sup>+</sup> + 8e<sup>−</sup> → NH<sub>3</sub> + 3H<sub>2</sub>O",
+    "NO<sub>3</sub><sup>−</sup> + 3H<sub>2</sub>O + 8e<sup>−</sup> → NH<sub>3</sub> + 6OH<sup>−</sup>",
+    "NO<sub>3</sub><sup>−</sup> + 6H<sub>2</sub>O + 8e<sup>−</sup> → NH<sub>3</sub> + 9OH<sup>−</sup>",
+    "NO<sub>3</sub><sup>−</sup> + 6H<sub>2</sub>O → NH<sub>3</sub> + 9OH<sup>−</sup> + 8e<sup>−</sup>"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Balance as if in acid, then add as many OH<sup>−</sup> to both sides as there are H<sup>+</sup>: here 9.",
+    "options": [
+     "This is balanced, but for acidic solution. In strong base there is almost no H<sup>+</sup>.",
+     "The charge is 9− on the left and 6− on the right.",
+     "Right: 9 O and 12 H on each side, and a charge of 9− on each side.",
+     "The electrons are on the wrong side. Nitrogen gains them here."
+    ]
+   }
+  },
+  {
+   "id": "gch-balancing-redox-7",
+   "unit": "electrochemistry",
+   "topic": "balancing-redox",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Balance the overall equation with the smallest whole numbers. What is the coefficient of H<sub>2</sub>O?",
+   "stimulus": "balancing-redox-s2",
+   "why": {
+    "correct": "Aluminum: Al + 4OH<sup>−</sup> → [Al(OH)<sub>4</sub>]<sup>−</sup> + 3e<sup>−</sup>, taken 8 times. Nitrate, 8 electrons, taken 3 times. The sum is 8Al + 3NO<sub>3</sub><sup>−</sup> + 5OH<sup>−</sup> + 18H<sub>2</sub>O → 8[Al(OH)<sub>4</sub>]<sup>−</sup> + 3NH<sub>3</sub>. The charge is 8− on both sides."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3,
+      6
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "That is for one nitrate. The nitrate half is taken three times to match 24 electrons."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-balancing-redox-8",
+   "unit": "electrochemistry",
+   "topic": "balancing-redox",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the nitrate concentration of the sample, in mg/L?",
+   "stimulus": "balancing-redox-s2",
+   "why": {
+    "correct": "$0.01240\\ \\text{L} \\times 0.0200\\ \\text{M} = 2.48 \\times 10^{-4}\\ \\text{mol}$ of ammonia, so the same amount of nitrate. $2.48 \\times 10^{-4} \\times 62.00 = 0.0154\\ \\text{g} = 15.4\\ \\text{mg}$ in 0.1000 L, or 154 mg/L."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        12.4,
+        0.02,
+        62.004
+       ]
+      },
+      0.1
+     ]
+    },
+    "prob": false,
+    "unit": "mg/L",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        12.4,
+        0.02,
+        62.004
+       ]
+      },
+      "why": "That is the mass in the 100.0 mL sample. Divide by 0.1000 L."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-balancing-redox-9",
+   "unit": "electrochemistry",
+   "topic": "balancing-redox",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the oxidation number of bismuth in NaBiO<sub>3</sub>, and what happens to it?",
+   "stimulus": "balancing-redox-s3",
+   "options": [
+    "It is +5, and it goes down to +3",
+    "It is +3, and it does not change",
+    "It is +6, and it goes down to +3",
+    "It is +5, and it goes up to +7"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Na +1, three O −6, total 0.",
+    "options": [
+     "Right: Bi gains 2 electrons, so it is reduced.",
+     "Three O bring −6 and Na brings +1, so Bi must be +5.",
+     "That leaves out the +1 of sodium.",
+     "Manganese is the one that goes up to +7."
+    ]
+   }
+  },
+  {
+   "id": "gch-balancing-redox-10",
+   "unit": "electrochemistry",
+   "topic": "balancing-redox",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many moles of NaBiO<sub>3</sub> react with 1 mol of Mn<sup>2+</sup>?",
+   "stimulus": "balancing-redox-s3",
+   "why": {
+    "correct": "Mn goes from +2 to +7 and gives 5 electrons. Each Bi takes 2. So $\\frac{5}{2} = 2.5$ mol. The equation is 2Mn<sup>2+</sup> + 5NaBiO<sub>3</sub> + 14H<sup>+</sup> → 2MnO<sub>4</sub><sup>−</sup> + 5Bi<sup>3+</sup> + 5Na<sup>+</sup> + 7H<sub>2</sub>O."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      5,
+      2
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 0.4,
+      "why": "Upside down: that is the manganese for each mole of bismuthate."
+     },
+     {
+      "value": 1,
+      "why": "The electrons do not match in a 1 to 1 ratio: 5 are given and 2 are taken."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-balancing-redox-11",
+   "unit": "electrochemistry",
+   "topic": "balancing-redox",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the least mass of NaBiO<sub>3</sub>, in grams, that could make this much permanganate?",
+   "stimulus": "balancing-redox-s3",
+   "why": {
+    "correct": "$3.10 \\times 10^{-4}\\ \\text{mol} \\times \\frac{5}{2} \\times 279.97\\ \\text{g/mol} = 0.217\\ \\text{g}$. In practice an excess is used."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.00031,
+      2.5,
+      279.967
+     ]
+    },
+    "prob": false,
+    "unit": "g",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.00031,
+        279.967
+       ]
+      },
+      "why": "That leaves out the 5 to 2 ratio between bismuthate and manganese."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-balancing-redox-12",
+   "unit": "electrochemistry",
+   "topic": "balancing-redox",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What percent of the steel is manganese, by mass?",
+   "stimulus": "balancing-redox-s3",
+   "why": {
+    "correct": "One Mn is in each MnO<sub>4</sub><sup>−</sup>: $3.10 \\times 10^{-4} \\times 54.938 = 0.01703\\ \\text{g}$. $\\frac{0.01703}{2.50} \\times 100 = 0.681\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pct",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.00031,
+        54.938
+       ]
+      },
+      2.5
+     ]
+    },
+    "prob": false,
+    "unit": "%",
+    "tol": 0.015,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pct",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          0.00031,
+          118.934
+         ]
+        },
+        2.5
+       ]
+      },
+      "why": "That is the mass of the permanganate ions. The question asks for manganese alone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-balancing-redox-13",
+   "unit": "electrochemistry",
+   "topic": "balancing-redox",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "In the half-reaction method for acidic solution, how do you balance hydrogen atoms?",
+   "options": [
+    "Add H<sub>2</sub> to the side that is short of H",
+    "Add H<sub>2</sub>O to the side that is short of H",
+    "Add H<sup>+</sup> to the side that is short of H",
+    "Add OH<sup>−</sup> to the side that is short of H"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Order: other atoms, O with H<sub>2</sub>O, H with H<sup>+</sup>, charge with electrons.",
+    "options": [
+     "H<sub>2</sub> is an element with its own oxidation number. It is not a spare part of the solution.",
+     "Water is used for oxygen, and that step comes first.",
+     "Right: acid has plenty of H<sup>+</sup> to take part.",
+     "OH<sup>−</sup> is added at the end, and only for basic solution."
+    ]
+   }
+  },
+  {
+   "id": "gch-balancing-redox-14",
+   "unit": "electrochemistry",
+   "topic": "balancing-redox",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A student writes Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup> + 14H<sup>+</sup> + 3e<sup>−</sup> → 2Cr<sup>3+</sup> + 7H<sub>2</sub>O. What is wrong?",
+   "options": [
+    "The hydrogen atoms do not balance, 14 on the left and 7 on the right",
+    "The charge is 9+ on the left and 6+ on the right",
+    "The electrons should be on the right, since this is an oxidation",
+    "The oxygen atoms should be balanced with O<sub>2</sub> and not with water"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Atoms can balance while the charge does not. Check both.",
+    "options": [
+     "Each H<sub>2</sub>O has two H, so both sides have 14.",
+     "Right: six electrons are needed, 3 for each Cr.",
+     "Cr goes from +6 to +3, so it is a reduction and the electrons go in.",
+     "Oxygen atoms are balanced with H<sub>2</sub>O in both kinds of solution."
+    ]
+   }
+  },
+  {
+   "id": "gch-balancing-redox-15",
+   "unit": "electrochemistry",
+   "topic": "balancing-redox",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Chlorine gas in cold base gives Cl<sub>2</sub> + 2OH<sup>−</sup> → Cl<sup>−</sup> + ClO<sup>−</sup> + H<sub>2</sub>O. Which description is right?",
+   "options": [
+    "Chlorine is reduced and the oxygen in OH<sup>−</sup> is oxidized",
+    "One Cl atom goes down to −1 and the other goes up to +1",
+    "Both Cl atoms are reduced from 0 to −1",
+    "It is not a redox reaction, since OH<sup>−</sup> is a base"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is a disproportionation. It is how household bleach is made.",
+    "options": [
+     "O is −2 on both sides.",
+     "Right: the same substance is oxidized and reduced.",
+     "In ClO<sup>−</sup>, O is −2 and the total is −1, so Cl is +1.",
+     "Chlorine changes from 0 to −1 and +1, so electrons do move."
+    ]
+   }
+  },
+  {
+   "id": "gch-balancing-redox-16",
+   "unit": "electrochemistry",
+   "topic": "balancing-redox",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which are true of every balanced redox equation? Select all that apply.",
+   "options": [
+    "Free electrons are left on one side of the equation",
+    "Electrons lost equal electrons gained",
+    "Both sides have the same total charge",
+    "Both sides have a total charge of zero",
+    "The two half-reactions have the same coefficients"
+   ],
+   "correct": [
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Check atoms, then charge.",
+    "options": [
+     "Not right: they cancel when the halves are added.",
+     "Right: that is why the halves are multiplied before you add them.",
+     "Right: charge cannot appear or vanish.",
+     "Not right: the two charges are equal, but they need not be zero.",
+     "Not right: each half is multiplied to match electrons, so they often differ."
+    ]
+   }
+  },
+  {
+   "id": "gch-balancing-redox-17",
+   "unit": "electrochemistry",
+   "topic": "balancing-redox",
+   "type": "setup",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The half-reaction 2S<sub>2</sub>O<sub>3</sub><sup>2−</sup> → S<sub>4</sub>O<sub>6</sub><sup>2−</sup> + 2e<sup>−</sup> releases 2 electrons for 2 thiosulfate ions. How many moles of S<sub>2</sub>O<sub>3</sub><sup>2−</sup> react with 0.0150 mol of IO<sub>3</sub><sup>−</sup>, if IO<sub>3</sub><sup>−</sup> gains 6 electrons to become I<sup>−</sup>? Write the setup, then give the number.",
+   "why": {
+    "correct": "Each iodate takes 6 electrons and each thiosulfate gives 1. $0.0150 \\times \\frac{6}{1} = 0.0900\\ \\text{mol}$."
+   },
+   "setup": {
+    "answer": "0.0150 * 6 / 1",
+    "mistakes": [
+     {
+      "expr": "0.0150 * 6 / 2",
+      "why": "Two electrons come from two thiosulfate ions, so each ion gives one."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       0.015,
+       6
+      ]
+     },
+     "prob": false,
+     "unit": "mol",
+     "rel": 0.02,
+     "units": [
+      "mole"
+     ]
+    }
+   }
+  }
+ ]
+}
