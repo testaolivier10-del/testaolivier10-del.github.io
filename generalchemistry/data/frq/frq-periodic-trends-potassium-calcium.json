@@ -1,0 +1,186 @@
+{
+ "id": "frq-periodic-trends-potassium-calcium",
+ "type": "problem",
+ "points": 9,
+ "title": "Potassium and calcium, side by side",
+ "units": [
+  "periodic-trends"
+ ],
+ "topics": [
+  "ionization-electron-affinity",
+  "atomic-ionic-size",
+  "effective-nuclear-charge",
+  "magnetism-group-trends"
+ ],
+ "practices": [
+  "5",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Two neighbors",
+  "source": "Standard tables of ionization energies; radii from Cordero and others (2008) and Shannon (1976)",
+  "text": "Potassium and calcium are neighbors in period 4. Your body uses the ions of both to send signals.",
+  "table": {
+   "caption": "Measured properties",
+   "cols": [
+    "Property",
+    "K",
+    "Ca"
+   ],
+   "rows": [
+    [
+     "First ionization energy (kJ/mol)",
+     "419",
+     "590"
+    ],
+    [
+     "Second ionization energy (kJ/mol)",
+     "3052",
+     "1145"
+    ],
+    [
+     "Atomic radius (pm)",
+     "203",
+     "176"
+    ],
+    [
+     "Ionic radius (pm)",
+     "138 (K<sup>+</sup>)",
+     "100 (Ca<sup>2+</sup>)"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Explain why calcium has the higher first ionization energy.",
+   "rubric": [
+    {
+     "point": "Both lose a 4s electron, and calcium has one more proton with little extra shielding, so its <i>Z</i><sub>eff</sub> is larger.",
+     "accept": [
+      "higher effective nuclear charge in the same shell"
+     ]
+    },
+    {
+     "point": "The 4s electrons of calcium are closer and more strongly attracted, so more energy is needed.",
+     "accept": [
+      "smaller radius and stronger attraction"
+     ]
+    }
+   ],
+   "sample": "In both atoms the electron comes from 4s. Calcium has one more proton, and the second 4s electron shields the first only weakly. So the effective nuclear charge is larger, the electrons are held closer, and it takes more energy to remove one."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "The second ionization energy of potassium is much higher than that of calcium. Explain.",
+   "rubric": [
+    {
+     "point": "K<sup>+</sup> has the argon configuration, so the second electron comes from the core (3p).",
+     "accept": [
+      "core electron, shell 3"
+     ]
+    },
+    {
+     "point": "Ca<sup>+</sup> still has a 4s electron, which is farther out and better shielded.",
+     "accept": [
+      "the second electron of calcium is a valence electron"
+     ]
+    }
+   ],
+   "sample": "After losing one electron, K<sup>+</sup> is [Ne] 3s<sup>2</sup> 3p<sup>6</sup>. The next electron has to come from 3p in the core, which is closer to the nucleus and less shielded. Ca<sup>+</sup> is [Ar] 4s<sup>1</sup>, so its second electron is still a valence electron and is much easier to remove."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "How much energy, in kJ, is needed to turn 1.00 g of calcium atoms in the gas state into Ca<sup>2+</sup> ions?",
+   "rubric": [
+    {
+     "point": "Adds the first two values: 1735 kJ/mol.",
+     "accept": [
+      "590 + 1145"
+     ]
+    },
+    {
+     "point": "Multiplies by 0.02495 mol: 43.3 kJ.",
+     "accept": [
+      "43 kJ"
+     ]
+    }
+   ],
+   "sample": "$590 + 1145 = 1735\\ \\text{kJ/mol}$. $\\frac{1.00\\ \\text{g}}{40.08\\ \\text{g/mol}} = 0.02495\\ \\text{mol}$. $0.02495 \\times 1735 = 43.3\\ \\text{kJ}$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "moles",
+        "args": [
+         1,
+         "Ca"
+        ]
+       },
+       1735
+      ]
+     },
+     "prob": false,
+     "unit": "kJ",
+     "rel": 0.02,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         {
+          "fn": "moles",
+          "args": [
+           1,
+           "Ca"
+          ]
+         },
+         1145
+        ]
+       },
+       "why": "That is the second electron alone. Add the first ionization energy."
+      },
+      {
+       "value": 1735,
+       "why": "That is for one mole. One gram of calcium is 0.02495 mol."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 3,
+   "prompt": "K<sup>+</sup> and Ca<sup>2+</sup> have the same number of electrons. Explain the difference in their radii. Then say whether a sample of each ion and a gas of potassium atoms is paramagnetic or diamagnetic.",
+   "rubric": [
+    {
+     "point": "Both ions have 18 electrons, and calcium has 20 protons against 19, so its electrons are pulled in more.",
+     "accept": [
+      "isoelectronic, more protons"
+     ]
+    },
+    {
+     "point": "Both ions are diamagnetic: all electrons are paired.",
+     "accept": [
+      "argon configuration, no unpaired electrons"
+     ]
+    },
+    {
+     "point": "Potassium atoms are paramagnetic: one unpaired 4s electron.",
+     "accept": [
+      "4s<sup>1</sup> has an unpaired electron"
+     ]
+    }
+   ],
+   "sample": "Both ions have 18 electrons in the argon arrangement, so shielding is the same. Ca<sup>2+</sup> has 20 protons and K<sup>+</sup> has 19. The extra proton pulls the same electrons closer, so Ca<sup>2+</sup> is smaller. Both ions have all their electrons paired, so they are diamagnetic. A potassium atom has one unpaired 4s electron, so it is paramagnetic."
+  }
+ ]
+}

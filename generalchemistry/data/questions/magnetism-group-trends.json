@@ -1,0 +1,747 @@
+{
+ "stimuli": {
+  "magnetism-group-trends-s1": {
+   "kind": "quantitative",
+   "title": "Weighing magnetism",
+   "text": "Salts of four metal ions were hung near a strong magnet. The pull gives the magnetic moment of each ion. For <i>n</i> unpaired electrons, spin alone predicts √(<i>n</i>(<i>n</i> + 2)) Bohr magnetons (BM).",
+   "source": "Typical values from inorganic chemistry reference tables",
+   "table": {
+    "caption": "Magnetic moments of four ions in salts",
+    "cols": [
+     "Ion",
+     "Configuration",
+     "Usual measured moment (BM)"
+    ],
+    "rows": [
+     [
+      "Cr<sup>3+</sup>",
+      "[Ar] 3d<sup>3</sup>",
+      "3.8"
+     ],
+     [
+      "Mn<sup>2+</sup>",
+      "[Ar] 3d<sup>5</sup>",
+      "5.9"
+     ],
+     [
+      "Ni<sup>2+</sup>",
+      "[Ar] 3d<sup>8</sup>",
+      "2.8 to 3.5"
+     ],
+     [
+      "Zn<sup>2+</sup>",
+      "[Ar] 3d<sup>10</sup>",
+      "0"
+     ]
+    ]
+   }
+  },
+  "magnetism-group-trends-s2": {
+   "kind": "quantitative",
+   "title": "Going down group 1",
+   "text": "Some facts about five alkali metals.",
+   "source": "Standard handbook values, rounded",
+   "table": {
+    "caption": "The alkali metals",
+    "cols": [
+     "Metal",
+     "Melting point (°C)",
+     "First ionization energy (kJ/mol)",
+     "With water"
+    ],
+    "rows": [
+     [
+      "Li",
+      "181",
+      "520",
+      "Fizzes steadily"
+     ],
+     [
+      "Na",
+      "98",
+      "496",
+      "Melts and darts about"
+     ],
+     [
+      "K",
+      "63.5",
+      "419",
+      "Catches fire at once"
+     ],
+     [
+      "Rb",
+      "39",
+      "403",
+      "Reacts violently"
+     ],
+     [
+      "Cs",
+      "28.5",
+      "376",
+      "?"
+     ]
+    ]
+   }
+  },
+  "magnetism-group-trends-s3": {
+   "kind": "quantitative",
+   "title": "Oxides across period 3",
+   "text": "Each oxide was shaken with water, or with acid and base if it did not dissolve.",
+   "source": "Standard descriptive chemistry",
+   "table": {
+    "caption": "Four oxides",
+    "cols": [
+     "Oxide",
+     "Result"
+    ],
+    "rows": [
+     [
+      "Na<sub>2</sub>O",
+      "Dissolves, solution is strongly basic"
+     ],
+     [
+      "MgO",
+      "Barely dissolves, reacts with acid"
+     ],
+     [
+      "Al<sub>2</sub>O<sub>3</sub>",
+      "Does not dissolve in water, reacts with strong acid and with strong base"
+     ],
+     [
+      "SO<sub>3</sub>",
+      "Dissolves, solution is strongly acidic"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gch-magnetism-group-trends-1",
+   "unit": "periodic-trends",
+   "topic": "magnetism-group-trends",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What moment, in BM, does the formula predict for Cr<sup>3+</sup>?",
+   "stimulus": "magnetism-group-trends-s1",
+   "why": {
+    "correct": "Three d electrons sit alone in three orbitals, so $n = 3$. $\\sqrt{3(3 + 2)} = \\sqrt{15} = 3.87\\ \\text{BM}$, close to the measured 3.8."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        3,
+        {
+         "fn": "add",
+         "args": [
+          3,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "BM",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 15,
+      "why": "Take the square root of 15."
+     },
+     {
+      "value": 3,
+      "why": "That is the number of unpaired electrons. Put it into the formula."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-magnetism-group-trends-2",
+   "unit": "periodic-trends",
+   "topic": "magnetism-group-trends",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many unpaired electrons does Ni<sup>2+</sup> have?",
+   "stimulus": "magnetism-group-trends-s1",
+   "why": {
+    "correct": "Eight electrons in five d orbitals: three pairs and two singles. The formula gives $\\sqrt{2(4)} = 2.83$, at the low end of the measured range."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      5,
+      3
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "Eight is an even number, but the last two electrons stay in separate orbitals."
+     },
+     {
+      "value": 8,
+      "why": "That is the number of d electrons. Most of them are paired."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-magnetism-group-trends-3",
+   "unit": "periodic-trends",
+   "topic": "magnetism-group-trends",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "Why is the moment of Zn<sup>2+</sup> zero?",
+   "stimulus": "magnetism-group-trends-s1",
+   "options": [
+    "All ten 3d electrons are paired",
+    "It has no 3d electrons",
+    "Its charge cancels its magnetism",
+    "It has ten unpaired electrons, five each way"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "No unpaired electrons, no moment: Zn<sup>2+</sup> is diamagnetic.",
+    "options": [
+     "Right: the spins cancel in each orbital.",
+     "It has ten of them. The two 4s electrons are the ones that left.",
+     "Ni<sup>2+</sup> has the same charge and is magnetic.",
+     "Two electrons with opposite spins in one orbital are a pair."
+    ]
+   }
+  },
+  {
+   "id": "gch-magnetism-group-trends-4",
+   "unit": "periodic-trends",
+   "topic": "magnetism-group-trends",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "An iron salt has a moment of 5.9 BM. Which ion does it hold?",
+   "stimulus": "magnetism-group-trends-s1",
+   "options": [
+    "Fe<sup>2+</sup>, with four unpaired electrons",
+    "Fe<sup>2+</sup>, with six unpaired electrons",
+    "Fe<sup>3+</sup>, with three unpaired electrons",
+    "Fe<sup>3+</sup>, with five unpaired electrons"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A magnet can tell you the charge of an ion. Fe<sup>3+</sup> is [Ar] 3d<sup>5</sup>.",
+    "options": [
+     "√(4 × 6) = 4.90. Real salts give about 5.1 to 5.5, still below 5.9.",
+     "Six electrons in five orbitals must include a pair.",
+     "√(3 × 5) = 3.87, far below the measured value.",
+     "Right: √(5 × 7) = 5.92."
+    ]
+   }
+  },
+  {
+   "id": "gch-magnetism-group-trends-5",
+   "unit": "periodic-trends",
+   "topic": "magnetism-group-trends",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "What do you expect for cesium and water?",
+   "stimulus": "magnetism-group-trends-s2",
+   "options": [
+    "An explosive reaction",
+    "A slow, steady fizz",
+    "A reaction about as strong as that of sodium",
+    "No visible reaction"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Lower ionization energy goes with a faster reaction here. This is why cesium is kept in sealed glass.",
+    "options": [
+     "Right: its ionization energy is the lowest in the table.",
+     "That is lithium, at the other end of the trend.",
+     "Cesium loses its electron much more easily than sodium does.",
+     "Reactivity grows down this group."
+    ]
+   }
+  },
+  {
+   "id": "gch-magnetism-group-trends-6",
+   "unit": "periodic-trends",
+   "topic": "magnetism-group-trends",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which pattern in the table best supports the idea that metal atoms in this group hold on to each other less strongly going down?",
+   "stimulus": "magnetism-group-trends-s2",
+   "options": [
+    "The falling melting points",
+    "The falling ionization energies",
+    "The stronger reactions with water",
+    "The rising atomic numbers"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Larger atoms put their shared electrons farther from the nuclei, so the metal is softer and melts sooner.",
+    "options": [
+     "Right: less heat is needed to break up the solid.",
+     "These describe single gas atoms, not how atoms hold each other in the solid.",
+     "These depend on losing electrons and on speed as well.",
+     "Atomic number counts protons. It is not a measure of attraction between atoms."
+    ]
+   }
+  },
+  {
+   "id": "gch-magnetism-group-trends-7",
+   "unit": "periodic-trends",
+   "topic": "magnetism-group-trends",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "2Li(s) + 2H<sub>2</sub>O(l) → 2LiOH(aq) + H<sub>2</sub>(g). How many moles of H<sub>2</sub> does 1.00 g of lithium give?",
+   "stimulus": "magnetism-group-trends-s2",
+   "why": {
+    "correct": "$\\frac{1.00\\ \\text{g}}{6.94\\ \\text{g/mol}} = 0.144\\ \\text{mol Li}$. Half as much hydrogen: 0.0720 mol."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "moles",
+       "args": [
+        1,
+        "Li"
+       ]
+      },
+      2
+     ]
+    },
+    "prob": false,
+    "unit": "mol",
+    "rel": 0.02,
+    "units": [
+     "mole"
+    ],
+    "mistakes": [
+     {
+      "from": {
+       "fn": "moles",
+       "args": [
+        1,
+        "Li"
+       ]
+      },
+      "why": "Two moles of Li give one mole of H<sub>2</sub>. Divide by 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-magnetism-group-trends-8",
+   "unit": "periodic-trends",
+   "topic": "magnetism-group-trends",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Cesium reacts in the same way, 2Cs + 2H<sub>2</sub>O → 2CsOH + H<sub>2</sub>. How many times as much hydrogen does 1.00 g of lithium give as 1.00 g of cesium?",
+   "stimulus": "magnetism-group-trends-s2",
+   "why": {
+    "correct": "The mole ratio is the same, so the amounts go as 1/molar mass: $\\frac{132.91}{6.94} = 19.2$ times. The cesium reaction is far more violent because it is faster, not because it makes more gas."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "molarMass",
+       "args": [
+        "Cs"
+       ]
+      },
+      {
+       "fn": "molarMass",
+       "args": [
+        "Li"
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "molarMass",
+         "args": [
+          "Li"
+         ]
+        },
+        {
+         "fn": "molarMass",
+         "args": [
+          "Cs"
+         ]
+        }
+       ]
+      },
+      "why": "Upside down. A gram of the lighter metal contains more atoms."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-magnetism-group-trends-9",
+   "unit": "periodic-trends",
+   "topic": "magnetism-group-trends",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the trend from left to right?",
+   "stimulus": "magnetism-group-trends-s3",
+   "options": [
+    "Oxides go from basic to acidic",
+    "Oxides go from acidic to basic",
+    "Oxides become less reactive",
+    "Oxides become more metallic"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The oxide of an element tells you how metallic it is.",
+    "options": [
+     "Right: metals are on the left and nonmetals on the right.",
+     "Na<sub>2</sub>O on the left gives a base.",
+     "SO<sub>3</sub> on the right reacts strongly with water.",
+     "Metallic character falls from left to right."
+    ]
+   }
+  },
+  {
+   "id": "gch-magnetism-group-trends-10",
+   "unit": "periodic-trends",
+   "topic": "magnetism-group-trends",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which equation shows SO<sub>3</sub> acting as an acidic oxide?",
+   "stimulus": "magnetism-group-trends-s3",
+   "options": [
+    "2SO<sub>3</sub> → 2SO<sub>2</sub> + O<sub>2</sub>",
+    "SO<sub>3</sub> + H<sub>2</sub>O → H<sub>2</sub>SO<sub>4</sub>",
+    "SO<sub>3</sub> + H<sub>2</sub> → SO<sub>2</sub> + H<sub>2</sub>O",
+    "SO<sub>3</sub> + H<sub>2</sub>O → S(OH)<sub>6</sub>"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Nonmetal oxide plus water gives an acid.",
+    "options": [
+     "This is a breakdown. No acid is formed.",
+     "Right: it makes an acid with water.",
+     "This is a redox reaction. No acid is formed.",
+     "This is not balanced, and no such base forms."
+    ]
+   }
+  },
+  {
+   "id": "gch-magnetism-group-trends-11",
+   "unit": "periodic-trends",
+   "topic": "magnetism-group-trends",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "MgO(s) + 2HCl(aq) → MgCl<sub>2</sub>(aq) + H<sub>2</sub>O(l). How many mL of 0.500 M HCl react with 0.400 g of MgO? (Molar mass 40.30 g/mol)",
+   "stimulus": "magnetism-group-trends-s3",
+   "why": {
+    "correct": "$\\frac{0.400\\ \\text{g}}{40.30\\ \\text{g/mol}} = 0.00993\\ \\text{mol MgO}$, which needs 0.01985 mol of HCl. $\\frac{0.01985\\ \\text{mol}}{0.500\\ \\text{M}} = 0.0397\\ \\text{L} = 39.7\\ \\text{mL}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          {
+           "fn": "moles",
+           "args": [
+            0.4,
+            "MgO"
+           ]
+          }
+         ]
+        },
+        0.5
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "mL",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "moles",
+           "args": [
+            0.4,
+            "MgO"
+           ]
+          },
+          0.5
+         ]
+        }
+       ]
+      },
+      "why": "Each MgO reacts with 2 HCl. Double the moles."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gch-magnetism-group-trends-12",
+   "unit": "periodic-trends",
+   "topic": "magnetism-group-trends",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Gallium lies just below aluminum. Its oxide also reacts with both acids and bases. Where in the periodic table would you look for other oxides like this?",
+   "stimulus": "magnetism-group-trends-s3",
+   "options": [
+    "At the far left, in group 1",
+    "At the top right, near fluorine",
+    "Near the line between metals and nonmetals",
+    "In group 18, among the noble gases"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "BeO, Al<sub>2</sub>O<sub>3</sub>, Ga<sub>2</sub>O<sub>3</sub> and SnO<sub>2</sub> all lie close to that line.",
+    "options": [
+     "These oxides are strongly basic.",
+     "These elements are strongly nonmetallic, and their oxides are acidic or neutral.",
+     "Right: these elements are in between, and so are their oxides.",
+     "Most of these elements form no stable oxides."
+    ]
+   }
+  },
+  {
+   "id": "gch-magnetism-group-trends-13",
+   "unit": "periodic-trends",
+   "topic": "magnetism-group-trends",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes an atom paramagnetic?",
+   "options": [
+    "An odd number of protons",
+    "At least one unpaired electron",
+    "A full outer shell",
+    "A positive charge"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "An odd number of electrons always means paramagnetic. An even number can be either.",
+    "options": [
+     "Protons are not what counts here.",
+     "Right: its spin is not cancelled by a partner.",
+     "Full subshells have all their electrons paired.",
+     "Ions with a charge can be diamagnetic, such as Na<sup>+</sup>."
+    ]
+   }
+  },
+  {
+   "id": "gch-magnetism-group-trends-14",
+   "unit": "periodic-trends",
+   "topic": "magnetism-group-trends",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which of these gas atoms are paramagnetic? Select all that apply.",
+   "options": [
+    "O, [He] 2s<sup>2</sup> 2p<sup>4</sup>",
+    "Mg, [Ne] 3s<sup>2</sup>",
+    "Ti, [Ar] 4s<sup>2</sup> 3d<sup>2</sup>",
+    "Kr, [Ar] 4s<sup>2</sup> 3d<sup>10</sup> 4p<sup>6</sup>",
+    "Zn, [Ar] 4s<sup>2</sup> 3d<sup>10</sup>"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Draw the boxes for any subshell that is not full.",
+    "options": [
+     "Right: four electrons in three p orbitals leave two unpaired.",
+     "Not right: both valence electrons are paired.",
+     "Right: the two d electrons are in separate orbitals.",
+     "Not right: each subshell is full.",
+     "Not right: each subshell is full."
+    ]
+   }
+  },
+  {
+   "id": "gch-magnetism-group-trends-15",
+   "unit": "periodic-trends",
+   "topic": "magnetism-group-trends",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Chlorine water is added to colorless solutions of KBr, KF and KCl. In which does a new halogen form? Select all that apply.",
+   "options": [
+    "KBr",
+    "KCl",
+    "KF"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "A halogen higher in the group takes electrons from the ions of one lower down: Cl<sub>2</sub> + 2Br<sup>−</sup> → 2Cl<sup>−</sup> + Br<sub>2</sub>.",
+    "options": [
+     "Right: chlorine takes electrons from bromide, and orange Br<sub>2</sub> appears.",
+     "Not right: chlorine and chloride would only swap places. Nothing new forms.",
+     "Not right: fluorine holds electrons more strongly than chlorine does, so fluoride is not changed."
+    ]
+   }
+  },
+  {
+   "id": "gch-magnetism-group-trends-16",
+   "unit": "periodic-trends",
+   "topic": "magnetism-group-trends",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Write the setup for the spin-only magnetic moment of an ion with four unpaired electrons, using sqrt( ). Then give the value in BM.",
+   "why": {
+    "correct": "$\\sqrt{4(4 + 2)} = \\sqrt{24} = 4.90\\ \\text{BM}$."
+   },
+   "setup": {
+    "answer": "sqrt(4*(4+2))",
+    "mistakes": [
+     {
+      "expr": "4*(4+2)",
+      "why": "Take the square root of the product."
+     },
+     {
+      "expr": "sqrt(4+2)",
+      "why": "Multiply 6 by <i>n</i> = 4 before you take the root."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sqrt",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         4,
+         {
+          "fn": "add",
+          "args": [
+           4,
+           2
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "BM",
+     "rel": 0.02
+    }
+   }
+  },
+  {
+   "id": "gch-magnetism-group-trends-17",
+   "unit": "periodic-trends",
+   "topic": "magnetism-group-trends",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Compare barium with magnesium. Complete the statement.",
+   "why": {
+    "correct": "Down a group: looser electrons, more metal, more basic oxide."
+   },
+   "specific": {
+    "frame": "Barium has the ___ ionization energy and the ___ metallic character. Its oxide is ___ basic than that of magnesium.",
+    "slots": {
+     "a": {
+      "label": "Ionization energy",
+      "options": [
+       "lower",
+       "higher"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Barium lies far below magnesium, so its outer electrons are farther out."
+      }
+     },
+     "b": {
+      "label": "Metallic character",
+      "options": [
+       "greater",
+       "smaller"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Metals are the elements that lose electrons easily."
+      }
+     },
+     "c": {
+      "label": "Oxide",
+      "options": [
+       "more",
+       "less"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The more metallic the element, the more basic its oxide."
+      }
+     }
+    },
+    "model": "Barium has the lower ionization energy and the greater metallic character. Its oxide is more basic than that of magnesium."
+   }
+  }
+ ]
+}
