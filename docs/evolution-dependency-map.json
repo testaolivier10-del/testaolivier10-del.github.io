@@ -1934,6 +1934,93 @@
    ]
   },
   {
+   "id": "distance-matrix",
+   "term": "distance matrix",
+   "aliases": [
+    "distance matrices",
+    "genetic distance"
+   ],
+   "taughtIn": "distance-likelihood",
+   "dependsOn": [
+    "phylogenetic-tree"
+   ]
+  },
+  {
+   "id": "multiple-hits",
+   "term": "multiple hits",
+   "aliases": [
+    "multiple hit"
+   ],
+   "taughtIn": "distance-likelihood",
+   "dependsOn": [
+    "distance-matrix"
+   ]
+  },
+  {
+   "id": "substitution-model",
+   "term": "substitution model",
+   "aliases": [
+    "substitution models",
+    "Jukes-Cantor"
+   ],
+   "taughtIn": "distance-likelihood",
+   "dependsOn": [
+    "multiple-hits"
+   ]
+  },
+  {
+   "id": "neighbor-joining",
+   "term": "neighbor joining",
+   "aliases": [],
+   "taughtIn": "distance-likelihood",
+   "dependsOn": [
+    "distance-matrix"
+   ]
+  },
+  {
+   "id": "upgma",
+   "term": "UPGMA",
+   "aliases": [],
+   "taughtIn": "distance-likelihood",
+   "dependsOn": [
+    "distance-matrix"
+   ]
+  },
+  {
+   "id": "maximum-likelihood",
+   "term": "maximum likelihood",
+   "aliases": [
+    "likelihood",
+    "likelihoods"
+   ],
+   "taughtIn": "distance-likelihood",
+   "dependsOn": [
+    "substitution-model"
+   ]
+  },
+  {
+   "id": "bayesian-tree",
+   "term": "Bayesian inference",
+   "aliases": [
+    "Bayesian"
+   ],
+   "taughtIn": "distance-likelihood",
+   "dependsOn": [
+    "maximum-likelihood"
+   ]
+  },
+  {
+   "id": "posterior-probability",
+   "term": "posterior probability",
+   "aliases": [
+    "posterior probabilities"
+   ],
+   "taughtIn": "distance-likelihood",
+   "dependsOn": [
+    "bayesian-tree"
+   ]
+  },
+  {
    "id": "point-mutation",
    "term": "point mutation",
    "aliases": [
