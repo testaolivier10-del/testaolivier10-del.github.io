@@ -1,0 +1,62 @@
+<p>A car going 25 m/s needs over 50 m to stop. From 20 m/s, 33 m is enough. You could get this from the equations of motion, one step after another. Work gives it in one line, and shows why the numbers are so far apart.</p>
+
+<h2>From net force to speed</h2>
+<p>Push an object of mass $m$ with a constant net force $F$ along a straight line, over a distance $d$. The acceleration is constant, so $v^2 = v_0^2 + 2ad$. Multiply by $\frac{1}{2}m$ and use $F = ma$:</p>
+<p>$$Fd = \frac{1}{2}mv^2 - \frac{1}{2}mv_0^2$$</p>
+<p>The left side is the net work. On the right, the same quantity appears twice, at the end and at the start. We name it <b>kinetic energy</b>:</p>
+<p>$$K = \frac{1}{2}mv^2$$</p>
+<p>Its unit is the joule, as for work: 1 kg·m²/s² is 1 N·m. Energy is a number that an object or a system has. Work is a way to pass it on.</p>
+
+<h2>The work-energy theorem</h2>
+<p>$$W_{net} = \Delta K = \frac{1}{2}mv^2 - \frac{1}{2}mv_0^2$$</p>
+<p>This is the <b>work-energy theorem</b>. We found it for a constant force, but it also holds when the force changes and when the path curves. Three things to read from it:</p>
+<ul>
+<li>Positive net work: the object speeds up.</li>
+<li>Negative net work: it slows down.</li>
+<li>Zero net work: its speed stays the same. Its direction may still change, as in circular motion.</li>
+</ul>
+<div class="worked">
+<p><b>Worked problem: a swimmer's push.</b> A 58.0 kg swimmer pushes off a wall. The wall pushes with an average of 520 N while the hips move 0.35 m. The drag of the water averages 40 N. How fast does the swimmer leave the wall? (Treat the body as one object that moves 0.35 m.)</p>
+<p><b>1. Net force along the motion.</b> $520\text{ N} - 40\text{ N} = 480\text{ N}$.</p>
+<p><b>2. Net work.</b> $W_{net} = (480\text{ N})(0.35\text{ m}) = 168\text{ J}$.</p>
+<p><b>3. Theorem.</b> The start is from rest: $\frac{1}{2}mv^2 = 168\text{ J}$.</p>
+<p><b>4. Solve.</b> $v = \sqrt{\frac{2(168\text{ J})}{58.0\text{ kg}}} = 2.41\text{ m/s}$.</p>
+</div>
+
+<h2>The square matters</h2>
+<p>Kinetic energy goes as the mass, but as the <i>square</i> of the speed. Double the mass and you double the energy. Double the speed and you have four times as much.</p>
+<figure id="fig-stop" data-fig="kinetic-energy-theorem-stopping"><figcaption>The same car and the same braking force. The road has to take away nine times the energy from 30 m/s as from 10 m/s, so it needs nine times the distance.</figcaption></figure>
+<table class="compare">
+<thead><tr><th>Speed</th><th>Kinetic energy</th><th>Distance to stop with the same force</th></tr></thead>
+<tbody>
+<tr><th>½ as fast</th><td>¼</td><td>¼</td></tr>
+<tr><th>2 times</th><td>4 times</td><td>4 times</td></tr>
+<tr><th>3 times</th><td>9 times</td><td>9 times</td></tr>
+</tbody>
+</table>
+
+<h2>Stopping gently</h2>
+<p>Turn the theorem around. An object with kinetic energy $K$ has to lose it all. The force that stops it needs a distance $d$ with $Fd = K$. A short distance means a large force. A long distance means a small one. That is the idea behind bent knees, foam in a helmet and the front of a car that folds.</p>
+<div class="worked">
+<p><b>Worked problem: a helmet.</b> In a fall, a 4.8 kg head and helmet hit the ground at 5.5 m/s. The foam crushes by 2.2 cm while the head stops. What is the average force on the head? What if there were no foam, and the scalp gave way by 0.3 cm?</p>
+<p><b>1. Energy to remove.</b> $K = \frac{1}{2}(4.8\text{ kg})(5.5\text{ m/s})^2 = 72.6\text{ J}$.</p>
+<p><b>2. With foam.</b> $F = \frac{72.6\text{ J}}{0.022\text{ m}} = 3300\text{ N}$.</p>
+<p><b>3. Without.</b> $F = \frac{72.6\text{ J}}{0.003\text{ m}} = 24{,}000\text{ N}$, seven times more.</p>
+<p>These are net forces, averaged over the distance. The weight of the head, 47 N, is too small to matter here.</p>
+</div>
+
+<h2>When the force changes</h2>
+<p>Net work is still the area under a graph of net force against position. Find the area, then the speed.</p>
+<figure id="fig-sprint" data-fig="kinetic-energy-theorem-sprint"><figcaption>A simple model of a sprint start. The force shrinks, but as long as it points forward, the speed keeps rising.</figcaption></figure>
+<p>The first 4.0 m hold three quarters of the area. So most of the kinetic energy is gained early, although the top speed comes at the end.</p>
+
+<h2>When to use it</h2>
+<p>Look at what the problem gives and asks. Force, distance and speed: use work and kinetic energy. Force and time: Newton's second law, or a tool from the next chapter. The theorem also cannot tell you a direction, because energy has none.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using the work of one force.</b> The theorem needs the net work.</li>
+<li><b>Subtracting speeds.</b> $\frac{1}{2}m(v^2 - v_0^2)$ is not $\frac{1}{2}m(v - v_0)^2$.</li>
+<li><b>Forgetting the starting kinetic energy.</b></li>
+<li><b>Making K negative.</b> The change can be negative. K itself cannot.</li>
+</ul>

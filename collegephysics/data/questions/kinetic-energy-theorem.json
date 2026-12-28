@@ -1,0 +1,770 @@
+{
+ "stimuli": {
+  "kinetic-energy-theorem-s1": {
+   "kind": "quantitative",
+   "title": "Things that move",
+   "text": "Rough masses and speeds.",
+   "invented": true,
+   "table": {
+    "caption": "Four movers (invented data for practice)",
+    "cols": [
+     "Mover",
+     "Mass (kg)",
+     "Speed (m/s)"
+    ],
+    "rows": [
+     [
+      "Arrow",
+      "0.0250",
+      "90.0"
+     ],
+     [
+      "Sprinter",
+      "80.0",
+      "10.0"
+     ],
+     [
+      "Blue whale, cruising",
+      "1.20 × 10<sup>5</sup>",
+      "2.00"
+     ],
+     [
+      "Hummingbird, diving",
+      "0.00400",
+      "25.0"
+     ]
+    ]
+   }
+  },
+  "kinetic-energy-theorem-s2": {
+   "kind": "quantitative",
+   "title": "Stopping a car",
+   "text": "A car of 1400 kg brakes on a dry, level road. The road pushes backward on it with a steady 8400 N.",
+   "invented": true,
+   "table": {
+    "caption": "Braking distances (invented data for practice)",
+    "cols": [
+     "Speed when the brakes go on (m/s)",
+     "Distance to stop (m)"
+    ],
+    "rows": [
+     [
+      "10.0",
+      "8.33"
+     ],
+     [
+      "20.0",
+      "33.3"
+     ],
+     [
+      "30.0",
+      "?"
+     ]
+    ]
+   }
+  },
+  "kinetic-energy-theorem-s3": {
+   "kind": "visual",
+   "title": "Leaving the blocks",
+   "text": "A 62.0 kg sprinter starts from rest. In this simple model the net force falls evenly to zero over the first 8.0 m.",
+   "invented": true,
+   "figure": "kinetic-energy-theorem-sprint"
+  }
+ },
+ "items": [
+  {
+   "id": "cph-kinetic-energy-theorem-1",
+   "unit": "work-energy",
+   "topic": "kinetic-energy-theorem",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the work-energy theorem say?",
+   "options": [
+    "The net work on an object equals the change in its kinetic energy",
+    "The net force on an object equals its kinetic energy",
+    "The work of each force equals the kinetic energy of the object",
+    "The kinetic energy of an object stays constant in any motion"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Positive net work speeds an object up. Negative net work slows it down.",
+    "options": [
+     "Right: W_net = ½mv² − ½mv₀².",
+     "A force is in newtons and energy is in joules.",
+     "It is the sum of all the work, and it gives a change, not a total.",
+     "It stays constant when the net work is zero."
+    ]
+   }
+  },
+  {
+   "id": "cph-kinetic-energy-theorem-2",
+   "unit": "work-energy",
+   "topic": "kinetic-energy-theorem",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the kinetic energy of the sprinter, in J?",
+   "stimulus": "kinetic-energy-theorem-s1",
+   "why": {
+    "correct": "$K = \\frac{1}{2}mv^2 = \\frac{1}{2}(80.0\\text{ kg})(10.0\\text{ m/s})^2 = 4000\\text{ J}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ke",
+     "args": [
+      80,
+      10
+     ]
+    },
+    "prob": false,
+    "unit": "J",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 8000,
+      "why": "The formula has a ½."
+     },
+     {
+      "value": 400,
+      "why": "The speed is squared."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-kinetic-energy-theorem-3",
+   "unit": "work-energy",
+   "topic": "kinetic-energy-theorem",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many times larger is the kinetic energy of the whale than that of the sprinter?",
+   "stimulus": "kinetic-energy-theorem-s1",
+   "why": {
+    "correct": "The whale has $\\frac{1}{2}(1.20 \\times 10^5\\text{ kg})(2.00\\text{ m/s})^2 = 2.40 \\times 10^5\\text{ J}$. The ratio is $\\frac{2.40 \\times 10^5}{4000} = 60$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "ke",
+       "args": [
+        120000.0,
+        2
+       ]
+      },
+      4000
+     ]
+    },
+    "prob": false,
+    "unit": "times",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 1500,
+      "why": "That is the ratio of the masses. The whale is 5 times slower, and the speed is squared."
+     },
+     {
+      "value": 300,
+      "why": "That uses the speed without the square."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-kinetic-energy-theorem-4",
+   "unit": "work-energy",
+   "topic": "kinetic-energy-theorem",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How fast would the arrow have to fly to have as much kinetic energy as the sprinter, in m/s?",
+   "stimulus": "kinetic-energy-theorem-s1",
+   "why": {
+    "correct": "$v = \\sqrt{\\frac{2K}{m}} = \\sqrt{\\frac{2(4000\\text{ J})}{0.0250\\text{ kg}}} = 566\\text{ m/s}$, faster than sound in air."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        8000,
+        0.025
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          4000,
+          0.025
+         ]
+        }
+       ]
+      },
+      "why": "Solve ½mv² = K for v: the 2 moves to the top."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        8000,
+        0.025
+       ]
+      },
+      "why": "That is the speed squared."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-kinetic-energy-theorem-5",
+   "unit": "work-energy",
+   "topic": "kinetic-energy-theorem",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The hummingbird slows from 25.0 m/s to 12.5 m/s. What share of its kinetic energy is left?",
+   "stimulus": "kinetic-energy-theorem-s1",
+   "options": [
+    "One quarter",
+    "Three quarters",
+    "One half",
+    "One eighth"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "$K$ goes as $v^2$, so the first half of slowing down removes most of the energy.",
+    "options": [
+     "Right: half the speed, squared.",
+     "That is the share it has lost.",
+     "That would be right if kinetic energy went as v.",
+     "That is a cube. The formula has v squared."
+    ]
+   }
+  },
+  {
+   "id": "cph-kinetic-energy-theorem-6",
+   "unit": "work-energy",
+   "topic": "kinetic-energy-theorem",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the net work done on the car during a stop from 20.0 m/s, in kJ? Include the sign.",
+   "stimulus": "kinetic-energy-theorem-s2",
+   "why": {
+    "correct": "$W_{net} = 0 - \\frac{1}{2}(1400\\text{ kg})(20.0\\text{ m/s})^2 = -2.80 \\times 10^5\\text{ J} = -280\\text{ kJ}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      -0.001,
+      {
+       "fn": "ke",
+       "args": [
+        1400,
+        20
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "kJ",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 280,
+      "why": "The car loses kinetic energy, so the net work is negative."
+     },
+     {
+      "value": -560,
+      "why": "The formula has a ½."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-kinetic-energy-theorem-7",
+   "unit": "work-energy",
+   "topic": "kinetic-energy-theorem",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What distance does the car need to stop from 30.0 m/s, in m?",
+   "stimulus": "kinetic-energy-theorem-s2",
+   "why": {
+    "correct": "The road must do $-\\frac{1}{2}mv^2$ of work: $Fd = \\frac{1}{2}mv^2$, so $d = \\frac{\\frac{1}{2}(1400\\text{ kg})(30.0\\text{ m/s})^2}{8400\\text{ N}} = 75.0\\text{ m}$. Three times the speed of the first row needs nine times the distance."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "ke",
+       "args": [
+        1400,
+        30
+       ]
+      },
+      8400
+     ]
+    },
+    "prob": false,
+    "unit": "m",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "The distance does not go in step with the speed. It goes as the speed squared."
+     },
+     {
+      "value": 50,
+      "why": "Compare with 20.0 m/s: the factor is 1.5², not 1.5."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-kinetic-energy-theorem-8",
+   "unit": "work-energy",
+   "topic": "kinetic-energy-theorem",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The driver goes 25.0 m/s and brakes 40.0 m before a stopped truck. How fast is the car when it hits, in m/s?",
+   "stimulus": "kinetic-energy-theorem-s2",
+   "why": {
+    "correct": "Kinetic energy at the start: 437.5 kJ. Work of the road: $-(8400\\text{ N})(40.0\\text{ m}) = -336\\text{ kJ}$. Left: 101.5 kJ. $v = \\sqrt{\\frac{2(101{,}500\\text{ J})}{1400\\text{ kg}}} = 12.0\\text{ m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "sub",
+           "args": [
+            {
+             "fn": "ke",
+             "args": [
+              1400,
+              25
+             ]
+            },
+            {
+             "fn": "mul",
+             "args": [
+              8400,
+              40
+             ]
+            }
+           ]
+          },
+          1400
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "Stopping from 25.0 m/s takes 52.1 m, more than the 40.0 m available."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        25,
+        20
+       ]
+      },
+      "why": "Speeds do not subtract like this. Subtract energies, then find the speed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-kinetic-energy-theorem-9",
+   "unit": "work-energy",
+   "topic": "kinetic-energy-theorem",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Another driver in the same car goes 20.0 m/s and also brakes 40.0 m before the truck. Compare the two.",
+   "stimulus": "kinetic-energy-theorem-s2",
+   "options": [
+    "Both stop, because the brakes are the same",
+    "This one hits at about 7.0 m/s, 5.0 m/s less than the first",
+    "Both hit the truck, at speeds that differ by 5.0 m/s",
+    "This one stops in time, though the first hits at 12.0 m/s"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The energy to remove goes as the square of the speed.",
+    "options": [
+     "The first needs 52.1 m to stop.",
+     "Energies subtract, not speeds. This car stops after 33.3 m.",
+     "The stopping distance from 20.0 m/s is less than 40.0 m.",
+     "Right: 33.3 m is enough here. A little extra speed adds a lot of energy."
+    ]
+   }
+  },
+  {
+   "id": "cph-kinetic-energy-theorem-10",
+   "unit": "work-energy",
+   "topic": "kinetic-energy-theorem",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the net work done on the sprinter over the 8.0 m, in J?",
+   "stimulus": "kinetic-energy-theorem-s3",
+   "why": {
+    "correct": "The work is the area under the line: $\\frac{1}{2}(8.0\\text{ m})(620\\text{ N}) = 2480\\text{ J}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.5,
+      8,
+      620
+     ]
+    },
+    "prob": false,
+    "unit": "J",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "value": 4960,
+      "why": "That is a rectangle. The force falls to zero, so the area is a triangle."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-kinetic-energy-theorem-11",
+   "unit": "work-energy",
+   "topic": "kinetic-energy-theorem",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How fast is the sprinter after 8.0 m, in m/s?",
+   "stimulus": "kinetic-energy-theorem-s3",
+   "why": {
+    "correct": "All the net work becomes kinetic energy: $v = \\sqrt{\\frac{2W}{m}} = \\sqrt{\\frac{2(2480\\text{ J})}{62.0\\text{ kg}}} = 8.94\\text{ m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      80
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        40
+       ]
+      },
+      "why": "Solve ½mv² = W for v: there is a 2 on top."
+     },
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        160
+       ]
+      },
+      "why": "That uses 10.0 m/s² for all 8.0 m. The force drops as the sprinter moves."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-kinetic-energy-theorem-12",
+   "unit": "work-energy",
+   "topic": "kinetic-energy-theorem",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How fast is the sprinter after the first 4.0 m, in m/s?",
+   "stimulus": "kinetic-energy-theorem-s3",
+   "why": {
+    "correct": "The area up to 4.0 m is $\\frac{620 + 310}{2}(4.0) = 1860\\text{ J}$. $v = \\sqrt{\\frac{2(1860\\text{ J})}{62.0\\text{ kg}}} = 7.75\\text{ m/s}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sqrt",
+     "args": [
+      60
+     ]
+    },
+    "prob": false,
+    "unit": "m/s",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sqrt",
+         "args": [
+          80
+         ]
+        },
+        2
+       ]
+      },
+      "why": "Half the distance does not give half the speed. Find the area up to 4.0 m."
+     },
+     {
+      "from": {
+       "fn": "sqrt",
+       "args": [
+        40
+       ]
+      },
+      "why": "The first half of the distance has three quarters of the area, not half."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-kinetic-energy-theorem-13",
+   "unit": "work-energy",
+   "topic": "kinetic-energy-theorem",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Where on this graph is the sprinter moving fastest?",
+   "stimulus": "kinetic-energy-theorem-s3",
+   "options": [
+    "The speed is the same at every point",
+    "At 4.0 m, halfway along",
+    "At 8.0 m, where the force reaches zero",
+    "At 0 m, where the force is largest"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The graph shows force. Speed comes from the area so far.",
+    "options": [
+     "A forward net force means a growing speed.",
+     "The force is still forward after that, so the speed keeps rising.",
+     "Right: the net work has been positive all the way, so the speed has kept growing.",
+     "The force is largest there, but the sprinter is still at rest."
+    ]
+   }
+  },
+  {
+   "id": "cph-kinetic-energy-theorem-14",
+   "unit": "work-energy",
+   "topic": "kinetic-energy-theorem",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A catcher stops a 0.145 kg baseball that arrives at 38.0 m/s. The glove moves back 0.250 m while it stops the ball. What is the average force on the ball, in N?",
+   "why": {
+    "correct": "$Fd = \\frac{1}{2}mv^2$, so $F = \\frac{\\frac{1}{2}(0.145\\text{ kg})(38.0\\text{ m/s})^2}{0.250\\text{ m}} = \\frac{104.7\\text{ J}}{0.250\\text{ m}} = 419\\text{ N}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "ke",
+       "args": [
+        0.145,
+        38
+       ]
+      },
+      0.25
+     ]
+    },
+    "prob": false,
+    "unit": "N",
+    "rel": 0.02,
+    "askUnit": false,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "ke",
+       "args": [
+        0.145,
+        38
+       ]
+      },
+      "why": "That is the energy in joules. Divide by the distance."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.25,
+        {
+         "fn": "ke",
+         "args": [
+          0.145,
+          38
+         ]
+        }
+       ]
+      },
+      "why": "Work is force times distance, so divide the energy by the distance."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-kinetic-energy-theorem-15",
+   "unit": "work-energy",
+   "topic": "kinetic-energy-theorem",
+   "type": "setup",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A 24.0 kg cart moves at 1.50 m/s. A net force of 18.0 N then acts forward on it over 5.00 m. Write the setup for its final speed, in m/s. Then give the number.",
+   "why": {
+    "correct": "$\\frac{1}{2}mv^2 = \\frac{1}{2}mv_0^2 + Fd$, so $v = \\sqrt{v_0^2 + \\frac{2Fd}{m}} = \\sqrt{(1.50\\text{ m/s})^2 + \\frac{2(18.0\\text{ N})(5.00\\text{ m})}{24.0\\text{ kg}}} = 3.12\\text{ m/s}$."
+   },
+   "setup": {
+    "answer": "sqrt(1.50^2 + 2*18.0*5.00/24.0)",
+    "mistakes": [
+     {
+      "expr": "sqrt(2*18.0*5.00/24.0)",
+      "why": "That is for a start from rest. The cart already has kinetic energy."
+     },
+     {
+      "expr": "1.50 + sqrt(2*18.0*5.00/24.0)",
+      "why": "Add the energies, not the speeds."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sqrt",
+      "args": [
+       {
+        "fn": "add",
+        "args": [
+         2.25,
+         7.5
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "unit": "m/s",
+     "rel": 0.02,
+     "askUnit": false
+    }
+   }
+  },
+  {
+   "id": "cph-kinetic-energy-theorem-16",
+   "unit": "work-energy",
+   "topic": "kinetic-energy-theorem",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A crate is dragged at a constant velocity across a rough floor. Which statements are right? Select all that apply.",
+   "options": [
+    "The rope does no work on the crate",
+    "The net work on the crate is zero",
+    "Friction does positive work that matches the pull",
+    "The kinetic energy of the crate is zero"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Zero net work means a constant speed. It says nothing about the work of each force.",
+    "options": [
+     "Not right: the pull points along the motion, so its work is positive.",
+     "Right: its kinetic energy does not change.",
+     "Not right: friction does negative work. The two add up to zero.",
+     "Not right: the crate moves, so it has ½mv². What is zero is the change."
+    ]
+   }
+  },
+  {
+   "id": "cph-kinetic-energy-theorem-17",
+   "unit": "work-energy",
+   "topic": "kinetic-energy-theorem",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two runners have the same mass. One runs east at 4 m/s and one runs west at 4 m/s. How do their kinetic energies compare?",
+   "options": [
+    "They add to zero, because the velocities cancel",
+    "They are equal in size and opposite in sign",
+    "The eastward one is larger, because east is positive",
+    "They are equal"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Kinetic energy is a scalar.",
+    "options": [
+     "Energies are numbers without a direction. Together they have twice the energy of one.",
+     "Squaring the speed removes the sign. Kinetic energy is not negative.",
+     "The choice of axis does not change the energy.",
+     "Right: kinetic energy depends on the size of the velocity, not its direction."
+    ]
+   }
+  }
+ ]
+}
