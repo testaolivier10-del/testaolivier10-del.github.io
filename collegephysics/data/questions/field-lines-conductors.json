@@ -1,0 +1,624 @@
+{
+ "stimuli": {
+  "field-lines-conductors-s1": {
+   "kind": "visual",
+   "title": "Reading a field map",
+   "text": "The picture shows the field lines of two small charges, L and R, computed from Coulomb’s law. The number of lines on each charge is in proportion to its charge.",
+   "invented": true,
+   "figure": "field-lines-conductors-pair"
+  },
+  "field-lines-conductors-s2": {
+   "kind": "quantitative",
+   "title": "A hollow metal sphere",
+   "text": "A hollow copper sphere has an inner radius of 4.0 cm and an outer radius of 5.0 cm. It carries a net charge and stands alone. A small probe measures the field. <i>k</i> = 8.99 × 10<sup>9</sup> N·m²/C².",
+   "invented": true,
+   "table": {
+    "caption": "A hollow metal sphere (invented data for practice)",
+    "cols": [
+     "Distance from the center (cm)",
+     "Field (N/C)"
+    ],
+    "rows": [
+     [
+      "2.0",
+      "0"
+     ],
+     [
+      "4.5",
+      "0"
+     ],
+     [
+      "10.0",
+      "9000, outward"
+     ],
+     [
+      "15.0",
+      "4000, outward"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "cph-field-lines-conductors-1",
+   "unit": "electric-charge-field",
+   "topic": "field-lines-conductors",
+   "type": "single",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does it mean when field lines are close together in one part of a drawing?",
+   "options": [
+    "The field points toward that part",
+    "More charges are moving there",
+    "The field is strong there",
+    "The field is changing with time there"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Direction comes from the arrows. Strength comes from the spacing.",
+    "options": [
+     "Direction is shown by the arrows on the lines, not by the crowding.",
+     "Field lines do not show moving charges. They show a push at each point.",
+     "Right: crowded lines stand for a strong field.",
+     "A drawing of lines shows one moment."
+    ]
+   }
+  },
+  {
+   "id": "cph-field-lines-conductors-2",
+   "unit": "electric-charge-field",
+   "topic": "field-lines-conductors",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What are the signs of the two charges?",
+   "stimulus": "field-lines-conductors-s1",
+   "options": [
+    "L is positive and R is negative",
+    "L is negative and R is positive",
+    "Both are positive",
+    "Both are negative"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Field lines start on positive charge and end on negative charge.",
+    "options": [
+     "Right: lines leave L and end on R.",
+     "Lines start on positive charges. All the lines at L point outward.",
+     "Lines would leave both charges, and none would join them.",
+     "Lines would end on both charges."
+    ]
+   }
+  },
+  {
+   "id": "cph-field-lines-conductors-3",
+   "unit": "electric-charge-field",
+   "topic": "field-lines-conductors",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "L has a charge of +6.0 nC. What is the charge on R?",
+   "stimulus": "field-lines-conductors-s1",
+   "why": {
+    "correct": "16 lines leave L and 8 lines end on R, so R has half as much charge and the other sign: $-3.0$ nC."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      -6,
+      {
+       "fn": "div",
+       "args": [
+        8,
+        16
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "nC",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": -6,
+      "why": "Count the lines at each charge. R has half as many as L."
+     },
+     {
+      "value": 3,
+      "why": "Lines end on R, so its charge is negative."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-field-lines-conductors-4",
+   "unit": "electric-charge-field",
+   "topic": "field-lines-conductors",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "An electron is released at rest at point P, midway between the charges. Which way does it start to move?",
+   "stimulus": "field-lines-conductors-s1",
+   "options": [
+    "Toward R",
+    "Straight up, at right angles to the lines",
+    "It stays, because the forces from L and R cancel",
+    "Toward L"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The force on a negative charge is opposite to the field.",
+    "options": [
+     "That is the direction of the field. A positive charge would go that way.",
+     "The force is along the line, not across it.",
+     "L pulls the electron and R pushes it, both to the left.",
+     "Right: the field at P points from L to R, and an electron is pushed against it."
+    ]
+   }
+  },
+  {
+   "id": "cph-field-lines-conductors-5",
+   "unit": "electric-charge-field",
+   "topic": "field-lines-conductors",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "You move very far from both charges, much farther than the picture shows. What does the field look like there?",
+   "stimulus": "field-lines-conductors-s1",
+   "options": [
+    "That of a single +6.0 nC charge",
+    "That of a single +9.0 nC charge",
+    "Zero, because the two charges cancel",
+    "That of a single +3.0 nC charge"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Eight lines are left over. They spread out evenly, as if they came from the net charge.",
+    "options": [
+     "R still takes in half of the lines that L sends out.",
+     "The charges add with their signs: +6.0 and −3.0.",
+     "They would cancel only if they were equal in size.",
+     "Right: from far away the pair acts as one charge, and 6.0 − 3.0 = +3.0 nC."
+    ]
+   }
+  },
+  {
+   "id": "cph-field-lines-conductors-6",
+   "unit": "electric-charge-field",
+   "topic": "field-lines-conductors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the net charge on the sphere, in nC?",
+   "stimulus": "field-lines-conductors-s2",
+   "why": {
+    "correct": "Outside, a charged sphere acts like a point charge at its center: $q = \\frac{Er^2}{k} = \\frac{(9000\\ \\text{N/C})(0.100\\ \\text{m})^2}{8.99 \\times 10^9\\ \\text{N·m²/C²}} = 1.0 \\times 10^{-8}$ C, or 10 nC."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000000000.0,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          9000,
+          {
+           "fn": "pow",
+           "args": [
+            0.1,
+            2
+           ]
+          }
+         ]
+        },
+        8990000000.0
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "unit": "nC",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000000000.0,
+        {
+         "fn": "div",
+         "args": [
+          {
+           "fn": "mul",
+           "args": [
+            9000,
+            {
+             "fn": "pow",
+             "args": [
+              0.05,
+              2
+             ]
+            }
+           ]
+          },
+          8990000000.0
+         ]
+        }
+       ]
+      },
+      "why": "Measure <i>r</i> from the center to the probe, 10.0 cm. The radius of the sphere is not needed."
+     },
+     {
+      "value": 100,
+      "why": "Square the distance: (0.100 m)<sup>2</sup> is 0.0100 m<sup>2</sup>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-field-lines-conductors-7",
+   "unit": "electric-charge-field",
+   "topic": "field-lines-conductors",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the field 20.0 cm from the center?",
+   "stimulus": "field-lines-conductors-s2",
+   "why": {
+    "correct": "20.0 cm is twice 10.0 cm, so the field is a quarter as large: $\\frac{9000}{4} = 2250$ N/C."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      9000,
+      4
+     ]
+    },
+    "prob": false,
+    "unit": "N/C",
+    "units": [
+     "V/m"
+    ],
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 4500,
+      "why": "Doubling the distance divides the field by 4, not 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-field-lines-conductors-8",
+   "unit": "electric-charge-field",
+   "topic": "field-lines-conductors",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Where on the copper is the net charge?",
+   "stimulus": "field-lines-conductors-s2",
+   "options": [
+    "Spread over the outer surface",
+    "Spread over the inner surface",
+    "Spread evenly through the metal",
+    "Collected at the center of the hollow"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "With zero field in the metal, all of the net charge sits on a surface.",
+    "options": [
+     "Right: the charges repel, and the outside is as far apart as they can get.",
+     "There is no charge in the hollow to attract any to that surface.",
+     "Then there would be a field inside the copper, and it would push charges outward.",
+     "The charge is on the copper. The hollow is empty."
+    ]
+   }
+  },
+  {
+   "id": "cph-field-lines-conductors-9",
+   "unit": "electric-charge-field",
+   "topic": "field-lines-conductors",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A −10 nC bead is lowered into the hollow through a tiny hole, without touching the copper. What is the field 10.0 cm from the center now?",
+   "stimulus": "field-lines-conductors-s2",
+   "options": [
+    "9000 N/C, outward, as before",
+    "Zero",
+    "9000 N/C, inward",
+    "18,000 N/C, outward"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The bead pulls all +10 nC to the inner surface. None is left on the outer surface, so the field outside is zero.",
+    "options": [
+     "The copper blocks outside fields from the hollow. It does not hide a charge that sits inside.",
+     "Right: +10 nC on the copper and −10 nC inside make a total of zero, seen from outside.",
+     "The bead alone would give that. The copper’s +10 nC cancels it.",
+     "The two charges have opposite signs, so they do not add to 20 nC."
+    ]
+   }
+  },
+  {
+   "id": "cph-field-lines-conductors-10",
+   "unit": "electric-charge-field",
+   "topic": "field-lines-conductors",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A hydrogen chloride molecule has a dipole moment of 3.6 × 10<sup>−30</sup> C·m, and its atoms are 0.127 nm apart. Treat it as charges +<i>q</i> and −<i>q</i> at the two atoms. What is <i>q</i>, as a fraction of <i>e</i> = 1.60 × 10<sup>−19</sup> C?",
+   "why": {
+    "correct": "$q = \\frac{p}{d} = \\frac{3.6 \\times 10^{-30}\\ \\text{C·m}}{0.127 \\times 10^{-9}\\ \\text{m}} = 2.8 \\times 10^{-20}$ C. Divide by $1.60 \\times 10^{-19}$ C: $q = 0.18e$. The electron pair is shared unevenly, not handed over."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        3.6e-30,
+        1.27e-10
+       ]
+      },
+      1.6e-19
+     ]
+    },
+    "prob": false,
+    "rel": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          3.6e-30,
+          {
+           "fn": "mul",
+           "args": [
+            2,
+            1.27e-10
+           ]
+          }
+         ]
+        },
+        1.6e-19
+       ]
+      },
+      "why": "The distance in <i>p</i> = <i>qd</i> is the full distance between the charges, not half of it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-field-lines-conductors-11",
+   "unit": "electric-charge-field",
+   "topic": "field-lines-conductors",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A water molecule has a dipole moment of 6.2 × 10<sup>−30</sup> C·m. It sits in a uniform field of 1.0 × 10<sup>7</sup> N/C with its dipole moment at 30° to the field. How large is the torque on it, in units of 10<sup>−23</sup> N·m?",
+   "why": {
+    "correct": "Each charge feels a force <i>qE</i>, and the pair of forces turns the molecule: $\\tau = pE \\sin\\theta = (6.2 \\times 10^{-30})(1.0 \\times 10^7)(\\sin 30°) = 3.1 \\times 10^{-23}$ N·m."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      6.2e-30,
+      10000000.0,
+      {
+       "fn": "sin",
+       "args": [
+        30
+       ]
+      },
+      1e+23
+     ]
+    },
+    "prob": false,
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        6.2,
+        {
+         "fn": "cos",
+         "args": [
+          30
+         ]
+        }
+       ]
+      },
+      "why": "The torque uses the sine of the angle between the dipole and the field. It is zero when they line up."
+     },
+     {
+      "value": 6.2,
+      "why": "That is the largest torque, at 90°. Multiply by sin 30°."
+     }
+    ]
+   }
+  },
+  {
+   "id": "cph-field-lines-conductors-12",
+   "unit": "electric-charge-field",
+   "topic": "field-lines-conductors",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the net force on a dipole in a <i>uniform</i> field?",
+   "options": [
+    "Zero",
+    "Along the field",
+    "Against the field",
+    "Toward the nearest charged plate"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A uniform field turns a dipole. To pull it along, the field has to be stronger at one end.",
+    "options": [
+     "Right: the pushes on the two charges are equal and opposite.",
+     "That is the force on the positive end alone.",
+     "That is the force on the negative end alone.",
+     "In a uniform field neither side pulls harder."
+    ]
+   }
+  },
+  {
+   "id": "cph-field-lines-conductors-13",
+   "unit": "electric-charge-field",
+   "topic": "field-lines-conductors",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A thin stream of water bends toward a charged rod. It bends the same way for a rod of either sign. Why?",
+   "options": [
+    "Water carries a net charge that switches sign with the rod",
+    "The field of the rod is uniform, so it pushes the whole stream along",
+    "The rod warms the air, and the moving air drags the water",
+    "The molecules turn, and the rod’s field is stronger at the nearer end"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A field that changes with distance pulls a dipole toward the stronger side.",
+    "options": [
+     "The stream is neutral. No charge has to be added.",
+     "In a uniform field the forces on a dipole cancel.",
+     "The effect follows the charge on the rod. An uncharged rod does nothing.",
+     "Right: the near end is attracted more than the far end is repelled."
+    ]
+   }
+  },
+  {
+   "id": "cph-field-lines-conductors-14",
+   "unit": "electric-charge-field",
+   "topic": "field-lines-conductors",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why must field lines meet the surface of a conductor at a right angle when its charges are at rest?",
+   "options": [
+    "Field lines take the shortest way into the metal",
+    "The surface of a metal is flat on the scale of atoms",
+    "Charges at the surface have no field of their own",
+    "A field along the surface would push free charges sideways"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "“At rest” is the key. Any sideways push would keep charges moving.",
+    "options": [
+     "No lines go into the metal. The field there is zero.",
+     "The rule holds for curved and rough conductors as well.",
+     "They do. Their field and the outside field add up to zero in the metal.",
+     "Right: they would move until that part of the field was gone."
+    ]
+   }
+  },
+  {
+   "id": "cph-field-lines-conductors-15",
+   "unit": "electric-charge-field",
+   "topic": "field-lines-conductors",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Lightning strikes a car with a metal roof and body. Which statements are right? Select all that apply.",
+   "options": [
+    "The people inside are safest if they do not touch the metal",
+    "The rubber tires are what protects them",
+    "A car with a fiberglass body protects just as well",
+    "The field inside the car is as strong as the field outside"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "It is the metal shell that protects, not the tires.",
+    "options": [
+     "Right: the charge flows around them through the outer shell.",
+     "A bolt that has crossed kilometers of air is not stopped by a few centimeters of rubber.",
+     "Fiberglass is an insulator, so charge cannot flow around the people in it.",
+     "A closed conductor keeps most of the field out."
+    ]
+   }
+  },
+  {
+   "id": "cph-field-lines-conductors-16",
+   "unit": "electric-charge-field",
+   "topic": "field-lines-conductors",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "Two metal parts carry charge on their surfaces. One is a smooth ball, and the other has a sharp point. Where is the field strongest?",
+   "options": [
+    "Just outside the sharp point",
+    "Inside the metal of the ball",
+    "Just outside the flattest part",
+    "At the center of the pointed part"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "That is why high voltage equipment has rounded ends: a sharp point can make the air spark.",
+    "options": [
+     "Right: charge crowds where a conductor curves most.",
+     "The field inside a conductor at rest is zero.",
+     "Charge spreads thin on flat parts, so the field there is weaker.",
+     "Inside the metal the field is zero."
+    ]
+   }
+  },
+  {
+   "id": "cph-field-lines-conductors-17",
+   "unit": "electric-charge-field",
+   "topic": "field-lines-conductors",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student’s drawing shows two field lines that cross. Why is it wrong?",
+   "options": [
+    "The field would be zero at the crossing",
+    "Lines from different charges repel each other",
+    "The field would have two directions at one point",
+    "Crossing is allowed inside a conductor but not outside it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "At each point the fields of all the sources add up to one vector.",
+    "options": [
+     "A line passes through each point where the field is not zero. Crossing does not mean zero.",
+     "Lines are a drawing. They do not push on each other.",
+     "Right: a test charge there can be pushed in just one direction.",
+     "There are no lines inside a conductor at rest."
+    ]
+   }
+  }
+ ]
+}

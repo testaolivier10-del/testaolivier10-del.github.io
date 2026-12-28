@@ -1,0 +1,82 @@
+{
+ "topic": "field-lines-conductors",
+ "hook": "A phone loses its signal in a metal elevator, and a passenger in a metal car can survive a lightning strike. In both cases a conductor keeps an electric field out. A good picture of the field shows why.",
+ "prereq": [
+  {
+   "q": "Which way does the electric field point near a positive charge?",
+   "options": [
+    "Away from the charge",
+    "Toward the charge",
+    "Around the charge in circles"
+   ],
+   "correct": 0,
+   "why": "The field points the way a positive test charge is pushed.",
+   "review": "electric-field"
+  },
+  {
+   "q": "What can some of the electrons in a piece of copper do?",
+   "options": [
+    "Move freely through the metal",
+    "Leave the metal by themselves",
+    "Turn into protons"
+   ],
+   "correct": 0,
+   "why": "That freedom is what makes a conductor.",
+   "review": "charge-conductors"
+  },
+  {
+   "q": "Two equal and opposite forces act at the two ends of a stick, at right angles to it. What do they do?",
+   "options": [
+    "Turn it",
+    "Push it along",
+    "Nothing"
+   ],
+   "correct": 0,
+   "why": "The net force is zero and the net torque is not.",
+   "review": "torque"
+  }
+ ],
+ "figure": {
+  "figure": "field-lines-conductors-metal",
+  "caption": "Free charges shift until the field inside the metal is zero."
+ },
+ "chain": [
+  {
+   "cause": "An outside field reaches a conductor",
+   "effect": "free charges move"
+  },
+  {
+   "cause": "They pile up on the surfaces",
+   "effect": "they make a field of their own inside, against the outside one"
+  },
+  {
+   "cause": "The two fields cancel inside",
+   "effect": "charges stop moving, and the field in the metal is zero"
+  },
+  {
+   "cause": "The conductor is hollow",
+   "effect": "the empty space inside is shielded as well"
+  }
+ ],
+ "ideas": [
+  "Lines leave positive charges and end on negative ones. They never cross.",
+  "Close lines mean a strong field. The number of lines on a charge is in proportion to the charge.",
+  "<b>Dipole:</b> equal and opposite charges, with $p = qd$. A uniform field turns it with a torque $\\tau = pE\\sin\\theta$.",
+  "<b>Conductor at rest:</b> the field inside is zero, net charge is on the surface, and lines meet the surface at right angles."
+ ],
+ "misconception": {
+  "wrong": "Field lines are the paths that charges follow.",
+  "right": "A line shows the direction of the force at each point. A moving charge has inertia, so in a curved field it leaves the line."
+ },
+ "check": [
+  "cph-field-lines-conductors-1",
+  "cph-field-lines-conductors-2",
+  "cph-field-lines-conductors-3",
+  "cph-field-lines-conductors-4",
+  "cph-field-lines-conductors-8",
+  "cph-field-lines-conductors-10",
+  "cph-field-lines-conductors-12",
+  "cph-field-lines-conductors-16"
+ ],
+ "summary": "Field lines show direction by their arrows and strength by their spacing. A dipole is a pair of equal and opposite charges, and a uniform field turns it without moving it along. In a conductor at rest the field is zero, so its net charge sits on the surface and a metal shell shields what is inside."
+}
